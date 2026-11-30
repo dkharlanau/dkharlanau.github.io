@@ -180,6 +180,10 @@ semantic_links:
     <p>A concrete example makes this useful. If a save takes 12 seconds and statistics show most time in database processing, the next question is SQL. If most time is remote-call time, local SQL tuning is noise. If the active work process is held on an enqueue wait, the relevant object and lock owner matter more than either trace.</p>
   </section>
 
+  <section class="research-canvas__boundary" data-reveal>
+    <p><strong>High-volume changes:</strong> for large material master loads, see the <a href="/labs/enterprise-context/performance/adaptive-mass-processing/">adaptive mass processing study</a> on standard mass maintenance, resource-aware execution, workload limits and restartable packages.</p>
+  </section>
+
   <section class="research-canvas__inventory" id="servers" data-reveal>
     <header>
       <p class="research-canvas__eyebrow">Application servers</p>
