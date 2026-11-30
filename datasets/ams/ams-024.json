@@ -95,7 +95,7 @@
     },
     "attribution": {
       "attribution_required": true,
-      "preferred_citation": "Dzmitryi Kharlanau. “AMS as a Platform: Agents, Open Stack, and Composable Ops” (dataset bytes). CC BY-NC 4.0. DOI: 10.5281/zenodo.18862098. https://dkharlanau.github.io/datasets/ams/ams-024.json"
+      "preferred_citation": "Dzmitryi Kharlanau. “AMS as a Platform: Agents, Open Stack, and Composable Ops” (dataset bytes). CC BY-NC 4.0. https://dkharlanau.github.io/datasets/ams/ams-024.json"
     },
     "license": {
       "name": "Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)",
@@ -122,8 +122,8 @@
     "entity_subtype": "",
     "summary": "When AMS stays a process, it caps its value. When AMS becomes a platform, it compounds.",
     "doi": {
-      "concept": "10.5281/zenodo.18862098",
-      "version": "10.5281/zenodo.18862097",
+      "concept": "10.5281/zenodo.18862097",
+      "version": "10.5281/zenodo.18862098",
       "repository": "https://github.com/dkharlanau/dkharlanau-datasets"
     }
   }

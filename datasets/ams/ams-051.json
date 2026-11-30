@@ -178,7 +178,7 @@
     },
     "attribution": {
       "attribution_required": true,
-      "preferred_citation": "Dzmitryi Kharlanau. “RAG-First Documentation: From Diagrams to Living Text Structures” (dataset bytes). CC BY-NC 4.0. DOI: 10.5281/zenodo.18862098. https://dkharlanau.github.io/datasets/ams/ams-051.json"
+      "preferred_citation": "Dzmitryi Kharlanau. “RAG-First Documentation: From Diagrams to Living Text Structures” (dataset bytes). CC BY-NC 4.0. https://dkharlanau.github.io/datasets/ams/ams-051.json"
     },
     "license": {
       "name": "Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)",
@@ -205,8 +205,8 @@
     "entity_subtype": "",
     "summary": "Classic SAP documentation dies the moment reality changes. Diagrams freeze assumptions. Text structures evolve.",
     "doi": {
-      "concept": "10.5281/zenodo.18862098",
-      "version": "10.5281/zenodo.18862097",
+      "concept": "10.5281/zenodo.18862097",
+      "version": "10.5281/zenodo.18862098",
       "repository": "https://github.com/dkharlanau/dkharlanau-datasets"
     }
   }

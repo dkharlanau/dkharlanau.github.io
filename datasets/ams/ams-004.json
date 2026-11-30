@@ -73,7 +73,7 @@
     },
     "attribution": {
       "attribution_required": true,
-      "preferred_citation": "Dzmitryi Kharlanau. “No Fiori Dependency: AMS Runs on Signals, Not Screens” (dataset bytes). CC BY-NC 4.0. DOI: 10.5281/zenodo.18862098. https://dkharlanau.github.io/datasets/ams/ams-004.json"
+      "preferred_citation": "Dzmitryi Kharlanau. “No Fiori Dependency: AMS Runs on Signals, Not Screens” (dataset bytes). CC BY-NC 4.0. https://dkharlanau.github.io/datasets/ams/ams-004.json"
     },
     "license": {
       "name": "Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)",
@@ -100,8 +100,8 @@
     "entity_subtype": "",
     "summary": "User interfaces age fast. Signals, events, and data contracts age slowly. AMS should operate on the latter.",
     "doi": {
-      "concept": "10.5281/zenodo.18862098",
-      "version": "10.5281/zenodo.18862097",
+      "concept": "10.5281/zenodo.18862097",
+      "version": "10.5281/zenodo.18862098",
       "repository": "https://github.com/dkharlanau/dkharlanau-datasets"
     }
   }

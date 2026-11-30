@@ -27,8 +27,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DATASETS_DIR = ROOT / "datasets"
 CONFIG_YML = ROOT / "_config.yml"
 DATASET_REPO_URL = "https://github.com/dkharlanau/dkharlanau-datasets"
-DATASET_CONCEPT_DOI = "10.5281/zenodo.18862098"
-DATASET_VERSION_DOI = "10.5281/zenodo.18862097"
+ARCHIVE_CONCEPT_DOI = "10.5281/zenodo.18862097"
+ARCHIVE_VERSION_DOI = "10.5281/zenodo.18862098"
 
 
 @dataclass(frozen=True)
@@ -261,8 +261,8 @@ def enrich_one(obj: Dict[str, Any], *, dataset_name: str, path_rel: str, identit
             "preferred_citation": "",
         },
         "doi": {
-            "concept": DATASET_CONCEPT_DOI,
-            "version": DATASET_VERSION_DOI,
+            "concept": ARCHIVE_CONCEPT_DOI,
+            "version": ARCHIVE_VERSION_DOI,
             "repository": DATASET_REPO_URL,
         },
         "license": {
@@ -280,7 +280,6 @@ def enrich_one(obj: Dict[str, Any], *, dataset_name: str, path_rel: str, identit
         "Dzmitryi Kharlanau. "
         f"“{label}” (dataset bytes). "
         "CC BY-NC 4.0. "
-        f"DOI: {DATASET_CONCEPT_DOI}. "
         + (canonical_url or (identity.website or "https://dkharlanau.github.io"))
     )
 
@@ -363,13 +362,15 @@ def extract_entry_fields(obj: Dict[str, Any], file_path: Path, dataset_name: str
 
 def write_manifest(entries: List[Dict[str, Any]], identity: SiteIdentity) -> None:
     entries_sorted = sorted(entries, key=lambda e: (e["dataset"], str(e["id"])))
+    # These identifiers describe the archived series and release, not the live manifest.
+    site_url = (identity.website or "https://dkharlanau.github.io").rstrip("/")
     manifest = {
         "schema": "dkharlanau.dataset.manifest",
         "schema_version": "1.1",
         "generated_at_utc": _now_iso(),
         "doi": {
-            "concept": DATASET_CONCEPT_DOI,
-            "version": DATASET_VERSION_DOI,
+            "concept": ARCHIVE_CONCEPT_DOI,
+            "version": ARCHIVE_VERSION_DOI,
             "repository": DATASET_REPO_URL,
         },
         "license": {
@@ -379,10 +380,10 @@ def write_manifest(entries: List[Dict[str, Any]], identity: SiteIdentity) -> Non
         },
         "attribution": {
             "attribution_required": True,
-            "preferred_citation": "Dzmitryi Kharlanau. Dataset bytes (manifest). CC BY-NC 4.0. DOI: "
-            + DATASET_CONCEPT_DOI
-            + ". "
-            + (identity.website.rstrip("/") + "/datasets/manifest.json" if identity.website else "https://dkharlanau.github.io/datasets/manifest.json"),
+            "preferred_citation": (
+                "Dzmitryi Kharlanau. Dataset Bytes (live catalog). CC BY-NC 4.0. "
+                f"{site_url}/datasets/manifest.json"
+            ),
         },
         "creator": {
             "name": "Dzmitryi Kharlanau",
@@ -407,15 +408,17 @@ def write_readme(identity: SiteIdentity) -> None:
         "- CC BY-NC 4.0 (Attribution + Non-Commercial): https://creativecommons.org/licenses/by-nc/4.0/\n"
         f"- Details: {website.rstrip('/')}/legal/datasets/\n\n"
         "DOI\n"
-        f"- Concept DOI: {DATASET_CONCEPT_DOI}\n"
-        f"- Version DOI (`v1.0.0`): {DATASET_VERSION_DOI}\n\n"
+        f"- Archived series (Concept DOI): https://doi.org/{ARCHIVE_CONCEPT_DOI}\n"
+        f"- Archived `v1.0.0` (Version DOI): https://doi.org/{ARCHIVE_VERSION_DOI}\n\n"
         "Creator\n"
         "- Name: Dzmitryi Kharlanau\n"
         "- Role: SAP Lead\n"
         f"- Website: {website}\n"
         f"- LinkedIn: {linkedin}\n\n"
         "Attribution\n"
-        f"- Please cite the dataset with author, license, DOI `{DATASET_CONCEPT_DOI}`, and a clickable source link to the canonical URL.\n\n"
+        "- Cite a live item with its title, author, license and the exact item URL you used.\n"
+        "- Cite the archived release by its Version DOI only when you used that release; add the file path for a specific file.\n"
+        "- Use the Concept DOI for the series across versions. The current catalog is not the frozen archive.\n\n"
         "Index\n"
         "- See `manifest.json` for a complete machine-readable index of all entries.\n"
     )

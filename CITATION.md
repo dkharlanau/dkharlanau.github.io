@@ -13,11 +13,11 @@ License: see `LICENSE` and `LICENSE-DATA`.
 
 ## Suggested dataset citation
 
-Dzmitryi Kharlanau. "<Title>" (dataset bytes). CC BY-NC 4.0. <Canonical URL>
+Dzmitryi Kharlanau. "`<Title>`" (dataset bytes). CC BY-NC 4.0. `<Canonical URL>`
 
 ## Suggested public page citation
 
-Dzmitryi Kharlanau. "<Page Title>." https://dkharlanau.github.io/<page-path>/
+Dzmitryi Kharlanau. "`<Page Title>`." `https://dkharlanau.github.io/<page-path>/`
 
 ## Commercial use
 
