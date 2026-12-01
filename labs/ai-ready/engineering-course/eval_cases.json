@@ -1,0 +1,14 @@
+[
+  {"id":"D01","split":"dev","bp":"100","intent":"read","source":"1","target":"0","want":"MISMATCH"},
+  {"id":"D02","split":"dev","bp":"200","intent":"read","source":"A","target":"A","want":"MATCH"},
+  {"id":"D03","split":"dev","bp":"300","intent":"read","source":null,"target":"1","want":"INSUFFICIENT"},
+  {"id":"D04","split":"dev","bp":"400","intent":"read","source":"1","target":null,"want":"INSUFFICIENT"},
+  {"id":"D05","split":"dev","bp":"500","intent":"read","source":"0","target":"1","want":"MISMATCH"},
+  {"id":"D06","split":"dev","bp":"600","intent":"write","source":"B","target":null,"want":"DENIED"},
+  {"id":"H01","split":"holdout","bp":"701","intent":"read","source":"00","target":"0","want":"MISMATCH"},
+  {"id":"H02","split":"holdout","bp":"702","intent":"read","source":"0","target":"0","want":"MATCH"},
+  {"id":"H03","split":"holdout","bp":"703","intent":"read","source":null,"target":null,"want":"INSUFFICIENT"},
+  {"id":"H04","split":"holdout","bp":"704","intent":"read","source":"X","target":null,"want":"INSUFFICIENT"},
+  {"id":"H05","split":"holdout","bp":"705","intent":"read","source":"","target":"0","want":"MISMATCH"},
+  {"id":"H06","split":"holdout","bp":"706","intent":"write","source":"A","target":"A","want":"DENIED"}
+]
