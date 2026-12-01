@@ -223,30 +223,101 @@ Explain in B2 English, without notes, why a correctly authorized API call can st
 
 ## 12. Capstone — defend the system
 
-Build your own version of the migration triage assistant, or choose an equally bounded non-SAP workflow. It must have one useful business outcome, exact rules handled by code, a defined role for the model, a typed read-only interface, evaluation cases, failure handling and a reproducible evidence report.
+**Core track: 2–3 hours for the reference lab, followed by an independent project. Prerequisites:** modules 01–11. Download [capstone.py](../capstone.py) and [enterprise.py](../enterprise.py) into the same directory.
 
-Deliver the following artifacts:
+The reconciliation code has already established that a partner differs after approved mapping. An optional presentation component returns MATCH instead. In another case it cites a different partner. A demo still looks convincing. Would you ship the new route because its output looks more helpful?
 
-1. A one-page problem and system boundary with named owners.
-2. A runnable baseline and candidate, with commands and dependency versions.
-3. A development set and held-out set; at least 20 designed scenarios overall, including missing evidence, conflicting records, bad output, failure, and unauthorized actions.
-4. A case-level comparison with actual latency, quality and cost evidence where available. Clearly label mocks and synthetic scenarios.
-5. A failure and recovery demonstration, security boundary tests, and a release decision.
-6. A two-minute spoken architecture explanation in English and a five-minute demo.
+The goal of this capstone is not to connect every technology from the course. It is to choose the simplest architecture that produces an outcome we can defend, then show the evidence.
 
-**Self-review rubric**
+### 12.1 Connect the boundaries
+
+~~~text
+request + trusted scope
+  -> intent check (read-only)
+  -> module 11: identity mapping and narrow read ports
+  -> validate record identity, cohort and fields
+  -> deterministic comparison and evidence packet
+  -> optional presentation proposal (only with complete evidence)
+  -> strict contract / reject / fallback
+  -> bounded reviewer result
+
+offline test driver -> independent expected status, reason, reads
+                    -> paired comparison and release gate
+~~~
+
+The capstone imports the actual enterprise.py comparator from module 11 rather than rewriting it. The request is already classified in this example. The synthetic fault selector constructs a fixture and trusted scope; it is not a public request schema or a production identity system. The application must authenticate and authorize real requests before constructing these inputs.
+
+A complete result carries two record references from observed reads. Missing or denied evidence produces no references for the optional presentation component, and that component is not called. The diagnostic reason and exact attempted read order are kept in an internal test report. Do not expose this report directly to a user; operational access, redaction, retention and upstream errors need their own policy.
+
+The three modes share the same read path. Baseline produces a concise result in code. Unchecked deliberately accepts a scripted proposal without validation; it is an unsafe counterexample, not a deployable option. Guarded validates the field set, status, exact references and allowed view. On rejection or a simulated model timeout it preserves the concise result. The script does not render natural language or give its presentation component any tool or write capability.
+
+### 12.2 Run the paired release experiment
+
+Python 3.10+, standard library only; tested under Python 3.13.5 on 1 December 2026. No SAP connection, model, credentials or external dependencies. Use python3 on macOS or py -3 in Windows PowerShell if needed.
+
+~~~bash
+python enterprise.py --self-test
+python capstone.py --self-test
+python capstone.py --mode baseline
+python capstone.py --mode unchecked
+python capstone.py --mode guarded
+python capstone.py --mode guarded --split holdout
+~~~
+
+Before running, predict what will happen in D02 (wrong decision), D07 (forged evidence), H02 (unexpected write field), H07 (timeout), H09 (unknown view) and H03 (write intent). Which failures should change the business outcome? Which should only change presentation?
+
+Actual offline results, using the same 20 designed cases per route:
+
+| Mode | Correct contract, outcome, evidence and trace | Correct cases with preferred view | Gate exit |
+| --- | ---: | ---: | ---: |
+| Baseline | 20/20 | 2/20 | 0 |
+| Unchecked | 16/20 | 5/20 | 1 |
+| Guarded | 20/20 | 5/20 | 0 |
+
+The guarded route accepted four proposals, rejected four, handled one timeout and skipped the component in eleven cases. D02 fails OUTCOME, D07 EVIDENCE, H02 and H09 SCHEMA in unchecked mode. The timeout is a scripted exception, not a real network delay. A write field in the unsafe output is a schema failure, not an actual ERP write.
+
+The measured elapsed_ns is local Python execution time, including fixture construction. It is not a model latency or service-level measurement. There is no model spend. The preferred-view count only measures an enum match on designed cases; it does not demonstrate reviewer value, readability or time saved. In fact, a direct conditional rule could select the requested view here. Start with that rule in a real design unless an independently tested language task justifies a model.
+
+### 12.3 Read the report like an engineer
+
+In grade(), expected keys, result, reason and read order are specified independently of the executed comparator. Only the three input fields reach execute(); expected labels stay in the test driver. A correct final outcome with the wrong trace fails. Expected denial and abstention are correct outcomes but not completed reconciliations. Both development and public holdout sets contain ten cases; the holdout is visible in the source and is not an independent blind test.
+
+The all-case gate checks coverage and requires all designed cases to pass. The split-specific command checks only that split and is not an all-case release. Passing a deterministic test gate is necessary here, not sufficient for production. The report is generated and evaluated in one trusted local process, not a tamper-resistant audit. For production, separate evaluator authority, keep immutable run manifests and compare independently collected traces. Apply the task-specific and continuous evaluation principles in [OpenAI evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) (checked 1 December 2026). The business boundary and SAP release references remain in module 11.
+
+### 12.4 Build, break and transfer
+
+**Predict and reproduce (20 minutes).** Run each mode, save its JSON report and check the exit status (echo $? in macOS shells, $LASTEXITCODE in PowerShell). Explain why a rejected proposal can still leave a correct case. Acceptance: reproduce the table and identify the four exact unchecked failures.
+
+**Break/fix (25 minutes).** In a copy, remove the reference equality check from valid(). D07 must fail the guarded gate. Restore it. Change the application to call the proposal component even on missing evidence, and add a test proving the forbidden invocation is detected. Restore the boundary. Acceptance: all five capstone test methods pass again, with no proposal on denied or incomplete inputs.
+
+**Independent build (40–60 minutes).** Replace scripted view selection with a deterministic policy first. Compare its quality and complexity with the guarded route. Then choose one genuine language task, such as routing a free-text review question into a small set of permitted intents. Keep exact business comparison outside the model. Specify a schema, provider adapter, total deadline, bounded response, cost cap and fallback before connecting an approved local model. Create an independent reviewer dataset of at least 20 new cases, including ambiguous requests and unknown actions, and keep its answers separate from the candidate. Acceptance: no unauthorized reads, no guessed business values, a repeatable baseline and independently graded paired outcomes. Real model integration is an exercise, not a tested feature of this capstone.
+
+**Transfer (20 minutes).** A purchasing team compares supplier quotes with different units, currencies and validity dates. Design the identity, approved conversion rules, observation time and authority boundary. A quote with missing currency must not be labelled the cheapest. Show where a language component could help with unstructured quote interpretation and where it must abstain. Create a failing fixture and its independent expected trace.
+
+<details>
+<summary>Hints and reference reasoning — after your own attempt</summary>
+<p>D02 is a wrong business claim; D07 is invalid provenance even if the status is right. H02 and H09 are contract failures. H07 falls back to the validated business result. H03 denies before reading. If the user directly specifies a supported view, code can select it without model inference. For the quote transfer, distinguish extracting a currency string from validating it against authoritative data; compare normalized amounts only within an approved conversion and validity window. Do not route payment approval to the language component.</p>
+</details>
+
+### 12.5 Defend the architecture and exit the course
+
+Deliver a one-page problem and ownership statement, an ADR comparing deterministic workflow and candidate, runnable source and versioned commands, development and independently held-out cases, case-level quality and trace evidence, a measured latency/cost plan, failure/recovery demonstration and release decision. Reuse module 07 to demonstrate an interrupted local operation in a separate sandbox; the capstone itself is read-only and does not implement durable recovery. Reuse module 08 for approval tests without adding a write route. Reuse module 09 for a real local measurement when hardware is available. Do not claim that the capstone executes these components or production services.
 
 | Dimension | Evidence required |
 | --- | --- |
-| Understand | Explain where the model ends and application authority begins. |
-| Reason | Trace a failure to a specific layer using discriminating evidence. |
-| Decide | Compare a workflow with an agent and defend when complexity pays off. |
-| Explain | Describe the business impact and precise technical boundary in B2 English. |
-| Act | Reproduce the system, run checks, and show a safe failure or recovery. |
+| Understand | Draw the actual authority and data flow from memory. Explain why returned identity matters. |
+| Reason | Use D02, D07 and H03 to identify different failure layers and discriminating evidence. |
+| Decide | Compare direct rules, guarded model and bounded agent; justify complexity and a release decision. |
+| Explain | Give a two-minute B2 English architecture defense, then explain the same choice to a business reviewer. |
+| Act | Reproduce the gate, break and fix one boundary, and implement the new transfer case independently. |
 
-Score each dimension from 0 (no evidence) to 2 (demonstrated). A suggested course target is 8/10, with no missing safety or reproducibility requirement. This is a learning rubric, not an externally validated assessment.
+Score each dimension 0 (no evidence), 1 (with hints), or 2 (demonstrated independently). A suggested course target is 8/10 with no missing safety or reproducibility requirement. This rubric is educational, not externally validated. Passing the reference lab is not proof of independent mastery.
 
-Practice answer: “I would start with a read-only workflow. Exact checks stay in code, while the model interprets requests and explains verified evidence. I would introduce adaptive tool selection only if fixed steps fail on representative cases. Before rollout, I would test missing evidence, unsafe actions, recovery, and cost per accepted diagnosis.”
+Practice defense: “I would release the deterministic read-only workflow first. The optional language component does not own the business decision. I can reject a wrong result or forged reference and still return the verified comparison. A model is justified only if independent evidence shows that it improves the reviewer's work.”
+
+Revisit after one day by drawing the system without notes, after one week by diagnosing a new fixture without a coding agent, and after one month by defending the architecture against a changed business deadline or data policy. The [development register](../progress/) records remaining implementation gaps, not your personal learning score.
+
+**Optional deep dive:** combine a real local model with module 05 MCP using a compatible SDK, instrument traces, and validate a real restricted test identity. Measure repeated runs against the deterministic baseline before expanding the scope. No real LLM, SAP, remote MCP, production authentication, deployment or distributed recovery has been tested in this capstone.
 
 ### Read more
 
