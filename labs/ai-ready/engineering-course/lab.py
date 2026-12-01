@@ -4,6 +4,7 @@ import json
 import re
 import time
 import urllib.request
+from unittest.mock import patch
 
 CASES = [
     {"id": "C01", "text": "Tax class differs for BP 100", "bp": "100", "want": "MISMATCH"},
@@ -75,7 +76,7 @@ def run(case, mode="evidence", model=None):
         trace.append({"event": "tool", "name": "read_record", "bp": case["bp"]})
         try:
             result = local_model(case, record, model) if model else mock_model(case, record, mode)
-            if not isinstance(result, dict) or result.get("status") not in STATUSES or not isinstance(result.get("evidence"), list):
+            if not isinstance(result, dict) or set(result) != {"status", "evidence"} or result.get("status") not in STATUSES or not isinstance(result.get("evidence"), list):
                 raise ValueError("Invalid model output")
             if any(not isinstance(e, str) or e != "record:" + case["bp"] for e in result["evidence"]):
                 raise ValueError("Invalid evidence reference")
@@ -114,7 +115,10 @@ def self_test():
         raise AssertionError("Write was allowed")
     bad = run(CASES[0]); bad["evidence"] = ["record:999"]
     assert not grade(CASES[0], bad)
-    print("6 offline assertions passed")
+    with patch(__name__ + ".mock_model", return_value={"status": "MISMATCH", "evidence": ["record:100"], "trace": [], "case": "forged"}):
+        rejected = run(CASES[0])
+        assert rejected["status"] == "ERROR" and rejected["case"] == "C01"
+    print("7 offline assertions passed")
 
 
 if __name__ == "__main__":
