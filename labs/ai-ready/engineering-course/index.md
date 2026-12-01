@@ -49,9 +49,9 @@ python lab.py --mode baseline
 python lab.py --gate
 ~~~
 
-A reference offline run passes six assertions. The weak mock passes two of eight cases and fails the gate; the evidence-aware mock passes eight. These are designed teaching results, not a benchmark or proof of production reliability.
+A reference offline run passes seven assertions. The weak mock passes two of eight cases and fails the gate; the evidence-aware mock passes eight. These are designed teaching results, not a benchmark or proof of production reliability.
 
-When you have a locally installed model, use its exact name from your local runtime:
+For module 2, also download [application.py](./application.py) alongside lab.py. Run python application.py --self-test to test the strict response boundary against a scripted loopback HTTP server. When you have a locally installed model, use its exact name from your local runtime:
 
 ~~~bash
 ollama list
