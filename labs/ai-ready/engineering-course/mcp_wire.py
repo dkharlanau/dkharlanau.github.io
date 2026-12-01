@@ -1,0 +1,201 @@
+"""Teaching subset of MCP 2025-11-25 over stdio; no SDK, model or ERP."""
+import argparse
+import json
+import re
+import queue
+import threading
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+VERSION = "2025-11-25"
+TOOL = {"name": "read_record", "description": "Read one synthetic migration record",
+        "inputSchema": {"type": "object", "properties": {"bp": {"type": "string", "pattern": "^[0-9]{3}$"}},
+                        "required": ["bp"], "additionalProperties": False},
+        "annotations": {"readOnlyHint": True}}
+# A server-owned fixture and scope. No user-supplied identity or role is trusted.
+RECORDS = {"100": ("1", "0"), "200": ("A", "A"), "300": (None, "1"), "500": ("0", "1")}
+ALLOWED = frozenset({"100", "200", "300", "400"})
+
+
+def rpc_error(request_id, code, message):
+    return {"jsonrpc": "2.0", "id": request_id, "error": {"code": code, "message": message}}
+
+
+def tool_result(data, failed=False):
+    return {"content": [{"type": "text", "text": json.dumps(data, sort_keys=True)}], "isError": failed}
+
+
+class Server:
+    def __init__(self):
+        self.phase = "new"
+
+    def handle(self, msg):
+        if not isinstance(msg, dict) or msg.get("jsonrpc") != "2.0" or not isinstance(msg.get("method"), str):
+            return rpc_error(None, -32600, "Invalid request")
+        method, params = msg["method"], msg.get("params", {})
+        if "id" not in msg:  # notifications never receive a response
+            if method == "notifications/initialized" and self.phase == "negotiated":
+                self.phase = "ready"
+            return None
+        rid = msg["id"]
+        if type(rid) not in (str, int):
+            return rpc_error(None, -32600, "Invalid request ID")
+        if not isinstance(params, dict):
+            return rpc_error(rid, -32602, "Invalid parameters")
+        if method == "initialize":
+            if self.phase != "new" or not isinstance(params.get("protocolVersion"), str) or not isinstance(params.get("capabilities"), dict) or not isinstance(params.get("clientInfo"), dict):
+                return rpc_error(rid, -32602, "Invalid initialization")
+            self.phase = "negotiated"
+            result = {"protocolVersion": VERSION, "capabilities": {"tools": {}},
+                      "serverInfo": {"name": "migration-wire-lab", "version": "1.0.0"}}
+        elif method == "ping":
+            result = {}
+        elif self.phase != "ready":
+            return rpc_error(rid, -32000, "Not initialized")  # lab-defined server error
+        elif method == "tools/list":
+            if params.get("cursor") is not None:
+                return rpc_error(rid, -32602, "No further page")
+            result = {"tools": [TOOL]}
+        elif method == "tools/call":
+            if params.get("name") != TOOL["name"]:
+                return rpc_error(rid, -32602, "Unknown tool")
+            args = params.get("arguments")
+            if not isinstance(args, dict) or set(args) != {"bp"} or not isinstance(args["bp"], str) or not re.fullmatch(r"[0-9]{3}", args["bp"]):
+                result = tool_result({"error": "INVALID_ARGUMENTS"}, True)
+            elif args["bp"] not in ALLOWED:
+                result = tool_result({"error": "DENIED"}, True)
+            else:
+                bp = args["bp"]
+                source, target = RECORDS.get(bp, (None, None))
+                result = tool_result({"bp": bp, "source": source, "target": target,
+                                      "status": "AVAILABLE" if source is not None and target is not None else "INSUFFICIENT"})
+        else:
+            return rpc_error(rid, -32601, "Method not found")
+        return {"jsonrpc": "2.0", "id": rid, "result": result}
+
+
+def serve():
+    server = Server()
+    for line in sys.stdin:
+        try:
+            msg = json.loads(line)
+        except ValueError:
+            response = rpc_error(None, -32700, "Parse error")
+        else:
+            response = server.handle(msg)
+        if response is not None:
+            print(json.dumps(response), flush=True)
+
+
+def request(rid, method, params=None):
+    return {"jsonrpc": "2.0", "id": rid, "method": method, "params": params or {}}
+
+
+def initialize(version=VERSION):
+    return request(1, "initialize", {"protocolVersion": version, "capabilities": {},
+                                     "clientInfo": {"name": "wire-client", "version": "1.0.0"}})
+
+
+READY = {"jsonrpc": "2.0", "method": "notifications/initialized"}
+
+
+def call(rid, bp, name="read_record", **extra):
+    return request(rid, "tools/call", {"name": name, "arguments": {"bp": bp, **extra}})
+
+
+def exchange(messages):
+    """Exchange one frame at a time; wait for each response before the next request."""
+    with subprocess.Popen([sys.executable, str(Path(__file__).resolve()), "--server"],
+                          stdin=subprocess.PIPE, stdout=subprocess.PIPE, encoding="utf-8") as proc:
+        incoming = queue.Queue()
+        def reader():
+            for line in proc.stdout:
+                incoming.put(line)
+            incoming.put(None)
+        threading.Thread(target=reader, daemon=True).start()
+        replies = []
+        try:
+            for msg in messages:
+                proc.stdin.write(json.dumps(msg) + "\n")
+                proc.stdin.flush()
+                if "id" not in msg:
+                    continue
+                line = incoming.get(timeout=5)
+                if line is None:
+                    raise ValueError("Server closed before responding")
+                r = json.loads(line)
+                if r.get("id") != msg["id"] or r.get("jsonrpc") != "2.0" or ("result" in r) == ("error" in r):
+                    raise ValueError("Unexpected response envelope or correlation ID")
+                if msg["method"] == "initialize" and "result" in r and r["result"]["protocolVersion"] != VERSION:
+                    raise ValueError("Unsupported server version")
+                if msg["method"] == "tools/list" and "result" in r and [t["name"] for t in r["result"]["tools"]] != ["read_record"]:
+                    raise ValueError("Unexpected tool surface")
+                replies.append(r)
+            proc.stdin.close()
+            if proc.wait(timeout=5) != 0 or incoming.get(timeout=5) is not None:
+                raise ValueError("Unexpected trailing response or server failure")
+            return replies
+        finally:
+            if proc.poll() is None:
+                proc.kill()
+                proc.wait()
+
+
+def demo():
+    return exchange([initialize(), READY, request(2, "tools/list"), call(3, "100"), call(4, "300"),
+                     call(5, "400"), call(6, "500"), call(7, 100), call(8, "100", role="admin"),
+                     call(9, "100", name="write_record")])
+
+
+def data(reply):
+    return json.loads(reply["result"]["content"][0]["text"])
+
+
+class Tests(unittest.TestCase):
+    def test_discovery_and_notification(self):
+        replies = exchange([initialize(), READY, request(2, "tools/list")])
+        self.assertEqual(len(replies), 2)
+        self.assertEqual(replies[0]["result"]["protocolVersion"], VERSION)
+        self.assertEqual(replies[1]["result"]["tools"], [TOOL])
+
+    def test_lifecycle(self):
+        replies = exchange([request(0, "tools/list"), initialize(), request(2, "tools/list"), READY, request(3, "tools/list")])
+        self.assertEqual(replies[0]["error"]["code"], -32000)
+        self.assertEqual(replies[2]["error"]["code"], -32000)
+        self.assertIn("tools", replies[3]["result"])
+
+    def test_version_negotiation(self):
+        self.assertEqual(exchange([initialize("1900-01-01")])[0]["result"]["protocolVersion"], VERSION)
+
+    def test_business_evidence(self):
+        replies = demo()
+        self.assertEqual(data(replies[2]), {"bp": "100", "source": "1", "target": "0", "status": "AVAILABLE"})
+        for reply in replies[3:5]:
+            self.assertEqual(data(reply)["status"], "INSUFFICIENT")
+            self.assertFalse(reply["result"]["isError"])
+
+    def test_scope_and_schema(self):
+        replies = demo()
+        for reply, error in zip(replies[5:8], ["DENIED", "INVALID_ARGUMENTS", "INVALID_ARGUMENTS"]):
+            self.assertTrue(reply["result"]["isError"])
+            self.assertEqual(data(reply), {"error": error})
+        self.assertEqual(replies[8]["error"]["code"], -32602)
+
+    def test_nonexistent_method(self):
+        reply = exchange([initialize(), READY, request(2, "execute_shell")])[-1]
+        self.assertEqual(reply["error"]["code"], -32601)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--server", action="store_true")
+    parser.add_argument("--self-test", action="store_true")
+    args = parser.parse_args()
+    if args.server:
+        serve()
+    elif args.self_test:
+        unittest.main(argv=[sys.argv[0]], verbosity=2)
+    else:
+        print(json.dumps(demo(), indent=2))
