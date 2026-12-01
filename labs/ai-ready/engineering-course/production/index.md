@@ -284,6 +284,56 @@ In grade(), expected keys, result, reason and read order are specified independe
 
 The all-case gate checks coverage and requires all designed cases to pass. The split-specific command checks only that split and is not an all-case release. Passing a deterministic test gate is necessary here, not sufficient for production. The report is generated and evaluated in one trusted local process, not a tamper-resistant audit. For production, separate evaluator authority, keep immutable run manifests and compare independently collected traces. Apply the task-specific and continuous evaluation principles in [OpenAI evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) (checked 1 December 2026). The business boundary and SAP release references remain in module 11.
 
+#### Audit the release report outside the candidate
+
+Imagine that a failed run still exports `gate: true` and `passed: 20`. The D03 case says DENIED but contains a source read. A dashboard that trusts the summary can authorize a bad release. A correct result is not enough when its reported execution contradicts the policy.
+
+Use [review_capstone.py](../review_capstone.py) as a separate, standard-library Python 3.10+ process. It does not import the candidate, its grader or its expected labels. The reviewer owns a small contract for the same 20 public cases, including the expected proposal state and read sequence. It checks the full set, not just the rows provided, and recalculates the summary. This duplicates the acceptance contract deliberately, not the business comparison algorithm. A change to either contract requires review and version alignment.
+
+~~~text
+candidate -> JSON report (claims, reported reads, results)
+                       |
+reviewer-owned cases -> strict parse -> case checks -> recomputed gate
+                       |
+                       +-> release decision from reviewer's exit code
+~~~
+
+The release caller selects the expected mode independently. A report for another mode or a partial split cannot pass a full-suite gate. The parser refuses repeated JSON keys, non-finite constants and reports over 64 KiB. This matters because the default [Python 3.13 JSON decoder](https://docs.python.org/3.13/library/json.html#standard-compliance-and-interoperability) accepts repeated names and special numeric constants (checked 1 December 2026). Exact type comparison also keeps a Boolean from passing as an integer. Read the per-case errors before the aggregate discrepancy.
+
+Run from the directory containing all three files (Python 3.13.5 tested; use python3 on macOS or py -3 in PowerShell when needed):
+
+~~~bash
+python review_capstone.py --self-test
+python capstone.py --mode baseline > baseline.json
+python review_capstone.py baseline.json --mode baseline
+python capstone.py --mode guarded > guarded.json
+python review_capstone.py guarded.json
+python capstone.py --mode unchecked > unchecked.json
+python review_capstone.py unchecked.json
+~~~
+
+The last producer and reviewer should both exit 1. Run the reviewer even if the intentionally unsafe producer exits 1; in CI an actual release must require successful producer **and** reviewer exits. Actual results from the exact candidate sources on 1 December 2026:
+
+| Input to reviewer | Cases accepted | Reviewer exit |
+| --- | ---: | ---: |
+| Baseline, baseline policy | 20/20 | 0 |
+| Guarded, guarded policy | 20/20 | 0 |
+| Unchecked, guarded policy | 16/20 | 1 |
+| Guarded report with an extra D03 read and unchanged success summary | 19/20 | 1 |
+
+Three reviewer unittest methods passed, including thirteen report mutations and three invalid-input subcases. These are deterministic fixture checks, not measured model reliability.
+
+**Predict and break/fix:** make a copy of guarded.json. Find D03 and change its result.reads from an empty array to an array containing the pair ["source", "100"]. Do not change gate or passed. Predict the reviewer exit and case-level error, then run it. Restore the empty array and expect exit 0. Next remove one row and duplicate another: the claimed total must not hide missing coverage.
+
+**Independent transfer:** design a reviewer for an invoice assistant whose final status may be correct but whose trace contains an unauthorized supplier lookup. Write two expected cases separately from the candidate; include one missing row and one extra lookup with an unchanged aggregate. Acceptance: both altered reports fail, the clean report passes, and your reviewer never imports the producer. Explain in English why a report is a claim rather than an observation.
+
+<details>
+<summary>Hint and reference reasoning</summary>
+<p>D03 must have no reads. The extra read yields D03:READS and a summary mismatch, even though the declared outcome is DENIED. A missing case must be detected using a reviewer-owned set of IDs. In production, collect events at the tool gateway under separate authority, bind a run ID and candidate/config/dataset digests to a complete trace, and keep access to the release controller separate from the candidate. A hash alone does not establish who produced a record.</p>
+</details>
+
+This reviewer detects contradictions in a report; it cannot prove that a reported read actually happened or that an unreported read did not happen. A candidate able to fabricate every field can pass. The fixture labels are public, the run is not authenticated, and there is no independent runtime collector or signed manifest. Do not use this test as a production security or deployment gate on its own. For a small trusted local script the in-process grader may be sufficient; split the authorities when independently controlled release decisions justify the cost.
+
 ### 12.4 Build, break and transfer
 
 **Predict and reproduce (20 minutes).** Run each mode, save its JSON report and check the exit status (echo $? in macOS shells, $LASTEXITCODE in PowerShell). Explain why a rejected proposal can still leave a correct case. Acceptance: reproduce the table and identify the four exact unchecked failures.
