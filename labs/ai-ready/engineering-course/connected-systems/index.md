@@ -260,30 +260,118 @@ Explain in 90 seconds in English: “A valid MCP call returned an error even tho
 
 Move on when you can trace the messages, reproduce all six tests, implement one additional narrow tool, isolate a transport failure, and solve the procurement case independently. Revisit the distinction between tool schema and authority tomorrow, in three days and in a week. Record evidence rather than simply marking the lesson read.
 
-## 6. Agent loops and orchestration
+## 6. Agent loops and orchestration — earn the next decision
 
-You know how to verify a tax class. Do you need an autonomous agent? If the steps are always read source, read target, compare, and return, a workflow is simpler. Use a bounded agent when the next useful action depends on information discovered during the task.
+A target business partner is missing after a fictional migration. One assistant reports a mismatch immediately. Another searches every available system, even when the source record is missing. A third keeps reading the same record until it runs out of time. All three may sound confident. None has a sound investigation policy.
 
-A minimal tool loop asks a model what to do, validates the selected operation, executes it, appends the result, and either continues or stops. State includes the request, evidence collected, allowed operations, budget and final status. A router selects a path; an orchestrator coordinates work; a worker has a narrower responsibility. More workers introduce coordination, duplicated context and failure modes.
+In this 60–90 minute lab, you will compare a fixed sequence with a conditional workflow, then replace the decision component with a bounded planner. You will see why an adaptive system does not automatically need an LLM.
 
-**Build.** Extend the starter with a separate synthetic loop. Begin with a scripted planner; replace it with a real model only after the loop is tested.
+### 6.1 Decide who controls the path
 
-~~~python
-for step in range(3):
-    action = planner(state)
-    if action["name"] == "finish":
-        break
-    result = execute(action["name"], action["bp"])
-    state["evidence"].append(result)
-else:
-    state["status"] = "BUDGET_EXHAUSTED"
+A workflow encodes the path in software. It may contain branches, loops and model calls. An agent delegates some decisions about the next action to a model. The useful distinction is not whether there is a loop: it is who selects the next step and how much authority that decision has.
+
+A router selects one of several known paths. An orchestrator coordinates several tasks. A worker solves a narrower task, sometimes using its own tools. A multi-agent design is a special case in which multiple model-driven components make decisions. It adds coordination, duplicated context and handoff failures; independent work and a reliable merge rule must justify it.
+
+This distinction follows the architecture patterns in [Anthropic, Building effective agents (19 December 2024)](https://www.anthropic.com/research/building-effective-agents), not a particular SDK. The paper [ReAct (Yao et al., ICLR 2023, v3)](https://arxiv.org/abs/2210.03629v3) explores alternating reasoning and external actions. Our exercise uses only action proposals and observable receipts: it does not need access to a model's private reasoning.
+
+### 6.2 Build the smallest decision loop
+
+The [agent loop lab](../agent_loop.py) uses three read capabilities: source value, target value and replication queue status. All data and rules are invented. A missing value is not evidence of a mismatch.
+
+~~~text
+request and trusted scope
+  -> initialize evidence, counters and deadline
+  -> planner receives a COPY of current evidence
+  -> proposal {name, bp}
+  -> validate schema, object scope, budget, progress
+  -> read one allowed value and retain observation
+  -> repeat OR validate finish
+  -> application computes outcome from actual evidence
+  -> return terminal status and trace
 ~~~
 
-This is a teaching fragment: define planner and state, validate action types and IDs, and verify that finish is accepted only when required evidence exists. A maximum iteration count is not a complete wall-clock or spend budget. Add timeouts and explicit error states. The original starter is a fixed workflow, not an autonomous agent.
+The planner can select an operation but cannot declare a business result. The runtime owns the original evidence, allowed record IDs and counters. It checks access before the first planner call, then validates every proposed action. A copied state protects against accidental mutation by the teaching planner; it is not a sandbox for untrusted Python code.
 
-**Experiment.** Inject a planner that repeats the same read. Show that the loop stops after three steps. Inject an unknown tool and verify rejection before execution. Compare the fixed workflow and adaptive loop on the same cases and record tool calls and elapsed time.
+The decision rules are deliberately simple. When the source is missing, return INSUFFICIENT. When both values exist, compare them exactly. When the target is missing, inspect the queue: PENDING and QUEUE_FAILED are distinct outcomes; an unknown queue state requires abstention. These are fictional rules, not SAP replication behavior. A real investigation may require additional evidence and different process ownership.
 
-**Exit test.** Design a read-only SAP incident investigation with three allowed tools. Explain the condition that justifies adaptive planning rather than a fixed workflow, and why adding a second agent would or would not help.
+An unobserved key is different from an observed null value. Until the required keys exist, conclusion returns None, which means the run cannot finish. A planner's request to finish does not override this guard.
+
+### 6.3 Run the comparison
+
+Download agent_loop.py. Python 3.10+ and its standard library are enough (tested on 3.13.5).
+
+~~~bash
+python3 agent_loop.py --self-test
+python3 agent_loop.py
+~~~
+
+On Windows use py -3 instead of python3. Before running, predict which cases need a queue read. Record expected outcomes and call counts separately.
+
+| Record | Evidence pattern | Expected outcome | Fixed reads | Conditional reads |
+| --- | --- | --- | ---: | ---: |
+| 100 | Both values differ | MISMATCH | 3 | 2 |
+| 200 | Both values match | MATCH | 3 | 2 |
+| 300 | Missing source | INSUFFICIENT | 3 | 1 |
+| 400 | Missing target, pending queue | PENDING | 3 | 3 |
+| 500 | Missing target, failed queue | QUEUE_FAILED | 3 | 3 |
+| 600 | Missing target and queue evidence | INSUFFICIENT | 3 | 3 |
+| 700 | Outside allowed scope | DENIED | 0 | 0 |
+| Total | Seven designed cases | 7/7 in each mode | 18 | 14 |
+
+Observed locally: fixed planner 24 decisions, conditional planner 20 decisions, including the finish proposals. Seven unittest methods passed. These are executed deterministic programs, not model results or latency measurements. The acceptance count includes the expected denial and abstentions; it is not the number of resolved migration issues.
+
+The four saved reads are not evidence that a model is useful. Both planners are ordinary code. In a stable process, the conditional workflow is a stronger baseline than the fixed sequence. Compare any model-driven system against that baseline, including model calls, read latency, reviewer effort and cost per accepted case. Counts are not prices; different reads can have different costs. Avoid model-based routing when rules can reliably select the branch.
+
+### 6.4 Stop for the right reason
+
+The lab has independent step, read and cooperative time budgets. A step is a planner invocation, including finish; a read is an attempted backend operation. Denial before planning spends neither. The clock is checked before planning and after the proposal, so an expired proposal is not executed. It does not interrupt a hung Python function or prove a hard wall-clock deadline. Real adapters need cancellation and transport limits; a socket timeout is not a guaranteed job deadline.
+
+| Failure injection | Terminal status | What it proves in this lab |
+| --- | --- | --- |
+| Finish before gathering evidence | PREMATURE_FINISH | Application owns completion |
+| Propose write or another object | INVALID_ACTION | Proposal cannot extend allowed scope |
+| Repeat an already observed read | NO_PROGRESS | Identical read cannot consume the entire run |
+| One step or one read budget | STEP_BUDGET / READ_BUDGET | Different resources can run out independently |
+| Clock advances during planning | TIME_BUDGET | Late proposal is not executed |
+| Tool failure | TOOL_ERROR | Failure is not a missing business value |
+| Malformed planner response | PLANNER_ERROR | No model answer becomes a business conclusion |
+| Mutate copied evidence then finish | PREMATURE_FINISH | Planner does not own authoritative state |
+
+A repeated read can be legitimate in a changing system. If you add polling, define freshness, backoff, maximum attempts and a no-progress condition rather than simply removing the guard. A production cost budget must use usage receipts, rate limits and a reservation for the next request; four planner calls alone do not bound tokens or money. Module 7 adds durable state and recovery, and module 10 will cover operational budgets.
+
+### 6.5 Try a model only after the baseline works
+
+The optional adapter calls a locally installed Ollama model through the JSON chat API and proposes one action. It does not use native function calling, MCP or a cloud endpoint; module 5 covers that separate transport boundary. Use a trusted local installation with synthetic records only. The [Ollama chat API reference](https://docs.ollama.com/api/chat), checked 1 December 2026, describes the response envelope. See [OpenAI function calling](https://developers.openai.com/api/docs/guides/function-calling) for a different provider-specific way to express tool proposals; application validation still owns execution.
+
+~~~bash
+ollama list
+python3 agent_loop.py --ollama YOUR_INSTALLED_MODEL
+~~~
+
+Use the exact installed model name. The local adapter has a response-size limit and a per-call socket timeout. It is provided for experimentation, not a tested production adapter; no real Ollama call or model evaluation was performed in this editorial cycle. Robust transport envelopes, duplicate JSON keys, usage limits, hard cancellation and a hosted model adapter remain open. A model may finish early, repeat a read, select an unnecessary read or return an invalid action. Do not silently repair its outcome and count it as success. Save each trace, record the runtime/model version, repeat each case, and grade the observable results using module 3. Do not use a real client or employer dataset.
+
+### 6.6 Exercises — predict, break, build, transfer
+
+**A — Trace the state.** Write down the evidence and remaining budgets after each proposal for records 300 and 400. Acceptance: explain why one finishes after one read and the other needs three; distinguish a missing key from a null value.
+
+**B — Break the guard.** In a local copy replace the finish guard with unconditional success. Run the tests. Restore the guard and add a test that attempts finish after source only for record 100. Acceptance: the unsafe change fails the test and the repaired version returns PREMATURE_FINISH without a fabricated outcome.
+
+**C — Design a cheaper path.** Introduce a fictional tool that reports a reliable replication status at lower cost than a target read. Define precisely when its result is sufficient and when it is not. Add expected cases before modifying the planner. Compare fixed, conditional and optional model-driven configurations. Acceptance: no lost correctness or scope, counts by tool, and explicit cost assumptions rather than invented prices.
+
+**Independent transfer.** A procurement team needs to investigate why a delivery is late. The purchase order exists, but the inbound delivery may not exist yet. A supplier confirmation can be stale; a transport feed can be temporarily unavailable. Design three read-only capabilities, an evidence-based completion gate, at least two stop states, and a conditional baseline. Then identify a case where interpretation of free-text evidence could justify model-driven investigation. Do not assume the missing document proves supplier fault.
+
+<details>
+<summary>Hints and reference reasoning — open only after attempting</summary>
+
+A: 300 has an observed source null; 400 needs a target observation and a queue observation. B: a finish proposal is not evidence; conclusion must return None until the required observations are present. C: first decide what the new tool actually proves; an accepted replication message may not prove target persistence. For the procurement transfer, distinguish confirmed planned date, actual receipt and current exception evidence. If a source is unavailable, record a tool error and escalate or retry under policy; do not treat it as absence. A fixed set of rules is preferable when it covers the known cases. A model may earn its cost by interpreting diverse supplier notes, but the business conclusion still needs independent evidence. Parallel workers are useful only if their reads are independent, scoped and mergeable.
+
+</details>
+
+### 6.7 Mastery checkpoint
+
+In 90 seconds, explain in English: “Why did we choose a conditional workflow rather than an agent for the first version?” Name the authority boundary, compare the 18 and 14 reads, and explain why those counts are not a real-model cost benchmark. Then demonstrate one blocked premature finish and one exhausted budget. Finally, defend the changed procurement scenario without reading the reference answer.
+
+Move on when you can implement a planner, trace its state, reproduce the seven tests, design a negative case, and explain when adaptive model decisions justify extra complexity. Revisit the workflow/agent distinction tomorrow, in three days and in a week. Record actual demonstrations rather than a completion tick.
 
 ### Read more
 
