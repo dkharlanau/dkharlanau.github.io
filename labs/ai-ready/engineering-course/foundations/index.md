@@ -153,26 +153,121 @@ Do not use an LLM to establish the equality of two known fields. In our project,
 
 **Source scope:** official versioned Tokenizers and Transformers references and the 2023 PagedAttention paper, checked 1 December 2026. The sample contains invented logits, byte encoding, seeded draws and an analytical cache estimate; no trained-model accuracy, speed or memory benchmark is claimed.
 
-## 2. Your first model application
+## 2. Your first model application: HTTP 200 is not a business decision
 
-A chat interface hides a crucial engineering boundary. Your program sends messages over an API, receives a response, validates it, and decides what to do. An API error is not a business answer. JSON syntax is not semantic correctness. A valid JSON object can contain a wrong status.
+A migration analyst asks whether two records match. The model server returns HTTP 200 and valid JSON: status MATCH. The source says 1 and the target says 0. What failed? Not the network, and not JSON parsing. The model proposed a conclusion that contradicts the evidence.
 
-Open [lab.py](../lab.py). The function local_model sends a JSON request to a locally running Ollama server. The function run supplies synthetic evidence and checks the returned structure and references. The function execute is an independent read-only tool allowlist. The real adapter is optional.
+In this lesson, we build the boundary that prevents such a proposal from becoming an authoritative result. Allow 60–90 minutes. You need Python 3.10+ and the model/inference concepts from module 1. A real model is optional.
+
+### 2.1 Follow the request
+
+| Layer | Input → output | Owner |
+| --- | --- | --- |
+| Evidence | Synthetic BP ID → source and target values | Read service |
+| Exact rule | Source and target → business status | Normal Python code |
+| Adapter | Model name, messages and schema → HTTP request → model response | Provider-specific code |
+| Parser | Response envelope → candidate JSON object | Application |
+| Validator | Candidate and trusted record → accepted proposal or reason for rejection | Application |
+| Presentation | Business status and model status → user-visible result | Application |
+
+An HTTP request has a method, target, headers and optional body. We send POST to the local Ollama chat endpoint, with a JSON body containing model, messages, stream and format. A system message describes the task; a user message supplies the synthetic record. Message roles help the model interpret the context; they do not enforce authorization. Keep identity, data selection and exact rules outside the model.
+
+The HTTP response has a status, headers and a body. The local API returns an outer JSON object with a message and completion flag. The assistant content is itself a string containing the proposed JSON. We therefore parse twice: once for the provider envelope and once for the model output. The adapter translates this vendor-specific shape into a provider-neutral proposal.
+
+Use the [Ollama chat API](https://docs.ollama.com/api/chat) and [structured outputs documentation](https://docs.ollama.com/capabilities/structured-outputs) for the request fields; checked 1 December 2026. The example uses the local API with a JSON Schema object in format. It does not assume that other providers or older runtime versions support that same shape.
+
+### 2.2 Four checks, four different failures
+
+Download [application.py](../application.py) and [lab.py](../lab.py) into the same directory. Start with the supplied fake server. This is an actual HTTP connection over the loopback interface, but the server returns scripted data, not inference results.
+
+The adapter connects only to 127.0.0.1, with no redirect or proxy handling, an inactivity timeout and a 64 KiB response limit. The application has four checks: transport, outer envelope/completion, proposal structure and evidence semantics. A schema constrains shape. It cannot prove that the model selected the correct value.
 
 ~~~python
-def decide(record):
-    if record["source"] is None or record["target"] is None:
-        return "INSUFFICIENT"
-    return "MATCH" if record["source"] == record["target"] else "MISMATCH"
+if proposal["evidence"] != ["record:" + record["bp"]]:
+    raise Failure("EVIDENCE")
+if proposal["status"] != decide(record):
+    raise Failure("SEMANTIC_MISMATCH")
 ~~~
 
-Notice that this operation is exact. A language model is not needed to compare two values. A model becomes useful when we must interpret an informal question or explain the evidence to a human.
+The independent function decide owns the business status even when the model is unavailable. The example intentionally asks a model to propose an exact comparison so you can test a semantic failure. In production there is no reason to spend inference on this comparison. A better use is to interpret a natural-language question, explain verified evidence, or help a reviewer find relevant context. Do not let that explanation replace the exact result.
 
-**Build.** Run the offline lab. Read the two mock modes and the JSON returned by evaluate. Change the local model prompt to require a short explanation in a separate field, validate its type, and compare what changes. Never include secrets in logs. If no local model is available, inject an invalid mock response instead and verify the error path.
+The earlier starter still demonstrates weak and evidence-aware mocks for module 3. We now reject unexpected response fields there too: the model cannot insert its own case ID or trace into the result. The new adapter is a stricter teaching reference; the original starter's toy grader is not yet an independent audit.
 
-**Experiment.** Stop the local runtime and invoke the adapter. Inspect how ERROR differs from INSUFFICIENT. The first means execution failed; the second means evidence is incomplete. A production system must also distinguish permission denial and unknown execution outcome.
+### 2.3 Predict, run, inspect
 
-**Check.** Why not return raw model text to the application? Because downstream code needs an explicit contract, and a valid-looking model response is still untrusted input.
+On macOS, use python3; on Windows, use py -3 (or python if configured). Run from the directory with both files:
+
+~~~bash
+python3 application.py --self-test
+python3 application.py --scenario ok
+python3 application.py --scenario wrong
+python3 application.py --scenario unavailable
+~~~
+
+Before each run, write the expected business status, model status and rejection reason. Then inspect the output:
+
+~~~json
+{
+  "bp": "100",
+  "business_status": "MISMATCH",
+  "model_status": "REJECTED",
+  "reason": "SEMANTIC_MISMATCH"
+}
+~~~
+
+This is the observed output from the wrong scenario. Notice that a failure to accept the model response did not change the exact comparison. In a real workflow that depends on interpretation, the safe fallback could instead be a request for human review.
+
+| Scenario | HTTP | Expected outcome |
+| --- | --- | --- |
+| ok | 200 | ACCEPTED |
+| wrong | 200 | SEMANTIC_MISMATCH |
+| extra | 200 | SCHEMA |
+| missing | 200 | EVIDENCE |
+| bad-json | 200 | INVALID_JSON |
+| incomplete | 200 | INCOMPLETE |
+| unavailable | 503 | HTTP_503 |
+| oversize | 200 | RESPONSE_LIMIT |
+
+The offline suite ran four unittest methods, including all eight HTTP subcases, a missing-source case, a duplicate-key rejection and an attempted authority override. Tested with Python 3.13.5 and no external dependency. These tests show the client and validator behavior, not the quality of a language model.
+
+### 2.4 Timeouts, retries and streaming
+
+A socket timeout limits an individual blocking operation. It is not a complete wall-clock budget for a request that keeps delivering small pieces of data. A production runtime also needs a task deadline, resource limits and cancellation behavior.
+
+Our example makes one attempt. HTTP 503 may justify retrying a read-only inference operation if the application has an explicit time/cost budget and the server's retry guidance permits it. A POST is not automatically safe to repeat. If it performs a consequential write and its result is unknown, first reconcile the operation; do not copy an inference retry policy into an ERP update. See [RFC 9110, sections 9.2.2 and 10.2.3](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2), June 2022.
+
+With stream false, the example waits for the entire response. In streaming mode, local Ollama sends successive newline-delimited JSON objects. Partial content may look complete before generation finishes. Treat the chunks as provisional; assemble the content, verify termination, then parse and validate the final proposal. Do not execute tools from partial text. See [Ollama streaming](https://docs.ollama.com/api/streaming), checked 1 December 2026. Streaming and retry logic are design exercises here, not implemented or tested in application.py.
+
+If a trusted local model is already installed, inspect its tag with ollama list, record the runtime version, then try:
+
+~~~bash
+python3 application.py --ollama YOUR_INSTALLED_MODEL --bp 100
+python3 application.py --ollama YOUR_INSTALLED_MODEL --bp 300
+~~~
+
+The five-second blocking timeout may be too short for cold model loading. Change it deliberately, record the configuration, and distinguish server startup time from generation. Do not send any client data, use cloud-routed model tags, or introduce API keys in source code. The actual Ollama runtime and model were not available for this editorial test.
+
+### 2.5 Break and fix
+
+1. Basic: change GOOD to use record:999. Predict the outcome of the ok scenario and explain why the HTTP request still succeeds. Restore the fixture.
+2. Intermediate: remove the semantic check from validate. Run the tests and identify which assertion detects the regression. Restore it. Add a new subcase where a response looks correct but contains an unexpected business_status field.
+3. Advanced: extend the adapter to handle a fake server that sends HTTP 503 once, then 200. Allow at most one retry, only for the approved inference operation, and account for both attempts. Add a test where a server remains unavailable. Separately add a delayed-response fixture to test TIMEOUT without changing the real model timeout. State how you would implement a total deadline.
+4. Independent transfer: a procurement assistant has a PO and invoice, but the goods-receipt record is unavailable. The model reports “approved for payment.” Design separate execution and business states, the required evidence, and a test that prevents this conclusion from being accepted. Do not assume this example describes actual SAP invoice verification configuration.
+
+<details>
+<summary>Hints and acceptance criteria — after trying</summary>
+
+<p>The first case must fail EVIDENCE. Removing the semantic check should cause the wrong HTTP subcase to fail. Restore the code before proceeding. Use a separate attempt counter and limit the retry to an explicitly allowed operation; never retry an authorization denial or malformed proposal just to obtain a passing result. A delayed fixture should have bounded runtime and clean server shutdown. In the transfer case, absent evidence means the application cannot establish approval; a network or model failure is a separate status. A policy-owned review step, not a model prediction, decides whether payment may proceed.</p>
+
+</details>
+
+### 2.6 Mastery checkpoint
+
+You are ready for module 3 when you can implement a second adapter against a scripted response format without changing the exact comparator; distinguish transport failure, invalid shape and false business conclusion; demonstrate a negative test that fails before your fix and passes after it; and explain why a structured-output feature is not an authorization or correctness guarantee.
+
+Give a 60-second explanation in English: “Our model server returned HTTP 200, but the business conclusion was wrong. How did the application detect the error, and what should the user see?” Tomorrow, write the request/response flow from memory. Next week, repeat it with a different provider envelope and show which functions need to change.
+
+The next module will build a stronger evaluation runner. Validation protects a single execution. Evaluation measures a system's behavior across cases and versions. Both are necessary; neither is a substitute for the other.
 
 ## 3. Evaluation-driven development
 
