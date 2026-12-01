@@ -1,0 +1,148 @@
+"""Local-only recovery lab: fictional review tickets, no external writes or LLM."""
+import argparse
+import json
+import os
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import unittest
+from contextlib import closing
+from pathlib import Path
+
+OP = "triage-100-review-v1"
+PAYLOAD = "BP 100: review mismatch"
+
+
+def open_db(path):
+    return sqlite3.connect(path, timeout=2)
+
+
+def init(folder):
+    folder.mkdir(parents=True, exist_ok=True)
+    with closing(open_db(folder / "checkpoint.db")) as db, db:
+        db.execute("CREATE TABLE IF NOT EXISTS task (id TEXT PRIMARY KEY, payload TEXT, status TEXT CHECK(status IN ('PENDING','DONE')), receipt INTEGER)")
+    with closing(open_db(folder / "service.db")) as db, db:
+        db.execute("CREATE TABLE IF NOT EXISTS ticket (receipt INTEGER PRIMARY KEY, id TEXT UNIQUE, payload TEXT)")
+
+
+def lookup(folder, key):
+    with closing(open_db(folder / "service.db")) as db:
+        return db.execute("SELECT payload, receipt FROM ticket WHERE id=?", (key,)).fetchone()
+
+
+def submit(folder, key, payload):
+    # The fictional service owns the key and the effect in ONE transaction.
+    with closing(open_db(folder / "service.db")) as db, db:
+        db.execute("INSERT OR IGNORE INTO ticket(id,payload) VALUES (?,?)", (key, payload))
+        actual, receipt = db.execute("SELECT payload,receipt FROM ticket WHERE id=?", (key,)).fetchone()
+        if actual != payload:
+            raise ValueError("same key, different intent")
+    return receipt
+
+
+def run(folder, fault=None):
+    init(folder)
+    with closing(open_db(folder / "checkpoint.db")) as db, db:
+        db.execute("INSERT OR IGNORE INTO task VALUES (?,?,'PENDING',NULL)", (OP, PAYLOAD))
+        payload, status, receipt = db.execute("SELECT payload,status,receipt FROM task WHERE id=?", (OP,)).fetchone()
+    if payload != PAYLOAD or (status == "PENDING" and receipt is not None):
+        raise ValueError("invalid checkpoint")
+    if fault == "before-submit":
+        os._exit(73)
+    observed = lookup(folder, OP)
+    if status == "DONE":
+        if receipt is None or observed != (PAYLOAD, receipt):
+            raise ValueError("unverified completion")
+        return {"status": "DONE", "action": "verified", "receipt": receipt}
+    if observed is not None and observed[0] != PAYLOAD:
+        raise ValueError("receipt does not match intent")
+    action = "reconciled" if observed else "submitted"
+    receipt = observed[1] if observed else submit(folder, OP, PAYLOAD)
+    if fault == "after-commit":
+        os._exit(73)
+    if lookup(folder, OP) != (PAYLOAD, receipt):
+        raise ValueError("missing receipt")
+    with closing(open_db(folder / "checkpoint.db")) as db, db:
+        db.execute("UPDATE task SET status='DONE',receipt=? WHERE id=?", (receipt, OP))
+    return {"status": "DONE", "action": action, "receipt": receipt}
+
+
+def count(folder):
+    with closing(open_db(folder / "service.db")) as db:
+        return db.execute("SELECT count(*) FROM ticket").fetchone()[0]
+
+
+def crash(folder, fault):
+    return subprocess.run([sys.executable, __file__, "--folder", str(folder), "--fault", fault],
+                          capture_output=True, timeout=10).returncode
+
+
+def demo(folder, fault):
+    code = crash(folder, fault)
+    if code != 73:
+        raise RuntimeError(f"expected crash 73, got {code}")
+    before = count(folder)
+    recovered = run(folder)
+    again = run(folder)
+    return {"fault": fault, "exit": code, "effects_before_resume": before,
+            "recovery": recovered, "replay": again, "effects_after_resume": count(folder)}
+
+
+class Tests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.folder = Path(self.tmp.name)
+
+    def test_before_submit(self):
+        r = demo(self.folder, "before-submit")
+        self.assertEqual((r["effects_before_resume"], r["recovery"]["action"], r["effects_after_resume"]), (0, "submitted", 1))
+
+    def test_after_commit(self):
+        r = demo(self.folder, "after-commit")
+        self.assertEqual((r["effects_before_resume"], r["recovery"]["action"], r["effects_after_resume"]), (1, "reconciled", 1))
+        self.assertEqual(r["replay"]["action"], "verified")
+
+    def test_same_key(self):
+        init(self.folder)
+        a = submit(self.folder, OP, PAYLOAD)
+        self.assertEqual(submit(self.folder, OP, PAYLOAD), a)
+        self.assertEqual(count(self.folder), 1)
+        with self.assertRaises(ValueError):
+            submit(self.folder, OP, "different intent")
+
+    def test_new_key_duplicates(self):
+        init(self.folder)
+        submit(self.folder, OP, PAYLOAD)
+        submit(self.folder, OP + "-retry", PAYLOAD)
+        self.assertEqual(count(self.folder), 2)
+
+    def test_false_done(self):
+        run(self.folder)
+        with closing(open_db(self.folder / "service.db")) as db, db:
+            db.execute("DELETE FROM ticket")
+        with self.assertRaises(ValueError):
+            run(self.folder)
+
+    def test_wrong_checkpoint(self):
+        run(self.folder)
+        with closing(open_db(self.folder / "checkpoint.db")) as db, db:
+            db.execute("UPDATE task SET payload='wrong'")
+        with self.assertRaises(ValueError):
+            run(self.folder)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--folder", type=Path)
+    parser.add_argument("--fault", choices=["before-submit", "after-commit"])
+    parser.add_argument("--self-test", action="store_true")
+    args = parser.parse_args()
+    if args.self_test:
+        unittest.main(argv=[__file__])
+    elif args.folder:
+        print(json.dumps(run(args.folder, args.fault), indent=2))
+    else:
+        with tempfile.TemporaryDirectory() as folder:
+            print(json.dumps([demo(Path(folder) / fault, fault) for fault in ("before-submit", "after-commit")], indent=2))
