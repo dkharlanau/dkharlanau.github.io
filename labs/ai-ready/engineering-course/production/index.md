@@ -120,23 +120,106 @@ Score each dimension 0–2: understand trace and manifest ownership; reason from
 
 **Optional deep dive:** instrument the same read-only workflow with a pinned OpenTelemetry SDK and exporter, map stable and version-dependent GenAI attributes after checking the applicable conventions, and test lost context and export failure. The local JSON format is deliberately not a vendor-specific tracing standard. No production SDK integration or CI deployment has been tested in this module.
 
-## 11. Enterprise AI architecture
+## 11. Enterprise AI architecture — compare the right records
 
-A customer requests “AI that fixes all master-data migration problems.” Before selecting tools, identify the business job, accountable owner, evidence, permission boundary, failure cost and target operating model.
+**Core track: 60–90 minutes. Prerequisites:** modules 04–10. Download [enterprise.py](../enterprise.py).
 
-In our fictional SAP-like scenario, the source and target systems own the records. A deterministic reconciliation service proves differences. An AI application interprets a request, retrieves approved rules and proposes an investigation or an explanation. A human owns the change decision; the normal business system owns authoritative writes. MCP can expose selected capabilities but is not a replacement for the system's supported API or authorization model.
+A migration reviewer compares source BP 100 and target BP 0000000900. The source type is A and the target type is Z1. A model calls this a mismatch because the strings differ. The project mapping says A becomes Z1. A second response contains the right type but belongs to another partner. Which result can you defend?
 
-| Option | When it fits | Important limit |
+The hard problem is knowing which identity, scope, time and transformation make two observations comparable.
+
+### 11.1 Put business authority before the model
+
+The source and target ERP systems own their records. The migration owner approves the cross-system identity map, transformation rules and comparison cohort. The integration team owns transport and service identity. The application owns deterministic comparison, authorization and evidence validation. The data steward owns any decision to correct records through the normal business process. The model can interpret a request and explain a validated result; it cannot choose a different target record, expand its scope or approve a change.
+
+~~~text
+authenticated request + approved scope
+  -> resolve source identity to target identity
+  -> verify scope on BOTH sides
+  -> read source and target through narrow adapters
+  -> validate returned keys, cohort and field presence
+  -> apply approved value mapping, compare in code
+  -> result + reason -> optional model explanation -> reviewer
+~~~
+
+A BP key is a string, not a number. Preserve its representation. A cross-system key map is separate from a value map. Multiple source records mapping to one target may be intentional in a consolidation project, but our lab assumes one-to-one migration; ambiguity is not silently resolved.
+
+HTTP success does not establish business identity or completeness. Read both sides in the approved comparison cohort. The lab uses a batch label supplied by an ingestion layer; this is NOT an SAP field, a timestamp or a guarantee of transactional consistency. For a real cutover comparison, agree the extraction window, snapshot or freeze strategy, mapping version, freshness and treatment of changes during the window. Two successful live reads do not make a distributed snapshot.
+
+### 11.2 Choose a supported integration boundary
+
+For SAP S/4HANA Cloud Public Edition, the [Business Partner (A2X) API](https://help.sap.com/docs/SAP_S4HANA_CLOUD/3c916ef10fc240c9afc594b346ffaf77/85043858ea0f9244e10000000a4450e5.html) is documented in release 2608 with technical name API_BUSINESS_PARTNER. The [A_BusinessPartner entity reference](https://help.sap.com/docs/r/3c916ef10fc240c9afc594b346ffaf77/latest/en-US/617d3658e4870846e10000000a441470.html) identifies BusinessPartner as a key and BusinessPartnerType as a customizable grouping property. A type conversion is therefore a project decision, not a universal SAP rule. A, Z1 and the mapping in this lab are fictional.
+
+The [integration setup reference](https://help.sap.com/docs/SAP_S4HANA_CLOUD/f86dc2eb1f8b48c880a7607213104b27/377bfe5702c80f70e10000000a44147b.html) identifies SAP_COM_0008 for BP/customer/supplier exchange. All three references were checked on 1 December 2026 against documentation labeled 2608. This is a release-specific starting point, not proof of availability in a particular tenant. Confirm the relevant communication arrangement, supported authentication, API metadata, key formatting, permissions and service limits in a sanctioned test system. Private Edition and on-premise require their own release and activation checks.
+
+The documented API supports more than reads. An application using GET does not by itself make a credential read-only. Restrict the identity and resources using supported controls; test effective permissions, including negative write and out-of-scope tests with the security owner in a non-production environment. If the available arrangement cannot enforce the necessary restriction, isolate the credential in a separately controlled narrow read gateway; do not hand it to a model or claim backend read-only authorization. Do not expose a generic URL, SQL, RFC or OData execution tool.
+
+The fixture body uses the single-entry JSON envelope of [OData V2](https://www.odata.org/documentation/odata-version-2-0/json-format/) (checked 1 December 2026). A collection instead has d.results and may contain __next; a partial collection must not be treated as complete. Use a supported client, bounded pagination, validated continuation targets and an agreed consistency policy for collection reads. The lab does not implement pagination or an SAP HTTP client.
+
+### 11.3 Run the evidence-boundary experiment
+
+Python 3.10+ (tested with 3.13.5), standard library only. From the download directory, run:
+
+~~~bash
+python enterprise.py --self-test
+python enterprise.py
+~~~
+
+Use python3 on macOS or py -3 on Windows PowerShell if needed. No network, SAP tenant, model or credentials required. FixturePort is an in-memory adapter with scripted status codes and JSON-like dictionaries, not an HTTP exchange or SAP mock server. The real work is performed by diagnose() and project().
+
+Predict the result and number of reads before running. Actual local results on 1 December 2026:
+
+| Case | Outcome | Reads |
+| --- | --- | ---: |
+| Mapped match | MATCH | 2 |
+| Mapped difference | MISMATCH | 2 |
+| Wrong identity | INSUFFICIENT | 2 |
+| Old batch | INSUFFICIENT | 2 |
+| Source 404 | INSUFFICIENT | 1 |
+| Target out of scope | DENIED | 0 |
+| Ambiguous key mapping | INSUFFICIENT | 0 |
+| Unknown value conversion | INSUFFICIENT | 2 |
+| Target 403 | INSUFFICIENT | 2 |
+
+Inspect the reason as well as the status. A missing record may mean a missing migration, different key, filtering or unavailable view; it does not prove that a specific field differs. An upstream 403 signals a permission failure, not evidence that an object does not exist. Do not expose detailed upstream responses to unauthorized users. The fixture deliberately returns a wrong key despite the requested key to test defensive validation. It records attempted reads, not service-side authorization or real HTTP timings.
+
+### 11.4 Select a deployment shape
+
+| Alternative | Prefer when | Cost or constraint |
 | --- | --- | --- |
-| Deterministic workflow | Known sequence and exact rules | Limited interpretation of unfamiliar requests |
-| LLM with retrieval | Questions about changing documented rules | Does not establish live business state |
-| Typed read-only tools | Current facts and evidence collection | Must enforce identity and scope |
-| Bounded agent | Next step genuinely depends on findings | More cost, error paths, and testing |
-| Approved write workflow | Explicit, authorized change with verification | Never treat model text as approval |
+| Offline reconciliation and reviewer report | Batch inputs are approved, repeatable and sufficiently fresh | No live answer; manage extraction and retention |
+| Read-only side-by-side service | Investigators need current, narrowly scoped facts | Identity, network, latency and service availability |
+| BTP-hosted side-by-side service | Existing BTP trust, connectivity and operating model fit | Entitlements, destination configuration, ownership, runtime cost |
+| Bounded agent on top of the same tools | The next useful step depends on evidence | More evaluation, tool calls and recovery paths |
 
-**Build.** Write an architecture decision record: context, alternatives, decision, consequences, verification and rollback. Sketch a supported API or integration layer, read-only service account, approval owner and monitoring. If a SAP BTP or S/4HANA option is considered, confirm its actual availability for the customer release, deployment and entitlement in official SAP documentation before claiming support. No specific SAP endpoint is assumed here.
+SAP BTP is an architectural option, not an automatic requirement for AI. [SAP BTP Connectivity](https://help.sap.com/docs/connectivity/sap-btp-connectivity-cf/connectivity) documents controlled on-premise access through Cloud Connector; [principal propagation](https://help.sap.com/docs/connectivity/sap-btp-connectivity-cf/principal-propagation-456b58cd5cd541d897f4bd3edf8ef7d2) illustrates a specific supported topology using Transparent Proxy for Kubernetes. Verify the exact runtime, trust setup and target authorization. A network tunnel does not establish a business user's permission to read a record. Technical identity and propagated user identity have different audit and authorization implications.
 
-**Transfer.** Imagine the source is temporarily unavailable. The target remains visible and the business wants an immediate answer. Explain why the system should abstain or escalate instead of reporting a confirmed mismatch. Then explain the same issue in one sentence to a manager.
+For model access, [SAP AI Core](https://help.sap.com/docs/sap-ai-core/sap-ai-core-service-guide/d029a32c22fb45fbb607e6a2c48c8a0e.html) describes AI workload management and generative AI hub capabilities (checked 1 December 2026). This does not imply that any specific model, region, entitlement or data processing policy is available. Compare BTP and approved external hosting against data location, egress, identity, lifecycle ownership, support, operational cost and reversibility. Keep comparison model-neutral. Neither MCP nor a managed AI runtime replaces ERP authorization.
+
+### 11.5 Architecture decision and economics
+
+Start with the batch reconciliation baseline if the job is to identify exact migration differences. Measure accepted diagnoses, reviewer minutes, corrections, freshness misses and permission failures. Add an AI explanation only if it reduces investigation or handoff time without degrading evidence quality. For a pilot, estimate net value as verified time saved minus model, infrastructure, integration, review and correction costs; do not count every generated answer as saved work. Use matched cases and comparable review effort.
+
+Write a one-page ADR with the decision, assumptions, owner of the mapping and cohort, identity design, viable alternatives, data sent to the model, negative tests, stop conditions and rollback. If daily snapshots meet the business deadline, choose the offline workflow. If that deadline becomes five minutes, reconsider the read-only live path and define what an in-progress migration means. Rollback disables the AI entry point or returns to the validated report; it never reverses ERP state. A request to correct a record leaves this read-only scope and enters the approved business workflow.
+
+### 11.6 Practice and exit checkpoint
+
+**Predict (10 minutes).** Explain why A versus Z1 matches after conversion, but a correct Z1 on the wrong key is insufficient. Name the owner of each assumption. Run the code and compare reasons.
+
+**Break/fix (20 minutes).** In a copy, remove the returned-key check. The wrong-identity case should fail its expected outcome. Restore it. Remove the target-scope check and inspect the read count; restore it before continuing. Acceptance: five test methods pass again, all nine scenarios pass, both denied/ambiguous paths perform zero reads.
+
+**Build independently (25 minutes).** Add a second synthetic field with its own mapping version and required-field policy. Add one positive, one missing-field and one wrong-version test. Define whether a known difference is enough to report a mismatch when another field is missing. Acceptance: document the policy and distinguish complete comparison from partial observation. Do not add a real tenant URL or credentials.
+
+**Transfer (10 minutes).** A warehouse changes its SKU identifiers during a move and converts case quantities to pieces. The stock API returns the right quantity for a different location. Design the composite identity, unit conversion, scope, observation window and decision owner. A correct number is not a correct comparison.
+
+<details>
+<summary>Hints and reference reasoning — after attempting the tasks</summary>
+<p>Check returned identity independently of requested identity. Validate both scopes before touching either source. Keep source-to-target keys separate from type conversions. The batch label in this lab is trusted fixture metadata; a real extractor must demonstrate consistency, not accept a label from a model. For the warehouse case, use a SKU and location identity plus an approved unit conversion and comparable stock observation window. Unknown conversion or location is insufficient, not a guessed stock difference.</p>
+</details>
+
+Explain in B2 English, without notes, why a correctly authorized API call can still return inadequate evidence. Score 0–2 for each: understand system ownership; reason from identity and cohort failures; decide between batch and live integration; explain business consequences and technology trade-offs; act by reproducing and breaking the checks. Revisit tomorrow by drawing the trust boundary from memory; in one week defend a different deployment against a changed deadline.
+
+**Optional deep dive:** in an approved sandbox, inspect release-specific API metadata, test a narrowly scoped read client with a separately managed identity, record access and response evidence, and compare the result with the known record. Test denial and dependency failure before connecting an LLM. No real SAP access, network transport, authentication, BTP deployment or inference has been tested here.
 
 ## 12. Capstone — defend the system
 
