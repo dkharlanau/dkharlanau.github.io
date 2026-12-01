@@ -26,6 +26,18 @@ Here we use harness to mean the surrounding software and controls that drive mod
 
 Separate the model's proposal from committed state. Store a checkpoint only after the controlled operation has a confirmed outcome. If the outcome of a write is unknown after a timeout, reconcile it using a stable operation ID; do not blindly retry. Idempotency means repeating a request with the same identity does not duplicate the intended business effect.
 
+**Run the reference harness first.** Download [harness.py](../harness.py) alongside [lab.py](../lab.py). Use new state filenames for independent experiments.
+
+~~~bash
+python harness.py --self-test
+python harness.py --state normal.json --pause-after 1
+python harness.py --state normal.json
+python harness.py --state repeat.json --mode repeat
+python harness.py --state unsafe.json --mode unsafe
+~~~
+
+The first normal run pauses after one read; the next resumes and finishes after two steps without repeating the read. The repeat planner exhausts its three-step budget. The unsafe planner is denied before execution. Six offline assertions cover those paths and corrupt JSON. These are scripted planners, not LLM agents. The checkpoint is local and trusted; there is no concurrency, durable write transaction, tamper protection or real-time interruption guarantee. A real model and stronger state validation are later exercises.
+
 **Build.** Extend the bounded loop from module 6 with a JSON checkpoint, an operation counter, and a termination reason. Write to a temporary file and replace the previous checkpoint atomically on the same filesystem. Use one task ID and include the case, completed operation IDs and evidence references. On restart, validate the checkpoint and continue from the recorded state, not from the model's memory. This is a local learning design, not distributed durable storage.
 
 **Experiment.** Deliberately terminate execution after the first confirmed read and restart. Compare the number of repeated calls with the no-checkpoint version. Corrupt the checkpoint and check that it fails closed. A successful process exit must not be the sole success criterion.
