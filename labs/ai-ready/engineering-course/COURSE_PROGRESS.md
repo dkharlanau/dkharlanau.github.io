@@ -1,0 +1,75 @@
+---
+layout: default
+title: "AI Engineering Course — Development and Mastery Register"
+description: "A dated, evidence-based development register for the living AI Engineering course."
+permalink: /labs/ai-ready/engineering-course/progress/
+status: needs_verification
+verified: false
+robots: noindex,follow
+sitemap: false
+last_modified_at: 2026-12-01
+hide_global_cta: true
+career_impact: none
+career_reason: "Editorial development register; competencies and evidence belong to the mapped course modules."
+---
+
+[Course home](/labs/ai-ready/engineering-course/)
+
+# Development and mastery register
+
+This is the single editorial backlog for the course. It records what is ready to try, what is still missing, and what evidence is required before calling a lesson complete. It does **not** represent learner progress or a certification.
+
+## Definition of done
+
+A complete core lesson must enable the learner to predict a result before running code, build or modify a small implementation, diagnose a deliberately introduced failure, compare alternatives using evidence, and defend a decision. It must contain a new transfer problem, not merely the same example with different names. Put solutions after the independent exercise, separated from the question.
+
+Use the existing Learn North Star and career mappings. Distinguish source-backed facts, measured observations, deterministic toy behavior, assumptions, and tasks not yet run. Keep core material concise; move mathematical derivations or vendor-specific details to optional deep dives. No model, framework, or platform is required simply because it is popular.
+
+## Initial audit — 1 December 2026
+
+Current baseline: PR #558, branch head d0191d292f2afebae3d6c601d1776ae114949c4a, base 92fae028442aa00339d5655dc802bba870796282, nine commits ahead and zero behind main at inspection. Five course pages and two executable teaching files exist. All twelve modules are introductory drafts; none has demonstrated independent learner mastery. The existing AI Ready architecture reference and 22-video curriculum remain useful companion resources, not duplicate course content.
+
+| Module | Current evidence / prerequisite | Gap and next executable deliverable | Exit evidence |
+| --- | --- | --- | --- |
+| 01 Inference | Short explanation; basic Python and terminal | Token IDs, logits, probability, sampling, prefill/decode, attention and KV cache; a small transparent sampling experiment; actual local runtime measurement as optional extension | Predict how a change in context or decoding changes behavior, distinguish toy distribution from real model inference, explain latency and memory |
+| 02 Application | Local HTTP adapter in lab.py; 01 | Provider-neutral response contract, timeouts, invalid JSON, missing evidence, streaming, provider adapter tests with local fake endpoint, real Ollama smoke test when available | Independently write a bounded request, validate response and diagnose three failures |
+| 03 Evals | Eight designed cases and deterministic mocks; 02 | Separate fixtures and grader; strict trace and schema checks; held-out set; paired repeated observations and uncertainty; calibrated rubric; reproducible CI gate | Reject a plausible but unsupported answer and a regression; explain why mock 8/8 proves no model accuracy |
+| 04 Context / RAG | Three-document lexical ranking toy; 03 | Versioned corpus, chunking, lexical/vector/hybrid comparison, metadata access filter before retrieval, source entailment and retrieval-vs-generation diagnostics | Demonstrate which layer causes a wrong answer using the same cases |
+| 05 Tools / MCP / skills | Read-only function allowlist, SDK reading assignment; 02–04 | Actual read-only MCP server and client integration on pinned SDK, schema validation, discovery, transport, trust boundary; skill discovery test | Inspect real tool list, call allowed tool, block malformed/unauthorized operation; explain MCP vs native APIs |
+| 06 Agents | Scripted planner in harness.py; 03–05 | Model adapter for a bounded loop, state transition rules, independent budgets, repeated-action handling, fixed-workflow comparison | Explain and reproduce stop conditions; measure whether adaptive decisions help |
+| 07 Harness | Checkpoint and deterministic scripted planner; 06 | Strong checkpoint invariants, interrupted state, replay safety, unknown write outcome simulation without real side effects, context budget, independent completion gate | Resume correctly without duplicate confirmed work; show safe reconciliation of an unknown result |
+| 08 Security | Read-only allowlist; simplistic keyword filter; 05–07 | Threat model, adversarial prompts and retrieved content, scoped authorization, approval binding, trace redaction, negative tests | Prove that untrusted content cannot expand tool authority even if model follows it |
+| 09 Serving | Timing field in lab.py; 01–03 | Measured local inference, cold/warm runs, tokens per second and queueing, quantization caveats, workload comparison; simulated scheduling only when labeled | Distinguish throughput, latency and cost per accepted task; justify a deployment option |
+| 10 LLMOps | JSON report and toy gate; 03, 07–09 | Versioned run manifest, spans, per-case metrics, CI artifact, release/rollback and degraded mode, budgeted real evaluation | Trace a failed result and block a known bad release |
+| 11 Enterprise design | Option comparison and ADR assignment; 04–10 | Simulated ERP process/evidence ownership, supported integration choices with release checks, authorization and business economics, explicit alternatives | Defend a constrained integration design and change recommendation under a new business condition |
+| 12 Capstone | Deliverables and rubric; all modules | Full reproducible project, independent hidden-to-learner scenario set, reviewer answer key, evidence-based architecture defense | Run system and tests from clean checkout; explain limitations and defend business value |
+
+**Priority order:** build foundations before frameworks. Next pass: module 01 transparent inference experiment, with a predict-before-run exercise and independent transfer problem. Then module 02. Address correctness issues in the starter as soon as their lesson is edited; do not silently expand the claimed capabilities.
+
+## Executable baseline, rerun on 1 December 2026
+
+The two files in the local starter archive match the exact GitHub blob hashes:
+- lab.py: 56fc901be85f463cb78b2b797b69fda28148d0d6
+- harness.py: e8ff47b63f42a7effcca47c8b5d05d9c3ba901ca
+
+Observed under Python 3.13.5, no network model access:
+- python lab.py --self-test: six offline assertions passed.
+- python harness.py --self-test: six harness assertions passed.
+- Evidence-aware mock: 8/8 cases, gate exit 0.
+- Weak mock: 2/8 cases, gate exit 1.
+- Pause after first step and resume: DONE, two steps, one recorded read.
+
+These are deterministic teaching checks, not an LLM benchmark. The supplied model adapter, MCP implementation exercise, production-grade security and deployment remain unverified. The current toy grader allows a trace with no events; the current model result schema can preserve extra fields. Treat these as gaps for module 02–03, not as proof of runtime authority or security.
+
+## Source and validation backlog
+
+- Evaluation method: [OpenAI evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) checked 1 December 2026. Use task-level evaluation methodology without making a hosted vendor Evals platform a course dependency.
+- Candidate references for upcoming implementation passes: the actual model runtime API documentation, official MCP specification and pinned SDK, primary inference papers and engineering documentation, OWASP GenAI Security Project, and relevant SAP documentation for chosen release. Check each before making precise claims; record verification date and version in its owning lesson.
+- Full checkout and Jekyll validation remain blocked in this execution environment: git could not resolve github.com. GitHub connector reads and commits work. Run the repository content-quality, career factory generator and validators, build, links and rendered QA in a full checkout before publication.
+- Repository guidance references docs/content/author-editorial-profile.md and docs/templates/README.md, both returned 404. Use available AGENTS, Labs AGENTS, Learn North Star and site content design contract meanwhile; resolve missing references before editorial sign-off. Keep all course pages unverified/noindex until authorized human review.
+
+## Repeatable progress update
+
+For each substantive pass append one dated entry or update the relevant row: lesson, capability added, exact source/version, executable checks and observed output, unresolved limitations, changed paths and next priority. Do not count unrun exercises as tests. Avoid a second competing progress register.
+
+**2026-12-01 — baseline audit:** inspected PR and existing course/reference pages, re-ran local exact-source tests, identified module-specific gaps and recorded mastery exit evidence. Next: module 01. No publication or merge.
