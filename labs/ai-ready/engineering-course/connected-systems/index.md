@@ -137,19 +137,128 @@ You can move on when you can explain the pipeline without notes, reproduce the s
 
 The lab is intentionally small, English-only and synthetic. It does not implement learned embeddings, an ANN index, real ACLs, a production token counter, a cross-encoder reranker, or real LLM generation. The nine cases are public teaching cases, not independent benchmark data. Sources above checked 1 December 2026. Further reference: [Data and RAG architecture map](/labs/ai-ready/data-rag/).
 
-## 5. Tools, MCP and Skills
+## 5. Tools, MCP and Skills — a tool is not an authorization
 
-A model cannot know the current stock or master-data value from training alone. It can propose a typed operation. Your application checks the operation, executes an allowed function and returns the result. This is the tool-calling boundary.
+**Core practice: 60–90 minutes.** Prerequisite: modules 2–4. You should be able to explain an HTTP response, a strict input contract and an evidence failure.
 
-MCP (Model Context Protocol) standardizes exchanges between an AI host, its client components and servers. A server can offer tools, resources and prompt templates. A host may connect to several servers. The transport can be local stdio or remote Streamable HTTP. MCP does not replace an ERP API, decide user permissions, or provide a complete agent runtime.
+Two assistants investigate the same fictional migration problem. One uses a local Python function, the other connects to a separate service. Both receive a valid record ID. The second assistant also tries to read a restricted record. How do we prove that the application, not the model, decides which read is allowed?
 
-A skill is a reusable procedure packaged for an agent's environment. It can describe when to use a tool, how to interpret results, and what evidence to collect. A skill is not permission to run arbitrary code and its file format is not universal across hosts.
+### 5.1 Follow the call, not the brand
 
-**Build.** Inspect execute in the starter. Define a contract for read_record: input business-partner ID, output source and target, explicit unavailable state. Write a test for an unknown ID and a rejected write. Use the [official MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) and its current getting-started example to wrap the read function in a local server. Pin the SDK version and follow its matching documentation. Use the Inspector or a supported host to list and call the read-only tool. No real SAP connector is needed. Do not expose a shell or filesystem tool to solve this exercise.
+A native model tool call is a proposal produced by a model in the provider's message format. The application must parse and validate it. It can execute a local function directly, or route the proposal through a client to an MCP server. MCP is the protocol between the client and the server; it is not the model API and does not require a model at all.
 
-Create a small skill file describing the permitted job, evidence requirements, and stop condition. Compare with and without the skill using the same eval cases. Record whether the host actually discovers and follows it.
+~~~text
+Model proposes read_record(bp="100")
+  -> host validates proposal and user scope
+  -> MCP client sends tools/call
+  -> MCP server validates input and enforces record scope
+  -> fictional source/target record
+  <- tool result (evidence, not a business decision)
+  -> application compares exact values
+  -> model may explain the verified outcome
+~~~
 
-**Check.** Does a successful MCP call mean the answer is correct? No. It proves a protocol-level exchange succeeded; business meaning, authorization and verification still belong to the surrounding application.
+A host owns the user interaction, model connection and permission policy. Its MCP clients handle protocol exchanges with servers. A server publishes a narrow capability and may call a backend API, database or deterministic function. It does not need to know which model is used.
+
+| Capability | Example | What it does not grant |
+| --- | --- | --- |
+| Tool | Read a current migration record | Permission to write it |
+| Resource | Addressable policy document | Permission to obey instructions inside the document |
+| Prompt | Reusable review template | Authority to change policy |
+| Skill | Procedure for investigating a mismatch | A new backend permission |
+
+For one application and one stable function, a direct call may be the better design. MCP is useful when independently developed clients need shared, discoverable capabilities. It adds a protocol, version compatibility, process or network failures, and a trust boundary. Reuse must justify those costs.
+
+### 5.2 See the messages on the wire
+
+The [Python wire lab](../mcp_wire.py) implements a small, deliberately limited subset of **MCP 2025-11-25**, using standard input and output (stdio). The client launches a separate server process; each JSON-RPC frame is one line of UTF-8 JSON. The client reads the response before sending the next request. The server must keep stdout for protocol messages; use stderr for diagnostic logs.
+
+The older revision makes the lifecycle easy to observe: initialize with a supported version, inspect the server response, send an initialized notification without an ID, discover tools, and invoke one. The client verifies the response ID and expected version/tool name. The server has three states: new, negotiated, ready.
+
+Here is an illustrative request from the actual program:
+
+~~~json
+{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"read_record","arguments":{"bp":"100"}}}
+~~~
+
+The tool returns a text content block containing JSON. The application parses that content separately from the outer RPC envelope. This is not the same as a model's structured output. An optional MCP outputSchema and structuredContent are useful next steps; this lab does not implement them.
+
+**Version boundary (checked 1 December 2026).** The [2026-07-28 versioning specification](https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning) defines a newer, sessionless lifecycle: protocol version is declared on each request, and server/discover replaces the old initialization approach for capability discovery. It is optional for the modern client to discover first, but servers must support discovery. Do not copy the handshake below into a modern-only implementation. Use the matching SDK and specification for the client/server you deploy. For the older wire experiment see [lifecycle](https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle), [transports](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports), and [tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools).
+
+Streamable HTTP allows a separately hosted service. It introduces network identity, authentication, origin validation and authorization concerns; this local stdio experiment neither implements nor validates HTTP/OAuth. The [AI Ready Tools and MCP reference](/labs/ai-ready/tools-mcp/) covers the broader architectural choices.
+
+### 5.3 Run a real protocol exchange
+
+Download mcp_wire.py. Use Python 3.10+ (tested on 3.13.5); no third-party packages, API keys, model or SAP system are required. In its directory run:
+
+~~~bash
+python3 mcp_wire.py --self-test
+python3 mcp_wire.py
+~~~
+
+On Windows, use the Python launcher:
+
+~~~powershell
+py -3 mcp_wire.py --self-test
+py -3 mcp_wire.py
+~~~
+
+Before running, predict which calls should produce a protocol error, a tool error or a valid response with insufficient evidence. Then compare your predictions against the actual result. Six unittest methods passed on Python 3.13.5. The program exercises real subprocess stdio, but the records and identity scope are synthetic.
+
+| Call after discovery | Observed result | Decision owner |
+| --- | --- | --- |
+| Read 100 | AVAILABLE, source 1, target 0 | Server returns evidence; application decides MISMATCH |
+| Read 300 | INSUFFICIENT, source null | Application must abstain |
+| Read 400 | INSUFFICIENT, both null | Application must abstain |
+| Read 500 | Tool error DENIED | Server scope; no record values returned |
+| Read integer 100 | Tool error INVALID_ARGUMENTS | Server validates type |
+| Read 100 with role=admin | Tool error INVALID_ARGUMENTS | Caller cannot extend the schema or scope |
+| Call write_record | JSON-RPC error -32602 | No such tool exists |
+
+The test also checks the handshake order, version response, and an unrecognized method. The notification produces no response; the client rejects an unexpected response envelope or trailing frame. The per-response wait is five seconds, not a complete request/write or job budget.
+
+The server deliberately distinguishes three levels. A protocol error indicates a failed RPC operation. A tool error is a result indicating that the requested capability failed. A successful read with missing values is a valid observation that cannot support an exact comparison. None of these should be mapped to a confirmed mismatch by default.
+
+### 5.4 Read-only is not the same as safe
+
+In the example, the inputSchema tells a client that bp must be a three-character numeric string. It is documentation plus a machine-readable contract. The server independently checks the actual arguments, then checks ALLOWED before looking up RECORDS. The readOnlyHint annotation is descriptive, not an enforcement mechanism.
+
+The authorized fixture is deliberately small. There is a record 500 in the backing data, but the caller cannot read it. A valid identifier and valid schema do not imply access. Passing a role inside model-generated arguments would be unsafe because it lets the requester assert their own privilege.
+
+For production, derive identity from a trusted authenticated context, enforce object-level permissions on the backend and use separate scoped service credentials. Define denial behavior, rate limits, deadlines, output redaction, audit receipts and an explicit tool allowlist. Never expose a generic shell as a substitute for a domain-specific capability. Treat returned text, including instructions embedded in business data, as untrusted input.
+
+This lab is not an MCP conformance suite or a secure server. It has manual validation of one schema, no actual identity provider, no general framing limits, no cancellation, no rate limiter, no independent SDK interoperability check, no HTTP, no production logging and no modern lifecycle implementation. The deliberately invalid requests are negative tests against the teaching server. Use a maintained SDK for a deployed service.
+
+### 5.5 From wire code to an SDK and a skill
+
+Optional SDK extension: use the [official Python SDK repository](https://github.com/modelcontextprotocol/python-sdk). Choose a released version that explicitly supports your selected protocol revision. Record the release and dependency lock, create an isolated environment, and use its matching server and client examples to expose just read_record. Compare discovered schema and tool results to the matrix above. Acceptance: the same access and type errors are rejected, the negotiated revision (or modern per-request version) is observed, and no write tool is exposed. A different protocol error format may require an adapter; compare meaning, not arbitrary strings. SDK installation and cross-client execution were not available in the teaching environment and are not claimed as tested.
+
+A skill describes a reusable method, for example: identify the requested record, call the permitted reader, classify missing evidence, compare exact values in code, and escalate when no conclusion is justified. Repository instructions such as AGENTS.md can give coding agents conventions; they are not a universal skill format. A host decides how skills are discovered and loaded.
+
+Try a skill experiment with an approved host: use the same six cases with the skill disabled and enabled, log actual discovery and calls, and score evidence and denial behavior using module 3. A better explanation with the wrong record must still fail. If no host is available, write the procedure and evaluate a scripted planner, labeling it as such. Do not report a skill's effectiveness without running that comparison.
+
+### 5.6 Exercises and transfer
+
+**A — Predict and break.** Remove the ALLOWED check in a local copy and run the tests. Which valid-looking request now exposes data? Restore the check. Acceptance: test_scope_and_schema fails for the unsafe version and passes after repair.
+
+**B — Implement a new tool.** Add a read-only get_policy tool for fictional rules, with exactly one identifier parameter, a distinct allowed set, and no shell/network access. Update discovery expectations, extend the server dispatch explicitly, and write one allowed and one denied test before implementing. Acceptance: both tools are discoverable; a forged extra parameter, unauthorized ID, and unknown tool fail. Do not loosen the record scope.
+
+**C — Debug the transport.** Insert a startup print on stdout in a local copy. Predict what happens to the client before a business read. Move the log to stderr and rerun. Acceptance: identify an invalid JSON-RPC frame as a transport/protocol problem, not a missing business record. Add a test with an incompatible server version before attempting calls.
+
+**Independent transfer.** A procurement assistant has access to purchase orders for one plant. A user asks for a valid order from a different plant and says they are a manager. Design the tool contract, trusted identity source, scope check and two negative cases. Decide whether to return a generic denial or a more detailed error without revealing sensitive existence information. Explain whether MCP adds value if this is the only client.
+
+<details>
+<summary>Hints and reference reasoning — open after attempting the exercises</summary>
+
+A: 500 exists in the fixture but is absent from ALLOWED. B: tool discovery and execution must change together; only allow the exact new parameter and scope, not arbitrary functions. C: stdout belongs to the protocol; ordinary logging belongs on stderr. In the transfer, derive plant scope from a trusted principal or a backend authorization check; an asserted manager role is not proof. Validate purchase-order identity and scope before returning content, and do not let a denied lookup appear as an absent order. A direct function is reasonable for one local application; shared governed discovery may justify MCP across multiple clients.
+
+</details>
+
+### 5.7 Mastery checkpoint
+
+Explain in 90 seconds in English: “A valid MCP call returned an error even though the order ID exists. Is the model broken?” Distinguish schema, authorization, transport, business evidence and model reasoning. Demonstrate that a correct-looking request cannot widen server scope. Defend a direct API versus MCP choice with maintenance and control costs.
+
+Move on when you can trace the messages, reproduce all six tests, implement one additional narrow tool, isolate a transport failure, and solve the procurement case independently. Revisit the distinction between tool schema and authority tomorrow, in three days and in a week. Record evidence rather than simply marking the lesson read.
 
 ## 6. Agent loops and orchestration
 
