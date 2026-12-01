@@ -58,7 +58,24 @@ ollama list
 python lab.py --ollama YOUR_INSTALLED_MODEL --gate
 ~~~
 
-The adapter calls localhost. Use a trusted local model, not a cloud model or a client dataset. No real inference run has been measured in this course draft. The MCP server and advanced runtime features are implementation exercises, not prebuilt integrations.
+The adapter calls localhost. Use a trusted local model, not a cloud model or a client dataset. No real inference run has been measured in this course draft. Module 5 includes a partial MCP stdio implementation and a real two-process protocol exercise, not a production SDK integration. Live model, SAP and remote MCP integration remain untested.
+
+## Reproduce the course before changing it
+
+When you have all the course Python files and eval_cases.json in one directory from the same revision, use [check_course.py](./check_course.py). No API key or package installation is needed. On macOS use python3; on Windows PowerShell use py -3 if python is not available.
+
+~~~bash
+python check_course.py --self-test
+python check_course.py > course-report.json
+~~~
+
+The first command tests the checker itself. The second runs 26 planned checks across 14 teaching scripts, including deliberately rejected release candidates. Its target is 26/26 checks and exit code 0 (echo $? in a macOS shell, $LASTEXITCODE in PowerShell). This is a target, not a measured full-suite result: the checker passed seven local tests on Python 3.13.5, but a complete checkout was unavailable during this editorial pass.
+
+A failed release candidate is only a successful test when both the expected exit code and the expected report fields agree. A crash with exit code 1 is not evidence of a working gate. The checker records file hashes and checks that inputs did not change during execution. Missing files, changed inputs, timeouts and unexpected outputs prevent a successful course report.
+
+Predict first: which of the candidate gates should return 1, and why? Read the report to identify the failing command. In a disposable copy, change an expected JSON value in CHECKS or remove eval_cases.json. The course gate must fail. Restore the files. Explain in English the difference between a candidate gate rejecting an unsafe release and a regression runner rejecting a broken test.
+
+This is an offline regression runner, not a security sandbox or independent audit of the reported claims. Run only trusted source; it executes local Python processes. It does not enforce a process-tree deadline, limit output size, measure model quality or replace site CI. See the [Python subprocess reference](https://docs.python.org/3.13/library/subprocess.html) (checked 1 December 2026) for exit-code and timeout semantics.
 
 ## How to learn
 
