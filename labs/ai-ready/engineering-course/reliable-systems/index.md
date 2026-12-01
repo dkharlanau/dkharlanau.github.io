@@ -277,15 +277,114 @@ Understand the trust boundaries; reason from proposal, authorization result and 
 
 Source check: 1 December 2026. OWASP LLM01:2026 and ASI02:2026 are edition-labelled risk guidance; transaction authorization is living guidance. NIST AI 600-1 is dated 26 July 2024. No product-specific authentication mechanism or SAP authorization behavior is assumed.
 
-## 9. Inference engineering
+## 9. Inference engineering — optimize useful work, not token speed
 
-An agent that is correct but too slow or costly may still fail its job. Distinguish latency (time per request) from throughput (work completed per unit time). Time to first token affects responsiveness; output token rate affects generation speed. Longer contexts can increase prefill work and memory demand. Batching may raise throughput at the cost of queueing delay. Quantized weights can fit on smaller hardware, but quality and speed depend on the model, runtime and hardware.
+**Core lesson: 60–90 minutes.** Prerequisites: modules 1–3 and basic Python. Goal: diagnose slow requests and select a serving policy that meets a business deadline without sacrificing the evidence gate.
 
-**Build.** With a trusted local model, run the same eight cases three times and save each JSON report. Record hardware, model tag, runtime version, context and settings. Compare cold and warm runs separately. The starter records end-to-end milliseconds for each case; this is not GPU profiling or time-to-first-token measurement. If your runtime exposes prompt and output token counts, extend the adapter to retain them. Do not estimate token counts from words and label them measured.
+### 9.1 Why a fast model can make users wait
 
-Compare two local model configurations, or one configuration with different context sizes. Keep the same held-out cases and grading method. Record accepted cases, median latency, observed tail latency, peak memory if measurable and total elapsed time. A tiny sample does not support reliable tail statistics.
+Our fictional migration assistant handles short evidence checks and long explanations. A long report enters the same batch as three short checks. Two short checks finish, but the next user waits for the long report. The accelerator is still working. Is the model slow, the queue badly designed, or is the application asking it to generate too much?
 
-**Transfer.** When is a smaller model a better architecture decision? When it meets the same task and safety thresholds under realistic load, with lower cost or latency. If it cannot interpret difficult evidence, route those cases to a stronger model or to a human.
+The answer changes the remedy. Buying a faster GPU will not fix an unnecessary model call or an unbounded queue. Measure each boundary.
+
+~~~text
+Arrival -> admission queue -> prefill -> first visible output -> decode -> final output
+               |                 |                 |              |
+          capacity         prompt work        responsiveness   output rate
+                                                                   |
+                                                  application validation -> accepted task
+~~~
+
+Use a monotonic clock at the client for end-to-end intervals. Time to first token (TTFT) in a streaming API includes the delay before first output; an HTTP header or empty event is not the first visible answer. A text chunk may contain multiple tokens; the intervals between chunks are not necessarily per-token intervals. Server metrics and client measurements are different clocks and boundaries. The [vLLM benchmark documentation](https://docs.vllm.ai/en/latest/benchmarking/cli/) gives precise definitions, including mean time per output token after the first token. Always record the benchmark version.
+
+| Metric | Question it answers |
+| --- | --- |
+| Queue wait | How long before a request is admitted? |
+| TTFT | When does the user first receive output? |
+| End-to-end latency | When can the complete response be validated? |
+| Decode tokens/s | How quickly are output tokens produced during decoding? |
+| Aggregate output tokens/s | How much generation work finishes across concurrent requests? |
+| Accepted tasks/s within deadline | How much useful business work is delivered within our objective? |
+
+Here the last metric is our task-level goodput, defined as correct, authorized and timely results per second, not just successful HTTP responses. DistServe ([OSDI 2024](https://www.usenix.org/conference/osdi24/presentation/zhong-yinmin)) studies goodput under prefill and decode latency objectives; our business metric adds the evaluation requirement from module 3. A rejected answer still consumes resources.
+
+### 9.2 Where hardware and scheduling meet
+
+Model weights need memory. Each active sequence also needs its KV cache (module 1), and the runtime needs working memory. The available cache depends on the model architecture, precision, context, hardware and runtime; free device memory is not the same as usable token capacity.
+
+Prefill processes known input tokens and can exploit parallel matrix operations; decode generates new tokens in sequence. Depending on size and batching, decode is often constrained by memory traffic, while prefill can be more compute-intensive. These are tendencies, not universal hardware laws. A GPU offers parallel compute and device memory bandwidth; a CPU can serve small or quantized models without a dedicated GPU, and unified memory systems share physical memory between processors. Measure bandwidth, memory pressure, actual placement and speed on the target runtime rather than assuming a GPU or a quantized model is faster. Weight quantization and KV-cache quantization are separate choices; both can affect quality or speed. Retest the exact model and configuration using the module 3 gate.
+
+A fixed batch can wait for its longest sequence before admitting another. A continuous scheduler can admit waiting work when slots or cache capacity become available, often between generation steps. A real engine may allocate cache blocks on demand, preempt work, share eligible prefixes or split prefill into chunks. [PagedAttention (SOSP 2023)](https://arxiv.org/abs/2309.06180) addresses allocation and fragmentation; the [vLLM 0.19.0 optimization guide](https://docs.vllm.ai/en/v0.19.0/configuration/optimization/) describes the trade-off between prefill budget and decode responsiveness. Neither implies that more concurrency is always better. Cache reuse depends on compatible input prefixes, model/configuration and runtime policy; do not share sensitive cached content across trust boundaries without an explicit security design.
+
+### 9.3 Build a transparent scheduler
+
+Download [serving.py](../serving.py). Run on macOS/Linux with python3, on Windows with py -3 (Python 3.10+, standard library only):
+
+~~~bash
+python3 serving.py --self-test
+python3 serving.py
+~~~
+
+Replace python3 with py -3 on Windows. No model, API key, GPU or SAP system is needed.
+
+Read workload(), simulate() and summarize() in that order. The eight fictional requests arrive at different simulated times, have different prompt/output lengths, and one has a deliberately rejected grader result. Both policies receive exactly the same requests and acceptance flags. Three slots are available. Admission is FIFO and reserves prompt plus full output tokens up front, a deliberately conservative abstraction of cache capacity, not a real allocation algorithm. A blocked large request cannot be bypassed. Each step advances one token per active request. The invented step duration in milliseconds is 1 + 0.05 times newly admitted prompt tokens + 0.2 times active requests. The queue does not cost wall-clock simulation time; the clock advances by this formula. There is no eviction, chunked prefill, device execution, actual attention or network. Output sizes and grader outcomes are known in advance, which would not generally be true in production.
+
+**Predict before running:** which policy admits short request D sooner? What happens to both policies when the cache budget falls from 160 to 80 token units? Will a higher token rate guarantee more accepted answers before the deadline?
+
+The following results were reproduced on 1 December 2026 under Python 3.13.5. All numbers describe the simulated clock, not the speed of the computer executing the script. The deadline is 25 simulated ms.
+
+| Policy / token capacity | Batch elapsed (ms) | Median request latency (ms) | Median TTFT (ms) | Output tokens/s | Accepted on time (of 8) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Fixed / 160 | 74.85 | 45.25 | 38.95 | 935.20 | 2 |
+| Continuous / 160 | 51.85 | 12.93 | 5.80 | 1350.05 | 5 |
+| Fixed / 80 | 82.85 | 45.40 | 42.00 | 844.90 | 0 |
+| Continuous / 80 | 78.85 | 44.90 | 41.50 | 887.76 | 0 |
+
+At capacity 160, D waits 35.4 ms with fixed batches and 3 ms with continuous admission. The continuous policy reserves up to 150 token units, compared with 100 for fixed batches. At capacity 80 both policies fail the deadline for all eight requests, even though they finish all requests and the continuous policy has higher aggregate token throughput. Seven grader outcomes are accepted regardless of scheduling, by design. Five unittest methods passed, checking conservation of 70 output tokens, memory limits, invalid requests, duplicate IDs, timing and the distinction between goodput and throughput. With just eight samples the script's nearest-rank p95 is the maximum; do not report it as a reliable production percentile.
+
+This is a counterexample to optimizing tokens/s alone. It is not evidence that one serving engine outperforms another. In a real engine the arrival process, output length, allocator, scheduler and costs must be measured.
+
+### 9.4 Optional deep dive — measure an actual local model
+
+Use an already installed, trusted local model on a runtime you control. Do not download large weights or send customer data for this exercise. Record OS, CPU/GPU, RAM/VRAM, runtime version, exact model digest or tag, quantization, context, prompt template, settings, concurrency and input workload. Keep the model and grader fixed while changing one variable. [Ollama usage documentation](https://docs.ollama.com/api/usage) describes duration fields in nanoseconds and final-stream usage counters.
+
+For a minimal single-request non-streaming measurement, inspect ollama list and ollama --version, then save this JSON as request.json (replace the model tag with your installed local model):
+
+~~~json
+{"model":"YOUR_INSTALLED_MODEL","prompt":"Return only the word INSUFFICIENT.","stream":false,"options":{"temperature":0,"num_predict":16}}
+~~~
+
+On macOS/Linux use curl; on Windows use curl.exe with the same arguments:
+
+~~~bash
+curl --max-time 60 -sS -H "Content-Type: application/json" -d @request.json http://127.0.0.1:11434/api/generate
+~~~
+
+The request is synthetic and the expected answer is INSUFFICIENT; a real model may fail. Retain the actual response and final usage fields. Compute decode tokens/s as eval_count times 1,000,000,000 divided by eval_duration, only when both counters are valid and the duration is positive. Measure client elapsed time separately. Non-streaming cannot measure first visible output; change stream to true and timestamp the first nonempty response fragment and final completion for that experiment, distinguishing reasoning output when the runtime exposes it. Do not substitute the server prefill duration for client TTFT.
+
+Run a cold trial (confirm model load state rather than assuming the first call is cold) and several warm trials; record cached prompt tokens where available. Then repeat the same workload at concurrency 1, 2 and 4 with bounded clients. Compare repeated runs, not the best run. Apply the same task grader and record failures/timeouts as attempted requests. Separate latency by prompt/output length and by cache state. If memory is constrained, stop rather than pushing into uncontrolled swapping. For a small number of samples, list individual observations and report uncertainty, not confident p95 claims. For a production service, test representative steady traffic and bursts, queue rejection, deadline violations, peak memory, and cost per accepted task. Costs include failed attempts; when accepted count is zero, cost per accepted task is undefined, not zero.
+
+This local-runtime exercise was not executed in this editorial pass: no Ollama executable or server was available at localhost:11434. No real token speed, GPU utilization or local model quality is claimed.
+
+### 9.5 Break, repair and transfer
+
+1. Change the deadline to 1 and then 1000 in a private copy. Acceptance: zero and seven accepted-on-time requests respectively for the continuous policy, although token throughput is unchanged.
+2. Reduce capacity to 60. Predict the result. Acceptance: oversized input is rejected rather than looping forever. Explain why a real service must enforce admission limits and handle output length uncertainty.
+3. Increase the prefill coefficient in the step formula. Inspect the TTFT and request D's latency, then change only the admission policy. Acceptance: record both before/after runs and explain why prefill work can affect active decodes. No direction is guaranteed for every workload.
+4. Independent transfer: a purchasing team needs a three-second answer about whether an order is blocked, while an overnight report can take ten minutes. Design two workload classes, queue limits, admission and a fallback. Decide which work does not need a model at all. Define what you would measure before buying another accelerator.
+
+<details><summary>Hints and reference reasoning</summary>
+
+1. The deadline affects only the goodput formula; no scheduling decision in this simulator reads it. The rejected answer never counts even with a loose deadline.
+2. A needs 70 token units and F needs 65. Neither can fit at capacity 60. A real scheduler needs explicit rejection or an alternative route, not endless waiting.
+3. New prefills are charged to the same step as decodes. Different admission timing changes which requests share that delay. A production engine may chunk prefills, allocate dynamically or separate prefill and decode; those mechanisms require further measurement.
+4. Use a deterministic authorized order-status query for the exact state; add model explanation only when useful. Reserve interactive capacity, bound batch backlog, enforce the deadline, and measure accepted tasks per class. Consider a separate queue or runtime when interference is observed, not merely because a new architecture is fashionable.
+
+</details>
+
+**Exit test.** Explain in English, in 90 seconds, why a higher generation token rate can coexist with a failing business SLA. Draw the boundaries, name the two scheduling policies, distinguish the simulation from hardware evidence and defend a measurement plan. Reproduce both memory settings and the oversized-input test without notes. Review in two days and reuse the run manifest and goodput definition in module 10.
+
+Source check: 1 December 2026. PagedAttention (2023), DistServe (2024), vLLM 0.19.0 and current benchmark documentation, and current Ollama usage reference. Runtime-specific settings must be checked again on the installed release.
 
 ### Read more
 
