@@ -9,6 +9,7 @@ For repository work from ChatGPT or another coding agent, start with [AGENTS.md]
 - **Live site:** https://dkharlanau.github.io/
 - **Open-source products:** https://dkharlanau.github.io/products/
 - **LinkedIn:** https://www.linkedin.com/in/dkharlanau/
+- **Credly (public digital credentials):** https://www.credly.com/users/d-kharlanau
 - **About:** https://dkharlanau.github.io/about/
 - **Practical lab:** https://dkharlanau.github.io/lab/
 - **Practice playbooks (legacy stable route):** https://dkharlanau.github.io/services/
