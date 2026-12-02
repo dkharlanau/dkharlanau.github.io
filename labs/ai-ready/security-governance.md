@@ -338,12 +338,12 @@ A routine repository connection or workspace permission question belongs with th
 
 Treat requests involving external targets, offensive or red-team testing, malware-related activity, live production environments, critical infrastructure, unclear authorization, unusual data terms or advanced custom automation as sensitive. Do not proceed with the sensitive activity while its scope and authority are unresolved. Escalate to the appropriate customer security, legal, architecture or provider specialist. If the requested activity is unauthorized, do not perform it. Escalation is a decision path, not approval.
 
-Useful workshop language:
+Use language that matches the evidence. A recommendation is not an entitlement confirmation or a commitment to deliver a result.
 
-- "Which defensive decision are we trying to improve, and what is the approved scope?"
-- "Who owns the asset and who can confirm permission for this specific activity?"
-- "What evidence can the reviewer accept, and where will the decision be recorded?"
-- "We can evaluate the standard workflow first. I cannot confirm additional access or deployment terms without the responsible owner."
+- **Scope:** "Which defensive decision are we trying to improve, and who can authorize the work?" Do not treat a request for a particular model as a qualified workflow.
+- **Capability:** "A focused review may help with this bottleneck. Let's agree on how reviewers will measure its usefulness." Do not guarantee complete detection or automatic remediation.
+- **Access and terms:** "The standard route may be enough. If a further need remains, we can refer it for official review. Access, pricing and data-handling terms still need confirmation." Do not promise specialized models, changed safeguards, retention exceptions or availability.
+- **Accountability:** "The security reviewer decides whether the finding is valid; engineering decides whether the proposed change is acceptable." Do not position AI output as a substitute for either decision.
 
 Record why the opportunity is ready for further qualification, needs clarification or requires escalation. Keep product fit, access evidence and permission to execute as distinct facts. Never promise broader privileges, autonomous remediation, complete vulnerability coverage or special commercial or data-handling terms.
 
@@ -363,6 +363,7 @@ Asset / repository provider / scope / authorization evidence:
 Sponsor / AppSec reviewer / engineering acceptance owner:
 Hypothesis / baseline / success metric / quality guardrail:
 Candidate surface / model / intended user and project / route rationale:
+Alternatives considered / why not now / evidence that would change the route:
 Sensitivity / escalation owner / decision required:
 Access / repository connection / use and admin permissions:
 Review capacity / permitted actions / funding and stop owner:
@@ -381,9 +382,21 @@ Use the same snapshot to prepare a short recommendation with five parts:
 2. **Starting surface:** explain why standard assistance, focused review or repository-level assessment fits the decision better than the alternatives.
 3. **Access posture:** state what is confirmed about the intended users, workspace, model and product, and distinguish entitlement from actual enablement and authorized use.
 4. **Guardrails:** define permitted actions, reviewer authority, evidence expectations and restrictions. State what is not being promised.
-5. **Next decision:** name the missing prerequisites, responsible owners and what must be confirmed before execution. Keep stop conditions and funding responsibility visible for recurring work.
+5. **Next decision:** name the missing prerequisites, responsible owners and what must be confirmed before execution. Keep stop conditions and funding responsibility visible for recurring work. State which metric and guardrail would justify continuing, changing or stopping the route.
 
-An illustrative recommendation for an AppSec backlog: start by evaluating evidence enrichment on a small approved sample using existing capabilities. Compare first-pass acceptance and review time without weakening validation quality. If repository context is essential, select a suitable review surface after confirming hosting, permissions and data rules. Do not request broader model access until a specific unresolved need is established. The repository owner and reviewers must approve the scope and acceptance criteria before work begins.
+### Worked route note: explain the choice, not just the product
+
+Consider a synthetic AppSec case. The team reports an owned repository, a scanner backlog, slow validation and rejected engineering tickets. A named AppSec lead is willing to review findings. The repository provider, authorized review scope and actual reviewer capacity have not been confirmed.
+
+- **Recommendation:** evaluate evidence enrichment using the existing approved capabilities on a bounded backlog sample. Codex Security is a candidate if the reviewer needs repository context that the existing workflow cannot provide.
+- **Reason and assumptions:** repeated ticket rejection suggests a validation or handoff bottleneck. Confirm rejection reasons with engineering before treating this hypothesis as fact.
+- **Alternatives not selected:** another full repository scan could increase the queue without improving ticket quality; a broader access request has no demonstrated workflow justification. Neither is ruled out permanently.
+- **Proof and guardrail:** compare review time and first-pass ticket acceptance with a comparable baseline. Check reviewer agreement, incorrect suppressions and engineering rework before calling the result an improvement.
+- **Access and next decision:** the asset owner confirms provider and authorized scope; the administrator confirms actual access, applicable permissions and funding; the AppSec lead confirms capacity and evidence destination; engineering agrees acceptance criteria. Identify the stop owner. Do not start until the applicable gates are satisfied.
+
+If the baseline shows that missing code context is the main constraint, reconsider a focused repository review. If evidence is already sufficient but accepted tickets remain untouched, work on remediation capacity instead. Record the reason for the route, its rejected alternatives, outstanding risks and the evidence that would change the recommendation.
+
+This is a lightweight architecture decision record, not an approval or implementation plan. It should allow another consultant to reconstruct the decision without attending the discovery meeting.
 
 The recommendation and snapshot support a routing decision; the bounded evaluation charter below governs actual execution. A candidate product route can be discussed before approval, but it must not be presented as enabled or ready to start.
 
