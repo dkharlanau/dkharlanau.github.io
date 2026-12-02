@@ -3,7 +3,7 @@ layout: null
 permalink: /ai/resume.yml
 sitemap: true
 image: /assets/img/DzmitryiKharlanau.png
-last_modified_at: 2026-11-15
+last_modified_at: 2026-12-02
 ---
 name: Dzmitryi Kharlanau
 headline: "Senior SAP Consultant | Logistics, MDG, AMS, Integration & Data"
@@ -28,6 +28,7 @@ industries:
 contact:
   site: "https://dkharlanau.github.io"
   linkedin: "https://www.linkedin.com/in/dkharlanau/"
+  credly: "{{ site.data.identity.profiles.credly | escape }}"
   twitter: "https://x.com/dkharlanau"
 links:
   -
@@ -36,6 +37,9 @@ links:
   -
     label: LinkedIn
     url: "https://www.linkedin.com/in/dkharlanau/"
+  -
+    label: Credly
+    url: "{{ site.data.identity.profiles.credly | escape }}"
   -
     label: EPAM Systems
     url: "https://www.epam.com"
@@ -349,6 +353,7 @@ schema:
   url: "https://dkharlanau.github.io/about/"
   sameAs:
     - "https://www.linkedin.com/in/dkharlanau/"
+    - "{{ site.data.identity.profiles.credly | escape }}"
     - "https://x.com/dkharlanau"
     - "https://hashnode.com/@dkharlanau"
     - "https://medium.com/@dkharlanau"
