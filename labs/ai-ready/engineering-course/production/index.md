@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "AI Engineering 10–12 — Production and Capstone"
-description: "Operate an AI application, design enterprise boundaries and defend the result."
+description: "Evaluate release readiness, design read-only enterprise integration, and defend a complete AI architecture with independent evidence."
 permalink: /labs/ai-ready/engineering-course/production/
 status: needs_verification
 verified: false

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "AI Engineering 04–06 — Connected Systems"
-description: "Make AI work with evidence, typed tools and bounded decisions."
+description: "Build retrieval with traceable evidence, expose narrow MCP tools, and decide when a bounded agent is better than a fixed workflow."
 permalink: /labs/ai-ready/engineering-course/connected-systems/
 status: needs_verification
 verified: false

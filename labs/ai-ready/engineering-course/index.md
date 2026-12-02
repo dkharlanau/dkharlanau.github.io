@@ -18,7 +18,9 @@ career_skills: [ai-readiness, ai-agents-mcp, ai-evaluation]
 
 # AI Engineering: From First Principles to Production
 
-You can ask a coding agent to build a tool. But can you explain why the tool fails, find the responsible layer, and prove that your next version is better? That is the difference between using AI and engineering with AI.
+Imagine an AI tool that reports a migration mismatch when the source system is unavailable. Its answer looks convincing, but the evidence is missing. The problem is not just a weak model: the application has confused a failed read with a business finding.
+
+The goal of this course is to help you locate that failure, choose which component should own the decision, and prove that your next version is better. You will build and test the system yourself, not just ask a coding agent to produce it.
 
 This course is for software practitioners and enterprise consultants who want to move beyond demos. You do not need a machine-learning degree. You need basic Python, a terminal, curiosity, and a willingness to measure what you build.
 

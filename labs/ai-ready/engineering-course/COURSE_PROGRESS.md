@@ -9,6 +9,7 @@ robots: noindex,follow
 sitemap: false
 last_modified_at: 2026-12-01
 hide_global_cta: true
+tags: [ai, engineering, learning, evaluation]
 career_impact: none
 career_reason: "Editorial development register; competencies and evidence belong to the mapped course modules."
 ---
@@ -215,3 +216,9 @@ Sources checked 2 December: Ollama chat/streaming, RFC 9112 (June 2022), Python 
 Applied the reviewed successor Markdown patch originally based on ee2f839, using exact unique matching contexts at the current HEAD; preserved the later streaming lesson and split its new long entry. The earlier offline receipt covers the 19 inputs at ee2f839, not live inference or the new streaming lab. The compare from ee2f839 to 97be5a76 shows only the journal, Foundations page and new streaming.py changed; the original 19 executable/fixture inputs are unchanged. The course home now gives a one-file starter and a pinned full-check path, with the newer streaming exercise identified separately.
 
 Source check: existing Markdown frontmatter and career mappings unchanged; no non-table Markdown paragraph exceeds 1,600 UTF-16 code units. This is a source check only, not browser evidence. Local Git access still fails DNS; Jekyll/browser and the built starter link on this candidate must be checked by hosted CI or a full checkout. The original successor's local Pandoc and offline results are historical, not a fresh run. No new executable changes, no learner mastery claim. Next: confirm candidate visual gate and downstream checks, then wire streaming to the application validator and test deadlines/retries and real runtime.
+
+**2026-12-02 — hosted visual gate and content-quality repair:** inspected main 92fae028442aa00339d5655dc802bba870796282 and draft head 3a8bbe133021f89331f370fe354e9b91041ff7ca. [Hosted CI](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/46828083658) passed the Jekyll build, Python tests, Career Factory generation/freshness, rendered Markdown and browser smoke (42 route/viewport combinations, zero failures or clipped/tiny text or console warnings), plus 17 rendered structured-data tests. Separate Career Factory and Knowledge Publication Contract workflows also passed. The changed-content gate then failed with zero hard blockers and five new warnings; subsequent link, SEO and publication checks were skipped.
+
+Addressed the reported causes in source: accurate register tags, three descriptions that name the actual study decisions, and a concrete failure on the course home that connects the learning objective to migration triage. No changes to code, fixtures, generators, routes, CSS, career mappings or verification/indexing policy. Checked the exact source conditions against the current quality rules: description length 80–160, nonempty topic tags, explicit problem signal, unchanged body on the three phase pages and unchanged publication metadata. This is a focused source check, not a rerun of the complete gate. The built starter link has not been independently exercised; source path and Jekyll exclusion list inspected. Local Git still fails DNS; no local full build or live model test. Editorial profile, template index and verification policy paths still return 404.
+
+Next: check hosted CI for this repair, including links, SEO and publication policy; verify the built starter file. Then continue module 02 runtime, streaming validation and deadlines/retries; retain the historical offline receipt at its original revision. Personal mastery remains unassessed.

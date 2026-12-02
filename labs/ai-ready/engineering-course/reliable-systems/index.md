@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "AI Engineering 07–09 — Reliable Systems"
-description: "Design a harness, enforce trust boundaries and measure inference."
+description: "Design recovery after uncertain tool outcomes, enforce authorization boundaries, and measure how serving choices affect inference latency."
 permalink: /labs/ai-ready/engineering-course/reliable-systems/
 status: needs_verification
 verified: false
