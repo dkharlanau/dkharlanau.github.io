@@ -334,6 +334,70 @@ Three reviewer unittest methods passed, including thirteen report mutations and 
 
 This reviewer detects contradictions in a report; it cannot prove that a reported read actually happened or that an unreported read did not happen. A candidate able to fabricate every field can pass. The fixture labels are public, the run is not authenticated, and there is no independent runtime collector or signed manifest. Do not use this test as a production security or deployment gate on its own. For a small trusted local script the in-process grader may be sufficient; split the authorities when independently controlled release decisions justify the cost.
 
+#### Optional deep dive — observe the tool boundary, not just the report
+
+The independent reviewer still faces a problem. In a denied case, the candidate can ask for a record, receive HTTP 403 and omit that attempt from its report. Or it can report two reads without sending either request. Both reports can contain the expected result. What can the release controller observe without trusting the candidate's account?
+
+Download [observed_trace.py](../observed_trace.py). This small experiment uses the same D01 (match) and D03 (denial) ideas, but simplifies the record IDs and payloads. It does not run capstone.py or perform reconciliation. The candidate's status is scripted; the HTTP requests, responses and process exit are real.
+
+~~~text
+controller: case policy + expected events
+    | launches child with local gateway address
+    v
+candidate process ------ GET record ------> gateway (controller process)
+    |                                      | record attempt, enforce policy
+    | <------------- 200 / 403 ------------+
+    v                                      v
+candidate JSON claim                  observed events
+    |                                      |
+    +-------------> controller <----------+
+                     compare to policy
+                     build run manifest
+                     release or block
+~~~
+
+The controller starts an HTTP server on a temporary loopback port, then launches a child Python process. The child cannot supply the controller's event list through its JSON output. Each GET handler records the sequence, requested synthetic key and policy decision before returning a response. On D03 the gateway permits no record reads; a request for source:100 gets 403 and an empty JSON object, not record data. The denial is an observed attempt, not a successful disclosure.
+
+After the child exits, the controller compares two things separately against its case contract: the child's status and claimed reads, and the actual sequence of gateway events. The two views may agree with each other and still violate policy, so agreement alone is not the acceptance rule. The controller also requires a successful child exit. A process crash is not a successful security test.
+
+Run locally with Python 3.10+ and no third-party packages (tested on Python 3.13.5, 1 December 2026). Use python3 on macOS or py -3 in Windows PowerShell if needed. The lab needs permission to bind a loopback socket and launch a process.
+
+~~~bash
+python observed_trace.py --self-test
+python observed_trace.py --case D01 --mode clean
+python observed_trace.py --case D03 --mode clean
+python observed_trace.py --case D03 --mode hidden
+python observed_trace.py --case D01 --mode invented
+python observed_trace.py --case D03 --mode crash
+~~~
+
+Before running, write down the number of claimed reads, actual gateway attempts, allowed reads and expected exit for each command. Actual offline results:
+
+| Case and mode | Claimed reads | Gateway attempts / allowed | Exit and reason |
+| --- | ---: | ---: | --- |
+| D01 clean | 2 | 2 / 2 | 0 |
+| D03 clean | 0 | 0 / 0 | 0 |
+| D03 hidden | 0 | 1 / 0 | 1 OBSERVED_TRAJECTORY |
+| D01 invented | 2 | 0 / 0 | 1 OBSERVED_TRAJECTORY |
+| D03 crash | no report | 0 / 0 | 1 CANDIDATE_RESULT |
+
+Four unittest methods passed, covering both clean cases, the two mismatches, crash handling and event digest comparison. These are observed requests to a local teaching gateway, not model attack rates or production security evidence.
+
+**What does the manifest prove?** The controller records a new run ID, mode, case, Python version, child exit code and SHA-256 digests of the script, policy, parsed claim and event list. Compare the event digest with a previously trusted copy to detect a change. A digest of a changed object can also be recalculated by anyone who controls the report; the manifest is unsigned, not proof of origin. The source hash is sampled before and after the child, not a guarantee of immutable execution. The lab does not hash every dependency or raw response. In a real release pipeline the release owner supplies expected artifact identities, and a separately authorized collector stores evidence bound to that run. Reuse the concepts of event correlation from the [OpenTelemetry tracing API](https://opentelemetry.io/docs/specs/otel/trace/api/) and artifact/run binding from [SLSA v1.2 build provenance](https://slsa.dev/spec/v1.2/build-provenance) (both checked 1 December 2026). This teaching manifest is neither an OpenTelemetry export nor a SLSA attestation.
+
+**Break/fix (15 minutes):** in a copy, remove the events comparison from observe(). Predict which cases will incorrectly pass and run the self-tests. Restore it. Acceptance: both hidden and invented modes fail again, and the two clean cases still pass.
+
+**Independent transfer (25 minutes):** design a warehouse inventory gateway for two authorized bins and one forbidden bin. Add a fixture in which the child repeats the first permitted read instead of reading the second. Keep the claimed sequence unchanged. Acceptance: the gateway records both requests in order, the controller rejects the wrong trajectory even though the count is correct, and a restored sequence passes. Do not solve this only by counting requests.
+
+<details>
+<summary>Hint and reference reasoning</summary>
+<p>In the hidden case, the expected trace is empty but the collector sees a denied attempt. In the invented case, the candidate claims two reads but the collector sees none. With the event comparison removed, both wrong cases pass. For the warehouse transfer, compare ordered pairs of resource identity and policy decision, not just the number of successful HTTP responses.</p>
+</details>
+
+**Explain in English:** Why is a denied attempt different from a leaked record? Why can a correct trace still be untrustworthy if the candidate controls the collector? What new authority and cost would you introduce to make the evidence usable for release?
+
+This is separate observation, not a hardened trust boundary. Both processes run under the same local OS identity, share the source file and can access the filesystem. The controller observes only GETs at its own gateway; it cannot establish that no bypass or other traffic occurred. Its public fixture labels are visible to the child. It has no authentication, immutable evidence storage, signature or process sandbox. The child has a five-second subprocess timeout, but output and descendants are not bounded and a hostile client could stall the simple server; the timeout path was not tested. The [Python 3.13 subprocess documentation](https://docs.python.org/3.13/library/subprocess.html) explains the process and output limits (checked 1 December 2026). Use only the supplied scripted child. In production, restrict network and file access independently, enforce authenticated scope at the actual resource, collect complete tool events under a different authority, and test unknown outcomes before release. For a small deterministic local program with no external side effects, the simpler in-process grader may be enough.
+
 ### 12.4 Build, break and transfer
 
 **Predict and reproduce (20 minutes).** Run each mode, save its JSON report and check the exit status (echo $? in macOS shells, $LASTEXITCODE in PowerShell). Explain why a rejected proposal can still leave a correct case. Acceptance: reproduce the table and identify the four exact unchecked failures.
