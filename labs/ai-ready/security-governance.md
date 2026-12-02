@@ -198,13 +198,21 @@ Daybreak is OpenAI's defensive cybersecurity product suite for owned or explicit
 
 Across these layers, the enterprise must govern context, runtime permissions and observability. The operating-model section below describes those boundaries in detail.
 
-### Choose an entry point by workflow
+### Choose a review surface by the decision
 
-For an authorized branch or a small repository review, a local Daybreak plugin workflow may be suitable. For recurring cloud scans on connected GitHub repositories, consider Daybreak Defense Factory (the cloud scanning entry point for Codex Security). A focused pull request review or an approved CI integration may suit a team that wants to check new changes at delivery time rather than review its whole backlog.
+A product route is a recommendation about where an approved workflow should run. It is not a request for additional privileges. Choose the smallest useful surface based on the decision, required evidence, permitted scope and existing controls.
 
-Select the surface after identifying the workflow bottleneck, approved repository, data handling rules, review owner and evidence needs. A local scan does not by itself guarantee that all processing or data stays on the device. Cloud repository access, billing, availability and trusted-access eligibility must be checked independently. Do not infer approval for advanced capabilities from access to ordinary security workflows.
+- **Standard AI assistance:** start here when reviewers need to summarize approved scanner reports, compare evidence, organize a backlog or prepare remediation notes. A dedicated security workflow is not always necessary.
+- **Local Codex Security review:** consider this when a developer or AppSec reviewer needs to investigate an authorized code change or a bounded local checkout before handing it to another team. Confirm data handling and runtime restrictions; a local workspace does not imply exclusively local model processing.
+- **Focused pull request review:** use this for a decision about a proposed change. General Code Review covers broader engineering correctness; Security Review focuses more deeply on security risks in the diff and relevant repository context. Neither establishes complete coverage of the repository.
+- **Repository assessment or ongoing review:** consider Daybreak Defense Factory for an approved connected GitHub repository that needs a wider baseline assessment or monitoring of new commits. Agree the scope, reviewer workload, data access and funding before enabling recurring scans.
+- **Custom CI or tool integration:** consider this only when an existing governed surface cannot meet a documented requirement. Define tool permissions, artifact handling, failure behavior, review ownership and release gates before implementation. Start with advisory results rather than automatically blocking delivery or accepting fixes.
 
-The customer retains responsibility for authorizing scope, validating findings, accepting changes, releasing software, and recording risk decisions. Neither Daybreak nor another AI workflow can guarantee complete vulnerability coverage or safe autonomous remediation.
+For example, an AppSec team that already has hundreds of SCA alerts may benefit more from reviewing the existing backlog against approved repository context than from launching another full scan. A team reviewing a proposed authorization change may instead need a focused security review. The presence of a new commit does not by itself justify expanding to a wider scan.
+
+Keep existing scanners and authoritative systems of record. Record what was reviewed, what was excluded, the artifact version and evidence limits. A clean result is not a guarantee that the code is secure. Proposed changes remain subject to normal human review, tests, acceptance and release.
+
+**Product references (checked 2 Dec 2026):** [OpenAI — Scaling cyber defenders with Daybreak](https://developers.openai.com/blog/scaling-cyber-defenders-with-daybreak) (21 Aug 2026); [OpenAI — Building security review into your SDLC with Codex Security](https://developers.openai.com/blog/building-security-review-into-your-sdlc-with-codex-security) (23 Nov 2026). The route selection is an architectural recommendation, not an availability or access guarantee.
 
 ### Governed access: four independent decisions
 
@@ -312,6 +320,23 @@ Define a metric at the affected stage and a guardrail at the next stage. For exa
 - **Needs clarification:** a plausible workflow exists but the owner, boundary, evidence or baseline is missing. Ask the responsible person to resolve the gap before selecting a product path.
 - **Escalate:** live or production testing, critical infrastructure, advanced testing, unclear ownership, unusual integration requirements or special access/data terms need the relevant customer security, architecture, legal or provider specialists. Until approved boundaries are established, do not proceed with the sensitive activity.
 
+### Separate clarification from escalation
+
+Before choosing a route, confirm the defensive purpose, bounded asset, documented ownership and authorization, named reviewer, expected evidence, and any sensitivity concerns. Then map the route across context (allowed knowledge), runtime (permitted actions) and observability (review and records). The access model and operating model below define these controls in more detail.
+
+A routine repository connection or workspace permission question belongs with the customer's administrator and repository owner. Missing reviewer capacity or budget belongs with the responsible operational owner. These gaps are not a reason to seek exceptional model access.
+
+Treat requests involving external targets, offensive or red-team testing, malware-related activity, live production environments, critical infrastructure, unclear authorization, unusual data terms or advanced custom automation as sensitive. Do not proceed with the sensitive activity while its scope and authority are unresolved. Escalate to the appropriate customer security, legal, architecture or provider specialist. If the requested activity is unauthorized, do not perform it. Escalation is a decision path, not approval.
+
+Useful workshop language:
+
+- "Which defensive decision are we trying to improve, and what is the approved scope?"
+- "Who owns the asset and who can confirm permission for this specific activity?"
+- "What evidence can the reviewer accept, and where will the decision be recorded?"
+- "We can evaluate the standard workflow first. I cannot confirm additional access or deployment terms without the responsible owner."
+
+Record why the opportunity is ready for further qualification, needs clarification or requires escalation. Keep product fit, access evidence and permission to execute as distinct facts. Never promise broader privileges, autonomous remediation, complete vulnerability coverage or special commercial or data-handling terms.
+
 ### Readiness gates and the qualification snapshot
 
 A good workflow fit is different from readiness to execute. Before recommending that work start, verify four gates: asset ownership or delegated authority, documented authorization for the specific activity, named reviewers with available capacity, and agreed proof and recordkeeping requirements. Then confirm actual access, permitted actions, funding (where required), and a stop owner. Missing evidence blocks the dependent activity; it is not a reason to grant broader permissions.
@@ -325,17 +350,20 @@ Workflow / execution surfaces / systems of record:
 Asset / repository provider / scope / authorization evidence:
 Sponsor / AppSec reviewer / engineering acceptance owner:
 Hypothesis / baseline / success metric / quality guardrail:
-Candidate product surface / model / intended user and project:
+Candidate surface / model / intended user and project / route rationale:
+Sensitivity / escalation owner / decision required:
 Access / repository connection / use and admin permissions:
 Review capacity / permitted actions / funding and stop owner:
 Known facts / assumptions / proof gaps:
-Fit / blocked activity / next decision:
+Fit category and reason / blocked activity / next decision:
 Open item / accountable owner / next action / due date:
 ```
 
 **Illustrative snapshot.** A team reports repeated rejection of dependency-scanner tickets. The remediation register is Jira and accepted risk evidence belongs in its GRC system. The hypothesis is that missing affected-version context causes rework. Start with one proposed service backlog slice; the asset owner still needs to confirm the repository and written scope. AppSec must name a reviewer and engineering must agree on actionable ticket criteria. Compare first-pass ticket acceptance and review time against a comparable baseline while checking finding validity. No surface or model is selected until repository hosting, authorization, access, review capacity and funding are confirmed. Route as needs clarification; do not start scans or changes. This is a synthetic example, not evidence from a customer engagement.
 
 The snapshot supports a routing decision. The bounded evaluation charter below defines the actual work and controls once the outstanding prerequisites are satisfied.
+
+**Transfer exercise:** An approved team asks for a recurring security scan because engineers reject alerts. Its repository is hosted outside GitHub and reviewer capacity is not confirmed. Compare backlog review, a focused local review and a custom integration. Which would you investigate first, what can you confirm today, and what remains blocked? Do not select a cloud route solely because the customer requests continuous monitoring.
 
 **Practice:** A customer has a clear repository review problem and requests advanced model access, but the repository owner has not approved the scope. Explain why the opportunity may be valuable but the evaluation must pause. Identify the owner who can resolve the blocker and the evidence required to restart.
 
