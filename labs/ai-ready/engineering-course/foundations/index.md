@@ -305,7 +305,7 @@ For a short structured decision, non-streaming often reduces complexity. Use str
 
 A streaming request sends a small frame every second. Each socket operation finishes in time, but the analyst's five-second budget expires. Increasing the socket timeout cannot solve this problem. The client needs a deadline shared by all attempts, including validation.
 
-Download [streaming_application.py](../streaming_application.py), [streaming.py](../streaming.py), [application.py](../application.py) and [lab.py](../lab.py) from the same revision. Python 3.10+; no packages. The supervisor reads the synthetic record once, computes the exact business status and starts a trusted child process. The child assembles the stream and passes the final text through the existing parser and validator. Only a successful, timely child result can be accepted.
+Download [streaming_application.py](../streaming_application.py), [streaming.py](../streaming.py), [application.py](../application.py), [lab.py](../lab.py) and [retry_policy.py](../retry_policy.py) from the same revision. Python 3.10+; no packages. The supervisor reads the synthetic record once, computes the exact business status and starts a trusted child process. The child assembles the stream and passes the final text through the existing parser and validator. Only a successful, timely child result can be accepted.
 
 ~~~text
 parent: record → deterministic status → monotonic deadline
@@ -316,7 +316,7 @@ parent: record → deterministic status → monotonic deadline
 
 The parent uses time.monotonic rather than wall-clock time and passes the remaining budget to subprocess.run. If the wait expires, Python kills and waits for the child. The parent checks the deadline again before accepting any result. This is a bounded client-side wait and acceptance rule, not a hard real-time guarantee: process creation and cleanup can exceed the requested duration. The two-second socket inactivity timeout is still separate. Killing the client does not prove the inference server cancelled work. See [Python 3.13 subprocess timeout behavior](https://docs.python.org/3.13/library/subprocess.html#timeout-behavior), checked 2 December 2026.
 
-The default is one attempt, including with a real local model. The controlled fixture can permit up to three attempts on HTTP 503 alone, with no automatic retry of incomplete streams or wrong proposals. This deliberately narrow fixture has no Retry-After header and no external side effects. Do not use its immediate retry as a production default. A real retry policy needs an explicitly repeatable operation, provider guidance (including Retry-After), jitter/backoff, remaining deadline and a separately enforced cost budget. An attempt cap bounds call count, not billed tokens or server work. See [RFC 9110, sections 9.2.2 and 10.2.3](https://www.rfc-editor.org/rfc/rfc9110.html) (June 2022; checked 2 December 2026).
+The default is one attempt, including with a real local model. The controlled fixture can permit up to three attempts on HTTP 429 or 503, with no automatic retry of incomplete streams or wrong proposals. Section 2.4.3 connects the retry policy to this supervisor. The caller must explicitly permit fixture replay; no retry is enabled in the real-model CLI. The attempt and reservation caps bound client calls and synthetic units, not billed tokens or server work. See [RFC 9110, sections 9.2.2 and 10.2.3](https://www.rfc-editor.org/rfc/rfc9110.html) (June 2022; checked 2 December 2026).
 
 Predict which results may contain a proposal, then run (Windows: py -3):
 
@@ -334,7 +334,7 @@ python3 streaming_application.py
 | Persistent 503, fixture retry enabled | Three rejected attempts |
 | Supervisor timeout / late result | DEADLINE; no proposal |
 
-Six unittest methods passed on Python 3.13.5, using the exact source files from the course. The first three methods use real loopback HTTP and child processes; the deadline tests include a real slow child and a controlled clock. They do not simulate a real model or establish server-side cancellation. The command without options returns MISMATCH, ACCEPTED and three frames. Removing the validation call caused the wrong-proposal test to fail (exit 1); restoring it made the test pass (exit 0).
+In the first supervisor revision, six unittest methods passed on Python 3.13.5. The first three methods use real loopback HTTP and child processes; the deadline tests include a real slow child and a controlled clock. They do not simulate a real model or establish server-side cancellation. The command without options returns MISMATCH, ACCEPTED and three frames. Removing the validation call caused the wrong-proposal test to fail (exit 1); restoring it made the test pass (exit 0).
 
 **Observed recovery and slow-drip experiment (2 December 2026).** The existing HTTP fixture now accepts an ordered response script and records the status sent for each request. The observer is the fixture server, not the client report. This is independent of the client's attempt counter, but is not authenticated production telemetry.
 
@@ -342,9 +342,9 @@ Predict the server sequence before reading the test assertions. With the same sc
 
 The slow-drip fixture writes 17-byte pieces at 0.25-second intervals. The direct collector finishes in more than three seconds even with its two-second socket timeout. The supervised call uses a 1.5-second total budget and returns DEADLINE, with one observed request and no proposal. The test checks a broad three-second bound on client waiting, excluding fixture shutdown; this is not a real-time guarantee or a measurement of server-side cancellation.
 
-Run the same command above: nine unittest methods passed on Python 3.13.5, including the three new tests. The collector's four tests, application boundary's four tests and starter's seven assertions also passed. All responses are scripted, not generated by a model.
+In the recovery revision, nine unittest methods passed on Python 3.13.5, including the three new tests. The integrated policy below extends this suite to thirteen. The collector's four tests, application boundary's four tests and starter's seven assertions also passed. All responses are scripted, not generated by a model.
 
-**Practice:** reproduce the earlier validator mutation, then change the retry condition to stop on any failure. Run test_server_counted_recovery: the observed sequence becomes [503] rather than [503, 200], so the test fails. Restore it and rerun. Next, add a 503 response with Retry-After longer than the remaining budget. Design a policy that refuses the retry rather than resetting the deadline. The header handling and backoff are not implemented in this fixture.
+**Practice:** reproduce the earlier validator mutation, then change the retry condition to stop on any failure. Run test_server_counted_recovery: the observed sequence becomes [503] rather than [503, 200], so the test fails. Restore it and rerun. Next, follow section 2.4.3 and predict which header and budget combinations prevent the second HTTP request.
 
 **Transfer:** a supplier quotation assistant receives a partial answer while a price lookup is still running. Design separate states for evidence, client timeout and unknown server work. Decide whether repeating the request can duplicate work or cost and how to confirm cancellation. Explain your choice in English, then review it again tomorrow.
 
@@ -386,7 +386,7 @@ Download just the new file for this optional exercise. No dependencies beyond Py
 python3 retry_policy.py -v
 ~~~
 
-Observed on Python 3.13.5: seven unittest methods passed. The inputs and clock values are synthetic; the decisions are actual Python execution. There is no sleep, HTTP exchange, model generation, provider billing or server cancellation in this exercise. The reservation budget is an illustrative admission rule, not a token or price measurement. A real supervisor must reserve before each call, never assume absent usage is zero, and reconcile reservations with trusted usage when available. It must also recheck the deadline after waiting and before accepting output. The existing streaming supervisor still uses its separate immediate fixture retry; it does not yet call this policy.
+Observed on Python 3.13.5: seven unittest methods passed. The inputs and clock values are synthetic; the decisions are actual Python execution. There is no sleep, HTTP exchange, model generation, provider billing or server cancellation in this exercise. The reservation budget is an illustrative admission rule, not a token or price measurement. A real supervisor must reserve before each call, never assume absent usage is zero, and reconcile reservations with trusted usage when available. It must also recheck the deadline after waiting and before accepting output. The streaming supervisor now calls this policy for the explicitly replayable fixture. The isolated policy remains useful for testing time and admission without waiting.
 
 **Break and fix:** change the delay calculation so it ignores the server minimum. Run the tests. Then restore it and repeat. The exact mutation was executed: the two-second header case failed with 0.25 instead of 2.0 seconds (exit 1); restoration passed (exit 0).
 
@@ -399,11 +399,42 @@ Observed on Python 3.13.5: seven unittest methods passed. The inputs and clock v
 
 </details>
 
+**Connect the policy to real HTTP (core practice, 2 December 2026).** A server can send the same header twice. If the adapter keeps only one value, a later policy cannot detect the ambiguity. The collector now raises a typed HTTPFailure with the numeric status and a list of all Retry-After values. The trusted child passes these through its JSON result; the parent makes the retry decision and keeps the original deadline. It does not copy the raw headers into the business result. See [Python 3.13 HTTP client](https://docs.python.org/3.13/library/http.client.html) and [RFC 6585 section 4](https://www.rfc-editor.org/rfc/rfc6585.html#section-4) (April 2012) for HTTP 429 and optional Retry-After, checked 2 December 2026.
+
+~~~text
+HTTP response → status + all Retry-After values → worker result
+    → parent policy → refuse OR wait
+    → recheck original deadline → reserve → send next attempt
+~~~
+
+Predict the actual server observations, not just the client's attempt counter. The fixture budget is twelve units unless stated otherwise; each attempt reserves four before the child starts. A failure keeps its reservation. The jitter sample is fixed at 0.5 for a repeatable exercise, not a production random source. No new external dependency.
+
+| Script and constraint | Expected server statuses | Expected result |
+| --- | --- | --- |
+| 429 with Retry-After: 1, then valid 200; budget 8 | 429, 200 at least one second apart | ACCEPTED; reserved 8 |
+| 503 then 200; budget 7 | 503 only | retry_stop BUDGET; reserved 4 |
+| 503 with Retry-After: 30; five-second deadline | 503 only | retry_stop DEADLINE; reserved 4 |
+| 503 with two Retry-After fields | 503 only | retry_stop BAD_HEADER; reserved 4 |
+| Valid 200 available; initial budget 3 | No requests | BUDGET; reserved 0 |
+
+Run the five files listed in section 2.4.2 with the same commands. Python 3.13.5: thirteen supervisor unittest methods passed; the collector's four, policy's seven, application boundary's four and starter's seven assertions also passed. The fixture recorded the status sequences in the table and the recovery gap met the one-second lower bound. A separate controlled-clock test advanced time past the deadline during the wait and confirmed the second child was never started. That test is simulated time, not measured latency. The results concern loopback HTTP and scripted model responses, not live inference or billing.
+
+**Break and fix:** in streaming.py, replace the list returned by response.headers.get_all with an empty list. Run the test_refusal_prevents_second_request method using python3 -m unittest streaming_application.Tests.test_refusal_prevents_second_request (Windows: py -3). Predict which negative cases now send a second request. The executed mutation failed two subcases; restoring the adapter passed. The budget refusal remained intact because it does not depend on the header.
+
+**Transfer without copying:** a document extraction API returns 429, then a result with missing pages. Design a test that records requests on the server side and refuses a third call when validation fails. Add a reservation ledger for a call that times out after sending. State what evidence would allow a refund. Explain in English why the server status, the retry decision, the reservation and the document's business result are separate states.
+
+<details>
+<summary>Solution and acceptance criteria — integrated retry</summary>
+
+<p>Keep the first reservation when usage is unknown. A second attempt needs explicit replay authority, a sufficient remaining reservation budget and deadline, and valid server guidance. The observed request count must agree with the policy, not merely with the client's report. A valid HTTP response with missing pages fails the application validator, not the HTTP policy. The ledger cannot claim a real price without trusted usage and pricing evidence. Tomorrow, reproduce the admission rule without the code; next week implement it against another response envelope.</p>
+
+</details>
+
 ### 2.5 Break and fix
 
 1. Basic: change GOOD to use record:999. Predict the outcome of the ok scenario and explain why the HTTP request still succeeds. Restore the fixture.
 2. Intermediate: remove the semantic check from validate. Run the tests and identify which assertion detects the regression. Restore it. Add a new subcase where a response looks correct but contains an unexpected business_status field.
-3. Advanced: extend the fixture with a Retry-After header and connect the decision function from section 2.4.3 to the supervisor. Permit another request only under an explicit repeatability contract and sufficient remaining time. Test persistent unavailability and a header that exceeds the budget. Separately add a silent-server fixture to distinguish socket TIMEOUT from the slow-drip total DEADLINE. Record the observed requests, not just the reported attempts.
+3. Advanced: add a silent-server fixture to distinguish socket TIMEOUT from the slow-drip total DEADLINE. Extend the retry integration with a future HTTP date and a delayed wake-up, without resetting the deadline. Record the observed requests, not just the reported attempts.
 4. Independent transfer: a procurement assistant has a PO and invoice, but the goods-receipt record is unavailable. The model reports “approved for payment.” Design separate execution and business states, the required evidence, and a test that prevents this conclusion from being accepted. Do not assume this example describes actual SAP invoice verification configuration.
 
 <details>

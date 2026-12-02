@@ -16,6 +16,13 @@ class StreamFailure(Exception):
     pass
 
 
+class HTTPFailure(StreamFailure):
+    def __init__(self, status, retry_after):
+        super().__init__(f'HTTP_{status}')
+        self.status = status
+        self.retry_after = retry_after
+
+
 def strict_json(raw):
     def pairs(items):
         result = {}
@@ -37,7 +44,7 @@ def strict_json(raw):
 
 def assemble(response):
     if response.status != 200:
-        raise StreamFailure(f'HTTP_{response.status}')
+        raise HTTPFailure(response.status, response.headers.get_all('Retry-After', []))
     if response.getheader('Content-Type', '').split(';')[0].strip().lower() != 'application/x-ndjson':
         raise StreamFailure('CONTENT_TYPE')
     length = response.getheader('Content-Length')
@@ -134,7 +141,7 @@ CASES = {
 
 @contextmanager
 def server(body, *, chunked=False, truncate=False, status=200, media='application/x-ndjson',
-           responses=None, observed=None, interval=0):
+           responses=None, observed=None, interval=0, observed_times=None):
     # Test fixture only: count requests at the server, not in the client report.
     script = iter(responses) if responses is not None else None
     class Handler(BaseHTTPRequestHandler):
@@ -143,10 +150,14 @@ def server(body, *, chunked=False, truncate=False, status=200, media='applicatio
             if self.path != '/api/chat' or payload.get('stream') is not True:
                 self.send_error(400)
                 return
-            code, data = (status, body) if script is None else next(script, (500, b'exhausted'))
+            code, data, *retry_fields = (status, body) if script is None else next(script, (500, b'exhausted'))
             if observed is not None:
                 observed.append(code)
+            if observed_times is not None:
+                observed_times.append(time.monotonic())
             self.send_response(code)
+            for value in (retry_fields[0] if retry_fields else []):
+                self.send_header('Retry-After', value)
             self.send_header('Content-Type', media)
             if chunked:
                 self.send_header('Transfer-Encoding', 'chunked')
