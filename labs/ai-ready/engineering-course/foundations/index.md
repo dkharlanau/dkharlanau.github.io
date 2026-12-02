@@ -236,7 +236,7 @@ A socket timeout limits an individual blocking operation. It is not a complete w
 
 Our example makes one attempt. HTTP 503 may justify retrying a read-only inference operation if the application has an explicit time/cost budget and the server's retry guidance permits it. A POST is not automatically safe to repeat. If it performs a consequential write and its result is unknown, first reconcile the operation; do not copy an inference retry policy into an ERP update. See [RFC 9110, sections 9.2.2 and 10.2.3](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2), June 2022.
 
-With stream false, the example waits for the entire response. In streaming mode, local Ollama sends successive newline-delimited JSON objects. Partial content may look complete before generation finishes. Treat the chunks as provisional; assemble the content, verify termination, then parse and validate the final proposal. Do not execute tools from partial text. See [Ollama streaming](https://docs.ollama.com/api/streaming), checked 1 December 2026. Streaming and retry logic are design exercises here, not implemented or tested in application.py.
+With stream false, the example waits for the entire response. In streaming mode, local Ollama sends successive newline-delimited JSON objects. Partial content may look complete before generation finishes. Treat the chunks as provisional; assemble the content, verify termination, then parse and validate the final proposal. Do not execute tools from partial text. See [Ollama streaming](https://docs.ollama.com/api/streaming), checked 1 December 2026. The single-response adapter in application.py remains unchanged. The separate streaming lab below implements collection and framing; retries and a total deadline are still open exercises.
 
 If a trusted local model is already installed, inspect its tag with ollama list, record the runtime version, then try:
 
@@ -246,6 +246,60 @@ python3 application.py --ollama YOUR_INSTALLED_MODEL --bp 300
 ~~~
 
 The five-second blocking timeout may be too short for cold model loading. Change it deliberately, record the configuration, and distinguish server startup time from generation. Do not send any client data, use cloud-routed model tags, or introduce API keys in source code. The actual Ollama runtime and model were not available for this editorial test.
+
+
+#### 2.4.1 A complete-looking answer is not a completed stream
+
+Suppose the server sends two frames. Together their content forms a valid JSON proposal. Then the connection ends without a completion frame. Can we accept the proposal? No: the provider has not confirmed normal generation completion. Now suppose the provider sends a completion frame but the HTTP response ends before its declared length. We still reject it. These are different failures, at different layers.
+
+Download [streaming.py](../streaming.py). It uses only the Python standard library and a scripted loopback HTTP server. The data flow is:
+
+~~~text
+HTTP bytes → HTTP body decoding → newline-delimited frames
+  → provider message fragments → completion check → candidate text
+  → application JSON parsing and evidence validation (module 2.2)
+~~~
+
+An HTTP chunk is not a JSON frame, and a JSON frame is not necessarily one model token. A UTF-8 character can span byte reads. The lab keeps pending bytes until a newline is available, then decodes that complete frame. It accumulates only assistant content, rejects unexpected tool calls and provider error frames, requires a Boolean completion flag and a final stop reason, and checks for trailing frames. It limits decoded HTTP body bytes to 64 KiB and frames to 256. These are teaching policy choices, not Ollama limits.
+
+HTTP completion and generation completion are independent. The client checks the declared body length when present and uses Python's HTTP decoder for chunked transfer. For this lab we reject close-delimited bodies rather than infer successful completion from connection closure alone. See [RFC 9112 section 8](https://www.rfc-editor.org/rfc/rfc9112.html#section-8) (June 2022), [Python 3.13 HTTP client](https://docs.python.org/3.13/library/http.client.html), and [Ollama chat](https://docs.ollama.com/api/chat) and [streaming](https://docs.ollama.com/api/streaming) documentation, checked 2 December 2026. No installed Ollama release was tested. This deliberately narrow adapter does not claim exhaustive HTTP conformance or support for reasoning/tool streams.
+
+Predict the outcome before running these commands (use py -3 on Windows):
+
+~~~bash
+python3 streaming.py --self-test
+python3 streaming.py --scenario ok
+python3 streaming.py --scenario no-done
+python3 streaming.py --scenario length
+python3 streaming.py --scenario late
+~~~
+
+| Condition | Observed or tested outcome |
+| --- | --- |
+| Two content frames plus a normal terminal frame | COMPLETE, 3 frames, original candidate text |
+| Same complete-looking candidate without terminal frame | NO_DONE |
+| Terminal frame reports length limit | INCOMPLETE_GENERATION |
+| Frame follows terminal frame | AFTER_DONE |
+| Complete provider stream but short Content-Length | INCOMPLETE_HTTP |
+| Complete provider stream but missing terminating HTTP chunk | TRANSPORT |
+| UTF-8 text over chunked transfer | Original text recovered |
+
+Four unittest methods passed under Python 3.13.5 (15 fixture exchanges, including ten scripted cases, one Unicode case, two truncations and two status/media checks). These are actual local HTTP exchanges with invented model responses, not a model performance test.
+
+A useful debugging discovery during development: using HTTPResponse.readline directly on the chunked response let the missing terminating chunk fixture pass incorrectly in this runtime. Replacing it with read1 and explicit newline assembly made that regression test pass. The lesson is to verify the behavior of a library at the failure boundary, not assume that a convenient reader guarantees all transport properties.
+
+COMPLETE is a transport/protocol outcome, **not** an accepted business proposal. As your integration exercise, connect fetch to the existing application adapter: use application.request_payload to construct the request, pass the returned text through application.parse, convert StreamFailure into application.Failure, and let application.run perform its existing validation. Do not replace decide or copy the comparator. The integration with application.py is a learner exercise, not a tested feature of this script.
+
+For a short structured decision, non-streaming often reduces complexity. Use streaming when provisional feedback or long generation justifies the extra state. Never publish a partial decision or run a tool from unfinished content. The socket timeout here does not enforce a total deadline: a slow stream can keep delivering data, and aborting the client does not establish that the server stopped inference or billing. Retries, end-to-end deadlines, live model behavior and usage accounting remain separate work.
+
+**Break/fix:** temporarily remove the final done check. Run the suite and identify the failing assertion. Restore it, then add a fixture that contains a valid proposal with a wrong business status. It should pass stream collection but fail application validation after integration. For an independent transfer, design the same boundary for a warehouse stock explanation interrupted after a plausible but unverified quantity.
+
+<details>
+<summary>Hints and acceptance criteria — streaming</summary>
+
+<p>The no-done case must never expose content in the returned report. A correct terminal frame is necessary but not sufficient: both truncation tests must reject even if done is true. For the integration exercise, a wrong status must retain the deterministic business result and reject the model proposal. Explain in English why an HTTP chunk, a provider frame, a model token and an accepted decision are four different units. Repeat this explanation tomorrow without the diagram.</p>
+
+</details>
 
 ### 2.5 Break and fix
 
