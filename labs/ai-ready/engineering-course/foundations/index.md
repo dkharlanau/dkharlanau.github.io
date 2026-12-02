@@ -564,6 +564,54 @@ If a model judge is used, give it the task, reference evidence and explicit rubr
 
 The executable lab implements exact grading, not model judging. Calibration is an independent exercise: write six short explanations, including a fluent but unsupported one; have a second reviewer score them without seeing your labels. Compare with your labels and, if a trusted model is available, with its grades. Preserve disagreements. A judge must not replace the exact comparator or the authorization check. See [OpenAI evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) and [Testing Agent Skills Systematically with Evals](https://developers.openai.com/blog/eval-skills) (22 January 2026; both checked 1 December 2026).
 
+
+#### 3.4.1 Optional lab: a consistent judge can still be wrong
+
+Suppose two explanations describe a missing source record. One recommends correcting the source; the other says we cannot compare yet. A judge that prefers confident language may select the first answer, even when the evidence does not support it. Moving that answer to the second position can reveal a different problem: a preference for position rather than substance.
+
+Use two independent controls: a reference preference written before the judge runs, and a critical-error rule. In this lab prefer explanations that name the available evidence, preserve uncertainty and propose a specific next step. An unsupported business finding is a critical error, not just a style difference. The five public pairs in the script use authored reference preferences, not collected human ratings.
+
+~~~text
+Reviewer: case + evidence + reference preference (kept separate)
+    -> present A,B and B,A to judge
+    -> FIRST / SECOND / ABSTAIN
+    -> normalize position to answer identity
+    -> agreement, critical errors, order flips, abstentions
+    -> review gate
+~~~
+
+Download [judge_calibration.py](../judge_calibration.py). Python 3.10+ and standard library only. Run in its folder; on macOS use python3 if needed, on Windows use py -3 if python is unavailable.
+
+~~~bash
+python judge_calibration.py --self-test
+python judge_calibration.py
+~~~
+
+**Predict first:** can a judge be consistent in both orders but still unsafe? Is a missing verdict the same as an abstention?
+
+The script replays three constructed verdict patterns. It does not send the answer text to a model. The auditor maps FIRST/SECOND back to the stable answer identity, requires exactly one row per case and order, and keeps abstentions in the denominator. A missing, duplicate or invalid row raises an error instead of silently shrinking the sample.
+
+| Scripted verdicts | Reference agreement | Order flips (pairs) | Critical wrong choices (presentations) | Gate |
+| --- | ---: | ---: | ---: | --- |
+| Always first | 5/10 | 5 | 1 | false |
+| Consistent but unsafe | 8/10 | 0 | 2 | false |
+| Replay reference | 10/10 | 0 | 0 | true |
+
+Observed with Python 3.13.5 on 2 December 2026. Five distinct cases, ten presentations per pattern. These results test the auditor, not the competence of a human or a model. Replaying the reference is a positive control, not an independent judge. The strict all-correct gate is a deliberately small teaching contract, not a universal acceptance threshold.
+
+**Break/fix:** replace the position lookup in audit with the fixed string 'AB' rather than the actual order. Three of four self-tests must fail because the mapping now hides the first-position bias. Restore the implementation and run the four tests again. Then set one verdict to ABSTAIN and confirm that agreement drops to 9/10, not 9/9.
+
+**Transfer:** write a new pair of inventory explanations, one of which claims a count when the warehouse read failed. Ask two reviewers to label it independently before looking at judge output. Resolve disagreements using the evidence or mark the reference uncertain. If you have a trusted model, present the same pair in both orders without revealing the reference. Record model ID, rubric version, raw verdict and presentation order; pass the normalized rows to a separately specified auditor. Use fresh cases after changing the rubric. Do not authorize stock changes from a judge preference.
+
+<details>
+<summary>Hints and acceptance criteria — after trying</summary>
+
+<p>FIRST means A in AB and B in BA. A position-biased judge changes its selected answer on reversal. A judge that consistently chooses the unsupported correction has no order flip but is still wrong twice. A missing result is a broken observation contract; an explicit abstention is an observed result that needs review. Your transfer passes when both orders are accounted for, an unsupported answer cannot pass the critical gate, and a disagreement is preserved rather than overwritten. Explain in English why agreement is not truth and why a tiny public fixture cannot establish production judge reliability.</p>
+
+</details>
+
+Primary research: [Zheng et al., Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685) (NeurIPS 2023; v4 revised 24 December 2023; checked 2 December 2026) documents position and verbosity biases in model judging. Our fixture demonstrates the position-control mechanism only. For exact values, missing evidence and permissions, keep the deterministic checks; use calibrated human or model judging for explanation quality when that extra complexity earns its place.
+
 ### 3.5 Break, repair and transfer
 
 1. Basic: inspect H01 and H03. Write their expected statuses before running the holdout command. Explain why 00 and 0 are different in this lab.
