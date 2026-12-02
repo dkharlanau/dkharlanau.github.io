@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "AI Security for Generated Code"
-description: "Security checks for AI-generated code: secrets leakage, dependency risks, prompt injection, static analysis, and CI gates."
+description: "Security checks for AI-generated code, cyber tempo, vulnerability triage, verified remediation, and CI gates."
 permalink: /atlas/ai-tools/ai-security-for-generated-code/
 atlas_section: ai-tools
 domain: AI-assisted development
@@ -46,7 +46,7 @@ related:
 <header class="note-header">
   <p class="eyebrow">Knowledge Atlas</p>
   <h1>AI security for generated code</h1>
-  <p class="note-subtitle">AI-generated code can introduce the same vulnerabilities as human code, faster. The difference is that no human wrote every line, so review discipline matters more, not less.</p>
+  <p class="note-subtitle">AI-assisted development can increase code review demand. Security must keep pace with changes without weakening the evidence required to verify a fix.</p>
   <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
 </header>
 
@@ -62,7 +62,53 @@ related:
 
 <h2>What problem this solves</h2>
 
-<p>Coding agents produce code faster than a human can review it. The risk is not that the code is always wrong; it is that unsafe patterns slip through because review discipline has not scaled with generation speed. Hardcoded secrets, vulnerable dependencies, and missing input validation are the most common failures.</p>
+<p>Coding agents can increase the rate of code changes beyond a team's review capacity. Unsafe patterns may slip through when review capacity does not scale with that rate. Typical risks include hardcoded secrets, vulnerable dependencies, and missing input validation.</p>
+
+<h2 id="cyber-tempo">Cyber tempo: when security cannot keep up</h2>
+
+<p>Cyber tempo is the pace at which a team can turn a security signal into a verified reduction in risk. AI-assisted development can increase the number of changes that require review. AI-assisted discovery and additional scanners can also produce more findings. Neither means that the team can investigate, fix, deploy, and verify issues at the same rate.</p>
+
+<p>OpenAI's <a href="https://openai.com/index/safety-overview-gpt-6-astra/">GPT-6 Astra safety overview (3 September 2026)</a> reports a Critical cybersecurity capability designation under its Preparedness Framework and stronger deployment safeguards. This is an assessment of model capability, not a rating of a customer's applications. A provider's safeguards do not replace the customer's own authorization, testing, and change controls.</p>
+
+<h3>Find the bottleneck before choosing a tool</h3>
+
+<ul>
+  <li><strong>Discover:</strong> collect scanner findings, dependency advisories, code review results, and authorized security reports.</li>
+  <li><strong>Triage:</strong> remove duplicates, validate applicability and reachability, and identify the affected asset and its owner. AI can help prepare this evidence; it cannot establish the facts merely by producing a confident explanation.</li>
+  <li><strong>Prioritize:</strong> combine technical severity with exploitation evidence, exposure, business impact, and available controls. CVSS describes severity; <a href="https://www.first.org/epss/faq.html">FIRST EPSS</a> estimates exploitation probability over the next 30 days for disclosed vulnerabilities. Neither alone establishes local business risk.</li>
+  <li><strong>Remediate:</strong> prepare a small patch or compensating control, with a responsible engineering owner and a reviewable change.</li>
+  <li><strong>Verify and close:</strong> require approved changes, appropriate tests, deployment evidence for the affected environment, and a recheck of the original security condition. Record residual risk, exceptions, owners, and expiry dates separately from fixed issues.</li>
+</ul>
+
+<p>Each stage needs an explicit owner. A growing scanner backlog suggests a capacity mismatch; repeated false positives suggest a triage problem; accepted patches waiting for release suggest a delivery bottleneck. Better discovery alone does not solve the last two problems.</p>
+
+<h3>Measure the flow, not the number of AI findings</h3>
+
+<p>Consider a simplified, fictional weekly queue. A team starts with 120 confirmed open issues. It receives 80 newly confirmed issues and verifies 50 fixes. With no reopened issues or other exits, it ends the week with 150 open issues. Doubling discovery without improving remediation or verification would increase the queue further. Raw scanner alerts should not be counted as confirmed issues.</p>
+
+<ul>
+  <li><strong>Backlog:</strong> track confirmed open issues by risk and age, including reopened issues; report accepted risks separately.</li>
+  <li><strong>Time to triage:</strong> measure elapsed time from finding intake to a supported disposition. Report the median and 90th percentile, not just the average.</li>
+  <li><strong>Time to verified remediation:</strong> measure from confirmation to evidence of a deployed fix; show unresolved issue age as well to avoid looking only at successful closures.</li>
+  <li><strong>Verified throughput:</strong> compare newly confirmed issues and verified fixes per week, using consistent severity groups and counting rules.</li>
+  <li><strong>Quality guardrails:</strong> monitor incorrectly dismissed findings, reopened fixes, missing evidence, and unauthorized actions. Sample dismissed findings and recheck fixes independently.</li>
+</ul>
+
+<p>Start with a baseline and a limited read-only pilot. Compare equivalent repositories, risk categories, and time windows. If triage gets faster but time to verified remediation does not improve, investigate the downstream constraint before expanding the pilot.</p>
+
+<h3>Enterprise example: SAP integration</h3>
+
+<p>Suppose a scanner flags a missing authorization check in a custom API that updates business partner data in an SAP landscape. This is an illustrative case, not a claim about standard SAP behavior or a real customer incident.</p>
+
+<p>An AI assistant may collect the finding, identify relevant code, and draft a patch in an isolated development environment. The integration owner checks the caller identity and intended permissions; the security reviewer confirms the authorization design. In an authorized test environment, verify that an allowed caller can make the intended change, a disallowed caller is rejected without a state change, and existing integration flows still work. Only the normal change approval and transport or deployment process may release the fix. Close the issue after evidence confirms the corrected behavior in the target scope.</p>
+
+<p>Do not give a security agent unrestricted production credentials, access to real business partner records, or authority to suppress a finding or approve its own fix. For runtime agent controls, see <a href="/labs/ai-ready/security-governance/">Security and Governance</a>. For secure development practices across the lifecycle, see <a href="https://csrc.nist.gov/pubs/sp/800/218/final">NIST SP 800-218, Secure Software Development Framework v1.1 (February 2022)</a>.</p>
+
+<h3>Design question for a security workshop</h3>
+
+<p>A customer says developers now deliver twice as many changes, but the security team cannot reduce its backlog. What evidence would tell you whether to invest in automated triage, engineering capacity, or faster release verification? Ask for arrival and closure rates, age by risk, ownership, and waiting time at each stage before recommending an AI tool.</p>
+
+<p>The goal is not more alerts or more AI-generated patches. It is a shorter, evidence-backed path from finding to verified fix, without weakening the controls that protect the business.</p>
 
 <h2>When to use it</h2>
 
