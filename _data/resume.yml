@@ -23,12 +23,15 @@ industries:
 contact:
   site: https://dkharlanau.github.io
   linkedin: https://www.linkedin.com/in/dkharlanau
+  credly: https://www.credly.com/users/d-kharlanau
   twitter: https://x.com/dkharlanau
 links:
 - label: Website
   url: https://dkharlanau.github.io
 - label: LinkedIn
   url: https://www.linkedin.com/in/dkharlanau
+- label: Credly
+  url: https://www.credly.com/users/d-kharlanau
 - label: EPAM Systems
   url: https://www.epam.com
 - label: X
@@ -308,6 +311,7 @@ schema:
   - https://dkharlanau.github.io/
   - https://github.com/dkharlanau
   - https://www.linkedin.com/in/dkharlanau/
+  - https://www.credly.com/users/d-kharlanau
   - https://x.com/dkharlanau
   - https://hashnode.com/@dkharlanau
   - https://medium.com/@dkharlanau
