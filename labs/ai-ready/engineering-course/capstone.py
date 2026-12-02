@@ -90,9 +90,11 @@ def valid(p, packet):
             and p["view"] in ("concise", "review"))
 
 
-def execute(fault, requested_view, proposal_fault, mode):
+def execute(fault, requested_view, proposal_fault, mode, *, port_override=None):
     start = perf_counter_ns()
     port, bp, source_scope, target_scope, mapping = fixture(fault)
+    if port_override is not None:
+        port = port_override
     status, reason = (("DENIED", "INTENT") if fault == "write" else
                       diagnose(port, bp, source_scope, target_scope, mapping))
     refs = [f"{system}:{key}" for system, key in port.calls] if status in ("MATCH", "MISMATCH") else []
