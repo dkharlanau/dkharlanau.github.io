@@ -39,7 +39,7 @@ The model is never the authority for exact values, permissions or production cha
 
 ## Start today
 
-Download or clone the course source after it is integrated into the site. The runnable [Python starter](./lab.py) uses only Python 3.10+ and the standard library. It deliberately includes a weak mock and an evidence-aware mock. Neither represents an actual model. The optional Ollama adapter makes real local inference possible; it is not required for the first exercise.
+Save [lab.py](./lab.py) into an empty folder. That is the only file you need for your first exercise. It uses Python 3.10+ and its standard library. The two built-in examples use scripted responses, not real models; you can try a local model later.
 
 From the directory containing the file:
 
@@ -62,14 +62,14 @@ The adapter calls localhost. Use a trusted local model, not a cloud model or a c
 
 ## Reproduce the course before changing it
 
-When you have all the course Python files and eval_cases.json in one directory from the same revision, use [check_course.py](./check_course.py). No API key or package installation is needed. On macOS use python3; on Windows PowerShell use py -3 if python is not available.
+For the full check, get the 19 files from [the tested source folder](https://github.com/dkharlanau/dkharlanau.github.io/tree/ee2f8392a5ff8c9d296daeefaa7164780b18e0a2/labs/ai-ready/engineering-course): all 18 Python files (including check_course.py and observe_capstone.py) and eval_cases.json. Keep them in one directory from the same revision. No API key or package installation is needed. On macOS use python3 if needed; on Windows PowerShell use py -3 if python is unavailable.
 
 ~~~bash
 python check_course.py --self-test
 python check_course.py > course-report.json
 ~~~
 
-The first command tests the checker itself. The second runs 38 planned checks across 17 teaching scripts, including the independent report reviewer and the full observed capstone. Its target is 38/38 and exit code 0 (echo $? in a macOS shell, $LASTEXITCODE in PowerShell). On 1 December 2026, Python 3.13.5 passed all twelve checker self-tests and all five new observed-capstone CLI checks in separate runs. Earlier partial runs covered the small observer and independent reviewer. The complete 38-check suite is still pending: the full checkout was unavailable.
+The first command runs 12 checker self-tests. The second runs 38 course checks across 17 teaching scripts, including five observed capstone checks. On 2 December 2026, all 38 passed with Python 3.12.16 using the linked source files. A successful run exits with code 0. These local fixtures do not measure live model performance or verify a SAP or remote MCP connection. The newer [streaming exercise](./streaming.py) is separate from this pinned regression run; run `python streaming.py --self-test` to exercise the scripted loopback stream. It does not yet call a live model.
 
 The full capstone observer runs one mode per subprocess, not all three modes in one long self-test. For a slower machine, use `python check_course.py --timeout 60`; the timeout applies to each checker subprocess, not the whole course. The three observed-mode checks were executed with this 60-second limit, and two negative single-case checks with 30 seconds. This is a reproducibility setting, not a latency target. See [Python 3.13 subprocess](https://docs.python.org/3.13/library/subprocess.html#subprocess.run) (checked 1 December 2026).
 
