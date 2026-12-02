@@ -52,3 +52,48 @@ jobs:
           path: ${{ runner.temp }}/course-evidence/
           if-no-files-found: error
           retention-days: 7
+
+  legacy-mcp-interoperability:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+      COURSE_HEAD: ${{ github.event.pull_request.head.sha }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: labs/ai-ready/engineering-course
+    steps:
+      - name: Checkout exact course candidate
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Record revision and test independent result checks
+        run: |
+          mkdir -p "$RUNNER_TEMP/mcp-evidence"
+          git rev-parse HEAD > "$RUNNER_TEMP/mcp-evidence/revision.txt"
+          test "$(cat "$RUNNER_TEMP/mcp-evidence/revision.txt")" = "$COURSE_HEAD"
+          python mcp_sdk_client.py --self-test 2>&1 | tee "$RUNNER_TEMP/mcp-evidence/checker.log"
+      - name: Install pinned legacy SDK
+        run: |
+          mkdir -p "$RUNNER_TEMP/mcp-wheel"
+          python -m pip download --only-binary=:all: --no-deps --dest "$RUNNER_TEMP/mcp-wheel" 'mcp==1.30.0'
+          cd "$RUNNER_TEMP/mcp-wheel"
+          echo "666edb5009503e1047c9d60346a756f94b261f05cc2625f23d41c728ffc484d0  mcp-1.30.0-py3-none-any.whl" | sha256sum -c -
+          python -m pip install --only-binary=:all: ./mcp-1.30.0-py3-none-any.whl
+          python -m pip freeze > "$RUNNER_TEMP/mcp-evidence/dependencies.txt"
+      - name: Probe legacy stdio server with official SDK
+        run: timeout 60s python mcp_sdk_client.py > "$RUNNER_TEMP/mcp-evidence/sdk-report.json"
+      - name: Retain interoperability evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mcp-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mcp-evidence/
+          if-no-files-found: error
+          retention-days: 7
