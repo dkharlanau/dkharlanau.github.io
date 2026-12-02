@@ -5,6 +5,12 @@ links:
     url: "https://www.linkedin.com/in/dkharlanau"
     descriptor: "Primary channel · Replies within 24 hours on weekdays."
     icon: "in"
+  - id: credly
+    label: "Credly"
+    handle: "d-kharlanau"
+    url: "https://www.credly.com/users/d-kharlanau"
+    descriptor: "Public digital credentials and badges."
+    icon: "C"
   - id: x
     label: "X"
     handle: "@dkharlanau"
