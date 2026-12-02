@@ -7,7 +7,7 @@ status: draft
 verified: false
 robots: noindex,follow
 sitemap: false
-last_modified_at: 2026-08-19
+last_modified_at: 2026-12-02
 hide_global_cta: true
 tags: [ai, security, governance, prompt-injection, authorization, pii]
 ---
@@ -136,6 +136,47 @@ intended use
 NIST AI RMF and the Generative AI Profile are useful references for organizing risk work across the lifecycle. They are voluntary frameworks, not a replacement for legal, security, or industry requirements.
 
 Reviewed source: [NIST AI RMF: Generative AI Profile](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence), reviewed 15 Aug 2026.
+
+## Cyber tempo: when software changes faster than security can respond
+
+Cyber tempo describes how quickly a security team can move from a new security signal to a reviewed decision, a corrective change, and evidence that the risk has been addressed. AI-assisted development can increase the number of code and dependency changes. Automated scanning and AI-assisted investigation can also increase the number of findings. Neither increase guarantees a reduction in risk.
+
+The pressure is not just about faster discovery. Security teams also need enough capacity to validate findings, assign priorities, coordinate fixes, and confirm the outcome.
+
+```text
+code change / scanner finding / advisory
+ -> validate and remove duplicates
+ -> prioritize using business and exposure context
+ -> assign an accountable owner
+ -> prepare and review the fix
+ -> test and deploy through approved controls
+ -> revalidate and record the evidence
+```
+
+A faster scanner helps only if discovery is the constraint. If engineering teams already have more validated issues than they can fix, another scanner may increase the backlog rather than reduce exposure.
+
+### Find the bottleneck before selecting AI
+
+- **Growing unreviewed backlog:** measure incoming findings, review throughput, and the age of pending items. Start with deduplication and evidence enrichment if review is the constraint.
+- **Low trust in scanner output:** compare AI-assisted triage with human-reviewed examples, including both real findings and false positives. Do not let the model silently suppress findings.
+- **Validated findings waiting for fixes:** identify the engineering owner, change window, test coverage, and deployment dependencies. AI may prepare a patch, but the approved review and release process owns the change.
+- **Weak closure evidence:** connect the finding, affected version, reviewed change, regression test, deployed version, and revalidation result. A closed ticket alone does not prove the risk was removed.
+
+### A small capacity example
+
+Assume a team receives 120 new, deduplicated review items each week and completes 90 reviewed dispositions. Its unreviewed queue grows by 30 items per week, if nothing else changes. Suppose 20 validated high-priority issues enter a separate remediation queue each week and 15 receive verified fixes. That queue grows by five.
+
+Increasing review capacity does not automatically increase remediation capacity. Measure both queues separately. Track median and 90th-percentile time to triage and verified remediation, backlog age by risk, and reopened findings. Compare an AI-assisted pilot against the existing workflow with similar scope and risk; preserve reviewer accuracy, access controls, and evidence quality. These numbers are illustrative, not an observed benchmark.
+
+### Model capability is not customer readiness
+
+In September 2026, OpenAI reported that GPT-6 Astra met the Critical cybersecurity capability threshold under its Preparedness Framework and described stronger deployment safeguards. This is a model-level assessment by its provider, not a certification of a customer's security process. It does not establish permission to test an asset, the quality of a local workflow, or whether a proposed fix is safe to deploy.
+
+For a first pilot, choose one authorized repository or backlog slice, keep analysis read-only or limited to preparing changes, and name the security and engineering reviewers. Set a baseline and a stop rule before starting. Use the existing ticketing and CI/CD systems for decisions and evidence. The goal is shorter time to a defensible security outcome, not a higher count of AI-generated findings.
+
+**Practice:** An AI pilot doubles review throughput, but the high-priority remediation backlog still grows. What should the next investment address? Identify the bottleneck, who owns it, and what evidence would justify expanding the pilot.
+
+**Public sources:** [OpenAI — Path to Astra: critical capabilities and frontier safeguards](https://openai.com/index/path-to-astra/) (1 Sep 2026; provider assessment); [NIST SP 800-218 — Secure Software Development Framework v1.1](https://csrc.nist.gov/pubs/sp/800/218/final) (Feb 2022; secure development and vulnerability response). The capacity example and workflow recommendations are illustrative engineering guidance.
 
 {% include labs/ai-ready/security-case-reading.html %}
 
