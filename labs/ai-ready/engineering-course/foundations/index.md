@@ -357,11 +357,53 @@ Run the same command above: nine unittest methods passed on Python 3.13.5, inclu
 
 Optional local run: after checking that the model is trusted, installed and not cloud-routed, use python3 streaming_application.py --ollama YOUR_INSTALLED_MODEL --seconds 30 --bp 100. This path is untested on Ollama in this draft; the socket inactivity limit remains two seconds. Do not use real customer data. For a short exact comparison, skip inference altogether.
 
+#### 2.4.3 The server asks you to wait, but your budget is nearly gone
+
+Your migration assistant gets HTTP 503 with Retry-After: 5. The business record is still available, but the model proposal is not. Your client has only three seconds left. Is a retry useful? Not if the next request violates either the server's wait or the client's deadline. Return the deterministic result with a separate model failure.
+
+The transport adapter should preserve the status and all Retry-After field values. A policy function then decides whether another attempt may start. Only the supervisor may reserve resources, wait, recheck the deadline and actually send the request. Keep those responsibilities apart: a planned retry is not an executed retry.
+
+In [retry_policy.py](../retry_policy.py), a standalone decision exercise, we accept 429 or 503 only when the caller has explicitly established that repeating the operation is allowed. An HTTP status alone is not proof that work did not run, especially for POST requests. An incomplete generation, a rejected proposal, or an unknown execution outcome does not qualify for an automatic retry in this policy.
+
+Calculate the wait in two steps. The local exponential ceiling starts at 0.5 seconds and doubles up to a cap. Multiply it by a sample between zero and one (full jitter). Then take the larger of that delay and the server's requested minimum. Do not cap the server's minimum to your local ceiling. If waiting would leave less than or equal to the small 0.25-second teaching allowance for the next attempt, refuse the retry. In a real client the allowance is an explicit latency policy, not a promise of completion.
+
+RFC 9110 (June 2022), [section 10.2.3](https://www.rfc-editor.org/rfc/rfc9110.html#section-10.2.3), permits an HTTP date or a nonnegative integer number of seconds. This lab supports the modern IMF-fixdate form and one to twelve decimal digits, not all legacy HTTP date formats. Duplicate or malformed values stop the policy. Use wall-clock time only to turn a date into a delay; use a monotonic clock for the remaining execution budget. Clock skew is still a limitation. See also [section 9.2.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2) on idempotency and [Amazon's engineering account of backoff and jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) (5 December 2019). Both sources checked 2 December 2026.
+
+**Predict before running:** the first attempt has already reserved four synthetic units, the total budget is twelve, the next attempt also costs four reserved units, the remaining time is five seconds, and the jitter sample is 0.5.
+
+| Changed input | Expected decision |
+| --- | --- |
+| No server header | RETRY after 0.25 s |
+| Retry-After: 2 | RETRY after 2 s |
+| Retry-After: 5 | DEADLINE |
+| Budget reduced to 7 | BUDGET |
+| Two Retry-After fields | BAD_HEADER |
+| Replay not explicitly allowed | NO_REPLAY |
+
+Download just the new file for this optional exercise. No dependencies beyond Python 3.10+. Run on macOS or Windows (replace python3 with py -3 on Windows).
+
+~~~bash
+python3 retry_policy.py -v
+~~~
+
+Observed on Python 3.13.5: seven unittest methods passed. The inputs and clock values are synthetic; the decisions are actual Python execution. There is no sleep, HTTP exchange, model generation, provider billing or server cancellation in this exercise. The reservation budget is an illustrative admission rule, not a token or price measurement. A real supervisor must reserve before each call, never assume absent usage is zero, and reconcile reservations with trusted usage when available. It must also recheck the deadline after waiting and before accepting output. The existing streaming supervisor still uses its separate immediate fixture retry; it does not yet call this policy.
+
+**Break and fix:** change the delay calculation so it ignores the server minimum. Run the tests. Then restore it and repeat. The exact mutation was executed: the two-second header case failed with 0.25 instead of 2.0 seconds (exit 1); restoration passed (exit 0).
+
+**Independent transfer:** a document summarizer gets 429 after one paid request. The provider may have generated tokens before rejecting the connection, but no usage report is available. Choose a reservation policy, a replay rule and a fallback for the user. Explain why a read-only business task is not necessarily free to repeat.
+
+<details>
+<summary>Hints and acceptance criteria — retry policy</summary>
+
+<p>First predict which cases make another call eligible and why. Keep the original deadline; do not restart it. Unknown usage must retain a reservation until a trusted reconciliation rule releases it. A correct transfer design must decline a retry when its reservation exceeds the remaining budget, when replay authority is absent, or when the minimum wait consumes the deadline. Explain in English how this differs from a socket timeout and why the server may still be doing work. Tomorrow, reproduce the six decisions without looking at the code.</p>
+
+</details>
+
 ### 2.5 Break and fix
 
 1. Basic: change GOOD to use record:999. Predict the outcome of the ok scenario and explain why the HTTP request still succeeds. Restore the fixture.
 2. Intermediate: remove the semantic check from validate. Run the tests and identify which assertion detects the regression. Restore it. Add a new subcase where a response looks correct but contains an unexpected business_status field.
-3. Advanced: extend the fixture with a Retry-After header and a bounded backoff policy. Permit another request only under an explicit repeatability contract and sufficient remaining time. Test persistent unavailability and a header that exceeds the budget. Separately add a silent-server fixture to distinguish socket TIMEOUT from the slow-drip total DEADLINE. Record the observed requests, not just the reported attempts.
+3. Advanced: extend the fixture with a Retry-After header and connect the decision function from section 2.4.3 to the supervisor. Permit another request only under an explicit repeatability contract and sufficient remaining time. Test persistent unavailability and a header that exceeds the budget. Separately add a silent-server fixture to distinguish socket TIMEOUT from the slow-drip total DEADLINE. Record the observed requests, not just the reported attempts.
 4. Independent transfer: a procurement assistant has a PO and invoice, but the goods-receipt record is unavailable. The model reports “approved for payment.” Design separate execution and business states, the required evidence, and a test that prevents this conclusion from being accepted. Do not assume this example describes actual SAP invoice verification configuration.
 
 <details>
