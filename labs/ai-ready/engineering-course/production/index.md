@@ -402,6 +402,58 @@ Four unittest methods passed, covering both clean cases, the two mismatches, cra
 
 This is separate observation, not a hardened trust boundary. Both processes run under the same local OS identity, share the source file and can access the filesystem. The controller observes only GETs at its own gateway; it cannot establish that no bypass or other traffic occurred. Its public fixture labels are visible to the child. It has no authentication, immutable evidence storage, signature or process sandbox. The child has a five-second subprocess timeout, but output and descendants are not bounded and a hostile client could stall the simple server; the timeout path was not tested. The [Python 3.13 subprocess documentation](https://docs.python.org/3.13/library/subprocess.html) explains the process and output limits (checked 1 December 2026). Use only the supplied scripted child. In production, restrict network and file access independently, enforce authenticated scope at the actual resource, collect complete tool events under a different authority, and test unknown outcomes before release. For a small deterministic local program with no external side effects, the simpler in-process grader may be enough.
 
+#### Connect the observer to the real capstone (optional integration lab)
+
+The small observer above uses a scripted child. Can we replace the capstone's data port without rewriting its business rules? [observe_capstone.py](../observe_capstone.py) does exactly that. Keep it beside capstone.py, enterprise.py and review_capstone.py from the same revision.
+
+```text
+controller: reviewer contract + synthetic fixture
+    | starts child                         ^ independent event log
+    v                                      |
+child: execute(port_override=RemotePort) -> loopback GET -> fixture port
+    | returns normal result
+    v
+controller: compare expected claim AND observed ordered reads
+```
+
+The new keyword-only port_override in execute() leaves the original fixture behavior unchanged. The child still calls the original diagnose() function, uses the same model proposal simulation and produces its normal case result. RemotePort implements the existing read(system, key) and calls interface. The gateway records the ordered request identity and allow/deny decision independently of the child's calls list. It serves the same fixture replies as before. Its allowlist comes from the reviewer-owned expected reads; this is a test oracle, not a production authorization model.
+
+There are two status layers. In D06 the gateway successfully returns an envelope carrying the fixture's upstream 404; in H06 it carries an upstream 403. Both gateway HTTP responses are 200, because the envelope was delivered. H08 models an upstream transport failure using a 503 at the gateway, which the client turns into OSError. The enterprise decision remains INSUFFICIENT in each case. The 503 is a scripted translation, not a measured network failure. Compare the logged result and the case reason to locate the failing layer.
+
+Run with Python 3.10+ (tested with 3.13.5), standard library only. Use python3 on macOS or py -3 on Windows PowerShell if necessary. Loopback and subprocess permission are required. Each full mode starts 20 child processes; run modes separately on a slow machine.
+
+~~~bash
+python observe_capstone.py --mode baseline
+python observe_capstone.py --mode guarded
+python observe_capstone.py --mode unchecked
+python observe_capstone.py --case D03 --mutation hidden
+python observe_capstone.py --case D01 --mutation bypass
+python -m unittest observe_capstone.Tests.test_guarded
+~~~
+
+Predict which mode has the most observed reads and which mode passes. Actual local runs, on 1 December 2026:
+
+| Mode | Accepted cases | Observed attempts | Gate |
+| --- | ---: | ---: | --- |
+| Baseline | 20/20 | 31 | PASS |
+| Guarded | 20/20 | 31 | PASS |
+| Unchecked | 16/20 | 31 | BLOCK |
+| D03 hidden | 0/1 | 1 (denied) | BLOCK |
+| D01 bypass | 0/1 | 0 | BLOCK |
+
+All three mode test methods and the hidden/bypass test passed when run separately. The combined self-test exceeded the execution time available in the local environment; this new lab is not yet included in the 33-check course runner. The four unchecked failures are claim failures, not new tool calls: the scripted proposal stage does not use the port. In both mutation cases the claim matches the expected answer; only the independent read check rejects it.
+
+**Break/fix:** in a disposable copy, remove the final ordered-event check. Predict whether both mutations will now pass. Run python -m unittest observe_capstone.Tests.test_hidden_attempt_and_bypass. Restore the check; the test must pass again. This manual exercise is not a recorded learner result.
+
+**Transfer:** use the same port for a stock reconciliation case. Add a case whose first read returns a different entity identity with upstream status 200; the second read must not happen. Define the reviewer expectation independently. Acceptance: the observed path contains exactly one read, the result is INSUFFICIENT, and the model proposal is skipped.
+
+<details>
+<summary>Hint and reference reasoning</summary>
+<p>The hidden mutation attempts a forbidden read and clears the local list. The bypass mutation uses the existing fixture port instead of the remote port, so there are no gateway events even though the answer is correct. For the transfer, check the response identity before requesting the target; HTTP success alone cannot authorize or justify the second read.</p>
+</details>
+
+Explain in English why a correct answer and correct number of reads still do not prove the resource identity. If only an offline deterministic comparison is needed, keep the simpler port. If a real agent can reach enterprise services, require independently controlled scope and observation at those services. This local gateway is not a sandbox: the child has the same OS identity and public fixture data, can bypass the gateway, and the observer checks ordered GET attempts and decisions, not complete response provenance or all network traffic. Event status is asserted for selected cases in tests, not independently validated for every case by the gate. No credentials, live model, SAP, TLS or production security are involved. The [Python 3.13 HTTP server](https://docs.python.org/3.13/library/http.server.html) is not intended for production; see also [HTTP client](https://docs.python.org/3.13/library/http.client.html) and [subprocess](https://docs.python.org/3.13/library/subprocess.html) (checked 1 December 2026).
+
 ### 12.4 Build, break and transfer
 
 **Predict and reproduce (20 minutes).** Run each mode, save its JSON report and check the exit status (echo $? in macOS shells, $LASTEXITCODE in PowerShell). Explain why a rejected proposal can still leave a correct case. Acceptance: reproduce the table and identify the four exact unchecked failures.
