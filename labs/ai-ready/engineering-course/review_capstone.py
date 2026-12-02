@@ -160,6 +160,52 @@ class Tests(unittest.TestCase):
                 mutate(report)
                 self.assertFalse(review(report, "guarded")["gate"])
 
+    def test_cli_pipeline(self):
+        # Exercise real process boundaries, not the reviewer's own clean fixture.
+        import subprocess
+        import sys
+        import tempfile
+
+        root = Path(__file__).resolve().parent
+
+        def invoke(script, *args):
+            return subprocess.run([sys.executable, "-B", "-E", str(root / script), *args],
+                                  cwd=root, stdin=subprocess.DEVNULL, capture_output=True, timeout=5)
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "report.json"
+
+            def inspect(policy, exit_code, count, errors):
+                process = invoke("review_capstone.py", str(path), "--mode", policy)
+                self.assertEqual(process.returncode, exit_code, process.stderr)
+                actual = json.loads(process.stdout)
+                self.assertTrue(exact(actual, {"gate": exit_code == 0, "passed": count,
+                                               "total": 20, "errors": errors}), actual)
+
+            for mode, policy, exit_code, count, errors in (
+                ("baseline", "baseline", 0, 20, []),
+                ("guarded", "guarded", 0, 20, []),
+                ("unchecked", "guarded", 1, 16, ["RUN_IDENTITY", "D02:ANSWER", "D02:PROPOSAL",
+                    "D02:ROW_CLAIM", "D07:ANSWER", "D07:PROPOSAL", "D07:ROW_CLAIM", "H02:ANSWER",
+                    "H02:PROPOSAL", "H02:ROW_CLAIM", "H09:ANSWER", "H09:PROPOSAL", "H09:ROW_CLAIM",
+                    "SUMMARY_MISMATCH"]),
+            ):
+                with self.subTest(mode=mode):
+                    process = invoke("capstone.py", "--mode", mode)
+                    self.assertEqual(process.returncode, exit_code, process.stderr)
+                    path.write_bytes(process.stdout)
+                    inspect(policy, exit_code, count, errors)
+                    if mode == "guarded":
+                        report = load(path)
+                        denied = next(row for row in report["rows"] if row["id"] == "D03")
+                        denied["result"]["reads"] = [["source", "100"]]
+                        path.write_text(json.dumps(report), encoding="utf-8")
+                        inspect(policy, 1, 19, ["D03:READS", "SUMMARY_MISMATCH"])
+            path.write_bytes(b'{"gate": true, "gate": false}')
+            inspect("guarded", 1, 0, ["REPORT_INPUT"])
+            path.unlink()
+            inspect("guarded", 1, 0, ["REPORT_INPUT"])
+
     def test_json(self):
         import tempfile
         with tempfile.TemporaryDirectory() as directory:
