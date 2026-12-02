@@ -11,6 +11,12 @@ links:
     url: "https://www.credly.com/users/d-kharlanau"
     descriptor: "Public digital credentials and badges."
     icon: "C"
+  - id: accredible
+    label: "Accredible"
+    handle: "Accredible"
+    url: "https://www.credential.net/profile/dzmitryikharlanau546809/wallet"
+    descriptor: "Digital credential wallet."
+    icon: "A"
   - id: x
     label: "X"
     handle: "@dkharlanau"
