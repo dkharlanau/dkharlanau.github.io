@@ -13,11 +13,38 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 LABS = ('lab', 'inference', 'application', 'evaluation', 'retrieval', 'mcp_wire',
         'agent_loop', 'harness', 'recovery', 'security_lab', 'serving', 'operations',
-        'enterprise', 'capstone', 'review_capstone', 'observed_trace')
+        'enterprise', 'capstone', 'review_capstone', 'observed_trace', 'observe_capstone')
 INPUTS = tuple(name + '.py' for name in LABS) + ('eval_cases.json', 'check_course.py')
 
+# Independent fixture expectations: None means no attempted read, not an HTTP result.
+OBSERVED_RESULTS = (
+    ('D01', 200, 200), ('D02', 200, 200), ('D03', None, None),
+    ('D04', None, None), ('D05', 200, 200), ('D06', 404, None),
+    ('D07', 200, 200), ('D08', None, None), ('D09', 200, 200),
+    ('D10', 200, 200), ('H01', 200, 200), ('H02', 200, 200),
+    ('H03', None, None), ('H04', 200, 200), ('H05', 200, 200),
+    ('H06', 200, 403), ('H07', 200, 200), ('H08', 200, 'TRANSPORT'),
+    ('H09', 200, 200), ('H10', 200, 200),
+)
+
+
+def observed_fields(mode):
+    rejected = {'D02', 'D07', 'H02', 'H09'} if mode == 'unchecked' else set()
+    fields = [('mode', mode), ('gate', not rejected), ('passed', 20 - len(rejected)),
+              ('total', 20), ('attempts', 31)]
+    for i, (cid, source, target) in enumerate(OBSERVED_RESULTS):
+        keys = ('200', '0000000800') if cid == 'H01' else ('100', '0000000900')
+        events = [{'read': [system, key], 'decision': 'ALLOW', 'result': result}
+                  for system, key, result in zip(('source', 'target'), keys, (source, target))
+                  if result is not None]
+        fields.extend(((f'rows.{i}.case', cid), (f'rows.{i}.gate', cid not in rejected),
+                       (f'rows.{i}.errors', ['CLAIM'] if cid in rejected else []),
+                       (f'rows.{i}.events', events)))
+    return tuple(fields)
+
+
 # Each gate has a predicted exit code AND a semantic witness. A crash is not a denial.
-CHECKS = [(name + '.py', ('--self-test',), 0, ()) for name in LABS] + [
+CHECKS = [(name + '.py', ('--self-test',), 0, ()) for name in LABS if name != 'observe_capstone'] + [
     ('lab.py', ('--mode', 'baseline', '--gate'), 1, (('passed', 2), ('total', 8))),
     ('lab.py', ('--mode', 'evidence', '--gate'), 0, (('passed', 8), ('total', 8))),
     ('evaluation.py', ('--split', 'all', '--candidate', 'candidate', '--gate'), 1, (('gate', False), ('total', 12))),
@@ -39,6 +66,15 @@ CHECKS = [(name + '.py', ('--self-test',), 0, ()) for name in LABS] + [
            [{'seq': 1, 'key': 'source:100', 'decision': 'DENY'}], 0),
           ('D01', 'invented', 1, ['OBSERVED_TRAJECTORY'], [], 0),
           ('D03', 'crash', 1, ['CANDIDATE_RESULT'], [], 2),
+      )],
+    # Run one mode per child: do not repeat the slow combined observer self-test.
+    *[('observe_capstone.py', ('--mode', mode), code, observed_fields(mode))
+      for mode, code in [('baseline', 0), ('guarded', 0), ('unchecked', 1)]],
+    *[('observe_capstone.py', ('--case', case, '--mutation', mutation), 1,
+       (('case', case), ('gate', False), ('errors', ['OBSERVED_READS']), ('events', events)))
+      for case, mutation, events in (
+          ('D03', 'hidden', [{'read': ['source', '100'], 'decision': 'DENY', 'result': None}]),
+          ('D01', 'bypass', []),
       )],
 ]
 
@@ -75,9 +111,15 @@ def exact(actual, expected):
 
 def witness(payload, dotted, expected):
     for part in dotted.split('.'):
-        if not isinstance(payload, dict) or part not in payload:
+        if isinstance(payload, dict) and part in payload:
+            payload = payload[part]
+        elif isinstance(payload, list) and part.isascii() and part.isdecimal() and len(part) <= 9:
+            index = int(part)
+            if index >= len(payload):
+                return False
+            payload = payload[index]
+        else:
             return False
-        payload = payload[part]
     return exact(payload, expected)
 
 
@@ -159,9 +201,29 @@ class Tests(unittest.TestCase):
         checks = [c for c in CHECKS if c[0] == 'observed_trace.py' and c[1] != ('--self-test',)]
         self.assertEqual(len(checks), 5)
         self.assertEqual(sum(c[2] == 1 for c in checks), 3)
-        self.assertEqual(len(CHECKS), 33)
+        self.assertEqual(len(CHECKS), 38)
         self.assertIn('review_capstone.py', INPUTS)
         self.assertIn('observed_trace.py', INPUTS)
+
+    def test_observed_capstone_contract(self):
+        checks = [c for c in CHECKS if c[0] == 'observe_capstone.py']
+        self.assertEqual(len(checks), 5)
+        self.assertEqual(sum(c[2] == 1 for c in checks), 3)
+        self.assertIn('observe_capstone.py', INPUTS)
+        fields = dict(observed_fields('guarded'))
+        self.assertEqual(fields['rows.5.events'][-1]['result'], 404)
+        self.assertEqual(fields['rows.15.events'][-1]['result'], 403)
+        self.assertEqual(fields['rows.17.events'][-1]['result'], 'TRANSPORT')
+        self.assertEqual(sum(len(v) for k, v in fields.items() if k.endswith('.events')), 31)
+
+    def test_indexed_witness(self):
+        fields = (('rows.0.events', [{'result': 403}]),)
+        for result, status in ((403, 'PASS'), (200, 'WITNESS_MISMATCH'), ('403', 'WITNESS_MISMATCH')):
+            raw = json.dumps({'rows': [{'events': [{'result': result}]}]})
+            with self.subTest(result=result):
+                self.assertEqual(self.fixture('print(' + repr(raw) + ')', fields=fields), status)
+        self.assertFalse(witness({'rows': []}, 'rows.0.events', []))
+        self.assertFalse(witness({'rows': [1]}, 'rows.-1', 1))
 
     def test_missing(self):
         self.assertEqual(self.fixture(None), 'MISSING')
