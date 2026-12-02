@@ -143,24 +143,38 @@ Cyber tempo describes how quickly a security team can move from a new security s
 
 The pressure is not just about faster discovery. Security teams also need enough capacity to validate findings, assign priorities, coordinate fixes, and confirm the outcome.
 
+### From a signal to a verified outcome
+
+A security alert is a hypothesis to assess, not proof of a vulnerability or proof of protection. The following five-stage model describes the work that turns it into an accountable security decision. In practice, teams may repeat stages as new evidence appears.
+
 ```text
-code change / scanner finding / advisory
- -> validate and remove duplicates
- -> prioritize using business and exposure context
- -> assign an accountable owner
- -> prepare and review the fix
- -> test and deploy through approved controls
- -> revalidate and record the evidence
+FIND -> VALIDATE -> TEST -> REMEDIATE -> PROVE
+                      ^          |         |
+                      +-- retest-+         |
+                      +--- unresolved -----+
 ```
 
-A faster scanner helps only if discovery is the constraint. If engineering teams already have more validated issues than they can fix, another scanner may increase the backlog rather than reduce exposure.
+- **Find:** capture a candidate issue from an approved scanner, code review, advisory, or report. Record its source, affected asset and version.
+- **Validate:** establish whether the issue applies to the deployed environment. Consider reachability, existing controls, potential impact, and business criticality. Deduplicate, prioritize, and identify an owner. Record what is confirmed and what remains uncertain.
+- **Test:** gather the strongest evidence allowed by the agreed scope, using an approved isolated environment or authorized checks. Define a test for the security behavior and the normal behavior that must remain unchanged.
+- **Remediate:** prepare a targeted patch, dependency update, configuration change or mitigation. Engineering reviews the change, runs relevant tests and releases it through existing controls.
+- **Prove:** connect the original finding to the accepted change, test results, actual deployed version and revalidation evidence. A documented mitigation or risk acceptance is not the same as a verified fix.
 
-### Find the bottleneck before selecting AI
+The handoff between stages should carry the evidence needed by the next owner. Do not treat an AI-generated finding as accepted, a proposed patch as merged, or a merged patch as deployed and verified.
 
-- **Growing unreviewed backlog:** measure incoming findings, review throughput, and the age of pending items. Start with deduplication and evidence enrichment if review is the constraint.
-- **Low trust in scanner output:** compare AI-assisted triage with human-reviewed examples, including both real findings and false positives. Do not let the model silently suppress findings.
-- **Validated findings waiting for fixes:** identify the engineering owner, change window, test coverage, and deployment dependencies. AI may prepare a patch, but the approved review and release process owns the change.
-- **Weak closure evidence:** connect the finding, affected version, reviewed change, regression test, deployed version, and revalidation result. A closed ticket alone does not prove the risk was removed.
+### Four kinds of latency
+
+A faster scanner helps when discovery is the constraint. Otherwise, new findings may accumulate at the next stage. Use timestamps and review outcomes from the existing workflow to locate the actual delay.
+
+**Validation latency.** AppSec receives more signals than it can assess. Measure time from intake to reviewed disposition, duplicate rate, and reviewer agreement. AI can correlate findings and collect authorized source evidence, but a reviewer owns the disposition.
+
+**Remediation latency.** Engineering has accepted issues but cannot deliver safe fixes quickly. Measure time from acceptance to reviewed and released correction. AI can prepare a small change and relevant tests; engineering still owns correctness, regression risk and release.
+
+**Evidence latency.** A correction may be released before the security record is complete. Measure the gap between deployment and accepted closure evidence. Connect the finding ID, change reference, version, validation method, reviewer and residual risk. Do not manufacture evidence or equate a closed ticket with a removed vulnerability.
+
+**Handoff latency.** Work waits between security, engineering and governance teams because ownership, acceptance criteria or priority are unclear. Measure waiting time at each transfer, reassignment and rejected handoffs. Improve routing and the definition of done before adding another tool.
+
+These delays can overlap. Separate processing time from waiting time rather than summing overlapping intervals. Security owns finding validation and prioritization under the local policy; engineering owns the change; governance defines acceptable evidence and risk decisions with the accountable business owner. Leadership needs a view of remaining exposure and verified progress, not just activity counts.
 
 ### A small capacity example
 
@@ -174,7 +188,27 @@ In September 2026, OpenAI reported that GPT-6 Astra met the Critical cybersecuri
 
 For a first pilot, choose one authorized repository or backlog slice, keep analysis read-only or limited to preparing changes, and name the security and engineering reviewers. Set a baseline and a stop rule before starting. Use the existing ticketing and CI/CD systems for decisions and evidence. The goal is shorter time to a defensible security outcome, not a higher count of AI-generated findings.
 
-**Practice:** An AI pilot doubles review throughput, but the high-priority remediation backlog still grows. What should the next investment address? Identify the bottleneck, who owns it, and what evidence would justify expanding the pilot.
+### Daybreak and Codex Security: three architectural layers
+
+Daybreak is OpenAI's defensive cybersecurity product suite for owned or explicitly authorized assets. It is useful to explain its design through three layers rather than position it as another scanner or a single model. This is a conceptual architecture, not a claim about the provider's private implementation.
+
+1. **Model reasoning:** interpret code and security context, compare plausible explanations, and prepare evidence-backed recommendations. Model output is a candidate judgment, not authority.
+2. **Engineering harness:** provide the bounded workspace where the agent interacts with repositories, files, tools and tests. The Codex layer connects reasoning to engineering work; access policy, environment isolation and change controls must still be enforced.
+3. **Security workflows:** combine repeatable discovery, validation, reporting, patch preparation and verification into a reviewable process. Codex Security is an example of this layer. It complements existing scanners, ticketing and CI/CD rather than becoming the default system of record.
+
+Across these layers, the enterprise must govern context, runtime permissions and observability. The operating-model section below describes those boundaries in detail.
+
+### Choose an entry point by workflow
+
+For an authorized branch or a small repository review, a local Daybreak plugin workflow may be suitable. For recurring cloud scans on connected GitHub repositories, consider Daybreak Defense Factory (the cloud scanning entry point for Codex Security). A focused pull request review or an approved CI integration may suit a team that wants to check new changes at delivery time rather than review its whole backlog.
+
+Select the surface after identifying the workflow bottleneck, approved repository, data handling rules, review owner and evidence needs. A local scan does not by itself guarantee that all processing or data stays on the device. Cloud repository access, billing, availability and trusted-access eligibility must be checked independently. Do not infer approval for advanced capabilities from access to ordinary security workflows.
+
+The customer retains responsibility for authorizing scope, validating findings, accepting changes, releasing software, and recording risk decisions. Neither Daybreak nor another AI workflow can guarantee complete vulnerability coverage or safe autonomous remediation.
+
+**Product references (checked 2 Dec 2026):** [OpenAI — Daybreak overview and trusted access](https://help.openai.com/en/articles/20001258-openai-daybreak-trusted-access), [Codex Security](https://help.openai.com/en/articles/20001107-codex-security), [AI for cybersecurity teams](https://openai.com/business/solutions/cybersecurity/). Product names and availability may change; the architectural distinction and customer control requirements remain useful independently of the provider.
+
+**Practice:** An AI pilot doubles review throughput, but the high-priority remediation backlog still grows. Several patches are merged, yet the security dashboard still shows the findings as open. Distinguish remediation latency from evidence latency: what timestamps, deployed versions and review records would you inspect? Decide whether to improve engineering capacity, the handoff, closure evidence, or a combination. Explain what would justify expanding the pilot.
 
 **Public sources:** [OpenAI — Path to Astra: critical capabilities and frontier safeguards](https://openai.com/index/path-to-astra/) (1 Sep 2026; provider assessment); [NIST SP 800-218 — Secure Software Development Framework v1.1](https://csrc.nist.gov/pubs/sp/800/218/final) (Feb 2022; secure development and vulnerability response). The capacity example and workflow recommendations are illustrative engineering guidance.
 
