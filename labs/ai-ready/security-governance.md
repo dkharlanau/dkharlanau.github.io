@@ -206,11 +206,65 @@ Select the surface after identifying the workflow bottleneck, approved repositor
 
 The customer retains responsibility for authorizing scope, validating findings, accepting changes, releasing software, and recording risk decisions. Neither Daybreak nor another AI workflow can guarantee complete vulnerability coverage or safe autonomous remediation.
 
-**Product references (checked 2 Dec 2026):** [OpenAI — Daybreak overview and trusted access](https://help.openai.com/en/articles/20001258-openai-daybreak-trusted-access), [Codex Security](https://help.openai.com/en/articles/20001107-codex-security), [AI for cybersecurity teams](https://openai.com/business/solutions/cybersecurity/). Product names and availability may change; the architectural distinction and customer control requirements remain useful independently of the provider.
+### Governed access: four independent decisions
+
+Cybersecurity analysis is dual-use: a legitimate defensive review in an approved environment may be unacceptable against a target outside that scope. A provider's approval, a customer's authorization and the application's permissions are separate controls.
+
+- **Asset authorization:** the accountable owner approves the defensive purpose, assets, environment, allowed activities and time boundary.
+- **Provider entitlement:** confirm the product, approved organization, identity, workspace or project and model eligibility. A model appearing in a catalog is not a grant of access.
+- **Execution permission:** enforce the allowed tools, repository access, read/write boundary and approval gates outside the model.
+- **Decision authority:** an authorized reviewer accepts the finding or risk disposition; engineering accepts the change and follows the release process. Record the reviewer, evidence and final decision in the approved system of record.
+
+All four must be satisfied for the proposed activity. Approval at one layer cannot substitute for another. If authorization is missing, stop the activity; if a technical permission is missing, resolve it through the responsible owner rather than expanding access informally.
+
+#### Daybreak access is product- and model-specific
+
+As of 2 Dec 2026, OpenAI describes Trusted Access (Daybreak Access) as an approval-based program. Standard secure development tasks can be appropriate without specialized model access. Blue supports approved defensive use; Red requires additional organizational approval for advanced authorized work. For GPT-6 Astra, Blue alone does not change its standard safeguards. Red eligibility for GPT-5.6 Cyber is not the same as provisioned access; GPT-6 Cyber also needs separate model approval. No tier removes all safeguards.
+
+Codex Security Cloud includes Blue for its own workflows; this is not entitlement to other surfaces or API use. Ordinary Trusted Access is limited to approved internal work. Customer-facing cybersecurity engagements require the separate partner route, with model access remaining under the approved partner's control. Neither program grants asset authorization or special data-retention terms. Confirm current eligibility and terms with official OpenAI documentation and the account owner; do not promise a particular model or access path.
+
+For a Defense Factory pilot, ask the workspace administrator to confirm user access and separate scan-administration rights. Enterprise and Edu users need both Codex Cloud and Codex Security permissions. The repository owner confirms the connection and scope, AppSec provides review capacity, and the budget owner confirms token-based scan funding and who can stop scans. Existing customers must opt in to paid scanning; scanning pauses without funding.
+
+**Product references (checked 2 Dec 2026):** [Trusted Access](https://help.openai.com/en/articles/20001258-openai-daybreak-trusted-access), [Enterprise onboarding](https://help.openai.com/en/articles/20001261-enterprise-daybreak-onboarding), [Codex Security](https://help.openai.com/en/articles/20001107-codex-security), [Team access controls](https://help.openai.com/en/articles/20001531-openai-daybreak-set-up-access-for-your-team), [Daybreak Cyber Partner Program](https://openai.com/index/putting-frontier-cyber-models-in-more-trusted-hands/). These are dated product facts, not a stable entitlement matrix.
 
 **Practice:** An AI pilot doubles review throughput, but the high-priority remediation backlog still grows. Several patches are merged, yet the security dashboard still shows the findings as open. Distinguish remediation latency from evidence latency: what timestamps, deployed versions and review records would you inspect? Decide whether to improve engineering capacity, the handoff, closure evidence, or a combination. Explain what would justify expanding the pilot.
 
 **Public sources:** [OpenAI — Path to Astra: critical capabilities and frontier safeguards](https://openai.com/index/path-to-astra/) (1 Sep 2026; provider assessment); [NIST SP 800-218 — Secure Software Development Framework v1.1](https://csrc.nist.gov/pubs/sp/800/218/final) (Feb 2022; secure development and vulnerability response). The capacity example and workflow recommendations are illustrative engineering guidance.
+
+## Qualify a defensive AI opportunity
+
+Before designing an evaluation, establish whether the customer has a specific security problem, an authorized scope and an owner who can judge the result. General interest in AI or a request for a powerful model is not enough.
+
+Ask three questions:
+
+1. Where does the work originate: static application security testing (SAST), software composition analysis (SCA), code reviews, advisories or incident findings?
+2. At which step does work wait, and what records support that conclusion?
+3. What measured change would be valuable, and which safety or quality conditions must remain intact?
+
+A qualification hypothesis connects those answers. For example, a synthetic team has a noisy SCA backlog for one owned service. Developers repeatedly reject tickets because affected-version evidence is missing. Test whether evidence enrichment reduces disputed tickets and review time on a small approved sample, without increasing incorrect suppressions. This is a hypothesis, not an established result.
+
+### Map stakeholders to decisions and evidence
+
+Job titles vary. Identify who can make each decision and what they need to see before making it.
+
+- **CISO / security leadership:** exposure and risk decisions; evidence of material risk reduction, exceptions, residual risk and controlled use.
+- **AppSec:** finding disposition and priority; source context, affected versions, authorized validation results and uncertainty.
+- **DevSecOps:** placement in the SDLC; compatibility with pull requests, CI gates, error handling, and acceptable delivery latency.
+- **Security engineering:** technical control design; tool scopes, identity, isolation, telemetry, retention and system-of-record integration.
+- **Engineering leadership:** remediation capacity and acceptance; actionable work items, regression results, release impact and change ownership.
+- **Asset owner, governance and administrators:** scope authorization, evidence policy, actual product and repository permissions; include the budget owner for paid workflows.
+
+Human review is a control point only when the reviewer has the authority, evidence, time and ability to reject or stop the action. Do not design a nominal approval step that automatically accepts a patch or closes a finding.
+
+### Route the opportunity before proposing an evaluation
+
+- **Strong fit:** the signal, bottleneck, approved asset, accountable reviewer and success measure are clear. Define a bounded evaluation charter next; strong fit does not mean permission to start.
+- **Needs clarification:** a plausible workflow exists but the owner, boundary, evidence or baseline is missing. Ask the responsible person to resolve the gap before selecting a product path.
+- **Escalate:** live or production testing, critical infrastructure, advanced testing, unclear ownership, unusual integration requirements or special access/data terms need the relevant customer security, architecture, legal or provider specialists. Until approved boundaries are established, do not proceed with the sensitive activity.
+
+**A first-conversation record:** workflow and signal source; bottleneck and observed evidence; asset/environment and authorization status; owner and reviewer; expected outcome and guardrails; missing decisions, assigned owners and next step. Use this record to feed the bounded evaluation charter below, not to replace it.
+
+**Practice:** A customer has a clear repository review problem and requests advanced model access, but the repository owner has not approved the scope. Explain why the opportunity may be valuable but the evaluation must pause. Identify the owner who can resolve the blocker and the evidence required to restart.
 
 {% include labs/ai-ready/security-case-reading.html %}
 
