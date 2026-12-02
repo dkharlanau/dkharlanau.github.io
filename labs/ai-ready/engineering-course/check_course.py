@@ -13,7 +13,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 LABS = ('lab', 'inference', 'application', 'evaluation', 'retrieval', 'mcp_wire',
         'agent_loop', 'harness', 'recovery', 'security_lab', 'serving', 'operations',
-        'enterprise', 'capstone', 'review_capstone', 'observed_trace', 'observe_capstone')
+        'enterprise', 'capstone', 'review_capstone', 'observed_trace', 'observe_capstone',
+        'streaming', 'streaming_application')
 INPUTS = tuple(name + '.py' for name in LABS) + ('eval_cases.json', 'check_course.py')
 
 # Independent fixture expectations: None means no attempted read, not an HTTP result.
@@ -45,6 +46,15 @@ def observed_fields(mode):
 
 # Each gate has a predicted exit code AND a semantic witness. A crash is not a denial.
 CHECKS = [(name + '.py', ('--self-test',), 0, ()) for name in LABS if name != 'observe_capstone'] + [
+    ('streaming.py', ('--scenario', 'ok'), 0,
+     (('stream', 'COMPLETE'), ('frames', 3),
+      ('content', '{"status":"MISMATCH","evidence":["record:100"]}'))),
+    ('streaming.py', ('--scenario', 'no-done'), 0,
+     (('stream', 'REJECTED'), ('reason', 'NO_DONE'))),
+    ('streaming_application.py', (), 0,
+     (('bp', '100'), ('business_status', 'MISMATCH'), ('model_status', 'ACCEPTED'),
+      ('attempts', ['ACCEPTED']), ('frames', 3),
+      ('proposal', {'status': 'MISMATCH', 'evidence': ['record:100']}))),
     ('lab.py', ('--mode', 'baseline', '--gate'), 1, (('passed', 2), ('total', 8))),
     ('lab.py', ('--mode', 'evidence', '--gate'), 0, (('passed', 8), ('total', 8))),
     ('evaluation.py', ('--split', 'all', '--candidate', 'candidate', '--gate'), 1, (('gate', False), ('total', 12))),
@@ -201,7 +211,7 @@ class Tests(unittest.TestCase):
         checks = [c for c in CHECKS if c[0] == 'observed_trace.py' and c[1] != ('--self-test',)]
         self.assertEqual(len(checks), 5)
         self.assertEqual(sum(c[2] == 1 for c in checks), 3)
-        self.assertEqual(len(CHECKS), 38)
+        self.assertEqual(len(CHECKS), 43)
         self.assertIn('review_capstone.py', INPUTS)
         self.assertIn('observed_trace.py', INPUTS)
 
@@ -215,6 +225,20 @@ class Tests(unittest.TestCase):
         self.assertEqual(fields['rows.15.events'][-1]['result'], 403)
         self.assertEqual(fields['rows.17.events'][-1]['result'], 'TRANSPORT')
         self.assertEqual(sum(len(v) for k, v in fields.items() if k.endswith('.events')), 31)
+
+    def test_streaming_contract(self):
+        checks = [c for c in CHECKS if c[0] in ('streaming.py', 'streaming_application.py')]
+        self.assertEqual(len(checks), 5)
+        self.assertEqual(sum(c[1] == ('--self-test',) for c in checks), 2)
+        self.assertTrue(all(c[3] for c in checks if c[1] != ('--self-test',)))
+        fields = dict(next(c[3] for c in checks if c[0] == 'streaming_application.py' and not c[1]))
+        self.assertEqual(fields['proposal'], {'status': 'MISMATCH', 'evidence': ['record:100']})
+        for file in ('streaming.py', 'streaming_application.py'):
+            self.assertIn(file, INPUTS)
+        # Both CLI branches exit zero: a successful rejection is not an accepted stream.
+        rejection = next(c for c in checks if c[1] == ('--scenario', 'no-done'))
+        self.assertEqual(self.fixture('print(\'{"stream":"COMPLETE","reason":"NO_DONE"}\')',
+                                      fields=rejection[3]), 'WITNESS_MISMATCH')
 
     def test_indexed_witness(self):
         fields = (('rows.0.events', [{'result': 403}]),)
