@@ -7,7 +7,7 @@ status: needs_verification
 verified: false
 robots: noindex,follow
 sitemap: false
-last_modified_at: 2026-12-01
+last_modified_at: 2026-12-02
 hide_global_cta: true
 tags: [ai, engineering, learning, agents, evals]
 career_impact: mapped
@@ -142,6 +142,40 @@ Complete these tasks before looking at the answers. Keep a short journal: predic
 ### 1.6 Optional: observe a real model
 
 Use an already installed trusted local model. Ask three times: “The source value is 1. The target value is unknown. Is this a mismatch?” Repeat with a precise instruction to abstain when evidence is incomplete. Record exact model tag, runtime version, prompt, settings, output and elapsed time. Compare only the observed runs and keep the sample-size limitation visible. Do not send customer data. The experiment is assigned, not executed in this draft. Module 2 will introduce the actual HTTP response contract and module 9 will add serving measurements.
+
+#### 1.6.1 Optional deep dive: train a tiny decoder and catch its confident error
+
+The previous experiment supplied invented scores. Can a network actually learn those scores and still fail? Download [tiny_decoder.py](../tiny_decoder.py), which trains a real, small causal neural decoder from random weights on synthetic migration pairs. It is not a pretrained LLM, a production tokenizer or a serving benchmark. Keep the standard-library core path if you do not want to install PyTorch.
+
+A row is five hand-assigned token IDs: BOS, source value, target value, status, EOS. Fourteen known pairs are used for training; (3,3) and (2,3) are withheld. UNKNOWN targets are not present in training. The model has token and position embeddings, two attention heads, a small feed-forward layer and an output projection to ten logits. During training, the input is the row without EOS and the target is the row shifted one position to the left. Cross entropy compares each position's logits to its next token; backpropagation updates the weights. A triangular attention mask blocks future positions, including the correct status that would otherwise leak into earlier positions.
+
+During inference, only BOS, source and target are supplied. The network computes new scores with frozen weights, selects a token by argmax, appends it and performs another forward pass to generate EOS. This simple implementation recomputes the full prefix rather than using a KV cache. The separate exact gate compares the two generated tokens with the deterministic rule; the gate is not part of the decoder.
+
+**Run it.** Python 3.13.5 and PyTorch 2.10.0+cpu were used for the recorded experiment. Create an isolated environment if PyTorch is not installed. On macOS use `python3 -m venv .venv`, then `.venv/bin/python -m pip install torch==2.10.0` and `.venv/bin/python tiny_decoder.py --self-test`. On Windows use `py -3 -m venv .venv`, then `.venv\Scripts\python.exe -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu` and `.venv\Scripts\python.exe tiny_decoder.py --self-test`. Use the same interpreter to run `tiny_decoder.py` without arguments for the JSON report. Package installation needs network access; the experiment itself needs no downloaded model, credentials or network. It runs on CPU with one thread.
+
+**Predict before running:** if training acceptance reaches 14/14, must the model accept both withheld pairs? What status can it learn for UNKNOWN if training never contains that token or INSUFFICIENT as a target?
+
+| Split | Observed accepted | What the result tells us |
+| --- | ---: | --- |
+| Training, before fitting | 0/14 | Random weights, no learned task behavior |
+| Training, after 160 updates | 14/14 | Fits the observed examples |
+| Two withheld known pairs | 1/2 | (3,3) incorrectly generated MISMATCH then EOS |
+| Missing target (out of training distribution) | 0/4 | Every output was MISMATCH then EOS, rejected by exact gate |
+
+Observed on 2 December 2026: 2,602 parameters; first and last training-step loss 2.4471 and 0.6598. The wrong (3,3) prediction had a selected-token probability rounded to 1.0000. It is not calibrated confidence or proof of a mismatch. The two withheld pairs are public and tiny, not a blind holdout or a statistical estimate of LLM reliability. Seeded results can differ across platforms and releases; compare the behavior and record differences rather than editing the tests to hide them.
+
+**Break/fix:** replace `attn_mask=mask` with `attn_mask=None` and run the four tests. The causal test changes a future status while keeping the first three IDs unchanged. With the mask removed it failed on all 30 compared logits in this run; the training acceptance test also failed (13/14). Restore the mask and confirm four passing tests. The causal test is stronger evidence for the mask than a training score.
+
+**Transfer:** design a new synthetic inventory task with a missing counted quantity. Hold out at least one known equal pair and one missing-input group before training. Extend the training data in a separate experiment to include missing values, retain an untouched test set and compare the results. Explain in English why a low loss and high token probability cannot authorize a stock adjustment. Acceptance: reproduce the four original tests, demonstrate the mask regression, report training and untouched test results separately, and retain the exact missing-evidence rule outside the model.
+
+<details>
+<summary>Hints and reference reasoning (after attempting)</summary>
+
+<p>The mask test changes the future suffix but compares only the unchanged prefix. A causal decoder must produce the same earlier logits within numerical tolerance. Adding missing-value examples may improve generalization but is not a reason to remove the exact gate. For the new task, reserve combinations that never appear in fitting and report them separately from the training rows. Use the neural model only for a genuinely uncertain task; comparing two known quantities is cheaper and exact in normal code.</p>
+
+</details>
+
+Sources checked 2 December 2026: [PyTorch 2.10 attention mask](https://docs.pytorch.org/docs/2.10/generated/torch.nn.MultiheadAttention.html), [cross-entropy loss](https://docs.pytorch.org/docs/2.10/generated/torch.nn.CrossEntropyLoss.html), [reproducibility](https://docs.pytorch.org/docs/2.10/notes/randomness.html) (updated 3 October 2025). This optional example measures actual training and inference of a small network, not pretrained model quality, provider latency, token billing or hardware capacity.
 
 ### 1.7 Prove you can explain it
 
