@@ -90,6 +90,52 @@ class Tests(unittest.TestCase):
         self.assertEqual(bounded["attempts"], ["HTTP_503"] * 3)
         self.assertEqual(bounded["model_status"], "REJECTED")
 
+    def test_server_counted_recovery(self):
+        for enabled, expected in ((False, [503]), (True, [503, 200])):
+            observed = []
+            with streaming.server(b'', responses=[(503, b'unavailable'), (200, streaming.GOOD)],
+                                  observed=observed) as port:
+                result = run("100", "scripted", port, attempts=2 if enabled else 1,
+                             retry_fixture=enabled)
+            self.assertEqual(observed, expected)
+            self.assertEqual(result["attempts"], ["HTTP_503", "ACCEPTED"] if enabled else ["HTTP_503"])
+            self.assertEqual("proposal" in result, enabled)
+            self.assertEqual(result["business_status"], "MISMATCH")
+
+    def test_recovery_does_not_bypass_validation(self):
+        wrong = streaming.frame('{"status":"MATCH","evidence":["record:100"]}', done=True)
+        observed = []
+        with streaming.server(b'', responses=[(503, b'unavailable'), (200, wrong), (200, streaming.GOOD)],
+                              observed=observed) as port:
+            result = run("100", "scripted", port, attempts=3, retry_fixture=True)
+        self.assertEqual(observed, [503, 200])
+        self.assertEqual(result["attempts"], ["HTTP_503", "SEMANTIC_MISMATCH"])
+        self.assertNotIn("proposal", result)
+        self.assertEqual(result["business_status"], "MISMATCH")
+
+    def test_slow_drip_versus_total_deadline(self):
+        # Each write is 0.25 s apart; the full response takes over 3 s.
+        # The socket inactivity timeout is 2 s, so a direct read can finish.
+        observed = []
+        with streaming.server(streaming.GOOD, observed=observed, interval=0.25) as port:
+            start = time.monotonic()
+            content, frames = streaming.fetch({}, port)
+            self.assertGreater(time.monotonic() - start, 3)
+        self.assertEqual((content, frames), (streaming.PROPOSAL, 3))
+        self.assertEqual(observed, [200])
+
+        observed = []
+        with streaming.server(streaming.GOOD, observed=observed, interval=0.25) as port:
+            start = time.monotonic()
+            result = run("100", "scripted", port, seconds=1.5, attempts=3, retry_fixture=True)
+            elapsed = time.monotonic() - start
+        self.assertEqual(observed, [200])
+        self.assertEqual(result["attempts"], ["DEADLINE"])
+        self.assertNotIn("proposal", result)
+        self.assertEqual(result["business_status"], "MISMATCH")
+        # Broad diagnostic bound; excludes fixture shutdown, not a real-time SLA.
+        self.assertLess(elapsed, 3)
+
     def test_deadline_rejects_late_output(self):
         from unittest.mock import patch
         with patch(__name__ + ".attempt", return_value={"proposal": {}, "frames": 1}), \
