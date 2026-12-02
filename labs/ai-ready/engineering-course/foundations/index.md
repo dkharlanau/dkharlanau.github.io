@@ -236,7 +236,7 @@ A socket timeout limits an individual blocking operation. It is not a complete w
 
 Our example makes one attempt. HTTP 503 may justify retrying a read-only inference operation if the application has an explicit time/cost budget and the server's retry guidance permits it. A POST is not automatically safe to repeat. If it performs a consequential write and its result is unknown, first reconcile the operation; do not copy an inference retry policy into an ERP update. See [RFC 9110, sections 9.2.2 and 10.2.3](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2), June 2022.
 
-With stream false, the example waits for the entire response. In streaming mode, local Ollama sends successive newline-delimited JSON objects. Partial content may look complete before generation finishes. Treat the chunks as provisional; assemble the content, verify termination, then parse and validate the final proposal. Do not execute tools from partial text. See [Ollama streaming](https://docs.ollama.com/api/streaming), checked 1 December 2026. The single-response adapter in application.py remains unchanged. The separate streaming lab below implements collection and framing; retries and a total deadline are still open exercises.
+With stream false, the example waits for the entire response. In streaming mode, local Ollama sends successive newline-delimited JSON objects. Partial content may look complete before generation finishes. Treat the chunks as provisional; assemble the content, verify termination, then parse and validate the final proposal. Do not execute tools from partial text. See [Ollama streaming](https://docs.ollama.com/api/streaming), checked 1 December 2026. The single-response adapter in application.py remains unchanged. The streaming labs below implement collection, application validation and a bounded client-side wait. Production retry policy and live runtime verification remain open.
 
 If a trusted local model is already installed, inspect its tag with ollama list, record the runtime version, then try:
 
@@ -288,9 +288,9 @@ Four unittest methods passed under Python 3.13.5 (15 fixture exchanges, includin
 
 A useful debugging discovery during development: using HTTPResponse.readline directly on the chunked response let the missing terminating chunk fixture pass incorrectly in this runtime. Replacing it with read1 and explicit newline assembly made that regression test pass. The lesson is to verify the behavior of a library at the failure boundary, not assume that a convenient reader guarantees all transport properties.
 
-COMPLETE is a transport/protocol outcome, **not** an accepted business proposal. As your integration exercise, connect fetch to the existing application adapter: use application.request_payload to construct the request, pass the returned text through application.parse, convert StreamFailure into application.Failure, and let application.run perform its existing validation. Do not replace decide or copy the comparator. The integration with application.py is a learner exercise, not a tested feature of this script.
+COMPLETE is a transport/protocol outcome, **not** an accepted business proposal. The next experiment connects fetch to the existing application parser and validator. It reuses decide rather than introducing another comparator.
 
-For a short structured decision, non-streaming often reduces complexity. Use streaming when provisional feedback or long generation justifies the extra state. Never publish a partial decision or run a tool from unfinished content. The socket timeout here does not enforce a total deadline: a slow stream can keep delivering data, and aborting the client does not establish that the server stopped inference or billing. Retries, end-to-end deadlines, live model behavior and usage accounting remain separate work.
+For a short structured decision, non-streaming often reduces complexity. Use streaming when provisional feedback or long generation justifies the extra state. Never publish a partial decision or run a tool from unfinished content. The socket timeout here does not enforce a total deadline: a slow stream can keep delivering data, and aborting the client does not establish that the server stopped inference or billing. The next experiment bounds client waiting; provider-side cancellation, production retry policy, live model behavior and usage accounting remain separate work.
 
 **Break/fix:** temporarily remove the final done check. Run the suite and identify the failing assertion. Restore it, then add a fixture that contains a valid proposal with a wrong business status. It should pass stream collection but fail application validation after integration. For an independent transfer, design the same boundary for a warehouse stock explanation interrupted after a plausible but unverified quantity.
 
@@ -300,6 +300,54 @@ For a short structured decision, non-streaming often reduces complexity. Use str
 <p>The no-done case must never expose content in the returned report. A correct terminal frame is necessary but not sufficient: both truncation tests must reject even if done is true. For the integration exercise, a wrong status must retain the deterministic business result and reject the model proposal. Explain in English why an HTTP chunk, a provider frame, a model token and an accepted decision are four different units. Repeat this explanation tomorrow without the diagram.</p>
 
 </details>
+
+#### 2.4.2 One deadline across attempts
+
+A streaming request sends a small frame every second. Each socket operation finishes in time, but the analyst's five-second budget expires. Increasing the socket timeout cannot solve this problem. The client needs a deadline shared by all attempts, including validation.
+
+Download [streaming_application.py](../streaming_application.py), [streaming.py](../streaming.py), [application.py](../application.py) and [lab.py](../lab.py) from the same revision. Python 3.10+; no packages. The supervisor reads the synthetic record once, computes the exact business status and starts a trusted child process. The child assembles the stream and passes the final text through the existing parser and validator. Only a successful, timely child result can be accepted.
+
+~~~text
+parent: record → deterministic status → monotonic deadline
+          → remaining budget → child → HTTP → assemble → validate
+          ← accepted proposal or explicit failure
+          → reject late result / stop / permitted retry within same budget
+~~~
+
+The parent uses time.monotonic rather than wall-clock time and passes the remaining budget to subprocess.run. If the wait expires, Python kills and waits for the child. The parent checks the deadline again before accepting any result. This is a bounded client-side wait and acceptance rule, not a hard real-time guarantee: process creation and cleanup can exceed the requested duration. The two-second socket inactivity timeout is still separate. Killing the client does not prove the inference server cancelled work. See [Python 3.13 subprocess timeout behavior](https://docs.python.org/3.13/library/subprocess.html#timeout-behavior), checked 2 December 2026.
+
+The default is one attempt, including with a real local model. The controlled fixture can permit up to three attempts on HTTP 503 alone, with no automatic retry of incomplete streams or wrong proposals. This deliberately narrow fixture has no Retry-After header and no external side effects. Do not use its immediate retry as a production default. A real retry policy needs an explicitly repeatable operation, provider guidance (including Retry-After), jitter/backoff, remaining deadline and a separately enforced cost budget. An attempt cap bounds call count, not billed tokens or server work. See [RFC 9110, sections 9.2.2 and 10.2.3](https://www.rfc-editor.org/rfc/rfc9110.html) (June 2022; checked 2 December 2026).
+
+Predict which results may contain a proposal, then run (Windows: py -3):
+
+~~~bash
+python3 streaming_application.py --self-test
+python3 streaming_application.py
+~~~
+
+| Condition | Observed test outcome |
+| --- | --- |
+| Complete and evidence-consistent | ACCEPTED; deterministic MISMATCH |
+| Complete but proposes MATCH | SEMANTIC_MISMATCH; no proposal |
+| Missing terminal frame, retry enabled | NO_DONE; one attempt |
+| Persistent 503, default policy | One rejected attempt |
+| Persistent 503, fixture retry enabled | Three rejected attempts |
+| Supervisor timeout / late result | DEADLINE; no proposal |
+
+Six unittest methods passed on Python 3.13.5, using the exact source files from the course. The first three methods use real loopback HTTP and child processes; the deadline tests include a real slow child and a controlled clock. They do not simulate a real model or establish server-side cancellation. The command without options returns MISMATCH, ACCEPTED and three frames. Removing the validation call caused the wrong-proposal test to fail (exit 1); restoring it made the test pass (exit 0).
+
+**Practice:** first reproduce that mutation without changing decide. Then write a fixture which returns 503 once and 200 next, with a counter at the server boundary, not only the client report. Add a slow-drip fixture with every read within the socket timeout but a duration beyond the total budget. Check that no proposal is accepted and that no additional attempt is started. Those two fixtures are extensions, not already executed tests.
+
+**Transfer:** a supplier quotation assistant receives a partial answer while a price lookup is still running. Design separate states for evidence, client timeout and unknown server work. Decide whether repeating the request can duplicate work or cost and how to confirm cancellation. Explain your choice in English, then review it again tomorrow.
+
+<details>
+<summary>Hints and acceptance criteria — deadline and retry</summary>
+
+<p>Use one absolute deadline, not a new five-second allowance for each attempt. A successful retry should have exactly two server requests and one validated proposal. A wrong proposal or unknown execution outcome must not trigger a blind retry. Preserve the independent business result and do not expose partial output. For real inference, record the runtime and model version, elapsed time, actual usage where available and the cancellation evidence; an absent usage field is unknown, not zero.</p>
+
+</details>
+
+Optional local run: after checking that the model is trusted, installed and not cloud-routed, use python3 streaming_application.py --ollama YOUR_INSTALLED_MODEL --seconds 30 --bp 100. This path is untested on Ollama in this draft; the socket inactivity limit remains two seconds. Do not use real customer data. For a short exact comparison, skip inference altogether.
 
 ### 2.5 Break and fix
 
