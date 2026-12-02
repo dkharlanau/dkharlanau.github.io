@@ -256,13 +256,86 @@ Job titles vary. Identify who can make each decision and what they need to see b
 
 Human review is a control point only when the reviewer has the authority, evidence, time and ability to reject or stop the action. Do not design a nominal approval step that automatically accepts a patch or closes a finding.
 
+### Avoid four discovery mistakes
+
+Executive sponsorship is not operational readiness. When a CISO wants fewer open risks before an audit, connect the objective to a particular workflow, a responsible team and a measurable outcome.
+
+A technically attractive tool is not a review process. Ask who can accept or reject a finding, who can approve the correction and whether those people have enough capacity.
+
+AppSec demand does not guarantee engineering adoption. Ask developers what makes a ticket actionable: affected version, supporting evidence, impact, proposed change, test expectations and ownership. Agree on acceptance criteria with both teams.
+
+An integration request is not a business case. Before connecting an AI workflow to CI/CD, identify the decision it should support and the authoritative place where that decision belongs. Start with non-blocking review until the evidence justifies a stronger gate.
+
+### Map the current security workflow
+
+Do not begin with a new tool inventory. Trace one representative finding across the existing process and identify what each system owns.
+
+**Inputs.** Static application security testing (SAST) analyzes code without running the application; dynamic application security testing (DAST) checks an authorized running application; software composition analysis (SCA) examines dependencies and their known risks. Secrets scanning, container and infrastructure-as-code checks, advisories, threat models, audit findings and incident reviews can also create work. Each input has a different evidence limit. A dependency alert alone does not establish that the vulnerable behavior is reachable in the deployed system.
+
+**Execution surfaces** are where investigation, tests, code changes and reviews happen. These may be repositories, pull requests, CI workers, local workspaces or approved test environments. A **system of record** owns the authoritative state or decision. It may be a vulnerability platform for finding disposition, Jira or ServiceNow for remediation ownership, a repository for reviewed changes, or a GRC (governance, risk and compliance) platform for accepted risk and closure evidence.
+
+An illustrative current-state map:
+
+```text
+SAST / SCA -> vulnerability register -> AppSec decision
+                     |                      |
+                     +--- finding ID -------+
+                                            |
+                                      Jira work item
+                                            |
+                                  repository / PR / CI
+                                            |
+                              release record + revalidation
+                                            |
+                             closure evidence / risk register
+```
+
+For every transfer, record the linking identifier, accountable owner, expected input/output, status change and evidence location. A ticket and a scanner alert may refer to the same issue but represent different states. Decide which system owns each state, how references remain linked, and who resolves discrepancies. Avoid a second competing source of truth in the AI application.
+
+Repository hosting is a design constraint: Daybreak Defense Factory cloud scans are documented for connected GitHub repositories. Do not assume the same cloud integration exists for GitLab or Bitbucket. Confirm the host, deployment and permitted data flow before selecting an execution surface. Sensitive reports or live-environment work need separate scope review; do not broaden testing to fill a proof gap.
+
+### Diagnose the delay with evidence
+
+Use the five-stage model above to identify a likely cause, then test it against workflow records. These are discovery hypotheses, not automatic diagnoses.
+
+- **Find:** duplicate alerts from several tools? Compare unique findings by asset and version against raw alert volume.
+- **Validate:** long review queues or disputed findings? Inspect time to disposition, reasons for rejection and missing context.
+- **Test:** no approved test environment or weak regression coverage? Check what validation is permitted, which tests exist and what remains unproven.
+- **Remediate:** actionable findings still wait? Inspect ownership, capacity, ticket acceptance, change windows and release dependencies.
+- **Prove:** patches are released but findings remain open? Compare deployed-version evidence, revalidation and closure decisions across systems.
+
+Define a metric at the affected stage and a guardrail at the next stage. For example, measure first-pass ticket acceptance as accepted handoffs divided by all reviewed handoffs, with unresolved items reported separately. Pair it with reviewer agreement on finding validity and the time engineers spend on rework. A higher acceptance rate is not useful if inaccurate findings are accepted. Define the sample, time window, inclusion criteria and baseline before comparing a pilot. Track a representative sample of rejected or suppressed findings to detect missed real issues.
+
 ### Route the opportunity before proposing an evaluation
 
 - **Strong fit:** the signal, bottleneck, approved asset, accountable reviewer and success measure are clear. Define a bounded evaluation charter next; strong fit does not mean permission to start.
 - **Needs clarification:** a plausible workflow exists but the owner, boundary, evidence or baseline is missing. Ask the responsible person to resolve the gap before selecting a product path.
 - **Escalate:** live or production testing, critical infrastructure, advanced testing, unclear ownership, unusual integration requirements or special access/data terms need the relevant customer security, architecture, legal or provider specialists. Until approved boundaries are established, do not proceed with the sensitive activity.
 
-**A first-conversation record:** workflow and signal source; bottleneck and observed evidence; asset/environment and authorization status; owner and reviewer; expected outcome and guardrails; missing decisions, assigned owners and next step. Use this record to feed the bounded evaluation charter below, not to replace it.
+### Readiness gates and the qualification snapshot
+
+A good workflow fit is different from readiness to execute. Before recommending that work start, verify four gates: asset ownership or delegated authority, documented authorization for the specific activity, named reviewers with available capacity, and agreed proof and recordkeeping requirements. Then confirm actual access, permitted actions, funding (where required), and a stop owner. Missing evidence blocks the dependent activity; it is not a reason to grant broader permissions.
+
+Use a compact qualification snapshot to hand over discovery. Each missing item needs an owner and next action. Record confirmed facts, hypotheses and proof gaps separately; use a reference to approved evidence instead of copying sensitive material into the snapshot.
+
+```text
+Problem / business impact:
+Signal / volume / affected stage:
+Workflow / execution surfaces / systems of record:
+Asset / repository provider / scope / authorization evidence:
+Sponsor / AppSec reviewer / engineering acceptance owner:
+Hypothesis / baseline / success metric / quality guardrail:
+Candidate product surface / model / intended user and project:
+Access / repository connection / use and admin permissions:
+Review capacity / permitted actions / funding and stop owner:
+Known facts / assumptions / proof gaps:
+Fit / blocked activity / next decision:
+Open item / accountable owner / next action / due date:
+```
+
+**Illustrative snapshot.** A team reports repeated rejection of dependency-scanner tickets. The remediation register is Jira and accepted risk evidence belongs in its GRC system. The hypothesis is that missing affected-version context causes rework. Start with one proposed service backlog slice; the asset owner still needs to confirm the repository and written scope. AppSec must name a reviewer and engineering must agree on actionable ticket criteria. Compare first-pass ticket acceptance and review time against a comparable baseline while checking finding validity. No surface or model is selected until repository hosting, authorization, access, review capacity and funding are confirmed. Route as needs clarification; do not start scans or changes. This is a synthetic example, not evidence from a customer engagement.
+
+The snapshot supports a routing decision. The bounded evaluation charter below defines the actual work and controls once the outstanding prerequisites are satisfied.
 
 **Practice:** A customer has a clear repository review problem and requests advanced model access, but the repository owner has not approved the scope. Explain why the opportunity may be valuable but the evaluation must pause. Identify the owner who can resolve the blocker and the evidence required to restart.
 
