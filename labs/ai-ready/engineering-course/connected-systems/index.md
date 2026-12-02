@@ -286,7 +286,30 @@ This lab is not an MCP conformance suite or a secure server. It has manual valid
 
 ### 5.5 From wire code to an SDK and a skill
 
-Optional SDK extension: use the [official Python SDK repository](https://github.com/modelcontextprotocol/python-sdk). Choose a released version that explicitly supports your selected protocol revision. Record the release and dependency lock, create an isolated environment, and use its matching server and client examples to expose just read_record. Compare discovered schema and tool results to the matrix above. Acceptance: the same access and type errors are rejected, the negotiated revision (or modern per-request version) is observed, and no write tool is exposed. A different protocol error format may require an adapter; compare meaning, not arbitrary strings. SDK installation and cross-client execution were not available in the teaching environment and are not claimed as tested.
+**Optional lab — replace the client, keep the server.** Our wire client and server could agree on the same mistake. Replace the client with an independent implementation before trusting compatibility. Download [mcp_sdk_client.py](../mcp_sdk_client.py) and [mcp_wire.py](../mcp_wire.py) into the same directory. The [SDK 1.30.0 release](https://pypi.org/project/mcp/1.30.0/) (7 September 2026) belongs to the v1 maintenance line. We pin it for the existing handshake-era protocol, not as a recommendation for new 2026-era services. The [v1 client guide](https://py.sdk.modelcontextprotocol.io/v1/client/) was checked on 2 December 2026.
+
+~~~text
+Independent expected results
+          |
+SDK ClientSession -> real stdio -> existing wire server -> synthetic records
+          |
+Check negotiated version, discovered schema, tool flag and exact body
+~~~
+
+On macOS, create an isolated Python 3.12 environment; on Windows use `py -3.12 -m venv .venv` and `.venv\Scripts\python.exe` instead of `.venv/bin/python`.
+
+~~~bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install mcp==1.30.0
+.venv/bin/python mcp_sdk_client.py --self-test
+.venv/bin/python mcp_sdk_client.py
+~~~
+
+**Predict first:** should an allowed record with missing values produce the same error as a forbidden record? Should the unknown write tool be a valid result? Run the probe and inspect the JSON. The expected result is protocol 2025-11-25, one discovered tool, six exact semantic outcomes matching section 5.3, RPC error -32602 for the unknown tool, and gate=true. [Hosted run 46998418016](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/46998418016), 2 December 2026, on [d9ac9b0](https://github.com/dkharlanau/dkharlanau.github.io/commit/d9ac9b0b4880d84f9de339dc4798302320ad52bd): Python 3.12, four checker tests passed, SDK wheel hash verified, the actual SDK/stdio probe exited successfully. The uploaded report was not independently read back. The tests without the SDK use scripted result bodies; they do not establish protocol compatibility.
+
+**Break/fix:** in a local copy remove the server's ALLOWED guard and rerun the SDK probe. Predict which assertion will fail. Restore the check. A correct protocol exchange can still carry an unauthorized disclosure. The acceptance criterion is a nonzero exit for the unsafe version and zero after repair. Hint: the independent expectation for record 500 contains only DENIED, not the record values. This mutation is a learner exercise, not a reported hosted result.
+
+**Decide:** keep the direct function for a single tightly coupled service when discovery and independent clients bring no benefit. For the procurement transfer in section 5.6, design the independent expected results before writing a second SDK server. Explain in English why replacing a client increases evidence of compatibility but cannot prove identity enforcement, cancellation or production security. The reverse direction (SDK server with independent client), the 2026-07-28 lifecycle and remote authentication are still open. Transitive dependency versions are recorded by CI, not fully locked; use a reviewed dependency lock for deployment.
 
 A skill describes a reusable method, for example: identify the requested record, call the permitted reader, classify missing evidence, compare exact values in code, and escalate when no conclusion is justified. Repository instructions such as AGENTS.md can give coding agents conventions; they are not a universal skill format. A host decides how skills are discovered and loaded.
 
