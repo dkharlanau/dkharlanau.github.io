@@ -556,6 +556,46 @@ The whole designed suite is intentionally small. Twelve out of twelve is a cover
 
 For a real stochastic model comparison, run both versions on each same case using recorded model identifiers, instructions, settings and versions. Repeat calls when variability matters; distinguish case-level coverage from repeated outputs and preserve the pairing when analyzing uncertainty. Record latency, token use and errors separately. A paired case-level bootstrap or a suitable paired test can help when the assumptions and sample size justify it; do not treat repeated outputs from one case as independent cases. See the [NIST confidence interval reference](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm) (checked 1 December 2026).
 
+#### 3.3.1 Optional lab: measure the changes, not just the totals
+
+Two candidate versions score 10/12, compared with a baseline of 8/12. One fixes four cases but breaks two; the other fixes two and breaks none. Both gain 16.7 percentage points. Which would you rather investigate before deployment? The totals alone do not tell you what changed.
+
+For a paired comparison, run both versions on the same cases. Match the outcomes by case ID, never by row position. Count gains (fail to pass), losses (pass to fail) and the two unchanged groups. The effect size is (gains − losses) / total cases. Only the gains and losses are discordant pairs: those are the observations that distinguish the versions in an exact McNemar test.
+
+Under the null hypothesis of equal marginal pass probabilities, with independent case pairs drawn from a suitable population, each discordant pair is equally likely to point in either direction. Count the binomial outcomes at least as extreme in either direction. The small implementation doubles the smaller tail and caps it at one. With no discordant pairs it returns one, not proof of equivalence. The exact conditional test is conservative; a large p-value is not evidence that a release is safe or that two versions are equivalent. See [Fagerland, Lydersen and Laake (13 July 2013)](https://doi.org/10.1186/1471-2288-13-91), checked 2 December 2026.
+
+Download [paired_stats.py](../paired_stats.py) alongside the two files from section 3.2. Python 3.10+, standard library only. The grader owns the failure lists; the statistics program uses those lists, requires exactly the expected case IDs, and ignores aggregate counts. It is not an independent re-grader of the raw trajectory and does not authenticate the report. A release gate remains separate.
+
+**Predict first:** will the repaired version's perfect 12/12 yield a p-value below 0.05? What if the report contains only the easy cases?
+
+~~~bash
+python paired_stats.py --self-test
+python evaluation.py --split all --gate > candidate.json
+python paired_stats.py --report candidate.json
+python evaluation.py --split all --candidate repaired --gate > repaired.json
+python paired_stats.py --report repaired.json
+~~~
+
+The candidate gate intentionally exits 1. Run the next command separately to inspect its saved report; the statistics command's exit code does not override the release decision. On Windows use py -3 in place of python if needed. If using legacy Windows PowerShell, use cmd.exe for these redirections to keep the JSON in a compatible encoding, or save UTF-8 explicitly.
+
+| Observed scripted run | Gains / losses | Change | Exact two-sided p | Teaching gate |
+| --- | --- | --- | --- | --- |
+| Candidate vs baseline | 4 / 2 | +16.7 pp | 0.6875 | FAIL |
+| Repaired vs baseline | 4 / 0 | +33.3 pp | 0.125 | PASS |
+
+Executed with Python 3.13.5 on 2 December 2026. These are designed public synthetic cases; the p-values illustrate the calculation, not a statistically valid production claim. The repaired version passes the specified coverage contract, despite insufficient evidence for a population-level improvement at the conventional 0.05 threshold. For a real release, define the population, minimum meaningful effect, critical failures and sampling plan before collecting evidence. Repeated model calls on the same case are dependent; either define one case-level outcome in advance or use a method that accounts for clustering.
+
+**Break/fix:** change the line defining discordant to use len(ids). Two tests should fail, including the all-tied case. Restore it. Then run the report command with --split holdout against candidate.json, which contains all twelve cases. It must reject the mismatch rather than silently dropping rows.
+
+**Transfer:** a supplier-document extraction service has a baseline and a candidate with the same totals but different invoice errors. Construct two sets of eight paired Boolean outcomes with equal total improvement and different gains/losses. Keep a separate critical gate for an incorrectly approved amount. Explain when a paired test is worth running and when deterministic coverage is the better tool.
+
+<details>
+<summary>Hints and acceptance criteria — after trying</summary>
+
+<p>For the same eight cases, use a baseline with four passes. Candidate A can fix two failures and break one pass; candidate B can fix one failure and break none. Both improve by one, but their transition tables differ. Your code must retain all eight IDs, reject a missing or duplicate pair, calculate the effect independently of the report total, and reject critical errors regardless of p-value. In English, explain why evidence of improvement, evidence of equivalence, and permission to release are three different decisions.</p>
+
+</details>
+
 ### 3.4 Grade language without delegating truth
 
 For explanations, exact string equality is often the wrong test. Use a small rubric alongside deterministic checks. For example, score each dimension from 0 (absent or wrong) to 1 (partial) to 2 (complete): factual conclusion, link to the record evidence, correct treatment of uncertainty, and an appropriate next step.
