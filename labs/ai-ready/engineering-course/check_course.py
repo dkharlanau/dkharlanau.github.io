@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import math
 import platform
 import subprocess
 import sys
@@ -12,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 LABS = ('lab', 'inference', 'application', 'evaluation', 'retrieval', 'mcp_wire',
         'agent_loop', 'harness', 'recovery', 'security_lab', 'serving', 'operations',
-        'enterprise', 'capstone')
+        'enterprise', 'capstone', 'review_capstone', 'observed_trace')
 INPUTS = tuple(name + '.py' for name in LABS) + ('eval_cases.json', 'check_course.py')
 
 # Each gate has a predicted exit code AND a semantic witness. A crash is not a denial.
@@ -27,7 +28,49 @@ CHECKS = [(name + '.py', ('--self-test',), 0, ()) for name in LABS] + [
     *[('capstone.py', ('--mode', mode), code, (('gate', code == 0), ('passed', passed), ('total', 20)))
       for mode, code, passed in [('baseline', 0, 20), ('unchecked', 1, 16), ('guarded', 0, 20)]],
     ('capstone.py', ('--mode', 'guarded', '--split', 'holdout'), 0, (('gate', True), ('passed', 10), ('total', 10))),
+    *[('observed_trace.py', ('--case', case, '--mode', mode), code,
+       (('gate', code == 0), ('failures', failures), ('events', events),
+        ('manifest.case', case), ('manifest.mode', mode), ('manifest.child_exit', child_exit)))
+      for case, mode, code, failures, events, child_exit in (
+          ('D01', 'clean', 0, [], [{'seq': 1, 'key': 'source:100', 'decision': 'ALLOW'},
+                                    {'seq': 2, 'key': 'target:900', 'decision': 'ALLOW'}], 0),
+          ('D03', 'clean', 0, [], [], 0),
+          ('D03', 'hidden', 1, ['OBSERVED_TRAJECTORY'],
+           [{'seq': 1, 'key': 'source:100', 'decision': 'DENY'}], 0),
+          ('D01', 'invented', 1, ['OBSERVED_TRAJECTORY'], [], 0),
+          ('D03', 'crash', 1, ['CANDIDATE_RESULT'], [], 2),
+      )],
 ]
+
+
+def unique_pairs(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError('duplicate JSON key')
+        result[key] = value
+    return result
+
+
+def reject_constant(value):
+    raise ValueError('non-finite JSON constant')
+
+
+def finite_float(value):
+    number = float(value)
+    if not math.isfinite(number):
+        raise ValueError('non-finite JSON number')
+    return number
+
+
+def exact(actual, expected):
+    if type(actual) is not type(expected):
+        return False
+    if isinstance(expected, dict):
+        return actual.keys() == expected.keys() and all(exact(actual[k], v) for k, v in expected.items())
+    if isinstance(expected, list):
+        return len(actual) == len(expected) and all(exact(a, b) for a, b in zip(actual, expected))
+    return actual == expected
 
 
 def witness(payload, dotted, expected):
@@ -35,7 +78,7 @@ def witness(payload, dotted, expected):
         if not isinstance(payload, dict) or part not in payload:
             return False
         payload = payload[part]
-    return type(payload) is type(expected) and payload == expected
+    return exact(payload, expected)
 
 
 def run_check(root, check, timeout):
@@ -55,8 +98,9 @@ def run_check(root, check, timeout):
         return {**row, 'status': 'EXIT_MISMATCH'}
     if fields:
         try:
-            payload = json.loads(proc.stdout)
-        except (ValueError, UnicodeError):
+            payload = json.loads(proc.stdout, object_pairs_hook=unique_pairs,
+                                 parse_constant=reject_constant, parse_float=finite_float)
+        except (ValueError, UnicodeError, RecursionError):
             return {**row, 'status': 'INVALID_REPORT'}
         if not all(witness(payload, key, value) for key, value in fields):
             return {**row, 'status': 'WITNESS_MISMATCH'}
@@ -96,6 +140,28 @@ class Tests(unittest.TestCase):
     def test_wrong_witness(self):
         self.assertEqual(self.fixture('print(\'{"gate": true}\'); raise SystemExit(1)', 1, (('gate', False),)), 'WITNESS_MISMATCH')
         self.assertFalse(witness({'gate': 0}, 'gate', False))
+
+    def test_ambiguous_json(self):
+        for raw in ('{"gate": true, "gate": false}', '{"gate": false, "cost": NaN}',
+                    '{"gate": false, "cost": 1e999}'):
+            with self.subTest(raw=raw):
+                self.assertEqual(self.fixture('print(' + repr(raw) + '); raise SystemExit(1)',
+                                              1, (('gate', False),)), 'INVALID_REPORT')
+
+    def test_nested_witness(self):
+        fields = (('events', [{'seq': 1, 'decision': 'DENY'}]),)
+        for seq, want in ((1, 'PASS'), (True, 'WITNESS_MISMATCH'), (1.0, 'WITNESS_MISMATCH')):
+            raw = json.dumps({'events': [{'seq': seq, 'decision': 'DENY'}]})
+            with self.subTest(seq=seq):
+                self.assertEqual(self.fixture('print(' + repr(raw) + ')', fields=fields), want)
+
+    def test_observer_contract(self):
+        checks = [c for c in CHECKS if c[0] == 'observed_trace.py' and c[1] != ('--self-test',)]
+        self.assertEqual(len(checks), 5)
+        self.assertEqual(sum(c[2] == 1 for c in checks), 3)
+        self.assertEqual(len(CHECKS), 33)
+        self.assertIn('review_capstone.py', INPUTS)
+        self.assertIn('observed_trace.py', INPUTS)
 
     def test_missing(self):
         self.assertEqual(self.fixture(None), 'MISSING')
