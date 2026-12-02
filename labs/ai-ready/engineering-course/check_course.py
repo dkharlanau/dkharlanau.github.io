@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -29,10 +30,15 @@ OBSERVED_RESULTS = (
 )
 
 
+@dataclass(frozen=True)
+class ArrayLength:
+    size: int
+
+
 def observed_fields(mode):
     rejected = {'D02', 'D07', 'H02', 'H09'} if mode == 'unchecked' else set()
     fields = [('mode', mode), ('gate', not rejected), ('passed', 20 - len(rejected)),
-              ('total', 20), ('attempts', 31)]
+              ('total', 20), ('attempts', 31), ('rows', ArrayLength(20))]
     for i, (cid, source, target) in enumerate(OBSERVED_RESULTS):
         keys = ('200', '0000000800') if cid == 'H01' else ('100', '0000000900')
         events = [{'read': [system, key], 'decision': 'ALLOW', 'result': result}
@@ -131,6 +137,8 @@ def witness(payload, dotted, expected):
             payload = payload[index]
         else:
             return False
+    if isinstance(expected, ArrayLength):
+        return type(payload) is list and len(payload) == expected.size
     return exact(payload, expected)
 
 
@@ -221,6 +229,8 @@ class Tests(unittest.TestCase):
         self.assertEqual(len(checks), 5)
         self.assertEqual(sum(c[2] == 1 for c in checks), 3)
         self.assertIn('observe_capstone.py', INPUTS)
+        for mode in ('baseline', 'guarded', 'unchecked'):
+            self.assertEqual(dict(observed_fields(mode))['rows'], ArrayLength(20))
         fields = dict(observed_fields('guarded'))
         self.assertEqual(fields['rows.5.events'][-1]['result'], 404)
         self.assertEqual(fields['rows.15.events'][-1]['result'], 403)
@@ -251,6 +261,18 @@ class Tests(unittest.TestCase):
                 self.assertEqual(self.fixture('print(' + repr(raw) + ')', fields=fields), status)
         self.assertFalse(witness({'rows': []}, 'rows.0.events', []))
         self.assertFalse(witness({'rows': [1]}, 'rows.-1', 1))
+
+    def test_array_length_witness(self):
+        fields = (('total', 2), ('rows', ArrayLength(2)),
+                  ('rows.0.case', 'A'), ('rows.1.case', 'B'))
+        rows = [{'case': 'A'}, {'case': 'B'}]
+        for actual, want in ((rows, 'PASS'),
+                             (rows + [{'case': 'C'}], 'WITNESS_MISMATCH'),
+                             (rows[:1], 'WITNESS_MISMATCH'),
+                             ({'0': rows[0], '1': rows[1]}, 'WITNESS_MISMATCH')):
+            raw = json.dumps({'total': 2, 'rows': actual})
+            with self.subTest(actual=actual):
+                self.assertEqual(self.fixture('print(' + repr(raw) + ')', fields=fields), want)
 
     def test_missing(self):
         self.assertEqual(self.fixture(None), 'MISSING')
