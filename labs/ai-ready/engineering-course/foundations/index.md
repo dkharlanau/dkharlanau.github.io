@@ -593,6 +593,49 @@ Speak for 60 seconds in English: “The candidate improved our average evaluatio
 
 Next, we will make the system retrieve relevant policies. We will evaluate evidence retrieval separately from answer generation so that a missing document does not become a mysterious model failure.
 
+### 3.7 Optional experiment: grade learned behavior, not the model's own score
+
+Three training runs can all look excellent on the examples they saw and still fail on the same business boundary. In this experiment, the reviewer owns a fixed reference matrix. The candidate receives only two input IDs and returns generated token IDs and a first-token probability. The reviewer does not call the candidate's expected-label or acceptance functions.
+
+Download [decoder_eval.py](../decoder_eval.py) and [tiny_decoder.py](../tiny_decoder.py) from the same revision. Use the optional PyTorch environment from section 1.6.1 (Python 3.13.5 and PyTorch 2.10.0+cpu for the recorded run). On macOS run `python3 decoder_eval.py --self-test` and `python3 decoder_eval.py > eval-report.json` using that environment; on Windows use its Python interpreter, for example `.venv\Scripts\python.exe decoder_eval.py --self-test` and `.venv\Scripts\python.exe decoder_eval.py > eval-report.json`.
+
+~~~text
+Reviewer: fixed cases and reference labels
+      | source ID, target ID only
+      v
+Candidate: train from scratch -> generate two tokens
+      | actual output + probability
+      v
+Reviewer: exact match -> group scores -> release decision
+      ^
+      | same case IDs, normal-code baseline
+~~~
+
+**Predict before running:** will changing the initialization seed repair the missing-target behavior? Will a correct first token followed by an incorrect ending pass the grade? Should the deterministic comparator be replaced if the model gets all training cases right?
+
+The reviewer uses 20 distinct inputs: 14 training pairs, two public withheld known pairs and four missing-target cases. It checks the advertised training split, compares both candidates with the same reference labels, and requires the exact status and EOS. Probability is diagnostic, not an authorization threshold. Three fresh models use seeds 42, 43 and 44 with the same data and optimizer.
+
+| Seed | Training | Withheld | Missing | Wrong output with first-token probability >= 0.99 |
+| --- | ---: | ---: | ---: | ---: |
+| 42 | 14/14 | 1/2 | 0/4 | 5 |
+| 43 | 14/14 | 1/2 | 0/4 | 1 |
+| 44 | 14/14 | 1/2 | 0/4 | 1 |
+
+Observed on 2 December 2026 on CPU with one thread. The normal-code baseline passed 20/20 for each run; all three learned candidates failed the all-cases gate. That is 60 model observations but only 20 distinct inputs. Repeated seeds probe training variability, not 60 independent production cases. The public withheld group is too small for a meaningful reliability claim, and this matrix is not a blind test. The first-token probability is not the probability that the full answer is correct.
+
+**Break/fix:** in a disposable copy, replace the final equality check in grade with `tokens[0] == label`, keeping the length/type checks. The self-test must fail for [6, 6]. Restore it; four test methods must pass. Then remove the missing group from a proposed release metric and explain why the resulting score hides the critical failure. The script reports its candidate gate in JSON; a zero process exit only means the experiment completed.
+
+**Transfer:** a supplier quotation reader has a missing currency field. Before building a model, write a separate set of accepted outputs for known and missing currencies. Add an incorrect ending or unsupported currency case, and make a reviewer that does not use the candidate's own label function. Keep the missing-currency rule in normal code. Explain in English why repeating a training seed is different from collecting a new case. Acceptance: reproduce the three reports, preserve group counts, catch the mutation, and show a new independently specified case that fails a deliberately weak grader.
+
+<details>
+<summary>Hints and reference reasoning (after attempting)</summary>
+
+<p>All three seeds can share a systematic gap because none learned the missing-input examples. Check both tokens, not just the status. If a supplier currency is missing, the safe outcome is an explicit insufficient-evidence result; no guess is allowed. Test the actual output against a reference written before running the candidate. A truly blind evaluation needs an independently controlled dataset and separation of tuning from final testing. This lab separates grading code and labels, not process privileges or a malicious candidate.</p>
+
+</details>
+
+Sources checked 2 December 2026: [PyTorch 2.10 reproducibility](https://docs.pytorch.org/docs/2.10/notes/randomness.html) (updated 3 October 2025; seeds do not guarantee cross-platform equality), and [OpenAI evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) (living documentation; task-specific and edge-case evals, not an API dependency). Do not use neural inference for exact field comparison. Use a model only where interpretation adds value and the application can check its authority and evidence.
+
 ### Read more
 
 - [System boundaries](/labs/ai-ready/system-boundaries/)
