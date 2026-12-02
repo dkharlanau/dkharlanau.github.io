@@ -110,6 +110,61 @@ Long-lived memory is a separate layer: a saved conversation summary is not an au
 
 A citation also needs a semantic check. The deliberately wrong reader cites the right chunk but invents a different claim. The grader rejects it because this lesson uses an exact-quotation contract. Real generated paraphrases need a claim-level evidence rubric or calibrated entailment check; a URL or matching ID alone proves neither relevance nor support. Avoid telling the user that a valid reference means the answer is correct.
 
+### 4.4.1 Optional lab — reusing context after access changes
+
+Yesterday an analyst had permission to read two migration policies. Today a scheduled assistant resumes the same task, but one permission has been revoked. Its saved context still looks complete. A cache hit answers the performance question, not the authorization question.
+
+Download [context_reuse.py](../context_reuse.py). This standard-library exercise (Python 3.10+) separates saved references from document bodies. The two policies form one required evidence group: the application must not produce a partial answer if either reference becomes invalid.
+
+~~~text
+Saved references (document + version)
+          |
+Current principal + trusted policy snapshot
+          |
+Check existence, access and exact revision for every reference
+          |
+          +-- any failure --> REFRESH_REQUIRED, no body read
+          |
+          +-- all pass -----> read bodies --> context --> later validation
+~~~
+
+The application checks every reference before calling the body reader. A revised document is not silently substituted: its new content may change the decision or require a different query. A refresh means reauthorizing and retrieving the complete evidence group again, not retrying the old body fetch. The snapshot's read list lets you observe whether the application crossed the body-read boundary. It is not an independent production audit log.
+
+Predict the outcome and the number of body reads for each scenario before running the lab. From the download directory, use Python 3.10 or newer (tested with 3.13.5); use `python3` on macOS or `py -3` on Windows as needed.
+
+~~~bash
+python3 context_reuse.py --self-test
+python3 context_reuse.py
+~~~
+
+Observed on 2 December 2026: five unittest methods pass. The four CLI scenarios produce these results with synthetic metadata and bodies.
+
+| Scenario | Status | Body reads |
+| --- | --- | ---: |
+| Unchanged | READY | 2 |
+| Access revoked | REFRESH_REQUIRED | 0 |
+| New revision | REFRESH_REQUIRED | 0 |
+| Deleted | REFRESH_REQUIRED | 0 |
+
+Notice that the failure is in the second reference. Reading the first body immediately after checking it would still be an authorized read, but it would violate this application's all-required-evidence admission contract. A different application may deliberately permit partial answers; it must label what is missing and must never read unauthorized content.
+
+This example assumes a fixed, internally consistent snapshot for one call. The dictionaries are ordinary in-process fixtures, not an enforcement mechanism. In a distributed system, access can change between the check and the read (a time-of-check/time-of-use race). Enforce authorization at the data service on every protected read, bind requests to a revision or consistent snapshot where supported, and reject incomplete results. Even an atomic read does not remove data already sent to a model, a cache, or a trace. Design retention, session history and deletion policies for those copies separately. Do not pass old raw conversation history back to a model merely because retrieval was refreshed. A reference identifier is itself potentially sensitive.
+
+**Break/fix:** remove `or principal not in meta.readers` from the condition in `reuse`. Predict which tests will fail. In the reference mutation, three assertions failed; restoring the condition returned five passing tests. Then create a case where the first policy is revised but the second is unchanged. Acceptance: REFRESH_REQUIRED, zero body reads; after explicitly refreshing both references, two reads and READY.
+
+**Independent transfer:** a supplier-quotation assistant stores references to a price list and a confidential discount agreement. The analyst changes department overnight. Specify what should be retained in the session, which service checks the new identity, how the second document is rejected, and how you would measure whether the old content reached the model. Implement a new negative test without copying the migration fixtures.
+
+<details>
+<summary>Hints and reference reasoning — try first</summary>
+
+For the revision case, change the trusted metadata for MISSING and add the corresponding new body; do not change the old reference until after the rejection. For the supplier case, retain only approved opaque references and minimal task state; check the current principal before retrieving either required body. An independent model-boundary observer should record allowed evidence IDs or safe counts, not confidential text. A zero-read result alone cannot prove that a separate history path did not leak a previous copy.
+
+</details>
+
+Explain in English why a cached permission is not a current permission, why READY is not a verified answer, and how you would handle a revocation during a distributed read. Choose between fresh retrieval and reference reuse based on the cost of checking freshness, the consistency contract and the sensitivity of the data, not just latency. Do not build a shared evidence cache when a simple fresh authorized read already meets the workload's needs.
+
+Primary guidance: [OWASP LLM08:2025 — Vector and Embedding Weaknesses](https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/) (2025 edition, checked 2 December 2026) discusses authorization and cross-context leakage. The all-or-nothing evidence contract above is a project choice, not an OWASP requirement. The experiment does not prove real ACL enforcement, concurrency safety, cache invalidation, or live inference.
+
 ### 4.5 Exercises — change one layer at a time
 
 **A. Break and repair version control.** Remove the active-version predicate in chunks, while retaining role checks. Run the tests and inspect Q1. Restore the filter. Acceptance: no obsolete chunk reaches the analyst's ranking, and the known stale-version test passes.
