@@ -2,6 +2,7 @@
 import argparse
 import http.client
 import json
+import time
 import unittest
 from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -132,24 +133,32 @@ CASES = {
 
 
 @contextmanager
-def server(body, *, chunked=False, truncate=False, status=200, media='application/x-ndjson'):
+def server(body, *, chunked=False, truncate=False, status=200, media='application/x-ndjson',
+           responses=None, observed=None, interval=0):
+    # Test fixture only: count requests at the server, not in the client report.
+    script = iter(responses) if responses is not None else None
     class Handler(BaseHTTPRequestHandler):
         def do_POST(self):
             payload = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
             if self.path != '/api/chat' or payload.get('stream') is not True:
                 self.send_error(400)
                 return
-            self.send_response(status)
+            code, data = (status, body) if script is None else next(script, (500, b'exhausted'))
+            if observed is not None:
+                observed.append(code)
+            self.send_response(code)
             self.send_header('Content-Type', media)
             if chunked:
                 self.send_header('Transfer-Encoding', 'chunked')
             else:
-                self.send_header('Content-Length', str(len(body) + int(truncate)))
+                self.send_header('Content-Length', str(len(data) + int(truncate)))
             self.end_headers()
             try:
                 # Split at arbitrary byte boundaries, not at JSON lines.
-                for start in range(0, len(body), 17):
-                    piece = body[start:start + 17]
+                for start in range(0, len(data), 17):
+                    if start and interval:
+                        time.sleep(interval)
+                    piece = data[start:start + 17]
                     self.wfile.write((f'{len(piece):x}\r\n'.encode() + piece + b'\r\n') if chunked else piece)
                 if chunked and not truncate:
                     self.wfile.write(b'0\r\n\r\n')
