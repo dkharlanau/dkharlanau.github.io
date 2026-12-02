@@ -1,0 +1,54 @@
+name: AI Engineering Course Regression
+
+on:
+  pull_request:
+    paths:
+      - 'labs/ai-ready/engineering-course/**'
+      - '.github/workflows/ai-engineering-course.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  offline-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+      COURSE_HEAD: ${{ github.event.pull_request.head.sha }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: labs/ai-ready/engineering-course
+    steps:
+      - name: Checkout exact course candidate
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Record revision
+        run: |
+          mkdir -p "$RUNNER_TEMP/course-evidence"
+          git rev-parse HEAD > "$RUNNER_TEMP/course-evidence/revision.txt"
+          test "$(cat "$RUNNER_TEMP/course-evidence/revision.txt")" = "$COURSE_HEAD"
+
+      - name: Test the regression checker
+        run: python check_course.py --self-test 2>&1 | tee "$RUNNER_TEMP/course-evidence/checker.log"
+
+      - name: Run the complete offline course
+        run: python check_course.py --timeout 60 > "$RUNNER_TEMP/course-evidence/course-report.json"
+
+      - name: Retain evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: course-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/course-evidence/
+          if-no-files-found: error
+          retention-days: 7
