@@ -1,7 +1,7 @@
 {
   "schema": "dkharlanau.markdown_clusters",
   "schema_version": "1.0",
-  "generated_at": "2026-11-26T00:00:00Z",
+  "generated_at": "2026-12-02T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/ai/markdown-clusters.json",
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
@@ -22854,8 +22854,8 @@
     {
       "source_file": "certifications.md",
       "canonical_url": "https://dkharlanau.github.io/certifications/",
-      "title": "Certifications | Dzmitryi Kharlanau",
-      "description": "Public certifications and learning record for Dzmitryi Kharlanau across SAP, AI, data, language, and delivery topics.",
+      "title": "SAP and AI Certifications | Dzmitryi Kharlanau",
+      "description": "Browse Dzmitryi Kharlanau’s SAP and enterprise AI qualifications, issuer records, dates and expiry details, with a separate register of training and courses.",
       "content_type": "certifications.md",
       "section": "",
       "clusters": [
@@ -22874,7 +22874,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 1122,
+        "body_characters": 1271,
         "heading_count": 1,
         "headings": [
           "SAP remains the operating base."
@@ -29317,8 +29317,8 @@
     {
       "source_file": "education.md",
       "canonical_url": "https://dkharlanau.github.io/education/",
-      "title": "Learning Timeline | Dzmitryi Kharlanau",
-      "description": "Interactive education timeline covering formal study, SAP coursework, and recent AI certifications for Dzmitryi Kharlanau.",
+      "title": "Education and Learning Timeline | Dzmitryi Kharlanau",
+      "description": "Follow Dzmitryi Kharlanau’s education, SAP coursework and AI learning in order, with links to source records and public engineering examples.",
       "content_type": "education.md",
       "section": "",
       "clusters": [
@@ -29337,7 +29337,7 @@
         "permalink_present": true,
         "h1_present": false,
         "substantive": false,
-        "body_characters": 0,
+        "body_characters": 175,
         "heading_count": 0,
         "headings": [],
         "internal_link_count": 0,

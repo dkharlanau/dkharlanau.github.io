@@ -1,10 +1,14 @@
 ---
 layout: default
-title: "Certifications | Dzmitryi Kharlanau"
-description: "Public certifications and learning record for Dzmitryi Kharlanau across SAP, AI, data, language, and delivery topics."
+content_model: profile
+title: "SAP and AI Certifications | Dzmitryi Kharlanau"
+description: "Browse Dzmitryi Kharlanau’s SAP and enterprise AI qualifications, issuer records, dates and expiry details, with a separate register of training and courses."
 permalink: /certifications/
 sitemap: true
-last_modified_at: 2026-11-15
+evidence_urls:
+  - https://www.credly.com/badges/fe81508c-7766-49bd-be30-d105b5db04f2
+  - https://www.credly.com/badges/2361d630-9f3f-4fcc-8e36-33cb0bb6cb09
+last_modified_at: 2026-12-02
 ---
 
 {% assign certifications = site.data.certifications.items %}
@@ -17,8 +21,8 @@ last_modified_at: 2026-11-15
   <section class="evidence-canvas__hero section" aria-labelledby="certification-title">
     <div>
       <p class="evidence-canvas__eyebrow">Public record / credentials</p>
-      <h1 id="certification-title">Credentials with a visible source.</h1>
-      <p>A public learning record across SAP, AI, data, and delivery. Links are kept where a verification source is available.</p>
+      <h1 id="certification-title">SAP and AI certifications</h1>
+      <p>This profile records Dzmitryi Kharlanau’s qualifications and training. Use the original award source to check its scope and expiry; a course record documents study, not project delivery.</p>
       <div class="evidence-canvas__actions">
         <a href="#certification-register">Browse the register <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
         <a href="/ai/certifications/">Open the Markdown dataset <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
@@ -34,6 +38,8 @@ last_modified_at: 2026-11-15
     </dl>
   </section>
 
+  {% include sections/education-credentials.html variant="certifications" %}
+
   <section class="evidence-canvas__section section" aria-labelledby="certification-scope-title">
     <header class="evidence-canvas__heading">
       <p class="evidence-canvas__eyebrow">How to read the record</p>
@@ -45,6 +51,8 @@ last_modified_at: 2026-11-15
       <article><span>03</span><div><h3>Delivery support</h3><p>Data, analysis, collaboration, and practical working tools.</p></div></article>
     </div>
   </section>
+
+  {% include credential-work-examples.html %}
 
   <section class="evidence-canvas__section section" id="certification-register" aria-labelledby="certification-register-title">
     <header class="evidence-canvas__heading evidence-canvas__heading--split">

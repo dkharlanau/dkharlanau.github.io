@@ -172,6 +172,9 @@ normalize_whitespace %}
 {% if page.url == '/agent-tools/' %}
 <link rel="stylesheet" href="{{ '/assets/agent-tools-canvas.css' | relative_url }}?v={{ asset_version }}" />
 {% endif %}
+{% if page.url == '/certifications/' or page.url == '/education/' %}
+<link rel="stylesheet" href="{{ '/assets/credential-timeline.css' | relative_url }}?v={{ asset_version }}" />
+{% endif %}
 {% if page.url == '/about/' %}
 <link rel="stylesheet" href="{{ '/assets/about-canvas.css' | relative_url }}?v={{ asset_version }}" />
 <script src="{{ '/assets/about-canvas.js' | relative_url }}?v={{ asset_version }}" defer></script>
