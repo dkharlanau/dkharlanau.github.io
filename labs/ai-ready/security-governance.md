@@ -214,6 +214,14 @@ Keep existing scanners and authoritative systems of record. Record what was revi
 
 **Product references (checked 2 Dec 2026):** [OpenAI — Scaling cyber defenders with Daybreak](https://developers.openai.com/blog/scaling-cyber-defenders-with-daybreak) (21 Aug 2026); [OpenAI — Building security review into your SDLC with Codex Security](https://developers.openai.com/blog/building-security-review-into-your-sdlc-with-codex-security) (23 Nov 2026). The route selection is an architectural recommendation, not an availability or access guarantee.
 
+### Start with sufficient capability
+
+The approved standard path is a real design option, not a weaker security strategy. For an authorized, narrow, non-exploit-heavy workflow with human review, first ask whether the current model and product can deliver the evidence required. Examples include summarizing dependency alerts, organizing a review queue, comparing secure coding guidance, and preparing remediation notes. Do not add privileges simply because the subject is cybersecurity.
+
+If ordinary assistance is insufficient, distinguish the cause before changing the route. Missing source context calls for better approved inputs; unclear acceptance criteria call for a better review process; missing repository permissions call for an administrator decision. An unexpected safety message on an authorized task should be documented and referred to the provider through its official support process. It is not proof of eligibility for another access level or a reason to bypass safeguards.
+
+The smallest sufficient route should meet the agreed quality, security, cost and operational constraints. Escalate only a demonstrated need, not a preference for a more powerful model.
+
 ### Governed access: four independent decisions
 
 Cybersecurity analysis is dual-use: a legitimate defensive review in an approved environment may be unacceptable against a target outside that scope. A provider's approval, a customer's authorization and the application's permissions are separate controls.
@@ -227,9 +235,11 @@ All four must be satisfied for the proposed activity. Approval at one layer cann
 
 #### Daybreak access is product- and model-specific
 
-As of 2 Dec 2026, OpenAI describes Trusted Access (Daybreak Access) as an approval-based program. Standard secure development tasks can be appropriate without specialized model access. Blue supports approved defensive use; Red requires additional organizational approval for advanced authorized work. For GPT-6 Astra, Blue alone does not change its standard safeguards. Red eligibility for GPT-5.6 Cyber is not the same as provisioned access; GPT-6 Cyber also needs separate model approval. No tier removes all safeguards.
+As of 2 Dec 2026, OpenAI describes Trusted Access (Daybreak Access) as an approval-based program. Standard secure development tasks can be appropriate without specialized model access. Blue supports approved defensive use; Red requires additional organizational approval for advanced authorized work. The applicable safeguards depend on the model and approved environment; for example, the GPT-6.2 models retain standard safeguards under Blue. Red eligibility for GPT-5.6 Cyber is not provisioned access, and GPT-6 Cyber needs separate model approval. All access remains subject to applicable policies and safeguards.
 
-Codex Security Cloud includes Blue for its own workflows; this is not entitlement to other surfaces or API use. Ordinary Trusted Access is limited to approved internal work. Customer-facing cybersecurity engagements require the separate partner route, with model access remaining under the approved partner's control. Neither program grants asset authorization or special data-retention terms. Confirm current eligibility and terms with official OpenAI documentation and the account owner; do not promise a particular model or access path.
+Codex Security Cloud includes Blue for its own workflows; this is not entitlement to other surfaces or API use. Ordinary Trusted Access is limited to approved internal work. Customer-facing cybersecurity engagements require the separate partner route, with model access remaining under the approved partner's control. An organization that also serves customers must keep ordinary Trusted Access restricted to approved internal users and projects. Do not expose it through a customer-facing product or proxy. Neither program grants asset authorization or Zero Data Retention (ZDR) by default. Treat organizational approval, model entitlement, actual enablement, permitted use and applicable data terms as separate evidence. Confirm these with the responsible owners; do not promise a particular model or access path.
+
+Delivery routes can also have independent provisioning. On 4 Nov 2026, OpenAI announced GPT-5.6 Cyber via Amazon Bedrock in AWS GovCloud (US-East), requiring Daybreak Red approval and AWS provisioning. This does not establish access to GPT-6 Cyber there or extend Codex Cloud access to Bedrock. See [OpenAI's GovCloud announcement](https://openai.com/index/daybreak-red-aws-govcloud/) for the dated example.
 
 For a Defense Factory pilot, ask the workspace administrator to confirm user access and separate scan-administration rights. Enterprise and Edu users need both Codex Cloud and Codex Security permissions. The repository owner confirms the connection and scope, AppSec provides review capacity, and the budget owner confirms token-based scan funding and who can stop scans. Existing customers must opt in to paid scanning; scanning pauses without funding.
 
@@ -337,6 +347,8 @@ Useful workshop language:
 
 Record why the opportunity is ready for further qualification, needs clarification or requires escalation. Keep product fit, access evidence and permission to execute as distinct facts. Never promise broader privileges, autonomous remediation, complete vulnerability coverage or special commercial or data-handling terms.
 
+When escalation is necessary, extend the qualification snapshot rather than creating a second discovery record. Include the approved work and target boundary, why the current route is insufficient, the actual access state, the unresolved policy or technical question, the accountable reviewer, data-handling constraints and any decision deadline. Record the commitments already made and explicitly list what has not been approved or promised. Share only authorized, redacted evidence through the appropriate support channel. The specialist needs enough context to decide, not unrestricted access to the customer's material.
+
 ### Readiness gates and the qualification snapshot
 
 A good workflow fit is different from readiness to execute. Before recommending that work start, verify four gates: asset ownership or delegated authority, documented authorization for the specific activity, named reviewers with available capacity, and agreed proof and recordkeeping requirements. Then confirm actual access, permitted actions, funding (where required), and a stop owner. Missing evidence blocks the dependent activity; it is not a reason to grant broader permissions.
@@ -359,9 +371,21 @@ Fit category and reason / blocked activity / next decision:
 Open item / accountable owner / next action / due date:
 ```
 
-**Illustrative snapshot.** A team reports repeated rejection of dependency-scanner tickets. The remediation register is Jira and accepted risk evidence belongs in its GRC system. The hypothesis is that missing affected-version context causes rework. Start with one proposed service backlog slice; the asset owner still needs to confirm the repository and written scope. AppSec must name a reviewer and engineering must agree on actionable ticket criteria. Compare first-pass ticket acceptance and review time against a comparable baseline while checking finding validity. No surface or model is selected until repository hosting, authorization, access, review capacity and funding are confirmed. Route as needs clarification; do not start scans or changes. This is a synthetic example, not evidence from a customer engagement.
+**Illustrative snapshot.** A team reports repeated rejection of dependency-scanner tickets. The remediation register is Jira and accepted risk evidence belongs in its GRC system. The hypothesis is that missing affected-version context causes rework. Start with one proposed service backlog slice; the asset owner still needs to confirm the repository and written scope. AppSec must name a reviewer and engineering must agree on actionable ticket criteria. Compare first-pass ticket acceptance and review time against a comparable baseline while checking finding validity. A candidate route can be proposed, but final selection and execution remain conditional on repository hosting, authorization, access, review capacity and applicable funding. Route as needs clarification; do not start scans or changes. This is a synthetic example, not evidence from a customer engagement.
 
-The snapshot supports a routing decision. The bounded evaluation charter below defines the actual work and controls once the outstanding prerequisites are satisfied.
+### Turn discovery into a route recommendation
+
+Use the same snapshot to prepare a short recommendation with five parts:
+
+1. **Workflow:** name the defensive objective, bottleneck and bounded target.
+2. **Starting surface:** explain why standard assistance, focused review or repository-level assessment fits the decision better than the alternatives.
+3. **Access posture:** state what is confirmed about the intended users, workspace, model and product, and distinguish entitlement from actual enablement and authorized use.
+4. **Guardrails:** define permitted actions, reviewer authority, evidence expectations and restrictions. State what is not being promised.
+5. **Next decision:** name the missing prerequisites, responsible owners and what must be confirmed before execution. Keep stop conditions and funding responsibility visible for recurring work.
+
+An illustrative recommendation for an AppSec backlog: start by evaluating evidence enrichment on a small approved sample using existing capabilities. Compare first-pass acceptance and review time without weakening validation quality. If repository context is essential, select a suitable review surface after confirming hosting, permissions and data rules. Do not request broader model access until a specific unresolved need is established. The repository owner and reviewers must approve the scope and acceptance criteria before work begins.
+
+The recommendation and snapshot support a routing decision; the bounded evaluation charter below governs actual execution. A candidate product route can be discussed before approval, but it must not be presented as enabled or ready to start.
 
 **Transfer exercise:** An approved team asks for a recurring security scan because engineers reject alerts. Its repository is hosted outside GitHub and reviewer capacity is not confirmed. Compare backlog review, a focused local review and a custom integration. Which would you investigate first, what can you confirm today, and what remains blocked? Do not select a cloud route solely because the customer requests continuous monitoring.
 
