@@ -29,6 +29,7 @@ contact:
   site: "https://dkharlanau.github.io"
   linkedin: "https://www.linkedin.com/in/dkharlanau/"
   credly: "{{ site.data.identity.profiles.credly | escape }}"
+  accredible: "{{ site.data.identity.profiles.accredible | escape }}"
   twitter: "https://x.com/dkharlanau"
 links:
   -
@@ -40,6 +41,9 @@ links:
   -
     label: Credly
     url: "{{ site.data.identity.profiles.credly | escape }}"
+  -
+    label: Accredible
+    url: "{{ site.data.identity.profiles.accredible | escape }}"
   -
     label: EPAM Systems
     url: "https://www.epam.com"
@@ -354,6 +358,7 @@ schema:
   sameAs:
     - "https://www.linkedin.com/in/dkharlanau/"
     - "{{ site.data.identity.profiles.credly | escape }}"
+    - "{{ site.data.identity.profiles.accredible | escape }}"
     - "https://x.com/dkharlanau"
     - "https://hashnode.com/@dkharlanau"
     - "https://medium.com/@dkharlanau"
