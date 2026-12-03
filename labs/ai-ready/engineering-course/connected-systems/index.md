@@ -408,6 +408,31 @@ The flat list misses access; the two-slot list includes it in the fixture. Empty
 
 Explain in English why this intervention changes the retrieval plan rather than the reranker, what extra work it introduces, and why no selection result grants write authority. Revisit in three days and design a case where splitting makes results worse. The [IRCoT study (Trivedi et al., ACL, July 2023)](https://aclanthology.org/2023.acl-long.557/) examines retrieval that depends on intermediate reasoning. It motivates the distinction between fixed and adaptive retrieval; our small deterministic fixture does not implement IRCoT or reproduce its benchmark. Source checked 3 December 2026.
 
+#### 4.4.5.1 Test the plan with learned vectors
+
+A good result from the invented rankings does not establish that MiniLM will find the same passages. Download [split_queries.json](../split_queries.json), [split_query_probe.py](../split_query_probe.py), [embedding_probe.py](../embedding_probe.py) and [retrieval.py](../retrieval.py) into the same directory. Use the Python 3.12 environment with PyTorch 2.10.0 and Transformers 4.57.4 from §4.4.3. The self-tests need only Python. The actual run uses the same pinned MiniLM revision and weight digest as that section, without credentials.
+
+On macOS/Linux:
+
+~~~bash
+python3 split_query_probe.py --self-test
+python3 split_query_probe.py > split-query-report.json
+~~~
+
+On Windows use the same virtual environment and replace python3 with its python.exe (or py -3 when that selects the installed environment).
+
+Before running the model, read the six public cases. Predict whether two queries will improve S1 and whether the two searches in S2 might choose the same passage. The four positive cases have two required evidence IDs; the two negative cases have no supported complete answer. The file was authored before any new model run and its SHA-256 is 21e983224fc8e5d4c5a60b8098e63c1e32271557153ebbc110ef758162142371. It is public, not blind or independently administered.
+
+The encoder receives only the query text and authorized chunks, not the reference IDs. Flat retrieval uses one query and returns two IDs. Split retrieval uses two queries, takes one result from each and deduplicates. Both have the same maximum of two output passages, not necessarily the same token budget; split performs twice as many query encodings. Compare the two outputs using the required set. A negative case receives null for completeness rather than an automatic success from the empty set; inspect its returned IDs separately. No relevance threshold or answer-generation stage is present.
+
+Observed locally on 3 December 2026 with Python 3.13.5: five unit tests passed, covering a gain, a loss from duplicate slots, invalid plans, forbidden or malformed ranking IDs and unsupported queries. Replacing all-required coverage with any-hit coverage caused one test failure. These are scripted rankings. The learned run is configured in the existing CPU workflow but its results have not yet been observed. Local Transformers is unavailable.
+
+**Your decision:** report gains, losses and unchanged cases from the JSON, not only the total. If both plans fail on a required policy, inspect the corresponding search before increasing the output depth. If the split plan loses because both slots select one chunk, do not silently add a third slot: that changes the comparison. If a negative query still returns a candidate, the application needs a separate evidence-support or abstention check. An authorized exact policy lookup remains preferable where the dependency is already known.
+
+**Transfer and acceptance:** freeze two new supplier-return cases before seeing the rankings. Use a different required pair from the examples. Check that neither method exceeds two returned IDs, that no revoked ID can enter either result, and that both missing-required and negative cases remain visible in the report. Explain in English why a higher completeness count does not establish answer accuracy, authorization or lower cost. Revisit the paired evaluation in Module 03 when deciding whether a small improvement justifies a change. Do not select the winner from these six public cases and then describe the same cases as a blind test.
+
+The [MiniLM model card](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) documents the learned vector mechanism; the fixed-slot design is our diagnostic, not a claim from the model card or an implementation of [IRCoT (ACL, July 2023)](https://aclanthology.org/2023.acl-long.557/). Both sources checked 3 December 2026.
+
 ### 4.5 Exercises — change one layer at a time
 
 **A. Break and repair version control.** Remove the active-version predicate in chunks, while retaining role checks. Run the tests and inspect Q1. Restore the filter. Acceptance: no obsolete chunk reaches the analyst's ranking, and the known stale-version test passes.
