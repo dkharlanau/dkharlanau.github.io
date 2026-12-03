@@ -101,3 +101,48 @@ jobs:
           path: ${{ runner.temp }}/mcp-evidence/
           if-no-files-found: error
           retention-days: 7
+
+  pretrained-cpu-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+      COURSE_HEAD: ${{ github.event.pull_request.head.sha }}
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    defaults:
+      run:
+        shell: bash
+        working-directory: labs/ai-ready/engineering-course
+    steps:
+      - name: Checkout exact course candidate
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Record revision
+        run: |
+          mkdir -p "$RUNNER_TEMP/pretrained-evidence"
+          git rev-parse HEAD > "$RUNNER_TEMP/pretrained-evidence/revision.txt"
+          test "$(cat "$RUNNER_TEMP/pretrained-evidence/revision.txt")" = "$COURSE_HEAD"
+      - name: Install fixed top-level CPU dependencies
+        run: |
+          python -m pip install --only-binary=:all: torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --only-binary=:all: transformers==4.57.4
+          python -m pip freeze > "$RUNNER_TEMP/pretrained-evidence/dependencies.txt"
+      - name: Test the probe with local fixtures
+        run: python pretrained_probe.py --self-test 2>&1 | tee "$RUNNER_TEMP/pretrained-evidence/checker.log"
+      - name: Run bounded pretrained inference
+        run: timeout 300s python pretrained_probe.py > "$RUNNER_TEMP/pretrained-evidence/report.json"
+      - name: Retain evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pretrained-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pretrained-evidence/
+          if-no-files-found: error
+          retention-days: 7
