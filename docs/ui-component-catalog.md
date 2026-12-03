@@ -365,3 +365,19 @@ border, and the live status announces the result count. Labels use the reading
 UI scale, targets are at least 44px high, and the row wraps on mobile.
 Owner: `assets/search-canvas.css`; behavior: `search/index.md`.
 Legacy `/services/` results are labeled Practice without changing their URLs.
+
+## documentation-contract-editor
+
+Status: candidate.
+
+The `/lab/documentation-contracts/` research tool lets a reader edit a bounded JSON
+record, compile Markdown and task context, and inspect simulated evidence changes.
+It reuses `study-table`, shared buttons, callouts and article typography. The route
+CSS owns only editor layout and control sizing. Native labels, disclosures, keyboard
+focus and text status messages remain available. At narrow widths the controls stack
+without reducing text size; long source text wraps inside a scrolling region.
+
+The tool rejects unknown fields rather than silently dropping them. A context that
+exceeds the byte budget returns an explicit insufficient-budget result. No model or
+live source is connected, and matching declared fields does not establish runtime
+correctness. This is an authoring experiment, not a production policy editor.

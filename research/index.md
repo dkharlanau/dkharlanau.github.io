@@ -6,7 +6,7 @@ permalink: /research/
 status: draft
 robots: noindex,follow
 sitemap: false
-last_modified_at: 2026-06-07
+last_modified_at: 2026-12-03
 hide_global_cta: true
 ---
 
@@ -30,7 +30,7 @@ hide_global_cta: true
       <figcaption>Signal → comparison → verified guidance</figcaption>
     </figure>
     <div class="research-canvas__signal" aria-label="Research inventory: four watchlists, four comparisons, and four briefs">
-      <p>Current inventory</p>
+      <p>Signal collections</p>
       <div class="research-canvas__signal-line"><span>01</span><strong>4</strong><small>Watchlists</small></div>
       <div class="research-canvas__signal-line"><span>02</span><strong>4</strong><small>Comparisons</small></div>
       <div class="research-canvas__signal-line"><span>03</span><strong>4</strong><small>Briefs</small></div>
@@ -42,6 +42,17 @@ hide_global_cta: true
     <span class="material-symbols-outlined" aria-hidden="true">verified_user</span>
     <p><strong>Working evidence layer.</strong> Claims are cited and sources are rated for confidence. Material moves to the Atlas only after verification and review.</p>
     <a href="/atlas/">Open the Knowledge Atlas <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+  </section>
+
+  <section class="research-canvas__inventory" aria-labelledby="engineering-studies-title" data-reveal>
+    <header>
+      <p class="research-canvas__eyebrow">Engineering studies</p>
+      <h2 id="engineering-studies-title">Inspect a method and reproduce the experiment.</h2>
+      <p>Original working studies with explicit assumptions, synthetic data, tools and measured limitations.</p>
+    </header>
+    <div class="research-route-list">
+      <a href="/research/executable-knowledge-architecture/"><span>01</span><strong>Documentation that can be checked</strong><small>Markdown, compact context, evidence and maintenance. Read the analysis, run the benchmark and try the Documentation Workbench.</small></a>
+    </div>
   </section>
 
   <section class="research-canvas__inventory" id="research-inventory" data-reveal>

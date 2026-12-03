@@ -1,19 +1,19 @@
 {
   "schema": "dkharlanau.markdown_clusters",
   "schema_version": "1.0",
-  "generated_at": "2026-11-26T00:00:00Z",
+  "generated_at": "2026-12-03T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/ai/markdown-clusters.json",
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 998,
+    "markdown_pages": 1000,
     "indexable_pages": 419,
     "reviewed_retrieval_pages": 201,
     "routing_pages": 7,
     "ready_pages": 415,
     "needs_metadata": 1,
     "needs_depth": 3,
-    "deferred_pages": 579
+    "deferred_pages": 581
   },
   "clusters": [
     {
@@ -1601,11 +1601,13 @@
     {
       "id": "research",
       "label": "Research and comparisons",
-      "page_count": 41,
+      "page_count": 43,
       "indexable_count": 0,
       "retrieval_count": 0,
       "ready_count": 0,
       "urls": [
+        "https://dkharlanau.github.io/research/executable-knowledge-architecture/",
+        "https://dkharlanau.github.io/research/executable-knowledge-architecture/method/",
         "https://dkharlanau.github.io/research/"
       ]
     },
@@ -39917,6 +39919,110 @@
       }
     },
     {
+      "source_file": "research/executable-knowledge-architecture/index.md",
+      "canonical_url": "https://dkharlanau.github.io/research/executable-knowledge-architecture/",
+      "title": "Documentation that can be checked",
+      "description": "An engineering study of compact documentation: Markdown, structured facts, versioned evidence, reproducible experiments and a browser workbench.",
+      "content_type": "research",
+      "section": "executable-knowledge-architecture",
+      "clusters": [
+        "research"
+      ],
+      "primary_cluster": "research",
+      "tags": [
+        "documentation",
+        "research",
+        "markdown",
+        "context-engineering"
+      ],
+      "related_urls": [],
+      "permalink": "/research/executable-knowledge-architecture/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 30122,
+        "heading_count": 16,
+        "headings": [
+          "Start with the decision a reader must make",
+          "What the existing approaches already solve",
+          "Use Markdown around a small fact contract",
+          "Rule",
+          "Exception",
+          "Reason",
+          "Check examples",
+          "How authors maintain one shared record",
+          "What an automatic update may change",
+          "Compile the context required for a task",
+          "What the experiments measure",
+          "Representation cost for the same records",
+          "Retrieval under a fixed context budget",
+          "Detection of known changes",
+          "Results from the first reproducible run",
+          "Try the Documentation Workbench"
+        ],
+        "internal_link_count": 9,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "research/executable-knowledge-architecture/method/index.md",
+      "canonical_url": "https://dkharlanau.github.io/research/executable-knowledge-architecture/method/",
+      "title": "Documentation Contract Study: method and reproduction",
+      "description": "The exact protocol, inputs, scoring rules, limitations and reproduction steps for the synthetic Documentation Contract Study, version 0.2.0.",
+      "content_type": "research",
+      "section": "executable-knowledge-architecture",
+      "clusters": [
+        "research"
+      ],
+      "primary_cluster": "research",
+      "tags": [
+        "documentation",
+        "research",
+        "markdown",
+        "context-engineering"
+      ],
+      "related_urls": [],
+      "permalink": "/research/executable-knowledge-architecture/method/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 11434,
+        "heading_count": 8,
+        "headings": [
+          "Inputs and development status",
+          "Five defined projections",
+          "Shared retrieval and packing",
+          "Exact evidence scoring",
+          "Drift classification and abstention",
+          "Reproduce and inspect",
+          "Published artifact checksums",
+          "Interpretation and next actions"
+        ],
+        "internal_link_count": 11,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
       "source_file": "research/index.md",
       "canonical_url": "https://dkharlanau.github.io/research/",
       "title": "Research — Source-Backed Signals for SAP, AI, Data, and Integration",
@@ -39941,12 +40047,13 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3647,
-        "heading_count": 1,
+        "body_characters": 4028,
+        "heading_count": 2,
         "headings": [
+          "Inspect a method and reproduce the experiment.",
           "Choose the type of decision support."
         ],
-        "internal_link_count": 13,
+        "internal_link_count": 14,
         "decision": "deferred",
         "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
         "indexable": false,

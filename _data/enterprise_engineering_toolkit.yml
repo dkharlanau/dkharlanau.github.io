@@ -217,3 +217,22 @@ tools:
       sao incident analyze examples/evidence-packs/customer-replication-missing-event --output /tmp/sao-30-second-proof
     output: "Evidence-backed diagnosis, missing evidence, safe next actions, blocked unsafe shortcuts, and business-level resolution condition."
     next: "Feed operational evidence back into the engineering loop"
+
+  - order: "12"
+    id: "documentation-contracts"
+    name: "Documentation Workbench"
+    stage: "Knowledge"
+    repo: "dkharlanau/dkharlanau.github.io"
+    purpose: "Keep scope, rules, exceptions and source revisions together; compile useful views and inspect changes."
+    surface: "Browser prototype + reproducible study"
+    run_label: "Open workbench"
+    run_url: "https://dkharlanau.github.io/lab/documentation-contracts/"
+    docs_url: "https://dkharlanau.github.io/research/executable-knowledge-architecture/"
+    source_url: "https://github.com/dkharlanau/dkharlanau.github.io/tree/main/datasets/documentation-contracts"
+    quickstart: |
+      git clone --depth 1 https://github.com/dkharlanau/dkharlanau.github.io.git
+      cd dkharlanau.github.io
+      python -m pip install tiktoken==0.14.0
+      python scripts/documentation_benchmark.py
+    output: "Readable Markdown, bounded task context, field-level change findings and synthetic benchmark results."
+    next: "Review the source evidence and improve the approved knowledge record"

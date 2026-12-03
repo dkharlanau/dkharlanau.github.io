@@ -1,4 +1,4 @@
-# Stable publish trigger: reviewed Labs content; workflow-file updates can request a full current-main publish
+# Stable publish trigger: maintained Labs and research routes; workflow-file updates request a full current-main publish
 name: Stable Pages Publish
 
 on:
@@ -10,6 +10,16 @@ on:
       - 'labs/enterprise-context/organizational-structure/**'
       - 'labs/assessment/leadership-toolkit/**'
       - 'scripts/generate_leadership_print_pdf.py'
+      - 'research/executable-knowledge-architecture/**'
+      - 'lab/documentation-contracts/**'
+      - 'datasets/documentation-contracts/**'
+      - 'assets/js/documentation-contract-workbench.mjs'
+      - 'assets/css/documentation-contract-workbench.css'
+      - 'assets/img/research/documentation-context-tradeoff.svg'
+      - 'research/index.md'
+      - 'lab/index.html'
+      - '_data/enterprise_engineering_toolkit.yml'
+      - '_data/knowledge_entities.yml'
 
 permissions:
   contents: read
