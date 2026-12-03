@@ -282,6 +282,51 @@ Explain in English the difference between a token state, a text embedding, a sim
 
 Primary references checked 3 December 2026 UTC: [all-MiniLM-L6-v2 model card](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2), [pinned model tree](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/8b3219a92973c328a8e22fadcfa821b5dc75636a), [weight digest](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/blob/8b3219a92973c328a8e22fadcfa821b5dc75636a/model.safetensors) and [Sentence Transformers retrieve and rerank guidance](https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html). This is a bi-encoder experiment, not a cross-encoder reranking experiment or a production search service.
 
+### 4.4.4 Optional lab — rerank a fixed candidate set
+
+The dense search in the preceding lab found all six positive evidence sets at depth three. That does not mean its first two passages contain every required rule. Suppose you can send only two passages to the reader. Should you retrieve more, rerank the same candidates, or fetch a known rule directly? These are three different interventions.
+
+~~~text
+Eligible corpus -> dense ranking -> first three candidates
+                                    -> joint query/passage scoring
+                                    -> reorder the same IDs -> first two
+Reference IDs ---------------------------------------------> coverage check
+~~~
+
+A bi-encoder represents the query and each passage independently. A cross-encoder tokenizes a pair together and lets the transformer use the interaction between query and passage tokens. A classification head emits a single relevance logit per pair. Unlike the document vectors, those pair scores depend on the current question and cannot be fully precomputed. The MS MARCO model used here is trained for passage ranking, not for enforcing enterprise policy. Its logits can be negative or positive; applying a sigmoid preserves their order, but does not turn them into calibrated probabilities of a correct business decision.
+
+Open [rerank_probe.py](../rerank_probe.py). The first stage's dense order comes from the saved embedding report, not a fresh retrieval inside the reranker. The script checks the encoder identity, eligible IDs and diagnostic cases; compare() rejects missing, duplicate or foreign IDs before scoring. It selects the first three eligible candidates, scores only those pairs, sorts descending by raw logit (ID breaks ties) and compares the original top two with the reranked top two. Ground-truth IDs are used only by the coverage check, not by the scorer. The two negative cases remain in the receipt but are excluded from the positive denominator. A forced top-two answer to either negative is not evidence of relevance.
+
+Predict before running: if the dense order is a, b, c, d and b plus c are required, what happens at output depth two when the three pair logits are 0, 2, 1? What if the only required passage is d? How many pairs will be scored for eight queries at candidate depth three? Can reranking ever reduce coverage?
+
+Use the same Python 3.12 environment as §4.4.3 (macOS: python3, Windows: py -3 when creating the environment). Save the four files embedding_probe.py, retrieval.py, evidence_coverage.py and rerank_probe.py from the same revision. Run:
+
+~~~bash
+python -m pip install torch==2.10.0 transformers==4.57.4
+python rerank_probe.py --self-test
+python embedding_probe.py > embedding-report.json
+python rerank_probe.py --embedding-report embedding-report.json > rerank-report.json
+~~~
+
+The additional model weights are about 91 MB; the pinned revision is fbf9045f293a58fa68636213c5e0cb8a2de5d45e. No paid inference call or credentials are required. The probe checks the published safetensors SHA-256, disallows remote model code, uses CPU inference and refuses pairs beyond 256 input tokens. The packages are top-level pins, not a complete lock; the workflow records resolved dependencies. Offline execution requires cached models and packages. The report records both top-two lists, all three pair logits, the candidate ceiling and positive complete counts. Expect 24 pair evaluations and six positives if the full experiment finishes; do not assume the cross-encoder improves the result.
+
+Observed 3 December 2026: four Python 3.13.5 standard-library fixture tests passed. The tests demonstrate an improvement, a regression, a candidate-depth ceiling, tie handling, negative-query exclusion, invalid depth, malformed rankings and nonfinite scores. Replacing all-required coverage with any-hit coverage caused one failing test; restoring the original code passed. These are scripted pair scores, not learned cross-encoder results. Transformers was absent in the local environment; the actual pair-scoring path is configured as a bounded step in the existing hosted CPU job and is not yet measured.
+
+**Break/fix:** perform the coverage mutation in a disposable copy. Predict why the b-only original top two must fail when b and c are both required. Restore the subset test. Acceptance: four tests pass and the mutation fails.
+
+**Independent transfer:** use a different synthetic supplier-return corpus with a rule, a separate exception, a stale rule and an inaccessible internal note. Freeze two positive reference sets and one unrelated query before tuning. Rank only eligible passages, retain the same candidates for both methods and compare complete@2 before and after. Acceptance: log candidate IDs and pairs, identify at least one case where changing depth is necessary, and prove that no forbidden ID reaches the scorer. Do not force an improvement; report a regression if one occurs.
+
+<details>
+<summary>Hints and solution — after attempting</summary>
+
+<p>The fixture reranks b, c, a. Before coverage is false; after coverage is true. A required d is outside the first three, so no ordering can recover it. Eight queries times three candidates gives 24 pair scores, not necessarily 24 separate model calls: each query's pairs form one batch. A cross-encoder may move required a below the output cut, producing a regression. Compare candidate completeness first, then before and after output completeness. For a known policy ID, bypass statistical ranking if exact authorized lookup is sufficient.</p>
+
+</details>
+
+Explain in English why the candidate ceiling is different from output completeness, why a pair logit is not permission, and when the extra inference cost is justified. In a week, repeat the comparison on new queries at a fixed candidate depth and explain any loss before changing the model. Do not claim actual packing, answer entailment, latency superiority, or production authorization from this small ranking experiment.
+
+Primary references checked 3 December 2026 UTC: [Sentence Transformers cross-encoder usage](https://www.sbert.net/docs/cross_encoder/usage/usage.html), [MS MARCO model card](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2), [pinned model tree](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/tree/fbf9045f293a58fa68636213c5e0cb8a2de5d45e) and [weight digest](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/blob/fbf9045f293a58fa68636213c5e0cb8a2de5d45e/model.safetensors). The fixed-candidate, all-required-ID comparison is this course's teaching contract, not a published MS MARCO benchmark.
+
 ### 4.5 Exercises — change one layer at a time
 
 **A. Break and repair version control.** Remove the active-version predicate in chunks, while retaining role checks. Run the tests and inspect Q1. Restore the filter. Acceptance: no obsolete chunk reaches the analyst's ranking, and the known stale-version test passes.

@@ -175,6 +175,10 @@ jobs:
         run: python embedding_probe.py --self-test 2>&1 | tee "$RUNNER_TEMP/pretrained-evidence/embedding-tests.log"
       - name: Run bounded learned embedding diagnostic
         run: timeout 180s python embedding_probe.py > "$RUNNER_TEMP/pretrained-evidence/embedding-report.json"
+      - name: Test fixed-candidate reranking contract
+        run: python rerank_probe.py --self-test 2>&1 | tee "$RUNNER_TEMP/pretrained-evidence/rerank-tests.log"
+      - name: Run bounded cross-encoder reranking diagnostic
+        run: timeout 180s python rerank_probe.py --embedding-report "$RUNNER_TEMP/pretrained-evidence/embedding-report.json" > "$RUNNER_TEMP/pretrained-evidence/rerank-report.json"
       - name: Retain evidence
         if: always()
         uses: actions/upload-artifact@v4
