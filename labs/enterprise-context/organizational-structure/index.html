@@ -7,7 +7,7 @@ status: draft
 verified: false
 robots: noindex,follow
 sitemap: false
-last_modified_at: 2026-10-04
+last_modified_at: 2026-12-03
 hide_global_cta: true
 enterprise_context_graph: true
 tags:
@@ -37,6 +37,16 @@ tags:
   - factory-calendar
   - material-ledger
 source_links:
+  - title: "Understanding the Enterprise Structure in SAP S/4HANA (overview; see detailed Help for edition-specific rules)"
+    url: "https://learning.sap.com/courses/navigating-integrated-erp-processes-in-the-sap-autonomous-enterprise/understanding-the-enterprise-structure-in-sap-s-4hana_edac582b-e416-4435-a1d3-6f0ff3c5a591"
+  - title: "Purchasing Organizations — SAP S/4HANA Cloud Public Edition 2608"
+    url: "https://help.sap.com/docs/SAP_S4HANA_CLOUD/0e602d466b99490187fcbb30d1dc897c/1db9f3924d8d41888cf6908d60c6e368.html?locale=en-US"
+  - title: "Controlling Area — SAP S/4HANA Cloud Public Edition 2608"
+    url: "https://help.sap.com/docs/SAP_S4HANA_CLOUD/6b39bd1d0e5e4099a5b65d835c29c696/60bbd07a3b29421bbe3b87c0e1d9cfd6.html"
+  - title: "Inter-Company Processing — SAP S/4HANA Cloud Public Edition 2608"
+    url: "https://help.sap.com/docs/SAP_S4HANA_CLOUD/b249d650b15e4b3d9fc2077ee921abd0/9567cce4b1e84c84914b3cb77efc3c33.html"
+  - title: "Creating an Organizational Structure — SAP S/4HANA Cloud Public Edition 2608"
+    url: "https://help.sap.com/docs/SAP_S4HANA_CLOUD/b249d650b15e4b3d9fc2077ee921abd0/e4f3db048a544f70aff470d4bfa131f5.html?version=2608.500"
   - title: "Identifying Organizational Units in SAP S/4HANA Sales"
     url: "https://learning.sap.com/courses/exploring-sap-s-4hana-sales-essentials/identifying-organizational-units-in-sap-s-4hana-sales_ddb48d1e-1f57-46bd-8d13-d8e4ef6d0560"
   - title: "Using Organizational Units and Master Data in SAP S/4HANA Sales"
@@ -159,6 +169,38 @@ source_links:
     </div>
 
     <p class="ecg-caption"><strong>Do not collapse the layers.</strong> A Sales Organization is not a Plant. A Plant is not a Shipping Point. A Sales Area is not a legal entity. Each object has a different owner and purpose.</p>
+  </section>
+
+  <section class="research-canvas__inventory" id="assignment-cardinality" data-reveal>
+    <header>
+      <p class="research-canvas__eyebrow">Quick reference / Enterprise structure</p>
+      <h2>Organizational assignments and cardinality</h2>
+      <p>Read every relationship from the first column to the second. n:1 means many units on the left may share one unit on the right; n:m means many-to-many; n:0..1 means the right-side assignment may be absent. Cardinality describes the relationship, not whether every possible combination is configured.</p>
+    </header>
+
+    <div class="table-scroll study-table" tabindex="0" role="region" aria-label="SAP S/4HANA organizational assignment cardinalities">
+      <table class="study-table__table">
+        <thead>
+          <tr><th scope="col">Organizational Unit</th><th scope="col">Assigned To</th><th scope="col">Cardinality</th><th scope="col">Design note</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Company Code</strong></td><td>Client</td><td>n:1</td><td>A Company Code belongs to one client. Client is a technical boundary, not a unit to create for each legal entity in Public Edition.</td></tr>
+          <tr><td><strong>Company Code</strong></td><td>Controlling Area</td><td>n:1</td><td>Public Edition uses the fixed Controlling Area A000, shared by Company Codes. Private Edition and on-premise allow configurable Controlling Areas, subject to accounting prerequisites.</td></tr>
+          <tr><td><strong>Plant</strong></td><td>Company Code</td><td>n:1</td><td>A Plant has one accounting owner; a Company Code can own several Plants.</td></tr>
+          <tr><td><strong>Storage Location</strong></td><td>Plant</td><td>n:1</td><td>A Plant can have several Storage Locations. The reverse direction is 1:n; a Storage Location is identified in the context of its Plant.</td></tr>
+          <tr><td><strong>Purchasing Organization</strong></td><td>Company Code</td><td>n:0..1</td><td>A plant-specific or cross-plant Purchasing Organization has one Company Code; a cross-company-code Purchasing Organization has none.</td></tr>
+          <tr><td><strong>Purchasing Organization</strong></td><td>Plant</td><td>n:m</td><td>Operational purchasing requires direct Plant assignments. Reference Purchasing Organizations for sharing conditions are a separate case.</td></tr>
+          <tr><td><strong>Sales Organization</strong></td><td>Company Code</td><td>n:1</td><td>One accounting owner per Sales Organization; multiple Sales Organizations can belong to the same Company Code.</td></tr>
+          <tr><td><strong>Distribution Channel</strong></td><td>Sales Organization</td><td>n:m</td><td>An assigned pair forms a Distribution Chain.</td></tr>
+          <tr><td><strong>Division</strong></td><td>Sales Organization</td><td>n:m</td><td>A Sales Area is a configured combination of Sales Organization, Distribution Channel and Division; not every theoretical combination is necessarily valid.</td></tr>
+          <tr><td><strong>Shipping Point</strong></td><td>Plant</td><td>n:m</td><td>A Plant can use several Shipping Points; a Shipping Point can serve several Plants. Assignment is separate from Shipping Point determination.</td></tr>
+          <tr><td><strong>Plant</strong></td><td>Distribution Chain (Sales Organization + Distribution Channel)</td><td>n:m</td><td>A Plant may fulfill for several Distribution Chains, including across Company Codes when the intercompany scenario is configured.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="ecg-caption"><strong>Edition check:</strong> SAP S/4HANA Cloud Public Edition 2608 documents plant-specific, cross-plant and cross-company-code Purchasing Organizations. It also uses one fixed Controlling Area (A000), not one Controlling Area per Company Code. The introductory SAP Learning overview contains simplified statements about these relationships; use the detailed <a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/0e602d466b99490187fcbb30d1dc897c/1db9f3924d8d41888cf6908d60c6e368.html?locale=en-US">Purchasing Organizations</a> and <a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/6b39bd1d0e5e4099a5b65d835c29c696/60bbd07a3b29421bbe3b87c0e1d9cfd6.html">Controlling Area</a> documentation for edition-specific decisions.</p>
+    <p class="ecg-caption"><strong>Design exercise (illustrative):</strong> Company Codes 1000 and 2000 have Plants 1100 and 2100 respectively. One procurement team needs to buy for both Plants. Use a cross-company-code Purchasing Organization without a Company Code assignment and assign both Plants directly. If Sales Organization 1000 (Company Code 1000) must also deliver from Plant 2100, validate the Distribution Chain–Plant assignment and the intercompany process separately. In Public Edition, check the organizational relationships in SAP Central Business Configuration and the relevant configuration activities; do not assume that a shared Controlling Area or Purchasing Organization removes the legal boundary.</p>
   </section>
 
   <section class="research-canvas__inventory" id="mm-cross-functional-foundation" data-reveal>
@@ -374,7 +416,7 @@ source_links:
         </div>
       </div>
 
-      <p class="ecg-caption"><strong>Exam rule 1:</strong> Purchasing Organization ↔ Plant is always required.</p>
+      <p class="ecg-caption"><strong>Exam rule 1:</strong> Operational Purchasing Organizations require direct Plant assignments, even when a Company Code is assigned. A Reference Purchasing Organization used only to share conditions can exist without Plant or Company Code assignments.</p>
       <p class="ecg-caption"><strong>Exam rule 2:</strong> if the Purchasing Organization is assigned to a Company Code, every assigned Plant must belong to that Company Code.</p>
       <p class="ecg-caption"><strong>Exam rule 3:</strong> for cross-company-code purchasing, do not assign the Purchasing Organization to a Company Code.</p>
     </article>
@@ -583,7 +625,7 @@ source_links:
       <article class="ecg-determination-detail">
         <header><div><span>CO</span><small>internal</small></div><h3>Company Code → Controlling Area</h3><p class="ecg-question">Which companies share the same cost-accounting boundary?</p></header>
         <div class="ecg-decision-columns">
-          <div><h4>Rule</h4><p>One Controlling Area can contain one or several Company Codes. This enables cross-company cost accounting when the required accounting prerequisites are aligned.</p></div>
+          <div><h4>Rule</h4><p>One Controlling Area can contain one or several Company Codes. Public Edition has one fixed Controlling Area, A000; Private Edition and on-premise allow configurable Controlling Areas. Cross-company cost accounting depends on shared Controlling Area and accounting prerequisites.</p></div>
           <div><h4>Plant consequence</h4><p>Because Plant belongs to a Company Code, the Plant also inherits the relevant Controlling Area relationship for cost flows.</p></div>
         </div>
       </article>
@@ -984,7 +1026,7 @@ source_links:
           <tr>
             <td><strong>Purchasing Organization → Company Code</strong></td>
             <td>Enterprise Structure → Assignment → Materials Management → Assign Purchasing Organization to Company Code</td>
-            <td>Optional legal ownership for plant-specific or cross-plant purchasing; leave unassigned for cross-company purchasing.</td>
+            <td>Assign one Company Code for plant-specific or cross-plant purchasing; leave unassigned for cross-company-code purchasing.</td>
           </tr>
           <tr>
             <td><strong>Purchasing Organization ↔ Plant</strong></td>
