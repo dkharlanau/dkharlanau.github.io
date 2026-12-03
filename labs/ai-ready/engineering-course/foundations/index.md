@@ -984,7 +984,7 @@ python3 audit_pretrained_eval.py --self-test
 python3 audit_pretrained_eval.py --report eval-report.json
 ~~~
 
-On Windows use `py -3 audit_pretrained_eval.py --self-test` and `py -3 audit_pretrained_eval.py --report eval-report.json`. The report comes from the previous experiment. The three local test methods passed on Python 3.13.5 on 3 December 2026 UTC. A synthetic constant-MATCH receipt is consistent but has only two correct cases out of six in each variant. Nine corrupt-receipt subcases are rejected. The new automatic audit of the hosted model output is pending.
+On Windows use `py -3 audit_pretrained_eval.py --self-test` and `py -3 audit_pretrained_eval.py --report eval-report.json`. The report comes from the previous experiment. The three local test methods passed on Python 3.13.5 on 3 December 2026 UTC. A synthetic constant-MATCH receipt is consistent but has only two correct cases out of six in each variant. Nine corrupt-receipt subcases are rejected. The independent hosted audit step passed in [Course CI 47090790645](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47090790645) at revision 91c08a6; this pass inspected job status, not the downloaded receipt.
 
 **Predict, then break:** take a copy of a report and change one wrong grade to PASS while keeping the text unchanged. Predict the exit status. Run the audit and check the error. Remove the comparison with the producer's grade in a disposable copy of the auditor: the corrupt-receipt test must fail (observed: one failure, exit 1). Restore it and repeat. Also delete a row and confirm that the audit rejects incomplete coverage.
 
@@ -998,6 +998,52 @@ On Windows use `py -3 audit_pretrained_eval.py --self-test` and `py -3 audit_pre
 </details>
 
 Methodology: [OpenAI model optimization](https://developers.openai.com/api/docs/guides/model-optimization) and [evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices), living documentation checked 3 December 2026 UTC. They motivate separate evaluation data and task-specific grading; the exact audit contract above is our teaching choice.
+
+#### 3.8.2 A different case ID is not a different experiment
+
+A team copies a development example into its final test, changes the record ID and calls it unseen. The model may have learned the answer during tuning. A perfect score on that copy would not tell us how it handles new cases.
+
+In this fixture the comparison of two values is symmetric. If we exchange source and target, the expected verdict stays the same. That property does not hold for directional tasks, such as deciding which system needs correction. Define equivalence for your task before splitting the data.
+
+~~~text
+Reviewer defines task and groups -> development cases -> candidate tuning
+                         |
+                         +-> retained test cases (separate access)
+                                     |
+                       frozen candidate -> inputs only -> outputs
+                                     |
+                         independent labels -> grade -> decision
+~~~
+
+Download [split_audit.py](../split_audit.py) and [eval_cases.json](../eval_cases.json) from the same revision. The audit compares all development/holdout pairs, ignores IDs for the semantic comparison, and checks shared business-partner IDs separately. It compares exact strings and nulls without converting them to numbers. For this task only, it also checks swapped values.
+
+**Predict first:** will changing a case ID hide a copy? Is the string 00 equivalent to 0 under these fixture rules? Does passing this check mean a candidate never saw the cases?
+
+Run with Python 3.10+ and the standard library. On macOS or Linux:
+
+~~~bash
+python3 split_audit.py --self-test
+python3 split_audit.py --dataset eval_cases.json
+~~~
+
+On Windows use `py -3 split_audit.py --self-test` and `py -3 split_audit.py --dataset eval_cases.json`.
+
+Observed on 3 December 2026 UTC, Python 3.13.5: five test methods passed. The current public dataset has six development and six holdout rows (36 cross-split pairs), with zero exact, swapped or shared-record pairs. The command exits 0, but blind_holdout_established is false. A copied case, swapped values or a shared record fails the narrow gate; four malformed-input subcases are also rejected.
+
+**Break/fix:** in a copy of the dataset, replace H01's source and target with D01's values but keep its different ID and BP. Expect exit 1 and the pair D01/H01. Then exchange those two values and inspect the swapped or exact classification; D05 already contains the opposite order. In a disposable code copy, replace the symmetric comparison condition with False. The swapped-values unit test fails (observed: one failure, exit 1). Restore it.
+
+**Independent transfer:** for a supplier-price explanation task, ask a separate reviewer to retain six new synthetic cases and expected answers outside the public repo and the developer's access. Group cases by supplier quotation or template family before splitting. Freeze candidate source, prompt, model revision and scoring rules before handing over test inputs. The reviewer runs the frozen candidate, records raw outputs, and compares them with retained labels. Report the number of distinct cases and each failure class; if you tune against these results, retire this set as a final test and request a fresh one.
+
+<details>
+<summary>Hints and acceptance criteria — after attempting</summary>
+
+<p>Different identifiers do not remove semantic overlap. Do not normalize leading zeros unless the business contract says they are irrelevant. The transfer passes when you can show a frozen revision, separate reviewer-held labels, complete case coverage, an example of a disguised duplicate rejected by your grouping rule, and a report that distinguishes test failure from missing evidence. No private cases should be committed. Explain in English why the public check cannot prove secrecy, training-data exclusion, or independence of related examples.</p>
+
+</details>
+
+For large datasets, replace the quadratic pair scan with indexed equivalence keys and investigate template or document-family overlap. Do not use symmetric grouping for directional corrections. A shared BP is a conservative signal for this exercise, not automatically a defect in every temporal evaluation. Grouping and deduplication reduce particular leakage risks; they do not make a public set blind or representative.
+
+Sources checked 3 December 2026 UTC: [OpenAI model optimization](https://developers.openai.com/api/docs/guides/model-optimization) and [evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices), living documentation. The grouping policy and local gate are course-specific, not provider requirements.
 
 ### Read more
 

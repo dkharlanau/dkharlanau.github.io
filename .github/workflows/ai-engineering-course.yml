@@ -49,6 +49,11 @@ jobs:
       - name: Test independent pretrained receipt auditor
         run: python audit_pretrained_eval.py --self-test 2>&1 | tee "$RUNNER_TEMP/course-evidence/eval-audit-tests.log"
 
+      - name: Audit public evaluation split overlap
+        run: |
+          python split_audit.py --self-test 2>&1 | tee "$RUNNER_TEMP/course-evidence/split-tests.log"
+          python split_audit.py --dataset eval_cases.json > "$RUNNER_TEMP/course-evidence/split-report.json"
+
       - name: Run the complete offline course
         run: python check_course.py --timeout 60 > "$RUNNER_TEMP/course-evidence/course-report.json"
 
