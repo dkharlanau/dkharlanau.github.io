@@ -351,6 +351,64 @@ Explain in English why the candidate ceiling is different from output completene
 
 Primary references checked 3 December 2026 UTC: [Sentence Transformers cross-encoder usage](https://www.sbert.net/docs/cross_encoder/usage/usage.html), [MS MARCO model card](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2), [pinned model tree](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/tree/fbf9045f293a58fa68636213c5e0cb8a2de5d45e) and [weight digest](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/blob/fbf9045f293a58fa68636213c5e0cb8a2de5d45e/model.safetensors). The fixed-candidate, all-required-ID comparison is this course's teaching contract, not a published MS MARCO benchmark.
 
+### 4.4.5 Optional lab — reserve a search slot for each evidence need
+
+P5 lost its permission passage after reranking. Imagine that our application knows the request contains two distinct questions: which tax rule applies, and who may change the record? A single ranked list lets several passages about one question consume the entire context budget. A fixed search plan can reserve one position per question instead.
+
+~~~text
+Trusted task type -> two evidence needs -> two scoped searches
+                                         -> one result per need -> deduplicate
+Reference set (evaluation only) -------------------------------> completeness
+~~~
+
+The task planner describes what must be established, not the correct document IDs. The search service applies authorization before each search; the application checks returned IDs again before forwarding them. This second check does not undo a disclosure if a forbidden document has already reached a scorer. The eligible set must come from the server, not from user text or a model. The application may stop if a slot has no result or the budget is too small. A successful selection is only a list of candidates; it does not establish that they support the claims.
+
+Predict the result of a flat top-two list containing tax and owner, and a two-slot plan containing one tax search and one permission search. What happens if both searches select tax? What if a slot has no result? Copy the following into slot_lab.py and run `python slot_lab.py` (macOS: python3, Windows: py -3). Python 3.10+, standard library only, no credentials.
+
+~~~python
+# Public synthetic ranking fixture; no model calls.
+def select_slots(plan, eligible, limit=2):
+    if not plan or len(plan) > limit:
+        return None
+    chosen = []
+    for ranking in plan:
+        if not ranking or not set(ranking) <= eligible:
+            return None
+        first = ranking[0]
+        if first not in chosen:
+            chosen.append(first)
+    return chosen
+
+eligible = {'tax', 'access', 'owner'}
+flat = ['tax', 'owner', 'access'][:2]
+slots = select_slots([['tax', 'owner'], ['access', 'owner']], eligible)
+required = {'tax', 'access'}  # grader only
+assert not required <= set(flat)
+assert required <= set(slots)
+assert select_slots([['tax'], []], eligible) is None
+assert select_slots([['tax'], ['private']], eligible) is None
+assert select_slots([['tax'], ['access']], eligible, limit=1) is None
+assert select_slots([['tax'], ['tax']], eligible) == ['tax']
+print('flat:', flat, 'slots:', slots, '6 assertions passed')
+~~~
+
+Observed 3 December 2026, Python 3.13.5: flat: ['tax', 'owner'] slots: ['tax', 'access'] 6 assertions passed. Removing the eligible-ID check caused the private-ID assertion to fail; restoring it passed. The rankings here are invented fixtures, not results of MiniLM or another learned model. The same two-position output limit is used in both alternatives; the split plan may require more retrieval work. Neither time nor token cost was measured.
+
+The final assertion exposes a limitation: deduplication can leave one passage for two needs. That passage may genuinely answer both, or it may only answer the first. Do not mark the task complete just because each search returned something. Check claim support separately; in the test, completeness is graded against the frozen reference set. A passage count is not a token budget, either.
+
+**Break/fix:** replace the permission search's first result with owner and predict which assertion fails. Then remove the eligible-ID check in a disposable copy. Acceptance: both regressions are detected separately; the original six assertions pass.
+
+**Transfer:** before running a retriever, write a new synthetic supplier-return task that needs both the return window and a damaged-item exception. Freeze the reference IDs independently of the ranking function. Compare a flat top-two list with two scoped searches, at the same output depth. Include an empty search, a duplicated result, and a revoked source. Log both search calls, selected IDs, and completeness. Do not tune the planner against these answers; create a separate development set if you need to change it. Acceptance: no unauthorized candidate is packed, incomplete evidence is not treated as approval, and gains and losses are reported. The published exercise is not a blind holdout.
+
+<details>
+<summary>Hints and reference reasoning — after attempting</summary>
+
+The flat list misses access; the two-slot list includes it in the fixture. Empty and forbidden lists return None, and a one-position budget cannot reserve two positions. The duplicate case returns only tax, so a two-ID reference remains incomplete. For a known exact policy dependency, use an authorized keyed lookup rather than a second approximate search. For an unknown dependency that can only be discovered from earlier evidence, a fixed two-slot plan may not suffice.
+
+</details>
+
+Explain in English why this intervention changes the retrieval plan rather than the reranker, what extra work it introduces, and why no selection result grants write authority. Revisit in three days and design a case where splitting makes results worse. The [IRCoT study (Trivedi et al., ACL, July 2023)](https://aclanthology.org/2023.acl-long.557/) examines retrieval that depends on intermediate reasoning. It motivates the distinction between fixed and adaptive retrieval; our small deterministic fixture does not implement IRCoT or reproduce its benchmark. Source checked 3 December 2026.
+
 ### 4.5 Exercises — change one layer at a time
 
 **A. Break and repair version control.** Remove the active-version predicate in chunks, while retaining role checks. Run the tests and inspect Q1. Restore the filter. Acceptance: no obsolete chunk reaches the analyst's ranking, and the known stale-version test passes.
@@ -376,7 +434,7 @@ Explain in 90 seconds, in English: “Our assistant gives a wrong answer even th
 
 You can move on when you can explain the pipeline without notes, reproduce the six configurations, isolate one deliberately introduced failure, justify a ranking choice from evidence, and solve the procurement transfer independently. Revisit the distinction between evidence retrieval and business validation tomorrow, after three days and after one week. Record your prediction, test outcome and what you would change in your lab journal.
 
-The lab is intentionally small, English-only and synthetic. It does not implement learned embeddings, an ANN index, real ACLs, a production token counter, a cross-encoder reranker, or real LLM generation. The nine cases are public teaching cases, not independent benchmark data. Sources above checked 1 December 2026. Further reference: [Data and RAG architecture map](/labs/ai-ready/data-rag/).
+The original retrieval.py lab is intentionally small, English-only and synthetic. Its vectors are hand-built; the separate optional probes in §§4.4.3–4.4.4 execute learned embeddings and a cross-encoder. None of these retrieval labs implements an ANN index, real ACLs, a production token counter, or end-to-end LLM answer generation. The nine cases are public teaching cases, not independent benchmark data. Sources above checked 1 December 2026. Further reference: [Data and RAG architecture map](/labs/ai-ready/data-rag/).
 
 ## 5. Tools, MCP and Skills — a tool is not an authorization
 
