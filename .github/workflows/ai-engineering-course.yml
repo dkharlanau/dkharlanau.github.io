@@ -142,6 +142,10 @@ jobs:
         run: python pretrained_eval.py --self-test 2>&1 | tee "$RUNNER_TEMP/pretrained-evidence/eval-tests.log"
       - name: Run paired public diagnostic on the pretrained model
         run: timeout 180s python pretrained_eval.py > "$RUNNER_TEMP/pretrained-evidence/eval-report.json"
+      - name: Test loopback token-event contract
+        run: python pretrained_http.py --self-test 2>&1 | tee "$RUNNER_TEMP/pretrained-evidence/http-tests.log"
+      - name: Run bounded pretrained HTTP token-event probe
+        run: timeout 180s python pretrained_http.py > "$RUNNER_TEMP/pretrained-evidence/http-report.json"
       - name: Retain evidence
         if: always()
         uses: actions/upload-artifact@v4

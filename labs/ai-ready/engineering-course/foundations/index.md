@@ -536,6 +536,50 @@ Run the five files listed in section 2.4.2 with the same commands. Python 3.13.5
 
 </details>
 
+#### 2.4.4 Optional experiment: a closed stream is not a cancelled model
+
+A migration triage client receives one token and closes its connection. Can it mark the request as free or claim the server stopped? No. The client knows what it received; the server knows what it generated. Neither fact alone proves the other.
+
+Download [pretrained_http.py](../pretrained_http.py) and [pretrained_probe.py](../pretrained_probe.py). This small, fixed-task HTTP experiment deliberately defines its own token-event protocol. It is not an Ollama or OpenAI adapter. The optional real-model path uses the same pinned SmolLM2 checkpoint and weight digest as section 1.6.2; the standard-library test path uses scripted token IDs.
+
+~~~text
+Client POST /probe (bounded token budget)
+  -> loopback HTTP server -> tokenizer + next-token loop
+  <- chunked NDJSON: one token ID at a time
+  <- terminal: reason + decoded text + token counts
+Client verifies token-event count, terminal and HTTP end
+  -> COMPLETE / INCOMPLETE / CLIENT_CLOSED
+~~~
+
+HTTP chunks carry bytes, not necessarily tokens or complete JSON records. Here the server intentionally writes one event per generated ID, including the EOS ID. The terminal event reports input and output counts; the client independently checks the output count against received events. It cannot independently prove the prompt count without the tokenizer and original input. A cap may produce a complete HTTP body but incomplete generation. In that case the client keeps known usage but withholds the text. When it closes after one token, final usage is unknown, not zero.
+
+**Predict before running.** The fixture generates IDs 7, 8 and 9, with 9 as the stop ID. Its terminal text is deliberately wrong for the unequal synthetic values. Predict the three client states, the known usage for the first two calls, and whether the server must have stopped after the third call.
+
+On macOS/Linux run `python3 pretrained_http.py --self-test`; on Windows run `py -3 pretrained_http.py --self-test`. Python 3.10+ and no dependencies for the tests. The recorded local run on Python 3.13.5 passed all three test methods.
+
+| Scripted generator, actual local HTTP | Client state | Received IDs | Known output count |
+| --- | --- | ---: | ---: |
+| Normal | COMPLETE | 3 | 3 |
+| Budget of one | INCOMPLETE | 1 | 1 |
+| Close after first ID | CLIENT_CLOSED | 1 | unknown |
+
+In one observed fixture run, the server generated all three IDs on the closed-client request and recorded no disconnect. Socket buffering makes this possible; a different schedule can produce a different server observation. The result is not a model measurement or a billing receipt.
+
+To try the pretrained path, reuse the optional environment and installation commands from section 1.6.2 (torch 2.10.0 CPU, Transformers 4.57.4 in CI), then run `python pretrained_http.py > http-report.json` with that environment's interpreter. The first run may download the checkpoint. No credentials or external model endpoint are required. The hosted real-model result is pending at the time of this edit; do not treat the fixture numbers as its expected model output.
+
+**Break and fix.** Remove the output-count equality check in receive and rerun the tests. The forged terminal count should now escape detection, causing the negative test to fail. Restore the check. Try a terminal followed by another token or a missing terminal. Both must be rejected.
+
+**Independent transfer.** A supplier-email summarizer times out after receiving ten tokens. Its provider returns usage only in the final event. Design a ledger that records received tokens, reserved budget and unknown final usage without treating a client timeout as a confirmed server cancellation. Add tests for a completed response with a wrong count and an interrupted response without final usage.
+
+<details markdown="1">
+<summary>Hints and acceptance criteria</summary>
+
+Keep reserved, received and reported counts separate. Only settle reported usage after the terminal event and complete transport; retain an unknown state after interruption. A wrong count must reject the receipt, not the underlying deterministic business status. Your ledger must pass the three original scenarios plus both transfer tests. Explain in English why closing a socket is not proof of zero cost, and when an application should request provider-specific cancellation instead of assuming it.
+
+</details>
+
+This is a trusted loopback teaching endpoint, not a production HTTP parser or inference service. It has no authentication, durable cancellation acknowledgement, scheduler or pricing API. Do not expose it on a network. For real provider integration, check [Ollama chat](https://docs.ollama.com/api/chat) and [streaming](https://docs.ollama.com/api/streaming) (checked 3 December 2026 UTC; unversioned docs) for their own terminal and usage fields. The [Python 3.13 HTTP server documentation](https://docs.python.org/3.13/library/http.server.html) explicitly limits this server to non-production use. Short structured replies may be simpler without streaming.
+
 ### 2.5 Break and fix
 
 1. Basic: change GOOD to use record:999. Predict the outcome of the ok scenario and explain why the HTTP request still succeeds. Restore the fixture.
