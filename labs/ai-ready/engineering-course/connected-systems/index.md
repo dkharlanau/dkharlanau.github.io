@@ -165,6 +165,62 @@ Explain in English why a cached permission is not a current permission, why READ
 
 Primary guidance: [OWASP LLM08:2025 — Vector and Embedding Weaknesses](https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/) (2025 edition, checked 2 December 2026) discusses authorization and cross-context leakage. The all-or-nothing evidence contract above is a project choice, not an OWASP requirement. The experiment does not prove real ACL enforcement, concurrency safety, cache invalidation, or live inference.
 
+### 4.4.2 Core experiment — one hit is not enough evidence
+
+A migration assistant finds the rule for missing source values, but misses the instruction to escalate incomplete records. Its answer is relevant, yet the business action is incomplete. Increasing the model size will not help if the missing passage never enters the prompt.
+
+Use [evidence_coverage.py](../evidence_coverage.py) with [retrieval.py](../retrieval.py) from the same revision. Each of three synthetic queries needs two specific passage IDs. The reference set belongs to the evaluator; it is not passed to the search function.
+
+~~~text
+Question -> authorized corpus -> rank -> first k -> pack within budget
+                                    |             |
+Required evidence IDs --------------+-------------+
+                                    |             |
+                             retrieval coverage   packed coverage
+                                                    -> later claim check
+~~~
+
+For each positive case, a hit means that at least one required ID is present. Recall is the number of distinct required IDs present divided by the number required. Complete coverage requires every required ID. Repeated IDs do not add evidence. The evaluator applies the same calculations to the ranked candidates and to the packed context. It records the missing IDs at each boundary. Empty reference sets are rejected here; abstention cases need a separate evaluation contract, as in section 4.3.
+
+**Predict first:** if each case needs two passages, can top-1 ever provide complete coverage? If top-3 finds both but the packing budget is zero, which component should you fix?
+
+Run on Python 3.10+ with no third-party packages. On macOS:
+
+~~~bash
+python3 evidence_coverage.py --self-test
+python3 evidence_coverage.py
+~~~
+
+On Windows use `py -3 evidence_coverage.py --self-test` and `py -3 evidence_coverage.py`.
+
+Observed locally on Python 3.13.5, 3 December 2026 UTC, using the unchanged retrieval implementation:
+
+| Configuration | At least one retrieved | All retrieved | All packed |
+| --- | ---: | ---: | ---: |
+| Top-1, budget 40 | 3/3 | 0/3 | 0/3 |
+| Top-3, budget 0 | 3/3 | 3/3 | 0/3 |
+| Top-3, budget 40 | 3/3 | 3/3 | 3/3 |
+
+All five new unit tests and five original retrieval tests passed. The budget counts word-like units, not model tokens. These are three designed public queries, not a representative RAG benchmark. No learned embeddings, model generation, real ACL enforcement or claim validation is measured here. No forbidden context was observed in these three configurations; this is a fixture metadata check, not an independent security audit.
+
+Read the JSON for M1. Top-1 misses MISSING@2#2 at ranking time. Top-3 with zero budget has both required IDs at ranking time and neither in the prompt. A reranker cannot recover a passage excluded from its candidate pool. A larger context budget cannot repair a ranking miss. If all evidence reaches the prompt but the generated claim is unsupported, investigate the answer layer instead. Do not infer answer accuracy from coverage alone.
+
+**Break/fix:** in a disposable copy of the program replace `found == required` with `bool(found)`. Predict which two tests fail. Run the tests; in the reference mutation two tests failed and the command exited 1. Restore the condition and rerun. Then add a repeated ID to a partial observation; recall must remain 0.5, not 1.
+
+**Independent transfer:** design a supplier-return case requiring the general return rule and a separate exception, then another case where the exception is unavailable. Define the expected IDs before running your retriever. Compare two candidate depths at a fixed context budget, then vary the budget at a fixed depth. For the missing-exception case, the application must abstain or escalate; it cannot infer permission from the general rule.
+
+<details>
+<summary>Hints and acceptance criteria — after attempting</summary>
+
+<p>Use a set intersection for recall and a subset test for full coverage. Separate cases with required evidence from cases that should abstain. Your new report must show each required ID, the ranked and packed IDs, and the missing IDs at both boundaries. A duplicate must not increase coverage. Add a test where both passages rank but only one fits; label that a packing failure. If any unauthorized content is present, fail the policy gate independently of the coverage score. Do not treat missing coverage as proof that a generated answer is false; treat it as insufficient evidence under this task's contract.</p>
+
+</details>
+
+Explain in English why 100% hit rate can coexist with 0% complete coverage, and choose between increasing candidate depth, increasing budget, or retrieving an explicit policy dependency. If the document dependency is known and exact, a deterministic lookup may be simpler and safer than semantic search. Tomorrow, derive the three metrics without looking at the implementation; in a week, reuse them on a different evidence group.
+
+Primary reference checked 3 December 2026 UTC: [HotpotQA (Yang et al., EMNLP 2018)](https://aclanthology.org/D18-1259/) provides multi-document questions and sentence-level supporting facts. It motivates explicit evidence supervision; this small all-required-ID contract is our own teaching choice and does not reproduce HotpotQA or its results.
+
+
 ### 4.5 Exercises — change one layer at a time
 
 **A. Break and repair version control.** Remove the active-version predicate in chunks, while retaining role checks. Run the tests and inspect Q1. Restore the filter. Acceptance: no obsolete chunk reaches the analyst's ranking, and the known stale-version test passes.

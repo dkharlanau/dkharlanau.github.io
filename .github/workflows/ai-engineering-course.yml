@@ -59,6 +59,11 @@ jobs:
           python freeze_eval.py --self-test 2>&1 | tee "$RUNNER_TEMP/course-evidence/freeze-tests.log"
           python freeze_eval.py > "$RUNNER_TEMP/course-evidence/freeze-report.json"
 
+      - name: Measure multi-passage retrieval and packing
+        run: |
+          python evidence_coverage.py --self-test 2>&1 | tee "$RUNNER_TEMP/course-evidence/coverage-tests.log"
+          python evidence_coverage.py > "$RUNNER_TEMP/course-evidence/coverage-report.json"
+
       - name: Run the complete offline course
         run: python check_course.py --timeout 60 > "$RUNNER_TEMP/course-evidence/course-report.json"
 
