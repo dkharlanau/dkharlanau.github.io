@@ -89,6 +89,10 @@ jobs:
           python -m pip freeze > "$RUNNER_TEMP/mcp-evidence/dependencies.txt"
       - name: Probe legacy stdio server with official SDK
         run: timeout 60s python mcp_sdk_client.py > "$RUNNER_TEMP/mcp-evidence/sdk-report.json"
+      - name: Test SDK server policy and reverse stdio exchange
+        run: |
+          python mcp_sdk_server.py --self-test 2>&1 | tee "$RUNNER_TEMP/mcp-evidence/server-tests.log"
+          timeout 60s python mcp_sdk_server.py > "$RUNNER_TEMP/mcp-evidence/reverse-report.json"
       - name: Retain interoperability evidence
         if: always()
         uses: actions/upload-artifact@v4

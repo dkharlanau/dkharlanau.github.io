@@ -105,9 +105,11 @@ def call(rid, bp, name="read_record", **extra):
     return request(rid, "tools/call", {"name": name, "arguments": {"bp": bp, **extra}})
 
 
-def exchange(messages):
+def exchange(messages, command=None):
     """Exchange one frame at a time; wait for each response before the next request."""
-    with subprocess.Popen([sys.executable, str(Path(__file__).resolve()), "--server"],
+    if command is None:
+        command = [sys.executable, str(Path(__file__).resolve()), "--server"]
+    with subprocess.Popen(command,
                           stdin=subprocess.PIPE, stdout=subprocess.PIPE, encoding="utf-8") as proc:
         incoming = queue.Queue()
         def reader():
