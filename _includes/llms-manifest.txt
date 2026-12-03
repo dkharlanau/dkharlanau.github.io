@@ -13,6 +13,7 @@
 | Canonical profile page | {{ site.data.identity.canonical_url }} |
 | Public digital credentials (Credly) | {{ site.data.identity.profiles.credly }} |
 | Digital credential wallet (Accredible) | {{ site.data.identity.profiles.accredible }} |
+| Google Cloud partner learning profile | {{ site.data.identity.profiles.google_partner_skills }} |
 | Person entity ID | {{ site.data.identity.entity_id }} |
 | Focus routing (JSON) | https://dkharlanau.github.io/ai/focus-map.json |
 | ARWP site profile | https://dkharlanau.github.io/ai/site-profile.json |
