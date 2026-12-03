@@ -1,0 +1,2 @@
+# Optional exact token counts; the core Node benchmark has no dependencies.
+tiktoken==0.14.0

@@ -1,5 +1,5 @@
 /* Route-owned editor layout. Reading, tables and buttons use the shared system. */
-.dc-workbench { max-width: var(--container-medium, 920px); margin-inline: auto; }
+.dc-workbench { display: block; min-width: 0; max-width: var(--container-medium, 920px); margin-inline: auto; }
 .dc-workbench .note-header, .dc-workbench .dc-section > p { max-width: 68ch; }
 .dc-section { margin-block: var(--space-7, 48px); }
 .dc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5, 24px); }

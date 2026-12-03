@@ -1,0 +1,279 @@
+{
+  "meta": {
+    "schema": "dkharlanau.dataset.byte",
+    "schema_version": "1.0",
+    "dataset": "documentation-contracts-v1",
+    "source_project": "dkharlanau.github.io",
+    "source_path": "datasets/documentation-research/v1/results-facts.json",
+    "as_of": "2026-12-03",
+    "simulation": true,
+    "creator": {
+      "name": "Dzmitryi Kharlanau",
+      "role": "SAP consultant and enterprise engineering author"
+    },
+    "attribution": {
+      "attribution_required": true,
+      "preferred_citation": "Kharlanau, D. Documentation Contracts Under Change, synthetic dataset v1, 2026."
+    },
+    "license": {
+      "name": "Creative Commons Attribution-NonCommercial 4.0 International",
+      "spdx": "CC-BY-NC-4.0",
+      "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    },
+    "evidence_boundary": "Invented examples. No product behavior, client data, regulatory policy, or operational performance is represented."
+  },
+  "records": [
+    {
+      "representation": "full_markdown",
+      "contract_id": "COM-APPROVAL",
+      "expected": 23,
+      "retained": 23,
+      "failed_fields": []
+    },
+    {
+      "representation": "full_markdown",
+      "contract_id": "COM-RETURNS",
+      "expected": 23,
+      "retained": 23,
+      "failed_fields": []
+    },
+    {
+      "representation": "full_markdown",
+      "contract_id": "COM-RELEASE",
+      "expected": 23,
+      "retained": 23,
+      "failed_fields": []
+    },
+    {
+      "representation": "full_markdown",
+      "contract_id": "API-RATE",
+      "expected": 23,
+      "retained": 23,
+      "failed_fields": []
+    },
+    {
+      "representation": "full_markdown",
+      "contract_id": "API-RETRY",
+      "expected": 23,
+      "retained": 23,
+      "failed_fields": []
+    },
+    {
+      "representation": "full_markdown",
+      "contract_id": "API-RETENTION",
+      "expected": 23,
+      "retained": 23,
+      "failed_fields": []
+    },
+    {
+      "representation": "full_markdown",
+      "contract_id": "DATA-NULLS",
+      "expected": 23,
+      "retained": 23,
+      "failed_fields": []
+    },
+    {
+      "representation": "full_markdown",
+      "contract_id": "DATA-FRESH",
+      "expected": 23,
+      "retained": 23,
+      "failed_fields": []
+    },
+    {
+      "representation": "full_markdown",
+      "contract_id": "DATA-LATE",
+      "expected": 23,
+      "retained": 23,
+      "failed_fields": []
+    },
+    {
+      "representation": "full_markdown",
+      "contract_id": "OPS-QUEUE",
+      "expected": 23,
+      "retained": 23,
+      "failed_fields": []
+    },
+    {
+      "representation": "full_markdown",
+      "contract_id": "OPS-BACKUP",
+      "expected": 23,
+      "retained": 23,
+      "failed_fields": []
+    },
+    {
+      "representation": "full_markdown",
+      "contract_id": "OPS-FAILOVER",
+      "expected": 23,
+      "retained": 23,
+      "failed_fields": []
+    },
+    {
+      "representation": "concise_markdown",
+      "contract_id": "COM-APPROVAL",
+      "expected": 23,
+      "retained": 23,
+      "failed_fields": []
+    },
+    {
+      "representation": "concise_markdown",
+      "contract_id": "COM-RETURNS",
+      "expected": 23,
+      "retained": 23,
+      "failed_fields": []
+    },
+    {
+      "representation": "concise_markdown",
+      "contract_id": "COM-RELEASE",
+      "expected": 23,
+      "retained": 23,
+      "failed_fields": []
+    },
+    {
+      "representation": "concise_markdown",
+      "contract_id": "API-RATE",
+      "expected": 23,
+      "retained": 23,
+      "failed_fields": []
+    },
+    {
+      "representation": "concise_markdown",
+      "contract_id": "API-RETRY",
+      "expected": 23,
+      "retained": 23,
+      "failed_fields": []
+    },
+    {
+      "representation": "concise_markdown",
+      "contract_id": "API-RETENTION",
+      "expected": 23,
+      "retained": 23,
+      "failed_fields": []
+    },
+    {
+      "representation": "concise_markdown",
+      "contract_id": "DATA-NULLS",
+      "expected": 23,
+      "retained": 23,
+      "failed_fields": []
+    },
+    {
+      "representation": "concise_markdown",
+      "contract_id": "DATA-FRESH",
+      "expected": 23,
+      "retained": 23,
+      "failed_fields": []
+    },
+    {
+      "representation": "concise_markdown",
+      "contract_id": "DATA-LATE",
+      "expected": 23,
+      "retained": 23,
+      "failed_fields": []
+    },
+    {
+      "representation": "concise_markdown",
+      "contract_id": "OPS-QUEUE",
+      "expected": 23,
+      "retained": 23,
+      "failed_fields": []
+    },
+    {
+      "representation": "concise_markdown",
+      "contract_id": "OPS-BACKUP",
+      "expected": 23,
+      "retained": 23,
+      "failed_fields": []
+    },
+    {
+      "representation": "concise_markdown",
+      "contract_id": "OPS-FAILOVER",
+      "expected": 23,
+      "retained": 23,
+      "failed_fields": []
+    },
+    {
+      "representation": "contract_json",
+      "contract_id": "COM-APPROVAL",
+      "expected": 23,
+      "retained": 23,
+      "failed_fields": []
+    },
+    {
+      "representation": "contract_json",
+      "contract_id": "COM-RETURNS",
+      "expected": 23,
+      "retained": 23,
+      "failed_fields": []
+    },
+    {
+      "representation": "contract_json",
+      "contract_id": "COM-RELEASE",
+      "expected": 23,
+      "retained": 23,
+      "failed_fields": []
+    },
+    {
+      "representation": "contract_json",
+      "contract_id": "API-RATE",
+      "expected": 23,
+      "retained": 23,
+      "failed_fields": []
+    },
+    {
+      "representation": "contract_json",
+      "contract_id": "API-RETRY",
+      "expected": 23,
+      "retained": 23,
+      "failed_fields": []
+    },
+    {
+      "representation": "contract_json",
+      "contract_id": "API-RETENTION",
+      "expected": 23,
+      "retained": 23,
+      "failed_fields": []
+    },
+    {
+      "representation": "contract_json",
+      "contract_id": "DATA-NULLS",
+      "expected": 23,
+      "retained": 23,
+      "failed_fields": []
+    },
+    {
+      "representation": "contract_json",
+      "contract_id": "DATA-FRESH",
+      "expected": 23,
+      "retained": 23,
+      "failed_fields": []
+    },
+    {
+      "representation": "contract_json",
+      "contract_id": "DATA-LATE",
+      "expected": 23,
+      "retained": 23,
+      "failed_fields": []
+    },
+    {
+      "representation": "contract_json",
+      "contract_id": "OPS-QUEUE",
+      "expected": 23,
+      "retained": 23,
+      "failed_fields": []
+    },
+    {
+      "representation": "contract_json",
+      "contract_id": "OPS-BACKUP",
+      "expected": 23,
+      "retained": 23,
+      "failed_fields": []
+    },
+    {
+      "representation": "contract_json",
+      "contract_id": "OPS-FAILOVER",
+      "expected": 23,
+      "retained": 23,
+      "failed_fields": []
+    }
+  ]
+}

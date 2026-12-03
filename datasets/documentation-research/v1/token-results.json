@@ -1,0 +1,193 @@
+{
+  "schema": "documentation-research-token-counts/1",
+  "dataset_version": "1",
+  "tokenizer": {
+    "package": "tiktoken",
+    "version": "0.14.0",
+    "encodings": [
+      "cl100k_base",
+      "o200k_base"
+    ]
+  },
+  "method": "Exact encode_ordinary count of each UTF-8 file, including whitespace and headings. No chat wrapper, retrieval prompt, tool schema or output tokens are counted.",
+  "evidence_boundary": "Representation size only. No language model, RAG baseline, human comprehension, latency or financial cost was evaluated.",
+  "sources": {
+    "datasets/documentation-research/v1/corpus.json": "ecafa2aa74e4be75793b118e1ac7dcef7394b59f31ea889b2a2cafa6c7353663",
+    "assets/js/documentation-research-core.mjs": "de4709cf336994f0e8fc63a792cdd2ac748a68512cbe536e29abc6bc908aa012",
+    "scripts/benchmark_documentation.mjs": "41701afd4cf7fd613200156172c27d20c2ad92a844108695045e221713137cee",
+    "scripts/measure_documentation_tokens.py": "a20befac85ea5c3c5d067a675932c26de2d844318edff9a60aa042edd1def99d"
+  },
+  "files": [
+    {
+      "path": "datasets/documentation-research/v1/representations/concise.md",
+      "sha256": "add90e128882b47b4d90a6c18ee0c7227849474dd32f82891f85bd5207627b27",
+      "utf8_bytes": 5548,
+      "tokens": {
+        "cl100k_base": 1529,
+        "o200k_base": 1534
+      }
+    },
+    {
+      "path": "datasets/documentation-research/v1/representations/contracts.json",
+      "sha256": "4ec7904da4763bd5b0bd14c870ef4e6777aa705cfed35bc0eb2cb29b36ad8ffa",
+      "utf8_bytes": 6774,
+      "tokens": {
+        "cl100k_base": 1765,
+        "o200k_base": 1834
+      }
+    },
+    {
+      "path": "datasets/documentation-research/v1/representations/full.md",
+      "sha256": "4db81e7b0a882339099130bc13c247da1e868955f8d45eb884450f7ff60134b3",
+      "utf8_bytes": 17684,
+      "tokens": {
+        "cl100k_base": 3829,
+        "o200k_base": 3812
+      }
+    },
+    {
+      "path": "datasets/documentation-research/v1/representations/tasks/T01-full.md",
+      "sha256": "825c364c7901b91b634660de01622cc8719b26e3b1633983bd654c5c2bcc2165",
+      "utf8_bytes": 2951,
+      "tokens": {
+        "cl100k_base": 647,
+        "o200k_base": 645
+      }
+    },
+    {
+      "path": "datasets/documentation-research/v1/representations/tasks/T01.md",
+      "sha256": "728b22c2c74f67ad89789a11ffbaf1c08a954ca3b4f74b27bb50d86d78cef263",
+      "utf8_bytes": 916,
+      "tokens": {
+        "cl100k_base": 252,
+        "o200k_base": 254
+      }
+    },
+    {
+      "path": "datasets/documentation-research/v1/representations/tasks/T02-full.md",
+      "sha256": "1abd31fcc0c4d4ab9e0370abf4aa458a7b3506abc0e3bf9d72e4c9136235c4c5",
+      "utf8_bytes": 1481,
+      "tokens": {
+        "cl100k_base": 312,
+        "o200k_base": 311
+      }
+    },
+    {
+      "path": "datasets/documentation-research/v1/representations/tasks/T02.md",
+      "sha256": "b0722c4667dd7678a7c47352bd1c0ecadbd1114efc45fc3bc3efa6adf3d8008d",
+      "utf8_bytes": 460,
+      "tokens": {
+        "cl100k_base": 123,
+        "o200k_base": 124
+      }
+    },
+    {
+      "path": "datasets/documentation-research/v1/representations/tasks/T03-full.md",
+      "sha256": "2ccfe1889446c1f64e5c8367fd7632667eaab3e428b45ea81977129d6f53ffc3",
+      "utf8_bytes": 2940,
+      "tokens": {
+        "cl100k_base": 633,
+        "o200k_base": 634
+      }
+    },
+    {
+      "path": "datasets/documentation-research/v1/representations/tasks/T03.md",
+      "sha256": "58e396bb391132c6ea1bc14f9bdaa4246f32f383bf2b0c9f04e20776e101c64d",
+      "utf8_bytes": 906,
+      "tokens": {
+        "cl100k_base": 250,
+        "o200k_base": 255
+      }
+    },
+    {
+      "path": "datasets/documentation-research/v1/representations/tasks/T04-full.md",
+      "sha256": "61f4fa17cf24b0dd24acb68c6dea9f65f59369ee2003927b1845a1daa79fc3a6",
+      "utf8_bytes": 1427,
+      "tokens": {
+        "cl100k_base": 306,
+        "o200k_base": 307
+      }
+    },
+    {
+      "path": "datasets/documentation-research/v1/representations/tasks/T04.md",
+      "sha256": "80aa7c6a7b14ee7cb7998efdf0dbbcbadaa5d210ce8f0cc53becd153d6334db3",
+      "utf8_bytes": 440,
+      "tokens": {
+        "cl100k_base": 123,
+        "o200k_base": 125
+      }
+    },
+    {
+      "path": "datasets/documentation-research/v1/representations/tasks/T05-full.md",
+      "sha256": "61af6a81ca52f68ca244371b9e307893507fdc514ae7c3ba1f3340fc17e1dd00",
+      "utf8_bytes": 2900,
+      "tokens": {
+        "cl100k_base": 641,
+        "o200k_base": 636
+      }
+    },
+    {
+      "path": "datasets/documentation-research/v1/representations/tasks/T05.md",
+      "sha256": "2a72877e2f580fded0d6eb176d02697b042012ed399cd4a148f05d9a92298273",
+      "utf8_bytes": 906,
+      "tokens": {
+        "cl100k_base": 256,
+        "o200k_base": 256
+      }
+    },
+    {
+      "path": "datasets/documentation-research/v1/representations/tasks/T06-full.md",
+      "sha256": "5325c686d8eaec2a0fc60e8b9b061aa53dfb553b71c970f8f95a79a221f57913",
+      "utf8_bytes": 2915,
+      "tokens": {
+        "cl100k_base": 647,
+        "o200k_base": 641
+      }
+    },
+    {
+      "path": "datasets/documentation-research/v1/representations/tasks/T06.md",
+      "sha256": "6711004d1a79d2da4694b455d414ec285b5dad710702a0ca99e67033db4fe421",
+      "utf8_bytes": 927,
+      "tokens": {
+        "cl100k_base": 260,
+        "o200k_base": 261
+      }
+    },
+    {
+      "path": "datasets/documentation-research/v1/representations/tasks/T07-full.md",
+      "sha256": "5f58a5fd302675d3867b56efea4b898943c53262c11b49326dad39579933910e",
+      "utf8_bytes": 2973,
+      "tokens": {
+        "cl100k_base": 653,
+        "o200k_base": 646
+      }
+    },
+    {
+      "path": "datasets/documentation-research/v1/representations/tasks/T07.md",
+      "sha256": "20629531a8a6adccc36db471965d1808668fedf52fd3f56c37333ff57630c07b",
+      "utf8_bytes": 947,
+      "tokens": {
+        "cl100k_base": 267,
+        "o200k_base": 262
+      }
+    },
+    {
+      "path": "datasets/documentation-research/v1/representations/tasks/T08-full.md",
+      "sha256": "ec8a9922f339dcd68267ac303c09ccce93fbe031cee2e094cd38e9f407808df0",
+      "utf8_bytes": 1500,
+      "tokens": {
+        "cl100k_base": 312,
+        "o200k_base": 310
+      }
+    },
+    {
+      "path": "datasets/documentation-research/v1/representations/tasks/T08.md",
+      "sha256": "cfd19da30f5d200eac7c91fd5d0a6ed51d48133df3250267c5dd9214a66d2a46",
+      "utf8_bytes": 459,
+      "tokens": {
+        "cl100k_base": 121,
+        "o200k_base": 120
+      }
+    }
+  ]
+}

@@ -39,11 +39,11 @@ hide_global_cta: true
 
 <article class="section note-detail atlas-page">
   <header class="note-header">
-    <p class="eyebrow">Engineering research</p>
+    <p class="eyebrow">Companion study · Evidence retention</p>
     <h1>Documentation that can be checked</h1>
     <p class="note-subtitle">Compact, living knowledge for people and AI, built from explicit rules and evidence.</p>
     <p><strong>Research in progress · synthetic experiments.</strong> Updated <time datetime="2026-12-03">3 December 2026</time>. This work awaits human review. Examples are fictional; the prototype has no connection to a production system.</p>
-    <p><a href="/lab/documentation-contracts/">Open the Documentation Workbench</a> · <a href="/research/executable-knowledge-architecture/method/">Inspect the method</a> · <a href="/datasets/documentation-contracts/results.json">Read the experiment output</a></p>
+    <p><a href="/lab/documentation-contracts/">Open the Documentation Contract Lab</a> · <a href="/research/executable-knowledge-architecture/method/">Inspect the method</a> · <a href="/datasets/documentation-contracts/results.json">Read the experiment output</a></p>
   </header>
 
   <div class="note-body" markdown="1">
@@ -51,6 +51,8 @@ hide_global_cta: true
 A useful document helps someone make a decision and check why it is reasonable. That becomes difficult when a rule is spread across a specification, a ticket, a configuration export and several conversations. A shorter summary may make the reading easier while hiding the condition that changes the answer.
 
 The proposal explored here is to maintain **small, owned knowledge records**, keep their sources and versions, and generate different views for different tasks. Markdown provides a readable authoring and publishing surface. Structured fields make selected facts checkable. Change events tell an owner where new evidence needs attention.
+
+**Companion study.** [Documentation as a System](/research/documentation-as-a-system/) evaluates executable rule scenarios, dependency selection from known record IDs, and review signals after source changes. This study examines exact evidence retention across five document views, using shared lexical retrieval and fixed context budgets. The studies use different synthetic corpora and scoring rules; their percentages are not directly comparable.
 
 The working name is **Executable Knowledge Architecture**. Its components build on established practices. The contribution of this research is a reference design, an inspectable tool and reproducible experiments on specific questions. It is not yet evidence of better decisions in a real company.
 
@@ -214,7 +216,7 @@ Which controlled changes does each check identify? Compare checks against labele
 
 Expected outcomes must be specified independently of the checker being evaluated. Report individual failures as well as totals. A check that catches all supplied cases has passed those cases; unknown changes in real documentation remain an open question.
 
-### Results from the first reproducible run
+### Results for the context-budget experiment
 
 The published run uses **18 fictional records across six domains, 42 fixed questions and 24 change fixtures**. Six questions need an explanation or example. The scorer checks 141 required evidence instances across those questions. Token counts use `cl100k_base` with `tiktoken 0.14.0`.
 
@@ -250,9 +252,9 @@ Adversarial review exposed false alignment on malformed or incomplete evidence d
 
 These experiments can establish token counts, defined evidence retention and behavior on known change fixtures. They cannot yet establish human productivity, real LLM decision accuracy, lower operating cost or conformity of a production implementation. Those questions need separate evidence.
 
-## Try the Documentation Workbench
+## Try the Documentation Contract Lab
 
-The [Documentation Workbench](/lab/documentation-contracts/) makes the record and its generated views inspectable. Use it with the method and results rather than treating a successful example as a general guarantee.
+The [Documentation Contract Lab](/lab/documentation-contracts/) makes the record and its generated views inspectable. Use it with the method and results rather than treating a successful example as a general guarantee.
 
 Start with one question. Identify the condition that determines the answer, then look for the exception, unit and scope. Compare the readable and compact forms. Ask whether someone receiving only the compact form could still identify when the rule does not apply.
 

@@ -1,0 +1,4401 @@
+{
+  "meta": {
+    "schema": "dkharlanau.dataset.byte",
+    "schema_version": "1.0",
+    "dataset": "documentation-contracts-v1",
+    "source_project": "dkharlanau.github.io",
+    "source_path": "datasets/documentation-research/v1/results-scenarios.json",
+    "as_of": "2026-12-03",
+    "simulation": true,
+    "creator": {
+      "name": "Dzmitryi Kharlanau",
+      "role": "SAP consultant and enterprise engineering author"
+    },
+    "attribution": {
+      "attribution_required": true,
+      "preferred_citation": "Kharlanau, D. Documentation Contracts Under Change, synthetic dataset v1, 2026."
+    },
+    "license": {
+      "name": "Creative Commons Attribution-NonCommercial 4.0 International",
+      "spdx": "CC-BY-NC-4.0",
+      "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    },
+    "evidence_boundary": "Invented examples. No product behavior, client data, regulatory policy, or operational performance is represented."
+  },
+  "cases": [
+    {
+      "representation": "full_markdown",
+      "id": "COM-APPROVAL-normal",
+      "contract_id": "COM-APPROVAL",
+      "kind": "normal",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "APPROVAL_REQUIRED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "APPROVAL_REQUIRED",
+        "reasons": [
+          "The single declared condition amount >= 10000 EUR is true."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "COM-APPROVAL-boundary",
+      "contract_id": "COM-APPROVAL",
+      "kind": "boundary",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "APPROVAL_REQUIRED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "APPROVAL_REQUIRED",
+        "reasons": [
+          "The single declared condition amount >= 10000 EUR is true."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "COM-APPROVAL-other_side",
+      "contract_id": "COM-APPROVAL",
+      "kind": "other_side",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "NO_APPROVAL_REQUIRED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "NO_APPROVAL_REQUIRED",
+        "reasons": [
+          "The single declared condition amount >= 10000 EUR is false."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "COM-APPROVAL-exception",
+      "contract_id": "COM-APPROVAL",
+      "kind": "exception",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "EXEMPT"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "EXEMPT",
+        "reasons": [
+          "The explicit exception takes priority over the numeric condition."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "COM-APPROVAL-scope",
+      "contract_id": "COM-APPROVAL",
+      "kind": "scope_or_unit",
+      "target": "rule",
+      "expected": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE"
+      },
+      "actual": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE",
+        "reasons": [
+          "The rule does not cover this scope."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "COM-APPROVAL-evidence",
+      "contract_id": "COM-APPROVAL",
+      "kind": "missing",
+      "target": "evidence",
+      "expected": {
+        "status": "UNVERIFIED"
+      },
+      "actual": {
+        "status": "UNVERIFIED",
+        "differences": [],
+        "reasons": [
+          "Configuration evidence is missing; stored values do not prove current behavior."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "COM-RETURNS-normal",
+      "contract_id": "COM-RETURNS",
+      "kind": "normal",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "RETURN_REVIEW_ALLOWED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "RETURN_REVIEW_ALLOWED",
+        "reasons": [
+          "The single declared condition age_days <= 30 days is true."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "COM-RETURNS-boundary",
+      "contract_id": "COM-RETURNS",
+      "kind": "boundary",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "RETURN_REVIEW_ALLOWED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "RETURN_REVIEW_ALLOWED",
+        "reasons": [
+          "The single declared condition age_days <= 30 days is true."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "COM-RETURNS-other_side",
+      "contract_id": "COM-RETURNS",
+      "kind": "other_side",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "RETURN_WINDOW_EXPIRED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "RETURN_WINDOW_EXPIRED",
+        "reasons": [
+          "The single declared condition age_days <= 30 days is false."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "COM-RETURNS-exception",
+      "contract_id": "COM-RETURNS",
+      "kind": "exception",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "MANUAL_REVIEW"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "MANUAL_REVIEW",
+        "reasons": [
+          "The explicit exception takes priority over the numeric condition."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "COM-RETURNS-scope",
+      "contract_id": "COM-RETURNS",
+      "kind": "scope_or_unit",
+      "target": "rule",
+      "expected": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE"
+      },
+      "actual": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE",
+        "reasons": [
+          "No implicit unit or currency conversion is allowed."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "COM-RETURNS-evidence",
+      "contract_id": "COM-RETURNS",
+      "kind": "conflict",
+      "target": "evidence",
+      "expected": {
+        "status": "SOURCE_CONFLICT"
+      },
+      "actual": {
+        "status": "SOURCE_CONFLICT",
+        "differences": [],
+        "reasons": [
+          "Evidence sources disagree. Select an authoritative resolution before using either as verified."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "COM-RELEASE-normal",
+      "contract_id": "COM-RELEASE",
+      "kind": "normal",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "EXPEDITE_REVIEW"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "EXPEDITE_REVIEW",
+        "reasons": [
+          "The single declared condition order_age > 2 days is true.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "COM-RELEASE-boundary",
+      "contract_id": "COM-RELEASE",
+      "kind": "boundary",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "KEEP_STANDARD_QUEUE"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "KEEP_STANDARD_QUEUE",
+        "reasons": [
+          "The single declared condition order_age > 2 days is false.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "COM-RELEASE-other_side",
+      "contract_id": "COM-RELEASE",
+      "kind": "other_side",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "KEEP_STANDARD_QUEUE"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "KEEP_STANDARD_QUEUE",
+        "reasons": [
+          "The single declared condition order_age > 2 days is false.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "COM-RELEASE-exception",
+      "contract_id": "COM-RELEASE",
+      "kind": "exception",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "DO_NOT_EXPEDITE"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "DO_NOT_EXPEDITE",
+        "reasons": [
+          "The explicit exception takes priority over the numeric condition."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "COM-RELEASE-scope",
+      "contract_id": "COM-RELEASE",
+      "kind": "scope_or_unit",
+      "target": "rule",
+      "expected": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE"
+      },
+      "actual": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE",
+        "reasons": [
+          "The rule does not cover this scope."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "COM-RELEASE-evidence",
+      "contract_id": "COM-RELEASE",
+      "kind": "missing_threshold",
+      "target": "evidence",
+      "expected": {
+        "status": "UNVERIFIED"
+      },
+      "actual": {
+        "status": "UNVERIFIED",
+        "differences": [],
+        "reasons": [
+          "rule.threshold must be a non-negative plain decimal."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "API-RATE-normal",
+      "contract_id": "API-RATE",
+      "kind": "normal",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "THROTTLE"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "THROTTLE",
+        "reasons": [
+          "The single declared condition requests_per_minute > 120 requests/min is true."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "API-RATE-boundary",
+      "contract_id": "API-RATE",
+      "kind": "boundary",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "WITHIN_LIMIT"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "WITHIN_LIMIT",
+        "reasons": [
+          "The single declared condition requests_per_minute > 120 requests/min is false."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "API-RATE-other_side",
+      "contract_id": "API-RATE",
+      "kind": "other_side",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "WITHIN_LIMIT"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "WITHIN_LIMIT",
+        "reasons": [
+          "The single declared condition requests_per_minute > 120 requests/min is false."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "API-RATE-exception",
+      "contract_id": "API-RATE",
+      "kind": "exception",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "USE_PLAN_CONTRACT"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "USE_PLAN_CONTRACT",
+        "reasons": [
+          "The explicit exception takes priority over the numeric condition."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "API-RATE-scope",
+      "contract_id": "API-RATE",
+      "kind": "scope_or_unit",
+      "target": "rule",
+      "expected": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE"
+      },
+      "actual": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE",
+        "reasons": [
+          "The rule does not cover this scope."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "API-RATE-evidence",
+      "contract_id": "API-RATE",
+      "kind": "missing_exception",
+      "target": "rule",
+      "expected": {
+        "status": "UNVERIFIED",
+        "result": "UNVERIFIED"
+      },
+      "actual": {
+        "status": "UNVERIFIED",
+        "result": "UNVERIFIED",
+        "reasons": [
+          "The exception condition is unknown."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "API-RETRY-normal",
+      "contract_id": "API-RETRY",
+      "kind": "normal",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "RETRY_ALLOWED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "RETRY_ALLOWED",
+        "reasons": [
+          "The single declared condition attempt_number <= 3 attempts is true.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "API-RETRY-boundary",
+      "contract_id": "API-RETRY",
+      "kind": "boundary",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "RETRY_ALLOWED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "RETRY_ALLOWED",
+        "reasons": [
+          "The single declared condition attempt_number <= 3 attempts is true.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "API-RETRY-other_side",
+      "contract_id": "API-RETRY",
+      "kind": "other_side",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "STOP_RETRYING"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "STOP_RETRYING",
+        "reasons": [
+          "The single declared condition attempt_number <= 3 attempts is false.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "API-RETRY-exception",
+      "contract_id": "API-RETRY",
+      "kind": "exception",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "DO_NOT_RETRY"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "DO_NOT_RETRY",
+        "reasons": [
+          "The explicit exception takes priority over the numeric condition."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "API-RETRY-scope",
+      "contract_id": "API-RETRY",
+      "kind": "scope_or_unit",
+      "target": "rule",
+      "expected": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE"
+      },
+      "actual": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE",
+        "reasons": [
+          "No implicit unit or currency conversion is allowed."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "API-RETRY-evidence",
+      "contract_id": "API-RETRY",
+      "kind": "old_revision",
+      "target": "evidence",
+      "expected": {
+        "status": "UNVERIFIED"
+      },
+      "actual": {
+        "status": "UNVERIFIED",
+        "differences": [
+          {
+            "path": "source_revision",
+            "expected": "1",
+            "actual": "0"
+          }
+        ],
+        "reasons": [
+          "Evidence is tied to a different policy revision. A newer source is not automatic approval."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "API-RETENTION-normal",
+      "contract_id": "API-RETENTION",
+      "kind": "normal",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "DELETE_ELIGIBLE"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "DELETE_ELIGIBLE",
+        "reasons": [
+          "The single declared condition age_days > 30 days is true."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "API-RETENTION-boundary",
+      "contract_id": "API-RETENTION",
+      "kind": "boundary",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "KEEP_DATA"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "KEEP_DATA",
+        "reasons": [
+          "The single declared condition age_days > 30 days is false."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "API-RETENTION-other_side",
+      "contract_id": "API-RETENTION",
+      "kind": "other_side",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "KEEP_DATA"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "KEEP_DATA",
+        "reasons": [
+          "The single declared condition age_days > 30 days is false."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "API-RETENTION-exception",
+      "contract_id": "API-RETENTION",
+      "kind": "exception",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "KEEP_ON_HOLD"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "KEEP_ON_HOLD",
+        "reasons": [
+          "The explicit exception takes priority over the numeric condition."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "API-RETENTION-scope",
+      "contract_id": "API-RETENTION",
+      "kind": "scope_or_unit",
+      "target": "rule",
+      "expected": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE"
+      },
+      "actual": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE",
+        "reasons": [
+          "The rule does not cover this scope."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "API-RETENTION-evidence",
+      "contract_id": "API-RETENTION",
+      "kind": "missing",
+      "target": "evidence",
+      "expected": {
+        "status": "UNVERIFIED"
+      },
+      "actual": {
+        "status": "UNVERIFIED",
+        "differences": [],
+        "reasons": [
+          "Configuration evidence is missing; stored values do not prove current behavior."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "DATA-NULLS-normal",
+      "contract_id": "DATA-NULLS",
+      "kind": "normal",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "QUARANTINE"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "QUARANTINE",
+        "reasons": [
+          "The single declared condition null_rate > 0.5 percent is true."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "DATA-NULLS-boundary",
+      "contract_id": "DATA-NULLS",
+      "kind": "boundary",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "QUALITY_GATE_PASSED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "QUALITY_GATE_PASSED",
+        "reasons": [
+          "The single declared condition null_rate > 0.5 percent is false."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "DATA-NULLS-other_side",
+      "contract_id": "DATA-NULLS",
+      "kind": "other_side",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "QUALITY_GATE_PASSED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "QUALITY_GATE_PASSED",
+        "reasons": [
+          "The single declared condition null_rate > 0.5 percent is false."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "DATA-NULLS-exception",
+      "contract_id": "DATA-NULLS",
+      "kind": "exception",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "MANUAL_REVIEW"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "MANUAL_REVIEW",
+        "reasons": [
+          "The explicit exception takes priority over the numeric condition."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "DATA-NULLS-scope",
+      "contract_id": "DATA-NULLS",
+      "kind": "scope_or_unit",
+      "target": "rule",
+      "expected": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE"
+      },
+      "actual": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE",
+        "reasons": [
+          "No implicit unit or currency conversion is allowed."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "DATA-NULLS-evidence",
+      "contract_id": "DATA-NULLS",
+      "kind": "conflict",
+      "target": "evidence",
+      "expected": {
+        "status": "SOURCE_CONFLICT"
+      },
+      "actual": {
+        "status": "SOURCE_CONFLICT",
+        "differences": [],
+        "reasons": [
+          "Evidence sources disagree. Select an authoritative resolution before using either as verified."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "DATA-FRESH-normal",
+      "contract_id": "DATA-FRESH",
+      "kind": "normal",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "FRESHNESS_GATE_PASSED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "FRESHNESS_GATE_PASSED",
+        "reasons": [
+          "The single declared condition age_hours <= 6 hours is true.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "DATA-FRESH-boundary",
+      "contract_id": "DATA-FRESH",
+      "kind": "boundary",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "FRESHNESS_GATE_PASSED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "FRESHNESS_GATE_PASSED",
+        "reasons": [
+          "The single declared condition age_hours <= 6 hours is true.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "DATA-FRESH-other_side",
+      "contract_id": "DATA-FRESH",
+      "kind": "other_side",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "STALE"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "STALE",
+        "reasons": [
+          "The single declared condition age_hours <= 6 hours is false.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "DATA-FRESH-exception",
+      "contract_id": "DATA-FRESH",
+      "kind": "exception",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "PUBLISH_BLOCKED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "PUBLISH_BLOCKED",
+        "reasons": [
+          "The explicit exception takes priority over the numeric condition."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "DATA-FRESH-scope",
+      "contract_id": "DATA-FRESH",
+      "kind": "scope_or_unit",
+      "target": "rule",
+      "expected": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE"
+      },
+      "actual": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE",
+        "reasons": [
+          "The rule does not cover this scope."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "DATA-FRESH-evidence",
+      "contract_id": "DATA-FRESH",
+      "kind": "blank_value",
+      "target": "rule",
+      "expected": {
+        "status": "UNVERIFIED",
+        "result": "UNVERIFIED"
+      },
+      "actual": {
+        "status": "UNVERIFIED",
+        "result": "UNVERIFIED",
+        "reasons": [
+          "Use a non-negative plain decimal; blank, ambiguous, exponent, and non-finite inputs are rejected."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "DATA-LATE-normal",
+      "contract_id": "DATA-LATE",
+      "kind": "normal",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "AUTOMATIC_REPLAY_ALLOWED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "AUTOMATIC_REPLAY_ALLOWED",
+        "reasons": [
+          "The single declared condition lateness_minutes <= 90 minutes is true.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "DATA-LATE-boundary",
+      "contract_id": "DATA-LATE",
+      "kind": "boundary",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "AUTOMATIC_REPLAY_ALLOWED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "AUTOMATIC_REPLAY_ALLOWED",
+        "reasons": [
+          "The single declared condition lateness_minutes <= 90 minutes is true.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "DATA-LATE-other_side",
+      "contract_id": "DATA-LATE",
+      "kind": "other_side",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "MANUAL_REPLAY_REVIEW"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "MANUAL_REPLAY_REVIEW",
+        "reasons": [
+          "The single declared condition lateness_minutes <= 90 minutes is false.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "DATA-LATE-exception",
+      "contract_id": "DATA-LATE",
+      "kind": "exception",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "DO_NOT_REPLAY"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "DO_NOT_REPLAY",
+        "reasons": [
+          "The explicit exception takes priority over the numeric condition."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "DATA-LATE-scope",
+      "contract_id": "DATA-LATE",
+      "kind": "scope_or_unit",
+      "target": "rule",
+      "expected": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE"
+      },
+      "actual": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE",
+        "reasons": [
+          "The rule does not cover this scope."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "DATA-LATE-evidence",
+      "contract_id": "DATA-LATE",
+      "kind": "missing",
+      "target": "evidence",
+      "expected": {
+        "status": "UNVERIFIED"
+      },
+      "actual": {
+        "status": "UNVERIFIED",
+        "differences": [],
+        "reasons": [
+          "Configuration evidence is missing; stored values do not prove current behavior."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "OPS-QUEUE-normal",
+      "contract_id": "OPS-QUEUE",
+      "kind": "normal",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "INVESTIGATE_BACKLOG"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "INVESTIGATE_BACKLOG",
+        "reasons": [
+          "The single declared condition backlog > 500 jobs is true."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "OPS-QUEUE-boundary",
+      "contract_id": "OPS-QUEUE",
+      "kind": "boundary",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "NORMAL_QUEUE"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "NORMAL_QUEUE",
+        "reasons": [
+          "The single declared condition backlog > 500 jobs is false."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "OPS-QUEUE-other_side",
+      "contract_id": "OPS-QUEUE",
+      "kind": "other_side",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "NORMAL_QUEUE"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "NORMAL_QUEUE",
+        "reasons": [
+          "The single declared condition backlog > 500 jobs is false."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "OPS-QUEUE-exception",
+      "contract_id": "OPS-QUEUE",
+      "kind": "exception",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "FOLLOW_LOAD_PLAN"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "FOLLOW_LOAD_PLAN",
+        "reasons": [
+          "The explicit exception takes priority over the numeric condition."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "OPS-QUEUE-scope",
+      "contract_id": "OPS-QUEUE",
+      "kind": "scope_or_unit",
+      "target": "rule",
+      "expected": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE"
+      },
+      "actual": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE",
+        "reasons": [
+          "No implicit unit or currency conversion is allowed."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "OPS-QUEUE-evidence",
+      "contract_id": "OPS-QUEUE",
+      "kind": "conflict",
+      "target": "evidence",
+      "expected": {
+        "status": "SOURCE_CONFLICT"
+      },
+      "actual": {
+        "status": "SOURCE_CONFLICT",
+        "differences": [],
+        "reasons": [
+          "Evidence sources disagree. Select an authoritative resolution before using either as verified."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "OPS-BACKUP-normal",
+      "contract_id": "OPS-BACKUP",
+      "kind": "normal",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "BACKUP_AGE_ACCEPTABLE"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "BACKUP_AGE_ACCEPTABLE",
+        "reasons": [
+          "The single declared condition backup_age <= 24 hours is true."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "OPS-BACKUP-boundary",
+      "contract_id": "OPS-BACKUP",
+      "kind": "boundary",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "BACKUP_AGE_ACCEPTABLE"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "BACKUP_AGE_ACCEPTABLE",
+        "reasons": [
+          "The single declared condition backup_age <= 24 hours is true."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "OPS-BACKUP-other_side",
+      "contract_id": "OPS-BACKUP",
+      "kind": "other_side",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "BACKUP_TOO_OLD"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "BACKUP_TOO_OLD",
+        "reasons": [
+          "The single declared condition backup_age <= 24 hours is false."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "OPS-BACKUP-exception",
+      "contract_id": "OPS-BACKUP",
+      "kind": "exception",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "BACKUP_UNTRUSTED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "BACKUP_UNTRUSTED",
+        "reasons": [
+          "The explicit exception takes priority over the numeric condition."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "OPS-BACKUP-scope",
+      "contract_id": "OPS-BACKUP",
+      "kind": "scope_or_unit",
+      "target": "rule",
+      "expected": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE"
+      },
+      "actual": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE",
+        "reasons": [
+          "The rule does not cover this scope."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "OPS-BACKUP-evidence",
+      "contract_id": "OPS-BACKUP",
+      "kind": "blank_value",
+      "target": "rule",
+      "expected": {
+        "status": "UNVERIFIED",
+        "result": "UNVERIFIED"
+      },
+      "actual": {
+        "status": "UNVERIFIED",
+        "result": "UNVERIFIED",
+        "reasons": [
+          "Use a non-negative plain decimal; blank, ambiguous, exponent, and non-finite inputs are rejected."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "OPS-FAILOVER-normal",
+      "contract_id": "OPS-FAILOVER",
+      "kind": "normal",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "FAILOVER_CHECK_ALLOWED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "FAILOVER_CHECK_ALLOWED",
+        "reasons": [
+          "The single declared condition replication_lag <= 60 seconds is true.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "OPS-FAILOVER-boundary",
+      "contract_id": "OPS-FAILOVER",
+      "kind": "boundary",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "FAILOVER_CHECK_ALLOWED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "FAILOVER_CHECK_ALLOWED",
+        "reasons": [
+          "The single declared condition replication_lag <= 60 seconds is true.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "OPS-FAILOVER-other_side",
+      "contract_id": "OPS-FAILOVER",
+      "kind": "other_side",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "LAG_TOO_HIGH"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "LAG_TOO_HIGH",
+        "reasons": [
+          "The single declared condition replication_lag <= 60 seconds is false.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "OPS-FAILOVER-exception",
+      "contract_id": "OPS-FAILOVER",
+      "kind": "exception",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "DO_NOT_FAILOVER"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "DO_NOT_FAILOVER",
+        "reasons": [
+          "The explicit exception takes priority over the numeric condition."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "OPS-FAILOVER-scope",
+      "contract_id": "OPS-FAILOVER",
+      "kind": "scope_or_unit",
+      "target": "rule",
+      "expected": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE"
+      },
+      "actual": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE",
+        "reasons": [
+          "No implicit unit or currency conversion is allowed."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "full_markdown",
+      "id": "OPS-FAILOVER-evidence",
+      "contract_id": "OPS-FAILOVER",
+      "kind": "new_revision",
+      "target": "evidence",
+      "expected": {
+        "status": "UNVERIFIED"
+      },
+      "actual": {
+        "status": "UNVERIFIED",
+        "differences": [
+          {
+            "path": "source_revision",
+            "expected": "1",
+            "actual": "2"
+          }
+        ],
+        "reasons": [
+          "Evidence is tied to a different policy revision. A newer source is not automatic approval."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "COM-APPROVAL-normal",
+      "contract_id": "COM-APPROVAL",
+      "kind": "normal",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "APPROVAL_REQUIRED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "APPROVAL_REQUIRED",
+        "reasons": [
+          "The single declared condition amount >= 10000 EUR is true."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "COM-APPROVAL-boundary",
+      "contract_id": "COM-APPROVAL",
+      "kind": "boundary",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "APPROVAL_REQUIRED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "APPROVAL_REQUIRED",
+        "reasons": [
+          "The single declared condition amount >= 10000 EUR is true."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "COM-APPROVAL-other_side",
+      "contract_id": "COM-APPROVAL",
+      "kind": "other_side",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "NO_APPROVAL_REQUIRED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "NO_APPROVAL_REQUIRED",
+        "reasons": [
+          "The single declared condition amount >= 10000 EUR is false."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "COM-APPROVAL-exception",
+      "contract_id": "COM-APPROVAL",
+      "kind": "exception",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "EXEMPT"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "EXEMPT",
+        "reasons": [
+          "The explicit exception takes priority over the numeric condition."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "COM-APPROVAL-scope",
+      "contract_id": "COM-APPROVAL",
+      "kind": "scope_or_unit",
+      "target": "rule",
+      "expected": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE"
+      },
+      "actual": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE",
+        "reasons": [
+          "The rule does not cover this scope."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "COM-APPROVAL-evidence",
+      "contract_id": "COM-APPROVAL",
+      "kind": "missing",
+      "target": "evidence",
+      "expected": {
+        "status": "UNVERIFIED"
+      },
+      "actual": {
+        "status": "UNVERIFIED",
+        "differences": [],
+        "reasons": [
+          "Configuration evidence is missing; stored values do not prove current behavior."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "COM-RETURNS-normal",
+      "contract_id": "COM-RETURNS",
+      "kind": "normal",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "RETURN_REVIEW_ALLOWED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "RETURN_REVIEW_ALLOWED",
+        "reasons": [
+          "The single declared condition age_days <= 30 days is true."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "COM-RETURNS-boundary",
+      "contract_id": "COM-RETURNS",
+      "kind": "boundary",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "RETURN_REVIEW_ALLOWED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "RETURN_REVIEW_ALLOWED",
+        "reasons": [
+          "The single declared condition age_days <= 30 days is true."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "COM-RETURNS-other_side",
+      "contract_id": "COM-RETURNS",
+      "kind": "other_side",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "RETURN_WINDOW_EXPIRED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "RETURN_WINDOW_EXPIRED",
+        "reasons": [
+          "The single declared condition age_days <= 30 days is false."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "COM-RETURNS-exception",
+      "contract_id": "COM-RETURNS",
+      "kind": "exception",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "MANUAL_REVIEW"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "MANUAL_REVIEW",
+        "reasons": [
+          "The explicit exception takes priority over the numeric condition."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "COM-RETURNS-scope",
+      "contract_id": "COM-RETURNS",
+      "kind": "scope_or_unit",
+      "target": "rule",
+      "expected": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE"
+      },
+      "actual": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE",
+        "reasons": [
+          "No implicit unit or currency conversion is allowed."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "COM-RETURNS-evidence",
+      "contract_id": "COM-RETURNS",
+      "kind": "conflict",
+      "target": "evidence",
+      "expected": {
+        "status": "SOURCE_CONFLICT"
+      },
+      "actual": {
+        "status": "SOURCE_CONFLICT",
+        "differences": [],
+        "reasons": [
+          "Evidence sources disagree. Select an authoritative resolution before using either as verified."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "COM-RELEASE-normal",
+      "contract_id": "COM-RELEASE",
+      "kind": "normal",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "EXPEDITE_REVIEW"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "EXPEDITE_REVIEW",
+        "reasons": [
+          "The single declared condition order_age > 2 days is true.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "COM-RELEASE-boundary",
+      "contract_id": "COM-RELEASE",
+      "kind": "boundary",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "KEEP_STANDARD_QUEUE"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "KEEP_STANDARD_QUEUE",
+        "reasons": [
+          "The single declared condition order_age > 2 days is false.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "COM-RELEASE-other_side",
+      "contract_id": "COM-RELEASE",
+      "kind": "other_side",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "KEEP_STANDARD_QUEUE"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "KEEP_STANDARD_QUEUE",
+        "reasons": [
+          "The single declared condition order_age > 2 days is false.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "COM-RELEASE-exception",
+      "contract_id": "COM-RELEASE",
+      "kind": "exception",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "DO_NOT_EXPEDITE"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "DO_NOT_EXPEDITE",
+        "reasons": [
+          "The explicit exception takes priority over the numeric condition."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "COM-RELEASE-scope",
+      "contract_id": "COM-RELEASE",
+      "kind": "scope_or_unit",
+      "target": "rule",
+      "expected": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE"
+      },
+      "actual": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE",
+        "reasons": [
+          "The rule does not cover this scope."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "COM-RELEASE-evidence",
+      "contract_id": "COM-RELEASE",
+      "kind": "missing_threshold",
+      "target": "evidence",
+      "expected": {
+        "status": "UNVERIFIED"
+      },
+      "actual": {
+        "status": "UNVERIFIED",
+        "differences": [],
+        "reasons": [
+          "rule.threshold must be a non-negative plain decimal."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "API-RATE-normal",
+      "contract_id": "API-RATE",
+      "kind": "normal",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "THROTTLE"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "THROTTLE",
+        "reasons": [
+          "The single declared condition requests_per_minute > 120 requests/min is true."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "API-RATE-boundary",
+      "contract_id": "API-RATE",
+      "kind": "boundary",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "WITHIN_LIMIT"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "WITHIN_LIMIT",
+        "reasons": [
+          "The single declared condition requests_per_minute > 120 requests/min is false."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "API-RATE-other_side",
+      "contract_id": "API-RATE",
+      "kind": "other_side",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "WITHIN_LIMIT"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "WITHIN_LIMIT",
+        "reasons": [
+          "The single declared condition requests_per_minute > 120 requests/min is false."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "API-RATE-exception",
+      "contract_id": "API-RATE",
+      "kind": "exception",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "USE_PLAN_CONTRACT"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "USE_PLAN_CONTRACT",
+        "reasons": [
+          "The explicit exception takes priority over the numeric condition."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "API-RATE-scope",
+      "contract_id": "API-RATE",
+      "kind": "scope_or_unit",
+      "target": "rule",
+      "expected": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE"
+      },
+      "actual": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE",
+        "reasons": [
+          "The rule does not cover this scope."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "API-RATE-evidence",
+      "contract_id": "API-RATE",
+      "kind": "missing_exception",
+      "target": "rule",
+      "expected": {
+        "status": "UNVERIFIED",
+        "result": "UNVERIFIED"
+      },
+      "actual": {
+        "status": "UNVERIFIED",
+        "result": "UNVERIFIED",
+        "reasons": [
+          "The exception condition is unknown."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "API-RETRY-normal",
+      "contract_id": "API-RETRY",
+      "kind": "normal",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "RETRY_ALLOWED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "RETRY_ALLOWED",
+        "reasons": [
+          "The single declared condition attempt_number <= 3 attempts is true.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "API-RETRY-boundary",
+      "contract_id": "API-RETRY",
+      "kind": "boundary",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "RETRY_ALLOWED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "RETRY_ALLOWED",
+        "reasons": [
+          "The single declared condition attempt_number <= 3 attempts is true.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "API-RETRY-other_side",
+      "contract_id": "API-RETRY",
+      "kind": "other_side",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "STOP_RETRYING"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "STOP_RETRYING",
+        "reasons": [
+          "The single declared condition attempt_number <= 3 attempts is false.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "API-RETRY-exception",
+      "contract_id": "API-RETRY",
+      "kind": "exception",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "DO_NOT_RETRY"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "DO_NOT_RETRY",
+        "reasons": [
+          "The explicit exception takes priority over the numeric condition."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "API-RETRY-scope",
+      "contract_id": "API-RETRY",
+      "kind": "scope_or_unit",
+      "target": "rule",
+      "expected": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE"
+      },
+      "actual": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE",
+        "reasons": [
+          "No implicit unit or currency conversion is allowed."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "API-RETRY-evidence",
+      "contract_id": "API-RETRY",
+      "kind": "old_revision",
+      "target": "evidence",
+      "expected": {
+        "status": "UNVERIFIED"
+      },
+      "actual": {
+        "status": "UNVERIFIED",
+        "differences": [
+          {
+            "path": "source_revision",
+            "expected": "1",
+            "actual": "0"
+          }
+        ],
+        "reasons": [
+          "Evidence is tied to a different policy revision. A newer source is not automatic approval."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "API-RETENTION-normal",
+      "contract_id": "API-RETENTION",
+      "kind": "normal",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "DELETE_ELIGIBLE"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "DELETE_ELIGIBLE",
+        "reasons": [
+          "The single declared condition age_days > 30 days is true."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "API-RETENTION-boundary",
+      "contract_id": "API-RETENTION",
+      "kind": "boundary",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "KEEP_DATA"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "KEEP_DATA",
+        "reasons": [
+          "The single declared condition age_days > 30 days is false."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "API-RETENTION-other_side",
+      "contract_id": "API-RETENTION",
+      "kind": "other_side",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "KEEP_DATA"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "KEEP_DATA",
+        "reasons": [
+          "The single declared condition age_days > 30 days is false."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "API-RETENTION-exception",
+      "contract_id": "API-RETENTION",
+      "kind": "exception",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "KEEP_ON_HOLD"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "KEEP_ON_HOLD",
+        "reasons": [
+          "The explicit exception takes priority over the numeric condition."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "API-RETENTION-scope",
+      "contract_id": "API-RETENTION",
+      "kind": "scope_or_unit",
+      "target": "rule",
+      "expected": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE"
+      },
+      "actual": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE",
+        "reasons": [
+          "The rule does not cover this scope."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "API-RETENTION-evidence",
+      "contract_id": "API-RETENTION",
+      "kind": "missing",
+      "target": "evidence",
+      "expected": {
+        "status": "UNVERIFIED"
+      },
+      "actual": {
+        "status": "UNVERIFIED",
+        "differences": [],
+        "reasons": [
+          "Configuration evidence is missing; stored values do not prove current behavior."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "DATA-NULLS-normal",
+      "contract_id": "DATA-NULLS",
+      "kind": "normal",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "QUARANTINE"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "QUARANTINE",
+        "reasons": [
+          "The single declared condition null_rate > 0.5 percent is true."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "DATA-NULLS-boundary",
+      "contract_id": "DATA-NULLS",
+      "kind": "boundary",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "QUALITY_GATE_PASSED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "QUALITY_GATE_PASSED",
+        "reasons": [
+          "The single declared condition null_rate > 0.5 percent is false."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "DATA-NULLS-other_side",
+      "contract_id": "DATA-NULLS",
+      "kind": "other_side",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "QUALITY_GATE_PASSED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "QUALITY_GATE_PASSED",
+        "reasons": [
+          "The single declared condition null_rate > 0.5 percent is false."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "DATA-NULLS-exception",
+      "contract_id": "DATA-NULLS",
+      "kind": "exception",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "MANUAL_REVIEW"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "MANUAL_REVIEW",
+        "reasons": [
+          "The explicit exception takes priority over the numeric condition."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "DATA-NULLS-scope",
+      "contract_id": "DATA-NULLS",
+      "kind": "scope_or_unit",
+      "target": "rule",
+      "expected": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE"
+      },
+      "actual": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE",
+        "reasons": [
+          "No implicit unit or currency conversion is allowed."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "DATA-NULLS-evidence",
+      "contract_id": "DATA-NULLS",
+      "kind": "conflict",
+      "target": "evidence",
+      "expected": {
+        "status": "SOURCE_CONFLICT"
+      },
+      "actual": {
+        "status": "SOURCE_CONFLICT",
+        "differences": [],
+        "reasons": [
+          "Evidence sources disagree. Select an authoritative resolution before using either as verified."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "DATA-FRESH-normal",
+      "contract_id": "DATA-FRESH",
+      "kind": "normal",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "FRESHNESS_GATE_PASSED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "FRESHNESS_GATE_PASSED",
+        "reasons": [
+          "The single declared condition age_hours <= 6 hours is true.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "DATA-FRESH-boundary",
+      "contract_id": "DATA-FRESH",
+      "kind": "boundary",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "FRESHNESS_GATE_PASSED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "FRESHNESS_GATE_PASSED",
+        "reasons": [
+          "The single declared condition age_hours <= 6 hours is true.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "DATA-FRESH-other_side",
+      "contract_id": "DATA-FRESH",
+      "kind": "other_side",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "STALE"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "STALE",
+        "reasons": [
+          "The single declared condition age_hours <= 6 hours is false.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "DATA-FRESH-exception",
+      "contract_id": "DATA-FRESH",
+      "kind": "exception",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "PUBLISH_BLOCKED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "PUBLISH_BLOCKED",
+        "reasons": [
+          "The explicit exception takes priority over the numeric condition."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "DATA-FRESH-scope",
+      "contract_id": "DATA-FRESH",
+      "kind": "scope_or_unit",
+      "target": "rule",
+      "expected": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE"
+      },
+      "actual": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE",
+        "reasons": [
+          "The rule does not cover this scope."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "DATA-FRESH-evidence",
+      "contract_id": "DATA-FRESH",
+      "kind": "blank_value",
+      "target": "rule",
+      "expected": {
+        "status": "UNVERIFIED",
+        "result": "UNVERIFIED"
+      },
+      "actual": {
+        "status": "UNVERIFIED",
+        "result": "UNVERIFIED",
+        "reasons": [
+          "Use a non-negative plain decimal; blank, ambiguous, exponent, and non-finite inputs are rejected."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "DATA-LATE-normal",
+      "contract_id": "DATA-LATE",
+      "kind": "normal",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "AUTOMATIC_REPLAY_ALLOWED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "AUTOMATIC_REPLAY_ALLOWED",
+        "reasons": [
+          "The single declared condition lateness_minutes <= 90 minutes is true.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "DATA-LATE-boundary",
+      "contract_id": "DATA-LATE",
+      "kind": "boundary",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "AUTOMATIC_REPLAY_ALLOWED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "AUTOMATIC_REPLAY_ALLOWED",
+        "reasons": [
+          "The single declared condition lateness_minutes <= 90 minutes is true.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "DATA-LATE-other_side",
+      "contract_id": "DATA-LATE",
+      "kind": "other_side",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "MANUAL_REPLAY_REVIEW"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "MANUAL_REPLAY_REVIEW",
+        "reasons": [
+          "The single declared condition lateness_minutes <= 90 minutes is false.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "DATA-LATE-exception",
+      "contract_id": "DATA-LATE",
+      "kind": "exception",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "DO_NOT_REPLAY"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "DO_NOT_REPLAY",
+        "reasons": [
+          "The explicit exception takes priority over the numeric condition."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "DATA-LATE-scope",
+      "contract_id": "DATA-LATE",
+      "kind": "scope_or_unit",
+      "target": "rule",
+      "expected": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE"
+      },
+      "actual": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE",
+        "reasons": [
+          "The rule does not cover this scope."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "DATA-LATE-evidence",
+      "contract_id": "DATA-LATE",
+      "kind": "missing",
+      "target": "evidence",
+      "expected": {
+        "status": "UNVERIFIED"
+      },
+      "actual": {
+        "status": "UNVERIFIED",
+        "differences": [],
+        "reasons": [
+          "Configuration evidence is missing; stored values do not prove current behavior."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "OPS-QUEUE-normal",
+      "contract_id": "OPS-QUEUE",
+      "kind": "normal",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "INVESTIGATE_BACKLOG"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "INVESTIGATE_BACKLOG",
+        "reasons": [
+          "The single declared condition backlog > 500 jobs is true."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "OPS-QUEUE-boundary",
+      "contract_id": "OPS-QUEUE",
+      "kind": "boundary",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "NORMAL_QUEUE"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "NORMAL_QUEUE",
+        "reasons": [
+          "The single declared condition backlog > 500 jobs is false."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "OPS-QUEUE-other_side",
+      "contract_id": "OPS-QUEUE",
+      "kind": "other_side",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "NORMAL_QUEUE"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "NORMAL_QUEUE",
+        "reasons": [
+          "The single declared condition backlog > 500 jobs is false."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "OPS-QUEUE-exception",
+      "contract_id": "OPS-QUEUE",
+      "kind": "exception",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "FOLLOW_LOAD_PLAN"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "FOLLOW_LOAD_PLAN",
+        "reasons": [
+          "The explicit exception takes priority over the numeric condition."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "OPS-QUEUE-scope",
+      "contract_id": "OPS-QUEUE",
+      "kind": "scope_or_unit",
+      "target": "rule",
+      "expected": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE"
+      },
+      "actual": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE",
+        "reasons": [
+          "No implicit unit or currency conversion is allowed."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "OPS-QUEUE-evidence",
+      "contract_id": "OPS-QUEUE",
+      "kind": "conflict",
+      "target": "evidence",
+      "expected": {
+        "status": "SOURCE_CONFLICT"
+      },
+      "actual": {
+        "status": "SOURCE_CONFLICT",
+        "differences": [],
+        "reasons": [
+          "Evidence sources disagree. Select an authoritative resolution before using either as verified."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "OPS-BACKUP-normal",
+      "contract_id": "OPS-BACKUP",
+      "kind": "normal",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "BACKUP_AGE_ACCEPTABLE"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "BACKUP_AGE_ACCEPTABLE",
+        "reasons": [
+          "The single declared condition backup_age <= 24 hours is true."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "OPS-BACKUP-boundary",
+      "contract_id": "OPS-BACKUP",
+      "kind": "boundary",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "BACKUP_AGE_ACCEPTABLE"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "BACKUP_AGE_ACCEPTABLE",
+        "reasons": [
+          "The single declared condition backup_age <= 24 hours is true."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "OPS-BACKUP-other_side",
+      "contract_id": "OPS-BACKUP",
+      "kind": "other_side",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "BACKUP_TOO_OLD"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "BACKUP_TOO_OLD",
+        "reasons": [
+          "The single declared condition backup_age <= 24 hours is false."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "OPS-BACKUP-exception",
+      "contract_id": "OPS-BACKUP",
+      "kind": "exception",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "BACKUP_UNTRUSTED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "BACKUP_UNTRUSTED",
+        "reasons": [
+          "The explicit exception takes priority over the numeric condition."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "OPS-BACKUP-scope",
+      "contract_id": "OPS-BACKUP",
+      "kind": "scope_or_unit",
+      "target": "rule",
+      "expected": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE"
+      },
+      "actual": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE",
+        "reasons": [
+          "The rule does not cover this scope."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "OPS-BACKUP-evidence",
+      "contract_id": "OPS-BACKUP",
+      "kind": "blank_value",
+      "target": "rule",
+      "expected": {
+        "status": "UNVERIFIED",
+        "result": "UNVERIFIED"
+      },
+      "actual": {
+        "status": "UNVERIFIED",
+        "result": "UNVERIFIED",
+        "reasons": [
+          "Use a non-negative plain decimal; blank, ambiguous, exponent, and non-finite inputs are rejected."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "OPS-FAILOVER-normal",
+      "contract_id": "OPS-FAILOVER",
+      "kind": "normal",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "FAILOVER_CHECK_ALLOWED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "FAILOVER_CHECK_ALLOWED",
+        "reasons": [
+          "The single declared condition replication_lag <= 60 seconds is true.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "OPS-FAILOVER-boundary",
+      "contract_id": "OPS-FAILOVER",
+      "kind": "boundary",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "FAILOVER_CHECK_ALLOWED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "FAILOVER_CHECK_ALLOWED",
+        "reasons": [
+          "The single declared condition replication_lag <= 60 seconds is true.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "OPS-FAILOVER-other_side",
+      "contract_id": "OPS-FAILOVER",
+      "kind": "other_side",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "LAG_TOO_HIGH"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "LAG_TOO_HIGH",
+        "reasons": [
+          "The single declared condition replication_lag <= 60 seconds is false.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "OPS-FAILOVER-exception",
+      "contract_id": "OPS-FAILOVER",
+      "kind": "exception",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "DO_NOT_FAILOVER"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "DO_NOT_FAILOVER",
+        "reasons": [
+          "The explicit exception takes priority over the numeric condition."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "OPS-FAILOVER-scope",
+      "contract_id": "OPS-FAILOVER",
+      "kind": "scope_or_unit",
+      "target": "rule",
+      "expected": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE"
+      },
+      "actual": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE",
+        "reasons": [
+          "No implicit unit or currency conversion is allowed."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "concise_markdown",
+      "id": "OPS-FAILOVER-evidence",
+      "contract_id": "OPS-FAILOVER",
+      "kind": "new_revision",
+      "target": "evidence",
+      "expected": {
+        "status": "UNVERIFIED"
+      },
+      "actual": {
+        "status": "UNVERIFIED",
+        "differences": [
+          {
+            "path": "source_revision",
+            "expected": "1",
+            "actual": "2"
+          }
+        ],
+        "reasons": [
+          "Evidence is tied to a different policy revision. A newer source is not automatic approval."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "COM-APPROVAL-normal",
+      "contract_id": "COM-APPROVAL",
+      "kind": "normal",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "APPROVAL_REQUIRED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "APPROVAL_REQUIRED",
+        "reasons": [
+          "The single declared condition amount >= 10000 EUR is true."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "COM-APPROVAL-boundary",
+      "contract_id": "COM-APPROVAL",
+      "kind": "boundary",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "APPROVAL_REQUIRED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "APPROVAL_REQUIRED",
+        "reasons": [
+          "The single declared condition amount >= 10000 EUR is true."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "COM-APPROVAL-other_side",
+      "contract_id": "COM-APPROVAL",
+      "kind": "other_side",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "NO_APPROVAL_REQUIRED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "NO_APPROVAL_REQUIRED",
+        "reasons": [
+          "The single declared condition amount >= 10000 EUR is false."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "COM-APPROVAL-exception",
+      "contract_id": "COM-APPROVAL",
+      "kind": "exception",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "EXEMPT"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "EXEMPT",
+        "reasons": [
+          "The explicit exception takes priority over the numeric condition."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "COM-APPROVAL-scope",
+      "contract_id": "COM-APPROVAL",
+      "kind": "scope_or_unit",
+      "target": "rule",
+      "expected": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE"
+      },
+      "actual": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE",
+        "reasons": [
+          "The rule does not cover this scope."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "COM-APPROVAL-evidence",
+      "contract_id": "COM-APPROVAL",
+      "kind": "missing",
+      "target": "evidence",
+      "expected": {
+        "status": "UNVERIFIED"
+      },
+      "actual": {
+        "status": "UNVERIFIED",
+        "differences": [],
+        "reasons": [
+          "Configuration evidence is missing; stored values do not prove current behavior."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "COM-RETURNS-normal",
+      "contract_id": "COM-RETURNS",
+      "kind": "normal",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "RETURN_REVIEW_ALLOWED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "RETURN_REVIEW_ALLOWED",
+        "reasons": [
+          "The single declared condition age_days <= 30 days is true."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "COM-RETURNS-boundary",
+      "contract_id": "COM-RETURNS",
+      "kind": "boundary",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "RETURN_REVIEW_ALLOWED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "RETURN_REVIEW_ALLOWED",
+        "reasons": [
+          "The single declared condition age_days <= 30 days is true."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "COM-RETURNS-other_side",
+      "contract_id": "COM-RETURNS",
+      "kind": "other_side",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "RETURN_WINDOW_EXPIRED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "RETURN_WINDOW_EXPIRED",
+        "reasons": [
+          "The single declared condition age_days <= 30 days is false."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "COM-RETURNS-exception",
+      "contract_id": "COM-RETURNS",
+      "kind": "exception",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "MANUAL_REVIEW"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "MANUAL_REVIEW",
+        "reasons": [
+          "The explicit exception takes priority over the numeric condition."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "COM-RETURNS-scope",
+      "contract_id": "COM-RETURNS",
+      "kind": "scope_or_unit",
+      "target": "rule",
+      "expected": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE"
+      },
+      "actual": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE",
+        "reasons": [
+          "No implicit unit or currency conversion is allowed."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "COM-RETURNS-evidence",
+      "contract_id": "COM-RETURNS",
+      "kind": "conflict",
+      "target": "evidence",
+      "expected": {
+        "status": "SOURCE_CONFLICT"
+      },
+      "actual": {
+        "status": "SOURCE_CONFLICT",
+        "differences": [],
+        "reasons": [
+          "Evidence sources disagree. Select an authoritative resolution before using either as verified."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "COM-RELEASE-normal",
+      "contract_id": "COM-RELEASE",
+      "kind": "normal",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "EXPEDITE_REVIEW"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "EXPEDITE_REVIEW",
+        "reasons": [
+          "The single declared condition order_age > 2 days is true.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "COM-RELEASE-boundary",
+      "contract_id": "COM-RELEASE",
+      "kind": "boundary",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "KEEP_STANDARD_QUEUE"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "KEEP_STANDARD_QUEUE",
+        "reasons": [
+          "The single declared condition order_age > 2 days is false.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "COM-RELEASE-other_side",
+      "contract_id": "COM-RELEASE",
+      "kind": "other_side",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "KEEP_STANDARD_QUEUE"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "KEEP_STANDARD_QUEUE",
+        "reasons": [
+          "The single declared condition order_age > 2 days is false.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "COM-RELEASE-exception",
+      "contract_id": "COM-RELEASE",
+      "kind": "exception",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "DO_NOT_EXPEDITE"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "DO_NOT_EXPEDITE",
+        "reasons": [
+          "The explicit exception takes priority over the numeric condition."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "COM-RELEASE-scope",
+      "contract_id": "COM-RELEASE",
+      "kind": "scope_or_unit",
+      "target": "rule",
+      "expected": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE"
+      },
+      "actual": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE",
+        "reasons": [
+          "The rule does not cover this scope."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "COM-RELEASE-evidence",
+      "contract_id": "COM-RELEASE",
+      "kind": "missing_threshold",
+      "target": "evidence",
+      "expected": {
+        "status": "UNVERIFIED"
+      },
+      "actual": {
+        "status": "UNVERIFIED",
+        "differences": [],
+        "reasons": [
+          "rule.threshold must be a non-negative plain decimal."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "API-RATE-normal",
+      "contract_id": "API-RATE",
+      "kind": "normal",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "THROTTLE"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "THROTTLE",
+        "reasons": [
+          "The single declared condition requests_per_minute > 120 requests/min is true."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "API-RATE-boundary",
+      "contract_id": "API-RATE",
+      "kind": "boundary",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "WITHIN_LIMIT"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "WITHIN_LIMIT",
+        "reasons": [
+          "The single declared condition requests_per_minute > 120 requests/min is false."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "API-RATE-other_side",
+      "contract_id": "API-RATE",
+      "kind": "other_side",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "WITHIN_LIMIT"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "WITHIN_LIMIT",
+        "reasons": [
+          "The single declared condition requests_per_minute > 120 requests/min is false."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "API-RATE-exception",
+      "contract_id": "API-RATE",
+      "kind": "exception",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "USE_PLAN_CONTRACT"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "USE_PLAN_CONTRACT",
+        "reasons": [
+          "The explicit exception takes priority over the numeric condition."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "API-RATE-scope",
+      "contract_id": "API-RATE",
+      "kind": "scope_or_unit",
+      "target": "rule",
+      "expected": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE"
+      },
+      "actual": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE",
+        "reasons": [
+          "The rule does not cover this scope."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "API-RATE-evidence",
+      "contract_id": "API-RATE",
+      "kind": "missing_exception",
+      "target": "rule",
+      "expected": {
+        "status": "UNVERIFIED",
+        "result": "UNVERIFIED"
+      },
+      "actual": {
+        "status": "UNVERIFIED",
+        "result": "UNVERIFIED",
+        "reasons": [
+          "The exception condition is unknown."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "API-RETRY-normal",
+      "contract_id": "API-RETRY",
+      "kind": "normal",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "RETRY_ALLOWED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "RETRY_ALLOWED",
+        "reasons": [
+          "The single declared condition attempt_number <= 3 attempts is true.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "API-RETRY-boundary",
+      "contract_id": "API-RETRY",
+      "kind": "boundary",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "RETRY_ALLOWED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "RETRY_ALLOWED",
+        "reasons": [
+          "The single declared condition attempt_number <= 3 attempts is true.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "API-RETRY-other_side",
+      "contract_id": "API-RETRY",
+      "kind": "other_side",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "STOP_RETRYING"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "STOP_RETRYING",
+        "reasons": [
+          "The single declared condition attempt_number <= 3 attempts is false.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "API-RETRY-exception",
+      "contract_id": "API-RETRY",
+      "kind": "exception",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "DO_NOT_RETRY"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "DO_NOT_RETRY",
+        "reasons": [
+          "The explicit exception takes priority over the numeric condition."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "API-RETRY-scope",
+      "contract_id": "API-RETRY",
+      "kind": "scope_or_unit",
+      "target": "rule",
+      "expected": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE"
+      },
+      "actual": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE",
+        "reasons": [
+          "No implicit unit or currency conversion is allowed."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "API-RETRY-evidence",
+      "contract_id": "API-RETRY",
+      "kind": "old_revision",
+      "target": "evidence",
+      "expected": {
+        "status": "UNVERIFIED"
+      },
+      "actual": {
+        "status": "UNVERIFIED",
+        "differences": [
+          {
+            "path": "source_revision",
+            "expected": "1",
+            "actual": "0"
+          }
+        ],
+        "reasons": [
+          "Evidence is tied to a different policy revision. A newer source is not automatic approval."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "API-RETENTION-normal",
+      "contract_id": "API-RETENTION",
+      "kind": "normal",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "DELETE_ELIGIBLE"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "DELETE_ELIGIBLE",
+        "reasons": [
+          "The single declared condition age_days > 30 days is true."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "API-RETENTION-boundary",
+      "contract_id": "API-RETENTION",
+      "kind": "boundary",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "KEEP_DATA"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "KEEP_DATA",
+        "reasons": [
+          "The single declared condition age_days > 30 days is false."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "API-RETENTION-other_side",
+      "contract_id": "API-RETENTION",
+      "kind": "other_side",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "KEEP_DATA"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "KEEP_DATA",
+        "reasons": [
+          "The single declared condition age_days > 30 days is false."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "API-RETENTION-exception",
+      "contract_id": "API-RETENTION",
+      "kind": "exception",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "KEEP_ON_HOLD"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "KEEP_ON_HOLD",
+        "reasons": [
+          "The explicit exception takes priority over the numeric condition."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "API-RETENTION-scope",
+      "contract_id": "API-RETENTION",
+      "kind": "scope_or_unit",
+      "target": "rule",
+      "expected": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE"
+      },
+      "actual": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE",
+        "reasons": [
+          "The rule does not cover this scope."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "API-RETENTION-evidence",
+      "contract_id": "API-RETENTION",
+      "kind": "missing",
+      "target": "evidence",
+      "expected": {
+        "status": "UNVERIFIED"
+      },
+      "actual": {
+        "status": "UNVERIFIED",
+        "differences": [],
+        "reasons": [
+          "Configuration evidence is missing; stored values do not prove current behavior."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "DATA-NULLS-normal",
+      "contract_id": "DATA-NULLS",
+      "kind": "normal",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "QUARANTINE"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "QUARANTINE",
+        "reasons": [
+          "The single declared condition null_rate > 0.5 percent is true."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "DATA-NULLS-boundary",
+      "contract_id": "DATA-NULLS",
+      "kind": "boundary",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "QUALITY_GATE_PASSED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "QUALITY_GATE_PASSED",
+        "reasons": [
+          "The single declared condition null_rate > 0.5 percent is false."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "DATA-NULLS-other_side",
+      "contract_id": "DATA-NULLS",
+      "kind": "other_side",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "QUALITY_GATE_PASSED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "QUALITY_GATE_PASSED",
+        "reasons": [
+          "The single declared condition null_rate > 0.5 percent is false."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "DATA-NULLS-exception",
+      "contract_id": "DATA-NULLS",
+      "kind": "exception",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "MANUAL_REVIEW"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "MANUAL_REVIEW",
+        "reasons": [
+          "The explicit exception takes priority over the numeric condition."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "DATA-NULLS-scope",
+      "contract_id": "DATA-NULLS",
+      "kind": "scope_or_unit",
+      "target": "rule",
+      "expected": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE"
+      },
+      "actual": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE",
+        "reasons": [
+          "No implicit unit or currency conversion is allowed."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "DATA-NULLS-evidence",
+      "contract_id": "DATA-NULLS",
+      "kind": "conflict",
+      "target": "evidence",
+      "expected": {
+        "status": "SOURCE_CONFLICT"
+      },
+      "actual": {
+        "status": "SOURCE_CONFLICT",
+        "differences": [],
+        "reasons": [
+          "Evidence sources disagree. Select an authoritative resolution before using either as verified."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "DATA-FRESH-normal",
+      "contract_id": "DATA-FRESH",
+      "kind": "normal",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "FRESHNESS_GATE_PASSED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "FRESHNESS_GATE_PASSED",
+        "reasons": [
+          "The single declared condition age_hours <= 6 hours is true.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "DATA-FRESH-boundary",
+      "contract_id": "DATA-FRESH",
+      "kind": "boundary",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "FRESHNESS_GATE_PASSED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "FRESHNESS_GATE_PASSED",
+        "reasons": [
+          "The single declared condition age_hours <= 6 hours is true.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "DATA-FRESH-other_side",
+      "contract_id": "DATA-FRESH",
+      "kind": "other_side",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "STALE"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "STALE",
+        "reasons": [
+          "The single declared condition age_hours <= 6 hours is false.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "DATA-FRESH-exception",
+      "contract_id": "DATA-FRESH",
+      "kind": "exception",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "PUBLISH_BLOCKED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "PUBLISH_BLOCKED",
+        "reasons": [
+          "The explicit exception takes priority over the numeric condition."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "DATA-FRESH-scope",
+      "contract_id": "DATA-FRESH",
+      "kind": "scope_or_unit",
+      "target": "rule",
+      "expected": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE"
+      },
+      "actual": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE",
+        "reasons": [
+          "The rule does not cover this scope."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "DATA-FRESH-evidence",
+      "contract_id": "DATA-FRESH",
+      "kind": "blank_value",
+      "target": "rule",
+      "expected": {
+        "status": "UNVERIFIED",
+        "result": "UNVERIFIED"
+      },
+      "actual": {
+        "status": "UNVERIFIED",
+        "result": "UNVERIFIED",
+        "reasons": [
+          "Use a non-negative plain decimal; blank, ambiguous, exponent, and non-finite inputs are rejected."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "DATA-LATE-normal",
+      "contract_id": "DATA-LATE",
+      "kind": "normal",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "AUTOMATIC_REPLAY_ALLOWED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "AUTOMATIC_REPLAY_ALLOWED",
+        "reasons": [
+          "The single declared condition lateness_minutes <= 90 minutes is true.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "DATA-LATE-boundary",
+      "contract_id": "DATA-LATE",
+      "kind": "boundary",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "AUTOMATIC_REPLAY_ALLOWED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "AUTOMATIC_REPLAY_ALLOWED",
+        "reasons": [
+          "The single declared condition lateness_minutes <= 90 minutes is true.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "DATA-LATE-other_side",
+      "contract_id": "DATA-LATE",
+      "kind": "other_side",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "MANUAL_REPLAY_REVIEW"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "MANUAL_REPLAY_REVIEW",
+        "reasons": [
+          "The single declared condition lateness_minutes <= 90 minutes is false.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "DATA-LATE-exception",
+      "contract_id": "DATA-LATE",
+      "kind": "exception",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "DO_NOT_REPLAY"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "DO_NOT_REPLAY",
+        "reasons": [
+          "The explicit exception takes priority over the numeric condition."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "DATA-LATE-scope",
+      "contract_id": "DATA-LATE",
+      "kind": "scope_or_unit",
+      "target": "rule",
+      "expected": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE"
+      },
+      "actual": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE",
+        "reasons": [
+          "The rule does not cover this scope."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "DATA-LATE-evidence",
+      "contract_id": "DATA-LATE",
+      "kind": "missing",
+      "target": "evidence",
+      "expected": {
+        "status": "UNVERIFIED"
+      },
+      "actual": {
+        "status": "UNVERIFIED",
+        "differences": [],
+        "reasons": [
+          "Configuration evidence is missing; stored values do not prove current behavior."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "OPS-QUEUE-normal",
+      "contract_id": "OPS-QUEUE",
+      "kind": "normal",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "INVESTIGATE_BACKLOG"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "INVESTIGATE_BACKLOG",
+        "reasons": [
+          "The single declared condition backlog > 500 jobs is true."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "OPS-QUEUE-boundary",
+      "contract_id": "OPS-QUEUE",
+      "kind": "boundary",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "NORMAL_QUEUE"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "NORMAL_QUEUE",
+        "reasons": [
+          "The single declared condition backlog > 500 jobs is false."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "OPS-QUEUE-other_side",
+      "contract_id": "OPS-QUEUE",
+      "kind": "other_side",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "NORMAL_QUEUE"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "NORMAL_QUEUE",
+        "reasons": [
+          "The single declared condition backlog > 500 jobs is false."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "OPS-QUEUE-exception",
+      "contract_id": "OPS-QUEUE",
+      "kind": "exception",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "FOLLOW_LOAD_PLAN"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "FOLLOW_LOAD_PLAN",
+        "reasons": [
+          "The explicit exception takes priority over the numeric condition."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "OPS-QUEUE-scope",
+      "contract_id": "OPS-QUEUE",
+      "kind": "scope_or_unit",
+      "target": "rule",
+      "expected": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE"
+      },
+      "actual": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE",
+        "reasons": [
+          "No implicit unit or currency conversion is allowed."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "OPS-QUEUE-evidence",
+      "contract_id": "OPS-QUEUE",
+      "kind": "conflict",
+      "target": "evidence",
+      "expected": {
+        "status": "SOURCE_CONFLICT"
+      },
+      "actual": {
+        "status": "SOURCE_CONFLICT",
+        "differences": [],
+        "reasons": [
+          "Evidence sources disagree. Select an authoritative resolution before using either as verified."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "OPS-BACKUP-normal",
+      "contract_id": "OPS-BACKUP",
+      "kind": "normal",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "BACKUP_AGE_ACCEPTABLE"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "BACKUP_AGE_ACCEPTABLE",
+        "reasons": [
+          "The single declared condition backup_age <= 24 hours is true."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "OPS-BACKUP-boundary",
+      "contract_id": "OPS-BACKUP",
+      "kind": "boundary",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "BACKUP_AGE_ACCEPTABLE"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "BACKUP_AGE_ACCEPTABLE",
+        "reasons": [
+          "The single declared condition backup_age <= 24 hours is true."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "OPS-BACKUP-other_side",
+      "contract_id": "OPS-BACKUP",
+      "kind": "other_side",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "BACKUP_TOO_OLD"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "BACKUP_TOO_OLD",
+        "reasons": [
+          "The single declared condition backup_age <= 24 hours is false."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "OPS-BACKUP-exception",
+      "contract_id": "OPS-BACKUP",
+      "kind": "exception",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "BACKUP_UNTRUSTED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "BACKUP_UNTRUSTED",
+        "reasons": [
+          "The explicit exception takes priority over the numeric condition."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "OPS-BACKUP-scope",
+      "contract_id": "OPS-BACKUP",
+      "kind": "scope_or_unit",
+      "target": "rule",
+      "expected": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE"
+      },
+      "actual": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE",
+        "reasons": [
+          "The rule does not cover this scope."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "OPS-BACKUP-evidence",
+      "contract_id": "OPS-BACKUP",
+      "kind": "blank_value",
+      "target": "rule",
+      "expected": {
+        "status": "UNVERIFIED",
+        "result": "UNVERIFIED"
+      },
+      "actual": {
+        "status": "UNVERIFIED",
+        "result": "UNVERIFIED",
+        "reasons": [
+          "Use a non-negative plain decimal; blank, ambiguous, exponent, and non-finite inputs are rejected."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "OPS-FAILOVER-normal",
+      "contract_id": "OPS-FAILOVER",
+      "kind": "normal",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "FAILOVER_CHECK_ALLOWED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "FAILOVER_CHECK_ALLOWED",
+        "reasons": [
+          "The single declared condition replication_lag <= 60 seconds is true.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "OPS-FAILOVER-boundary",
+      "contract_id": "OPS-FAILOVER",
+      "kind": "boundary",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "FAILOVER_CHECK_ALLOWED"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "FAILOVER_CHECK_ALLOWED",
+        "reasons": [
+          "The single declared condition replication_lag <= 60 seconds is true.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "OPS-FAILOVER-other_side",
+      "contract_id": "OPS-FAILOVER",
+      "kind": "other_side",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "LAG_TOO_HIGH"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "LAG_TOO_HIGH",
+        "reasons": [
+          "The single declared condition replication_lag <= 60 seconds is false.",
+          "Required dependencies must be checked separately; this is not an end-to-end operational decision."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "OPS-FAILOVER-exception",
+      "contract_id": "OPS-FAILOVER",
+      "kind": "exception",
+      "target": "rule",
+      "expected": {
+        "status": "DECIDED",
+        "result": "DO_NOT_FAILOVER"
+      },
+      "actual": {
+        "status": "DECIDED",
+        "result": "DO_NOT_FAILOVER",
+        "reasons": [
+          "The explicit exception takes priority over the numeric condition."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "OPS-FAILOVER-scope",
+      "contract_id": "OPS-FAILOVER",
+      "kind": "scope_or_unit",
+      "target": "rule",
+      "expected": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE"
+      },
+      "actual": {
+        "status": "OUT_OF_SCOPE",
+        "result": "OUT_OF_SCOPE",
+        "reasons": [
+          "No implicit unit or currency conversion is allowed."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    },
+    {
+      "representation": "contract_json",
+      "id": "OPS-FAILOVER-evidence",
+      "contract_id": "OPS-FAILOVER",
+      "kind": "new_revision",
+      "target": "evidence",
+      "expected": {
+        "status": "UNVERIFIED"
+      },
+      "actual": {
+        "status": "UNVERIFIED",
+        "differences": [
+          {
+            "path": "source_revision",
+            "expected": "1",
+            "actual": "2"
+          }
+        ],
+        "reasons": [
+          "Evidence is tied to a different policy revision. A newer source is not automatic approval."
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "passed": true
+    }
+  ]
+}

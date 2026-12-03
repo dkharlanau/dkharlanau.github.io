@@ -151,7 +151,7 @@ Dataset filenames in this block belong to <code>datasets/documentation-contracts
 
 ## Interpretation and next actions
 
-The [Documentation Workbench](/lab/documentation-contracts/) reads the same corpus, but uses a separate JavaScript renderer, simpler comparison rules and a **UTF-8 byte budget**. It works on the selected record; it does not run BM25 or the Python benchmark. Its context format and status labels differ. Browser output sizes should therefore not be compared directly with the benchmark's token counts.
+The [Documentation Contract Lab](/lab/documentation-contracts/) reads the same corpus, but uses a separate JavaScript renderer, simpler comparison rules and a **UTF-8 byte budget**. It works on the selected record; it does not run BM25 or the Python benchmark. Its context format and status labels differ. Browser output sizes should therefore not be compared directly with the benchmark's token counts.
 
 The tool helps inspect record completeness and the consequences of changes. The Python scripts are the reference implementation for the published experiment. Neither implementation establishes automatic extraction quality, human understanding, model answer accuracy, maintenance savings or production freshness. Those require the subsequent studies described in the research article.
 

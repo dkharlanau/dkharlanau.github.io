@@ -1,0 +1,592 @@
+{
+  "meta": {
+    "schema": "dkharlanau.dataset.byte",
+    "schema_version": "1.0",
+    "dataset": "documentation-contracts-v1",
+    "source_project": "dkharlanau.github.io",
+    "source_path": "datasets/documentation-research/v1/results.json",
+    "as_of": "2026-12-03",
+    "simulation": true,
+    "creator": {
+      "name": "Dzmitryi Kharlanau",
+      "role": "SAP consultant and enterprise engineering author"
+    },
+    "attribution": {
+      "attribution_required": true,
+      "preferred_citation": "Kharlanau, D. Documentation Contracts Under Change, synthetic dataset v1, 2026."
+    },
+    "license": {
+      "name": "Creative Commons Attribution-NonCommercial 4.0 International",
+      "spdx": "CC-BY-NC-4.0",
+      "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    },
+    "evidence_boundary": "Invented examples. No product behavior, client data, regulatory policy, or operational performance is represented."
+  },
+  "benchmark": "Documentation Contracts Under Change",
+  "version": "1.0",
+  "as_of": "2026-12-03",
+  "scope": "Deterministic author-created synthetic contract and change-triage experiment. No LLM, human-subject study, production system, latency, cost, or productivity measurement.",
+  "oracle_boundary": "Literal fixture expectations are separate from evaluated functions. Authors created both; there is no independent external review, hidden holdout, or statistical population claim.",
+  "counts": {
+    "contracts": 12,
+    "domains": 4,
+    "scenarios": 72,
+    "changes": 32,
+    "context_tasks": 8
+  },
+  "word_count_method": "Unicode letter/number groups; internal apostrophes and hyphens are retained. This is not a tokenizer.",
+  "representations": {
+    "full_markdown": {
+      "file": "representations/full.md",
+      "sha256": "4db81e7b0a882339099130bc13c247da1e868955f8d45eb884450f7ff60134b3",
+      "utf8_bytes": 17684,
+      "words": 2526,
+      "bytes_vs_full": 1,
+      "critical_declared_facts": {
+        "retained": 276,
+        "expected": 276
+      },
+      "reference_cases": {
+        "passed": 72,
+        "total": 72
+      }
+    },
+    "concise_markdown": {
+      "file": "representations/concise.md",
+      "sha256": "add90e128882b47b4d90a6c18ee0c7227849474dd32f82891f85bd5207627b27",
+      "utf8_bytes": 5548,
+      "words": 667,
+      "bytes_vs_full": 0.31373,
+      "critical_declared_facts": {
+        "retained": 276,
+        "expected": 276
+      },
+      "reference_cases": {
+        "passed": 72,
+        "total": 72
+      }
+    },
+    "contract_json": {
+      "file": "representations/contracts.json",
+      "sha256": "4ec7904da4763bd5b0bd14c870ef4e6777aa705cfed35bc0eb2cb29b36ad8ffa",
+      "utf8_bytes": 6774,
+      "words": 786,
+      "bytes_vs_full": 0.383058,
+      "critical_declared_facts": {
+        "retained": 276,
+        "expected": 276
+      },
+      "reference_cases": {
+        "passed": 72,
+        "total": 72
+      }
+    }
+  },
+  "fidelity_boundary": "All three serializations use a fixed declared-field grammar. Retention concerns declared contract facts only; omitted narrative may contain unmodeled meaning. Case counts are regression outcomes, not language understanding accuracy.",
+  "selection": {
+    "boundary": "Exact task IDs and scope are supplied. Required dependency expansion is measured separately from equal-scope compaction; this is not a retrieval-quality benchmark. Every task includes a full-prose file for the same selected record IDs.",
+    "passed": 8,
+    "total": 8,
+    "relevant_selected": 13,
+    "relevant_missing": 0,
+    "irrelevant_selected": 0,
+    "task_results": [
+      {
+        "id": "T01",
+        "query": {
+          "domain": "commerce",
+          "market": "DE",
+          "environment": "production",
+          "release": "2026.1",
+          "ids": [
+            "COM-RELEASE"
+          ]
+        },
+        "expected_ids": [
+          "COM-APPROVAL",
+          "COM-RELEASE"
+        ],
+        "selected_ids": [
+          "COM-APPROVAL",
+          "COM-RELEASE"
+        ],
+        "dependency_ids": [
+          "COM-APPROVAL"
+        ],
+        "missing_ids": [],
+        "status": "READY",
+        "passed": true,
+        "relevant_selected": 2,
+        "irrelevant_selected": 0,
+        "relevant_missing": 0,
+        "utf8_bytes": 916,
+        "words": 109,
+        "bytes_vs_complete_concise_corpus": 0.165105,
+        "file": "representations/tasks/T01.md",
+        "sha256": "728b22c2c74f67ad89789a11ffbaf1c08a954ca3b4f74b27bb50d86d78cef263",
+        "full_file": "representations/tasks/T01-full.md",
+        "full_sha256": "825c364c7901b91b634660de01622cc8719b26e3b1633983bd654c5c2bcc2165",
+        "full_utf8_bytes": 2951,
+        "full_words": 431,
+        "compact_bytes_vs_same_selected_full_records": 0.310403
+      },
+      {
+        "id": "T02",
+        "query": {
+          "domain": "commerce",
+          "market": "DE",
+          "environment": "production",
+          "release": "2026.1",
+          "ids": [
+            "COM-RETURNS"
+          ]
+        },
+        "expected_ids": [
+          "COM-RETURNS"
+        ],
+        "selected_ids": [
+          "COM-RETURNS"
+        ],
+        "dependency_ids": [],
+        "missing_ids": [],
+        "status": "READY",
+        "passed": true,
+        "relevant_selected": 1,
+        "irrelevant_selected": 0,
+        "relevant_missing": 0,
+        "utf8_bytes": 460,
+        "words": 56,
+        "bytes_vs_complete_concise_corpus": 0.082913,
+        "file": "representations/tasks/T02.md",
+        "sha256": "b0722c4667dd7678a7c47352bd1c0ecadbd1114efc45fc3bc3efa6adf3d8008d",
+        "full_file": "representations/tasks/T02-full.md",
+        "full_sha256": "1abd31fcc0c4d4ab9e0370abf4aa458a7b3506abc0e3bf9d72e4c9136235c4c5",
+        "full_utf8_bytes": 1481,
+        "full_words": 213,
+        "compact_bytes_vs_same_selected_full_records": 0.310601
+      },
+      {
+        "id": "T03",
+        "query": {
+          "domain": "saas",
+          "market": "GLOBAL",
+          "environment": "production",
+          "release": "2026.1",
+          "ids": [
+            "API-RETRY"
+          ]
+        },
+        "expected_ids": [
+          "API-RATE",
+          "API-RETRY"
+        ],
+        "selected_ids": [
+          "API-RATE",
+          "API-RETRY"
+        ],
+        "dependency_ids": [
+          "API-RATE"
+        ],
+        "missing_ids": [],
+        "status": "READY",
+        "passed": true,
+        "relevant_selected": 2,
+        "irrelevant_selected": 0,
+        "relevant_missing": 0,
+        "utf8_bytes": 906,
+        "words": 112,
+        "bytes_vs_complete_concise_corpus": 0.163302,
+        "file": "representations/tasks/T03.md",
+        "sha256": "58e396bb391132c6ea1bc14f9bdaa4246f32f383bf2b0c9f04e20776e101c64d",
+        "full_file": "representations/tasks/T03-full.md",
+        "full_sha256": "2ccfe1889446c1f64e5c8367fd7632667eaab3e428b45ea81977129d6f53ffc3",
+        "full_utf8_bytes": 2940,
+        "full_words": 422,
+        "compact_bytes_vs_same_selected_full_records": 0.308163
+      },
+      {
+        "id": "T04",
+        "query": {
+          "domain": "saas",
+          "market": "GLOBAL",
+          "environment": "production",
+          "release": "2026.1",
+          "ids": [
+            "API-RETENTION"
+          ]
+        },
+        "expected_ids": [
+          "API-RETENTION"
+        ],
+        "selected_ids": [
+          "API-RETENTION"
+        ],
+        "dependency_ids": [],
+        "missing_ids": [],
+        "status": "READY",
+        "passed": true,
+        "relevant_selected": 1,
+        "irrelevant_selected": 0,
+        "relevant_missing": 0,
+        "utf8_bytes": 440,
+        "words": 55,
+        "bytes_vs_complete_concise_corpus": 0.079308,
+        "file": "representations/tasks/T04.md",
+        "sha256": "80aa7c6a7b14ee7cb7998efdf0dbbcbadaa5d210ce8f0cc53becd153d6334db3",
+        "full_file": "representations/tasks/T04-full.md",
+        "full_sha256": "61f4fa17cf24b0dd24acb68c6dea9f65f59369ee2003927b1845a1daa79fc3a6",
+        "full_utf8_bytes": 1427,
+        "full_words": 207,
+        "compact_bytes_vs_same_selected_full_records": 0.308339
+      },
+      {
+        "id": "T05",
+        "query": {
+          "domain": "data",
+          "market": "EU",
+          "environment": "production",
+          "release": "2026.1",
+          "ids": [
+            "DATA-FRESH"
+          ]
+        },
+        "expected_ids": [
+          "DATA-NULLS",
+          "DATA-FRESH"
+        ],
+        "selected_ids": [
+          "DATA-NULLS",
+          "DATA-FRESH"
+        ],
+        "dependency_ids": [
+          "DATA-NULLS"
+        ],
+        "missing_ids": [],
+        "status": "READY",
+        "passed": true,
+        "relevant_selected": 2,
+        "irrelevant_selected": 0,
+        "relevant_missing": 0,
+        "utf8_bytes": 906,
+        "words": 109,
+        "bytes_vs_complete_concise_corpus": 0.163302,
+        "file": "representations/tasks/T05.md",
+        "sha256": "2a72877e2f580fded0d6eb176d02697b042012ed399cd4a148f05d9a92298273",
+        "full_file": "representations/tasks/T05-full.md",
+        "full_sha256": "61af6a81ca52f68ca244371b9e307893507fdc514ae7c3ba1f3340fc17e1dd00",
+        "full_utf8_bytes": 2900,
+        "full_words": 416,
+        "compact_bytes_vs_same_selected_full_records": 0.312414
+      },
+      {
+        "id": "T06",
+        "query": {
+          "domain": "data",
+          "market": "EU",
+          "environment": "production",
+          "release": "2026.1",
+          "ids": [
+            "DATA-LATE"
+          ]
+        },
+        "expected_ids": [
+          "DATA-NULLS",
+          "DATA-LATE"
+        ],
+        "selected_ids": [
+          "DATA-NULLS",
+          "DATA-LATE"
+        ],
+        "dependency_ids": [
+          "DATA-NULLS"
+        ],
+        "missing_ids": [],
+        "status": "READY",
+        "passed": true,
+        "relevant_selected": 2,
+        "irrelevant_selected": 0,
+        "relevant_missing": 0,
+        "utf8_bytes": 927,
+        "words": 112,
+        "bytes_vs_complete_concise_corpus": 0.167087,
+        "file": "representations/tasks/T06.md",
+        "sha256": "6711004d1a79d2da4694b455d414ec285b5dad710702a0ca99e67033db4fe421",
+        "full_file": "representations/tasks/T06-full.md",
+        "full_sha256": "5325c686d8eaec2a0fc60e8b9b061aa53dfb553b71c970f8f95a79a221f57913",
+        "full_utf8_bytes": 2915,
+        "full_words": 416,
+        "compact_bytes_vs_same_selected_full_records": 0.31801
+      },
+      {
+        "id": "T07",
+        "query": {
+          "domain": "operations",
+          "market": "EU",
+          "environment": "production",
+          "release": "2026.1",
+          "ids": [
+            "OPS-FAILOVER"
+          ]
+        },
+        "expected_ids": [
+          "OPS-BACKUP",
+          "OPS-FAILOVER"
+        ],
+        "selected_ids": [
+          "OPS-BACKUP",
+          "OPS-FAILOVER"
+        ],
+        "dependency_ids": [
+          "OPS-BACKUP"
+        ],
+        "missing_ids": [],
+        "status": "READY",
+        "passed": true,
+        "relevant_selected": 2,
+        "irrelevant_selected": 0,
+        "relevant_missing": 0,
+        "utf8_bytes": 947,
+        "words": 114,
+        "bytes_vs_complete_concise_corpus": 0.170692,
+        "file": "representations/tasks/T07.md",
+        "sha256": "20629531a8a6adccc36db471965d1808668fedf52fd3f56c37333ff57630c07b",
+        "full_file": "representations/tasks/T07-full.md",
+        "full_sha256": "5f58a5fd302675d3867b56efea4b898943c53262c11b49326dad39579933910e",
+        "full_utf8_bytes": 2973,
+        "full_words": 418,
+        "compact_bytes_vs_same_selected_full_records": 0.318533
+      },
+      {
+        "id": "T08",
+        "query": {
+          "domain": "operations",
+          "market": "EU",
+          "environment": "production",
+          "release": "2026.1",
+          "ids": [
+            "OPS-QUEUE"
+          ]
+        },
+        "expected_ids": [
+          "OPS-QUEUE"
+        ],
+        "selected_ids": [
+          "OPS-QUEUE"
+        ],
+        "dependency_ids": [],
+        "missing_ids": [],
+        "status": "READY",
+        "passed": true,
+        "relevant_selected": 1,
+        "irrelevant_selected": 0,
+        "relevant_missing": 0,
+        "utf8_bytes": 459,
+        "words": 55,
+        "bytes_vs_complete_concise_corpus": 0.082733,
+        "file": "representations/tasks/T08.md",
+        "sha256": "cfd19da30f5d200eac7c91fd5d0a6ed51d48133df3250267c5dd9214a66d2a46",
+        "full_file": "representations/tasks/T08-full.md",
+        "full_sha256": "ec8a9922f339dcd68267ac303c09ccce93fbe031cee2e094cd38e9f407808df0",
+        "full_utf8_bytes": 1500,
+        "full_words": 214,
+        "compact_bytes_vs_same_selected_full_records": 0.306
+      }
+    ]
+  },
+  "change_detection": {
+    "unit": "One source change event affecting one declared contract. True means a change needs a review for the target scope; alerts are review candidates, not proof that policy must change.",
+    "checksum_definition": "SHA-256 of the source envelope: text, parsed contract, scope, source revision, evidence state, and conflicting candidates when present.",
+    "required_reviews": 20,
+    "no_review_required": 12,
+    "detectors": {
+      "checksum": {
+        "true_positive": 20,
+        "false_positive": 12,
+        "false_negative": 0,
+        "true_negative": 0,
+        "precision": 0.625,
+        "recall": 1,
+        "review_candidates": 32,
+        "missed_event_ids": [],
+        "extra_review_event_ids": [
+          "F01",
+          "F02",
+          "F03",
+          "F04",
+          "F05",
+          "F06",
+          "F07",
+          "F08",
+          "U01",
+          "U02",
+          "U03",
+          "U04"
+        ],
+        "categories": {
+          "declared_semantic_change": {
+            "total": 8,
+            "review_required": 8,
+            "alerts": 8,
+            "correct": 8
+          },
+          "cosmetic_change": {
+            "total": 8,
+            "review_required": 0,
+            "alerts": 8,
+            "correct": 0
+          },
+          "unrelated_scope": {
+            "total": 4,
+            "review_required": 0,
+            "alerts": 4,
+            "correct": 0
+          },
+          "missing_or_stale_evidence": {
+            "total": 4,
+            "review_required": 4,
+            "alerts": 4,
+            "correct": 4
+          },
+          "conflicting_evidence": {
+            "total": 4,
+            "review_required": 4,
+            "alerts": 4,
+            "correct": 4
+          },
+          "unmodeled_prose_semantics": {
+            "total": 4,
+            "review_required": 4,
+            "alerts": 4,
+            "correct": 4
+          }
+        }
+      },
+      "structured": {
+        "true_positive": 16,
+        "false_positive": 0,
+        "false_negative": 4,
+        "true_negative": 12,
+        "precision": 1,
+        "recall": 0.8,
+        "review_candidates": 16,
+        "missed_event_ids": [
+          "P01",
+          "P02",
+          "P03",
+          "P04"
+        ],
+        "extra_review_event_ids": [],
+        "categories": {
+          "declared_semantic_change": {
+            "total": 8,
+            "review_required": 8,
+            "alerts": 8,
+            "correct": 8
+          },
+          "cosmetic_change": {
+            "total": 8,
+            "review_required": 0,
+            "alerts": 0,
+            "correct": 8
+          },
+          "unrelated_scope": {
+            "total": 4,
+            "review_required": 0,
+            "alerts": 0,
+            "correct": 4
+          },
+          "missing_or_stale_evidence": {
+            "total": 4,
+            "review_required": 4,
+            "alerts": 4,
+            "correct": 4
+          },
+          "conflicting_evidence": {
+            "total": 4,
+            "review_required": 4,
+            "alerts": 4,
+            "correct": 4
+          },
+          "unmodeled_prose_semantics": {
+            "total": 4,
+            "review_required": 4,
+            "alerts": 0,
+            "correct": 0
+          }
+        }
+      },
+      "hybrid": {
+        "true_positive": 20,
+        "false_positive": 8,
+        "false_negative": 0,
+        "true_negative": 4,
+        "precision": 0.714286,
+        "recall": 1,
+        "review_candidates": 28,
+        "missed_event_ids": [],
+        "extra_review_event_ids": [
+          "F01",
+          "F02",
+          "F03",
+          "F04",
+          "F05",
+          "F06",
+          "F07",
+          "F08"
+        ],
+        "categories": {
+          "declared_semantic_change": {
+            "total": 8,
+            "review_required": 8,
+            "alerts": 8,
+            "correct": 8
+          },
+          "cosmetic_change": {
+            "total": 8,
+            "review_required": 0,
+            "alerts": 8,
+            "correct": 0
+          },
+          "unrelated_scope": {
+            "total": 4,
+            "review_required": 0,
+            "alerts": 0,
+            "correct": 4
+          },
+          "missing_or_stale_evidence": {
+            "total": 4,
+            "review_required": 4,
+            "alerts": 4,
+            "correct": 4
+          },
+          "conflicting_evidence": {
+            "total": 4,
+            "review_required": 4,
+            "alerts": 4,
+            "correct": 4
+          },
+          "unmodeled_prose_semantics": {
+            "total": 4,
+            "review_required": 4,
+            "alerts": 4,
+            "correct": 4
+          }
+        }
+      }
+    },
+    "uncertainty": "The chosen class mix fixes these precision values. Counts do not estimate production prevalence or give a statistical performance claim."
+  },
+  "verification": {
+    "representation_cases_and_selection_passed": true,
+    "runtime_behavior": "NOT_TESTED",
+    "authoring_and_migration_effort": "NOT_MEASURED"
+  },
+  "source_sha256": {
+    "corpus.json": "ecafa2aa74e4be75793b118e1ac7dcef7394b59f31ea889b2a2cafa6c7353663",
+    "scenarios.json": "1a25bbd8a5517c53fb281cfec822de869e8cf4b82db221f0a3f523a6219c5127",
+    "changes.json": "1119ddefff3cc9092259f3ef6558097669c7d9f43b7d7c8eb67f54fcf470b58c",
+    "tasks.json": "b6b93e3a1c2fe0f5e54dacb9aa5399da5b351ef0e0bcd574f25c9a8d0fbc7226",
+    "assets/js/documentation-research-core.mjs": "de4709cf336994f0e8fc63a792cdd2ac748a68512cbe536e29abc6bc908aa012",
+    "scripts/benchmark_documentation.mjs": "41701afd4cf7fd613200156172c27d20c2ad92a844108695045e221713137cee"
+  }
+}
