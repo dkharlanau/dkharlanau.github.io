@@ -594,6 +594,50 @@ Keep reserved, received and reported counts separate. Only settle reported usage
 
 This is a trusted loopback teaching endpoint, not a production HTTP parser or inference service. It has no authentication, durable cancellation acknowledgement, scheduler or pricing API. Do not expose it on a network. For real provider integration, check [Ollama chat](https://docs.ollama.com/api/chat) and [streaming](https://docs.ollama.com/api/streaming) (checked 3 December 2026 UTC; unversioned docs) for their own terminal and usage fields. The [Python 3.13 HTTP server documentation](https://docs.python.org/3.13/library/http.server.html) explicitly limits this server to non-production use. Short structured replies may be simpler without streaming.
 
+#### 2.4.5 Optional experiment: reconcile a provider cancellation receipt
+
+The migration assistant sends a cancellation request just as the model finishes. The application must not overwrite a completed result with a locally invented CANCELLED state. A cancellation request is an intention; the provider's terminal response is the evidence.
+
+The [OpenAI Responses API cancellation endpoint](https://developers.openai.com/api/reference/resources/responses/methods/cancel) applies to background responses. Its [background mode guide](https://developers.openai.com/api/docs/guides/background) describes polling the response ID, repeated cancellation and resuming a background stream from its last sequence number. These are provider-specific contracts (documentation checked 3 December 2026 UTC, unversioned). They are not features of HTTP itself. Background mode also changes data-storage requirements; check the project's data policy before enabling it.
+
+~~~text
+Client stops reading -> local transport state only
+Client requests cancel for recorded background response ID
+  -> provider returns a snapshot (or connection fails)
+  -> reconcile ID, terminal state and optional usage
+  -> retain unknown usage or settle once from known counts
+  -> separate business validation before accepting any output
+~~~
+
+Download [cancellation_receipt.py](../cancellation_receipt.py). It implements only the last receipt-reconciliation step for one trusted, previously recorded background response. The snapshots are synthetic, shaped like the documented Responses API object. There is no HTTP client, model call, billing request or durable database in this exercise. A live adapter would need authenticated retrieval, a total deadline, secure storage of the response ID and a reconciliation job when the cancellation call itself times out.
+
+**Predict before running.** You have reserved 50 token units. A cancelled snapshot has null usage. How much can you settle? A completed snapshot instead reports 30 input and 4 output tokens. What happens if the same receipt arrives twice? What if a delayed in-progress snapshot arrives after a terminal state?
+
+On macOS/Linux run `python3 cancellation_receipt.py`; on Windows PowerShell run `py -3 cancellation_receipt.py`. Python 3.10+, standard library only. Observed locally with Python 3.13.5: four unittest methods passed.
+
+| Scripted snapshot | Reconciled state | Known token usage |
+| --- | --- | --- |
+| Cancelled with null usage | cancelled | unknown |
+| Completion wins the race | completed | 34 |
+| Identical completion replay | completed | still 34, not 68 |
+| Delayed active poll after cancellation | cancelled | unknown |
+| Conflicting terminal state or wrong response ID | reject receipt | preserve prior state |
+
+The reducer stores a state, not an increment. A database integration should atomically replace the receipt for its response ID rather than add the reported tokens each time. A late receipt with known usage may fill an earlier unknown value in this teaching policy. Conflicting known receipts require investigation, not a silent correction. The count sum is a text-only exercise invariant, not a general pricing formula; cached tokens, reasoning tokens and other charges may require additional accounting. A matching ID is not authentication.
+
+**Break and fix.** In the terminal-state branch, replace the return of the previous state for an active snapshot with a return of the new state. The delayed-poll test fails. Restore the guard and explain why an HTTP success cannot substitute for a terminal-state check.
+
+**Independent transfer.** A warehouse assistant closes its stream, then its cancellation request times out. Design two separate states for local transport and provider completion. Add a test for a later failed snapshot with null usage, then a repeated receipt with known usage. Explain your recovery policy in English, including when to escalate a conflict and why the deterministic inventory decision remains separate.
+
+<details markdown="1">
+<summary>Hints and acceptance criteria</summary>
+
+Keep the reservation unresolved until trusted usage is available or a separate finance policy resolves it. The local timeout alone must not change provider status. Replaying a known receipt twice must not increase recorded usage; a wrong ID or contradictory terminal status must not mutate the previous state. Use a single response identity for the entire recovery. Do not confuse a cancellation acknowledgement with a zero-cost receipt.
+
+</details>
+
+For a small synchronous classification call, background mode may add unnecessary state, retention and recovery complexity. Use it only when its cancellation or resumability contract is needed. This fixture is preparation for an authorized live test, not evidence that a real provider cancelled a request or billed a specific amount.
+
 ### 2.5 Break and fix
 
 1. Basic: change GOOD to use record:999. Predict the outcome of the ok scenario and explain why the HTTP request still succeeds. Restore the fixture.
