@@ -1,0 +1,546 @@
+{
+  "meta": {
+    "schema": "dkharlanau.dataset.byte",
+    "schema_version": "1.0",
+    "dataset": "documentation-contracts-v1",
+    "source_project": "dkharlanau.github.io",
+    "source_path": "datasets/documentation-research/v1/changes.json",
+    "as_of": "2026-12-03",
+    "simulation": true,
+    "creator": {
+      "name": "Dzmitryi Kharlanau",
+      "role": "SAP consultant and enterprise engineering author"
+    },
+    "attribution": {
+      "attribution_required": true,
+      "preferred_citation": "Kharlanau, D. Documentation Contracts Under Change, synthetic dataset v1, 2026."
+    },
+    "license": {
+      "name": "Creative Commons Attribution-NonCommercial 4.0 International",
+      "spdx": "CC-BY-NC-4.0",
+      "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    },
+    "evidence_boundary": "Invented examples. No product behavior, client data, regulatory policy, or operational performance is represented."
+  },
+  "oracle_note": "Review labels were specified with the fixtures. Detectors do not read category, description, or expected labels. The class mixture is designed to expose trade-offs, not estimate an enterprise base rate.",
+  "events": [
+    {
+      "id": "D01",
+      "contract_id": "COM-APPROVAL",
+      "category": "declared_semantic_change",
+      "description": "Approval threshold changes.",
+      "change": {
+        "patch": {
+          "rule.threshold": 15000
+        }
+      },
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "COM-APPROVAL"
+        ]
+      }
+    },
+    {
+      "id": "D02",
+      "contract_id": "COM-APPROVAL",
+      "category": "declared_semantic_change",
+      "description": "Inclusive approval boundary becomes exclusive.",
+      "change": {
+        "patch": {
+          "rule.operator": ">"
+        }
+      },
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "COM-APPROVAL"
+        ]
+      }
+    },
+    {
+      "id": "D03",
+      "contract_id": "API-RETRY",
+      "category": "declared_semantic_change",
+      "description": "The unsafe-operation exception is deleted.",
+      "change": {
+        "patch": {
+          "exception": null
+        }
+      },
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "API-RETRY"
+        ]
+      }
+    },
+    {
+      "id": "D04",
+      "contract_id": "COM-APPROVAL",
+      "category": "declared_semantic_change",
+      "description": "The amount currency changes.",
+      "change": {
+        "patch": {
+          "rule.unit": "USD"
+        }
+      },
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "COM-APPROVAL"
+        ]
+      }
+    },
+    {
+      "id": "D05",
+      "contract_id": "DATA-FRESH",
+      "category": "declared_semantic_change",
+      "description": "The documented environment changes.",
+      "change": {
+        "patch": {
+          "scope.environment": "staging"
+        }
+      },
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "DATA-FRESH"
+        ]
+      }
+    },
+    {
+      "id": "D06",
+      "contract_id": "API-RATE",
+      "category": "declared_semantic_change",
+      "description": "The documented release changes.",
+      "change": {
+        "patch": {
+          "scope.release": "2027.1"
+        }
+      },
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "API-RATE"
+        ]
+      }
+    },
+    {
+      "id": "D07",
+      "contract_id": "DATA-NULLS",
+      "category": "declared_semantic_change",
+      "description": "The response to excessive nulls changes.",
+      "change": {
+        "patch": {
+          "rule.on_match": "ALLOW_PUBLICATION"
+        }
+      },
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "DATA-NULLS"
+        ]
+      }
+    },
+    {
+      "id": "D08",
+      "contract_id": "OPS-FAILOVER",
+      "category": "declared_semantic_change",
+      "description": "The backup prerequisite is removed.",
+      "change": {
+        "patch": {
+          "dependencies": []
+        }
+      },
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "OPS-FAILOVER"
+        ]
+      }
+    },
+    {
+      "id": "F01",
+      "contract_id": "COM-APPROVAL",
+      "category": "cosmetic_change",
+      "description": "Only whitespace or line endings change.",
+      "change": {
+        "text_transform": "trailing_newline"
+      },
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      }
+    },
+    {
+      "id": "F02",
+      "contract_id": "API-RATE",
+      "category": "cosmetic_change",
+      "description": "Only whitespace or line endings change.",
+      "change": {
+        "text_transform": "line_endings"
+      },
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      }
+    },
+    {
+      "id": "F03",
+      "contract_id": "DATA-NULLS",
+      "category": "cosmetic_change",
+      "description": "Only whitespace or line endings change.",
+      "change": {
+        "text_transform": "extra_blank_lines"
+      },
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      }
+    },
+    {
+      "id": "F04",
+      "contract_id": "OPS-QUEUE",
+      "category": "cosmetic_change",
+      "description": "Only whitespace or line endings change.",
+      "change": {
+        "text_transform": "trailing_spaces"
+      },
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      }
+    },
+    {
+      "id": "F05",
+      "contract_id": "COM-RETURNS",
+      "category": "cosmetic_change",
+      "description": "A non-normative explanation is reworded.",
+      "change": {
+        "patch": {
+          "prose.note": "This example can be discussed in a training workshop."
+        }
+      },
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      }
+    },
+    {
+      "id": "F06",
+      "contract_id": "API-RETRY",
+      "category": "cosmetic_change",
+      "description": "A non-normative explanation is reworded.",
+      "change": {
+        "patch": {
+          "prose.note": "The worked example is included to make the boundary easier to read."
+        }
+      },
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      }
+    },
+    {
+      "id": "F07",
+      "contract_id": "DATA-FRESH",
+      "category": "cosmetic_change",
+      "description": "A non-normative explanation is reworded.",
+      "change": {
+        "patch": {
+          "prose.note": "The term freshness refers to the age of the supplied data in this example."
+        }
+      },
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      }
+    },
+    {
+      "id": "F08",
+      "contract_id": "OPS-BACKUP",
+      "category": "cosmetic_change",
+      "description": "A non-normative explanation is reworded.",
+      "change": {
+        "patch": {
+          "prose.note": "The example is intended for a documentation review exercise."
+        }
+      },
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      }
+    },
+    {
+      "id": "U01",
+      "contract_id": "COM-APPROVAL",
+      "category": "unrelated_scope",
+      "description": "A different scope changes inside the same source collection.",
+      "change": {
+        "source_scope": {
+          "market": "FR"
+        },
+        "patch": {
+          "rule.threshold": 999
+        }
+      },
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      }
+    },
+    {
+      "id": "U02",
+      "contract_id": "API-RETRY",
+      "category": "unrelated_scope",
+      "description": "A different scope changes inside the same source collection.",
+      "change": {
+        "source_scope": {
+          "release": "2025.4"
+        },
+        "patch": {
+          "rule.threshold": 999
+        }
+      },
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      }
+    },
+    {
+      "id": "U03",
+      "contract_id": "DATA-FRESH",
+      "category": "unrelated_scope",
+      "description": "A different scope changes inside the same source collection.",
+      "change": {
+        "source_scope": {
+          "environment": "test"
+        },
+        "patch": {
+          "rule.threshold": 999
+        }
+      },
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      }
+    },
+    {
+      "id": "U04",
+      "contract_id": "OPS-FAILOVER",
+      "category": "unrelated_scope",
+      "description": "A different scope changes inside the same source collection.",
+      "change": {
+        "source_scope": {
+          "market": "US"
+        },
+        "patch": {
+          "rule.threshold": 999
+        }
+      },
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      }
+    },
+    {
+      "id": "M01",
+      "contract_id": "COM-APPROVAL",
+      "category": "missing_or_stale_evidence",
+      "description": "The source record is deleted.",
+      "change": {
+        "delete_record": true
+      },
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "COM-APPROVAL"
+        ]
+      }
+    },
+    {
+      "id": "M02",
+      "contract_id": "API-RETRY",
+      "category": "missing_or_stale_evidence",
+      "description": "The configuration evidence is unavailable.",
+      "change": {
+        "after_state": "missing"
+      },
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "API-RETRY"
+        ]
+      }
+    },
+    {
+      "id": "M03",
+      "contract_id": "DATA-FRESH",
+      "category": "missing_or_stale_evidence",
+      "description": "The declared threshold is deleted.",
+      "change": {
+        "delete_fields": [
+          "rule.threshold"
+        ]
+      },
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "DATA-FRESH"
+        ]
+      }
+    },
+    {
+      "id": "M04",
+      "contract_id": "OPS-BACKUP",
+      "category": "missing_or_stale_evidence",
+      "description": "The source revision no longer matches the approved contract.",
+      "change": {
+        "source_revision": "0"
+      },
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "OPS-BACKUP"
+        ]
+      }
+    },
+    {
+      "id": "C01",
+      "contract_id": "COM-APPROVAL",
+      "category": "conflicting_evidence",
+      "description": "Two in-scope source candidates disagree on declared fields.",
+      "change": {
+        "conflicting_candidate_patch": {
+          "rule.threshold": 15000
+        }
+      },
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "COM-APPROVAL"
+        ]
+      }
+    },
+    {
+      "id": "C02",
+      "contract_id": "API-RETENTION",
+      "category": "conflicting_evidence",
+      "description": "Two in-scope source candidates disagree on declared fields.",
+      "change": {
+        "conflicting_candidate_patch": {
+          "exception": null
+        }
+      },
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "API-RETENTION"
+        ]
+      }
+    },
+    {
+      "id": "C03",
+      "contract_id": "DATA-NULLS",
+      "category": "conflicting_evidence",
+      "description": "Two in-scope source candidates disagree on declared fields.",
+      "change": {
+        "conflicting_candidate_patch": {
+          "rule.operator": ">="
+        }
+      },
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "DATA-NULLS"
+        ]
+      }
+    },
+    {
+      "id": "C04",
+      "contract_id": "OPS-BACKUP",
+      "category": "conflicting_evidence",
+      "description": "Two in-scope source candidates disagree on declared fields.",
+      "change": {
+        "conflicting_candidate_patch": {
+          "rule.unit": "days"
+        }
+      },
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "OPS-BACKUP"
+        ]
+      }
+    },
+    {
+      "id": "P01",
+      "contract_id": "COM-RETURNS",
+      "category": "unmodeled_prose_semantics",
+      "description": "A meaningful restriction is added only in prose, outside the declared schema.",
+      "change": {
+        "patch": {
+          "prose.note": "New mandatory restriction: marketplace purchases need separate approval even when they are inside the return window."
+        }
+      },
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "COM-RETURNS"
+        ]
+      }
+    },
+    {
+      "id": "P02",
+      "contract_id": "API-RETRY",
+      "category": "unmodeled_prose_semantics",
+      "description": "A meaningful restriction is added only in prose, outside the declared schema.",
+      "change": {
+        "patch": {
+          "prose.note": "New mandatory restriction: every retry must wait at least thirty seconds after the preceding attempt."
+        }
+      },
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "API-RETRY"
+        ]
+      }
+    },
+    {
+      "id": "P03",
+      "contract_id": "DATA-FRESH",
+      "category": "unmodeled_prose_semantics",
+      "description": "A meaningful restriction is added only in prose, outside the declared schema.",
+      "change": {
+        "patch": {
+          "prose.note": "New mandatory restriction: publication is blocked on weekends even if the quality and freshness checks pass."
+        }
+      },
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "DATA-FRESH"
+        ]
+      }
+    },
+    {
+      "id": "P04",
+      "contract_id": "OPS-FAILOVER",
+      "category": "unmodeled_prose_semantics",
+      "description": "A meaningful restriction is added only in prose, outside the declared schema.",
+      "change": {
+        "patch": {
+          "prose.note": "New mandatory restriction: two operators must approve the failover before it can start."
+        }
+      },
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "OPS-FAILOVER"
+        ]
+      }
+    }
+  ]
+}

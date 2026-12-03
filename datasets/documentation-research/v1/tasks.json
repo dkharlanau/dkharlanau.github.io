@@ -1,0 +1,161 @@
+{
+  "meta": {
+    "schema": "dkharlanau.dataset.byte",
+    "schema_version": "1.0",
+    "dataset": "documentation-contracts-v1",
+    "source_project": "dkharlanau.github.io",
+    "source_path": "datasets/documentation-research/v1/tasks.json",
+    "as_of": "2026-12-03",
+    "simulation": true,
+    "creator": {
+      "name": "Dzmitryi Kharlanau",
+      "role": "SAP consultant and enterprise engineering author"
+    },
+    "attribution": {
+      "attribution_required": true,
+      "preferred_citation": "Kharlanau, D. Documentation Contracts Under Change, synthetic dataset v1, 2026."
+    },
+    "license": {
+      "name": "Creative Commons Attribution-NonCommercial 4.0 International",
+      "spdx": "CC-BY-NC-4.0",
+      "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    },
+    "evidence_boundary": "Invented examples. No product behavior, client data, regulatory policy, or operational performance is represented."
+  },
+  "selection_boundary": "Tasks provide exact IDs and scope. This is dependency expansion, not natural-language retrieval or measured search quality.",
+  "tasks": [
+    {
+      "id": "T01",
+      "description": "Inspect COM-RELEASE with its required context.",
+      "query": {
+        "domain": "commerce",
+        "market": "DE",
+        "environment": "production",
+        "release": "2026.1",
+        "ids": [
+          "COM-RELEASE"
+        ]
+      },
+      "expected_ids": [
+        "COM-APPROVAL",
+        "COM-RELEASE"
+      ]
+    },
+    {
+      "id": "T02",
+      "description": "Inspect COM-RETURNS with its required context.",
+      "query": {
+        "domain": "commerce",
+        "market": "DE",
+        "environment": "production",
+        "release": "2026.1",
+        "ids": [
+          "COM-RETURNS"
+        ]
+      },
+      "expected_ids": [
+        "COM-RETURNS"
+      ]
+    },
+    {
+      "id": "T03",
+      "description": "Inspect API-RETRY with its required context.",
+      "query": {
+        "domain": "saas",
+        "market": "GLOBAL",
+        "environment": "production",
+        "release": "2026.1",
+        "ids": [
+          "API-RETRY"
+        ]
+      },
+      "expected_ids": [
+        "API-RATE",
+        "API-RETRY"
+      ]
+    },
+    {
+      "id": "T04",
+      "description": "Inspect API-RETENTION with its required context.",
+      "query": {
+        "domain": "saas",
+        "market": "GLOBAL",
+        "environment": "production",
+        "release": "2026.1",
+        "ids": [
+          "API-RETENTION"
+        ]
+      },
+      "expected_ids": [
+        "API-RETENTION"
+      ]
+    },
+    {
+      "id": "T05",
+      "description": "Inspect DATA-FRESH with its required context.",
+      "query": {
+        "domain": "data",
+        "market": "EU",
+        "environment": "production",
+        "release": "2026.1",
+        "ids": [
+          "DATA-FRESH"
+        ]
+      },
+      "expected_ids": [
+        "DATA-NULLS",
+        "DATA-FRESH"
+      ]
+    },
+    {
+      "id": "T06",
+      "description": "Inspect DATA-LATE with its required context.",
+      "query": {
+        "domain": "data",
+        "market": "EU",
+        "environment": "production",
+        "release": "2026.1",
+        "ids": [
+          "DATA-LATE"
+        ]
+      },
+      "expected_ids": [
+        "DATA-NULLS",
+        "DATA-LATE"
+      ]
+    },
+    {
+      "id": "T07",
+      "description": "Inspect OPS-FAILOVER with its required context.",
+      "query": {
+        "domain": "operations",
+        "market": "EU",
+        "environment": "production",
+        "release": "2026.1",
+        "ids": [
+          "OPS-FAILOVER"
+        ]
+      },
+      "expected_ids": [
+        "OPS-BACKUP",
+        "OPS-FAILOVER"
+      ]
+    },
+    {
+      "id": "T08",
+      "description": "Inspect OPS-QUEUE with its required context.",
+      "query": {
+        "domain": "operations",
+        "market": "EU",
+        "environment": "production",
+        "release": "2026.1",
+        "ids": [
+          "OPS-QUEUE"
+        ]
+      },
+      "expected_ids": [
+        "OPS-QUEUE"
+      ]
+    }
+  ]
+}

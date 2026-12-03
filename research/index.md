@@ -1,12 +1,12 @@
 ---
 layout: default
 title: "Research — Source-Backed Signals for SAP, AI, Data, and Integration"
-description: "Draft research section tracking cited signals in SAP Business AI, agentic AMS, enterprise integration, data mesh, event-driven architecture, and knowledge graphs. Noindex working area."
+description: "Engineering studies, reproducible experiments and cited research signals across documentation, enterprise AI, SAP, data and integration. Noindex working area."
 permalink: /research/
 status: draft
 robots: noindex,follow
 sitemap: false
-last_modified_at: 2026-06-07
+last_modified_at: 2026-12-03
 hide_global_cta: true
 ---
 
@@ -50,6 +50,15 @@ hide_global_cta: true
       <h2>Choose the type of decision support.</h2>
       <p>Each route keeps a different question visible: what is changing, which option fits, or what needs a closer look.</p>
     </header>
+
+    <section aria-labelledby="original-studies-title">
+      <h3 id="original-studies-title">Original engineering studies</h3>
+      <p>Working investigations with explicit methods, runnable examples and measured limits. Experimental findings remain separate from independently reviewed guidance.</p>
+      <div class="research-route-list">
+        <a href="/research/documentation-as-a-system/"><span>01</span><strong>Documentation as a System</strong><small>Structured Markdown, compact task views and change detection: a cross-domain synthetic benchmark with published inputs, results and trade-offs.</small></a>
+        <a href="/lab/documentation-workbench/"><span>02</span><strong>Documentation Workbench</strong><small>Explore a rule, its scope and evidence. Change a condition, inspect the result and export a Markdown reference.</small></a>
+      </div>
+    </section>
 
     <div class="research-selector" role="tablist" aria-label="Research types">
       <button type="button" role="tab" id="research-watchlists-tab" aria-controls="research-watchlists" aria-selected="true" data-research-target="research-watchlists"><span>01</span> Watchlists</button>

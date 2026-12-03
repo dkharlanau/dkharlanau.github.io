@@ -1,0 +1,184 @@
+---
+layout: default
+title: "Documentation Workbench — Explore Rules, Context and Change"
+description: "Explore synthetic documentation records, compare readable and compact views, and see why a change needs review before updating an approved rule."
+permalink: /lab/documentation-workbench/
+type: tool
+status: needs_verification
+verified: false
+robots: noindex,follow
+sitemap: false
+date: 2026-12-03
+last_modified_at: 2026-12-03
+hide_global_cta: true
+tags:
+  - documentation
+  - context-engineering
+  - change-detection
+  - research
+structured_data:
+  type: TechArticle
+---
+<link rel="stylesheet" href="{{ '/assets/css/documentation-workbench.css' | relative_url }}">
+
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/">Home</a></li>
+    <li><a href="/lab/">Engineering Toolkit</a></li>
+    <li aria-current="page">Documentation Workbench</li>
+  </ol>
+</nav>
+
+<article class="documentation-workbench" id="documentation-workbench"
+         data-corpus-url="{{ '/datasets/documentation-research/v1/corpus.json' | relative_url }}">
+  <header class="note-header">
+    <p class="eyebrow">Research tool · Synthetic examples</p>
+    <h1>Documentation workbench</h1>
+    <p class="note-subtitle">Keep the rule, its scope and its evidence together. Explore what changes when a document becomes a small, testable knowledge record.</p>
+    <p><strong>Research in progress.</strong> This is an experimental tool awaiting human review. All records are invented. No live system, AI model or enterprise source is connected.</p>
+    <p><a href="/research/documentation-as-a-system/">Read the study and measured results</a> · <a href="#start">Try a record</a> · <a href="#use-in-work">Use the approach in your work</a></p>
+  </header>
+
+  <p class="dw-loading" id="dw-loading" role="status">Loading the synthetic research corpus…</p>
+  <noscript>
+    <div class="callout callout--note">
+      <p>This interactive comparison needs JavaScript. You can still <a href="/research/documentation-as-a-system/">read the complete study</a> and <a href="/datasets/documentation-research/v1/corpus.json">inspect the synthetic records</a>.</p>
+    </div>
+  </noscript>
+
+  <div id="dw-interactive" hidden>
+    <section class="dw-section" id="start" aria-labelledby="dw-start-title">
+      <h2 id="dw-start-title">Choose a rule</h2>
+      <p>Start with a familiar domain. Each example has an explicit condition, exceptions, a named owner and a versioned source.</p>
+      <div class="dw-field">
+        <label for="dw-record">Synthetic knowledge record</label>
+        <select id="dw-record"></select>
+      </div>
+      <p id="dw-record-summary"></p>
+      <div class="table-scroll study-table" tabindex="0" role="region" aria-label="Selected knowledge record">
+        <table class="study-table__table">
+          <caption>What a short summary must keep</caption>
+          <thead><tr><th scope="col">Part of the record</th><th scope="col">Value</th></tr></thead>
+          <tbody id="dw-facts"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="dw-section" aria-labelledby="dw-views-title">
+      <h2 id="dw-views-title">Compare two views of the same record</h2>
+      <p>Readable Markdown and a compact context view come from the same source. A smaller file is useful only if the information needed for the task remains available.</p>
+      <p id="dw-size-comparison"></p>
+      <details open>
+        <summary>Readable Markdown</summary>
+        <pre class="dw-output" tabindex="0" aria-label="Readable Markdown output"><code id="dw-markdown"></code></pre>
+      </details>
+      <details>
+        <summary>Compact context</summary>
+        <pre class="dw-output" tabindex="0" aria-label="Compact context output"><code id="dw-compact"></code></pre>
+      </details>
+      <p class="dw-help">These sizes are UTF-8 bytes, not model tokens. The compact view is a defined projection; read the study for its retained fields, omissions and tokenizer measurements.</p>
+      <div class="dw-actions">
+        <button class="btn btn--secondary" type="button" id="dw-download-record">Download reference Markdown</button>
+        <button class="btn btn--secondary" type="button" id="dw-download-context">Download reference context</button>
+      </div>
+      <p id="dw-download-status" class="dw-help" role="status"></p>
+    </section>
+
+    <section class="dw-section" aria-labelledby="dw-change-title">
+      <h2 id="dw-change-title">Change the evidence, then inspect the difference</h2>
+      <p>The reference stays fixed. Change a candidate snapshot and decide what needs checking. A difference is a reason to investigate; it does not tell you which source is correct.</p>
+      <form id="dw-change-form">
+        <fieldset class="dw-fieldset">
+          <legend>Candidate snapshot</legend>
+          <div class="dw-form-grid">
+            <div class="dw-field">
+              <label for="dw-change">Change to explore</label>
+              <select id="dw-change">
+                <option value="unchanged">Same evidence</option>
+                <option value="threshold">Different threshold</option>
+                <option value="operator">Different boundary operator</option>
+                <option value="unit">Different unit</option>
+                <option value="scope">Different scope</option>
+                <option value="exception">Removed exception</option>
+                <option value="missing">Missing source</option>
+                <option value="stale">Mismatched source revision</option>
+                <option value="conflict">Conflicting evidence</option>
+                <option value="prose">Changed prose outside the rule model</option>
+              </select>
+            </div>
+            <div class="dw-field" id="dw-value-field" hidden>
+              <label id="dw-value-label" for="dw-change-value">New value</label>
+              <input type="text" id="dw-change-value" aria-describedby="dw-value-help" maxlength="160" autocomplete="off">
+              <span class="dw-help" id="dw-value-help"></span>
+            </div>
+          </div>
+          <p id="dw-change-help" class="dw-help"></p>
+          <div class="dw-actions">
+            <button class="btn btn--primary" type="submit">Compare evidence</button>
+            <button class="btn btn--secondary" type="button" id="dw-reset">Reset comparison</button>
+          </div>
+        </fieldset>
+      </form>
+      <p id="dw-input-error" class="dw-input-error" role="alert" hidden></p>
+      <div id="dw-result" class="callout callout--note" aria-live="polite" aria-atomic="true">
+        <p class="callout__title" id="dw-result-title"></p>
+        <p id="dw-result-text"></p>
+      </div>
+      <div class="table-scroll study-table" tabindex="0" role="region" aria-label="Changed evidence fields" id="dw-diff-region" hidden>
+        <table class="study-table__table">
+          <caption>Exact changes in the candidate</caption>
+          <thead><tr><th scope="col">Field</th><th scope="col">Reference</th><th scope="col">Candidate</th></tr></thead>
+          <tbody id="dw-differences"></tbody>
+        </table>
+      </div>
+      <p id="dw-detector-note"></p>
+      <details>
+        <summary>Try a boundary case in the two rule models</summary>
+        <p>This checks only the encoded condition. It does not run an application or prove its actual behavior.</p>
+        <form id="dw-scenario-form">
+          <div class="dw-form-grid">
+            <div class="dw-field">
+              <label for="dw-scenario-value" id="dw-scenario-label">Scenario value</label>
+              <input type="text" id="dw-scenario-value" inputmode="decimal" autocomplete="off" maxlength="30">
+            </div>
+            <div class="dw-field">
+              <label for="dw-scenario-exception">Exception applies</label>
+              <select id="dw-scenario-exception"><option value="no">No</option><option value="yes">Yes</option></select>
+            </div>
+          </div>
+          <div class="dw-actions"><button class="btn btn--secondary" type="submit">Evaluate this scenario</button></div>
+        </form>
+        <p id="dw-scenario-error" class="dw-input-error" role="alert" hidden></p>
+        <p id="dw-scenario-output" role="status"></p>
+      </details>
+      <details>
+        <summary>Inspect the candidate and the check output</summary>
+        <pre class="dw-output" tabindex="0" aria-label="Candidate comparison JSON"><code id="dw-inspection"></code></pre>
+      </details>
+      <p class="dw-help">Edits exist only in this page's memory and disappear on refresh. Changing the example never updates the reference record. Runtime behavior remains untested.</p>
+    </section>
+  </div>
+
+  <section class="dw-section" id="use-in-work" aria-labelledby="dw-use-title">
+    <h2 id="dw-use-title">Use the approach in your work</h2>
+    <p>Choose one process with frequent questions or changes. Turn its decision rules into records with stable IDs. Keep explanations and tutorials as readable prose, and link them to the records they use.</p>
+    <p><a class="btn btn--secondary" href="https://github.com/dkharlanau/dkharlanau.github.io/blob/main/datasets/documentation-research/v1/authoring-template.md">Open the blank Markdown template</a></p>
+    <ol>
+      <li><strong>State the scope.</strong> Name the product, market, version, unit and effective dates. Similar words can describe different rules.</li>
+      <li><strong>Preserve the complete condition.</strong> Keep exact boundaries, negations and exceptions. “Above 10,000” and “at least 10,000” produce different decisions.</li>
+      <li><strong>Link evidence.</strong> Record the approved source and its version. Track implementation and runtime evidence separately.</li>
+      <li><strong>Assign an owner.</strong> A change detector can point to a difference. A responsible person must decide whether the rule or the system needs correction.</li>
+      <li><strong>Generate views after review.</strong> Regenerate reference pages and task context from the accepted record. Preserve the old version and unresolved differences.</li>
+    </ol>
+    <p>A source checksum can notice a prose change that the structured model misses. A structured comparison can avoid some formatting noise. Using both makes their limits visible.</p>
+    <p><a href="/research/documentation-as-a-system/#adoption">Read the adoption plan and trade-offs</a>. The <a href="https://github.com/dkharlanau/dkharlanau.github.io/tree/main/datasets/documentation-research/v1">research corpus and methods</a> are available for inspection.</p>
+  </section>
+
+  <section class="dw-section" aria-labelledby="dw-boundaries-title">
+    <h2 id="dw-boundaries-title">What this tool can establish</h2>
+    <p>It can compare modeled fields, render defined views and demonstrate evidence states on a small synthetic corpus. It cannot establish that a policy is correct, that an implementation follows it, or that a person or AI model will make better decisions.</p>
+    <p>The <a href="/research/documentation-as-a-system/">companion study</a> separates measured structural results from the experiments still needed with real documentation, human readers and language models.</p>
+  </section>
+</article>
+
+<script type="module" src="{{ '/assets/js/documentation-workbench.mjs' | relative_url }}"></script>

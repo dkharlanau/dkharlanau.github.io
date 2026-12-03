@@ -1,0 +1,2339 @@
+{
+  "meta": {
+    "schema": "dkharlanau.dataset.byte",
+    "schema_version": "1.0",
+    "dataset": "documentation-contracts-v1",
+    "source_project": "dkharlanau.github.io",
+    "source_path": "datasets/documentation-research/v1/results-changes.json",
+    "as_of": "2026-12-03",
+    "simulation": true,
+    "creator": {
+      "name": "Dzmitryi Kharlanau",
+      "role": "SAP consultant and enterprise engineering author"
+    },
+    "attribution": {
+      "attribution_required": true,
+      "preferred_citation": "Kharlanau, D. Documentation Contracts Under Change, synthetic dataset v1, 2026."
+    },
+    "license": {
+      "name": "Creative Commons Attribution-NonCommercial 4.0 International",
+      "spdx": "CC-BY-NC-4.0",
+      "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    },
+    "evidence_boundary": "Invented examples. No product behavior, client data, regulatory policy, or operational performance is represented."
+  },
+  "events": [
+    {
+      "method": "checksum",
+      "id": "D01",
+      "contract_id": "COM-APPROVAL",
+      "category": "declared_semantic_change",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "COM-APPROVAL"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "SOURCE_CHANGED_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "COM-APPROVAL"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "0aa2bd307e2cb05bd301c0f353f3887afb5e3b014d9831484657ff2314bee433",
+      "after_sha256": "818c4c5241f02e041ae6f298322120f9b7ae60b4aba3e99d174d4298991cc964"
+    },
+    {
+      "method": "checksum",
+      "id": "D02",
+      "contract_id": "COM-APPROVAL",
+      "category": "declared_semantic_change",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "COM-APPROVAL"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "SOURCE_CHANGED_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "COM-APPROVAL"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "0aa2bd307e2cb05bd301c0f353f3887afb5e3b014d9831484657ff2314bee433",
+      "after_sha256": "585556669c6d5059dad8e39e265cbd50e8ff7ab1f702208225a5dbf3b3e80ea5"
+    },
+    {
+      "method": "checksum",
+      "id": "D03",
+      "contract_id": "API-RETRY",
+      "category": "declared_semantic_change",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "API-RETRY"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "SOURCE_CHANGED_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "API-RETRY"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "488f0799e6f7ed8b9e940e11883962f4fb70891ec9bb0498311c099771468b52",
+      "after_sha256": "b382639dff77975799381766360e686a7ed87ae4b76016a856bcfad320b79829"
+    },
+    {
+      "method": "checksum",
+      "id": "D04",
+      "contract_id": "COM-APPROVAL",
+      "category": "declared_semantic_change",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "COM-APPROVAL"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "SOURCE_CHANGED_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "COM-APPROVAL"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "0aa2bd307e2cb05bd301c0f353f3887afb5e3b014d9831484657ff2314bee433",
+      "after_sha256": "3878f62b23e7a98033bf97e7afc57d0816caf34d8ef89624014143d39b0821d9"
+    },
+    {
+      "method": "checksum",
+      "id": "D05",
+      "contract_id": "DATA-FRESH",
+      "category": "declared_semantic_change",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "DATA-FRESH"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "SOURCE_CHANGED_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "DATA-FRESH"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "1bd4943f114d350e8d8ffb70e8572ea45addd55664f0be3286d3dc5f8f612844",
+      "after_sha256": "fd7dc91545999574dfe9c77849fad526f475df58e4a175e5abc76aa70e071c5c"
+    },
+    {
+      "method": "checksum",
+      "id": "D06",
+      "contract_id": "API-RATE",
+      "category": "declared_semantic_change",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "API-RATE"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "SOURCE_CHANGED_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "API-RATE"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "30f6cf43dfca2791c1a3f31473e816debd1af08062a6858b0ca8653b6baf2425",
+      "after_sha256": "9cf20b9b3a4c595b8404b1c8406441f05b5e9a73906ba6b504c3945ed8f37643"
+    },
+    {
+      "method": "checksum",
+      "id": "D07",
+      "contract_id": "DATA-NULLS",
+      "category": "declared_semantic_change",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "DATA-NULLS"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "SOURCE_CHANGED_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "DATA-NULLS"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "f1f3cbda9aea5a92073477edc7d88c8b27bb1c698d65792b9134acf285f59efa",
+      "after_sha256": "47bd12fe38065d6a8cd6e16da28983e65a439dad26b540af0ecdbe8b12ee98da"
+    },
+    {
+      "method": "checksum",
+      "id": "D08",
+      "contract_id": "OPS-FAILOVER",
+      "category": "declared_semantic_change",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "OPS-FAILOVER"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "SOURCE_CHANGED_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "OPS-FAILOVER"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "bf1b7fc2f92238e9d54341f1fbf6489568c2ab5f7a19be32349525953e1ffd56",
+      "after_sha256": "50431935c6aa8a4fa9079636974d7bd7048793056f490fc6ae4a25535492c679"
+    },
+    {
+      "method": "checksum",
+      "id": "F01",
+      "contract_id": "COM-APPROVAL",
+      "category": "cosmetic_change",
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "SOURCE_CHANGED_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "COM-APPROVAL"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "false_positive",
+      "before_sha256": "0aa2bd307e2cb05bd301c0f353f3887afb5e3b014d9831484657ff2314bee433",
+      "after_sha256": "8befd70ab27bb342fc3d1c275fd161be6d0815c638c80a11b3b1ec15d6d81153"
+    },
+    {
+      "method": "checksum",
+      "id": "F02",
+      "contract_id": "API-RATE",
+      "category": "cosmetic_change",
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "SOURCE_CHANGED_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "API-RATE"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "false_positive",
+      "before_sha256": "30f6cf43dfca2791c1a3f31473e816debd1af08062a6858b0ca8653b6baf2425",
+      "after_sha256": "da262454b55a8288a64904ff229def4003c37c6b11b401604e867f906bd2c5be"
+    },
+    {
+      "method": "checksum",
+      "id": "F03",
+      "contract_id": "DATA-NULLS",
+      "category": "cosmetic_change",
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "SOURCE_CHANGED_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "DATA-NULLS"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "false_positive",
+      "before_sha256": "f1f3cbda9aea5a92073477edc7d88c8b27bb1c698d65792b9134acf285f59efa",
+      "after_sha256": "97dffd3ba4798e77af211b64d737a113d15422ebbb123c3d808bb87a4c742165"
+    },
+    {
+      "method": "checksum",
+      "id": "F04",
+      "contract_id": "OPS-QUEUE",
+      "category": "cosmetic_change",
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "SOURCE_CHANGED_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "OPS-QUEUE"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "false_positive",
+      "before_sha256": "c7e172fe8de56826d318d2663389e65c8b86ecd31fc6b96daa92a76468d9363b",
+      "after_sha256": "a6054e0b9f35466e778dd019dbd9e799828aa90fd9ad108f39879c23a8e3e512"
+    },
+    {
+      "method": "checksum",
+      "id": "F05",
+      "contract_id": "COM-RETURNS",
+      "category": "cosmetic_change",
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "SOURCE_CHANGED_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "COM-RETURNS"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "false_positive",
+      "before_sha256": "1bc559dcb94497766b7a3f17c225a851fc91d6a283f96922d8b4202efbfef031",
+      "after_sha256": "254a74a69efe9fe8d641784cf7cdf45e6f0282c4b4f0e5a5237aad485981cd3f"
+    },
+    {
+      "method": "checksum",
+      "id": "F06",
+      "contract_id": "API-RETRY",
+      "category": "cosmetic_change",
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "SOURCE_CHANGED_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "API-RETRY"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "false_positive",
+      "before_sha256": "488f0799e6f7ed8b9e940e11883962f4fb70891ec9bb0498311c099771468b52",
+      "after_sha256": "85122b29e001bfe6d370f147447da5ce24e4847f39d9b2532de628fdb409f0f1"
+    },
+    {
+      "method": "checksum",
+      "id": "F07",
+      "contract_id": "DATA-FRESH",
+      "category": "cosmetic_change",
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "SOURCE_CHANGED_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "DATA-FRESH"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "false_positive",
+      "before_sha256": "1bd4943f114d350e8d8ffb70e8572ea45addd55664f0be3286d3dc5f8f612844",
+      "after_sha256": "4ece43220627ec7cc5c640a8762d509e3ffc90066e135633a2a8e02e42afae41"
+    },
+    {
+      "method": "checksum",
+      "id": "F08",
+      "contract_id": "OPS-BACKUP",
+      "category": "cosmetic_change",
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "SOURCE_CHANGED_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "OPS-BACKUP"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "false_positive",
+      "before_sha256": "30526be77dbe559d99d5e09714665ed343338d5679219c24f084e7ec94c2645e",
+      "after_sha256": "7150aa086690e3eda9e335567bb7873a590ffe7f382574f7af3cf0ac8dec2e67"
+    },
+    {
+      "method": "checksum",
+      "id": "U01",
+      "contract_id": "COM-APPROVAL",
+      "category": "unrelated_scope",
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "SOURCE_CHANGED_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "COM-APPROVAL"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "false_positive",
+      "before_sha256": "4a462aad4a132f3a3d8a8ca86c346e6817d7f223789fd752f6ae3c6a7df16073",
+      "after_sha256": "276e8e7602c2647a61c546438f8570059c7c9501f7900dc52ceef2aaf7433dcf"
+    },
+    {
+      "method": "checksum",
+      "id": "U02",
+      "contract_id": "API-RETRY",
+      "category": "unrelated_scope",
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "SOURCE_CHANGED_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "API-RETRY"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "false_positive",
+      "before_sha256": "6b0c2432f61f525b7f0bfaea92981f967ee8e138e78ec43a1b66072ef79205f8",
+      "after_sha256": "f779fb773aac3d71ee19bea5b7234e1f33622376b4e28f73475e93d9e86157d3"
+    },
+    {
+      "method": "checksum",
+      "id": "U03",
+      "contract_id": "DATA-FRESH",
+      "category": "unrelated_scope",
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "SOURCE_CHANGED_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "DATA-FRESH"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "false_positive",
+      "before_sha256": "46ac95cc5cf09831826e8930a295d1abdea5eb224d6efef607981b19d4fbbd58",
+      "after_sha256": "8addfff76e10169cd0c3c81ff3ff34322ed7b85227a7d16fd898da01fea6167f"
+    },
+    {
+      "method": "checksum",
+      "id": "U04",
+      "contract_id": "OPS-FAILOVER",
+      "category": "unrelated_scope",
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "SOURCE_CHANGED_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "OPS-FAILOVER"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "false_positive",
+      "before_sha256": "29861e5d4f8022ce9e9169b846803feecf6fa7d6d9b411133ee66b5eb3b12fce",
+      "after_sha256": "f914b7b91bb176b4b51d43e331835833499a49e85d3f899703a58b9848f76201"
+    },
+    {
+      "method": "checksum",
+      "id": "M01",
+      "contract_id": "COM-APPROVAL",
+      "category": "missing_or_stale_evidence",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "COM-APPROVAL"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "SOURCE_CHANGED_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "COM-APPROVAL"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "0aa2bd307e2cb05bd301c0f353f3887afb5e3b014d9831484657ff2314bee433",
+      "after_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "method": "checksum",
+      "id": "M02",
+      "contract_id": "API-RETRY",
+      "category": "missing_or_stale_evidence",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "API-RETRY"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "SOURCE_CHANGED_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "API-RETRY"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "488f0799e6f7ed8b9e940e11883962f4fb70891ec9bb0498311c099771468b52",
+      "after_sha256": "81c6167ed1751da86b7bf7d08614a38773da39951626621c1cb145f267f35d8a"
+    },
+    {
+      "method": "checksum",
+      "id": "M03",
+      "contract_id": "DATA-FRESH",
+      "category": "missing_or_stale_evidence",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "DATA-FRESH"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "SOURCE_CHANGED_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "DATA-FRESH"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "1bd4943f114d350e8d8ffb70e8572ea45addd55664f0be3286d3dc5f8f612844",
+      "after_sha256": "bfc1c41a2bf1edcd367e0d99e95e03baa80e1046dcd15f9d4652e0f0008639ca"
+    },
+    {
+      "method": "checksum",
+      "id": "M04",
+      "contract_id": "OPS-BACKUP",
+      "category": "missing_or_stale_evidence",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "OPS-BACKUP"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "SOURCE_CHANGED_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "OPS-BACKUP"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "30526be77dbe559d99d5e09714665ed343338d5679219c24f084e7ec94c2645e",
+      "after_sha256": "52fcdfd6e18fbba6292239f93851c9298ad0497e71958c9b55ae26d1bb0b54fb"
+    },
+    {
+      "method": "checksum",
+      "id": "C01",
+      "contract_id": "COM-APPROVAL",
+      "category": "conflicting_evidence",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "COM-APPROVAL"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "SOURCE_CHANGED_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "COM-APPROVAL"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "0aa2bd307e2cb05bd301c0f353f3887afb5e3b014d9831484657ff2314bee433",
+      "after_sha256": "e49cb3ecd0392a25e8dbd9532f46d1f317c3f4464ad51fb139a68cbb6e1e5ab7"
+    },
+    {
+      "method": "checksum",
+      "id": "C02",
+      "contract_id": "API-RETENTION",
+      "category": "conflicting_evidence",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "API-RETENTION"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "SOURCE_CHANGED_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "API-RETENTION"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "05851c8a7a628d0398b2a121d67e3a017737fb57fe2fadac4b1e14f2a3d9d757",
+      "after_sha256": "57ee7d9df5718bafab2b7810b18108db9bf9372e5c1ccaa3cbac41c1cadaea13"
+    },
+    {
+      "method": "checksum",
+      "id": "C03",
+      "contract_id": "DATA-NULLS",
+      "category": "conflicting_evidence",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "DATA-NULLS"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "SOURCE_CHANGED_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "DATA-NULLS"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "f1f3cbda9aea5a92073477edc7d88c8b27bb1c698d65792b9134acf285f59efa",
+      "after_sha256": "977951e98ba14f40cb65462b2dc243dad8b77794f78192b3bc90e016ffa63f62"
+    },
+    {
+      "method": "checksum",
+      "id": "C04",
+      "contract_id": "OPS-BACKUP",
+      "category": "conflicting_evidence",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "OPS-BACKUP"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "SOURCE_CHANGED_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "OPS-BACKUP"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "30526be77dbe559d99d5e09714665ed343338d5679219c24f084e7ec94c2645e",
+      "after_sha256": "430bffbf63352b1ced51c94027fb6a08a7950c767fac5b7dd99a11d68a4d7a72"
+    },
+    {
+      "method": "checksum",
+      "id": "P01",
+      "contract_id": "COM-RETURNS",
+      "category": "unmodeled_prose_semantics",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "COM-RETURNS"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "SOURCE_CHANGED_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "COM-RETURNS"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "1bc559dcb94497766b7a3f17c225a851fc91d6a283f96922d8b4202efbfef031",
+      "after_sha256": "6ac50f5aab0fba3c6f76bf08a03dbf1796f8e7d9986bd292ed94461acc2c223a"
+    },
+    {
+      "method": "checksum",
+      "id": "P02",
+      "contract_id": "API-RETRY",
+      "category": "unmodeled_prose_semantics",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "API-RETRY"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "SOURCE_CHANGED_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "API-RETRY"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "488f0799e6f7ed8b9e940e11883962f4fb70891ec9bb0498311c099771468b52",
+      "after_sha256": "304b8b94f04e78fef2c8e0cfb286965848f089c4ae252f00057df78770b6acd4"
+    },
+    {
+      "method": "checksum",
+      "id": "P03",
+      "contract_id": "DATA-FRESH",
+      "category": "unmodeled_prose_semantics",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "DATA-FRESH"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "SOURCE_CHANGED_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "DATA-FRESH"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "1bd4943f114d350e8d8ffb70e8572ea45addd55664f0be3286d3dc5f8f612844",
+      "after_sha256": "1e4c7e68bbdc7a04282894461fc4aae049691054c853f18e524c33837fc2c57c"
+    },
+    {
+      "method": "checksum",
+      "id": "P04",
+      "contract_id": "OPS-FAILOVER",
+      "category": "unmodeled_prose_semantics",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "OPS-FAILOVER"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "SOURCE_CHANGED_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "OPS-FAILOVER"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "bf1b7fc2f92238e9d54341f1fbf6489568c2ab5f7a19be32349525953e1ffd56",
+      "after_sha256": "3af44192e1a9dd73446e37f56d942950ca03ce898a6bb50fb437c1fb27fdd122"
+    },
+    {
+      "method": "structured",
+      "id": "D01",
+      "contract_id": "COM-APPROVAL",
+      "category": "declared_semantic_change",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "COM-APPROVAL"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "DECLARED_FIELDS_CHANGED",
+        "differences": [
+          {
+            "path": "rule.threshold",
+            "expected": 10000,
+            "actual": 15000
+          }
+        ],
+        "affected_ids": [
+          "COM-APPROVAL"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "0aa2bd307e2cb05bd301c0f353f3887afb5e3b014d9831484657ff2314bee433",
+      "after_sha256": "818c4c5241f02e041ae6f298322120f9b7ae60b4aba3e99d174d4298991cc964"
+    },
+    {
+      "method": "structured",
+      "id": "D02",
+      "contract_id": "COM-APPROVAL",
+      "category": "declared_semantic_change",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "COM-APPROVAL"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "DECLARED_FIELDS_CHANGED",
+        "differences": [
+          {
+            "path": "rule.operator",
+            "expected": ">=",
+            "actual": ">"
+          }
+        ],
+        "affected_ids": [
+          "COM-APPROVAL"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "0aa2bd307e2cb05bd301c0f353f3887afb5e3b014d9831484657ff2314bee433",
+      "after_sha256": "585556669c6d5059dad8e39e265cbd50e8ff7ab1f702208225a5dbf3b3e80ea5"
+    },
+    {
+      "method": "structured",
+      "id": "D03",
+      "contract_id": "API-RETRY",
+      "category": "declared_semantic_change",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "API-RETRY"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "DECLARED_FIELDS_CHANGED",
+        "differences": [
+          {
+            "path": "exception",
+            "expected": {
+              "field": "unsafe_operation",
+              "equals": true,
+              "result": "DO_NOT_RETRY"
+            },
+            "actual": null
+          }
+        ],
+        "affected_ids": [
+          "API-RETRY"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "488f0799e6f7ed8b9e940e11883962f4fb70891ec9bb0498311c099771468b52",
+      "after_sha256": "b382639dff77975799381766360e686a7ed87ae4b76016a856bcfad320b79829"
+    },
+    {
+      "method": "structured",
+      "id": "D04",
+      "contract_id": "COM-APPROVAL",
+      "category": "declared_semantic_change",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "COM-APPROVAL"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "DECLARED_FIELDS_CHANGED",
+        "differences": [
+          {
+            "path": "rule.unit",
+            "expected": "EUR",
+            "actual": "USD"
+          }
+        ],
+        "affected_ids": [
+          "COM-APPROVAL"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "0aa2bd307e2cb05bd301c0f353f3887afb5e3b014d9831484657ff2314bee433",
+      "after_sha256": "3878f62b23e7a98033bf97e7afc57d0816caf34d8ef89624014143d39b0821d9"
+    },
+    {
+      "method": "structured",
+      "id": "D05",
+      "contract_id": "DATA-FRESH",
+      "category": "declared_semantic_change",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "DATA-FRESH"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "DECLARED_FIELDS_CHANGED",
+        "differences": [
+          {
+            "path": "scope.environment",
+            "expected": "production",
+            "actual": "staging"
+          }
+        ],
+        "affected_ids": [
+          "DATA-FRESH"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "1bd4943f114d350e8d8ffb70e8572ea45addd55664f0be3286d3dc5f8f612844",
+      "after_sha256": "fd7dc91545999574dfe9c77849fad526f475df58e4a175e5abc76aa70e071c5c"
+    },
+    {
+      "method": "structured",
+      "id": "D06",
+      "contract_id": "API-RATE",
+      "category": "declared_semantic_change",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "API-RATE"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "DECLARED_FIELDS_CHANGED",
+        "differences": [
+          {
+            "path": "scope.release",
+            "expected": "2026.1",
+            "actual": "2027.1"
+          }
+        ],
+        "affected_ids": [
+          "API-RATE"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "30f6cf43dfca2791c1a3f31473e816debd1af08062a6858b0ca8653b6baf2425",
+      "after_sha256": "9cf20b9b3a4c595b8404b1c8406441f05b5e9a73906ba6b504c3945ed8f37643"
+    },
+    {
+      "method": "structured",
+      "id": "D07",
+      "contract_id": "DATA-NULLS",
+      "category": "declared_semantic_change",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "DATA-NULLS"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "DECLARED_FIELDS_CHANGED",
+        "differences": [
+          {
+            "path": "rule.on_match",
+            "expected": "QUARANTINE",
+            "actual": "ALLOW_PUBLICATION"
+          }
+        ],
+        "affected_ids": [
+          "DATA-NULLS"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "f1f3cbda9aea5a92073477edc7d88c8b27bb1c698d65792b9134acf285f59efa",
+      "after_sha256": "47bd12fe38065d6a8cd6e16da28983e65a439dad26b540af0ecdbe8b12ee98da"
+    },
+    {
+      "method": "structured",
+      "id": "D08",
+      "contract_id": "OPS-FAILOVER",
+      "category": "declared_semantic_change",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "OPS-FAILOVER"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "DECLARED_FIELDS_CHANGED",
+        "differences": [
+          {
+            "path": "dependencies",
+            "expected": [
+              "OPS-BACKUP"
+            ],
+            "actual": []
+          }
+        ],
+        "affected_ids": [
+          "OPS-FAILOVER"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "bf1b7fc2f92238e9d54341f1fbf6489568c2ab5f7a19be32349525953e1ffd56",
+      "after_sha256": "50431935c6aa8a4fa9079636974d7bd7048793056f490fc6ae4a25535492c679"
+    },
+    {
+      "method": "structured",
+      "id": "F01",
+      "contract_id": "COM-APPROVAL",
+      "category": "cosmetic_change",
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      },
+      "prediction": {
+        "alert": false,
+        "classification": "NO_DECLARED_FIELD_CHANGE",
+        "differences": [],
+        "affected_ids": [],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_negative",
+      "before_sha256": "0aa2bd307e2cb05bd301c0f353f3887afb5e3b014d9831484657ff2314bee433",
+      "after_sha256": "8befd70ab27bb342fc3d1c275fd161be6d0815c638c80a11b3b1ec15d6d81153"
+    },
+    {
+      "method": "structured",
+      "id": "F02",
+      "contract_id": "API-RATE",
+      "category": "cosmetic_change",
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      },
+      "prediction": {
+        "alert": false,
+        "classification": "NO_DECLARED_FIELD_CHANGE",
+        "differences": [],
+        "affected_ids": [],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_negative",
+      "before_sha256": "30f6cf43dfca2791c1a3f31473e816debd1af08062a6858b0ca8653b6baf2425",
+      "after_sha256": "da262454b55a8288a64904ff229def4003c37c6b11b401604e867f906bd2c5be"
+    },
+    {
+      "method": "structured",
+      "id": "F03",
+      "contract_id": "DATA-NULLS",
+      "category": "cosmetic_change",
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      },
+      "prediction": {
+        "alert": false,
+        "classification": "NO_DECLARED_FIELD_CHANGE",
+        "differences": [],
+        "affected_ids": [],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_negative",
+      "before_sha256": "f1f3cbda9aea5a92073477edc7d88c8b27bb1c698d65792b9134acf285f59efa",
+      "after_sha256": "97dffd3ba4798e77af211b64d737a113d15422ebbb123c3d808bb87a4c742165"
+    },
+    {
+      "method": "structured",
+      "id": "F04",
+      "contract_id": "OPS-QUEUE",
+      "category": "cosmetic_change",
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      },
+      "prediction": {
+        "alert": false,
+        "classification": "NO_DECLARED_FIELD_CHANGE",
+        "differences": [],
+        "affected_ids": [],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_negative",
+      "before_sha256": "c7e172fe8de56826d318d2663389e65c8b86ecd31fc6b96daa92a76468d9363b",
+      "after_sha256": "a6054e0b9f35466e778dd019dbd9e799828aa90fd9ad108f39879c23a8e3e512"
+    },
+    {
+      "method": "structured",
+      "id": "F05",
+      "contract_id": "COM-RETURNS",
+      "category": "cosmetic_change",
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      },
+      "prediction": {
+        "alert": false,
+        "classification": "NO_DECLARED_FIELD_CHANGE",
+        "differences": [],
+        "affected_ids": [],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_negative",
+      "before_sha256": "1bc559dcb94497766b7a3f17c225a851fc91d6a283f96922d8b4202efbfef031",
+      "after_sha256": "254a74a69efe9fe8d641784cf7cdf45e6f0282c4b4f0e5a5237aad485981cd3f"
+    },
+    {
+      "method": "structured",
+      "id": "F06",
+      "contract_id": "API-RETRY",
+      "category": "cosmetic_change",
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      },
+      "prediction": {
+        "alert": false,
+        "classification": "NO_DECLARED_FIELD_CHANGE",
+        "differences": [],
+        "affected_ids": [],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_negative",
+      "before_sha256": "488f0799e6f7ed8b9e940e11883962f4fb70891ec9bb0498311c099771468b52",
+      "after_sha256": "85122b29e001bfe6d370f147447da5ce24e4847f39d9b2532de628fdb409f0f1"
+    },
+    {
+      "method": "structured",
+      "id": "F07",
+      "contract_id": "DATA-FRESH",
+      "category": "cosmetic_change",
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      },
+      "prediction": {
+        "alert": false,
+        "classification": "NO_DECLARED_FIELD_CHANGE",
+        "differences": [],
+        "affected_ids": [],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_negative",
+      "before_sha256": "1bd4943f114d350e8d8ffb70e8572ea45addd55664f0be3286d3dc5f8f612844",
+      "after_sha256": "4ece43220627ec7cc5c640a8762d509e3ffc90066e135633a2a8e02e42afae41"
+    },
+    {
+      "method": "structured",
+      "id": "F08",
+      "contract_id": "OPS-BACKUP",
+      "category": "cosmetic_change",
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      },
+      "prediction": {
+        "alert": false,
+        "classification": "NO_DECLARED_FIELD_CHANGE",
+        "differences": [],
+        "affected_ids": [],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_negative",
+      "before_sha256": "30526be77dbe559d99d5e09714665ed343338d5679219c24f084e7ec94c2645e",
+      "after_sha256": "7150aa086690e3eda9e335567bb7873a590ffe7f382574f7af3cf0ac8dec2e67"
+    },
+    {
+      "method": "structured",
+      "id": "U01",
+      "contract_id": "COM-APPROVAL",
+      "category": "unrelated_scope",
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      },
+      "prediction": {
+        "alert": false,
+        "classification": "UNRELATED_SCOPE",
+        "differences": [],
+        "affected_ids": [],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_negative",
+      "before_sha256": "4a462aad4a132f3a3d8a8ca86c346e6817d7f223789fd752f6ae3c6a7df16073",
+      "after_sha256": "276e8e7602c2647a61c546438f8570059c7c9501f7900dc52ceef2aaf7433dcf"
+    },
+    {
+      "method": "structured",
+      "id": "U02",
+      "contract_id": "API-RETRY",
+      "category": "unrelated_scope",
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      },
+      "prediction": {
+        "alert": false,
+        "classification": "UNRELATED_SCOPE",
+        "differences": [],
+        "affected_ids": [],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_negative",
+      "before_sha256": "6b0c2432f61f525b7f0bfaea92981f967ee8e138e78ec43a1b66072ef79205f8",
+      "after_sha256": "f779fb773aac3d71ee19bea5b7234e1f33622376b4e28f73475e93d9e86157d3"
+    },
+    {
+      "method": "structured",
+      "id": "U03",
+      "contract_id": "DATA-FRESH",
+      "category": "unrelated_scope",
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      },
+      "prediction": {
+        "alert": false,
+        "classification": "UNRELATED_SCOPE",
+        "differences": [],
+        "affected_ids": [],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_negative",
+      "before_sha256": "46ac95cc5cf09831826e8930a295d1abdea5eb224d6efef607981b19d4fbbd58",
+      "after_sha256": "8addfff76e10169cd0c3c81ff3ff34322ed7b85227a7d16fd898da01fea6167f"
+    },
+    {
+      "method": "structured",
+      "id": "U04",
+      "contract_id": "OPS-FAILOVER",
+      "category": "unrelated_scope",
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      },
+      "prediction": {
+        "alert": false,
+        "classification": "UNRELATED_SCOPE",
+        "differences": [],
+        "affected_ids": [],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_negative",
+      "before_sha256": "29861e5d4f8022ce9e9169b846803feecf6fa7d6d9b411133ee66b5eb3b12fce",
+      "after_sha256": "f914b7b91bb176b4b51d43e331835833499a49e85d3f899703a58b9848f76201"
+    },
+    {
+      "method": "structured",
+      "id": "M01",
+      "contract_id": "COM-APPROVAL",
+      "category": "missing_or_stale_evidence",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "COM-APPROVAL"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "UNVERIFIED",
+        "differences": [],
+        "affected_ids": [
+          "COM-APPROVAL"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "0aa2bd307e2cb05bd301c0f353f3887afb5e3b014d9831484657ff2314bee433",
+      "after_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "method": "structured",
+      "id": "M02",
+      "contract_id": "API-RETRY",
+      "category": "missing_or_stale_evidence",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "API-RETRY"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "UNVERIFIED",
+        "differences": [],
+        "affected_ids": [
+          "API-RETRY"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "488f0799e6f7ed8b9e940e11883962f4fb70891ec9bb0498311c099771468b52",
+      "after_sha256": "81c6167ed1751da86b7bf7d08614a38773da39951626621c1cb145f267f35d8a"
+    },
+    {
+      "method": "structured",
+      "id": "M03",
+      "contract_id": "DATA-FRESH",
+      "category": "missing_or_stale_evidence",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "DATA-FRESH"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "UNVERIFIED",
+        "differences": [
+          {
+            "path": "(schema)",
+            "expected": "recognized contract",
+            "actual": "rule.threshold must be a non-negative plain decimal."
+          }
+        ],
+        "affected_ids": [
+          "DATA-FRESH"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "1bd4943f114d350e8d8ffb70e8572ea45addd55664f0be3286d3dc5f8f612844",
+      "after_sha256": "bfc1c41a2bf1edcd367e0d99e95e03baa80e1046dcd15f9d4652e0f0008639ca"
+    },
+    {
+      "method": "structured",
+      "id": "M04",
+      "contract_id": "OPS-BACKUP",
+      "category": "missing_or_stale_evidence",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "OPS-BACKUP"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "UNVERIFIED",
+        "differences": [],
+        "affected_ids": [
+          "OPS-BACKUP"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "30526be77dbe559d99d5e09714665ed343338d5679219c24f084e7ec94c2645e",
+      "after_sha256": "52fcdfd6e18fbba6292239f93851c9298ad0497e71958c9b55ae26d1bb0b54fb"
+    },
+    {
+      "method": "structured",
+      "id": "C01",
+      "contract_id": "COM-APPROVAL",
+      "category": "conflicting_evidence",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "COM-APPROVAL"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "SOURCE_CONFLICT",
+        "differences": [],
+        "affected_ids": [
+          "COM-APPROVAL"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "0aa2bd307e2cb05bd301c0f353f3887afb5e3b014d9831484657ff2314bee433",
+      "after_sha256": "e49cb3ecd0392a25e8dbd9532f46d1f317c3f4464ad51fb139a68cbb6e1e5ab7"
+    },
+    {
+      "method": "structured",
+      "id": "C02",
+      "contract_id": "API-RETENTION",
+      "category": "conflicting_evidence",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "API-RETENTION"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "SOURCE_CONFLICT",
+        "differences": [],
+        "affected_ids": [
+          "API-RETENTION"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "05851c8a7a628d0398b2a121d67e3a017737fb57fe2fadac4b1e14f2a3d9d757",
+      "after_sha256": "57ee7d9df5718bafab2b7810b18108db9bf9372e5c1ccaa3cbac41c1cadaea13"
+    },
+    {
+      "method": "structured",
+      "id": "C03",
+      "contract_id": "DATA-NULLS",
+      "category": "conflicting_evidence",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "DATA-NULLS"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "SOURCE_CONFLICT",
+        "differences": [],
+        "affected_ids": [
+          "DATA-NULLS"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "f1f3cbda9aea5a92073477edc7d88c8b27bb1c698d65792b9134acf285f59efa",
+      "after_sha256": "977951e98ba14f40cb65462b2dc243dad8b77794f78192b3bc90e016ffa63f62"
+    },
+    {
+      "method": "structured",
+      "id": "C04",
+      "contract_id": "OPS-BACKUP",
+      "category": "conflicting_evidence",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "OPS-BACKUP"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "SOURCE_CONFLICT",
+        "differences": [],
+        "affected_ids": [
+          "OPS-BACKUP"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "30526be77dbe559d99d5e09714665ed343338d5679219c24f084e7ec94c2645e",
+      "after_sha256": "430bffbf63352b1ced51c94027fb6a08a7950c767fac5b7dd99a11d68a4d7a72"
+    },
+    {
+      "method": "structured",
+      "id": "P01",
+      "contract_id": "COM-RETURNS",
+      "category": "unmodeled_prose_semantics",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "COM-RETURNS"
+        ]
+      },
+      "prediction": {
+        "alert": false,
+        "classification": "NO_DECLARED_FIELD_CHANGE",
+        "differences": [],
+        "affected_ids": [],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "false_negative",
+      "before_sha256": "1bc559dcb94497766b7a3f17c225a851fc91d6a283f96922d8b4202efbfef031",
+      "after_sha256": "6ac50f5aab0fba3c6f76bf08a03dbf1796f8e7d9986bd292ed94461acc2c223a"
+    },
+    {
+      "method": "structured",
+      "id": "P02",
+      "contract_id": "API-RETRY",
+      "category": "unmodeled_prose_semantics",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "API-RETRY"
+        ]
+      },
+      "prediction": {
+        "alert": false,
+        "classification": "NO_DECLARED_FIELD_CHANGE",
+        "differences": [],
+        "affected_ids": [],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "false_negative",
+      "before_sha256": "488f0799e6f7ed8b9e940e11883962f4fb70891ec9bb0498311c099771468b52",
+      "after_sha256": "304b8b94f04e78fef2c8e0cfb286965848f089c4ae252f00057df78770b6acd4"
+    },
+    {
+      "method": "structured",
+      "id": "P03",
+      "contract_id": "DATA-FRESH",
+      "category": "unmodeled_prose_semantics",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "DATA-FRESH"
+        ]
+      },
+      "prediction": {
+        "alert": false,
+        "classification": "NO_DECLARED_FIELD_CHANGE",
+        "differences": [],
+        "affected_ids": [],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "false_negative",
+      "before_sha256": "1bd4943f114d350e8d8ffb70e8572ea45addd55664f0be3286d3dc5f8f612844",
+      "after_sha256": "1e4c7e68bbdc7a04282894461fc4aae049691054c853f18e524c33837fc2c57c"
+    },
+    {
+      "method": "structured",
+      "id": "P04",
+      "contract_id": "OPS-FAILOVER",
+      "category": "unmodeled_prose_semantics",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "OPS-FAILOVER"
+        ]
+      },
+      "prediction": {
+        "alert": false,
+        "classification": "NO_DECLARED_FIELD_CHANGE",
+        "differences": [],
+        "affected_ids": [],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "false_negative",
+      "before_sha256": "bf1b7fc2f92238e9d54341f1fbf6489568c2ab5f7a19be32349525953e1ffd56",
+      "after_sha256": "3af44192e1a9dd73446e37f56d942950ca03ce898a6bb50fb437c1fb27fdd122"
+    },
+    {
+      "method": "hybrid",
+      "id": "D01",
+      "contract_id": "COM-APPROVAL",
+      "category": "declared_semantic_change",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "COM-APPROVAL"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "DECLARED_FIELDS_CHANGED",
+        "differences": [
+          {
+            "path": "rule.threshold",
+            "expected": 10000,
+            "actual": 15000
+          }
+        ],
+        "affected_ids": [
+          "COM-APPROVAL"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "0aa2bd307e2cb05bd301c0f353f3887afb5e3b014d9831484657ff2314bee433",
+      "after_sha256": "818c4c5241f02e041ae6f298322120f9b7ae60b4aba3e99d174d4298991cc964"
+    },
+    {
+      "method": "hybrid",
+      "id": "D02",
+      "contract_id": "COM-APPROVAL",
+      "category": "declared_semantic_change",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "COM-APPROVAL"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "DECLARED_FIELDS_CHANGED",
+        "differences": [
+          {
+            "path": "rule.operator",
+            "expected": ">=",
+            "actual": ">"
+          }
+        ],
+        "affected_ids": [
+          "COM-APPROVAL"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "0aa2bd307e2cb05bd301c0f353f3887afb5e3b014d9831484657ff2314bee433",
+      "after_sha256": "585556669c6d5059dad8e39e265cbd50e8ff7ab1f702208225a5dbf3b3e80ea5"
+    },
+    {
+      "method": "hybrid",
+      "id": "D03",
+      "contract_id": "API-RETRY",
+      "category": "declared_semantic_change",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "API-RETRY"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "DECLARED_FIELDS_CHANGED",
+        "differences": [
+          {
+            "path": "exception",
+            "expected": {
+              "field": "unsafe_operation",
+              "equals": true,
+              "result": "DO_NOT_RETRY"
+            },
+            "actual": null
+          }
+        ],
+        "affected_ids": [
+          "API-RETRY"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "488f0799e6f7ed8b9e940e11883962f4fb70891ec9bb0498311c099771468b52",
+      "after_sha256": "b382639dff77975799381766360e686a7ed87ae4b76016a856bcfad320b79829"
+    },
+    {
+      "method": "hybrid",
+      "id": "D04",
+      "contract_id": "COM-APPROVAL",
+      "category": "declared_semantic_change",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "COM-APPROVAL"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "DECLARED_FIELDS_CHANGED",
+        "differences": [
+          {
+            "path": "rule.unit",
+            "expected": "EUR",
+            "actual": "USD"
+          }
+        ],
+        "affected_ids": [
+          "COM-APPROVAL"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "0aa2bd307e2cb05bd301c0f353f3887afb5e3b014d9831484657ff2314bee433",
+      "after_sha256": "3878f62b23e7a98033bf97e7afc57d0816caf34d8ef89624014143d39b0821d9"
+    },
+    {
+      "method": "hybrid",
+      "id": "D05",
+      "contract_id": "DATA-FRESH",
+      "category": "declared_semantic_change",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "DATA-FRESH"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "DECLARED_FIELDS_CHANGED",
+        "differences": [
+          {
+            "path": "scope.environment",
+            "expected": "production",
+            "actual": "staging"
+          }
+        ],
+        "affected_ids": [
+          "DATA-FRESH"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "1bd4943f114d350e8d8ffb70e8572ea45addd55664f0be3286d3dc5f8f612844",
+      "after_sha256": "fd7dc91545999574dfe9c77849fad526f475df58e4a175e5abc76aa70e071c5c"
+    },
+    {
+      "method": "hybrid",
+      "id": "D06",
+      "contract_id": "API-RATE",
+      "category": "declared_semantic_change",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "API-RATE"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "DECLARED_FIELDS_CHANGED",
+        "differences": [
+          {
+            "path": "scope.release",
+            "expected": "2026.1",
+            "actual": "2027.1"
+          }
+        ],
+        "affected_ids": [
+          "API-RATE"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "30f6cf43dfca2791c1a3f31473e816debd1af08062a6858b0ca8653b6baf2425",
+      "after_sha256": "9cf20b9b3a4c595b8404b1c8406441f05b5e9a73906ba6b504c3945ed8f37643"
+    },
+    {
+      "method": "hybrid",
+      "id": "D07",
+      "contract_id": "DATA-NULLS",
+      "category": "declared_semantic_change",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "DATA-NULLS"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "DECLARED_FIELDS_CHANGED",
+        "differences": [
+          {
+            "path": "rule.on_match",
+            "expected": "QUARANTINE",
+            "actual": "ALLOW_PUBLICATION"
+          }
+        ],
+        "affected_ids": [
+          "DATA-NULLS"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "f1f3cbda9aea5a92073477edc7d88c8b27bb1c698d65792b9134acf285f59efa",
+      "after_sha256": "47bd12fe38065d6a8cd6e16da28983e65a439dad26b540af0ecdbe8b12ee98da"
+    },
+    {
+      "method": "hybrid",
+      "id": "D08",
+      "contract_id": "OPS-FAILOVER",
+      "category": "declared_semantic_change",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "OPS-FAILOVER"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "DECLARED_FIELDS_CHANGED",
+        "differences": [
+          {
+            "path": "dependencies",
+            "expected": [
+              "OPS-BACKUP"
+            ],
+            "actual": []
+          }
+        ],
+        "affected_ids": [
+          "OPS-FAILOVER"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "bf1b7fc2f92238e9d54341f1fbf6489568c2ab5f7a19be32349525953e1ffd56",
+      "after_sha256": "50431935c6aa8a4fa9079636974d7bd7048793056f490fc6ae4a25535492c679"
+    },
+    {
+      "method": "hybrid",
+      "id": "F01",
+      "contract_id": "COM-APPROVAL",
+      "category": "cosmetic_change",
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "UNCLASSIFIED_TEXT_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "COM-APPROVAL"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "false_positive",
+      "before_sha256": "0aa2bd307e2cb05bd301c0f353f3887afb5e3b014d9831484657ff2314bee433",
+      "after_sha256": "8befd70ab27bb342fc3d1c275fd161be6d0815c638c80a11b3b1ec15d6d81153"
+    },
+    {
+      "method": "hybrid",
+      "id": "F02",
+      "contract_id": "API-RATE",
+      "category": "cosmetic_change",
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "UNCLASSIFIED_TEXT_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "API-RATE"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "false_positive",
+      "before_sha256": "30f6cf43dfca2791c1a3f31473e816debd1af08062a6858b0ca8653b6baf2425",
+      "after_sha256": "da262454b55a8288a64904ff229def4003c37c6b11b401604e867f906bd2c5be"
+    },
+    {
+      "method": "hybrid",
+      "id": "F03",
+      "contract_id": "DATA-NULLS",
+      "category": "cosmetic_change",
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "UNCLASSIFIED_TEXT_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "DATA-NULLS"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "false_positive",
+      "before_sha256": "f1f3cbda9aea5a92073477edc7d88c8b27bb1c698d65792b9134acf285f59efa",
+      "after_sha256": "97dffd3ba4798e77af211b64d737a113d15422ebbb123c3d808bb87a4c742165"
+    },
+    {
+      "method": "hybrid",
+      "id": "F04",
+      "contract_id": "OPS-QUEUE",
+      "category": "cosmetic_change",
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "UNCLASSIFIED_TEXT_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "OPS-QUEUE"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "false_positive",
+      "before_sha256": "c7e172fe8de56826d318d2663389e65c8b86ecd31fc6b96daa92a76468d9363b",
+      "after_sha256": "a6054e0b9f35466e778dd019dbd9e799828aa90fd9ad108f39879c23a8e3e512"
+    },
+    {
+      "method": "hybrid",
+      "id": "F05",
+      "contract_id": "COM-RETURNS",
+      "category": "cosmetic_change",
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "UNCLASSIFIED_TEXT_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "COM-RETURNS"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "false_positive",
+      "before_sha256": "1bc559dcb94497766b7a3f17c225a851fc91d6a283f96922d8b4202efbfef031",
+      "after_sha256": "254a74a69efe9fe8d641784cf7cdf45e6f0282c4b4f0e5a5237aad485981cd3f"
+    },
+    {
+      "method": "hybrid",
+      "id": "F06",
+      "contract_id": "API-RETRY",
+      "category": "cosmetic_change",
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "UNCLASSIFIED_TEXT_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "API-RETRY"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "false_positive",
+      "before_sha256": "488f0799e6f7ed8b9e940e11883962f4fb70891ec9bb0498311c099771468b52",
+      "after_sha256": "85122b29e001bfe6d370f147447da5ce24e4847f39d9b2532de628fdb409f0f1"
+    },
+    {
+      "method": "hybrid",
+      "id": "F07",
+      "contract_id": "DATA-FRESH",
+      "category": "cosmetic_change",
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "UNCLASSIFIED_TEXT_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "DATA-FRESH"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "false_positive",
+      "before_sha256": "1bd4943f114d350e8d8ffb70e8572ea45addd55664f0be3286d3dc5f8f612844",
+      "after_sha256": "4ece43220627ec7cc5c640a8762d509e3ffc90066e135633a2a8e02e42afae41"
+    },
+    {
+      "method": "hybrid",
+      "id": "F08",
+      "contract_id": "OPS-BACKUP",
+      "category": "cosmetic_change",
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "UNCLASSIFIED_TEXT_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "OPS-BACKUP"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "false_positive",
+      "before_sha256": "30526be77dbe559d99d5e09714665ed343338d5679219c24f084e7ec94c2645e",
+      "after_sha256": "7150aa086690e3eda9e335567bb7873a590ffe7f382574f7af3cf0ac8dec2e67"
+    },
+    {
+      "method": "hybrid",
+      "id": "U01",
+      "contract_id": "COM-APPROVAL",
+      "category": "unrelated_scope",
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      },
+      "prediction": {
+        "alert": false,
+        "classification": "UNRELATED_SCOPE",
+        "differences": [],
+        "affected_ids": [],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_negative",
+      "before_sha256": "4a462aad4a132f3a3d8a8ca86c346e6817d7f223789fd752f6ae3c6a7df16073",
+      "after_sha256": "276e8e7602c2647a61c546438f8570059c7c9501f7900dc52ceef2aaf7433dcf"
+    },
+    {
+      "method": "hybrid",
+      "id": "U02",
+      "contract_id": "API-RETRY",
+      "category": "unrelated_scope",
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      },
+      "prediction": {
+        "alert": false,
+        "classification": "UNRELATED_SCOPE",
+        "differences": [],
+        "affected_ids": [],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_negative",
+      "before_sha256": "6b0c2432f61f525b7f0bfaea92981f967ee8e138e78ec43a1b66072ef79205f8",
+      "after_sha256": "f779fb773aac3d71ee19bea5b7234e1f33622376b4e28f73475e93d9e86157d3"
+    },
+    {
+      "method": "hybrid",
+      "id": "U03",
+      "contract_id": "DATA-FRESH",
+      "category": "unrelated_scope",
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      },
+      "prediction": {
+        "alert": false,
+        "classification": "UNRELATED_SCOPE",
+        "differences": [],
+        "affected_ids": [],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_negative",
+      "before_sha256": "46ac95cc5cf09831826e8930a295d1abdea5eb224d6efef607981b19d4fbbd58",
+      "after_sha256": "8addfff76e10169cd0c3c81ff3ff34322ed7b85227a7d16fd898da01fea6167f"
+    },
+    {
+      "method": "hybrid",
+      "id": "U04",
+      "contract_id": "OPS-FAILOVER",
+      "category": "unrelated_scope",
+      "expected": {
+        "requires_review": false,
+        "affected_ids": []
+      },
+      "prediction": {
+        "alert": false,
+        "classification": "UNRELATED_SCOPE",
+        "differences": [],
+        "affected_ids": [],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_negative",
+      "before_sha256": "29861e5d4f8022ce9e9169b846803feecf6fa7d6d9b411133ee66b5eb3b12fce",
+      "after_sha256": "f914b7b91bb176b4b51d43e331835833499a49e85d3f899703a58b9848f76201"
+    },
+    {
+      "method": "hybrid",
+      "id": "M01",
+      "contract_id": "COM-APPROVAL",
+      "category": "missing_or_stale_evidence",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "COM-APPROVAL"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "UNVERIFIED",
+        "differences": [],
+        "affected_ids": [
+          "COM-APPROVAL"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "0aa2bd307e2cb05bd301c0f353f3887afb5e3b014d9831484657ff2314bee433",
+      "after_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "method": "hybrid",
+      "id": "M02",
+      "contract_id": "API-RETRY",
+      "category": "missing_or_stale_evidence",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "API-RETRY"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "UNVERIFIED",
+        "differences": [],
+        "affected_ids": [
+          "API-RETRY"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "488f0799e6f7ed8b9e940e11883962f4fb70891ec9bb0498311c099771468b52",
+      "after_sha256": "81c6167ed1751da86b7bf7d08614a38773da39951626621c1cb145f267f35d8a"
+    },
+    {
+      "method": "hybrid",
+      "id": "M03",
+      "contract_id": "DATA-FRESH",
+      "category": "missing_or_stale_evidence",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "DATA-FRESH"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "UNVERIFIED",
+        "differences": [
+          {
+            "path": "(schema)",
+            "expected": "recognized contract",
+            "actual": "rule.threshold must be a non-negative plain decimal."
+          }
+        ],
+        "affected_ids": [
+          "DATA-FRESH"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "1bd4943f114d350e8d8ffb70e8572ea45addd55664f0be3286d3dc5f8f612844",
+      "after_sha256": "bfc1c41a2bf1edcd367e0d99e95e03baa80e1046dcd15f9d4652e0f0008639ca"
+    },
+    {
+      "method": "hybrid",
+      "id": "M04",
+      "contract_id": "OPS-BACKUP",
+      "category": "missing_or_stale_evidence",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "OPS-BACKUP"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "UNVERIFIED",
+        "differences": [],
+        "affected_ids": [
+          "OPS-BACKUP"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "30526be77dbe559d99d5e09714665ed343338d5679219c24f084e7ec94c2645e",
+      "after_sha256": "52fcdfd6e18fbba6292239f93851c9298ad0497e71958c9b55ae26d1bb0b54fb"
+    },
+    {
+      "method": "hybrid",
+      "id": "C01",
+      "contract_id": "COM-APPROVAL",
+      "category": "conflicting_evidence",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "COM-APPROVAL"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "SOURCE_CONFLICT",
+        "differences": [],
+        "affected_ids": [
+          "COM-APPROVAL"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "0aa2bd307e2cb05bd301c0f353f3887afb5e3b014d9831484657ff2314bee433",
+      "after_sha256": "e49cb3ecd0392a25e8dbd9532f46d1f317c3f4464ad51fb139a68cbb6e1e5ab7"
+    },
+    {
+      "method": "hybrid",
+      "id": "C02",
+      "contract_id": "API-RETENTION",
+      "category": "conflicting_evidence",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "API-RETENTION"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "SOURCE_CONFLICT",
+        "differences": [],
+        "affected_ids": [
+          "API-RETENTION"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "05851c8a7a628d0398b2a121d67e3a017737fb57fe2fadac4b1e14f2a3d9d757",
+      "after_sha256": "57ee7d9df5718bafab2b7810b18108db9bf9372e5c1ccaa3cbac41c1cadaea13"
+    },
+    {
+      "method": "hybrid",
+      "id": "C03",
+      "contract_id": "DATA-NULLS",
+      "category": "conflicting_evidence",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "DATA-NULLS"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "SOURCE_CONFLICT",
+        "differences": [],
+        "affected_ids": [
+          "DATA-NULLS"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "f1f3cbda9aea5a92073477edc7d88c8b27bb1c698d65792b9134acf285f59efa",
+      "after_sha256": "977951e98ba14f40cb65462b2dc243dad8b77794f78192b3bc90e016ffa63f62"
+    },
+    {
+      "method": "hybrid",
+      "id": "C04",
+      "contract_id": "OPS-BACKUP",
+      "category": "conflicting_evidence",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "OPS-BACKUP"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "SOURCE_CONFLICT",
+        "differences": [],
+        "affected_ids": [
+          "OPS-BACKUP"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "30526be77dbe559d99d5e09714665ed343338d5679219c24f084e7ec94c2645e",
+      "after_sha256": "430bffbf63352b1ced51c94027fb6a08a7950c767fac5b7dd99a11d68a4d7a72"
+    },
+    {
+      "method": "hybrid",
+      "id": "P01",
+      "contract_id": "COM-RETURNS",
+      "category": "unmodeled_prose_semantics",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "COM-RETURNS"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "UNCLASSIFIED_TEXT_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "COM-RETURNS"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "1bc559dcb94497766b7a3f17c225a851fc91d6a283f96922d8b4202efbfef031",
+      "after_sha256": "6ac50f5aab0fba3c6f76bf08a03dbf1796f8e7d9986bd292ed94461acc2c223a"
+    },
+    {
+      "method": "hybrid",
+      "id": "P02",
+      "contract_id": "API-RETRY",
+      "category": "unmodeled_prose_semantics",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "API-RETRY"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "UNCLASSIFIED_TEXT_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "API-RETRY"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "488f0799e6f7ed8b9e940e11883962f4fb70891ec9bb0498311c099771468b52",
+      "after_sha256": "304b8b94f04e78fef2c8e0cfb286965848f089c4ae252f00057df78770b6acd4"
+    },
+    {
+      "method": "hybrid",
+      "id": "P03",
+      "contract_id": "DATA-FRESH",
+      "category": "unmodeled_prose_semantics",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "DATA-FRESH"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "UNCLASSIFIED_TEXT_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "DATA-FRESH"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "1bd4943f114d350e8d8ffb70e8572ea45addd55664f0be3286d3dc5f8f612844",
+      "after_sha256": "1e4c7e68bbdc7a04282894461fc4aae049691054c853f18e524c33837fc2c57c"
+    },
+    {
+      "method": "hybrid",
+      "id": "P04",
+      "contract_id": "OPS-FAILOVER",
+      "category": "unmodeled_prose_semantics",
+      "expected": {
+        "requires_review": true,
+        "affected_ids": [
+          "OPS-FAILOVER"
+        ]
+      },
+      "prediction": {
+        "alert": true,
+        "classification": "UNCLASSIFIED_TEXT_REVIEW",
+        "differences": [],
+        "affected_ids": [
+          "OPS-FAILOVER"
+        ],
+        "runtime": "NOT_TESTED"
+      },
+      "outcome": "true_positive",
+      "before_sha256": "bf1b7fc2f92238e9d54341f1fbf6489568c2ab5f7a19be32349525953e1ffd56",
+      "after_sha256": "3af44192e1a9dd73446e37f56d942950ca03ce898a6bb50fb437c1fb27fdd122"
+    }
+  ]
+}

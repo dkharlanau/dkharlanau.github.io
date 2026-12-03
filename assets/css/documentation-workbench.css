@@ -1,0 +1,121 @@
+/* Route-only composition. Shared components own tables, buttons, callouts,
+   code blocks and typography. This is not a reusable UI system. */
+.documentation-workbench {
+  max-width: var(--container-medium);
+  margin: 0 auto;
+  padding-block: var(--space-5) var(--space-8);
+}
+
+.documentation-workbench .note-header,
+.documentation-workbench .dw-section > p,
+.documentation-workbench .dw-section > ol {
+  max-width: 72ch;
+}
+
+.documentation-workbench .dw-section {
+  margin-block: var(--space-7);
+  padding-block-start: var(--space-6);
+  border-block-start: 1px solid var(--color-border);
+  scroll-margin-block-start: 6rem;
+}
+
+.documentation-workbench .dw-section > h2 {
+  margin-block-start: 0;
+}
+
+.documentation-workbench .dw-fieldset {
+  min-inline-size: 0;
+  border: 0;
+  padding: 0;
+  margin-block: var(--space-5);
+}
+
+.documentation-workbench .dw-fieldset legend {
+  padding: 0;
+  margin-block-end: var(--space-4);
+  font-weight: 600;
+}
+
+.documentation-workbench .dw-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.documentation-workbench .dw-field {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  max-width: 44rem;
+}
+
+.documentation-workbench .dw-field label {
+  font-weight: 600;
+}
+
+.documentation-workbench .dw-field :is(select, input) {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+}
+
+.documentation-workbench .dw-field select {
+  appearance: none;
+  padding-inline-end: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='m2 2 5 5 5-5' fill='none' stroke='%2357606e' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+}
+
+.documentation-workbench .dw-help {
+  font-size: var(--text-md);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.documentation-workbench .dw-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-block: var(--space-4);
+}
+
+.documentation-workbench .dw-output {
+  max-height: 32rem;
+  overflow: auto;
+  tab-size: 2;
+  font-size: var(--text-md);
+}
+
+.documentation-workbench details > summary {
+  min-height: 44px;
+}
+
+.documentation-workbench .dw-input-error {
+  color: var(--color-danger);
+  font-weight: 600;
+}
+
+.documentation-workbench [hidden] {
+  display: none !important;
+}
+
+@media print {
+  .documentation-workbench form,
+  .documentation-workbench .dw-actions {
+    display: none;
+  }
+  .documentation-workbench .dw-output {
+    max-height: none;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (forced-colors: active) {
+  .documentation-workbench .dw-field select {
+    appearance: auto;
+    background-image: none;
+  }
+}

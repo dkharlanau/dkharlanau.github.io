@@ -1,0 +1,57 @@
+name: Documentation Research
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/documentation-research.yml'
+      - 'assets/js/documentation-research-core.mjs'
+      - 'assets/js/documentation-workbench.mjs'
+      - 'assets/css/documentation-workbench.css'
+      - 'datasets/documentation-research/**'
+      - 'lab/documentation-workbench/**'
+      - 'research/documentation-as-a-system.md'
+      - 'scripts/benchmark_documentation.mjs'
+      - 'scripts/measure_documentation_tokens.py'
+      - 'scripts/check_documentation_article.py'
+      - 'scripts/requirements-documentation-research.txt'
+      - 'tests/documentation_research.test.mjs'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/documentation-research.yml'
+      - 'assets/js/documentation-research-core.mjs'
+      - 'assets/js/documentation-workbench.mjs'
+      - 'datasets/documentation-research/**'
+      - 'research/documentation-as-a-system.md'
+      - 'scripts/benchmark_documentation.mjs'
+      - 'scripts/measure_documentation_tokens.py'
+      - 'scripts/check_documentation_article.py'
+      - 'scripts/requirements-documentation-research.txt'
+      - 'tests/documentation_research.test.mjs'
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check the shared rule implementation
+        run: |
+          node --check assets/js/documentation-workbench.mjs
+          node --test tests/documentation_research.test.mjs
+      - name: Reproduce the fixed synthetic benchmark
+        run: node scripts/benchmark_documentation.mjs --check
+      - name: Install the pinned tokenizer
+        run: python -m pip install -r scripts/requirements-documentation-research.txt
+      - name: Check exact representation token counts
+        run: python scripts/measure_documentation_tokens.py --check
+      - name: Detect drift in the published result tables
+        run: python scripts/check_documentation_article.py

@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dkharlanau.github.io/datasets/documentation-research/v1/contract.schema.json",
+  "title": "Synthetic documentation contract v1",
+  "description": "Structural schema for the research subset. The shared core additionally checks dates, grammar, evidence, and dependencies. This is not a production policy schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "domain", "scope", "rule", "exception", "dependencies", "owner", "source", "effective_from", "review_by", "simulation", "runtime"],
+  "properties": {
+    "id": {"allOf": [{"$ref": "#/$defs/identifier"}, {"not": {"const": "none"}}]},
+    "title": {"$ref": "#/$defs/text"},
+    "domain": {"$ref": "#/$defs/identifier"},
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["market", "environment", "release"],
+      "properties": {
+        "market": {"$ref": "#/$defs/identifier"},
+        "environment": {"$ref": "#/$defs/identifier"},
+        "release": {"$ref": "#/$defs/identifier"}
+      }
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["field", "operator", "threshold", "unit", "on_match", "on_miss"],
+      "properties": {
+        "field": {"$ref": "#/$defs/identifier"},
+        "operator": {"enum": [">=", ">", "<=", "<", "==", "!="]},
+        "threshold": {
+          "description": "Non-negative plain decimal. Use a string to retain precision. The executable core rejects exponent notation and numbers whose JavaScript text form requires it.",
+          "oneOf": [
+            {"type": "number", "minimum": 0, "exclusiveMaximum": 1e21, "anyOf": [{"const": 0}, {"minimum": 0.000001}]},
+            {"type": "string", "maxLength": 40, "pattern": "^\\+?[0-9]+(?:\\.[0-9]+)?$"}
+          ]
+        },
+        "unit": {"$ref": "#/$defs/text"},
+        "on_match": {"$ref": "#/$defs/identifier"},
+        "on_miss": {"$ref": "#/$defs/identifier"}
+      }
+    },
+    "exception": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["field", "equals", "result"],
+          "properties": {
+            "field": {"$ref": "#/$defs/identifier"},
+            "equals": {"type": "boolean"},
+            "result": {"$ref": "#/$defs/identifier"}
+          }
+        }
+      ]
+    },
+    "dependencies": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"allOf": [{"$ref": "#/$defs/identifier"}, {"not": {"const": "none"}}]}
+    },
+    "owner": {"$ref": "#/$defs/text"},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "revision"],
+      "properties": {"id": {"$ref": "#/$defs/text"}, "revision": {"$ref": "#/$defs/text"}}
+    },
+    "effective_from": {"type": "string", "format": "date"},
+    "review_by": {"type": "string", "format": "date"},
+    "simulation": {"const": true},
+    "runtime": {"const": "NOT_TESTED"},
+    "prose": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["purpose", "rationale", "example", "limits", "note"],
+      "properties": {
+        "purpose": {"type": "string"},
+        "rationale": {"type": "string"},
+        "example": {"type": "string"},
+        "limits": {"type": "string"},
+        "note": {"type": "string"}
+      }
+    }
+  },
+  "$defs": {
+    "identifier": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$"},
+    "text": {"type": "string", "minLength": 1, "pattern": "^[^\\r\\n|]+$"}
+  }
+}

@@ -1,19 +1,19 @@
 {
   "schema": "dkharlanau.markdown_clusters",
   "schema_version": "1.0",
-  "generated_at": "2026-11-26T00:00:00Z",
+  "generated_at": "2026-12-03T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/ai/markdown-clusters.json",
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 998,
+    "markdown_pages": 999,
     "indexable_pages": 419,
     "reviewed_retrieval_pages": 201,
     "routing_pages": 7,
     "ready_pages": 415,
     "needs_metadata": 1,
     "needs_depth": 3,
-    "deferred_pages": 579
+    "deferred_pages": 580
   },
   "clusters": [
     {
@@ -788,7 +788,7 @@
     {
       "id": "ai-agents",
       "label": "AI agents, MCP, and agent workflows",
-      "page_count": 145,
+      "page_count": 144,
       "indexable_count": 53,
       "retrieval_count": 18,
       "ready_count": 53,
@@ -920,7 +920,6 @@
         "https://dkharlanau.github.io/machine/",
         "https://dkharlanau.github.io/mcp/sap-assessment-mcp/",
         "https://dkharlanau.github.io/mcp/sap-diagnostics-mcp/",
-        "https://dkharlanau.github.io/research/",
         "https://dkharlanau.github.io/services/enterprise-ai-pilot-design/",
         "https://dkharlanau.github.io/skill-hub/agent-usage-guide/",
         "https://dkharlanau.github.io/skill-hub/ai-assisted-analysis/ai-agent-authority-design-working-skill/",
@@ -1601,11 +1600,12 @@
     {
       "id": "research",
       "label": "Research and comparisons",
-      "page_count": 41,
+      "page_count": 42,
       "indexable_count": 0,
       "retrieval_count": 0,
       "ready_count": 0,
       "urls": [
+        "https://dkharlanau.github.io/research/documentation-as-a-system/",
         "https://dkharlanau.github.io/research/"
       ]
     },
@@ -39917,15 +39917,65 @@
       }
     },
     {
+      "source_file": "research/documentation-as-a-system.md",
+      "canonical_url": "https://dkharlanau.github.io/research/documentation-as-a-system/",
+      "title": "Documentation as a System: Compact, Testable and Kept Current",
+      "description": "An engineering study of structured Markdown, task-specific context and documentation drift, with a reproducible synthetic benchmark and browser workbench.",
+      "content_type": "research",
+      "section": "documentation-as-a-system.md",
+      "clusters": [
+        "research"
+      ],
+      "primary_cluster": "research",
+      "tags": [],
+      "related_urls": [],
+      "permalink": "/research/documentation-as-a-system/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 39082,
+        "heading_count": 16,
+        "headings": [
+          "1. What useful documentation must let a reader do",
+          "2. What already exists, and what this study adds",
+          "3. Markdown is a useful surface; the contract does the work",
+          "Start with one important assertion",
+          "Keep one owner for each fact",
+          "Separate intent, implementation and observation",
+          "4. Updating documentation means managing change and uncertainty",
+          "Use evidence states with precise meanings",
+          "Keep the review queue affordable",
+          "5. Compression should preserve decisions, not merely shorten text",
+          "Select first, then shorten",
+          "Shorter is not always better",
+          "Keep the cost equation complete",
+          "6. The first benchmark",
+          "Experiment A: the same contracts in three representations",
+          "Experiment B: selecting a task and its dependencies"
+        ],
+        "internal_link_count": 10,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
       "source_file": "research/index.md",
       "canonical_url": "https://dkharlanau.github.io/research/",
       "title": "Research — Source-Backed Signals for SAP, AI, Data, and Integration",
-      "description": "Draft research section tracking cited signals in SAP Business AI, agentic AMS, enterprise integration, data mesh, event-driven architecture, and knowledge graphs. Noindex working area.",
+      "description": "Engineering studies, reproducible experiments and cited research signals across documentation, enterprise AI, SAP, data and integration. Noindex working area.",
       "content_type": "research",
       "section": "index.md",
       "clusters": [
         "research",
-        "ai-agents",
         "sap-integration"
       ],
       "primary_cluster": "research",
@@ -39941,12 +39991,13 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3647,
-        "heading_count": 1,
+        "body_characters": 4198,
+        "heading_count": 2,
         "headings": [
-          "Choose the type of decision support."
+          "Choose the type of decision support.",
+          "Original engineering studies"
         ],
-        "internal_link_count": 13,
+        "internal_link_count": 15,
         "decision": "deferred",
         "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
         "indexable": false,
