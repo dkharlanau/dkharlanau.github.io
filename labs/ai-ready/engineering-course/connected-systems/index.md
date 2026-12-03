@@ -310,7 +310,31 @@ python rerank_probe.py --embedding-report embedding-report.json > rerank-report.
 
 The additional model weights are about 91 MB; the pinned revision is fbf9045f293a58fa68636213c5e0cb8a2de5d45e. No paid inference call or credentials are required. The probe checks the published safetensors SHA-256, disallows remote model code, uses CPU inference and refuses pairs beyond 256 input tokens. The packages are top-level pins, not a complete lock; the workflow records resolved dependencies. Offline execution requires cached models and packages. The report records both top-two lists, all three pair logits, the candidate ceiling and positive complete counts. Expect 24 pair evaluations and six positives if the full experiment finishes; do not assume the cross-encoder improves the result.
 
-Observed 3 December 2026: four Python 3.13.5 standard-library fixture tests passed. The tests demonstrate an improvement, a regression, a candidate-depth ceiling, tie handling, negative-query exclusion, invalid depth, malformed rankings and nonfinite scores. Replacing all-required coverage with any-hit coverage caused one failing test; restoring the original code passed. These are scripted pair scores, not learned cross-encoder results. Transformers was absent in the local environment; the actual pair-scoring path is configured as a bounded step in the existing hosted CPU job and is not yet measured.
+Observed 3 December 2026: four Python 3.13.5 standard-library fixture tests passed. The tests demonstrate an improvement, a regression, a candidate-depth ceiling, tie handling, negative-query exclusion, invalid depth, malformed rankings and nonfinite scores. Replacing all-required coverage with any-hit coverage caused one failing test; restoring the original code passed. These are scripted pair scores, not learned cross-encoder results. Transformers was absent in the local environment; the hosted CPU job then executed the learned model on the exact source revision.
+
+**Observed result — 3 December 2026.** [Course run 47190630135](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47190630135), artifact `pretrained-evidence-47190630135-1`, exact revision b1d128f49e375f6b9d49c44588f6eda88dd76738. The downloaded archive digest matched the Actions API; an independent standard-library check reconstructed the candidate lists from the embedding report, sorted all 24 finite logits, and recomputed the 24 case-level completeness values (including six null values for negative queries). The hosted run used torch 2.10.0+cpu and transformers 4.57.4.
+
+| Positive-query measure | Before reranking | After reranking |
+| --- | ---: | ---: |
+| Candidate complete@3 (same IDs) | 6/6 | 6/6 |
+| Output complete@2 | 6/6 | 5/6 |
+| Mean fraction of required IDs in top two | 100% | 91.7% |
+
+There were zero gains, one loss and five unchanged positive completeness outcomes. Both negative queries still receive two candidates; neither ranking is an abstention mechanism.
+
+Look at P5, which asks about TAX-17 and permission to modify a record. Before reranking, the first two IDs are TAX-17@1#1 and ACCESS@1#1. After joint scoring:
+
+| Passage ID | Raw logit | Required? |
+| --- | ---: | --- |
+| TAX-17@1#1 | -0.101 | Yes |
+| MISSING@2#2 | -8.780 | No |
+| ACCESS@1#1 | -11.107 | Yes |
+
+The required permission passage drops to third, although it is still in the candidate set. The error is at the output ranking boundary, not retrieval or context packing. The model scores one pair at a time; nothing in this objective guarantees that two selected passages jointly cover two distinct obligations. The original [BERT passage reranking study (Nogueira and Cho, January 2019)](https://arxiv.org/abs/1901.04085) investigates query-based passage ranking; its results on MS MARCO do not establish completeness on our synthetic enterprise decisions. Source and model documentation checked 3 December 2026.
+
+For this small diagnostic, keep the dense baseline at output depth two rather than promote the reranker. If the request names a policy and also asks about authority, fetch those known authorized rules directly when the dependency is explicit. Otherwise consider decomposing the query into separate evidence needs, and compare that change on a new independently labeled set. Increasing output depth to three would recover P5's two required IDs in this receipt, but adds context cost and does not solve negative-query abstention. Never insert ground-truth reference IDs into a production ranking function.
+
+**Receipt exercise:** open the retained JSON files from the run (sign-in may be needed). Without importing the producer, for each case check that the candidate list equals the first three dense IDs, every candidate has one finite logit, and the reranked first two equal the descending-logit order with ID tie-breaking. Recompute completeness using the reference set, with empty sets treated as not applicable. Acceptance: 24 scores, 6/6 candidate and baseline completeness, 5/6 reranked completeness, P5 identified as the only loss. Explain why changing the output depth and the ranking method at the same time would make the comparison ambiguous. This checks report consistency, not independent provenance of the inference.
 
 **Break/fix:** perform the coverage mutation in a disposable copy. Predict why the b-only original top two must fail when b and c are both required. Restore the subset test. Acceptance: four tests pass and the mutation fails.
 
