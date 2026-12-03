@@ -11,6 +11,7 @@ For repository work from ChatGPT or another coding agent, start with [AGENTS.md]
 - **LinkedIn:** https://www.linkedin.com/in/dkharlanau/
 - **Credly (public digital credentials):** https://www.credly.com/users/d-kharlanau
 - **Accredible (digital credential wallet):** https://www.credential.net/profile/dzmitryikharlanau546809/wallet
+- **Google Cloud Partner Skills (learning profile):** https://partner.skills.google/public_profiles/7e34cf52-f611-49ca-b1e5-6ca810783f08
 - **About:** https://dkharlanau.github.io/about/
 - **Practical lab:** https://dkharlanau.github.io/lab/
 - **Practice playbooks (legacy stable route):** https://dkharlanau.github.io/services/
