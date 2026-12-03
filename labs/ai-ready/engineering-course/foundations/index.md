@@ -796,6 +796,69 @@ Observed on 2 December 2026 on CPU with one thread. The normal-code baseline pas
 
 Sources checked 2 December 2026: [PyTorch 2.10 reproducibility](https://docs.pytorch.org/docs/2.10/notes/randomness.html) (updated 3 October 2025; seeds do not guarantee cross-platform equality), and [OpenAI evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) (living documentation; task-specific and edge-case evals, not an API dependency). Do not use neural inference for exact field comparison. Use a model only where interpretation adds value and the application can check its authority and evidence.
 
+### 3.8 Optional experiment: valid output, wrong business decision
+
+A migration team asks a small instruction model to compare two values. Its first prompt produces a list of all allowed labels, not a verdict. The team writes clearer rules. Now every answer has the right format, but the model declares a match even when a value is missing. Would a format-only release gate detect this?
+
+The experiment uses six synthetic cases: A and F are equal, B and C are unequal, D and E contain one null. The expected labels are specified before generation. In this exercise null means unavailable, and zero is a known value. These are fixture rules, not SAP field semantics.
+
+~~~text
+Reference labels (reviewer only) ------------------+
+                                                   |
+Case inputs -> brief or explicit prompt -> model   |
+                 -> generated IDs -> text + EOS    |
+                 -> completion -> format -> exact comparison
+                 -> diagnostic report (not a release gate)
+~~~
+
+Download [pretrained_eval.py](../pretrained_eval.py) and [pretrained_probe.py](../pretrained_probe.py) from the same revision. Reuse the Python environment and installation commands from section 1.6.2. The observed run used Python 3.12.16, torch 2.10.0+cpu, Transformers 4.57.4 and two CPU threads. The same pinned SmolLM2-135M-Instruct checkpoint and verified weight digest are used. The first run needs a network download; no credentials, paid API or business data are required.
+
+**Predict first:** if the explicit prompt makes every answer a valid label, will it necessarily improve business accuracy? What should happen if the output says MATCH but never reaches the configured end-of-sequence (EOS) token?
+
+On macOS, using the existing virtual environment:
+
+~~~bash
+.venv/bin/python pretrained_eval.py --self-test
+.venv/bin/python pretrained_eval.py > eval-report.json
+~~~
+
+On Windows:
+
+~~~powershell
+.venv\Scripts\python.exe pretrained_eval.py --self-test
+.venv\Scripts\python.exe pretrained_eval.py
+~~~
+
+Save the JSON as UTF-8 if you redirect output on Windows. The test command needs no model packages. The second command runs 12 greedy generations, with at most 256 prompt tokens and 16 new tokens each. It decodes the newly generated IDs, not the input prompt. The configured stop token is checked separately from text parsing. In this implementation, a length-limited generation without EOS is incomplete even if its text looks correct.
+
+The grader checks completion first, then whether the stripped text is exactly one allowed label, then equality with the reference. It does not ask the model to grade itself. A successful script exit means the experiment produced a report, not that the model is fit for release.
+
+| Observed on six cases per variant | PASS | WRONG | FORMAT | INCOMPLETE |
+| --- | ---: | ---: | ---: | ---: |
+| Brief prompt | 0 | 0 | 6 | 0 |
+| Explicit rules | 2 | 4 | 0 | 0 |
+
+Actual [hosted run 47030659884](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47030659884), 3 December 2026 UTC, revision [a8f1179](https://github.com/dkharlanau/dkharlanau.github.io/commit/a8f11794de1b3c3e3b11f5fbc6170cc7d5a9d4ad). The downloaded ZIP digest matched GitHub metadata. All twelve rows were regraded independently against the six reference labels, with no missing or duplicate case/variant pair. See the progress register for evidence hashes.
+
+Every brief answer listed the three options rather than choosing one. Every explicit answer was MATCH. All twelve reached EOS. Format success rose from 0/6 to 6/6, but exact accuracy rose only from 0/6 to 2/6. The explicit prompt incorrectly marked both unequal cases and both missing-evidence cases as matches. This is a concrete failure of the business contract, not a transport or JSON problem.
+
+Do not infer the internal reason for these errors from the answers alone. The model may not follow the comparison instruction reliably; the experiment does not isolate why. A larger model, constrained decoding or different examples might change behavior, but none of these alternatives removes the need for semantic evaluation. Constrained decoding can restrict the vocabulary of the verdict without making that verdict correct.
+
+**Break/fix:** in a disposable copy of the script, change the final line of grade so any valid label returns PASS. Predict which test fails, run the self-test, and restore the original. Next, take a correct label from the report and set ended to false in a copy. Independently regrade it as incomplete. Do not edit the original evidence.
+
+**Transfer:** design a supplier-quotation checker with known equal, unequal and unavailable currency values, including a currency code with leading or trailing whitespace. Specify normalization before writing the expected results. Create six new paired cases, ask a colleague to retain two extra cases outside your development set, and compare a model with normal code. Keep the deterministic comparator responsible for the exact decision; a model can propose an explanation, subject to an evidence check.
+
+<details>
+<summary>Hints and acceptance criteria — after attempting</summary>
+
+<p>A format-only grader would report 6/6 for the explicit variant, including four incorrect decisions. A constant MATCH baseline also gets 2/6 here; the measured model did not outperform that trivial strategy on the explicit prompt. Under the fixture rules the deterministic comparison is simply: if either input is None, return INSUFFICIENT; otherwise compare the two values. Check it against independently authored labels. Your transfer passes when every case and both variants are present, missing evidence cannot become MATCH, format and completion have separate counts, and a correct-looking but incomplete output fails. Keep the unseen cases separate from tuning.</p>
+
+</details>
+
+Explain in English, without looking at the table: why does a better output contract not imply a better decision? Which layer owns the exact comparison, and which model task would justify further testing? Tomorrow, reproduce the four-way grader from memory. In a week, apply it to a new domain.
+
+Sources checked 2 December 2026: the [SmolLM2 model card](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct) shows chat-template generation, and [OpenAI evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) describes task-specific evaluation. The versioned Transformers generation documentation could not be retrieved; the experiment is tied to the exact installed version and inspected code, not a claim about other versions. These six public cases are a diagnostic, not a blind holdout, representative benchmark, production reliability estimate or live judge calibration. No HTTP provider, SAP system or production action was involved.
+
 ### Read more
 
 - [System boundaries](/labs/ai-ready/system-boundaries/)

@@ -60,7 +60,7 @@ ollama list
 python lab.py --ollama YOUR_INSTALLED_MODEL --gate
 ~~~
 
-The adapter calls localhost. Use a trusted local model, not a cloud model or a client dataset. The localhost HTTP adapter has not yet been exercised with a real model. Separately, [module 1.6.2](./foundations/#162-optional-deep-dive-watch-a-pretrained-model-reuse-its-kv-cache) reports one actual pretrained CPU inference experiment with a pinned checkpoint; it does not establish HTTP streaming, provider usage or model quality. Module 5 includes real legacy stdio interoperability with the official Python MCP SDK in both directions, but not production identity, remote transport or full protocol conformance. SAP integration remains untested.
+The adapter calls localhost. Use a trusted local model, not a cloud model or a client dataset. The localhost HTTP adapter has not yet been exercised with a real model. Separately, [module 1.6.2](./foundations/#162-optional-deep-dive-watch-a-pretrained-model-reuse-its-kv-cache) reports one actual pretrained CPU inference experiment with a pinned checkpoint; it does not establish HTTP streaming or provider usage. [Module 3.8](./foundations/#38-optional-experiment-valid-output-wrong-business-decision) reports a real paired diagnostic: clearer instructions fixed output format but left four of six business decisions wrong. Module 5 includes real legacy stdio interoperability with the official Python MCP SDK in both directions, but not production identity, remote transport or full protocol conformance. SAP integration remains untested.
 
 ## Reproduce the course before changing it
 
