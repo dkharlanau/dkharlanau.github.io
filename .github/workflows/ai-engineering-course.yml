@@ -41,6 +41,11 @@ jobs:
       - name: Test the regression checker
         run: python check_course.py --self-test 2>&1 | tee "$RUNNER_TEMP/course-evidence/checker.log"
 
+      - name: Check cancellation receipt replay and order
+        run: |
+          python cancellation_receipt.py -v 2>&1 | tee "$RUNNER_TEMP/course-evidence/cancellation-tests.log"
+          python cancellation_order_eval.py > "$RUNNER_TEMP/course-evidence/cancellation-order-report.json"
+
       - name: Run the complete offline course
         run: python check_course.py --timeout 60 > "$RUNNER_TEMP/course-evidence/course-report.json"
 
