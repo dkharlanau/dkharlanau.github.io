@@ -1,0 +1,1149 @@
+{
+  "schema_version": "1.0",
+  "synthetic": true,
+  "construction": "24 explicitly labelled, designed structured change cases. Source-revision differences are an alarm baseline, not an asserted semantic detector. No prose understanding or runtime system is involved.",
+  "events": [
+    {
+      "id": "D01",
+      "label": "Unchanged comparable evidence",
+      "expected_status": "ALIGNED",
+      "source_revision_before": "11",
+      "source_revision_after": "11",
+      "as_of": "2026-12-03",
+      "unresolved_prose_change": false,
+      "policy": {
+        "id": "ERP-APP",
+        "schema_version": "1.0",
+        "revision": "4",
+        "status": "approved",
+        "effective_from": "2026-11-01",
+        "scope": {
+          "company": "DEMO",
+          "currency": "EUR"
+        },
+        "fields": {
+          "operator": ">=",
+          "value": 10000,
+          "unit": "EUR",
+          "exceptions": [
+            "internal-transfer"
+          ]
+        },
+        "max_evidence_age_days": 30
+      },
+      "snapshots": {
+        "schema_version": "1.0",
+        "policy_revision": "4",
+        "observed_at": "2026-12-01",
+        "scope": {
+          "company": "DEMO",
+          "currency": "EUR"
+        },
+        "fields": {
+          "operator": ">=",
+          "value": 10000,
+          "unit": "EUR",
+          "exceptions": [
+            "internal-transfer"
+          ]
+        },
+        "coverage": "complete"
+      }
+    },
+    {
+      "id": "D02",
+      "label": "Configured approval value changed",
+      "expected_status": "DIVERGED",
+      "source_revision_before": "11",
+      "source_revision_after": "12",
+      "as_of": "2026-12-03",
+      "unresolved_prose_change": false,
+      "policy": {
+        "id": "ERP-APP",
+        "schema_version": "1.0",
+        "revision": "4",
+        "status": "approved",
+        "effective_from": "2026-11-01",
+        "scope": {
+          "company": "DEMO",
+          "currency": "EUR"
+        },
+        "fields": {
+          "operator": ">=",
+          "value": 10000,
+          "unit": "EUR",
+          "exceptions": [
+            "internal-transfer"
+          ]
+        },
+        "max_evidence_age_days": 30
+      },
+      "snapshots": {
+        "schema_version": "1.0",
+        "policy_revision": "4",
+        "observed_at": "2026-12-01",
+        "scope": {
+          "company": "DEMO",
+          "currency": "EUR"
+        },
+        "fields": {
+          "operator": ">=",
+          "value": 15000,
+          "unit": "EUR",
+          "exceptions": [
+            "internal-transfer"
+          ]
+        },
+        "coverage": "complete"
+      }
+    },
+    {
+      "id": "D03",
+      "label": "Inclusive boundary became exclusive",
+      "expected_status": "DIVERGED",
+      "source_revision_before": "11",
+      "source_revision_after": "12",
+      "as_of": "2026-12-03",
+      "unresolved_prose_change": false,
+      "policy": {
+        "id": "ERP-APP",
+        "schema_version": "1.0",
+        "revision": "4",
+        "status": "approved",
+        "effective_from": "2026-11-01",
+        "scope": {
+          "company": "DEMO",
+          "currency": "EUR"
+        },
+        "fields": {
+          "operator": ">=",
+          "value": 10000,
+          "unit": "EUR",
+          "exceptions": [
+            "internal-transfer"
+          ]
+        },
+        "max_evidence_age_days": 30
+      },
+      "snapshots": {
+        "schema_version": "1.0",
+        "policy_revision": "4",
+        "observed_at": "2026-12-01",
+        "scope": {
+          "company": "DEMO",
+          "currency": "EUR"
+        },
+        "fields": {
+          "operator": ">",
+          "value": 10000,
+          "unit": "EUR",
+          "exceptions": [
+            "internal-transfer"
+          ]
+        },
+        "coverage": "complete"
+      }
+    },
+    {
+      "id": "D04",
+      "label": "Internal-transfer exception removed",
+      "expected_status": "DIVERGED",
+      "source_revision_before": "11",
+      "source_revision_after": "12",
+      "as_of": "2026-12-03",
+      "unresolved_prose_change": false,
+      "policy": {
+        "id": "ERP-APP",
+        "schema_version": "1.0",
+        "revision": "4",
+        "status": "approved",
+        "effective_from": "2026-11-01",
+        "scope": {
+          "company": "DEMO",
+          "currency": "EUR"
+        },
+        "fields": {
+          "operator": ">=",
+          "value": 10000,
+          "unit": "EUR",
+          "exceptions": [
+            "internal-transfer"
+          ]
+        },
+        "max_evidence_age_days": 30
+      },
+      "snapshots": {
+        "schema_version": "1.0",
+        "policy_revision": "4",
+        "observed_at": "2026-12-01",
+        "scope": {
+          "company": "DEMO",
+          "currency": "EUR"
+        },
+        "fields": {
+          "operator": ">=",
+          "value": 10000,
+          "unit": "EUR",
+          "exceptions": []
+        },
+        "coverage": "complete"
+      }
+    },
+    {
+      "id": "D05",
+      "label": "Whitespace-only unit formatting change",
+      "expected_status": "ALIGNED",
+      "source_revision_before": "11",
+      "source_revision_after": "12",
+      "as_of": "2026-12-03",
+      "unresolved_prose_change": false,
+      "policy": {
+        "id": "ERP-APP",
+        "schema_version": "1.0",
+        "revision": "4",
+        "status": "approved",
+        "effective_from": "2026-11-01",
+        "scope": {
+          "company": "DEMO",
+          "currency": "EUR"
+        },
+        "fields": {
+          "operator": ">=",
+          "value": 10000,
+          "unit": "EUR",
+          "exceptions": [
+            "internal-transfer"
+          ]
+        },
+        "max_evidence_age_days": 30
+      },
+      "snapshots": {
+        "schema_version": "1.0",
+        "policy_revision": "4",
+        "observed_at": "2026-12-01",
+        "scope": {
+          "company": "DEMO",
+          "currency": "EUR"
+        },
+        "fields": {
+          "operator": ">=",
+          "value": 10000,
+          "unit": "  EUR  ",
+          "exceptions": [
+            "internal-transfer"
+          ]
+        },
+        "coverage": "complete"
+      }
+    },
+    {
+      "id": "D06",
+      "label": "Configuration evidence unavailable",
+      "expected_status": "UNVERIFIED",
+      "source_revision_before": "11",
+      "source_revision_after": "12",
+      "as_of": "2026-12-03",
+      "unresolved_prose_change": false,
+      "policy": {
+        "id": "ERP-APP",
+        "schema_version": "1.0",
+        "revision": "4",
+        "status": "approved",
+        "effective_from": "2026-11-01",
+        "scope": {
+          "company": "DEMO",
+          "currency": "EUR"
+        },
+        "fields": {
+          "operator": ">=",
+          "value": 10000,
+          "unit": "EUR",
+          "exceptions": [
+            "internal-transfer"
+          ]
+        },
+        "max_evidence_age_days": 30
+      },
+      "snapshots": null
+    },
+    {
+      "id": "D07",
+      "label": "Evidence belongs to a different company",
+      "expected_status": "NOT_COMPARABLE",
+      "source_revision_before": "11",
+      "source_revision_after": "12",
+      "as_of": "2026-12-03",
+      "unresolved_prose_change": false,
+      "policy": {
+        "id": "ERP-APP",
+        "schema_version": "1.0",
+        "revision": "4",
+        "status": "approved",
+        "effective_from": "2026-11-01",
+        "scope": {
+          "company": "DEMO",
+          "currency": "EUR"
+        },
+        "fields": {
+          "operator": ">=",
+          "value": 10000,
+          "unit": "EUR",
+          "exceptions": [
+            "internal-transfer"
+          ]
+        },
+        "max_evidence_age_days": 30
+      },
+      "snapshots": {
+        "schema_version": "1.0",
+        "policy_revision": "4",
+        "observed_at": "2026-12-01",
+        "scope": {
+          "company": "OTHER-DEMO",
+          "currency": "EUR"
+        },
+        "fields": {
+          "operator": ">=",
+          "value": 10000,
+          "unit": "EUR",
+          "exceptions": [
+            "internal-transfer"
+          ]
+        },
+        "coverage": "complete"
+      }
+    },
+    {
+      "id": "D08",
+      "label": "Evidence predates the policy",
+      "expected_status": "UNVERIFIED",
+      "source_revision_before": "11",
+      "source_revision_after": "12",
+      "as_of": "2026-12-03",
+      "unresolved_prose_change": false,
+      "policy": {
+        "id": "ERP-APP",
+        "schema_version": "1.0",
+        "revision": "4",
+        "status": "approved",
+        "effective_from": "2026-11-01",
+        "scope": {
+          "company": "DEMO",
+          "currency": "EUR"
+        },
+        "fields": {
+          "operator": ">=",
+          "value": 10000,
+          "unit": "EUR",
+          "exceptions": [
+            "internal-transfer"
+          ]
+        },
+        "max_evidence_age_days": 30
+      },
+      "snapshots": {
+        "schema_version": "1.0",
+        "policy_revision": "4",
+        "observed_at": "2026-10-30",
+        "scope": {
+          "company": "DEMO",
+          "currency": "EUR"
+        },
+        "fields": {
+          "operator": ">=",
+          "value": 10000,
+          "unit": "EUR",
+          "exceptions": [
+            "internal-transfer"
+          ]
+        },
+        "coverage": "complete"
+      }
+    },
+    {
+      "id": "D09",
+      "label": "Policy not effective yet",
+      "expected_status": "NOT_ACTIVE",
+      "source_revision_before": "11",
+      "source_revision_after": "12",
+      "as_of": "2026-12-03",
+      "unresolved_prose_change": false,
+      "policy": {
+        "id": "ERP-APP",
+        "schema_version": "1.0",
+        "revision": "4",
+        "status": "approved",
+        "effective_from": "2027-01-01",
+        "scope": {
+          "company": "DEMO",
+          "currency": "EUR"
+        },
+        "fields": {
+          "operator": ">=",
+          "value": 10000,
+          "unit": "EUR",
+          "exceptions": [
+            "internal-transfer"
+          ]
+        },
+        "max_evidence_age_days": 30
+      },
+      "snapshots": {
+        "schema_version": "1.0",
+        "policy_revision": "4",
+        "observed_at": "2026-12-01",
+        "scope": {
+          "company": "DEMO",
+          "currency": "EUR"
+        },
+        "fields": {
+          "operator": ">=",
+          "value": 10000,
+          "unit": "EUR",
+          "exceptions": [
+            "internal-transfer"
+          ]
+        },
+        "coverage": "complete"
+      }
+    },
+    {
+      "id": "D10",
+      "label": "Two comparable snapshots disagree",
+      "expected_status": "CONFLICT",
+      "source_revision_before": "11",
+      "source_revision_after": "12",
+      "as_of": "2026-12-03",
+      "unresolved_prose_change": false,
+      "policy": {
+        "id": "ERP-APP",
+        "schema_version": "1.0",
+        "revision": "4",
+        "status": "approved",
+        "effective_from": "2026-11-01",
+        "scope": {
+          "company": "DEMO",
+          "currency": "EUR"
+        },
+        "fields": {
+          "operator": ">=",
+          "value": 10000,
+          "unit": "EUR",
+          "exceptions": [
+            "internal-transfer"
+          ]
+        },
+        "max_evidence_age_days": 30
+      },
+      "snapshots": [
+        {
+          "schema_version": "1.0",
+          "policy_revision": "4",
+          "observed_at": "2026-12-01",
+          "scope": {
+            "company": "DEMO",
+            "currency": "EUR"
+          },
+          "fields": {
+            "operator": ">=",
+            "value": 10000,
+            "unit": "EUR",
+            "exceptions": [
+              "internal-transfer"
+            ]
+          },
+          "coverage": "complete"
+        },
+        {
+          "schema_version": "1.0",
+          "policy_revision": "4",
+          "observed_at": "2026-12-01",
+          "scope": {
+            "company": "DEMO",
+            "currency": "EUR"
+          },
+          "fields": {
+            "operator": ">=",
+            "value": 15000,
+            "unit": "EUR",
+            "exceptions": [
+              "internal-transfer"
+            ]
+          },
+          "coverage": "complete"
+        }
+      ]
+    },
+    {
+      "id": "D11",
+      "label": "Evidence targets the prior policy revision",
+      "expected_status": "UNVERIFIED",
+      "source_revision_before": "11",
+      "source_revision_after": "12",
+      "as_of": "2026-12-03",
+      "unresolved_prose_change": false,
+      "policy": {
+        "id": "ERP-APP",
+        "schema_version": "1.0",
+        "revision": "4",
+        "status": "approved",
+        "effective_from": "2026-11-01",
+        "scope": {
+          "company": "DEMO",
+          "currency": "EUR"
+        },
+        "fields": {
+          "operator": ">=",
+          "value": 10000,
+          "unit": "EUR",
+          "exceptions": [
+            "internal-transfer"
+          ]
+        },
+        "max_evidence_age_days": 30
+      },
+      "snapshots": {
+        "schema_version": "1.0",
+        "policy_revision": "3",
+        "observed_at": "2026-12-01",
+        "scope": {
+          "company": "DEMO",
+          "currency": "EUR"
+        },
+        "fields": {
+          "operator": ">=",
+          "value": 10000,
+          "unit": "EUR",
+          "exceptions": [
+            "internal-transfer"
+          ]
+        },
+        "coverage": "complete"
+      }
+    },
+    {
+      "id": "D12",
+      "label": "Unknown structured schema version",
+      "expected_status": "UNVERIFIED",
+      "source_revision_before": "11",
+      "source_revision_after": "12",
+      "as_of": "2026-12-03",
+      "unresolved_prose_change": false,
+      "policy": {
+        "id": "ERP-APP",
+        "schema_version": "1.0",
+        "revision": "4",
+        "status": "approved",
+        "effective_from": "2026-11-01",
+        "scope": {
+          "company": "DEMO",
+          "currency": "EUR"
+        },
+        "fields": {
+          "operator": ">=",
+          "value": 10000,
+          "unit": "EUR",
+          "exceptions": [
+            "internal-transfer"
+          ]
+        },
+        "max_evidence_age_days": 30
+      },
+      "snapshots": {
+        "schema_version": "2.0",
+        "policy_revision": "4",
+        "observed_at": "2026-12-01",
+        "scope": {
+          "company": "DEMO",
+          "currency": "EUR"
+        },
+        "fields": {
+          "operator": ">=",
+          "value": 10000,
+          "unit": "EUR",
+          "exceptions": [
+            "internal-transfer"
+          ]
+        },
+        "coverage": "complete"
+      }
+    },
+    {
+      "id": "D13",
+      "label": "Unmapped prose-only policy change",
+      "expected_status": "UNVERIFIED",
+      "source_revision_before": "11",
+      "source_revision_after": "12",
+      "as_of": "2026-12-03",
+      "unresolved_prose_change": true,
+      "policy": {
+        "id": "ERP-APP",
+        "schema_version": "1.0",
+        "revision": "4",
+        "status": "approved",
+        "effective_from": "2026-11-01",
+        "scope": {
+          "company": "DEMO",
+          "currency": "EUR"
+        },
+        "fields": {
+          "operator": ">=",
+          "value": 10000,
+          "unit": "EUR",
+          "exceptions": [
+            "internal-transfer"
+          ]
+        },
+        "max_evidence_age_days": 30
+      },
+      "snapshots": {
+        "schema_version": "1.0",
+        "policy_revision": "4",
+        "observed_at": "2026-12-01",
+        "scope": {
+          "company": "DEMO",
+          "currency": "EUR"
+        },
+        "fields": {
+          "operator": ">=",
+          "value": 10000,
+          "unit": "EUR",
+          "exceptions": [
+            "internal-transfer"
+          ]
+        },
+        "coverage": "complete"
+      }
+    },
+    {
+      "id": "D14",
+      "label": "Value changed without a revision bump",
+      "expected_status": "DIVERGED",
+      "source_revision_before": "11",
+      "source_revision_after": "11",
+      "as_of": "2026-12-03",
+      "unresolved_prose_change": false,
+      "policy": {
+        "id": "ERP-APP",
+        "schema_version": "1.0",
+        "revision": "4",
+        "status": "approved",
+        "effective_from": "2026-11-01",
+        "scope": {
+          "company": "DEMO",
+          "currency": "EUR"
+        },
+        "fields": {
+          "operator": ">=",
+          "value": 10000,
+          "unit": "EUR",
+          "exceptions": [
+            "internal-transfer"
+          ]
+        },
+        "max_evidence_age_days": 30
+      },
+      "snapshots": {
+        "schema_version": "1.0",
+        "policy_revision": "4",
+        "observed_at": "2026-12-01",
+        "scope": {
+          "company": "DEMO",
+          "currency": "EUR"
+        },
+        "fields": {
+          "operator": ">=",
+          "value": 11000,
+          "unit": "EUR",
+          "exceptions": [
+            "internal-transfer"
+          ]
+        },
+        "coverage": "complete"
+      }
+    },
+    {
+      "id": "D15",
+      "label": "Mapped exception field deleted",
+      "expected_status": "DIVERGED",
+      "source_revision_before": "11",
+      "source_revision_after": "12",
+      "as_of": "2026-12-03",
+      "unresolved_prose_change": false,
+      "policy": {
+        "id": "ERP-APP",
+        "schema_version": "1.0",
+        "revision": "4",
+        "status": "approved",
+        "effective_from": "2026-11-01",
+        "scope": {
+          "company": "DEMO",
+          "currency": "EUR"
+        },
+        "fields": {
+          "operator": ">=",
+          "value": 10000,
+          "unit": "EUR",
+          "exceptions": [
+            "internal-transfer"
+          ]
+        },
+        "max_evidence_age_days": 30
+      },
+      "snapshots": {
+        "schema_version": "1.0",
+        "policy_revision": "4",
+        "observed_at": "2026-12-01",
+        "scope": {
+          "company": "DEMO",
+          "currency": "EUR"
+        },
+        "fields": {
+          "operator": ">=",
+          "value": 10000,
+          "unit": "EUR"
+        },
+        "coverage": "complete"
+      }
+    },
+    {
+      "id": "D16",
+      "label": "Policy draft has no approval",
+      "expected_status": "UNVERIFIED",
+      "source_revision_before": "11",
+      "source_revision_after": "12",
+      "as_of": "2026-12-03",
+      "unresolved_prose_change": false,
+      "policy": {
+        "id": "ERP-APP",
+        "schema_version": "1.0",
+        "revision": "4",
+        "status": "draft",
+        "effective_from": "2026-11-01",
+        "scope": {
+          "company": "DEMO",
+          "currency": "EUR"
+        },
+        "fields": {
+          "operator": ">=",
+          "value": 10000,
+          "unit": "EUR",
+          "exceptions": [
+            "internal-transfer"
+          ]
+        },
+        "max_evidence_age_days": 30
+      },
+      "snapshots": {
+        "schema_version": "1.0",
+        "policy_revision": "4",
+        "observed_at": "2026-12-01",
+        "scope": {
+          "company": "DEMO",
+          "currency": "EUR"
+        },
+        "fields": {
+          "operator": ">=",
+          "value": 10000,
+          "unit": "EUR",
+          "exceptions": [
+            "internal-transfer"
+          ]
+        },
+        "coverage": "complete"
+      }
+    },
+    {
+      "id": "D17",
+      "label": "Snapshot timestamp is in the future",
+      "expected_status": "UNVERIFIED",
+      "source_revision_before": "11",
+      "source_revision_after": "12",
+      "as_of": "2026-12-03",
+      "unresolved_prose_change": false,
+      "policy": {
+        "id": "ERP-APP",
+        "schema_version": "1.0",
+        "revision": "4",
+        "status": "approved",
+        "effective_from": "2026-11-01",
+        "scope": {
+          "company": "DEMO",
+          "currency": "EUR"
+        },
+        "fields": {
+          "operator": ">=",
+          "value": 10000,
+          "unit": "EUR",
+          "exceptions": [
+            "internal-transfer"
+          ]
+        },
+        "max_evidence_age_days": 30
+      },
+      "snapshots": {
+        "schema_version": "1.0",
+        "policy_revision": "4",
+        "observed_at": "2026-12-04",
+        "scope": {
+          "company": "DEMO",
+          "currency": "EUR"
+        },
+        "fields": {
+          "operator": ">=",
+          "value": 10000,
+          "unit": "EUR",
+          "exceptions": [
+            "internal-transfer"
+          ]
+        },
+        "coverage": "complete"
+      }
+    },
+    {
+      "id": "D18",
+      "label": "Unmapped configuration override",
+      "expected_status": "UNVERIFIED",
+      "source_revision_before": "11",
+      "source_revision_after": "12",
+      "as_of": "2026-12-03",
+      "unresolved_prose_change": false,
+      "policy": {
+        "id": "ERP-APP",
+        "schema_version": "1.0",
+        "revision": "4",
+        "status": "approved",
+        "effective_from": "2026-11-01",
+        "scope": {
+          "company": "DEMO",
+          "currency": "EUR"
+        },
+        "fields": {
+          "operator": ">=",
+          "value": 10000,
+          "unit": "EUR",
+          "exceptions": [
+            "internal-transfer"
+          ]
+        },
+        "max_evidence_age_days": 30
+      },
+      "snapshots": {
+        "schema_version": "1.0",
+        "policy_revision": "4",
+        "observed_at": "2026-12-01",
+        "scope": {
+          "company": "DEMO",
+          "currency": "EUR"
+        },
+        "fields": {
+          "operator": ">=",
+          "value": 10000,
+          "unit": "EUR",
+          "exceptions": [
+            "internal-transfer"
+          ]
+        },
+        "unmapped_fields": [
+          "new-limit-override"
+        ],
+        "coverage": "complete"
+      }
+    },
+    {
+      "id": "D19",
+      "label": "Duplicate identical evidence",
+      "expected_status": "ALIGNED",
+      "source_revision_before": "11",
+      "source_revision_after": "12",
+      "as_of": "2026-12-03",
+      "unresolved_prose_change": false,
+      "policy": {
+        "id": "ERP-APP",
+        "schema_version": "1.0",
+        "revision": "4",
+        "status": "approved",
+        "effective_from": "2026-11-01",
+        "scope": {
+          "company": "DEMO",
+          "currency": "EUR"
+        },
+        "fields": {
+          "operator": ">=",
+          "value": 10000,
+          "unit": "EUR",
+          "exceptions": [
+            "internal-transfer"
+          ]
+        },
+        "max_evidence_age_days": 30
+      },
+      "snapshots": [
+        {
+          "schema_version": "1.0",
+          "policy_revision": "4",
+          "observed_at": "2026-12-01",
+          "scope": {
+            "company": "DEMO",
+            "currency": "EUR"
+          },
+          "fields": {
+            "operator": ">=",
+            "value": 10000,
+            "unit": "EUR",
+            "exceptions": [
+              "internal-transfer"
+            ]
+          },
+          "coverage": "complete"
+        },
+        {
+          "schema_version": "1.0",
+          "policy_revision": "4",
+          "observed_at": "2026-12-01",
+          "scope": {
+            "company": "DEMO",
+            "currency": "EUR"
+          },
+          "fields": {
+            "operator": ">=",
+            "value": 10000,
+            "unit": "EUR",
+            "exceptions": [
+              "internal-transfer"
+            ]
+          },
+          "coverage": "complete"
+        }
+      ]
+    },
+    {
+      "id": "D20",
+      "label": "Workspace limit changed to per-user limit",
+      "expected_status": "DIVERGED",
+      "source_revision_before": "11",
+      "source_revision_after": "12",
+      "as_of": "2026-12-03",
+      "unresolved_prose_change": false,
+      "policy": {
+        "id": "SAS-LIMIT",
+        "schema_version": "1.0",
+        "revision": "1",
+        "status": "approved",
+        "effective_from": "2026-11-01",
+        "scope": {
+          "plan": "standard",
+          "workspace": "DEMO"
+        },
+        "fields": {
+          "operator": "<=",
+          "value": 120,
+          "unit": "requests-per-60-seconds",
+          "exceptions": [
+            "enterprise-plan"
+          ]
+        },
+        "max_evidence_age_days": 30
+      },
+      "snapshots": {
+        "schema_version": "1.0",
+        "policy_revision": "1",
+        "observed_at": "2026-12-01",
+        "scope": {
+          "plan": "standard",
+          "workspace": "DEMO"
+        },
+        "fields": {
+          "operator": "<=",
+          "value": 120,
+          "unit": "requests-per-user-per-60-seconds",
+          "exceptions": [
+            "enterprise-plan"
+          ]
+        },
+        "coverage": "complete"
+      }
+    },
+    {
+      "id": "D21",
+      "label": "Analytics hold exception removed",
+      "expected_status": "DIVERGED",
+      "source_revision_before": "11",
+      "source_revision_after": "12",
+      "as_of": "2026-12-03",
+      "unresolved_prose_change": false,
+      "policy": {
+        "id": "DAT-RET",
+        "schema_version": "1.0",
+        "revision": "1",
+        "status": "approved",
+        "effective_from": "2026-11-01",
+        "scope": {
+          "store": "DEMO-analytics"
+        },
+        "fields": {
+          "operator": ">",
+          "value": 90,
+          "unit": "days",
+          "exceptions": [
+            "legal-hold"
+          ]
+        },
+        "max_evidence_age_days": 30
+      },
+      "snapshots": {
+        "schema_version": "1.0",
+        "policy_revision": "1",
+        "observed_at": "2026-12-01",
+        "scope": {
+          "store": "DEMO-analytics"
+        },
+        "fields": {
+          "operator": ">",
+          "value": 90,
+          "unit": "days",
+          "exceptions": []
+        },
+        "coverage": "complete"
+      }
+    },
+    {
+      "id": "D22",
+      "label": "Structured field order changed",
+      "expected_status": "ALIGNED",
+      "source_revision_before": "11",
+      "source_revision_after": "12",
+      "as_of": "2026-12-03",
+      "unresolved_prose_change": false,
+      "policy": {
+        "id": "ERP-APP",
+        "schema_version": "1.0",
+        "revision": "4",
+        "status": "approved",
+        "effective_from": "2026-11-01",
+        "scope": {
+          "company": "DEMO",
+          "currency": "EUR"
+        },
+        "fields": {
+          "operator": ">=",
+          "value": 10000,
+          "unit": "EUR",
+          "exceptions": [
+            "internal-transfer"
+          ]
+        },
+        "max_evidence_age_days": 30
+      },
+      "snapshots": {
+        "schema_version": "1.0",
+        "policy_revision": "4",
+        "observed_at": "2026-12-01",
+        "scope": {
+          "company": "DEMO",
+          "currency": "EUR"
+        },
+        "fields": {
+          "exceptions": [
+            "internal-transfer"
+          ],
+          "unit": "EUR",
+          "value": 10000,
+          "operator": ">="
+        },
+        "coverage": "complete"
+      }
+    },
+    {
+      "id": "D23",
+      "label": "Evidence exceeds the declared freshness window",
+      "expected_status": "UNVERIFIED",
+      "source_revision_before": "11",
+      "source_revision_after": "11",
+      "as_of": "2027-01-15",
+      "unresolved_prose_change": false,
+      "policy": {
+        "id": "ERP-APP",
+        "schema_version": "1.0",
+        "revision": "4",
+        "status": "approved",
+        "effective_from": "2026-11-01",
+        "scope": {
+          "company": "DEMO",
+          "currency": "EUR"
+        },
+        "fields": {
+          "operator": ">=",
+          "value": 10000,
+          "unit": "EUR",
+          "exceptions": [
+            "internal-transfer"
+          ]
+        },
+        "max_evidence_age_days": 30
+      },
+      "snapshots": {
+        "schema_version": "1.0",
+        "policy_revision": "4",
+        "observed_at": "2026-12-01",
+        "scope": {
+          "company": "DEMO",
+          "currency": "EUR"
+        },
+        "fields": {
+          "operator": ">=",
+          "value": 10000,
+          "unit": "EUR",
+          "exceptions": [
+            "internal-transfer"
+          ]
+        },
+        "coverage": "complete"
+      }
+    },
+    {
+      "id": "D24",
+      "label": "Partial extraction omits a mapped field",
+      "expected_status": "UNVERIFIED",
+      "source_revision_before": "11",
+      "source_revision_after": "11",
+      "as_of": "2026-12-03",
+      "unresolved_prose_change": false,
+      "policy": {
+        "id": "ERP-APP",
+        "schema_version": "1.0",
+        "revision": "4",
+        "status": "approved",
+        "effective_from": "2026-11-01",
+        "scope": {
+          "company": "DEMO",
+          "currency": "EUR"
+        },
+        "fields": {
+          "operator": ">=",
+          "value": 10000,
+          "unit": "EUR",
+          "exceptions": [
+            "internal-transfer"
+          ]
+        },
+        "max_evidence_age_days": 30
+      },
+      "snapshots": {
+        "schema_version": "1.0",
+        "policy_revision": "4",
+        "observed_at": "2026-12-01",
+        "scope": {
+          "company": "DEMO",
+          "currency": "EUR"
+        },
+        "fields": {
+          "operator": ">=",
+          "value": 10000,
+          "unit": "EUR"
+        },
+        "coverage": "partial"
+      }
+    }
+  ]
+}

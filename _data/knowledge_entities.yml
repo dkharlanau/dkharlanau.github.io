@@ -1,11 +1,16 @@
-version: "1.7.0"
-updated_at: "2026-09-05"
+version: "1.7.1"
+updated_at: "2026-12-03"
 policy: >-
   Canonical topic identities used by visible navigation, JSON-LD and machine sidecars.
   Every local entity ID resolves to a real anchor on /entities/. External sameAs links are
   used only when a clear canonical product or technology identity exists.
 
 entities:
+  documentation-engineering:
+    id: /entities/#documentation-engineering
+    name: Documentation Engineering
+    type: Thing
+    description: Authoring, evidence, context selection and maintenance of technical knowledge for people and software agents.
   sap-testing:
     id: /entities/#sap-testing
     name: SAP Testing

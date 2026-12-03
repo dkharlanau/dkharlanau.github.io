@@ -30,7 +30,7 @@ hide_global_cta: true
       <figcaption>Signal → comparison → verified guidance</figcaption>
     </figure>
     <div class="research-canvas__signal" aria-label="Research inventory: four watchlists, four comparisons, and four briefs">
-      <p>Current inventory</p>
+      <p>Signal collections</p>
       <div class="research-canvas__signal-line"><span>01</span><strong>4</strong><small>Watchlists</small></div>
       <div class="research-canvas__signal-line"><span>02</span><strong>4</strong><small>Comparisons</small></div>
       <div class="research-canvas__signal-line"><span>03</span><strong>4</strong><small>Briefs</small></div>
@@ -57,6 +57,8 @@ hide_global_cta: true
       <div class="research-route-list">
         <a href="/research/documentation-as-a-system/"><span>01</span><strong>Documentation as a System</strong><small>Structured Markdown, compact task views and change detection: a cross-domain synthetic benchmark with published inputs, results and trade-offs.</small></a>
         <a href="/lab/documentation-workbench/"><span>02</span><strong>Documentation Workbench</strong><small>Explore a rule, its scope and evidence. Change a condition, inspect the result and export a Markdown reference.</small></a>
+        <a href="/research/executable-knowledge-architecture/"><span>03</span><strong>Documentation that can be checked</strong><small>A companion experiment: shared lexical retrieval, five context views, 42 evidence tasks and explicit budget limits.</small></a>
+        <a href="/lab/documentation-contracts/"><span>04</span><strong>Documentation Contract Lab</strong><small>Edit and import fact records, inspect their evidence, and export complete context views under a byte budget.</small></a>
       </div>
     </section>
 

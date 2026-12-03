@@ -1,0 +1,93 @@
+---
+layout: default
+title: "Documentation Contract Lab — Inspect Evidence and Context"
+description: "Edit a synthetic documentation contract, generate Markdown and compact context, and inspect changes to rules, exceptions and evidence."
+permalink: /lab/documentation-contracts/
+status: needs_verification
+verified: false
+robots: noindex,follow
+sitemap: false
+date: 2026-12-03
+last_modified_at: 2026-12-03
+hide_global_cta: true
+primary_topic: documentation-engineering
+tags: [documentation, context-engineering, research, enterprise-architecture]
+structured_data:
+  type: TechArticle
+---
+<link rel="stylesheet" href="{{ '/assets/css/documentation-contract-workbench.css' | relative_url }}">
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol><li><a href="/">Home</a></li><li><a href="/lab/">Engineering Toolkit</a></li><li aria-current="page">Documentation Contract Lab</li></ol>
+</nav>
+<article class="note-detail dc-workbench" id="dc-workbench" data-corpus="{{ '/datasets/documentation-contracts/corpus.json' | relative_url }}">
+  <header class="note-header">
+    <p class="eyebrow">Research tool · Working prototype</p>
+    <h1>Documentation Contract Lab</h1>
+    <p class="note-subtitle">Edit a knowledge record, compare its views, and inspect what fits into a context budget.</p>
+    <p>Use fictional examples from commerce, SaaS, data operations, integration, support and ERP. This prototype checks declared fields; it has no connection to a live system or AI model.</p>
+    <p><a href="/research/executable-knowledge-architecture/">Read the research and findings</a> · <a href="/research/executable-knowledge-architecture/method/">Inspect the experiment</a></p>
+    <p>For numeric conditions, exceptions and boundary cases in executable rule models, open the companion <a href="/lab/documentation-workbench/">Documentation Workbench</a>. This lab focuses on record editing and complete context views under a byte budget.</p>
+    <p class="dc-note">Research in progress. The material is awaiting human review. Edits stay in this tab until you download them.</p>
+  </header>
+  <p id="dc-load-state" role="status">Loading the synthetic examples…</p>
+  <noscript><p>The editor requires JavaScript. The <a href="/research/executable-knowledge-architecture/">research article</a> and <a href="/datasets/documentation-contracts/corpus.json">complete source records</a> remain available.</p></noscript>
+  <div id="dc-controls" hidden>
+    <section class="dc-section" aria-labelledby="dc-choose-title">
+      <h2 id="dc-choose-title">Choose the job before shortening the document</h2>
+      <div class="dc-grid">
+        <div class="dc-field"><label for="dc-example">Example record</label><select id="dc-example"></select></div>
+        <div class="dc-field"><label for="dc-purpose">What will the reader do?</label><select id="dc-purpose"><option value="operate">Apply the existing rule</option><option value="explain">Explain or change the decision</option></select></div>
+      </div>
+      <p id="dc-purpose-help">The operating view keeps every fact, owner, status and source revision. The explanation view also keeps the rationale and example.</p>
+      <div id="dc-fact-view"></div>
+    </section>
+    <section class="dc-section" aria-labelledby="dc-author-title">
+      <h2 id="dc-author-title">Author once</h2>
+      <p>Edit the record below, or import one record exported by this tool. A larger system could provide a form or wiki editor over the same fields.</p>
+      <details id="dc-editor-details">
+        <summary>Edit the source record (JSON)</summary>
+        <label class="dc-editor-label" for="dc-editor">Canonical record for this experiment</label>
+        <textarea id="dc-editor" rows="18" spellcheck="false" aria-describedby="dc-editor-help"></textarea>
+        <p class="dc-note" id="dc-editor-help">Required: identity, domain, title, owner, status, effective date, source ID and revision, facts with stable IDs, and narrative context. This validates structure, not the truth of the text.</p>
+        <div class="dc-actions"><button type="button" class="btn btn--primary" id="dc-apply">Validate and apply edits</button><button type="button" class="btn btn--secondary" id="dc-reset">Reset example</button></div>
+      </details>
+      <div class="dc-field"><label for="dc-import">Import a single record (.json, up to 200 KB)</label><input type="file" id="dc-import" accept=".json,application/json"></div>
+      <p id="dc-editor-error" role="alert" hidden></p>
+    </section>
+    <section class="dc-section" aria-labelledby="dc-projection-title">
+      <h2 id="dc-projection-title">Compile the view</h2>
+      <p>The compiler preserves exact fact text. It removes explanatory sections only when you select an operating task. It does not rewrite or summarize the facts with AI.</p>
+      <div class="dc-field dc-budget"><label for="dc-budget">Context budget (UTF-8 bytes)</label><input type="number" id="dc-budget" min="100" max="100000" step="100" value="2400" inputmode="numeric"></div>
+      <p id="dc-budget-result" role="status"></p>
+      <p id="dc-sizes"></p>
+      <p class="dc-note">Bytes are measured here. Exact model-token counts for the research are in the <a href="/datasets/documentation-contracts/results.json">benchmark results</a>. These are different measurements.</p>
+      <details><summary>Readable Markdown with full explanation</summary><pre class="dc-output" tabindex="0"><code id="dc-markdown"></code></pre></details>
+      <details open><summary>Task context with protected facts</summary><pre class="dc-output" tabindex="0"><code id="dc-context"></code></pre></details>
+      <p id="dc-omissions"></p>
+      <div class="dc-actions"><button type="button" class="btn btn--secondary" id="dc-download-md">Download Markdown</button><button type="button" class="btn btn--secondary" id="dc-download-context">Download context</button><button type="button" class="btn btn--secondary" id="dc-download-json">Download record</button></div>
+      <p id="dc-download-status" class="dc-note" role="status"></p>
+    </section>
+    <section class="dc-section" aria-labelledby="dc-diff-title">
+      <h2 id="dc-diff-title">Make a change visible</h2>
+      <p>Compare the approved reference in this tab with candidate evidence. A difference identifies a review task. It does not decide whether the rule or the implementation is correct.</p>
+      <div class="dc-grid">
+        <div class="dc-field"><label for="dc-change">Evidence condition</label><select id="dc-change"><option value="same">Same declared record</option><option value="remove_exception">Remove an exception</option><option value="change_fact">Change a rule statement</option><option value="revision">Different source revision</option><option value="missing">Source unavailable</option><option value="conflict">Sources disagree</option><option value="format">Whitespace change only</option></select></div>
+        <div class="dc-field" id="dc-change-field" hidden><label for="dc-change-text">Replacement for the first condition</label><input type="text" id="dc-change-text" maxlength="1000"></div>
+      </div>
+      <button type="button" class="btn btn--primary" id="dc-compare">Compare evidence</button>
+      <div class="callout callout--note dc-result" aria-live="polite" aria-atomic="true"><p><strong id="dc-diff-heading"></strong></p><p id="dc-diff-message"></p></div>
+      <ul id="dc-diff-items"></ul>
+      <details><summary>Inspect candidate evidence and findings</summary><pre class="dc-output" tabindex="0"><code id="dc-diff-json"></code></pre></details>
+      <p class="dc-note">This checker compares fact IDs and text after normalizing whitespace. It does not establish natural-language equivalence. Source availability and conflict are simulated inputs, and matching records do not prove runtime behavior.</p>
+    </section>
+  </div>
+  <section class="dc-section" aria-labelledby="dc-use-title">
+    <h2 id="dc-use-title">What to take into a real project</h2>
+    <p>Start with a rule people repeatedly ask about. Keep its scope, conditions, exceptions, owner and source revision in one record. Keep the reasoning alongside it. Generate reference pages and context from that record, and connect source changes to a review queue.</p>
+    <p>The next engineering step is an authorized source adapter, independent tests and an approval workflow. The prototype does not implement identity, access control, source authentication or automatic updates.</p>
+    <p><a href="/research/executable-knowledge-architecture/">Read the full design, trade-offs and findings</a> · <a href="https://github.com/dkharlanau/dkharlanau.github.io/tree/main/datasets/documentation-contracts">Open the reproducible corpus</a></p>
+  </section>
+  {% include atlas/author-block.html %}
+  {% include atlas/disclaimer.html %}
+</article>
+<script type="module" src="{{ '/assets/js/documentation-contract-workbench.mjs' | relative_url }}"></script>

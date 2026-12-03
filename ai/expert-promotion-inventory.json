@@ -5,7 +5,7 @@
   "summary": {
     "enabled": 130,
     "excluded": 71,
-    "deferred": 758
+    "deferred": 760
   },
   "entries": [
     {
@@ -7488,7 +7488,7 @@
       "source_file": "labs/business-ai/software-delivery-discovery/index.md",
       "content_type": "labs",
       "canonical_url": "https://dkharlanau.github.io/labs/business-ai/software-delivery-discovery/",
-      "indexable": true,
+      "indexable": false,
       "verified": false,
       "status": "reviewed",
       "title": "Qualifying AI for Software Delivery — From Friction to a Testable Task",
@@ -7500,10 +7500,10 @@
       "source_file": "labs/business-ai/software-delivery-discovery/operating-model/index.md",
       "content_type": "labs",
       "canonical_url": "https://dkharlanau.github.io/labs/business-ai/software-delivery-discovery/operating-model/",
-      "indexable": true,
+      "indexable": false,
       "verified": false,
       "status": "reviewed",
-      "title": "Codex Pilot Operating Model — Context, Runtime, Evidence, and Accountability",
+      "title": "Codex Pilot Operating Model — Context, Evidence, and Accountability",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -7512,10 +7512,10 @@
       "source_file": "labs/business-ai/software-delivery-discovery/operating-model/governance/index.md",
       "content_type": "labs",
       "canonical_url": "https://dkharlanau.github.io/labs/business-ai/software-delivery-discovery/operating-model/governance/",
-      "indexable": true,
+      "indexable": false,
       "verified": false,
       "status": "reviewed",
-      "title": "Codex Governance Decisions — Risk Levels, Checkpoints, and Operating Boundaries",
+      "title": "Codex Governance Decisions — Risks, Checkpoints, and Boundaries",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -7524,7 +7524,7 @@
       "source_file": "labs/business-ai/software-delivery-discovery/stakeholder-trust/index.md",
       "content_type": "labs",
       "canonical_url": "https://dkharlanau.github.io/labs/business-ai/software-delivery-discovery/stakeholder-trust/",
-      "indexable": true,
+      "indexable": false,
       "verified": false,
       "status": "reviewed",
       "title": "Stakeholder Trust in AI-Assisted Engineering — A Discovery Playbook",
@@ -9268,6 +9268,30 @@
       "verified": false,
       "status": "needs_verification",
       "title": "Documentation as a System: Compact, Testable and Kept Current",
+      "expert_domain": "",
+      "decision": "deferred",
+      "reason": "Not promoted until human verification and indexability requirements are met."
+    },
+    {
+      "source_file": "research/executable-knowledge-architecture/index.md",
+      "content_type": "research",
+      "canonical_url": "https://dkharlanau.github.io/research/executable-knowledge-architecture/",
+      "indexable": false,
+      "verified": false,
+      "status": "needs_verification",
+      "title": "Documentation that can be checked",
+      "expert_domain": "",
+      "decision": "deferred",
+      "reason": "Not promoted until human verification and indexability requirements are met."
+    },
+    {
+      "source_file": "research/executable-knowledge-architecture/method/index.md",
+      "content_type": "research",
+      "canonical_url": "https://dkharlanau.github.io/research/executable-knowledge-architecture/method/",
+      "indexable": false,
+      "verified": false,
+      "status": "needs_verification",
+      "title": "Documentation Contract Study: method and reproduction",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."

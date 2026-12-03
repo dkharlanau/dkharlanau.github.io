@@ -6,14 +6,14 @@
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 999,
-    "indexable_pages": 419,
+    "markdown_pages": 1001,
+    "indexable_pages": 415,
     "reviewed_retrieval_pages": 201,
     "routing_pages": 7,
-    "ready_pages": 415,
+    "ready_pages": 411,
     "needs_metadata": 1,
     "needs_depth": 3,
-    "deferred_pages": 580
+    "deferred_pages": 586
   },
   "clusters": [
     {
@@ -1600,12 +1600,14 @@
     {
       "id": "research",
       "label": "Research and comparisons",
-      "page_count": 42,
+      "page_count": 44,
       "indexable_count": 0,
       "retrieval_count": 0,
       "ready_count": 0,
       "urls": [
         "https://dkharlanau.github.io/research/documentation-as-a-system/",
+        "https://dkharlanau.github.io/research/executable-knowledge-architecture/",
+        "https://dkharlanau.github.io/research/executable-knowledge-architecture/method/",
         "https://dkharlanau.github.io/research/"
       ]
     },
@@ -1780,9 +1782,9 @@
       "id": "pages",
       "label": "Public site pages",
       "page_count": 94,
-      "indexable_count": 27,
+      "indexable_count": 23,
       "retrieval_count": 8,
-      "ready_count": 26,
+      "ready_count": 22,
       "urls": [
         "https://dkharlanau.github.io/404.html",
         "https://dkharlanau.github.io/atlas/glossary/available-to-promise/",
@@ -33523,7 +33525,7 @@
       "source_file": "labs/business-ai/software-delivery-discovery/index.md",
       "canonical_url": "https://dkharlanau.github.io/labs/business-ai/software-delivery-discovery/",
       "title": "Qualifying AI for Software Delivery — From Friction to a Testable Task",
-      "description": "An evidence-led discovery playbook for identifying real software delivery bottlenecks, checking AI coding fit, and defining a verifiable first engineering task with SAP examples.",
+      "description": "Find software delivery bottlenecks, assess AI coding fit, and define a verifiable first engineering task using a discovery playbook with SAP examples.",
       "content_type": "labs",
       "section": "business-ai",
       "clusters": [
@@ -33542,7 +33544,7 @@
       "permalink": "/labs/business-ai/software-delivery-discovery/",
       "status": "reviewed",
       "verified": false,
-      "sitemap": true,
+      "sitemap": false,
       "readiness": {
         "title_present": true,
         "description_present": true,
@@ -33570,9 +33572,9 @@
           "Connect an engineering activity to a result the business cares about"
         ],
         "internal_link_count": 6,
-        "decision": "ready",
-        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
-        "indexable": true,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
         "reviewed_retrieval_eligible": false,
         "routing_eligible": false
       }
@@ -33580,8 +33582,8 @@
     {
       "source_file": "labs/business-ai/software-delivery-discovery/operating-model/governance/index.md",
       "canonical_url": "https://dkharlanau.github.io/labs/business-ai/software-delivery-discovery/operating-model/governance/",
-      "title": "Codex Governance Decisions — Risk Levels, Checkpoints, and Operating Boundaries",
-      "description": "An original enterprise AI decision kit for selecting Codex controls in proportion to task risk, distinguishing runtime permission from human approval, and validating a governed engineering pilot.",
+      "title": "Codex Governance Decisions — Risks, Checkpoints, and Boundaries",
+      "description": "Choose Codex controls for each task's risk, distinguish runtime permission from human approval, and define evidence for a governed engineering pilot.",
       "content_type": "labs",
       "section": "business-ai",
       "clusters": [
@@ -33602,7 +33604,7 @@
       "permalink": "/labs/business-ai/software-delivery-discovery/operating-model/governance/",
       "status": "reviewed",
       "verified": false,
-      "sitemap": true,
+      "sitemap": false,
       "readiness": {
         "title_present": true,
         "description_present": true,
@@ -33625,9 +33627,9 @@
           "Your task"
         ],
         "internal_link_count": 7,
-        "decision": "ready",
-        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
-        "indexable": true,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
         "reviewed_retrieval_eligible": false,
         "routing_eligible": false
       }
@@ -33635,8 +33637,8 @@
     {
       "source_file": "labs/business-ai/software-delivery-discovery/operating-model/index.md",
       "canonical_url": "https://dkharlanau.github.io/labs/business-ai/software-delivery-discovery/operating-model/",
-      "title": "Codex Pilot Operating Model — Context, Runtime, Evidence, and Accountability",
-      "description": "An architect's practical guide to converting a qualified software delivery opportunity into a bounded, reviewable Codex pilot, with a fictional SAP/ABAP case and evidence gates.",
+      "title": "Codex Pilot Operating Model — Context, Evidence, and Accountability",
+      "description": "Turn a software delivery opportunity into a bounded, reviewable Codex pilot with clear responsibilities, evidence gates, and a fictional SAP/ABAP case.",
       "content_type": "labs",
       "section": "business-ai",
       "clusters": [
@@ -33656,7 +33658,7 @@
       "permalink": "/labs/business-ai/software-delivery-discovery/operating-model/",
       "status": "reviewed",
       "verified": false,
-      "sitemap": true,
+      "sitemap": false,
       "readiness": {
         "title_present": true,
         "description_present": true,
@@ -33684,9 +33686,9 @@
           "Give the agent a result to reach and a boundary it must respect"
         ],
         "internal_link_count": 9,
-        "decision": "ready",
-        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
-        "indexable": true,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
         "reviewed_retrieval_eligible": false,
         "routing_eligible": false
       }
@@ -33695,7 +33697,7 @@
       "source_file": "labs/business-ai/software-delivery-discovery/stakeholder-trust/index.md",
       "canonical_url": "https://dkharlanau.github.io/labs/business-ai/software-delivery-discovery/stakeholder-trust/",
       "title": "Stakeholder Trust in AI-Assisted Engineering — A Discovery Playbook",
-      "description": "How to discuss engineering value, access concerns, human review, and adoption with different enterprise stakeholders without promising controls that have not been validated.",
+      "description": "Discuss engineering value, access, human review, and adoption with enterprise stakeholders, using evidence to distinguish validated controls from proposals.",
       "content_type": "labs",
       "section": "business-ai",
       "clusters": [
@@ -33714,7 +33716,7 @@
       "permalink": "/labs/business-ai/software-delivery-discovery/stakeholder-trust/",
       "status": "reviewed",
       "verified": false,
-      "sitemap": true,
+      "sitemap": false,
       "readiness": {
         "title_present": true,
         "description_present": true,
@@ -33742,9 +33744,9 @@
           "Decision-ready recommendation"
         ],
         "internal_link_count": 8,
-        "decision": "ready",
-        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
-        "indexable": true,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
         "reviewed_retrieval_eligible": false,
         "routing_eligible": false
       }
@@ -39939,7 +39941,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 39082,
+        "body_characters": 39450,
         "heading_count": 16,
         "headings": [
           "1. What useful documentation must let a reader do",
@@ -39959,7 +39961,111 @@
           "Experiment A: the same contracts in three representations",
           "Experiment B: selecting a task and its dependencies"
         ],
+        "internal_link_count": 12,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "research/executable-knowledge-architecture/index.md",
+      "canonical_url": "https://dkharlanau.github.io/research/executable-knowledge-architecture/",
+      "title": "Documentation that can be checked",
+      "description": "An engineering study of compact documentation: Markdown, structured facts, versioned evidence, reproducible experiments and a browser workbench.",
+      "content_type": "research",
+      "section": "executable-knowledge-architecture",
+      "clusters": [
+        "research"
+      ],
+      "primary_cluster": "research",
+      "tags": [
+        "documentation",
+        "research",
+        "markdown",
+        "context-engineering"
+      ],
+      "related_urls": [],
+      "permalink": "/research/executable-knowledge-architecture/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 30600,
+        "heading_count": 16,
+        "headings": [
+          "Start with the decision a reader must make",
+          "What the existing approaches already solve",
+          "Use Markdown around a small fact contract",
+          "Rule",
+          "Exception",
+          "Reason",
+          "Check examples",
+          "How authors maintain one shared record",
+          "What an automatic update may change",
+          "Compile the context required for a task",
+          "What the experiments measure",
+          "Representation cost for the same records",
+          "Retrieval under a fixed context budget",
+          "Detection of known changes",
+          "Results for the context-budget experiment",
+          "Try the Documentation Contract Lab"
+        ],
         "internal_link_count": 10,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "research/executable-knowledge-architecture/method/index.md",
+      "canonical_url": "https://dkharlanau.github.io/research/executable-knowledge-architecture/method/",
+      "title": "Documentation Contract Study: method and reproduction",
+      "description": "The exact protocol, inputs, scoring rules, limitations and reproduction steps for the synthetic Documentation Contract Study, version 0.2.0.",
+      "content_type": "research",
+      "section": "executable-knowledge-architecture",
+      "clusters": [
+        "research"
+      ],
+      "primary_cluster": "research",
+      "tags": [
+        "documentation",
+        "research",
+        "markdown",
+        "context-engineering"
+      ],
+      "related_urls": [],
+      "permalink": "/research/executable-knowledge-architecture/method/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 11437,
+        "heading_count": 8,
+        "headings": [
+          "Inputs and development status",
+          "Five defined projections",
+          "Shared retrieval and packing",
+          "Exact evidence scoring",
+          "Drift classification and abstention",
+          "Reproduce and inspect",
+          "Published artifact checksums",
+          "Interpretation and next actions"
+        ],
+        "internal_link_count": 11,
         "decision": "deferred",
         "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
         "indexable": false,
@@ -39991,13 +40097,13 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 4198,
+        "body_characters": 4503,
         "heading_count": 2,
         "headings": [
           "Choose the type of decision support.",
           "Original engineering studies"
         ],
-        "internal_link_count": 15,
+        "internal_link_count": 17,
         "decision": "deferred",
         "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
         "indexable": false,

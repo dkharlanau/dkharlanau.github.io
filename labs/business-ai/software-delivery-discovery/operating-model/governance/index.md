@@ -1,12 +1,12 @@
 ---
 layout: default
-title: "Codex Governance Decisions — Risk Levels, Checkpoints, and Operating Boundaries"
-description: "An original enterprise AI decision kit for selecting Codex controls in proportion to task risk, distinguishing runtime permission from human approval, and validating a governed engineering pilot."
+title: "Codex Governance Decisions — Risks, Checkpoints, and Boundaries"
+description: "Choose Codex controls for each task's risk, distinguish runtime permission from human approval, and define evidence for a governed engineering pilot."
 permalink: /labs/business-ai/software-delivery-discovery/operating-model/governance/
 status: reviewed
 verified: false
-robots: index,follow
-sitemap: true
+robots: noindex,follow
+sitemap: false
 last_modified_at: 2026-11-26
 tags: [codex, enterprise-ai, governance, risk-management, approval, observability, software-delivery, sap]
 ---

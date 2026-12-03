@@ -1,12 +1,12 @@
 ---
 layout: default
 title: "Stakeholder Trust in AI-Assisted Engineering — A Discovery Playbook"
-description: "How to discuss engineering value, access concerns, human review, and adoption with different enterprise stakeholders without promising controls that have not been validated."
+description: "Discuss engineering value, access, human review, and adoption with enterprise stakeholders, using evidence to distinguish validated controls from proposals."
 permalink: /labs/business-ai/software-delivery-discovery/stakeholder-trust/
 status: reviewed
 verified: false
-robots: index,follow
-sitemap: true
+robots: noindex,follow
+sitemap: false
 last_modified_at: 2026-11-26
 tags: [business-ai, ai-governance, codex, stakeholder-management, presales, solution-architecture]
 ---

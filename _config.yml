@@ -211,6 +211,10 @@ defaults:
       author: "Dzmitryi Kharlanau"
       og_image: /assets/og/diagnostic-signal-default.jpg
 exclude:
+  # Benchmark Markdown is source material; the research pages provide its public interpretation.
+  - datasets/documentation-contracts/README.md
+  - datasets/documentation-contracts/corpus.md
+  - datasets/documentation-contracts/results.md
   - inbox
   - inbox/
   - _site

@@ -1,0 +1,442 @@
+{
+  "schema_version": "1.0",
+  "synthetic": true,
+  "construction": "42 hand-authored tasks fixed before running the benchmark. Required evidence is used only by scoring, never ranking, projection, or packing. Development fixtures, not a hidden evaluation set.",
+  "tasks": [
+    {
+      "id": "Q01",
+      "query": "Can a personalized physical item be returned on day 30?",
+      "kind": "decision",
+      "required_fact_ids": [
+        "COM-RET.scope",
+        "COM-RET.window",
+        "COM-RET.condition",
+        "COM-RET.exception",
+        "COM-RET.start"
+      ]
+    },
+    {
+      "id": "Q02",
+      "query": "Which approved source and effective date define physical goods return eligibility?",
+      "kind": "decision",
+      "required_fact_ids": [
+        "COM-RET.source",
+        "COM-RET.status",
+        "COM-RET.effective",
+        "COM-RET.window"
+      ]
+    },
+    {
+      "id": "Q03",
+      "query": "When does a refund clock start and what suspends it?",
+      "kind": "decision",
+      "required_fact_ids": [
+        "COM-REF.trigger",
+        "COM-REF.period",
+        "COM-REF.exception",
+        "COM-REF.method"
+      ]
+    },
+    {
+      "id": "Q04",
+      "query": "Can I promise a refund as soon as an unused physical item is requested for return?",
+      "kind": "decision",
+      "required_fact_ids": [
+        "COM-RET.window",
+        "COM-RET.condition",
+        "COM-REF.trigger",
+        "COM-REF.period"
+      ]
+    },
+    {
+      "id": "Q05",
+      "query": "Does a basket of exactly EUR 75 qualify for free shipping to an island?",
+      "kind": "decision",
+      "required_fact_ids": [
+        "COM-SHIP.scope",
+        "COM-SHIP.threshold",
+        "COM-SHIP.unit",
+        "COM-SHIP.exception",
+        "COM-SHIP.boundary"
+      ]
+    },
+    {
+      "id": "Q06",
+      "query": "Does the free shipping threshold use the amount before discounts or after discounts?",
+      "kind": "decision",
+      "required_fact_ids": [
+        "COM-SHIP.threshold",
+        "COM-SHIP.unit",
+        "COM-SHIP.source"
+      ]
+    },
+    {
+      "id": "Q07",
+      "query": "Two standard plan users share a workspace. How many API requests may they make and what happens at the limit?",
+      "kind": "decision",
+      "required_fact_ids": [
+        "SAS-LIMIT.scope",
+        "SAS-LIMIT.limit",
+        "SAS-LIMIT.response",
+        "SAS-LIMIT.retry"
+      ]
+    },
+    {
+      "id": "Q08",
+      "query": "Can an enterprise workspace use the standard API request limit as its agreed allowance?",
+      "kind": "decision",
+      "required_fact_ids": [
+        "SAS-LIMIT.scope",
+        "SAS-LIMIT.exception",
+        "SAS-LIMIT.source"
+      ]
+    },
+    {
+      "id": "Q09",
+      "query": "Is a workspace invitation valid exactly 48 hours after issue and in which timezone?",
+      "kind": "decision",
+      "required_fact_ids": [
+        "SAS-INV.expiry",
+        "SAS-INV.clock",
+        "SAS-INV.exception"
+      ]
+    },
+    {
+      "id": "Q10",
+      "query": "What happens to an earlier invitation link when an administrator sends a replacement?",
+      "kind": "decision",
+      "required_fact_ids": [
+        "SAS-INV.scope",
+        "SAS-INV.resend",
+        "SAS-INV.exception"
+      ]
+    },
+    {
+      "id": "Q11",
+      "query": "May a workspace administrator export another workspace or authentication secrets?",
+      "kind": "decision",
+      "required_fact_ids": [
+        "SAS-EXPORT.scope",
+        "SAS-EXPORT.role",
+        "SAS-EXPORT.exclude"
+      ]
+    },
+    {
+      "id": "Q12",
+      "query": "How long is a generated workspace export kept and who can download it?",
+      "kind": "decision",
+      "required_fact_ids": [
+        "SAS-EXPORT.retention",
+        "SAS-EXPORT.link",
+        "SAS-EXPORT.role"
+      ]
+    },
+    {
+      "id": "Q13",
+      "query": "Should an analytics event older than 90 days be deleted when it has a legal hold?",
+      "kind": "decision",
+      "required_fact_ids": [
+        "DAT-RET.scope",
+        "DAT-RET.age",
+        "DAT-RET.schedule",
+        "DAT-RET.exception"
+      ]
+    },
+    {
+      "id": "Q14",
+      "query": "Does live analytics event deletion also mean its backup snapshot disappears immediately?",
+      "kind": "decision",
+      "required_fact_ids": [
+        "DAT-RET.age",
+        "DAT-RET.backup",
+        "DAT-BACK.retention"
+      ]
+    },
+    {
+      "id": "Q15",
+      "query": "Who must approve an analytics backup restoration and what blocks it?",
+      "kind": "decision",
+      "required_fact_ids": [
+        "DAT-BACK.approval",
+        "DAT-BACK.isolation",
+        "DAT-BACK.exception"
+      ]
+    },
+    {
+      "id": "Q16",
+      "query": "How long do analytics backup snapshots remain available for recovery?",
+      "kind": "decision",
+      "required_fact_ids": [
+        "DAT-BACK.scope",
+        "DAT-BACK.retention",
+        "DAT-BACK.source"
+      ]
+    },
+    {
+      "id": "Q17",
+      "query": "Can the daily customer dataset publish at exactly 0.5 percent missing identifiers and 04:00 UTC arrival?",
+      "kind": "decision",
+      "required_fact_ids": [
+        "DAT-QUAL.nulls",
+        "DAT-QUAL.freshness",
+        "DAT-QUAL.joint",
+        "DAT-QUAL.exception"
+      ]
+    },
+    {
+      "id": "Q18",
+      "query": "Can a schema-breaking change pass the dataset gate because the numerical checks passed?",
+      "kind": "decision",
+      "required_fact_ids": [
+        "DAT-QUAL.joint",
+        "DAT-QUAL.exception",
+        "DAT-QUAL.status"
+      ]
+    },
+    {
+      "id": "Q19",
+      "query": "Should an outbound webhook retry HTTP 401, and how many total attempts are allowed?",
+      "kind": "decision",
+      "required_fact_ids": [
+        "INT-RETRY.scope",
+        "INT-RETRY.codes",
+        "INT-RETRY.attempts",
+        "INT-RETRY.exclude"
+      ]
+    },
+    {
+      "id": "Q20",
+      "query": "On a webhook timeout, should the retry use a new idempotency key?",
+      "kind": "decision",
+      "required_fact_ids": [
+        "INT-RETRY.codes",
+        "INT-RETRY.idempotency",
+        "INT-KEY.repeat",
+        "INT-KEY.conflict"
+      ]
+    },
+    {
+      "id": "Q21",
+      "query": "What happens if the same webhook idempotency key is sent with a different payload?",
+      "kind": "decision",
+      "required_fact_ids": [
+        "INT-KEY.scope",
+        "INT-KEY.repeat",
+        "INT-KEY.conflict"
+      ]
+    },
+    {
+      "id": "Q22",
+      "query": "What should an application do if a webhook duplicate arrives after 72 hours?",
+      "kind": "decision",
+      "required_fact_ids": [
+        "INT-KEY.retention",
+        "INT-KEY.expiry",
+        "INT-KEY.source"
+      ]
+    },
+    {
+      "id": "Q23",
+      "query": "Can an optional event field be added without a new major schema version?",
+      "kind": "decision",
+      "required_fact_ids": [
+        "INT-SCHEMA.scope",
+        "INT-SCHEMA.additive",
+        "INT-SCHEMA.meaning"
+      ]
+    },
+    {
+      "id": "Q24",
+      "query": "If a required event field is renamed, how long must the previous major version remain available?",
+      "kind": "decision",
+      "required_fact_ids": [
+        "INT-SCHEMA.breaking",
+        "INT-SCHEMA.coexist",
+        "INT-SCHEMA.meaning"
+      ]
+    },
+    {
+      "id": "Q25",
+      "query": "Does a confirmed complete production outage need acknowledgement or restoration within 15 minutes?",
+      "kind": "decision",
+      "required_fact_ids": [
+        "SUP-P1.scope",
+        "SUP-P1.target",
+        "SUP-P1.escalate",
+        "SUP-P1.limit"
+      ]
+    },
+    {
+      "id": "Q26",
+      "query": "Should a sandbox-only incident use the critical production escalation route?",
+      "kind": "decision",
+      "required_fact_ids": [
+        "SUP-P1.scope",
+        "SUP-P1.exclude",
+        "SUP-P1.source"
+      ]
+    },
+    {
+      "id": "Q27",
+      "query": "How often should customers receive an update during an active critical incident, and when may updates stop?",
+      "kind": "decision",
+      "required_fact_ids": [
+        "SUP-COMM.scope",
+        "SUP-COMM.cadence",
+        "SUP-COMM.stop"
+      ]
+    },
+    {
+      "id": "Q28",
+      "query": "What may a public incident update say about recovery estimates and customer identifiers?",
+      "kind": "decision",
+      "required_fact_ids": [
+        "SUP-COMM.unknown",
+        "SUP-COMM.privacy",
+        "SUP-P1.limit"
+      ]
+    },
+    {
+      "id": "Q29",
+      "query": "May an approved temporary support session change customer data?",
+      "kind": "decision",
+      "required_fact_ids": [
+        "SUP-ACCESS.scope",
+        "SUP-ACCESS.approval",
+        "SUP-ACCESS.readonly",
+        "SUP-ACCESS.audit"
+      ]
+    },
+    {
+      "id": "Q30",
+      "query": "How long may temporary support access remain active, and does revocation stop it earlier?",
+      "kind": "decision",
+      "required_fact_ids": [
+        "SUP-ACCESS.duration",
+        "SUP-ACCESS.approval",
+        "SUP-ACCESS.source"
+      ]
+    },
+    {
+      "id": "Q31",
+      "query": "Does an external purchase of exactly EUR 10000 require manager approval before release?",
+      "kind": "decision",
+      "required_fact_ids": [
+        "ERP-APP.scope",
+        "ERP-APP.threshold",
+        "ERP-APP.release",
+        "ERP-APP.exception"
+      ]
+    },
+    {
+      "id": "Q32",
+      "query": "May the EUR purchase approval threshold be applied directly to another currency or an internal transfer?",
+      "kind": "decision",
+      "required_fact_ids": [
+        "ERP-APP.threshold",
+        "ERP-APP.exception",
+        "ERP-APP.currency"
+      ]
+    },
+    {
+      "id": "Q33",
+      "query": "Which delivery-condition mapping wins when an approved migration correction exists?",
+      "kind": "decision",
+      "required_fact_ids": [
+        "ERP-MAP.scope",
+        "ERP-MAP.mapping",
+        "ERP-MAP.priority"
+      ]
+    },
+    {
+      "id": "Q34",
+      "query": "May an unmapped delivery condition become blank or use the mapping from a different sales organization?",
+      "kind": "decision",
+      "required_fact_ids": [
+        "ERP-MAP.scope",
+        "ERP-MAP.unknown",
+        "ERP-MAP.other"
+      ]
+    },
+    {
+      "id": "Q35",
+      "query": "Can a posting to a closed accounting period use an approved temporary exception?",
+      "kind": "decision",
+      "required_fact_ids": [
+        "ERP-CLOSE.closed",
+        "ERP-CLOSE.exception",
+        "ERP-CLOSE.expiry",
+        "ERP-CLOSE.audit"
+      ]
+    },
+    {
+      "id": "Q36",
+      "query": "Is a temporary accounting posting exception still valid at its exact expiry timestamp?",
+      "kind": "decision",
+      "required_fact_ids": [
+        "ERP-CLOSE.scope",
+        "ERP-CLOSE.expiry",
+        "ERP-CLOSE.exception"
+      ]
+    },
+    {
+      "id": "Q37",
+      "query": "Why does the physical-goods return window start at delivery rather than payment?",
+      "kind": "explanation",
+      "required_fact_ids": [
+        "COM-RET.start",
+        "COM-RET.rationale"
+      ]
+    },
+    {
+      "id": "Q38",
+      "query": "Explain why the API limit is per workspace, with an example involving two users.",
+      "kind": "explanation",
+      "required_fact_ids": [
+        "SAS-LIMIT.scope",
+        "SAS-LIMIT.rationale",
+        "SAS-LIMIT.example"
+      ]
+    },
+    {
+      "id": "Q39",
+      "query": "Why should live analytics retention and backup expiry be documented separately?",
+      "kind": "explanation",
+      "required_fact_ids": [
+        "DAT-BACK.rationale",
+        "DAT-RET.backup",
+        "DAT-BACK.retention"
+      ]
+    },
+    {
+      "id": "Q40",
+      "query": "Explain why webhook retries need idempotency and show the different-payload conflict example.",
+      "kind": "explanation",
+      "required_fact_ids": [
+        "INT-RETRY.rationale",
+        "INT-KEY.example",
+        "INT-KEY.conflict"
+      ]
+    },
+    {
+      "id": "Q41",
+      "query": "Why does a support access role not give unrestricted customer-data access?",
+      "kind": "explanation",
+      "required_fact_ids": [
+        "SUP-ACCESS.rationale",
+        "SUP-ACCESS.readonly",
+        "SUP-ACCESS.duration"
+      ]
+    },
+    {
+      "id": "Q42",
+      "query": "Why must a temporary accounting exception keep its named scope and expiry?",
+      "kind": "explanation",
+      "required_fact_ids": [
+        "ERP-CLOSE.rationale",
+        "ERP-CLOSE.exception",
+        "ERP-CLOSE.expiry"
+      ]
+    }
+  ]
+}

@@ -1,12 +1,12 @@
 ---
 layout: default
-title: "Codex Pilot Operating Model — Context, Runtime, Evidence, and Accountability"
-description: "An architect's practical guide to converting a qualified software delivery opportunity into a bounded, reviewable Codex pilot, with a fictional SAP/ABAP case and evidence gates."
+title: "Codex Pilot Operating Model — Context, Evidence, and Accountability"
+description: "Turn a software delivery opportunity into a bounded, reviewable Codex pilot with clear responsibilities, evidence gates, and a fictional SAP/ABAP case."
 permalink: /labs/business-ai/software-delivery-discovery/operating-model/
 status: reviewed
 verified: false
-robots: index,follow
-sitemap: true
+robots: noindex,follow
+sitemap: false
 last_modified_at: 2026-11-26
 tags: [enterprise-ai, codex, software-delivery, operating-model, governance, sap, architecture]
 ---

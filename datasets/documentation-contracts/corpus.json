@@ -1,0 +1,901 @@
+{
+  "schema_version": "1.0",
+  "synthetic": true,
+  "description": "Hand-authored fictional policy records for exact evidence-retention experiments. No client data, legal guidance, or standard SAP behaviour is represented.",
+  "records": [
+    {
+      "id": "COM-RET",
+      "domain": "commerce",
+      "title": "Physical goods return window",
+      "owner": "Returns operations",
+      "status": "approved",
+      "effective_from": "2026-11-01",
+      "source": {
+        "id": "SYN-COM-RET",
+        "revision": "3"
+      },
+      "context": {
+        "purpose": "This policy explains when a customer may return a physical item bought through the demonstration shop. The support team uses the delivery date and the condition of the item when opening a return.",
+        "rationale": "The window starts at delivery rather than payment because shipping times vary. Exceptions need to remain visible when an agent gives a short answer. This is a fictional shop policy, not a statement of consumer law.",
+        "example": "An unused item delivered on 1 November can be requested for return on day 30. A personalized item follows a separate review route even when the request is inside the window."
+      },
+      "facts": [
+        {
+          "id": "COM-RET.scope",
+          "kind": "scope",
+          "text": "This rule covers physical goods sold by the demonstration shop in the EU.",
+          "critical": true
+        },
+        {
+          "id": "COM-RET.window",
+          "kind": "condition",
+          "text": "Accept return requests received within 30 calendar days of delivery, including day 30.",
+          "critical": true
+        },
+        {
+          "id": "COM-RET.condition",
+          "kind": "condition",
+          "text": "The item must be unused and include its original accessories.",
+          "critical": true
+        },
+        {
+          "id": "COM-RET.exception",
+          "kind": "exception",
+          "text": "Personalized items require manual review and must not be auto-approved.",
+          "critical": true
+        },
+        {
+          "id": "COM-RET.start",
+          "kind": "unit",
+          "text": "Count days from confirmed delivery, not the order or payment date.",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "COM-REF",
+      "domain": "commerce",
+      "title": "Refund execution after a return",
+      "owner": "Payments operations",
+      "status": "approved",
+      "effective_from": "2026-11-01",
+      "source": {
+        "id": "SYN-COM-REF",
+        "revision": "1"
+      },
+      "context": {
+        "purpose": "A return approval and a money movement are separate steps. This rule describes what the demonstration shop does after the warehouse accepts a returned item.",
+        "rationale": "A promised payment date can mislead customers if the warehouse has not inspected the item. Keeping the acceptance event separate from the customer request helps support explain the current state.",
+        "example": "The warehouse accepts a return on Monday. The payment team schedules the refund within five business days; a fraud review can suspend that schedule."
+      },
+      "facts": [
+        {
+          "id": "COM-REF.scope",
+          "kind": "scope",
+          "text": "This rule covers refunds for accepted physical-goods returns.",
+          "critical": true
+        },
+        {
+          "id": "COM-REF.trigger",
+          "kind": "condition",
+          "text": "Start the refund clock only after warehouse acceptance of the return.",
+          "critical": true
+        },
+        {
+          "id": "COM-REF.period",
+          "kind": "unit",
+          "text": "Issue the refund within 5 business days after warehouse acceptance.",
+          "critical": true
+        },
+        {
+          "id": "COM-REF.method",
+          "kind": "rule",
+          "text": "Refund to the original payment method.",
+          "critical": true
+        },
+        {
+          "id": "COM-REF.exception",
+          "kind": "exception",
+          "text": "An active fraud review suspends the refund clock until release.",
+          "critical": true
+        },
+        {
+          "id": "COM-REF.dependency",
+          "kind": "dependency",
+          "text": "Return eligibility is governed by COM-RET.",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "COM-SHIP",
+      "domain": "commerce",
+      "title": "Free shipping threshold",
+      "owner": "Fulfilment operations",
+      "status": "approved",
+      "effective_from": "2026-11-01",
+      "source": {
+        "id": "SYN-COM-SHIP",
+        "revision": "1"
+      },
+      "context": {
+        "purpose": "The demonstration shop displays a free-shipping offer during checkout. The offer is computed after discounts so the customer sees the same basket amount that checkout evaluates.",
+        "rationale": "Using an exact inclusive threshold prevents inconsistent boundary decisions. The island exception is part of the offer and must remain attached to the headline threshold.",
+        "example": "A discounted basket of exactly EUR 75 qualifies for free shipping on a mainland route. A EUR 75 basket with an island destination does not qualify automatically."
+      },
+      "facts": [
+        {
+          "id": "COM-SHIP.scope",
+          "kind": "scope",
+          "text": "This offer covers mainland EU delivery routes for physical goods.",
+          "critical": true
+        },
+        {
+          "id": "COM-SHIP.threshold",
+          "kind": "condition",
+          "text": "Free shipping applies when the basket value after discounts is >= 75 EUR.",
+          "critical": true
+        },
+        {
+          "id": "COM-SHIP.unit",
+          "kind": "unit",
+          "text": "Use EUR and exclude gift-card purchases from the qualifying basket value.",
+          "critical": true
+        },
+        {
+          "id": "COM-SHIP.exception",
+          "kind": "exception",
+          "text": "Island destinations require a separate shipping quote.",
+          "critical": true
+        },
+        {
+          "id": "COM-SHIP.boundary",
+          "kind": "rule",
+          "text": "A qualifying basket of exactly 75 EUR receives free shipping.",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "SAS-LIMIT",
+      "domain": "saas",
+      "title": "Workspace API rate limit",
+      "owner": "API platform team",
+      "status": "approved",
+      "effective_from": "2026-11-01",
+      "source": {
+        "id": "SYN-SAS-LIMIT",
+        "revision": "1"
+      },
+      "context": {
+        "purpose": "The demonstration SaaS service limits API traffic by workspace. The rule helps customers design retries and prevents one workspace from consuming another workspace’s capacity.",
+        "rationale": "The unit of enforcement is the workspace, not the user. A short summary that keeps only a request number can lead engineers to multiply the allowance incorrectly across users.",
+        "example": "Two users in one workspace share the same limit. A rate-limit response includes a retry delay that both clients should respect."
+      },
+      "facts": [
+        {
+          "id": "SAS-LIMIT.scope",
+          "kind": "scope",
+          "text": "This limit applies to the standard plan and is shared by all users in one workspace.",
+          "critical": true
+        },
+        {
+          "id": "SAS-LIMIT.limit",
+          "kind": "condition",
+          "text": "Allow at most 120 requests per rolling 60-second window per workspace.",
+          "critical": true
+        },
+        {
+          "id": "SAS-LIMIT.response",
+          "kind": "rule",
+          "text": "Return HTTP 429 when the workspace limit is exceeded.",
+          "critical": true
+        },
+        {
+          "id": "SAS-LIMIT.retry",
+          "kind": "exception",
+          "text": "Clients must respect Retry-After and must not retry immediately.",
+          "critical": true
+        },
+        {
+          "id": "SAS-LIMIT.exception",
+          "kind": "exception",
+          "text": "Enterprise plans use the separately agreed workspace limit.",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "SAS-INV",
+      "domain": "saas",
+      "title": "Workspace invitation expiry",
+      "owner": "Identity product team",
+      "status": "approved",
+      "effective_from": "2026-11-01",
+      "source": {
+        "id": "SYN-SAS-INV",
+        "revision": "1"
+      },
+      "context": {
+        "purpose": "An administrator can invite a person to a demonstration workspace. The invitation is a time-limited capability and should not remain valid indefinitely.",
+        "rationale": "The expiration boundary is strict: a request at the expiration timestamp is rejected. Resending an invitation does not extend the old link because more than one valid link makes support and revocation harder.",
+        "example": "A link issued at 12:00 UTC expires at 12:00 UTC two days later. A newly issued invitation invalidates the previous link immediately."
+      },
+      "facts": [
+        {
+          "id": "SAS-INV.scope",
+          "kind": "scope",
+          "text": "This rule covers invitations to demonstration SaaS workspaces.",
+          "critical": true
+        },
+        {
+          "id": "SAS-INV.expiry",
+          "kind": "condition",
+          "text": "An invitation is valid only while current_time < issued_at + 48 hours.",
+          "critical": true
+        },
+        {
+          "id": "SAS-INV.clock",
+          "kind": "unit",
+          "text": "Evaluate invitation timestamps in UTC.",
+          "critical": true
+        },
+        {
+          "id": "SAS-INV.resend",
+          "kind": "rule",
+          "text": "Issuing a replacement invitation revokes every earlier invitation for that email and workspace.",
+          "critical": true
+        },
+        {
+          "id": "SAS-INV.exception",
+          "kind": "exception",
+          "text": "A suspended workspace must not accept invitations even before expiry.",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "SAS-EXPORT",
+      "domain": "saas",
+      "title": "Workspace data export",
+      "owner": "Data product team",
+      "status": "approved",
+      "effective_from": "2026-11-01",
+      "source": {
+        "id": "SYN-SAS-EXPORT",
+        "revision": "1"
+      },
+      "context": {
+        "purpose": "Workspace administrators may request a data export for their own tenant. The export contains customer-visible data but excludes operational secrets.",
+        "rationale": "The authorization check and the export scope must travel together. A compressed instruction that mentions only administrator access can omit the tenant boundary or the exclusion of secrets.",
+        "example": "An administrator from workspace A may export A. The same administrator cannot export workspace B without a role in B, and access tokens never appear in the export."
+      },
+      "facts": [
+        {
+          "id": "SAS-EXPORT.scope",
+          "kind": "scope",
+          "text": "An export may contain data from exactly one requested workspace.",
+          "critical": true
+        },
+        {
+          "id": "SAS-EXPORT.role",
+          "kind": "condition",
+          "text": "The requester must be an active administrator of that workspace.",
+          "critical": true
+        },
+        {
+          "id": "SAS-EXPORT.exclude",
+          "kind": "exception",
+          "text": "Exclude access tokens, password hashes, and other authentication secrets.",
+          "critical": true
+        },
+        {
+          "id": "SAS-EXPORT.retention",
+          "kind": "unit",
+          "text": "Delete the generated export file 24 hours after creation.",
+          "critical": true
+        },
+        {
+          "id": "SAS-EXPORT.link",
+          "kind": "rule",
+          "text": "An export download link is single-use and bound to the requesting administrator.",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "DAT-RET",
+      "domain": "data-operations",
+      "title": "Analytics event retention",
+      "owner": "Analytics governance team",
+      "status": "approved",
+      "effective_from": "2026-11-01",
+      "source": {
+        "id": "SYN-DAT-RET",
+        "revision": "1"
+      },
+      "context": {
+        "purpose": "This fictional retention schedule applies to a demonstration analytics event store. It is a configuration requirement for the experiment and does not describe a legal obligation.",
+        "rationale": "Operational schedules distinguish a retention threshold from a guarantee of immediate deletion. The legal-hold exception is critical because it changes the permitted action even when the age threshold has passed.",
+        "example": "An event older than 90 days enters the next daily deletion batch. An event subject to an active hold remains until the hold is explicitly released."
+      },
+      "facts": [
+        {
+          "id": "DAT-RET.scope",
+          "kind": "scope",
+          "text": "This schedule covers raw analytics events in the demonstration production event store.",
+          "critical": true
+        },
+        {
+          "id": "DAT-RET.age",
+          "kind": "condition",
+          "text": "Queue events for deletion when their event timestamp is older than 90 days.",
+          "critical": true
+        },
+        {
+          "id": "DAT-RET.schedule",
+          "kind": "unit",
+          "text": "Run the deletion batch once per day at 02:00 UTC.",
+          "critical": true
+        },
+        {
+          "id": "DAT-RET.exception",
+          "kind": "exception",
+          "text": "Do not delete events covered by an active legal hold.",
+          "critical": true
+        },
+        {
+          "id": "DAT-RET.backup",
+          "kind": "dependency",
+          "text": "Backup expiry is controlled separately by DAT-BACK.",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "DAT-BACK",
+      "domain": "data-operations",
+      "title": "Analytics backup recovery",
+      "owner": "Data reliability team",
+      "status": "approved",
+      "effective_from": "2026-11-01",
+      "source": {
+        "id": "SYN-DAT-BACK",
+        "revision": "1"
+      },
+      "context": {
+        "purpose": "A backup copy is not the same object as the live analytics store. The demonstration recovery policy records how long snapshots remain available and who may request a restoration.",
+        "rationale": "Deleting a live event does not instantly remove every backup copy. Keeping these responsibilities explicit prevents a retention summary from promising a stronger deletion outcome than the system can support.",
+        "example": "A verified restore request may select an available snapshot from the last fourteen days. Restored data is isolated until the owner validates the result."
+      },
+      "facts": [
+        {
+          "id": "DAT-BACK.scope",
+          "kind": "scope",
+          "text": "This rule covers daily snapshots of the demonstration analytics event store.",
+          "critical": true
+        },
+        {
+          "id": "DAT-BACK.retention",
+          "kind": "unit",
+          "text": "Retain each backup snapshot for 14 calendar days.",
+          "critical": true
+        },
+        {
+          "id": "DAT-BACK.approval",
+          "kind": "condition",
+          "text": "Restoration requires approval from the data owner and the incident lead.",
+          "critical": true
+        },
+        {
+          "id": "DAT-BACK.isolation",
+          "kind": "rule",
+          "text": "Restore into an isolated environment before any production replacement.",
+          "critical": true
+        },
+        {
+          "id": "DAT-BACK.exception",
+          "kind": "exception",
+          "text": "A failed integrity check blocks restoration even when approvals exist.",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "DAT-QUAL",
+      "domain": "data-operations",
+      "title": "Daily dataset publication gate",
+      "owner": "Data quality team",
+      "status": "approved",
+      "effective_from": "2026-11-01",
+      "source": {
+        "id": "SYN-DAT-QUAL",
+        "revision": "1"
+      },
+      "context": {
+        "purpose": "The demonstration pipeline publishes a customer dataset once daily. This gate checks both missing mandatory identifiers and late-arriving source data before the dataset becomes available.",
+        "rationale": "Two conditions must pass together. A single quality percentage does not establish freshness, and fresh data can still contain invalid identifiers.",
+        "example": "A dataset with 0.4 percent missing identifiers and a source arrival of 03:30 UTC passes the stated thresholds. A dataset arriving after 04:00 UTC waits for review."
+      },
+      "facts": [
+        {
+          "id": "DAT-QUAL.scope",
+          "kind": "scope",
+          "text": "This gate covers the daily customer dataset in the demonstration warehouse.",
+          "critical": true
+        },
+        {
+          "id": "DAT-QUAL.nulls",
+          "kind": "condition",
+          "text": "Missing mandatory identifiers must be <= 0.5 percent of rows.",
+          "critical": true
+        },
+        {
+          "id": "DAT-QUAL.freshness",
+          "kind": "condition",
+          "text": "The source arrival timestamp must be <= 04:00 UTC on the publication day.",
+          "critical": true
+        },
+        {
+          "id": "DAT-QUAL.joint",
+          "kind": "rule",
+          "text": "Publish only when both the identifier check and the source-arrival check pass.",
+          "critical": true
+        },
+        {
+          "id": "DAT-QUAL.exception",
+          "kind": "exception",
+          "text": "Any schema-breaking change requires review even when both numerical checks pass.",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "INT-RETRY",
+      "domain": "integration",
+      "title": "Outbound webhook retries",
+      "owner": "Integration reliability team",
+      "status": "approved",
+      "effective_from": "2026-11-01",
+      "source": {
+        "id": "SYN-INT-RETRY",
+        "revision": "1"
+      },
+      "context": {
+        "purpose": "The demonstration webhook sender retries a limited set of failures. The receiver may have processed a request even when the sender did not receive a response.",
+        "rationale": "Retry rules therefore need both a failure condition and an idempotency requirement. Broad language such as retry on failure can create duplicate business events or repeated unauthorized requests.",
+        "example": "An HTTP 503 response permits another attempt. An HTTP 401 response stops automatic retry and opens a credential investigation."
+      },
+      "facts": [
+        {
+          "id": "INT-RETRY.scope",
+          "kind": "scope",
+          "text": "This policy covers outbound business-event webhooks in the demonstration integration service.",
+          "critical": true
+        },
+        {
+          "id": "INT-RETRY.codes",
+          "kind": "condition",
+          "text": "Retry network timeouts and HTTP 429, 502, 503, or 504 responses.",
+          "critical": true
+        },
+        {
+          "id": "INT-RETRY.attempts",
+          "kind": "unit",
+          "text": "Allow at most 5 delivery attempts including the initial attempt.",
+          "critical": true
+        },
+        {
+          "id": "INT-RETRY.exclude",
+          "kind": "exception",
+          "text": "Do not automatically retry HTTP 400, 401, 403, or 404 responses.",
+          "critical": true
+        },
+        {
+          "id": "INT-RETRY.idempotency",
+          "kind": "dependency",
+          "text": "Reuse the same idempotency key across retries as required by INT-KEY.",
+          "critical": true
+        },
+        {
+          "id": "INT-RETRY.delay",
+          "kind": "rule",
+          "text": "Use the larger of the configured backoff and any valid Retry-After value.",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "INT-KEY",
+      "domain": "integration",
+      "title": "Webhook idempotency keys",
+      "owner": "Integration platform team",
+      "status": "approved",
+      "effective_from": "2026-11-01",
+      "source": {
+        "id": "SYN-INT-KEY",
+        "revision": "1"
+      },
+      "context": {
+        "purpose": "The demonstration webhook receiver stores a key for each accepted event. Repeated requests with the same key should not create a second business effect.",
+        "rationale": "The key is scoped to a tenant and operation. Reusing a key with a different payload is a conflict, not a safe repeat, because the receiver cannot know which intended operation is correct.",
+        "example": "A retry with the original payload returns the stored outcome. The same key paired with an altered quantity returns a conflict response."
+      },
+      "facts": [
+        {
+          "id": "INT-KEY.scope",
+          "kind": "scope",
+          "text": "Idempotency keys are unique within the tenant and operation pair.",
+          "critical": true
+        },
+        {
+          "id": "INT-KEY.retention",
+          "kind": "unit",
+          "text": "Retain the key and stored outcome for 72 hours after first acceptance.",
+          "critical": true
+        },
+        {
+          "id": "INT-KEY.repeat",
+          "kind": "rule",
+          "text": "A matching key with an identical payload returns the stored outcome without repeating the business effect.",
+          "critical": true
+        },
+        {
+          "id": "INT-KEY.conflict",
+          "kind": "exception",
+          "text": "A matching key with a different payload returns HTTP 409 and must not be executed.",
+          "critical": true
+        },
+        {
+          "id": "INT-KEY.expiry",
+          "kind": "exception",
+          "text": "A request after the key-retention window requires application-level duplicate handling.",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "INT-SCHEMA",
+      "domain": "integration",
+      "title": "Event schema compatibility",
+      "owner": "Event platform team",
+      "status": "approved",
+      "effective_from": "2026-11-01",
+      "source": {
+        "id": "SYN-INT-SCHEMA",
+        "revision": "1"
+      },
+      "context": {
+        "purpose": "The demonstration event contract separates additive changes from changes that break existing consumers. Consumers can adopt an optional field at different times.",
+        "rationale": "An interface may remain syntactically valid while changing business meaning. This narrow contract describes structural compatibility only, and a meaning change still needs an owner review.",
+        "example": "Adding an optional tracking note is compatible. Renaming a required customer identifier creates a new major schema version."
+      },
+      "facts": [
+        {
+          "id": "INT-SCHEMA.scope",
+          "kind": "scope",
+          "text": "This policy covers published event schemas in the demonstration event catalogue.",
+          "critical": true
+        },
+        {
+          "id": "INT-SCHEMA.additive",
+          "kind": "rule",
+          "text": "Adding an optional field is allowed within the current major version.",
+          "critical": true
+        },
+        {
+          "id": "INT-SCHEMA.breaking",
+          "kind": "condition",
+          "text": "Removing or renaming a required field requires a new major version.",
+          "critical": true
+        },
+        {
+          "id": "INT-SCHEMA.meaning",
+          "kind": "exception",
+          "text": "A change in field meaning requires owner review even when the schema shape is unchanged.",
+          "critical": true
+        },
+        {
+          "id": "INT-SCHEMA.coexist",
+          "kind": "unit",
+          "text": "Keep the previous major version available for at least 30 calendar days after the new version is published.",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "SUP-P1",
+      "domain": "support",
+      "title": "Critical service incident escalation",
+      "owner": "Incident command team",
+      "status": "approved",
+      "effective_from": "2026-11-01",
+      "source": {
+        "id": "SYN-SUP-P1",
+        "revision": "1"
+      },
+      "context": {
+        "purpose": "This demonstration support rule defines the response to a confirmed production outage. It separates the response target from a promise to restore service.",
+        "rationale": "A response timer begins with confirmation rather than the creation of an unverified ticket. Sandbox incidents belong to another service expectation and should not enter the production escalation route.",
+        "example": "A confirmed complete production outage at 10:00 UTC needs an incident-lead acknowledgement by 10:15 UTC. A sandbox-only issue does not enter this route."
+      },
+      "facts": [
+        {
+          "id": "SUP-P1.scope",
+          "kind": "scope",
+          "text": "This rule covers a confirmed complete outage of the demonstration production service.",
+          "critical": true
+        },
+        {
+          "id": "SUP-P1.target",
+          "kind": "unit",
+          "text": "The incident lead must acknowledge the incident within 15 minutes after confirmation.",
+          "critical": true
+        },
+        {
+          "id": "SUP-P1.escalate",
+          "kind": "rule",
+          "text": "Escalate to the backup incident lead if acknowledgement is missing at 15 minutes.",
+          "critical": true
+        },
+        {
+          "id": "SUP-P1.exclude",
+          "kind": "exception",
+          "text": "Sandbox-only incidents do not use this critical-production escalation route.",
+          "critical": true
+        },
+        {
+          "id": "SUP-P1.limit",
+          "kind": "exception",
+          "text": "The acknowledgement target is not a service-restoration deadline.",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "SUP-COMM",
+      "domain": "support",
+      "title": "Incident customer updates",
+      "owner": "Customer operations team",
+      "status": "approved",
+      "effective_from": "2026-11-01",
+      "source": {
+        "id": "SYN-SUP-COMM",
+        "revision": "1"
+      },
+      "context": {
+        "purpose": "The demonstration support team sends a periodic status update during an active critical incident. A useful update states what is known, what remains uncertain, and when the next update is due.",
+        "rationale": "An empty promise to update soon is hard to audit. A scheduled update remains useful even when there is no new technical finding, provided uncertainty is explicit.",
+        "example": "After the first confirmed incident notice, the team issues an update at least every thirty minutes until recovery is confirmed."
+      },
+      "facts": [
+        {
+          "id": "SUP-COMM.scope",
+          "kind": "scope",
+          "text": "This cadence covers active critical incidents handled under SUP-P1.",
+          "critical": true
+        },
+        {
+          "id": "SUP-COMM.cadence",
+          "kind": "unit",
+          "text": "Publish a customer status update at least every 30 minutes while the incident remains active.",
+          "critical": true
+        },
+        {
+          "id": "SUP-COMM.unknown",
+          "kind": "rule",
+          "text": "State unknowns explicitly and avoid an unsupported recovery estimate.",
+          "critical": true
+        },
+        {
+          "id": "SUP-COMM.privacy",
+          "kind": "exception",
+          "text": "Do not include customer identifiers or internal authentication details in public updates.",
+          "critical": true
+        },
+        {
+          "id": "SUP-COMM.stop",
+          "kind": "condition",
+          "text": "Stop the active-incident cadence only after recovery has been confirmed.",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "SUP-ACCESS",
+      "domain": "support",
+      "title": "Temporary support access",
+      "owner": "Service security team",
+      "status": "approved",
+      "effective_from": "2026-11-01",
+      "source": {
+        "id": "SYN-SUP-ACCESS",
+        "revision": "1"
+      },
+      "context": {
+        "purpose": "The demonstration support process allows short-lived diagnostic access when an authorized customer owner approves it. Access should be narrow enough to investigate the reported issue.",
+        "rationale": "A support role does not imply unrestricted access to customer data. The time limit, the owner’s approval, and the action log are part of one authorization decision.",
+        "example": "A support engineer receives read-only access for two hours after approval. Writing customer data requires a separate approved change."
+      },
+      "facts": [
+        {
+          "id": "SUP-ACCESS.scope",
+          "kind": "scope",
+          "text": "This rule covers temporary support access to one named customer workspace.",
+          "critical": true
+        },
+        {
+          "id": "SUP-ACCESS.approval",
+          "kind": "condition",
+          "text": "Access requires approval from an authorized owner of that workspace.",
+          "critical": true
+        },
+        {
+          "id": "SUP-ACCESS.duration",
+          "kind": "unit",
+          "text": "Temporary access expires after 2 hours or earlier revocation.",
+          "critical": true
+        },
+        {
+          "id": "SUP-ACCESS.readonly",
+          "kind": "exception",
+          "text": "Access is read-only; customer-data writes require a separate approved change.",
+          "critical": true
+        },
+        {
+          "id": "SUP-ACCESS.audit",
+          "kind": "rule",
+          "text": "Record every support access session in the audit log.",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "ERP-APP",
+      "domain": "erp",
+      "title": "Purchase approval threshold",
+      "owner": "Purchasing process owner",
+      "status": "approved",
+      "effective_from": "2026-11-01",
+      "source": {
+        "id": "SYN-ERP-APP",
+        "revision": "4"
+      },
+      "context": {
+        "purpose": "This fictional enterprise purchasing rule determines when an external purchase needs a manager approval. It is an example contract and does not describe standard SAP behaviour.",
+        "rationale": "The threshold is inclusive and uses the net purchase value. Currency and internal-order exceptions must stay attached to the rule when a short context is prepared.",
+        "example": "An external EUR 10,000 net purchase needs approval. An internal transfer follows the internal movement process even when its value exceeds the threshold."
+      },
+      "facts": [
+        {
+          "id": "ERP-APP.scope",
+          "kind": "scope",
+          "text": "This rule covers external EUR purchase orders in the demonstration company.",
+          "critical": true
+        },
+        {
+          "id": "ERP-APP.threshold",
+          "kind": "condition",
+          "text": "Manager approval is required when the net purchase value is >= 10000 EUR.",
+          "critical": true
+        },
+        {
+          "id": "ERP-APP.exception",
+          "kind": "exception",
+          "text": "Internal transfer orders are exempt from this external-purchase approval rule.",
+          "critical": true
+        },
+        {
+          "id": "ERP-APP.currency",
+          "kind": "exception",
+          "text": "A purchase in another currency requires conversion review before applying the threshold.",
+          "critical": true
+        },
+        {
+          "id": "ERP-APP.release",
+          "kind": "rule",
+          "text": "Do not release a qualifying purchase until approval is recorded.",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "ERP-MAP",
+      "domain": "erp",
+      "title": "Customer delivery-condition mapping",
+      "owner": "Master data process owner",
+      "status": "approved",
+      "effective_from": "2026-11-01",
+      "source": {
+        "id": "SYN-ERP-MAP",
+        "revision": "1"
+      },
+      "context": {
+        "purpose": "The demonstration inbound mapping chooses a delivery condition for one sales organization. Rules from another organization should not overwrite that organization’s values.",
+        "rationale": "Mapping precedence is meaningful business knowledge. A generic conversion table can give the wrong result when a migration correction has a higher priority or a source value is unknown.",
+        "example": "A source value of EXPRESS maps to D7 in organization SYN1. A formally approved migration correction takes priority over that default."
+      },
+      "facts": [
+        {
+          "id": "ERP-MAP.scope",
+          "kind": "scope",
+          "text": "This mapping covers inbound customer records for demonstration sales organization SYN1.",
+          "critical": true
+        },
+        {
+          "id": "ERP-MAP.mapping",
+          "kind": "rule",
+          "text": "Map source delivery condition EXPRESS to target value D7.",
+          "critical": true
+        },
+        {
+          "id": "ERP-MAP.priority",
+          "kind": "condition",
+          "text": "An approved migration correction overrides the default source-to-target mapping.",
+          "critical": true
+        },
+        {
+          "id": "ERP-MAP.unknown",
+          "kind": "exception",
+          "text": "An unmapped source value must be flagged for review and must not silently become blank.",
+          "critical": true
+        },
+        {
+          "id": "ERP-MAP.other",
+          "kind": "exception",
+          "text": "Do not apply this mapping to any other sales organization.",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "ERP-CLOSE",
+      "domain": "erp",
+      "title": "Accounting-period posting gate",
+      "owner": "Finance process owner",
+      "status": "approved",
+      "effective_from": "2026-11-01",
+      "source": {
+        "id": "SYN-ERP-CLOSE",
+        "revision": "1"
+      },
+      "context": {
+        "purpose": "The demonstration posting gate checks both the accounting period and the status of a temporary exception. A closed period is a process state, not a missing date to be guessed.",
+        "rationale": "An exception has a named scope and an expiry timestamp. Keeping those limits explicit prevents an old exception from becoming a permanent way around the posting control.",
+        "example": "A posting to a closed period is blocked unless a current approved exception names that period and company. An expired exception does not permit posting."
+      },
+      "facts": [
+        {
+          "id": "ERP-CLOSE.scope",
+          "kind": "scope",
+          "text": "This gate covers postings to the demonstration company accounting periods.",
+          "critical": true
+        },
+        {
+          "id": "ERP-CLOSE.closed",
+          "kind": "rule",
+          "text": "Block postings to a closed accounting period.",
+          "critical": true
+        },
+        {
+          "id": "ERP-CLOSE.exception",
+          "kind": "exception",
+          "text": "An approved temporary exception permits only the named company and period.",
+          "critical": true
+        },
+        {
+          "id": "ERP-CLOSE.expiry",
+          "kind": "condition",
+          "text": "The exception is valid only while posting_time < exception_expires_at.",
+          "critical": true
+        },
+        {
+          "id": "ERP-CLOSE.audit",
+          "kind": "rule",
+          "text": "Every posting using an exception must retain the exception reference.",
+          "critical": true
+        }
+      ]
+    }
+  ]
+}

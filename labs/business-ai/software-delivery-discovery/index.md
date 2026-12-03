@@ -1,12 +1,12 @@
 ---
 layout: default
 title: "Qualifying AI for Software Delivery — From Friction to a Testable Task"
-description: "An evidence-led discovery playbook for identifying real software delivery bottlenecks, checking AI coding fit, and defining a verifiable first engineering task with SAP examples."
+description: "Find software delivery bottlenecks, assess AI coding fit, and define a verifiable first engineering task using a discovery playbook with SAP examples."
 permalink: /labs/business-ai/software-delivery-discovery/
 status: reviewed
 verified: false
-robots: index,follow
-sitemap: true
+robots: noindex,follow
+sitemap: false
 last_modified_at: 2026-11-26
 tags: [business-ai, discovery, software-delivery, codex, sap, presales]
 ---

@@ -824,6 +824,46 @@
         }
       ],
       "documentation_anchor": "search-filters"
+    },
+    {
+      "id": "documentation-contract-editor",
+      "title": "Documentation contract editor",
+      "status": "candidate",
+      "scope": "documentation research tool",
+      "intent": "Edit a bounded knowledge record, compare its projections, and inspect source changes.",
+      "selectors": [
+        ".dc-workbench",
+        ".dc-field",
+        ".dc-output",
+        ".dc-result"
+      ],
+      "source_files": [
+        "assets/css/documentation-contract-workbench.css",
+        "assets/js/documentation-contract-workbench.mjs",
+        "lab/documentation-contracts/index.html"
+      ],
+      "use_when": [
+        "A reader needs to inspect and edit a small explicit documentation contract."
+      ],
+      "avoid_when": [
+        "Displaying ordinary article prose.",
+        "Enforcing production authorization or approving a business policy."
+      ],
+      "accessibility": [
+        "Native labeled controls, visible keyboard focus, text errors and polite result announcements.",
+        "Facts and findings use text, not color alone."
+      ],
+      "responsive": [
+        "Two columns become one below 650px; text keeps its normal reading size.",
+        "Code wraps and scrolls inside its own region."
+      ],
+      "documentation_anchor": "documentation-contract-editor",
+      "examples": [
+        {
+          "source_file": "lab/documentation-contracts/index.html",
+          "route": "/lab/documentation-contracts/"
+        }
+      ]
     }
   ]
 }

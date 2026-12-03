@@ -59,6 +59,8 @@ This first release contains an executable experiment and a browser tool. It meas
 
 **Start here:** [Open the Documentation Workbench](/lab/documentation-workbench/) · [Inspect the experiment and source files](https://github.com/dkharlanau/dkharlanau.github.io/tree/main/datasets/documentation-research/v1) · [Read the raw results](/datasets/documentation-research/v1/results.json).
 
+**Related experiment:** [Documentation that can be checked](/research/executable-knowledge-architecture/) examines required evidence availability under shared lexical retrieval and fixed context budgets. Its [Documentation Contract Lab](/lab/documentation-contracts/) supports record editing and context inspection. It uses a separate corpus and evaluation protocol.
+
 ## 1. What useful documentation must let a reader do
 
 “Write better documentation” is too broad to guide a design. A better starting point is a task: explain why a decision was made, make a safe change, diagnose an incident or check an exception.

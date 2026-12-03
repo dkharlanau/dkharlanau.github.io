@@ -1,0 +1,24 @@
+/* Route-owned editor layout. Reading, tables and buttons use the shared system. */
+.dc-workbench { display: block; min-width: 0; max-width: var(--container-medium, 920px); margin-inline: auto; }
+.dc-workbench .note-header, .dc-workbench .dc-section > p { max-width: 68ch; }
+.dc-section { margin-block: var(--space-7, 48px); }
+.dc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5, 24px); }
+.dc-field { display: flex; flex-direction: column; gap: .5rem; margin-block: 1rem; min-width: 0; }
+.dc-field label, .dc-editor-label { font-weight: 600; }
+.dc-workbench select, .dc-workbench input, .dc-workbench textarea { font: inherit; color: var(--color-text, #1f242c); background: var(--color-bg, #fff); border: 1px solid var(--color-border, #e3e6ea); border-radius: var(--radius-sm, 4px); min-height: 44px; padding: .65rem; width: 100%; box-sizing: border-box; }
+.dc-workbench select { padding-right: 2rem; }
+.dc-workbench textarea { font-family: var(--font-mono, monospace); font-size: 1rem; line-height: 1.6; resize: vertical; margin-block: .5rem; }
+.dc-workbench details { margin-block: 1rem; }
+.dc-workbench summary { cursor: pointer; padding-block: .7rem; min-height: 44px; font-weight: 600; }
+.dc-workbench pre.dc-output { max-width: 100%; overflow: auto; font-size: .95rem; line-height: 1.65; max-height: 32rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.dc-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-block: 1.2rem; }
+.dc-budget { max-width: 20rem; }
+.dc-workbench .dc-note { color: var(--color-text-muted, #57606e); font-size: 1rem; }
+.dc-workbench .dc-result { margin-top: 1.2rem; }
+.dc-result p { margin-block: .4rem; }
+.dc-workbench [hidden] { display: none !important; }
+.dc-workbench :focus-visible { outline: 2px solid var(--color-accent, #1254f5); outline-offset: 3px; }
+.dc-workbench button:disabled { opacity: .65; cursor: not-allowed; }
+#dc-editor-error { color: var(--color-danger, #b3261e); }
+@media (max-width: 650px) { .dc-grid { grid-template-columns: 1fr; gap: 0; } .dc-actions > button { width: 100%; } }
+@media print { .dc-workbench button, .dc-workbench input[type="file"] { display: none; } .dc-workbench pre.dc-output { max-height: none; } }
