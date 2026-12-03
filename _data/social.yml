@@ -17,6 +17,12 @@ links:
     url: "https://www.credential.net/profile/dzmitryikharlanau546809/wallet"
     descriptor: "Digital credential wallet."
     icon: "A"
+  - id: google-partner-skills
+    label: "Google Cloud Partner Skills"
+    handle: "Google Cloud"
+    url: "https://partner.skills.google/public_profiles/7e34cf52-f611-49ca-b1e5-6ca810783f08"
+    descriptor: "Public Google Cloud partner learning profile."
+    icon: "G"
   - id: x
     label: "X"
     handle: "@dkharlanau"
