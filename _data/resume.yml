@@ -25,6 +25,7 @@ contact:
   linkedin: https://www.linkedin.com/in/dkharlanau
   credly: https://www.credly.com/users/d-kharlanau
   accredible: https://www.credential.net/profile/dzmitryikharlanau546809/wallet
+  google_partner_skills: https://partner.skills.google/public_profiles/7e34cf52-f611-49ca-b1e5-6ca810783f08
   twitter: https://x.com/dkharlanau
 links:
 - label: Website
@@ -35,6 +36,8 @@ links:
   url: https://www.credly.com/users/d-kharlanau
 - label: Accredible
   url: https://www.credential.net/profile/dzmitryikharlanau546809/wallet
+- label: Google Cloud Partner Skills
+  url: https://partner.skills.google/public_profiles/7e34cf52-f611-49ca-b1e5-6ca810783f08
 - label: EPAM Systems
   url: https://www.epam.com
 - label: X
@@ -316,6 +319,7 @@ schema:
   - https://www.linkedin.com/in/dkharlanau/
   - https://www.credly.com/users/d-kharlanau
   - https://www.credential.net/profile/dzmitryikharlanau546809/wallet
+  - https://partner.skills.google/public_profiles/7e34cf52-f611-49ca-b1e5-6ca810783f08
   - https://x.com/dkharlanau
   - https://hashnode.com/@dkharlanau
   - https://medium.com/@dkharlanau
