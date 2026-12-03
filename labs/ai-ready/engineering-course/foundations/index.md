@@ -177,6 +177,78 @@ Observed on 2 December 2026: 2,602 parameters; first and last training-step loss
 
 Sources checked 2 December 2026: [PyTorch 2.10 attention mask](https://docs.pytorch.org/docs/2.10/generated/torch.nn.MultiheadAttention.html), [cross-entropy loss](https://docs.pytorch.org/docs/2.10/generated/torch.nn.CrossEntropyLoss.html), [reproducibility](https://docs.pytorch.org/docs/2.10/notes/randomness.html) (updated 3 October 2025). This optional example measures actual training and inference of a small network, not pretrained model quality, provider latency, token billing or hardware capacity.
 
+#### 1.6.2 Optional deep dive: watch a pretrained model reuse its KV cache
+
+Suppose a migration assistant keeps the same prompt while it generates a reply. Does the runtime need to process every earlier token again? Compare two ways to produce six new token IDs from the same frozen pretrained model. This is a CPU inference experiment, not training or an answer-quality benchmark.
+
+Download [pretrained_probe.py](../pretrained_probe.py). The script uses SmolLM2-135M-Instruct, a 135-million-parameter model, with a [pinned checkpoint revision](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/tree/02e84e7cc564d9c3ca090f978a4da4698ccaac29). It verifies the published SHA-256 of the safetensors weight file before loading, disables remote code and uses a synthetic prompt. No API key or customer data is needed. The first run downloads about 269 MB of weights plus tokenizer and configuration files; installation needs network access and additional disk space for PyTorch.
+
+**Run it:** use Python 3.12 and an isolated environment. On macOS:
+
+~~~bash
+python3 -m venv .venv
+.venv/bin/python -m pip install torch==2.10.0 transformers==4.57.4
+.venv/bin/python pretrained_probe.py --self-test
+.venv/bin/python pretrained_probe.py > pretrained-report.json
+~~~
+
+On Windows PowerShell:
+
+~~~powershell
+py -3.12 -m venv .venv
+.venv\Scripts\python.exe -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+.venv\Scripts\python.exe -m pip install transformers==4.57.4
+.venv\Scripts\python.exe pretrained_probe.py --self-test
+.venv\Scripts\python.exe pretrained_probe.py > pretrained-report.json
+~~~
+
+The hosted experiment used Python 3.12.16, torch 2.10.0+cpu, Transformers 4.57.4 and two CPU threads. The top-level versions are pinned; the transitive dependencies are recorded in the hosted receipt, not fully locked.
+
+**Predict before running:** for N prompt tokens, what input width will each of the six forward calls have? Should the generated token IDs change when caching is enabled?
+
+Follow the control and data flow:
+
+~~~text
+Prompt → tokenizer + chat template → prompt IDs
+                    ↓
+Without cache: entire prefix → forward → last-position logits → argmax → append
+With cache:    prompt → forward → logits + past KV state → argmax
+                    ↓
+              new token + past KV state → forward → next logits + updated KV
+~~~
+
+Both paths keep the full logical prefix. The second path stores projected keys and values for earlier positions in each attention layer. On the next forward call it supplies only the last selected token with that saved state. The new query still attends to earlier keys; caching does not remove attention over the history. Model weights remain unchanged. This script selects argmax directly and forces six steps even if a normal chat runtime would stop earlier; it deliberately avoids conflating EOS handling or sampling policy with cache reuse.
+
+The first call sees the whole prompt in both paths. With no cache, the six widths are N, N+1, ..., N+5; with cache, they are N, 1, 1, 1, 1, 1. Their sums are 6N+15 and N+5. These count positions passed through the model, not FLOPs or bytes transferred.
+
+**Observed result:** [hosted run 47015410342](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47015410342), exact source [01d9d8a](https://github.com/dkharlanau/dkharlanau.github.io/commit/01d9d8a5c67a2f51a9b1c9576a28cce47a827f26), 3 December 2026 UTC. The synthetic prompt contained 49 token IDs after the chat template.
+
+| Measurement | Full prefix | KV cache |
+| --- | ---: | ---: |
+| Six input widths | 49, 50, 51, 52, 53, 54 | 49, 1, 1, 1, 1, 1 |
+| Total input positions | 309 | 54 |
+| First forward | 116 ms | 115 ms |
+| Sum of the next five steps | 748 ms | 164 ms |
+| Sum of six measured steps | 864 ms | 280 ms |
+| Output IDs | 11192, 335, 260, 1096, 2711, 28 | same six IDs |
+
+Both paths decoded to the same unfinished text, “Based on the information provided,”. That is not a migration verdict. The application must still refuse a confirmed mismatch without target evidence. The timings cover forward calls and greedy token selection, not tokenization, download, HTTP, queueing or end-to-end time to first token. This single run cannot establish a general speedup, memory requirement, provider throughput or numerical parity across hardware. Module 9 separates controlled performance measurements from workload simulation.
+
+**Break/fix:** in a disposable copy, replace the conditional one-token input with the entire prefix in the cached branch. The local fixture test must reject the input widths; restore the original and rerun the three tests. Do not run the broken path against a real model: combining the whole prefix with its old cache may duplicate positions or fail. The tests also reject a missing cache, an oversized generation budget and a changed weight digest. These are control-flow and integrity tests, not a test of all possible model outputs.
+
+**Transfer:** build a longer synthetic supplier-document prompt. Record its actual token count, predict the two width sequences and their sums, then run the two paths again with the same settings. Repeat with at least five paired runs and alternate path order before comparing median timings. Explain in English why the prompt cost is not removed by KV caching, why the cache consumes memory, and why the generated text cannot authorize a payment.
+
+Acceptance: three fixture tests pass; the negative width test fails before repair; your real report contains six finite positive step times per path and the predicted widths; you report token parity as an observation, not a guarantee. If the tokens differ, inspect the first differing position, dtype, model revision and cache contract rather than changing the acceptance test to hide the difference.
+
+<details>
+<summary>Hints and reference reasoning (after attempting)</summary>
+
+<p>For 49 prompt IDs the sums are 6 × 49 + 15 = 309 and 49 + 5 = 54. Longer prompts increase prefill work in both paths and increase the retained KV state. Cache reuse is useful for repeated autoregressive steps; it is not a reason to use an LLM for deterministic equality, or a free memory optimization. A cache can also be a poor trade-off when generation is very short or memory is already constrained. The fixture checks the sequence of forward input widths, while the real run checks actual token behavior. Neither replaces a task-quality eval.</p>
+
+</details>
+
+Sources checked 2 December 2026: [Transformers 4.57.0 cache explanation](https://huggingface.co/docs/transformers/v4.57.0/en/cache_explanation), [Transformers 4.57.4 package release](https://pypi.org/project/transformers/4.57.4/) and the [checkpoint weight file and digest](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/blob/02e84e7cc564d9c3ca090f978a4da4698ccaac29/model.safetensors).
+
 ### 1.7 Prove you can explain it
 
 Without looking at the lesson, give a 60-second answer in English: “What happens after my application sends a prompt, and why can a low-temperature model still be wrong?” Include tokens, logits, selection, cache and the application evidence boundary.
@@ -185,7 +257,7 @@ Return tomorrow and explain the difference between model weights and KV state. A
 
 Do not use an LLM to establish the equality of two known fields. In our project, normal code remains the authoritative comparator. The model can interpret a request and explain the verified result.
 
-**Source scope:** official versioned Tokenizers and Transformers references and the 2023 PagedAttention paper, checked 1 December 2026. The sample contains invented logits, byte encoding, seeded draws and an analytical cache estimate; no trained-model accuracy, speed or memory benchmark is claimed.
+**Source scope:** official versioned Tokenizers and Transformers references and the 2023 PagedAttention paper, checked 1 December 2026. The core sample contains invented logits, byte encoding, seeded draws and an analytical cache estimate. The optional deep dives separately report a trained tiny decoder and one measured pretrained CPU inference run; neither is a general accuracy, speed or memory benchmark.
 
 ## 2. Your first model application: HTTP 200 is not a business decision
 
