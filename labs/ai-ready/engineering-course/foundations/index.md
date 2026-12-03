@@ -1045,6 +1045,48 @@ For large datasets, replace the quadratic pair scan with indexed equivalence key
 
 Sources checked 3 December 2026 UTC: [OpenAI model optimization](https://developers.openai.com/api/docs/guides/model-optimization) and [evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices), living documentation. The grouping policy and local gate are course-specific, not provider requirements.
 
+#### 3.8.3 Optional lab — Freeze the evaluation before seeing the score
+
+After seeing a failed migration case, a developer changes the prompt. A reviewer also corrects an expected label. Both changes might be justified, but the new score no longer measures the original candidate against the original test. Keep the old experiment intact and give the next one a new identity.
+
+The reviewer needs two kinds of evidence: the exact candidate bytes and a commitment to the hidden cases. A commitment is a digest retained before evaluation. It makes a later change detectable against that retained value; it does not make a dataset secret or prove who ran the program.
+
+~~~text
+Developer: freeze runner + configuration + grader
+Reviewer: retain labeled cases + private random nonce
+                    -> retain commitment before run
+Frozen candidate -> test inputs only -> raw outputs
+Reviewer: verify bytes against original receipt -> grade
+~~~
+
+Download [freeze_eval.py](../freeze_eval.py) from the same course revision. It uses SHA-256 over three named byte strings and over a fixed prefix, a 32-byte nonce and the labeled case bytes. A nonce is a random value used here once per commitment. Keep it with the labeled cases, outside the developer's access. Without it, someone who knows the small set of possible labels could try each one against a plain hash. The fixed zero nonce in the unit tests is only a reproducible fixture.
+
+Predict: will reordering the artifact dictionary change the receipt? Will adding a newline to the case file change it? What happens if someone replaces both the cases and the retained receipt?
+
+Run with Python 3.10+ (standard library only) on macOS or Linux:
+
+~~~bash
+python3 freeze_eval.py --self-test
+python3 freeze_eval.py
+~~~
+
+On Windows use `py -3` instead of `python3`. Observed with Python 3.13.5 on 3 December 2026 UTC: five tests passed. Six drift subcases reject changes to the candidate, configuration, grader, label, case-file bytes or nonce. The demo prints unchanged_verified=true, blind_holdout_established=false and runtime_observed=false; the commitment changes on each run because the nonce is fresh.
+
+**Break/fix:** in a disposable copy, change the comparison in verify to an always-false condition. The drift tests must fail (observed: six failures, exit 1); restore the comparison and repeat. The reissued-receipt test intentionally succeeds even after a label changes: a self-generated new receipt is not an independent witness.
+
+**Transfer:** use the functions on three actual local files (runner bundle, a configuration with exact model revision, prompt and generation parameters, and grader bundle), reading each with Path.read_bytes(). Have a separate reviewer create and retain the labeled case file, nonce and original receipt before running the candidate. Send inputs without labels to the frozen runner, retain raw outputs by case ID, then verify the original bytes and grade separately. A single-file hash is insufficient if imported code, dependencies or model weights can change; pin the complete runnable environment as part of the bundle.
+
+<details>
+<summary>Hints and acceptance criteria — after attempting</summary>
+
+<p>The reviewer must hold the original receipt through a trusted channel. A later digest does not establish time, authorship or access separation. Show an unchanged verification, a rejected configuration change and a rejected label change. If the reviewer tunes the candidate after seeing the results, retire the set as a final test. Explain in English why a digest is useful for integrity but cannot prove that the runner actually used those bytes. Repeat tomorrow without the example, then transfer to supplier-price explanations in a week.</p>
+
+</details>
+
+For a small development-only experiment, a versioned public fixture is simpler. Use a separate custodian and a trusted execution record when final-test independence matters; do not build an in-house cryptographic attestation system from this teaching helper. No blind holdout, model call, signature, trusted timestamp or isolated execution is demonstrated here.
+
+Sources checked 3 December 2026 UTC: [OpenAI evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) (living guidance), Python 3.13 [hashlib](https://docs.python.org/3.13/library/hashlib.html) and [secrets](https://docs.python.org/3.13/library/secrets.html). The receipt format and separate custody workflow are course-specific.
+
 ### Read more
 
 - [System boundaries](/labs/ai-ready/system-boundaries/)

@@ -54,6 +54,11 @@ jobs:
           python split_audit.py --self-test 2>&1 | tee "$RUNNER_TEMP/course-evidence/split-tests.log"
           python split_audit.py --dataset eval_cases.json > "$RUNNER_TEMP/course-evidence/split-report.json"
 
+      - name: Test frozen evaluation receipt
+        run: |
+          python freeze_eval.py --self-test 2>&1 | tee "$RUNNER_TEMP/course-evidence/freeze-tests.log"
+          python freeze_eval.py > "$RUNNER_TEMP/course-evidence/freeze-report.json"
+
       - name: Run the complete offline course
         run: python check_course.py --timeout 60 > "$RUNNER_TEMP/course-evidence/course-report.json"
 
