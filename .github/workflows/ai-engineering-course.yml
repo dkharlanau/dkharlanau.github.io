@@ -127,7 +127,7 @@ jobs:
 
   pretrained-cpu-probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
       COURSE_HEAD: ${{ github.event.pull_request.head.sha }}
@@ -171,6 +171,10 @@ jobs:
         run: python pretrained_http.py --self-test 2>&1 | tee "$RUNNER_TEMP/pretrained-evidence/http-tests.log"
       - name: Run bounded pretrained HTTP token-event probe
         run: timeout 180s python pretrained_http.py > "$RUNNER_TEMP/pretrained-evidence/http-report.json"
+      - name: Test embedding pooling and ranking
+        run: python embedding_probe.py --self-test 2>&1 | tee "$RUNNER_TEMP/pretrained-evidence/embedding-tests.log"
+      - name: Run bounded learned embedding diagnostic
+        run: timeout 180s python embedding_probe.py > "$RUNNER_TEMP/pretrained-evidence/embedding-report.json"
       - name: Retain evidence
         if: always()
         uses: actions/upload-artifact@v4

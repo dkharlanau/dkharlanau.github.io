@@ -221,6 +221,52 @@ Explain in English why 100% hit rate can coexist with 0% complete coverage, and 
 Primary reference checked 3 December 2026 UTC: [HotpotQA (Yang et al., EMNLP 2018)](https://aclanthology.org/D18-1259/) provides multi-document questions and sentence-level supporting facts. It motivates explicit evidence supervision; this small all-required-ID contract is our own teaching choice and does not reproduce HotpotQA or its results.
 
 
+### 4.4.3 Optional lab — from token states to learned search vectors
+
+A consultant asks whether a customer can be altered. The policy uses the words “write operations”, not “alter”. A lexical match can miss this relationship; the hand-built concept table helps only if someone has added the right synonym. A pretrained encoder offers a different trade-off: it can represent meaning learned during training, but it may also rank a plausible yet wrong policy highly.
+
+Use [embedding_probe.py](../embedding_probe.py), [retrieval.py](../retrieval.py) and [evidence_coverage.py](../evidence_coverage.py) from the same revision. The experiment keeps the corpus and authorization filter unchanged. It compares the existing lexical baseline with a learned dense ranking on six new public positive queries and two negative diagnostic queries. These cases are separate from the earlier exercises but are not a blind holdout.
+
+~~~text
+Current scope -> eligible chunks -> encoder -> normalized document matrix
+                                       
+Question -> same encoder -> query vector -> dot products -> ordered IDs
+                                                        -> coverage evaluator
+~~~
+
+The encoder emits a contextual state for each input token. A batch has shape B × T × H: texts, token positions and hidden dimensions. Padding makes all rows the same length. A mask identifies real input positions; averaging only those positions gives one vector per text. Normalizing by the vector's Euclidean length gives a unit vector. Dot products of unit vectors are cosine similarities. The model card specifies a 384-dimensional representation for this model. The application computes pooling explicitly instead of hiding it inside a vector database. It refuses inputs above the lab's 256-token limit rather than silently dropping a policy exception.
+
+Predict first: hidden states (3, 0) and (0, 4) average to (1.5, 2). What is the unit vector? Should adding a masked padding state (999, -999) change it? Will top-1 ever retrieve both required IDs in P5 or P6? Does the closest match to an unrelated recipe establish a relevant business rule?
+
+Use Python 3.12 and a virtual environment. On macOS use python3 and on Windows use py -3 to create the environment; activate it using the normal platform-specific command. Within it:
+
+~~~bash
+python -m pip install torch==2.10.0 transformers==4.57.4
+python embedding_probe.py --self-test
+python embedding_probe.py > embedding-report.json
+~~~
+
+CPU-only Linux installations can use the official PyTorch CPU wheel index as in the course workflow. The first real run downloads about 91 MB of model weights plus model configuration and tokenizer files; no provider token or paid inference call is needed. The program pins the model revision, checks the published safetensors SHA-256 before loading, disables remote model code and uses evaluation/inference mode. The top-level package versions are pinned, not a full dependency lock. The hosted workflow retains its resolved package inventory. A local offline run needs the model and packages already cached.
+
+Observed on 3 December 2026: three local tensor/ranking test methods passed with Python 3.13.5 and PyTorch 2.10.0+cpu. Four malformed pooling inputs and duplicate/mismatched index IDs are rejected. Removing the mask from the weighted sum produced one failing test; restoring it passed. The learned model could not run locally because Transformers is absent. The hosted probe is configured but its outcome is not yet known. No retrieval scores or model benchmark are claimed.
+
+When the real run succeeds, inspect eligible_ids before the scores: no stale MISSING@1 or admin-only PRIVATE passage may appear. Compare the two rankings at k=1 and k=3 using hit, recall and complete coverage from §4.4.2. The dense method returns every eligible candidate, even with negative similarity; the lexical baseline returns only positive lexical matches. N1 and N2 have no expected authorized passage; inspect their scores separately rather than counting a forced nearest neighbour as a correct answer. A similarity score is not a calibrated probability or permission to act. Neither ranking measures final answer accuracy, actual packing, or real access control.
+
+**Break/fix:** in a disposable copy, replace the masked sum with an unmasked sum in pool_tokens. Predict the failed test. Restore the mask; acceptance is the exact (0.6, 0.8) unit vector and passing tests. Next inspect whether the trained encoder retrieves both P5 evidence IDs at k=3; do not change the reference IDs to improve the score.
+
+**Independent transfer:** create three queries for a supplier return rule and an exception document, including an unrelated query. Freeze the reference IDs before changing the search. Compare lexical and dense candidates using identical eligible documents. Acceptance: show both rankings, identify every missing required ID, and keep an unrelated query out of the positive coverage denominator. Explain why an exact document lookup is preferable when a known policy ID is available.
+
+<details>
+<summary>Hints and acceptance criteria — after attempting</summary>
+
+<p>The norm of (1.5, 2) is 2.5, so the normalized vector is (0.6, 0.8). Padding must not contribute to the mean. The two-passage cases cannot be complete at k=1. A nearest neighbour exists for almost any nonempty dense index; it is a candidate, not proof of relevance. Do not tune a similarity threshold on these eight cases and call it independent validation. A future reranker may improve candidate ordering, but cannot recover a missing candidate.</p>
+
+</details>
+
+Explain in English the difference between a token state, a text embedding, a similarity score and a business decision. Choose lexical, dense or deterministic lookup for an exact TAX-17 query and a paraphrased policy query. In a week, repeat this choice on a new corpus without copying the earlier reference labels.
+
+Primary references checked 3 December 2026 UTC: [all-MiniLM-L6-v2 model card](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2), [pinned model tree](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/8b3219a92973c328a8e22fadcfa821b5dc75636a), [weight digest](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/blob/8b3219a92973c328a8e22fadcfa821b5dc75636a/model.safetensors) and [Sentence Transformers retrieve and rerank guidance](https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html). This is a bi-encoder experiment, not a cross-encoder reranking experiment or a production search service.
+
 ### 4.5 Exercises — change one layer at a time
 
 **A. Break and repair version control.** Remove the active-version predicate in chunks, while retaining role checks. Run the tests and inspect Q1. Restore the filter. Acceptance: no obsolete chunk reaches the analyst's ranking, and the known stale-version test passes.
