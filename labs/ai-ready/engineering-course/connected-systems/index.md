@@ -366,7 +366,6 @@ The task planner describes what must be established, not the correct document ID
 Predict the result of a flat top-two list containing tax and owner, and a two-slot plan containing one tax search and one permission search. What happens if both searches select tax? What if a slot has no result? Copy the following into slot_lab.py and run `python slot_lab.py` (macOS: python3, Windows: py -3). Python 3.10+, standard library only, no credentials.
 
 ~~~python
-# Public synthetic ranking fixture; no model calls.
 def select_slots(plan, eligible, limit=2):
     if not plan or len(plan) > limit:
         return None
