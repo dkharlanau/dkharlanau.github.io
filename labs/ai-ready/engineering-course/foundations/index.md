@@ -565,7 +565,21 @@ On macOS/Linux run `python3 pretrained_http.py --self-test`; on Windows run `py 
 
 In one observed fixture run, the server generated all three IDs on the closed-client request and recorded no disconnect. Socket buffering makes this possible; a different schedule can produce a different server observation. The result is not a model measurement or a billing receipt.
 
-To try the pretrained path, reuse the optional environment and installation commands from section 1.6.2 (torch 2.10.0 CPU, Transformers 4.57.4 in CI), then run `python pretrained_http.py > http-report.json` with that environment's interpreter. The first run may download the checkpoint. No credentials or external model endpoint are required. The hosted real-model result is pending at the time of this edit; do not treat the fixture numbers as its expected model output.
+To try the pretrained path, reuse the optional environment and installation commands from section 1.6.2 (torch 2.10.0 CPU, Transformers 4.57.4 in CI), then run `python pretrained_http.py > http-report.json` with that environment's interpreter. The first run may download the checkpoint. No credentials or external model endpoint are required. The hosted run now provides a separate observation: [Course CI 47046452884](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47046452884) on revision 7f41e46, 3 December 2026 UTC. The model is SmolLM2-135M-Instruct, checkpoint 02e84e7, with torch 2.10.0+cpu and Transformers 4.57.4. The downloaded report was checked against the run revision, artifact digest and the three expected client/server contracts.
+
+| Actual pretrained loopback HTTP | Client state | Received IDs | Reported output IDs | Server-generated IDs |
+| --- | --- | ---: | ---: | ---: |
+| Normal | COMPLETE | 3 | 3 | 3 |
+| Budget of one | INCOMPLETE | 1 | 1 | 1 |
+| Close after first ID | CLIENT_CLOSED | 1 | unknown | 3 |
+
+The first two responses reported 96 prompt IDs. The normal response returned MATCH although the source was 1 and the target was 0. Its transport contract passed, but its business conclusion was wrong. See section 3.8 for the separate evaluation of this model.
+
+On the closed-client request, the server observed a disconnect after generating three IDs and could not write a terminal receipt. The client received one ID. The two unreceived IDs are not evidence of a billing amount. These are counters in one instrumented local service, not independently authenticated provider telemetry. Another run can observe a different number of generated IDs after disconnect.
+
+**Check the receipt yourself.** Open the run artifact named pretrained-evidence-47046452884-1 (retained for seven days) or generate a fresh report. Compare the revision, then pair the client and server rows by scenario order. For normal and capped cases, all three output counts should agree. For the interrupted case, require unknown client usage; do not demand that the server generate exactly three IDs in a rerun. The model's text is not a test oracle for the business decision. With an unavailable receipt, report the result as unverified rather than reconstructing it from this table.
+
+**One design decision.** A conservative reservation ledger should keep the interrupted request unresolved until a trusted terminal usage or cancellation acknowledgement arrives. Releasing the entire reservation at socket close would allow repeated timeouts to exceed the intended budget. Keeping it forever would also block useful work. Define a reconciliation deadline and escalation policy rather than assuming either zero usage or exact expenditure. The teaching service has no such durable ledger; implement that policy as the transfer exercise, not as a claim about this endpoint.
 
 **Break and fix.** Remove the output-count equality check in receive and rerun the tests. The forged terminal count should now escape detection, causing the negative test to fail. Restore the check. Try a terminal followed by another token or a missing terminal. Both must be rejected.
 
