@@ -63,6 +63,7 @@ scripts/li2resume.config.yaml
 !.github/workflows/arwp.yml
 !.github/workflows/portfolio-health.yml
 !.github/workflows/publish-stable-pages.yml
+!.github/workflows/documentation-research.yml
 
 # Internal working docs (local only; explicitly tracked operator docs remain allowed)
 docs/*.md
