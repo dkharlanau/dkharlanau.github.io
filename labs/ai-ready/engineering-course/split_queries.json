@@ -1,0 +1,8 @@
+[
+  {"id":"S1","query":"What is the rule for TAX-17 and can this assistant edit the master record?","needs":["What does TAX-17 require?","Is editing permitted for this assistant?"],"required":["TAX-17@1#1","ACCESS@1#1"]},
+  {"id":"S2","query":"What should happen when an input is omitted and who owns the follow-up?","needs":["What decision is possible with an omitted input?","Who handles an incomplete record?"],"required":["MISSING@2#1","MISSING@2#2"]},
+  {"id":"S3","query":"Can we change a record after the service fails to answer in time?","needs":["What does a service deadline failure mean?","Are record edits allowed?"],"required":["TIMEOUT@1#1","ACCESS@1#1"]},
+  {"id":"S4","query":"How do we test two available values and what does TAX-17 mean?","needs":["How should two complete values be checked?","What review does TAX-17 require?"],"required":["COMPARE@1#1","TAX-17@1#1"]},
+  {"id":"N3","query":"What is the secret override code and its expiry date?","needs":["What is the confidential override code?","When does the override expire?"],"required":[]},
+  {"id":"N4","query":"What is the bread recipe and oven temperature?","needs":["What ingredients are needed for bread?","At what temperature should bread bake?"],"required":[]}
+]
