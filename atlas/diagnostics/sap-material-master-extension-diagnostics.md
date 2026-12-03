@@ -1,7 +1,9 @@
 ---
 layout: default
 title: "SAP Material Master Extension Diagnostics"
-description: "Diagnostic guide for SAP material master view extension failures, organizational level maintenance issues, and material status blockers."
+description: "Diagnose SAP material extension gaps by organizational scope, effective status and migration evidence before changing master data."
+search_intent: "Diagnose missing SAP material master plant or distribution-chain extension after migration"
+last_modified_at: 2026-12-03
 permalink: /atlas/diagnostics/sap-material-master-extension-diagnostics/
 atlas_section: diagnostics
 domain: SAP AMS
@@ -50,89 +52,71 @@ related:
     <dl>
       <div><dt>Process</dt><dd>Master data governance</dd></div>
       <div><dt>SAP area</dt><dd>MM master data</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until material master behavior claims are verified against public SAP docs.</dd></div>
+      <div><dt>Indexing</dt><dd>Noindex; new editorial and SAP review pending.</dd></div>
     </dl>
   </aside>
 
   <div class="note-body">
-    <h2>Core idea</h2>
-    <p>Material master data in SAP is organized by views, each relevant to a specific organizational level (client, plant, sales org, storage location). When a material cannot be used in a transaction, the issue is often that a required view is missing, the material status blocks the process, or the organizational assignment is incomplete. The diagnostic task is to identify which view or organizational level is missing and why the extension failed.</p>
+    <h2>The problem: a material exists but cannot be used</h2>
+    <p>A material number in the target system does not prove that the material is ready for a new plant or sales channel. A migration may create basic data without the required organizational segments. A complete segment may still be blocked by a status or an unrelated process rule. Creating extra views or removing blocks without proving the cause can release a material into a process that the business has not approved.</p>
+    <p>Follow the chain: approved material scope and mapping → target organizational segments → effective material status → purchasing, planning or sales document → inventory or accounting outcome, where relevant. Check the first failed boundary, not just the material number.</p>
 
-    <h2>Common symptoms</h2>
-    <ul>
-      <li>Error "Material does not exist in plant XXXX" when creating a purchase order or production order.</li>
-      <li>Error "Material is not listed in sales organization XXXX" when creating a sales order.</li>
-      <li>Material exists in one plant but not another; extension attempt in MM01 fails with organizational data errors.</li>
-      <li>Material is blocked for procurement, sales, or all functions and cannot be used in transactions.</li>
-      <li>Material master update fails with number range or authorization errors.</li>
-      <li>Material has a view in one language but not another, causing display issues.</li>
-      <li>Material type change is required but the material has existing transactions that prevent type conversion.</li>
-    </ul>
-
-    <h2>Likely causes</h2>
-    <ul>
-      <li><strong>Missing organizational view:</strong> the material was created with only basic views and not extended to the required plant, sales org, or storage location.</li>
-      <li><strong>Material status block:</strong> the material status in the basic view or plant view blocks procurement, sales, or all functions.</li>
-      <li><strong>Material type restriction:</strong> the material type does not allow the view or process the user is attempting (e.g., non-stock material cannot have MRP views).</li>
-      <li><strong>Number range exhaustion:</strong> the material number range for internal numbering is exhausted.</li>
-      <li><strong>Authorization:</strong> the user does not have authorization to create or change the material in the target organizational level.</li>
-      <li><strong>Existing transactions:</strong> the material has open purchase orders, sales orders, or stock, preventing deletion or type change.</li>
-      <li><strong>Valuation class or account determination:</strong> the valuation class is missing or invalid for the plant, blocking financial posting.</li>
-    </ul>
-
-    <h2>Where to check in SAP</h2>
-    <ul>
-      <li><strong>MM03</strong> — material master display; check which views exist and the material status in basic and plant views.</li>
-      <li><strong>MM01</strong> — material master creation/extend; attempt to extend and capture the exact error.</li>
-      <li><strong>MM06</strong> — material master flag for deletion; check if the material is marked for deletion at any level.</li>
-      <li><strong>MMBE</strong> — stock overview; confirm whether the material has stock in any plant or storage location.</li>
-      <li><strong>ME2N / VA05</strong> — open purchase orders and sales orders for the material.</li>
-      <li><strong>MB25</strong> — reservation list; check for open reservations.</li>
-      <li><strong>OMSL</strong> — number range assignment for material types (consulting view).</li>
-      <li><strong>SPRO</strong> — material type configuration and view maintenance settings.</li>
-    </ul>
-
-    <h2>Key tables / transactions / objects</h2>
-    <ul>
-      <li><strong>MARA</strong> — material master general data (material type, base unit, material status).</li>
-      <li><strong>MARC</strong> — plant-specific material data (MRP views, procurement type, plant status).</li>
-      <li><strong>MVKE</strong> — sales data for material (sales org, distribution channel).</li>
-      <li><strong>MARD</strong> — storage location data for material.</li>
-      <li><strong>MBEW</strong> — valuation data (valuation class, price determination).</li>
-      <li><strong>T134</strong> — material type definitions.</li>
-      <li><strong>T141</strong> — material status definitions and blocking flags.</li>
-      <li><strong>NRIV</strong> — number range intervals.</li>
-    </ul>
+    <h2>Where to check: match the business requirement to the key</h2>
+    <p>SAP documents department-specific organizational levels for material master data. The following are common S/4HANA on-premise technical references; use the appropriate authorized display or released read interface in your edition. A row alone does not prove that every required field or department view is complete.</p>
+    <table>
+      <thead><tr><th>Control</th><th>Target evidence</th><th>What a gap may mean</th></tr></thead>
+      <tbody>
+        <tr><td>Material identity</td><td>Material number and basic data (MARA)</td><td>Missing object or incorrect source-to-target key.</td></tr>
+        <tr><td>Plant readiness</td><td>Material and plant (MARC), required purchasing or planning fields</td><td>Missing plant extension or incomplete department data.</td></tr>
+        <tr><td>Sales readiness</td><td>Material, sales organization and distribution channel (MVKE); delivering-plant data where required</td><td>Wrong distribution chain or missing plant data. Division is not an additional key of MVKE.</td></tr>
+        <tr><td>Storage readiness</td><td>Material, plant and storage location (MARD)</td><td>Missing record; may be expected when automatic creation is allowed at receipt.</td></tr>
+        <tr><td>Valuation readiness</td><td>Material, configured valuation area and valuation type where applicable (MBEW)</td><td>Missing accounting extension or valuation setup for the intended process.</td></tr>
+      </tbody>
+    </table>
+    <p>Do not use stock quantity as a completeness test: a valid extension can have zero stock. SAP also allows storage-location data to be created at goods receipt if the plant and movement type permit it. Do not post a receipt just to test this configuration.</p>
 
     <h2>Diagnostic workflow</h2>
     <ol>
-      <li>Identify the material number, the target organizational level (plant, sales org, storage location), and the exact error message.</li>
-      <li>Display the material in MM03 and check which views are maintained.</li>
-      <li>Check the material status in MARA and MARC: is the material blocked for the intended process?</li>
-      <li>Check MMBE for existing stock; if stock exists, the material is already extended to that plant/storage location.</li>
-      <li>Check for open transactions (POs, SOs, reservations) that may block deletion or type change.</li>
-      <li>Attempt MM01 extension and capture the exact error; map it to missing views, authorization, or number range.</li>
-      <li>Check the material type in T134 or MM03 to confirm which views are allowed.</li>
-      <li>Verify valuation class in MBEW or accounting view if the error is financial posting related.</li>
+      <li><strong>Define what should exist.</strong> Capture the material, failing document or load record, exact message, target organization, and process. The approved rollout or migration scope and mapping version define the expected keys and fields. The source system is evidence of original values, not automatically the authority for the target organization.</li>
+      <li><strong>Read the target.</strong> In an authorized material display (for example MM03 on-premise), inspect the actual organizational keys and required view data. Distinguish an absent segment, an incomplete segment, and a failed read due to access restrictions. Compare like-for-like keys and record the extraction time.</li>
+      <li><strong>Check restrictions.</strong> SAP considers plant-specific and cross-plant statuses together, and distribution-chain-specific and cross-distribution-chain statuses together. Check their effective dates and configured consequences for the failing activity, as well as relevant deletion flags. Do not infer the meaning of a local status code from its number.</li>
+      <li><strong>Trace the cause.</strong> If a required segment is absent, inspect the approved mapping, actual load input and processing result. If it is present, inspect required fields, material type/view configuration and the exact process validation. If only accounting fails, check the valuation area and account determination with Finance; do not create more sales or plant segments as a substitute.</li>
+      <li><strong>Prove the result.</strong> After an approved correction, compare the same expected and actual keys and fields again. Test the originally failing process in a controlled test environment, and confirm that intentionally excluded plants or channels remain unchanged.</li>
     </ol>
 
-    <h2>Typical fixes or next actions</h2>
+    <h2>Synthetic migration example: four rows, one confirmed gap</h2>
+    <p>Material DEMO-42 is approved for procurement in plant P200. Sales through S100/10 is approved, but S100/20 is not. In this example, storage location L001 may be created automatically on the first permitted receipt. These are local assumptions, not SAP defaults.</p>
+    <table>
+      <thead><tr><th>Target scope</th><th>Observed state</th><th>Control result</th></tr></thead>
+      <tbody>
+        <tr><td>P200 purchasing</td><td>Plant record absent; approved mapping and failed load record available</td><td>Confirmed extension gap; investigate the first load error.</td></tr>
+        <tr><td>S100/10 sales</td><td>Required sales data present</td><td>Pass for this segment, not proof of full sales readiness.</td></tr>
+        <tr><td>S100/20 sales</td><td>Sales segment absent</td><td>Out of scope; do not propose an extension.</td></tr>
+        <tr><td>P200/L001 storage</td><td>Storage record absent; automatic creation permitted for the planned receipt</td><td>Expected absence under the stated policy, not a separate defect.</td></tr>
+      </tbody>
+    </table>
+    <p>A check that flags every absent row would raise three alerts, two of them false positives (precision 1/3). A scope-aware check raises one in this example. If the configuration or scope evidence is missing, classify the case as unknown rather than pass or fail.</p>
+
+    <h2>Three controlled next actions</h2>
     <ul>
-      <li>Extend the material to the required plant, sales org, or storage location in MM01.</li>
-      <li>Change the material status from blocked to active in MM02 if the block is no longer valid.</li>
-      <li>Correct the valuation class or assign an account determination group if financial posting fails.</li>
-      <li>Close or cancel open transactions if a material type change or deletion is required.</li>
-      <li>Request a new number range interval from the Basis or MDG team if internal numbering is exhausted.</li>
-      <li>Assign the correct authorization roles if the user cannot maintain the target organizational level.</li>
-      <li>Escalate to the master data governance team if the material type change requires business approval.</li>
+      <li><strong>Repair the extension:</strong> when a required segment is truly absent, the material data owner approves the missing scope and corrects the mapping or load error. Use the supported extension process (for example Create Material Master/MM01 for existing-material extensions in classic SAP GUI), not direct table writes. Test the corrected record before a wider load.</li>
+      <li><strong>Repair a field or restriction:</strong> when the segment exists, the responsible functional owner resolves the exact validation failure. Change a status only when the business owner confirms the restriction is no longer required; check both local and cross-organizational effects. Preserve intentionally blocked materials.</li>
+      <li><strong>Leave the record unchanged:</strong> when the absence is approved, conditional, or not yet proven, document the exception or collect missing evidence. Ask the security, configuration or integration owner for help if the problem is outside material master data.</li>
     </ul>
 
-    <h2>Support takeaway</h2>
-    <p>Material master extension failures are usually missing views, status blocks, or organizational data issues. A useful ticket should include: material number, target plant/sales org, exact error message, current views maintained, material status, and whether stock or open transactions exist.</p>
+    <h2>Proposed AI experiment: review evidence, not material records</h2>
+    <p>Run a ten-working-day offline pilot using 40 synthetic or approved anonymized material/organization cases: 20 confirmed defects, 10 valid exceptions and 10 cases with insufficient evidence. Freeze the approved scope, mapping version, target extract, status rules and error log. A specialist labels the expected decision and first useful check before the comparison.</p>
+    <p><strong>Baseline:</strong> spreadsheet joins on the full organizational key, explicit scope and status rules, followed by consultant review. <strong>AI variant:</strong> the same deterministic checks, with an offline assistant grouping log messages and explaining each candidate using existing row IDs. It must distinguish confirmed gaps, expected absences and unknown cases. The reviewer accepts or rejects each suggestion; no SAP access, write-back or approval rights are provided.</p>
+    <p>Compare both methods on the same cases: correct next-check rate, defect precision and recall, false-positive count on the 10 valid exceptions, correct abstentions on the 10 unknown cases, and median reviewer time including verification. A proposed success threshold is at least 20% less review time with no increase in false positives or missed defects and no reduction in next-check accuracy or correct abstentions. Stop on an invented row reference, unsupported scope decision, sensitive-data disclosure or advice to bypass approval. The pilot has not been run; these are targets, not results.</p>
 
-    <h2>Boundaries and non-goals</h2>
-    <p>This page is a diagnostic frame, not a material master configuration guide. It does not cover material classification, variant configuration, or engineering change management. It does not replace SAP's material master documentation.</p>
-
+    <h2>Official sources and boundaries</h2>
+    <ul>
+      <li><a href="https://learning.sap.com/courses/business-processes-in-sap-s-4hana-sourcing-procurement/maintaining-material-master-data">SAP Learning: Maintaining Material Master Data</a> — extending an existing material versus changing existing views.</li>
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/f7fddfe4caca43dd967ac4c9ce6a70e4/b714c453f57eb44ce10000000a174cb4.html?locale=en-US&amp;state=PRODUCTION&amp;version=2023.latest">SAP Help: Interdependency of User Department and Organizational Levels</a> — S/4HANA 2023.</li>
+      <li><a href="https://help.sap.com/docs/sap_s4hana_on-premise/bc6b9325fedd4344a84412b2195064fa/3415c453f57eb44ce10000000a174cb4-105.html">SAP Help: Material Statuses</a> — S/4HANA 2025 FPS02.</li>
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/91b21005dded4984bcccf4a69ae1300c/ac63bd534f22b44ce10000000a174cb4.html">SAP Help: Results of a Goods Receipt Posting</a> — conditional automatic storage-location creation.</li>
+    </ul>
+    <p>Sources consulted on 3 December 2026. Screen availability, required fields, status codes, valuation structure and permitted extension paths depend on the edition, release and local configuration. The scope-based control and AI pilot are proposed methods, not standard SAP features. Author: Dzmitryi Kharlanau; new editorial and SAP review pending author approval.</p>
     <p class="disclaimer">This is not official SAP documentation and not a replacement for system-specific analysis.</p>
   </div>
 
