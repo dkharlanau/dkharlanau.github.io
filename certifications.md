@@ -28,6 +28,7 @@ last_modified_at: 2026-12-02
         <a href="/ai/certifications/">Open the Markdown dataset <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
         <a href="{{ site.data.identity.profiles.credly | escape }}" target="_blank" rel="me noopener noreferrer">View Credly profile <span class="material-symbols-outlined" aria-hidden="true">north_east</span></a>
         <a href="{{ site.data.identity.profiles.accredible | escape }}" target="_blank" rel="me noopener noreferrer">View Accredible wallet <span class="material-symbols-outlined" aria-hidden="true">north_east</span></a>
+        <a href="{{ site.data.identity.profiles.google_partner_skills | escape }}" target="_blank" rel="me noopener noreferrer">View Google Cloud Skills profile <span class="material-symbols-outlined" aria-hidden="true">north_east</span></a>
       </div>
     </div>
     <dl class="evidence-ledger" aria-label="Certification summary">
