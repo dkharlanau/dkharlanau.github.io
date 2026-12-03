@@ -46,6 +46,9 @@ jobs:
           python cancellation_receipt.py -v 2>&1 | tee "$RUNNER_TEMP/course-evidence/cancellation-tests.log"
           python cancellation_order_eval.py > "$RUNNER_TEMP/course-evidence/cancellation-order-report.json"
 
+      - name: Test independent pretrained receipt auditor
+        run: python audit_pretrained_eval.py --self-test 2>&1 | tee "$RUNNER_TEMP/course-evidence/eval-audit-tests.log"
+
       - name: Run the complete offline course
         run: python check_course.py --timeout 60 > "$RUNNER_TEMP/course-evidence/course-report.json"
 
@@ -147,6 +150,8 @@ jobs:
         run: python pretrained_eval.py --self-test 2>&1 | tee "$RUNNER_TEMP/pretrained-evidence/eval-tests.log"
       - name: Run paired public diagnostic on the pretrained model
         run: timeout 180s python pretrained_eval.py > "$RUNNER_TEMP/pretrained-evidence/eval-report.json"
+      - name: Audit paired diagnostic receipt independently
+        run: python audit_pretrained_eval.py --report "$RUNNER_TEMP/pretrained-evidence/eval-report.json" > "$RUNNER_TEMP/pretrained-evidence/eval-audit-report.json"
       - name: Test loopback token-event contract
         run: python pretrained_http.py --self-test 2>&1 | tee "$RUNNER_TEMP/pretrained-evidence/http-tests.log"
       - name: Run bounded pretrained HTTP token-event probe

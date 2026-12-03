@@ -963,6 +963,42 @@ Explain in English, without looking at the table: why does a better output contr
 
 Sources checked 2 December 2026: the [SmolLM2 model card](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct) shows chat-template generation, and [OpenAI evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) describes task-specific evaluation. The versioned Transformers generation documentation could not be retrieved; the experiment is tied to the exact installed version and inspected code, not a claim about other versions. These six public cases are a diagnostic, not a blind holdout, representative benchmark, production reliability estimate or live judge calibration. No HTTP provider, SAP system or production action was involved.
 
+#### 3.8.1 Audit the measurement before trusting the score
+
+A report can say PASS for every row even when the generated labels are wrong. The release engineer must not rely on the same code that produced those grades. Use [audit_pretrained_eval.py](../audit_pretrained_eval.py) to check the receipt against a separate, fixed reference matrix.
+
+~~~text
+Producer: model -> text, completion, count, claimed grade
+                           |
+                           v
+Reviewer: pinned identity + required pairs + independent labels
+                           -> recalculate grades -> compare -> count
+~~~
+
+The reviewer does not import the producer or its grader. It first checks the claimed model and weight identity, then requires exactly one row for every case and prompt variant. It checks the types and token budget and regrades the text. For this fixed probe only, a non-EOS result must exhaust the 16-token limit. A different serving contract may have other stop reasons. A missing observation is not a wrong answer; it means we cannot compare the complete experiment.
+
+From the same course revision, run on macOS or Linux with Python 3.10 or later (no model dependencies for the audit):
+
+~~~bash
+python3 audit_pretrained_eval.py --self-test
+python3 audit_pretrained_eval.py --report eval-report.json
+~~~
+
+On Windows use `py -3 audit_pretrained_eval.py --self-test` and `py -3 audit_pretrained_eval.py --report eval-report.json`. The report comes from the previous experiment. The three local test methods passed on Python 3.13.5 on 3 December 2026 UTC. A synthetic constant-MATCH receipt is consistent but has only two correct cases out of six in each variant. Nine corrupt-receipt subcases are rejected. The new automatic audit of the hosted model output is pending.
+
+**Predict, then break:** take a copy of a report and change one wrong grade to PASS while keeping the text unchanged. Predict the exit status. Run the audit and check the error. Remove the comparison with the producer's grade in a disposable copy of the auditor: the corrupt-receipt test must fail (observed: one failure, exit 1). Restore it and repeat. Also delete a row and confirm that the audit rejects incomplete coverage.
+
+**Transfer:** write six new supplier-currency cases before running the model. Give only the inputs to the candidate runner; a separate reviewer should retain the labels, lock the candidate version and regrade all outputs. Keep the unseen cases out of this public repository. The transfer passes when a missing or duplicated observation, a forged grade and a changed expected label each fail the audit. Explain in English why a consistent report with a low accuracy is useful evidence, and why even a consistent high score might not justify release.
+
+<details>
+<summary>Hints and acceptance criteria — after attempting</summary>
+
+<p>Do not compute the expected answer from the candidate's grade. The claimed identity and completion flag are not independent runtime observations; they could be fabricated together with a plausible answer. A trusted collector and retained raw token or provider evidence would address that different problem. This audit checks consistency, not authenticity, and the fixed six cases are public, not blind. Keep this narrow checker for the pinned experiment; do not treat it as a universal eval platform.</p>
+
+</details>
+
+Methodology: [OpenAI model optimization](https://developers.openai.com/api/docs/guides/model-optimization) and [evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices), living documentation checked 3 December 2026 UTC. They motivate separate evaluation data and task-specific grading; the exact audit contract above is our teaching choice.
+
 ### Read more
 
 - [System boundaries](/labs/ai-ready/system-boundaries/)
