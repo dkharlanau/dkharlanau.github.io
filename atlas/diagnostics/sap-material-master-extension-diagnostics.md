@@ -92,7 +92,7 @@ related:
         <tr><td>P200 purchasing</td><td>Plant record absent; approved mapping and failed load record available</td><td>Confirmed extension gap; investigate the first load error.</td></tr>
         <tr><td>S100/10 sales</td><td>Required sales data present</td><td>Pass for this segment, not proof of full sales readiness.</td></tr>
         <tr><td>S100/20 sales</td><td>Sales segment absent</td><td>Out of scope; do not propose an extension.</td></tr>
-        <tr><td>P200/L001 storage</td><td>Storage record absent; automatic creation permitted for the planned receipt</td><td>Expected absence under the stated policy, not a separate defect.</td></tr>
+        <tr><td>P200/L001 storage</td><td>Storage record absent; automatic creation permitted for the planned receipt after plant extension</td><td>Expected absence under the stated policy, not a separate defect; the plant gap still blocks readiness.</td></tr>
       </tbody>
     </table>
     <p>A check that flags every absent row would raise three alerts, two of them false positives (precision 1/3). A scope-aware check raises one in this example. If the configuration or scope evidence is missing, classify the case as unknown rather than pass or fail.</p>
@@ -111,6 +111,8 @@ related:
 
     <h2>Official sources and boundaries</h2>
     <ul>
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/bc6b9325fedd4344a84412b2195064fa/1bc030a8228d405fbea7016562fa85f1.html">SAP Help: Types of Checks Performed</a> — product master technical table references.</li>
+      <li><a href="https://help.sap.com/docs/SUPPORT_CONTENT/ldm/3363506423.html">SAP Help: Material Master transactions</a> — classic display, create and change transactions.</li>
       <li><a href="https://learning.sap.com/courses/business-processes-in-sap-s-4hana-sourcing-procurement/maintaining-material-master-data">SAP Learning: Maintaining Material Master Data</a> — extending an existing material versus changing existing views.</li>
       <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/f7fddfe4caca43dd967ac4c9ce6a70e4/b714c453f57eb44ce10000000a174cb4.html?locale=en-US&amp;state=PRODUCTION&amp;version=2023.latest">SAP Help: Interdependency of User Department and Organizational Levels</a> — S/4HANA 2023.</li>
       <li><a href="https://help.sap.com/docs/sap_s4hana_on-premise/bc6b9325fedd4344a84412b2195064fa/3415c453f57eb44ce10000000a174cb4-105.html">SAP Help: Material Statuses</a> — S/4HANA 2025 FPS02.</li>
