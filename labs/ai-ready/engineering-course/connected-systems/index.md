@@ -309,7 +309,57 @@ python3.12 -m venv .venv
 
 **Break/fix:** in a local copy remove the server's ALLOWED guard and rerun the SDK probe. Predict which assertion will fail. Restore the check. A correct protocol exchange can still carry an unauthorized disclosure. The acceptance criterion is a nonzero exit for the unsafe version and zero after repair. Hint: the independent expectation for record 500 contains only DENIED, not the record values. This mutation is a learner exercise, not a reported hosted result.
 
-**Decide:** keep the direct function for a single tightly coupled service when discovery and independent clients bring no benefit. For the procurement transfer in section 5.6, design the independent expected results before writing a second SDK server. Explain in English why replacing a client increases evidence of compatibility but cannot prove identity enforcement, cancellation or production security. The reverse direction (SDK server with independent client), the 2026-07-28 lifecycle and remote authentication are still open. Transitive dependency versions are recorded by CI, not fully locked; use a reviewed dependency lock for deployment.
+**Decide:** keep the direct function for a single tightly coupled service when discovery and independent clients bring no benefit. For the procurement transfer in section 5.6, design the independent expected results before writing a second SDK server. Explain in English why replacing a client increases evidence of compatibility but cannot prove identity enforcement, cancellation or production security. The reverse direction is tested below. The 2026-07-28 lifecycle and remote authentication are still open. Transitive dependency versions are recorded by CI, not fully locked; use a reviewed dependency lock for deployment.
+
+#### Replace the server, keep the independent client
+
+A client discovers a read-only tool and sends a valid-looking record ID from another department. The SDK can decode the request, but it cannot know which records the caller may read. A successful handshake is not an authorization decision.
+
+Download [mcp_sdk_server.py](../mcp_sdk_server.py), the updated [mcp_wire.py](../mcp_wire.py) and [mcp_sdk_client.py](../mcp_sdk_client.py) from the same revision. The first file contains a low-level SDK server, a reverse probe and five policy tests. Use the same Python 3.12 virtual environment and SDK 1.30.0 as above.
+
+~~~text
+Wire client (independent of SDK)
+  -> initialize / discover / call over stdio
+  -> SDK server (protocol + transport)
+  -> dispatch (tool name + input shape + server-owned scope)
+  -> authorized reader only
+  <- tool result
+  <- independent expected body and error-layer check
+~~~
+
+The SDK manages the lifecycle and framing. Our dispatch function checks the tool name, requires exactly one three-digit string, checks scope, then calls the reader. A denied call does not invoke that reader. The local tests count reads directly; the wire probe only observes returned messages. The two observations answer different questions.
+
+Before running, predict the response for an allowed record with missing values, a forbidden record, a numeric ID, an extra role field and an unknown tool name.
+
+~~~bash
+.venv/bin/python mcp_sdk_server.py --self-test
+.venv/bin/python mcp_sdk_server.py
+~~~
+
+On Windows substitute the virtual environment executable from the previous example. The first command does not require the SDK; the second starts a real SDK server as a child process and checks its messages with the standard-library wire client.
+
+Observed in [hosted run 47007122693](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47007122693), on [62c8370](https://github.com/dkharlanau/dkharlanau.github.io/commit/62c8370714d0aaf46bbc9a18d90ee42b8399daa4), 3 December 2026 UTC: five policy tests passed and the reverse probe exited zero. The six shared semantic cases matched, as did negotiation, discovery and the candidate's unknown-tool refusal. The forward SDK-client probe and offline regression also passed. The JSON artifact was uploaded; its contents have not been independently read back.
+
+| Case | Expected result | Policy reader calls in the local fixture |
+| --- | --- | ---: |
+| Allowed complete record | AVAILABLE | 1 |
+| Allowed missing value | INSUFFICIENT | 1 |
+| Forbidden record | DENIED, tool error | 0 |
+| Numeric ID / forged role | INVALID_ARGUMENTS, tool error | 0 |
+| Unknown tool | UNKNOWN_TOOL, tool error in this implementation | 0 |
+
+One important difference: the teaching wire server returns an RPC error for an unknown tool. This SDK example deliberately returns a tool error instead. That is a recorded deviation from the [2025-11-25 tools specification](https://modelcontextprotocol.io/specification/2025-11-25/server/tools), which places unknown tools in the protocol-error category. Do not treat the passing interoperability probe as full conformance. Inspect the [pinned low-level SDK implementation](https://github.com/modelcontextprotocol/python-sdk/blob/v1.30.0/src/mcp/server/lowlevel/server.py), checked 2 December 2026: its call handler can return a direct CallToolResult before output-schema validation. We declare no output schema and independently check exact bodies. We disable SDK input-schema validation only in this narrow lab to exercise our explicit argument validation and stable errors; in a real server prefer the normal SDK validation plus application-level authorization.
+
+**Break/fix:** replace the scope condition in dispatch with an always-false condition. Predict the failing test and whether the reader is reached. The local mutation caused one test failure; restoring the guard returned five passing tests. Next, implement a separate reader for fictional purchase orders, with a different ID shape and plant-based scope. Write a new test for a valid but unauthorized order before implementing the reader. Acceptance: zero reader calls on denial, no values in its result, and a successful authorized lookup. Do not copy the record fixture.
+
+<details>
+<summary>Hints and reference reasoning — try first</summary>
+
+The SDK callback is not a trust boundary by itself. Count accesses at the reader rather than inferring them from a final error string. The missing-data case is a successful read with inadequate evidence; denial means no read. For unknown tools, compare the observed error layer with the specification before selecting a client retry policy. A client should not retry a denial as if it were a transient transport failure.
+
+</details>
+
+Explain in English why two independently implemented protocol endpoints improve evidence, but shared synthetic business fixtures do not prove production identity enforcement. Choose a direct typed function instead when only one application uses the reader and protocol discovery adds no value. The next independent experiments are strict unknown-tool protocol handling, output-schema behavior, modern lifecycle and remote identity. No production credentials, model or SAP endpoint are used.
 
 A skill describes a reusable method, for example: identify the requested record, call the permitted reader, classify missing evidence, compare exact values in code, and escalate when no conclusion is justified. Repository instructions such as AGENTS.md can give coding agents conventions; they are not a universal skill format. A host decides how skills are discovered and loaded.
 
