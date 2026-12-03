@@ -402,6 +402,39 @@ A router selects one of several known paths. An orchestrator coordinates several
 
 This distinction follows the architecture patterns in [Anthropic, Building effective agents (19 December 2024)](https://www.anthropic.com/research/building-effective-agents), not a particular SDK. The paper [ReAct (Yao et al., ICLR 2023, v3)](https://arxiv.org/abs/2210.03629v3) explores alternating reasoning and external actions. Our exercise uses only action proposals and observable receipts: it does not need access to a model's private reasoning.
 
+#### 6.1.1 The agent loop is a control system, not a conversation
+
+A useful mental model is a feedback loop: the system compares its current state with a defined goal, chooses a permitted action, observes the result and decides whether another action is justified. The goal can come from a user or an application event. A trigger, scheduler and runtime are still needed; a model does not monitor an invoice queue by itself.
+
+Four capabilities support this loop: bounded autonomy to choose the next step, tools to obtain evidence or request changes, state and memory to maintain continuity, and reasoning to adapt when the original plan no longer fits. None of these grants the model business authority. A fixed workflow can also use all four capabilities in a limited form; model-driven planning becomes useful when the appropriate path cannot be reliably specified in advance.
+
+For production design, separate six responsibilities:
+
+1. **Frame the task.** Identify the business object, authorized scope, goal, available evidence and completion criteria.
+2. **Propose the next step.** The planner selects a read, a calculation, a request for approval or a permitted operation. A plan is a hypothesis, not a commitment.
+3. **Authorize and execute.** The runtime checks the proposed action, input schema, scope, budget and approval requirements before calling a tool. The backend applies its own business rules and authorization.
+4. **Observe.** Capture the actual tool result, object identity, evidence timestamp and any execution receipt. Distinguish unavailable evidence from a confirmed absence.
+5. **Verify progress.** A trusted check compares the observed state with the goal and policy. Model reflection can suggest corrections; it cannot certify its own success.
+6. **Transition.** Continue with new evidence, wait for a dependency or approval, escalate an exception, or finish only when the completion criteria hold.
+
+Do not assume every iteration needs a new full plan. A deterministic check may select the next action directly. A runtime should also distinguish WAITING_APPROVAL, WAITING_DEPENDENCY, UNKNOWN_OUTCOME, FAILED and DONE instead of treating everything except DONE as a reason to call the model again. These names are proposed teaching states, not a vendor runtime standard.
+
+Keep three forms of information separate:
+
+- **Execution state:** the current task ID, goal, pending operation, evidence references, remaining budget and status. It must survive a restart when the process requires recovery.
+- **Reusable memory:** relevant past cases or preferences retrieved when useful. Old conclusions can be stale and must not override current business data or authorization.
+- **Audit trail:** records of permitted and denied actions, policy versions, approvals, tool outcomes and correlation IDs. Retain what is necessary under the organization's data policy; do not depend on private model reasoning for audit.
+
+A conversation history is not a transaction log. Losing the model's context should not make the application forget whether it has already requested a financial posting.
+
+#### 6.1.2 When another agent is worth the cost
+
+Suppose a procurement investigation needs current PO history, warehouse receipt evidence and an explanation of a supplier's email. The first two reads can often run independently as ordinary tools. The email may need language interpretation. There is no reason to create three autonomous agents merely because the evidence comes from three domains.
+
+Use a coordinator with specialized workers only when separate investigation paths genuinely benefit from independent decisions, parallel execution or different access scopes. Define the handoff contract before adding a worker: task and object identity, allowed tools, input evidence, deadline, result schema, source references and unresolved questions. A coordinator must reconcile conflicts against authoritative records, not vote on which model sounds more convincing. Keep approval and final write authority in the controlled application path. Multiple workers should not independently post the same document.
+
+SAP describes Joule Agents as supporting planning, tools and collaboration across business functions in [Exploring core capabilities of Joule Agents](https://learning.sap.com/courses/boosting-ai-driven-business-transformation-with-joule-agents/exploring-core-capabilities-of-joule-agents) (checked 3 December 2026). This is a product capability direction, not proof that every scenario, skill or cross-system write is available in a particular tenant. Confirm the concrete agent, deployment, entitlements, integration, identity and supported operations before committing to a design.
+
 ### 6.2 Build the smallest decision loop
 
 The [agent loop lab](../agent_loop.py) uses three read capabilities: source value, target value and replication queue status. All data and rules are invented. A missing value is not evidence of a mismatch.
@@ -466,6 +499,24 @@ The lab has independent step, read and cooperative time budgets. A step is a pla
 | Mutate copied evidence then finish | PREMATURE_FINISH | Planner does not own authoritative state |
 
 A repeated read can be legitimate in a changing system. If you add polling, define freshness, backoff, maximum attempts and a no-progress condition rather than simply removing the guard. A production cost budget must use usage receipts, rate limits and a reservation for the next request; four planner calls alone do not bound tokens or money. Module 7 adds durable state and recovery, and module 10 will cover operational budgets.
+
+#### 6.4.1 Enterprise example: an invoice is not resolved just because a tolerance check passes
+
+Consider a fictional accounts payable process. The requested outcome is an invoice exception ready for the correct standard processing path, not payment execution. Assume the PO and receipt evidence agree on an expected net amount of EUR 1,000. For this exercise only, a local routing policy accepts a price difference of at most 3% **and** EUR 20, with matching currency, quantity and verified document identity. Neither number is a SAP default.
+
+An invoice for EUR 1,024 arrives. The difference is 24 / 1,000 = 2.4%. A model that sees only the percentage may recommend automatic handling. The independent policy check rejects that route because EUR 24 exceeds the absolute cap. The agent creates a review proposal with the invoice and PO references, receipt evidence, both calculated differences, policy version and reason for escalation. Finance receives an actionable case, not a vague warning.
+
+For EUR 1,015 both fictional limits pass. The permitted next action could be a request to the existing invoice-verification process, but only after checking the other prerequisites. The agent must not silently change the supplier's invoice amount or bypass ERP controls. The authoritative application determines the actual document and payment-block status.
+
+This distinction matters in SAP: [Entering Invoices with Variances, S/4HANA 2025 FPS02](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/af9ef57f504840d2b81be8667206d485/4570b6531de6b64ce10000000a174cb4.html) describes posting an invoice with variances and blocking payment when an upper tolerance is exceeded; actual behavior depends on the relevant checks and configuration. SAP's [invoice verification learning material](https://learning.sap.com/courses/invoice-verification-in-sap-s-4hana/entering-invoices-with-variances-1) distinguishes several tolerance types. Sources checked 3 December 2026. A payment block and a posting failure are not equivalent, and release for payment is a separate control. Do not assume this on-premise example proves a specific Public Edition integration or API.
+
+Now introduce a harder failure: a permitted posting request times out before the client receives a response. The ERP may already have committed the invoice. The agent cannot infer failure from a network timeout. Persist the operation reference before sending the request; reconcile the result using a supported authoritative lookup. Retry only if the operation contract provides safe idempotency or evidence proves that it is safe. Otherwise escalate the unknown outcome. A local request ID alone does not make a remote SAP write idempotent. For the distributed-systems principle, see [Making retries safe with idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) (checked 3 December 2026). Module 7 demonstrates recovery in a local teaching environment.
+
+Human approval is a durable process state, not another chat message. Bind approval to the exact proposed operation, relevant object and evidence version; recheck authorization and changed business data before execution. If the invoice or policy changes, apply the configured reapproval rule. A successful approval is not proof that posting occurred.
+
+**Transfer exercise:** design a test for each of the following conditions: EUR 1,015; EUR 1,024; an unavailable goods-receipt read; changed PO price after approval; a posting timeout with a committed document. For each, specify the expected state, whether the write is permitted, and the evidence needed to finish. Add one rejection test for an agent that claims DONE after receiving only an HTTP acknowledgement. The examples are design exercises, not results from a real SAP system.
+
+Start with a conditional workflow for numeric checks and approvals. Consider an agent for interpreting supplier correspondence or selecting the next evidence source when exceptions vary. Compare it with the workflow on correct routing, unsafe action attempts, unresolved cases, human review effort, elapsed time and total cost per accepted case. No model is needed to calculate a percentage or enforce a financial threshold.
 
 ### 6.5 Try a model only after the baseline works
 
