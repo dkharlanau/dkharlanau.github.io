@@ -69,6 +69,11 @@ jobs:
           python responses_probe.py --self-test 2>&1 | tee "$RUNNER_TEMP/course-evidence/responses-tests.log"
           python responses_probe.py --fixture > "$RUNNER_TEMP/course-evidence/responses-fixture.json"
 
+      - name: Test the native receipt-to-business boundary
+        run: |
+          python responses_integration.py --self-test 2>&1 | tee "$RUNNER_TEMP/course-evidence/responses-integration-tests.log"
+          python responses_integration.py > "$RUNNER_TEMP/course-evidence/responses-integration-report.json"
+
       - name: Run the complete offline course
         run: python check_course.py --timeout 60 > "$RUNNER_TEMP/course-evidence/course-report.json"
 
