@@ -84,7 +84,7 @@
     },
     "attribution": {
       "attribution_required": true,
-      "preferred_citation": "Dzmitryi Kharlanau. “Mechanical Vibration” (dataset bytes). CC BY-NC 4.0. DOI: 10.5281/zenodo.18862098. https://dkharlanau.github.io/datasets/TRIZ-bytes/TRIZ-18.json"
+      "preferred_citation": "Dzmitryi Kharlanau. “Mechanical Vibration” (dataset bytes). CC BY-NC 4.0. https://dkharlanau.github.io/datasets/TRIZ-bytes/TRIZ-18.json"
     },
     "license": {
       "name": "Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)",
@@ -111,8 +111,8 @@
     "entity_subtype": "",
     "summary": "Improve performance by introducing controlled oscillation, iteration, or repetition instead of static operation.",
     "doi": {
-      "concept": "10.5281/zenodo.18862098",
-      "version": "10.5281/zenodo.18862097",
+      "concept": "10.5281/zenodo.18862097",
+      "version": "10.5281/zenodo.18862098",
       "repository": "https://github.com/dkharlanau/dkharlanau-datasets"
     }
   }

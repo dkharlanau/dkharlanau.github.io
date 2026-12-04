@@ -361,7 +361,7 @@
     },
     "attribution": {
       "attribution_required": true,
-      "preferred_citation": "Dzmitryi Kharlanau. “MDG Governance Maturity Model: assess current level and choose the next upgrade (Level 1–5)” (dataset bytes). CC BY-NC 4.0. DOI: 10.5281/zenodo.18862098. https://dkharlanau.github.io/datasets/DAMA/db_governance_maturity_model_mdg_v0_1.json"
+      "preferred_citation": "Dzmitryi Kharlanau. “MDG Governance Maturity Model: assess current level and choose the next upgrade (Level 1–5)” (dataset bytes). CC BY-NC 4.0. https://dkharlanau.github.io/datasets/DAMA/db_governance_maturity_model_mdg_v0_1.json"
     },
     "license": {
       "name": "Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)",
@@ -388,8 +388,8 @@
     "entity_subtype": "version:0.1",
     "summary": "MDG Governance Maturity Model: assess current level and choose the next upgrade (Level 1–5)",
     "doi": {
-      "concept": "10.5281/zenodo.18862098",
-      "version": "10.5281/zenodo.18862097",
+      "concept": "10.5281/zenodo.18862097",
+      "version": "10.5281/zenodo.18862098",
       "repository": "https://github.com/dkharlanau/dkharlanau-datasets"
     }
   }

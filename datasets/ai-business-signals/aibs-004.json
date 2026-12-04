@@ -70,11 +70,11 @@
     "summary": "Ground AI strategy discussions in supply chain data rather than generic enthusiasm.",
     "attribution": {
       "attribution_required": true,
-      "preferred_citation": "Dzmitryi Kharlanau. “Supply Chain AI Strategy Remains Under-Formalized” (dataset bytes). CC BY-NC 4.0. DOI: 10.5281/zenodo.18862098. https://dkharlanau.github.io/datasets/ai-business-signals/aibs-004.json"
+      "preferred_citation": "Dzmitryi Kharlanau. “Supply Chain AI Strategy Remains Under-Formalized” (dataset bytes). CC BY-NC 4.0. https://dkharlanau.github.io/datasets/ai-business-signals/aibs-004.json"
     },
     "doi": {
-      "concept": "10.5281/zenodo.18862098",
-      "version": "10.5281/zenodo.18862097",
+      "concept": "10.5281/zenodo.18862097",
+      "version": "10.5281/zenodo.18862098",
       "repository": "https://github.com/dkharlanau/dkharlanau-datasets"
     },
     "license": {
