@@ -5,6 +5,24 @@ links:
     url: "https://www.linkedin.com/in/dkharlanau"
     descriptor: "Primary channel · Replies within 24 hours on weekdays."
     icon: "in"
+  - id: credly
+    label: "Credly"
+    handle: "d-kharlanau"
+    url: "https://www.credly.com/users/d-kharlanau"
+    descriptor: "Public digital credentials and badges."
+    icon: "C"
+  - id: accredible
+    label: "Accredible"
+    handle: "Accredible"
+    url: "https://www.credential.net/profile/dzmitryikharlanau546809/wallet"
+    descriptor: "Digital credential wallet."
+    icon: "A"
+  - id: google-partner-skills
+    label: "Google Cloud Partner Skills"
+    handle: "Google Cloud"
+    url: "https://partner.skills.google/public_profiles/7e34cf52-f611-49ca-b1e5-6ca810783f08"
+    descriptor: "Public Google Cloud partner learning profile."
+    icon: "G"
   - id: x
     label: "X"
     handle: "@dkharlanau"

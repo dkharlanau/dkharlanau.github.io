@@ -24694,7 +24694,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 945,
+        "body_characters": 1006,
         "heading_count": 1,
         "headings": [
           "Credential directory"
@@ -31140,8 +31140,8 @@
     {
       "source_file": "education.md",
       "canonical_url": "https://dkharlanau.github.io/education/",
-      "title": "Learning Timeline | Dzmitryi Kharlanau",
-      "description": "Interactive education timeline covering formal study, SAP coursework, and recent AI certifications for Dzmitryi Kharlanau.",
+      "title": "Education and Learning Timeline | Dzmitryi Kharlanau",
+      "description": "Follow Dzmitryi Kharlanau’s education, SAP coursework and AI learning in order, with links to source records and public engineering examples.",
       "content_type": "education.md",
       "section": "",
       "clusters": [
@@ -31160,7 +31160,7 @@
         "permalink_present": true,
         "h1_present": false,
         "substantive": false,
-        "body_characters": 0,
+        "body_characters": 175,
         "heading_count": 0,
         "headings": [],
         "internal_link_count": 0,
