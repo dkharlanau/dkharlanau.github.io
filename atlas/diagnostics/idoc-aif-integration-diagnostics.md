@@ -33,7 +33,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -50,14 +49,6 @@ sitemap: false
     <p class="note-subtitle">First determine who processed the message, who only monitored it, and where the business outcome stopped.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Cross-process operations</dd></div>
-      <div><dt>SAP area</dt><dd>IDoc / AIF / integration</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex pending human verification.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <p>An integration incident becomes confusing when every monitor is treated as another copy of the same truth. An IDoc record, an SAP Application Interface Framework (AIF) message, a middleware execution, and the final business object describe different parts of the route. A green middleware message can coexist with an inbound IDoc error. An IDoc can also be visible in AIF even when AIF did not process it.</p>
@@ -141,6 +132,15 @@ sitemap: false
 
     <p><em>This is not official SAP documentation and not a replacement for system-specific analysis.</em></p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Cross-process operations</dd></div>
+      <div><dt>SAP area</dt><dd>IDoc / AIF / integration</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related Atlas Pages</h2>

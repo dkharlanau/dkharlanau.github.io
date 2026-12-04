@@ -10,6 +10,7 @@ used by JSON-LD and page sidecars and is never rendered on the homepage.
 {% if trust_robots contains 'noindex' %}{% assign show_trust_strip = false %}{% endif %}
 {% assign trust_reviewed = page.last_reviewed_at | default: page.last_reviewed %}
 {% assign trust_evidence = page.evidence_review_mode | default: page.review_method %}
+{% if page.inline_provenance %}{% assign show_trust_strip = false %}{% endif %}
 {% if show_trust_strip %}
 <aside class="knowledge-trust-strip" role="note" aria-label="Content review and evidence">
   <div class="knowledge-trust-strip__item">

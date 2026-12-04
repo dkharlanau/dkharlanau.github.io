@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "What Can Break After a Purchase Order Change? — SAP Procurement Decision Card"
+title: "What changes downstream when a purchase order changes?"
 description: "A SAP Lead impact-analysis model for evaluating purchase order changes across approval, output, logistics, integration, receipt, invoice, and reconciliation."
 permalink: /labs/enterprise-context/decisions/po-change-impact/
 status: reviewed
@@ -25,10 +25,10 @@ entity_mentions:
   - "sap-integration"
 semantic_links:
   - type: "parent_context"
-    title: "SAP Decision Cards — Enterprise Context Lab"
+    title: "SAP decision cards for logistics and integration"
     url: "/labs/enterprise-context/decisions/"
   - type: "same_domain"
-    title: "Where Should Procurement Cost Ownership Live? — SAP Procurement Decision Card"
+    title: "Who owns a purchase order’s account assignment?"
     url: "/labs/enterprise-context/decisions/account-assignment-ownership/"
   - type: "same_domain"
     title: "Who Owns a Warehouse Execution Mismatch? — SAP EWM Decision Card"
@@ -37,7 +37,7 @@ semantic_links:
     title: "Who Owns an Open GR/IR Balance? — SAP Procurement Decision Card"
     url: "/labs/enterprise-context/decisions/grir-ownership/"
   - type: "integrates_with"
-    title: "When Is an SAP Integration Retry Safe? — Decision Card"
+    title: "When can an SAP integration message be retried?"
     url: "/labs/enterprise-context/decisions/retry-idempotency/"
   - type: "integrates_with"
     title: "IDoc, API, or Event? — SAP Integration Decision Card"
@@ -54,19 +54,18 @@ source_links:
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/enterprise-context/">Enterprise Context</a></li><li><a href="/labs/enterprise-context/decisions/">Decision Cards</a></li><li aria-current="page">PO change impact</li></ol></nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Decision Card / Procurement</p>
-      <h1>What can break after<br />a purchase order change?</h1>
+
+      <h1>What changes downstream when a purchase order changes?</h1>
       <p>A PO change is not only a field update. I treat it as a change to a business contract that may already have approval, supplier communication, logistics execution, accounting, and external copies.</p>
     </div>
-    <div class="research-canvas__signal">
-      <p>Impact path</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Changed meaning</strong><small>What business promise moved?</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Downstream copies</strong><small>Who already consumed it?</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Reconcile</strong><small>How do we prove alignment?</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Impact path</summary>
+      <div class="research-canvas__signal-line"><strong>Changed meaning</strong><small>What business promise moved?</small></div>
+      <div class="research-canvas__signal-line"><strong>Downstream copies</strong><small>Who already consumed it?</small></div>
+      <div class="research-canvas__signal-line"><strong>Reconcile</strong><small>How do we prove alignment?</small></div>
       <em>Document saved does not mean process synchronized.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>

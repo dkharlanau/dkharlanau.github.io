@@ -53,8 +53,8 @@ tags:
       <h2 id="portfolio-reference-title">{{ portfolio.reference_case.title }}</h2>
       <p>{{ portfolio.reference_case.summary }}</p>
       <div class="portfolio-map__reference-actions">
-        <a class="research-canvas__button" href="{{ portfolio.reference_case.human_url }}">Run the evidence pack <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
-        <a href="{{ portfolio.reference_case.machine_url }}">Inspect the machine manifest <span aria-hidden="true">↗</span></a>
+        <a class="research-canvas__button" href="{{ portfolio.reference_case.human_url }}">Run the evidence pack</a>
+        <a href="{{ portfolio.reference_case.machine_url }}">Inspect the machine manifest</a>
       </div>
     </div>
     <aside aria-label="Reference case boundary">
@@ -118,9 +118,9 @@ tags:
   <section class="research-canvas__method portfolio-map__method" aria-labelledby="portfolio-method-title">
     <div><p class="research-canvas__eyebrow">Use the map carefully</p><h2 id="portfolio-method-title">Inspect before you connect.</h2></div>
     <ol>
-      <li><span>01</span><strong>Choose the problem</strong><p>Start with one primary project rather than adopting the portfolio as a package.</p></li>
-      <li><span>02</span><strong>Read its boundary</strong><p>Use the repository's README, examples, schemas, and validation commands as the local authority.</p></li>
-      <li><span>03</span><strong>Verify any handoff</strong><p>Treat a cross-project workflow as supported only when the participating repositories document and test it.</p></li>
+      <li><strong>Choose the problem</strong><p>Start with one primary project rather than adopting the portfolio as a package.</p></li>
+      <li><strong>Read its boundary</strong><p>Use the repository's README, examples, schemas, and validation commands as the local authority.</p></li>
+      <li><strong>Verify any handoff</strong><p>Treat a cross-project workflow as supported only when the participating repositories document and test it.</p></li>
     </ol>
   </section>
 

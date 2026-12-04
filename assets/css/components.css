@@ -189,6 +189,13 @@ button.btn {
   }
 }
 
+/* A wide Markdown table scrolls within its reading column on any screen. */
+.note-body > table:not([class]), .page-content > table:not([class]) {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
 /* ---------- Study tables ---------- */
 
 /* Default table for educational comparisons, reference matrices, and
@@ -898,5 +905,52 @@ a.external-link::after {
     width: 1.2rem;
     content: "↓";
     transform: translateX(50%);
+  }
+}
+
+/* A short role lookup fits on a phone without scrolling across two ordinary words. */
+.study-table.study-table--compact { margin: .7rem 0 1rem; box-shadow: none; border-radius: .25rem; }
+.study-table.study-table--compact > table { min-width: 0; width: 100%; font-size: clamp(.875rem, .85rem + .24vw, 1rem); }
+.study-table.study-table--compact > table tr > :is(th, td) { padding: .55rem clamp(.35rem, 1.1vw, .9rem); line-height: 1.4; }
+.study-table.study-table--compact code { padding: 0; background: none; font-size: .9em; color: inherit; white-space: nowrap; }
+
+.study-table.study-table--compact { border: 0; }
+.study-table.study-table--compact > .study-table__table :is(th, td) + :is(th, td) { border-left: 0; }
+.study-table.study-table--compact > .study-table__table thead th { color: var(--color-text-muted); background: var(--color-surface); font-weight: 600; }
+.study-table.study-table--compact > .study-table__table tbody tr:nth-child(even) > * { background: transparent; }
+.study-table.study-table--compact > .study-table__table tr:last-child > * { border-bottom: 1px solid var(--color-border); }
+
+/* Reading tables: wrap short comparisons and signal wider scrollable tables. */
+:is(.journal-article .note-body, body[data-page^="/labs/enterprise-context/mdg/"] #content) > .reading-table-hint {
+  margin: 1.1rem 0 .35rem;
+  font-size: .875rem;
+}
+
+:is(.journal-article .note-body, body[data-page^="/labs/enterprise-context/mdg/"] #content) > .reading-table-hint:not([hidden]) + table {
+  margin-top: 0;
+}
+
+:is(.journal-article .note-body, body[data-page^="/labs/enterprise-context/mdg/"] #content) > table:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 48rem) {
+  :is(.journal-article .note-body, body[data-page^="/labs/enterprise-context/mdg/"] #content) > table:not(:has([colspan], [rowspan], thead th:nth-child(4))) {
+    display: table;
+    table-layout: fixed;
+    white-space: normal;
+  }
+
+  :is(.journal-article .note-body, body[data-page^="/labs/enterprise-context/mdg/"] #content) > table:not(:has([colspan], [rowspan], thead th:nth-child(4))) :is(th, td) {
+    padding: .55rem .4rem;
+    font-size: .875rem;
+    line-height: 1.45;
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+
+  body[data-page^="/labs/enterprise-context/mdg/"] #content > table:has(thead th:nth-child(3):last-child):not(:has([colspan], [rowspan])) thead th:first-child {
+    width: 26%;
   }
 }

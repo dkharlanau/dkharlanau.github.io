@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/enterprise-context/sales-processes/immediate-sales/#knowledge",
   "url": "https://dkharlanau.github.io/labs/enterprise-context/sales-processes/immediate-sales/",
-  "title": "SAP Rush Order and Cash Sales — Immediate Sales Processes",
+  "title": "Rush orders and cash sales in SAP SD",
   "description": "A compact SAP S/4HANA guide comparing rush orders and cash sales with delivery timing, billing, accounting, configuration and troubleshooting.",
   "language": "en",
   "author": {
@@ -52,32 +52,32 @@
   "relationships": [
     {
       "type": "parent_context",
-      "title": "SAP Sales Process Atlas — Standard, Special and Cross-Process Variants",
+      "title": "SAP sales processes and document flow",
       "url": "/labs/enterprise-context/sales-processes/"
     },
     {
       "type": "same_domain",
-      "title": "SAP Customer Consignment — Fill-Up, Issue, Pick-Up and Return",
+      "title": "Customer consignment in SAP SD",
       "url": "/labs/enterprise-context/sales-processes/customer-consignment/"
     },
     {
       "type": "same_domain",
-      "title": "SAP Intercompany Sales — Classical and Advanced Process Deep Dive",
+      "title": "Classical and advanced intercompany sales in SAP",
       "url": "/labs/enterprise-context/sales-processes/intercompany-sales/"
     },
     {
       "type": "same_domain",
-      "title": "SAP Sales with External Procurement — Third-Party and Individual Purchase Order",
+      "title": "Third-party sales and individual purchase orders in SAP",
       "url": "/labs/enterprise-context/sales-processes/external-procurement/"
     },
     {
       "type": "same_domain",
-      "title": "SAP Make-to-Order — Sales, Production and Sales Order Stock",
+      "title": "Make-to-order sales and production in SAP",
       "url": "/labs/enterprise-context/sales-processes/make-to-order/"
     },
     {
       "type": "same_domain",
-      "title": "SAP Returns and Free-of-Charge Processes — Returns, FOC and Replacement",
+      "title": "Customer returns and free-of-charge replacements in SAP",
       "url": "/labs/enterprise-context/sales-processes/returns-free-of-charge/"
     }
   ],

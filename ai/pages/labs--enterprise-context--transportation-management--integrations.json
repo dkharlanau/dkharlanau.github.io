@@ -50,7 +50,7 @@
   "relationships": [
     {
       "type": "parent_context",
-      "title": "SAP Transportation Management — Transport to Settle",
+      "title": "Freight planning and settlement in SAP TM",
       "url": "/labs/enterprise-context/transportation-management/"
     },
     {
@@ -60,22 +60,22 @@
     },
     {
       "type": "integrates_with",
-      "title": "SAP Sales Integration Map — IDocs, APIs, Events and Handoffs",
+      "title": "Integrating SAP sales with IDocs, APIs and events",
       "url": "/labs/enterprise-context/sales-processes/integrations/"
     },
     {
       "type": "parent_context",
-      "title": "Labs — SAP Enterprise, Assurance, AI, Interview and Assessment",
+      "title": "SAP and AI learning labs",
       "url": "/labs/"
     },
     {
       "type": "related_topic",
-      "title": "SAP AIF — Monitoring, Error Handling and Reprocessing",
+      "title": "Monitoring and reprocessing SAP AIF messages",
       "url": "/labs/enterprise-context/aif/"
     },
     {
       "type": "related_topic",
-      "title": "SAP Business Partner — Roles, CVI and Organizational Data",
+      "title": "Business Partner in SAP S/4HANA",
       "url": "/labs/enterprise-context/business-partner/"
     }
   ],

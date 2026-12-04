@@ -21,21 +21,20 @@ tags:
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/interview-readiness/">Interview Readiness</a></li><li aria-current="page">Stories</li></ol></nav>
 
 <div class="research-canvas ir-shell">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Interview Readiness / Story Bank</p>
-      <h1>Do not remember projects<br />under interview pressure.</h1>
+
+      <h1>Do not remember projects under interview pressure.</h1>
       <p>Prepare a small set of reusable stories before the interview. One strong story can cover architecture, stakeholder conflict, failure handling, delivery, and leadership if the decision is clear.</p>
       <a class="research-canvas__button" href="#story-builder">Add a story <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
       <nav class="ir-nav" aria-label="Interview Readiness sections"><a href="/labs/interview-readiness/">Overview</a><a href="/labs/interview-readiness/roadmap/">Roadmap</a><a href="/labs/interview-readiness/questions/">Questions</a><a href="/labs/interview-readiness/practice/">Practice</a><a href="/labs/interview-readiness/progress/">Progress</a></nav>
     </div>
-    <div class="research-canvas__signal" aria-label="Story structure">
-      <p>Story structure</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Context</strong><small>What was happening?</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Decision</strong><small>What did you own?</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Trade-off</strong><small>What did it cost?</small></div>
-      <div class="research-canvas__signal-line"><span>04</span><strong>Result</strong><small>What changed?</small></div>
-    </div>
+    <details class="research-canvas__signal lab-reference"><summary>Story structure</summary>
+      <div class="research-canvas__signal-line"><strong>Context</strong><small>What was happening?</small></div>
+      <div class="research-canvas__signal-line"><strong>Decision</strong><small>What did you own?</small></div>
+      <div class="research-canvas__signal-line"><strong>Trade-off</strong><small>What did it cost?</small></div>
+      <div class="research-canvas__signal-line"><strong>Result</strong><small>What changed?</small></div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>

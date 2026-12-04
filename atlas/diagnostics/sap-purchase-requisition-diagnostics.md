@@ -28,8 +28,8 @@ related:
   - /atlas/maps/procure-to-pay-map/
 robots: index,follow
 sitemap: true
+last_modified_at: 2026-12-03
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -47,17 +47,10 @@ sitemap: true
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Procure to pay</dd></div>
-      <div><dt>SAP area</dt><dd>MM purchasing</dd></div>
-      <div><dt>Indexing</dt><dd>Index, reviewed</dd></div>
-    </dl>
-  </aside>
-
   <div class="note-body">
     <h2>Core idea</h2>
     <p>Purchase requisition is the first document in the procure-to-pay chain. It captures internal demand but does not yet commit the organization to a supplier. When a PR is blocked, cannot be created, or fails conversion, the support goal is to identify whether the issue is in master data, account assignment, sourcing, release strategy, or user authorization.</p>
+    <p>Suppose a requisition has been approved but still cannot become a PO. Check the source of supply and account assignment on the affected item before reopening the approval workflow. <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/af9ef57f504840d2b81be8667206d485/9c7fb65334e6b54ce10000000a174cb4.html">Source Determination</a>.</p>
     <p>Most PR failures are not system errors: they are missing account assignments, unextended materials, or incomplete release strategies surfacing at the first document in the chain.</p>
 
     <h2>Common symptoms</h2>
@@ -134,6 +127,15 @@ sitemap: true
 
     <p class="disclaimer">This is not official SAP documentation and not a replacement for system-specific analysis.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Procure to pay</dd></div>
+      <div><dt>SAP area</dt><dd>MM purchasing</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related Atlas Pages</h2>

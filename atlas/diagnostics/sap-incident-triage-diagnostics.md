@@ -28,8 +28,8 @@ related:
 - /atlas/diagnostics/sap-background-job-diagnostics/
 robots: index,follow
 sitemap: true
+last_modified_at: 2026-12-03
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -47,17 +47,10 @@ sitemap: true
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>SAP AMS support</dd></div>
-      <div><dt>SAP area</dt><dd>Incident management / triage</dd></div>
-      <div><dt>Indexing</dt><dd>Index, reviewed</dd></div>
-    </dl>
-  </aside>
-
   <div class="note-body">
     <h2>Triage is a reduction exercise</h2>
     <p>A weak ticket says “SAP is slow”, “order not working”, or “interface failed”. A useful triage result is smaller and more concrete: one business outcome, one affected object or population, one time window, one known last-good step, and one owner for the next check.</p>
+    <p>Keep the first ticket narrow. Record one affected document, the expected next step and the first point where the observed result differs. For cross-system failures, inspect the message for that transaction. <a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/b978f98fc5884ff2aeb10c8fdeb8a43b/b0e61556c5317c65e10000000a44147b.html">Message Monitoring</a>.</p>
     <p>You do not need the root cause during triage. You need enough evidence to stop the ticket from bouncing between teams.</p>
 
     {% include article-visual.html %}
@@ -111,4 +104,13 @@ sitemap: true
     <h2>What good triage improves</h2>
     <p>Measure fewer reassignments, shorter time to useful evidence, better priority accuracy, and fewer incidents reopened because the downstream business result was never checked. Those signals tell you more than the number of tickets touched by the triage team.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>SAP AMS support</dd></div>
+      <div><dt>SAP area</dt><dd>Incident management / triage</dd></div>
+    </dl>
+    </details>
+  </aside>
 </article>

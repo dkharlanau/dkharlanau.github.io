@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP Account Assignment Diagnostics"
-description: "Diagnose SAP purchasing account assignment by separating the purchasing object, receiving cost object, distribution logic, goods or invoice history, and G/L account determination."
+description: "Trace a purchasing item to its cost object, distribution and G/L account. Use its invoice and goods receipt history to locate the mismatch."
 permalink: /atlas/diagnostics/sap-account-assignment-diagnostics/
 atlas_section: diagnostics
 domain: SAP AMS
@@ -27,7 +27,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -44,14 +43,6 @@ sitemap: false
     <p class="note-subtitle">Trace the purchase from business purpose to cost object, then separate that assignment from G/L account determination and downstream posting.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Procure to pay</dd></div>
-      <div><dt>SAP area</dt><dd>MM / CO procurement</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until release-specific behavior claims are verified.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <p>Account assignment answers a business question: <strong>which object should carry the cost of this purchase?</strong> A cost center, internal order, WBS element, asset, sales-related object, or another allowed receiver may be correct depending on the procurement scenario. The purchasing document then carries that intent into goods receipt, service entry, invoice verification, commitments, and accounting.</p>
@@ -128,6 +119,15 @@ sitemap: false
 
     <p class="disclaimer">This is not official SAP documentation and not a replacement for system-specific analysis.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Procure to pay</dd></div>
+      <div><dt>SAP area</dt><dd>MM / CO procurement</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related Atlas Pages</h2>

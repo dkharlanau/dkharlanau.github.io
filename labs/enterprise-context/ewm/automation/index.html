@@ -31,20 +31,19 @@ source_links:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Enterprise Context / Automated warehouse</p>
+
       <h1>EWM decides the warehouse move. MFS turns it into machine-facing flow.</h1>
       <p>SAP EWM Material Flow System sits between warehouse execution and programmable logic controllers. The useful boundary is simple: EWM provides warehouse intent, MFS coordinates the material-flow stages and telegrams, and the PLC controls the physical movement between decision points.</p>
       <a class="research-canvas__button" href="#boundary">Follow the control boundary <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Automation control boundary">
-      <p>Execution chain</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>EWM</strong><small>Warehouse task and business state</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>MFS</strong><small>Route, stages and telegrams</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>PLC</strong><small>Real-time equipment movement</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Execution chain</summary>
+      <div class="research-canvas__signal-line"><strong>EWM</strong><small>Warehouse task and business state</small></div>
+      <div class="research-canvas__signal-line"><strong>MFS</strong><small>Route, stages and telegrams</small></div>
+      <div class="research-canvas__signal-line"><strong>PLC</strong><small>Real-time equipment movement</small></div>
       <em>SAP S/4HANA 2025 FPS01 · primary-source review</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" id="boundary" data-reveal>

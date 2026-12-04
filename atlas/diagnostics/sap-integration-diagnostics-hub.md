@@ -30,14 +30,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
-**Source:** Practical pattern derived from SAP support experience. Not yet verified against public SAP documentation.
-**Date checked:** 2026-06-13
-**Confidence:** medium
-**Related page/topic:** /atlas/maps/integration-monitoring-reliability-map/
-**Practical implication:** Use status codes and queue states first; most integration failures separate cleanly into partner-profile, master-data, timing, or RFC-destination categories.
-**Tags:** sap-ams, integration, idoc, qrfc
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -54,14 +46,6 @@ sitemap: false
     <p class="note-subtitle">A first-pass workflow for IDoc, AIF, qRFC/tRFC, RFC destination, ALE, and interface monitoring failures.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Integration operations</dd></div>
-      <div><dt>SAP area</dt><dd>IDoc / AIF / RFC / ALE</dd></div>
-      <div><dt>Reviewed</dt><dd>13 Jun 2026</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <h2>Core idea</h2>
@@ -160,6 +144,21 @@ sitemap: false
     <h2>Safe automation opportunity</h2>
     <p>A support agent can classify IDoc status codes, summarize queue depth, and cross-reference partner profiles to reduce initial triage time. It should not retry documents or change configuration.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Sources and article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Integration operations</dd></div>
+      <div><dt>SAP area</dt><dd>IDoc / AIF / RFC / ALE</dd></div>
+      <div><dt>Reviewed</dt><dd>13 Jun 2026</dd></div>
+    </dl>
+    <p><strong>Source.</strong> Practical pattern derived from SAP support experience. Not yet verified against public SAP documentation.</p>
+    <p><strong>Date checked.</strong> 2026-06-13</p>
+    <p><strong>Confidence.</strong> medium</p>
+    <p><strong>Related reading.</strong> <a href="/atlas/maps/integration-monitoring-reliability-map/">integration monitoring reliability map</a></p>
+    <p><strong>Practical implication.</strong> Use status codes and queue states first; most integration failures separate cleanly into partner-profile, master-data, timing, or RFC-destination categories.</p>
+    </details>
+  </aside>
 
   {% include atlas/author-block.html %}
   {% include atlas/disclaimer.html %}

@@ -20,20 +20,14 @@ tags: [sap-s4hana, logistics, analytics, kpi, order-to-cash, procure-to-pay, man
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Logistics / End-to-End KPI & Analytics</p>
-      <h1>One outcome.<br />Several owners of evidence.</h1>
+
+      <h1>One outcome. Several owners of evidence.</h1>
       <p>{{ model.summary }}</p>
       <a class="research-canvas__button" href="#e2e-kpis">Open KPI model <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="End-to-end analytics inventory">
-      <p>Cross-functional measurement</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ model.kpis | size }}</strong><small>KPIs and drivers</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ model.analytics_lenses | size }}</strong><small>Business lenses</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>{{ model.business_areas | size }}</strong><small>Business areas</small></div>
-      <em>{{ model.memory_path }}</em>
-    </div>
+
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -131,9 +125,9 @@ tags: [sap-s4hana, logistics, analytics, kpi, order-to-cash, procure-to-pay, man
           {% if kpi.sales_kpi_refs %}<p><strong>Sales KPI bridge.</strong> {{ kpi.sales_kpi_refs | join: ' · ' }}</p>{% endif %}
           {% if kpi.graph_refs %}<p><strong>Detailed graph bridge.</strong> {{ kpi.graph_refs | join: ' · ' }}</p>{% endif %}
           <p><strong>Target policy.</strong> {{ kpi.target_policy }}</p>
-          <h4>Slice by</h4>
+          <h3>Slice by</h3>
           <p>{{ kpi.grain | join: ' · ' }}</p>
-          <h4>Evidence signals</h4>
+          <h3>Evidence signals</h3>
           <ul>{% for signal in kpi.data_signals %}<li>{{ signal }}</li>{% endfor %}</ul>
           {% if kpi.driver_refs %}<p><strong>Drivers.</strong> {{ kpi.driver_refs | join: ' · ' }}</p>{% endif %}
         </div>

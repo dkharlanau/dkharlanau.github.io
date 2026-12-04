@@ -36,7 +36,7 @@
 .smd-event-ledger__body section:nth-child(even) {
   border-left:1px solid var(--smd-line,#d8dde3);
 }
-.smd-event-ledger__body h4 {
+.smd-event-ledger__body h3 {
   margin:0;
   font-family:var(--font-mono);
   font-size:.72rem;

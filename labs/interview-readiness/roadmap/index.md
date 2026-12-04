@@ -1,6 +1,7 @@
 ---
 layout: default
-title: "SAP Lead Career Roadmap — Skills, Labs, Evidence, Practice"
+content_model: landing_page
+title: "SAP interview study roadmap"
 description: "A skills-first SAP Lead career roadmap connecting Sales, Logistics, Integration, AI, Delivery and Leadership to Labs, evidence and interview practice."
 permalink: /labs/interview-readiness/roadmap/
 status: reviewed
@@ -23,25 +24,25 @@ primary_topic: "sap-lead-career-roadmap"
 ai_sidecar: "/ai/pages/labs--interview-readiness--roadmap.json"
 semantic_links:
   - type: "parent_context"
-    title: "SAP Lead Interview Readiness — Practical Preparation Lab"
+    title: "SAP Lead interview preparation"
     url: "/labs/interview-readiness/"
   - type: "related_topic"
-    title: "Sales Order Decision Map — Enterprise Context Lab"
+    title: "How an SAP sales order is processed"
     url: "/labs/enterprise-context/sales-order/"
   - type: "related_topic"
-    title: "Procurement Process & Decision Map — Enterprise Context Lab"
+    title: "SAP procurement from requisition to invoice"
     url: "/labs/enterprise-context/procurement/"
   - type: "integrates_with"
-    title: "SAP Integration Architecture — Logistics, Events and Data Distribution"
+    title: "SAP enterprise integration patterns"
     url: "/labs/enterprise-context/integrations/"
   - type: "related_topic"
-    title: "AI Ready — Practical AI Architecture Lab"
+    title: "AI engineering and architecture"
     url: "/labs/ai-ready/"
   - type: "related_topic"
     title: "SAP Development Architecture — RAP, CAP, ABAP Cloud and Clean Core"
     url: "/labs/enterprise-context/development/"
   - type: "parent_context"
-    title: "Labs — SAP Enterprise, Assurance, AI, Interview and Assessment"
+    title: "SAP and AI learning labs"
     url: "/labs/"
 # ai-discovery-managed:end
 ---
@@ -51,10 +52,10 @@ semantic_links:
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/interview-readiness/">Interview Readiness</a></li><li aria-current="page">Career Roadmap</li></ol></nav>
 
 <div class="research-canvas ir-shell career-map">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Career Roadmap / SAP Lead</p>
-      <h1>Turn Labs into<br />interview evidence.</h1>
+
+      <h1>SAP interview study roadmap</h1>
       <p>This roadmap sits above the Labs. It puts technical material into career context: skills, interview signals, evidence routes, and practice. The goal is not to finish a reading list. The goal is to know what you can explain, diagnose, design, and defend as a Lead.</p>
       <a class="research-canvas__button" href="#career-skills">Open the skills <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
       <nav class="ir-nav" aria-label="Interview Readiness sections"><a href="/labs/interview-readiness/">Overview</a><a href="/labs/interview-readiness/questions/">Questions</a><a href="/labs/interview-readiness/stories/">Stories</a><a href="/labs/interview-readiness/practice/">Practice</a><a href="/labs/interview-readiness/progress/">Progress</a></nav>
@@ -63,14 +64,13 @@ semantic_links:
       <img src="/assets/img/labs/interview-readiness-field.webp" alt="Six SAP Lead preparation routes converging into one evidence and decision chain that can be defended in an interview." width="1664" height="936" decoding="async" fetchpriority="high" />
       <figcaption>Knowledge becomes career evidence through mapping, proof, and pressure testing.</figcaption>
     </figure>
-    <div class="research-canvas__signal" aria-label="Career Factory model">
-      <p>Career Factory</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Discover</strong><small>Labs and Assessment change</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Map</strong><small>Convert material into skills</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Prove</strong><small>Attach evidence and stories</small></div>
-      <div class="research-canvas__signal-line"><span>04</span><strong>Defend</strong><small>Pressure-test the answer</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Career Factory</summary>
+      <div class="research-canvas__signal-line"><strong>Discover</strong><small>Labs and Assessment change</small></div>
+      <div class="research-canvas__signal-line"><strong>Map</strong><small>Convert material into skills</small></div>
+      <div class="research-canvas__signal-line"><strong>Prove</strong><small>Attach evidence and stories</small></div>
+      <div class="research-canvas__signal-line"><strong>Defend</strong><small>Pressure-test the answer</small></div>
       <em>CI blocks silent gaps in the career graph.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>

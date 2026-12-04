@@ -25,19 +25,19 @@ entity_mentions:
   - "sap-credit-management"
 semantic_links:
   - type: "parent_context"
-    title: "SAP Decision Cards — Enterprise Context Lab"
+    title: "SAP decision cards for logistics and integration"
     url: "/labs/enterprise-context/decisions/"
   - type: "same_domain"
-    title: "Who Owns Wrong Tax in an SAP Sales Order? — Decision Card"
+    title: "Who investigates incorrect tax on a sales order?"
     url: "/labs/enterprise-context/decisions/tax-ownership/"
   - type: "same_domain"
-    title: "Who Should Own Scarce-Supply Priority in aATP? — Decision Card"
+    title: "Who sets supply priorities in SAP aATP?"
     url: "/labs/enterprise-context/decisions/aatp-prioritization/"
   - type: "same_domain"
     title: "Who Owns a Wrong Confirmed Delivery Date? — SAP Sales Decision Card"
     url: "/labs/enterprise-context/decisions/confirmed-date-ownership/"
   - type: "same_domain"
-    title: "Where Should Master-Data Validation Live? — SAP Decision Card"
+    title: "Where should SAP master data validation run?"
     url: "/labs/enterprise-context/decisions/master-data-validation/"
   - type: "same_domain"
     title: "Where Should SAP Sales Pricing Logic Live? — Decision Card"
@@ -56,7 +56,7 @@ source_links:
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/enterprise-context/">Enterprise Context</a></li><li><a href="/labs/enterprise-context/decisions/">Decision Cards</a></li><li aria-current="page">Delivery block ownership</li></ol></nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal><div class="research-canvas__hero-copy"><p class="research-canvas__eyebrow">Decision Card / Sales</p><h1>Where should delivery<br />blocking logic live?</h1><p>A single “delivery block” can hide several unrelated business controls. When every exception becomes the same block, support teams lose the reason, owner, and release rule.</p></div><div class="research-canvas__signal"><p>My default</p><div class="research-canvas__signal-line"><span>WHY</span><strong>Separate</strong><small>Reason classes</small></div><div class="research-canvas__signal-line"><span>WHO</span><strong>Assign</strong><small>Control owner</small></div><div class="research-canvas__signal-line"><span>HOW</span><strong>Release</strong><small>Evidence and authority</small></div><em>A block is a control, not a generic error flag.</em></div></header>
+  <header class="research-canvas__hero lab-intro" data-reveal><div class="research-canvas__hero-copy"><h1>Where should delivery blocking logic live?</h1><p>A single “delivery block” can hide several unrelated business controls. When every exception becomes the same block, support teams lose the reason, owner, and release rule.</p></div><details class="research-canvas__signal lab-reference"><summary>Decision notes</summary><div class="research-canvas__signal-line"><span>WHY</span><strong>Separate</strong><small>Reason classes</small></div><div class="research-canvas__signal-line"><span>WHO</span><strong>Assign</strong><small>Control owner</small></div><div class="research-canvas__signal-line"><span>HOW</span><strong>Release</strong><small>Evidence and authority</small></div><em>A block is a control, not a generic error flag.</em></details></header>
 
   <section class="research-canvas__boundary" data-reveal><span class="material-symbols-outlined" aria-hidden="true">rule</span><p><strong>Decision in one sentence:</strong> keep the blocking control with the business risk it represents, use explicit reason codes and owners, and avoid a custom central block that mixes commercial policy, credit, compliance, bad data, and technical failures.</p></section>
 
@@ -69,10 +69,10 @@ source_links:
   </div></section>
 
   <section class="research-canvas__inventory" data-reveal><header><p class="research-canvas__eyebrow">Decision drivers</p><h2>Four questions before adding another block.</h2></header><div class="research-route-list">
-    <a href="#default"><span>01</span><strong>What risk is being stopped?</strong><small>Name the business consequence, not only the SAP field.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_downward</i></a>
-    <a href="#default"><span>02</span><strong>Who has authority to release it?</strong><small>If nobody can answer this, the control design is incomplete.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_downward</i></a>
-    <a href="#default"><span>03</span><strong>What evidence changes the state?</strong><small>Define the data, approval, payment, compliance result, or technical recovery that allows continuation.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_downward</i></a>
-    <a href="#default"><span>04</span><strong>Is the block preventive or compensating?</strong><small>A temporary transaction block should not replace fixing the master data, configuration, integration, or policy that caused repeated failure.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_downward</i></a>
+    <a href="#default"><strong>What risk is being stopped?</strong><small>Name the business consequence, not only the SAP field.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_downward</i></a>
+    <a href="#default"><strong>Who has authority to release it?</strong><small>If nobody can answer this, the control design is incomplete.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_downward</i></a>
+    <a href="#default"><strong>What evidence changes the state?</strong><small>Define the data, approval, payment, compliance result, or technical recovery that allows continuation.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_downward</i></a>
+    <a href="#default"><strong>Is the block preventive or compensating?</strong><small>A temporary transaction block should not replace fixing the master data, configuration, integration, or policy that caused repeated failure.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_downward</i></a>
   </div></section>
 
   <section class="research-canvas__inventory" id="default" data-reveal><header><p class="research-canvas__eyebrow">Default choice</p><h2>One control purpose, one owner, one release rule.</h2></header><div class="decision-table"><table><thead><tr><th>Problem</th><th>Primary owner</th><th>Do not turn it into</th></tr></thead><tbody>
@@ -84,5 +84,5 @@ source_links:
 
   <section class="research-canvas__boundary" data-reveal><span class="material-symbols-outlined" aria-hidden="true">warning</span><p><strong>I change the default when:</strong> a regulated control requires a central hold, multiple checks must be combined into one auditable gate, or the process intentionally uses a shared orchestration layer with explicit reason codes and delegated ownership.</p><p><strong>Failure ownership:</strong> report blocked volume by reason and owner. A total count of blocked deliveries is operationally weak because it mixes business decisions with defects and data-quality debt.</p></section>
 
-  <section class="research-canvas__inventory" data-reveal><header><p class="research-canvas__eyebrow">Evidence path</p><h2>Trace the reason behind the block.</h2></header><div class="research-route-list"><a href="/labs/enterprise-context/sales-processes/"><span>SD</span><strong>Sales processes</strong><small>Order, delivery, billing, determination, and special-process context.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a><a href="/labs/enterprise-context/credit/"><span>CR</span><strong>Credit</strong><small>Credit checks, exposure, release, and ownership.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a><a href="/labs/enterprise-context/sales-processes/master-data/"><span>DATA</span><strong>Sales master data</strong><small>Data prerequisites, ownership, and downstream process effects.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a></div></section>
+  <section class="research-canvas__inventory" data-reveal><header><p class="research-canvas__eyebrow">Evidence path</p><h2>Trace the reason behind the block.</h2></header><div class="research-route-list"><a href="/labs/enterprise-context/sales-processes/"><span>SD</span><strong>Sales processes</strong><small>Order, delivery, billing, determination, and special-process context.</small></a><a href="/labs/enterprise-context/credit/"><span>CR</span><strong>Credit</strong><small>Credit checks, exposure, release, and ownership.</small></a><a href="/labs/enterprise-context/sales-processes/master-data/"><span>DATA</span><strong>Sales master data</strong><small>Data prerequisites, ownership, and downstream process effects.</small></a></div></section>
 </div>

@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Data, Master Data and Governance — Enterprise Context Lab"
+title: "Data governance in SAP"
 description: "A practical map of enterprise data governance, master-data domains, SAP MDG capabilities, governed objects, and logistics dependencies."
 permalink: /labs/enterprise-context/data-governance/
 status: reviewed
@@ -40,10 +40,10 @@ semantic_links:
     title: "SAP MDG Material Domain — Enterprise Context Lab"
     url: "/labs/enterprise-context/mdg/domains/material/"
   - type: "same_domain"
-    title: "SAP Business Partner — Roles, CVI and Organizational Data"
+    title: "Business Partner in SAP S/4HANA"
     url: "/labs/enterprise-context/business-partner/"
   - type: "same_domain"
-    title: "SAP MDG Consolidation & Golden Record — Enterprise Context Lab"
+    title: "Consolidation and the golden record in SAP MDG"
     url: "/labs/enterprise-context/mdg/consolidation/"
 source_links:
   - title: "Business Partner Master Data Structure"
@@ -80,20 +80,13 @@ source_links:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Enterprise Context Lab / Data and governance</p>
-      <h1>{{ topic.title }}</h1>
-      <p>Data governance is broader than any single SAP product. It defines who owns important data, which rules make it usable, how quality is measured, and how changes reach the systems that depend on it. SAP Master Data Governance belongs inside that picture: it provides governance, consolidation, quality, mass-processing, and replication capabilities for selected master-data domains.</p>
+      <h1>Data governance in SAP</h1>
+      <p>A duplicate business partner is one example of how a local data decision affects several teams. Trace who owns the record, who can change it and which processes consume it.</p>
       <a class="research-canvas__button" href="#hierarchy">Follow the model <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Data governance map">
-      <p>Context depth</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>1</strong><small>Enterprise area</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ topic.hierarchy.domains | size }}</strong><small>Data domains</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>{{ topic.master_data_objects | size }}</strong><small>Master-data objects</small></div>
-      <em>{{ topic.mdg_position.remember }}</em>
-    </div>
+
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -102,7 +95,7 @@ source_links:
       <p><strong>Keep the problem and the product separate.</strong> A duplicate Business Partner, an incomplete material, an unclear owner, a weak validation rule, and a failed replication are all data problems, but they are not the same problem.</p>
       <p>We get a cleaner design when we first identify the governed object and the control that is missing, then decide which MDG capability or adjacent platform component should handle it.</p>
     </div>
-    <a href="/labs/enterprise-context/mdg/">Open the SAP MDG deep dive <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/enterprise-context/mdg/">Open the SAP MDG deep dive</a>
   </section>
 
   <section class="research-canvas__inventory" id="hierarchy" data-reveal>

@@ -27,20 +27,13 @@ tags:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Enterprise Context Lab / Development toolbox</p>
-      <h1>{{ topic.title }}</h1>
-      <p>{{ topic.summary }}</p>
+      <h1>SAP development toolbox</h1>
+      <p>The tools available to a developer depend on the S/4HANA edition and its extension constraints. Compare an ABAP change, a released API and an application running on BTP.</p>
       <a class="research-canvas__button" href="#default-stacks">Start with the default stacks <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Development toolbox research status">
-      <p>Toolbox scope</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ topic.categories | size }}</strong><small>Tool categories</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ topic.default_stacks | size }}</strong><small>Reference stacks</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>{{ topic.selection_questions | size }}</strong><small>Selection checks</small></div>
-      <em>Reviewed {{ topic.reviewed_together_at }}</em>
-    </div>
+
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -112,10 +105,10 @@ tags:
     </header>
     <div class="research-route-list">
       {% for item in topic.quick_recommendations.must_know_as_lead %}
-      <a href="/labs/enterprise-context/data/development-toolbox.json"><span>1</span><strong>Must know</strong><small>{{ item }}</small><i class="material-symbols-outlined" aria-hidden="true">priority_high</i></a>
+      <a href="/labs/enterprise-context/data/development-toolbox.json"><strong>Must know</strong><small>{{ item }}</small><i class="material-symbols-outlined" aria-hidden="true">priority_high</i></a>
       {% endfor %}
       {% for item in topic.quick_recommendations.useful_but_contextual %}
-      <a href="/labs/enterprise-context/data/development-toolbox.json"><span>2</span><strong>Contextual</strong><small>{{ item }}</small><i class="material-symbols-outlined" aria-hidden="true">tune</i></a>
+      <a href="/labs/enterprise-context/data/development-toolbox.json"><strong>Contextual</strong><small>{{ item }}</small><i class="material-symbols-outlined" aria-hidden="true">tune</i></a>
       {% endfor %}
       {% for item in topic.quick_recommendations.avoid_as_default %}
       <a href="/labs/enterprise-context/data/development-toolbox.json"><span>!</span><strong>Avoid as default</strong><small>{{ item }}</small><i class="material-symbols-outlined" aria-hidden="true">report_problem</i></a>

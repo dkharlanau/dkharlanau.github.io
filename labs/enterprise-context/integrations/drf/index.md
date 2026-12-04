@@ -1,13 +1,13 @@
 ---
 layout: default
-title: "SAP DRF — Data Replication Framework"
+title: "Replicating SAP master data with DRF"
 description: "A practical SAP DRF guide to replication models, filters, outbound processing, monitoring, and safe recovery."
 permalink: /labs/enterprise-context/integrations/drf/
 status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-09-03
+last_modified_at: 2026-12-03
 last_reviewed: 2026-09-03
 publication_wave: "sap-integration-review-2026-09"
 review_method: "current SAP primary sources + deployment-boundary review + page-level factual review"
@@ -63,23 +63,23 @@ entity_mentions:
   - "sap-mdg"
 semantic_links:
   - type: "parent_context"
-    title: "SAP Integration Architecture — Logistics, Events and Data Distribution"
+    title: "SAP enterprise integration patterns"
     url: "/labs/enterprise-context/integrations/"
   - type: "related_topic"
     title: "SAP MDG Interface Contracts — Enterprise Context Lab"
     url: "/labs/enterprise-context/mdg/interfaces/"
   - type: "related_topic"
-    title: "SAP AIF — Monitoring, Error Handling and Reprocessing"
+    title: "Monitoring and reprocessing SAP AIF messages"
     url: "/labs/enterprise-context/aif/"
   - type: "related_topic"
-    title: "SAP Business Partner — Roles, CVI and Organizational Data"
+    title: "Business Partner in SAP S/4HANA"
     url: "/labs/enterprise-context/business-partner/"
   - type: "integrates_with"
-    title: "SAP Sales Integration Map — IDocs, APIs, Events and Handoffs"
+    title: "Integrating SAP sales with IDocs, APIs and events"
     url: "/labs/enterprise-context/sales-processes/integrations/"
   - type: "integrates_with"
-    title: "Integration Operations & Recovery — Enterprise Context Lab"
-    url: "/labs/enterprise-context/integration-operations/"
+    title: "SAP decision cards for logistics and integration"
+    url: "/labs/enterprise-context/decisions/"
 # ai-discovery-managed:end
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -93,21 +93,20 @@ semantic_links:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">SAP Enterprise / Integration / Master Data Replication</p>
-      <h1>SAP DRF.<br />The control plane for outbound replication.</h1>
+
+      <h1>Replicating SAP master data with DRF</h1>
       <p>Data Replication Framework decides which business objects leave the source system, which target receives them, which outbound implementation does the work, and how the replication is started. The important part is not memorizing DRFOUT. It is understanding the chain.</p>
       <a class="research-canvas__button" href="#mental-model">Build the mental model <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="DRF memory model">
-      <p>Four transactions to remember</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>DRFIMG</strong><small>Configuration</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>DRFF</strong><small>Filter criteria</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>DRFOUT</strong><small>Execute replication</small></div>
-      <div class="research-canvas__signal-line"><span>04</span><strong>DRFLOG</strong><small>Historical logs</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Four transactions to remember</summary>
+      <div class="research-canvas__signal-line"><strong>DRFIMG</strong><small>Configuration</small></div>
+      <div class="research-canvas__signal-line"><strong>DRFF</strong><small>Filter criteria</small></div>
+      <div class="research-canvas__signal-line"><strong>DRFOUT</strong><small>Execute replication</small></div>
+      <div class="research-canvas__signal-line"><strong>DRFLOG</strong><small>Historical logs</small></div>
       <em>Model → implementation → target → filter → run → prove.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -131,6 +130,7 @@ semantic_links:
       <div><h3>5. When?</h3><p>Initialization, changes, manual execution, direct output, or pooled output may be available. Support is implementation-specific.</p></div>
       <div><h3>6. Did it work?</h3><p>DRF logs prove framework processing. Receiver monitoring and business reconciliation prove the final result.</p></div>
     </div>
+    <p><a href="#study-case-title">Trace the gaps in a 12-record replication run</a></p>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>
@@ -212,13 +212,13 @@ semantic_links:
       <p>For a controlled run, use the same sequence every time.</p>
     </header>
     <div class="research-route-list">
-      <a href="#monitoring"><span>1</span><strong>Select the replication model</strong><small>Confirm that this is the intended business scenario and target.</small><i class="material-symbols-outlined" aria-hidden="true">filter_1</i></a>
-      <a href="#monitoring"><span>2</span><strong>Check the outbound implementation</strong><small>Especially when the model contains several implementations.</small><i class="material-symbols-outlined" aria-hidden="true">filter_2</i></a>
-      <a href="#monitoring"><span>3</span><strong>Select a supported replication mode</strong><small>Initialization, Changes, or Manual only when the implementation supports it.</small><i class="material-symbols-outlined" aria-hidden="true">filter_3</i></a>
-      <a href="#monitoring"><span>4</span><strong>Control the scope</strong><small>Use the relevant model filter or manual selection rules for the concrete implementation.</small><i class="material-symbols-outlined" aria-hidden="true">filter_4</i></a>
-      <a href="#monitoring"><span>5</span><strong>Execute and read the DRF result</strong><small>Do not stop at “green”. Record selected object count, generated messages, target, and errors.</small><i class="material-symbols-outlined" aria-hidden="true">filter_5</i></a>
-      <a href="#monitoring"><span>6</span><strong>Follow the message outside DRF</strong><small>Use the monitor for the actual interface technology and middleware path.</small><i class="material-symbols-outlined" aria-hidden="true">filter_6</i></a>
-      <a href="#monitoring"><span>7</span><strong>Reconcile the receiver</strong><small>Prove that the expected business object exists with the expected scope and state.</small><i class="material-symbols-outlined" aria-hidden="true">done_all</i></a>
+      <a href="#monitoring"><strong>Select the replication model</strong><small>Confirm that this is the intended business scenario and target.</small><i class="material-symbols-outlined" aria-hidden="true">filter_1</i></a>
+      <a href="#monitoring"><strong>Check the outbound implementation</strong><small>Especially when the model contains several implementations.</small><i class="material-symbols-outlined" aria-hidden="true">filter_2</i></a>
+      <a href="#monitoring"><strong>Select a supported replication mode</strong><small>Initialization, Changes, or Manual only when the implementation supports it.</small><i class="material-symbols-outlined" aria-hidden="true">filter_3</i></a>
+      <a href="#monitoring"><strong>Control the scope</strong><small>Use the relevant model filter or manual selection rules for the concrete implementation.</small><i class="material-symbols-outlined" aria-hidden="true">filter_4</i></a>
+      <a href="#monitoring"><strong>Execute and read the DRF result</strong><small>Do not stop at “green”. Record selected object count, generated messages, target, and errors.</small><i class="material-symbols-outlined" aria-hidden="true">filter_5</i></a>
+      <a href="#monitoring"><strong>Follow the message outside DRF</strong><small>Use the monitor for the actual interface technology and middleware path.</small><i class="material-symbols-outlined" aria-hidden="true">filter_6</i></a>
+      <a href="#monitoring"><strong>Reconcile the receiver</strong><small>Prove that the expected business object exists with the expected scope and state.</small><i class="material-symbols-outlined" aria-hidden="true">done_all</i></a>
     </div>
   </section>
 
@@ -293,12 +293,12 @@ semantic_links:
       <p>This is a learning example based on SAP-documented service scenarios. Exact implementation IDs and parameters must always be checked for the target product and release.</p>
     </header>
     <div class="research-route-list">
-      <a href="#assessment"><span>1</span><strong>Receiver</strong><small>Create the business system and required technical communication settings for the cloud target.</small><i class="material-symbols-outlined" aria-hidden="true">dns</i></a>
-      <a href="#assessment"><span>2</span><strong>Model</strong><small>Create a replication model for Business Partner distribution.</small><i class="material-symbols-outlined" aria-hidden="true">account_tree</i></a>
-      <a href="#assessment"><span>3</span><strong>Outbound implementation</strong><small>In specific SAP service scenarios, documentation uses outbound implementation 986_3 for BP/relationship replication via services. Treat this as a scenario value, not a universal BP setting.</small><i class="material-symbols-outlined" aria-hidden="true">settings</i></a>
-      <a href="#assessment"><span>4</span><strong>Target and parameters</strong><small>Assign the target business system and only the outbound parameters required by the documented scenario.</small><i class="material-symbols-outlined" aria-hidden="true">tune</i></a>
-      <a href="#assessment"><span>5</span><strong>Scope</strong><small>Apply a narrow filter or manual selection when the implementation supports it.</small><i class="material-symbols-outlined" aria-hidden="true">filter_alt</i></a>
-      <a href="#assessment"><span>6</span><strong>Activation and test</strong><small>Activate the model, replicate a known BP, trace the service path, and prove the BP in the receiver.</small><i class="material-symbols-outlined" aria-hidden="true">verified</i></a>
+      <a href="#assessment"><strong>Receiver</strong><small>Create the business system and required technical communication settings for the cloud target.</small><i class="material-symbols-outlined" aria-hidden="true">dns</i></a>
+      <a href="#assessment"><strong>Model</strong><small>Create a replication model for Business Partner distribution.</small><i class="material-symbols-outlined" aria-hidden="true">account_tree</i></a>
+      <a href="#assessment"><strong>Outbound implementation</strong><small>In specific SAP service scenarios, documentation uses outbound implementation 986_3 for BP/relationship replication via services. Treat this as a scenario value, not a universal BP setting.</small><i class="material-symbols-outlined" aria-hidden="true">settings</i></a>
+      <a href="#assessment"><strong>Target and parameters</strong><small>Assign the target business system and only the outbound parameters required by the documented scenario.</small><i class="material-symbols-outlined" aria-hidden="true">tune</i></a>
+      <a href="#assessment"><strong>Scope</strong><small>Apply a narrow filter or manual selection when the implementation supports it.</small><i class="material-symbols-outlined" aria-hidden="true">filter_alt</i></a>
+      <a href="#assessment"><strong>Activation and test</strong><small>Activate the model, replicate a known BP, trace the service path, and prove the BP in the receiver.</small><i class="material-symbols-outlined" aria-hidden="true">verified</i></a>
     </div>
   </section>
 

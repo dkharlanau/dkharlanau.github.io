@@ -26,8 +26,8 @@ related:
   - /atlas/automation/sap-ams-operating-model/
 robots: noindex,follow
 sitemap: false
+last_modified_at: 2026-12-03
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -45,17 +45,10 @@ sitemap: false
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Domain</dt><dd>AI-assisted operations</dd></div>
-      <div><dt>Type</dt><dd>operating pattern</dd></div>
-      <div><dt>Reviewed</dt><dd>2026-06-05</dd></div>
-    </dl>
-  </aside>
-
   <div class="note-body">
     <h2>Core idea</h2>
     <p>Enterprise systems like SAP were designed as deterministic machines: every transaction posts the same way, every document follows strict rules. AI and ML are probabilistic: forecasts, risk scores, and recommendations carry uncertainty. The boundary between the two is where most SAP AI initiatives fail. The safe pattern is to keep deterministic logic inside S/4 and run probabilistic services at the edge, connected through released APIs and events with clear contracts.</p>
+    <p>Try the proposed classifier on a closed ticket with its resolution hidden. Compare its suggested owner and supporting evidence with what actually resolved the incident.</p>
 
     <h2>When AI/ML makes sense</h2>
     <ul>
@@ -102,6 +95,16 @@ sitemap: false
 
     <p><em>This is not official SAP documentation and not a replacement for system-specific analysis.</em></p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Domain</dt><dd>AI-assisted operations</dd></div>
+      <div><dt>Type</dt><dd>operating pattern</dd></div>
+      <div><dt>Reviewed</dt><dd>2026-06-05</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

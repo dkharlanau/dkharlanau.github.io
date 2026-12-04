@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/enterprise-context/finance-logistics/#knowledge",
   "url": "https://dkharlanau.github.io/labs/enterprise-context/finance-logistics/",
-  "title": "FI/CO for Logistics — Enterprise Context Lab",
-  "description": "A practical SAP S/4HANA bridge from logistics events to valuation, G/L accounts, cost objects, clearing, settlement, and reconciliation across O2C, P2P, Production, and TM.",
+  "title": "From a goods movement to an FI posting",
+  "description": "Follow a goods movement through the material and accounting documents. Locate the quantity, valuation or account assignment behind a posting difference.",
   "language": "en",
   "author": {
     "id": "https://dkharlanau.github.io/#dkharlanau",
@@ -53,32 +53,32 @@
   "relationships": [
     {
       "type": "same_domain",
-      "title": "Cross-Process Logistics Capabilities — Enterprise Context Lab",
+      "title": "SAP logistics capabilities across the supply chain",
       "url": "/labs/enterprise-context/logistics-capabilities/"
     },
     {
       "type": "parent_context",
-      "title": "Labs — SAP Enterprise, Assurance, AI, Interview and Assessment",
+      "title": "SAP and AI learning labs",
       "url": "/labs/"
     },
     {
       "type": "same_domain",
-      "title": "SAP S/4HANA Batch Master — Data, Configuration and Determination",
+      "title": "Batch master data in SAP S/4HANA",
       "url": "/labs/enterprise-context/master-data/batch-master/"
     },
     {
       "type": "same_domain",
-      "title": "SAP Performance and Technical Operations — Practical S/4HANA Troubleshooting",
+      "title": "Diagnosing performance in SAP S/4HANA",
       "url": "/labs/enterprise-context/performance/"
     },
     {
       "type": "related_topic",
-      "title": "Quality Management — Enterprise Context Lab",
+      "title": "Inspection lots and usage decisions in SAP QM",
       "url": "/labs/enterprise-context/quality-management/"
     },
     {
       "type": "same_domain",
-      "title": "SAP S/4HANA 2025 Release Readiness Playbook",
+      "title": "Checking feature availability in SAP S/4HANA 2025",
       "url": "/labs/enterprise-context/release-readiness/"
     }
   ],

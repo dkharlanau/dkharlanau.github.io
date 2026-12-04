@@ -114,20 +114,19 @@ source_links:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">SAP S/4HANA / Enterprise Structure</p>
+
       <h1>Organizational structure is a network of assignments, not a hierarchy to memorize.</h1>
       <p>Sales is our starting point, but a real order crosses Procurement, Inventory, Planning, Warehouse, Transportation, Finance, and sometimes Maintenance. The useful question is not only “Which organizational units exist?” We need to know which combinations are valid, which module owns each boundary, and what changes when an assignment is missing or wrong.</p>
       <a class="research-canvas__button" href="#assignment-map">Start with the assignment map <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Organizational structure study inventory">
-      <p>Study inventory</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Sales</strong><small>Commercial backbone</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>8</strong><small>Connected domains</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Plant</strong><small>Cross-module hinge</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Study inventory</summary>
+      <div class="research-canvas__signal-line"><strong>Sales</strong><small>Commercial backbone</small></div>
+      <div class="research-canvas__signal-line"><strong>8</strong><small>Connected domains</small></div>
+      <div class="research-canvas__signal-line"><strong>Plant</strong><small>Cross-module hinge</small></div>
       <em>Sales first · Procurement · Planning · Warehouse · Transport · Finance · Credit · Maintenance</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -168,12 +167,12 @@ source_links:
       <p>Many MM problems look local but are controlled by settings below the purchasing document. A Lead separates shared system foundations from enterprise structure, valuation, and process-specific Purchasing Customizing.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Shared foundation</h4><p>Country, currency, units of measure, and calendars define how values, quantities, dates, and regional checks behave.</p></div>
-      <div><span>02</span><h4>Enterprise structure</h4><p>Company Code, Purchasing Organization, Plant, and Storage Location define ownership and responsibility.</p></div>
-      <div><span>03</span><h4>Valuation readiness</h4><p>Valuation Area and Material Ledger connect logistics quantity movements to financial value.</p></div>
-      <div><span>04</span><h4>Process Customizing</h4><p>Document types, field selection, release, pricing, source determination, and inventory settings control the specific process.</p></div>
-    </div>
+    <ul class="ecg-compact-sequence">
+      <li><h3>Shared foundation</h3><p>Country, currency, units of measure, and calendars define how values, quantities, dates, and regional checks behave.</p></li>
+      <li><h3>Enterprise structure</h3><p>Company Code, Purchasing Organization, Plant, and Storage Location define ownership and responsibility.</p></li>
+      <li><h3>Valuation readiness</h3><p>Valuation Area and Material Ledger connect logistics quantity movements to financial value.</p></li>
+      <li><h3>Process Customizing</h3><p>Document types, field selection, release, pricing, source determination, and inventory settings control the specific process.</p></li>
+    </ul>
 
     <div class="ecg-decision-columns">
       <div>
@@ -449,7 +448,7 @@ source_links:
       <p><strong>Memory contrast:</strong> Sales Organization owns the customer-facing sale. Purchasing Organization owns supplier-facing procurement. Plant is where those two flows can meet.</p>
       <p><strong>30-second procurement answer:</strong> Client is the highest SAP boundary. Company Code is the legal accounting unit. Plant is the logistics location, and Storage Location separates stock inside the Plant. Purchasing Organization negotiates and procures for assigned Plants. It can be plant-specific, cross-plant, or cross-company-code. Purchasing Group represents the responsible buyer and is not assigned in enterprise structure. Standard Purchasing Organization helps automatic determination; Reference Purchasing Organization helps reuse central contracts and conditions.</p>
       <p><strong>Assessment trap:</strong> when a Purchasing Organization is assigned to a Company Code, all Plants assigned to it must belong to that Company Code. For cross-company-code purchasing, leave the Company Code assignment empty and assign the Plants directly.</p>
-      <a href="/labs/enterprise-context/procurement/">Open Procurement deep dive <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+      <a href="/labs/enterprise-context/procurement/">Open Procurement deep dive</a>
     </div>
   </section>
 
@@ -493,7 +492,7 @@ source_links:
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">manufacturing</span>
       <p><strong>Sales connection:</strong> a Sales demand can be confirmed at one Plant, planned in an MRP Area, produced or procured there, and then blocked or released by Quality. The Sales Area did not change, but the supply state did.</p>
-      <a href="/labs/enterprise-context/production/">Open Production <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+      <a href="/labs/enterprise-context/production/">Open Production</a>
     </div>
   </section>
 
@@ -531,7 +530,7 @@ source_links:
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">warehouse</span>
       <p><strong>Diagnostic rule:</strong> if ERP says stock exists but picking fails, separate the ERP stock identity (Plant/Storage Location) from the EWM execution identity (Warehouse Number, stock type, Storage Type, Activity Area, Bin).</p>
-      <a href="/labs/enterprise-context/ewm/">Open EWM deep dive <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+      <a href="/labs/enterprise-context/ewm/">Open EWM deep dive</a>
     </div>
   </section>
 
@@ -560,7 +559,7 @@ source_links:
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">local_shipping</span>
       <p><strong>Deployment boundary:</strong> in Public Edition TM these organizational units are technically different from the MM objects but are automatically replicated from the enterprise structure. Private Edition and older standalone TM models can expose additional organizational-model concepts, so do not copy one deployment's setup blindly into another.</p>
-      <a href="/labs/enterprise-context/transportation-management/">Open Transportation Management <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+      <a href="/labs/enterprise-context/transportation-management/">Open Transportation Management</a>
     </div>
   </section>
 
@@ -600,7 +599,7 @@ source_links:
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">account_balance</span>
       <p><strong>Do not confuse reporting objects with enterprise structure.</strong> Cost Centers and Profit Centers are essential management-accounting master/account-assignment objects, but they solve a different problem from Company Code, Sales Organization, or Plant.</p>
-      <a href="/labs/enterprise-context/finance-logistics/">Open Finance / Logistics integration <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+      <a href="/labs/enterprise-context/finance-logistics/">Open Finance / Logistics integration</a>
     </div>
   </section>
 
@@ -630,7 +629,7 @@ source_links:
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">credit_score</span>
       <p><strong>Sales Lead point:</strong> when an order is credit blocked, the Sales Area may be correct. The problem can sit in the Credit Segment, credit account, exposure, or the mapping that derives the credit context.</p>
-      <a href="/labs/enterprise-context/credit/">Open Credit Management <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+      <a href="/labs/enterprise-context/credit/">Open Credit Management</a>
     </div>
   </section>
 
@@ -700,16 +699,16 @@ source_links:
       <p>This is the fastest way to make the structure practical. Each step answers a different ownership question; the same transaction can cross several modules without changing its customer-facing Sales Area.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Commercial context</h4><p><strong>Sales Area</strong> identifies who sells, through which Distribution Channel, and for which Division. BP and product Sales data are read in this context.</p></div>
-      <div><span>02</span><h4>Legal owner</h4><p><strong>Sales Organization → Company Code</strong> identifies the selling legal entity that owns the customer receivable and revenue side.</p></div>
-      <div><span>03</span><h4>Supply node</h4><p><strong>Distribution Chain ↔ Plant</strong> validates where the item can be supplied. The Plant becomes the hinge for ATP, procurement, production, inventory, quality, and shipping.</p></div>
-      <div><span>04</span><h4>Plan or procure</h4><p><strong>MRP Area</strong> can refine where supply is planned. If external procurement is needed, <strong>Purchasing Organization ↔ Plant</strong> defines who can procure for that Plant.</p></div>
-      <div><span>05</span><h4>Produce and inspect</h4><p><strong>Plant</strong> remains the organizational base. Work Centers, Production Versions, and QM inspection data control execution inside that Plant rather than creating another enterprise hierarchy.</p></div>
-      <div><span>06</span><h4>Stock and warehouse</h4><p><strong>Plant + Storage Location</strong> identifies ERP stock. If warehouse-managed, the assignment continues to a <strong>Warehouse Number</strong>, where EWM controls tasks, bins, activity areas, staging, and picking.</p></div>
-      <div><span>07</span><h4>Outbound execution</h4><p><strong>Plant + Shipping Condition + Loading Group</strong> determines the <strong>Shipping Point</strong>. This is the shipping execution responsibility for the delivery.</p></div>
-      <div><span>08</span><h4>Transport and settlement</h4><p>TM can add freight-procurement responsibility. Billing and goods movements then post back through <strong>Company Code</strong>, valuation, account assignment, and Controlling context.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Commercial context</h3><p><strong>Sales Area</strong> identifies who sells, through which Distribution Channel, and for which Division. BP and product Sales data are read in this context.</p></li>
+      <li><h3>Legal owner</h3><p><strong>Sales Organization → Company Code</strong> identifies the selling legal entity that owns the customer receivable and revenue side.</p></li>
+      <li><h3>Supply node</h3><p><strong>Distribution Chain ↔ Plant</strong> validates where the item can be supplied. The Plant becomes the hinge for ATP, procurement, production, inventory, quality, and shipping.</p></li>
+      <li><h3>Plan or procure</h3><p><strong>MRP Area</strong> can refine where supply is planned. If external procurement is needed, <strong>Purchasing Organization ↔ Plant</strong> defines who can procure for that Plant.</p></li>
+      <li><h3>Produce and inspect</h3><p><strong>Plant</strong> remains the organizational base. Work Centers, Production Versions, and QM inspection data control execution inside that Plant rather than creating another enterprise hierarchy.</p></li>
+      <li><h3>Stock and warehouse</h3><p><strong>Plant + Storage Location</strong> identifies ERP stock. If warehouse-managed, the assignment continues to a <strong>Warehouse Number</strong>, where EWM controls tasks, bins, activity areas, staging, and picking.</p></li>
+      <li><h3>Outbound execution</h3><p><strong>Plant + Shipping Condition + Loading Group</strong> determines the <strong>Shipping Point</strong>. This is the shipping execution responsibility for the delivery.</p></li>
+      <li><h3>Transport and settlement</h3><p>TM can add freight-procurement responsibility. Billing and goods movements then post back through <strong>Company Code</strong>, valuation, account assignment, and Controlling context.</p></li>
+    </ol>
 
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">psychology</span>
@@ -1065,7 +1064,7 @@ source_links:
       <span class="material-symbols-outlined" aria-hidden="true">calculate</span>
       <p><strong>Pricing Procedure Determination:</strong> Sales Area + Document Pricing Procedure + Customer Pricing Procedure → Pricing Procedure.</p>
       <p>The Document Pricing Procedure comes from the sales document type. The Customer Pricing Procedure is maintained in customer/BP Sales Area data.</p>
-      <a href="/labs/enterprise-context/pricing/">Open Pricing deep dive <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+      <a href="/labs/enterprise-context/pricing/">Open Pricing deep dive</a>
     </div>
 
     <p class="ecg-caption"><strong>Assessment wording:</strong> “Sales Area is one of the determination inputs. I would not say Sales Area alone determines the pricing procedure.”</p>
@@ -1104,7 +1103,7 @@ source_links:
       <span class="material-symbols-outlined" aria-hidden="true">local_shipping</span>
       <p><strong>Standard determination memory:</strong> Plant + Shipping Condition + Loading Group → Shipping Point.</p>
       <p><strong>Where the inputs usually come from:</strong> Plant from item/master-data logic, Shipping Condition from the customer/BP sales data or document context, and Loading Group from the product/material master.</p>
-      <a href="/labs/enterprise-context/shipping/">Open Shipping deep dive <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+      <a href="/labs/enterprise-context/shipping/">Open Shipping deep dive</a>
     </div>
   </section>
 
@@ -1133,7 +1132,7 @@ source_links:
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">rule</span>
       <p><strong>Do not overstate the rule:</strong> “Plant in another Company Code” is the signal to check intercompany design. It is safer than saying that any manual cross-company Plant entry automatically creates the complete internal billing flow in every S/4HANA deployment and process variant.</p>
-      <a href="/labs/enterprise-context/sales-processes/#sd-ico">Open Intercompany process <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+      <a href="/labs/enterprise-context/sales-processes/#sd-ico">Open Intercompany process</a>
     </div>
   </section>
 
@@ -1270,19 +1269,19 @@ source_links:
       <p>Organizational structure gives the context. These pages explain what the process does with that context.</p>
     </header>
     <div class="research-route-list">
-      <a href="/labs/enterprise-context/master-data/"><span>MD</span><strong>Sales Master Data</strong><small>Which customer, product, relationship, condition, and logistics data is stored at each organizational scope.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/labs/enterprise-context/procurement/"><span>MM</span><strong>Procurement</strong><small>Purchasing Organization, Plant, supplier, source-of-supply, and purchasing-process ownership.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/labs/enterprise-context/inventory-management/"><span>IM</span><strong>Inventory Management</strong><small>Plant and Storage Location stock identity, goods movements, and inventory consequences.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/labs/enterprise-context/production/"><span>PP</span><strong>Production</strong><small>Plant, MRP, Work Centers, production master data, manufacturing execution, and supply consequences.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/labs/enterprise-context/quality-management/"><span>QM</span><strong>Quality Management</strong><small>Plant-level inspection setup, inspection lots, quality decisions, and stock consequences.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/labs/enterprise-context/ewm/"><span>EWM</span><strong>Extended Warehouse Management</strong><small>Warehouse Number, stock mapping, Storage Types, Activity Areas, bins, and execution ownership.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/labs/enterprise-context/transportation-management/"><span>TM</span><strong>Transportation Management</strong><small>Freight organization, planning, execution, charge calculation, and settlement boundaries.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/labs/enterprise-context/finance-logistics/"><span>FI</span><strong>Finance / Logistics Integration</strong><small>Company Code, accounting hand-offs, costs, revenue, and intercompany consequences.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/labs/enterprise-context/credit/"><span>CR</span><strong>Credit Management</strong><small>Credit Segment, exposure, checks, blocks, release, and Sales integration.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/labs/enterprise-context/pricing/"><span>PRC</span><strong>Pricing</strong><small>How Sales Area, customer, document, access sequences, condition records, and formulas become a calculated price.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/labs/enterprise-context/atp/"><span>ATP</span><strong>ATP / aATP</strong><small>How Plant and supply context affect the customer promise.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/labs/enterprise-context/shipping/"><span>SHP</span><strong>Shipping &amp; Scheduling</strong><small>How Plant, shipping condition, loading group, route, calendars, and lead times drive execution.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/labs/enterprise-context/sales-processes/"><span>SD</span><strong>Sales Process Atlas</strong><small>See how standard, intercompany, third-party, consignment, returns, and other processes change the organizational boundary.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
+      <a href="/labs/enterprise-context/master-data/"><span>MD</span><strong>Sales Master Data</strong><small>Which customer, product, relationship, condition, and logistics data is stored at each organizational scope.</small></a>
+      <a href="/labs/enterprise-context/procurement/"><span>MM</span><strong>Procurement</strong><small>Purchasing Organization, Plant, supplier, source-of-supply, and purchasing-process ownership.</small></a>
+      <a href="/labs/enterprise-context/inventory-management/"><span>IM</span><strong>Inventory Management</strong><small>Plant and Storage Location stock identity, goods movements, and inventory consequences.</small></a>
+      <a href="/labs/enterprise-context/production/"><span>PP</span><strong>Production</strong><small>Plant, MRP, Work Centers, production master data, manufacturing execution, and supply consequences.</small></a>
+      <a href="/labs/enterprise-context/quality-management/"><span>QM</span><strong>Quality Management</strong><small>Plant-level inspection setup, inspection lots, quality decisions, and stock consequences.</small></a>
+      <a href="/labs/enterprise-context/ewm/"><span>EWM</span><strong>Extended Warehouse Management</strong><small>Warehouse Number, stock mapping, Storage Types, Activity Areas, bins, and execution ownership.</small></a>
+      <a href="/labs/enterprise-context/transportation-management/"><span>TM</span><strong>Transportation Management</strong><small>Freight organization, planning, execution, charge calculation, and settlement boundaries.</small></a>
+      <a href="/labs/enterprise-context/finance-logistics/"><span>FI</span><strong>Finance / Logistics Integration</strong><small>Company Code, accounting hand-offs, costs, revenue, and intercompany consequences.</small></a>
+      <a href="/labs/enterprise-context/credit/"><span>CR</span><strong>Credit Management</strong><small>Credit Segment, exposure, checks, blocks, release, and Sales integration.</small></a>
+      <a href="/labs/enterprise-context/pricing/"><span>PRC</span><strong>Pricing</strong><small>How Sales Area, customer, document, access sequences, condition records, and formulas become a calculated price.</small></a>
+      <a href="/labs/enterprise-context/atp/"><span>ATP</span><strong>ATP / aATP</strong><small>How Plant and supply context affect the customer promise.</small></a>
+      <a href="/labs/enterprise-context/shipping/"><span>SHP</span><strong>Shipping &amp; Scheduling</strong><small>How Plant, shipping condition, loading group, route, calendars, and lead times drive execution.</small></a>
+      <a href="/labs/enterprise-context/sales-processes/"><span>SD</span><strong>Sales Process Atlas</strong><small>See how standard, intercompany, third-party, consignment, returns, and other processes change the organizational boundary.</small></a>
     </div>
   </section>
 

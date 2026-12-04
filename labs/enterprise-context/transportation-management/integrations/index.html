@@ -24,22 +24,22 @@ entity_mentions:
   - "sap-integration"
 semantic_links:
   - type: "parent_context"
-    title: "SAP Transportation Management — Transport to Settle"
+    title: "Freight planning and settlement in SAP TM"
     url: "/labs/enterprise-context/transportation-management/"
   - type: "integrates_with"
     title: "IDoc, API, or Event? — SAP Integration Decision Card"
     url: "/labs/enterprise-context/decisions/idoc-api-event/"
   - type: "integrates_with"
-    title: "SAP Sales Integration Map — IDocs, APIs, Events and Handoffs"
+    title: "Integrating SAP sales with IDocs, APIs and events"
     url: "/labs/enterprise-context/sales-processes/integrations/"
   - type: "parent_context"
-    title: "Labs — SAP Enterprise, Assurance, AI, Interview and Assessment"
+    title: "SAP and AI learning labs"
     url: "/labs/"
   - type: "related_topic"
-    title: "SAP AIF — Monitoring, Error Handling and Reprocessing"
+    title: "Monitoring and reprocessing SAP AIF messages"
     url: "/labs/enterprise-context/aif/"
   - type: "related_topic"
-    title: "SAP Business Partner — Roles, CVI and Organizational Data"
+    title: "Business Partner in SAP S/4HANA"
     url: "/labs/enterprise-context/business-partner/"
 source_links:
   - title: "What Is SAP Integration Suite?"
@@ -73,7 +73,7 @@ source_links:
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/enterprise-context/">Enterprise Context</a></li><li><a href="/labs/enterprise-context/transportation-management/">SAP TM</a></li><li aria-current="page">Integrations</li></ol></nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal><div class="research-canvas__hero-copy"><p class="research-canvas__eyebrow">SAP TM / Deep Dive</p><h1>{{ graph.title }}</h1><p>{{ graph.summary }}</p><a class="research-canvas__button" href="#contracts">Choose a contract <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a></div><div class="research-canvas__signal" aria-label="Integration model"><p>Do not mix</p><div class="research-canvas__signal-line"><span>01</span><strong>API</strong><small>Object interaction</small></div><div class="research-canvas__signal-line"><span>02</span><strong>Message</strong><small>Business conversation</small></div><div class="research-canvas__signal-line"><span>03</span><strong>Event</strong><small>Fact / notification</small></div><em>Reviewed {{ graph.verified_at }}</em></div></header>
+  <header class="research-canvas__hero lab-intro" data-reveal><div class="research-canvas__hero-copy"><h1>{{ graph.title }}</h1><p>{{ graph.summary }}</p><a class="research-canvas__button" href="#contracts">Choose a contract <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a></div><details class="research-canvas__signal lab-reference"><summary>Do not mix</summary><div class="research-canvas__signal-line"><strong>API</strong><small>Object interaction</small></div><div class="research-canvas__signal-line"><strong>Message</strong><small>Business conversation</small></div><div class="research-canvas__signal-line"><strong>Event</strong><small>Fact / notification</small></div><em>Reviewed {{ graph.verified_at }}</em></details></header>
 
   <section class="research-canvas__boundary" data-reveal><span class="material-symbols-outlined" aria-hidden="true">hub</span><p><strong>Lead rule:</strong> {{ graph.thesis }}</p><p><strong>Architecture test:</strong> define the authoritative writer and business phase before choosing protocol.</p></section>
 
@@ -95,5 +95,5 @@ source_links:
 
   <section class="research-canvas__inventory" data-reveal><header><p class="research-canvas__eyebrow">Synthetic case</p><h2>{{ graph.synthetic_case.title }}</h2><p>{{ graph.synthetic_case.lesson }}</p></header><div class="ecg-rail">{% for item in graph.synthetic_case.path %}<article><span>{{ forloop.index }}</span><div><h3>{{ item }}</h3></div></article>{% endfor %}</div></section>
 
-  <section class="research-canvas__boundary" data-reveal><span class="material-symbols-outlined" aria-hidden="true">data_object</span><p><strong>Machine-readable:</strong> integration-contract model.</p><a href="/labs/enterprise-context/data/tm-integrations-graph.json">Open integration graph JSON <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a></section>
+  <section class="research-canvas__boundary" data-reveal><span class="material-symbols-outlined" aria-hidden="true">data_object</span><p><strong>Machine-readable:</strong> integration-contract model.</p><a href="/labs/enterprise-context/data/tm-integrations-graph.json">Open integration graph JSON</a></section>
 </div>

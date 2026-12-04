@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/interview-readiness/roadmap/#knowledge",
   "url": "https://dkharlanau.github.io/labs/interview-readiness/roadmap/",
-  "title": "SAP Lead Career Roadmap — Skills, Labs, Evidence, Practice",
+  "title": "SAP interview study roadmap",
   "description": "A skills-first SAP Lead career roadmap connecting Sales, Logistics, Integration, AI, Delivery and Leadership to Labs, evidence and interview practice.",
   "language": "en",
   "author": {
@@ -44,27 +44,27 @@
   "relationships": [
     {
       "type": "parent_context",
-      "title": "SAP Lead Interview Readiness — Practical Preparation Lab",
+      "title": "SAP Lead interview preparation",
       "url": "/labs/interview-readiness/"
     },
     {
       "type": "related_topic",
-      "title": "Sales Order Decision Map — Enterprise Context Lab",
+      "title": "How an SAP sales order is processed",
       "url": "/labs/enterprise-context/sales-order/"
     },
     {
       "type": "related_topic",
-      "title": "Procurement Process & Decision Map — Enterprise Context Lab",
+      "title": "SAP procurement from requisition to invoice",
       "url": "/labs/enterprise-context/procurement/"
     },
     {
       "type": "integrates_with",
-      "title": "SAP Integration Architecture — Logistics, Events and Data Distribution",
+      "title": "SAP enterprise integration patterns",
       "url": "/labs/enterprise-context/integrations/"
     },
     {
       "type": "related_topic",
-      "title": "AI Ready — Practical AI Architecture Lab",
+      "title": "AI engineering and architecture",
       "url": "/labs/ai-ready/"
     },
     {
@@ -74,7 +74,7 @@
     },
     {
       "type": "parent_context",
-      "title": "Labs — SAP Enterprise, Assurance, AI, Interview and Assessment",
+      "title": "SAP and AI learning labs",
       "url": "/labs/"
     }
   ],

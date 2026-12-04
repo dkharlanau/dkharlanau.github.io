@@ -24,9 +24,9 @@ tags: [sap, assessment, machine-readable, mcp, datasets]
     </div>
     <div class="research-canvas__signal" aria-label="Assessment machine access">
       <p>Access modes</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>HTML</strong><small>Human study</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>JSON</strong><small>Static automation</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>MCP</strong><small>Client context</small></div>
+      <div class="research-canvas__signal-line"><strong>HTML</strong><small>Human study</small></div>
+      <div class="research-canvas__signal-line"><strong>JSON</strong><small>Static automation</small></div>
+      <div class="research-canvas__signal-line"><strong>MCP</strong><small>Client context</small></div>
       <em>GitHub Pages publishes files. It does not execute the MCP server.</em>
     </div>
   </header>
@@ -82,12 +82,12 @@ tags: [sap, assessment, machine-readable, mcp, datasets]
   <section class="research-canvas__method" data-reveal>
     <div><p class="research-canvas__eyebrow">Client workflow</p><h2>A practical MCP loop.</h2></div>
     <ol>
-      <li><span>01</span><strong>Discover</strong><p>List resources or call <code>list_assessment_tracks</code>.</p></li>
-      <li><span>02</span><strong>Select</strong><p>Search for a topic or build a practice set.</p></li>
-      <li><span>03</span><strong>Read</strong><p>Load the chosen case resource before answering.</p></li>
-      <li><span>04</span><strong>Answer</strong><p>Give the answer without exposing expected points first when running a realistic practice session.</p></li>
-      <li><span>05</span><strong>Review</strong><p>Use the case rubric and human refs to identify the exact gap.</p></li>
-      <li><span>06</span><strong>Repeat</strong><p>Select a related case and test the same weak reasoning dimension again.</p></li>
+      <li><strong>Discover</strong><p>List resources or call <code>list_assessment_tracks</code>.</p></li>
+      <li><strong>Select</strong><p>Search for a topic or build a practice set.</p></li>
+      <li><strong>Read</strong><p>Load the chosen case resource before answering.</p></li>
+      <li><strong>Answer</strong><p>Give the answer without exposing expected points first when running a realistic practice session.</p></li>
+      <li><strong>Review</strong><p>Use the case rubric and human refs to identify the exact gap.</p></li>
+      <li><strong>Repeat</strong><p>Select a related case and test the same weak reasoning dimension again.</p></li>
     </ol>
   </section>
 

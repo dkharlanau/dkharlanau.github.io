@@ -29,7 +29,6 @@ related:
   - /atlas/diagnostics/sap-idoc-status-diagnostics/
   - /atlas/sap/job-monitoring/
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -46,14 +45,6 @@ related:
     <p class="note-subtitle">A job status tells us where background processing stopped. It does not, by itself, explain why the expected business result is missing.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>System operations</dd></div>
-      <div><dt>SAP area</dt><dd>Classic ABAP background processing</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until release-specific behavior claims are verified.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <p>This page is about classic ABAP background jobs: the jobs typically inspected through <code>SM37</code>. SAP also has application jobs, cloud schedulers, and central monitoring services with different operating models. Those belong on the broader <a href="/atlas/sap/job-monitoring/">Job Monitoring</a> page.</p>
@@ -116,6 +107,15 @@ related:
 
     <p class="disclaimer">This is not official SAP documentation and not a replacement for system-specific analysis.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>System operations</dd></div>
+      <div><dt>SAP area</dt><dd>Classic ABAP background processing</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related Atlas Pages</h2>

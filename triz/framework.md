@@ -25,9 +25,9 @@ tags: [triz, systems-thinking, architecture, problem-solving]
     </div>
     <div class="research-canvas__signal" aria-label="Framework structure">
       <p>Method structure</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>3</strong><small>Passes</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>9</strong><small>Steps</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>6</strong><small>Separation operators</small></div>
+      <div class="research-canvas__signal-line"><strong>3</strong><small>Passes</small></div>
+      <div class="research-canvas__signal-line"><strong>9</strong><small>Steps</small></div>
+      <div class="research-canvas__signal-line"><strong>6</strong><small>Separation operators</small></div>
       <em>Technology selection starts only after the contradiction, separation test, and resource scan.</em>
     </div>
   </header>
@@ -36,15 +36,15 @@ tags: [triz, systems-thinking, architecture, problem-solving]
     <span class="material-symbols-outlined" aria-hidden="true">compare_arrows</span>
     <p><strong>Main rule:</strong> do not optimize the requested solution. Identify the useful function, the property that becomes worse, and the boundary that forces both properties to fight.</p>
     <p><strong>Design rule:</strong> operator first, pattern second, technology third.</p>
-    <a href="/triz/workbench/">Open the practical workbench <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/triz/workbench/">Open the practical workbench</a>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>
     <header><p class="research-canvas__eyebrow">Pass A / Understand</p><h2>Find the useful function before redesigning the mechanism.</h2></header>
     <div class="research-route-list">
-      <a href="#frame"><span>01</span><strong>Frame the job and useful function</strong><small>Observed behavior, outcome, actors, business objects, evidence, boundary, and current workaround.</small><i class="material-symbols-outlined" aria-hidden="true">crop_free</i></a>
-      <a href="#ideal"><span>02</span><strong>Define the ideal result</strong><small>Useful outcome with minimal new coordination, duplicated state, manual work, and irreversible risk.</small><i class="material-symbols-outlined" aria-hidden="true">flag</i></a>
-      <a href="#contradiction"><span>03</span><strong>Name the contradiction</strong><small>Write the useful property we improve and the useful property that becomes worse.</small><i class="material-symbols-outlined" aria-hidden="true">balance</i></a>
+      <a href="#frame"><strong>Frame the job and useful function</strong><small>Observed behavior, outcome, actors, business objects, evidence, boundary, and current workaround.</small><i class="material-symbols-outlined" aria-hidden="true">crop_free</i></a>
+      <a href="#ideal"><strong>Define the ideal result</strong><small>Useful outcome with minimal new coordination, duplicated state, manual work, and irreversible risk.</small><i class="material-symbols-outlined" aria-hidden="true">flag</i></a>
+      <a href="#contradiction"><strong>Name the contradiction</strong><small>Write the useful property we improve and the useful property that becomes worse.</small><i class="material-symbols-outlined" aria-hidden="true">balance</i></a>
     </div>
   </section>
 

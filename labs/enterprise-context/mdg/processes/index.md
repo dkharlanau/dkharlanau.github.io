@@ -19,20 +19,19 @@ tags: [sap, mdg, workflow, data-quality, mass-processing]
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">MDG / governance processes</p>
+
       <h1>One acronym. Four very different jobs.</h1>
       <p>Central Governance controls change. Consolidation repairs and unifies source data. Mass Processing changes many records. Data Quality Management makes rules measurable and reusable.</p>
       <a class="research-canvas__button" href="#governed-change">Trace a governed change <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal">
-      <p>Memory line</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Request</strong><small>Why should data change?</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Decide</strong><small>Is it valid and approved?</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Publish</strong><small>Activate and distribute.</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Memory line</summary>
+      <div class="research-canvas__signal-line"><strong>Request</strong><small>Why should data change?</small></div>
+      <div class="research-canvas__signal-line"><strong>Decide</strong><small>Is it valid and approved?</small></div>
+      <div class="research-canvas__signal-line"><strong>Publish</strong><small>Activate and distribute.</small></div>
       <em>Then monitor</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__inventory">
@@ -55,7 +54,7 @@ tags: [sap, mdg, workflow, data-quality, mass-processing]
     </header>
     <div class="research-route-list">
       {% for step in topic.process_model.central_governance.steps %}
-      <a href="/labs/enterprise-context/data/topics.json"><span>STEP</span><strong>{{ step.title }}</strong><small>{{ step.detail }}</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
+      <a href="/labs/enterprise-context/data/topics.json"><span>STEP</span><strong>{{ step.title }}</strong><small>{{ step.detail }}</small></a>
       {% endfor %}
     </div>
   </section>
@@ -127,7 +126,7 @@ tags: [sap, mdg, workflow, data-quality, mass-processing]
     <p><strong>Bulk-change limitation:</strong> master-data changes outside the governed Fiori flow — for example with backend transactions, MASS, custom ABAP, APIs, or BAPIs — can still trigger automatic DRF replication when direct output is active. With a large population, repeated outbound processing can overlap with the update and create enqueue contention, target-side locks, or duplicate outbound messages.</p>
     <p><strong>Operational workaround:</strong> first prove that replication is the source of the lock in SM12 and the relevant replication logs. For a controlled maintenance window, temporarily deactivate only the affected replication model in DRFIMG, run the bulk change, then reactivate the model and execute the planned catch-up replication and source-to-target reconciliation.</p>
     <p><strong>Boundary:</strong> do not treat this as a universal lock fix. DRFIMG controls replication-model configuration, so use owner approval and record the before-and-after state.</p>
-    <a href="/atlas/diagnostics/sap-master-data-diagnostics-hub/">Open master-data diagnostics <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/atlas/diagnostics/sap-master-data-diagnostics-hub/">Open master-data diagnostics</a>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>

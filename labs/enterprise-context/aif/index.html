@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "SAP AIF — Monitoring, Error Handling and Reprocessing"
+title: "Monitoring and reprocessing SAP AIF messages"
 description: "A practical guide to SAP Application Interface Framework: how interfaces are modeled, monitored, assigned, corrected and reprocessed in the SAP application layer."
 permalink: /labs/enterprise-context/aif/
 status: reviewed
@@ -58,13 +58,13 @@ entity_mentions:
   - "sap-s4hana"
 semantic_links:
   - type: "integrates_with"
-    title: "SAP DRF — Data Replication Framework"
+    title: "Replicating SAP master data with DRF"
     url: "/labs/enterprise-context/integrations/drf/"
   - type: "related_topic"
-    title: "SAP Performance and Technical Operations — Practical S/4HANA Troubleshooting"
+    title: "Diagnosing performance in SAP S/4HANA"
     url: "/labs/enterprise-context/performance/"
   - type: "related_topic"
-    title: "SAP Credit Management — Checks, Exposure and Release"
+    title: "Credit checks in SAP S/4HANA"
     url: "/labs/enterprise-context/credit/"
   - type: "integrates_with"
     title: "IDoc, API, or Event? — SAP Integration Decision Card"
@@ -73,7 +73,7 @@ semantic_links:
     title: "Who Owns an IDoc Failure? — SAP Integration Decision Card"
     url: "/labs/enterprise-context/decisions/idoc-failure-ownership/"
   - type: "integrates_with"
-    title: "Integration Operations & Recovery — Enterprise Context Lab"
+    title: "SAP Integration Troubleshooting: IDocs and RFC Queues"
     url: "/labs/enterprise-context/integration-operations/"
 source_links:
   - title: "Business Rule Framework plus (BRFplus)"
@@ -110,10 +110,10 @@ source_links:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Integration / Application Interface Framework</p>
-      <h1>SAP AIF makes application-side interface processing operable.</h1>
+
+      <h1>Monitoring and reprocessing SAP AIF messages</h1>
       <p>SAP Application Interface Framework sits in the SAP backend and gives interface processing a business-readable operating layer. It can identify an interface, run mappings and checks, expose application errors, route them to responsible users, and support controlled correction or reprocessing where the interface technology allows it.</p>
       <a class="research-canvas__button" href="#configure">See how the model fits together <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
@@ -214,7 +214,7 @@ source_links:
   <section class="research-canvas__boundary" data-reveal>
     <span class="material-symbols-outlined" aria-hidden="true">route</span>
     <p><strong>Continue the chain:</strong> use Integration Operations for retry, ordering, commit-state and reconciliation questions that cross technologies and systems.</p>
-    <a href="/labs/enterprise-context/integration-operations/">Open Integration Operations <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/enterprise-context/integration-operations/">Open Integration Operations</a>
   </section>
 
   <div class="research-canvas__support" data-reveal>{% include atlas/author-block.html %}{% include atlas/disclaimer.html %}</div>

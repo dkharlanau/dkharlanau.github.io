@@ -35,20 +35,19 @@ tags:
 </nav>
 
 <div class="research-canvas sales-process-atlas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Sales process atlas / coverage map</p>
-      <h1>Cover the business choices.<br />Not every SAP menu entry.</h1>
+
+      <h1>Cover the business choices. Not every SAP menu entry.</h1>
       <p>High coverage does not mean one card per scope item. A useful map separates the branches that change ownership, supply, inspection, billing, production, project cost object, settlement, or application ownership. Everything else can remain an alias, mechanism, origin, or handoff.</p>
       <a class="research-canvas__button" href="#coverage-cards">Open all process cards <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Coverage inventory">
-      <p>Coverage inventory</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ audit.summary.atlas_records }}</strong><small>Process cards / overlays</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ audit.summary.order_origin_patterns }}</strong><small>Order origins</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>{{ audit.summary.execution_handoff_patterns }}</strong><small>Application handoffs</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Coverage inventory</summary>
+      <div class="research-canvas__signal-line"><strong>{{ audit.summary.atlas_records }}</strong><small>Process cards / overlays</small></div>
+      <div class="research-canvas__signal-line"><strong>{{ audit.summary.order_origin_patterns }}</strong><small>Order origins</small></div>
+      <div class="research-canvas__signal-line"><strong>{{ audit.summary.execution_handoff_patterns }}</strong><small>Application handoffs</small></div>
       <em>Process, mechanism, origin, handoff and application are deliberately different ontology classes.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -60,7 +59,7 @@ tags:
   <section class="research-canvas__boundary" data-reveal>
     <span class="material-symbols-outlined" aria-hidden="true">hub</span>
     <p><strong>Cross-application view.</strong> A sales order can start in Commerce, CPQ, Sales Cloud, a buyer EDI message, a Solution Order, a subscription plan, or an API. It can then hand execution to PP, Project/EPPM, MM, EWM, TM, GTS, Credit, Finance, or Service.</p>
-    <a href="/labs/enterprise-context/sales-processes/integrations/">Open Sales Order Integration Map <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/enterprise-context/sales-processes/integrations/">Open Sales Order Integration Map</a>
   </section>
 
   <section class="research-canvas__inventory" id="complaint-map" data-reveal>
@@ -85,7 +84,7 @@ tags:
   <section class="research-canvas__boundary" data-reveal>
     <span class="material-symbols-outlined" aria-hidden="true">keyboard_return</span>
     <p><strong>Deep dive.</strong> The Coverage Map tells you which branch exists. The Returns & Claims Control Plane explains receipt versus ownership, inspection splits, logistical follow-up, refund control, valuation, supplier return, repair and claim governance.</p>
-    <a href="/labs/enterprise-context/sales-processes/control-plane/returns-claims/">Open Returns & Claims Control Plane <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/enterprise-context/sales-processes/control-plane/returns-claims/">Open Returns & Claims Control Plane</a>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>

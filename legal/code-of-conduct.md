@@ -1,5 +1,6 @@
 ---
 layout: default
+content_model: policy
 title: "Professional Code of Conduct"
 description: "Professional code of conduct I follow on SAP programmes: confidentiality, realistic delivery commitments, ethical decision-making, and transparent collaboration with clients and partners."
 permalink: /legal/code-of-conduct/
@@ -7,7 +8,7 @@ permalink: /legal/code-of-conduct/
 
 # Professional Code of Conduct
 
-As a System Analyst and Senior SAP consultant with [EPAM Systems](https://www.epam.com), I operate under a consulting discipline that keeps SAP programmes predictable and partners protected. These principles apply whether we work directly or through [EPAM Systems](https://www.epam.com).
+As a System Analyst and Lead SAP Consultant with [EPAM Systems](https://www.epam.com), I operate under a consulting discipline that keeps SAP programmes predictable and partners protected. These principles apply whether we work directly or through [EPAM Systems](https://www.epam.com).
 
 ## Client trust and confidentiality
 

@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: course-lesson
 title: "A Cheap Model Can Still Run an Expensive Agent"
 description: "Practical AI Engineer lesson: prompt caching, model selection, task economics. Includes source limitations, SAP decisions and measurable exercises."
 permalink: /labs/ai-ready/video-lessons/agent-caching-task-economics/
@@ -13,8 +13,6 @@ tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
 career_skills: [ai-business-value, ai-evaluation, delivery-observability]
 ---
-
-[AI Ready](/labs/ai-ready/) / [Video Lessons](/labs/ai-ready/video-lessons/)
 
 # A Cheap Model Can Still Run an Expensive Agent
 

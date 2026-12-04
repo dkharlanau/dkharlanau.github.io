@@ -25,16 +25,16 @@ entity_mentions:
   - "sap-pricing"
 semantic_links:
   - type: "parent_context"
-    title: "SAP Decision Cards — Enterprise Context Lab"
+    title: "SAP decision cards for logistics and integration"
     url: "/labs/enterprise-context/decisions/"
   - type: "same_domain"
-    title: "Who Owns Wrong Tax in an SAP Sales Order? — Decision Card"
+    title: "Who investigates incorrect tax on a sales order?"
     url: "/labs/enterprise-context/decisions/tax-ownership/"
   - type: "same_domain"
-    title: "Who Should Own Scarce-Supply Priority in aATP? — Decision Card"
+    title: "Who sets supply priorities in SAP aATP?"
     url: "/labs/enterprise-context/decisions/aatp-prioritization/"
   - type: "same_domain"
-    title: "Which SAP Logistics Decisions Should AI Not Own? — Decision Card"
+    title: "Which SAP logistics decisions need human approval?"
     url: "/labs/enterprise-context/decisions/ai-logistics-boundary/"
   - type: "same_domain"
     title: "Where Should SAP Extension Logic Live? — Clean Core Decision Card"
@@ -55,7 +55,7 @@ source_links:
 
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/enterprise-context/">Enterprise Context</a></li><li><a href="/labs/enterprise-context/decisions/">Decision Cards</a></li><li aria-current="page">Pricing ownership</li></ol></nav>
 <div class="research-canvas">
-<header class="research-canvas__hero" data-reveal><div class="research-canvas__hero-copy"><p class="research-canvas__eyebrow">Decision Card / Sales Pricing</p><h1>Where should SAP Sales<br />pricing logic live?</h1><p>A wrong price is not a request for a pricing exit. First separate commercial data, search strategy, calculation sequence, eligibility, and true custom calculation.</p></div><div class="research-canvas__signal"><p>My default</p><div class="research-canvas__signal-line"><span>DATA</span><strong>Condition record</strong><small>Commercial value and validity</small></div><div class="research-canvas__signal-line"><span>PATH</span><strong>Condition technique</strong><small>How SAP finds the value</small></div><div class="research-canvas__signal-line"><span>CODE</span><strong>Extension last</strong><small>Only for a real gap</small></div><em>Do not hide commercial policy inside code.</em></div></header>
+<header class="research-canvas__hero lab-intro" data-reveal><div class="research-canvas__hero-copy"><h1>Where should SAP Sales pricing logic live?</h1><p>A wrong price is not a request for a pricing exit. First separate commercial data, search strategy, calculation sequence, eligibility, and true custom calculation.</p></div><details class="research-canvas__signal lab-reference"><summary>Decision notes</summary><div class="research-canvas__signal-line"><span>DATA</span><strong>Condition record</strong><small>Commercial value and validity</small></div><div class="research-canvas__signal-line"><span>PATH</span><strong>Condition technique</strong><small>How SAP finds the value</small></div><div class="research-canvas__signal-line"><span>CODE</span><strong>Extension last</strong><small>Only for a real gap</small></div><em>Do not hide commercial policy inside code.</em></details></header>
 <section class="research-canvas__boundary" data-reveal><span class="material-symbols-outlined" aria-hidden="true">rule</span><p><strong>Decision in one sentence:</strong> keep reusable prices and discounts in condition records, keep search and calculation structure in the standard condition technique, and use custom logic only when the requirement cannot be represented clearly by standard pricing objects.</p></section>
 <section class="research-canvas__inventory" data-reveal><header><p class="research-canvas__eyebrow">Ownership map</p><h2>Put each pricing decision in the narrowest standard layer.</h2></header><div class="decision-table"><table><thead><tr><th>Decision</th><th>Preferred owner</th></tr></thead><tbody><tr><td>Commercial value and validity</td><td><strong>Condition record</strong> with explicit key, currency, unit, dates, and business owner.</td></tr><tr><td>Calculation sequence</td><td><strong>Pricing procedure + condition types</strong>.</td></tr><tr><td>Which record wins</td><td><strong>Access sequence + condition tables</strong>.</td></tr><tr><td>Condition eligibility</td><td><strong>Standard requirements, exclusion, or condition controls</strong> when they match the rule.</td></tr><tr><td>True calculated gap</td><td><strong>Bounded formula or released extension point</strong> with named inputs, tests, fallback, and owner.</td></tr></tbody></table></div></section>
 <section class="research-canvas__inventory" data-reveal><header><p class="research-canvas__eyebrow">Diagnosis</p><h2>Find the first pricing decision that diverged.</h2></header><div class="ecg-decision-columns"><div><h3>Procedure</h3><p>Confirm the expected pricing procedure and its determination inputs before analysing one condition line.</p></div><div><h3>Condition</h3><p>Check whether the expected price, discount, surcharge, freight, or tax component is present and active.</p></div><div><h3>Search</h3><p>Trace the access sequence and condition tables actually searched. A valid record in the wrong key is still not the selected record.</p></div><div><h3>Record</h3><p>Check key fields, dates, currency, unit, scales, and maintenance ownership.</p></div><div><h3>Calculation</h3><p>Only then inspect formulas, custom logic, external pricing, or repricing behavior.</p></div></div></section>

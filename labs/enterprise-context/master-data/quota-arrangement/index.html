@@ -25,9 +25,9 @@ tags:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">SAP Procurement / Source Allocation</p>
+
       <h1>Quota Arrangement: how demand is distributed across sources.</h1>
       <p>When several sources are available, the business may not want one supplier to receive all demand. Quota Arrangement provides time-dependent rules for allocating material requirements across sources.</p>
       <a class="research-canvas__button" href="#mental-model">Start with the mental model <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
@@ -101,13 +101,13 @@ tags:
 
   <section class="research-canvas__inventory" data-reveal>
     <header><p class="research-canvas__eyebrow">Runtime use</p><h2>Quota is dynamic because history matters.</h2><p>The next source can depend not only on the configured quota but also on quantities already allocated. A simple 60/40 explanation is incomplete without current allocation state.</p></header>
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Requirement</h4><p>Start with material, plant, date, quantity, and procurement process.</p></div>
-      <div><span>02</span><h4>Validity</h4><p>Find the active Quota Arrangement and items.</p></div>
-      <div><span>03</span><h4>Eligibility</h4><p>Confirm that the referenced sources are usable in the sourcing context.</p></div>
-      <div><span>04</span><h4>Rating</h4><p>Check quota, allocated quantity, base quantity, maximum quantity, and source type.</p></div>
-      <div><span>05</span><h4>Assignment</h4><p>Verify which source received the requirement and how the allocated quantity changed.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Requirement</h3><p>Start with material, plant, date, quantity, and procurement process.</p></li>
+      <li><h3>Validity</h3><p>Find the active Quota Arrangement and items.</p></li>
+      <li><h3>Eligibility</h3><p>Confirm that the referenced sources are usable in the sourcing context.</p></li>
+      <li><h3>Rating</h3><p>Check quota, allocated quantity, base quantity, maximum quantity, and source type.</p></li>
+      <li><h3>Assignment</h3><p>Verify which source received the requirement and how the allocated quantity changed.</p></li>
+    </ol>
 
     <h3>Quota base quantity lets you correct the starting position.</h3>
     <p>If a new supplier joins an arrangement after the other suppliers have already received large quantities, a zero base quantity would make the new supplier appear artificially under-used. Set or calculate a quota base quantity so the new source starts from a realistic rating.</p>
@@ -189,8 +189,8 @@ tags:
   <section class="research-canvas__inventory" data-reveal>
     <header><p class="research-canvas__eyebrow">Lead diagnosis</p><h2>Find the owning layer before changing data.</h2><p>If a quota looks correct but assignment is wrong, the missing evidence is often validity, quota usage, source eligibility, or current allocated quantity.</p></header>
     <div class="ecg-diagnostic">
-      <div><h4>Start here</h4><p>Check material + plant → validity → quota items → source eligibility → allocated/base quantities → quota rating → assigned source.</p></div>
-      <div><h4>Do not jump here</h4><p>Do not explain quota as a static percentage split of every purchase requisition line. The sourcing logic works across requirements and current allocation state.</p></div>
+      <div><h3>Start here</h3><p>Check material + plant → validity → quota items → source eligibility → allocated/base quantities → quota rating → assigned source.</p></div>
+      <div><h3>Do not jump here</h3><p>Do not explain quota as a static percentage split of every purchase requisition line. The sourcing logic works across requirements and current allocation state.</p></div>
     </div>
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">record_voice_over</span>

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/enterprise-context/testing/#knowledge",
   "url": "https://dkharlanau.github.io/labs/enterprise-context/testing/",
-  "title": "SAP Testing Strategy for S/4HANA Delivery",
+  "title": "Testing an SAP S/4HANA change",
   "description": "A practical SAP testing playbook for component, integration, regression, UAT, authorization, performance, and post-deployment checks.",
   "language": "en",
   "author": {
@@ -57,17 +57,17 @@
   "relationships": [
     {
       "type": "same_domain",
-      "title": "SAP Performance and Technical Operations — Practical S/4HANA Troubleshooting",
+      "title": "Diagnosing performance in SAP S/4HANA",
       "url": "/labs/enterprise-context/performance/"
     },
     {
       "type": "same_domain",
-      "title": "SAP S/4HANA 2025 Release Readiness Playbook",
+      "title": "Checking feature availability in SAP S/4HANA 2025",
       "url": "/labs/enterprise-context/release-readiness/"
     },
     {
       "type": "parent_context",
-      "title": "Labs — SAP Enterprise, Assurance, AI, Interview and Assessment",
+      "title": "SAP and AI learning labs",
       "url": "/labs/"
     },
     {
@@ -76,8 +76,8 @@
       "url": "/labs/enterprise-context/deployment-models/"
     },
     {
-      "type": "related_topic",
-      "title": "SAP Decision Cards — Enterprise Context Lab",
+      "type": "integrates_with",
+      "title": "SAP decision cards for logistics and integration",
       "url": "/labs/enterprise-context/decisions/"
     },
     {

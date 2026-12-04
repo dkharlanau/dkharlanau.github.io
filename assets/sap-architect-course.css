@@ -39,7 +39,6 @@ body.site .architect-course-hero__signal h2 { color: #fff !important; }
 .course-route__item h3 { margin: 0; }
 .course-route__item p { max-width: 45rem; margin-top: .45rem; }
 .course-route__item a { color: var(--ea-ink); font-weight: 760; text-decoration: none; }
-.course-route__item a::after { color: var(--ea-signal); content: ' ↗'; }
 .course-route__tag { color: var(--ea-ink-muted); font-family: var(--ea-mono); font-size: .68rem; white-space: nowrap; }
 
 .course-diagram { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border: 1px solid var(--ea-line-strong); background: var(--ea-paper); }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that analytics is present once in built HTML and absent elsewhere."""
+"""Check analytics on reader pages and keep redirect, error and machine routes untracked."""
 
 from __future__ import annotations
 
@@ -17,6 +17,11 @@ GA4_CONFIG_RE = re.compile(r"gtag\(\s*['\"]config['\"]\s*,\s*['\"](G-[A-Z0-9]+)[
 GTM_RE = re.compile(r"\bGTM-[A-Z0-9]+\b")
 NON_HTML_SUFFIXES = {".xml", ".json", ".txt"}
 NAMED_NON_HTML = {"robots.txt", "llms.txt", "llms-full.txt"}
+
+# Redirects send the reader straight to a measured destination. The 404 route
+# also stays untracked because its requested address may contain private text.
+ROBOTS_NOINDEX = re.compile(r"""<meta\b(?=[^>]*\bname\s*=\s*["']robots["'])(?=[^>]*\bcontent\s*=\s*["'][^"']*\bnoindex\b)[^>]*>""", re.I)
+IMMEDIATE_REDIRECT = re.compile(r"""<meta\b(?=[^>]*\bhttp-equiv\s*=\s*["']refresh["'])(?=[^>]*\bcontent\s*=\s*["']\s*0\s*;\s*url\s*=)[^>]*>""", re.I)
 
 
 @dataclass(frozen=True)
@@ -78,12 +83,19 @@ def check_site(site_dir: Path) -> tuple[int, dict[str, int], list[AnalyticsFindi
     html_files = sorted(site_dir.rglob("*.html"))
     findings: list[AnalyticsFinding] = []
     tagged = 0
+    navigation_only = 0
     missing = 0
     duplicate = 0
 
     for path in html_files:
         rel = path.relative_to(site_dir).as_posix()
-        status, reason = classify_html(read_text(path))
+        content = read_text(path)
+        if ROBOTS_NOINDEX.search(content) and (rel == "404.html" or IMMEDIATE_REDIRECT.search(content)):
+            navigation_only += 1
+            if has_analytics_marker(content):
+                findings.append(AnalyticsFinding(rel, "error or redirect page contains analytics"))
+            continue
+        status, reason = classify_html(content)
         if status == "tagged":
             tagged += 1
         elif status == "missing":
@@ -108,6 +120,7 @@ def check_site(site_dir: Path) -> tuple[int, dict[str, int], list[AnalyticsFindi
     summary = {
         "total_html_pages": len(html_files),
         "tagged_html_pages": tagged,
+        "navigation_only_html_pages": navigation_only,
         "missing_html_pages": missing,
         "duplicate_tag_pages": duplicate,
         "non_html_files_with_analytics": non_html_with_analytics,
@@ -131,6 +144,7 @@ def main(argv: list[str] | None = None) -> int:
     exit_code, summary, findings = check_site(site_dir)
     print(f"Total HTML pages: {summary['total_html_pages']}")
     print(f"Tagged HTML pages: {summary['tagged_html_pages']}")
+    print(f"Error and redirect pages: {summary['navigation_only_html_pages']}")
     print(f"Missing HTML pages: {summary['missing_html_pages']}")
     print(f"Duplicate-tag pages: {summary['duplicate_tag_pages']}")
     print(f"Non-HTML files with analytics snippets: {summary['non_html_files_with_analytics']}")

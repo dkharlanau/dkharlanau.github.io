@@ -26,8 +26,8 @@ related:
 robots: index,follow
 sitemap: true
 level: 2
+last_modified_at: 2026-12-03
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -45,17 +45,10 @@ level: 2
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Integration</dd></div>
-      <div><dt>SAP area</dt><dd>IDoc / ALE / outbound</dd></div>
-      <div><dt>Indexing</dt><dd>Index, reviewed</dd></div>
-    </dl>
-  </aside>
-
   <div class="note-body">
     <h2>Core idea</h2>
     <p>Outbound processing is the path from a SAP business document to an external system. When an expected outbound message is missing, stuck in the system, or arrives corrupted at the partner, the support goal is to trace the path from document creation through output determination, IDoc generation, and transmission to identify where it failed.</p>
+    <p>Suppose a delivery was saved and the warehouse sees no picking request. Take its outbound reference through dispatch, receipt and the expected warehouse document. Record the first missing handover. <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/9832125c23154a179bfa1784cdc9577a/4faf5b22635e42f5e10000000a421937.html">Generation of Warehouse Request of Outbound Delivery Order Type</a>.</p>
 
     <h2>Common symptoms</h2>
     <ul>
@@ -118,6 +111,15 @@ level: 2
 
     <p class="disclaimer">This is not official SAP documentation and not a replacement for system-specific analysis.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Integration</dd></div>
+      <div><dt>SAP area</dt><dd>IDoc / ALE / outbound</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related Atlas Pages</h2>

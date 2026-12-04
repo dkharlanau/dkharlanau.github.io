@@ -7,14 +7,22 @@ status: needs_verification
 verified: false
 robots: noindex,follow
 sitemap: false
-last_modified_at: 2026-08-16
+last_modified_at: 2026-12-03
 hide_global_cta: true
 tags: [sap, mdg, material, entity-model, master-data, logistics]
+lab_contents:
+  - {id: a-useful-grouping, label: "A useful grouping"}
+  - {id: field-to-entity-protocol, label: "Field-to-entity protocol"}
+  - {id: example-plant-extension, label: "Example: plant extension"}
+  - {id: boundaries, label: "Boundaries"}
+  - {id: machine-readable-model, label: "Machine-readable model"}
 ---
 
 # SAP MDG Material Entity Map
 
 The entity list matters, but it is not the architecture. I use it as a bridge:
+
+{% include lab-contents.html %}
 
 ```text
 Technical entity → Business grain → Meaning → Owner → Rule → Consumer
@@ -34,6 +42,8 @@ The current SAP MDG-M documentation describes `MATERIAL` as the main basic-data 
 | Material + Warehouse context | `MLGNSTOR`, `MLGTSTOR` | Which warehouse attributes must exist for execution? |
 
 The exact delivered scope is release-specific. The point of this map is not to memorize every entity name. It is to stop design discussions from mixing global product identity with plant, sales, finance or warehouse meaning.
+
+Before choosing an entity, check which plant or sales area owns the value. A request covering one plant should leave other plants untouched. The exact key depends on the entity and the deployment.
 
 ## Field-to-entity protocol
 

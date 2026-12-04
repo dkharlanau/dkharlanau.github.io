@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: course-lesson
 title: "Let Rules Prove Facts, AI Review Context, and Humans Own Risk"
 description: "Practical AI Engineer lesson about data PR reviews, schema, lineage, safeguards, applied to synthetic SAP decisions and reproducible evaluation."
 permalink: /labs/ai-ready/video-lessons/hybrid-ai-review-for-data-changes/
@@ -13,8 +13,6 @@ tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
 career_skills: [ai-data-governance, delivery-cicd, lead-evidence]
 ---
-
-[AI Ready](/labs/ai-ready/) / [Video Lessons](/labs/ai-ready/video-lessons/)
 
 # Let Rules Prove Facts, AI Review Context, and Humans Own Risk
 

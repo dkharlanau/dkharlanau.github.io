@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/enterprise-context/master-data/batch-master/#knowledge",
   "url": "https://dkharlanau.github.io/labs/enterprise-context/master-data/batch-master/",
-  "title": "SAP S/4HANA Batch Master — Data, Configuration and Determination",
-  "description": "A practical SAP S/4HANA guide to batch master data, batch classification, shelf life, status management, batch determination, SD/MM/PP/QM/EWM integration, troubleshooting and assessment recall.",
+  "title": "Batch master data in SAP S/4HANA",
+  "description": "Read a batch record, check shelf life and classification, and trace which lots SAP selected for an order, delivery or recall.",
   "language": "en",
   "author": {
     "id": "https://dkharlanau.github.io/#dkharlanau",
@@ -55,32 +55,32 @@
   "relationships": [
     {
       "type": "related_topic",
-      "title": "SAP Business Partner — Roles, CVI and Organizational Data",
+      "title": "Business Partner in SAP S/4HANA",
       "url": "/labs/enterprise-context/business-partner/"
     },
     {
       "type": "same_domain",
-      "title": "Cross-Process Logistics Capabilities — Enterprise Context Lab",
+      "title": "SAP logistics capabilities across the supply chain",
       "url": "/labs/enterprise-context/logistics-capabilities/"
     },
     {
       "type": "parent_context",
-      "title": "Labs — SAP Enterprise, Assurance, AI, Interview and Assessment",
+      "title": "SAP and AI learning labs",
       "url": "/labs/"
     },
     {
       "type": "same_domain",
-      "title": "FI/CO for Logistics — Enterprise Context Lab",
+      "title": "From a goods movement to an FI posting",
       "url": "/labs/enterprise-context/finance-logistics/"
     },
     {
       "type": "related_topic",
-      "title": "Shipping & Delivery Scheduling — Enterprise Context Lab",
+      "title": "Shipping and delivery in SAP S/4HANA",
       "url": "/labs/enterprise-context/shipping/"
     },
     {
       "type": "related_topic",
-      "title": "SAP ATP and aATP — Product Availability, Prioritization and Reconfirmation",
+      "title": "Availability checks in SAP S/4HANA",
       "url": "/labs/enterprise-context/atp/"
     }
   ],

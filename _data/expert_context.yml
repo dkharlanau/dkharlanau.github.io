@@ -246,10 +246,10 @@ entries:
     service_url: /services/sap-integration-architecture/
     evidence_urls:
     - /atlas/concepts/sap-transformation-recovery-framework/
+    - /blog/do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and/
+    - /blog/your-atp-is-not-a-stock-check-how-sap-aatp-gatp-ibp-allocation-and/
     - /scenarios/custom-extensions-driving-sap-change-cost/
     - /skill-hub/architecture/architecture-decision-record-working-skill/
-    - /skill-hub/architecture/capability-mapping-working-skill/
-    - /skill-hub/architecture/non-functional-requirements-working-skill/
     cta_variant: architecture-review
     cta_heading: Working on a related SAP architecture problem?
     cta_copy: Related personal-lab material covers architecture boundaries, decision
@@ -617,7 +617,7 @@ entries:
     - /atlas/concepts/sap-ams-cost-reduction-framework/
     - /atlas/diagnostics/sap-authorization-diagnostics/
     - /atlas/diagnostics/sap-transport-governance-diagnostics/
-    - /scenarios/sap-support-costs-growing-without-ticket-growth/
+    - /blog/sap-ams-is-not-a-ticket-factory-what-a-better-operating-model-looks-like/
     cta_variant: ams-improvement
     cta_heading: Working on a related SAP AMS problem?
     cta_copy: Related personal-lab material covers recurring incidents, ownership,
@@ -962,7 +962,7 @@ entries:
     - /atlas/concepts/sap-ams-cost-reduction-framework/
     - /atlas/diagnostics/sap-application-log-diagnostics/
     - /atlas/diagnostics/sap-incident-triage-diagnostics/
-    - /scenarios/sap-support-costs-growing-without-ticket-growth/
+    - /blog/sap-ams-is-not-a-ticket-factory-what-a-better-operating-model-looks-like/
     cta_variant: ams-improvement
     cta_heading: Working on a related SAP AMS problem?
     cta_copy: Related personal-lab material covers recurring incidents, ownership,
@@ -1014,6 +1014,1156 @@ entries:
     cta_copy: Related personal-lab material covers integration ownership, incident
       diagnostics, monitoring, recovery, and verification.
     placement: layout
+  /blog/15-sap-ams-tasks-that-should-be-automated-and-10-that-should-not/:
+    enabled: true
+    domain: ai-sap-operations
+    expertise:
+    - controlled AI-assisted SAP support
+    - operational knowledge systems
+    - human-review boundaries
+    problems:
+    - unsafe AI pilots
+    - unstructured support knowledge
+    - unclear authorization and escalation boundaries
+    service_url: /services/sap-ai-ml-enablement/
+    evidence_urls:
+    - /atlas/ai-operations/ai-agent-for-sap-support/
+    - /atlas/ai-operations/ai-ready-process-documentation/
+    - /atlas/ai-operations/authorization-aware-ai-for-sap/
+    - /atlas/automation/agent-assisted-development-workflows/
+    - /atlas/automation/operational-memory-for-sap-ams/
+    cta_variant: ai-readiness
+    cta_heading: Working on a related SAP AI problem?
+    cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
+      evaluation, and human review around SAP operations.
+    placement: layout
+  /blog/centralized-or-federated-sap-integration-architecture-how-to-divide/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /services/sap-integration-reliability-assessment/
+    evidence_urls:
+    - /atlas/concepts/order-to-cash/
+    - /atlas/concepts/sap-atp-is-not-inventory/
+    - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
+    - /atlas/diagnostics/sap-idoc-diagnostics/
+    cta_variant: integration-monitoring
+    cta_heading: Working on a related SAP integration problem?
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
+  /blog/clean-core-does-not-mean-zero-complexity-in-sap-operations/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /services/sap-integration-reliability-assessment/
+    evidence_urls:
+    - /atlas/concepts/order-to-cash/
+    - /atlas/concepts/sap-atp-is-not-inventory/
+    - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
+    - /atlas/diagnostics/sap-idoc-diagnostics/
+    cta_variant: integration-monitoring
+    cta_heading: Working on a related SAP integration problem?
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
+  /blog/do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and/:
+    enabled: true
+    domain: sap-architecture
+    expertise:
+    - SAP architecture
+    - integration boundaries
+    - extension and transformation decisions
+    problems:
+    - fragmented architecture ownership
+    - high change cost
+    - unclear modernization boundaries
+    service_url: /services/sap-integration-architecture/
+    evidence_urls:
+    - /atlas/concepts/sap-extension-retain-rebuild-retire-framework/
+    - /blog/your-atp-is-not-a-stock-check-how-sap-aatp-gatp-ibp-allocation-and/
+    - /scenarios/custom-extensions-driving-sap-change-cost/
+    - /skill-hub/architecture/architecture-decision-record-working-skill/
+    - /skill-hub/architecture/capability-mapping-working-skill/
+    cta_variant: architecture-review
+    cta_heading: Working on a related SAP architecture problem?
+    cta_copy: Related personal-lab material covers architecture boundaries, decision
+      trade-offs, clean-core choices, and transformation practice.
+    placement: layout
+  /blog/how-to-automate-sap-background-job-monitoring-and-restart-safely/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /services/sap-integration-reliability-assessment/
+    evidence_urls:
+    - /atlas/concepts/order-to-cash/
+    - /atlas/concepts/sap-atp-is-not-inventory/
+    - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
+    - /atlas/diagnostics/sap-idoc-diagnostics/
+    cta_variant: integration-monitoring
+    cta_heading: Working on a related SAP integration problem?
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
+  /blog/how-to-automate-sap-incident-triage-without-building-an-unreliable-ai/:
+    enabled: true
+    domain: ai-sap-operations
+    expertise:
+    - controlled AI-assisted SAP support
+    - operational knowledge systems
+    - human-review boundaries
+    problems:
+    - unsafe AI pilots
+    - unstructured support knowledge
+    - unclear authorization and escalation boundaries
+    service_url: /services/sap-ai-ml-enablement/
+    evidence_urls:
+    - /atlas/ai-operations/ai-agent-for-sap-support/
+    - /atlas/ai-operations/ai-ready-process-documentation/
+    - /atlas/ai-operations/authorization-aware-ai-for-sap/
+    - /atlas/automation/agent-assisted-development-workflows/
+    - /atlas/automation/operational-memory-for-sap-ams/
+    cta_variant: ai-readiness
+    cta_heading: Working on a related SAP AI problem?
+    cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
+      evaluation, and human review around SAP operations.
+    placement: layout
+  /blog/how-to-automate-sap-interface-monitoring-and-recovery-without-creating/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /services/sap-integration-reliability-assessment/
+    evidence_urls:
+    - /atlas/concepts/order-to-cash/
+    - /atlas/concepts/sap-atp-is-not-inventory/
+    - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
+    - /atlas/diagnostics/sap-idoc-diagnostics/
+    cta_variant: integration-monitoring
+    cta_heading: Working on a related SAP integration problem?
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
+  /blog/how-to-automate-sap-master-data-exception-handling-without-automating/:
+    enabled: true
+    domain: sap-master-data
+    expertise:
+    - SAP master data
+    - Business Partner and MDG
+    - customer and supplier replication
+    problems:
+    - replication failures
+    - data-quality drift
+    - unclear ownership of master-data defects
+    service_url: /services/sap-master-data-stability-assessment/
+    evidence_urls:
+    - /atlas/data-quality/master-data-governance-failure-modes/
+    - /atlas/data-quality/sap-master-data-quality/
+    - /atlas/diagnostics/sap-business-partner-replication-diagnostics/
+    - /atlas/diagnostics/sap-customer-master-replication-diagnostics/
+    - /atlas/diagnostics/sap-cvi-synchronization-diagnostics/
+    cta_variant: master-data-replication
+    cta_heading: Working on a related SAP master-data problem?
+    cta_copy: Related personal-lab material covers master-data replication, governance,
+      ownership, controls, and diagnostic practice.
+    placement: layout
+  /blog/how-to-automate-sap-regression-testing-without-creating-false-confidence/:
+    enabled: true
+    domain: ai-sap-operations
+    expertise:
+    - controlled AI-assisted SAP support
+    - operational knowledge systems
+    - human-review boundaries
+    problems:
+    - unsafe AI pilots
+    - unstructured support knowledge
+    - unclear authorization and escalation boundaries
+    service_url: /services/sap-ai-ml-enablement/
+    evidence_urls:
+    - /atlas/ai-operations/ai-agent-for-sap-support/
+    - /atlas/ai-operations/ai-ready-process-documentation/
+    - /atlas/ai-operations/authorization-aware-ai-for-sap/
+    - /atlas/automation/agent-assisted-development-workflows/
+    - /atlas/automation/operational-memory-for-sap-ams/
+    cta_variant: ai-readiness
+    cta_heading: Working on a related SAP AI problem?
+    cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
+      evaluation, and human review around SAP operations.
+    placement: layout
+  /blog/how-to-automate-sap-release-readiness-and-post-deployment-validation/:
+    enabled: true
+    domain: ai-sap-operations
+    expertise:
+    - controlled AI-assisted SAP support
+    - operational knowledge systems
+    - human-review boundaries
+    problems:
+    - unsafe AI pilots
+    - unstructured support knowledge
+    - unclear authorization and escalation boundaries
+    service_url: /services/sap-ai-ml-enablement/
+    evidence_urls:
+    - /atlas/ai-operations/ai-agent-for-sap-support/
+    - /atlas/ai-operations/ai-ready-process-documentation/
+    - /atlas/ai-operations/authorization-aware-ai-for-sap/
+    - /atlas/automation/agent-assisted-development-workflows/
+    - /atlas/automation/operational-memory-for-sap-ams/
+    cta_variant: ai-readiness
+    cta_heading: Working on a related SAP AI problem?
+    cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
+      evaluation, and human review around SAP operations.
+    placement: layout
+  /blog/how-to-build-ai-workflows-around-sap-without-creating-a-second/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /services/sap-integration-reliability-assessment/
+    evidence_urls:
+    - /atlas/concepts/order-to-cash/
+    - /atlas/concepts/sap-atp-is-not-inventory/
+    - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
+    - /atlas/diagnostics/sap-idoc-diagnostics/
+    cta_variant: integration-monitoring
+    cta_heading: Working on a related SAP integration problem?
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
+  /blog/how-to-design-a-modern-sap-integration-architecture-without-creating-a/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /services/sap-integration-reliability-assessment/
+    evidence_urls:
+    - /atlas/concepts/order-to-cash/
+    - /atlas/concepts/sap-atp-is-not-inventory/
+    - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
+    - /atlas/diagnostics/sap-idoc-diagnostics/
+    cta_variant: integration-monitoring
+    cta_heading: Working on a related SAP integration problem?
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
+  /blog/how-to-design-a-sales-solution-for-subscription-and-usage-based-offers/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /services/sap-integration-reliability-assessment/
+    evidence_urls:
+    - /atlas/concepts/order-to-cash/
+    - /atlas/concepts/sap-atp-is-not-inventory/
+    - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
+    - /atlas/diagnostics/sap-idoc-diagnostics/
+    cta_variant: integration-monitoring
+    cta_heading: Working on a related SAP integration problem?
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
+  /blog/how-to-design-a-transitional-sap-integration-architecture-during-an-s/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /services/sap-integration-reliability-assessment/
+    evidence_urls:
+    - /atlas/concepts/order-to-cash/
+    - /atlas/concepts/sap-atp-is-not-inventory/
+    - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
+    - /atlas/diagnostics/sap-idoc-diagnostics/
+    cta_variant: integration-monitoring
+    cta_heading: Working on a related SAP integration problem?
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
+  /blog/how-to-design-event-driven-sap-integrations-without-losing-control/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /services/sap-integration-reliability-assessment/
+    evidence_urls:
+    - /atlas/concepts/order-to-cash/
+    - /atlas/concepts/sap-atp-is-not-inventory/
+    - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
+    - /atlas/diagnostics/sap-idoc-diagnostics/
+    cta_variant: integration-monitoring
+    cta_heading: Working on a related SAP integration problem?
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
+  /blog/how-to-design-resilience-and-disaster-recovery-for-sap-integrations/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /services/sap-integration-reliability-assessment/
+    evidence_urls:
+    - /atlas/concepts/order-to-cash/
+    - /atlas/concepts/sap-atp-is-not-inventory/
+    - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
+    - /atlas/diagnostics/sap-idoc-diagnostics/
+    cta_variant: integration-monitoring
+    cta_heading: Working on a related SAP integration problem?
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
+  /blog/how-to-modernize-sap-idoc-and-file-integrations-without-rewriting-the/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /services/sap-integration-reliability-assessment/
+    evidence_urls:
+    - /atlas/concepts/order-to-cash/
+    - /atlas/concepts/sap-atp-is-not-inventory/
+    - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
+    - /atlas/diagnostics/sap-idoc-diagnostics/
+    cta_variant: integration-monitoring
+    cta_heading: Working on a related SAP integration problem?
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
+  /blog/how-to-reduce-logistics-costs-in-sap-without-moving-the-problem/:
+    enabled: true
+    domain: sap-process-operations
+    expertise:
+    - SAP SD/MM process diagnostics
+    - logistics operations
+    - document-flow analysis
+    problems:
+    - process blocks
+    - master-data and configuration ambiguity
+    - cross-team diagnostic delays
+    service_url: /services/sap-o2c-process-audit/
+    evidence_urls:
+    - /atlas/concepts/sap-stock-exists-not-promisable/
+    - /atlas/concepts/store-receiving-sap-retail/
+    - /atlas/diagnostics/sap-goods-receipt-diagnostics/
+    - /atlas/diagnostics/sap-invoice-verification-diagnostics/
+    - /atlas/diagnostics/sap-material-document-diagnostics/
+    cta_variant: diagnostic-review
+    cta_heading: Working on a related SAP process problem?
+    cta_copy: Related personal-lab material covers SAP SD/MM diagnostics, document
+      flow, logistics decisions, and practice scenarios.
+    placement: layout
+  /blog/how-to-reduce-transportation-costs-without-destroying-delivery/:
+    enabled: true
+    domain: sap-process-operations
+    expertise:
+    - SAP SD/MM process diagnostics
+    - logistics operations
+    - document-flow analysis
+    problems:
+    - process blocks
+    - master-data and configuration ambiguity
+    - cross-team diagnostic delays
+    service_url: /services/sap-o2c-process-audit/
+    evidence_urls:
+    - /atlas/concepts/sap-stock-exists-not-promisable/
+    - /atlas/concepts/store-receiving-sap-retail/
+    - /atlas/diagnostics/sap-goods-receipt-diagnostics/
+    - /atlas/diagnostics/sap-invoice-verification-diagnostics/
+    - /atlas/diagnostics/sap-material-document-diagnostics/
+    cta_variant: diagnostic-review
+    cta_heading: Working on a related SAP process problem?
+    cta_copy: Related personal-lab material covers SAP SD/MM diagnostics, document
+      flow, logistics decisions, and practice scenarios.
+    placement: layout
+  /blog/how-to-reduce-warehouse-costs-with-sap-ewm-without-slowing-order/:
+    enabled: true
+    domain: sap-process-operations
+    expertise:
+    - SAP SD/MM process diagnostics
+    - logistics operations
+    - document-flow analysis
+    problems:
+    - process blocks
+    - master-data and configuration ambiguity
+    - cross-team diagnostic delays
+    service_url: /services/sap-o2c-process-audit/
+    evidence_urls:
+    - /atlas/concepts/sap-stock-exists-not-promisable/
+    - /atlas/concepts/store-receiving-sap-retail/
+    - /atlas/diagnostics/sap-goods-receipt-diagnostics/
+    - /atlas/diagnostics/sap-invoice-verification-diagnostics/
+    - /atlas/diagnostics/sap-material-document-diagnostics/
+    cta_variant: diagnostic-review
+    cta_heading: Working on a related SAP process problem?
+    cta_copy: Related personal-lab material covers SAP SD/MM diagnostics, document
+      flow, logistics decisions, and practice scenarios.
+    placement: layout
+  /blog/modern-sap-integrations-how-to-choose-between-apis-events-files-queues/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /services/sap-integration-reliability-assessment/
+    evidence_urls:
+    - /atlas/concepts/order-to-cash/
+    - /atlas/concepts/sap-atp-is-not-inventory/
+    - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
+    - /atlas/diagnostics/sap-idoc-diagnostics/
+    cta_variant: integration-monitoring
+    cta_heading: Working on a related SAP integration problem?
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
+  /blog/sap-ams-is-not-a-ticket-factory-what-a-better-operating-model-looks-like/:
+    enabled: true
+    domain: sap-ams
+    expertise:
+    - SAP AMS operations
+    - incident diagnostics
+    - operational knowledge
+    problems:
+    - recurring incidents
+    - weak support ownership
+    - knowledge loss during handover
+    service_url: /services/sap-ams-consulting/
+    evidence_urls:
+    - /atlas/concepts/sap-ams-cost-reduction-framework/
+    - /atlas/diagnostics/sap-application-log-diagnostics/
+    - /atlas/diagnostics/sap-authorization-diagnostics/
+    - /atlas/diagnostics/sap-incident-triage-diagnostics/
+    - /atlas/diagnostics/sap-transport-governance-diagnostics/
+    cta_variant: ams-improvement
+    cta_heading: Working on a related SAP AMS problem?
+    cta_copy: Related personal-lab material covers recurring incidents, ownership,
+      diagnostics, operational knowledge, and improvement hypotheses.
+    placement: layout
+  /blog/sap-business-data-cloud-explained-architecture-data-products-bw/:
+    enabled: true
+    domain: ai-sap-operations
+    expertise:
+    - controlled AI-assisted SAP support
+    - operational knowledge systems
+    - human-review boundaries
+    problems:
+    - unsafe AI pilots
+    - unstructured support knowledge
+    - unclear authorization and escalation boundaries
+    service_url: /services/sap-ai-ml-enablement/
+    evidence_urls:
+    - /atlas/ai-operations/ai-agent-for-sap-support/
+    - /atlas/ai-operations/ai-ready-process-documentation/
+    - /atlas/ai-operations/authorization-aware-ai-for-sap/
+    - /atlas/automation/agent-assisted-development-workflows/
+    - /atlas/automation/operational-memory-for-sap-ams/
+    cta_variant: ai-readiness
+    cta_heading: Working on a related SAP AI problem?
+    cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
+      evaluation, and human review around SAP operations.
+    placement: layout
+  /blog/sap-ewm-explained-processes-integrations-deployment-choices-and-the/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /services/sap-integration-reliability-assessment/
+    evidence_urls:
+    - /atlas/concepts/order-to-cash/
+    - /atlas/concepts/sap-atp-is-not-inventory/
+    - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
+    - /atlas/diagnostics/sap-idoc-diagnostics/
+    cta_variant: integration-monitoring
+    cta_heading: Working on a related SAP integration problem?
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
+  /blog/sap-for-automotive-explained-the-complete-architecture-from-engineering/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /services/sap-integration-reliability-assessment/
+    evidence_urls:
+    - /atlas/concepts/order-to-cash/
+    - /atlas/concepts/sap-atp-is-not-inventory/
+    - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
+    - /atlas/diagnostics/sap-idoc-diagnostics/
+    cta_variant: integration-monitoring
+    cta_heading: Working on a related SAP integration problem?
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
+  /blog/sap-pricing-explained-sales-procurement-rebates-cpq-contracts-and-the/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /services/sap-integration-reliability-assessment/
+    evidence_urls:
+    - /atlas/concepts/order-to-cash/
+    - /atlas/concepts/sap-atp-is-not-inventory/
+    - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
+    - /atlas/diagnostics/sap-idoc-diagnostics/
+    cta_variant: integration-monitoring
+    cta_heading: Working on a related SAP integration problem?
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
+  /blog/sap-quality-management-explained-from-inspection-planning-to-supplier/:
+    enabled: true
+    domain: sap-master-data
+    expertise:
+    - SAP master data
+    - Business Partner and MDG
+    - customer and supplier replication
+    problems:
+    - replication failures
+    - data-quality drift
+    - unclear ownership of master-data defects
+    service_url: /services/sap-master-data-stability-assessment/
+    evidence_urls:
+    - /atlas/data-quality/master-data-governance-failure-modes/
+    - /atlas/data-quality/sap-master-data-quality/
+    - /atlas/diagnostics/sap-business-partner-replication-diagnostics/
+    - /atlas/diagnostics/sap-customer-master-replication-diagnostics/
+    - /atlas/diagnostics/sap-cvi-synchronization-diagnostics/
+    cta_variant: master-data-replication
+    cta_heading: Working on a related SAP master-data problem?
+    cta_copy: Related personal-lab material covers master-data replication, governance,
+      ownership, controls, and diagnostic practice.
+    placement: layout
+  /blog/sepa-direct-debit-sap-s4hana-customer-mandate-migration/:
+    enabled: true
+    domain: sap-master-data
+    expertise:
+    - SAP master data
+    - Business Partner and MDG
+    - customer and supplier replication
+    problems:
+    - replication failures
+    - data-quality drift
+    - unclear ownership of master-data defects
+    service_url: /services/sap-master-data-stability-assessment/
+    evidence_urls:
+    - /atlas/data-quality/master-data-governance-failure-modes/
+    - /atlas/data-quality/sap-master-data-quality/
+    - /atlas/diagnostics/sap-business-partner-replication-diagnostics/
+    - /atlas/diagnostics/sap-customer-master-replication-diagnostics/
+    - /atlas/diagnostics/sap-cvi-synchronization-diagnostics/
+    cta_variant: master-data-replication
+    cta_heading: Working on a related SAP master-data problem?
+    cta_copy: Related personal-lab material covers master-data replication, governance,
+      ownership, controls, and diagnostic practice.
+    placement: layout
+  /blog/the-hidden-operational-cost-of-poor-master-data-in-sap/:
+    enabled: true
+    domain: sap-master-data
+    expertise:
+    - SAP master data
+    - Business Partner and MDG
+    - customer and supplier replication
+    problems:
+    - replication failures
+    - data-quality drift
+    - unclear ownership of master-data defects
+    service_url: /services/sap-master-data-stability-assessment/
+    evidence_urls:
+    - /atlas/data-quality/master-data-governance-failure-modes/
+    - /atlas/data-quality/sap-master-data-quality/
+    - /atlas/diagnostics/sap-business-partner-replication-diagnostics/
+    - /atlas/diagnostics/sap-customer-master-replication-diagnostics/
+    - /atlas/diagnostics/sap-cvi-synchronization-diagnostics/
+    cta_variant: master-data-replication
+    cta_heading: Working on a related SAP master-data problem?
+    cta_copy: Related personal-lab material covers master-data replication, governance,
+      ownership, controls, and diagnostic practice.
+    placement: layout
+  /blog/the-safest-sap-support-tasks-to-automate-first/:
+    enabled: true
+    domain: ai-sap-operations
+    expertise:
+    - controlled AI-assisted SAP support
+    - operational knowledge systems
+    - human-review boundaries
+    problems:
+    - unsafe AI pilots
+    - unstructured support knowledge
+    - unclear authorization and escalation boundaries
+    service_url: /services/sap-ai-ml-enablement/
+    evidence_urls:
+    - /atlas/ai-operations/ai-agent-for-sap-support/
+    - /atlas/ai-operations/ai-ready-process-documentation/
+    - /atlas/ai-operations/authorization-aware-ai-for-sap/
+    - /atlas/automation/agent-assisted-development-workflows/
+    - /atlas/automation/operational-memory-for-sap-ams/
+    cta_variant: ai-readiness
+    cta_heading: Working on a related SAP AI problem?
+    cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
+      evaluation, and human review around SAP operations.
+    placement: layout
+  /blog/what-managers-should-know-before-adding-ai-to-sap-support/:
+    enabled: true
+    domain: ai-sap-operations
+    expertise:
+    - controlled AI-assisted SAP support
+    - operational knowledge systems
+    - human-review boundaries
+    problems:
+    - unsafe AI pilots
+    - unstructured support knowledge
+    - unclear authorization and escalation boundaries
+    service_url: /services/sap-ai-ml-enablement/
+    evidence_urls:
+    - /atlas/ai-operations/ai-agent-for-sap-support/
+    - /atlas/ai-operations/ai-ready-process-documentation/
+    - /atlas/ai-operations/authorization-aware-ai-for-sap/
+    - /atlas/automation/agent-assisted-development-workflows/
+    - /atlas/automation/operational-memory-for-sap-ams/
+    cta_variant: ai-readiness
+    cta_heading: Working on a related SAP AI problem?
+    cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
+      evaluation, and human review around SAP operations.
+    placement: layout
+  /blog/when-standard-sap-billing-is-no-longer-enough-what-sap-brim-actually/:
+    enabled: true
+    domain: sap-process-operations
+    expertise:
+    - SAP SD/MM process diagnostics
+    - logistics operations
+    - document-flow analysis
+    problems:
+    - process blocks
+    - master-data and configuration ambiguity
+    - cross-team diagnostic delays
+    service_url: /services/sap-o2c-process-audit/
+    evidence_urls:
+    - /atlas/concepts/sap-stock-exists-not-promisable/
+    - /atlas/concepts/store-receiving-sap-retail/
+    - /atlas/diagnostics/sap-goods-receipt-diagnostics/
+    - /atlas/diagnostics/sap-invoice-verification-diagnostics/
+    - /atlas/diagnostics/sap-material-document-diagnostics/
+    cta_variant: diagnostic-review
+    cta_heading: Working on a related SAP process problem?
+    cta_copy: Related personal-lab material covers SAP SD/MM diagnostics, document
+      flow, logistics decisions, and practice scenarios.
+    placement: layout
+  /blog/where-automation-actually-makes-sense-in-sap-ams/:
+    enabled: true
+    domain: ai-sap-operations
+    expertise:
+    - controlled AI-assisted SAP support
+    - operational knowledge systems
+    - human-review boundaries
+    problems:
+    - unsafe AI pilots
+    - unstructured support knowledge
+    - unclear authorization and escalation boundaries
+    service_url: /services/sap-ai-ml-enablement/
+    evidence_urls:
+    - /atlas/ai-operations/ai-agent-for-sap-support/
+    - /atlas/ai-operations/ai-ready-process-documentation/
+    - /atlas/ai-operations/authorization-aware-ai-for-sap/
+    - /atlas/automation/agent-assisted-development-workflows/
+    - /atlas/automation/operational-memory-for-sap-ams/
+    cta_variant: ai-readiness
+    cta_heading: Working on a related SAP AI problem?
+    cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
+      evaluation, and human review around SAP operations.
+    placement: layout
+  /blog/where-automation-actually-makes-sense-in-sap-sd-sales-order-processing/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /services/sap-integration-reliability-assessment/
+    evidence_urls:
+    - /atlas/concepts/order-to-cash/
+    - /atlas/concepts/sap-atp-is-not-inventory/
+    - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
+    - /atlas/diagnostics/sap-idoc-diagnostics/
+    cta_variant: integration-monitoring
+    cta_heading: Working on a related SAP integration problem?
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
+  /blog/where-should-mapping-logic-live-in-modern-sap-integrations/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /services/sap-integration-reliability-assessment/
+    evidence_urls:
+    - /atlas/concepts/order-to-cash/
+    - /atlas/concepts/sap-atp-is-not-inventory/
+    - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
+    - /atlas/diagnostics/sap-idoc-diagnostics/
+    cta_variant: integration-monitoring
+    cta_heading: Working on a related SAP integration problem?
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
+  /blog/why-an-api-first-sap-strategy-can-still-create-a-point-to-point/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /services/sap-integration-reliability-assessment/
+    evidence_urls:
+    - /atlas/concepts/order-to-cash/
+    - /atlas/concepts/sap-atp-is-not-inventory/
+    - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
+    - /atlas/diagnostics/sap-idoc-diagnostics/
+    cta_variant: integration-monitoring
+    cta_heading: Working on a related SAP integration problem?
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
+  /blog/why-green-interfaces-still-produce-broken-business-processes/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /services/sap-integration-reliability-assessment/
+    evidence_urls:
+    - /atlas/concepts/order-to-cash/
+    - /atlas/concepts/sap-atp-is-not-inventory/
+    - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
+    - /atlas/diagnostics/sap-idoc-diagnostics/
+    cta_variant: integration-monitoring
+    cta_heading: Working on a related SAP integration problem?
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
+  /blog/why-inventory-reduction-programmes-often-create-more-expedites/:
+    enabled: true
+    domain: sap-process-operations
+    expertise:
+    - SAP SD/MM process diagnostics
+    - logistics operations
+    - document-flow analysis
+    problems:
+    - process blocks
+    - master-data and configuration ambiguity
+    - cross-team diagnostic delays
+    service_url: /services/sap-o2c-process-audit/
+    evidence_urls:
+    - /atlas/concepts/sap-stock-exists-not-promisable/
+    - /atlas/concepts/store-receiving-sap-retail/
+    - /atlas/diagnostics/sap-goods-receipt-diagnostics/
+    - /atlas/diagnostics/sap-invoice-verification-diagnostics/
+    - /atlas/diagnostics/sap-material-document-diagnostics/
+    cta_variant: diagnostic-review
+    cta_heading: Working on a related SAP process problem?
+    cta_copy: Related personal-lab material covers SAP SD/MM diagnostics, document
+      flow, logistics decisions, and practice scenarios.
+    placement: layout
+  /blog/why-master-data-distribution-fails-even-when-every-interface-is-green/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /services/sap-integration-reliability-assessment/
+    evidence_urls:
+    - /atlas/concepts/order-to-cash/
+    - /atlas/concepts/sap-atp-is-not-inventory/
+    - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
+    - /atlas/diagnostics/sap-idoc-diagnostics/
+    cta_variant: integration-monitoring
+    cta_heading: Working on a related SAP integration problem?
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
+  /blog/why-more-sap-monitoring-does-not-always-create-better-control/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /services/sap-integration-reliability-assessment/
+    evidence_urls:
+    - /atlas/concepts/order-to-cash/
+    - /atlas/concepts/sap-atp-is-not-inventory/
+    - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
+    - /atlas/diagnostics/sap-idoc-diagnostics/
+    cta_variant: integration-monitoring
+    cta_heading: Working on a related SAP integration problem?
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
+  /blog/why-mrp-alone-cannot-run-your-supply-chain-the-complete-sap-landscape/:
+    enabled: true
+    domain: ai-sap-operations
+    expertise:
+    - controlled AI-assisted SAP support
+    - operational knowledge systems
+    - human-review boundaries
+    problems:
+    - unsafe AI pilots
+    - unstructured support knowledge
+    - unclear authorization and escalation boundaries
+    service_url: /services/sap-ai-ml-enablement/
+    evidence_urls:
+    - /atlas/ai-operations/ai-agent-for-sap-support/
+    - /atlas/ai-operations/ai-ready-process-documentation/
+    - /atlas/ai-operations/authorization-aware-ai-for-sap/
+    - /atlas/automation/agent-assisted-development-workflows/
+    - /atlas/automation/operational-memory-for-sap-ams/
+    cta_variant: ai-readiness
+    cta_heading: Working on a related SAP AI problem?
+    cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
+      evaluation, and human review around SAP operations.
+    placement: layout
+  /blog/why-one-technical-user-can-defeat-your-entire-sap-integration-security/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /services/sap-integration-reliability-assessment/
+    evidence_urls:
+    - /atlas/concepts/order-to-cash/
+    - /atlas/concepts/sap-atp-is-not-inventory/
+    - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
+    - /atlas/diagnostics/sap-idoc-diagnostics/
+    cta_variant: integration-monitoring
+    cta_heading: Working on a related SAP integration problem?
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
+  /blog/why-sap-ams-costs-keep-growing-even-when-ticket-volumes-fall/:
+    enabled: true
+    domain: sap-ams
+    expertise:
+    - SAP AMS operations
+    - incident diagnostics
+    - operational knowledge
+    problems:
+    - recurring incidents
+    - weak support ownership
+    - knowledge loss during handover
+    service_url: /services/sap-ams-consulting/
+    evidence_urls:
+    - /atlas/concepts/sap-ams-cost-reduction-framework/
+    - /atlas/diagnostics/sap-application-log-diagnostics/
+    - /atlas/diagnostics/sap-authorization-diagnostics/
+    - /atlas/diagnostics/sap-incident-triage-diagnostics/
+    - /atlas/diagnostics/sap-transport-governance-diagnostics/
+    cta_variant: ams-improvement
+    cta_heading: Working on a related SAP AMS problem?
+    cta_copy: Related personal-lab material covers recurring incidents, ownership,
+      diagnostics, operational knowledge, and improvement hypotheses.
+    placement: layout
+  /blog/why-sap-car-becomes-the-most-important-retail-system-nobody-can-clearly/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /services/sap-integration-reliability-assessment/
+    evidence_urls:
+    - /atlas/concepts/order-to-cash/
+    - /atlas/concepts/sap-atp-is-not-inventory/
+    - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
+    - /atlas/diagnostics/sap-idoc-diagnostics/
+    cta_variant: integration-monitoring
+    cta_heading: Working on a related SAP integration problem?
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
+  /blog/why-sap-integration-problems-are-often-ownership-problems/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /services/sap-integration-reliability-assessment/
+    evidence_urls:
+    - /atlas/concepts/order-to-cash/
+    - /atlas/concepts/sap-atp-is-not-inventory/
+    - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
+    - /atlas/diagnostics/sap-idoc-diagnostics/
+    cta_variant: integration-monitoring
+    cta_heading: Working on a related SAP integration problem?
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
+  /blog/why-sap-knowledge-disappears-after-every-support-transition/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /services/sap-integration-reliability-assessment/
+    evidence_urls:
+    - /atlas/concepts/order-to-cash/
+    - /atlas/concepts/sap-atp-is-not-inventory/
+    - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
+    - /atlas/diagnostics/sap-idoc-diagnostics/
+    cta_variant: integration-monitoring
+    cta_heading: Working on a related SAP integration problem?
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
+  /blog/why-sap-retail-is-not-just-sap-mm-and-sd-the-complete-architecture-from/:
+    enabled: true
+    domain: ai-sap-operations
+    expertise:
+    - controlled AI-assisted SAP support
+    - operational knowledge systems
+    - human-review boundaries
+    problems:
+    - unsafe AI pilots
+    - unstructured support knowledge
+    - unclear authorization and escalation boundaries
+    service_url: /services/sap-ai-ml-enablement/
+    evidence_urls:
+    - /atlas/ai-operations/ai-agent-for-sap-support/
+    - /atlas/ai-operations/ai-ready-process-documentation/
+    - /atlas/ai-operations/authorization-aware-ai-for-sap/
+    - /atlas/automation/agent-assisted-development-workflows/
+    - /atlas/automation/operational-memory-for-sap-ams/
+    cta_variant: ai-readiness
+    cta_heading: Working on a related SAP AI problem?
+    cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
+      evaluation, and human review around SAP operations.
+    placement: layout
+  /blog/why-sap-teams-keep-solving-the-same-incidents/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /services/sap-integration-reliability-assessment/
+    evidence_urls:
+    - /atlas/concepts/order-to-cash/
+    - /atlas/concepts/sap-atp-is-not-inventory/
+    - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
+    - /atlas/diagnostics/sap-idoc-diagnostics/
+    cta_variant: integration-monitoring
+    cta_heading: Working on a related SAP integration problem?
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
+  /blog/why-traditional-sap-ams-slas-reward-the-wrong-behaviour/:
+    enabled: true
+    domain: sap-ams
+    expertise:
+    - SAP AMS operations
+    - incident diagnostics
+    - operational knowledge
+    problems:
+    - recurring incidents
+    - weak support ownership
+    - knowledge loss during handover
+    service_url: /services/sap-ams-consulting/
+    evidence_urls:
+    - /atlas/concepts/sap-ams-cost-reduction-framework/
+    - /atlas/diagnostics/sap-application-log-diagnostics/
+    - /atlas/diagnostics/sap-authorization-diagnostics/
+    - /atlas/diagnostics/sap-incident-triage-diagnostics/
+    - /atlas/diagnostics/sap-transport-governance-diagnostics/
+    cta_variant: ams-improvement
+    cta_heading: Working on a related SAP AMS problem?
+    cta_copy: Related personal-lab material covers recurring incidents, ownership,
+      diagnostics, operational knowledge, and improvement hypotheses.
+    placement: layout
+  /blog/your-atp-is-not-a-stock-check-how-sap-aatp-gatp-ibp-allocation-and/:
+    enabled: true
+    domain: sap-architecture
+    expertise:
+    - SAP architecture
+    - integration boundaries
+    - extension and transformation decisions
+    problems:
+    - fragmented architecture ownership
+    - high change cost
+    - unclear modernization boundaries
+    service_url: /services/sap-integration-architecture/
+    evidence_urls:
+    - /atlas/concepts/sap-extension-retain-rebuild-retire-framework/
+    - /blog/do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and/
+    - /scenarios/custom-extensions-driving-sap-change-cost/
+    - /skill-hub/architecture/architecture-decision-record-working-skill/
+    - /skill-hub/architecture/capability-mapping-working-skill/
+    cta_variant: architecture-review
+    cta_heading: Working on a related SAP architecture problem?
+    cta_copy: Related personal-lab material covers architecture boundaries, decision
+      trade-offs, clean-core choices, and transformation practice.
+    placement: layout
   /scenarios/ai-pilots-for-sap-support-fail-before-value/:
     enabled: true
     domain: ai-sap-operations
@@ -1052,9 +2202,9 @@ entries:
     evidence_urls:
     - /atlas/concepts/sap-extension-retain-rebuild-retire-framework/
     - /atlas/concepts/sap-transformation-recovery-framework/
+    - /blog/do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and/
+    - /blog/your-atp-is-not-a-stock-check-how-sap-aatp-gatp-ibp-allocation-and/
     - /skill-hub/architecture/architecture-decision-record-working-skill/
-    - /skill-hub/architecture/capability-mapping-working-skill/
-    - /skill-hub/architecture/non-functional-requirements-working-skill/
     cta_variant: architecture-review
     cta_heading: Working on a related SAP architecture problem?
     cta_copy: Related personal-lab material covers architecture boundaries, decision
@@ -1442,10 +2592,10 @@ entries:
     service_url: /services/sap-integration-architecture/
     evidence_urls:
     - /atlas/concepts/sap-extension-retain-rebuild-retire-framework/
+    - /blog/do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and/
+    - /blog/your-atp-is-not-a-stock-check-how-sap-aatp-gatp-ibp-allocation-and/
     - /scenarios/custom-extensions-driving-sap-change-cost/
     - /skill-hub/architecture/capability-mapping-working-skill/
-    - /skill-hub/architecture/non-functional-requirements-working-skill/
-    - /skill-hub/architecture/solution-architecture-review-working-skill/
     cta_variant: architecture-review
     cta_heading: Working on a related SAP architecture problem?
     cta_copy: Related personal-lab material covers architecture boundaries, decision
@@ -1465,10 +2615,10 @@ entries:
     service_url: /services/sap-integration-architecture/
     evidence_urls:
     - /atlas/concepts/sap-extension-retain-rebuild-retire-framework/
+    - /blog/do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and/
+    - /blog/your-atp-is-not-a-stock-check-how-sap-aatp-gatp-ibp-allocation-and/
     - /scenarios/custom-extensions-driving-sap-change-cost/
     - /skill-hub/architecture/architecture-decision-record-working-skill/
-    - /skill-hub/architecture/non-functional-requirements-working-skill/
-    - /skill-hub/architecture/solution-architecture-review-working-skill/
     cta_variant: architecture-review
     cta_heading: Working on a related SAP architecture problem?
     cta_copy: Related personal-lab material covers architecture boundaries, decision
@@ -1488,10 +2638,10 @@ entries:
     service_url: /services/sap-integration-architecture/
     evidence_urls:
     - /atlas/concepts/sap-extension-retain-rebuild-retire-framework/
+    - /blog/do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and/
+    - /blog/your-atp-is-not-a-stock-check-how-sap-aatp-gatp-ibp-allocation-and/
     - /scenarios/custom-extensions-driving-sap-change-cost/
     - /skill-hub/architecture/architecture-decision-record-working-skill/
-    - /skill-hub/architecture/capability-mapping-working-skill/
-    - /skill-hub/architecture/solution-architecture-review-working-skill/
     cta_variant: architecture-review
     cta_heading: Working on a related SAP architecture problem?
     cta_copy: Related personal-lab material covers architecture boundaries, decision
@@ -1511,10 +2661,10 @@ entries:
     service_url: /services/sap-integration-architecture/
     evidence_urls:
     - /atlas/concepts/sap-extension-retain-rebuild-retire-framework/
+    - /blog/do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and/
+    - /blog/your-atp-is-not-a-stock-check-how-sap-aatp-gatp-ibp-allocation-and/
     - /scenarios/custom-extensions-driving-sap-change-cost/
     - /skill-hub/architecture/architecture-decision-record-working-skill/
-    - /skill-hub/architecture/capability-mapping-working-skill/
-    - /skill-hub/architecture/non-functional-requirements-working-skill/
     cta_variant: architecture-review
     cta_heading: Working on a related SAP architecture problem?
     cta_copy: Related personal-lab material covers architecture boundaries, decision
@@ -1833,10 +2983,10 @@ entries:
     service_url: /services/sap-integration-architecture/
     evidence_urls:
     - /atlas/concepts/sap-extension-retain-rebuild-retire-framework/
+    - /blog/do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and/
+    - /blog/your-atp-is-not-a-stock-check-how-sap-aatp-gatp-ibp-allocation-and/
     - /scenarios/custom-extensions-driving-sap-change-cost/
     - /skill-hub/architecture/architecture-decision-record-working-skill/
-    - /skill-hub/architecture/capability-mapping-working-skill/
-    - /skill-hub/architecture/non-functional-requirements-working-skill/
     cta_variant: architecture-review
     cta_heading: Working on a related SAP architecture problem?
     cta_copy: Related personal-lab material covers architecture boundaries, decision
@@ -2304,26 +3454,26 @@ entries:
     placement: layout
   /skill-hub/productivity-execution-control/delivery-checklist-management-working-skill/:
     enabled: true
-    domain: enterprise-operations
+    domain: sap-ams
     expertise:
-    - enterprise analysis
-    - delivery control
-    - AI-assisted work documentation
+    - SAP AMS operations
+    - incident diagnostics
+    - operational knowledge
     problems:
-    - unclear requirements
-    - weak handovers
-    - unreviewed delivery decisions
+    - recurring incidents
+    - weak support ownership
+    - knowledge loss during handover
     service_url: /services/sap-ams-consulting/
     evidence_urls:
-    - /skill-hub/business-analysis/acceptance-criteria-working-skill/
-    - /skill-hub/business-analysis/assumption-constraint-mapping-working-skill/
-    - /skill-hub/business-analysis/business-rules-discovery-working-skill/
-    - /skill-hub/business-analysis/gap-analysis-working-skill/
-    - /skill-hub/business-analysis/process-analysis-working-skill/
-    cta_variant: focused-implementation
-    cta_heading: Working on a related delivery problem?
-    cta_copy: Related personal-lab material covers enterprise analysis, documentation,
-      delivery controls, and AI-assisted working methods.
+    - /atlas/concepts/sap-ams-cost-reduction-framework/
+    - /atlas/diagnostics/sap-application-log-diagnostics/
+    - /atlas/diagnostics/sap-authorization-diagnostics/
+    - /atlas/diagnostics/sap-incident-triage-diagnostics/
+    - /atlas/diagnostics/sap-transport-governance-diagnostics/
+    cta_variant: ams-improvement
+    cta_heading: Working on a related SAP AMS problem?
+    cta_copy: Related personal-lab material covers recurring incidents, ownership,
+      diagnostics, operational knowledge, and improvement hypotheses.
     placement: layout
   /skill-hub/productivity-execution-control/follow-up-tracking-working-skill/:
     enabled: true

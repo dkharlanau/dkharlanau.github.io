@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP Bank Account Determination Diagnostics"
-description: "Diagnose SAP automatic-payment bank selection by separating payment-method eligibility, house-bank ranking, account selection, available amounts, and partner bank details."
+description: "Find why SAP selected a bank account for an automatic payment. Check payment eligibility, house bank ranking and the partner bank details."
 permalink: /atlas/diagnostics/sap-bank-account-determination-diagnostics/
 atlas_section: diagnostics
 domain: SAP AMS
@@ -25,7 +25,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -42,14 +41,6 @@ sitemap: false
     <p class="note-subtitle">Trace an unexpected outgoing-payment bank from the payment method to the house bank, account ID, available amount, and posting account.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Payment processing</dd></div>
-      <div><dt>SAP area</dt><dd>FI-AP / FI-AR</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex, review candidate</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <p>When an automatic payment uses the wrong bank account, it is tempting to start with the house bank master. That is often too late in the decision chain. SAP first has to decide that an item is payable and which payment method applies. Only then can it choose the company bank and the account from which the payment should be made.</p>
@@ -151,6 +142,15 @@ sitemap: false
       <li>SAP S/4HANA 2025 FPS01 — <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/3eb1567cf97543c08087efb0936964e6/45698054f87c033de10000000a441470.html">Manage Automatic Payments</a> and <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/3cb1182b4a184bdd93f8d62e3f1f0741/de567c542889063de10000000a441470.html">Revise Payment Proposals</a>.</li>
     </ul>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Payment processing</dd></div>
+      <div><dt>SAP area</dt><dd>FI-AP / FI-AR</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   {% include atlas/author-block.html %}
   {% include atlas/disclaimer.html %}

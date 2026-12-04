@@ -25,7 +25,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -42,14 +41,6 @@ sitemap: false
     <p class="note-subtitle">How SAP connects a procurement requirement with a permitted and useful source of supply.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Procure to pay</dd></div>
-      <div><dt>SAP area</dt><dd>MM purchasing / sourcing</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until sourcing claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <h2>What sourcing means in SAP MM</h2>
@@ -98,6 +89,15 @@ sitemap: false
       <li>SAP Help Portal — <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/8a57feade137489098f59374c06f1e0e/f006b753128eb44ce10000000a174cb4.html">Maintain Quota Arrangement</a>.</li>
     </ul>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Procure to pay</dd></div>
+      <div><dt>SAP area</dt><dd>MM purchasing / sourcing</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related Atlas Pages</h2>

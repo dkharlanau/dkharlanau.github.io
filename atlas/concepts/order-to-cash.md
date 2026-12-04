@@ -30,14 +30,6 @@ related:
 robots: index,follow
 sitemap: true
 ---
-
-**Sources:** [SAP sales document flow](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/6aa7c6535e601e4be10000000a174cb4.html), [SAP outbound delivery creation](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/c7894a248ca14f74aca67f97528e5ad7/c81fbf53f106b44ce10000000a174cb4.html), and [SAP sales billing](https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/4c74c957b7018809e10000000a4450e5.html).
-**Date checked:** 2026-08-11
-**Confidence:** high for the standard document chain; medium for variations introduced by industry processes, extensions, and external systems.
-**Related page/topic:** /atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/
-**Practical implication:** Diagnose an O2C delay as a failed transition between business documents and controls, not as a generic module or team problem.
-**Tags:** order-to-cash, sap-sd, fulfillment, billing, receivables
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -54,14 +46,6 @@ sitemap: true
     <p class="note-subtitle">The document and control chain that turns customer demand into a fulfilment promise, delivery, billing, accounting, and settlement.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Order to cash</dd></div>
-      <div><dt>SAP area</dt><dd>SD with finance and logistics touchpoints</dd></div>
-      <div><dt>Reviewed</dt><dd>06 May 2026</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <h2>Core idea</h2>
@@ -140,6 +124,21 @@ sitemap: true
       <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/43e92f5581788a05e10000000a441470.html">SAP: order-to-cash performance</a></li>
     </ul>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Sources and article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Order to cash</dd></div>
+      <div><dt>SAP area</dt><dd>SD with finance and logistics touchpoints</dd></div>
+      <div><dt>Reviewed</dt><dd>06 May 2026</dd></div>
+    </dl>
+    <p><strong>Sources.</strong> <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/6aa7c6535e601e4be10000000a174cb4.html">SAP sales document flow</a>, <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/c7894a248ca14f74aca67f97528e5ad7/c81fbf53f106b44ce10000000a174cb4.html">SAP outbound delivery creation</a>, and <a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/4c74c957b7018809e10000000a4450e5.html">SAP sales billing</a>.</p>
+    <p><strong>Date checked.</strong> 2026-08-11</p>
+    <p><strong>Confidence.</strong> high for the standard document chain; medium for variations introduced by industry processes, extensions, and external systems.</p>
+    <p><strong>Related reading.</strong> <a href="/atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/">sap sd order to cash diagnostics hub</a></p>
+    <p><strong>Practical implication.</strong> Diagnose an O2C delay as a failed transition between business documents and controls, not as a generic module or team problem.</p>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related Atlas Pages</h2>

@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/enterprise-context/transportation-management/#knowledge",
   "url": "https://dkharlanau.github.io/labs/enterprise-context/transportation-management/",
-  "title": "SAP Transportation Management — Transport to Settle",
-  "description": "A practical SAP S/4HANA Transportation Management guide from order- and delivery-based demand through Freight Units, freight documents, EWM execution, carrier tendering, charges, and settlement.",
+  "title": "Freight planning and settlement in SAP TM",
+  "description": "Follow transportation demand through freight planning, execution and settlement in SAP TM. Check the order, delivery and freight documents together.",
   "language": "en",
   "author": {
     "id": "https://dkharlanau.github.io/#dkharlanau",
@@ -47,12 +47,12 @@
   "relationships": [
     {
       "type": "integrates_with",
-      "title": "Shipping & Delivery Scheduling — Enterprise Context Lab",
+      "title": "Shipping and delivery in SAP S/4HANA",
       "url": "/labs/enterprise-context/shipping/"
     },
     {
       "type": "integrates_with",
-      "title": "SAP EWM — Warehouse Execution, Objects and Integration Boundaries",
+      "title": "Warehouse execution and integration in SAP EWM",
       "url": "/labs/enterprise-context/ewm/"
     },
     {
@@ -62,7 +62,7 @@
     },
     {
       "type": "parent_context",
-      "title": "Labs — SAP Enterprise, Assurance, AI, Interview and Assessment",
+      "title": "SAP and AI learning labs",
       "url": "/labs/"
     },
     {
@@ -72,7 +72,7 @@
     },
     {
       "type": "related_topic",
-      "title": "Data, Master Data and Governance — Enterprise Context Lab",
+      "title": "Data governance in SAP",
       "url": "/labs/enterprise-context/data-governance/"
     }
   ],

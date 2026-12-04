@@ -26,19 +26,18 @@ tags:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">SAP Sales / Master Data / MD.SD.FREEGOODS</p>
+
       <h1>Free Goods Condition Record</h1>
       <p>Free Goods is the SD mechanism for quantity-based commercial incentives such as “buy ten, get one free”. The condition record defines the entitlement. Pricing and item configuration decide how the free quantity is represented and valued.</p>
       <a class="research-canvas__button" href="#worked-examples">Start with worked examples <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal">
-      <p>Object profile</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>MD.SD.FREEGOODS</strong><small>Catalogue ID</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>condition record</strong><small>Data class</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Object reference</summary>
+      <div class="research-canvas__signal-line"><strong>MD.SD.FREEGOODS</strong><small>Catalogue ID</small></div>
+      <div class="research-canvas__signal-line"><strong>condition record</strong><small>Data class</small></div>
       <em>Customer/product key, validity, minimum quantity, calculation rule and free quantity.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__inventory" data-reveal>
@@ -158,13 +157,13 @@ Delivered:       11 EA</code></pre>
       <h2>A quantity threshold becomes an entitlement, then a Sales item structure.</h2>
       <p>Free-goods determination searches the relevant customer/product context and validates date, quantity, unit and the maintained calculation rule. When the order qualifies, the record supplies the entitlement. Configuration then decides how that entitlement appears in the Sales document and how the resulting free quantity behaves.</p>
     </header>
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Follow the determination key</h4><p>Use the actual customer, product, date and other condition fields to prove which free-goods record can be reached.</p></div>
-      <div><span>02</span><h4>Check qualification</h4><p>Validate the ordered quantity, unit, minimum threshold, validity period and the record used for the entitlement.</p></div>
-      <div><span>03</span><h4>Calculate the benefit</h4><p>Read the maintained free quantity or ratio and distinguish inclusive from exclusive logic before comparing document quantities.</p></div>
-      <div><span>04</span><h4>Read the resulting item structure</h4><p>If entitlement is correct but the free item behaves incorrectly, move from master data to item-category and process configuration.</p></div>
-      <div><span>05</span><h4>Trace downstream execution</h4><p>A free item can still consume stock, require confirmation, move through delivery and create cost. “Free” is a commercial statement, not a logistics shortcut.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Follow the determination key</h3><p>Use the actual customer, product, date and other condition fields to prove which free-goods record can be reached.</p></li>
+      <li><h3>Check qualification</h3><p>Validate the ordered quantity, unit, minimum threshold, validity period and the record used for the entitlement.</p></li>
+      <li><h3>Calculate the benefit</h3><p>Read the maintained free quantity or ratio and distinguish inclusive from exclusive logic before comparing document quantities.</p></li>
+      <li><h3>Read the resulting item structure</h3><p>If entitlement is correct but the free item behaves incorrectly, move from master data to item-category and process configuration.</p></li>
+      <li><h3>Trace downstream execution</h3><p>A free item can still consume stock, require confirmation, move through delivery and create cost. “Free” is a commercial statement, not a logistics shortcut.</p></li>
+    </ol>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>
@@ -273,13 +272,13 @@ Net value:             0 EUR</code></pre>
       <h2>Separate “not entitled” from “entitled but wrong item behavior”.</h2>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Document context</h4><p>Check the real sales area, customer, material, date, quantity and sales unit. Do not debug from a screenshot of the condition record alone.</p></div>
-      <div><span>02</span><h4>Qualification</h4><p>Verify validity, minimum quantity and the calculation rule. A record can exist and still not qualify.</p></div>
-      <div><span>03</span><h4>Determination path</h4><p>Prove which key and access should find the record. If a required runtime field is empty or different, the record is unreachable.</p></div>
-      <div><span>04</span><h4>Expected entitlement</h4><p>Calculate the expected free quantity manually. This separates condition-master problems from later item-behavior problems.</p></div>
-      <div><span>05</span><h4>Downstream behavior</h4><p>If the quantity is correct but pricing, ATP, delivery or billing is wrong, move to the owning configuration layer instead of creating another condition record.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Document context</h3><p>Check the real sales area, customer, material, date, quantity and sales unit. Do not debug from a screenshot of the condition record alone.</p></li>
+      <li><h3>Qualification</h3><p>Verify validity, minimum quantity and the calculation rule. A record can exist and still not qualify.</p></li>
+      <li><h3>Determination path</h3><p>Prove which key and access should find the record. If a required runtime field is empty or different, the record is unreachable.</p></li>
+      <li><h3>Expected entitlement</h3><p>Calculate the expected free quantity manually. This separates condition-master problems from later item-behavior problems.</p></li>
+      <li><h3>Downstream behavior</h3><p>If the quantity is correct but pricing, ATP, delivery or billing is wrong, move to the owning configuration layer instead of creating another condition record.</p></li>
+    </ol>
 
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">troubleshoot</span>

@@ -37,20 +37,14 @@ tags:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Enterprise Context / Warehouse Execution</p>
+
       <h1>{{ map.title }}</h1>
       <p>{{ map.summary }}</p>
       <a class="research-canvas__button" href="#decision-map">Open the decision map <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Solution map status">
-      <p>Solution map</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ map.device_classes | size }}</strong><small>Device classes</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ map.sap_execution_paths | size }}</strong><small>SAP execution paths</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>{{ map.operational_kpis | size }}</strong><small>Operational KPIs</small></div>
-      <em>Source checked {{ map.verified_at }}</em>
-    </div>
+
   </header>
 
   <section class="research-canvas__boundary" data-reveal>

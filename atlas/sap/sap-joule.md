@@ -28,8 +28,8 @@ related:
   - /atlas/sap/sap-analytics-cloud/
 robots: noindex,follow
 sitemap: false
+last_modified_at: 2026-12-03
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -47,16 +47,9 @@ sitemap: false
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>AI-assisted operations</dd></div>
-      <div><dt>SAP area</dt><dd>SAP Joule</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until product claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
-
   <div class="note-body">
     <p>SAP Joule is the AI interaction layer that SAP embeds into supported business applications and platform experiences. A user can ask for information in natural language, navigate to relevant work, and, where the product exposes the capability, execute supported tasks. Joule is therefore broader than a chat window, but it is not one universal agent with unrestricted access to an SAP landscape.</p>
+    <p>Choose a narrow pilot scope, such as finding a purchase order. Test the same question with two permitted business roles and record which data each user can access in that edition.</p>
 
     <p>The exact experience depends on the product, edition, entitlement, region, and capability being used. That matters because statements such as “Joule can change ERP data” or “Joule is read-only” are both too broad. Some Joule capabilities are informational; others execute defined actions; current SAP documentation also describes custom content-based agents that can work through multi-step scenarios and request user input or human approval.</p>
 
@@ -103,6 +96,15 @@ sitemap: false
 
     <p class="disclaimer">This is not official SAP documentation and not a replacement for system-specific analysis.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>AI-assisted operations</dd></div>
+      <div><dt>SAP area</dt><dd>SAP Joule</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

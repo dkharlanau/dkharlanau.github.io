@@ -36,20 +36,19 @@ source_links:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">SAP Sales / Master Data / MD.SD.CUSTHIER</p>
+
       <h1>Customer Hierarchy</h1>
       <p>A sold-to party can be one legal customer and still belong to a much larger commercial structure. Customer hierarchy adds that structure: head office, regional group, subsidiary, store or another parent-child model. Sales can then use the hierarchy for pricing and analytics without replacing the customer identity in the order.</p>
       <a class="research-canvas__button" href="#knvh">Read KNVH as a relationship <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal">
-      <p>Object profile</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>MD.SD.CUSTHIER</strong><small>Catalogue ID</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>relationship record</strong><small>Data class</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>KNVH</strong><small>Classic technical anchor</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Object reference</summary>
+      <div class="research-canvas__signal-line"><strong>MD.SD.CUSTHIER</strong><small>Catalogue ID</small></div>
+      <div class="research-canvas__signal-line"><strong>relationship record</strong><small>Data class</small></div>
+      <div class="research-canvas__signal-line"><strong>KNVH</strong><small>Classic technical anchor</small></div>
       <em>Hierarchy type + sales area + validity + child → parent relationship.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__inventory" data-reveal>
@@ -225,13 +224,13 @@ source_links:
       <p>Current SAP documentation describes hierarchy determination from the sold-to party, sales area and document date. That is the right diagnostic order: document context first, hierarchy second, pricing or analytics third.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Start from the document</h4><p>Capture sold-to, sales organization, distribution channel, division and the relevant document date. Do not start from a parent node in isolation.</p></div>
-      <div><span>02</span><h4>Resolve the valid chain</h4><p>Find the active hierarchy type and follow the child-to-parent assignments that were valid at that time.</p></div>
-      <div><span>03</span><h4>Check relevance</h4><p>For pricing, prove that the node is pricing-relevant. For another consumer, identify its own relevance rules instead of assuming pricing logic applies everywhere.</p></div>
-      <div><span>04</span><h4>Prove the consumer</h4><p>Inspect the pricing access, analytical hierarchy or downstream logic that actually reads the hierarchy. A valid tree alone changes nothing.</p></div>
-      <div><span>05</span><h4>Verify the document result</h4><p>Check the hierarchy data carried into the sales document and the condition result that was actually determined.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Start from the document</h3><p>Capture sold-to, sales organization, distribution channel, division and the relevant document date. Do not start from a parent node in isolation.</p></li>
+      <li><h3>Resolve the valid chain</h3><p>Find the active hierarchy type and follow the child-to-parent assignments that were valid at that time.</p></li>
+      <li><h3>Check relevance</h3><p>For pricing, prove that the node is pricing-relevant. For another consumer, identify its own relevance rules instead of assuming pricing logic applies everywhere.</p></li>
+      <li><h3>Prove the consumer</h3><p>Inspect the pricing access, analytical hierarchy or downstream logic that actually reads the hierarchy. A valid tree alone changes nothing.</p></li>
+      <li><h3>Verify the document result</h3><p>Check the hierarchy data carried into the sales document and the condition result that was actually determined.</p></li>
+    </ol>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>
@@ -328,14 +327,14 @@ source_links:
       <h2>When a hierarchy discount is missing, diagnose the chain in this order.</h2>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Freeze the document context</h4><p>Record sold-to, sales area and document date from the failing order.</p></div>
-      <div><span>02</span><h4>Prove the hierarchy row</h4><p>Check the correct hierarchy type and a valid KNVH assignment or the released hierarchy app for that deployment.</p></div>
-      <div><span>03</span><h4>Walk the parent chain</h4><p>Follow <code>KUNNR → HKUNNR</code> until the expected commercial parent is reached. Check validity at every step.</p></div>
-      <div><span>04</span><h4>Check pricing relevance</h4><p>Verify the relevant node and customer sales-area settings. A visible hierarchy node can still be irrelevant for price determination.</p></div>
-      <div><span>05</span><h4>Trace the pricing access</h4><p>Prove that the active condition technique actually evaluates a hierarchy key and reaches the expected node/condition record.</p></div>
-      <div><span>06</span><h4>Prove the result</h4><p>Compare the hierarchy stored in the document with the pricing condition analysis. Change master data or configuration only after the failing layer is known.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Freeze the document context</h3><p>Record sold-to, sales area and document date from the failing order.</p></li>
+      <li><h3>Prove the hierarchy row</h3><p>Check the correct hierarchy type and a valid KNVH assignment or the released hierarchy app for that deployment.</p></li>
+      <li><h3>Walk the parent chain</h3><p>Follow <code>KUNNR → HKUNNR</code> until the expected commercial parent is reached. Check validity at every step.</p></li>
+      <li><h3>Check pricing relevance</h3><p>Verify the relevant node and customer sales-area settings. A visible hierarchy node can still be irrelevant for price determination.</p></li>
+      <li><h3>Trace the pricing access</h3><p>Prove that the active condition technique actually evaluates a hierarchy key and reaches the expected node/condition record.</p></li>
+      <li><h3>Prove the result</h3><p>Compare the hierarchy stored in the document with the pricing condition analysis. Change master data or configuration only after the failing layer is known.</p></li>
+    </ol>
 
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">troubleshoot</span>

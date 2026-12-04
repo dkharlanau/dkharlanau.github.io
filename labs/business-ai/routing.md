@@ -41,20 +41,19 @@ semantic_links:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Business AI / solution routing</p>
-      <h1>Route from the work.<br />Not from the label.</h1>
+
+      <h1>Route from the work. Not from the label.</h1>
       <p>Customers often describe what they want using broad labels: <em>agent</em>, <em>chatbot</em>, <em>copilot</em>, <em>automation</em>, <em>API</em>, or <em>migration</em>. These labels are useful clues, but they are not enough to select a solution path.</p>
       <a class="research-canvas__button" href="#routing-lenses">Open the routing method <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Routing logic">
-      <p>Routing chain</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Fit</strong><small>Does the direction match?</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Ready</strong><small>Can the customer move?</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Proof</strong><small>What should happen next?</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Routing chain</summary>
+      <div class="research-canvas__signal-line"><strong>Fit</strong><small>Does the direction match?</small></div>
+      <div class="research-canvas__signal-line"><strong>Ready</strong><small>Can the customer move?</small></div>
+      <div class="research-canvas__signal-line"><strong>Proof</strong><small>What should happen next?</small></div>
       <em>The route is a working direction, not a substitute for evidence.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -293,21 +292,21 @@ semantic_links:
   <section class="research-canvas__method" data-reveal>
     <div><p class="research-canvas__eyebrow">Lead routing check</p><h2>Eight questions before you recommend a path.</h2></div>
     <ol>
-      <li><span>01</span><strong>Problem</strong><p>Which business problem and workflow step are we trying to improve?</p></li>
-      <li><span>02</span><strong>Surface</strong><p>Where should the user or workflow meet the capability?</p></li>
-      <li><span>03</span><strong>Capability</strong><p>What must AI do that normal software or workflow automation does not already solve well?</p></li>
-      <li><span>04</span><strong>Authority</strong><p>What can the system read, recommend, prepare, or execute without human approval?</p></li>
-      <li><span>05</span><strong>Fit</strong><p>Why does this route match the use case and value hypothesis better than the alternatives?</p></li>
-      <li><span>06</span><strong>Readiness</strong><p>Are ownership, data, stakeholders, controls, and success measures clear enough to move?</p></li>
-      <li><span>07</span><strong>Tradeoff</strong><p>Which cost, latency, integration, data, governance, adoption, complexity, or reversibility issue could change the route?</p></li>
-      <li><span>08</span><strong>Next action</strong><p>What is the smallest next step that reduces the largest remaining uncertainty, and who owns it?</p></li>
+      <li><strong>Problem</strong><p>Which business problem and workflow step are we trying to improve?</p></li>
+      <li><strong>Surface</strong><p>Where should the user or workflow meet the capability?</p></li>
+      <li><strong>Capability</strong><p>What must AI do that normal software or workflow automation does not already solve well?</p></li>
+      <li><strong>Authority</strong><p>What can the system read, recommend, prepare, or execute without human approval?</p></li>
+      <li><strong>Fit</strong><p>Why does this route match the use case and value hypothesis better than the alternatives?</p></li>
+      <li><strong>Readiness</strong><p>Are ownership, data, stakeholders, controls, and success measures clear enough to move?</p></li>
+      <li><strong>Tradeoff</strong><p>Which cost, latency, integration, data, governance, adoption, complexity, or reversibility issue could change the route?</p></li>
+      <li><strong>Next action</strong><p>What is the smallest next step that reduces the largest remaining uncertainty, and who owns it?</p></li>
     </ol>
   </section>
 
   <section class="research-canvas__boundary" data-reveal>
     <span class="material-symbols-outlined" aria-hidden="true">rule</span>
     <p><strong>Routing rule:</strong> choose the least complex solution path that fits the workflow and value hypothesis, is ready enough to move, and can satisfy the control and evidence requirements. Add agentic behavior only when the work requires it.</p>
-    <a href="/labs/business-ai/erp-agent-gateway/">See a controlled enterprise agent boundary <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/business-ai/erp-agent-gateway/">See a controlled enterprise agent boundary</a>
   </section>
 
   <div class="research-canvas__support" data-reveal>{% include atlas/author-block.html %}{% include atlas/disclaimer.html %}</div>

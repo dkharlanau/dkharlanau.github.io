@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/enterprise-context/business-ai/agents/#knowledge",
   "url": "https://dkharlanau.github.io/labs/enterprise-context/business-ai/agents/",
-  "title": "Enterprise Agent Architecture — Tools, Identity, Autonomy and Governance",
+  "title": "Enterprise AI agents, tools and permissions",
   "description": "A practical enterprise agent architecture for tools, MCP, A2A, identity, autonomy, human control, observability, and SAP implementation choices.",
   "language": "en",
   "author": {
@@ -51,27 +51,27 @@
   "relationships": [
     {
       "type": "parent_context",
-      "title": "SAP Business AI and AI Platform Landscape — Enterprise Context Lab",
+      "title": "SAP Business AI architecture",
       "url": "/labs/enterprise-context/business-ai/"
     },
     {
       "type": "integrates_with",
-      "title": "SAP Integration Architecture — Logistics, Events and Data Distribution",
+      "title": "SAP enterprise integration patterns",
       "url": "/labs/enterprise-context/integrations/"
     },
     {
       "type": "parent_context",
-      "title": "Labs — SAP Enterprise, Assurance, AI, Interview and Assessment",
+      "title": "SAP and AI learning labs",
       "url": "/labs/"
     },
     {
-      "type": "related_topic",
-      "title": "SAP Decision Cards — Enterprise Context Lab",
+      "type": "integrates_with",
+      "title": "SAP decision cards for logistics and integration",
       "url": "/labs/enterprise-context/decisions/"
     },
     {
       "type": "related_topic",
-      "title": "Which SAP Logistics Decisions Should AI Not Own? — Decision Card",
+      "title": "Which SAP logistics decisions need human approval?",
       "url": "/labs/enterprise-context/decisions/ai-logistics-boundary/"
     },
     {

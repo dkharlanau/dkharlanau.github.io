@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/enterprise-context/integrations/drf/#knowledge",
   "url": "https://dkharlanau.github.io/labs/enterprise-context/integrations/drf/",
-  "title": "SAP DRF — Data Replication Framework",
+  "title": "Replicating SAP master data with DRF",
   "description": "A practical SAP DRF guide to replication models, filters, outbound processing, monitoring, and safe recovery.",
   "language": "en",
   "author": {
@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-09-03",
-    "last_modified_at": "2026-09-03",
+    "last_modified_at": "2026-12-03",
     "evidence_review_mode": null,
     "publication_wave": "sap-integration-review-2026-09",
     "date_published": null,
-    "content_updated_at": "2026-09-03",
+    "content_updated_at": "2026-12-03",
     "last_reviewed_at": "2026-09-03",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-09-03"
+    "significant_lastmod": "2026-12-03"
   },
   "search": {
     "intent": "SAP DRF Data Replication Framework configuration DRFIMG DRFOUT DRFLOG filters direct pooled output troubleshooting",
@@ -53,7 +53,7 @@
   "relationships": [
     {
       "type": "parent_context",
-      "title": "SAP Integration Architecture — Logistics, Events and Data Distribution",
+      "title": "SAP enterprise integration patterns",
       "url": "/labs/enterprise-context/integrations/"
     },
     {
@@ -63,23 +63,23 @@
     },
     {
       "type": "related_topic",
-      "title": "SAP AIF — Monitoring, Error Handling and Reprocessing",
+      "title": "Monitoring and reprocessing SAP AIF messages",
       "url": "/labs/enterprise-context/aif/"
     },
     {
       "type": "related_topic",
-      "title": "SAP Business Partner — Roles, CVI and Organizational Data",
+      "title": "Business Partner in SAP S/4HANA",
       "url": "/labs/enterprise-context/business-partner/"
     },
     {
       "type": "integrates_with",
-      "title": "SAP Sales Integration Map — IDocs, APIs, Events and Handoffs",
+      "title": "Integrating SAP sales with IDocs, APIs and events",
       "url": "/labs/enterprise-context/sales-processes/integrations/"
     },
     {
       "type": "integrates_with",
-      "title": "Integration Operations & Recovery — Enterprise Context Lab",
-      "url": "/labs/enterprise-context/integration-operations/"
+      "title": "SAP decision cards for logistics and integration",
+      "url": "/labs/enterprise-context/decisions/"
     }
   ],
   "sources": [],

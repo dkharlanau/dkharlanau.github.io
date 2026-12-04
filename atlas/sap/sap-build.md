@@ -28,8 +28,8 @@ related:
   - /atlas/sap/fiori-ui5/
 robots: noindex,follow
 sitemap: false
+last_modified_at: 2026-12-03
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -47,16 +47,9 @@ sitemap: false
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Application development</dd></div>
-      <div><dt>SAP area</dt><dd>SAP Build</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until product claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
-
   <div class="note-body">
     <p>SAP Build is no longer well described as one low-code tool for citizen developers. SAP now positions it as a broader development and automation offering that combines drag-and-drop tools, professional development, and AI assistance. The common name is useful, but the runtime still depends on what we are actually building.</p>
+    <p>Set the scope of a low-code workflow by identifying the action that changes ERP data. For a purchasing request, name the owner of that action and the record that proves it succeeded.</p>
 
     <p>A custom application, a business-process automation, and a digital workspace can all belong to SAP Build while having different artifacts, deployment models, authorizations, and operational evidence. For architecture and support work, the first useful question is therefore not “is this on Build?” but “which Build capability owns this part of the solution?”</p>
 
@@ -104,6 +97,15 @@ sitemap: false
 
     <p class="disclaimer">This is not official SAP documentation and not a replacement for system-specific analysis.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Application development</dd></div>
+      <div><dt>SAP area</dt><dd>SAP Build</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

@@ -20,18 +20,18 @@ tags:
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/assessment/">SAP Lead Assessment</a></li><li aria-current="page">Question Review</li></ol></nav>
 
 <div class="research-canvas candidate-review" id="candidate-review">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Assessment / Candidate review</p>
-      <h1>Generate from evidence.<br />Publish by review.</h1>
+
+      <h1>Generate from evidence. Publish by review.</h1>
       <p>The generator reads only whitelisted graph failure modes with explicit source references. It rejects likely duplicates before review. A local approval still does not add a case to the published assessment set.</p>
       <a class="research-canvas__button" href="#candidate-inventory">Open candidate inventory <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
     <div class="research-canvas__signal" aria-label="Question generation boundary">
       <p>Current boundary</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>59</strong><small>Published cases</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong id="qr-candidate-count">—</strong><small>Review candidates</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong id="qr-duplicate-count">—</strong><small>Duplicate rejections</small></div>
+      <div class="research-canvas__signal-line"><strong>59</strong><small>Published cases</small></div>
+      <div class="research-canvas__signal-line"><strong id="qr-candidate-count">—</strong><small>Review candidates</small></div>
+      <div class="research-canvas__signal-line"><strong id="qr-duplicate-count">—</strong><small>Duplicate rejections</small></div>
       <em>Candidate generation never updates case-sets.json.</em>
     </div>
   </header>

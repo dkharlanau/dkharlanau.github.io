@@ -25,8 +25,8 @@ related:
   - /atlas/sap/sap-integration-suite/
 robots: noindex,follow
 sitemap: false
+last_modified_at: 2026-12-03
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -44,16 +44,9 @@ sitemap: false
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Travel and expense</dd></div>
-      <div><dt>SAP area</dt><dd>Concur</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until product claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
-
   <div class="note-body">
     <p>SAP Concur is better understood as a family of cloud spend applications than as one workflow. <strong>Concur Expense</strong> manages employee expense reports, <strong>Concur Travel</strong> manages business-trip booking and itinerary information, and <strong>Concur Invoice</strong> supports accounts-payable invoice processing. They can share data and user experience, but their business objects and accounting paths are different.</p>
+    <p>Keep the reconciliation scope explicit. For one approved expense report, identify the employee, cost object, posting and reimbursement record that must agree.</p>
 
     <h2>Expense turns evidence of spend into an approved report</h2>
     <p>An expense process usually starts before there is an accounting document. Concur Expense can collect items that are ready to become expense entries, such as company-card transactions, e-receipts, travel segments, mobile entries, and ExpenseIt results. Employees can also add out-of-pocket expenses. Which sources are available depends on company configuration.</p>
@@ -92,6 +85,15 @@ sitemap: false
     <h2>Verification limitations</h2>
     <p>SAP Concur editions, optional services, country capabilities, card and travel integrations, and supported ERP scenarios change over time. Verify the exact Concur edition, S/4HANA deployment, integration package, and company configuration before using this page as an implementation design.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Travel and expense</dd></div>
+      <div><dt>SAP area</dt><dd>Concur</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

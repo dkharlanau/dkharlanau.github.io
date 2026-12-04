@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: course-lesson
 title: "The Code Is Correct. Is It the Right Change?"
 description: "Practical AI Engineer lesson on product intent, code agents, design history, review. Source-based insights, SAP decisions and an exercise."
 permalink: /labs/ai-ready/video-lessons/product-intent-for-coding-agents/
@@ -13,8 +13,6 @@ tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
 career_skills: [lead-decision, delivery-cicd, delivery-memory]
 ---
-
-[AI Ready](/labs/ai-ready/) / [Video Lessons](/labs/ai-ready/video-lessons/)
 
 # The Code Is Correct. Is It the Right Change?
 

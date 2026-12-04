@@ -3,6 +3,7 @@
   const sectionForPath = (path) => {
     if (path.startsWith("/labs/interview-readiness/")) return { label: "Career", href: "/labs/interview-readiness/" };
     if (path.startsWith("/labs/assessment/")) return { label: "Career", href: "/labs/interview-readiness/" };
+    if (path.startsWith("/learn/")) return { label: "Learn", href: "/learn/" };
     if (path.startsWith("/labs/")) return { label: "Labs", href: "/labs/" };
     if (path.startsWith("/frameworks/")) return { label: "Frameworks", href: "/frameworks/" };
     if (path.startsWith("/triz/") || path.startsWith("/ddd/") || path.startsWith("/reusable-data-procedures/")) return { label: "Frameworks", href: "/frameworks/" };
@@ -17,68 +18,48 @@
     if (path.startsWith("/skill-hub/")) return { label: "Machine", href: "/machine/" };
     if (path.startsWith("/news/")) return { label: "Signals", href: "/news/" };
     if (path.startsWith("/radar/")) return { label: "Radar", href: "/radar/" };
-    if (path === "/about/" || path.startsWith("/cv/") || path === "/certifications/" || path === "/education/" || path === "/publications/") return { label: "Profile", href: "/about/" };
+    if (path === "/about/" || path.startsWith("/cv/") || path === "/certifications/" || path === "/education/" || path === "/publications/") return { label: "CV", href: "/cv/" };
     return null;
+  };
+
+  const createBreadcrumbs = (section, heading, path, className) => {
+    const nav = document.createElement("nav");
+    nav.className = className;
+    nav.setAttribute("aria-label", "Breadcrumb");
+    const list = document.createElement("ol");
+    const trail = [["Home", "/"], [section.label, section.href]];
+    if (path !== section.href) trail.push([heading.textContent.trim(), path]);
+    for (const [label, href] of trail) {
+      const item = document.createElement("li");
+      if (href === path) {
+        item.setAttribute("aria-current", "page");
+        item.textContent = label;
+      } else {
+        const link = document.createElement("a");
+        link.href = href;
+        link.textContent = label;
+        item.append(link);
+      }
+      list.append(item);
+    }
+    nav.append(list);
+    return nav;
   };
 
   const addPageBreadcrumbs = () => {
     const main = document.querySelector("#content");
     const path = window.location.pathname;
-    if (!main || path === "/" || /^\/(?:ar|de|es|fr|it|nl|pl|pt-br|zh-cn)\/$/.test(path)) return;
-    if (main.querySelector(".breadcrumbs, .note-backlink, .reader-breadcrumbs, .ps-breadcrumbs")) return;
-
+    if (!main || main.querySelector('.breadcrumbs, .note-backlink, .ps-breadcrumbs, nav[aria-label="Breadcrumb"]')) return;
     const section = sectionForPath(path);
     const heading = main.querySelector("h1");
-    if (!section || !heading) return;
-
-    const nav = document.createElement("nav");
-    nav.className = "ps-breadcrumbs";
-    nav.setAttribute("aria-label", "Breadcrumb");
-    const list = document.createElement("ol");
-    [["Home", "/"], [section.label, section.href]].forEach(([label, href]) => {
-      const item = document.createElement("li");
-      const link = document.createElement("a");
-      link.href = href;
-      link.textContent = label;
-      item.append(link);
-      list.append(item);
-    });
-    if (path !== section.href) {
-      const current = document.createElement("li");
-      current.setAttribute("aria-current", "page");
-      current.textContent = heading.textContent.trim();
-      list.append(current);
-    }
-    nav.append(list);
-    main.prepend(nav);
+    if (section && heading) main.prepend(createBreadcrumbs(section, heading, path, "ps-breadcrumbs"));
   };
 
   const addBreadcrumbs = (article) => {
     const heading = article.querySelector("h1");
-    const pageBreadcrumb = document.querySelector("#content > .ps-breadcrumbs");
-    if (!heading || pageBreadcrumb || article.previousElementSibling?.matches(".breadcrumbs, .note-backlink")) return;
-
     const section = sectionForPath(window.location.pathname);
-    if (!section) return;
-
-    const nav = document.createElement("nav");
-    nav.className = "breadcrumbs reader-breadcrumbs";
-    nav.setAttribute("aria-label", "Breadcrumb");
-    const list = document.createElement("ol");
-    [["Home", "/"], [section.label, section.href]].forEach(([label, href]) => {
-      const item = document.createElement("li");
-      const link = document.createElement("a");
-      link.href = href;
-      link.textContent = label;
-      item.append(link);
-      list.append(item);
-    });
-    const current = document.createElement("li");
-    current.setAttribute("aria-current", "page");
-    current.textContent = heading.textContent.trim();
-    list.append(current);
-    nav.append(list);
-    article.before(nav);
+    if (!heading || !section || document.querySelector("#content > .ps-breadcrumbs") || article.parentElement?.querySelector('nav[aria-label="Breadcrumb"]')) return;
+    article.before(createBreadcrumbs(section, heading, window.location.pathname, "breadcrumbs reader-breadcrumbs"));
   };
 
   const makeLink = (heading) => {
@@ -113,7 +94,7 @@
 
   const addToc = (article) => {
     const body = article.querySelector(":scope > .note-body");
-    if (!body || article.querySelector(":scope > .reader-toc")) return;
+    if (!body || article.querySelector(":scope > .reader-toc, :scope > .journal-contents")) return;
 
     const allHeadings = [...body.querySelectorAll("h2")];
     const sourceHeading = allHeadings[0];
@@ -133,7 +114,7 @@
     toc.setAttribute("aria-label", "On this page");
     const disclosure = document.createElement("details");
     disclosure.className = "reader-toc__disclosure";
-    disclosure.open = !window.matchMedia("(max-width: 760px)").matches;
+    disclosure.open = !article.matches(".atlas-page") && !window.matchMedia("(max-width: 760px)").matches;
     const summary = document.createElement("summary");
     summary.className = "reader-toc__summary";
     summary.textContent = eligibleHeadings.length > tocLimit
@@ -163,7 +144,7 @@
       toc.append(disclosure);
     }
 
-    const diagnosticRail = article.matches(".atlas-page")
+    const diagnosticRail = article.matches(".atlas-page") && !article.querySelector(":scope > .atlas-record")
       ? article.querySelector(":scope > .atlas-meta-panel")
       : null;
     if (diagnosticRail) diagnosticRail.append(toc);
@@ -469,21 +450,53 @@
     let helpful = false;
     let storageAvailable = true;
     try { helpful = window.localStorage.getItem(storageKey) === "true"; } catch (_) { storageAvailable = false; }
-    const setHelpful = (value) => {
+    const setHelpful = (value, announce = true) => {
       helpful = value;
       like?.setAttribute("aria-pressed", String(helpful));
       if (like) like.querySelector("span:last-child").textContent = helpful ? "Marked helpful" : "Helpful";
-      if (status) status.textContent = storageAvailable
+      if (announce && status) status.textContent = storageAvailable
         ? (helpful ? "Marked helpful on this device." : "Helpful marks are stored only on this device.")
         : (helpful ? "Marked helpful for this visit. Device storage is unavailable." : "Helpful marks last for this visit because device storage is unavailable.");
     };
-    setHelpful(helpful);
+    setHelpful(helpful, false);
     if (like) like.hidden = false;
     like?.addEventListener("click", () => {
       const next = !helpful;
       try { if (next) window.localStorage.setItem(storageKey, "true"); else window.localStorage.removeItem(storageKey); }
       catch (_) { storageAvailable = false; }
       setHelpful(next);
+    });
+  };
+
+  const showTableScrollHints = () => {
+    const tables = document.querySelectorAll(
+      '.journal-article .note-body > table, body[data-page^="/labs/enterprise-context/mdg/"] #content > table'
+    );
+    tables.forEach((table, index) => {
+      const hint = document.createElement("p");
+      hint.className = "reading-table-hint";
+      hint.id = `reading-table-hint-${index + 1}`;
+      hint.textContent = "Scroll across to see all columns.";
+      hint.hidden = true;
+      table.before(hint);
+
+      const description = table.getAttribute("aria-describedby");
+      const tabIndex = table.getAttribute("tabindex");
+      const update = () => {
+        const scrollable = table.scrollWidth > table.clientWidth + 1;
+        hint.hidden = !scrollable;
+        if (scrollable) {
+          table.tabIndex = 0;
+          table.setAttribute("aria-describedby", [description, hint.id].filter(Boolean).join(" "));
+        } else {
+          if (tabIndex === null) table.removeAttribute("tabindex");
+          else table.setAttribute("tabindex", tabIndex);
+          if (description === null) table.removeAttribute("aria-describedby");
+          else table.setAttribute("aria-describedby", description);
+        }
+      };
+      update();
+      new ResizeObserver(update).observe(table);
     });
   };
 
@@ -501,6 +514,7 @@
       consolidateAtlasSourceBrief(article);
       addToc(article);
     });
+    showTableScrollHints();
   };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", enhanceReader, { once: true });

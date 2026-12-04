@@ -1,7 +1,7 @@
 ---
 layout: blog
-title: "How to Modernize SAP IDoc and File Integrations Without Rewriting the Entire Landscape"
-description: "analysis; - redesign; - development; - testing; - business validation; - cutover; - hypercare."
+title: "Modernising SAP IDoc and file integrations"
+description: "Assess existing IDoc and file interfaces, choose which contracts to keep and plan coexistence, cutover and reconciliation as each interface changes."
 slug: how-to-modernize-sap-idoc-and-file-integrations-without-rewriting-the
 permalink: /blog/how-to-modernize-sap-idoc-and-file-integrations-without-rewriting-the/
 date: 2026-07-17
@@ -13,202 +13,27 @@ tags:
   - integration
   - sap-architecture
 canonical_url: https://dkharlanau.github.io/blog/how-to-modernize-sap-idoc-and-file-integrations-without-rewriting-the/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+last_modified_at: 2026-12-03
+last_reviewed: 2026-12-03
+robots: index,follow
+sitemap: true
 reading_time_minutes: 30
 migration_sequence: 27
 migration_date_decision: "No reliable original publication date was present; date records the 2026-07-17 integration."
 related_articles:
   - /blog/modern-sap-integrations-how-to-choose-between-apis-events-files-queues/
   - /blog/where-should-mapping-logic-live-in-modern-sap-integrations/
+reading_sections:
+  - {label: "An order IDoc", id: "example-an-old-order-idoc"}
+  - {label: "Testing the new path in shadow mode", id: "use-shadow-mode-before-active-cutover"}
+  - {label: "Reconciling the order on both sides", id: "reconcile-outputs-not-only-payloads"}
+  - {label: "Messages in flight at cutover", id: "cutover-needs-an-in-flight-strategy"}
+  - {label: "Product documentation", id: "sources-and-further-reading"}
 ---
 
-## On this page
-
-- [Old protocol does not automatically mean bad architecture](#old-protocol-does-not-automatically-mean-bad-architecture)
-- [Why IDocs remain common](#why-idocs-remain-common)
-- [Why files remain common](#why-files-remain-common)
-- [Modernization begins with discovery](#modernization-begins-with-discovery)
-- [Identify whether the interface is still used](#identify-whether-the-interface-is-still-used)
-- [Build a dependency map](#build-a-dependency-map)
-- [Classify the modernization decision](#classify-the-modernization-decision)
-- [1. Retire](#1-retire)
-- [2. Retain](#2-retain)
-- [3. Rehost](#3-rehost)
-- [4. Replatform](#4-replatform)
-- [5. Wrap](#5-wrap)
-- [6. Redesign](#6-redesign)
-- [7. Replace with standard content](#7-replace-with-standard-content)
-- [8. Consolidate](#8-consolidate)
-- [Migration value differs by category](#migration-value-differs-by-category)
-- [Do not redesign before understanding current behaviour](#do-not-redesign-before-understanding-current-behaviour)
-- [Extract the business contract from the old interface](#extract-the-business-contract-from-the-old-interface)
-- [Example: an old order IDoc](#example-an-old-order-idoc)
-- [The strangler pattern for integrations](#the-strangler-pattern-for-integrations)
-- [Example: customer master distribution](#example-customer-master-distribution)
-- [Anti-corruption layers protect new consumers](#anti-corruption-layers-protect-new-consumers)
-- [Wrapping is not the same as solving](#wrapping-is-not-the-same-as-solving)
-- [A facade should report honest states](#a-facade-should-report-honest-states)
-- [Keep business identity across old and new paths](#keep-business-identity-across-old-and-new-paths)
-- [Modernizing files does not always mean removing files](#modernizing-files-does-not-always-mean-removing-files)
-- [Add a control record](#add-a-control-record)
-- [Distinguish full snapshots and deltas](#distinguish-full-snapshots-and-deltas)
-- [File arrival is not business completion](#file-arrival-is-not-business-completion)
-- [When an IDoc should be retained](#when-an-idoc-should-be-retained)
-- [When an IDoc should be wrapped](#when-an-idoc-should-be-wrapped)
-- [When an IDoc should be redesigned](#when-an-idoc-should-be-redesigned)
-- [When a file should be retained](#when-a-file-should-be-retained)
-- [When a file should become an API](#when-a-file-should-become-an-api)
-- [When a file should become an event stream](#when-a-file-should-become-an-event-stream)
-- [Rehost versus redesign](#rehost-versus-redesign)
-- [Rehost](#rehost)
-- [Redesign](#redesign)
-- [SAP’s current migration position supports phased modernization](#sap-s-current-migration-position-supports-phased-modernization)
-- [Build a migration decision score](#build-a-migration-decision-score)
-- [Business criticality](#business-criticality)
-- [Technical risk](#technical-risk)
-- [Change demand](#change-demand)
-- [Coupling](#coupling)
-- [Operational quality](#operational-quality)
-- [Modernization value](#modernization-value)
-- [Avoid scoring only technical age](#avoid-scoring-only-technical-age)
-- [Create modernization waves](#create-modernization-waves)
-- [Start with common capabilities](#start-with-common-capabilities)
-- [Migration factories can scale good and bad designs](#migration-factories-can-scale-good-and-bad-designs)
-- [Use automated assessment carefully](#use-automated-assessment-carefully)
-- [Mapping reuse should be governed](#mapping-reuse-should-be-governed)
-- [Preserve traceability during dual operation](#preserve-traceability-during-dual-operation)
-- [Use shadow mode before active cutover](#use-shadow-mode-before-active-cutover)
-- [Shadow mode has limitations](#shadow-mode-has-limitations)
-- [Parallel run needs duplicate protection](#parallel-run-needs-duplicate-protection)
-- [Reconcile outputs, not only payloads](#reconcile-outputs-not-only-payloads)
-- [Define acceptable differences](#define-acceptable-differences)
-- [Test production history](#test-production-history)
-- [Build golden datasets](#build-golden-datasets)
-- [Cutover needs an in-flight strategy](#cutover-needs-an-in-flight-strategy)
-- [Establish a cutover boundary](#establish-a-cutover-boundary)
-- [Plan rollback honestly](#plan-rollback-honestly)
-- [Do not decommission too early](#do-not-decommission-too-early)
-- [Do not keep old runtime indefinitely](#do-not-keep-old-runtime-indefinitely)
-- [Hybrid integration is a transition and operating model](#hybrid-integration-is-a-transition-and-operating-model)
-- [Security modernization may justify migration even when the process stays the same](#security-modernization-may-justify-migration-even-when-the-process-stays-the-same)
-- [Modern monitoring should combine technical and business signals](#modern-monitoring-should-combine-technical-and-business-signals)
-- [Support processes must be migrated too](#support-processes-must-be-migrated-too)
-- [Compare total cost, not only development effort](#compare-total-cost-not-only-development-effort)
-- [A practical modernization decision table](#a-practical-modernization-decision-table)
-- [A practical programme sequence](#a-practical-programme-sequence)
-- [Phase 1: Discover](#phase-1-discover)
-- [Phase 2: Remove](#phase-2-remove)
-- [Phase 3: Stabilize](#phase-3-stabilize)
-- [Phase 4: Create standards](#phase-4-create-standards)
-- [Phase 5: Build shared foundations](#phase-5-build-shared-foundations)
-- [Phase 6: Replatform low-risk flows](#phase-6-replatform-low-risk-flows)
-- [Phase 7: Wrap strategic legacy capabilities](#phase-7-wrap-strategic-legacy-capabilities)
-- [Phase 8: Redesign high-value interactions](#phase-8-redesign-high-value-interactions)
-- [Phase 9: Validate through shadow and controlled cutover](#phase-9-validate-through-shadow-and-controlled-cutover)
-- [Phase 10: Decommission deliberately](#phase-10-decommission-deliberately)
-- [A strong first pilot](#a-strong-first-pilot)
-- [Metrics that matter](#metrics-that-matter)
-- [Interfaces retired](#interfaces-retired)
-- [Business capabilities consolidated](#business-capabilities-consolidated)
-- [Migration reuse rate](#migration-reuse-rate)
-- [Redesign rate](#redesign-rate)
-- [Cutover reconciliation accuracy](#cutover-reconciliation-accuracy)
-- [Duplicate-transaction rate](#duplicate-transaction-rate)
-- [Post-migration incident rate](#post-migration-incident-rate)
-- [Error-resolution time](#error-resolution-time)
-- [Consumer onboarding time](#consumer-onboarding-time)
-- [Legacy-runtime reduction](#legacy-runtime-reduction)
-- [Mapping duplication](#mapping-duplication)
-- [Business monitoring coverage](#business-monitoring-coverage)
-- [Common mistakes](#common-mistakes)
-- [Mistake 1: Declaring every IDoc obsolete](#mistake-1-declaring-every-idoc-obsolete)
-- [Mistake 2: Converting every file into a synchronous API](#mistake-2-converting-every-file-into-a-synchronous-api)
-- [Mistake 3: Copying the old message structure into JSON](#mistake-3-copying-the-old-message-structure-into-json)
-- [Mistake 4: Treating migration inventory as business analysis](#mistake-4-treating-migration-inventory-as-business-analysis)
-- [Mistake 5: Rewriting undocumented logic without classifying it](#mistake-5-rewriting-undocumented-logic-without-classifying-it)
-- [Mistake 6: Migrating unused interfaces](#mistake-6-migrating-unused-interfaces)
-- [Mistake 7: Calling rehosting transformation](#mistake-7-calling-rehosting-transformation)
-- [Mistake 8: Running old and new writers in parallel](#mistake-8-running-old-and-new-writers-in-parallel)
-- [Mistake 9: Comparing only payloads](#mistake-9-comparing-only-payloads)
-- [Mistake 10: Ignoring in-flight transactions at cutover](#mistake-10-ignoring-in-flight-transactions-at-cutover)
-- [Mistake 11: Decommissioning before a peak business cycle](#mistake-11-decommissioning-before-a-peak-business-cycle)
-- [Mistake 12: Keeping dual platforms permanently](#mistake-12-keeping-dual-platforms-permanently)
-- [Mistake 13: Moving flows without migrating support procedures](#mistake-13-moving-flows-without-migrating-support-procedures)
-- [Mistake 14: Assuming prebuilt content removes design work](#mistake-14-assuming-prebuilt-content-removes-design-work)
-- [Mistake 15: Measuring success by number of interfaces converted](#mistake-15-measuring-success-by-number-of-interfaces-converted)
-- [Questions architects and managers should ask](#questions-architects-and-managers-should-ask)
-- [Modernization should remove uncertainty, not working capability](#modernization-should-remove-uncertainty-not-working-capability)
-- [SAP legacy-integration modernization checklist](#sap-legacy-integration-modernization-checklist)
-- [Sources and further reading](#sources-and-further-reading)
-
-A company begins an SAP integration-modernization programme.
-
-The objective appears reasonable:
-
-> Replace legacy IDocs and files with modern APIs and events.
-
-The integration inventory contains 600 interfaces.
-
-A consulting team estimates that each interface will need:
-
-- analysis;
-- redesign;
-- development;
-- testing;
-- business validation;
-- cutover;
-- hypercare.
-
-The programme becomes one of the largest parts of the S/4HANA transformation.
-
-Three years later, many interfaces have been rewritten.
-
-Some now use JSON instead of IDocs.
-
-Others send files through a cloud integration platform instead of an on-premises middleware server.
-
-The business process has not changed.
-
-The same mappings, errors, duplicate risks and ownership problems remain.
-
-The company has paid to rebuild its integration landscape without simplifying it.
-
-This is the main risk of integration modernization.
-
-Old technology can create constraints.
-
-But the age of the protocol is not always the main problem.
-
-An IDoc may be reliable, observable and well understood.
-
-A REST API may be fragile, undocumented and tightly coupled.
-
-A daily file may be the correct solution for a reconciled bulk process.
-
-A real-time event may create complexity without producing meaningful business value.
-
-The objective should not be:
-
-> Replace every old interface with a new protocol.
-
-It should be:
-
-> Reduce integration risk, cost and coupling while preserving the business processes that already work.
-
-That requires selective modernization.
-
-Some integrations should be retired.
-
-Some should remain largely unchanged.
-
-Some should move to new infrastructure.
-
-Some should receive a stable API or event facade.
-
-Only a limited group should be redesigned completely.
+Take an order IDoc whose acknowledgement went missing. The sender can show that it sent the message. The receiver may already have created the sales order. Before replacing the IDoc with an API, trace the customer’s order reference into the receiving system. That reference is how you will distinguish a missing order from a duplicate during cutover.
 
 ## Old protocol does not automatically mean bad architecture
 
@@ -1880,18 +1705,8 @@ Rewriting everything is only one way to spend money.
 
 ## Sources and further reading
 
-SAP currently positions SAP Integration Suite as a cloud integration platform spanning application and process integration, APIs, events, B2B, hybrid connectivity and agentic integration scenarios. SAP states that the platform supports SAP and third-party applications through prebuilt integrations, adapters, APIs and event-based connectivity, with centralized governance, monitoring and security.
 
-SAP currently describes Cloud Integration as supporting A2A, B2B and B2G integration flows, prebuilt integration content, mapping recommendations, AI-generated flow drafts and migration from older integration tools such as SAP Process Orchestration. Its edge integration cell provides an option to run centrally managed integrations in private-cloud or on-premises environments.
+- [Design guidelines for SAP integration flows](https://help.sap.com/docs/integration-suite/isuite-integrations-and-apis/guidelines-to-design-enterprise-grade-integration-flows)
+- [How SAP Integration Suite handles a duplicate IDoc with JMS](https://help.sap.com/docs/integration-suite/sap-integration-suite/idoc-receiver-handles-duplicates-with-decoupling-via-jms-queue)
 
-SAP’s current migration guidance for moving from SAP Process Orchestration to Integration Suite emphasizes phased modernization, assessment, migration planning, reuse of existing integration artifacts, testing and maintaining continuity for business-critical processes.
-
-*Reviewed: July 2026. SAP Integration Suite capabilities, migration tools, adapters, packaging and deployment options can change. Modernization decisions should be validated against current SAP documentation, platform support terms and the operational behaviour of the actual interfaces.*
-
-## Continue exploring
-
-- [Modern SAP Integrations: How to Choose Between APIs, Events, Files, Queues, and Mapping Strategies](/blog/modern-sap-integrations-how-to-choose-between-apis-events-files-queues/)
-- [Knowledge Atlas](/atlas/)
-- [SAP services](/services/)
-- Previous in the migration: [Why an API-First SAP Strategy Can Still Create a Point-to-Point Integration Mess](/blog/why-an-api-first-sap-strategy-can-still-create-a-point-to-point/)
-- Next in the migration: [How to Design a Modern SAP Integration Architecture Without Creating a New Middleware Monolith](/blog/how-to-design-a-modern-sap-integration-architecture-without-creating-a/)
+*Product scope, July 2026. SAP Integration Suite capabilities, migration tools, adapters, packaging and deployment options can change. Modernization decisions should be validated against current SAP documentation, platform support terms and the operational behaviour of the actual interfaces.*

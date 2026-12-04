@@ -15,18 +15,18 @@ tags: [sap, assessment, review, evidence, quality]
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/assessment/">SAP Lead Assessment</a></li><li aria-current="page">Human Review</li></ol></nav>
 
 <div class="research-canvas human-review" id="human-review">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Assessment / Page review</p>
-      <h1>Sources are checked.<br />Now read the page.</h1>
+
+      <h1>Sources are checked. Now read the page.</h1>
       <p>Claim-level evidence is only one gate. This queue moves source-supported SAP routes into page-level review, where scope, wording, release boundaries, diagnostics, and machine-readable models are checked together.</p>
       <a class="research-canvas__button" href="#review-queue">Open review queue <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
     <div class="research-canvas__signal" aria-label="Human review queue status">
       <p>Current queue</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong id="review-total">26</strong><small>Routes queued</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong id="review-core">12</strong><small>Core assessment wave</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>0</strong><small>Auto-published</small></div>
+      <div class="research-canvas__signal-line"><strong id="review-total">26</strong><small>Routes queued</small></div>
+      <div class="research-canvas__signal-line"><strong id="review-core">12</strong><small>Core assessment wave</small></div>
+      <div class="research-canvas__signal-line"><strong>0</strong><small>Auto-published</small></div>
       <em>A reviewed claim does not make the whole page verified.</em>
     </div>
   </header>
@@ -44,18 +44,18 @@ tags: [sap, assessment, review, evidence, quality]
       <p>The first wave is deliberately cross-process. Sales, procurement, production, warehouse, integration, data, and finance pages are reviewed before secondary reference routes.</p>
     </header>
     <div class="research-route-list" id="human-review-list">
-      <a href="/labs/enterprise-context/sales-order/"><span>01</span><strong>Sales Order Decisions</strong><small>Determination inputs, ownership boundaries, and diagnostic proof.</small><i class="material-symbols-outlined" aria-hidden="true">description</i></a>
-      <a href="/labs/enterprise-context/pricing/"><span>02</span><strong>Sales Pricing</strong><small>Condition technique, pricing analysis, and order-to-billing parity.</small><i class="material-symbols-outlined" aria-hidden="true">price_check</i></a>
-      <a href="/labs/enterprise-context/procurement/"><span>03</span><strong>Procurement</strong><small>Source determination, purchasing controls, receipt/invoice boundaries, and GR/IR.</small><i class="material-symbols-outlined" aria-hidden="true">shopping_cart</i></a>
-      <a href="/labs/enterprise-context/atp/"><span>04</span><strong>ATP / aATP</strong><small>Confirmation logic, protection/allocation boundaries, and availability reasoning.</small><i class="material-symbols-outlined" aria-hidden="true">inventory</i></a>
-      <a href="/labs/enterprise-context/shipping/"><span>05</span><strong>Shipping & Scheduling</strong><small>Shipping point, route, delivery execution, split causes, and warehouse handoff.</small><i class="material-symbols-outlined" aria-hidden="true">local_shipping</i></a>
-      <a href="/labs/enterprise-context/production/"><span>06</span><strong>Production Planning & Execution</strong><small>MRP, method selection, staging, confirmation, goods receipt, and settlement.</small><i class="material-symbols-outlined" aria-hidden="true">precision_manufacturing</i></a>
-      <a href="/labs/enterprise-context/integration-operations/"><span>07</span><strong>Integration Operations & Recovery</strong><small>Identity, ordering, retries, monitoring, reconciliation, and business completion.</small><i class="material-symbols-outlined" aria-hidden="true">sync_problem</i></a>
-      <a href="/labs/enterprise-context/inventory-management/"><span>08</span><strong>Inventory Management</strong><small>Movement and stock-state semantics, valuation effects, and EWM boundary.</small><i class="material-symbols-outlined" aria-hidden="true">inventory_2</i></a>
-      <a href="/labs/enterprise-context/quality-management/"><span>09</span><strong>Quality Management</strong><small>Inspection lifecycle, usage decision, stock disposition, and logistics integration.</small><i class="material-symbols-outlined" aria-hidden="true">fact_check</i></a>
-      <a href="/labs/enterprise-context/ewm/"><span>10</span><strong>Extended Warehouse Management</strong><small>ERP/EWM ownership, tasks/orders, staging, confirmations, and deployment boundary.</small><i class="material-symbols-outlined" aria-hidden="true">warehouse</i></a>
-      <a href="/labs/enterprise-context/mdg/"><span>11</span><strong>Master Data Governance</strong><small>Authority, validation, governance modes, replication, and deployment limitations.</small><i class="material-symbols-outlined" aria-hidden="true">account_tree</i></a>
-      <a href="/labs/enterprise-context/finance-logistics/"><span>12</span><strong>FI/CO Logistics Bridge</strong><small>Physical versus financial completion, accounting handoffs, and reconciliation.</small><i class="material-symbols-outlined" aria-hidden="true">account_balance</i></a>
+      <a href="/labs/enterprise-context/sales-order/"><strong>Sales Order Decisions</strong><small>Determination inputs, ownership boundaries, and diagnostic proof.</small><i class="material-symbols-outlined" aria-hidden="true">description</i></a>
+      <a href="/labs/enterprise-context/pricing/"><strong>Sales Pricing</strong><small>Condition technique, pricing analysis, and order-to-billing parity.</small><i class="material-symbols-outlined" aria-hidden="true">price_check</i></a>
+      <a href="/labs/enterprise-context/procurement/"><strong>Procurement</strong><small>Source determination, purchasing controls, receipt/invoice boundaries, and GR/IR.</small><i class="material-symbols-outlined" aria-hidden="true">shopping_cart</i></a>
+      <a href="/labs/enterprise-context/atp/"><strong>ATP / aATP</strong><small>Confirmation logic, protection/allocation boundaries, and availability reasoning.</small><i class="material-symbols-outlined" aria-hidden="true">inventory</i></a>
+      <a href="/labs/enterprise-context/shipping/"><strong>Shipping & Scheduling</strong><small>Shipping point, route, delivery execution, split causes, and warehouse handoff.</small><i class="material-symbols-outlined" aria-hidden="true">local_shipping</i></a>
+      <a href="/labs/enterprise-context/production/"><strong>Production Planning & Execution</strong><small>MRP, method selection, staging, confirmation, goods receipt, and settlement.</small><i class="material-symbols-outlined" aria-hidden="true">precision_manufacturing</i></a>
+      <a href="/labs/enterprise-context/integration-operations/"><strong>Integration Operations & Recovery</strong><small>Identity, ordering, retries, monitoring, reconciliation, and business completion.</small><i class="material-symbols-outlined" aria-hidden="true">sync_problem</i></a>
+      <a href="/labs/enterprise-context/inventory-management/"><strong>Inventory Management</strong><small>Movement and stock-state semantics, valuation effects, and EWM boundary.</small><i class="material-symbols-outlined" aria-hidden="true">inventory_2</i></a>
+      <a href="/labs/enterprise-context/quality-management/"><strong>Quality Management</strong><small>Inspection lifecycle, usage decision, stock disposition, and logistics integration.</small><i class="material-symbols-outlined" aria-hidden="true">fact_check</i></a>
+      <a href="/labs/enterprise-context/ewm/"><strong>Extended Warehouse Management</strong><small>ERP/EWM ownership, tasks/orders, staging, confirmations, and deployment boundary.</small><i class="material-symbols-outlined" aria-hidden="true">warehouse</i></a>
+      <a href="/labs/enterprise-context/mdg/"><strong>Master Data Governance</strong><small>Authority, validation, governance modes, replication, and deployment limitations.</small><i class="material-symbols-outlined" aria-hidden="true">account_tree</i></a>
+      <a href="/labs/enterprise-context/finance-logistics/"><strong>FI/CO Logistics Bridge</strong><small>Physical versus financial completion, accounting handoffs, and reconciliation.</small><i class="material-symbols-outlined" aria-hidden="true">account_balance</i></a>
     </div>
   </section>
 

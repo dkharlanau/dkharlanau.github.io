@@ -26,9 +26,9 @@ tags: [triz, templates, consulting, architecture, sap, integration, data, ai, de
     </div>
     <div class="research-canvas__signal" aria-label="Template library summary">
       <p>Working pack</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>10</strong><small>Reusable templates</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>10–45</strong><small>Typical minutes per template</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>2</strong><small>Human + machine formats</small></div>
+      <div class="research-canvas__signal-line"><strong>10</strong><small>Reusable templates</small></div>
+      <div class="research-canvas__signal-line"><strong>10–45</strong><small>Typical minutes per template</small></div>
+      <div class="research-canvas__signal-line"><strong>2</strong><small>Human + machine formats</small></div>
       <em>Draft library. Use synthetic or approved project information only on the public site.</em>
     </div>
   </header>
@@ -37,7 +37,7 @@ tags: [triz, templates, consulting, architecture, sap, integration, data, ai, de
     <span class="material-symbols-outlined" aria-hidden="true">build</span>
     <p><strong>Working rule:</strong> choose the template by the decision you need to make, not by the technology currently being discussed.</p>
     <p><strong>Order:</strong> evidence → useful function → contradiction → separation → options → authority → experiment.</p>
-    <a href="/triz/workbench/">Use the interactive workbench <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/triz/workbench/">Use the interactive workbench</a>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>

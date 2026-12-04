@@ -29,14 +29,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
-**Source:** Practical pattern derived from SAP support experience. Not yet verified against public SAP documentation.
-**Date checked:** 2026-06-13
-**Confidence:** medium
-**Related page/topic:** /atlas/diagnostics/sap-application-log-diagnostics/
-**Practical implication:** Use the dump type, program name, source line, and active calls to decide whether the cause is code, data, authorization, or resource limits before escalating.
-**Tags:** sap-ams, abap, st22, runtime-error, diagnostics
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -53,14 +45,6 @@ sitemap: false
     <p class="note-subtitle">A first-pass structure for finding why an ABAP program terminates with a runtime error in SAP.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>SAP AMS support</dd></div>
-      <div><dt>SAP area</dt><dd>ABAP runtime errors / ST22</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until claims are verified against public SAP documentation.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <h2>Core idea</h2>
@@ -144,6 +128,20 @@ sitemap: false
       <li><a href="/atlas/diagnostics/sap-incident-triage-diagnostics/">SAP Incident Triage Diagnostics</a></li>
     </ul>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Sources and article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>SAP AMS support</dd></div>
+      <div><dt>SAP area</dt><dd>ABAP runtime errors / ST22</dd></div>
+    </dl>
+    <p><strong>Source.</strong> Practical pattern derived from SAP support experience. Not yet verified against public SAP documentation.</p>
+    <p><strong>Date checked.</strong> 2026-06-13</p>
+    <p><strong>Confidence.</strong> medium</p>
+    <p><strong>Related reading.</strong> <a href="/atlas/diagnostics/sap-application-log-diagnostics/">sap application log diagnostics</a></p>
+    <p><strong>Practical implication.</strong> Use the dump type, program name, source line, and active calls to decide whether the cause is code, data, authorization, or resource limits before escalating.</p>
+    </details>
+  </aside>
 
   {% include atlas/author-block.html %}
   {% include atlas/disclaimer.html %}

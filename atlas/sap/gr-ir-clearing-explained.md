@@ -27,8 +27,8 @@ h1: SAP GR/IR clearing explained
 subtitle: GR/IR connects the physical receipt of goods with the supplier invoice when those events happen at different times.
 sitemap: false
 author: Dzmitryi Kharlanau
+last_modified_at: 2026-12-03
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/atlas/">Knowledge Atlas</a></li><li><a href="/atlas/sap/">SAP</a></li><li aria-current="page">GR/IR Clearing Explained</li></ol></nav>
 
 <article class="section note-detail atlas-page">
@@ -39,11 +39,10 @@ author: Dzmitryi Kharlanau
 <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
 </header>
 
-<aside class="atlas-meta-panel"><dl><div><dt>Domain</dt><dd>SAP operations</dd></div><div><dt>Type</dt><dd>SAP concept</dd></div><div><dt>Reviewed</dt><dd>2026-09-22</dd></div></dl></aside>
-
 <div class="note-body">
 <h2>Why GR/IR exists</h2>
 <p>Procurement creates two independent facts. The first is operational: goods or services were received. The second is financial: the supplier sent an invoice that creates a payable. Those events rarely happen at exactly the same moment. SAP uses the goods receipt/invoice receipt clearing account, usually shortened to <strong>GR/IR</strong>, to bridge the gap.</p>
+    <p>A balance alone is not a reason to clear an item. Check the receipts, invoices and reversals for the same PO item and agree who owns any remaining difference.</p>
 
 <p>For a typical valuated goods receipt, the receipt updates inventory or consumption and creates the corresponding GR/IR posting. When the supplier invoice is posted, the invoice creates the vendor liability and the matching posting against GR/IR. The exact accounting depends on the purchasing and valuation scenario, but the idea stays the same: GR/IR temporarily holds the difference between what the business says it received and what the supplier says it invoiced.</p>
 
@@ -71,6 +70,12 @@ author: Dzmitryi Kharlanau
   <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/651d8af3ea974ad1a4d74449122c620e/17f3a45189524e78b4a80bf51ff2b741.html">SAP Help: Reconcile GR/IR Accounts</a></li>
 </ul>
 </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl><div><dt>Domain</dt><dd>SAP operations</dd></div><div><dt>Type</dt><dd>SAP concept</dd></div><div><dt>Reviewed</dt><dd>2026-09-22</dd></div></dl>
+    </details>
+  </aside>
 
 <section class="atlas-related"><h2>Related pages</h2><ul>
 <li><a href="/atlas/maps/procure-to-pay-map/">Procure to Pay Map</a></li>

@@ -20,31 +20,34 @@ def frontmatter(path):
     return yaml.safe_load(text.split("---", 2)[1])
 
 
-def test_home_routes_to_practice_knowledge_and_topics_without_replacing_the_brand():
+def test_home_introduces_the_expert_and_links_to_research_course_and_credentials():
     home = read("_includes/sections/home-focus.html")
     assert frontmatter("index.md")["sections"] == ["home-focus"]
-    assert "'/lab/' | relative_url" in home
-    assert "'/knowledge/' | relative_url" in home
-    topic_routes = home.split('aria-label="Choose a topic"', 1)[1].split("</nav>", 1)[0]
-    assert topic_routes.count("<a href=") == 2
-    assert "'/labs/enterprise-context/' | relative_url" in topic_routes
-    assert "'/labs/ai-ready/' | relative_url" in topic_routes
     assert home.count("<h1 ") == 1
-    assert "'/search/' | relative_url" in home
-    assert home.count("<img ") == 1
-    assert 'class="focus-identity__portrait"' in home
-    assert "DzmitryiKharlanau.webp" in home
-    assert 'aria-label="Start exploring"' in home
-    assert "Try the SAP cost calculator" in home
-    assert "'/atlas/concepts/sap-ams-cost-reduction-framework/#first-year-cost' | relative_url" in home
-    assert 'aria-label="Contact on LinkedIn"' not in home
+    portrait = "assets/img/dzmitryi-kharlanau-portrait.webp"
+    assert portrait in home and (ROOT / portrait).is_file()
+    assert "site.data.identity.name" in home
+    assert 'href="{{ site.data.identity.profiles.linkedin }}"' in home
+    assert "calculator" not in home.lower()
+    assert "'/research/' | relative_url" in home
+    curriculum_url = frontmatter("labs/ai-ready/video-lessons/index.md")["permalink"]
+    assert f"'{curriculum_url}' | relative_url" in home
+    featured = frontmatter("index.md")["featured_research"]
+    assert len({item["url"] for item in featured}) == len(featured) == 2
+    for item in featured:
+        assert frontmatter(item["url"].strip("/") + ".md")["type"] == "research_brief"
+    for path in ("cv", "certifications", "publications"):
+        assert f"'/{path}/' | relative_url" in home
+
+
+def test_global_navigation_preserves_the_brand_and_library():
     header = read("_includes/header.html")
     assert "/assets/img/logo-d.svg" in header
     assert "page_locale" not in header
     assert "portal_nav." not in header
     assert "'/learn/' | relative_url" in header
     assert "'/knowledge/' | relative_url" in header
-    assert 'href="/about/"' in header
+    assert 'href="/cv/"' in header and 'href="/about/"' not in header
     assert "data-site-header" in header and 'aria-controls="site-navigation"' in header
 
 

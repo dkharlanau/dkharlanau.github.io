@@ -25,7 +25,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -42,14 +41,6 @@ sitemap: false
     <p class="note-subtitle">SAP does not look up one final sales price. It builds the result from a controlled sequence of price elements.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Order to cash</dd></div>
-      <div><dt>SAP area</dt><dd>Sales pricing</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until pricing claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <h2>A price is assembled, not stored as one answer</h2>
@@ -93,6 +84,15 @@ sitemap: false
       <li>SAP Help Portal — <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/19d48293097f4a2589433856b034dfa5/13617e81352644c9ad42ea1b40637258.html">Pricing Procedure Subtotal Lines</a>.</li>
     </ul>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Order to cash</dd></div>
+      <div><dt>SAP area</dt><dd>Sales pricing</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related Atlas Pages</h2>

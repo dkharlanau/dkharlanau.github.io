@@ -29,7 +29,7 @@ semantic_links:
     title: "SAP MDG Interface Contracts — Enterprise Context Lab"
     url: "/labs/enterprise-context/mdg/interfaces/"
   - type: "compare_with"
-    title: "Data, Master Data and Governance — Enterprise Context Lab"
+    title: "Data governance in SAP"
     url: "/labs/enterprise-context/data-governance/"
   - type: "deep_dive"
     title: "SAP MDG Lead Assessment Drills — Enterprise Context Lab"
@@ -38,7 +38,7 @@ semantic_links:
     title: "SAP MDG Material Domain — Enterprise Context Lab"
     url: "/labs/enterprise-context/mdg/domains/material/"
   - type: "deep_dive"
-    title: "SAP MDG Consolidation & Golden Record — Enterprise Context Lab"
+    title: "Consolidation and the golden record in SAP MDG"
     url: "/labs/enterprise-context/mdg/consolidation/"
   - type: "deep_dive"
     title: "SAP MDG Matching & Survivorship — Enterprise Context Lab"
@@ -78,27 +78,25 @@ source_links:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Enterprise Context Lab / Master Data Governance</p>
-      <h1>MDG is a control system for master data decisions.</h1>
-      <p>{{ topic.summary }}</p>
+      <h1>SAP Master Data Governance</h1>
+      <p>Follow the example of a material that needs a new plant view. The change request, validation, approval and replication each leave different evidence.</p>
       <a class="research-canvas__button" href="#mdg-graph">Open the MDG graph <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="MDG research status">
-      <p>Research status</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ topic.maturity.gates_complete }}/{{ topic.maturity.gates_total }}</strong><small>Core maturity gates</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ contracts.object_contracts | size }}</strong><small>Object contracts</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>{{ contracts.extension_matrix | size }}</strong><small>Extension decisions</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Research status</summary>
+      <div class="research-canvas__signal-line"><strong>{{ topic.maturity.gates_complete }}/{{ topic.maturity.gates_total }}</strong><small>Core maturity gates</small></div>
+      <div class="research-canvas__signal-line"><strong>{{ contracts.object_contracts | size }}</strong><small>Object contracts</small></div>
+      <div class="research-canvas__signal-line"><strong>{{ contracts.extension_matrix | size }}</strong><small>Extension decisions</small></div>
       <em>Source scan {{ contracts.source_reviewed_at }}</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
     <span class="material-symbols-outlined" aria-hidden="true">menu_book</span>
     <p><strong>Data Book:</strong> {{ topic.memory_model.data_book }}</p>
     <p><strong>Memory line:</strong> {{ topic.memory_model.phrase }}.</p>
-    <a href="/labs/enterprise-context/mdg/scenario/">Run one object from request to business proof <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/enterprise-context/mdg/scenario/">Run one object from request to business proof</a>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>
@@ -125,14 +123,14 @@ source_links:
       <p>The useful graph is not “MDG → Fiori”. It connects the business reason to the governed object, change process, quality controls, active record, interface contract, extension boundary, and every consumer that depends on it.</p>
     </header>
     <div class="research-route-list">
-      <a href="/labs/enterprise-context/mdg/deployments/"><span>01</span><strong>Business need → Product and deployment</strong><small>Choose S/4HANA MDG, cloud edition, or Public Edition capabilities by domain and ownership model.</small><i class="material-symbols-outlined" aria-hidden="true">cloud</i></a>
-      <a href="/labs/enterprise-context/mdg/processes/"><span>02</span><strong>Domain → Governance capability → Process</strong><small>Central Governance, Consolidation, Mass Processing, and Data Quality solve different problems.</small><i class="material-symbols-outlined" aria-hidden="true">account_tree</i></a>
-      <a href="/labs/enterprise-context/mdg/logistics/"><span>03</span><strong>Master data → Logistics dependency → Business impact</strong><small>Trace Customer, Supplier, and Material into O2C, P2P, planning, warehouse, transport, and finance consequences.</small><i class="material-symbols-outlined" aria-hidden="true">local_shipping</i></a>
-      <a href="/labs/enterprise-context/mdg/architecture/"><span>04</span><strong>Application → Runtime → Integration → Operations</strong><small>See how Fiori, data models, workflow, DRF, SOAP, MDI, RAP, ABAP Cloud, roles, and monitoring form one solution.</small><i class="material-symbols-outlined" aria-hidden="true">hub</i></a>
-      <a href="/labs/enterprise-context/mdg/interfaces/"><span>05</span><strong>Object → Contract → Mapping → Consumer</strong><small>Use object-level contracts for Business Partner, Customer, Supplier, and Material instead of designing only from middleware.</small><i class="material-symbols-outlined" aria-hidden="true">sync_alt</i></a>
-      <a href="/labs/enterprise-context/mdg/extensions/"><span>06</span><strong>Requirement → Extension boundary</strong><small>Choose configuration, field, logic, node, service, or side-by-side patterns across classic, cloud-ready, and cloud edition.</small><i class="material-symbols-outlined" aria-hidden="true">extension</i></a>
-      <a href="/labs/enterprise-context/mdg/scenario/"><span>07</span><strong>Govern → Replicate → Reconcile → Prove</strong><small>Run a synthetic Material case through procurement, planning, sales, warehouse, and finance.</small><i class="material-symbols-outlined" aria-hidden="true">science</i></a>
-      <a href="/labs/enterprise-context/mdg/implementation/"><span>08</span><strong>Ownership → Data model → Workflow → Quality → Operations</strong><small>Implementation succeeds when these decisions are coherent. Configuration alone is not a governance model.</small><i class="material-symbols-outlined" aria-hidden="true">architecture</i></a>
+      <a href="/labs/enterprise-context/mdg/deployments/"><strong>Business need → Product and deployment</strong><small>Choose S/4HANA MDG, cloud edition, or Public Edition capabilities by domain and ownership model.</small><i class="material-symbols-outlined" aria-hidden="true">cloud</i></a>
+      <a href="/labs/enterprise-context/mdg/processes/"><strong>Domain → Governance capability → Process</strong><small>Central Governance, Consolidation, Mass Processing, and Data Quality solve different problems.</small><i class="material-symbols-outlined" aria-hidden="true">account_tree</i></a>
+      <a href="/labs/enterprise-context/mdg/logistics/"><strong>Master data → Logistics dependency → Business impact</strong><small>Trace Customer, Supplier, and Material into O2C, P2P, planning, warehouse, transport, and finance consequences.</small><i class="material-symbols-outlined" aria-hidden="true">local_shipping</i></a>
+      <a href="/labs/enterprise-context/mdg/architecture/"><strong>Application → Runtime → Integration → Operations</strong><small>See how Fiori, data models, workflow, DRF, SOAP, MDI, RAP, ABAP Cloud, roles, and monitoring form one solution.</small><i class="material-symbols-outlined" aria-hidden="true">hub</i></a>
+      <a href="/labs/enterprise-context/mdg/interfaces/"><strong>Object → Contract → Mapping → Consumer</strong><small>Use object-level contracts for Business Partner, Customer, Supplier, and Material instead of designing only from middleware.</small><i class="material-symbols-outlined" aria-hidden="true">sync_alt</i></a>
+      <a href="/labs/enterprise-context/mdg/extensions/"><strong>Requirement → Extension boundary</strong><small>Choose configuration, field, logic, node, service, or side-by-side patterns across classic, cloud-ready, and cloud edition.</small><i class="material-symbols-outlined" aria-hidden="true">extension</i></a>
+      <a href="/labs/enterprise-context/mdg/scenario/"><strong>Govern → Replicate → Reconcile → Prove</strong><small>Run a synthetic Material case through procurement, planning, sales, warehouse, and finance.</small><i class="material-symbols-outlined" aria-hidden="true">science</i></a>
+      <a href="/labs/enterprise-context/mdg/implementation/"><strong>Ownership → Data model → Workflow → Quality → Operations</strong><small>Implementation succeeds when these decisions are coherent. Configuration alone is not a governance model.</small><i class="material-symbols-outlined" aria-hidden="true">architecture</i></a>
     </div>
   </section>
 
@@ -183,7 +181,7 @@ source_links:
     </header>
     <div class="research-route-list">
       {% for item in topic.presales_decision_guide %}
-      <a href="/labs/enterprise-context/mdg/implementation/#presales"><span>?</span><strong>{{ item.question }}</strong><small>{{ item.guidance }}</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
+      <a href="/labs/enterprise-context/mdg/implementation/#presales"><span>?</span><strong>{{ item.question }}</strong><small>{{ item.guidance }}</small></a>
       {% endfor %}
     </div>
   </section>

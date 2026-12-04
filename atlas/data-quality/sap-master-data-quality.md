@@ -14,7 +14,7 @@ status: reviewed
 verified: true
 level: 2
 last_reviewed: 2026-06-13
-last_modified_at: 2026-09-05
+last_modified_at: 2026-12-03
 
 tags:
   - master-data
@@ -31,7 +31,6 @@ h1: SAP master data quality
 subtitle: Master data quality becomes visible when a business process asks the data to make a decision.
 author: Dzmitryi Kharlanau
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/atlas/">Knowledge Atlas</a></li><li><a href="/atlas/data-quality/">Data Quality</a></li><li aria-current="page">SAP Master Data Quality</li></ol></nav>
 
 <article class="section note-detail atlas-page">
@@ -42,11 +41,10 @@ author: Dzmitryi Kharlanau
   <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
 </header>
 
-<aside class="atlas-meta-panel"><dl><div><dt>Domain</dt><dd>Data operations</dd></div><div><dt>Type</dt><dd>Data quality</dd></div><div><dt>Reviewed</dt><dd>2026-06-13</dd></div></dl></aside>
-
 <div class="note-body">
   <h2>Bad data rarely stays inside the master record</h2>
   <p>A material can exist and still be unusable for a plant. A business partner can exist and still miss the role or organizational data needed for sales or procurement. A unit of measure can look harmless until an order, delivery, invoice, or interface tries to use it.</p>
+    <p>Suppose the same delivery address appears on two records. Whether to merge them depends on the legal entity and sales relationship. Compare identifiers and partner functions before you mark a record as a duplicate.</p>
   <p>This is why master data quality is not mainly a “data team” topic. In SAP, master data participates in process decisions. Weak data appears later as blocked orders, failed procurement, wrong accounting, pricing differences, planning noise, replication errors, or manual work.</p>
 
   <h2>Read the defect through its process effect</h2>
@@ -87,6 +85,12 @@ author: Dzmitryi Kharlanau
   </ul>
   <p><strong>Source check:</strong> 5 September 2026. Confidence is high for the documentation topics mapped above. Match the product, release, object, and governance setup before applying the guidance. These references do not establish the cause of a particular incident, and this source check does not replace the article's recorded review.</p>
 </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl><div><dt>Domain</dt><dd>Data operations</dd></div><div><dt>Type</dt><dd>Data quality</dd></div><div><dt>Reviewed</dt><dd>2026-06-13</dd></div></dl>
+    </details>
+  </aside>
 
 <section class="atlas-related"><h2>Related pages</h2><ul>
   <li><a href="/atlas/data-quality/master-data-governance-failure-modes/">Master Data Governance Failure Modes</a></li>

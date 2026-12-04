@@ -15,14 +15,14 @@ tags: [sap, kanban, statuses, barcode, quantity-signal, sap-pp, shop-floor]
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/enterprise-context/">Enterprise Context</a></li><li><a href="/labs/enterprise-context/kanban/">Kanban</a></li><li aria-current="page">Statuses and Signals</li></ol></nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Kanban / 04</p>
-      <h1>A Kanban status is not a color.<br />It is a control event.</h1>
+
+      <h1>A Kanban status is not a color. It is a control event.</h1>
       <p>Changing a status can start replenishment, post goods receipt, trigger backflush, print a card, or reject an invalid transition. The sequence therefore belongs to process design, not only to the board layout.</p>
       <a class="research-canvas__button" href="#sequence">Read the sequence <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal"><p>Core distinction</p><div class="research-canvas__signal-line"><span>STATE</span><strong>Status</strong><small>Where the container is in the loop</small></div><div class="research-canvas__signal-line"><span>ACTION</span><strong>Posting</strong><small>What SAP executes because of it</small></div><div class="research-canvas__signal-line"><span>PROOF</span><strong>Document</strong><small>What proves the business event</small></div><em>Never infer stock movement from color alone.</em></div>
+    <details class="research-canvas__signal lab-reference"><summary>Core distinction</summary><div class="research-canvas__signal-line"><span>STATE</span><strong>Status</strong><small>Where the container is in the loop</small></div><div class="research-canvas__signal-line"><span>ACTION</span><strong>Posting</strong><small>What SAP executes because of it</small></div><div class="research-canvas__signal-line"><span>PROOF</span><strong>Document</strong><small>What proves the business event</small></div><em>Never infer stock movement from color alone.</em></details>
   </header>
 
   <section class="research-canvas__inventory" id="sequence" data-reveal>
@@ -58,7 +58,7 @@ tags: [sap, kanban, statuses, barcode, quantity-signal, sap-pp, shop-floor]
     </div>
   </section>
 
-  <section class="research-canvas__boundary" data-reveal><span class="material-symbols-outlined" aria-hidden="true">inventory</span><p><strong>Critical boundary:</strong> Kanban status and book stock are related but not identical. Setting a container to EMPTY does not automatically mean a goods issue happened. Setting it to FULL does not prove that receipt was posted unless the configured action actually created the material document.</p><a href="/labs/enterprise-context/inventory-management/">Review stock-state evidence <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a></section>
+  <section class="research-canvas__boundary" data-reveal><span class="material-symbols-outlined" aria-hidden="true">inventory</span><p><strong>Critical boundary:</strong> Kanban status and book stock are related but not identical. Setting a container to EMPTY does not automatically mean a goods issue happened. Setting it to FULL does not prove that receipt was posted unless the configured action actually created the material document.</p><a href="/labs/enterprise-context/inventory-management/">Review stock-state evidence</a></section>
 
   <section class="research-canvas__inventory" id="waiting" data-reveal>
     <header><p class="research-canvas__eyebrow">Independent supply source</p><h2>Separate “we need material” from “start replenishment now.”</h2><p>Some loops should not let the demand side directly create the replenishment object. A waiting state can record demand while the supply source controls the actual trigger timing.</p></header>
@@ -94,7 +94,7 @@ tags: [sap, kanban, statuses, barcode, quantity-signal, sap-pp, shop-floor]
     <div class="ecg-lead-lens"><ul><li><strong>PK13N:</strong> classic Kanban board for status operations and detailed container information.</li><li><strong>PK22:</strong> classic quantity-signal entry.</li><li>Status sequences and actions are configured around the Kanban process and may vary strongly by implementation.</li><li>Validate transaction and app availability in the target SAP S/4HANA edition and front end.</li></ul></div>
   </section>
 
-  <section class="research-canvas__boundary" data-reveal><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span><p><strong>Next:</strong> trace how these status events create real purchasing, production, and stock documents.</p><a href="/labs/enterprise-context/kanban/runtime-flows/">Runtime Flows <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a></section>
+  <section class="research-canvas__boundary" data-reveal><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span><p><strong>Next:</strong> trace how these status events create real purchasing, production, and stock documents.</p><a href="/labs/enterprise-context/kanban/runtime-flows/">Runtime Flows</a></section>
 
   <div class="research-canvas__support" data-reveal>{% include atlas/author-block.html %}{% include atlas/disclaimer.html %}</div>
 </div>

@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: course-lesson
 title: "Stop Exposing Every API Method as an Agent Tool"
 description: "Practical AI Engineer lesson on MCP design, code mode, tool composition, sandboxes. Source-based insights, SAP decisions and an exercise."
 permalink: /labs/ai-ready/video-lessons/work-oriented-mcp-and-code-mode/
@@ -13,8 +13,6 @@ tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
 career_skills: [ai-agents-mcp, ai-security, integration-ownership]
 ---
-
-[AI Ready](/labs/ai-ready/) / [Video Lessons](/labs/ai-ready/video-lessons/)
 
 # Stop Exposing Every API Method as an Agent Tool
 

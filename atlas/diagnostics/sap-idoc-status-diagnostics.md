@@ -50,14 +50,6 @@ robots: index,follow,max-image-preview:large
 sitemap: true
 level: 2
 ---
-
-**Sources:** [SAP inbound IDoc status records](https://help.sap.com/docs/SUPPORT_CONTENT/abapconn/3354079745.html), [SAP IDoc Channel monitoring guidance](https://support.sap.com/en/alm/solution-manager/expert-portal/monitoring-of-integration-scenarios/idoc-channel.html), and the [SAP ALE troubleshooting guide](https://help.sap.com/docs/SUPPORT_CONTENT/techtsg/3362710617.html).
-**Date checked:** 2026-08-11
-**Confidence:** high for standard status meanings; medium for landscape-specific routing and custom status handling.
-**Related page/topic:** /atlas/diagnostics/idoc-aif-integration-diagnostics/
-**Practical implication:** Treat the latest status as a processing checkpoint, then confirm the direction, full status history, and business outcome before retrying the IDoc.
-**Tags:** integration, sap-ale, diagnostics, idoc
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -74,14 +66,6 @@ level: 2
     <p class="note-subtitle">A status-led workflow for locating an IDoc failure without confusing transport success with application success.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Integration</dd></div>
-      <div><dt>SAP area</dt><dd>IDoc / ALE / EDI</dd></div>
-      <div><dt>Indexing</dt><dd>Index, reviewed</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     {% include article-visual.html %}
@@ -192,6 +176,20 @@ level: 2
 
     <p class="disclaimer">This is not official SAP documentation and not a replacement for system-specific analysis.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Sources and article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Integration</dd></div>
+      <div><dt>SAP area</dt><dd>IDoc / ALE / EDI</dd></div>
+    </dl>
+    <p><strong>Sources.</strong> <a href="https://help.sap.com/docs/SUPPORT_CONTENT/abapconn/3354079745.html">SAP inbound IDoc status records</a>, <a href="https://support.sap.com/en/alm/solution-manager/expert-portal/monitoring-of-integration-scenarios/idoc-channel.html">SAP IDoc Channel monitoring guidance</a>, and the <a href="https://help.sap.com/docs/SUPPORT_CONTENT/techtsg/3362710617.html">SAP ALE troubleshooting guide</a>.</p>
+    <p><strong>Date checked.</strong> 2026-08-11</p>
+    <p><strong>Confidence.</strong> high for standard status meanings; medium for landscape-specific routing and custom status handling.</p>
+    <p><strong>Related reading.</strong> <a href="/atlas/diagnostics/idoc-aif-integration-diagnostics/">idoc aif integration diagnostics</a></p>
+    <p><strong>Practical implication.</strong> Treat the latest status as a processing checkpoint, then confirm the direction, full status history, and business outcome before retrying the IDoc.</p>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related Atlas Pages</h2>

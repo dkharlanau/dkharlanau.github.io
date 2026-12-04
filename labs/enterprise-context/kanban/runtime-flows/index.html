@@ -15,14 +15,14 @@ tags: [sap, kanban, runtime, procurement, production-order, goods-receipt, stock
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/enterprise-context/">Enterprise Context</a></li><li><a href="/labs/enterprise-context/kanban/">Kanban</a></li><li aria-current="page">Runtime Flows</li></ol></nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Kanban / 05</p>
-      <h1>Trace the container all the way<br />to the business document.</h1>
+
+      <h1>Trace the container all the way to the business document.</h1>
       <p>A Kanban flow is healthy only when the visible status, replenishment object, physical stock movement, and consumption or value effect tell the same story. The runtime trace below makes that evidence chain explicit.</p>
       <a class="research-canvas__button" href="#procurement">Trace a procurement loop <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal"><p>Runtime proof</p><div class="research-canvas__signal-line"><span>1</span><strong>Signal</strong><small>Which Kanban changed?</small></div><div class="research-canvas__signal-line"><span>2</span><strong>Object</strong><small>What supply document exists?</small></div><div class="research-canvas__signal-line"><span>3</span><strong>Stock</strong><small>What was actually posted?</small></div><em>Follow references instead of assuming the next step happened.</em></div>
+    <details class="research-canvas__signal lab-reference"><summary>Runtime proof</summary><div class="research-canvas__signal-line"><strong>Signal</strong><small>Which Kanban changed?</small></div><div class="research-canvas__signal-line"><strong>Object</strong><small>What supply document exists?</small></div><div class="research-canvas__signal-line"><strong>Stock</strong><small>What was actually posted?</small></div><em>Follow references instead of assuming the next step happened.</em></details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal><span class="material-symbols-outlined" aria-hidden="true">search</span><p><strong>Runtime rule:</strong> after every important status change, ask what new business object or posting should now exist. If the expected evidence is missing, stop the trace there.</p><a href="#evidence">Open the evidence checklist <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a></section>
@@ -52,7 +52,7 @@ tags: [sap, kanban, runtime, procurement, production-order, goods-receipt, stock
     </div>
   </section>
 
-  <section class="research-canvas__boundary" data-reveal><span class="material-symbols-outlined" aria-hidden="true">error</span><p><strong>Typical production failure:</strong> the user tries to set a replenished container to FULL, but the status sequence requires IN PROCESS first. This is not a stock problem. It is a state-machine problem until proven otherwise.</p><a href="/labs/enterprise-context/kanban/operations-diagnostics/">Open error recovery <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a></section>
+  <section class="research-canvas__boundary" data-reveal><span class="material-symbols-outlined" aria-hidden="true">error</span><p><strong>Typical production failure:</strong> the user tries to set a replenished container to FULL, but the status sequence requires IN PROCESS first. This is not a stock problem. It is a state-machine problem until proven otherwise.</p><a href="/labs/enterprise-context/kanban/operations-diagnostics/">Open error recovery</a></section>
 
   <section class="research-canvas__inventory" id="transfer" data-reveal>
     <header><p class="research-canvas__eyebrow">Stock-transfer flow</p><h2>EMPTY can request movement of existing stock.</h2><p>The source stock already exists. The runtime question is how SAP represents the planned move and how the actual transfer updates the receiving state.</p></header>
@@ -98,7 +98,7 @@ tags: [sap, kanban, runtime, procurement, production-order, goods-receipt, stock
     <div class="ecg-lead-lens"><ol><li>Identify the exact Kanban ID that became FULL.</li><li>Check what event changed it to FULL: scan, board action, goods receipt, or automatic action.</li><li>Find the replenishment document linked to that Kanban.</li><li>Find the material document and verify actual quantity and destination.</li><li>Check whether the goods were received to a central storage location instead of the line-side PSA.</li><li>Confirm physical stock and transport status before creating any corrective posting.</li></ol></div>
   </section>
 
-  <section class="research-canvas__boundary" data-reveal><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span><p><strong>Next:</strong> when the evidence chain breaks, use operational evaluations, alerts, and controlled error recovery.</p><a href="/labs/enterprise-context/kanban/operations-diagnostics/">Operations and Diagnostics <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a></section>
+  <section class="research-canvas__boundary" data-reveal><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span><p><strong>Next:</strong> when the evidence chain breaks, use operational evaluations, alerts, and controlled error recovery.</p><a href="/labs/enterprise-context/kanban/operations-diagnostics/">Operations and Diagnostics</a></section>
 
   <div class="research-canvas__support" data-reveal>{% include atlas/author-block.html %}{% include atlas/disclaimer.html %}</div>
 </div>

@@ -27,7 +27,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -44,14 +43,6 @@ sitemap: false
     <p class="note-subtitle">Replication incidents become easier when we separate the governed business object, the distribution rule, the transport mechanism, and the target business state.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Cross-process operations</dd></div>
-      <div><dt>SAP area</dt><dd>MDG / DRF / ALE / IDoc / replication</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <h2>Replication is not one technical step</h2>
@@ -129,6 +120,15 @@ sitemap: false
     <h2>Verification limitations</h2>
     <p>This page explains diagnostic boundaries rather than configuration steps. It does not assume that every landscape uses MDG, DRF, ALE, SLT, CVI, middleware, or the same communication channel. Confirm the governed object, source-of-truth design, product release, and configured replication path before changing filters, mappings, partner profiles, or target data.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Cross-process operations</dd></div>
+      <div><dt>SAP area</dt><dd>MDG / DRF / ALE / IDoc / replication</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related Atlas Pages</h2>

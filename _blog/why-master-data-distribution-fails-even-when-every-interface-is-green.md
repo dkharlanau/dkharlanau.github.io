@@ -1,7 +1,7 @@
 ---
 layout: blog
-title: "Why Master Data Distribution Fails Even When Every Interface Is Green"
-description: "The record is distributed successfully to SAP S/4HANA, a procurement platform, a warehouse application and a data platform."
+title: "Why successful SAP replication can leave a supplier unusable"
+description: "Compare source and target records across SAP and connected applications to find why successful delivery can still leave the business with inconsistent data."
 slug: why-master-data-distribution-fails-even-when-every-interface-is-green
 permalink: /blog/why-master-data-distribution-fails-even-when-every-interface-is-green/
 date: 2026-07-17
@@ -14,254 +14,57 @@ tags:
   - integration
   - master-data
 canonical_url: https://dkharlanau.github.io/blog/why-master-data-distribution-fails-even-when-every-interface-is-green/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+last_modified_at: 2026-12-03
+last_reviewed: 2026-12-03
+robots: index,follow
+sitemap: true
 reading_time_minutes: 31
 migration_sequence: 34
 migration_date_decision: "No reliable original publication date was present; date records the 2026-07-17 integration."
 related_articles:
   - /blog/modern-sap-integrations-how-to-choose-between-apis-events-files-queues/
   - /blog/where-should-mapping-logic-live-in-modern-sap-integrations/
+reading_sections:
+  - {label: "Who owns a field?", id: "single-source-of-truth-is-usually-too-vague"}
+  - {label: "What the golden record contains", id: "a-golden-record-is-not-the-same-as-one-giant-record"}
+  - {label: "Check readiness in the target process", id: "readiness-should-be-defined-by-the-consuming-process"}
+  - {label: "Reconcile high-risk fields", id: "reconcile-attributes-where-risk-is-high"}
+  - {label: "Reconcile key mappings", id: "reconcile-key-mappings"}
+  - {label: "Ownership and distribution checklist", id: "master-data-ownership-and-distribution-checklist"}
+  - {label: "Product documentation", id: "sources-and-further-reading"}
 ---
 
-## On this page
-
-- [Master data governance and master data integration are different capabilities](#master-data-governance-and-master-data-integration-are-different-capabilities)
-- [The integration layer should not repair governance silently](#the-integration-layer-should-not-repair-governance-silently)
-- [Ownership should be defined at the attribute and decision level](#ownership-should-be-defined-at-the-attribute-and-decision-level)
-- [Central governance does not require central maintenance of every field](#central-governance-does-not-require-central-maintenance-of-every-field)
-- [A golden record is not the same as one giant record](#a-golden-record-is-not-the-same-as-one-giant-record)
-- [Identity is the foundation of distribution](#identity-is-the-foundation-of-distribution)
-- [Key mapping is business-critical master data](#key-mapping-is-business-critical-master-data)
-- [Define the master data lifecycle as states](#define-the-master-data-lifecycle-as-states)
-- [Readiness should be defined by the consuming process](#readiness-should-be-defined-by-the-consuming-process)
-- [Choose the distribution pattern by consumer need](#choose-the-distribution-pattern-by-consumer-need)
-- [Do not use one distribution pattern for every consumer](#do-not-use-one-distribution-pattern-for-every-consumer)
-- [Publish facts, not generic changes](#publish-facts-not-generic-changes)
-- [Snapshot and event must not conflict](#snapshot-and-event-must-not-conflict)
-- [Consumers should not write back through the distribution channel](#consumers-should-not-write-back-through-the-distribution-channel)
-- [Avoid last-write-wins for business master data](#avoid-last-write-wins-for-business-master-data)
-- [Local copies need a freshness contract](#local-copies-need-a-freshness-contract)
-- [Analytical truth and operational truth are different](#analytical-truth-and-operational-truth-are-different)
-- [AI agents amplify poor ownership](#ai-agents-amplify-poor-ownership)
-- [Agent-facing master data needs provenance](#agent-facing-master-data-needs-provenance)
-- [Agent write access should follow ownership](#agent-write-access-should-follow-ownership)
-- [Master data distribution requires end-to-end reconciliation](#master-data-distribution-requires-end-to-end-reconciliation)
-- [Errors should be classified by ownership](#errors-should-be-classified-by-ownership)
-- [Architecture for governed master data distribution](#architecture-for-governed-master-data-distribution)
-- [The distribution layer should stay thin](#the-distribution-layer-should-stay-thin)
-- [Use domain contracts rather than target-specific source models](#use-domain-contracts-rather-than-target-specific-source-models)
-- [Do not create a universal enterprise master object](#do-not-create-a-universal-enterprise-master-object)
-- [Master data architecture during S/4HANA transition](#master-data-architecture-during-s-4hana-transition)
-- [Build a master data control register](#build-a-master-data-control-register)
-- [A strong pilot: supplier onboarding and distribution](#a-strong-pilot-supplier-onboarding-and-distribution)
-- [A practical implementation sequence](#a-practical-implementation-sequence)
-- [Metrics that matter](#metrics-that-matter)
-- [Common mistakes](#common-mistakes)
-- [Questions architects and managers should ask](#questions-architects-and-managers-should-ask)
-- [The goal is trusted meaning, not identical databases](#the-goal-is-trusted-meaning-not-identical-databases)
-
-A supplier is created in a central system.
-
-The record is distributed successfully to SAP S/4HANA, a procurement platform, a warehouse application and a data platform.
-
-Every interface is green.
-
-Yet the supplier still cannot be used.
-
-In SAP, the supplier is missing the required purchasing organization.
-
-The procurement platform contains a different payment term.
-
-The warehouse created a second supplier because it could not match the identifier.
-
-The data platform merged the supplier with another legal entity because the names were similar.
-
-An AI agent later retrieves all four records and presents one confident but incorrect answer.
-
-Nothing failed technically.
-
-The architecture failed to establish:
-
-- which system owns supplier identity;
-- which attributes are centrally governed;
-- which attributes are local;
-- which identifier connects the records;
-- what “supplier ready” actually means;
-- which system an application or agent should trust.
-
-This is the core problem of master data distribution.
-
-Companies often approach it as an integration problem:
-
-> We need to synchronize customers, suppliers and materials between systems.
-
-But synchronization is only the movement of data.
-
-It does not decide:
-
-- which value is correct;
-- who may change it;
-- which local variation is permitted;
-- when a record becomes operationally usable;
-- how conflicts are resolved;
-- whether a consumer is reading an authoritative value or a delayed copy.
-
-SAP currently distinguishes these responsibilities clearly. SAP describes Master Data Governance as a governance layer that creates governed records, supports matching and consolidation, applies data-quality rules, uses workflows and preserves an audit trail. SAP also states that master data integration distributes master data in its current state and does not itself improve its quality.
-
-That distinction should define the architecture:
-
-> Governance determines trusted meaning. Integration distributes it. Operational applications use and extend it within controlled boundaries.
-
-When these responsibilities are mixed, the integration platform becomes a conflict-resolution engine, cloud applications become accidental master systems and AI agents consume whichever copy is easiest to access.
-
-### “Single source of truth” is usually too vague
-
-Organizations often declare:
-
-> SAP is the single source of truth for customer data.
-
-The statement sounds decisive.
-
-It usually becomes unclear as soon as individual attributes are examined.
-
-For a customer, different responsibilities may exist:
-
-- legal name owned by central business-partner governance;
-- marketing consent owned by the marketing platform;
-- credit status owned by finance;
-- sales-area data owned by sales operations;
-- service entitlement owned by the service platform;
-- delivery instructions owned by the fulfilment process;
-- local tax attributes owned by a country organization.
-
-All these attributes may appear inside one object called “customer.”
-
-One application is rarely authoritative for every meaning.
-
-A stronger architecture does not ask only:
-
-> Which system owns the customer?
-
-It asks:
-
-> Which domain owns each business meaning, decision and lifecycle?
-
-The result may still include one central golden record.
-
-But it will not pretend that every local operational field belongs to one central application.
-
-### Replace “one source” with “one authority”
-
-The architecture should aim for:
-
-> One accountable authority for every governed business fact.
-
-That authority may be:
-
-- a central master data domain;
-- finance;
-- sales;
-- procurement;
-- product management;
-- human resources;
-- a local legal entity;
-- an external authoritative provider.
-
-There may be many copies.
-
-There should not be many independent authorities for the same fact.
-
-This distinction matters.
-
-A customer address may be replicated into ten systems.
-
-That does not create ten equally valid versions.
-
-One system remains authoritative for the governed address.
-
-Other systems are:
-
-- consumers;
-- operational projections;
-- caches;
-- local extensions;
-- historical stores.
-
-### Record presence does not prove ownership
-
-A business partner may exist in:
-
-- SAP MDG;
-- SAP S/4HANA;
-- SAP Sales Cloud;
-- SAP Ariba;
-- a warehouse system;
-- a data platform.
-
-The record’s presence in each system does not mean each system owns it.
-
-A target may require the record so that it can execute its own transactions.
-
-That target may still have no authority to redefine the centrally governed identity.
-
-The architecture should distinguish several roles.
-
-### Authoring system
-
-Where a change request begins.
-
-For example:
-
-- supplier requests a change through a portal;
-- sales employee proposes a customer address;
-- product manager creates a material request.
-
-The authoring system is not automatically authoritative.
-
-### Governance system
-
-Where the change is:
-
-- validated;
-- matched;
-- reviewed;
-- approved;
-- audited.
-
-SAP currently positions SAP Master Data Governance as providing governed models, matching and merging, data-quality monitoring, collaborative workflows and auditable changes across SAP and third-party data.
-
-### Authoritative system
-
-Where the approved business fact becomes the accepted reference.
-
-This may be the governance hub itself or an operational system receiving the approved result.
-
-### Distribution layer
-
-Moves approved changes through:
-
-- APIs;
-- events;
-- messages;
-- files;
-- integration services.
-
-It should not silently redefine the governed meaning.
-
-### Operational consumer
-
-Uses the master record to execute processes.
-
-It may add local operational data.
-
-### Analytical consumer
-
-Uses a copy for reporting, analytics or AI.
-
-It should not become operational authority merely because it provides convenient access.
+A supplier exists in S/4HANA and the replication log shows success. A buyer still cannot use the supplier on a purchase order. Start with the purchasing organisation on that order. Check which system owns the required attributes, what was sent, and what the target actually stored for that organisation.
+
+## Who owns a particular field?
+{: #single-source-of-truth-is-usually-too-vague}
+
+Consider a supplier address and a purchasing-organisation setting. Both belong to a supplier record, but different teams may approve changes to them. Trace the field the buyer needs.
+
+### Identify the authority
+{: #replace-one-source-with-one-authority}
+
+Name the team that approves the value, the system that records the approved version, and any local fields the receiving team may extend. Several systems can hold the same address while one remains authoritative for a correction.
+
+### Follow the record through its consumers
+{: #record-presence-does-not-prove-ownership}
+
+<dl>
+  <dt id="authoring-system"><strong>Authoring system</strong></dt>
+  <dd>A supplier portal, for example, can collect a proposed address change. Record where the request began.</dd>
+  <dt id="governance-system"><strong>Governance system</strong></dt>
+  <dd>Validates the proposal, checks for duplicates and records approval. SAP MDG can perform that role.</dd>
+  <dt id="authoritative-system"><strong>Authoritative system</strong></dt>
+  <dd>Holds the approved field value used as the reference. Depending on the design, this may be the governance hub or an operational system.</dd>
+  <dt id="distribution-layer"><strong>Distribution layer</strong></dt>
+  <dd>Carries the change to other systems. Check which key and version it delivered.</dd>
+  <dt id="operational-consumer"><strong>Operational consumer</strong></dt>
+  <dd>Uses the record in a transaction. It can own a local purchasing extension while receiving the legal identity from another system.</dd>
+  <dt id="analytical-consumer"><strong>Analytical consumer</strong></dt>
+  <dd>Uses a copy for reporting, analytics or AI. Consult the record’s lineage before treating a reporting discrepancy as a master data defect.</dd>
+</dl>
 
 ## Master data governance and master data integration are different capabilities
 
@@ -1857,22 +1660,7 @@ When it is not, faster distribution only spreads uncertainty more efficiently.
 
 ### Sources and further reading
 
-SAP currently describes SAP Master Data Governance as the governance layer of a business data fabric, supporting golden records, profiling, matching, merging, semantic reconciliation, workflows, data-quality monitoring and auditable change processes across SAP and third-party data.
 
-SAP explicitly distinguishes master data integration from master data management: integration distributes master data to applications and provides a harmonized view, but does not itself improve the quality of the data being distributed.
+- [Data replication in SAP Master Data Governance](https://help.sap.com/docs/SAP_MASTER_DATA_GOVERNANCE/db97296fe85d45f9b846e8cd2a580fbd/104bf4bff9c54d7796d266605a4111fd.html?locale=en-US)
 
-SAP currently positions SAP Integration Suite as a secure integration platform for APIs, events, applications, data, processes and AI agents across SAP and third-party cloud, on-premises and hybrid landscapes, with centralized governance, monitoring and security.
-
-SAP currently positions SAP Business Data Cloud as a governed business data fabric that unifies SAP and third-party data, preserves business semantics and provides semantically rich data products and business context for applications, analytics and agentic AI.
-
-SAP’s current API lifecycle capabilities include Graph as a semantic access layer, centralized Developer Hub capabilities and governed MCP-server lifecycle management for exposing curated APIs to AI agents with runtime controls and production traceability.
-
-*Reviewed: July 2026. SAP Master Data Governance, SAP Business Data Cloud, SAP Integration Suite and agent-related capabilities continue to evolve. Final ownership, distribution and agent-access decisions should be validated against current SAP documentation and the organization’s actual data domains, legal requirements and operating model.*
-
-## Continue exploring
-
-- [Modern SAP Integrations: How to Choose Between APIs, Events, Files, Queues, and Mapping Strategies](/blog/modern-sap-integrations-how-to-choose-between-apis-events-files-queues/)
-- [Knowledge Atlas](/atlas/)
-- [SAP services](/services/)
-- Previous in the migration: [Why One Technical User Can Defeat Your Entire SAP Integration Security Architecture](/blog/why-one-technical-user-can-defeat-your-entire-sap-integration-security/)
-- Next in the migration: [How to Reduce Logistics Costs in SAP Without Moving the Problem Somewhere Else](/blog/how-to-reduce-logistics-costs-in-sap-without-moving-the-problem/)
+*Product scope, July 2026. SAP Master Data Governance, SAP Business Data Cloud, SAP Integration Suite and agent-related capabilities continue to evolve. Final ownership, distribution and agent-access decisions should be validated against current SAP documentation and the organization’s actual data domains, legal requirements and operating model.*

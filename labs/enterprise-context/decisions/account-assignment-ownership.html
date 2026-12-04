@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Where Should Procurement Cost Ownership Live? — SAP Procurement Decision Card"
+title: "Who owns a purchase order’s account assignment?"
 description: "A SAP Lead decision model for purchase-order account assignment, cost ownership, receiving objects, and the boundary to FI/CO account determination."
 permalink: /labs/enterprise-context/decisions/account-assignment-ownership/
 status: reviewed
@@ -24,22 +24,22 @@ entity_mentions:
   - "sap-procurement"
 semantic_links:
   - type: "parent_context"
-    title: "SAP Decision Cards — Enterprise Context Lab"
+    title: "SAP decision cards for logistics and integration"
     url: "/labs/enterprise-context/decisions/"
   - type: "same_domain"
-    title: "What Can Break After a Purchase Order Change? — SAP Procurement Decision Card"
+    title: "What changes downstream when a purchase order changes?"
     url: "/labs/enterprise-context/decisions/po-change-impact/"
   - type: "same_domain"
     title: "Who Owns an Open GR/IR Balance? — SAP Procurement Decision Card"
     url: "/labs/enterprise-context/decisions/grir-ownership/"
   - type: "same_domain"
-    title: "Where Should Supplier Selection Logic Live? — SAP Procurement Decision Card"
+    title: "Who owns supplier selection in SAP procurement?"
     url: "/labs/enterprise-context/decisions/source-selection-ownership/"
   - type: "same_domain"
     title: "STO or Intercompany Sales? — SAP Logistics Decision Card"
     url: "/labs/enterprise-context/decisions/sto-vs-intercompany/"
   - type: "same_domain"
-    title: "Subcontracting or Standard External Procurement? — SAP Procurement Decision Card"
+    title: "When does a purchase order need subcontracting?"
     url: "/labs/enterprise-context/decisions/subcontracting-vs-standard-procurement/"
 source_links:
   - title: "Account Assignment"
@@ -55,19 +55,18 @@ source_links:
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/enterprise-context/">Enterprise Context</a></li><li><a href="/labs/enterprise-context/decisions/">Decision Cards</a></li><li aria-current="page">Procurement cost ownership</li></ol></nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Decision Card / Procurement</p>
-      <h1>Where should procurement<br />cost ownership live?</h1>
+
+      <h1>Who owns a purchase order’s account assignment?</h1>
       <p>The account assignment is not only an accounting field. It says which business object consumes the purchase and therefore which owner should explain the cost.</p>
     </div>
-    <div class="research-canvas__signal">
-      <p>My default</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Business receiver</strong><small>Who consumes the purchase?</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Account category</strong><small>Which object carries the cost?</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>FI/CO</strong><small>How is value posted?</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Decision notes</summary>
+      <div class="research-canvas__signal-line"><strong>Business receiver</strong><small>Who consumes the purchase?</small></div>
+      <div class="research-canvas__signal-line"><strong>Account category</strong><small>Which object carries the cost?</small></div>
+      <div class="research-canvas__signal-line"><strong>FI/CO</strong><small>How is value posted?</small></div>
       <em>Do not use the G/L account to hide a wrong business receiver.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>

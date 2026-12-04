@@ -24,20 +24,18 @@ tags:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">MDG / Attribute Impact</p>
-      <h1>A governed field should have a process reason.</h1>
-      <p>{{ topic.summary }}</p>
+      <h1>How MDG attributes affect SAP processes</h1>
+      <p>The effect of a field change depends on which plants, sales areas and systems consume it. Trace an attribute from its owner to the document where the effect becomes visible.</p>
       <a class="research-canvas__button" href="#traces">Open impact traces <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Impact graph memory">
-      <p>Reasoning path</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Attribute</strong><small>What value changes?</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Process</strong><small>Who reads it?</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Proof</strong><small>Does business execution work?</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Reasoning path</summary>
+      <div class="research-canvas__signal-line"><strong>Attribute</strong><small>What value changes?</small></div>
+      <div class="research-canvas__signal-line"><strong>Process</strong><small>Who reads it?</small></div>
+      <div class="research-canvas__signal-line"><strong>Proof</strong><small>Does business execution work?</small></div>
       <em>{{ topic.memory_model.phrase }}</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -52,7 +50,7 @@ tags:
     </header>
     <div class="research-route-list">
       {% for question in topic.impact_trace_contract.required_questions %}
-      <a href="#traces"><span>{{ forloop.index }}</span><strong>{{ question }}</strong><small>Use the answer to connect governance scope to real process behavior.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
+      <a href="#traces"><strong>{{ question }}</strong><small>Use the answer to connect governance scope to real process behavior.</small></a>
       {% endfor %}
     </div>
   </section>

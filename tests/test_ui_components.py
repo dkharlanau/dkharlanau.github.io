@@ -78,7 +78,7 @@ def test_site_share_is_self_contained_and_centered():
 
     share_block = css.split(".site-share {", 1)[1].split("}", 1)[0]
     assert "display: grid;" in share_block
-    assert "width: min(calc(100% - 2rem), var(--container-wide));" in share_block
-    assert "margin: var(--space-9) auto 0;" in share_block
-    assert "linear-gradient" in share_block
+    assert "var(--container-medium)" in share_block
+    assert "auto clamp(2rem," in share_block, "The share panel must leave space before the footer."
+    assert "var(--color-surface)" in share_block
     assert "@media (max-width: 860px)" in css

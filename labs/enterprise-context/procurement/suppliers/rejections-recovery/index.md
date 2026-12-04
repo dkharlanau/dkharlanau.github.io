@@ -39,20 +39,18 @@ semantic_links:
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/enterprise-context/">Enterprise Context</a></li><li><a href="/labs/enterprise-context/procurement/">Procurement</a></li><li><a href="/labs/enterprise-context/procurement/suppliers/">Suppliers</a></li><li aria-current="page">Rejections and Recovery</li></ol></nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Supplier cluster / 04</p>
-      <h1>Do not resend a payment<br />until you know what the bank did.</h1>
-      <p>Payment recovery is dangerous when teams repair SAP without proving the external execution state. The main control is simple: locate the failure layer, confirm whether cash moved, then choose the smallest safe recovery action.</p>
+      <h1>Investigating a rejected supplier payment</h1>
+      <p>Recovery depends on whether the bank executed the payment. Check that external status, the SAP document and the rejection evidence together before deciding what needs correction.</p>
       <a class="research-canvas__button" href="#failure-layers">Find the failure layer <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Payment recovery model">
-      <p>Recovery order</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Locate</strong><small>Where did it fail?</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Prove</strong><small>Did cash move?</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Recover</strong><small>How without paying twice?</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Recovery order</summary>
+      <div class="research-canvas__signal-line"><strong>Locate</strong><small>Where did it fail?</small></div>
+      <div class="research-canvas__signal-line"><strong>Prove</strong><small>Did cash move?</small></div>
+      <div class="research-canvas__signal-line"><strong>Recover</strong><small>How without paying twice?</small></div>
       <em>Recovery without execution evidence creates duplicate-payment risk.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -95,11 +93,11 @@ semantic_links:
   <section class="research-canvas__inventory" data-reveal>
     <header><p class="research-canvas__eyebrow">Common exceptions</p><h2>Use the symptom to choose the first evidence.</h2></header>
     <div class="research-route-list">
-      <a href="/labs/enterprise-context/procurement/suppliers/readiness/"><span>01</span><strong>Invoice missing from proposal</strong><small>Start with supplier/item readiness and proposal log.</small><i class="material-symbols-outlined" aria-hidden="true">search</i></a>
-      <a href="/labs/enterprise-context/procurement/suppliers/automatic-payments/"><span>02</span><strong>Wrong house bank or payment method</strong><small>Compare supplier/item overrides, run result, and bank-determination inputs.</small><i class="material-symbols-outlined" aria-hidden="true">account_balance_wallet</i></a>
-      <a href="#failure-layers"><span>03</span><strong>Bank rejects XML/payment file</strong><small>Check format version, mandatory bank fields, beneficiary data, payment reference, and bank rejection reason.</small><i class="material-symbols-outlined" aria-hidden="true">code_off</i></a>
-      <a href="/labs/enterprise-context/procurement/suppliers/bank-clearing/"><span>04</span><strong>Bank executed, clearing account remains open</strong><small>Investigate statement import and matching before reversal.</small><i class="material-symbols-outlined" aria-hidden="true">sync_problem</i></a>
-      <a href="#decision-tree"><span>05</span><strong>Business asks to “just resend”</strong><small>Require proof of non-execution or a controlled bank rejection before creating another payment instruction.</small><i class="material-symbols-outlined" aria-hidden="true">report</i></a>
+      <a href="/labs/enterprise-context/procurement/suppliers/readiness/"><strong>Invoice missing from proposal</strong><small>Start with supplier/item readiness and proposal log.</small><i class="material-symbols-outlined" aria-hidden="true">search</i></a>
+      <a href="/labs/enterprise-context/procurement/suppliers/automatic-payments/"><strong>Wrong house bank or payment method</strong><small>Compare supplier/item overrides, run result, and bank-determination inputs.</small><i class="material-symbols-outlined" aria-hidden="true">account_balance_wallet</i></a>
+      <a href="#failure-layers"><strong>Bank rejects XML/payment file</strong><small>Check format version, mandatory bank fields, beneficiary data, payment reference, and bank rejection reason.</small><i class="material-symbols-outlined" aria-hidden="true">code_off</i></a>
+      <a href="/labs/enterprise-context/procurement/suppliers/bank-clearing/"><strong>Bank executed, clearing account remains open</strong><small>Investigate statement import and matching before reversal.</small><i class="material-symbols-outlined" aria-hidden="true">sync_problem</i></a>
+      <a href="#decision-tree"><strong>Business asks to “just resend”</strong><small>Require proof of non-execution or a controlled bank rejection before creating another payment instruction.</small><i class="material-symbols-outlined" aria-hidden="true">report</i></a>
     </div>
   </section>
 

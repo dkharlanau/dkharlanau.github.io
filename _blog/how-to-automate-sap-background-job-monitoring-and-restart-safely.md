@@ -1,7 +1,7 @@
 ---
 layout: blog
-title: "How to Automate SAP Background Job Monitoring and Restart Safely"
-description: "The second run finishes successfully. The alert closes, and no consultant needs to intervene."
+title: "When is it safe to restart an SAP background job?"
+description: "Check what a failed SAP job already committed, which steps can be repeated and how to reconcile the result before clearing the alert."
 slug: how-to-automate-sap-background-job-monitoring-and-restart-safely
 permalink: /blog/how-to-automate-sap-background-job-monitoring-and-restart-safely/
 date: 2026-07-17
@@ -12,96 +12,25 @@ tags:
   - sap-automation
   - automation
 canonical_url: https://dkharlanau.github.io/blog/how-to-automate-sap-background-job-monitoring-and-restart-safely/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+last_modified_at: 2026-12-03
+last_reviewed: 2026-12-03
+robots: index,follow
+sitemap: true
 reading_time_minutes: 21
 migration_sequence: 16
 migration_date_decision: "No reliable original publication date was present; date records the 2026-07-17 integration."
 related_articles:
   - /blog/where-automation-actually-makes-sense-in-sap-ams/
   - /blog/the-safest-sap-support-tasks-to-automate-first/
+reading_sections:
+  - {label: "6. Uncertain partial processing", id: "6-uncertain-partial-processing"}
+  - {label: "Safe restart requires explicit preconditions", id: "safe-restart-requires-explicit-preconditions"}
+  - {label: "A recovery decision table", id: "a-recovery-decision-table"}
+  - {label: "SAP background-job automation checklist", id: "sap-background-job-automation-checklist"}
+  - {label: "Product documentation", id: "sources-and-further-reading"}
 ---
-
-## On this page
-
-- [A background job is part of a business process](#a-background-job-is-part-of-a-business-process)
-- [Job monitoring and job recovery are different capabilities](#job-monitoring-and-job-recovery-are-different-capabilities)
-- [Why a failed job may have completed part of its work](#why-a-failed-job-may-have-completed-part-of-its-work)
-- [The six main job-failure categories](#the-six-main-job-failure-categories)
-- [1. Temporary technical failure](#1-temporary-technical-failure)
-- [2. Business-data failure](#2-business-data-failure)
-- [3. Program or configuration failure](#3-program-or-configuration-failure)
-- [4. Dependency failure](#4-dependency-failure)
-- [5. Performance or capacity failure](#5-performance-or-capacity-failure)
-- [6. Uncertain partial processing](#6-uncertain-partial-processing)
-- [Not every abnormal job needs a restart](#not-every-abnormal-job-needs-a-restart)
-- [Historical runtime is better than one fixed threshold](#historical-runtime-is-better-than-one-fixed-threshold)
-- [Build a job service catalogue](#build-a-job-service-catalogue)
-- [Classify jobs by restart safety](#classify-jobs-by-restart-safety)
-- [Class A: Safe automatic restart](#class-a-safe-automatic-restart)
-- [Class B: Restart after automated checks](#class-b-restart-after-automated-checks)
-- [Class C: Restart after human approval](#class-c-restart-after-human-approval)
-- [Class D: No restart](#class-d-no-restart)
-- [Safe restart requires explicit preconditions](#safe-restart-requires-explicit-preconditions)
-- [Check whether another execution is active](#check-whether-another-execution-is-active)
-- [Check predecessor and successor jobs](#check-predecessor-and-successor-jobs)
-- [Check business input before restart](#check-business-input-before-restart)
-- [Check partial output](#check-partial-output)
-- [Distinguish rerun, restart and resume](#distinguish-rerun-restart-and-resume)
-- [Restart only the remaining scope where possible](#restart-only-the-remaining-scope-where-possible)
-- [Verification must cover the business result](#verification-must-cover-the-business-result)
-- [A safe automation pipeline](#a-safe-automation-pipeline)
-- [Stage 1: Detect](#stage-1-detect)
-- [Stage 2: Add context](#stage-2-add-context)
-- [Stage 3: Classify the situation](#stage-3-classify-the-situation)
-- [Stage 4: Assess impact](#stage-4-assess-impact)
-- [Stage 5: Check recovery eligibility](#stage-5-check-recovery-eligibility)
-- [Stage 6: Select authority level](#stage-6-select-authority-level)
-- [Stage 7: Execute](#stage-7-execute)
-- [Stage 8: Verify](#stage-8-verify)
-- [Stage 9: Learn](#stage-9-learn)
-- [Use AI for interpretation, not restart authority](#use-ai-for-interpretation-not-restart-authority)
-- [Use deterministic workflows for execution](#use-deterministic-workflows-for-execution)
-- [Limit the number of retries](#limit-the-number-of-retries)
-- [Use backoff instead of immediate repetition](#use-backoff-instead-of-immediate-repetition)
-- [Protect peak and close periods](#protect-peak-and-close-periods)
-- [Separate technical recovery from business catch-up](#separate-technical-recovery-from-business-catch-up)
-- [Coordinate with incident management](#coordinate-with-incident-management)
-- [Do not close the incident automatically after restart](#do-not-close-the-incident-automatically-after-restart)
-- [Create a job-recovery ledger](#create-a-job-recovery-ledger)
-- [Repeated restart should create a problem record](#repeated-restart-should-create-a-problem-record)
-- [A recovery decision table](#a-recovery-decision-table)
-- [Strong early automation candidates](#strong-early-automation-candidates)
-- [Weak early automation candidates](#weak-early-automation-candidates)
-- [A strong first pilot](#a-strong-first-pilot)
-- [Metrics that matter](#metrics-that-matter)
-- [Detection time](#detection-time)
-- [Time to qualified ownership](#time-to-qualified-ownership)
-- [Safe automatic-restart rate](#safe-automatic-restart-rate)
-- [Restart success rate](#restart-success-rate)
-- [Business-verification success rate](#business-verification-success-rate)
-- [Duplicate or repeated-processing rate](#duplicate-or-repeated-processing-rate)
-- [Manual intervention rate](#manual-intervention-rate)
-- [Recurrence rate](#recurrence-rate)
-- [Backlog recovery time](#backlog-recovery-time)
-- [False-alert rate](#false-alert-rate)
-- [Questions managers should ask](#questions-managers-should-ask)
-- [Common mistakes](#common-mistakes)
-- [Mistake 1: Restarting from status alone](#mistake-1-restarting-from-status-alone)
-- [Mistake 2: Treating all jobs as technically equivalent](#mistake-2-treating-all-jobs-as-technically-equivalent)
-- [Mistake 3: Ignoring dependencies](#mistake-3-ignoring-dependencies)
-- [Mistake 4: Starting a second execution while the first is active](#mistake-4-starting-a-second-execution-while-the-first-is-active)
-- [Mistake 5: Checking only the new job status](#mistake-5-checking-only-the-new-job-status)
-- [Mistake 6: Using one fixed runtime threshold](#mistake-6-using-one-fixed-runtime-threshold)
-- [Mistake 7: Repeating the complete scope after partial processing](#mistake-7-repeating-the-complete-scope-after-partial-processing)
-- [Mistake 8: Closing the alert immediately after restart](#mistake-8-closing-the-alert-immediately-after-restart)
-- [Mistake 9: Allowing unlimited retries](#mistake-9-allowing-unlimited-retries)
-- [Mistake 10: Giving an AI agent unrestricted restart authority](#mistake-10-giving-an-ai-agent-unrestricted-restart-authority)
-- [Safe job automation should be narrow](#safe-job-automation-should-be-narrow)
-- [SAP background-job automation checklist](#sap-background-job-automation-checklist)
-- [Sources and further reading](#sources-and-further-reading)
 
 A nightly SAP job fails.
 
@@ -1184,18 +1113,7 @@ The expansion should follow operational evidence, not pressure to increase the a
 
 ## Sources and further reading
 
-SAP Cloud ALM for Operations currently includes Job and Automation Monitoring. SAP describes continuous execution monitoring, anomaly detection, proactive alerts, execution-level details and configurable thresholds for status, runtime and start delay. SAP also states that historical execution data can support auto-discovery and smart defaults.
 
-SAP Cloud ALM’s wider operations scope includes end-to-end monitoring, intelligent event processing, automated operational tasks and governed remediation with human oversight, guardrails and auditability.
+- [Job and automation monitoring](https://support.sap.com/en/alm/sap-cloud-alm/operations/expert-portal/job-monitoring.html?anchorId=section_952643890)
 
-SAP Build Process Automation currently supports workflows combining generative AI, deterministic rules, RPA and integrations with SAP and third-party applications. SAP presents agentic and deterministic automation as complementary approaches that can be applied to different process steps.
-
-*Reviewed: July 2026. SAP Cloud ALM and SAP Build capabilities, supported systems and commercial terms can change. Job-restart rules must be verified against the actual application, custom code, transaction behaviour, dependencies and business controls.*
-
-## Continue exploring
-
-- [Where Automation Actually Makes Sense in SAP AMS](/blog/where-automation-actually-makes-sense-in-sap-ams/)
-- [Knowledge Atlas](/atlas/)
-- [SAP services](/services/)
-- Previous in the migration: [How to Automate SAP Interface Monitoring and Recovery Without Creating Duplicate Transactions](/blog/how-to-automate-sap-interface-monitoring-and-recovery-without-creating/)
-- Next in the migration: [How to Automate SAP Master Data Exception Handling Without Automating Bad Decisions](/blog/how-to-automate-sap-master-data-exception-handling-without-automating/)
+*Product scope, July 2026. SAP Cloud ALM and SAP Build capabilities, supported systems and commercial terms can change. Job-restart rules must be verified against the actual application, custom code, transaction behaviour, dependencies and business controls.*

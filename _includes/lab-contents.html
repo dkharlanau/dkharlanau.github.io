@@ -1,0 +1,12 @@
+{% if page.lab_contents %}
+<nav class="lab-contents" aria-label="Page sections">
+  <details>
+    <summary>On this page</summary>
+    <ul role="list">
+      {% for section in page.lab_contents %}
+      <li><a href="#{{ section.id | escape }}">{{ section.label | escape }}</a></li>
+      {% endfor %}
+    </ul>
+  </details>
+</nav>
+{% endif %}

@@ -1,7 +1,7 @@
 ---
 layout: blog
-title: "Why SAP Teams Keep Solving the Same Incidents"
-description: "A business user creates a ticket. The SAP support team investigates it, applies a correction and closes the ticket."
+title: "Why the same SAP incident keeps coming back"
+description: "Trace a recurring SAP incident from the closed ticket back to the process, interface or master data issue that keeps bringing it back."
 slug: why-sap-teams-keep-solving-the-same-incidents
 permalink: /blog/why-sap-teams-keep-solving-the-same-incidents/
 date: 2026-07-17
@@ -12,50 +12,27 @@ tags:
   - sap-ams-operations
   - sap-ams
 canonical_url: https://dkharlanau.github.io/blog/why-sap-teams-keep-solving-the-same-incidents/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+last_modified_at: 2026-12-03
+last_reviewed: 2026-12-03
+robots: index,follow
+sitemap: true
 reading_time_minutes: 12
 migration_sequence: 1
 migration_date_decision: "No reliable original publication date was present; date records the 2026-07-17 integration."
 related_articles:
   - /blog/sap-ams-is-not-a-ticket-factory-what-a-better-operating-model-looks-like/
   - /blog/why-sap-ams-costs-keep-growing-even-when-ticket-volumes-fall/
+reading_sections:
+  - {label: "A better way to classify recurring incidents", id: "a-better-way-to-classify-recurring-incidents"}
+  - {label: "Lane 1: Restore the business process", id: "lane-1-restore-the-business-process"}
+  - {label: "Metrics that show whether SAP support is improving", id: "metrics-that-show-whether-sap-support-is-improving"}
+  - {label: "Practical review checklist", id: "practical-review-checklist"}
+  - {label: "Product documentation", id: "sources-and-further-reading"}
 ---
 
-## On this page
-
-- [Incident resolution and problem elimination are different jobs](#incident-resolution-and-problem-elimination-are-different-jobs)
-- [Why recurring incidents survive](#why-recurring-incidents-survive)
-- [1. The team is rewarded for closing tickets](#1-the-team-is-rewarded-for-closing-tickets)
-- [2. Each incident is treated as an isolated case](#2-each-incident-is-treated-as-an-isolated-case)
-- [3. The business process has no operational owner](#3-the-business-process-has-no-operational-owner)
-- [4. Known errors are documented, but not managed](#4-known-errors-are-documented-but-not-managed)
-- [5. Problem management is separated from change delivery](#5-problem-management-is-separated-from-change-delivery)
-- [6. Monitoring detects technical failures, not operational patterns](#6-monitoring-detects-technical-failures-not-operational-patterns)
-- [The real cost of recurrence](#the-real-cost-of-recurrence)
-- [A better way to classify recurring incidents](#a-better-way-to-classify-recurring-incidents)
-- [The three-lane SAP support model](#the-three-lane-sap-support-model)
-- [Lane 1: Restore the business process](#lane-1-restore-the-business-process)
-- [Lane 2: Understand the recurring failure](#lane-2-understand-the-recurring-failure)
-- [Lane 3: Improve the operating system](#lane-3-improve-the-operating-system)
-- [Metrics that show whether SAP support is improving](#metrics-that-show-whether-sap-support-is-improving)
-- [What managers should ask](#what-managers-should-ask)
-- [Automation should reduce recurrence, not hide it](#automation-should-reduce-recurrence-not-hide-it)
-- [The purpose of SAP AMS should be system improvement](#the-purpose-of-sap-ams-should-be-system-improvement)
-- [Practical review checklist](#practical-review-checklist)
-- [Sources and further reading](#sources-and-further-reading)
-
-A business user creates a ticket. The SAP support team investigates it, applies a correction and closes the ticket.
-
-Two weeks later, the same problem appears again.
-
-The ticket may have a different number. It may come from another country, plant or sales organization. It may even be assigned to another support team. But the underlying problem is often the same.
-
-This is one of the most expensive patterns in SAP Application Management Services.
-
-The problem is not that the support team cannot resolve incidents. In many cases, it resolves them quickly. The problem is that the organization has become good at restoring operations without improving the system.
+When an outbound delivery fails twice for the same reason, the second ticket is evidence. Put both document flows side by side. Which step failed, what restored it, and who could change the condition that made it recur? That distinction determines whether the next shift inherits a workaround or a fix.
 
 ## Incident resolution and problem elimination are different jobs
 
@@ -522,13 +499,8 @@ Use this checklist for one recurring SAP incident:
 
 ## Sources and further reading
 
-The article uses SAP’s current description of SAP Cloud ALM capabilities for implementation and operations, including business process performance, analytics, anomaly prediction, automated resolution support and end-to-end disruption analysis.
 
-*Reviewed: July 2026. SAP product capabilities and terminology can change; product-specific details should be checked against the current SAP Help Portal before implementation.*
+- [SAP Cloud ALM for Operations](https://support.sap.com/en/alm/sap-cloud-alm/operations.html)
+- [Business process monitoring in SAP Cloud ALM](https://help.sap.com/docs/cloud-alm/applicationhelp/business-process-monitoring)
 
-## Continue exploring
-
-- [SAP AMS Is Not a Ticket Factory: What a Better Operating Model Looks Like](/blog/sap-ams-is-not-a-ticket-factory-what-a-better-operating-model-looks-like/)
-- [Knowledge Atlas](/atlas/)
-- [SAP services](/services/)
-- Next in the migration: [SAP AMS Is Not a Ticket Factory: What a Better Operating Model Looks Like](/blog/sap-ams-is-not-a-ticket-factory-what-a-better-operating-model-looks-like/)
+*Product scope, July 2026. SAP product capabilities and terminology can change. product-specific details should be checked against the current SAP Help Portal before implementation.*

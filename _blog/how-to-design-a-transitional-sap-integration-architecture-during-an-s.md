@@ -1,7 +1,7 @@
 ---
 layout: blog
-title: "How to Design a Transitional SAP Integration Architecture During an S/4HANA Transformation"
-description: "SAP ECC will be replaced by SAP S/4HANA. Old middleware will move to SAP Integration Suite. New applications will use APIs and events."
+title: "Integration during an SAP S/4HANA migration"
+description: "Plan how SAP ECC, S/4HANA and middleware coexist through migration. Identify temporary interfaces, data ownership and conditions for retiring them."
 slug: how-to-design-a-transitional-sap-integration-architecture-during-an-s
 permalink: /blog/how-to-design-a-transitional-sap-integration-architecture-during-an-s/
 date: 2026-07-17
@@ -13,144 +13,26 @@ tags:
   - integration
   - sap-architecture
 canonical_url: https://dkharlanau.github.io/blog/how-to-design-a-transitional-sap-integration-architecture-during-an-s/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+last_modified_at: 2026-12-03
+last_reviewed: 2026-12-03
+robots: index,follow
+sitemap: true
 reading_time_minutes: 30
 migration_sequence: 29
 migration_date_decision: "No reliable original publication date was present; date records the 2026-07-17 integration."
 related_articles:
   - /blog/modern-sap-integrations-how-to-choose-between-apis-events-files-queues/
   - /blog/where-should-mapping-logic-live-in-modern-sap-integrations/
+reading_sections:
+  - {label: "Define the cutover boundary", id: "define-the-cutover-boundary"}
+  - {label: "Restore system ownership during rollback", id: "rollback-must-restore-authority-not-only-software"}
+  - {label: "Reconcile each migration wave", id: "reconciliation-should-be-wave-specific"}
+  - {label: "Example: supplier data in two systems", id: "example-supplier-master-data-during-coexistence"}
+  - {label: "Cutover architecture checklist", id: "sap-transitional-integration-architecture-checklist"}
+  - {label: "Product documentation", id: "sources-and-further-reading"}
 ---
-
-## On this page
-
-- [The transition state is usually more complex than the target state](#the-transition-state-is-usually-more-complex-than-the-target-state)
-- [Target architecture and transition architecture are different deliverables](#target-architecture-and-transition-architecture-are-different-deliverables)
-- [Start with process migration boundaries](#start-with-process-migration-boundaries)
-- [Migration by country or legal entity](#migration-by-country-or-legal-entity)
-- [Migration by business process](#migration-by-business-process)
-- [Migration by product or business unit](#migration-by-product-or-business-unit)
-- [Migration by transaction date](#migration-by-transaction-date)
-- [Migration by customer or partner segment](#migration-by-customer-or-partner-segment)
-- [Define one operational writer for each business state](#define-one-operational-writer-for-each-business-state)
-- [Avoid dual write](#avoid-dual-write)
-- [Dual read is usually safer than dual write](#dual-read-is-usually-safer-than-dual-write)
-- [Separate operational ownership from historical access](#separate-operational-ownership-from-historical-access)
-- [Use stable business identifiers across the transition](#use-stable-business-identifiers-across-the-transition)
-- [Do not reuse identifiers without source context](#do-not-reuse-identifiers-without-source-context)
-- [The transition architecture needs an explicit routing model](#the-transition-architecture-needs-an-explicit-routing-model)
-- [Central routing service versus distributed routing](#central-routing-service-versus-distributed-routing)
-- [Routing must be based on governed migration status](#routing-must-be-based-on-governed-migration-status)
-- [API facade as a transition boundary](#api-facade-as-a-transition-boundary)
-- [The facade must not duplicate both ERPs](#the-facade-must-not-duplicate-both-erps)
-- [Normalize results carefully](#normalize-results-carefully)
-- [Anti-corruption layers protect the target model](#anti-corruption-layers-protect-the-target-model)
-- [A good anti-corruption layer has an exit plan](#a-good-anti-corruption-layer-has-an-exit-plan)
-- [Event bridge for old and new landscapes](#event-bridge-for-old-and-new-landscapes)
-- [Do not turn every legacy message into an event](#do-not-turn-every-legacy-message-into-an-event)
-- [Outbound event publication needs completeness checks](#outbound-event-publication-needs-completeness-checks)
-- [Replication should have a declared purpose](#replication-should-have-a-declared-purpose)
-- [Operational replication](#operational-replication)
-- [Reporting replication](#reporting-replication)
-- [Validation replication](#validation-replication)
-- [Historical replication](#historical-replication)
-- [Replicated data needs staleness rules](#replicated-data-needs-staleness-rules)
-- [Do not use replicated copies for decisions they cannot safely support](#do-not-use-replicated-copies-for-decisions-they-cannot-safely-support)
-- [Mapping must be versioned by migration wave](#mapping-must-be-versioned-by-migration-wave)
-- [Mapping changes and cutover changes are linked](#mapping-changes-and-cutover-changes-are-linked)
-- [Open transactions are harder than master data](#open-transactions-are-harder-than-master-data)
-- [Finish in old system](#finish-in-old-system)
-- [Migrate open transactions](#migrate-open-transactions)
-- [Reference and continue](#reference-and-continue)
-- [Process ownership may move at a different time from data](#process-ownership-may-move-at-a-different-time-from-data)
-- [Shadow processing is safer than active dual processing](#shadow-processing-is-safer-than-active-dual-processing)
-- [Shadow processing does not prove everything](#shadow-processing-does-not-prove-everything)
-- [Active parallel run requires strict boundaries](#active-parallel-run-requires-strict-boundaries)
-- [Design cutover as an architectural state change](#design-cutover-as-an-architectural-state-change)
-- [Define the cutover boundary](#define-the-cutover-boundary)
-- [Time alone may not be enough](#time-alone-may-not-be-enough)
-- [In-flight messages need explicit treatment](#in-flight-messages-need-explicit-treatment)
-- [Rollback must restore authority, not only software](#rollback-must-restore-authority-not-only-software)
-- [Feature toggles help, but they do not reverse business state](#feature-toggles-help-but-they-do-not-reverse-business-state)
-- [Transitional observability needs a cross-system view](#transitional-observability-needs-a-cross-system-view)
-- [Record the routing decision](#record-the-routing-decision)
-- [Reconciliation should be wave-specific](#reconciliation-should-be-wave-specific)
-- [Build a transition control plane](#build-a-transition-control-plane)
-- [Temporary architecture needs owners and expiry dates](#temporary-architecture-needs-owners-and-expiry-dates)
-- [Treat temporary components as production software](#treat-temporary-components-as-production-software)
-- [Decommissioning is part of architecture](#decommissioning-is-part-of-architecture)
-- [Do not keep ECC because one interface still uses it](#do-not-keep-ecc-because-one-interface-still-uses-it)
-- [A reference transitional architecture](#a-reference-transitional-architecture)
-- [Example: phased order-to-cash migration](#example-phased-order-to-cash-migration)
-- [Current state](#current-state)
-- [Wave 1](#wave-1)
-- [Inbound order architecture](#inbound-order-architecture)
-- [Business identity](#business-identity)
-- [Order status](#order-status)
-- [Warehouse integration](#warehouse-integration)
-- [Billing](#billing)
-- [Reconciliation](#reconciliation)
-- [Later waves](#later-waves)
-- [Final state](#final-state)
-- [Example: supplier master data during coexistence](#example-supplier-master-data-during-coexistence)
-- [Central ownership](#central-ownership)
-- [Target ownership](#target-ownership)
-- [Distribution](#distribution)
-- [Readiness](#readiness)
-- [Transition rule](#transition-rule)
-- [Decommission](#decommission)
-- [Example: warehouse coexistence](#example-warehouse-coexistence)
-- [Transitional architecture and clean core](#transitional-architecture-and-clean-core)
-- [Architecture governance must approve transition debt](#architecture-governance-must-approve-transition-debt)
-- [Architecture decision records for migration waves](#architecture-decision-records-for-migration-waves)
-- [Measure transition complexity](#measure-transition-complexity)
-- [Dual-write count](#dual-write-count)
-- [Temporary-component count](#temporary-component-count)
-- [Temporary-component age](#temporary-component-age)
-- [Routing-exception rate](#routing-exception-rate)
-- [Cross-system reconciliation coverage](#cross-system-reconciliation-coverage)
-- [Wrong-system transaction rate](#wrong-system-transaction-rate)
-- [Duplicate business-reference rate](#duplicate-business-reference-rate)
-- [Historical-access dependency](#historical-access-dependency)
-- [Decommission blockers](#decommission-blockers)
-- [Change amplification](#change-amplification)
-- [Support transfer rate](#support-transfer-rate)
-- [Common mistakes](#common-mistakes)
-- [Mistake 1: Designing only current and target states](#mistake-1-designing-only-current-and-target-states)
-- [Mistake 2: Allowing both ERPs to write the same business state](#mistake-2-allowing-both-erps-to-write-the-same-business-state)
-- [Mistake 3: Using record existence as proof of ownership](#mistake-3-using-record-existence-as-proof-of-ownership)
-- [Mistake 4: Hiding routing rules in many integration flows](#mistake-4-hiding-routing-rules-in-many-integration-flows)
-- [Mistake 5: Creating a transition facade that owns business logic](#mistake-5-creating-a-transition-facade-that-owns-business-logic)
-- [Mistake 6: Converting every legacy message directly into an event](#mistake-6-converting-every-legacy-message-directly-into-an-event)
-- [Mistake 7: Using replicated data without freshness limits](#mistake-7-using-replicated-data-without-freshness-limits)
-- [Mistake 8: Migrating open transactions without an explicit state model](#mistake-8-migrating-open-transactions-without-an-explicit-state-model)
-- [Mistake 9: Running active parallel processing without output suppression](#mistake-9-running-active-parallel-processing-without-output-suppression)
-- [Mistake 10: Treating cutover as only a transport activity](#mistake-10-treating-cutover-as-only-a-transport-activity)
-- [Mistake 11: Rolling back software without reconciling created transactions](#mistake-11-rolling-back-software-without-reconciling-created-transactions)
-- [Mistake 12: Building temporary solutions without retirement criteria](#mistake-12-building-temporary-solutions-without-retirement-criteria)
-- [Mistake 13: Leaving historical-access design until the end](#mistake-13-leaving-historical-access-design-until-the-end)
-- [Mistake 14: Moving interfaces randomly](#mistake-14-moving-interfaces-randomly)
-- [Mistake 15: Measuring migration by converted interface count](#mistake-15-measuring-migration-by-converted-interface-count)
-- [Questions architects and managers should ask](#questions-architects-and-managers-should-ask)
-- [A practical implementation sequence](#a-practical-implementation-sequence)
-- [Phase 1: Define the migration units](#phase-1-define-the-migration-units)
-- [Phase 2: Assign state ownership](#phase-2-assign-state-ownership)
-- [Phase 3: Design stable external contracts](#phase-3-design-stable-external-contracts)
-- [Phase 4: Create the migration registry](#phase-4-create-the-migration-registry)
-- [Phase 5: Build identity and correlation](#phase-5-build-identity-and-correlation)
-- [Phase 6: Design transition patterns](#phase-6-design-transition-patterns)
-- [Phase 7: Version mappings by wave](#phase-7-version-mappings-by-wave)
-- [Phase 8: Design open-transaction treatment](#phase-8-design-open-transaction-treatment)
-- [Phase 9: Build cross-system observability](#phase-9-build-cross-system-observability)
-- [Phase 10: Rehearse cutover and rollback](#phase-10-rehearse-cutover-and-rollback)
-- [Phase 11: Operate the wave under reconciliation](#phase-11-operate-the-wave-under-reconciliation)
-- [Phase 12: Decommission immediately when conditions are met](#phase-12-decommission-immediately-when-conditions-are-met)
-- [The goal is controlled movement of ownership](#the-goal-is-controlled-movement-of-ownership)
-- [SAP transitional integration architecture checklist](#sap-transitional-integration-architecture-checklist)
-- [Sources and further reading](#sources-and-further-reading)
 
 The target architecture looks simple.
 
@@ -1883,20 +1765,8 @@ It is constructing a more expensive coexistence state.
 
 ## Sources and further reading
 
-SAP currently positions SAP Integration Suite as a secure integration platform connecting applications, data, APIs, events, business partners and AI agents across SAP and third-party cloud, on-premises and hybrid landscapes. The platform includes centralized governance, monitoring, security and prebuilt integration capabilities.
 
-SAP’s current migration guidance for moving from SAP Process Orchestration to SAP Integration Suite describes modernization as a phased journey that can proceed at the customer’s pace. SAP lists assessment, migration-automation tools, partner services, testing support and reuse of existing integration content among the available migration resources.
+- [SAP Integration Solution Advisory Methodology](https://help.sap.com/docs/integration-suite/sap-integration-suite/sap-integration-solution-advisory-methodology)
+- [Design guidelines for SAP integration flows](https://help.sap.com/docs/integration-suite/isuite-integrations-and-apis/guidelines-to-design-enterprise-grade-integration-flows)
 
-SAP currently presents Integration Assessment and the SAP Integration Solution Advisory Methodology as structured capabilities for documenting requirements, evaluating integration landscapes, applying reference architectures and embedding integration governance and development standards.
-
-SAP Cloud Integration currently supports application-to-application, business-to-business and business-to-government integration across SAP and third-party systems, including mappings, prebuilt content and hybrid execution options.
-
-*Reviewed: July 2026. SAP Integration Suite capabilities, migration tools, packaging and supported deployment options can change. Transitional architecture decisions should be validated against the actual migration scope, SAP releases, business-process ownership and cutover constraints.*
-
-## Continue exploring
-
-- [Modern SAP Integrations: How to Choose Between APIs, Events, Files, Queues, and Mapping Strategies](/blog/modern-sap-integrations-how-to-choose-between-apis-events-files-queues/)
-- [Knowledge Atlas](/atlas/)
-- [SAP services](/services/)
-- Previous in the migration: [How to Design a Modern SAP Integration Architecture Without Creating a New Middleware Monolith](/blog/how-to-design-a-modern-sap-integration-architecture-without-creating-a/)
-- Next in the migration: [Centralized or Federated SAP Integration Architecture: How to Divide Ownership Without Creating Chaos](/blog/centralized-or-federated-sap-integration-architecture-how-to-divide/)
+*Product scope, July 2026. SAP Integration Suite capabilities, migration tools, packaging and supported deployment options can change. Transitional architecture decisions should be validated against the actual migration scope, SAP releases, business-process ownership and cutover constraints.*

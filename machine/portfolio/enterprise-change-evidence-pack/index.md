@@ -114,9 +114,9 @@ tags:
   <section class="research-canvas__method portfolio-case__run" aria-labelledby="case-run-title">
     <div><p class="research-canvas__eyebrow">Run locally</p><h2 id="case-run-title">Verify the retained pack first.</h2></div>
     <ol>
-      <li><span>01</span><strong>Clone</strong><p><code>git clone https://github.com/dkharlanau/dkharlanau.github.io.git</code></p></li>
-      <li><span>02</span><strong>Open the case</strong><p><code>cd dkharlanau.github.io/products/reference-cases/enterprise-change-evidence-pack</code></p></li>
-      <li><span>03</span><strong>Validate</strong><p><code>python3 validate.py</code></p></li>
+      <li><strong>Clone</strong><p><code>git clone https://github.com/dkharlanau/dkharlanau.github.io.git</code></p></li>
+      <li><strong>Open the case</strong><p><code>cd dkharlanau.github.io/products/reference-cases/enterprise-change-evidence-pack</code></p></li>
+      <li><strong>Validate</strong><p><code>python3 validate.py</code></p></li>
     </ol>
   </section>
 

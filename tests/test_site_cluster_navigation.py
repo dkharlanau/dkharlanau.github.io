@@ -1,3 +1,4 @@
+from html.parser import HTMLParser
 from pathlib import Path
 import re
 
@@ -23,40 +24,45 @@ def primary_urls(registry, locale="en"):
 
 def header_product_urls():
     html = HEADER_PATH.read_text(encoding="utf-8")
-    links = re.findall(r'<a href="([^"]+)" class="([^"]*nav-link[^"]*)"', html)
+    class HeaderLinks(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.hrefs = []
+
+        def handle_starttag(self, tag, attributes):
+            fields = dict(attributes)
+            classes = fields.get("class", "").split("{", 1)[0].split()
+            if tag == "a" and "nav-link" in classes and "nav-link--utility" not in classes:
+                self.hrefs.append(fields["href"])
+
+    parser = HeaderLinks()
+    parser.feed(html)
     result = []
-    for href, classes in links:
-        if "nav-link--utility" in classes:
-            continue
+    for href in parser.hrefs:
         relative = re.fullmatch(r"\{\{\s*'([^']+)'\s*\|\s*relative_url\s*\}\}", href)
         route = relative.group(1) if relative else href
         assert route.startswith("/"), f"Unresolved navigation URL: {href}"
         result.append(route)
     return result
 
-def footer_explore_urls():
-    html = FOOTER_PATH.read_text(encoding="utf-8")
-    match = re.search(
-        r'<nav class="portal-footer__nav"[^>]*>(.*?)</nav>',
-        html,
-        flags=re.DOTALL,
-    )
-    assert match, "Compact footer navigation was not found"
-    return [url for url in re.findall(r'<a href="([^"]+)"', match.group(1)) if url.startswith("/")]
-
-
 def test_primary_navigation_matches_cluster_registry():
-    registry = load_registry()
-    assert header_product_urls() == primary_urls(registry, "en")
-    # Footer is a supporting reference menu, not a second primary audience router.
-    assert set(footer_explore_urls()) == set(primary_urls(registry, "fallback"))
+    assert header_product_urls() == primary_urls(load_registry(), "en")
+
+
+def test_footer_links_to_site_information_on_every_page():
+    html = FOOTER_PATH.read_text(encoding="utf-8")
+    assert "{% include footer-usage.html %}" in html
+    html += (REPO_ROOT / "_includes/footer-usage.html").read_text(encoding="utf-8")
+    for route in ("/CITATION/", "/legal/privacy/", "/legal/terms-of-engagement/", "/legal/accessibility/"):
+        assert f'href="{route}"' in html
+    assert "unless page.home_locale" not in html
 
 
 def test_header_navigation_is_english_only():
     html = HEADER_PATH.read_text(encoding="utf-8")
     assert "page_locale" not in html
     assert "portal_nav." not in html
-    assert header_product_urls() == ["/learn/", "/knowledge/", "/about/"]
+    assert header_product_urls() == ["/learn/", "/knowledge/", "/cv/"]
 
 
 def test_primary_navigation_routes_are_owned_by_product_clusters():
@@ -91,7 +97,7 @@ def test_primary_navigation_has_unique_labels_and_routes():
         assert len(labels) == len(set(labels))
         assert len(urls) == len(set(urls))
     assert primary_urls(registry) == [
-        "/learn/", "/knowledge/", "/about/"
+        "/learn/", "/knowledge/", "/cv/"
     ]
 
 
@@ -130,3 +136,25 @@ def test_atlas_selected_page_metadata_can_resolve_every_card():
         assert error is None
         assert metadata.get("permalink") == route
         assert metadata.get("title") and metadata.get("description"), f"Empty Atlas card: {route}"
+
+
+def test_course_sequence_covers_every_lesson_and_module_once():
+    course = yaml.safe_load((REPO_ROOT / "_data/ai_course.yml").read_text())
+    modules = course["modules"]
+    lessons = course["lessons"]
+    slugs = [lesson["slug"] for lesson in lessons]
+    module_ids = [module["id"] for module in modules]
+    assert len(slugs) == len(set(slugs)) == 22
+    assert len(module_ids) == len(set(module_ids))
+    assert len({module["anchor"] for module in modules}) == len(modules)
+    assert list(dict.fromkeys(lesson["module"] for lesson in lessons)) == module_ids
+    assert [lesson["module"] for lesson in lessons] == sorted(lesson["module"] for lesson in lessons)
+    lesson_dir = REPO_ROOT / "labs/ai-ready/video-lessons"
+    for lesson in lessons:
+        metadata, _, error = parse_frontmatter(lesson_dir / (lesson["slug"] + ".md"))
+        assert error is None and metadata["layout"] == "course-lesson"
+        assert metadata["permalink"] == f"/labs/ai-ready/video-lessons/{lesson['slug']}/"
+        assert metadata["title"] and lesson["question"].strip()
+    implemented = {path.stem for path in lesson_dir.glob("*.md")
+                   if parse_frontmatter(path)[0].get("layout") == "course-lesson"}
+    assert set(slugs) == implemented

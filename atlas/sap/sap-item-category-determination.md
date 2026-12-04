@@ -30,7 +30,6 @@ subtitle: "The item category tells SAP how a sales document item should behave."
 sitemap: false
 author: Dzmitryi Kharlanau
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -47,14 +46,6 @@ author: Dzmitryi Kharlanau
     <p class="note-subtitle">The item category tells SAP how a sales document item should behave.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Order to cash</dd></div>
-      <div><dt>SAP area</dt><dd>SD item category</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until item-category claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <h2>One sales order can contain different kinds of items</h2>
@@ -94,6 +85,15 @@ author: Dzmitryi Kharlanau
       <li>SAP Help Portal — <a href="https://help.sap.com/docs/CP_SELF_BILLING/86e3607c4c1d43eca25d4c9433799c08/681ec48f6edf4d8c9f428f6b1489535a.html">Defining Sales Document Item Categories</a>.</li>
     </ul>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Order to cash</dd></div>
+      <div><dt>SAP area</dt><dd>SD item category</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

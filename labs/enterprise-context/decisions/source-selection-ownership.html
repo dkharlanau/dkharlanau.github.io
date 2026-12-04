@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Where Should Supplier Selection Logic Live? — SAP Procurement Decision Card"
+title: "Who owns supplier selection in SAP procurement?"
 description: "A SAP Lead decision model for placing supplier and source-of-supply logic in standard procurement objects, governance, or custom extensions."
 permalink: /labs/enterprise-context/decisions/source-selection-ownership/
 status: reviewed
@@ -24,16 +24,16 @@ entity_mentions:
   - "sap-procurement"
 semantic_links:
   - type: "parent_context"
-    title: "SAP Decision Cards — Enterprise Context Lab"
+    title: "SAP decision cards for logistics and integration"
     url: "/labs/enterprise-context/decisions/"
   - type: "same_domain"
-    title: "Subcontracting or Standard External Procurement? — SAP Procurement Decision Card"
+    title: "When does a purchase order need subcontracting?"
     url: "/labs/enterprise-context/decisions/subcontracting-vs-standard-procurement/"
   - type: "same_domain"
-    title: "Where Should Procurement Cost Ownership Live? — SAP Procurement Decision Card"
+    title: "Who owns a purchase order’s account assignment?"
     url: "/labs/enterprise-context/decisions/account-assignment-ownership/"
   - type: "same_domain"
-    title: "Which SAP Logistics Decisions Should AI Not Own? — Decision Card"
+    title: "Which SAP logistics decisions need human approval?"
     url: "/labs/enterprise-context/decisions/ai-logistics-boundary/"
   - type: "same_domain"
     title: "Where Should SAP Extension Logic Live? — Clean Core Decision Card"
@@ -55,19 +55,18 @@ source_links:
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/enterprise-context/">Enterprise Context</a></li><li><a href="/labs/enterprise-context/decisions/">Decision Cards</a></li><li aria-current="page">Supplier selection ownership</li></ol></nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Decision Card / Procurement</p>
-      <h1>Where should supplier<br />selection logic live?</h1>
+
+      <h1>Who owns supplier selection in SAP procurement?</h1>
       <p>A supplier field in a PO is an output of several business rules. I first decide which object should own the rule, then I decide whether an extension is needed.</p>
     </div>
-    <div class="research-canvas__signal">
-      <p>My default</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Standard sourcing</strong><small>Use the procurement model first</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Governed data</strong><small>Keep validity and ownership explicit</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Extension</strong><small>Add only for a real gap</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Decision notes</summary>
+      <div class="research-canvas__signal-line"><strong>Standard sourcing</strong><small>Use the procurement model first</small></div>
+      <div class="research-canvas__signal-line"><strong>Governed data</strong><small>Keep validity and ownership explicit</small></div>
+      <div class="research-canvas__signal-line"><strong>Extension</strong><small>Add only for a real gap</small></div>
       <em>Do not hide sourcing policy inside document exits.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -106,8 +105,8 @@ source_links:
   <section class="research-canvas__inventory" data-reveal>
     <header><p class="research-canvas__eyebrow">Scenario + evidence</p><h2>Connect the architecture choice to a real data problem.</h2></header>
     <div class="research-route-list">
-      <a href="/labs/enterprise-context/procurement/#source-determination"><span>DOMAIN</span><strong>Procurement source determination</strong><small>Reviewed model of source objects, validity, quotas, agreements, controls, and diagnostic sequence.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/reusable-data-procedures/cases/purchase-order-material-reconciliation/"><span>CASE</span><strong>Supplier-material reconciliation</strong><small>A synthetic Procurement case where supplier scope changes the key and a new mapping must pass human review before replay.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
+      <a href="/labs/enterprise-context/procurement/#source-determination"><span>DOMAIN</span><strong>Procurement source determination</strong><small>Reviewed model of source objects, validity, quotas, agreements, controls, and diagnostic sequence.</small></a>
+      <a href="/reusable-data-procedures/cases/purchase-order-material-reconciliation/"><span>CASE</span><strong>Supplier-material reconciliation</strong><small>A synthetic Procurement case where supplier scope changes the key and a new mapping must pass human review before replay.</small></a>
       <a href="/labs/enterprise-context/procurement/#sources"><span>EVID</span><strong>Primary procurement sources</strong><small>SAP Help references behind the reviewed Procurement model.</small><i class="material-symbols-outlined" aria-hidden="true">fact_check</i></a>
     </div>
   </section>

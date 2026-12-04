@@ -28,20 +28,19 @@ tags:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">SAP Sales / Master Data / MD.SD.CROSS</p>
+
       <h1>Cross-Selling</h1>
       <p>Cross-Selling helps the order taker offer a useful companion product at the moment a main product is entered. The main item stays in the order; SAP simply proposes related items that the user may add. Think “phone → case” or “printer → cable and toner”, not “replace one product with another”.</p>
       <a class="research-canvas__button" href="#runtime">Follow the runtime path <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal">
-      <p>Object profile</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>MD.SD.CROSS</strong><small>Catalogue ID</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>material-driven</strong><small>Trigger</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>condition technique</strong><small>Classic determination</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Object reference</summary>
+      <div class="research-canvas__signal-line"><strong>MD.SD.CROSS</strong><small>Catalogue ID</small></div>
+      <div class="research-canvas__signal-line"><strong>material-driven</strong><small>Trigger</small></div>
+      <div class="research-canvas__signal-line"><strong>condition technique</strong><small>Classic determination</small></div>
       <em>Main product → related-product proposal → optional user selection → normal Sales item processing.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__inventory" data-reveal>
@@ -93,13 +92,13 @@ tags:
       <h2>Do not memorize transactions first. Follow the determination chain.</h2>
       <p>Classic SAP S/4HANA Cross-Selling uses the condition technique together with a Cross-Selling profile. The profile controls how recommendations are determined and presented, while the condition setup resolves which related products belong to the triggering material.</p>
     </header>
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Define the determination key</h4><p>Choose which business fields should identify the relationship. A simple design may start from the entered material; a more specific design can include Sales context where the business needs different recommendations.</p></div>
-      <div><span>02</span><h4>Build the condition technique</h4><p>Maintain the condition table, access sequence and Cross-Selling determination scheme. This is the search logic SAP uses to find related products.</p></div>
-      <div><span>03</span><h4>Define the Cross-Selling profile</h4><p>The profile controls important runtime choices such as determination logic, pricing display, dialog behavior and whether availability should be checked for proposed items.</p></div>
-      <div><span>04</span><h4>Determine the profile</h4><p>Assign the profile through the relevant Sales area, document and customer procedure context. If the profile is not determined, correct relationship data alone will not produce the expected dialog.</p></div>
-      <div><span>05</span><h4>Maintain relationships and test</h4><p>In classic GUI landscapes, <strong>VB41</strong> is commonly used for Cross-Selling condition records. Enter the main material in the Sales order and prove that the expected proposals appear in the intended context.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Define the determination key</h3><p>Choose which business fields should identify the relationship. A simple design may start from the entered material; a more specific design can include Sales context where the business needs different recommendations.</p></li>
+      <li><h3>Build the condition technique</h3><p>Maintain the condition table, access sequence and Cross-Selling determination scheme. This is the search logic SAP uses to find related products.</p></li>
+      <li><h3>Define the Cross-Selling profile</h3><p>The profile controls important runtime choices such as determination logic, pricing display, dialog behavior and whether availability should be checked for proposed items.</p></li>
+      <li><h3>Determine the profile</h3><p>Assign the profile through the relevant Sales area, document and customer procedure context. If the profile is not determined, correct relationship data alone will not produce the expected dialog.</p></li>
+      <li><h3>Maintain relationships and test</h3><p>In classic GUI landscapes, <strong>VB41</strong> is commonly used for Cross-Selling condition records. Enter the main material in the Sales order and prove that the expected proposals appear in the intended context.</p></li>
+    </ol>
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">settings</span>
       <p><strong>Lead habit:</strong> treat transaction codes such as VB41 and the classic OV4x Customizing transactions as release-specific entry points. The reusable knowledge is the determination model: key → access → relationship → profile → dialog.</p>
@@ -112,12 +111,12 @@ tags:
       <h2>The main product triggers a recommendation, then ownership moves to normal Sales items.</h2>
       <p>During order entry the main product and Sales context can trigger related-product suggestions. The user can add a suggested product, but the original item remains. Once a suggestion becomes a document item, normal item-category, pricing, ATP, delivery, and billing logic take over.</p>
     </header>
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Start with the main product</h4><p>Confirm the product and Sales context that should trigger a recommendation.</p></div>
-      <div><span>02</span><h4>Read the assignment</h4><p>Check the maintained related products, profile, sequence, and other context used by the cross-selling design.</p></div>
-      <div><span>03</span><h4>Prove the suggestion</h4><p>Separate “no recommendation was produced” from “the user did not select it.” Those are different states.</p></div>
-      <div><span>04</span><h4>Hand off to Sales processing</h4><p>After a suggested product is added, troubleshoot its price, confirmation, delivery, or billing as a normal Sales item.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Start with the main product</h3><p>Confirm the product and Sales context that should trigger a recommendation.</p></li>
+      <li><h3>Read the assignment</h3><p>Check the maintained related products, profile, sequence, and other context used by the cross-selling design.</p></li>
+      <li><h3>Prove the suggestion</h3><p>Separate “no recommendation was produced” from “the user did not select it.” Those are different states.</p></li>
+      <li><h3>Hand off to Sales processing</h3><p>After a suggested product is added, troubleshoot its price, confirmation, delivery, or billing as a normal Sales item.</p></li>
+    </ol>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>
@@ -218,13 +217,13 @@ tags:
       <p class="research-canvas__eyebrow">Troubleshooting</p>
       <h2>Separate recommendation failure from item-processing failure.</h2>
     </header>
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Prove the trigger</h4><p>Is the expected main material really in the order, and is the test using the intended Sales area and document type?</p></div>
-      <div><span>02</span><h4>Prove profile determination</h4><p>Check the customer/document/Sales-area context that selects the Cross-Selling profile. A missing profile can look like missing master data.</p></div>
-      <div><span>03</span><h4>Prove the relationship</h4><p>Confirm the relevant condition record or relationship data, validity and access key. Test the same key that the order is actually using.</p></div>
-      <div><span>04</span><h4>Separate display from determination</h4><p>If the system found candidates but the dialog does not behave as expected, inspect profile settings such as dialog control and availability-check behavior.</p></div>
-      <div><span>05</span><h4>Stop at the ownership boundary</h4><p>If the suggested item is added successfully but later has the wrong price, confirmation, plant or delivery behavior, diagnose the normal Sales item. Cross-Selling has already finished its job.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Prove the trigger</h3><p>Is the expected main material really in the order, and is the test using the intended Sales area and document type?</p></li>
+      <li><h3>Prove profile determination</h3><p>Check the customer/document/Sales-area context that selects the Cross-Selling profile. A missing profile can look like missing master data.</p></li>
+      <li><h3>Prove the relationship</h3><p>Confirm the relevant condition record or relationship data, validity and access key. Test the same key that the order is actually using.</p></li>
+      <li><h3>Separate display from determination</h3><p>If the system found candidates but the dialog does not behave as expected, inspect profile settings such as dialog control and availability-check behavior.</p></li>
+      <li><h3>Stop at the ownership boundary</h3><p>If the suggested item is added successfully but later has the wrong price, confirmation, plant or delivery behavior, diagnose the normal Sales item. Cross-Selling has already finished its job.</p></li>
+    </ol>
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">troubleshoot</span>
       <p><strong>Useful split:</strong> “SAP did not propose the product” and “SAP proposed it, but the new line behaves incorrectly” are two different incidents with different owners.</p>

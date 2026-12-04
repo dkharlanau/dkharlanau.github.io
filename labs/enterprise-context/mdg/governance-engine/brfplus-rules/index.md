@@ -7,14 +7,24 @@ status: needs_verification
 verified: false
 robots: noindex,follow
 sitemap: false
-last_modified_at: 2026-08-16
+last_modified_at: 2026-12-03
 hide_global_cta: true
 tags: [sap, mdg, brfplus, workflow, validation, derivation]
+lab_contents:
+  - {id: five-rule-classes, label: "Five rule classes"}
+  - {id: rule-record, label: "Rule record"}
+  - {id: example-material-plant-validation, label: "Example: Material plant validation"}
+  - {id: example-supplier-bank-change, label: "Example: supplier bank change"}
+  - {id: workflow-regression-pack, label: "Workflow regression pack"}
+  - {id: anti-patterns, label: "Anti-patterns"}
+  - {id: machine-readable-model, label: "Machine-readable model"}
 ---
 
 # SAP MDG BRFplus Rule Catalog
 
 BRFplus is powerful, which is exactly why I do not put every business rule into one heroic decision table.
+
+{% include lab-contents.html %}
 
 For MDG rule-based workflow, SAP uses BRFplus decisions to determine change-request status, the next step and expected agents. That is a workflow responsibility. Data validation and derivation have different responsibilities and should stay visible as separate rule classes.
 
@@ -83,6 +93,8 @@ Change classification
 ```
 
 Here workflow routing and data validation are connected, but they are not the same rule.
+
+Test the rule with a complete plant extension and with the same extension missing one prerequisite. In the second case, verify that the request stops at the intended validation step and that the requester sees which field to fix.
 
 ## Workflow regression pack
 

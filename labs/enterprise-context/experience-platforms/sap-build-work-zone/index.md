@@ -1,13 +1,13 @@
 ---
 layout: default
-title: "SAP Build Work Zone — Enterprise Context Lab"
+title: "SAP Build Work Zone for enterprise applications"
 description: "Learn SAP Build Work Zone: system class, goals, editions, Fiori and SAP Start boundaries, federation, identity, tasks, Joule, and Lead design."
 permalink: /labs/enterprise-context/experience-platforms/sap-build-work-zone/
 status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-09-23
+last_modified_at: 2026-12-03
 last_reviewed: 2026-09-23
 publication_wave: "sap-experience-review-2026-09"
 review_method: "current SAP Build Work Zone, Fiori My Home, mobile, Responsibility Management, Situation Handling, workflow, and SAP Task Center primary sources + architecture-boundary review"
@@ -34,22 +34,22 @@ primary_topic: "sap-integration"
 ai_sidecar: "/ai/pages/labs--enterprise-context--experience-platforms--sap-build-work-zone.json"
 semantic_links:
   - type: "parent_context"
-    title: "Experience Platforms — Enterprise Context Lab"
+    title: "Experience platforms in an SAP landscape"
     url: "/labs/enterprise-context/experience-platforms/"
   - type: "integrates_with"
-    title: "Integration Operations & Recovery — Enterprise Context Lab"
+    title: "SAP Integration Troubleshooting: IDocs and RFC Queues"
     url: "/labs/enterprise-context/integration-operations/"
   - type: "integrates_with"
-    title: "SAP Integration Architecture — Logistics, Events and Data Distribution"
+    title: "SAP enterprise integration patterns"
     url: "/labs/enterprise-context/integrations/"
   - type: "integrates_with"
     title: "SAP Data Migration and Controlled Bulk Loading"
     url: "/labs/enterprise-context/integrations/data-migration/"
   - type: "integrates_with"
-    title: "SAP DRF — Data Replication Framework"
+    title: "Replicating SAP master data with DRF"
     url: "/labs/enterprise-context/integrations/drf/"
   - type: "integrates_with"
-    title: "SAP Sales Integration Map — IDocs, APIs, Events and Handoffs"
+    title: "Integrating SAP sales with IDocs, APIs and events"
     url: "/labs/enterprise-context/sales-processes/integrations/"
 source_links:
   - title: "SAP Build Work Zone, standard edition"
@@ -86,20 +86,19 @@ source_links:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Experience Platforms / SAP Build Work Zone</p>
-      <h1>One front door.<br />Many systems behind it.</h1>
+
+      <h1>SAP Build Work Zone for enterprise applications</h1>
       <p>{{ graph.summary }}</p>
-      <a class="research-canvas__button" href="#system-class">Start with the system class <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
+      <a class="research-canvas__button" href="#system-class">Explore the product scope</a>
     </div>
-    <div class="research-canvas__signal" aria-label="Work Zone mental model">
-      <p>Remember this</p>
+    <details class="research-canvas__signal lab-reference"><summary>Remember this</summary>
       <div class="research-canvas__signal-line"><span>CLASS</span><strong>Experience</strong><small>Cross-solution user layer</small></div>
       <div class="research-canvas__signal-line"><span>STD</span><strong>Access</strong><small>Access + compose</small></div>
       <div class="research-canvas__signal-line"><span>ADV</span><strong>Workplace</strong><small>Access + collaborate</small></div>
       <em>Workplace ≠ business truth.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -362,7 +361,7 @@ source_links:
     <header><p class="research-canvas__eyebrow">Memory anchors</p><h2>If you remember seven lines, remember these.</h2></header>
     <div class="research-route-list">
       {% for item in graph.memory_anchors %}
-      <a href="#memory"><span>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span><strong>{{ item }}</strong><small>Use the sentence as a boundary check, then explain the reason in your own words.</small><i class="material-symbols-outlined" aria-hidden="true">memory</i></a>
+      <a href="#memory"><strong>{{ item }}</strong><small>Use the sentence as a boundary check, then explain the reason in your own words.</small><i class="material-symbols-outlined" aria-hidden="true">memory</i></a>
       {% endfor %}
     </div>
   </section>

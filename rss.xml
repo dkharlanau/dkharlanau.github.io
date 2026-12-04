@@ -13,11 +13,17 @@ sitemap: false
     <atom:link href="{{ page.url | absolute_url }}" rel="self" type="application/rss+xml" />
     <atom:link href="{{ '/feed.xml' | absolute_url }}" rel="alternate" type="application/atom+xml" />
     {% assign publications = site.blog | where: 'verified', true | where: 'status', 'reviewed' %}
-    {% assign entries = publications | concat: site.data.changelog.entries | sort: 'date' | reverse %}
-    {% for entry in entries limit: 30 %}
+    {% assign recent_posts = '' | split: ',' %}
+    {% assign publications = publications | sort: 'date' | reverse %}
+    {% for entry in publications %}
+      {% unless entry.robots contains 'noindex' or entry.sitemap == false %}
+        {% assign recent_posts = recent_posts | push: entry %}
+        {% if recent_posts.size >= 30 %}{% break %}{% endif %}
+      {% endunless %}
+    {% endfor %}
+    {% assign entries = recent_posts | concat: site.data.changelog.entries | sort_natural: 'date' | reverse %}
+    {% for entry in entries %}
       {% if entry.collection == 'blog' %}
-        {% unless entry.robots contains 'noindex' %}
-          {% unless entry.sitemap == false %}
     <item>
       <title>{{ entry.title | xml_escape }}</title>
       <link>{{ entry.url | absolute_url }}</link>
@@ -25,8 +31,6 @@ sitemap: false
       <pubDate>{{ entry.date | date_to_rfc822 }}</pubDate>
       <description>{{ entry.description | default: entry.excerpt | strip_html | normalize_whitespace | xml_escape }}</description>
     </item>
-          {% endunless %}
-        {% endunless %}
       {% else %}
     <item>
       <title>{{ entry.title | xml_escape }}</title>

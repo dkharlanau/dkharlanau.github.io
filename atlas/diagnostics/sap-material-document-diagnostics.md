@@ -28,8 +28,8 @@ related:
   - /atlas/diagnostics/sap-reservation-diagnostics/
 robots: index,follow
 sitemap: true
+last_modified_at: 2026-12-03
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -47,17 +47,10 @@ sitemap: true
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Inventory / Logistics</dd></div>
-      <div><dt>SAP area</dt><dd>MM inventory management</dd></div>
-      <div><dt>Indexing</dt><dd>Index, reviewed</dd></div>
-    </dl>
-  </aside>
-
   <div class="note-body">
     <h2>First ask what should have happened to stock</h2>
     <p>A material document records a goods movement, but the support problem usually lives one level above it. Perhaps stock should have been received, transferred, issued, returned, or reversed. Perhaps the user expected an accounting document, PO-history update, reservation consumption, or delivery status change.</p>
+    <p>Suppose an operator reports that stock fell twice for one issue. Read the material document items for the unit, quantity, posting date and reversal reference before comparing the stock balance. <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/91b21005dded4984bcccf4a69ae1300c/8c451658745b1f60e10000000a44147b.html">Material Document Items</a>.</p>
     <p>Define that expected business result first. Then use the material document to prove what SAP actually recorded.</p>
 
     <h2>Separate the common cases</h2>
@@ -104,6 +97,15 @@ sitemap: true
     <h2>The useful end state</h2>
     <p>A material-document diagnosis should tell a simple story: what business event occurred, what SAP recorded, where stock and value moved, and which later documents depend on that result. Once that story is clear, the correction is usually much less mysterious and much less dangerous.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Inventory / Logistics</dd></div>
+      <div><dt>SAP area</dt><dd>MM inventory management</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related Atlas Pages</h2>

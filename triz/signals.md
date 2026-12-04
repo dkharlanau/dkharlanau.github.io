@@ -25,9 +25,9 @@ tags: [triz, ai, agents, mcp, a2a, process-intelligence, observability]
     </div>
     <div class="research-canvas__signal" aria-label="Signal review date">
       <p>Signal snapshot</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>2026-08-15</strong><small>Reviewed</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>6</strong><small>Signals tracked</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Dated</strong><small>Not framework law</small></div>
+      <div class="research-canvas__signal-line"><strong>2026-08-15</strong><small>Reviewed</small></div>
+      <div class="research-canvas__signal-line"><strong>6</strong><small>Signals tracked</small></div>
+      <div class="research-canvas__signal-line"><strong>Dated</strong><small>Not framework law</small></div>
       <em>Fast-moving details should be checked again before implementation.</em>
     </div>
   </header>

@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "SAP S/4HANA 2025 Release Readiness Playbook"
+title: "Checking feature availability in SAP S/4HANA 2025"
 description: "A practical SAP Lead playbook for checking whether an S/4HANA 2025 feature is released, supported, convertible, and safe to design around."
 permalink: /labs/enterprise-context/release-readiness/
 status: reviewed
@@ -25,17 +25,17 @@ entity_mentions:
   - "advanced-atp"
   - "sap-integration"
 semantic_links:
-  - type: "related_topic"
-    title: "SAP Decision Cards — Enterprise Context Lab"
+  - type: "integrates_with"
+    title: "SAP decision cards for logistics and integration"
     url: "/labs/enterprise-context/decisions/"
   - type: "same_domain"
-    title: "SAP Testing Strategy for S/4HANA Delivery"
+    title: "Testing an SAP S/4HANA change"
     url: "/labs/enterprise-context/testing/"
   - type: "same_domain"
-    title: "SAP Performance and Technical Operations — Practical S/4HANA Troubleshooting"
+    title: "Diagnosing performance in SAP S/4HANA"
     url: "/labs/enterprise-context/performance/"
   - type: "parent_context"
-    title: "Labs — SAP Enterprise, Assurance, AI, Interview and Assessment"
+    title: "SAP and AI learning labs"
     url: "/labs/"
   - type: "related_topic"
     title: "STO or Intercompany Sales? — SAP Logistics Decision Card"
@@ -50,27 +50,26 @@ semantic_links:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Enterprise Context / Lead playbook</p>
-      <h1>The feature exists.<br />Can we actually use it?</h1>
+
+      <h1>Checking feature availability in SAP S/4HANA 2025</h1>
       <p>A strong SAP Lead separates product capability from release support, conversion readiness, and integration impact. This page uses SAP S/4HANA 2025 on-premise as the working example.</p>
       <a class="research-canvas__button" href="#five-gates">Run the five-gate check <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Release readiness model">
-      <p>Lead answer pattern</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Product</strong><small>Which deployment and release?</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Support</strong><small>What is released now?</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Path</strong><small>Can this system get there?</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Example answer</summary>
+      <div class="research-canvas__signal-line"><strong>Product</strong><small>Which deployment and release?</small></div>
+      <div class="research-canvas__signal-line"><strong>Support</strong><small>What is released now?</small></div>
+      <div class="research-canvas__signal-line"><strong>Path</strong><small>Can this system get there?</small></div>
       <em>Last reviewed 2026-09-04 · restriction notes can change after release.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
     <span class="material-symbols-outlined" aria-hidden="true">warning</span>
     <p><strong>The trap is simple:</strong> “I can switch it on” is not the same as “SAP released and supports this design.”</p>
     <p><strong>Scope matters:</strong> SAP Note 3549655 is for SAP S/4HANA 2025 on-premise. SAP points Private Edition 2025 to a different restriction note, 3659273. Do not mix deployment models.</p>
-    <a href="/labs/enterprise-context/deployment-models/">Compare deployment models <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/enterprise-context/deployment-models/">Compare deployment models</a>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>
@@ -80,9 +79,9 @@ semantic_links:
       <p>Teams often answer the first question and assume the other two are also green. That is where avoidable project risk starts.</p>
     </header>
     <div class="research-route-list">
-      <a href="https://me.sap.com/notes/3493301" target="_blank" rel="noopener"><span>01</span><strong>Does the product have the capability?</strong><small>Start with release information and feature scope. This tells you what exists in the product family.</small><i class="material-symbols-outlined" aria-hidden="true">inventory_2</i></a>
-      <a href="https://me.sap.com/notes/3549655" target="_blank" rel="noopener"><span>02</span><strong>Is this exact use released without a blocking restriction?</strong><small>Check the restriction note and the application-specific note for your release and feature package stack.</small><i class="material-symbols-outlined" aria-hidden="true">policy</i></a>
-      <a href="https://help.sap.com/doc/2b87656c4eee4284a5eb8976c0fe88fc/2025/en-US/CONV_OP2025.pdf" target="_blank" rel="noopener"><span>03</span><strong>Can the current customer system reach that target safely?</strong><small>Now check source release, add-ons, Business Functions, simplification items, custom code, and data consistency.</small><i class="material-symbols-outlined" aria-hidden="true">conversion_path</i></a>
+      <a href="https://me.sap.com/notes/3493301" target="_blank" rel="noopener"><strong>Does the product have the capability?</strong><small>Start with release information and feature scope. This tells you what exists in the product family.</small><i class="material-symbols-outlined" aria-hidden="true">inventory_2</i></a>
+      <a href="https://me.sap.com/notes/3549655" target="_blank" rel="noopener"><strong>Is this exact use released without a blocking restriction?</strong><small>Check the restriction note and the application-specific note for your release and feature package stack.</small><i class="material-symbols-outlined" aria-hidden="true">policy</i></a>
+      <a href="https://help.sap.com/doc/2b87656c4eee4284a5eb8976c0fe88fc/2025/en-US/CONV_OP2025.pdf" target="_blank" rel="noopener"><strong>Can the current customer system reach that target safely?</strong><small>Now check source release, add-ons, Business Functions, simplification items, custom code, and data consistency.</small><i class="material-symbols-outlined" aria-hidden="true">conversion_path</i></a>
     </div>
   </section>
 
@@ -93,11 +92,11 @@ semantic_links:
       <p>This is the reusable assessment and project pattern.</p>
     </div>
     <ol>
-      <li><span>01</span><strong>Deployment</strong><p>On-premise, Private Edition, or Public Edition? Use the correct documentation set.</p></li>
-      <li><span>02</span><strong>Release + FPS</strong><p>Confirm the exact target release and feature package stack. Restrictions can be FPS-specific.</p></li>
-      <li><span>03</span><strong>Restriction</strong><p>Read the general restriction note and the application-specific note. “Technically possible” is not enough.</p></li>
-      <li><span>04</span><strong>Conversion</strong><p>Check Business Functions, add-ons, simplification items, data prerequisites, and custom code.</p></li>
-      <li><span>05</span><strong>Landscape</strong><p>Check interfaces, extensions, external systems, security, operations, and regression impact.</p></li>
+      <li><strong>Deployment</strong><p>On-premise, Private Edition, or Public Edition? Use the correct documentation set.</p></li>
+      <li><strong>Release + FPS</strong><p>Confirm the exact target release and feature package stack. Restrictions can be FPS-specific.</p></li>
+      <li><strong>Restriction</strong><p>Read the general restriction note and the application-specific note. “Technically possible” is not enough.</p></li>
+      <li><strong>Conversion</strong><p>Check Business Functions, add-ons, simplification items, data prerequisites, and custom code.</p></li>
+      <li><strong>Landscape</strong><p>Check interfaces, extensions, external systems, security, operations, and regression impact.</p></li>
     </ol>
   </section>
 
@@ -182,9 +181,9 @@ semantic_links:
       <p>SAP Note 3549655 explicitly says it can change and records important changes after the S/4HANA 2025 release. Re-check it at architecture freeze, conversion planning, regression planning, and before go-live.</p>
     </header>
     <div class="research-route-list">
-      <a href="https://me.sap.com/notes/3549655" target="_blank" rel="noopener"><span>01</span><strong>Restriction Note 3549655</strong><small>General and application-area restrictions for SAP S/4HANA 2025 on-premise.</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
-      <a href="https://me.sap.com/notes/3493301" target="_blank" rel="noopener"><span>02</span><strong>Release Information Note 3493301</strong><small>Release-level information for SAP S/4HANA 2025.</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
-      <a href="https://help.sap.com/doc/2b87656c4eee4284a5eb8976c0fe88fc/2025/en-US/CONV_OP2025.pdf" target="_blank" rel="noopener"><span>03</span><strong>Conversion Guide for SAP S/4HANA 2025</strong><small>Conversion process, Maintenance Planner, Readiness Check, SI-Check, and other preparation activities.</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
+      <a href="https://me.sap.com/notes/3549655" target="_blank" rel="noopener"><strong>Restriction Note 3549655</strong><small>General and application-area restrictions for SAP S/4HANA 2025 on-premise.</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
+      <a href="https://me.sap.com/notes/3493301" target="_blank" rel="noopener"><strong>Release Information Note 3493301</strong><small>Release-level information for SAP S/4HANA 2025.</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
+      <a href="https://help.sap.com/doc/2b87656c4eee4284a5eb8976c0fe88fc/2025/en-US/CONV_OP2025.pdf" target="_blank" rel="noopener"><strong>Conversion Guide for SAP S/4HANA 2025</strong><small>Conversion process, Maintenance Planner, Readiness Check, SI-Check, and other preparation activities.</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
       <a href="/lab/"><span>CAREER</span><strong>Back to Career Lab</strong><small>Use this page as a Lead-level architecture and transformation skill: prove support before committing to a solution.</small><i class="material-symbols-outlined" aria-hidden="true">school</i></a>
     </div>
   </section>

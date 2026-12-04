@@ -1,13 +1,13 @@
 ---
 layout: default
-title: "SAP ATP and aATP — Product Availability, Prioritization and Reconfirmation"
-description: "A practical SAP S/4HANA guide to classic ATP and advanced ATP: control chain, scope of check, confirmations, Product Allocation, Supply Protection, Backorder Processing, alternatives and troubleshooting."
+title: "Availability checks in SAP S/4HANA"
+description: "Trace an SAP availability check for one order item. Compare the checking rule, stock and requirements behind the confirmed date and quantity."
 permalink: /labs/enterprise-context/atp/
 status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-10-01
+last_modified_at: 2026-12-03
 hide_global_cta: true
 enterprise_context_graph: true
 tags:
@@ -37,22 +37,22 @@ entity_mentions:
   - "sap-sales"
 semantic_links:
   - type: "used_by"
-    title: "Sales Order Decision Map — Enterprise Context Lab"
+    title: "How an SAP sales order is processed"
     url: "/labs/enterprise-context/sales-order/"
   - type: "integrates_with"
-    title: "Production Planning & Execution — Enterprise Context Lab"
+    title: "Production planning and execution in SAP S/4HANA"
     url: "/labs/enterprise-context/production/"
   - type: "integrates_with"
-    title: "Inventory Management — Enterprise Context Lab"
+    title: "Inventory movements and stock in SAP S/4HANA"
     url: "/labs/enterprise-context/inventory-management/"
   - type: "diagnose_with"
-    title: "SAP Sales Diagnostic Casebook — Enterprise Context Lab"
+    title: "Tracing a failed SAP sales order"
     url: "/labs/enterprise-context/sales-diagnostics/"
   - type: "related_topic"
-    title: "Who Should Own Scarce-Supply Priority in aATP? — Decision Card"
+    title: "Who sets supply priorities in SAP aATP?"
     url: "/labs/enterprise-context/decisions/aatp-prioritization/"
   - type: "related_topic"
-    title: "Sales Billing — Enterprise Context Lab"
+    title: "Tracing a delivery into SAP billing"
     url: "/labs/enterprise-context/billing/"
 source_links:
   - title: "Controlling the Availability Check"
@@ -92,20 +92,19 @@ source_links:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Sales / availability promise</p>
-      <h1>ATP answers a promise question.<br />It does not show a stock snapshot.</h1>
-      <p>A sales order asks whether a quantity can be confirmed for a date. SAP answers that question from the requirement context, scheduling, the configured scope of check, relevant supply and demand, and any active advanced ATP policy. Physical stock is only one input.</p>
+
+      <h1>Availability checks in SAP S/4HANA</h1>
+      <p>Stock can be on hand while a customer order has no confirmed quantity. Trace what the availability check counted for the material, plant and requested date.</p>
       <a class="research-canvas__button" href="#atp-memory">Build the promise <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="ATP summary">
-      <p>Useful distinction</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>PAC</strong><small>Can we confirm?</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Policy</strong><small>Who may consume scarce supply?</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Recheck</strong><small>Who keeps the confirmation later?</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Useful distinction</summary>
+      <div class="research-canvas__signal-line"><strong>PAC</strong><small>Can we confirm?</small></div>
+      <div class="research-canvas__signal-line"><strong>Policy</strong><small>Who may consume scarce supply?</small></div>
+      <div class="research-canvas__signal-line"><strong>Recheck</strong><small>Who keeps the confirmation later?</small></div>
       <em>Quantity + date + policy + later changes</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -176,6 +175,7 @@ source_links:
     <p>The sales document provides the requirement and its business context. Scheduling matters because the requested delivery date is not automatically the same date on which material must be available. PAC can perform backward and forward scheduling when it searches for a confirmation.</p>
 
     <p>The availability scope is equally important. In current SAP S/4HANA documentation, the checking rule and checking group work together to determine which supply and demand elements are considered. The same physical inventory can therefore produce different confirmation results when the check context differs.</p>
+    <p><a href="#study-case-title">Try the 40-unit availability example</a></p>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>
@@ -739,7 +739,7 @@ source_links:
   <section class="research-canvas__boundary" data-reveal>
     <span class="material-symbols-outlined" aria-hidden="true">conversion_path</span>
     <p><strong>Boundary with fulfillment:</strong> ATP proves a promise, not delivery completion. A confirmed quantity can still meet problems in shipping, warehouse execution, transportation, credit, compliance or another downstream control. Keep the availability decision and the execution decision separate.</p>
-    <a href="/labs/enterprise-context/shipping/">Continue to Shipping <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/enterprise-context/shipping/">Continue to Shipping</a>
   </section>
 
   <section class="research-canvas__inventory" id="evidence" data-reveal>

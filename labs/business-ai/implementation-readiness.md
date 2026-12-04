@@ -1,13 +1,13 @@
 ---
 layout: default
-title: "AI Implementation Readiness — Evals, Safeguards, Observability, Release and Rollback"
+title: "Is an AI workflow ready for release?"
 description: "A practical enterprise AI implementation readiness framework covering evals, safeguards, traces, logs, monitoring, release, rollback, ownership, and improvement loops."
 permalink: /labs/business-ai/implementation-readiness/
 status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-09-24
+last_modified_at: 2026-12-03
 last_reviewed: 2026-09-24
 hide_global_cta: true
 publication_wave: "business-ai-fluency-implementation-readiness-01"
@@ -39,19 +39,19 @@ semantic_links:
     title: "Business AI Lab — Processes, Patterns, Technologies, Evidence"
     url: "/labs/business-ai/"
   - type: "same_domain"
-    title: "Document-to-ERP AI Pilot — From PDF to Controlled Transaction"
+    title: "From a supplier PDF to an ERP transaction"
     url: "/labs/business-ai/document-to-erp-ai/"
   - type: "same_domain"
-    title: "ERP Agent Gateway Pilot — Safe AI Tool Access to Enterprise Systems"
+    title: "Controlling access to ERP tools for AI agents"
     url: "/labs/business-ai/erp-agent-gateway/"
   - type: "same_domain"
-    title: "Business AI Glossary — Plain Language for Discovery, Architecture, Governance and Delivery"
+    title: "Business AI glossary"
     url: "/labs/business-ai/glossary/"
   - type: "same_domain"
-    title: "AI Governance and Data Boundaries — Ownership, Access, Action Risk and Validation"
+    title: "Data access and decision ownership in AI workflows"
     url: "/labs/business-ai/governance-data-boundaries/"
   - type: "same_domain"
-    title: "AI Model Selection — Model Classes, Context, Latency, Cost and Evals"
+    title: "Choosing an AI model for a business workflow"
     url: "/labs/business-ai/model-selection/"
 # ai-discovery-managed:end
 ---
@@ -60,21 +60,19 @@ semantic_links:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Business AI / implementation readiness</p>
-      <h1>A demo proves possibility.<br />A release needs evidence.</h1>
-      <p>A production decision is not about whether the model can produce a good answer once. It is about whether the whole workflow behaves well enough under real inputs, real permissions, real failures, and real operating pressure — and whether the team can contain the damage when it does not.</p>
+      <h1>Is an AI workflow ready for release?</h1>
+      <p>A pilot can answer a question correctly and still fail when permissions change or inputs go missing. Work through these problems before assigning ownership for a live release.</p>
       <a class="research-canvas__button" href="#readiness-model">Open the readiness model <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Implementation readiness sequence">
-      <p>Release logic</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Prove</strong><small>Expected behavior</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Limit</strong><small>Authority and exposure</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Observe</strong><small>Real execution evidence</small></div>
-      <div class="research-canvas__signal-line"><span>04</span><strong>Recover</strong><small>Fallback and rollback</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Release logic</summary>
+      <div class="research-canvas__signal-line"><strong>Prove</strong><small>Expected behavior</small></div>
+      <div class="research-canvas__signal-line"><strong>Limit</strong><small>Authority and exposure</small></div>
+      <div class="research-canvas__signal-line"><strong>Observe</strong><small>Real execution evidence</small></div>
+      <div class="research-canvas__signal-line"><strong>Recover</strong><small>Fallback and rollback</small></div>
       <em>Production readiness belongs to the workflow, not to the model in isolation.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal aria-label="Implementation readiness principle">
@@ -131,6 +129,7 @@ semantic_links:
       <p><strong>Useful evaluation contract:</strong> scenario → expected behavior → observable result → review method → release consequence.</p>
       <p>A metric without a decision rule is monitoring. A metric that changes whether the release proceeds is a control.</p>
     </div>
+    <p><a href="#study-case-title">Evaluate the results of a 100-task pilot</a></p>
   </section>
 
   <section class="research-canvas__inventory" id="output-risk" data-reveal>

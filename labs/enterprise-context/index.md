@@ -1,13 +1,13 @@
 ---
 layout: default
-title: "Enterprise Context Lab — Process, Data, Rules and AI Reasoning"
-description: "A source-tracked enterprise context graph connecting SAP processes, data, rules, integrations, failures, KPIs, tests, and architecture reasoning."
+title: "SAP logistics, master data and integration"
+description: "Follow a sales order, a material or a customer record through SAP S/4HANA. Explore how documents, master data and system handoffs affect the business outcome."
 permalink: /labs/enterprise-context/
 status: draft
 verified: false
 robots: noindex,follow
 sitemap: false
-last_modified_at: 2026-09-03
+last_modified_at: 2026-12-03
 hide_global_cta: true
 tags:
   - sap
@@ -27,52 +27,42 @@ tags:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Enterprise Context Lab / {{ lab.version }}</p>
-      <h1>{{ lab.model_name }}</h1>
-      <p>{{ lab.purpose }}</p>
-      <a class="research-canvas__button" href="#lab-model">See the working model <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
+      <h1>SAP logistics, master data and integration</h1>
+      <p>A delivery can stall after the sales order is saved. Follow the <a href="/labs/enterprise-context/sales-order/">sales order</a>, check the <a href="/labs/enterprise-context/business-partner/">customer’s Business Partner data</a> or trace the call between systems. Each guide points to the document or field to check next.</p>
+      <a class="research-canvas__button" href="#lab-model">Browse the process guides</a>
     </div>
     <figure class="system-opening-visual">
       <img src="/assets/img/systems/erp-document-flow-journal.webp" alt="An ERP operating flow connecting demand, documents, availability and master-data checks, warehouse execution, and a completed delivery." width="1728" height="1081" decoding="async" fetchpriority="high" />
       <figcaption>Enterprise context as a traceable path from business signal to operating outcome.</figcaption>
     </figure>
-    <div class="research-canvas__signal" aria-label="Lab status">
-      <p>Research status</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ lab.first_vertical.gates_complete }}/{{ lab.first_vertical.gates_total }}</strong><small>First-topic gates</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ schema.node_types | size }}</strong><small>Node types</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>{{ schema.edge_types | size }}</strong><small>Edge types</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>About the Enterprise Context Graph</summary>
+      <p>{{ lab.model_name | escape }} · version {{ lab.version | escape }}</p>
+      <div class="research-canvas__signal-line"><strong>{{ lab.first_vertical.gates_complete }}/{{ lab.first_vertical.gates_total }}</strong><small>First-topic gates</small></div>
+      <div class="research-canvas__signal-line"><strong>{{ schema.node_types | size }}</strong><small>Node types</small></div>
+      <div class="research-canvas__signal-line"><strong>{{ schema.edge_types | size }}</strong><small>Edge types</small></div>
       <em>Last reviewed together {{ lab.last_reviewed_together_at }} · updated {{ lab.updated_at }}</em>
-    </div>
+    </details>
   </header>
-
-  <section class="research-canvas__boundary" data-reveal>
-    <span class="material-symbols-outlined" aria-hidden="true">account_tree</span>
-    <p><strong>Problem:</strong> SAP knowledge is usually scattered across processes, data, products, integrations, and operational evidence.</p>
-    <p><strong>Pages are projections, structured data is the contract.</strong> The lab separates business domains, industries, deployment models, applications, AI components, facts, judgment, and evidence.</p>
-    <a href="/labs/enterprise-context/deployment-models/">Compare Public, Private, and On-Premise <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
-  </section>
 
   <section class="research-canvas__inventory" id="lab-model" data-reveal>
     <header>
-      <p class="research-canvas__eyebrow">Context model</p>
-      <h2>Connect the business question to the evidence path.</h2>
-      <p>The target is not a catalogue of SAP terms. The target is a typed path from business capability and process to data, rules, integrations, operational failure, business impact, and tests.</p>
+      <h2>How SAP processes fit together</h2>
+      <p>Use the process maps to trace an order or material across teams. <a href="/labs/enterprise-context/deployment-models/">Compare deployment models</a> if your system uses a different edition.</p>
     </header>
 
     <div class="research-route-list">
-      <a href="/labs/enterprise-context/domains/"><span>01</span><strong>Business Domain → Industry → Deployment</strong><small>Who owns the outcome, what industry changes, and which S/4HANA operating model constrains the design.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/labs/enterprise-context/model/"><span>02</span><strong>Capability → Process → Step</strong><small>Where the activity sits in the business flow and which process variant is in scope.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/labs/enterprise-context/model/"><span>03</span><strong>Object → Attribute → Rule</strong><small>Which business objects and data concepts participate, and which determination or validation logic uses them.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/labs/enterprise-context/model/"><span>04</span><strong>Integration → Failure → KPI → Test</strong><small>How a dependency crosses systems, how it can fail, what outcome it affects, and how the relationship is tested.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
+      <a href="/labs/enterprise-context/domains/"><strong>Business domains and deployment models</strong><small>Who owns the outcome, what industry changes, and which S/4HANA operating model constrains the design.</small></a>
+      <a href="/labs/enterprise-context/model/"><strong>Process steps and capabilities</strong><small>Where the activity sits in the business flow and which process variant is in scope.</small></a>
+      <a href="/labs/enterprise-context/model/"><strong>Master data and determination rules</strong><small>Which business objects and data concepts participate, and which determination or validation logic uses them.</small></a>
+      <a href="/labs/enterprise-context/model/"><strong>Interface failures and diagnostics</strong><small>How a dependency crosses systems, how it can fail, what outcome it affects, and how the relationship is tested.</small></a>
     </div>
   </section>
 
   <section class="research-canvas__inventory" id="lead-playbooks" data-reveal>
     <header>
-      <p class="research-canvas__eyebrow">Lead playbooks</p>
-      <h2>Move from architecture to evidence.</h2>
+      <h2>Testing and troubleshooting guides</h2>
       <p>These playbooks are designed for the questions that appear after the solution diagram is finished: how do we prove the change, diagnose failure, operate integrations, and make a release decision?</p>
     </header>
     <div class="research-route-list">
@@ -85,8 +75,7 @@ tags:
 
   <section class="research-canvas__inventory" data-reveal>
     <header>
-      <p class="research-canvas__eyebrow">Research topics</p>
-      <h2>Depth comes before coverage.</h2>
+      <h2>Research topics</h2>
       <p>Each topic passes the same seven gates so research status is explicit rather than represented by a decorative percentage.</p>
     </header>
 

@@ -28,7 +28,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -44,14 +43,6 @@ sitemap: false
     <p class="note-subtitle">A Business Partner that fails to replicate from MDG to S/4 — or replicates with missing roles and data — often blocks sales orders, deliveries, invoices, and payments downstream.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Master data governance</dd></div>
-      <div><dt>SAP area</dt><dd>BP / MDG / replication</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until scenario claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <h2>Business pain</h2>
@@ -151,6 +142,15 @@ sitemap: false
     <h2>Verification status and limitations</h2>
     <p>This scenario is a structured working hypothesis based on operational patterns observed in SAP AMS support. Specific cost figures, transaction behavior, and configuration details vary by SAP release, industry solution, and custom enhancement. Validate in your own landscape and official SAP documentation before acting on diagnostic recommendations.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Master data governance</dd></div>
+      <div><dt>SAP area</dt><dd>BP / MDG / replication</dd></div>
+    </dl>
+    </details>
+  </aside>
 </article>
 
 {% include atlas/author-block.html %}

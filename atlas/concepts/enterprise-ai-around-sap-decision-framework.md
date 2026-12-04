@@ -30,7 +30,6 @@ related:
 robots: index,follow
 sitemap: true
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -47,15 +46,6 @@ sitemap: true
     <p class="note-subtitle">Start with a measurable business outcome, choose the right control for each task, and expand only when evidence supports the next step.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Domain</dt><dd>Business operations</dd></div>
-      <div><dt>Type</dt><dd>decision framework</dd></div>
-      <div><dt>Reviewed</dt><dd>2026-07-25</dd></div>
-      <div><dt>Updated</dt><dd>2026-11-17</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <p><strong>Primary sources:</strong> <a href="https://airc.nist.gov/airmf-resources/airmf/5-sec-core/" target="_blank" rel="noopener noreferrer">NIST AI Risk Management Framework Core</a>; <a href="https://airc.nist.gov/airmf-resources/playbook/" target="_blank" rel="noopener noreferrer">NIST AI RMF Playbook</a>; <a href="https://www.oecd.org/en/topics/ai-principles.html" target="_blank" rel="noopener noreferrer">OECD AI Principles</a>; <a href="https://doi.org/10.1093/qje/qjae044" target="_blank" rel="noopener noreferrer">Brynjolfsson, Li and Raymond, Generative AI at Work (2025)</a>.</p>
@@ -123,6 +113,17 @@ sitemap: true
     <h2>Boundaries</h2>
     <p>This framework does not estimate ROI without local data, approve a particular model or vendor, or replace security, legal, privacy, works-council, or business-process review. The NIST AI RMF is voluntary and is being revised; record the version used in a decision. SAP product capabilities and licensing also change, so validate them against current official documentation before architecture approval.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Domain</dt><dd>Business operations</dd></div>
+      <div><dt>Type</dt><dd>decision framework</dd></div>
+      <div><dt>Reviewed</dt><dd>2026-07-25</dd></div>
+      <div><dt>Updated</dt><dd>2026-11-17</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

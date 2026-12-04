@@ -29,7 +29,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -46,14 +45,6 @@ sitemap: false
     <p class="note-subtitle">How ABAP CDS models transactional data as dimensions, cubes, measures, hierarchies, and analytical queries.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Analytics and reporting</dd></div>
-      <div><dt>SAP area</dt><dd>CDS Analytical Views</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until technology claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <h2>Analytics is a different way of reading the same business data</h2>
@@ -96,6 +87,15 @@ sitemap: false
     <h2>Verification limitations</h2>
     <p>Available analytical annotations, projection capabilities, release contracts, and consumption options depend on the ABAP product and release. Verify the intended analytical provider and consumer path in the target environment.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Analytics and reporting</dd></div>
+      <div><dt>SAP area</dt><dd>CDS Analytical Views</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

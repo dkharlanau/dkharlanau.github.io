@@ -1,22 +1,22 @@
 ---
 layout: default
 title: "Stakeholder Trust in AI-Assisted Engineering — A Discovery Playbook"
-description: "Discuss engineering value, access, human review, and adoption with enterprise stakeholders, using evidence to distinguish validated controls from proposals."
+description: "Discuss access, human review and adoption with engineers, security teams and process owners. Distinguish validated controls from proposals."
 permalink: /labs/business-ai/software-delivery-discovery/stakeholder-trust/
 status: reviewed
 verified: false
 robots: noindex,follow
 sitemap: false
-last_modified_at: 2026-11-26
+last_modified_at: 2026-12-03
 tags: [business-ai, ai-governance, codex, stakeholder-management, presales, solution-architecture]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/business-ai/">Business AI</a></li><li><a href="/labs/business-ai/software-delivery-discovery/">Software Delivery Discovery</a></li><li aria-current="page">Stakeholder Trust</li></ol></nav>
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Enterprise AI / Consulting playbook</p>
-      <h1>One AI initiative.<br>Different reasons to trust it.</h1>
+
+      <h1>One AI initiative. Different reasons to trust it.</h1>
       <p>Engineering leadership, product owners, platform teams, and governance stakeholders can agree that delivery needs to improve while disagreeing about what a safe improvement looks like. Learn to discover the concern behind each question before proposing a control or a product.</p>
       <a class="research-canvas__button" href="#stakeholder-outcomes">Map the stakeholders <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>

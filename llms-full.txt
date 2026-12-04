@@ -34,14 +34,6 @@ Home
 
 
 
-
-      ProcessSupport operations
-      PatternEvidence, retrieval, tools, approval, traceability
-      Reviewed06 May 2026
-
-
-
-
     The problem this architecture solves
     SAP support work is expensive when every incident starts with the same manual search: find the document, collect logs, identify the process owner, search old tickets, and decide which evidence matters. The problem is not a lack of chat. It is repeated context reconstruction across systems, teams, and years of operational history.
     An AI assistant can reduce that reconstruction work, but only if it respects access, evidence quality, and process ownership. Without those controls it may produce a faster answer while making the support decision less trustworthy.
@@ -103,6 +95,16 @@ Home
 
 
 
+    Article details
+
+      ProcessSupport operations
+      PatternEvidence, retrieval, tools, approval, traceability
+      Reviewed06 May 2026
+
+
+
+
+
     Related Pages
 
       AI in Business for SAP Operations cluster
@@ -113,7 +115,7 @@ Home
       Operational Memory for SAP AMS
 
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with controlled AI workflows for SAP operations, support knowledge systems, authorization boundaries, and human review. This guide treats AI as a governed support capability rather than an autonomous decision-maker.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with controlled AI workflows for SAP operations, support knowledge systems, authorization boundaries, and human review. This guide treats AI as a governed support capability rather than an autonomous decision-maker.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -148,9 +150,8 @@ AI-ready process documentation
 
 AI-assisted support improves when process knowledge is structured, current, scoped, and tied to evidence instead of scattered across chats and old handovers.
 
-DomainAI-assisted operationsTypeAI operationsReviewed2026-06-13Updated2026-08-11
-
 Primary sources: NIST AI Risk Management Framework Core; OECD AI Principles.
+    For example, ask a colleague to follow a delivery-block note using only the text on the page. If they still need to ask which order item to inspect, add that missing input to the procedure.
 Date checked: 2026-08-11
 Confidence: high for the documentation and retrieval-readiness pattern; medium for retrieval performance because it depends on the corpus, query set, access design, and implementation.
 Practical implication: Treat every retrieved instruction as a governed knowledge object with scope, authority, review status, evidence, and an owner—not as an anonymous text fragment.
@@ -219,6 +220,12 @@ Boundaries
 
 Structured metadata improves control but does not prove that content is correct. Human review remains necessary, especially after process, release, authorization, or organizational changes. Do not expose client records, private ticket content, credentials, or proprietary system details to create a richer corpus. The authorization-aware AI pattern covers the retrieval boundary; the AI in Business Decision Framework covers value and pilot approval.
 
+
+    Article details
+    DomainAI-assisted operationsTypeAI operationsReviewed2026-06-13Updated2026-08-11
+
+
+
 Related pages
 
 AI in Business for SAP Operations cluster
@@ -229,7 +236,7 @@ Operational Memory for SAP AMS
 Authorization-Aware AI for SAP
 
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with controlled AI workflows for SAP operations, support knowledge systems, authorization boundaries, and human review. This guide treats AI as a governed support capability rather than an autonomous decision-maker.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with controlled AI workflows for SAP operations, support knowledge systems, authorization boundaries, and human review. This guide treats AI as a governed support capability rather than an autonomous decision-maker.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -263,8 +270,6 @@ Knowledge Atlas
 Authorization-aware AI for SAP
 
 An AI support layer must respect the same access boundaries that protect SAP data from human misuse.
-
-DomainAI-assisted operationsTypeAI operationsReviewed2026-06-13Updated2026-08-11
 
 Primary sources: NIST SP 800-207, Zero Trust Architecture; NIST AI Risk Management Framework Core; OECD AI Principles.
 Date checked: 2026-08-11
@@ -338,6 +343,12 @@ Boundaries
 
 This pattern is architectural guidance, not a completed authorization design. It does not map specific SAP roles or certify compliance. Use current product and identity-platform documentation, local security policy, privacy requirements, and legal review. Retest whenever roles, source classifications, retrieval configuration, model providers, tools, or logging change. The AI-ready documentation pattern covers source status and classification; the AI in Business Decision Framework covers business approval and pilot gates.
 
+
+    Article details
+    DomainAI-assisted operationsTypeAI operationsReviewed2026-06-13Updated2026-08-11
+
+
+
 Related pages
 
 AI in Business for SAP Operations cluster
@@ -348,7 +359,7 @@ SAP Master Data Quality
 AI-Ready Process Documentation
 
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with controlled AI workflows for SAP operations, support knowledge systems, authorization boundaries, and human review. This guide treats AI as a governed support capability rather than an autonomous decision-maker.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with controlled AI workflows for SAP operations, support knowledge systems, authorization boundaries, and human review. This guide treats AI as a governed support capability rather than an autonomous decision-maker.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -383,11 +394,10 @@ Agent-assisted development workflows
 
 Agentic workflows are useful when they turn goals into inspected, traceable work. They are risky when they hide assumptions or change systems without review.
 
-DomainAutomationTypeagentic workflowReviewed2026-06-13
-
 Where this fits
 
 This page connects AI-assisted development, documentation, support tooling, and operational analysis. The useful pattern is supervised execution with explicit scope, tests, and review.
+    Suppose an assistant proposes a change to an ABAP mapping. Limit its scope to a test branch, check the result on one known input and have the developer review the diff before transport. The approval boundary is the change entering the landscape. ABAP Development Tools: User Guides.
 
 Common issues
 
@@ -407,6 +417,12 @@ Where is human approval required before changes reach production or public pages
 
 The useful agentic workflow is one where the human reviewer can inspect assumptions, scope, and evidence without replaying the entire session.
 
+
+    Article details
+    DomainAutomationTypeagentic workflowReviewed2026-06-13
+
+
+
 Related pages
 
 Rule-Based Automation vs AI
@@ -414,7 +430,7 @@ AI Agent for SAP Support
 AI-Ready Process Documentation
 
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with controlled AI workflows for SAP operations, support knowledge systems, authorization boundaries, and human review. This guide treats AI as a governed support capability rather than an autonomous decision-maker.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with controlled AI workflows for SAP operations, support knowledge systems, authorization boundaries, and human review. This guide treats AI as a governed support capability rather than an autonomous decision-maker.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -448,8 +464,6 @@ Knowledge Atlas
 Operational memory for SAP AMS
 
 AMS improves when support knowledge is structured as reusable memory, not trapped in tickets, chats, and individual consultants.
-
-DomainAutomationTypeautomation patternReviewed2026-06-13
 
 Where this fits
 
@@ -516,6 +530,12 @@ Teaching the practice
 
 The method is teachable. Review a small set of recent cases with the team, identify where the reasoning disappeared between diagnosis and closure, agree a minimum entry template, and use it for the next relevant incidents. The goal is not more documentation. It is faster, safer orientation for the next person who has to make a decision under pressure.
 
+
+    Article details
+    DomainAutomationTypeautomation patternReviewed2026-06-13
+
+
+
 Related pages
 
 AI-Ready Process Documentation
@@ -523,7 +543,7 @@ AI Agent for SAP Support
 SAP Master Data Quality
 
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with controlled AI workflows for SAP operations, support knowledge systems, authorization boundaries, and human review. This guide treats AI as a governed support capability rather than an autonomous decision-maker.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with controlled AI workflows for SAP operations, support knowledge systems, authorization boundaries, and human review. This guide treats AI as a governed support capability rather than an autonomous decision-maker.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -558,9 +578,8 @@ Rule-based automation vs AI
 
 Not every support workflow needs a model. Some need better deterministic rules, ownership, and audit trail.
 
-DomainAutomationTypeautomation patternReviewed2026-06-13Updated2026-08-11
-
 Primary sources: NIST AI Risk Management Framework Core; NIST AI RMF Playbook; NBER, Generative AI at Work.
+    Suppose a queue contains ten messages with the same error code. A rule can group them. Interpreting free-text complaints about the related orders calls for a separate decision and a way to check the interpretation.
 Date checked: 2026-08-11
 Confidence: high for the control-selection method; medium for the performance of any AI-assisted task until it is tested against local examples and users.
 Practical implication: Split a workflow into decisions and actions, then choose the least variable control that can satisfy the requirement.
@@ -627,6 +646,12 @@ Boundaries
 
 This framework does not certify a model, set an acceptable error rate, or replace security and process approval. Those thresholds depend on local impact and policy. NIST's AI RMF provides voluntary risk-management structure; record the framework version and the local controls used.
 
+
+    Article details
+    DomainAutomationTypeautomation patternReviewed2026-06-13Updated2026-08-11
+
+
+
 Related pages
 
 AI in Business for SAP Operations cluster
@@ -637,7 +662,7 @@ Authorization-Aware AI for SAP
 Why AI pilots in SAP support fail before they create value
 
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with controlled AI workflows for SAP operations, support knowledge systems, authorization boundaries, and human review. This guide treats AI as a governed support capability rather than an autonomous decision-maker.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with controlled AI workflows for SAP operations, support knowledge systems, authorization boundaries, and human review. This guide treats AI as a governed support capability rather than an autonomous decision-maker.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -674,15 +699,6 @@ Home
     Knowledge Atlas
     AI in business decision framework for SAP operations
     Start with a measurable business outcome, choose the right control for each task, and expand only when evidence supports the next step.
-
-
-
-
-
-      DomainBusiness operations
-      Typedecision framework
-      Reviewed2026-07-25
-      Updated2026-11-17
 
 
 
@@ -754,6 +770,17 @@ Home
 
 
 
+    Article details
+
+      DomainBusiness operations
+      Typedecision framework
+      Reviewed2026-07-25
+      Updated2026-11-17
+
+
+
+
+
     Related pages
 
       AI in Business for SAP Operations cluster
@@ -764,7 +791,7 @@ Home
       AI Business Signals dataset
 
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with controlled AI workflows for SAP operations, support knowledge systems, authorization boundaries, and human review. This guide treats AI as a governed support capability rather than an autonomous decision-maker.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with controlled AI workflows for SAP operations, support knowledge systems, authorization boundaries, and human review. This guide treats AI as a governed support capability rather than an autonomous decision-maker.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -791,15 +818,7 @@ BUSINESS PROCESS: Order to cash
 TAGS: order-to-cash, sap-sd
 REVIEWED: 2026-05-06
 ----------------------------------------
-**Sources:** [SAP sales document flow](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/6aa7c6535e601e4be10000000a174cb4.html), [SAP outbound delivery creation](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/c7894a248ca14f74aca67f97528e5ad7/c81fbf53f106b44ce10000000a174cb4.html), and [SAP sales billing](https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/4c74c957b7018809e10000000a4450e5.html).
-**Date checked:** 2026-08-11
-**Confidence:** high for the standard document chain; medium for variations introduced by industry processes, extensions, and external systems.
-**Related page/topic:** /atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/
-**Practical implication:** Diagnose an O2C delay as a failed transition between business documents and controls, not as a generic module or team problem.
-**Tags:** order-to-cash, sap-sd, fulfillment, billing, receivables
-
-
-    Home
+Home
     Knowledge Atlas
     Concepts
     SAP Order-to-Cash Process
@@ -809,14 +828,6 @@ REVIEWED: 2026-05-06
     Atlas Concept
     SAP order-to-cash process
     The document and control chain that turns customer demand into a fulfilment promise, delivery, billing, accounting, and settlement.
-
-
-
-
-
-      ProcessOrder to cash
-      SAP areaSD with finance and logistics touchpoints
-      Reviewed06 May 2026
 
 
 
@@ -899,6 +910,21 @@ REVIEWED: 2026-05-06
 
 
 
+    Sources and article details
+
+      ProcessOrder to cash
+      SAP areaSD with finance and logistics touchpoints
+      Reviewed06 May 2026
+
+    Sources. SAP sales document flow, SAP outbound delivery creation, and SAP sales billing.
+    Date checked. 2026-08-11
+    Confidence. high for the standard document chain; medium for variations introduced by industry processes, extensions, and external systems.
+    Related reading. sap sd order to cash diagnostics hub
+    Practical implication. Diagnose an O2C delay as a failed transition between business documents and controls, not as a generic module or team problem.
+
+
+
+
     Related Atlas Pages
 
       SAP ATP Is Not Inventory
@@ -908,7 +934,7 @@ REVIEWED: 2026-05-06
       SAP Delivery Processing Diagnostics
 
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -945,14 +971,6 @@ Home
     Knowledge Atlas
     SAP AMS cost reduction framework
     Separate lower operating cost from better-looking ticket reports.
-
-
-
-
-
-      DomainBusiness operations
-      Typedecision framework
-      Reviewed2026-07-25
 
 
 
@@ -1088,6 +1106,16 @@ Home
 
 
 
+    Article details
+
+      DomainBusiness operations
+      Typedecision framework
+      Reviewed2026-07-25
+
+
+
+
+
     Related pages
 
       SAP AMS Operating Model
@@ -1096,7 +1124,7 @@ Home
       Enterprise AI Around SAP Decision Framework
 
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with recurring incidents, operational ownership, support improvement, and reusable support knowledge. This guide frames AMS decisions around the operating conditions that create repeated effort.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with recurring incidents, operational ownership, support improvement, and reusable support knowledge. This guide frames AMS decisions around the operating conditions that create repeated effort.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -1123,15 +1151,7 @@ BUSINESS PROCESS: Order to cash
 TAGS: order-to-cash, sap-sd, diagnostics
 REVIEWED: 2026-05-06
 ----------------------------------------
-**Sources:** [SAP scope of availability check](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/f132c385e0234fe68ae9ff35b2da178c/d0960a564b52fb37e10000000a44147b.html), [SAP ATP checking rules](https://help.sap.com/docs/SAP_S4HANA_CLOUD/32da8359c8ee4e8b8e8c5e15cacba5aa/10e9ab50bc27406296b0b78eff3f9fba.html), and [SAP supply protection integration](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/f132c385e0234fe68ae9ff35b2da178c/e541e617043545a0bb60e5067d037046.html).
-**Date checked:** 2026-08-11
-**Confidence:** high for the checking-group/rule/scope relationship; medium for the result of any customer-specific ATP design.
-**Related page/topic:** /atlas/concepts/sap-stock-exists-not-promisable/
-**Practical implication:** Compare the ATP result with its included supply, demand, date, location, and prioritization rules—not with a standalone stock total.
-**Tags:** order-to-cash, sap-sd, atp, availability-check, inventory, diagnostics
-
-
-    Home
+Home
     Knowledge Atlas
     Concepts
     SAP ATP Is Not Inventory
@@ -1141,14 +1161,6 @@ REVIEWED: 2026-05-06
     Atlas Concept
     SAP ATP is not inventory
     ATP is promise logic. Inventory is stock visibility. Confusing the two creates bad support tickets and bad customer commitments.
-
-
-
-
-
-      ProcessOrder to cash
-      SAP areaAvailability check / ATP
-      Reviewed06 May 2026
 
 
 
@@ -1218,6 +1230,21 @@ REVIEWED: 2026-05-06
 
 
 
+    Sources and article details
+
+      ProcessOrder to cash
+      SAP areaAvailability check / ATP
+      Reviewed06 May 2026
+
+    Sources. SAP scope of availability check, SAP ATP checking rules, and SAP supply protection integration.
+    Date checked. 2026-08-11
+    Confidence. high for the checking-group/rule/scope relationship; medium for the result of any customer-specific ATP design.
+    Related reading. sap stock exists not promisable
+    Practical implication. Compare the ATP result with its included supply, demand, date, location, and prioritization rules—not with a standalone stock total.
+
+
+
+
     Related Atlas Pages
 
       ATP / aATP Enterprise Context Lab
@@ -1227,7 +1254,7 @@ REVIEWED: 2026-05-06
       SAP Sales Order Block Diagnosis
 
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -1264,14 +1291,6 @@ Home
     Knowledge Atlas
     SAP extension retain, rebuild, or retire framework
     Clean core decisions are useful only when they reduce future operating friction.
-
-
-
-
-
-      DomainBusiness operations
-      Typedecision framework
-      Reviewed2026-07-25
 
 
 
@@ -1336,6 +1355,16 @@ Home
 
 
 
+    Article details
+
+      DomainBusiness operations
+      Typedecision framework
+      Reviewed2026-07-25
+
+
+
+
+
     Related pages
 
       SAP Clean Core Strategy
@@ -1344,7 +1373,7 @@ Home
       SAP Transformation Recovery Framework
 
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with SAP architecture decisions, integration boundaries, extension strategy, and practical transformation planning.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with SAP architecture decisions, integration boundaries, extension strategy, and practical transformation planning.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -1354,10 +1383,10 @@ Related personal-lab material covers architecture boundaries, decision trade-off
 Related practice: https://dkharlanau.github.io/services/sap-integration-architecture/
 Related evidence:
 - https://dkharlanau.github.io/atlas/concepts/sap-transformation-recovery-framework/
+- https://dkharlanau.github.io/blog/do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and/
+- https://dkharlanau.github.io/blog/your-atp-is-not-a-stock-check-how-sap-aatp-gatp-ibp-allocation-and/
 - https://dkharlanau.github.io/scenarios/custom-extensions-driving-sap-change-cost/
 - https://dkharlanau.github.io/skill-hub/architecture/architecture-decision-record-working-skill/
-- https://dkharlanau.github.io/skill-hub/architecture/capability-mapping-working-skill/
-- https://dkharlanau.github.io/skill-hub/architecture/non-functional-requirements-working-skill/
 
 ==================================================
 
@@ -1381,13 +1410,6 @@ CITABLE PASSAGE (example): https://dkharlanau.github.io/atlas/concepts/sap-stock
 PASSAGE SOURCE: https://userapps.support.sap.com/sap/support/knowledge/en/3701626
 CITABLE PASSAGE (limits): https://dkharlanau.github.io/atlas/concepts/sap-stock-exists-not-promisable/#atp-case-limits
 ----------------------------------------
-**Sources:** [SAP scope of availability check](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/f132c385e0234fe68ae9ff35b2da178c/d0960a564b52fb37e10000000a44147b.html), [SAP availability-check levels](https://help.sap.com/docs/SAP_S4HANA_CLOUD/32da8359c8ee4e8b8e8c5e15cacba5aa/199d86d0f85e4ea982a529c6e0409660.html?locale=en-us), and [SAP stock protection with product allocation](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/9905622a5c1f49ba84e9076fc83a9c2c/e7582f68181d476ab37550c6ebe6d25e.html).
-**Date checked:** 2026-08-11
-**Confidence:** high for the availability-scope distinction; medium for the exact result in a configured customer landscape.
-**Related page/topic:** /atlas/concepts/sap-atp-is-not-inventory/
-**Practical implication:** Reproduce the promise check in the same material, location, date, and document context before comparing its result with an inventory report.
-**Tags:** order-to-cash, sap-sd, atp, inventory, allocation, diagnostics
-
 HomeKnowledge AtlasConceptsStock Exists but Is Not Promisable
 
 Knowledge Atlas
@@ -1395,8 +1417,6 @@ Knowledge Atlas
 SAP Stock Exists but Is Not Promisable
 
 A practical explanation of why visible stock can still fail availability, ATP, allocation, or channel commitment checks.
-
-DomainSAP operationsTypebusiness conceptReviewed2026-06-13
 
 Where this fits
 
@@ -1465,6 +1485,17 @@ Official references
 
 Stock visibility and promisable stock answer different questions. The gap is diagnostic evidence: locate the scope, date, demand, location, or prioritization rule that explains it before changing inventory or ATP settings.
 
+
+    Sources and article details
+    DomainSAP operationsTypebusiness conceptReviewed2026-06-13
+    Sources. SAP scope of availability check, SAP availability-check levels, and SAP stock protection with product allocation.
+    Date checked. 2026-08-11
+    Confidence. high for the availability-scope distinction; medium for the exact result in a configured customer landscape.
+    Related reading. sap atp is not inventory
+    Practical implication. Reproduce the promise check in the same material, location, date, and document context before comparing its result with an inventory report.
+
+
+
 Related pages
 
 SAP ATP Is Not Inventory
@@ -1474,7 +1505,7 @@ SAP Order-to-Cash Process Map
 SAP Sales Order Block Diagnosis
 
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with SD/MM process diagnostics, logistics execution, document flow, and operational improvement.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with SD/MM process diagnostics, logistics execution, document flow, and operational improvement.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -1515,16 +1546,9 @@ Home
 
 
 
-
-      DomainBusiness operations
-      Typedecision framework
-      Reviewed2026-07-25
-
-
-
-
     Core idea
     Transformation programmes rarely fail because the target slide was wrong. They fail because temporary states become permanent, ownership stays blurred, and the cost of coordination grows faster than the value of the change. Recovery means restoring decision clarity: what should be simplified now, what debt is temporary, who owns each business state, and which parts of the programme are only moving complexity around.
+    For a recovery workshop, choose one failed flow and reconstruct the expected documents and owners from the last successful run. Business-process monitoring can give the team a shared point of reference. Integration &amp; Exception Monitoring.
 
     Signals that recovery is needed
 
@@ -1579,6 +1603,16 @@ Home
 
 
 
+    Article details
+
+      DomainBusiness operations
+      Typedecision framework
+      Reviewed2026-07-25
+
+
+
+
+
     Related pages
 
       SAP Extension Retain, Rebuild, or Retire Framework
@@ -1587,7 +1621,7 @@ Home
       When SAP custom extensions make change slower and more expensive
 
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -1622,11 +1656,10 @@ Store receiving in SAP Retail
 
 Store receiving is not only a goods receipt posting. It is the handoff from supply chain execution to sales-floor availability.
 
-DomainRetail operationsTypebusiness conceptReviewed2026-05-06
-
 Where this fits
 
 Store receiving is the point where distribution-center or supplier delivery becomes store stock that can be counted, replenished, sold, and audited.
+    Take a delivery that a store received short. Compare the expected quantity, the physical count and the posted receipt for the same article and unit before following the downstream stock movement. SAP S/4HANA Retail for Merchandise Management.
 
 Common issues
 
@@ -1644,6 +1677,12 @@ Has system receipt been posted against the expected reference?
 
 Were shortages, damages, overages, or wrong-store deliveries recorded in a way finance and supply chain can use?
 
+
+    Article details
+    DomainRetail operationsTypebusiness conceptReviewed2026-05-06
+
+
+
 Related pages
 
 SAP Stock Exists but Is Not Promisable
@@ -1651,7 +1690,7 @@ Order to Cash Map
 SAP Master Data Quality
 
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with SD/MM process diagnostics, logistics execution, document flow, and operational improvement.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with SD/MM process diagnostics, logistics execution, document flow, and operational improvement.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -1685,10 +1724,9 @@ HomeKnowledge AtlasData QualityGovernance Failure Modes
   A bad record is visible. A weak governance system is the reason the same kind of bad record keeps coming back.
 
 
-DomainData operationsTypeData qualityReviewed2026-06-13
-
   Governance becomes visible when the process fails
   Master data governance often looks healthy on paper. There is an owner, a workflow, a policy, and perhaps an MDG system. Then a sales order fails because the customer extension is missing, a supplier is duplicated, or a material reaches production with the wrong control value.
+    Suppose two teams each approve an address correction and a third system still ships to the old address. Trace the change request, target key and effective address to find where responsibility ended. Configuration of the Change Request Process.
   The useful question is not whether governance exists. It is whether the governance path catches the important defect before the business process has to catch it.
 
   Seven failure modes worth looking for
@@ -1736,13 +1774,19 @@ DomainData operationsTypeData qualityReviewed2026-06-13
   The practical test
   Take a recent master-data incident and ask four questions: who owned the value, where it should have been checked, why the invalid state was allowed, and what changed afterwards to prevent recurrence. If the fourth answer is “nothing”, you have a support fix, not governance.
 
+
+    Article details
+    DomainData operationsTypeData qualityReviewed2026-06-13
+
+
+
 Related pages
   SAP Master Data Quality
   Authorization-Aware AI for SAP
   Operational Memory for SAP AMS
 
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with Business Partner, customer and supplier data, replication diagnostics, and master-data governance. This guide focuses on the evidence needed to separate data, mapping, and ownership problems.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with Business Partner, customer and supplier data, replication diagnostics, and master-data governance. This guide focuses on the evidence needed to separate data, mapping, and ownership problems.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -1776,10 +1820,9 @@ HomeKnowledge AtlasData QualitySAP Master Data Quality
   Master data quality becomes visible when a business process asks the data to make a decision.
 
 
-DomainData operationsTypeData qualityReviewed2026-06-13
-
   Bad data rarely stays inside the master record
   A material can exist and still be unusable for a plant. A business partner can exist and still miss the role or organizational data needed for sales or procurement. A unit of measure can look harmless until an order, delivery, invoice, or interface tries to use it.
+    Suppose the same delivery address appears on two records. Whether to merge them depends on the legal entity and sales relationship. Compare identifiers and partner functions before you mark a record as a duplicate.
   This is why master data quality is not mainly a “data team” topic. In SAP, master data participates in process decisions. Weak data appears later as blocked orders, failed procurement, wrong accounting, pricing differences, planning noise, replication errors, or manual work.
 
   Read the defect through its process effect
@@ -1820,13 +1863,19 @@ DomainData operationsTypeData qualityReviewed2026-06-13
 
   Source check: 5 September 2026. Confidence is high for the documentation topics mapped above. Match the product, release, object, and governance setup before applying the guidance. These references do not establish the cause of a particular incident, and this source check does not replace the article's recorded review.
 
+
+    Article details
+    DomainData operationsTypeData qualityReviewed2026-06-13
+
+
+
 Related pages
   Master Data Governance Failure Modes
   AI-Ready Process Documentation
   Authorization-Aware AI for SAP
 
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with Business Partner, customer and supplier data, replication diagnostics, and master-data governance. This guide focuses on the evidence needed to separate data, mapping, and ownership problems.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with Business Partner, customer and supplier data, replication diagnostics, and master-data governance. This guide focuses on the evidence needed to separate data, mapping, and ownership problems.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -1859,8 +1908,6 @@ HomeKnowledge AtlasDiagnosticsSAP ALE Distribution Model Diagnostics
   SAP ALE distribution model diagnostics
   BD64 answers who may receive a message. Change pointers, IDoc generation, partner profiles, transport, and target posting answer different questions.
 
-
-ProcessIntegrationSAP areaALE / master data distributionIndexingIndex, reviewed
 
   BD64 is only one decision point
   When master data is missing in a receiving system, it is tempting to open the ALE distribution model and look for a missing entry. Sometimes that is the right place. Often it is not.
@@ -1922,13 +1969,19 @@ ProcessIntegrationSAP areaALE / master data distributionIndexingIndex, reviewed
   Boundary
   This page covers classic ALE/IDoc distribution logic. Exact message types, filters, change-pointer relevance, transactions, processing modes, and target behavior depend on the object and release. Modern master-data replication can use DRF, SOA services, APIs, events, or application-specific frameworks instead. For example, SAP currently recommends SOA-based Business Partner replication to SAP S/4HANA because ALE does not cover all BP-related attributes. Confirm the active replication mechanism before applying an ALE-specific correction.
 
+
+    Article details
+    ProcessIntegrationSAP areaALE / master data distribution
+
+
+
 Related Atlas Pages
   IDoc and AIF Integration Diagnostics
   SAP IDoc Status Diagnostics
   SAP Key Mapping Diagnostics
 
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -1965,14 +2018,6 @@ Home
     Atlas Diagnostic
     SAP application log diagnostics
     Start from the failed processing step, then choose the evidence source that can actually explain it.
-
-
-
-
-
-      ProcessSAP AMS support
-      SAP areaApplication logs / runtime evidence
-      IndexingIndex, reviewed
 
 
 
@@ -2030,13 +2075,22 @@ Home
 
 
 
+    Article details
+
+      ProcessSAP AMS support
+      SAP areaApplication logs / runtime evidence
+
+
+
+
+
     Related Atlas Pages
 
       SAP Interface Monitoring Diagnostics
       SAP Background Job Failure Diagnostics
 
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with recurring incidents, operational ownership, support improvement, and reusable support knowledge. This guide frames AMS decisions around the operating conditions that create repeated effort.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with recurring incidents, operational ownership, support improvement, and reusable support knowledge. This guide frames AMS decisions around the operating conditions that create repeated effort.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -2073,14 +2127,6 @@ Home
     Atlas Diagnostic
     SAP authorization and role diagnostics
     Start from the authorization check that actually failed, then prove which identity, field value, and role state caused it.
-
-
-
-
-
-      ProcessSAP AMS support
-      SAP areaAuthorization / roles / security
-      IndexingIndex, reviewed
 
 
 
@@ -2150,8 +2196,16 @@ Home
       SAP ABAP Platform 2025 FPS01 — Regenerate the Authorization Profile Following Changes.
       SAP S/4HANA 2025 FPS01 — General Authorizations Required for SAP Fiori.
 
+
+
+
+    Article details
+
+      ProcessSAP AMS support
+      SAP areaAuthorization / roles / security
+
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with recurring incidents, operational ownership, support improvement, and reusable support knowledge. This guide frames AMS decisions around the operating conditions that create repeated effort.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with recurring incidents, operational ownership, support improvement, and reusable support knowledge. This guide frames AMS decisions around the operating conditions that create repeated effort.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -2178,13 +2232,7 @@ BUSINESS PROCESS: Master data governance
 TAGS: master-data, sap-mdg, diagnostics, replication
 REVIEWED: 2026-09-24
 ----------------------------------------
-**Sources:** [SAP APIs for Business Partner](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/44e06f22436c43e582db6ccd5250e29b/9fca825858239244e10000000a4450e5.html), [SAP Business Partner replication using ALE](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d52de87aa0d4fb6a90924720a5b0549/6fe343fea9b943f4875eb4425f19ed43.html), and [SAP Object Replication Status](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/8308e6d301d54584a33cd04a9861bc52/543df06bbf584228ad293552d4ece873.html).
-**Date checked:** 2026-09-24
-**Confidence:** high for the DRF, SOAP, and ALE diagnostic boundaries; medium for mapping and target behavior that depend on the configured landscape.
-**Practical implication:** Follow one BP to the first unproven handoff before changing master data or resending it.
-
-
-    Home
+Home
     Knowledge Atlas
     Diagnostics
     SAP Business Partner Replication Diagnostics
@@ -2194,14 +2242,6 @@ REVIEWED: 2026-09-24
     Atlas Diagnostic
     SAP business partner replication diagnostics
     Trace one business partner from replication scope to the target object, without confusing source selection, transport, inbound processing, and cross-system identity.
-
-
-
-
-
-      ProcessMaster data governance
-      SAP areaBP / MDG / replication
-      IndexingIndex, reviewed
 
 
 
@@ -2274,6 +2314,19 @@ REVIEWED: 2026-09-24
 
 
 
+    Sources and article details
+
+      ProcessMaster data governance
+      SAP areaBP / MDG / replication
+
+    Sources. SAP APIs for Business Partner, SAP Business Partner replication using ALE, and SAP Object Replication Status.
+    Date checked. 2026-09-24
+    Confidence. high for the DRF, SOAP, and ALE diagnostic boundaries; medium for mapping and target behavior that depend on the configured landscape.
+    Practical implication. Follow one BP to the first unproven handoff before changing master data or resending it.
+
+
+
+
     Verify the target before replaying replication
     If outbound Business Partner replication times out, use the source reference and key mapping to look up the partner in the target. If the target partner is present, compare roles and required organizational data and reconcile the result. If the target state is unknown, send the comparison to the replication owner before allowing another write. Track how often this read-only check resolves the incident and how often it needs review. Check when an integration replay is safe.
 
@@ -2287,7 +2340,7 @@ REVIEWED: 2026-09-24
       SAP Master Data Quality
 
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with Business Partner, customer and supplier data, replication diagnostics, and master-data governance. This guide focuses on the evidence needed to separate data, mapping, and ownership problems.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with Business Partner, customer and supplier data, replication diagnostics, and master-data governance. This guide focuses on the evidence needed to separate data, mapping, and ownership problems.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -2328,16 +2381,9 @@ Home
 
 
 
-
-      ProcessMaster data governance
-      SAP areaCustomer master / CVI / replication
-      IndexingIndex, reviewed
-
-
-
-
     Core idea
     Customer master replication moves customer data through ALE, CVI, or MDG. The failures that matter most are missing sales area or company code data, duplicate customers in the target, and CVI links that look connected but carry different data. The diagnostic job is to separate replication model gaps from CVI synchronization gaps from key mapping gaps.
+    Suppose a customer appears in the target after replication but order entry still fails for one sales area. Compare the activated BP role and organisational segment with the target record using its mapped key. Data Replication Framework.
 
     Common symptoms
 
@@ -2412,6 +2458,15 @@ Home
 
 
 
+    Article details
+
+      ProcessMaster data governance
+      SAP areaCustomer master / CVI / replication
+
+
+
+
+
     Related Atlas Pages
 
       SAP Business Partner Replication Diagnostics
@@ -2420,7 +2475,7 @@ Home
       SAP Master Data Quality
 
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with Business Partner, customer and supplier data, replication diagnostics, and master-data governance. This guide focuses on the evidence needed to separate data, mapping, and ownership problems.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with Business Partner, customer and supplier data, replication diagnostics, and master-data governance. This guide focuses on the evidence needed to separate data, mapping, and ownership problems.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -2447,15 +2502,7 @@ BUSINESS PROCESS: Master data governance
 TAGS: master-data, sap-mdg, diagnostics, cvi
 REVIEWED: 2026-06-13
 ----------------------------------------
-**Sources:** [SAP Business Partner Approach for Customer/Supplier Integration](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/74b0b157c81944ffaac6ebc07245b9dc/25b46c8241fd4852bf7876d87bed8fd0.html?locale=en-US), [SAP synchronization processing scenarios](https://help.sap.com/docs/SAP_ERP/6db8ae6e26e64854bc6f369d2dfd395f/36f8c5536a51204be10000000a174cb4.html), and [SAP customer and supplier synchronization guidance](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/3cb1182b4a184bdd93f8d62e3f1f0741/d1a0c753b1081d4be10000000a174cb4-824.html).
-**Date checked:** 2026-08-11
-**Confidence:** high for the object-pair and role diagnostic sequence; medium for cockpit, postprocessing, and table details that vary by release.
-**Related page/topic:** /atlas/diagnostics/sap-business-partner-replication-diagnostics/
-**Practical implication:** Establish the intended object pair, active synchronization direction, role scope, grouping/account-group mapping, and existing link before creating or resynchronizing anything.
-**Tags:** master-data, sap-mdg, diagnostics, cvi, business-partner, customer, supplier
-
-
-    Home
+Home
     Knowledge Atlas
     Diagnostics
     SAP CVI Synchronization Diagnostics
@@ -2465,14 +2512,6 @@ REVIEWED: 2026-06-13
     Atlas Diagnostic
     SAP CVI synchronization diagnostics
     A link-first workflow for missing, incomplete, or duplicate Business Partner, customer, and supplier object pairs.
-
-
-
-
-
-      ProcessMaster data governance
-      SAP areaCVI / BP / customer / vendor
-      IndexingIndex, reviewed
 
 
 
@@ -2596,6 +2635,20 @@ REVIEWED: 2026-06-13
 
 
 
+    Sources and article details
+
+      ProcessMaster data governance
+      SAP areaCVI / BP / customer / vendor
+
+    Sources. SAP Business Partner Approach for Customer/Supplier Integration, SAP synchronization processing scenarios, and SAP customer and supplier synchronization guidance.
+    Date checked. 2026-08-11
+    Confidence. high for the object-pair and role diagnostic sequence; medium for cockpit, postprocessing, and table details that vary by release.
+    Related reading. sap business partner replication diagnostics
+    Practical implication. Establish the intended object pair, active synchronization direction, role scope, grouping/account-group mapping, and existing link before creating or resynchronizing anything.
+
+
+
+
     Automate the CVI readiness check
     When the same CVI error recurs, start with a read-only check for the affected Business Partner role, account group mapping and required fields. Send the failing record and rule to the data owner. Run the check alongside manual work first and record how often it finds a real problem or needs manual review. Then compare the time saved with the effort to maintain the rules. Choose between rules and AI for this check.
 
@@ -2609,7 +2662,7 @@ REVIEWED: 2026-06-13
       SAP Supplier Master Diagnostics
 
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with Business Partner, customer and supplier data, replication diagnostics, and master-data governance. This guide focuses on the evidence needed to separate data, mapping, and ownership problems.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with Business Partner, customer and supplier data, replication diagnostics, and master-data governance. This guide focuses on the evidence needed to separate data, mapping, and ownership problems.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -2643,10 +2696,9 @@ HomeKnowledge AtlasDiagnosticsGoods Receipt Diagnostics
   A goods receipt connects a physical event to purchasing, stock, accounting, quality, and later invoice matching.
 
 
-DomainSAP AMSTypeDiagnostic guideReviewed2026-06-13
-
   Begin with three versions of reality
   For a goods-receipt incident, compare three things: what physically arrived, what the purchase order expects, and what SAP already posted. Most confusion starts when one of these is treated as the truth without checking the other two.
+    For a PO with two partial receipts, compare the expected open quantity with its material documents and any cancellations before deciding whether another receipt is due. Entering a Goods Receipt for a Purchase Order.
   A truck at the gate does not prove that the PO item is open. A PO with open quantity does not prove that the material can be posted to the requested plant or stock type. A material document does not prove that stock is available for the business use the user expects.
 
   First identify the exact failure
@@ -2694,6 +2746,12 @@ DomainSAP AMSTypeDiagnostic guideReviewed2026-06-13
   The useful end state
   A goods-receipt incident is solved when physical delivery, PO history, material document, and resulting stock tell the same story. If support only makes the posting screen accept the entry, the interesting problems have merely been moved downstream to invoice verification or inventory reconciliation, where humans traditionally rediscover them at a worse time.
 
+
+    Article details
+    DomainSAP AMSTypeDiagnostic guideReviewed2026-06-13
+
+
+
 Related pages
   Procure to Pay Map
   GR/IR Clearing Explained
@@ -2703,7 +2761,7 @@ Related pages
   SAP Movement Types Diagnostics
 
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with SD/MM process diagnostics, logistics execution, document flow, and operational improvement.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with SD/MM process diagnostics, logistics execution, document flow, and operational improvement.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -2740,15 +2798,6 @@ Home
     Atlas Diagnostic
     SAP IDoc diagnostics
     Treat the IDoc as a message journey. Find the last step that worked, then investigate the first step that did not.
-
-
-
-
-
-      ProcessCross-system integration
-      SAP areaIDoc / ALE
-      Reviewed13 Jun 2026
-      IndexingIndex, reviewed
 
 
 
@@ -2835,8 +2884,17 @@ Home
 
       SAP ALE Distribution Model Diagnostics
 
+
+
+
+    Article details
+
+      ProcessCross-system integration
+      SAP areaIDoc / ALE
+      Reviewed13 Jun 2026
+
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -2863,15 +2921,7 @@ BUSINESS PROCESS: Integration
 TAGS: integration, sap-ale, diagnostics, idoc
 REVIEWED: 2026-06-13
 ----------------------------------------
-**Sources:** [SAP inbound IDoc status records](https://help.sap.com/docs/SUPPORT_CONTENT/abapconn/3354079745.html), [SAP IDoc Channel monitoring guidance](https://support.sap.com/en/alm/solution-manager/expert-portal/monitoring-of-integration-scenarios/idoc-channel.html), and the [SAP ALE troubleshooting guide](https://help.sap.com/docs/SUPPORT_CONTENT/techtsg/3362710617.html).
-**Date checked:** 2026-08-11
-**Confidence:** high for standard status meanings; medium for landscape-specific routing and custom status handling.
-**Related page/topic:** /atlas/diagnostics/idoc-aif-integration-diagnostics/
-**Practical implication:** Treat the latest status as a processing checkpoint, then confirm the direction, full status history, and business outcome before retrying the IDoc.
-**Tags:** integration, sap-ale, diagnostics, idoc
-
-
-    Home
+Home
     Knowledge Atlas
     Diagnostics
     SAP IDoc Status Diagnostics
@@ -2881,14 +2931,6 @@ REVIEWED: 2026-06-13
     Atlas Diagnostic
     SAP IDoc status codes
     A status-led workflow for locating an IDoc failure without confusing transport success with application success.
-
-
-
-
-
-      ProcessIntegration
-      SAP areaIDoc / ALE / EDI
-      IndexingIndex, reviewed
 
 
 
@@ -3003,6 +3045,20 @@ REVIEWED: 2026-06-13
 
 
 
+    Sources and article details
+
+      ProcessIntegration
+      SAP areaIDoc / ALE / EDI
+
+    Sources. SAP inbound IDoc status records, SAP IDoc Channel monitoring guidance, and the SAP ALE troubleshooting guide.
+    Date checked. 2026-08-11
+    Confidence. high for standard status meanings; medium for landscape-specific routing and custom status handling.
+    Related reading. idoc aif integration diagnostics
+    Practical implication. Treat the latest status as a processing checkpoint, then confirm the direction, full status history, and business outcome before retrying the IDoc.
+
+
+
+
     Related Atlas Pages
 
       Idoc Aif Integration Diagnostics
@@ -3012,7 +3068,7 @@ REVIEWED: 2026-06-13
     If the same status 51 error keeps returning, group it by message type and affected process before automating any recovery. A read-only check can collect this evidence while the recovery owner decides whether to reprocess the IDoc. Use the SAP support automation cost calculator to compare time saved on triage with setup, maintenance and exception review.
 
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -3053,16 +3109,9 @@ Home
 
 
 
-
-      ProcessIntegration
-      SAP areaIDoc / ALE / inbound
-      IndexingIndex, reviewed
-
-
-
-
     Core idea
     Inbound processing is the path from an external system into SAP. When an inbound IDoc or message is missing, stuck in status, or posts wrong data, the support goal is to trace the path from receipt through syntax check, partner profile validation, and application posting to identify where it failed and why.
+    Suppose a partner confirms transmission but the receiving clerk sees no delivery. Follow the partner reference through the inbound message and application log to the expected document number.
 
 
 
@@ -3147,6 +3196,15 @@ Home
 
 
 
+    Article details
+
+      ProcessIntegration
+      SAP areaIDoc / ALE / inbound
+
+
+
+
+
     Related Atlas Pages
 
       Idoc Aif Integration Diagnostics
@@ -3154,7 +3212,7 @@ Home
       SAP Integration Error Handling Diagnostics
 
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -3195,16 +3253,9 @@ Home
 
 
 
-
-      ProcessSAP AMS support
-      SAP areaIncident management / triage
-      IndexingIndex, reviewed
-
-
-
-
     Triage is a reduction exercise
     A weak ticket says “SAP is slow”, “order not working”, or “interface failed”. A useful triage result is smaller and more concrete: one business outcome, one affected object or population, one time window, one known last-good step, and one owner for the next check.
+    Keep the first ticket narrow. Record one affected document, the expected next step and the first point where the observed result differs. For cross-system failures, inspect the message for that transaction. Message Monitoring.
     You do not need the root cause during triage. You need enough evidence to stop the ticket from bouncing between teams.
 
 
@@ -3258,8 +3309,15 @@ Home
     What good triage improves
     Measure fewer reassignments, shorter time to useful evidence, better priority accuracy, and fewer incidents reopened because the downstream business result was never checked. Those signals tell you more than the number of tickets touched by the triage team.
 
+
+
+    Article details
+
+      ProcessSAP AMS support
+      SAP areaIncident management / triage
+
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with recurring incidents, operational ownership, support improvement, and reusable support knowledge. This guide frames AMS decisions around the operating conditions that create repeated effort.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with recurring incidents, operational ownership, support improvement, and reusable support knowledge. This guide frames AMS decisions around the operating conditions that create repeated effort.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -3272,7 +3330,7 @@ Related evidence:
 - https://dkharlanau.github.io/atlas/concepts/sap-ams-cost-reduction-framework/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-authorization-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-transport-governance-diagnostics/
-- https://dkharlanau.github.io/scenarios/sap-support-costs-growing-without-ticket-growth/
+- https://dkharlanau.github.io/blog/sap-ams-is-not-a-ticket-factory-what-a-better-operating-model-looks-like/
 
 ==================================================
 
@@ -3286,15 +3344,7 @@ BUSINESS PROCESS: Integration
 TAGS: integration, sap-ale, diagnostics, monitoring
 REVIEWED: 2026-06-13
 ----------------------------------------
-**Sources:** [SAP IDoc Channel monitoring guidance](https://support.sap.com/en/alm/solution-manager/expert-portal/monitoring-of-integration-scenarios/idoc-channel.html), [SAP end-to-end integration monitoring guidance](https://help.sap.com/docs/sap-btp-guidance-framework/integration-architecture-guide/end-to-end-integration-monitoring), and [SAP Cloud ALM message monitoring](https://help.sap.com/docs/cloud-alm/applicationhelp/monitoring-messages).
-**Date checked:** 2026-09-12
-**Confidence:** high for monitoring-design principles; medium for tool-specific coverage, which depends on product, release, and landscape configuration.
-**Related page/topic:** /atlas/diagnostics/sap-idoc-status-diagnostics/
-**Practical implication:** Monitor both explicit failures and aged intermediate states, then correlate each alert to a business flow and a recovery owner.
-**Tags:** integration, sap-ale, diagnostics, monitoring, idoc, rfc
-
-
-    Home
+Home
     Knowledge Atlas
     Diagnostics
     SAP Interface Monitoring Diagnostics
@@ -3308,16 +3358,9 @@ REVIEWED: 2026-06-13
 
 
 
-
-      ProcessIntegration
-      SAP areaIDoc / ALE / monitoring
-      IndexingIndex, reviewed
-
-
-
-
     Core idea
     Interface monitoring must detect more than explicit error states. Messages can remain in technically valid intermediate statuses, queues can grow without a hard failure, and one healthy component can hide a broken end-to-end business path. The diagnostic task is to compare the failed flow with the monitor's actual scope, status selection, age and volume thresholds, collection health, business context, and alert ownership.
+    Suppose a message was processed twice and only one sales order should exist. Use the external order reference and target document count alongside the two technical message IDs.
 
 
 
@@ -3438,6 +3481,20 @@ REVIEWED: 2026-06-13
 
 
 
+    Sources and article details
+
+      ProcessIntegration
+      SAP areaIDoc / ALE / monitoring
+
+    Sources. SAP IDoc Channel monitoring guidance, SAP end-to-end integration monitoring guidance, and SAP Cloud ALM message monitoring.
+    Date checked. 2026-09-12
+    Confidence. high for monitoring-design principles; medium for tool-specific coverage, which depends on product, release, and landscape configuration.
+    Related reading. sap idoc status diagnostics
+    Practical implication. Monitor both explicit failures and aged intermediate states, then correlate each alert to a business flow and a recovery owner.
+
+
+
+
     Related Atlas Pages
 
       Idoc Aif Integration Diagnostics
@@ -3445,7 +3502,7 @@ REVIEWED: 2026-06-13
       SAP Qrfc Trfc Diagnostics
 
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -3486,16 +3543,9 @@ Home
 
 
 
-
-      ProcessProcure to pay
-      SAP areaMM invoice verification
-      IndexingIndex, reviewed
-
-
-
-
     First distinguish an error from a block
     An invoice that cannot be posted is different from an invoice that posts but is blocked for payment. A parked document is different again. These states have different diagnostic paths, so the first useful question is simple: what document exists now, and what exactly prevents the next step?
+    Suppose a supplier invoices 100 units and the PO history shows receipts of 60 and 30. Check the invoice item’s reference and any reversal before deciding whether the difference is quantity, timing or price. Goods-Receipt-Based Invoice Verification.
     Invoice verification sits in the middle of several truths: the commercial agreement in the PO, the physical event in goods receipt or service entry, the supplier invoice, tax/accounting rules, and configured tolerances. The system is useful precisely because it refuses to pretend these always match.
 
     Read the mismatch as a process signal
@@ -3552,6 +3602,15 @@ Home
 
 
 
+    Article details
+
+      ProcessProcure to pay
+      SAP areaMM invoice verification
+
+
+
+
+
     Related Atlas Pages
 
       SAP MM Procurement Overview
@@ -3560,7 +3619,7 @@ Home
       SAP Three-Way Match Diagnostics
 
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with SD/MM process diagnostics, logistics execution, document flow, and operational improvement.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with SD/MM process diagnostics, logistics execution, document flow, and operational improvement.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -3594,10 +3653,9 @@ HomeKnowledge AtlasDiagnosticsSAP Key Mapping Diagnostics
   Different technical keys are not automatically a problem. The problem starts when systems no longer agree which records represent the same business object.
 
 
-ProcessMaster data governanceSAP areaKey mapping / multi-systemIndexingIndex, reviewed
-
   The problem is identity across systems
   In a distributed landscape, one supplier, customer, product, or business partner may legitimately use different identifiers in different systems. Key mapping preserves the statement that these identifiers describe the same business object.
+    Start with one external supplier identifier. Ask which target object, logical system and identifier it should resolve to, then compare that expectation with the maintained mapping. Key Mapping.
   An incident appears when that statement is missing, wrong, or ambiguous. Replication may create a duplicate, an interface may update the wrong object, a follow-on document may lose its reference, or analytics may split one business entity into several technical records.
 
   First decide what kind of identity failure you have
@@ -3641,6 +3699,12 @@ ProcessMaster data governanceSAP areaKey mapping / multi-systemIndexingIndex, re
   Limitations and boundaries
   Key mapping is implemented differently across SAP MDG domains, replication frameworks, migration tools, and custom landscapes. There is no single universal mapping table or correction transaction. BP/customer/vendor relationships also have their own application semantics. Verify the active framework before editing identity data or recommending a merge.
 
+
+    Article details
+    ProcessMaster data governanceSAP areaKey mapping / multi-system
+
+
+
 Related Atlas Pages
   SAP Business Partner Replication Diagnostics
   SAP MDG to S/4 Replication Diagnostics
@@ -3648,7 +3712,7 @@ Related Atlas Pages
   SAP Customer Master Replication Diagnostics
 
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -3689,16 +3753,9 @@ Home
 
 
 
-
-      ProcessInventory / Logistics
-      SAP areaMM inventory management
-      IndexingIndex, reviewed
-
-
-
-
     First ask what should have happened to stock
     A material document records a goods movement, but the support problem usually lives one level above it. Perhaps stock should have been received, transferred, issued, returned, or reversed. Perhaps the user expected an accounting document, PO-history update, reservation consumption, or delivery status change.
+    Suppose an operator reports that stock fell twice for one issue. Read the material document items for the unit, quantity, posting date and reversal reference before comparing the stock balance. Material Document Items.
     Define that expected business result first. Then use the material document to prove what SAP actually recorded.
 
     Separate the common cases
@@ -3747,6 +3804,15 @@ Home
 
 
 
+    Article details
+
+      ProcessInventory / Logistics
+      SAP areaMM inventory management
+
+
+
+
+
     Related Atlas Pages
 
       SAP Movement Types Diagnostics
@@ -3754,7 +3820,7 @@ Home
       SAP Stock Transfer Diagnostics
 
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with SD/MM process diagnostics, logistics execution, document flow, and operational improvement.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with SD/MM process diagnostics, logistics execution, document flow, and operational improvement.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -3795,16 +3861,9 @@ Home
 
 
 
-
-      ProcessProcure to pay / Inventory
-      SAP areaMM inventory management
-      IndexingIndex, reviewed
-
-
-
-
     Movement type is the system expression of a business event
     A goods receipt, reversal, transfer, issue to production, return, scrapping, or inventory adjustment may all move stock, but they mean different things. The movement type helps SAP control that meaning together with reference documents, stock type, quantity/value update, account determination, field control, and follow-on logic.
+    Suppose available stock fell during a transfer. Check both ends of the material document and the stock categories involved before interpreting the total as a consumption posting. The Movement Type Concept.
     This is why “use another movement type” is a poor first fix. A technically postable movement can still describe the wrong business event and create a stock or accounting problem that appears later.
 
     Start with the expected result
@@ -3858,6 +3917,15 @@ Home
 
 
 
+    Article details
+
+      ProcessProcure to pay / Inventory
+      SAP areaMM inventory management
+
+
+
+
+
     Related Atlas Pages
 
       SAP Goods Receipt Diagnostics
@@ -3866,7 +3934,7 @@ Home
       SAP MM Procurement Overview
 
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with SD/MM process diagnostics, logistics execution, document flow, and operational improvement.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with SD/MM process diagnostics, logistics execution, document flow, and operational improvement.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -3907,16 +3975,9 @@ Home
 
 
 
-
-      ProcessIntegration
-      SAP areaIDoc / ALE / outbound
-      IndexingIndex, reviewed
-
-
-
-
     Core idea
     Outbound processing is the path from a SAP business document to an external system. When an expected outbound message is missing, stuck in the system, or arrives corrupted at the partner, the support goal is to trace the path from document creation through output determination, IDoc generation, and transmission to identify where it failed.
+    Suppose a delivery was saved and the warehouse sees no picking request. Take its outbound reference through dispatch, receipt and the expected warehouse document. Record the first missing handover. Generation of Warehouse Request of Outbound Delivery Order Type.
 
     Common symptoms
 
@@ -3981,6 +4042,15 @@ Home
 
 
 
+    Article details
+
+      ProcessIntegration
+      SAP areaIDoc / ALE / outbound
+
+
+
+
+
     Related Atlas Pages
 
       Idoc Aif Integration Diagnostics
@@ -3988,7 +4058,7 @@ Home
       SAP Output Message Control Diagnostics
 
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -4029,16 +4099,9 @@ Home
 
 
 
-
-      ProcessProcure to pay
-      SAP areaMM purchasing
-      IndexingIndex, reviewed
-
-
-
-
     Define what should have happened
     “PO creation failed” can describe several different problems: a requisition cannot be converted, a supplier cannot be used, sourcing finds no valid source, the document cannot be saved, approval is missing, or the PO exists but contains the wrong price, date, account assignment, or partner data.
+    Suppose one requester can convert a requisition item and another item fails. Compare the supplier, purchasing organisation, plant and account assignment from the two items against the exact message. Purchase Orders (MM-PUR-PO).
     Start by naming the expected procurement path. Was the PO created manually, from a requisition, from planning, from a contract or scheduling agreement, or by another automated process? The source matters because it explains which data should have been copied or determined.
 
     Separate creation from release and follow-on processing
@@ -4100,6 +4163,15 @@ Home
 
 
 
+    Article details
+
+      ProcessProcure to pay
+      SAP areaMM purchasing
+
+
+
+
+
     Related Atlas Pages
 
       SAP MM Procurement Overview
@@ -4108,7 +4180,7 @@ Home
       SAP Purchase Requisition Diagnostics
 
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with Business Partner, customer and supplier data, replication diagnostics, and master-data governance. This guide focuses on the evidence needed to separate data, mapping, and ownership problems.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with Business Partner, customer and supplier data, replication diagnostics, and master-data governance. This guide focuses on the evidence needed to separate data, mapping, and ownership problems.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -4149,16 +4221,9 @@ Home
 
 
 
-
-      ProcessProcure to pay
-      SAP areaMM purchasing
-      IndexingIndex, reviewed
-
-
-
-
     Core idea
     Purchase requisition is the first document in the procure-to-pay chain. It captures internal demand but does not yet commit the organization to a supplier. When a PR is blocked, cannot be created, or fails conversion, the support goal is to identify whether the issue is in master data, account assignment, sourcing, release strategy, or user authorization.
+    Suppose a requisition has been approved but still cannot become a PO. Check the source of supply and account assignment on the affected item before reopening the approval workflow. Source Determination.
     Most PR failures are not system errors: they are missing account assignments, unextended materials, or incomplete release strategies surfacing at the first document in the chain.
 
     Common symptoms
@@ -4237,6 +4302,15 @@ Home
 
 
 
+    Article details
+
+      ProcessProcure to pay
+      SAP areaMM purchasing
+
+
+
+
+
     Related Atlas Pages
 
       SAP Purchase Order Creation Diagnostics
@@ -4246,7 +4320,7 @@ Home
       SAP Mm Procurement Overview
 
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with Business Partner, customer and supplier data, replication diagnostics, and master-data governance. This guide focuses on the evidence needed to separate data, mapping, and ownership problems.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with Business Partner, customer and supplier data, replication diagnostics, and master-data governance. This guide focuses on the evidence needed to separate data, mapping, and ownership problems.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -4273,15 +4347,7 @@ BUSINESS PROCESS: Integration
 TAGS: integration, sap-ale, diagnostics, rfc
 REVIEWED: 2026-06-13
 ----------------------------------------
-**Sources:** [SAP guidance for SMQ1 and SMQ2](https://help.sap.com/saphelp_snc70/helpdata/EN/76/e12041c877f623e10000000a155106/content.htm?no_cache=true), [SAP qRFC queue status guidance](https://help.sap.com/docs/SAP_NETWEAVER_700/109c9fd96c53101484f0ceb38844e91e/48c1642f425831ebe10000000a42189b.html), and the [SAP ALE troubleshooting guide](https://help.sap.com/docs/SUPPORT_CONTENT/techtsg/3362710617.html).
-**Date checked:** 2026-08-11
-**Confidence:** high for monitor purpose and recovery boundaries; medium for status handling that depends on the application and release.
-**Related page/topic:** /atlas/diagnostics/sap-rfc-destination-diagnostics/
-**Practical implication:** Identify direction and the first blocking unit before restarting anything; a healthy destination does not rule out an application or serialization failure.
-**Tags:** integration, sap-ale, diagnostics, rfc, qrfc, trfc
-
-
-    Home
+Home
     Knowledge Atlas
     Diagnostics
     SAP qRFC and tRFC Diagnostics
@@ -4291,14 +4357,6 @@ REVIEWED: 2026-06-13
     Atlas Diagnostic
     SAP qRFC and tRFC troubleshooting
     A direction-first workflow for blocked transactional and queued RFC calls in SM58, SMQ1, and SMQ2.
-
-
-
-
-
-      ProcessIntegration
-      SAP areaRFC / ALE / integration
-      IndexingIndex, reviewed
 
 
 
@@ -4456,6 +4514,20 @@ REVIEWED: 2026-06-13
 
 
 
+    Sources and article details
+
+      ProcessIntegration
+      SAP areaRFC / ALE / integration
+
+    Sources. SAP guidance for SMQ1 and SMQ2, SAP qRFC queue status guidance, and the SAP ALE troubleshooting guide.
+    Date checked. 2026-08-11
+    Confidence. high for monitor purpose and recovery boundaries; medium for status handling that depends on the application and release.
+    Related reading. sap rfc destination diagnostics
+    Practical implication. Identify direction and the first blocking unit before restarting anything; a healthy destination does not rule out an application or serialization failure.
+
+
+
+
     Related Atlas Pages
 
       Idoc Aif Integration Diagnostics
@@ -4465,7 +4537,7 @@ REVIEWED: 2026-06-13
     For recurring queue stalls, start by recording the queue age and the first blocking unit. The application owner can use those details to check whether replay is safe. Use the SAP support automation cost calculator to compare the cost of monitoring and human review with the time spent checking queues manually.
 
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -4506,16 +4578,9 @@ Home
 
 
 
-
-      ProcessProcure to pay
-      SAP areaMM purchasing
-      IndexingIndex, reviewed
-
-
-
-
     Core idea
     Release strategy is the approval workflow that prevents a purchasing document from becoming a binding commitment until authorized users release it. When a document is stuck in release, the support goal is to identify which release strategy was triggered, which release codes are still open, who has the authorization to release, and whether the block is intentional or caused by a classification mismatch.
+    First identify the release mechanism active for this document type and edition. The criteria for a classification-based release and those of a flexible workflow belong to different configurations. Release Procedure with Classification.
     The most common release cases I see are not missing approvers but classification mismatches: a changed material group or plant value selected a different strategy than the one the business expected.
 
     Common symptoms
@@ -4615,6 +4680,15 @@ Home
 
 
 
+    Article details
+
+      ProcessProcure to pay
+      SAP areaMM purchasing
+
+
+
+
+
     Related Atlas Pages
 
       SAP Purchase Order Creation Diagnostics
@@ -4622,7 +4696,7 @@ Home
       SAP Mm Procurement Overview
 
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with SD/MM process diagnostics, logistics execution, document flow, and operational improvement.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with SD/MM process diagnostics, logistics execution, document flow, and operational improvement.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -4656,10 +4730,9 @@ HomeKnowledge AtlasDiagnosticsSAP RFC Destination Diagnostics
   Separate destination connectivity from remote execution. A successful connection test does not prove that the business call will succeed.
 
 
-ProcessIntegrationSAP areaBasis / ALE / RFCIndexingIndex, reviewed
-
   The problem can sit before or after the remote call starts
   RFC-related incidents cover several layers: name resolution and network reachability, destination parameters, logon and authorization, gateway or registered-program state, queued/transactional delivery, and the remote function's own application logic. Putting all of them under “RFC connection issue” makes ownership pleasantly vague and diagnosis predictably slow.
+    Suppose an approved interface can connect but its application call fails. Record the destination, target client and application message alongside the connection-test result to distinguish the two checks. Displaying and testing RFC destinations.
   Start with one failing call or queue entry and determine how far it actually travelled.
 
   Classify the failing layer
@@ -4702,6 +4775,12 @@ ProcessIntegrationSAP areaBasis / ALE / RFCIndexingIndex, reviewed
   Limitations and boundaries
   This page describes diagnostic logic, not RFC security or Basis configuration. Exact destination types, monitoring transactions, tables, gateway setup, SNC, load balancing, and cloud connectivity differ by release and architecture. Verify the system-specific RFC pattern before changing infrastructure or reprocessing queued work.
 
+
+    Article details
+    ProcessIntegrationSAP areaBasis / ALE / RFC
+
+
+
 Related Atlas Pages
   SAP qRFC and tRFC Diagnostics
   SAP IDoc Status Diagnostics
@@ -4709,7 +4788,7 @@ Related Atlas Pages
   SAP ALE Distribution Model Diagnostics
 
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -4750,16 +4829,9 @@ Home
 
 
 
-
-      ProcessProcure to pay
-      SAP areaMM purchasing
-      IndexingIndex, reviewed
-
-
-
-
     Core idea
     Source determination is the logic that selects which supplier should fulfill a procurement need. When it fails, the PR cannot be converted to a PO or automatic PO creation produces no result. The support goal is to identify which source element is missing or invalid: info record, source list, quota arrangement, contract, or preferred supplier setting.
+    Suppose the expected supplier disappears for orders dated next month. Compare the source-list validity periods for the same material and plant on a working date and the failing date. Source Determination.
 
     Common symptoms
 
@@ -4834,6 +4906,15 @@ Home
 
 
 
+    Article details
+
+      ProcessProcure to pay
+      SAP areaMM purchasing
+
+
+
+
+
     Related Atlas Pages
 
       SAP Purchase Order Creation Diagnostics
@@ -4841,7 +4922,7 @@ Home
       SAP Mm Procurement Overview
 
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with SD/MM process diagnostics, logistics execution, document flow, and operational improvement.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with SD/MM process diagnostics, logistics execution, document flow, and operational improvement.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -4882,16 +4963,9 @@ Home
 
 
 
-
-      ProcessInventory / Logistics
-      SAP areaMM inventory management
-      IndexingIndex, reviewed
-
-
-
-
     Core idea
     Stock transfers move goods between plants, storage locations, or stock types. The most common support issue is not the transfer itself but the mismatch between what left the source and what arrived at the destination. In-transit stock is invisible to MRP at the destination until receipt is posted, which creates planning gaps. The support goal is to trace the transfer document, confirm the goods issue, track in-transit status, and verify the receipt.
+    Suppose the issuing plant has posted the goods issue and the receiving plant reports a shortage. Compare the stock transport order item, sent quantity and receiving material document before creating another movement. Stock Transfer Using a Stock Transport Order.
     In most cases the goods issue exists but the receipt was never posted. Check the receiving plant's goods receipt queue and physical receiving logs before assuming stock was lost.
 
     Common symptoms
@@ -4976,6 +5050,15 @@ Home
 
 
 
+    Article details
+
+      ProcessInventory / Logistics
+      SAP areaMM inventory management
+
+
+
+
+
     Related Atlas Pages
 
       SAP Movement Types Diagnostics
@@ -4983,7 +5066,7 @@ Home
       SAP Goods Receipt Diagnostics
 
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with SD/MM process diagnostics, logistics execution, document flow, and operational improvement.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with SD/MM process diagnostics, logistics execution, document flow, and operational improvement.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -5024,16 +5107,9 @@ Home
 
 
 
-
-      ProcessProcure to pay
-      SAP areaMM / FI / invoice verification
-      IndexingIndex, reviewed
-
-
-
-
     Core idea
     Three-way match in SAP compares purchase order (PO) quantities and prices against goods receipt (GR) and supplier invoice. When any leg differs, the invoice blocks or posts with a variance. The goal is to find which leg is wrong, not just clear the block.
+    Suppose the PO is for ten cases, the receipt is for eighty pieces and the invoice is for ten cases. Establish the order-unit conversion before comparing quantities and prices across the three records. Goods-Receipt-Based Invoice Verification.
 
     Common symptoms
 
@@ -5110,6 +5186,15 @@ Home
 
 
 
+    Article details
+
+      ProcessProcure to pay
+      SAP areaMM / FI / invoice verification
+
+
+
+
+
     Related Atlas Pages
 
       SAP Invoice Verification Diagnostics
@@ -5119,7 +5204,7 @@ Home
       MM Procurement Overview
 
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with SD/MM process diagnostics, logistics execution, document flow, and operational improvement.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with SD/MM process diagnostics, logistics execution, document flow, and operational improvement.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -5160,16 +5245,9 @@ Home
 
 
 
-
-      ProcessSAP AMS support
-      SAP areaChange and transport governance
-      IndexingIndex, reviewed
-
-
-
-
     First decide what kind of failure you have
     A failed import, a wrong production result, an overwritten object, and an unapproved request in the queue are different problems. They may meet in STMS, but they should not be diagnosed as one generic “transport issue.”
+    Suppose a change works in QA but has no effect in production. Check the target’s import history for the request, its sequence and its return codes before requesting another transport. Reading the transport import history.
     The first job is to reconstruct the change path: which request carried which objects, which requests depended on it, where each request was imported, in what order, with which return code, and what the release plan expected.
 
     Separate technical import evidence from governance evidence
@@ -5225,8 +5303,15 @@ Home
     Boundaries
     This page is a diagnostic frame, not a complete transport strategy or SAP Cloud ALM, Solution Manager, ChaRM, gCTS, or third-party release-management design. The exact controls depend on the landscape and delivery model.
 
+
+
+    Article details
+
+      ProcessSAP AMS support
+      SAP areaChange and transport governance
+
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with recurring incidents, operational ownership, support improvement, and reusable support knowledge. This guide frames AMS decisions around the operating conditions that create repeated effort.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with recurring incidents, operational ownership, support improvement, and reusable support knowledge. This guide frames AMS decisions around the operating conditions that create repeated effort.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -5239,7 +5324,7 @@ Related evidence:
 - https://dkharlanau.github.io/atlas/concepts/sap-ams-cost-reduction-framework/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-application-log-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-incident-triage-diagnostics/
-- https://dkharlanau.github.io/scenarios/sap-support-costs-growing-without-ticket-growth/
+- https://dkharlanau.github.io/blog/sap-ams-is-not-a-ticket-factory-what-a-better-operating-model-looks-like/
 
 ==================================================
 
@@ -5267,16 +5352,9 @@ Home
 
 
 
-
-      ProcessMaster data governance
-      SAP areaVendor master / CVI / replication
-      IndexingIndex, reviewed
-
-
-
-
     Core idea
     Vendor master replication moves supplier data through ALE, CVI, or MDG. The failures that matter most are missing purchasing organization or company code data, duplicate vendors in the target, and bank or tax details that differ between source and target. The diagnostic job is to separate replication model gaps from CVI synchronization gaps from key mapping gaps.
+    Suppose purchasing can find a supplier by name but cannot create a PO in a second purchasing organisation. Compare the supplier role, the organisational extension and the target key after replication. Business Partner approach to customer and supplier integration.
 
     Common symptoms
 
@@ -5351,6 +5429,15 @@ Home
 
 
 
+    Article details
+
+      ProcessMaster data governance
+      SAP areaVendor master / CVI / replication
+
+
+
+
+
     Related Atlas Pages
 
       SAP Business Partner Replication Diagnostics
@@ -5359,7 +5446,7 @@ Home
       SAP Master Data Quality
 
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with Business Partner, customer and supplier data, replication diagnostics, and master-data governance. This guide focuses on the evidence needed to separate data, mapping, and ownership problems.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with Business Partner, customer and supplier data, replication diagnostics, and master-data governance. This guide focuses on the evidence needed to separate data, mapping, and ownership problems.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/
@@ -5386,13 +5473,6 @@ BUSINESS PROCESS: Procure to pay
 TAGS: procure-to-pay, sap-mm, procurement
 REVIEWED: 2026-05-06
 ----------------------------------------
-**Sources:** [SAP goods receipts for purchase orders](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/240fcdcc71c640ea9aa9691500b34889/a363bd534f22b44ce10000000a174cb4.html), [SAP invoice processing](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/ed84b70c199d4470ae2e5ccb93b2e45b/ab6fb6531de6b64ce10000000a174cb4.html), and [SAP invoices for purchase orders](https://help.sap.com/docs/SAP_S4HANA_ON-PREMI-SE/af9ef57f504840d2b81be8667206d485/be5eb6531de6b64ce10000000a174cb4.html).
-**Date checked:** 2026-08-11
-**Confidence:** high for the standard purchasing, receipt, and invoice checkpoints; medium for landscape-specific approvals and payment controls.
-**Related page/topic:** /atlas/sap/gr-ir-clearing-explained/
-**Practical implication:** Reconcile the purchasing document, receipt evidence, invoice evidence, and accounting result before treating a blocked payment as a finance-only issue.
-**Tags:** procure-to-pay, sap-mm, procurement, invoice-verification, gr-ir
-
 HomeKnowledge AtlasMapsProcure to Pay Map
 
 Knowledge Atlas
@@ -5400,8 +5480,6 @@ Knowledge Atlas
 SAP procure-to-pay process map
 
 A practical map for connecting procurement demand, purchasing documents, goods receipt, invoice verification, and financial clearing.
-
-DomainBusiness operationsTypeprocess mapReviewed2026-05-06
 
 Where this fits
 
@@ -5455,6 +5533,17 @@ Official references
   SAP: invoices for purchase orders and GR/IR
   SAP: goods-receipt-based invoice verification
 
+
+    Sources and article details
+    DomainBusiness operationsTypeprocess mapReviewed2026-05-06
+    Sources. SAP goods receipts for purchase orders, SAP invoice processing, and SAP invoices for purchase orders.
+    Date checked. 2026-08-11
+    Confidence. high for the standard purchasing, receipt, and invoice checkpoints; medium for landscape-specific approvals and payment controls.
+    Related reading. gr ir clearing explained
+    Practical implication. Reconcile the purchasing document, receipt evidence, invoice evidence, and accounting result before treating a blocked payment as a finance-only issue.
+
+
+
 Related pages
 
 SAP Master Data Quality
@@ -5465,7 +5554,7 @@ SAP Goods Receipt Diagnostics
 SAP Invoice Verification Diagnostics
 
 EXPERT CONTEXT:
-This guide was prepared by Dzmitryi Kharlanau, a Senior SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
 Professional website: https://dkharlanau.github.io/
 Profile and experience: https://dkharlanau.github.io/about/
 LinkedIn: https://www.linkedin.com/in/dkharlanau/

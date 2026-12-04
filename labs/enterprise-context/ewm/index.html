@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "SAP EWM — Warehouse Execution, Objects and Integration Boundaries"
-description: "A practical SAP S/4HANA EWM guide to embedded and decentralized deployment, warehouse requests, tasks and orders, execution controls, production, automation, and integration boundaries."
+title: "Warehouse execution and integration in SAP EWM"
+description: "Trace an SAP EWM warehouse request into tasks and confirmations. Check the handover to ERP when picking, packing or goods issue stalls."
 permalink: /labs/enterprise-context/ewm/
 status: reviewed
 verified: true
@@ -30,22 +30,22 @@ entity_mentions:
   - "sap-integration"
 semantic_links:
   - type: "integrates_with"
-    title: "Shipping & Delivery Scheduling — Enterprise Context Lab"
+    title: "Shipping and delivery in SAP S/4HANA"
     url: "/labs/enterprise-context/shipping/"
   - type: "integrates_with"
-    title: "Inventory Management — Enterprise Context Lab"
+    title: "Inventory movements and stock in SAP S/4HANA"
     url: "/labs/enterprise-context/inventory-management/"
   - type: "integrates_with"
-    title: "SAP Transportation Management — Transport to Settle"
+    title: "Freight planning and settlement in SAP TM"
     url: "/labs/enterprise-context/transportation-management/"
-  - type: "related_topic"
-    title: "SAP Decision Cards — Enterprise Context Lab"
+  - type: "integrates_with"
+    title: "SAP decision cards for logistics and integration"
     url: "/labs/enterprise-context/decisions/"
   - type: "related_topic"
-    title: "SAP Automotive JIT / JIS — From Forecast to Sequenced Delivery"
+    title: "SAP Automotive JIT and JIS delivery"
     url: "/labs/enterprise-context/automotive-jit/"
   - type: "related_topic"
-    title: "Which SAP Logistics Decisions Should AI Not Own? — Decision Card"
+    title: "Which SAP logistics decisions need human approval?"
     url: "/labs/enterprise-context/decisions/ai-logistics-boundary/"
 source_links:
   - title: "Defining the Scope of Embedded Extended Warehouse Management (EWM)"
@@ -79,26 +79,25 @@ source_links:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Enterprise Context / Warehousing</p>
-      <h1>SAP EWM turns logistics demand into executable warehouse work.</h1>
+
+      <h1>Warehouse execution and integration in SAP EWM</h1>
       <p>The useful model is not a list of transactions. Start with the business demand, identify the EWM document that represents it, follow the warehouse tasks into executable work, and then reconcile the physical result with the process that owns the final goods movement.</p>
       <a class="research-canvas__button" href="#objects">Follow the execution model <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="EWM summary">
-      <p>Execution chain</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Request</strong><small>What must the warehouse do?</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Task</strong><small>What stock movement is required?</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Order</strong><small>How is work packaged and executed?</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Execution chain</summary>
+      <div class="research-canvas__signal-line"><strong>Request</strong><small>What must the warehouse do?</small></div>
+      <div class="research-canvas__signal-line"><strong>Task</strong><small>What stock movement is required?</small></div>
+      <div class="research-canvas__signal-line"><strong>Order</strong><small>How is work packaged and executed?</small></div>
       <em>SAP S/4HANA 2025 FPS01 · primary-source review</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
     <span class="material-symbols-outlined" aria-hidden="true">warehouse</span>
     <p><strong>Core boundary:</strong> EWM manages detailed warehouse stock, location and execution. The surrounding S/4HANA process still owns the commercial, production, inventory and accounting context that made the warehouse movement necessary. Embedded deployment can make some handoffs synchronous, but it does not collapse these business responsibilities into one object.</p>
-    <a href="/labs/enterprise-context/inventory-management/">Compare with Inventory Management <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/enterprise-context/inventory-management/">Compare with Inventory Management</a>
   </section>
 
   <section class="research-canvas__inventory" id="deep-maps" data-reveal>

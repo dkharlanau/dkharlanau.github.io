@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Event-Driven Integration for SAP Landscapes"
-description: "Business events, Event Mesh, and CloudEvents as integration patterns for S/4HANA and satellite systems."
+description: "How a sales order change reaches another system through S/4HANA business events, Event Mesh and CloudEvents."
 type: research_brief
 status: draft
 date: 2026-06-07

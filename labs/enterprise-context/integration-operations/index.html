@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Integration Operations & Recovery — Enterprise Context Lab"
+title: "SAP Integration Troubleshooting: IDocs and RFC Queues"
 seo_title: "SAP Integration Troubleshooting: IDocs and RFC Queues"
 description: "Interpret SAP IDoc statuses 03 and 53, choose between SMQ1, SMQ2 and SM58, and verify receiver posting before replaying a failed message."
 permalink: /labs/enterprise-context/integration-operations/
@@ -8,7 +8,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-09-24
+last_modified_at: 2026-12-03
 content_updated_at: 2026-11-21
 schema_updated_at: 2026-11-21
 significant_lastmod: 2026-11-21
@@ -44,13 +44,13 @@ semantic_links:
     title: "SAP qRFC and tRFC Troubleshooting: SMQ1, SMQ2 and SM58"
     url: "/atlas/diagnostics/sap-qrfc-trfc-diagnostics/"
   - type: "deep_dive"
-    title: "SAP AIF — Monitoring, Error Handling and Reprocessing"
+    title: "Monitoring and reprocessing SAP AIF messages"
     url: "/labs/enterprise-context/aif/"
   - type: "integrates_with"
-    title: "SAP Sales Integration Map — IDocs, APIs, Events and Handoffs"
+    title: "Integrating SAP sales with IDocs, APIs and events"
     url: "/labs/enterprise-context/sales-processes/integrations/"
   - type: "integrates_with"
-    title: "SAP DRF — Data Replication Framework"
+    title: "Replicating SAP master data with DRF"
     url: "/labs/enterprise-context/integrations/drf/"
 source_links:
   - title: "Interface Monitor"
@@ -87,10 +87,10 @@ source_links:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Cross-process / Integration Operations</p>
-      <h1>SAP integration troubleshooting</h1>
+
+      <h1>SAP Integration Troubleshooting: IDocs and RFC Queues</h1>
       <p>Follow a failed IDoc, RFC queue or middleware message from the sending system to the expected business document. Use the last confirmed checkpoint to choose the next monitor and collect receiver evidence before deciding whether to replay.</p>
       <p>By <a href="/about/">{{ site.data.identity.name }}</a>, {{ site.data.identity.role.title }} at {{ site.data.identity.role.organization }}.</p>
       <a class="research-canvas__button" href="#idoc-rfc-diagnostics">Choose the next check <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
@@ -182,6 +182,7 @@ source_links:
       <div><h3>Commit state is uncertain</h3><p>Check the receiver first. Search by the business key and correlation ID, then determine whether the intended object already exists before replaying anything.</p></div>
     </div>
     <p>Queues add one more rule: repair the earliest blocking unit before treating later queued work as separate incidents. With serialized qRFC or queued bgRFC processing, later messages can be waiting correctly because an earlier dependency has not completed.</p>
+    <p><a href="#study-case-title">Prioritize a sample of 40 incidents</a></p>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>
@@ -218,9 +219,9 @@ source_links:
       <h2>Use the runtime model after the integration pattern has been chosen.</h2>
     </header>
     <div class="research-route-list">
-      <a href="/labs/enterprise-context/integrations/"><span>ARC</span><strong>Integration Architecture</strong><small>Choose the interaction, contract, transport and platform before designing the operating model.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/labs/enterprise-context/aif/"><span>AIF</span><strong>Application Interface Framework</strong><small>Go deeper into SAP-side monitoring, business keys, error handling and supported reprocessing.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/labs/enterprise-context/integrations/drf/"><span>DRF</span><strong>Data Replication Framework</strong><small>See how business-object selection and replication fit before transport and target processing.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
+      <a href="/labs/enterprise-context/integrations/"><span>ARC</span><strong>Integration Architecture</strong><small>Choose the interaction, contract, transport and platform before designing the operating model.</small></a>
+      <a href="/labs/enterprise-context/aif/"><span>AIF</span><strong>Application Interface Framework</strong><small>Go deeper into SAP-side monitoring, business keys, error handling and supported reprocessing.</small></a>
+      <a href="/labs/enterprise-context/integrations/drf/"><span>DRF</span><strong>Data Replication Framework</strong><small>See how business-object selection and replication fit before transport and target processing.</small></a>
     </div>
   </section>
 

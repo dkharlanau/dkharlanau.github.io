@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "SAP S/4HANA Customer Master Data"
+title: "Customer master data for SAP sales"
 description: "SAP S/4HANA Customer master data for Lead assessment: Business Partner roles, customer scopes, CVI, account groups, partner functions, key fields, tables, APIs, lifecycle, runtime use, and diagnostics."
 permalink: /labs/enterprise-context/master-data/customer/
 status: draft
@@ -29,20 +29,19 @@ tags:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">SAP S/4HANA / Sales / Customer Master Data</p>
-      <h1>Customer</h1>
-      <p>In SAP S/4HANA, the customer is managed through the Business Partner framework. The Business Partner gives us one identity. Customer roles add the application-specific data needed by Sales and Finance. The important Lead question is therefore not only “which customer field is wrong?”, but “which role, organizational scope, relationship, configuration rule, or runtime document owns this value?”</p>
+
+      <h1>Customer master data for SAP sales</h1>
+      <p>Start with the sold-to party and sales area on the order. Those keys identify the customer data used for shipping, billing, pricing defaults and partner functions.</p>
       <a class="research-canvas__button" href="#customer-scope">Build the mental model <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal">
-      <p>Assessment anchor</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>000000</strong><small>General Business Partner</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>FLCU01</strong><small>Customer — Sales</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>FLCU00</strong><small>Customer — FI</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Assessment notes</summary>
+      <div class="research-canvas__signal-line"><strong>000000</strong><small>General Business Partner</small></div>
+      <div class="research-canvas__signal-line"><strong>FLCU01</strong><small>Customer — Sales</small></div>
+      <div class="research-canvas__signal-line"><strong>FLCU00</strong><small>Customer — FI</small></div>
       <em>Identity → role → organizational view → runtime consumer.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__inventory" id="customer-scope" data-reveal>
@@ -77,14 +76,14 @@ tags:
       <h2>Create the identity first, then extend the scopes the process needs.</h2>
       <p>The exact screen differs by deployment and app, but the logical sequence is stable.</p>
     </header>
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Choose BP category and grouping</h4><p>Category defines the identity type. Grouping controls the BP number range and is part of the numbering design.</p></div>
-      <div><span>02</span><h4>Create the Business Partner</h4><p>Maintain the shared identity: name, address, communication, tax and other general data.</p></div>
-      <div><span>03</span><h4>Add customer roles</h4><p>Add <code>FLCU01</code> for Sales data, <code>FLCU00</code> for FI-AR data, or both when the customer participates in the complete Order-to-Cash process.</p></div>
-      <div><span>04</span><h4>Maintain organizational views</h4><p>Create the required sales areas and company-code segments. A customer can exist globally but still be unusable in one sales area or company code.</p></div>
-      <div><span>05</span><h4>Maintain partner relationships</h4><p>Confirm sold-to, ship-to, bill-to and payer relationships, plus any additional partner functions required by the active procedure.</p></div>
-      <div><span>06</span><h4>Save and prove synchronization</h4><p>Check that CVI created or updated the customer-side records and that the customer works in the intended process, not only that the BP screen saved.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Choose BP category and grouping</h3><p>Category defines the identity type. Grouping controls the BP number range and is part of the numbering design.</p></li>
+      <li><h3>Create the Business Partner</h3><p>Maintain the shared identity: name, address, communication, tax and other general data.</p></li>
+      <li><h3>Add customer roles</h3><p>Add <code>FLCU01</code> for Sales data, <code>FLCU00</code> for FI-AR data, or both when the customer participates in the complete Order-to-Cash process.</p></li>
+      <li><h3>Maintain organizational views</h3><p>Create the required sales areas and company-code segments. A customer can exist globally but still be unusable in one sales area or company code.</p></li>
+      <li><h3>Maintain partner relationships</h3><p>Confirm sold-to, ship-to, bill-to and payer relationships, plus any additional partner functions required by the active procedure.</p></li>
+      <li><h3>Save and prove synchronization</h3><p>Check that CVI created or updated the customer-side records and that the customer works in the intended process, not only that the BP screen saved.</p></li>
+    </ol>
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">info</span>
       <p><strong>S/4HANA boundary:</strong> transaction <code>BP</code> and supported Fiori apps are the main maintenance entry points. Classic transactions such as <code>XD01</code>, <code>VD01</code> and <code>FD01</code> belong to older ERP or compatible private/on-premise operating models and should not be presented as the universal S/4HANA method.</p>
@@ -244,13 +243,13 @@ tags:
       <h2>Master data proposes behavior; the document becomes runtime truth.</h2>
       <p>A sales order does not simply “read the customer.” It resolves partners, reads scope-specific master data, combines it with configuration and may copy values into the document. After that, reference documents, interfaces or permitted manual changes can produce a result different from the current master.</p>
     </header>
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Resolve the sales area</h4><p>The sold-to party must be extended to the required Sales Organization, Distribution Channel and Division.</p></div>
-      <div><span>02</span><h4>Resolve partners</h4><p>Partner determination supplies ship-to, bill-to, payer and any additional roles required by the procedure.</p></div>
-      <div><span>03</span><h4>Read commercial defaults</h4><p>Pricing, tax, shipping and billing fields are read from the relevant master-data scope and combined with other determination inputs.</p></div>
-      <div><span>04</span><h4>Run cross-process checks</h4><p>Availability, credit, delivery blocks, material settings and other controls can stop the process even when the customer master itself is valid.</p></div>
-      <div><span>05</span><h4>Store document values</h4><p>The document now carries partners and copied values. Troubleshooting must compare the document result with the master and the rule that produced it.</p></div>
-    </div>
+    <ul class="ecg-compact-sequence">
+      <li><h3>Resolve the sales area</h3><p>The sold-to party must be extended to the required Sales Organization, Distribution Channel and Division.</p></li>
+      <li><h3>Resolve partners</h3><p>Partner determination supplies ship-to, bill-to, payer and any additional roles required by the procedure.</p></li>
+      <li><h3>Read commercial defaults</h3><p>Pricing, tax, shipping and billing fields are read from the relevant master-data scope and combined with other determination inputs.</p></li>
+      <li><h3>Run cross-process checks</h3><p>Availability, credit, delivery blocks, material settings and other controls can stop the process even when the customer master itself is valid.</p></li>
+      <li><h3>Store document values</h3><p>The document now carries partners and copied values. Troubleshooting must compare the document result with the master and the rule that produced it.</p></li>
+    </ul>
   </section>
 
   <section class="research-canvas__inventory" id="credit-boundary" data-reveal>

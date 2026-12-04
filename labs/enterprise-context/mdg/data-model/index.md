@@ -23,20 +23,19 @@ tags:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">MDG / Data Model Anatomy</p>
+
       <h1>Model the object before the screen.</h1>
       <p>{{ topic.summary }}</p>
       <a class="research-canvas__button" href="#layers">Trace the model <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Data model memory">
-      <p>Memory model</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Root</strong><small>What is governed?</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Entity</strong><small>Where does the data belong?</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>State</strong><small>Staging → active</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Concepts used here</summary>
+      <div class="research-canvas__signal-line"><strong>Root</strong><small>What is governed?</small></div>
+      <div class="research-canvas__signal-line"><strong>Entity</strong><small>Where does the data belong?</small></div>
+      <div class="research-canvas__signal-line"><strong>State</strong><small>Staging → active</small></div>
       <em>{{ topic.memory_model.phrase }}</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -65,7 +64,7 @@ tags:
     </header>
     <div class="research-route-list">
       {% for layer in topic.modeling_layers %}
-      <a href="#entity-types"><span>{{ layer.order }}</span><strong>{{ layer.title }}</strong><small><b>{{ layer.question }}</b> {{ layer.example }}</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
+      <a href="#entity-types"><span>{{ layer.order }}</span><strong>{{ layer.title }}</strong><small><b>{{ layer.question }}</b> {{ layer.example }}</small></a>
       {% endfor %}
     </div>
   </section>
@@ -78,7 +77,7 @@ tags:
     </header>
     <div class="research-route-list">
       {% for entity in topic.storage_and_use_types %}
-      <a href="#active-area"><span>{{ forloop.index }}</span><strong>{{ entity.title }}</strong><small>{{ entity.meaning }} <b>Use:</b> {{ entity.design_use }}</small><i class="material-symbols-outlined" aria-hidden="true">database</i></a>
+      <a href="#active-area"><strong>{{ entity.title }}</strong><small>{{ entity.meaning }} <b>Use:</b> {{ entity.design_use }}</small><i class="material-symbols-outlined" aria-hidden="true">database</i></a>
       {% endfor %}
     </div>
   </section>

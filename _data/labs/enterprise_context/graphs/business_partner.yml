@@ -23,9 +23,11 @@ source_policy: >-
   registry already used by the Master Data Lab.
 
 current_primary_source_refs:
+  - SRC-SAP-MD-CVI-APPROACH
+  - SRC-SAP-MD-CVI-NUMBERING
   - SRC-SAP-MD-BP-STRUCTURE
   - SRC-SAP-MD-BP-ROLES
-  - SRC-SAP-MD-BP-PARTNER-PROCEDURE
+  - SRC-SAP-MD-PARTNER-PROCEDURE
   - SRC-SAP-MD-BP-EXTENSIBILITY
   - SRC-SAP-MD-BP-API
   - SRC-SAP-MD-BP-DRF

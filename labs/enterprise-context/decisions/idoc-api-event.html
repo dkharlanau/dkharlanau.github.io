@@ -24,16 +24,16 @@ entity_mentions:
   - "sap-integration"
 semantic_links:
   - type: "parent_context"
-    title: "SAP Decision Cards — Enterprise Context Lab"
+    title: "SAP decision cards for logistics and integration"
     url: "/labs/enterprise-context/decisions/"
   - type: "integrates_with"
     title: "Who Owns an IDoc Failure? — SAP Integration Decision Card"
     url: "/labs/enterprise-context/decisions/idoc-failure-ownership/"
   - type: "integrates_with"
-    title: "SAP Sales Integration Map — IDocs, APIs, Events and Handoffs"
+    title: "Integrating SAP sales with IDocs, APIs and events"
     url: "/labs/enterprise-context/sales-processes/integrations/"
   - type: "same_domain"
-    title: "Which SAP Logistics Decisions Should AI Not Own? — Decision Card"
+    title: "Which SAP logistics decisions need human approval?"
     url: "/labs/enterprise-context/decisions/ai-logistics-boundary/"
   - type: "same_domain"
     title: "Where Should SAP Extension Logic Live? — Clean Core Decision Card"
@@ -57,13 +57,13 @@ source_links:
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/enterprise-context/">Enterprise Context</a></li><li><a href="/labs/enterprise-context/decisions/">Decision Cards</a></li><li aria-current="page">IDoc, API, or Event?</li></ol></nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Decision Card / Integration</p>
-      <h1>IDoc, API,<br />or event?</h1>
+
+      <h1>IDoc, API, or event?</h1>
       <p>The wrong starting question is “which technology is newer?”. The useful question is what kind of dependency the business process actually needs.</p>
     </div>
-    <div class="research-canvas__signal"><p>My default</p><div class="research-canvas__signal-line"><span>SYNC</span><strong>API</strong><small>Immediate business response</small></div><div class="research-canvas__signal-line"><span>ASYNC</span><strong>IDoc</strong><small>Durable SAP document exchange</small></div><div class="research-canvas__signal-line"><span>FACT</span><strong>Event</strong><small>Notify interested consumers</small></div><em>Choose the interaction before the platform.</em></div>
+    <details class="research-canvas__signal lab-reference"><summary>Decision notes</summary><div class="research-canvas__signal-line"><span>SYNC</span><strong>API</strong><small>Immediate business response</small></div><div class="research-canvas__signal-line"><span>ASYNC</span><strong>IDoc</strong><small>Durable SAP document exchange</small></div><div class="research-canvas__signal-line"><span>FACT</span><strong>Event</strong><small>Notify interested consumers</small></div><em>Choose the interaction before the platform.</em></details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal><span class="material-symbols-outlined" aria-hidden="true">rule</span><p><strong>Decision in one sentence:</strong> use a synchronous API when the caller needs an immediate business response, use an asynchronous document message when reliable business transfer and recovery matter more than immediacy, and use an event when the producer should publish a fact without knowing every consumer.</p></section>
@@ -90,5 +90,5 @@ source_links:
 
   <section class="research-canvas__boundary" data-reveal><span class="material-symbols-outlined" aria-hidden="true">warning</span><p><strong>I change the default when:</strong> ordering is strict, payloads are very large, legal acknowledgement is required, the interface is external B2B, the landscape has a mandated platform, or the receiving application has only one supported contract.</p><p><strong>Failure ownership:</strong> transport success is not business success. The design needs a clear owner for retries, duplicate handling, reconciliation, and proof that the receiver reached the expected business state.</p></section>
 
-  <section class="research-canvas__inventory" data-reveal><header><p class="research-canvas__eyebrow">Evidence path</p><h2>Read the deeper model before choosing middleware.</h2></header><div class="research-route-list"><a href="/labs/enterprise-context/integrations/"><span>01</span><strong>Integration architecture</strong><small>Interaction types, contracts, platforms, terminology, and architecture rules.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a><a href="/labs/enterprise-context/integration-operations/"><span>02</span><strong>Integration operations</strong><small>Monitoring, recovery, replay, reconciliation, and ownership after go-live.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a><a href="/labs/enterprise-context/decisions/idoc-failure-ownership/"><span>03</span><strong>IDoc failure ownership</strong><small>Classify the failed boundary, control replay, and prove the business outcome after recovery.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a></div></section>
+  <section class="research-canvas__inventory" data-reveal><header><p class="research-canvas__eyebrow">Evidence path</p><h2>Read the deeper model before choosing middleware.</h2></header><div class="research-route-list"><a href="/labs/enterprise-context/integrations/"><strong>Integration architecture</strong><small>Interaction types, contracts, platforms, terminology, and architecture rules.</small></a><a href="/labs/enterprise-context/integration-operations/"><strong>Integration operations</strong><small>Monitoring, recovery, replay, reconciliation, and ownership after go-live.</small></a><a href="/labs/enterprise-context/decisions/idoc-failure-ownership/"><strong>IDoc failure ownership</strong><small>Classify the failed boundary, control replay, and prove the business outcome after recovery.</small></a></div></section>
 </div>

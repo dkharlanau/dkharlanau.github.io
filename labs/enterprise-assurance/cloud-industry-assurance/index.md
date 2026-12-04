@@ -29,20 +29,19 @@ tags:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Cloud and industry / specific evidence</p>
+
       <h1>Choose assurance from the risk, not from the logo.</h1>
       <p>A general security certificate may be useful, but it does not answer every cloud or industry question. Payment data, automotive information and cloud services each bring their own scope rules, control models and forms of evidence.</p>
       <a class="research-canvas__button" href="#sector-map">See the assurance routes <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Cloud and industry assurance summary">
-      <p>Decision path</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Risk</strong><small>What are we trying to prove?</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Scope</strong><small>Which service and data are in scope?</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Evidence</strong><small>What kind of assessment exists?</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Decision path</summary>
+      <div class="research-canvas__signal-line"><strong>Risk</strong><small>What are we trying to prove?</small></div>
+      <div class="research-canvas__signal-line"><strong>Scope</strong><small>Which service and data are in scope?</small></div>
+      <div class="research-canvas__signal-line"><strong>Evidence</strong><small>What kind of assessment exists?</small></div>
       <em>Reviewed 23 Sep 2026 · draft learning material</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -169,9 +168,9 @@ tags:
       <h2>Keep the scheme in its proper layer.</h2>
     </header>
     <div class="research-route-list">
-      <a href="/labs/enterprise-assurance/service-organization-reports/"><span>SOC</span><strong>Service-organization reports</strong><small>Understand SOC 1, SOC 2, SOC 3 and ISAE 3402 evidence before relying on an attestation report.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/labs/enterprise-assurance/iso-management-systems/"><span>ISO</span><strong>ISO management systems</strong><small>Use the management-system guide for ISO/IEC 27001, ISO 22301, ISO/IEC 42001 and related organizational standards.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/labs/enterprise-assurance/vendor-due-diligence/"><span>VENDOR</span><strong>Vendor due diligence</strong><small>Turn the assurance artifact into a scoped risk and procurement decision.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
+      <a href="/labs/enterprise-assurance/service-organization-reports/"><span>SOC</span><strong>Service-organization reports</strong><small>Understand SOC 1, SOC 2, SOC 3 and ISAE 3402 evidence before relying on an attestation report.</small></a>
+      <a href="/labs/enterprise-assurance/iso-management-systems/"><span>ISO</span><strong>ISO management systems</strong><small>Use the management-system guide for ISO/IEC 27001, ISO 22301, ISO/IEC 42001 and related organizational standards.</small></a>
+      <a href="/labs/enterprise-assurance/vendor-due-diligence/"><span>VENDOR</span><strong>Vendor due diligence</strong><small>Turn the assurance artifact into a scoped risk and procurement decision.</small></a>
     </div>
   </section>
 

@@ -40,20 +40,19 @@ semantic_links:
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/enterprise-context/">Enterprise Context</a></li><li><a href="/labs/enterprise-context/procurement/">Procurement</a></li><li><a href="/labs/enterprise-context/procurement/suppliers/">Suppliers</a></li><li aria-current="page">Bank Clearing</li></ol></nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Supplier cluster / 03</p>
-      <h1>The payment run can be complete<br />while cash reconciliation is not.</h1>
+
+      <h1>The payment run can be complete while cash reconciliation is not.</h1>
       <p>Supplier clearing and bank clearing are different completion points. The payment run can clear the supplier item, while the bank-clearing account stays open until bank execution is represented and matched in SAP.</p>
       <a class="research-canvas__button" href="#accounting">Trace supplier to cash <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Bank clearing model">
-      <p>Three states</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>AP</strong><small>Supplier cleared?</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Bank</strong><small>Instruction executed?</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Cash</strong><small>Clearing reconciled?</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Three states</summary>
+      <div class="research-canvas__signal-line"><strong>AP</strong><small>Supplier cleared?</small></div>
+      <div class="research-canvas__signal-line"><strong>Bank</strong><small>Instruction executed?</small></div>
+      <div class="research-canvas__signal-line"><strong>Cash</strong><small>Clearing reconciled?</small></div>
       <em>Do not use one status to prove all three.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>

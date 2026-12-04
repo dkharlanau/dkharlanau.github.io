@@ -12,7 +12,7 @@ business_process: Integration
 status: reviewed
 verified: true
 last_reviewed: '2026-06-13'
-last_modified_at: 2026-08-15
+last_modified_at: 2026-12-03
 author: Dzmitryi Kharlanau
 level: 2
 robots: index,follow
@@ -29,7 +29,6 @@ related:
 - /atlas/diagnostics/sap-interface-monitoring-diagnostics/
 - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/atlas/">Knowledge Atlas</a></li><li><a href="/atlas/diagnostics/">Diagnostics</a></li><li aria-current="page">SAP RFC Destination Diagnostics</li></ol></nav>
 
 <article class="section note-detail atlas-page">
@@ -40,11 +39,10 @@ related:
   <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
 </header>
 
-<aside class="atlas-meta-panel"><dl><div><dt>Process</dt><dd>Integration</dd></div><div><dt>SAP area</dt><dd>Basis / ALE / RFC</dd></div><div><dt>Indexing</dt><dd>Index, reviewed</dd></div></dl></aside>
-
 <div class="note-body">
   <h2>The problem can sit before or after the remote call starts</h2>
   <p>RFC-related incidents cover several layers: name resolution and network reachability, destination parameters, logon and authorization, gateway or registered-program state, queued/transactional delivery, and the remote function's own application logic. Putting all of them under “RFC connection issue” makes ownership pleasantly vague and diagnosis predictably slow.</p>
+    <p>Suppose an approved interface can connect but its application call fails. Record the destination, target client and application message alongside the connection-test result to distinguish the two checks. <a href="https://help.sap.com/docs/ABAP_PLATFORM_NEW/753088fc00704d0a80e7fbd6803c8adb/4889632084b84e6fe10000000a421937.html">Displaying and testing RFC destinations</a>.</p>
   <p>Start with one failing call or queue entry and determine how far it actually travelled.</p>
 
   <h2>Classify the failing layer</h2>
@@ -87,6 +85,12 @@ related:
   <h2>Limitations and boundaries</h2>
   <p>This page describes diagnostic logic, not RFC security or Basis configuration. Exact destination types, monitoring transactions, tables, gateway setup, SNC, load balancing, and cloud connectivity differ by release and architecture. Verify the system-specific RFC pattern before changing infrastructure or reprocessing queued work.</p>
 </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl><div><dt>Process</dt><dd>Integration</dd></div><div><dt>SAP area</dt><dd>Basis / ALE / RFC</dd></div></dl>
+    </details>
+  </aside>
 
 <section class="atlas-related"><h2>Related Atlas Pages</h2><ul>
   <li><a href="/atlas/diagnostics/sap-qrfc-trfc-diagnostics/">SAP qRFC and tRFC Diagnostics</a></li>

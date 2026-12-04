@@ -30,7 +30,6 @@ related:
   - /atlas/ai-operations/ai-agent-for-sap-support/
   - /skill-hub/ai-assisted-development/mcp-development-workflow/
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -48,14 +47,6 @@ related:
   <p class="note-subtitle">The Model Context Protocol connects agents to tools. The security model is not automatic: you must decide what each server is allowed to read and write.</p>
   <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
 </header>
-
-<aside class="atlas-meta-panel">
-  <dl>
-    <div><dt>Domain</dt><dd>AI-assisted development</dd></div>
-    <div><dt>Type</dt><dd>operating pattern</dd></div>
-    <div><dt>Last reviewed</dt><dd>2026-06-13</dd></div>
-  </dl>
-</aside>
 
 <div class="note-body">
 
@@ -179,6 +170,16 @@ related:
 <p>Primary sources: modelcontextprotocol.io specification, Anthropic engineering blog, and public MCP server documentation. MCP's authorization specification is still evolving; treat current auth patterns as transitional. Security research from 2025–2026 has documented prompt-injection and tool-poisoning risks in MCP ecosystems; consult current advisories before deploying in production.</p>
 
 </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+    <div><dt>Domain</dt><dd>AI-assisted development</dd></div>
+    <div><dt>Type</dt><dd>operating pattern</dd></div>
+    <div><dt>Last reviewed</dt><dd>2026-06-13</dd></div>
+  </dl>
+    </details>
+  </aside>
 
 {% include atlas/author-block.html %}
 {% include atlas/disclaimer.html %}

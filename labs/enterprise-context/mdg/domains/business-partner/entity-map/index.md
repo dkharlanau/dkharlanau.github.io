@@ -7,14 +7,22 @@ status: needs_verification
 verified: false
 robots: noindex,follow
 sitemap: false
-last_modified_at: 2026-08-16
+last_modified_at: 2026-12-03
 hide_global_cta: true
 tags: [sap, mdg, business-partner, customer, supplier, entity-model]
+lab_contents:
+  - {id: core-map, label: "Core map"}
+  - {id: ownership-collisions, label: "Ownership collisions"}
+  - {id: a-practical-trace, label: "A practical trace"}
+  - {id: design-rule, label: "Design rule"}
+  - {id: machine-readable-model, label: "Machine-readable model"}
 ---
 
 # SAP MDG Business Partner Entity Map
 
-I separate three layers:
+Keep shared party data, customer and supplier roles, and organisational data separate when you trace a Business Partner.
+
+{% include lab-contents.html %}
 
 ```text
 Shared party identity
@@ -57,7 +65,7 @@ The default design should not create two real-world identities simply because tw
 
 ## A practical trace
 
-For a supplier that exists but cannot be used in purchasing:
+If a supplier exists but a buyer cannot use it, first check the purchasing organisation on the failing order. The required organisational data depends on where the supplier is used. Trace that specific relationship through these steps:
 
 ```text
 BP_HEADER

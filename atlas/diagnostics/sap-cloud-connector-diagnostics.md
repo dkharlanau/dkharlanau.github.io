@@ -28,7 +28,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/atlas/">Knowledge Atlas</a></li><li><a href="/atlas/diagnostics/">Diagnostics</a></li><li aria-current="page">SAP Cloud Connector Diagnostics</li></ol></nav>
 
 <article class="section note-detail atlas-page">
@@ -38,8 +37,6 @@ sitemap: false
   <p class="note-subtitle">A green tunnel does not prove that an application can reach the right on-premise resource. Trace the complete path.</p>
   <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
 </header>
-
-<aside class="atlas-meta-panel"><dl><div><dt>Process</dt><dd>Integration operations</dd></div><div><dt>SAP area</dt><dd>Cloud Connector / BTP connectivity</dd></div><div><dt>Indexing</dt><dd>Noindex until product-specific claims are verified.</dd></div></dl></aside>
 
 <div class="note-body">
   <h2>The problem is an end-to-end connectivity break</h2>
@@ -84,6 +81,12 @@ sitemap: false
   <h2>Limitations and boundaries</h2>
   <p>This page is a diagnostic structure, not an installation or security guide. Cloud Connector capabilities and administration details evolve, and identity propagation, certificates, high availability, proxying, and destination behavior depend on the landscape. Verify the current SAP product documentation before changing security-sensitive connectivity configuration.</p>
 </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl><div><dt>Process</dt><dd>Integration operations</dd></div><div><dt>SAP area</dt><dd>Cloud Connector / BTP connectivity</dd></div></dl>
+    </details>
+  </aside>
 
 <section class="atlas-related"><h2>Related Atlas Pages</h2><ul>
   <li><a href="/atlas/sap/cloud-connector/">SAP Cloud Connector</a></li>

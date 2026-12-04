@@ -28,7 +28,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -45,14 +44,6 @@ sitemap: false
     <p class="note-subtitle">Resolve supplier master failures that block purchase orders, goods receipts, invoices, or payments.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Procure to pay</dd></div>
-      <div><dt>SAP area</dt><dd>MM master data</dd></div>
-      <div><dt>Reviewed</dt><dd>13 Jun 2026</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <h2>Core idea</h2>
@@ -125,6 +116,16 @@ sitemap: false
       <li><a href="/atlas/data-quality/sap-master-data-quality/">SAP Master Data Quality</a></li>
     </ul>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Procure to pay</dd></div>
+      <div><dt>SAP area</dt><dd>MM master data</dd></div>
+      <div><dt>Reviewed</dt><dd>13 Jun 2026</dd></div>
+    </dl>
+    </details>
+  </aside>
 </article>
 
 {% include atlas/author-block.html %}

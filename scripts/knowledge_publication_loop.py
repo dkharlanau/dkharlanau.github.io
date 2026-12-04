@@ -104,6 +104,25 @@ def registry_links(names: list[str]) -> list[dict]:
     return found[:12]
 
 
+def graph_source_links(name: str, registries: list[str]) -> list[dict]:
+    """Resolve only the primary references selected in this lesson's technical graph."""
+    graph = load_yaml(SOURCES.parent / "graphs" / f"{name}.yml") or {}
+    references = graph.get("current_primary_source_refs")
+    if not references:
+        raise ValueError(f"No primary source references for graph {name}")
+    available = {}
+    for registry in registries:
+        path = registry_path(registry)
+        if path is None:
+            raise ValueError(f"Unknown source registry: {registry}")
+        for entry in load_data(path)["sources"]:
+            available[entry["id"]] = entry
+    missing = set(references).difference(available)
+    if missing:
+        raise ValueError(f"Unresolved sources for {name}: {sorted(missing)}")
+    return [{"title": available[ref]["title"], "url": available[ref]["url"]} for ref in references]
+
+
 def canonical_modified(fm: dict):
     return (
         fm.get("significant_lastmod")
@@ -135,6 +154,8 @@ def main() -> int:
         bound = route_bindings.get(route, {}) if route else {}
         if isinstance(bound, dict):
             names.update(str(item) for item in (bound.get("registries") or []))
+            if bound.get("source_graph"):
+                return graph_source_links(bound["source_graph"], sorted(names))
         return registry_links(sorted(names))
 
     original_links = base.build_semantic_links

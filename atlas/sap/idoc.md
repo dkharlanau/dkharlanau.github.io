@@ -31,8 +31,8 @@ related:
   - /atlas/concepts/retry-and-error-handling/
 robots: noindex,follow
 sitemap: false
+last_modified_at: 2026-12-03
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -50,16 +50,9 @@ sitemap: false
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>System integration</dd></div>
-      <div><dt>SAP area</dt><dd>IDoc</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until integration claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
-
   <div class="note-body">
     <p>An IDoc, or Intermediate Document, is a structured SAP message used to move business data between application processes. The format is deliberately separate from the way the application stores the same data internally. That makes an IDoc useful as an interface contract: the sender prepares a message in a known structure, the receiver processes that structure, and both sides can track what happened to the message.</p>
+    <p>Keep the scope of the investigation to one message and one expected document. Use the message number to find processing evidence, then record the application key you expected to see.</p>
 
     <h2>Business meaning and technical structure are separate</h2>
     <p>Two terms are easy to mix up. The <strong>message type</strong> describes the business meaning of the exchange. The <strong>basic type</strong> describes the technical IDoc structure used to carry it. A basic type is built from segments, and each segment contains fields for part of the business data.</p>
@@ -93,6 +86,15 @@ sitemap: false
     <h2>Verification limitations</h2>
     <p>Exact message types, basic types, ports, triggering mechanisms, middleware paths, and reprocessing procedures depend on the business interface and SAP release. This page explains the durable IDoc model rather than a configuration recipe for one scenario.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>System integration</dd></div>
+      <div><dt>SAP area</dt><dd>IDoc</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

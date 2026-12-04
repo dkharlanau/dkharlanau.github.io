@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "SAP Business AI and AI Platform Landscape — Enterprise Context Lab"
+title: "SAP Business AI architecture"
 description: "A compact map of SAP Business AI, Joule, agents, Joule Studio, AI Core, AI Launchpad, generative AI hub, grounding, and governance."
 permalink: /labs/enterprise-context/business-ai/
 status: reviewed
@@ -28,16 +28,16 @@ entity_mentions:
   - "business-ai"
 semantic_links:
   - type: "deep_dive"
-    title: "Enterprise Agent Architecture — Tools, Identity, Autonomy and Governance"
+    title: "Enterprise AI agents, tools and permissions"
     url: "/labs/enterprise-context/business-ai/agents/"
   - type: "integrates_with"
-    title: "SAP Integration Architecture — Logistics, Events and Data Distribution"
+    title: "SAP enterprise integration patterns"
     url: "/labs/enterprise-context/integrations/"
   - type: "parent_context"
-    title: "Labs — SAP Enterprise, Assurance, AI, Interview and Assessment"
+    title: "SAP and AI learning labs"
     url: "/labs/"
-  - type: "related_topic"
-    title: "SAP Decision Cards — Enterprise Context Lab"
+  - type: "integrates_with"
+    title: "SAP decision cards for logistics and integration"
     url: "/labs/enterprise-context/decisions/"
   - type: "related_topic"
     title: "Where Should SAP Extension Logic Live? — Clean Core Decision Card"
@@ -79,27 +79,25 @@ source_links:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Enterprise Context Lab / Business AI</p>
-      <h1>{{ topic.title }}</h1>
-      <p>{{ topic.summary }}</p>
+      <h1>SAP Business AI architecture</h1>
+      <p>Where a purchase order exception can be handled depends on its data, permissions and the person responsible for the outcome. This example helps explain the roles of embedded AI, Joule and BTP services.</p>
       <a class="research-canvas__button" href="#ai-lead-decision">Start with the AI decision <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Review status">
-      <p>Research status</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ topic.maturity.gates_complete }}/{{ topic.maturity.gates_total }}</strong><small>Maturity gates</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ topic.layers | size }}</strong><small>AI layers</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>{{ topic.components | size }}</strong><small>Components</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Research status</summary>
+      <div class="research-canvas__signal-line"><strong>{{ topic.maturity.gates_complete }}/{{ topic.maturity.gates_total }}</strong><small>Maturity gates</small></div>
+      <div class="research-canvas__signal-line"><strong>{{ topic.layers | size }}</strong><small>AI layers</small></div>
+      <div class="research-canvas__signal-line"><strong>{{ topic.components | size }}</strong><small>Components</small></div>
       <em>Last reviewed together {{ topic.reviewed_together_at }}</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
     <span class="material-symbols-outlined" aria-hidden="true">psychology</span>
     <p><strong>Problem:</strong> SAP Business AI names overlap, so architecture responsibilities are easy to mix up.</p>
     <p><strong>Remember:</strong> use AI, build AI, run AI, ground AI, and govern AI. Keep these responsibilities separate.</p>
-    <a href="/labs/enterprise-context/deployment-models/">Compare S/4HANA deployment models <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/enterprise-context/deployment-models/">Compare S/4HANA deployment models</a>
   </section>
 
   <section class="research-canvas__inventory" id="ai-lead-decision" data-reveal>

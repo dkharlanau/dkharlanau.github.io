@@ -26,7 +26,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -43,14 +42,6 @@ sitemap: false
     <p class="note-subtitle">A commerce platform for presenting products, building carts, calculating commercial terms, and handing customer orders into the fulfillment landscape.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Order-to-cash</dd></div>
-      <div><dt>SAP area</dt><dd>Commerce Cloud</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until product claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <p>SAP Commerce Cloud is the commerce application behind B2C and B2B digital buying experiences. It manages commerce concepts such as product catalogs, customer accounts, carts, promotions, and orders, and it exposes services that a storefront or another digital channel can use. The older Hybris name still appears in historical material and technical lineage, but the current product is SAP Commerce Cloud.</p>
@@ -94,6 +85,15 @@ sitemap: false
     <h2>Verification limitations</h2>
     <p>Storefront capabilities, integration modules, pricing and availability patterns, extension compatibility, and commercial entitlements vary by SAP Commerce Cloud release and scenario. Verify the exact Commerce release and ERP integration pattern before using this page as an implementation specification.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Order-to-cash</dd></div>
+      <div><dt>SAP area</dt><dd>Commerce Cloud</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

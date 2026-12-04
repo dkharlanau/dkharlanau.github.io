@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/enterprise-context/mdg/consolidation/#knowledge",
   "url": "https://dkharlanau.github.io/labs/enterprise-context/mdg/consolidation/",
-  "title": "SAP MDG Consolidation & Golden Record — Enterprise Context Lab",
+  "title": "Consolidation and the golden record in SAP MDG",
   "description": "Matching, match review, best-record calculation, validation, duplicate strategy, activation and provenance.",
   "language": "en",
   "author": {
@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-09-03",
-    "last_modified_at": "2026-09-03",
+    "last_modified_at": "2026-12-03",
     "evidence_review_mode": null,
     "publication_wave": "sap-mdg-review-2026-09",
     "date_published": null,
-    "content_updated_at": "2026-09-03",
+    "content_updated_at": "2026-12-03",
     "last_reviewed_at": "2026-09-03",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-09-03"
+    "significant_lastmod": "2026-12-03"
   },
   "search": {
     "intent": "SAP MDG consolidation matching best record calculation golden record duplicate strategy active records",
@@ -58,7 +58,7 @@
     },
     {
       "type": "same_domain",
-      "title": "Data, Master Data and Governance — Enterprise Context Lab",
+      "title": "Data governance in SAP",
       "url": "/labs/enterprise-context/data-governance/"
     },
     {
@@ -73,7 +73,7 @@
     },
     {
       "type": "same_domain",
-      "title": "SAP MDG Business Partner, Customer & Supplier — Enterprise Context Lab",
+      "title": "Governing customers and suppliers in SAP MDG",
       "url": "/labs/enterprise-context/mdg/domains/business-partner/"
     }
   ],

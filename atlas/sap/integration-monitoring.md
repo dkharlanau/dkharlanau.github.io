@@ -29,7 +29,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -46,14 +45,6 @@ sitemap: false
     <p class="note-subtitle">Following one business exchange through source application, transport, receiver, and business posting.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>System integration</dd></div>
-      <div><dt>SAP area</dt><dd>Integration Monitoring</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until integration claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <p>Integration monitoring is not one dashboard. It is the work of reconstructing an exchange across several ownership boundaries and proving how far the business message actually travelled. A useful trace connects the source business event, the transport or middleware run, the receiver's technical acceptance, and the final business result.</p>
@@ -115,6 +106,15 @@ sitemap: false
     <h2>Verification limitations</h2>
     <p>Supported monitoring objects, correlation behavior, collected fields, retention, alerting, and setup steps vary by SAP product, runtime, tenant configuration, and release. Verify the actual managed component and interface scenario before treating a central monitor as complete end-to-end coverage.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>System integration</dd></div>
+      <div><dt>SAP area</dt><dd>Integration Monitoring</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

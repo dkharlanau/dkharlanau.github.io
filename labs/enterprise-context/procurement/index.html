@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "Procurement Process & Decision Map — Enterprise Context Lab"
-description: "A practical SAP S/4HANA procurement guide connecting requirements, source-of-supply logic, purchase-order controls, receipts, invoice verification, and GR/IR reconciliation."
+title: "SAP procurement from requisition to invoice"
+description: "Follow a purchase requisition through sourcing, purchase order, receipt and invoice. Find the document and owner for the next purchasing decision."
 permalink: /labs/enterprise-context/procurement/
 status: reviewed
 verified: true
@@ -33,22 +33,22 @@ entity_mentions:
   - "sap-s4hana"
 semantic_links:
   - type: "integrates_with"
-    title: "Inventory Management — Enterprise Context Lab"
+    title: "Inventory movements and stock in SAP S/4HANA"
     url: "/labs/enterprise-context/inventory-management/"
   - type: "integrates_with"
-    title: "Production Planning & Execution — Enterprise Context Lab"
+    title: "Production planning and execution in SAP S/4HANA"
     url: "/labs/enterprise-context/production/"
   - type: "integrates_with"
-    title: "Quality Management — Enterprise Context Lab"
+    title: "Inspection lots and usage decisions in SAP QM"
     url: "/labs/enterprise-context/quality-management/"
   - type: "integrates_with"
-    title: "FI/CO for Logistics — Enterprise Context Lab"
+    title: "From a goods movement to an FI posting"
     url: "/labs/enterprise-context/finance-logistics/"
   - type: "deep_dive"
-    title: "Tax Code Determination in Purchasing & Invoice Receipt — SAP S/4HANA MM"
+    title: "Tax code determination in SAP purchasing and invoice receipt"
     url: "/labs/enterprise-context/procurement/tax-code-determination/"
   - type: "deep_dive"
-    title: "Material Valuation in Procurement — Standard Price, Moving Average Price and FI Postings"
+    title: "SAP material valuation in procurement and FI"
     url: "/labs/enterprise-context/procurement/material-valuation/"
 source_links:
   - title: "Purchase Orders (MM-PUR-PO)"
@@ -86,10 +86,10 @@ source_links:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Deep vertical / Procurement</p>
-      <h1>Procurement starts with a requirement.<br />The PO records one controlled commitment.</h1>
+
+      <h1>SAP procurement from requisition to invoice</h1>
       <p>In SAP S/4HANA, procurement connects demand, source-of-supply logic, commercial terms, purchasing controls, receipt or acceptance, supplier invoicing, and financial reconciliation. A purchase order matters because it brings those decisions together, not because it is the whole process.</p>
       <a class="research-canvas__button" href="#process-atlas">Follow the process <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
@@ -224,7 +224,7 @@ source_links:
     <p><strong>Fiori:</strong> <em>Manage Purchase Orders</em> is the main app for creating, finding, monitoring, displaying, and changing purchase orders. Current SAP Learning also uses references such as contracts, info records, and existing purchase orders to reduce data entry. App scope and supported item categories can vary by release.</p>
   </section>
 
-  
+
 
   <section class="research-canvas__inventory" data-reveal>
     <header>
@@ -984,7 +984,7 @@ source_links:
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">route</span>
       <p><strong>Study the MRP 2 controls:</strong> understand procurement type E/F/X, plant-specific special procurement keys, production storage location, production supply area, and receiving location for external procurement.</p>
-      <a href="/labs/enterprise-context/procurement/mrp2-procurement-controls/">Open the MRP 2 field guide <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+      <a href="/labs/enterprise-context/procurement/mrp2-procurement-controls/">Open the MRP 2 field guide</a>
     </div>
     <p>Supplier-specific delivery time can also be maintained in the Purchasing Info Record and/or contract. Keep the planning parameter and the supplier-specific relationship data separate when you diagnose a date problem.</p>
 

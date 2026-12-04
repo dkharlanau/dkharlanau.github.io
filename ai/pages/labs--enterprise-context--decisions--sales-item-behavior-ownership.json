@@ -51,12 +51,12 @@
   "relationships": [
     {
       "type": "parent_context",
-      "title": "SAP Decision Cards — Enterprise Context Lab",
+      "title": "SAP decision cards for logistics and integration",
       "url": "/labs/enterprise-context/decisions/"
     },
     {
       "type": "same_domain",
-      "title": "Who Should Own Scarce-Supply Priority in aATP? — Decision Card",
+      "title": "Who sets supply priorities in SAP aATP?",
       "url": "/labs/enterprise-context/decisions/aatp-prioritization/"
     },
     {

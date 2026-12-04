@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Embedded Analytics"
-description: "SAP S/4HANA Embedded Analytics explained: CDS-based analytical models, analytical queries, multidimensional consumption, and the boundary with external analytics platforms."
+description: "Follow a KPI from an SAP S/4HANA CDS model to an analytical query and report. See where a separate analytics platform fits."
 permalink: /atlas/sap/embedded-analytics/
 atlas_section: sap
 domain: SAP operations
@@ -29,7 +29,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -46,14 +45,6 @@ sitemap: false
     <p class="note-subtitle">Operational analytics that stays close to SAP S/4HANA business data instead of starting with a separate warehouse copy.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Analytics and reporting</dd></div>
-      <div><dt>SAP area</dt><dd>Embedded Analytics</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until analytics claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <p>SAP S/4HANA Embedded Analytics is the analytical layer built into the S/4HANA application environment. Its main value is proximity to operational data: an analytical consumer can evaluate current business data through the S/4HANA analytical model without first building a separate replicated reporting store for every operational question.</p>
@@ -95,6 +86,15 @@ sitemap: false
     <h2>Verification limitations</h2>
     <p>Available analytical content, authoring apps, CDS release contracts, query features, and external consumption options differ across SAP S/4HANA products and releases. Verify the exact analytical provider and consumer path in the target landscape.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Analytics and reporting</dd></div>
+      <div><dt>SAP area</dt><dd>Embedded Analytics</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

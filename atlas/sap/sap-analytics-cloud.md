@@ -32,8 +32,8 @@ related:
   - /atlas/concepts/sap-data-product/
 robots: noindex,follow
 sitemap: false
+last_modified_at: 2026-12-03
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -51,16 +51,9 @@ sitemap: false
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Reporting and analytics</dd></div>
-      <div><dt>SAP area</dt><dd>Analytics Cloud</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until product claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
-
   <div class="note-body">
     <p>SAP Analytics Cloud (SAC) is the user-facing analytics and planning layer in many SAP landscapes. It can present interactive stories, work with analytical models, support planning processes, and connect to SAP and non-SAP data sources. The important point is that SAC does not imply one fixed data architecture: the data may remain in a source system, be imported into SAC, or be consumed through newer live-data-access patterns.</p>
+    <p>Agree the planning scope with Finance before designing the story. Which users can change a forecast for one cost centre and period, and who can publish the agreed version?</p>
 
     <h2>A story is the experience, not the source of truth</h2>
     <p>A story brings charts, tables, filters, input controls, and other analytical elements together for a user. It is where people explore a result, but the meaning of that result should normally come from the model underneath it. If revenue, margin, product hierarchy, or fiscal-period logic is recreated differently in every story, the landscape becomes difficult to reconcile.</p>
@@ -94,6 +87,15 @@ sitemap: false
     <h2>Verification limitations</h2>
     <p>SAC connection types, planning features, tenant capabilities, licensing, and supported source combinations change over time. Verify the current documentation for the exact tenant and source system before turning these architectural distinctions into an implementation design.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Reporting and analytics</dd></div>
+      <div><dt>SAP area</dt><dd>Analytics Cloud</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

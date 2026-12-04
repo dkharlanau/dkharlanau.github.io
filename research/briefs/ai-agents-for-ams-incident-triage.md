@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "AI Agents for AMS Incident Triage"
-description: "How agentic AI is being applied to SAP AMS incident classification, routing, and first-pass resolution."
+description: "Which parts of incident triage can an agent handle, and when should a support engineer take over?"
 type: research_brief
 status: draft
 date: 2026-06-07

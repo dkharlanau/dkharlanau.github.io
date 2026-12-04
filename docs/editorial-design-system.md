@@ -127,7 +127,7 @@ diagrams).
   reusable table pattern for new study content: 17px body text, 14px headers,
   relaxed cell padding, a quiet accent header, light row separation, and
   horizontal scrolling on small screens. Reuse this component before adding
-  route-local table CSS.
+  route-local table CSS. Use .study-table--compact for a lookup with short fields.
 - **Code**: `pre` on `--color-surface`, 1px border, 8px radius, horizontal
   scroll. Inline code with a subtle border.
 - **Callouts**: `.callout--note` (accent), `.callout--important` (amber),
@@ -142,7 +142,7 @@ diagrams).
   topics). Most pages should show almost no card chrome.
 - **Page FAQ**: use the shared .page-faq include-driven component for independent question/answer material. Keep native details/summary, readable question/answer type, and a compact editorial eyebrow. Do not create route-local accordion JavaScript or tiny FAQ text.
 - **Source register**: Enterprise Context source lists use .ecg-source-list. Provider, title, metadata, and action must remain readable; reduce columns before reducing type size.
-- **Route list / boundary note**: research-canvas navigation uses .research-route-list; short scope or ownership distinctions use .research-canvas__boundary. These are information structures, not decorative card variants.
+- **Route list / boundary note**: research-canvas navigation uses .research-route-list; use .research-route-list--directory for a compact list of titles and descriptions. Keep counts and domain codes only when they help the reader choose. Method sections have a full-width heading and a vertical reading order. Short scope or ownership distinctions use .research-canvas__boundary. These are information structures, not decorative card variants.
 - **Structured technical rows**: `.ecg-determination-detail` uses one divider per
   record, a narrow number/meta rail, and a compact title/context stack. Detail
   groups align under the title and use vertical separators rather than repeated
@@ -163,7 +163,7 @@ diagrams).
 - **Breadcrumbs**: 14px, normal casing, `/` separators, muted with a darker
   current page. Never uppercase micro-labels.
 - **TOC**: `reader-tools.js` injects `.reader-toc` from H2s (min 3, max 12).
-  Desktop ≥1400px: sticky rail in the page margin. Mobile: disclosure.
+  Desktop ≥1400px: sticky rail in the page margin. Mobile: disclosure. Journal articles publish a native contents disclosure from selected section links, including sources, that works with JavaScript disabled. Atlas, scenario and skill articles use an inline, collapsed contents list at every width. Place the optional article record after the explanation.
 - **Eyebrows**: 14px, semibold, accent color, normal casing. Hero and page-category
   eyebrows stay as plain accent text. In research-canvas section headers, an eyebrow may use
   a compact `--color-accent-soft` plaque with `--radius-md`; keep it small and let the heading
@@ -172,35 +172,19 @@ diagrams).
 
 ## Page templates
 
-- **Article** (`blog`/`note` layouts, atlas pages): breadcrumb → category →
-  H1 → serif lead → quiet meta (date, reading time, verification status) →
-  body at reading measure → TOC → related/further reading → prev/next.
-- **Hub / landing** (`research-canvas`, `focus-page`): H1 → lead → primary
-  action → numbered route lists with hairlines → method sequence → boundary
-  note. A compact evidence rail may summarize auditable content inventory, but it
-  is not a KPI surface. No KPI tiles, no card grids of ordinary text.
-- **Wide technical** (enterprise-context graphs): `--container-wide` is allowed
-  for diagrams, wide tables, and the hero headline. The headline should use the
-  available width instead of being constrained to a narrow text column; the
-  supporting lead and evidence rail can share the row below. Do not hard-code
-  line breaks in technical hero titles: a title that fits should stay on one
-  line, while longer titles wrap naturally. Body sections keep the normal
-  editorial measure.
-- **Home** (`focus-home`): serif headline, short sans-serif explanation, a compact
-  portrait and identity with employer and LinkedIn links, and a compact LinkedIn
-  contact button. Below, two plain-language topic
-  rows lead to SAP and enterprise AI; tools and knowledge remain secondary links.
-  An insights list identifies its unreviewed material as working notes, shows
-  each page's actual update date, and links to the full collection.
-  The headline is capped at
-  4rem on desktop and uses Times New Roman for the selected display treatment.
-  It scales down on mobile; this display treatment is scoped to
-  the home entry point. The search link sits beside the topic heading and stacks
-  below it on mobile. Each route's title and explanation stay together for easier
-  scanning. Use the registered route-list homepage projection rather
-  than separate cards. The compact homepage footer shows identity, personal and
-  independent project attribution, GitHub, and LinkedIn. Other routes retain the
-  full footer and their existing heading scale.
+- **Journal articles** use one topic link, a title, a short introduction and a byline. Show the original publication or import date and the recorded review date when available. Place the section links before the text and a few related articles and a correction link at the end.
+- **Atlas, scenario and skill articles** put the explanation before the optional contents and provenance material in the source order. Group related resources after the practical guidance.
+- **Research and learning directories** introduce the topics with a heading and descriptions. Reserve numbering for lessons or steps that have an actual order.
+- **Technical labs** use .lab-intro for a title, introduction and optional link in normal document flow. Place secondary object details in a native disclosure. Keep prose in one reading column. Diagrams and field matrices can use a wider measure.
+- **Home** (`focus-home`): the cutout portrait, consultant role, introduction and LinkedIn action
+  share a single reading column. Searchable tags are grouped by logistics, data and integration, and development and AI.
+  Two research questions precede the latest blog articles and the Business AI lab. The AI Engineering course links to its lessons and SAP exercise below them.
+  The archive link follows the articles. A short professional background closes the page. Links to the CV,
+  credentials and publications pair a small outline icon with a visible label.
+  The shared footer pairs copyright and research notes with a personal-profile notice, privacy, terms of use, citation and accessibility links. The primary profile link goes to the CV. The compact author page at /about/ remains the attribution target.
+- **CV and credentials**: both use the reading width and type scale in
+  `assets/professional-record.css`. The CV pairs career history with references,
+  and the directory keeps issuer links, issue dates and expiry dates together.
 
 ## Responsive and accessibility rules
 

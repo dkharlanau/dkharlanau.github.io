@@ -6,6 +6,9 @@ policy: >-
   Bindings complement explicit source-registry references already present in a page.
 
 routes:
+  /labs/enterprise-context/business-partner/:
+    registries: [master_data]
+    source_graph: business_partner
   /labs/enterprise-context/business-ai/:
     registries:
       - business_ai_registry

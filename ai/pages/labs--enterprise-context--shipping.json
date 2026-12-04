@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/enterprise-context/shipping/#knowledge",
   "url": "https://dkharlanau.github.io/labs/enterprise-context/shipping/",
-  "title": "Shipping & Delivery Scheduling — Enterprise Context Lab",
+  "title": "Shipping and delivery in SAP S/4HANA",
   "description": "A practical SAP shipping map for shipping point, route, scheduling, delivery due processing, EWM/TM boundaries, extensions, and diagnostics.",
   "language": "en",
   "author": {
@@ -54,32 +54,32 @@
   "relationships": [
     {
       "type": "prerequisite",
-      "title": "Sales Order Decision Map — Enterprise Context Lab",
+      "title": "How an SAP sales order is processed",
       "url": "/labs/enterprise-context/sales-order/"
     },
     {
       "type": "integrates_with",
-      "title": "SAP EWM — Warehouse Execution, Objects and Integration Boundaries",
+      "title": "Warehouse execution and integration in SAP EWM",
       "url": "/labs/enterprise-context/ewm/"
     },
     {
       "type": "integrates_with",
-      "title": "SAP Transportation Management — Transport to Settle",
+      "title": "Freight planning and settlement in SAP TM",
       "url": "/labs/enterprise-context/transportation-management/"
     },
     {
       "type": "used_by",
-      "title": "Sales Billing — Enterprise Context Lab",
+      "title": "Tracing a delivery into SAP billing",
       "url": "/labs/enterprise-context/billing/"
     },
     {
       "type": "diagnose_with",
-      "title": "SAP Sales Diagnostic Casebook — Enterprise Context Lab",
+      "title": "Tracing a failed SAP sales order",
       "url": "/labs/enterprise-context/sales-diagnostics/"
     },
     {
       "type": "related_topic",
-      "title": "SAP ATP and aATP — Product Availability, Prioritization and Reconfirmation",
+      "title": "Availability checks in SAP S/4HANA",
       "url": "/labs/enterprise-context/atp/"
     }
   ],

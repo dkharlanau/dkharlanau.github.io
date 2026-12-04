@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP Sales Certification Preparation — C_S4CS"
-description: "Prepare for SAP S/4HANA Cloud Public Edition Sales: a sequenced roadmap, official course coverage, Sales resource library, worked practice and explain-back checks."
+description: "Prepare for SAP S/4HANA Cloud Public Edition Sales certification with the official C_S4CS learning route, revision topics and practice questions."
 permalink: /labs/assessment/sales-certification/
 status: draft
 verified: false
@@ -17,21 +17,20 @@ tags: [sap, sales, sd, certification, c_s4cs, s4hana-cloud-public-edition]
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/assessment/">SAP Lead Assessment</a></li><li aria-current="page">Sales Certification Preparation</li></ol></nav>
 
 <div class="research-canvas sales-certification-map">
-  <header class="research-canvas__hero">
+  <header class="research-canvas__hero lab-intro">
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">SAP Sales / Certification and assessment preparation</p>
+
       <h1>Prepare for C_S4CS. Understand it, apply it, explain it.</h1>
       <p><strong>SAP Certified - Implementation Consultant - SAP S/4HANA Cloud Public Edition - Sales.</strong> We use the official learning route to define the target, then connect our Atlas explanations, Labs, process maps, cases and study tools into one preparation path.</p>
       <p>The aim is not to finish a stack of articles. It is to explain a sales process without notes, execute or trace it, and recognize what changes when the process does not follow the standard path.</p>
       <a class="research-canvas__button" href="#roadmap">Start the study route</a>
     </div>
-    <div class="research-canvas__signal" aria-label="Preparation target">
-      <p>Preparation map</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>C_S4CS</strong><small>Public Edition Sales target</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>10</strong><small>Primary pages; deep dives on demand</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>3</strong><small>Checks: understand, apply, explain</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Preparation map</summary>
+      <div class="research-canvas__signal-line"><strong>C_S4CS</strong><small>Public Edition Sales target</small></div>
+      <div class="research-canvas__signal-line"><strong>10</strong><small>Primary pages; deep dives on demand</small></div>
+      <div class="research-canvas__signal-line"><strong>3</strong><small>Checks: understand, apply, explain</small></div>
       <em>External scope checked on September 24, 2026. This is a working study guide, not an official SAP exam specification.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__inventory" id="today">
@@ -76,11 +75,11 @@ tags: [sap, sales, sd, certification, c_s4cs, s4hana-cloud-public-edition]
     <header><p class="research-canvas__eyebrow">Official learning coverage</p><h2>Keep all five Sales course blocks visible.</h2></header>
     <p>The course links below are the scope references for the roadmap. The identifiers shown are <strong>solution-process identifiers listed in those courses</strong>, not certification numbers or a prediction of exam questions.</p>
     <div class="research-route-list">
-      <a href="https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-sales-fundamental-business-processes"><span>01</span><strong>Sales Fundamental Business Processes — 6 hr 56 min</strong><small>Sell from Stock (BD9), Sales Quotation (BDG), Free of Charge Delivery (BDA), Sales Contract Management (I9I), and AI-supported Sales. Use with stages 1, 2, 4 and 10.</small></a>
-      <a href="https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-sales-configuration"><span>02</span><strong>Sales Configuration — 10 hr 52 min</strong><small>Incompleteness check, copy control, pricing, and output. Use with stages 2, 3 and 6.</small></a>
-      <a href="https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-sales-advanced-business-processes"><span>03</span><strong>Sales Advanced Business Processes — 5 hr 40 min</strong><small>Domestic intercompany (1HO), advanced intercompany (5D2), third-party without shipping notification (BDK), rebates (1B6), down payments (BKJ), invoice lists and collective billing (BKZ), digital payments (1Z1). Use with stages 5 and 7.</small></a>
-      <a href="https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-sales-complaint-processing"><span>04</span><strong>Sales Complaint Processing — 3 hr 40 min</strong><small>Complaint responsibilities, credit/debit memos and invoice correction, Customer Returns Management (BKP), Lean Customer Returns (BDD), and returns analytics. Use with stage 8.</small></a>
-      <a href="https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-sales-automation-and-analytics"><span>05</span><strong>Sales Automation and Analytics — 6 hr 30 min</strong><small>Omnichannel Convergent Billing (1MC), fulfillment monitoring (BKK), AI-based order entry, planning (1O0), Fiori analytical apps (1BS), and predictive model training (2YJ). Use with stage 10.</small></a>
+      <a href="https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-sales-fundamental-business-processes"><strong>Sales Fundamental Business Processes — 6 hr 56 min</strong><small>Sell from Stock (BD9), Sales Quotation (BDG), Free of Charge Delivery (BDA), Sales Contract Management (I9I), and AI-supported Sales. Use with stages 1, 2, 4 and 10.</small></a>
+      <a href="https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-sales-configuration"><strong>Sales Configuration — 10 hr 52 min</strong><small>Incompleteness check, copy control, pricing, and output. Use with stages 2, 3 and 6.</small></a>
+      <a href="https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-sales-advanced-business-processes"><strong>Sales Advanced Business Processes — 5 hr 40 min</strong><small>Domestic intercompany (1HO), advanced intercompany (5D2), third-party without shipping notification (BDK), rebates (1B6), down payments (BKJ), invoice lists and collective billing (BKZ), digital payments (1Z1). Use with stages 5 and 7.</small></a>
+      <a href="https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-sales-complaint-processing"><strong>Sales Complaint Processing — 3 hr 40 min</strong><small>Complaint responsibilities, credit/debit memos and invoice correction, Customer Returns Management (BKP), Lean Customer Returns (BDD), and returns analytics. Use with stage 8.</small></a>
+      <a href="https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-sales-automation-and-analytics"><strong>Sales Automation and Analytics — 6 hr 30 min</strong><small>Omnichannel Convergent Billing (1MC), fulfillment monitoring (BKK), AI-based order entry, planning (1O0), Fiori analytical apps (1BS), and predictive model training (2YJ). Use with stage 10.</small></a>
     </div>
     <p><strong>Implementation foundation:</strong> use <a href="https://learning.sap.com/learning-journeys/implementing-sap-s-4hana-cloud-public-edition">Implementing SAP S/4HANA Cloud Public Edition</a> for landscapes, authorizations, Fit-to-Standard, Central Business Configuration, Fiori, extensibility, integration, migration and testing. The Sales fundamentals course lists this implementation journey and Private Edition Sales learning as prerequisites. Use those links for foundation knowledge without confusing the certification targets.</p>
   </section>

@@ -30,19 +30,18 @@ source_links:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero">
+  <header class="research-canvas__hero lab-intro">
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Pricing / SD + MM + FI</p>
+
       <h1>Cash discount is earned by paying early.</h1>
       <p>A normal sales discount reduces the agreed item price. <strong>Cash discount (skonto)</strong> rewards payment before a deadline. It is defined by <strong>payment terms</strong> and ultimately settled in Finance, not by simply lowering the sales-order or purchase-order net value.</p>
     </div>
-    <div class="research-canvas__signal" aria-label="Cash discount process">
-      <p>Follow the ownership</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Order / PO</strong><small>Agree payment terms</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Invoice</strong><small>Create AR / AP item</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Payment</strong><small>Apply eligible discount</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Follow the ownership</summary>
+      <div class="research-canvas__signal-line"><strong>Order / PO</strong><small>Agree payment terms</small></div>
+      <div class="research-canvas__signal-line"><strong>Invoice</strong><small>Create AR / AP item</small></div>
+      <div class="research-canvas__signal-line"><strong>Payment</strong><small>Apply eligible discount</small></div>
       <em>Order pricing ≠ payment clearing</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__inventory" id="problem-and-context">

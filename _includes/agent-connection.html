@@ -4,9 +4,9 @@
   <div class="agent-connection__actions">
     <button class="btn btn--secondary" type="button" data-copy-target="agent-context-prompt" data-copy-status="agent-copy-status">Copy agent prompt</button>
     {% if include.setup %}
-    <a href="#machine-routes">Browse technical sources <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="#machine-routes">Browse technical sources</a>
     {% else %}
-    <a href="{{ '/machine/#agent-setup' | relative_url }}">Connection guide <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="{{ '/machine/#agent-setup' | relative_url }}">Connection guide</a>
     {% endif %}
   </div>
   <details class="agent-connection__prompt">

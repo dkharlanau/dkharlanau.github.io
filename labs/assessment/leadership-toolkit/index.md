@@ -20,21 +20,15 @@ tags: [sap, assessment, sap-lead, leadership, management, conflict, planning, re
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/assessment/">SAP Lead Assessment</a></li><li aria-current="page">Leadership Toolkit</li></ol></nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Lead practice / people + delivery</p>
-      <h1>Lead the work.<br />Do not manage the theatre.</h1>
+
+      <h1>Lead the work. Do not manage the theatre.</h1>
       <p>A SAP Lead is tested by more than configuration knowledge. We need to make decisions under uncertainty, align people with different incentives, handle conflict, protect delivery, communicate bad news early, and keep ourselves useful when pressure rises.</p>
       <a class="research-canvas__button" href="#field-kit">Open the field kit <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
       <a class="research-canvas__button" href="{{ '/assets/downloads/sap-lead-leadership-toolkit-print.pdf' | relative_url }}" download>Download A4 print PDF <span class="material-symbols-outlined" aria-hidden="true">download</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Leadership toolkit structure">
-      <p>Working model</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>10</strong><small>Lead situations</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>20+</strong><small>Practical methods</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>10</strong><small>Scenario drills with model answers</small></div>
-      <em>The method is useful only if it changes the next action.</em>
-    </div>
+
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -72,16 +66,16 @@ tags: [sap, assessment, sap-lead, leadership, management, conflict, planning, re
       <p>Choose the situation first. Then choose a method. Most bad management starts when we apply one favourite technique to every problem.</p>
     </header>
     <div class="research-route-list">
-      <a href="#decisions"><span>01</span><strong>Decisions</strong><small>Use RACI for work ownership and DACI for decisions. Compare options and close the issue.</small><i class="material-symbols-outlined" aria-hidden="true">account_tree</i></a>
-      <a href="#conflict"><span>02</span><strong>Conflict</strong><small>Move from positions to interests, evidence, trade-offs, and a concrete next move.</small><i class="material-symbols-outlined" aria-hidden="true">compare_arrows</i></a>
-      <a href="#feedback"><span>03</span><strong>Feedback</strong><small>Describe behaviour precisely, explain impact, understand intent, and agree on change.</small><i class="material-symbols-outlined" aria-hidden="true">forum</i></a>
-      <a href="#delegation"><span>04</span><strong>Delegation</strong><small>Transfer an outcome and decision boundary, not only a list of tasks.</small><i class="material-symbols-outlined" aria-hidden="true">hub</i></a>
-      <a href="#motivation"><span>05</span><strong>Motivation</strong><small>Work with autonomy, competence, purpose, fairness, and visible progress.</small><i class="material-symbols-outlined" aria-hidden="true">bolt</i></a>
-      <a href="#planning"><span>06</span><strong>Planning</strong><small>Plan assumptions, dependencies, risks, capacity, and decision points instead of pretending certainty.</small><i class="material-symbols-outlined" aria-hidden="true">event_note</i></a>
-      <a href="#reporting"><span>07</span><strong>Reporting</strong><small>Show movement, evidence, risk, decisions needed, and forecast confidence.</small><i class="material-symbols-outlined" aria-hidden="true">monitoring</i></a>
-      <a href="#meetings"><span>08</span><strong>Meetings</strong><small>Use meetings for decisions and coordination; move information transfer out of the room.</small><i class="material-symbols-outlined" aria-hidden="true">groups</i></a>
-      <a href="#self"><span>09</span><strong>Self-management</strong><small>Protect attention, manage load, avoid reactive leadership, and improve judgment under pressure.</small><i class="material-symbols-outlined" aria-hidden="true">psychology</i></a>
-      <a href="#learning"><span>10</span><strong>Learning from failure</strong><small>Review what happened without blame, improve the system, and keep the lesson reusable.</small><i class="material-symbols-outlined" aria-hidden="true">history</i></a>
+      <a href="#decisions"><strong>Decisions</strong><small>Use RACI for work ownership and DACI for decisions. Compare options and close the issue.</small><i class="material-symbols-outlined" aria-hidden="true">account_tree</i></a>
+      <a href="#conflict"><strong>Conflict</strong><small>Move from positions to interests, evidence, trade-offs, and a concrete next move.</small><i class="material-symbols-outlined" aria-hidden="true">compare_arrows</i></a>
+      <a href="#feedback"><strong>Feedback</strong><small>Describe behaviour precisely, explain impact, understand intent, and agree on change.</small><i class="material-symbols-outlined" aria-hidden="true">forum</i></a>
+      <a href="#delegation"><strong>Delegation</strong><small>Transfer an outcome and decision boundary, not only a list of tasks.</small><i class="material-symbols-outlined" aria-hidden="true">hub</i></a>
+      <a href="#motivation"><strong>Motivation</strong><small>Work with autonomy, competence, purpose, fairness, and visible progress.</small><i class="material-symbols-outlined" aria-hidden="true">bolt</i></a>
+      <a href="#planning"><strong>Planning</strong><small>Plan assumptions, dependencies, risks, capacity, and decision points instead of pretending certainty.</small><i class="material-symbols-outlined" aria-hidden="true">event_note</i></a>
+      <a href="#reporting"><strong>Reporting</strong><small>Show movement, evidence, risk, decisions needed, and forecast confidence.</small><i class="material-symbols-outlined" aria-hidden="true">monitoring</i></a>
+      <a href="#meetings"><strong>Meetings</strong><small>Use meetings for decisions and coordination; move information transfer out of the room.</small><i class="material-symbols-outlined" aria-hidden="true">groups</i></a>
+      <a href="#self"><strong>Self-management</strong><small>Protect attention, manage load, avoid reactive leadership, and improve judgment under pressure.</small><i class="material-symbols-outlined" aria-hidden="true">psychology</i></a>
+      <a href="#learning"><strong>Learning from failure</strong><small>Review what happened without blame, improve the system, and keep the lesson reusable.</small><i class="material-symbols-outlined" aria-hidden="true">history</i></a>
     </div>
   </section>
 
@@ -299,11 +293,11 @@ tags: [sap, assessment, sap-lead, leadership, management, conflict, planning, re
   <section class="research-canvas__method" data-reveal>
     <div><p class="research-canvas__eyebrow">Pressure model</p><h2>When the room gets difficult, use five moves.</h2></div>
     <ol>
-      <li><span>01</span><strong>State the outcome</strong><p>What are we trying to protect or achieve?</p></li>
-      <li><span>02</span><strong>Separate facts from assumptions</strong><p>What do we know, and what are we currently guessing?</p></li>
-      <li><span>03</span><strong>Name the decision</strong><p>What exactly must be decided now, later, or not at all?</p></li>
-      <li><span>04</span><strong>Make the trade-off explicit</strong><p>Cost, risk, time, scope, architecture, operations, and reversibility.</p></li>
-      <li><span>05</span><strong>Close with ownership</strong><p>Owner, next action, deadline, evidence, escalation trigger.</p></li>
+      <li><strong>State the outcome</strong><p>What are we trying to protect or achieve?</p></li>
+      <li><strong>Separate facts from assumptions</strong><p>What do we know, and what are we currently guessing?</p></li>
+      <li><strong>Name the decision</strong><p>What exactly must be decided now, later, or not at all?</p></li>
+      <li><strong>Make the trade-off explicit</strong><p>Cost, risk, time, scope, architecture, operations, and reversibility.</p></li>
+      <li><strong>Close with ownership</strong><p>Owner, next action, deadline, evidence, escalation trigger.</p></li>
     </ol>
   </section>
 

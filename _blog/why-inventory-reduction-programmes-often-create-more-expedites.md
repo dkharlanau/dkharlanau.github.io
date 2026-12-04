@@ -1,7 +1,7 @@
 ---
 layout: blog
-title: "Why Inventory Reduction Programmes Often Create More Expedites, Stockouts, and Logistics Cost"
-description: "Planners lower safety stocks. Purchasing reduces order quantities. Warehouses stop replenishing slow-moving products."
+title: "When inventory cuts increase expedite costs"
+description: "Assess safety-stock and order-quantity cuts against replenishment time, service levels and the cost of urgent orders before setting inventory targets."
 slug: why-inventory-reduction-programmes-often-create-more-expedites
 permalink: /blog/why-inventory-reduction-programmes-often-create-more-expedites/
 date: 2026-07-17
@@ -12,176 +12,45 @@ tags:
   - sap-logistics
   - supply-chain
 canonical_url: https://dkharlanau.github.io/blog/why-inventory-reduction-programmes-often-create-more-expedites/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+last_modified_at: 2026-12-03
+last_reviewed: 2026-12-03
+robots: index,follow
+sitemap: true
 reading_time_minutes: 23
 migration_sequence: 36
 migration_date_decision: "No reliable original publication date was present; date records the 2026-07-17 integration."
 related_articles:
   - /blog/how-to-reduce-logistics-costs-in-sap-without-moving-the-problem/
   - /blog/how-to-reduce-warehouse-costs-with-sap-ewm-without-slowing-order/
+reading_sections:
+  - {label: "Lead time and inventory", id: "lead-time-is-often-the-largest-hidden-inventory-parameter"}
+  - {label: "Lot sizes can create hidden inventory", id: "lot-sizes-can-create-hidden-inventory"}
+  - {label: "Build one inventory decision model", id: "build-one-inventory-decision-model"}
+  - {label: "A strong first pilot", id: "a-strong-first-pilot"}
+  - {label: "Product documentation", id: "sources-and-further-reading"}
 ---
 
-## On this page
+A planner cuts safety stock and the inventory report improves. A week later a customer order needs premium freight. To judge the saving, take the same material and location through both reports. Compare the stock released with the extra transport cost and the delivery promise the planner had to protect.
 
-- [High inventory and low service are not contradictory](#high-inventory-and-low-service-are-not-contradictory)
-- [Start with the service decision](#start-with-the-service-decision)
-- [Inventory should protect differentiated service, not historical habits](#inventory-should-protect-differentiated-service-not-historical-habits)
-- [Do not begin with forecast accuracy alone](#do-not-begin-with-forecast-accuracy-alone)
-- [Lead time is often the largest hidden inventory parameter](#lead-time-is-often-the-largest-hidden-inventory-parameter)
-- [Safety stock should not compensate for every operational defect](#safety-stock-should-not-compensate-for-every-operational-defect)
-- [Inventory placement matters as much as inventory quantity](#inventory-placement-matters-as-much-as-inventory-quantity)
-- [Centralization is not automatically cheaper](#centralization-is-not-automatically-cheaper)
-- [Avoid uncontrolled stock transfers](#avoid-uncontrolled-stock-transfers)
-- [Allocation is a management decision under scarcity](#allocation-is-a-management-decision-under-scarcity)
-- [Product allocation and backorder processing should reflect commercial policy](#product-allocation-and-backorder-processing-should-reflect-commercial-policy)
-- [Confirmation stability is more important than optimistic availability](#confirmation-stability-is-more-important-than-optimistic-availability)
-- [Inventory reduction should be coordinated with order promising](#inventory-reduction-should-be-coordinated-with-order-promising)
-- [Warehouse inventory accuracy is not enough](#warehouse-inventory-accuracy-is-not-enough)
-- [Stock accuracy problems should not be solved through excess stock](#stock-accuracy-problems-should-not-be-solved-through-excess-stock)
-- [Lot sizes can create hidden inventory](#lot-sizes-can-create-hidden-inventory)
-- [Supplier performance should influence inventory policy](#supplier-performance-should-influence-inventory-policy)
-- [Transport reliability is an inventory parameter](#transport-reliability-is-an-inventory-parameter)
-- [Slow-moving stock should not be managed only at year-end](#slow-moving-stock-should-not-be-managed-only-at-year-end)
-- [Returns should change inventory planning](#returns-should-change-inventory-planning)
-- [Inventory policy needs exception governance](#inventory-policy-needs-exception-governance)
-- [AI should challenge assumptions, not manufacture demand](#ai-should-challenge-assumptions-not-manufacture-demand)
-- [Build one inventory decision model](#build-one-inventory-decision-model)
-- [The SAP landscape should support one decision chain](#the-sap-landscape-should-support-one-decision-chain)
-- [Create an inventory KPI tree](#create-an-inventory-kpi-tree)
-- [Use a benefit equation that includes the counter-cost](#use-a-benefit-equation-that-includes-the-counter-cost)
-- [A strong first pilot](#a-strong-first-pilot)
-- [A practical programme sequence](#a-practical-programme-sequence)
-- [Common mistakes](#common-mistakes)
-- [Questions managers should ask](#questions-managers-should-ask)
-- [The goal is less uncertainty, not merely less stock](#the-goal-is-less-uncertainty-not-merely-less-stock)
+## Which stock can you release?
+{: #inventory-is-not-one-problem}
 
-A company launches a working-capital programme.
+Classify the stock at a particular location before setting a reduction target. The same number of units can have a very different cost to the business depending on why they are there.
 
-The target is simple:
-
-> Reduce inventory by 15%.
-
-Planners lower safety stocks. Purchasing reduces order quantities. Warehouses stop replenishing slow-moving products. Management tracks the total inventory value every week.
-
-The target is achieved.
-
-Then the secondary effects begin.
-
-Customer orders are split more frequently.
-
-Production waits for components.
-
-Sales requests stock transfers between plants.
-
-Transport teams arrange urgent shipments.
-
-Purchasing pays suppliers for shorter lead times.
-
-Warehouses receive more small inbound deliveries.
-
-Customer service spends more time explaining changed dates.
-
-Inventory is lower.
-
-Total logistics cost is higher.
-
-This happens because inventory was treated as an isolated financial number rather than as part of an operating system.
-
-Inventory protects the company from uncertainty in:
-
-- demand;
-- supply;
-- production;
-- transportation;
-- quality;
-- internal decision-making.
-
-Reducing inventory without reducing uncertainty does not remove the problem.
-
-It removes the protection.
-
-The uncertainty then appears elsewhere as:
-
-- stockouts;
-- expediting;
-- lost sales;
-- production disruption;
-- premium freight;
-- manual allocation;
-- unstable customer promises.
-
-A serious inventory programme should therefore begin with a different question:
-
-> Which uncertainty is each unit of inventory protecting us from, and can that uncertainty be removed more cheaply than the inventory?
-
-That question separates real optimization from indiscriminate reduction.
-
-### Inventory is not one problem
-
-Managers often see one total balance-sheet value.
-
-Operations sees several different types of stock.
-
-These should not be managed in the same way.
-
-### Productive inventory
-
-Supports a defined service or production requirement.
-
-Examples:
-
-- safety stock for a critical customer;
-- cycle stock required by economic lot size;
-- seasonal stock created before a known peak;
-- pipeline stock moving through a long supply chain.
-
-### Correctable inventory
-
-Exists because operating parameters or processes are wrong.
-
-Examples:
-
-- inflated lead times;
-- obsolete lot sizes;
-- excessive minimum order quantities;
-- duplicated planning responsibilities;
-- poor demand classification.
-
-### Misplaced inventory
-
-The product exists, but not where demand can use it economically.
-
-Examples:
-
-- excess in one distribution centre;
-- shortage in another;
-- stock in a plant that cannot serve the customer;
-- inventory held under the wrong sales or ownership arrangement.
-
-### Unusable inventory
-
-Physically exists but cannot support the required transaction.
-
-Examples:
-
-- blocked stock;
-- quality-inspection stock;
-- expired product;
-- wrong packaging;
-- wrong batch;
-- missing regulatory approval;
-- incomplete product extension.
-
-### Obsolete inventory
-
-No credible demand or operational purpose remains.
-
-Reducing all five categories through one percentage target is poor management.
-
-The company should protect productive inventory, correct parameter-driven inventory, rebalance misplaced inventory, release or resolve unusable inventory and remove obsolete stock.
+<dl>
+  <dt id="productive-inventory"><strong>Productive inventory</strong></dt>
+  <dd>Safety stock for a critical customer, seasonal stock or material in transit covers a real requirement. Estimate the service or production risk before cutting it.</dd>
+  <dt id="correctable-inventory"><strong>Correctable inventory</strong></dt>
+  <dd>An outdated lead time, lot size or minimum order can keep rebuilding the surplus. Correct the planning parameter and watch the next replenishment cycle.</dd>
+  <dt id="misplaced-inventory"><strong>Misplaced inventory</strong></dt>
+  <dd>One distribution centre has excess while another cannot fulfil demand. Check whether the stock can serve the customer and what moving it would cost.</dd>
+  <dt id="unusable-inventory"><strong>Unusable inventory</strong></dt>
+  <dd>Stock exists, but the order needs a different batch, packaging or approval. Check its status and shelf life before including it in available supply.</dd>
+  <dt id="obsolete-inventory"><strong>Obsolete inventory</strong></dt>
+  <dd>There is no credible demand or operational use. Confirm that with the product owner before arranging disposition.</dd>
+</dl>
 
 ## High inventory and low service are not contradictory
 
@@ -627,19 +496,19 @@ It should reflect:
 
 The architecture should separate:
 
-#### Availability evidence
+### Availability evidence
 
 What supply exists or is expected?
 
-#### Allocation policy
+### Allocation policy
 
 Who is entitled to use it?
 
-#### Confirmation
+### Confirmation
 
 What commitment is communicated?
 
-#### Reprocessing
+### Reprocessing
 
 How are commitments redistributed when supply changes?
 
@@ -1475,18 +1344,7 @@ It becomes a deliberate service and risk decision.
 
 ### Sources and further reading
 
-SAP currently describes SAP Integrated Business Planning as a cloud planning solution combining S&OP, forecasting and demand, response and supply, demand-driven replenishment and inventory planning. It supports multilevel planning, scenarios and trade-offs between carrying cost, stockouts and service levels.
 
-SAP currently describes SAP Extended Warehouse Management as supporting high-volume warehouse operations, stock and resource transparency, warehouse automation, intelligent slotting and integration with quality and production processes.
+- [Inventory optimization in SAP IBP](https://help.sap.com/docs/SAP_INTEGRATED_BUSINESS_PLANNING/252c83bbf8184915a56d4cdd0917ef06/cdbbdf46dc8d4212b97d0255f0af93a9.html)
 
-SAP currently describes SAP Transportation Management as supporting transport and demand planning, freight tendering, rate determination, settlement and resource optimization. Related Business Network capabilities support carrier collaboration and shipment tracking.
-
-*Reviewed: July 2026. SAP product scope and deployment options can change. Inventory policies should be validated against the actual supply network, service commitments, system edition, planning parameters and execution data.*
-
-## Continue exploring
-
-- [How to Reduce Logistics Costs in SAP Without Moving the Problem Somewhere Else](/blog/how-to-reduce-logistics-costs-in-sap-without-moving-the-problem/)
-- [Knowledge Atlas](/atlas/)
-- [SAP services](/services/)
-- Previous in the migration: [How to Reduce Logistics Costs in SAP Without Moving the Problem Somewhere Else](/blog/how-to-reduce-logistics-costs-in-sap-without-moving-the-problem/)
-- Next in the migration: [How to Reduce Warehouse Costs with SAP EWM Without Slowing Order Fulfilment](/blog/how-to-reduce-warehouse-costs-with-sap-ewm-without-slowing-order/)
+*Product scope, July 2026. SAP product scope and deployment options can change. Inventory policies should be validated against the actual supply network, service commitments, system edition, planning parameters and execution data.*

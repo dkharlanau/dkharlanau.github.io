@@ -28,22 +28,22 @@ primary_topic: "sap-integration"
 ai_sidecar: "/ai/pages/labs--enterprise-context--integrations--data-migration.json"
 semantic_links:
   - type: "parent_context"
-    title: "SAP Integration Architecture — Logistics, Events and Data Distribution"
+    title: "SAP enterprise integration patterns"
     url: "/labs/enterprise-context/integrations/"
   - type: "integrates_with"
-    title: "SAP DRF — Data Replication Framework"
+    title: "Replicating SAP master data with DRF"
     url: "/labs/enterprise-context/integrations/drf/"
   - type: "integrates_with"
-    title: "SAP Sales Integration Map — IDocs, APIs, Events and Handoffs"
+    title: "Integrating SAP sales with IDocs, APIs and events"
     url: "/labs/enterprise-context/sales-processes/integrations/"
   - type: "parent_context"
-    title: "Labs — SAP Enterprise, Assurance, AI, Interview and Assessment"
+    title: "SAP and AI learning labs"
     url: "/labs/"
   - type: "same_domain"
-    title: "Experience Platforms — Enterprise Context Lab"
+    title: "Experience platforms in an SAP landscape"
     url: "/labs/enterprise-context/experience-platforms/"
   - type: "same_domain"
-    title: "SAP Build Work Zone — Enterprise Context Lab"
+    title: "SAP Build Work Zone for enterprise applications"
     url: "/labs/enterprise-context/experience-platforms/sap-build-work-zone/"
 source_links:
   - title: "Migrate Your Data - Migration Cockpit"
@@ -88,21 +88,20 @@ source_links:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Data Integration / Migration and Bulk Loading</p>
+
       <h1>{{ topic.title }}</h1>
       <p>{{ topic.summary }}</p>
       <a class="research-canvas__button" href="#tool-choice">Start with tool choice <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Research status">
-      <p>Reviewed model</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Initial</strong><small>Migration Cockpit</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Prepare</strong><small>ETL + quality</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Live</strong><small>Mass or custom</small></div>
-      <div class="research-canvas__signal-line"><span>04</span><strong>{{ toolbox.tools | size }}</strong><small>Adjacent tools</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Reviewed model</summary>
+      <div class="research-canvas__signal-line"><strong>Initial</strong><small>Migration Cockpit</small></div>
+      <div class="research-canvas__signal-line"><strong>Prepare</strong><small>ETL + quality</small></div>
+      <div class="research-canvas__signal-line"><strong>Live</strong><small>Mass or custom</small></div>
+      <div class="research-canvas__signal-line"><strong>{{ toolbox.tools | size }}</strong><small>Adjacent tools</small></div>
       <em>{{ topic.memory_model.phrase }}</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -264,7 +263,7 @@ source_links:
     </header>
     <div class="research-route-list">
       {% for control in topic.custom_loader.required_controls %}
-      <a href="#examples"><span>{{ forloop.index }}</span><strong>{{ control }}</strong><small>Design this before productive bulk loading, not after the first partial failure.</small><i class="material-symbols-outlined" aria-hidden="true">check_circle</i></a>
+      <a href="#examples"><strong>{{ control }}</strong><small>Design this before productive bulk loading, not after the first partial failure.</small><i class="material-symbols-outlined" aria-hidden="true">check_circle</i></a>
       {% endfor %}
     </div>
   </section>

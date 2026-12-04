@@ -26,8 +26,8 @@ related:
   - /atlas/sap/sap-mm-procurement-overview/
 robots: index,follow
 sitemap: true
+last_modified_at: 2026-12-03
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -45,17 +45,10 @@ sitemap: true
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Procure to pay</dd></div>
-      <div><dt>SAP area</dt><dd>MM purchasing</dd></div>
-      <div><dt>Indexing</dt><dd>Index, reviewed</dd></div>
-    </dl>
-  </aside>
-
   <div class="note-body">
     <h2>Core idea</h2>
     <p>Release strategy is the approval workflow that prevents a purchasing document from becoming a binding commitment until authorized users release it. When a document is stuck in release, the support goal is to identify which release strategy was triggered, which release codes are still open, who has the authorization to release, and whether the block is intentional or caused by a classification mismatch.</p>
+    <p>First identify the release mechanism active for this document type and edition. The criteria for a classification-based release and those of a flexible workflow belong to different configurations. <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/af9ef57f504840d2b81be8667206d485/4d7df1d4b5940f8be10000000a42189b.html">Release Procedure with Classification</a>.</p>
     <p>The most common release cases I see are not missing approvers but classification mismatches: a changed material group or plant value selected a different strategy than the one the business expected.</p>
 
     <h2>Common symptoms</h2>
@@ -153,6 +146,15 @@ sitemap: true
 - [ ] Safety limit: do not release a document whose classification or value changed after partial release without procurement confirmation.
 </div>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Procure to pay</dd></div>
+      <div><dt>SAP area</dt><dd>MM purchasing</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related Atlas Pages</h2>

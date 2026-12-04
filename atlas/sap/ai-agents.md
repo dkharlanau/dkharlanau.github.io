@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "AI Agents"
-description: "AI agents combine models, tools, state, and control logic to pursue a goal across multiple steps; in SAP they must remain bounded by business authorization and process controls."
+description: "See how models, tools and state work together in an AI agent, and where SAP authorisations and business approvals apply."
 permalink: /atlas/sap/ai-agents/
 atlas_section: sap
 domain: SAP operations
@@ -27,8 +27,8 @@ related:
   - /atlas/ai-operations/ai-agent-for-sap-support/
 robots: noindex,follow
 sitemap: false
+last_modified_at: 2026-12-03
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -46,16 +46,9 @@ sitemap: false
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>AI-assisted operations</dd></div>
-      <div><dt>SAP area</dt><dd>AI Agents</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until verified against current SAP docs.</dd></div>
-    </dl>
-  </aside>
-
   <div class="note-body">
     <p>An AI agent is software that can work toward a goal across several steps instead of returning one model response and stopping. A useful agent typically combines a model with tools, state, instructions, and control logic. It can inspect the current situation, choose an allowed action, observe the result, and continue until it reaches a stopping condition or hands the task to a person.</p>
+    <p>To define the scope of an order-status assistant, list which documents it may read, which transaction it may propose and who must approve any change to a customer order.</p>
 
     <p>The word <em>agent</em> is often used too loosely. A chatbot is not automatically an agent, and a workflow is not automatically agentic. The important difference is decision freedom: a deterministic workflow follows a predefined path, while an agent can choose among permitted actions based on the context it sees.</p>
 
@@ -109,6 +102,15 @@ sitemap: false
 
     <p class="disclaimer">This is not official SAP documentation and not a replacement for system-specific analysis.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>AI-assisted operations</dd></div>
+      <div><dt>SAP area</dt><dd>AI Agents</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

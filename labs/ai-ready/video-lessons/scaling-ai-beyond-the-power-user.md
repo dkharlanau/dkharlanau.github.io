@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: course-lesson
 title: "One Consultant Gets Faster. Why Does the Team Still Work the Same?"
 description: "Practical AI Engineer lesson on AI adoption, standardized process, organizational outcomes. Source-based insights, SAP decisions and an exercise."
 permalink: /labs/ai-ready/video-lessons/scaling-ai-beyond-the-power-user/
@@ -13,8 +13,6 @@ tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
 career_skills: [lead-team, ai-business-value, lead-stakeholders]
 ---
-
-[AI Ready](/labs/ai-ready/) / [Video Lessons](/labs/ai-ready/video-lessons/)
 
 # One Consultant Gets Faster. Why Does the Team Still Work the Same?
 

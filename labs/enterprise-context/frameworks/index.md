@@ -34,21 +34,20 @@ tags:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Enterprise Context Lab / Cross-Application Frameworks</p>
-      <h1>BRFplus decides.<br />AIF recovers.<br />ISLM operationalizes AI.</h1>
+
+      <h1>BRFplus decides. AIF recovers. ISLM operationalizes AI.</h1>
       <p>Three reusable SAP frameworks solve different problems. BRFplus externalizes selected business decisions. AIF makes interface failures understandable and recoverable. ISLM manages the lifecycle that connects S/4HANA business use cases to embedded or side-by-side AI.</p>
       <a class="research-canvas__button" href="#brfplus">Start with BRFplus <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Framework research status">
-      <p>Research scope</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ brf.maturity.gates_complete }}/{{ brf.maturity.gates_total }}</strong><small>BRFplus gates</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ aif.maturity.gates_complete }}/{{ aif.maturity.gates_total }}</strong><small>AIF gates</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>{{ islm.maturity.gates_complete }}/{{ islm.maturity.gates_total }}</strong><small>ISLM gates</small></div>
-      <div class="research-canvas__signal-line"><span>04</span><strong>{{ registry.sources | size }}</strong><small>Primary sources</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Research scope</summary>
+      <div class="research-canvas__signal-line"><strong>{{ brf.maturity.gates_complete }}/{{ brf.maturity.gates_total }}</strong><small>BRFplus gates</small></div>
+      <div class="research-canvas__signal-line"><strong>{{ aif.maturity.gates_complete }}/{{ aif.maturity.gates_total }}</strong><small>AIF gates</small></div>
+      <div class="research-canvas__signal-line"><strong>{{ islm.maturity.gates_complete }}/{{ islm.maturity.gates_total }}</strong><small>ISLM gates</small></div>
+      <div class="research-canvas__signal-line"><strong>{{ registry.sources | size }}</strong><small>Primary sources</small></div>
       <em>Sources checked {{ registry.source_checked_at }}</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>

@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: course-lesson
 title: "A Skill File Is Not a Security Review"
 description: "How to assess agent skills as software dependencies: transitive code, network behavior, sandboxes and runtime evidence."
 permalink: /labs/ai-ready/video-lessons/agent-skills-supply-chain/
@@ -13,8 +13,6 @@ tags: [ai, skills, supply-chain, security, prompt-injection, sandbox, video-lear
 career_impact: mapped
 career_skills: [ai-security, ai-agents-mcp, delivery-cicd]
 ---
-
-[AI Ready](/labs/ai-ready/) / [Video Lessons](/labs/ai-ready/video-lessons/)
 
 # A Skill File Is Not a Security Review
 

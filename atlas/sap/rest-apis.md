@@ -28,7 +28,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -45,14 +44,6 @@ sitemap: false
     <p class="note-subtitle">HTTP APIs built around resources and clear request semantics, with the business contract still owned by the application behind them.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>System integration</dd></div>
-      <div><dt>SAP area</dt><dd>REST APIs</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until integration claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <p>REST is an architectural style, not a SAP protocol and not a synonym for JSON. In practice, a REST API usually uses HTTP resources, standard request methods, status codes, headers, and representations such as JSON. The important part is the contract: what a resource means, which operations are allowed, and what a client can safely conclude from the response.</p>
@@ -105,6 +96,15 @@ sitemap: false
     <h2>Verification limitations</h2>
     <p>Protocol support, API Management policies, CAP adapters, authentication options, and released SAP APIs change by product and release. Verify the concrete API contract and runtime path for the target landscape before implementation.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>System integration</dd></div>
+      <div><dt>SAP area</dt><dd>REST APIs</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

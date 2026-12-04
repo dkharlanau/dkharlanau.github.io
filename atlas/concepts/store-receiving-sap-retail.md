@@ -30,8 +30,8 @@ short_title: Store Receiving in SAP Retail
 h1: Store receiving in SAP Retail
 subtitle: Store receiving is not only a goods receipt posting. It is the handoff from supply chain execution to sales-floor availability.
 author: Dzmitryi Kharlanau
+last_modified_at: 2026-12-03
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/atlas/">Knowledge Atlas</a></li><li><a href="/atlas/concepts/">Concepts</a></li><li aria-current="page">Store Receiving in SAP Retail</li></ol></nav>
 
 <article class="section note-detail atlas-page">
@@ -48,13 +48,12 @@ author: Dzmitryi Kharlanau
 
 </header>
 
-<aside class="atlas-meta-panel"><dl><div><dt>Domain</dt><dd>Retail operations</dd></div><div><dt>Type</dt><dd>business concept</dd></div><div><dt>Reviewed</dt><dd>2026-05-06</dd></div></dl></aside>
-
 <div class="note-body">
 
 <h2>Where this fits</h2>
 
 <p>Store receiving is the point where distribution-center or supplier delivery becomes store stock that can be counted, replenished, sold, and audited.</p>
+    <p>Take a delivery that a store received short. Compare the expected quantity, the physical count and the posted receipt for the same article and unit before following the downstream stock movement. <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/bc6b9325fedd4344a84412b2195064fa/7c444c57a10f0b22e10000000a44147b.html">SAP S/4HANA Retail for Merchandise Management</a>.</p>
 
 <h2>Common issues</h2>
 
@@ -81,6 +80,12 @@ author: Dzmitryi Kharlanau
 </ul>
 
 </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl><div><dt>Domain</dt><dd>Retail operations</dd></div><div><dt>Type</dt><dd>business concept</dd></div><div><dt>Reviewed</dt><dd>2026-05-06</dd></div></dl>
+    </details>
+  </aside>
 
 <section class="atlas-related"><h2>Related pages</h2><ul>
 

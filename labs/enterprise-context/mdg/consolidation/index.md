@@ -1,13 +1,13 @@
 ---
 layout: default
-title: "SAP MDG Consolidation & Golden Record — Enterprise Context Lab"
+title: "Consolidation and the golden record in SAP MDG"
 description: "Matching, match review, best-record calculation, validation, duplicate strategy, activation and provenance."
 permalink: /labs/enterprise-context/mdg/consolidation/
 status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-09-03
+last_modified_at: 2026-12-03
 last_reviewed: 2026-09-03
 publication_wave: "sap-mdg-review-2026-09"
 review_method: "SAP S/4HANA 2025 FPS01 consolidation, matching, best-record and active-record primary sources + policy review"
@@ -30,6 +30,11 @@ source_links:
     url: "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d52de87aa0d4fb6a90924720a5b0549/5cb861909ee642388d828a9d1759901c.html"
   - title: "Consolidation of Active Records"
     url: "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d52de87aa0d4fb6a90924720a5b0549/399dfaaa10204570a94f126c64f30718.html"
+lab_contents:
+  - {id: matching-design, label: "Matching design"}
+  - {id: best-record-policy, label: "Best-record policy"}
+  - {id: active-duplicate-strategy, label: "Active duplicate strategy"}
+  - {id: policy-deep-dive, label: "Policy deep dive"}
 # ai-discovery-managed:start
 primary_topic: "sap-mdg"
 ai_sidecar: "/ai/pages/labs--enterprise-context--mdg--consolidation.json"
@@ -41,7 +46,7 @@ semantic_links:
     title: "SAP Master Data Governance — Enterprise Context Lab"
     url: "/labs/enterprise-context/mdg/"
   - type: "same_domain"
-    title: "Data, Master Data and Governance — Enterprise Context Lab"
+    title: "Data governance in SAP"
     url: "/labs/enterprise-context/data-governance/"
   - type: "same_domain"
     title: "SAP MDG Lead Assessment Drills — Enterprise Context Lab"
@@ -50,28 +55,25 @@ semantic_links:
     title: "SAP MDG Domain Engineering — Enterprise Context Lab"
     url: "/labs/enterprise-context/mdg/domains/"
   - type: "same_domain"
-    title: "SAP MDG Business Partner, Customer & Supplier — Enterprise Context Lab"
+    title: "Governing customers and suppliers in SAP MDG"
     url: "/labs/enterprise-context/mdg/domains/business-partner/"
 # ai-discovery-managed:end
 ---
-# Consolidation and Golden Record
+# Consolidation and the golden record in SAP MDG
 
 A golden record is not “the row with most fields”. It is a governed result of identity evidence and precedence rules.
 
-```text
-Source records
-→ Standardize
-→ Match
-→ Review ambiguous groups
-→ Best Record Calculation
-→ Validate
-→ Duplicate strategy
-→ Activate
-→ Key mapping
-→ Distribute
-```
+{% include lab-contents.html %}
+
+<ol class="mdg-process-steps">
+  <li><strong>Match records</strong> Standardize source values, find matches and review ambiguous groups.</li>
+  <li><strong>Build the best record</strong> Calculate the best record, validate it and apply the duplicate strategy.</li>
+  <li><strong>Activate and distribute</strong> Activate the accepted record, reconcile key mapping and distribute the data.</li>
+</ol>
 
 SAP S/4HANA 2025 FPS01 documents MDG consolidation as a configurable sequence that can include matching, best-record calculation, validation and activation. Match Review supports user decisions for open match groups, and consolidation of active records provides explicit duplicate strategies. [Consolidating Master Data](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d52de87aa0d4fb6a90924720a5b0549/5c1f0c571db4124ce10000000a4450e5.html), [Best Record Calculation](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d52de87aa0d4fb6a90924720a5b0549/866c1271ed9f49a382ce6ed93ddcb05c.html), and [Match Review](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d52de87aa0d4fb6a90924720a5b0549/5cb861909ee642388d828a9d1759901c.html).
+
+Suppose two customers share a name and postcode, but their tax identifiers differ. Before activation, check the original IDs and the evidence for each value. A match score alone cannot resolve an identity conflict. The decision depends on which source the data owner trusts for that field.
 
 ## Matching design
 

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP Procurement KPIs"
-description: "How to define procurement KPIs in SAP without confusing document counts with process performance, including cycle time, delivery performance, supplier variance, and GR/IR aging."
+description: "Define SAP procurement measures for cycle time, delivery performance, supplier variance and GR/IR aging using the related documents."
 permalink: /atlas/sap/sap-procurement-kpis/
 atlas_section: sap
 domain: SAP operations
@@ -26,7 +26,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -43,14 +42,6 @@ sitemap: false
     <p class="note-subtitle">A useful procurement KPI starts with a business definition. SAP data comes second.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Procure to pay</dd></div>
-      <div><dt>SAP area</dt><dd>MM / analytics</dd></div>
-      <div><dt>Reviewed</dt><dd>2026-09-22</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <h2>A KPI is a definition before it is a query</h2>
@@ -93,6 +84,16 @@ sitemap: false
       <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/af9ef57f504840d2b81be8667206d485/3a57c255962a3105e10000000a44538d.html">SAP Help: Supplier Evaluation by Quantity</a></li>
     </ul>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Procure to pay</dd></div>
+      <div><dt>SAP area</dt><dd>MM / analytics</dd></div>
+      <div><dt>Reviewed</dt><dd>2026-09-22</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related Atlas Pages</h2>

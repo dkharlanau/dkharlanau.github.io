@@ -38,20 +38,19 @@ tags:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">SAP Sales / Logistics / Master Data</p>
-      <h1>Master data is upstream behavior,<br />not a list of records.</h1>
+
+      <h1>Master data is upstream behavior, not a list of records.</h1>
       <p>A strong SAP Lead reads master data as reusable business decisions. We ask what truth is being maintained, at which key and organizational level, who owns it, how the runtime document consumes it, and what can break when that truth changes.</p>
       <a class="research-canvas__button" href="#master-data-decision-model">Start with the decision model <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Sales master-data catalogue inventory">
-      <p>Study inventory</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ sales_master_data.index.summary.entity_count }}</strong><small>Master-data objects</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ catalog_group_keys | size }}</strong><small>Object groups</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>6</strong><small>O2C touchpoints</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Study inventory</summary>
+      <div class="research-canvas__signal-line"><strong>{{ sales_master_data.index.summary.entity_count }}</strong><small>Master-data objects</small></div>
+      <div class="research-canvas__signal-line"><strong>{{ catalog_group_keys | size }}</strong><small>Object groups</small></div>
+      <div class="research-canvas__signal-line"><strong>6</strong><small>O2C touchpoints</small></div>
       <em>Core Sales first · cross-logistics and procurement next · configuration stays separate</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -87,11 +86,11 @@ tags:
 
     <div class="ecg-diagnostic">
       <div>
-        <h4>{{ graph.lead_decision_model.diagnostic_example.weak_label }}</h4>
+        <h3>{{ graph.lead_decision_model.diagnostic_example.weak_label }}</h3>
         <p>{{ graph.lead_decision_model.diagnostic_example.weak }}</p>
       </div>
       <div>
-        <h4>{{ graph.lead_decision_model.diagnostic_example.lead_label }}</h4>
+        <h3>{{ graph.lead_decision_model.diagnostic_example.lead_label }}</h3>
         <p>{{ graph.lead_decision_model.diagnostic_example.lead }}</p>
       </div>
     </div>
@@ -332,38 +331,20 @@ tags:
       <p>Do not memorize isolated definitions. Remember which objects become important at each process step, then follow the ownership boundary when the flow moves from Sales into fulfillment or Procurement.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div>
-        <span>01</span>
-        <h4>Order entry</h4>
-        <p>Business Partner, partner functions, addresses, Product, Customer Material, Item Proposal, Listing / Exclusion, Material Determination, Cross-Selling, Sales BOM, and Variant Configuration.</p>
-      </div>
-      <div>
-        <span>02</span>
-        <h4>Pricing and commercial terms</h4>
-        <p>Customer sales data, Customer Hierarchy, Product hierarchy/grouping, Pricing Condition Records, Free Goods, customer/product attributes, and configuration values where pricing-relevant.</p>
-      </div>
-      <div>
-        <span>03</span>
-        <h4>ATP and shipping</h4>
-        <p>Product sales/plant data, Customer Material, ship-to/address data, units of measure, availability and loading fields, plus Classification, Batch and Serial Number data where relevant.</p>
-      </div>
-      <div>
-        <span>04</span>
-        <h4>Credit</h4>
-        <p>Payer/credit-account context plus Credit Master Data: credit segment, limit, risk class, check rule, and validity.</p>
-      </div>
-      <div>
-        <span>05</span>
-        <h4>Delivery</h4>
-        <p>Ship-to and address, Product/UoM data, loading and logistics fields, Classification, Batch Master, Serial Numbers, International Trade classification for cross-border flows, and document partners carried into execution.</p>
-      </div>
-      <div>
-        <span>06</span>
-        <h4>Billing and output</h4>
-        <p>Bill-to and payer, company-code customer context, payment/tax/account attributes, pricing conditions, reusable texts, output recipient context, plus Intrastat inputs such as valid product classification and statistical value where relevant.</p>
-      </div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Order entry</h3>
+        <p>Business Partner, partner functions, addresses, Product, Customer Material, Item Proposal, Listing / Exclusion, Material Determination, Cross-Selling, Sales BOM, and Variant Configuration.</p></li>
+      <li><h3>Pricing and commercial terms</h3>
+        <p>Customer sales data, Customer Hierarchy, Product hierarchy/grouping, Pricing Condition Records, Free Goods, customer/product attributes, and configuration values where pricing-relevant.</p></li>
+      <li><h3>ATP and shipping</h3>
+        <p>Product sales/plant data, Customer Material, ship-to/address data, units of measure, availability and loading fields, plus Classification, Batch and Serial Number data where relevant.</p></li>
+      <li><h3>Credit</h3>
+        <p>Payer/credit-account context plus Credit Master Data: credit segment, limit, risk class, check rule, and validity.</p></li>
+      <li><h3>Delivery</h3>
+        <p>Ship-to and address, Product/UoM data, loading and logistics fields, Classification, Batch Master, Serial Numbers, International Trade classification for cross-border flows, and document partners carried into execution.</p></li>
+      <li><h3>Billing and output</h3>
+        <p>Bill-to and payer, company-code customer context, payment/tax/account attributes, pricing conditions, reusable texts, output recipient context, plus Intrastat inputs such as valid product classification and statistical value where relevant.</p></li>
+    </ol>
 
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">swap_horiz</span>
@@ -378,28 +359,16 @@ tags:
       <p>There is no universal rule that “customer data overrides product data”. Learn the priority for the field you are tracing.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div>
-        <span>01</span>
-        <h4>Delivering plant</h4>
-        <p>Standard proposal path: Customer Material → ship-to customer → Product/Material. A document value or specialized scenario can change the final result.</p>
-      </div>
-      <div>
-        <span>02</span>
-        <h4>Customer-specific item data</h4>
-        <p>Where Customer Material maintains the relevant value, it can specialize the generic customer or product default.</p>
-      </div>
-      <div>
-        <span>03</span>
-        <h4>Pricing</h4>
-        <p>Pricing procedure and access sequence are configuration. They search condition tables and find a valid Pricing Condition Record. The record is data; the search logic is configuration.</p>
-      </div>
-      <div>
-        <span>04</span>
-        <h4>Partners and addresses</h4>
-        <p>Partner determination defines the roles. Customer/BP relationships supply partner candidates. Address determination then selects the relevant physical address for the partner and context.</p>
-      </div>
-    </div>
+    <ul class="ecg-compact-sequence">
+      <li><h3>Delivering plant</h3>
+        <p>Standard proposal path: Customer Material → ship-to customer → Product/Material. A document value or specialized scenario can change the final result.</p></li>
+      <li><h3>Customer-specific item data</h3>
+        <p>Where Customer Material maintains the relevant value, it can specialize the generic customer or product default.</p></li>
+      <li><h3>Pricing</h3>
+        <p>Pricing procedure and access sequence are configuration. They search condition tables and find a valid Pricing Condition Record. The record is data; the search logic is configuration.</p></li>
+      <li><h3>Partners and addresses</h3>
+        <p>Partner determination defines the roles. Customer/BP relationships supply partner candidates. Address determination then selects the relevant physical address for the partner and context.</p></li>
+    </ul>
   </section>
 
   <section class="research-canvas__inventory" id="master-data-assessment-recall" data-reveal>
@@ -416,11 +385,11 @@ tags:
 
     <div class="ecg-diagnostic">
       <div>
-        <h4>When a value is wrong</h4>
+        <h3>When a value is wrong</h3>
         <p>Identify the object and exact key first. Then check the relevant field and any more specific relationship or condition record.</p>
       </div>
       <div>
-        <h4>Only then diagnose deeper</h4>
+        <h3>Only then diagnose deeper</h3>
         <p>Trace precedence, the document value, replication state, and ownership. These are diagnostic layers, not the definition of Sales master data itself.</p>
       </div>
     </div>

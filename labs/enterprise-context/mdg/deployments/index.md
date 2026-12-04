@@ -19,27 +19,26 @@ tags: [sap, mdg, cloud, s4hana, architecture]
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">MDG / deployment decision</p>
+
       <h1>Cloud is not “the same MDG somewhere else”.</h1>
       <p>The product boundary changes the domains, data model, replication model, extensibility, and the ownership split between core data and application data.</p>
       <a class="research-canvas__button" href="#portfolio">Compare the options <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal">
-      <p>Decision anchor</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Domain</strong><small>What data must be governed?</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Depth</strong><small>Core or application attributes?</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Owner</strong><small>Central or federated?</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Decision anchor</summary>
+      <div class="research-canvas__signal-line"><strong>Domain</strong><small>What data must be governed?</small></div>
+      <div class="research-canvas__signal-line"><strong>Depth</strong><small>Core or application attributes?</small></div>
+      <div class="research-canvas__signal-line"><strong>Owner</strong><small>Central or federated?</small></div>
       <em>Then choose deployment</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
     <span class="material-symbols-outlined" aria-hidden="true">warning</span>
     <p><strong>Current boundary:</strong> SAP MDG, cloud edition 2605 focuses on core Business Partner. SAP MDG on S/4HANA remains the broad multi-domain choice for Business Partner, Material/Product, Financials, and Custom Objects.</p>
     <p><strong>Architectural consequence:</strong> if Material governance is a hard requirement, “cloud edition because we want cloud” is not a design decision. It is a scope mismatch.</p>
-    <a href="/labs/enterprise-context/mdg/logistics/">See the logistics consequence <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/enterprise-context/mdg/logistics/">See the logistics consequence</a>
   </section>
 
   <section class="research-canvas__inventory" id="portfolio" data-reveal>

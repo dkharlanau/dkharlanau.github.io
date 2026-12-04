@@ -3,7 +3,7 @@ layout: default
 title: "Why SAP support costs grow even when ticket volume falls"
 description: "Ticket volume declines, but SAP support spend still rises because complexity, change, data correction, and hidden operating work remain untreated."
 permalink: /scenarios/sap-support-costs-growing-without-ticket-growth/
-last_modified_at: 2026-07-25
+last_modified_at: 2026-12-03
 scenario_cluster: Support Cost & AMS Pain
 domain: SAP AMS
 subdomain: Cost and operating model
@@ -28,7 +28,6 @@ related:
 robots: index,follow
 sitemap: true
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -45,17 +44,10 @@ sitemap: true
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Support operations</dd></div>
-      <div><dt>SAP area</dt><dd>SAP AMS / support operations / operating cost</dd></div>
-      <div><dt>Indexing</dt><dd>Indexed after review against public SAP and operating-model evidence.</dd></div>
-    </dl>
-  </aside>
-
   <div class="note-body">
     <h2>Business pain</h2>
     <p>Management sees a favorable dashboard: fewer tickets, better self-service, more automation, and stable SLA compliance. The budget conversation goes the other way. Support cost still increases. External provider spend rises. Internal experts remain overloaded. Every release needs heavy aftercare. The pain is not reporting inconsistency. It is that the visible workload improved while the expensive workload stayed in place.</p>
+    <p>Sample a week of repeat work and record time spent on routing, rechecking and manual reconciliation. Ticket volume alone misses this effort. The SRE account of toil gives a practical way to classify the observations. <a href="https://sre.google/sre-book/eliminating-toil/">Eliminating toil in an operations team</a>.</p>
 
     <h2>Process context</h2>
     <p>In SAP-heavy environments, the work behind AMS is broader than the incident queue. Teams spend time on integration recovery, data correction, release coordination, monitoring, security, custom extension support, and cross-vendor handoffs. Much of that work prevents tickets from appearing, which means ticket volume can fall while operating effort does not.</p>
@@ -126,6 +118,15 @@ sitemap: true
     <h2>Verification status and limitations</h2>
     <p>This scenario is a conservative management pattern, not a claim that every cost increase comes from the same factors. Validate actual workload categories, provider scope, release cadence, and support accounting in your own landscape before drawing conclusions.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Support operations</dd></div>
+      <div><dt>SAP area</dt><dd>SAP AMS / support operations / operating cost</dd></div>
+    </dl>
+    </details>
+  </aside>
 </article>
 
 {% include atlas/author-block.html %}

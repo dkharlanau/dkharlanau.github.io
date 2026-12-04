@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Joule / SAP Business AI vs General Enterprise Agents"
-description: "SAP's embedded AI approach compared to Microsoft Copilot, Salesforce Agentforce, and general enterprise agent platforms."
+description: "How Joule, Microsoft Copilot and Salesforce Agentforce differ in their access to business context and actions."
 type: comparison
 status: draft
 date: 2026-06-07

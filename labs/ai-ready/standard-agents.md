@@ -18,7 +18,7 @@ career_skills:
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
-  <ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/ai-ready/">AI Ready</a></li><li aria-current="page">Standard Agents</li></ol>
+  <ol><li><a href="/">Home</a></li><li><a href="/learn/" data-open-same-tab="true">Learn</a></li><li><a href="/labs/ai-ready/video-lessons/" data-open-same-tab="true">AI Engineering</a></li><li aria-current="page">Standard Agents</li></ol>
 </nav>
 
 # Standard Agents: Small Specialists, One Controlled System
@@ -294,3 +294,5 @@ For related practice: [Agent Architecture](/labs/ai-ready/agent-architecture/) Â
 - **Independent architecture contribution:** The SAP example, security gates, evaluation set, and decision guidance are illustrative design proposals, not material demonstrated in the video or a customer system.
 
 *Publication state: working study material pending human editorial review. All SAP examples on this page are synthetic.*
+
+<a class="course-primer-next" href="/labs/ai-ready/video-lessons/agent-harness-rebuild/" data-open-same-tab="true">Start the first lesson on agent architecture â†’</a>

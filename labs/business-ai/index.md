@@ -27,22 +27,22 @@ primary_topic: "business-ai"
 ai_sidecar: "/ai/pages/labs--business-ai.json"
 semantic_links:
   - type: "deep_dive"
-    title: "Document-to-ERP AI Pilot — From PDF to Controlled Transaction"
+    title: "From a supplier PDF to an ERP transaction"
     url: "/labs/business-ai/document-to-erp-ai/"
   - type: "deep_dive"
-    title: "ERP Agent Gateway Pilot — Safe AI Tool Access to Enterprise Systems"
+    title: "Controlling access to ERP tools for AI agents"
     url: "/labs/business-ai/erp-agent-gateway/"
   - type: "deep_dive"
-    title: "Business AI Glossary — Plain Language for Discovery, Architecture, Governance and Delivery"
+    title: "Business AI glossary"
     url: "/labs/business-ai/glossary/"
   - type: "deep_dive"
-    title: "AI Implementation Readiness — Evals, Safeguards, Observability, Release and Rollback"
+    title: "Is an AI workflow ready for release?"
     url: "/labs/business-ai/implementation-readiness/"
   - type: "deep_dive"
-    title: "AI Model Selection — Model Classes, Context, Latency, Cost and Evals"
+    title: "Choosing an AI model for a business workflow"
     url: "/labs/business-ai/model-selection/"
   - type: "deep_dive"
-    title: "Open Enterprise AI Research — ERP Evidence, Safety, and Readiness"
+    title: "Open research on AI in ERP"
     url: "/labs/business-ai/open-research/"
 # ai-discovery-managed:end
 ---
@@ -63,24 +63,17 @@ semantic_links:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero research-canvas__hero--visual" data-reveal>
+  <header class="research-canvas__hero lab-intro research-canvas__hero--visual" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Lab 03 / Business AI</p>
-      <h1>Process first.<br />Pattern second. Technology third.</h1>
-      <p>This lab maps Business AI across the enterprise. It starts from business work and decisions, connects them to reusable AI patterns, compares technology families and platforms, and keeps both successful and failed implementation evidence attached.</p>
+      <h1>Business AI lab</h1>
+      <p>Explore how AI changes a business decision, from predicting a shortage to reviewing an invoice exception. The <a href="https://github.com/dkharlanau/dkharlanau.github.io/blob/main/_data/labs/business_ai/catalog.yml">case catalogue</a> records the source and evidence for each example.</p>
       <a class="research-canvas__button" href="#business-ai-map">Open the map <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
     <figure class="research-canvas__visual">
       <img src="/assets/img/systems/ai-evidence-boundary-journal.webp" alt="Documents, system events, structured records, and data entering an AI synthesis boundary, then separating into approved action and human-review routes with an audit trail." width="1728" height="1081" fetchpriority="high" decoding="async" />
       <figcaption>Evidence enters the model boundary. Only reviewed output becomes action.</figcaption>
     </figure>
-    <div class="research-canvas__signal" aria-label="Business AI catalog status">
-      <p>Current catalog</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ process_map.processes | size }}</strong><small>End-to-end processes</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ all_patterns | size }}</strong><small>Reusable patterns</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>{{ scenario_library.scenarios | size }}</strong><small>Outcome scenarios</small></div>
-      <em>{{ domain_map.domains | size }} domains, {{ tech.families | size }} technology families, {{ assessment_matrix.profiles | size }} assessment profiles, and {{ all_cases | size }} implementation cases are linked to the map.</em>
-    </div>
+
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -88,13 +81,13 @@ semantic_links:
     <p><strong>Problem:</strong> enterprise AI discussions often start with a vendor or model and only later ask which business process should improve.</p>
     <p><strong>Context:</strong> this lab covers corporate scenarios across commercial, supply-chain, manufacturing, finance, people, service, IT, legal, data, and knowledge processes. Failed pilots and bad outcomes are part of the evidence model, not an embarrassing appendix.</p>
     <p><strong>Working rule.</strong> A model or platform name is metadata, not a use case. First define the process step, business job, system boundary, KPI, cost of error, and control model.</p>
-    <a href="/labs/business-ai/processes/">Start from end-to-end processes <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/business-ai/processes/">Start from end-to-end processes</a>
   </section>
 
   <section class="research-canvas__boundary" data-reveal>
     <span class="material-symbols-outlined" aria-hidden="true">fact_check</span>
     <div><p><strong>New practical guide:</strong> Explore how to qualify software delivery problems for AI-assisted engineering without mistaking tool curiosity for a real project. Includes five evidence checks, a Codex-fit boundary, a scoped SAP evaluation example, and workshop questions.</p>
-      <a href="/labs/business-ai/software-delivery-discovery/">Software delivery AI discovery playbook <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a></div>
+      <a href="/labs/business-ai/software-delivery-discovery/">Software delivery AI discovery playbook</a></div>
   </section>
 
   <section class="research-canvas__inventory" id="ai-opportunity-qualification" data-reveal>
@@ -487,17 +480,17 @@ semantic_links:
   <section class="research-canvas__inventory" id="business-ai-map" data-reveal>
     <header><p class="research-canvas__eyebrow">Knowledge map</p><h2>Processes, domains, patterns, technologies, outcomes, evidence.</h2><p>SAP is part of this map because many enterprise processes run there. Microsoft, Google, AWS, OpenAI, Salesforce, ServiceNow, Oracle, UiPath, specialist ML tools, optimizers, and internal platforms belong to the same architecture discussion.</p></header>
     <div class="research-route-list">
-      <a href="/labs/business-ai/processes/"><span>01</span><strong>End-to-End Enterprise Processes</strong><small>{{ process_map.processes | size }} process chains with stages, AI jobs, patterns, technology families, and control points.</small><i class="material-symbols-outlined" aria-hidden="true">route</i></a>
-      <a href="/labs/business-ai/domains/"><span>02</span><strong>Enterprise Domains</strong><small>{{ domain_map.domains | size }} ownership views with business jobs, system touchpoints, technology families, architecture questions, and evidence gaps.</small><i class="material-symbols-outlined" aria-hidden="true">domain</i></a>
-      <a href="/labs/business-ai/patterns/"><span>03</span><strong>Reusable AI Patterns</strong><small>Decision and workflow shapes that survive a vendor change: extraction, forecasting, recommendation, exception management, copilots, optimization, and more.</small><i class="material-symbols-outlined" aria-hidden="true">account_tree</i></a>
-      <a href="/labs/business-ai/technologies/"><span>04</span><strong>Enterprise AI Technology Landscape</strong><small>{{ tech.families | size }} capability families and {{ tech.platforms | size }} platform examples compared by architecture role.</small><i class="material-symbols-outlined" aria-hidden="true">memory</i></a>
-      <a href="/labs/business-ai/cases/"><span>05</span><strong>Implementation Cases</strong><small>Who changed which process, what technology was disclosed, what result was reported, and what remains uncertain.</small><i class="material-symbols-outlined" aria-hidden="true">cases</i></a>
-      <a href="/labs/business-ai/scenarios/"><span>06</span><strong>Scenario Outcomes</strong><small>{{ scenario_library.scenarios | size }} strong, mixed, and failed scenarios compared by process, controls, results, failure mode, and reusable lesson.</small><i class="material-symbols-outlined" aria-hidden="true">compare_arrows</i></a>
-      <a href="/labs/business-ai/practices/"><span>07</span><strong>Best Practices and Anti-Patterns</strong><small>{{ scenario_library.best_practices | size }} operating rules and {{ scenario_library.failure_patterns | size }} recurring failure shapes for design reviews and assessments.</small><i class="material-symbols-outlined" aria-hidden="true">rule</i></a>
-      <a href="/labs/business-ai/matrix/"><span>08</span><strong>Assessment Decision Matrix</strong><small>{{ assessment_matrix.profiles | size }} process profiles linking AI job, autonomy, risk, KPI, system authority, controls, failure patterns, and evidence.</small><i class="material-symbols-outlined" aria-hidden="true">grid_view</i></a>
-      <a href="/labs/business-ai/model/"><span>09</span><strong>Graph Model</strong><small>Nodes and edges for companies, processes, domains, patterns, technologies, outcomes, controls, metrics, evidence, limitations, and decision profiles.</small><i class="material-symbols-outlined" aria-hidden="true">schema</i></a>
-      <a href="/labs/business-ai/pilots/"><span>10</span><strong>Open Enterprise AI Pilots</strong><small>Vendor-neutral pilots for document-to-ERP automation, ERP agent access, safety benchmarks, readiness, and open evidence.</small><i class="material-symbols-outlined" aria-hidden="true">science</i></a>
-      <a href="/labs/business-ai/implementation-readiness/"><span>11</span><strong>AI Implementation Readiness</strong><small>Evals, safeguards, observability, release, rollback, and a compact readiness snapshot for controlled production decisions.</small><i class="material-symbols-outlined" aria-hidden="true">fact_check</i></a>
+      <a href="/labs/business-ai/processes/"><strong>End-to-End Enterprise Processes</strong><small>{{ process_map.processes | size }} process chains with stages, AI jobs, patterns, technology families, and control points.</small><i class="material-symbols-outlined" aria-hidden="true">route</i></a>
+      <a href="/labs/business-ai/domains/"><strong>Enterprise Domains</strong><small>{{ domain_map.domains | size }} ownership views with business jobs, system touchpoints, technology families, architecture questions, and evidence gaps.</small><i class="material-symbols-outlined" aria-hidden="true">domain</i></a>
+      <a href="/labs/business-ai/patterns/"><strong>Reusable AI Patterns</strong><small>Decision and workflow shapes that survive a vendor change: extraction, forecasting, recommendation, exception management, copilots, optimization, and more.</small><i class="material-symbols-outlined" aria-hidden="true">account_tree</i></a>
+      <a href="/labs/business-ai/technologies/"><strong>Enterprise AI Technology Landscape</strong><small>{{ tech.families | size }} capability families and {{ tech.platforms | size }} platform examples compared by architecture role.</small><i class="material-symbols-outlined" aria-hidden="true">memory</i></a>
+      <a href="/labs/business-ai/cases/"><strong>Implementation Cases</strong><small>Who changed which process, what technology was disclosed, what result was reported, and what remains uncertain.</small><i class="material-symbols-outlined" aria-hidden="true">cases</i></a>
+      <a href="/labs/business-ai/scenarios/"><strong>Scenario Outcomes</strong><small>{{ scenario_library.scenarios | size }} strong, mixed, and failed scenarios compared by process, controls, results, failure mode, and reusable lesson.</small><i class="material-symbols-outlined" aria-hidden="true">compare_arrows</i></a>
+      <a href="/labs/business-ai/practices/"><strong>Best Practices and Anti-Patterns</strong><small>{{ scenario_library.best_practices | size }} operating rules and {{ scenario_library.failure_patterns | size }} recurring failure shapes for design reviews and assessments.</small><i class="material-symbols-outlined" aria-hidden="true">rule</i></a>
+      <a href="/labs/business-ai/matrix/"><strong>Assessment Decision Matrix</strong><small>{{ assessment_matrix.profiles | size }} process profiles linking AI job, autonomy, risk, KPI, system authority, controls, failure patterns, and evidence.</small><i class="material-symbols-outlined" aria-hidden="true">grid_view</i></a>
+      <a href="/labs/business-ai/model/"><strong>Graph Model</strong><small>Nodes and edges for companies, processes, domains, patterns, technologies, outcomes, controls, metrics, evidence, limitations, and decision profiles.</small><i class="material-symbols-outlined" aria-hidden="true">schema</i></a>
+      <a href="/labs/business-ai/pilots/"><strong>Open Enterprise AI Pilots</strong><small>Vendor-neutral pilots for document-to-ERP automation, ERP agent access, safety benchmarks, readiness, and open evidence.</small><i class="material-symbols-outlined" aria-hidden="true">science</i></a>
+      <a href="/labs/business-ai/implementation-readiness/"><strong>AI Implementation Readiness</strong><small>Evals, safeguards, observability, release, rollback, and a compact readiness snapshot for controlled production decisions.</small><i class="material-symbols-outlined" aria-hidden="true">fact_check</i></a>
       <a href="/labs/business-ai/data/processes.json"><span>PROC</span><strong>Process Data</strong><small>Machine-readable stages, AI jobs, patterns, technologies, controls, and owning domains.</small><i class="material-symbols-outlined" aria-hidden="true">data_object</i></a>
       <a href="/labs/business-ai/data/domains.json"><span>DOM</span><strong>Domain Data</strong><small>Machine-readable business jobs, enterprise systems, technology families, architecture questions, and case IDs.</small><i class="material-symbols-outlined" aria-hidden="true">data_object</i></a>
       <a href="/labs/business-ai/data/technologies.json"><span>TECH</span><strong>Technology Data</strong><small>Machine-readable capability families, platform roles, fit conditions, limits, and primary-source registry.</small><i class="material-symbols-outlined" aria-hidden="true">data_object</i></a>
@@ -511,7 +504,7 @@ semantic_links:
 
   <section class="research-canvas__method" data-reveal>
     <div><p class="research-canvas__eyebrow">Review method</p><h2>Read Business AI in six layers.</h2></div>
-    <ol><li><span>01</span><strong>Process</strong><p>Which stage, task, decision, exception, or business outcome should improve?</p></li><li><span>02</span><strong>Pattern</strong><p>Is the uncertain part extraction, retrieval, prediction, optimization, recommendation, generation, or adaptive orchestration?</p></li><li><span>03</span><strong>Technology</strong><p>Which platform, model, workflow, data, and integration components fit the existing enterprise landscape?</p></li><li><span>04</span><strong>Authority</strong><p>How much autonomy is acceptable, and which business system still owns identity, policy, transaction state, and final commitment?</p></li><li><span>05</span><strong>Control</strong><p>Where are approval, fallback, monitoring, rollback, exception handling, and risk limits defined?</p></li><li><span>06</span><strong>Evidence</strong><p>What was measured, who reported it, what failed, and what important result is still missing?</p></li></ol>
+    <ol><li><strong>Process</strong><p>Which stage, task, decision, exception, or business outcome should improve?</p></li><li><strong>Pattern</strong><p>Is the uncertain part extraction, retrieval, prediction, optimization, recommendation, generation, or adaptive orchestration?</p></li><li><strong>Technology</strong><p>Which platform, model, workflow, data, and integration components fit the existing enterprise landscape?</p></li><li><strong>Authority</strong><p>How much autonomy is acceptable, and which business system still owns identity, policy, transaction state, and final commitment?</p></li><li><strong>Control</strong><p>Where are approval, fallback, monitoring, rollback, exception handling, and risk limits defined?</p></li><li><strong>Evidence</strong><p>What was measured, who reported it, what failed, and what important result is still missing?</p></li></ol>
   </section>
 
   <div class="research-canvas__support" data-reveal>{% include atlas/author-block.html %}{% include atlas/disclaimer.html %}</div>

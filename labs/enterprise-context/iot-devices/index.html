@@ -30,20 +30,19 @@ tags:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Enterprise Context / Physical Operations</p>
+
       <h1>{{ topic.title }}</h1>
       <p>{{ topic.summary }}</p>
       <a class="research-canvas__button" href="#architecture-boundary">Start with the boundary <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Research status">
-      <p>Working model</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ topic.device_families | size }}</strong><small>Device families</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ topic.integration_patterns | size }}</strong><small>Integration patterns</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>{{ topic.maturity.gates_complete }}/{{ topic.maturity.gates_total }}</strong><small>Research gates</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>How the model works</summary>
+      <div class="research-canvas__signal-line"><strong>{{ topic.device_families | size }}</strong><small>Device families</small></div>
+      <div class="research-canvas__signal-line"><strong>{{ topic.integration_patterns | size }}</strong><small>Integration patterns</small></div>
+      <div class="research-canvas__signal-line"><strong>{{ topic.maturity.gates_complete }}/{{ topic.maturity.gates_total }}</strong><small>Research gates</small></div>
       <em>Source checked {{ topic.verified_at }}</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>

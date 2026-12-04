@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "SAP MDG Governance Engine — Enterprise Context Lab"
+title: "Change requests and approval workflows in SAP MDG"
 description: "Change Request, workflow, BRFplus, validation, derivation, authority and activation as one controlled MDG process."
 permalink: /labs/enterprise-context/mdg/governance-engine/
 status: reviewed
@@ -40,20 +40,20 @@ semantic_links:
     title: "SAP Master Data Governance — Enterprise Context Lab"
     url: "/labs/enterprise-context/mdg/"
   - type: "same_domain"
-    title: "Data, Master Data and Governance — Enterprise Context Lab"
+    title: "Data governance in SAP"
     url: "/labs/enterprise-context/data-governance/"
   - type: "same_domain"
     title: "SAP MDG Lead Assessment Drills — Enterprise Context Lab"
     url: "/labs/enterprise-context/mdg/assessment/"
   - type: "same_domain"
-    title: "SAP MDG Consolidation & Golden Record — Enterprise Context Lab"
+    title: "Consolidation and the golden record in SAP MDG"
     url: "/labs/enterprise-context/mdg/consolidation/"
   - type: "same_domain"
     title: "SAP MDG Matching & Survivorship — Enterprise Context Lab"
     url: "/labs/enterprise-context/mdg/consolidation/survivorship/"
 # ai-discovery-managed:end
 ---
-# Change Request, Workflow and Rules
+# Change requests and approval workflows in SAP MDG
 
 Three mechanisms are often mixed together:
 

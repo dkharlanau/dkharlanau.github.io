@@ -54,7 +54,6 @@ related:
 robots: index,follow
 sitemap: true
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -71,14 +70,6 @@ sitemap: true
     <p class="note-subtitle">The useful agent is not the one that sounds confident. It is the one that knows what evidence to collect, what it may do, and when a human must decide.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Support operations</dd></div>
-      <div><dt>Pattern</dt><dd>Evidence, retrieval, tools, approval, traceability</dd></div>
-      <div><dt>Reviewed</dt><dd>06 May 2026</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <h2>The problem this architecture solves</h2>
@@ -140,6 +131,16 @@ sitemap: true
     <p>An SAP support agent should make the team better at diagnosis before it is allowed to make the system different. If the architecture cannot explain who saw what, which evidence supported the recommendation, who approved the action, and what changed afterwards, the automation boundary is too loose.</p>
     <p>For a broader governance reference, the <a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence">NIST Generative AI Profile</a> discusses oversight, documentation, and risk management across the AI lifecycle. The control choices above are an application of that broader guidance to a support workflow, not a NIST certification of this design. Sources checked 17 November 2026.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Support operations</dd></div>
+      <div><dt>Pattern</dt><dd>Evidence, retrieval, tools, approval, traceability</dd></div>
+      <div><dt>Reviewed</dt><dd>06 May 2026</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related Pages</h2>

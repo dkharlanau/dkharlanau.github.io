@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Who Owns Wrong Tax in an SAP Sales Order? — Decision Card"
+title: "Who investigates incorrect tax on a sales order?"
 description: "A SAP Lead decision model for separating tax policy, master data, pricing determination, transaction context, and integration ownership."
 permalink: /labs/enterprise-context/decisions/tax-ownership/
 status: reviewed
@@ -26,7 +26,7 @@ entity_mentions:
   - "sap-billing"
 semantic_links:
   - type: "parent_context"
-    title: "SAP Decision Cards — Enterprise Context Lab"
+    title: "SAP decision cards for logistics and integration"
     url: "/labs/enterprise-context/decisions/"
   - type: "same_domain"
     title: "Where Should SAP Sales Pricing Logic Live? — Decision Card"
@@ -35,10 +35,10 @@ semantic_links:
     title: "Where Should Delivery Blocking Logic Live? — SAP Sales Decision Card"
     url: "/labs/enterprise-context/decisions/delivery-block-ownership/"
   - type: "same_domain"
-    title: "Who Should Own Scarce-Supply Priority in aATP? — Decision Card"
+    title: "Who sets supply priorities in SAP aATP?"
     url: "/labs/enterprise-context/decisions/aatp-prioritization/"
   - type: "same_domain"
-    title: "Which SAP Logistics Decisions Should AI Not Own? — Decision Card"
+    title: "Which SAP logistics decisions need human approval?"
     url: "/labs/enterprise-context/decisions/ai-logistics-boundary/"
   - type: "same_domain"
     title: "Where Should SAP Extension Logic Live? — Clean Core Decision Card"
@@ -56,7 +56,7 @@ source_links:
 
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/enterprise-context/">Enterprise Context</a></li><li><a href="/labs/enterprise-context/decisions/">Decision Cards</a></li><li aria-current="page">Tax ownership</li></ol></nav>
 <div class="research-canvas">
-<header class="research-canvas__hero" data-reveal><div class="research-canvas__hero-copy"><p class="research-canvas__eyebrow">Decision Card / Sales + Tax</p><h1>Who owns wrong tax<br />in a sales order?</h1><p>Wrong tax can appear in Sales, but the first wrong decision may be legal policy, customer or material classification, departure or destination context, pricing determination, or an external tax service.</p></div><div class="research-canvas__signal"><p>My default</p><div class="research-canvas__signal-line"><span>RULE</span><strong>Tax policy</strong><small>Finance / Tax owner</small></div><div class="research-canvas__signal-line"><span>INPUT</span><strong>Master data</strong><small>Taxability and location</small></div><div class="research-canvas__signal-line"><span>RUN</span><strong>Pricing</strong><small>Determine, do not invent</small></div><em>Do not fix tax by overwriting the final amount.</em></div></header>
+<header class="research-canvas__hero lab-intro" data-reveal><div class="research-canvas__hero-copy"><h1>Who investigates incorrect tax on a sales order?</h1><p>Wrong tax can appear in Sales, but the first wrong decision may be legal policy, customer or material classification, departure or destination context, pricing determination, or an external tax service.</p></div><details class="research-canvas__signal lab-reference"><summary>Decision notes</summary><div class="research-canvas__signal-line"><span>RULE</span><strong>Tax policy</strong><small>Finance / Tax owner</small></div><div class="research-canvas__signal-line"><span>INPUT</span><strong>Master data</strong><small>Taxability and location</small></div><div class="research-canvas__signal-line"><span>RUN</span><strong>Pricing</strong><small>Determine, do not invent</small></div><em>Do not fix tax by overwriting the final amount.</em></details></header>
 <section class="research-canvas__boundary" data-reveal><span class="material-symbols-outlined" aria-hidden="true">rule</span><p><strong>Decision in one sentence:</strong> Tax or Finance owns the legal policy, master-data owners maintain the reusable tax inputs, Sales pricing applies the configured determination, and integration owns only the contract when an external tax engine is authoritative.</p></section>
 <section class="research-canvas__inventory" data-reveal><header><p class="research-canvas__eyebrow">Diagnosis</p><h2>Trace inputs before changing a tax condition.</h2></header><div class="ecg-decision-columns"><div><h3>Legal rule</h3><p>Which country, jurisdiction, exemption, registration, or business rule should apply? This is not a developer decision.</p></div><div><h3>Transaction context</h3><p>Check departure, destination, ship-to, plant, company, and the business event that determines the tax context.</p></div><div><h3>Master data</h3><p>Check customer and material tax classifications and any reusable taxability indicators used by the process.</p></div><div><h3>Pricing path</h3><p>Trace the tax condition, access, condition record, tax code, and calculation path. A correct final percentage can still come from the wrong rule.</p></div><div><h3>External service</h3><p>If an external tax engine is authoritative, prove the request inputs, response, mapping, fallback, and version used for the document.</p></div></div></section>
 <section class="research-canvas__boundary" data-reveal><span class="material-symbols-outlined" aria-hidden="true">warning</span><p><strong>Anti-pattern:</strong> manually change the tax amount or hard-code a customer exception in Sales because one invoice looks wrong.</p><p><strong>I change the default when:</strong> a country-specific legal solution or external tax engine owns rate and jurisdiction determination. Even then, business policy, input ownership, audit evidence, and fallback stay explicit.</p><p><strong>Lead proof:</strong> explain the legal rule, show the determination inputs, reproduce the tax result, and confirm the billing and FI outcome.</p></section>

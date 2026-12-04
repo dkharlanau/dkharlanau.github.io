@@ -26,7 +26,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -43,14 +42,6 @@ sitemap: false
     <p class="note-subtitle">Understanding whether scheduled work started when expected, finished correctly, and produced the business result the process depends on.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Operations and observability</dd></div>
-      <div><dt>SAP area</dt><dd>Job Monitoring</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until technology claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <p>Many SAP processes depend on work that runs without a user waiting on a screen: MRP, period-end processing, interfaces, housekeeping, data replication, mass updates, and application-specific calculations. Job monitoring is how we determine whether that work was scheduled, whether it actually ran, and what happened when it did.</p>
@@ -108,6 +99,15 @@ sitemap: false
     <h2>Verification limitations</h2>
     <p>Available job types, applications, monitoring content, authorizations, and restart options depend on the SAP product, deployment, and release. This page separates the main execution models and monitoring layers; it is not a release-specific operations procedure.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Operations and observability</dd></div>
+      <div><dt>SAP area</dt><dd>Job Monitoring</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

@@ -19,20 +19,14 @@ tags: [sap, ewm, determination, configuration, warehousing]
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">EWM / Determination</p>
+
       <h1>{{ model.title }}</h1>
       <p>{{ model.summary }}</p>
       <a class="research-canvas__button" href="#controls">Trace the decisions <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Control coverage">
-      <p>Control plane</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ model.controls | size }}</strong><small>Determinations</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ model.control_layers | size }}</strong><small>Control layers</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>{{ model.impact_traces | size }}</strong><small>Impact traces</small></div>
-      <em>Checked {{ model.verified_at }}</em>
-    </div>
+
   </header>
 
   <section class="research-canvas__boundary" data-reveal>

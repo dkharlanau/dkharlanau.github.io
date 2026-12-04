@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "SAP Make-to-Order — Sales, Production and Sales Order Stock"
+title: "Make-to-order sales and production in SAP"
 description: "A practical SAP S/4HANA Make-to-Order guide covering requirements control, sales order stock, production integration, costing, configuration and troubleshooting."
 permalink: /labs/enterprise-context/sales-processes/make-to-order/
 status: reviewed
@@ -25,22 +25,22 @@ entity_mentions:
   - "sap-production"
 semantic_links:
   - type: "parent_context"
-    title: "SAP Sales Process Atlas — Standard, Special and Cross-Process Variants"
+    title: "SAP sales processes and document flow"
     url: "/labs/enterprise-context/sales-processes/"
   - type: "same_domain"
-    title: "SAP Customer Consignment — Fill-Up, Issue, Pick-Up and Return"
+    title: "Customer consignment in SAP SD"
     url: "/labs/enterprise-context/sales-processes/customer-consignment/"
   - type: "same_domain"
-    title: "SAP Sales with External Procurement — Third-Party and Individual Purchase Order"
+    title: "Third-party sales and individual purchase orders in SAP"
     url: "/labs/enterprise-context/sales-processes/external-procurement/"
   - type: "same_domain"
-    title: "SAP Rush Order and Cash Sales — Immediate Sales Processes"
+    title: "Rush orders and cash sales in SAP SD"
     url: "/labs/enterprise-context/sales-processes/immediate-sales/"
   - type: "same_domain"
-    title: "SAP Intercompany Sales — Classical and Advanced Process Deep Dive"
+    title: "Classical and advanced intercompany sales in SAP"
     url: "/labs/enterprise-context/sales-processes/intercompany-sales/"
   - type: "same_domain"
-    title: "SAP Returns and Free-of-Charge Processes — Returns, FOC and Replacement"
+    title: "Customer returns and free-of-charge replacements in SAP"
     url: "/labs/enterprise-context/sales-processes/returns-free-of-charge/"
 # ai-discovery-managed:end
 ---
@@ -49,20 +49,19 @@ semantic_links:
 </nav>
 
 <div class="research-canvas sales-process-atlas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Special fulfillment / SD + PP + CO</p>
-      <h1>The sales order does not consume finished stock. It creates the reason to produce.</h1>
+
+      <h1>Make-to-order sales and production in SAP</h1>
       <p>Make-to-Order links customer demand to production and, in common designs, to sales-order-specific stock. The central control is not one item category. It is the requirements type and requirements class that connect Sales to planning, stock assignment, valuation and costing.</p>
       <a class="research-canvas__button" href="#flow">Open the process <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="MTO memory">
-      <p>Memory model</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Demand</strong><small>Sales order</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Supply</strong><small>Production / procurement</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>E</strong><small>Sales order stock</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Concepts used here</summary>
+      <div class="research-canvas__signal-line"><strong>Demand</strong><small>Sales order</small></div>
+      <div class="research-canvas__signal-line"><strong>Supply</strong><small>Production / procurement</small></div>
+      <div class="research-canvas__signal-line"><strong>E</strong><small>Sales order stock</small></div>
       <em>Valuated and non-valuated variants exist. Do not assume every MTO design posts costs the same way.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__inventory" id="assessment-recall" data-reveal>

@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: course-lesson
 title: "Your Self-Hosted LLM Must Learn to Say No"
 description: "Practical AI inference admission control: KV cache, overload, deferral, goodput and task priorities, with a synthetic SAP AMS workload."
 permalink: /labs/ai-ready/video-lessons/llm-admission-control/
@@ -14,8 +14,6 @@ career_impact: mapped
 career_skills: [ai-business-value, ai-evaluation, delivery-observability]
 ---
 
-[AI Ready](/labs/ai-ready/) / [Video Lessons](/labs/ai-ready/video-lessons/)
-
 # Your Self-Hosted LLM Must Learn to Say No
 
 *Why letting every agent request through can destroy the performance of the tasks that matter.*
@@ -28,7 +26,7 @@ A simple API gateway might see many perfectly valid requests. The GPU sees a gro
 
 The speakers' main proposal is **admission control at the inference boundary**: decide to **admit, defer or reject** a request before it consumes expensive serving capacity. This is not a safety refusal based on the words in a prompt. It is **capacity and workload management**.
 
-## 1. Why request counts are misleading
+## Why request counts are misleading
 
 Two requests may look identical to a rate limiter but impose very different GPU load.
 
@@ -44,7 +42,7 @@ This explains why **request rate** alone is a weak capacity signal. A workload-a
 <figcaption>Admit, defer and reject are distinct operating decisions. Early rejection protects capacity but can also reduce completed work if the policy is too aggressive.</figcaption>
 </figure>
 
-## 2. The three decisions
+## The three decisions
 
 | Decision | What it means | When it helps | What can go wrong |
 | --- | --- | --- | --- |
@@ -56,7 +54,7 @@ A queue is not free. It stores waiting work and hides the fact that requests can
 
 The talk discusses HTTP responses as practical signals. Do not assume a single status code, retry header or provider extension has universal semantics across all LLM frameworks.
 
-## 3. Why the SLA belongs to the task, not only the model endpoint
+## Why the SLA belongs to the task, not only the model endpoint
 
 Consider two workloads on the same private inference cluster.
 
@@ -86,7 +84,7 @@ The correct architecture separates **business priority**, **per-tenant budget**,
 
 This is a training example, **not** a vLLM, SAP BTP or cloud-provider API. Enforce policy at the serving gateway. Do not assume a prompt saying “urgent” is a trustworthy priority signal.
 
-## 4. How to measure a better policy
+## Check which requests the policy completes
 
 A policy that accepts only easy requests may report excellent latency and high success among *accepted* requests, while neglecting most users.
 
@@ -104,7 +102,7 @@ Measure the complete workload, including work that was deferred or rejected.
 
 The speakers present experimental results, including a notable latency improvement under selected admission policies. These are **speaker-reported demonstrations** with particular workloads and hardware, not portable capacity targets for SAP projects. Reproduce the baseline using your own traffic before claiming savings.
 
-## 5. SAP architecture options
+## SAP architecture options
 
 **Option 1 — Fully managed LLM provider.** The provider operates the serving fleet. Your application still needs task budgets, concurrency controls, retries, and degradation handling. You may not control admission inside its inference engine.
 
@@ -114,7 +112,7 @@ The speakers present experimental results, including a notable latency improveme
 
 For a first SAP AI pilot, **a hosted model with clear task budgets may be simpler**. Self-hosting is a product and operating-model decision, not an automatic security or cost advantage.
 
-## 6. A 50-minute experiment with no production SAP system
+## A 50-minute experiment with no production SAP system
 
 Start with **synthetic arrivals**, not real customer records. Design three types of requests: urgent incident, ordinary support question, and batch data classification.
 
@@ -139,7 +137,7 @@ Proof: Task goodput, P95 TTFT, rejects, fairness and cost versus FIFO.
 Open risk: Long generation may exceed its estimated memory budget.
 ~~~
 
-## 7. Explain it in a two-minute architecture interview
+## Explain it in a two-minute architecture interview
 
 *“I would not solve inference overload by simply increasing rate limits or adding GPUs. First, I would characterize the workload: prompt length, output tokens, concurrent sessions, deadlines and tenant priority. Then I would compare bounded queues, workload-aware admission, and extra capacity against the same trace. For urgent SAP investigations, I would protect a measured latency objective without starving routine workloads. I would also define how clients handle deferral or rejection. Only after these results would I decide whether self-hosting and additional GPU spend are justified.”*
 

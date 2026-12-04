@@ -19,20 +19,19 @@ tags: [sap, mdg, implementation, presales, data-governance, architecture]
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">MDG / implementation and presales</p>
+
       <h1>Good MDG starts before configuration.</h1>
       <p>First decide ownership and scope. Then design the data model, governance process, quality rules, replication, and operating model. Reversing that order usually creates a very polished workflow around an unclear decision.</p>
       <a class="research-canvas__button" href="#implementation-path">Open the implementation path <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal">
-      <p>Architecture sequence</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Own</strong><small>Who decides?</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Model</strong><small>What is governed?</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Flow</strong><small>How does it change?</small></div>
-      <div class="research-canvas__signal-line"><span>04</span><strong>Publish</strong><small>Who consumes it?</small></div>
-    </div>
+    <details class="research-canvas__signal lab-reference"><summary>Architecture sequence</summary>
+      <div class="research-canvas__signal-line"><strong>Own</strong><small>Who decides?</small></div>
+      <div class="research-canvas__signal-line"><strong>Model</strong><small>What is governed?</small></div>
+      <div class="research-canvas__signal-line"><strong>Flow</strong><small>How does it change?</small></div>
+      <div class="research-canvas__signal-line"><strong>Publish</strong><small>Who consumes it?</small></div>
+    </details>
   </header>
 
   <section class="research-canvas__inventory" id="implementation-path" data-reveal>
@@ -42,16 +41,16 @@ tags: [sap, mdg, implementation, presales, data-governance, architecture]
       <p>The order matters because each step constrains the next one.</p>
     </header>
     <div class="research-route-list">
-      <a href="#presales"><span>01</span><strong>Define the business pain and domain</strong><small>Which master-data problem creates process cost, risk, delay, or rework?</small><i class="material-symbols-outlined" aria-hidden="true">flag</i></a>
-      <a href="#ownership"><span>02</span><strong>Define ownership</strong><small>Assign domain owner, attribute owners, requesters, stewards, approvers, and consumers.</small><i class="material-symbols-outlined" aria-hidden="true">groups</i></a>
-      <a href="/labs/enterprise-context/mdg/deployments/"><span>03</span><strong>Select the product and deployment boundary</strong><small>Match domain breadth, core-vs-application data, existing S/4HANA, and federated-vs-central operating model.</small><i class="material-symbols-outlined" aria-hidden="true">cloud</i></a>
-      <a href="#data-model"><span>04</span><strong>Design the data model and governance scope</strong><small>Govern only the required entities and fields. Define active, staged, derived, read-only, and externally owned data.</small><i class="material-symbols-outlined" aria-hidden="true">schema</i></a>
-      <a href="/labs/enterprise-context/mdg/processes/"><span>05</span><strong>Design request types and workflow</strong><small>Use risk and responsibility to drive approvals. Do not copy the organization chart into a workflow.</small><i class="material-symbols-outlined" aria-hidden="true">account_tree</i></a>
-      <a href="#quality"><span>06</span><strong>Design data quality</strong><small>Required fields, derivations, validations, duplicates, reference data, and external enrichment should have explicit rules.</small><i class="material-symbols-outlined" aria-hidden="true">fact_check</i></a>
-      <a href="#replication"><span>07</span><strong>Design replication and mappings</strong><small>Define consumers, timing, key mapping, value mapping, error handling, retries, and monitoring.</small><i class="material-symbols-outlined" aria-hidden="true">sync_alt</i></a>
-      <a href="#migration"><span>08</span><strong>Consolidate and load legacy data</strong><small>Resolve duplicate and survivorship rules before treating one record as authoritative.</small><i class="material-symbols-outlined" aria-hidden="true">merge</i></a>
-      <a href="#testing"><span>09</span><strong>Test the whole process</strong><small>Test workflow, rules, activation, replication, authorization, volume, and downstream transactions.</small><i class="material-symbols-outlined" aria-hidden="true">science</i></a>
-      <a href="#operate"><span>10</span><strong>Run the governance operating model</strong><small>Track cycle time, quality, replication failures, exceptions, stewardship load, and ownership decisions.</small><i class="material-symbols-outlined" aria-hidden="true">monitoring</i></a>
+      <a href="#presales"><strong>Define the business pain and domain</strong><small>Which master-data problem creates process cost, risk, delay, or rework?</small><i class="material-symbols-outlined" aria-hidden="true">flag</i></a>
+      <a href="#ownership"><strong>Define ownership</strong><small>Assign domain owner, attribute owners, requesters, stewards, approvers, and consumers.</small><i class="material-symbols-outlined" aria-hidden="true">groups</i></a>
+      <a href="/labs/enterprise-context/mdg/deployments/"><strong>Select the product and deployment boundary</strong><small>Match domain breadth, core-vs-application data, existing S/4HANA, and federated-vs-central operating model.</small><i class="material-symbols-outlined" aria-hidden="true">cloud</i></a>
+      <a href="#data-model"><strong>Design the data model and governance scope</strong><small>Govern only the required entities and fields. Define active, staged, derived, read-only, and externally owned data.</small><i class="material-symbols-outlined" aria-hidden="true">schema</i></a>
+      <a href="/labs/enterprise-context/mdg/processes/"><strong>Design request types and workflow</strong><small>Use risk and responsibility to drive approvals. Do not copy the organization chart into a workflow.</small><i class="material-symbols-outlined" aria-hidden="true">account_tree</i></a>
+      <a href="#quality"><strong>Design data quality</strong><small>Required fields, derivations, validations, duplicates, reference data, and external enrichment should have explicit rules.</small><i class="material-symbols-outlined" aria-hidden="true">fact_check</i></a>
+      <a href="#replication"><strong>Design replication and mappings</strong><small>Define consumers, timing, key mapping, value mapping, error handling, retries, and monitoring.</small><i class="material-symbols-outlined" aria-hidden="true">sync_alt</i></a>
+      <a href="#migration"><strong>Consolidate and load legacy data</strong><small>Resolve duplicate and survivorship rules before treating one record as authoritative.</small><i class="material-symbols-outlined" aria-hidden="true">merge</i></a>
+      <a href="#testing"><strong>Test the whole process</strong><small>Test workflow, rules, activation, replication, authorization, volume, and downstream transactions.</small><i class="material-symbols-outlined" aria-hidden="true">science</i></a>
+      <a href="#operate"><strong>Run the governance operating model</strong><small>Track cycle time, quality, replication failures, exceptions, stewardship load, and ownership decisions.</small><i class="material-symbols-outlined" aria-hidden="true">monitoring</i></a>
     </div>
   </section>
 
@@ -105,10 +104,10 @@ tags: [sap, mdg, implementation, presales, data-governance, architecture]
       <p>Before central governance becomes authoritative, profile source data, define matching and survivorship rules, resolve key conflicts, and decide which attributes win when sources disagree. Initial load is therefore a data-governance decision as much as a migration activity.</p>
     </header>
     <div class="research-route-list">
-      <a href="/labs/enterprise-context/mdg/processes/"><span>01</span><strong>Profile and standardize</strong><small>Find structural errors, weak reference values, missing mandatory data, and inconsistent formats.</small><i class="material-symbols-outlined" aria-hidden="true">rule</i></a>
-      <a href="/labs/enterprise-context/mdg/processes/"><span>02</span><strong>Match and merge</strong><small>Identify duplicates and define which records represent the same real-world object.</small><i class="material-symbols-outlined" aria-hidden="true">merge</i></a>
-      <a href="/labs/enterprise-context/mdg/processes/"><span>03</span><strong>Define survivorship</strong><small>Choose trusted sources and field-level precedence instead of declaring a golden record by slogan.</small><i class="material-symbols-outlined" aria-hidden="true">verified</i></a>
-      <a href="/labs/enterprise-context/mdg/architecture/#interfaces"><span>04</span><strong>Prepare identifiers and mappings</strong><small>Resolve central keys, local keys, code lists, target mappings, and downstream acceptance before the cutover.</small><i class="material-symbols-outlined" aria-hidden="true">sync_alt</i></a>
+      <a href="/labs/enterprise-context/mdg/processes/"><strong>Profile and standardize</strong><small>Find structural errors, weak reference values, missing mandatory data, and inconsistent formats.</small><i class="material-symbols-outlined" aria-hidden="true">rule</i></a>
+      <a href="/labs/enterprise-context/mdg/processes/"><strong>Match and merge</strong><small>Identify duplicates and define which records represent the same real-world object.</small><i class="material-symbols-outlined" aria-hidden="true">merge</i></a>
+      <a href="/labs/enterprise-context/mdg/processes/"><strong>Define survivorship</strong><small>Choose trusted sources and field-level precedence instead of declaring a golden record by slogan.</small><i class="material-symbols-outlined" aria-hidden="true">verified</i></a>
+      <a href="/labs/enterprise-context/mdg/architecture/#interfaces"><strong>Prepare identifiers and mappings</strong><small>Resolve central keys, local keys, code lists, target mappings, and downstream acceptance before the cutover.</small><i class="material-symbols-outlined" aria-hidden="true">sync_alt</i></a>
     </div>
   </section>
 

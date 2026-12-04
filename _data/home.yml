@@ -183,7 +183,7 @@ work_history:
       items:
         - company: "EPAM Systems"
           brand: epam
-          role: "System Analyst / Senior SAP Consultant"
+          role: "System Analyst / Lead SAP Consultant"
           period: "2019 — Present"
           note: "SAP AMS optimization, AI-enabled support models, and cross-module stabilization."
           url: "https://www.epam.com"
@@ -333,7 +333,7 @@ credibility:
   title: "SAP operations, transformation, and AI readiness."
   narrative:
     - "The focus combines SAP transformation, AMS, master data, and practical AI."
-    - "Current work as a Senior SAP Consultant at EPAM Systems covers transformation environments where project delivery, support pressure, integration complexity, data quality, and operational stability meet."
+    - "Current work as a Lead SAP Consultant at EPAM Systems covers transformation environments where project delivery, support pressure, integration complexity, data quality, and operational stability meet."
     - "The public record begins in 2014 with SAP University Alliances, TERP10, and SAP SD certification. It reflects 12+ years of work across SAP support, logistics, migration, master data, and operational analysis—with attention to the period after go-live, handover, and daily operations."
     - "The views and materials on this site are personal and independent."
   link_label: "Contact on LinkedIn"

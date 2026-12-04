@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/enterprise-context/sales-processes/integrations/#knowledge",
   "url": "https://dkharlanau.github.io/labs/enterprise-context/sales-processes/integrations/",
-  "title": "SAP Sales Integration Map — IDocs, APIs, Events and Handoffs",
-  "description": "A practical SAP S/4HANA Sales integration map: sales processes mapped to IDocs, EDI messages, released APIs, web services, business events, configuration and cross-application handoffs.",
+  "title": "Integrating SAP sales with IDocs, APIs and events",
+  "description": "Follow sales-order and delivery data across partner systems. Compare IDoc, API and event handovers, ownership and the evidence that confirms receipt.",
   "language": "en",
   "author": {
     "id": "https://dkharlanau.github.io/#dkharlanau",
@@ -62,22 +62,22 @@
     },
     {
       "type": "parent_context",
-      "title": "SAP Sales Process Atlas — Standard, Special and Cross-Process Variants",
+      "title": "SAP sales processes and document flow",
       "url": "/labs/enterprise-context/sales-processes/"
     },
     {
       "type": "integrates_with",
-      "title": "SAP Integration Architecture — Logistics, Events and Data Distribution",
+      "title": "SAP enterprise integration patterns",
       "url": "/labs/enterprise-context/integrations/"
     },
     {
       "type": "integrates_with",
-      "title": "SAP DRF — Data Replication Framework",
+      "title": "Replicating SAP master data with DRF",
       "url": "/labs/enterprise-context/integrations/drf/"
     },
     {
       "type": "related_topic",
-      "title": "SAP S/4HANA 2025 Release Readiness Playbook",
+      "title": "Checking feature availability in SAP S/4HANA 2025",
       "url": "/labs/enterprise-context/release-readiness/"
     },
     {

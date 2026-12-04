@@ -30,7 +30,6 @@ related:
   - /atlas/diagnostics/sap-material-document-diagnostics/
   - /atlas/diagnostics/sap-physical-inventory-diagnostics/
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -47,14 +46,6 @@ related:
     <p class="note-subtitle">Treat batch determination as a pipeline: find the search strategy, prove which batches qualify, then inspect availability, sorting, and quantity proposal.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Inventory management</dd></div>
-      <div><dt>SAP area</dt><dd>MM / SD / WM batch management</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until reviewed against the target SAP landscape.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <p>“No batch found” sounds like a stock problem, but stock is only one stage of batch determination. SAP first has to find the relevant search strategy for the business transaction. That strategy defines how batches are selected, how the result is sorted, and, where batch split is allowed, how quantities are proposed.</p>
@@ -137,6 +128,15 @@ related:
     <h2>Boundaries</h2>
     <p>This page explains the diagnostic logic around batch determination. It does not attempt to reproduce application-specific Customizing, EWM stock-removal strategy, quality-management release logic, or the full batch-management data model. Those details should be checked in the documentation and configuration for the target release and process.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Inventory management</dd></div>
+      <div><dt>SAP area</dt><dd>MM / SD / WM batch management</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related Atlas Pages</h2>

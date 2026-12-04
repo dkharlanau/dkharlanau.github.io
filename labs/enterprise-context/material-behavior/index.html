@@ -31,26 +31,25 @@ tags:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Sales / Product behavior</p>
+
       <h1>The product number is not the behavior.</h1>
       <p>{{ data.purpose }}</p>
       <a class="research-canvas__button" href="#behavior-map">Compare the behaviors <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Material behavior inventory">
-      <p>Working model</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ data.behavior_profiles | size }}</strong><small>Core behaviors</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ data.industry_extensions | size }}</strong><small>Industry extension</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>SD → Logistics</strong><small>Cross-process lens</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>How the model works</summary>
+      <div class="research-canvas__signal-line"><strong>{{ data.behavior_profiles | size }}</strong><small>Core behaviors</small></div>
+      <div class="research-canvas__signal-line"><strong>{{ data.industry_extensions | size }}</strong><small>Industry extension</small></div>
+      <div class="research-canvas__signal-line"><strong>SD → Logistics</strong><small>Cross-process lens</small></div>
       <em>One material can activate very different execution logic.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
     <span class="material-symbols-outlined" aria-hidden="true">hub</span>
     <p><strong>Lead rule:</strong> {{ data.lead_rule }}</p>
-    <a href="/labs/enterprise-context/sales-processes/">Open Sales Process Atlas <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/enterprise-context/sales-processes/">Open Sales Process Atlas</a>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>
@@ -153,6 +152,6 @@ tags:
   <section class="research-canvas__boundary" data-reveal>
     <span class="material-symbols-outlined" aria-hidden="true">route</span>
     <p><strong>Next diagnostic step:</strong> once the behavior is identified, trace it into item-category determination, schedule-line determination, ATP, delivery, warehouse execution, billing, procurement, or production.</p>
-    <a href="/labs/enterprise-context/sales-processes/mechanisms/">Open Sales Mechanism Library <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/enterprise-context/sales-processes/mechanisms/">Open Sales Mechanism Library</a>
   </section>
 </div>

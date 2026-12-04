@@ -183,9 +183,9 @@ tags:
   <section class="research-canvas__method" data-reveal>
     <div><p class="research-canvas__eyebrow">Memory aid</p><h2>Pain → value → authority → decision → execution.</h2></div>
     <ol>
-      <li><span>01</span><strong>Prove the problem</strong><p>Identify Pain and Metrics show why change deserves attention.</p></li>
-      <li><span>02</span><strong>Map the decision</strong><p>Economic Buyer, Decision Criteria, Decision Process, and Champion show how the organisation can move.</p></li>
-      <li><span>03</span><strong>Make it executable</strong><p>Paper Process and Competition show what can still block the deal and what alternatives the customer can choose.</p></li>
+      <li><strong>Prove the problem</strong><p>Identify Pain and Metrics show why change deserves attention.</p></li>
+      <li><strong>Map the decision</strong><p>Economic Buyer, Decision Criteria, Decision Process, and Champion show how the organisation can move.</p></li>
+      <li><strong>Make it executable</strong><p>Paper Process and Competition show what can still block the deal and what alternatives the customer can choose.</p></li>
     </ol>
   </section>
 </div>

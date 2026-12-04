@@ -667,39 +667,39 @@ def _is_retrieval_eligible(fm):
 
 EXPERT_CONTEXT_COPY = {
     "sap-integration": (
-        "a Senior SAP Consultant working with interface "
+        "a Lead SAP Consultant working with interface "
         "monitoring, IDoc and API diagnostics, integration ownership, and incident "
         "resolution. This guide uses a practitioner-oriented approach to isolating "
         "failures before escalation or reprocessing."
     ),
     "sap-master-data": (
-        "a Senior SAP Consultant working with Business Partner, "
+        "a Lead SAP Consultant working with Business Partner, "
         "customer and supplier data, replication diagnostics, and master-data governance. "
         "This guide focuses on the evidence needed to separate data, mapping, and "
         "ownership problems."
     ),
     "sap-ams": (
-        "a Senior SAP Consultant working with recurring incidents, "
+        "a Lead SAP Consultant working with recurring incidents, "
         "operational ownership, support improvement, and reusable support knowledge. "
         "This guide frames AMS decisions around the operating conditions that create "
         "repeated effort."
     ),
     "ai-sap-operations": (
-        "a Senior SAP Consultant working with controlled AI "
+        "a Lead SAP Consultant working with controlled AI "
         "workflows for SAP operations, support knowledge systems, authorization "
         "boundaries, and human review. This guide treats AI as a governed support "
         "capability rather than an autonomous decision-maker."
     ),
     "sap-architecture": (
-        "a Senior SAP Consultant working with SAP architecture decisions, integration "
+        "a Lead SAP Consultant working with SAP architecture decisions, integration "
         "boundaries, extension strategy, and practical transformation planning."
     ),
     "sap-process-operations": (
-        "a Senior SAP Consultant working with SD/MM process diagnostics, logistics "
+        "a Lead SAP Consultant working with SD/MM process diagnostics, logistics "
         "execution, document flow, and operational improvement."
     ),
     "enterprise-operations": (
-        "a Senior SAP Consultant who builds practical working methods for enterprise "
+        "a Lead SAP Consultant who builds practical working methods for enterprise "
         "analysis, delivery control, documentation, and AI-assisted support work."
     ),
 }

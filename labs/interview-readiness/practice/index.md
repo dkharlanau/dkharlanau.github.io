@@ -21,23 +21,22 @@ tags:
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/interview-readiness/">Interview Readiness</a></li><li aria-current="page">Practice</li></ol></nav>
 
 <div class="research-canvas ir-shell">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Interview Readiness / Practice</p>
-      <h1>Twelve questions.<br />No comfortable sequence.</h1>
+
+      <h1>Twelve questions. No comfortable sequence.</h1>
       <p>Interview Mode now samples the Question Bank for the full Career Roadmap. You get two questions from each SAP Lead track, with Explain, Diagnose, Design, and Challenge pressure mixed across the session.</p>
       <a class="research-canvas__button" href="#session">Start session <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
       <nav class="ir-nav" aria-label="Interview Readiness sections"><a href="/labs/interview-readiness/">Overview</a><a href="/labs/interview-readiness/roadmap/">Roadmap</a><a href="/labs/interview-readiness/questions/">Questions</a><a href="/labs/interview-readiness/stories/">Stories</a><a href="/labs/interview-readiness/progress/">Progress</a></nav>
     </div>
-    <div class="research-canvas__signal" aria-label="Session design">
-      <p>Balanced session</p>
+    <details class="research-canvas__signal lab-reference"><summary>Balanced session</summary>
       <div class="research-canvas__signal-line"><span>02</span><strong>Sales</strong><small>Commercial flow</small></div>
       <div class="research-canvas__signal-line"><span>02</span><strong>Logistics</strong><small>Procurement and execution</small></div>
       <div class="research-canvas__signal-line"><span>02</span><strong>Integration</strong><small>Architecture and recovery</small></div>
       <div class="research-canvas__signal-line"><span>02</span><strong>AI & Data</strong><small>Control and value</small></div>
       <div class="research-canvas__signal-line"><span>02</span><strong>Delivery</strong><small>Quality and operations</small></div>
       <div class="research-canvas__signal-line"><span>02</span><strong>Lead</strong><small>Judgment and evidence</small></div>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>

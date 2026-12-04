@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: course-lesson
 title: "Fix Retrieval Before Buying a Smarter Model"
 description: "Improve retrieval before upgrading models: evidence quality, multimodal search, source freshness and SAP RAG evaluation."
 permalink: /labs/ai-ready/video-lessons/retrieval-before-model-upgrade/
@@ -13,8 +13,6 @@ tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
 career_skills: [ai-retrieval, ai-evaluation, ai-data-governance]
 ---
-
-[AI Ready](/labs/ai-ready/) / [Video Lessons](/labs/ai-ready/video-lessons/)
 
 # Fix Retrieval Before Buying a Smarter Model
 

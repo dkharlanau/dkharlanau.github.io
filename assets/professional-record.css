@@ -1,0 +1,70 @@
+/* CV and credential directory share a reading width, a small type scale and quiet rules. */
+body[data-page="/about/"] .page-content,
+body[data-page="/cv/"] .page-content,
+body[data-page="/certifications/"] .page-content { width: min(100% - 2.25rem, 62rem); max-width: none; padding: 0; }
+.pro-record { padding-block: clamp(1rem, 3vw, 2.25rem) var(--space-7); color: var(--color-text); font: var(--text-base)/1.55 var(--font-sans); }
+.pro-record .pro-crumb { display: flex; gap: .6rem; align-items: center; width: auto; margin: 0 0 1.5rem; padding: 0; color: var(--color-text-muted); font-size: var(--text-sm); }
+.pro-record .pro-crumb ol { padding: 0; }
+.pro-record h1, .pro-record h2, .pro-record h3, .pro-record p, .pro-record ul, .pro-record ol { margin: 0; }
+.pro-record h1 { font: 600 clamp(2rem, 3.5vw, 2.9rem)/1.1 var(--font-serif); letter-spacing: -.035em; }
+.pro-record h2 { font: 600 1.45rem/1.25 var(--font-serif); letter-spacing: -.015em; }
+.pro-record h3 { font: 650 1.08rem/1.35 var(--font-sans); }
+.pro-record a { text-underline-offset: .2em; }
+.pro-record :is(a, button, select, input):focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.pro-profile { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: clamp(1rem, 3vw, 2rem); }
+.pro-profile img { width: clamp(4rem, 9vw, 6.25rem); height: auto; border-radius: var(--radius-md); }
+.pro-record .pro-role { margin-top: .4rem; }
+.pro-record .pro-intro { max-width: 66ch; margin-top: .75rem; color: var(--color-text-muted); }
+.pro-actions, .pro-sources { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.25rem; font-size: var(--text-md); }
+.pro-actions { margin-top: 1rem; }
+.pro-actions a, .pro-sources a { display: inline-flex; align-items: center; min-height: 44px; gap: .5rem; }
+.pro-actions .btn { font-size: var(--text-md); }
+.pro-columns { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border); }
+.pro-columns > #experience { scroll-margin-top: calc(var(--header-height) + 1rem); }
+.pro-record .pro-timeline { list-style: none; padding: 0; margin-top: 1rem; }
+.pro-timeline li { position: relative; padding: 0 0 1.35rem 1.2rem; margin: 0; border-left: 1px solid var(--color-border); }
+.pro-timeline li:last-child { padding-bottom: 0; }
+.pro-timeline li::before { content: ""; position: absolute; top: .45rem; left: -4px; width: 7px; height: 7px; border-radius: 50%; background: var(--color-text-muted); }
+.pro-timeline li:first-child::before { background: var(--color-accent); }
+.pro-record .pro-date { color: var(--color-text-muted); font-size: var(--text-sm); margin-bottom: .2rem; }
+.pro-record .pro-position { font-weight: 550; margin: .15rem 0 .35rem; }
+.pro-timeline li > p:last-child, .pro-aside p { color: var(--color-text-muted); }
+.pro-aside { border-left: 1px solid var(--color-border); padding-left: clamp(1.25rem, 3vw, 2rem); }
+.pro-aside h2:not(:first-child) { margin-top: 1.5rem; }
+.pro-record .pro-aside p, .pro-record .pro-links { margin-top: .6rem; }
+.pro-aside a { display: inline-block; margin-block: .35rem; }
+.pro-record .pro-links { list-style: none; padding: 0; }
+.pro-record .pro-links li { margin: 0; }
+.pro-sources { border-top: 1px solid var(--color-border); margin-top: 1.75rem; padding-top: .5rem; }
+.pro-featured { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .85rem; margin: 1.35rem 0 1.8rem; }
+.pro-featured > a { display: flex; align-items: center; gap: 1rem; padding: 1rem; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); text-decoration: none; color: inherit; }
+.pro-featured > a:hover { border-color: var(--color-accent); }
+.pro-featured img { flex: none; width: 2.3rem; height: 2.3rem; object-fit: contain; }
+.pro-featured > a > span:last-child { margin-left: auto; color: var(--color-accent); }
+.pro-featured strong, .pro-record small { display: block; }
+.pro-record small, .pro-record .pro-status { color: var(--color-text-muted); font-size: var(--text-sm); }
+.pro-filters { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1rem; margin-top: .8rem; }
+.pro-filters label { font-size: var(--text-sm); font-weight: 600; }
+.pro-filters :is(input,select) { display: block; width: 100%; min-width: 0; min-height: 44px; margin-top: .3rem; padding: .45rem .65rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: white; color: var(--color-text); font: var(--text-md)/1.4 var(--font-sans); }
+.pro-record .pro-status { margin-block: .85rem .4rem; }
+.pro-record .pro-credentials { padding: 0; list-style: none; }
+.pro-credentials li { display: flex; justify-content: space-between; gap: 1.2rem; margin: 0; padding: .8rem 0; border-top: 1px solid var(--color-border); }
+.pro-credentials strong { font-weight: 600; }
+.pro-credentials a { color: var(--color-text); text-decoration-color: var(--color-border); }
+.pro-credentials a:hover { color: var(--color-accent); }
+.pro-credentials a span { color: var(--color-accent); }
+.pro-issued { flex: none; text-align: right; color: var(--color-text-muted); font-size: var(--text-sm); }
+.pro-more { margin-top: .8rem; min-height: 44px; padding: .4rem .9rem; border: 1px solid var(--color-border); background: white; border-radius: var(--radius-sm); color: var(--color-accent); font: 600 var(--text-md)/1.4 var(--font-sans); cursor: pointer; }
+.pro-record [hidden] { display: none; }
+@media (max-width: 660px) {
+  .pro-record .pro-crumb { margin-bottom: 1rem; }
+  .pro-profile { grid-template-columns: 1fr; gap: .75rem; }
+  .pro-profile img { width: 3.5rem; }
+  .pro-columns, .pro-featured, .pro-filters { grid-template-columns: 1fr; }
+  .pro-featured, .pro-filters { gap: .55rem; }
+  .pro-featured > a { padding: .65rem .8rem; }
+  .pro-columns { gap: 1.25rem; }
+  .pro-aside { border: 0; border-top: 1px solid var(--color-border); padding: 1rem 0 0; }
+  .pro-credentials li { flex-direction: column; gap: .2rem; }
+  .pro-issued { display: flex; align-items: baseline; gap: .65rem; text-align: left; }
+}

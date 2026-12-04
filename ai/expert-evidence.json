@@ -110,6 +110,188 @@
           "url_path": "/atlas/maps/procure-to-pay-map/"
         },
         {
+          "title": "Who owns an SAP integration platform?",
+          "canonical_url": "https://dkharlanau.github.io/blog/centralized-or-federated-sap-integration-architecture-how-to-divide/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/centralized-or-federated-sap-integration-architecture-how-to-divide/"
+        },
+        {
+          "title": "Who supports an S/4HANA clean-core extension?",
+          "canonical_url": "https://dkharlanau.github.io/blog/clean-core-does-not-mean-zero-complexity-in-sap-operations/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/clean-core-does-not-mean-zero-complexity-in-sap-operations/"
+        },
+        {
+          "title": "When is it safe to restart an SAP background job?",
+          "canonical_url": "https://dkharlanau.github.io/blog/how-to-automate-sap-background-job-monitoring-and-restart-safely/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/how-to-automate-sap-background-job-monitoring-and-restart-safely/"
+        },
+        {
+          "title": "When to retry a failed SAP interface",
+          "canonical_url": "https://dkharlanau.github.io/blog/how-to-automate-sap-interface-monitoring-and-recovery-without-creating/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/how-to-automate-sap-interface-monitoring-and-recovery-without-creating/"
+        },
+        {
+          "title": "Designing AI workflows around SAP transactions",
+          "canonical_url": "https://dkharlanau.github.io/blog/how-to-build-ai-workflows-around-sap-without-creating-a-second/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/how-to-build-ai-workflows-around-sap-without-creating-a-second/"
+        },
+        {
+          "title": "Which rules belong in SAP middleware?",
+          "canonical_url": "https://dkharlanau.github.io/blog/how-to-design-a-modern-sap-integration-architecture-without-creating-a/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/how-to-design-a-modern-sap-integration-architecture-without-creating-a/"
+        },
+        {
+          "title": "Designing subscription and usage-based sales in SAP",
+          "canonical_url": "https://dkharlanau.github.io/blog/how-to-design-a-sales-solution-for-subscription-and-usage-based-offers/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/how-to-design-a-sales-solution-for-subscription-and-usage-based-offers/"
+        },
+        {
+          "title": "Integration during an SAP S/4HANA migration",
+          "canonical_url": "https://dkharlanau.github.io/blog/how-to-design-a-transitional-sap-integration-architecture-during-an-s/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/how-to-design-a-transitional-sap-integration-architecture-during-an-s/"
+        },
+        {
+          "title": "Designing SAP business events for replay",
+          "canonical_url": "https://dkharlanau.github.io/blog/how-to-design-event-driven-sap-integrations-without-losing-control/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/how-to-design-event-driven-sap-integrations-without-losing-control/"
+        },
+        {
+          "title": "Recovering SAP integrations after an outage",
+          "canonical_url": "https://dkharlanau.github.io/blog/how-to-design-resilience-and-disaster-recovery-for-sap-integrations/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/how-to-design-resilience-and-disaster-recovery-for-sap-integrations/"
+        },
+        {
+          "title": "Modernising SAP IDoc and file integrations",
+          "canonical_url": "https://dkharlanau.github.io/blog/how-to-modernize-sap-idoc-and-file-integrations-without-rewriting-the/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/how-to-modernize-sap-idoc-and-file-integrations-without-rewriting-the/"
+        },
+        {
+          "title": "Choosing APIs, events, queues or files for SAP",
+          "canonical_url": "https://dkharlanau.github.io/blog/modern-sap-integrations-how-to-choose-between-apis-events-files-queues/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/modern-sap-integrations-how-to-choose-between-apis-events-files-queues/"
+        },
+        {
+          "title": "SAP EWM from putaway to goods issue",
+          "canonical_url": "https://dkharlanau.github.io/blog/sap-ewm-explained-processes-integrations-deployment-choices-and-the/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/sap-ewm-explained-processes-integrations-deployment-choices-and-the/"
+        },
+        {
+          "title": "Automotive JIT and JIS supply in SAP",
+          "canonical_url": "https://dkharlanau.github.io/blog/sap-for-automotive-explained-the-complete-architecture-from-engineering/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/sap-for-automotive-explained-the-complete-architecture-from-engineering/"
+        },
+        {
+          "title": "SAP pricing from quotation to settlement",
+          "canonical_url": "https://dkharlanau.github.io/blog/sap-pricing-explained-sales-procurement-rebates-cpq-contracts-and-the/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/sap-pricing-explained-sales-procurement-rebates-cpq-contracts-and-the/"
+        },
+        {
+          "title": "Automating SAP SD sales order processing",
+          "canonical_url": "https://dkharlanau.github.io/blog/where-automation-actually-makes-sense-in-sap-sd-sales-order-processing/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/where-automation-actually-makes-sense-in-sap-sd-sales-order-processing/"
+        },
+        {
+          "title": "Where should SAP integration mappings live?",
+          "canonical_url": "https://dkharlanau.github.io/blog/where-should-mapping-logic-live-in-modern-sap-integrations/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/where-should-mapping-logic-live-in-modern-sap-integrations/"
+        },
+        {
+          "title": "How API-first SAP integrations become tightly coupled",
+          "canonical_url": "https://dkharlanau.github.io/blog/why-an-api-first-sap-strategy-can-still-create-a-point-to-point/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/why-an-api-first-sap-strategy-can-still-create-a-point-to-point/"
+        },
+        {
+          "title": "When a green SAP interface hides a missing order",
+          "canonical_url": "https://dkharlanau.github.io/blog/why-green-interfaces-still-produce-broken-business-processes/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/why-green-interfaces-still-produce-broken-business-processes/"
+        },
+        {
+          "title": "Why successful SAP replication can leave a supplier unusable",
+          "canonical_url": "https://dkharlanau.github.io/blog/why-master-data-distribution-fails-even-when-every-interface-is-green/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/why-master-data-distribution-fails-even-when-every-interface-is-green/"
+        },
+        {
+          "title": "Which SAP monitoring alerts need an owner?",
+          "canonical_url": "https://dkharlanau.github.io/blog/why-more-sap-monitoring-does-not-always-create-better-control/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/why-more-sap-monitoring-does-not-always-create-better-control/"
+        },
+        {
+          "title": "Technical users and access control in SAP integrations",
+          "canonical_url": "https://dkharlanau.github.io/blog/why-one-technical-user-can-defeat-your-entire-sap-integration-security/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/why-one-technical-user-can-defeat-your-entire-sap-integration-security/"
+        },
+        {
+          "title": "How SAP CAR connects store sales and inventory",
+          "canonical_url": "https://dkharlanau.github.io/blog/why-sap-car-becomes-the-most-important-retail-system-nobody-can-clearly/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/why-sap-car-becomes-the-most-important-retail-system-nobody-can-clearly/"
+        },
+        {
+          "title": "Who owns an SAP integration failure?",
+          "canonical_url": "https://dkharlanau.github.io/blog/why-sap-integration-problems-are-often-ownership-problems/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/why-sap-integration-problems-are-often-ownership-problems/"
+        },
+        {
+          "title": "Handing over SAP support knowledge",
+          "canonical_url": "https://dkharlanau.github.io/blog/why-sap-knowledge-disappears-after-every-support-transition/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/why-sap-knowledge-disappears-after-every-support-transition/"
+        },
+        {
+          "title": "Why the same SAP incident keeps coming back",
+          "canonical_url": "https://dkharlanau.github.io/blog/why-sap-teams-keep-solving-the-same-incidents/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/why-sap-teams-keep-solving-the-same-incidents/"
+        },
+        {
           "title": "System Context Mapping",
           "canonical_url": "https://dkharlanau.github.io/skill-hub/architecture/system-context-mapping-working-skill/",
           "content_type": "skill-hub",
@@ -264,6 +446,34 @@
           "url_path": "/atlas/diagnostics/sap-vendor-master-replication-diagnostics/"
         },
         {
+          "title": "Handling SAP master data exceptions",
+          "canonical_url": "https://dkharlanau.github.io/blog/how-to-automate-sap-master-data-exception-handling-without-automating/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/how-to-automate-sap-master-data-exception-handling-without-automating/"
+        },
+        {
+          "title": "SAP quality management from inspection to corrective action",
+          "canonical_url": "https://dkharlanau.github.io/blog/sap-quality-management-explained-from-inspection-planning-to-supplier/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/sap-quality-management-explained-from-inspection-planning-to-supplier/"
+        },
+        {
+          "title": "Migrating SEPA customer mandates to SAP S/4HANA",
+          "canonical_url": "https://dkharlanau.github.io/blog/sepa-direct-debit-sap-s4hana-customer-mandate-migration/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/sepa-direct-debit-sap-s4hana-customer-mandate-migration/"
+        },
+        {
+          "title": "What bad SAP master data costs downstream",
+          "canonical_url": "https://dkharlanau.github.io/blog/the-hidden-operational-cost-of-poor-master-data-in-sap/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/the-hidden-operational-cost-of-poor-master-data-in-sap/"
+        },
+        {
           "title": "Master Data Management Working Skill",
           "canonical_url": "https://dkharlanau.github.io/skill-hub/dama-dmbok/master-data-management-working-skill/",
           "content_type": "skill-hub",
@@ -320,11 +530,39 @@
           "url_path": "/atlas/diagnostics/sap-transport-governance-diagnostics/"
         },
         {
+          "title": "Organising SAP support around recurring problems",
+          "canonical_url": "https://dkharlanau.github.io/blog/sap-ams-is-not-a-ticket-factory-what-a-better-operating-model-looks-like/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/sap-ams-is-not-a-ticket-factory-what-a-better-operating-model-looks-like/"
+        },
+        {
+          "title": "Why SAP support costs rise as ticket volumes fall",
+          "canonical_url": "https://dkharlanau.github.io/blog/why-sap-ams-costs-keep-growing-even-when-ticket-volumes-fall/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/why-sap-ams-costs-keep-growing-even-when-ticket-volumes-fall/"
+        },
+        {
+          "title": "What SAP support SLAs miss",
+          "canonical_url": "https://dkharlanau.github.io/blog/why-traditional-sap-ams-slas-reward-the-wrong-behaviour/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/why-traditional-sap-ams-slas-reward-the-wrong-behaviour/"
+        },
+        {
           "title": "Why SAP support costs grow even when ticket volume falls",
           "canonical_url": "https://dkharlanau.github.io/scenarios/sap-support-costs-growing-without-ticket-growth/",
           "content_type": "scenarios",
           "verification_status": "reviewed",
           "url_path": "/scenarios/sap-support-costs-growing-without-ticket-growth/"
+        },
+        {
+          "title": "Delivery Checklist Management Working Skill",
+          "canonical_url": "https://dkharlanau.github.io/skill-hub/productivity-execution-control/delivery-checklist-management-working-skill/",
+          "content_type": "skill-hub",
+          "verification_status": "reviewed",
+          "url_path": "/skill-hub/productivity-execution-control/delivery-checklist-management-working-skill/"
         },
         {
           "title": "Incident Triage — Working Skill",
@@ -474,6 +712,76 @@
           "url_path": "/atlas/concepts/enterprise-ai-around-sap-decision-framework/"
         },
         {
+          "title": "15 SAP support tasks to automate and 10 to keep under review",
+          "canonical_url": "https://dkharlanau.github.io/blog/15-sap-ams-tasks-that-should-be-automated-and-10-that-should-not/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/15-sap-ams-tasks-that-should-be-automated-and-10-that-should-not/"
+        },
+        {
+          "title": "AI-assisted triage for SAP incidents",
+          "canonical_url": "https://dkharlanau.github.io/blog/how-to-automate-sap-incident-triage-without-building-an-unreliable-ai/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/how-to-automate-sap-incident-triage-without-building-an-unreliable-ai/"
+        },
+        {
+          "title": "Building a regression test suite for SAP",
+          "canonical_url": "https://dkharlanau.github.io/blog/how-to-automate-sap-regression-testing-without-creating-false-confidence/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/how-to-automate-sap-regression-testing-without-creating-false-confidence/"
+        },
+        {
+          "title": "Checking an SAP release before and after go-live",
+          "canonical_url": "https://dkharlanau.github.io/blog/how-to-automate-sap-release-readiness-and-post-deployment-validation/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/how-to-automate-sap-release-readiness-and-post-deployment-validation/"
+        },
+        {
+          "title": "SAP Business Data Cloud and BW modernisation",
+          "canonical_url": "https://dkharlanau.github.io/blog/sap-business-data-cloud-explained-architecture-data-products-bw/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/sap-business-data-cloud-explained-architecture-data-products-bw/"
+        },
+        {
+          "title": "The first SAP support tasks to automate",
+          "canonical_url": "https://dkharlanau.github.io/blog/the-safest-sap-support-tasks-to-automate-first/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/the-safest-sap-support-tasks-to-automate-first/"
+        },
+        {
+          "title": "Where AI can help an SAP support team",
+          "canonical_url": "https://dkharlanau.github.io/blog/what-managers-should-know-before-adding-ai-to-sap-support/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/what-managers-should-know-before-adding-ai-to-sap-support/"
+        },
+        {
+          "title": "Choosing what to automate in SAP support",
+          "canonical_url": "https://dkharlanau.github.io/blog/where-automation-actually-makes-sense-in-sap-ams/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/where-automation-actually-makes-sense-in-sap-ams/"
+        },
+        {
+          "title": "Where SAP MRP ends and replenishment begins",
+          "canonical_url": "https://dkharlanau.github.io/blog/why-mrp-alone-cannot-run-your-supply-chain-the-complete-sap-landscape/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/why-mrp-alone-cannot-run-your-supply-chain-the-complete-sap-landscape/"
+        },
+        {
+          "title": "SAP Retail from assortment to fulfilment",
+          "canonical_url": "https://dkharlanau.github.io/blog/why-sap-retail-is-not-just-sap-mm-and-sd-the-complete-architecture-from/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/why-sap-retail-is-not-just-sap-mm-and-sd-the-complete-architecture-from/"
+        },
+        {
           "title": "Why AI pilots in SAP support fail before they create value",
           "canonical_url": "https://dkharlanau.github.io/scenarios/ai-pilots-for-sap-support-fail-before-value/",
           "content_type": "scenarios",
@@ -607,6 +915,20 @@
           "url_path": "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/"
         },
         {
+          "title": "What changes when you choose RISE with SAP?",
+          "canonical_url": "https://dkharlanau.github.io/blog/do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and/"
+        },
+        {
+          "title": "How SAP ATP and backorder processing allocate supply",
+          "canonical_url": "https://dkharlanau.github.io/blog/your-atp-is-not-a-stock-check-how-sap-aatp-gatp-ibp-allocation-and/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/your-atp-is-not-a-stock-check-how-sap-aatp-gatp-ibp-allocation-and/"
+        },
+        {
           "title": "When SAP custom extensions make change slower and more expensive",
           "canonical_url": "https://dkharlanau.github.io/scenarios/custom-extensions-driving-sap-change-cost/",
           "content_type": "scenarios",
@@ -731,6 +1053,41 @@
           "content_type": "atlas",
           "verification_status": "reviewed",
           "url_path": "/atlas/diagnostics/sap-three-way-match-diagnostics/"
+        },
+        {
+          "title": "Where SAP logistics savings move costs downstream",
+          "canonical_url": "https://dkharlanau.github.io/blog/how-to-reduce-logistics-costs-in-sap-without-moving-the-problem/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/how-to-reduce-logistics-costs-in-sap-without-moving-the-problem/"
+        },
+        {
+          "title": "Reducing freight costs while keeping delivery promises",
+          "canonical_url": "https://dkharlanau.github.io/blog/how-to-reduce-transportation-costs-without-destroying-delivery/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/how-to-reduce-transportation-costs-without-destroying-delivery/"
+        },
+        {
+          "title": "Reducing warehouse costs with SAP EWM",
+          "canonical_url": "https://dkharlanau.github.io/blog/how-to-reduce-warehouse-costs-with-sap-ewm-without-slowing-order/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/how-to-reduce-warehouse-costs-with-sap-ewm-without-slowing-order/"
+        },
+        {
+          "title": "When does billing need SAP BRIM?",
+          "canonical_url": "https://dkharlanau.github.io/blog/when-standard-sap-billing-is-no-longer-enough-what-sap-brim-actually/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/when-standard-sap-billing-is-no-longer-enough-what-sap-brim-actually/"
+        },
+        {
+          "title": "When inventory cuts increase expedite costs",
+          "canonical_url": "https://dkharlanau.github.io/blog/why-inventory-reduction-programmes-often-create-more-expedites/",
+          "content_type": "_blog",
+          "verification_status": "reviewed",
+          "url_path": "/blog/why-inventory-reduction-programmes-often-create-more-expedites/"
         },
         {
           "title": "Evidence-Based Recommendation Writing Working Skill",
@@ -920,13 +1277,6 @@
           "content_type": "skill-hub",
           "verification_status": "reviewed",
           "url_path": "/skill-hub/productivity-execution-control/daily-execution-review-working-skill/"
-        },
-        {
-          "title": "Delivery Checklist Management Working Skill",
-          "canonical_url": "https://dkharlanau.github.io/skill-hub/productivity-execution-control/delivery-checklist-management-working-skill/",
-          "content_type": "skill-hub",
-          "verification_status": "reviewed",
-          "url_path": "/skill-hub/productivity-execution-control/delivery-checklist-management-working-skill/"
         },
         {
           "title": "Priority Triage Working Skill",

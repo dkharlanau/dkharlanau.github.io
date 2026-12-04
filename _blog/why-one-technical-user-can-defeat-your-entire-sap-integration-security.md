@@ -1,7 +1,7 @@
 ---
 layout: blog
-title: "Why One Technical User Can Defeat Your Entire SAP Integration Security Architecture"
-description: "External applications call managed APIs. Connections are encrypted. Tokens expire. The API gateway applies security policies and rate limits."
+title: "Technical users and access control in SAP integrations"
+description: "Trace a request through a gateway to its SAP technical user. Examine how shared credentials affect authorisation, accountability and incident investigation."
 slug: why-one-technical-user-can-defeat-your-entire-sap-integration-security
 permalink: /blog/why-one-technical-user-can-defeat-your-entire-sap-integration-security/
 date: 2026-07-17
@@ -13,106 +13,31 @@ tags:
   - integration
   - sap-architecture
 canonical_url: https://dkharlanau.github.io/blog/why-one-technical-user-can-defeat-your-entire-sap-integration-security/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+last_modified_at: 2026-12-03
+last_reviewed: 2026-12-03
+robots: index,follow
+sitemap: true
 reading_time_minutes: 29
 migration_sequence: 33
 migration_date_decision: "No reliable original publication date was present; date records the 2026-07-17 integration."
 related_articles:
   - /blog/modern-sap-integrations-how-to-choose-between-apis-events-files-queues/
   - /blog/where-should-mapping-logic-live-in-modern-sap-integrations/
+reading_sections:
+  - {label: "Shared technical users create hidden privilege aggregation", id: "shared-technical-users-create-hidden-privilege-aggregation"}
+  - {label: "Example: secure order-submission architecture", id: "example-secure-order-submission-architecture"}
+  - {label: "Example: secure supplier bank-change process", id: "example-secure-supplier-bank-change-process"}
+  - {label: "Example: secure agent-assisted credit review", id: "example-secure-agent-assisted-credit-review"}
+  - {label: "Product documentation", id: "sources-and-further-reading"}
 ---
 
-## On this page
+Look at the change history for a customer whose payment terms were amended. If the same SAP technical user appears on orders, supplier updates and finance requests, that name alone tells you little about which workload made the change or who authorised it.
 
-- [Shared technical users create hidden privilege aggregation](#shared-technical-users-create-hidden-privilege-aggregation)
-- [Preserve user identity where accountability requires it](#preserve-user-identity-where-accountability-requires-it)
-- [Service identity and user identity should not be confused](#service-identity-and-user-identity-should-not-be-confused)
-- [Technical connectivity should not bypass domain authorization](#technical-connectivity-should-not-bypass-domain-authorization)
-- [Design trust boundaries explicitly](#design-trust-boundaries-explicitly)
-- [API Management protects the front door, not the whole process](#api-management-protects-the-front-door-not-the-whole-process)
-- [Sensitive business flows require special protection](#sensitive-business-flows-require-special-protection)
-- [Protect resource consumption](#protect-resource-consumption)
-- [Inventory is a security control](#inventory-is-a-security-control)
-- [Data minimization should begin at the contract](#data-minimization-should-begin-at-the-contract)
-- [Secrets are production assets](#secrets-are-production-assets)
-- [Do not log secrets or authorization tokens](#do-not-log-secrets-or-authorization-tokens)
-- [Events need security boundaries too](#events-need-security-boundaries-too)
-- [B2B and file integrations have different security risks](#b2b-and-file-integrations-have-different-security-risks)
-- [AI agents create a new authority layer](#ai-agents-create-a-new-authority-layer)
-- [Security monitoring should include business behaviour](#security-monitoring-should-include-business-behaviour)
-- [Security audit must preserve business context](#security-audit-must-preserve-business-context)
-- [Security should be tested through negative scenarios](#security-should-be-tested-through-negative-scenarios)
-- [Security incidents require business reconciliation](#security-incidents-require-business-reconciliation)
-- [A reference security architecture](#a-reference-security-architecture)
-- [Example: secure order-submission architecture](#example-secure-order-submission-architecture)
-- [Example: secure supplier bank-change process](#example-secure-supplier-bank-change-process)
-- [Example: secure agent-assisted credit review](#example-secure-agent-assisted-credit-review)
-- [A practical implementation sequence](#a-practical-implementation-sequence)
-- [Metrics that matter](#metrics-that-matter)
-- [Common mistakes](#common-mistakes)
-- [Questions architects and managers should ask](#questions-architects-and-managers-should-ask)
-- [The goal is controlled authority](#the-goal-is-controlled-authority)
+Use a representative transaction from each integration to review the permissions it actually needs, the business approval and the identifiers retained at both ends. These records also give support a way to trace a disputed change back to its origin.
 
-A company builds a modern integration platform.
-
-External applications call managed APIs. Connections are encrypted. Tokens expire. The API gateway applies security policies and rate limits. SAP systems are not exposed directly to the internet.
-
-The architecture passes a security review.
-
-Behind the integration layer, however, most interfaces use one technical SAP user.
-
-The user can:
-
-- create and change sales orders;
-- update business partners;
-- create purchase orders;
-- release blocks;
-- read pricing;
-- access financial documents.
-
-The integration platform decides which operation to execute.
-
-SAP sees the same technical identity for almost everything.
-
-If one API, integration flow or credential is compromised, the attacker does not receive the limited authority of the original application.
-
-The attacker receives the combined authority of the shared technical user.
-
-The network is protected.
-
-The tokens are valid.
-
-The calls are authenticated.
-
-The business is still exposed.
-
-This is the central problem of SAP integration security:
-
-> Technical authentication is not the same as controlled business authority.
-
-A secure integration architecture must protect more than connections.
-
-It must protect:
-
-- business objects;
-- individual operations;
-- organizational scope;
-- sensitive properties;
-- transaction volume;
-- financial thresholds;
-- approval boundaries;
-- human and machine accountability.
-
-SAP currently positions Integration Suite as a secure integration platform with centralized governance, monitoring and security across applications, APIs, events, partners and AI agents. API Management provides centralized security policies, traffic insight and lifecycle controls, while SAP’s current MCP capabilities allow curated APIs to be exposed to agents with design-time and runtime governance.
-
-These are platform capabilities.
-
-The organization still needs to decide what every identity is allowed to do after it reaches SAP.
-
-### Integration security starts with business authority
+## Integration security starts with business authority
 
 Most security diagrams show:
 
@@ -1736,22 +1661,9 @@ That is how security survives beyond the gateway.
 - [ ] Security incidents trigger business-transaction reconciliation.
 - [ ] One compromised identity can be isolated without stopping the platform.
 
-### Sources and further reading
+## Sources and further reading
 
-SAP currently describes SAP Integration Suite as a secure iPaaS connecting applications, data, processes, business partners and AI agents across SAP and third-party landscapes, with centralized governance, real-time monitoring and built-in security.
 
-SAP API Management currently provides enterprise security policies, centralized controls, usage and performance analytics, anomaly monitoring and API lifecycle governance. SAP’s current MCP lifecycle capabilities allow curated APIs to be exposed to agents with design-time and runtime controls and production traceability.
+- [Security policies in SAP Integration Suite](https://help.sap.com/docs/integration-suite/sap-integration-suite/security-policies)
 
-NIST SP 800-207 defines zero trust as an architectural approach that removes implicit trust based solely on network location or asset ownership and focuses security on users, assets and resources.
-
-The OWASP API Security Top 10 for 2023 covers risks including broken object-level authorization, broken authentication, broken property- and function-level authorization, unrestricted resource consumption, unrestricted access to sensitive business flows, security misconfiguration and improper inventory management.
-
-*Reviewed: July 2026. SAP Integration Suite security capabilities, supported authentication methods, service packaging and agent-related features can change. Final security design should be validated against current SAP documentation, the connected systems, contractual controls and the organization’s identity and access-management policies.*
-
-## Continue exploring
-
-- [Modern SAP Integrations: How to Choose Between APIs, Events, Files, Queues, and Mapping Strategies](/blog/modern-sap-integrations-how-to-choose-between-apis-events-files-queues/)
-- [Knowledge Atlas](/atlas/)
-- [SAP services](/services/)
-- Previous in the migration: [How to Design Resilience and Disaster Recovery for SAP Integrations Without Creating Duplicate Business Transactions](/blog/how-to-design-resilience-and-disaster-recovery-for-sap-integrations/)
-- Next in the migration: [Why Master Data Distribution Fails Even When Every Interface Is Green](/blog/why-master-data-distribution-fails-even-when-every-interface-is-green/)
+*Product scope, July 2026. SAP Integration Suite security capabilities, supported authentication methods, service packaging and agent-related features can change. Final security design should be validated against current SAP documentation, the connected systems, contractual controls and the organization’s identity and access-management policies.*

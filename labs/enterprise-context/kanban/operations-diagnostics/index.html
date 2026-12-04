@@ -15,14 +15,14 @@ tags: [sap, kanban, operations, diagnostics, alerts, error-recovery, sap-pp, mon
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/enterprise-context/">Enterprise Context</a></li><li><a href="/labs/enterprise-context/kanban/">Kanban</a></li><li aria-current="page">Operations and Diagnostics</li></ol></nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Kanban / 06</p>
-      <h1>Do not repair the color.<br />Repair the broken business event.</h1>
+
+      <h1>Do not repair the color. Repair the broken business event.</h1>
       <p>Kanban operations becomes difficult when teams see only the board. The board is the symptom surface. Diagnosis must continue into the control cycle, replenishment element, material document, source capacity, and real physical state.</p>
       <a class="research-canvas__button" href="#diagnostic">Use the diagnostic path <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal"><p>Operations priorities</p><div class="research-canvas__signal-line"><span>1</span><strong>Age</strong><small>How long in current state?</small></div><div class="research-canvas__signal-line"><span>2</span><strong>Proof</strong><small>Which document exists?</small></div><div class="research-canvas__signal-line"><span>3</span><strong>Recover</strong><small>Fix cause before status</small></div><em>A healthy loop is fast enough that abnormal aging becomes visible quickly.</em></div>
+    <details class="research-canvas__signal lab-reference"><summary>Operations priorities</summary><div class="research-canvas__signal-line"><strong>Age</strong><small>How long in current state?</small></div><div class="research-canvas__signal-line"><strong>Proof</strong><small>Which document exists?</small></div><div class="research-canvas__signal-line"><strong>Recover</strong><small>Fix cause before status</small></div><em>A healthy loop is fast enough that abnormal aging becomes visible quickly.</em></details>
   </header>
 
   <section class="research-canvas__inventory" id="diagnostic" data-reveal>
@@ -59,7 +59,7 @@ tags: [sap, kanban, operations, diagnostics, alerts, error-recovery, sap-pp, mon
     <p class="ecg-caption">Classic implementations can activate Kanban alert behavior through configuration. Treat the exact alert framework and transaction mapping as release-specific.</p>
   </section>
 
-  <section class="research-canvas__boundary" data-reveal><span class="material-symbols-outlined" aria-hidden="true">rule</span><p><strong>Operations rule:</strong> a useful alert must answer four things: what failed, how long it has been abnormal, which production risk it creates, and who owns the next action.</p><a href="/labs/enterprise-context/performance/">Connect to wider operations diagnostics <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a></section>
+  <section class="research-canvas__boundary" data-reveal><span class="material-symbols-outlined" aria-hidden="true">rule</span><p><strong>Operations rule:</strong> a useful alert must answer four things: what failed, how long it has been abnormal, which production risk it creates, and who owns the next action.</p><a href="/labs/enterprise-context/performance/">Connect to wider operations diagnostics</a></section>
 
   <section class="research-canvas__inventory" data-reveal>
     <header><p class="research-canvas__eyebrow">Error correction</p><h2>Fix the cause, then repair the Kanban state.</h2><p>A failed status transition normally means a linked action could not complete. The correction tool should be the final step of diagnosis, not the first.</p></header>

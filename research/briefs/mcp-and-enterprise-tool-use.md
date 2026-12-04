@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "MCP and Enterprise Tool Use"
-description: "Anthropic's Model Context Protocol as a standard for connecting AI agents to enterprise tools and data sources."
+description: "What an MCP connection gives an agent access to, and where a tool needs its own permission checks."
 type: research_brief
 status: draft
 date: 2026-06-07

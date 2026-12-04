@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/business-ai/model-selection/#knowledge",
   "url": "https://dkharlanau.github.io/labs/business-ai/model-selection/",
-  "title": "AI Model Selection — Model Classes, Context, Latency, Cost and Evals",
-  "description": "A practical enterprise AI model-selection framework using stable capability classes, workflow fit, context, reasoning depth, latency, cost, scale, and representative evals.",
+  "title": "Choosing an AI model for a business workflow",
+  "description": "Compare models using the work they must do, the context they need, response time, cost and evaluation results from a representative task.",
   "language": "en",
   "author": {
     "id": "https://dkharlanau.github.io/#dkharlanau",
@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-09-24",
-    "last_modified_at": "2026-09-24",
+    "last_modified_at": "2026-12-03",
     "evidence_review_mode": "selective_or_heuristic",
     "publication_wave": "business-ai-model-selection-01",
     "date_published": null,
-    "content_updated_at": "2026-09-24",
+    "content_updated_at": "2026-12-03",
     "last_reviewed_at": "2026-09-24",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-09-24"
+    "significant_lastmod": "2026-12-03"
   },
   "search": {
     "intent": "AI model selection model classes reasoning latency cost context evals enterprise API",
@@ -56,27 +56,27 @@
     },
     {
       "type": "same_domain",
-      "title": "AI Architecture Patterns — From Reusable Shapes to First-Pass Blueprints",
+      "title": "Choosing an AI architecture for a business workflow",
       "url": "/labs/business-ai/architecture-patterns/"
     },
     {
       "type": "same_domain",
-      "title": "AI Platform Building Blocks — Capability Roles, Minimum Set and Control Boundaries",
+      "title": "Building an AI platform for a business workflow",
       "url": "/labs/business-ai/platform-building-blocks/"
     },
     {
       "type": "same_domain",
-      "title": "Document-to-ERP AI Pilot — From PDF to Controlled Transaction",
+      "title": "From a supplier PDF to an ERP transaction",
       "url": "/labs/business-ai/document-to-erp-ai/"
     },
     {
       "type": "same_domain",
-      "title": "ERP Agent Gateway Pilot — Safe AI Tool Access to Enterprise Systems",
+      "title": "Controlling access to ERP tools for AI agents",
       "url": "/labs/business-ai/erp-agent-gateway/"
     },
     {
       "type": "same_domain",
-      "title": "Business AI Glossary — Plain Language for Discovery, Architecture, Governance and Delivery",
+      "title": "Business AI glossary",
       "url": "/labs/business-ai/glossary/"
     }
   ],

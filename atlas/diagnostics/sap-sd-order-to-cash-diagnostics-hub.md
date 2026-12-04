@@ -27,14 +27,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
-**Source:** Practical pattern derived from SAP support experience. Not yet verified against public SAP documentation.
-**Date checked:** 2026-06-13
-**Confidence:** medium
-**Related page/topic:** /atlas/maps/order-to-cash-map/
-**Practical implication:** Work forward from the sales order through delivery and billing; a blocker early in the chain is often the root cause of later symptoms.
-**Tags:** sap-ams, o2c, sd
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -51,14 +43,6 @@ sitemap: false
     <p class="note-subtitle">A first-pass map for order-to-cash blockers: sales order, delivery, billing, pricing, credit, and account determination.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Order to cash</dd></div>
-      <div><dt>SAP area</dt><dd>Sales and Distribution / OTC</dd></div>
-      <div><dt>Reviewed</dt><dd>13 Jun 2026</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <h2>Core idea</h2>
@@ -147,6 +131,21 @@ sitemap: false
     <h2>Safe automation opportunity</h2>
     <p>A support agent can summarize sales order blocks, delivery blocks, billing blocks, and recent pricing conditions to reduce initial triage time. It should not propose customizing changes or update documents.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Sources and article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Order to cash</dd></div>
+      <div><dt>SAP area</dt><dd>Sales and Distribution / OTC</dd></div>
+      <div><dt>Reviewed</dt><dd>13 Jun 2026</dd></div>
+    </dl>
+    <p><strong>Source.</strong> Practical pattern derived from SAP support experience. Not yet verified against public SAP documentation.</p>
+    <p><strong>Date checked.</strong> 2026-06-13</p>
+    <p><strong>Confidence.</strong> medium</p>
+    <p><strong>Related reading.</strong> <a href="/atlas/maps/order-to-cash-map/">order to cash map</a></p>
+    <p><strong>Practical implication.</strong> Work forward from the sales order through delivery and billing; a blocker early in the chain is often the root cause of later symptoms.</p>
+    </details>
+  </aside>
 
   {% include atlas/author-block.html %}
   {% include atlas/disclaimer.html %}

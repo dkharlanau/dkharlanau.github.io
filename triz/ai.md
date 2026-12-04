@@ -60,12 +60,12 @@ tags: [triz, ai, agents, rag, evals, governance, mcp, a2a]
   <section class="research-canvas__inventory" id="agent" data-reveal>
     <header><p class="research-canvas__eyebrow">Agent pattern</p><h2>Unknown next step → bounded agent.</h2><p>An agent is useful when the next useful read or analysis step depends on evidence discovered during the task. If the sequence is already known, a workflow is usually easier to test and operate.</p></header>
     <div class="research-route-list">
-      <a href="#"><span>01</span><strong>Read-first</strong><small>Start with inspection tools. Do not give write access just because the framework makes it easy.</small><i class="material-symbols-outlined" aria-hidden="true">visibility</i></a>
-      <a href="#"><span>02</span><strong>Budgets</strong><small>Bound model calls, tool calls, time, cost, and depth.</small><i class="material-symbols-outlined" aria-hidden="true">timer</i></a>
-      <a href="#"><span>03</span><strong>Stop states</strong><small>Success, insufficient evidence, permission denied, unsafe action, budget exhaustion, and human escalation.</small><i class="material-symbols-outlined" aria-hidden="true">stop_circle</i></a>
-      <a href="#"><span>04</span><strong>Prepared change</strong><small>Separate investigation from mutation. The agent prepares an exact action object first.</small><i class="material-symbols-outlined" aria-hidden="true">draft</i></a>
-      <a href="#"><span>05</span><strong>Approval binding</strong><small>Bind approval to the exact target, parameters, preconditions, approver, and expiry.</small><i class="material-symbols-outlined" aria-hidden="true">approval</i></a>
-      <a href="#"><span>06</span><strong>Trajectory trace</strong><small>Record evidence, tool use, important decisions, failures, and stop reason without leaking secrets.</small><i class="material-symbols-outlined" aria-hidden="true">route</i></a>
+      <a href="#"><strong>Read-first</strong><small>Start with inspection tools. Do not give write access just because the framework makes it easy.</small><i class="material-symbols-outlined" aria-hidden="true">visibility</i></a>
+      <a href="#"><strong>Budgets</strong><small>Bound model calls, tool calls, time, cost, and depth.</small><i class="material-symbols-outlined" aria-hidden="true">timer</i></a>
+      <a href="#"><strong>Stop states</strong><small>Success, insufficient evidence, permission denied, unsafe action, budget exhaustion, and human escalation.</small><i class="material-symbols-outlined" aria-hidden="true">stop_circle</i></a>
+      <a href="#"><strong>Prepared change</strong><small>Separate investigation from mutation. The agent prepares an exact action object first.</small><i class="material-symbols-outlined" aria-hidden="true">draft</i></a>
+      <a href="#"><strong>Approval binding</strong><small>Bind approval to the exact target, parameters, preconditions, approver, and expiry.</small><i class="material-symbols-outlined" aria-hidden="true">approval</i></a>
+      <a href="#"><strong>Trajectory trace</strong><small>Record evidence, tool use, important decisions, failures, and stop reason without leaking secrets.</small><i class="material-symbols-outlined" aria-hidden="true">route</i></a>
     </div>
   </section>
 

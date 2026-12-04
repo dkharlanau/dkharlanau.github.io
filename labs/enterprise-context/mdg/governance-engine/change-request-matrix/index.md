@@ -7,7 +7,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-09-03
+last_modified_at: 2026-12-03
 last_reviewed: 2026-09-03
 publication_wave: "sap-mdg-review-2026-09"
 review_method: "SAP S/4HANA 2025 FPS01 change-request and workflow primary sources + authored design-matrix review"
@@ -29,12 +29,20 @@ source_links:
     url: "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d52de87aa0d4fb6a90924720a5b0549/1da96a56e1e8e65ae10000000a44147b.html"
   - title: "Creating a Basic Change Request Process"
     url: "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d52de87aa0d4fb6a90924720a5b0549/1253c4db3f52494b808d820af673fe8c.html"
+lab_contents:
+  - {id: design-matrix, label: "Design matrix"}
+  - {id: when-i-split-cr-types, label: "When I split CR types"}
+  - {id: example-material, label: "Example: Material"}
+  - {id: example-bp--supplier, label: "Example: BP / Supplier"}
+  - {id: separate-rejection-from-activation-failure, label: "Separate rejection from activation failure"}
+  - {id: cr-contract-checklist, label: "CR contract checklist"}
+  - {id: machine-readable-model, label: "Machine-readable model"}
 # ai-discovery-managed:start
 primary_topic: "sap-mdg"
 ai_sidecar: "/ai/pages/labs--enterprise-context--mdg--governance-engine--change-request-matrix.json"
 semantic_links:
   - type: "parent_context"
-    title: "SAP MDG Governance Engine — Enterprise Context Lab"
+    title: "Change requests and approval workflows in SAP MDG"
     url: "/labs/enterprise-context/mdg/governance-engine/"
   - type: "parent_context"
     title: "SAP Master Data Governance — Enterprise Context Lab"
@@ -43,10 +51,10 @@ semantic_links:
     title: "SAP MDG Lead Assessment Drills — Enterprise Context Lab"
     url: "/labs/enterprise-context/mdg/assessment/"
   - type: "same_domain"
-    title: "Data, Master Data and Governance — Enterprise Context Lab"
+    title: "Data governance in SAP"
     url: "/labs/enterprise-context/data-governance/"
   - type: "same_domain"
-    title: "SAP MDG Consolidation & Golden Record — Enterprise Context Lab"
+    title: "Consolidation and the golden record in SAP MDG"
     url: "/labs/enterprise-context/mdg/consolidation/"
   - type: "same_domain"
     title: "SAP MDG Matching & Survivorship — Enterprise Context Lab"
@@ -57,7 +65,11 @@ semantic_links:
 
 A change-request type is a **governance contract**. I would not create one workflow for every possible change and then hope that authorizations save the design later.
 
+{% include lab-contents.html %}
+
 SAP S/4HANA 2025 FPS01 defines a change-request type against one MDG data model and allows it to control which entity types can be processed. The process flow can use workflow templates or rule-based workflow, depending on the configured process. The matrix below is an architecture design aid, not a list of SAP-delivered mandatory CR types. [Change Request Process](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d52de87aa0d4fb6a90924720a5b0549/12dcbc53d7865129e10000000a44176d.html).
+
+The approval boundary depends on what the request changes. Extending an existing supplier to a purchasing organisation and changing its bank details affect different people. Assign the approvers for those two decisions before combining them in a workflow.
 
 ## Design matrix
 

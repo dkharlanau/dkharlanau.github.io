@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Knowledge Graphs for Support Memory"
-description: "Using graph databases and semantic layers to build persistent, queryable operational memory for support teams."
+description: "Link incidents, affected systems and past fixes so a support team can investigate a recurring failure."
 type: research_brief
 status: draft
 date: 2026-06-07

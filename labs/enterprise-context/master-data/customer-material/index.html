@@ -27,19 +27,18 @@ tags:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">SAP Sales / Master Data / MD.SD.CMIR</p>
+
       <h1>Customer Material</h1>
       <p>A Customer-Material Info Record (CMIR) stores the relationship between one customer and one internal product in a Sales context. It lets SAP understand the customer's product number and can also hold customer-specific logistics values. The product remains one internal SAP product; the relationship adds the customer-specific view.</p>
       <a class="research-canvas__button" href="#runtime">Follow the runtime path <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal">
-      <p>Object profile</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>MD.SD.CMIR</strong><small>Catalogue ID</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>relationship master data</strong><small>Data class</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Object reference</summary>
+      <div class="research-canvas__signal-line"><strong>MD.SD.CMIR</strong><small>Catalogue ID</small></div>
+      <div class="research-canvas__signal-line"><strong>relationship master data</strong><small>Data class</small></div>
       <em>Customer + sales organization + distribution channel + internal product/material.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__inventory" data-reveal>
@@ -208,14 +207,14 @@ tags:
       <p>Example: the customer sends SKU <code>AX-4711</code>, while SAP internally uses material <code>FG-100045</code>.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Resolve the Sales context</h4><p>SAP knows the relevant customer, sales organization and distribution channel for the document.</p></div>
-      <div><span>02</span><h4>Receive the customer product reference</h4><p>The user, EDI message, API or external order channel provides the customer's product number.</p></div>
-      <div><span>03</span><h4>Resolve the relationship</h4><p>The customer-material relationship connects <code>AX-4711</code> with internal product <code>FG-100045</code> in the valid Sales context.</p></div>
-      <div><span>04</span><h4>Use the internal product</h4><p>ATP, inventory, MRP, delivery and accounting-relevant logistics continue with the internal SAP product.</p></div>
-      <div><span>05</span><h4>Copy supported relationship values</h4><p>The sales item can receive customer-specific description, plant, sales unit, tolerances, partial-delivery rules, delivery priority, item usage or texts according to the maintained data and scenario.</p></div>
-      <div><span>06</span><h4>Prove the document result</h4><p>Check what the sales order actually stored. The master record is a possible source; the document result is the evidence for downstream processing.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Resolve the Sales context</h3><p>SAP knows the relevant customer, sales organization and distribution channel for the document.</p></li>
+      <li><h3>Receive the customer product reference</h3><p>The user, EDI message, API or external order channel provides the customer's product number.</p></li>
+      <li><h3>Resolve the relationship</h3><p>The customer-material relationship connects <code>AX-4711</code> with internal product <code>FG-100045</code> in the valid Sales context.</p></li>
+      <li><h3>Use the internal product</h3><p>ATP, inventory, MRP, delivery and accounting-relevant logistics continue with the internal SAP product.</p></li>
+      <li><h3>Copy supported relationship values</h3><p>The sales item can receive customer-specific description, plant, sales unit, tolerances, partial-delivery rules, delivery priority, item usage or texts according to the maintained data and scenario.</p></li>
+      <li><h3>Prove the document result</h3><p>Check what the sales order actually stored. The master record is a possible source; the document result is the evidence for downstream processing.</p></li>
+    </ol>
 
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">fact_check</span>
@@ -230,12 +229,12 @@ tags:
       <p>For standard sales-item plant proposal, SAP documents the priority in this order:</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Customer Material</h4><p>Use the plant maintained for this customer-product relationship.</p></div>
-      <div><span>02</span><h4>Ship-to Party</h4><p>If CMIR does not provide a plant, use the delivering plant from the ship-to customer master data.</p></div>
-      <div><span>03</span><h4>Material Master</h4><p>If neither relationship nor ship-to data provides a plant, use the delivering plant from the material master.</p></div>
-      <div><span>04</span><h4>Manual or extended logic</h4><p>If the standard proposal does not satisfy the requirement, evaluate manual entry, address-dependent data, sourcing functionality or a justified extension.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Customer Material</h3><p>Use the plant maintained for this customer-product relationship.</p></li>
+      <li><h3>Ship-to Party</h3><p>If CMIR does not provide a plant, use the delivering plant from the ship-to customer master data.</p></li>
+      <li><h3>Material Master</h3><p>If neither relationship nor ship-to data provides a plant, use the delivering plant from the material master.</p></li>
+      <li><h3>Manual or extended logic</h3><p>If the standard proposal does not satisfy the requirement, evaluate manual entry, address-dependent data, sourcing functionality or a justified extension.</p></li>
+    </ol>
 
     <p class="ecg-caption">This priority explains a common incident: “the material master plant is correct, but the order gets another plant.” The more specific customer-material relationship can intentionally win.</p>
   </section>
@@ -270,12 +269,12 @@ tags:
       <p>SAP supports class type <code>052</code> for Customer-Material Info Record classification. This lets a customer-product relationship hold characteristic values that can be passed to sales-document configuration when the prerequisites and Customizing are in place.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Use a configurable product</h4><p>The material must support the relevant configuration process.</p></div>
-      <div><span>02</span><h4>Use class type 052</h4><p>Maintain a class and characteristics that are permitted for Customer-Material Info Record classification.</p></div>
-      <div><span>03</span><h4>Maintain the relationship values</h4><p>Example: one customer always buys the pump with <code>Voltage = 230V</code> and <code>Housing = Stainless Steel</code>.</p></div>
-      <div><span>04</span><h4>Adopt values into the sales item</h4><p>Where configured, the sales document can reuse these characteristic values instead of asking the user to enter the same customer defaults every time.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Use a configurable product</h3><p>The material must support the relevant configuration process.</p></li>
+      <li><h3>Use class type 052</h3><p>Maintain a class and characteristics that are permitted for Customer-Material Info Record classification.</p></li>
+      <li><h3>Maintain the relationship values</h3><p>Example: one customer always buys the pump with <code>Voltage = 230V</code> and <code>Housing = Stainless Steel</code>.</p></li>
+      <li><h3>Adopt values into the sales item</h3><p>Where configured, the sales document can reuse these characteristic values instead of asking the user to enter the same customer defaults every time.</p></li>
+    </ol>
 
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">tune</span>
@@ -375,12 +374,12 @@ tags:
       <p>In B2B integration, the external order often contains the customer's SKU, not your internal material number. A governed Customer Material relationship lets the Sales process own that translation instead of hard-coding mappings in each interface.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>External order arrives</h4><p>Customer, customer SKU, quantity and unit come from EDI, API, portal or another order-capture channel.</p></div>
-      <div><span>02</span><h4>Resolve the customer product</h4><p>The relationship converts the external customer identifier into the internal SAP product context.</p></div>
-      <div><span>03</span><h4>Create the sales item</h4><p>The internal material drives standard Sales and logistics processing.</p></div>
-      <div><span>04</span><h4>Return the customer's identity where required</h4><p>Confirmations, invoices or other outputs can expose the customer reference when the document and form mapping are designed to do so.</p></div>
-    </div>
+    <ul class="ecg-compact-sequence">
+      <li><h3>External order arrives</h3><p>Customer, customer SKU, quantity and unit come from EDI, API, portal or another order-capture channel.</p></li>
+      <li><h3>Resolve the customer product</h3><p>The relationship converts the external customer identifier into the internal SAP product context.</p></li>
+      <li><h3>Create the sales item</h3><p>The internal material drives standard Sales and logistics processing.</p></li>
+      <li><h3>Return the customer's identity where required</h3><p>Confirmations, invoices or other outputs can expose the customer reference when the document and form mapping are designed to do so.</p></li>
+    </ul>
 
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">integration_instructions</span>
@@ -442,13 +441,13 @@ tags:
       <p>For direct transfer from ERP to SAP S/4HANA, SAP documents the migration object <code>S4_SD_CUSTOMER_MATERIAL</code>. Its scope includes basic data, long texts and classification data, while address-dependent data is documented as out of scope for that direct-transfer object.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Migrate prerequisites first</h4><p>Customer, product, class and characteristic dependencies must be available before relationship data can be used consistently.</p></div>
-      <div><span>02</span><h4>Select the migration approach</h4><p>Direct transfer, staging or another project method can expose different object structures and scope. Do not treat one technical alias as universal across releases.</p></div>
-      <div><span>03</span><h4>Load the relationship</h4><p>Move the required basic data, texts and classification according to the selected object and target release.</p></div>
-      <div><span>04</span><h4>Validate in the target system</h4><p>Confirm the customer, product and Sales-area keys and inspect the migrated relationship in the available app or transaction.</p></div>
-      <div><span>05</span><h4>Prove Sales behavior</h4><p>Create a test sales order using the customer SKU. Check material resolution, plant, UoM, tolerances, texts and configuration values that are in project scope.</p></div>
-    </div>
+    <ul class="ecg-compact-sequence">
+      <li><h3>Migrate prerequisites first</h3><p>Customer, product, class and characteristic dependencies must be available before relationship data can be used consistently.</p></li>
+      <li><h3>Select the migration approach</h3><p>Direct transfer, staging or another project method can expose different object structures and scope. Do not treat one technical alias as universal across releases.</p></li>
+      <li><h3>Load the relationship</h3><p>Move the required basic data, texts and classification according to the selected object and target release.</p></li>
+      <li><h3>Validate in the target system</h3><p>Confirm the customer, product and Sales-area keys and inspect the migrated relationship in the available app or transaction.</p></li>
+      <li><h3>Prove Sales behavior</h3><p>Create a test sales order using the customer SKU. Check material resolution, plant, UoM, tolerances, texts and configuration values that are in project scope.</p></li>
+    </ul>
 
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">rule</span>

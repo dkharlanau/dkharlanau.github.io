@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "SAP Testing Strategy for S/4HANA Delivery"
+title: "Testing an SAP S/4HANA change"
 description: "A practical SAP testing playbook for component, integration, regression, UAT, authorization, performance, and post-deployment checks."
 permalink: /labs/enterprise-context/testing/
 status: reviewed
@@ -90,19 +90,19 @@ entity_mentions:
   - "sap-integration"
 semantic_links:
   - type: "same_domain"
-    title: "SAP Performance and Technical Operations — Practical S/4HANA Troubleshooting"
+    title: "Diagnosing performance in SAP S/4HANA"
     url: "/labs/enterprise-context/performance/"
   - type: "same_domain"
-    title: "SAP S/4HANA 2025 Release Readiness Playbook"
+    title: "Checking feature availability in SAP S/4HANA 2025"
     url: "/labs/enterprise-context/release-readiness/"
   - type: "parent_context"
-    title: "Labs — SAP Enterprise, Assurance, AI, Interview and Assessment"
+    title: "SAP and AI learning labs"
     url: "/labs/"
   - type: "same_domain"
     title: "SAP S/4HANA Deployment Models — Enterprise Context Lab"
     url: "/labs/enterprise-context/deployment-models/"
-  - type: "related_topic"
-    title: "SAP Decision Cards — Enterprise Context Lab"
+  - type: "integrates_with"
+    title: "SAP decision cards for logistics and integration"
     url: "/labs/enterprise-context/decisions/"
   - type: "same_domain"
     title: "SAP Development Architecture — RAP, CAP, ABAP Cloud and Clean Core"
@@ -114,20 +114,19 @@ semantic_links:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">SAP Enterprise / Testing</p>
-      <h1>Test the business risk, not only the screen.</h1>
+
+      <h1>Testing an SAP S/4HANA change</h1>
       <p>A useful SAP test proves that the business process still works after a change: the document is correct, follow-on documents are created, postings are right, integrations finish, authorizations behave as expected, failures can be recovered, and the result can be explained.</p>
       <a class="research-canvas__button" href="#test-stack">Build the test stack <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Testing playbook scope">
-      <p>Testing layers</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Fast</strong><small>Code and component checks</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Flow</strong><small>Process and integration regression</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Release</strong><small>E2E, UAT and production smoke</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Testing layers</summary>
+      <div class="research-canvas__signal-line"><strong>Fast</strong><small>Code and component checks</small></div>
+      <div class="research-canvas__signal-line"><strong>Flow</strong><small>Process and integration regression</small></div>
+      <div class="research-canvas__signal-line"><strong>Release</strong><small>E2E, UAT and production smoke</small></div>
       <em>Source-checked against SAP Help and current SAP learning content. PTF details are also informed by recent practitioner material and must be checked against the target release.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -175,13 +174,13 @@ semantic_links:
       <p>Do not start by recording clicks. Start with the business rule or failure that the test must prove.</p>
     </header>
     <div class="research-route-list">
-      <a href="#design"><span>01</span><strong>State the risk</strong><small>Example: “A sales-order pricing enhancement must not change the approved price for standard customers.” The risk tells you what to assert.</small><i class="material-symbols-outlined" aria-hidden="true">warning</i></a>
-      <a href="#test-data"><span>02</span><strong>Define preconditions and data</strong><small>Name the customer, supplier, material, plant, sales area, purchasing organization, stock, role, dates and prerequisite documents. A test without controlled data is difficult to reproduce.</small><i class="material-symbols-outlined" aria-hidden="true">dataset</i></a>
-      <a href="#design"><span>03</span><strong>Execute one meaningful action chain</strong><small>Keep steps business-readable. Separate setup from the action under test so a failed prerequisite does not look like a product defect.</small><i class="material-symbols-outlined" aria-hidden="true">play_arrow</i></a>
-      <a href="#design"><span>04</span><strong>Assert business outcomes</strong><small>Check the values that matter: status, quantity, price, schedule line, document flow, stock, accounting impact, output, delivery block or invoice result.</small><i class="material-symbols-outlined" aria-hidden="true">done_all</i></a>
-      <a href="#integrations"><span>05</span><strong>Assert technical outcomes where needed</strong><small>For integrations, also prove message status, correlation ID, target document, retry result and absence of duplicate processing. For performance, compare an agreed baseline.</small><i class="material-symbols-outlined" aria-hidden="true">manage_search</i></a>
-      <a href="#negative-tests"><span>06</span><strong>Add a failure path</strong><small>Happy-path-only regression is weak. Test blocked credit, missing master data, duplicate messages, invalid quantities, authorization denial, timeout or another realistic failure.</small><i class="material-symbols-outlined" aria-hidden="true">error</i></a>
-      <a href="#release-gates"><span>07</span><strong>Keep evidence and ownership</strong><small>Record who ran the test, the build or transport level, test data, result, defect link and key evidence. A screenshot alone is not enough when the real result is in accounting or an interface.</small><i class="material-symbols-outlined" aria-hidden="true">receipt_long</i></a>
+      <a href="#design"><strong>State the risk</strong><small>Example: “A sales-order pricing enhancement must not change the approved price for standard customers.” The risk tells you what to assert.</small><i class="material-symbols-outlined" aria-hidden="true">warning</i></a>
+      <a href="#test-data"><strong>Define preconditions and data</strong><small>Name the customer, supplier, material, plant, sales area, purchasing organization, stock, role, dates and prerequisite documents. A test without controlled data is difficult to reproduce.</small><i class="material-symbols-outlined" aria-hidden="true">dataset</i></a>
+      <a href="#design"><strong>Execute one meaningful action chain</strong><small>Keep steps business-readable. Separate setup from the action under test so a failed prerequisite does not look like a product defect.</small><i class="material-symbols-outlined" aria-hidden="true">play_arrow</i></a>
+      <a href="#design"><strong>Assert business outcomes</strong><small>Check the values that matter: status, quantity, price, schedule line, document flow, stock, accounting impact, output, delivery block or invoice result.</small><i class="material-symbols-outlined" aria-hidden="true">done_all</i></a>
+      <a href="#integrations"><strong>Assert technical outcomes where needed</strong><small>For integrations, also prove message status, correlation ID, target document, retry result and absence of duplicate processing. For performance, compare an agreed baseline.</small><i class="material-symbols-outlined" aria-hidden="true">manage_search</i></a>
+      <a href="#negative-tests"><strong>Add a failure path</strong><small>Happy-path-only regression is weak. Test blocked credit, missing master data, duplicate messages, invalid quantities, authorization denial, timeout or another realistic failure.</small><i class="material-symbols-outlined" aria-hidden="true">error</i></a>
+      <a href="#release-gates"><strong>Keep evidence and ownership</strong><small>Record who ran the test, the build or transport level, test data, result, defect link and key evidence. A screenshot alone is not enough when the real result is in accounting or an interface.</small><i class="material-symbols-outlined" aria-hidden="true">receipt_long</i></a>
     </div>
   </section>
 
@@ -207,11 +206,11 @@ semantic_links:
       <p>A practical O2C regression chain follows the business document flow and validates the controls around it.</p>
     </header>
     <div class="research-route-list">
-      <a href="/labs/enterprise-context/sales-order/"><span>01</span><strong>Sales order</strong><small>Validate partner and material determination, pricing, tax, schedule lines, ATP confirmation, credit or delivery blocks, incompletion and the important custom logic.</small><i class="material-symbols-outlined" aria-hidden="true">shopping_cart</i></a>
-      <a href="/labs/enterprise-context/shipping/"><span>02</span><strong>Delivery and goods issue</strong><small>Validate delivery relevance, quantities, batches or serials where relevant, picking status, PGI, stock impact and document flow.</small><i class="material-symbols-outlined" aria-hidden="true">local_shipping</i></a>
-      <a href="/labs/enterprise-context/billing/"><span>03</span><strong>Billing and accounting</strong><small>Validate billing relevance, quantities, pricing transfer, taxes, accounting document, revenue or account determination, and any billing blocks.</small><i class="material-symbols-outlined" aria-hidden="true">request_quote</i></a>
-      <a href="#integrations"><span>04</span><strong>Outputs and integrations</strong><small>Check EDI/API/event/output results, downstream document creation, acknowledgements and operational monitoring where the process crosses system boundaries.</small><i class="material-symbols-outlined" aria-hidden="true">hub</i></a>
-      <a href="#negative-tests"><span>05</span><strong>Failure variants</strong><small>Include at least the failures that matter for the change: no stock, credit block, incomplete master data, pricing error, output failure, rejected interface or duplicate inbound request.</small><i class="material-symbols-outlined" aria-hidden="true">report_problem</i></a>
+      <a href="/labs/enterprise-context/sales-order/"><strong>Sales order</strong><small>Validate partner and material determination, pricing, tax, schedule lines, ATP confirmation, credit or delivery blocks, incompletion and the important custom logic.</small><i class="material-symbols-outlined" aria-hidden="true">shopping_cart</i></a>
+      <a href="/labs/enterprise-context/shipping/"><strong>Delivery and goods issue</strong><small>Validate delivery relevance, quantities, batches or serials where relevant, picking status, PGI, stock impact and document flow.</small><i class="material-symbols-outlined" aria-hidden="true">local_shipping</i></a>
+      <a href="/labs/enterprise-context/billing/"><strong>Billing and accounting</strong><small>Validate billing relevance, quantities, pricing transfer, taxes, accounting document, revenue or account determination, and any billing blocks.</small><i class="material-symbols-outlined" aria-hidden="true">request_quote</i></a>
+      <a href="#integrations"><strong>Outputs and integrations</strong><small>Check EDI/API/event/output results, downstream document creation, acknowledgements and operational monitoring where the process crosses system boundaries.</small><i class="material-symbols-outlined" aria-hidden="true">hub</i></a>
+      <a href="#negative-tests"><strong>Failure variants</strong><small>Include at least the failures that matter for the change: no stock, credit block, incomplete master data, pricing error, output failure, rejected interface or duplicate inbound request.</small><i class="material-symbols-outlined" aria-hidden="true">report_problem</i></a>
     </div>
   </section>
 
@@ -222,11 +221,11 @@ semantic_links:
       <p>P2P defects often appear only when goods movement, invoice verification or account determination is reached.</p>
     </header>
     <div class="research-route-list">
-      <a href="/labs/enterprise-context/procurement/"><span>01</span><strong>Requirement and purchase order</strong><small>Validate source, supplier, material, account assignment, price, tax, delivery date, release or approval behavior and output.</small><i class="material-symbols-outlined" aria-hidden="true">description</i></a>
-      <a href="/labs/enterprise-context/inventory-management/"><span>02</span><strong>Goods receipt</strong><small>Validate movement, stock type, quantity, valuation, material document, accounting document and follow-on effects such as quality inspection where relevant.</small><i class="material-symbols-outlined" aria-hidden="true">inventory_2</i></a>
-      <a href="/labs/enterprise-context/finance-logistics/"><span>03</span><strong>Invoice verification</strong><small>Validate three-way-match behavior, tolerance or block logic, tax, GR/IR impact and the resulting FI postings.</small><i class="material-symbols-outlined" aria-hidden="true">account_balance</i></a>
-      <a href="#integrations"><span>04</span><strong>Supplier and external-system integration</strong><small>Validate outbound PO, confirmations, ASN, invoice or other messages, including duplicate handling and reprocessing.</small><i class="material-symbols-outlined" aria-hidden="true">sync_alt</i></a>
-      <a href="#negative-tests"><span>05</span><strong>Failure variants</strong><small>Test invalid account assignment, quantity or price variance, missing master data, blocked supplier, rejected invoice, duplicate message and temporary integration failure where they are in scope.</small><i class="material-symbols-outlined" aria-hidden="true">report_problem</i></a>
+      <a href="/labs/enterprise-context/procurement/"><strong>Requirement and purchase order</strong><small>Validate source, supplier, material, account assignment, price, tax, delivery date, release or approval behavior and output.</small><i class="material-symbols-outlined" aria-hidden="true">description</i></a>
+      <a href="/labs/enterprise-context/inventory-management/"><strong>Goods receipt</strong><small>Validate movement, stock type, quantity, valuation, material document, accounting document and follow-on effects such as quality inspection where relevant.</small><i class="material-symbols-outlined" aria-hidden="true">inventory_2</i></a>
+      <a href="/labs/enterprise-context/finance-logistics/"><strong>Invoice verification</strong><small>Validate three-way-match behavior, tolerance or block logic, tax, GR/IR impact and the resulting FI postings.</small><i class="material-symbols-outlined" aria-hidden="true">account_balance</i></a>
+      <a href="#integrations"><strong>Supplier and external-system integration</strong><small>Validate outbound PO, confirmations, ASN, invoice or other messages, including duplicate handling and reprocessing.</small><i class="material-symbols-outlined" aria-hidden="true">sync_alt</i></a>
+      <a href="#negative-tests"><strong>Failure variants</strong><small>Test invalid account assignment, quantity or price variance, missing master data, blocked supplier, rejected invoice, duplicate message and temporary integration failure where they are in scope.</small><i class="material-symbols-outlined" aria-hidden="true">report_problem</i></a>
     </div>
   </section>
 
@@ -237,12 +236,12 @@ semantic_links:
       <p>An integration test should prove transport, mapping, business processing and recovery. The final assertion is usually a business object or state, not a green middleware icon.</p>
     </header>
     <div class="research-route-list">
-      <a href="/labs/enterprise-context/integrations/"><span>01</span><strong>Contract and mapping</strong><small>Validate required fields, code/value mapping, units, currencies, dates, schema/API version and semantic meaning. A technically valid payload can still be a wrong business payload.</small><i class="material-symbols-outlined" aria-hidden="true">data_object</i></a>
-      <a href="/labs/enterprise-context/integration-operations/"><span>02</span><strong>Correlation and observability</strong><small>Keep message ID, business key, timestamp, source and target result. The test must be diagnosable from both ends.</small><i class="material-symbols-outlined" aria-hidden="true">travel_explore</i></a>
-      <a href="#negative-tests"><span>03</span><strong>Idempotency and duplicate handling</strong><small>Send the same business request twice where the architecture promises idempotency. Confirm that the system does not create two orders, invoices or postings.</small><i class="material-symbols-outlined" aria-hidden="true">content_copy</i></a>
-      <a href="#negative-tests"><span>04</span><strong>Retry and reprocessing</strong><small>Simulate a temporary target or mapping failure. Then recover it through the approved mechanism and prove that the final state is correct.</small><i class="material-symbols-outlined" aria-hidden="true">restart_alt</i></a>
-      <a href="#negative-tests"><span>05</span><strong>Ordering and partial failure</strong><small>For queued or dependent messages, test sequence assumptions and what happens if one step fails after an earlier step has committed.</small><i class="material-symbols-outlined" aria-hidden="true">low_priority</i></a>
-      <a href="/labs/enterprise-context/performance/"><span>06</span><strong>Volume and operational backlog</strong><small>A single-message test does not prove throughput. For critical high-volume interfaces, include realistic batches and verify queue or processing behavior.</small><i class="material-symbols-outlined" aria-hidden="true">speed</i></a>
+      <a href="/labs/enterprise-context/integrations/"><strong>Contract and mapping</strong><small>Validate required fields, code/value mapping, units, currencies, dates, schema/API version and semantic meaning. A technically valid payload can still be a wrong business payload.</small><i class="material-symbols-outlined" aria-hidden="true">data_object</i></a>
+      <a href="/labs/enterprise-context/integration-operations/"><strong>Correlation and observability</strong><small>Keep message ID, business key, timestamp, source and target result. The test must be diagnosable from both ends.</small><i class="material-symbols-outlined" aria-hidden="true">travel_explore</i></a>
+      <a href="#negative-tests"><strong>Idempotency and duplicate handling</strong><small>Send the same business request twice where the architecture promises idempotency. Confirm that the system does not create two orders, invoices or postings.</small><i class="material-symbols-outlined" aria-hidden="true">content_copy</i></a>
+      <a href="#negative-tests"><strong>Retry and reprocessing</strong><small>Simulate a temporary target or mapping failure. Then recover it through the approved mechanism and prove that the final state is correct.</small><i class="material-symbols-outlined" aria-hidden="true">restart_alt</i></a>
+      <a href="#negative-tests"><strong>Ordering and partial failure</strong><small>For queued or dependent messages, test sequence assumptions and what happens if one step fails after an earlier step has committed.</small><i class="material-symbols-outlined" aria-hidden="true">low_priority</i></a>
+      <a href="/labs/enterprise-context/performance/"><strong>Volume and operational backlog</strong><small>A single-message test does not prove throughput. For critical high-volume interfaces, include realistic batches and verify queue or processing behavior.</small><i class="material-symbols-outlined" aria-hidden="true">speed</i></a>
     </div>
   </section>
 
@@ -298,10 +297,10 @@ semantic_links:
       <p>Many “flaky tests” are actually uncontrolled master data, stock, dates, number ranges, roles or prerequisite documents.</p>
     </header>
     <div class="research-route-list">
-      <a href="#test-data"><span>01</span><strong>Create named test-data packs</strong><small>Define reusable customers, suppliers, materials, plants, organizations, accounts and users for important process variants. Document what may be changed and what must stay stable.</small><i class="material-symbols-outlined" aria-hidden="true">inventory</i></a>
-      <a href="#test-data"><span>02</span><strong>Parameterize volatile values</strong><small>Dates, quantities, external references and expected calculated values should be variants or generated values where possible, not copied literals from one successful run.</small><i class="material-symbols-outlined" aria-hidden="true">variables</i></a>
-      <a href="#test-data"><span>03</span><strong>Design reset and cleanup</strong><small>Some SAP documents cannot simply be deleted. Use reversals, dedicated ranges, fresh generated business keys or isolated data so repeated tests do not corrupt their own prerequisites.</small><i class="material-symbols-outlined" aria-hidden="true">cleaning_services</i></a>
-      <a href="#test-data"><span>04</span><strong>Protect production data</strong><small>Do not solve test realism by copying uncontrolled personal or sensitive production data. Use approved masking, synthetic data or governed refresh procedures.</small><i class="material-symbols-outlined" aria-hidden="true">privacy_tip</i></a>
+      <a href="#test-data"><strong>Create named test-data packs</strong><small>Define reusable customers, suppliers, materials, plants, organizations, accounts and users for important process variants. Document what may be changed and what must stay stable.</small><i class="material-symbols-outlined" aria-hidden="true">inventory</i></a>
+      <a href="#test-data"><strong>Parameterize volatile values</strong><small>Dates, quantities, external references and expected calculated values should be variants or generated values where possible, not copied literals from one successful run.</small><i class="material-symbols-outlined" aria-hidden="true">variables</i></a>
+      <a href="#test-data"><strong>Design reset and cleanup</strong><small>Some SAP documents cannot simply be deleted. Use reversals, dedicated ranges, fresh generated business keys or isolated data so repeated tests do not corrupt their own prerequisites.</small><i class="material-symbols-outlined" aria-hidden="true">cleaning_services</i></a>
+      <a href="#test-data"><strong>Protect production data</strong><small>Do not solve test realism by copying uncontrolled personal or sensitive production data. Use approved masking, synthetic data or governed refresh procedures.</small><i class="material-symbols-outlined" aria-hidden="true">privacy_tip</i></a>
       <a href="https://help.sap.com/docs/ABAP_PLATFORM_NEW/c6663103e6ad47dcb8bb830d85137077/49708b9f81463e90e10000000a42189c.html" target="_blank" rel="noopener"><span>eCATT</span><strong>Test Data Containers</strong><small>Classic eCATT separates parameters and variants from scripts through Test Data Containers. This is a useful design principle even when another automation tool owns the test.</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
     </div>
   </section>
@@ -329,12 +328,12 @@ semantic_links:
       <p>This distinction is useful in architecture and delivery discussions. SAP Cloud ALM gives us one place for preparation, cycles, execution context, traceability, evidence, defects, and automated-provider integration.</p>
     </header>
     <div class="research-route-list">
-      <a href="https://help.sap.com/docs/cloud-alm/applicationhelp/manual-test-cases" target="_blank" rel="noopener"><span>01</span><strong>Prepare the test case</strong><small>Manual test cases can be authored from scratch or based on predefined solution process content. Define activities and actions, instructions, expected results, and the evidence that matters. When the case is ready for execution, set it to Prepared.</small><i class="material-symbols-outlined" aria-hidden="true">edit_note</i></a>
-      <a href="https://help.sap.com/docs/cloud-alm/applicationhelp/uploading-manual-test-cases" target="_blank" rel="noopener"><span>02</span><strong>Use SAP Best Practices content carefully</strong><small>Solution-process-based cases can provide predefined activities. Detailed SAP Best Practices test scripts are available as process accelerators and can also be imported or adapted. A process title alone is not a complete executable test: check the actions, data, expected results, and project-specific changes.</small><i class="material-symbols-outlined" aria-hidden="true">fact_check</i></a>
-      <a href="https://help.sap.com/docs/cloud-alm/applicationhelp/e0a5c3f2241f4972a91414b0fcf57547.html" target="_blank" rel="noopener"><span>03</span><strong>Build a test cycle with Test Plans</strong><small>A test plan groups one or more test cases into an execution cycle, can assign testers to the cases, and lets the same case be reused in different cycles. Cloud ALM also supports a leaner execution model without a test plan when that is enough.</small><i class="material-symbols-outlined" aria-hidden="true">event_note</i></a>
-      <a href="https://help.sap.com/docs/cloud-alm/applicationhelp/releasing-test-plans" target="_blank" rel="noopener"><span>04</span><strong>Release for execution</strong><small>Prepared cases assigned to a plan become available in Test Execution when the plan is moved to In Testing. If the same case is assigned to several plans, Cloud ALM creates a separate execution occurrence for each plan context.</small><i class="material-symbols-outlined" aria-hidden="true">play_circle</i></a>
-      <a href="#defects"><span>05</span><strong>Execute, record, and follow defects</strong><small>The tester records the outcome and evidence in Test Execution. A failure should create a reproducible defect with enough business and technical context for the implementation team to fix and retest it.</small><i class="material-symbols-outlined" aria-hidden="true">bug_report</i></a>
-      <a href="https://help.sap.com/docs/cloud-alm/setup-administration/integrating-test-automation-providers" target="_blank" rel="noopener"><span>06</span><strong>Connect automation providers</strong><small>SAP Cloud ALM can integrate SAP and third-party automation providers through its supported Test Automation API model. Cloud ALM orchestrates and reports the run; the connected provider performs the automated test.</small><i class="material-symbols-outlined" aria-hidden="true">hub</i></a>
+      <a href="https://help.sap.com/docs/cloud-alm/applicationhelp/manual-test-cases" target="_blank" rel="noopener"><strong>Prepare the test case</strong><small>Manual test cases can be authored from scratch or based on predefined solution process content. Define activities and actions, instructions, expected results, and the evidence that matters. When the case is ready for execution, set it to Prepared.</small><i class="material-symbols-outlined" aria-hidden="true">edit_note</i></a>
+      <a href="https://help.sap.com/docs/cloud-alm/applicationhelp/uploading-manual-test-cases" target="_blank" rel="noopener"><strong>Use SAP Best Practices content carefully</strong><small>Solution-process-based cases can provide predefined activities. Detailed SAP Best Practices test scripts are available as process accelerators and can also be imported or adapted. A process title alone is not a complete executable test: check the actions, data, expected results, and project-specific changes.</small><i class="material-symbols-outlined" aria-hidden="true">fact_check</i></a>
+      <a href="https://help.sap.com/docs/cloud-alm/applicationhelp/e0a5c3f2241f4972a91414b0fcf57547.html" target="_blank" rel="noopener"><strong>Build a test cycle with Test Plans</strong><small>A test plan groups one or more test cases into an execution cycle, can assign testers to the cases, and lets the same case be reused in different cycles. Cloud ALM also supports a leaner execution model without a test plan when that is enough.</small><i class="material-symbols-outlined" aria-hidden="true">event_note</i></a>
+      <a href="https://help.sap.com/docs/cloud-alm/applicationhelp/releasing-test-plans" target="_blank" rel="noopener"><strong>Release for execution</strong><small>Prepared cases assigned to a plan become available in Test Execution when the plan is moved to In Testing. If the same case is assigned to several plans, Cloud ALM creates a separate execution occurrence for each plan context.</small><i class="material-symbols-outlined" aria-hidden="true">play_circle</i></a>
+      <a href="#defects"><strong>Execute, record, and follow defects</strong><small>The tester records the outcome and evidence in Test Execution. A failure should create a reproducible defect with enough business and technical context for the implementation team to fix and retest it.</small><i class="material-symbols-outlined" aria-hidden="true">bug_report</i></a>
+      <a href="https://help.sap.com/docs/cloud-alm/setup-administration/integrating-test-automation-providers" target="_blank" rel="noopener"><strong>Connect automation providers</strong><small>SAP Cloud ALM can integrate SAP and third-party automation providers through its supported Test Automation API model. Cloud ALM orchestrates and reports the run; the connected provider performs the automated test.</small><i class="material-symbols-outlined" aria-hidden="true">hub</i></a>
       <a href="#release-gates"><span>Lead</span><strong>Traceability matters more than test count</strong><small>A Lead should be able to answer which requirements and business risks are covered, which critical tests failed, who owns the defects, which evidence exists, and what still blocks release.</small><i class="material-symbols-outlined" aria-hidden="true">route</i></a>
     </div>
   </section>
@@ -390,10 +389,10 @@ semantic_links:
       <p>Record enough evidence to reproduce the problem before changing configuration or code.</p>
     </header>
     <div class="research-route-list">
-      <a href="#defects"><span>01</span><strong>Capture the business key</strong><small>Document number, message ID, user, timestamp, system/client, test-data variant and transport/build level are more useful than a screenshot of the error popup.</small><i class="material-symbols-outlined" aria-hidden="true">key</i></a>
-      <a href="#defects"><span>02</span><strong>Find the failing layer</strong><small>Classify the defect first: master data, configuration, custom code, integration, authorization, background processing or performance. Then open the right diagnostic tool.</small><i class="material-symbols-outlined" aria-hidden="true">layers</i></a>
-      <a href="/labs/enterprise-context/integration-operations/"><span>03</span><strong>Follow the asynchronous path</strong><small>For IDoc/RFC/queue/event/API flows, do not stop at the sending system. Follow processing until the final business result or exact failed step.</small><i class="material-symbols-outlined" aria-hidden="true">route</i></a>
-      <a href="/labs/enterprise-context/performance/"><span>04</span><strong>Use evidence before intervention</strong><small>Do not delete locks, queues, updates or documents just to make the test green. Preserve enough evidence to identify the root cause and avoid duplicates.</small><i class="material-symbols-outlined" aria-hidden="true">troubleshoot</i></a>
+      <a href="#defects"><strong>Capture the business key</strong><small>Document number, message ID, user, timestamp, system/client, test-data variant and transport/build level are more useful than a screenshot of the error popup.</small><i class="material-symbols-outlined" aria-hidden="true">key</i></a>
+      <a href="#defects"><strong>Find the failing layer</strong><small>Classify the defect first: master data, configuration, custom code, integration, authorization, background processing or performance. Then open the right diagnostic tool.</small><i class="material-symbols-outlined" aria-hidden="true">layers</i></a>
+      <a href="/labs/enterprise-context/integration-operations/"><strong>Follow the asynchronous path</strong><small>For IDoc/RFC/queue/event/API flows, do not stop at the sending system. Follow processing until the final business result or exact failed step.</small><i class="material-symbols-outlined" aria-hidden="true">route</i></a>
+      <a href="/labs/enterprise-context/performance/"><strong>Use evidence before intervention</strong><small>Do not delete locks, queues, updates or documents just to make the test green. Preserve enough evidence to identify the root cause and avoid duplicates.</small><i class="material-symbols-outlined" aria-hidden="true">troubleshoot</i></a>
     </div>
   </section>
 
@@ -404,12 +403,12 @@ semantic_links:
       <p>These patterns make a test suite large without making a release safer.</p>
     </header>
     <div class="research-route-list">
-      <a href="#anti-patterns"><span>01</span><strong>Testing only that the screen saves</strong><small>The process can save successfully and still produce wrong pricing, stock, accounting, output or follow-on documents.</small><i class="material-symbols-outlined" aria-hidden="true">visibility_off</i></a>
-      <a href="#anti-patterns"><span>02</span><strong>Using UAT as the first real integration test</strong><small>Business users should validate business acceptance, not discover missing RFC destinations, broken mappings or basic code defects.</small><i class="material-symbols-outlined" aria-hidden="true">person_alert</i></a>
-      <a href="#anti-patterns"><span>03</span><strong>Automating every click</strong><small>UI-heavy scripts are expensive when the real contract can be proven by a lower, more stable layer.</small><i class="material-symbols-outlined" aria-hidden="true">ads_click</i></a>
-      <a href="#anti-patterns"><span>04</span><strong>Reusing dirty data</strong><small>A test that depends on yesterday’s stock, open delivery, changed customer or expired role is not a reliable regression test.</small><i class="material-symbols-outlined" aria-hidden="true">data_alert</i></a>
-      <a href="#anti-patterns"><span>05</span><strong>Checking everything</strong><small>Exact comparison of every field makes automation fragile. Assert the fields, statuses, postings and messages that represent the business contract.</small><i class="material-symbols-outlined" aria-hidden="true">select_check_box</i></a>
-      <a href="#anti-patterns"><span>06</span><strong>Ignoring recovery</strong><small>If the production support team must reprocess messages, restart queues or reverse documents, that recovery path deserves a test before go-live.</small><i class="material-symbols-outlined" aria-hidden="true">build_circle</i></a>
+      <a href="#anti-patterns"><strong>Testing only that the screen saves</strong><small>The process can save successfully and still produce wrong pricing, stock, accounting, output or follow-on documents.</small><i class="material-symbols-outlined" aria-hidden="true">visibility_off</i></a>
+      <a href="#anti-patterns"><strong>Using UAT as the first real integration test</strong><small>Business users should validate business acceptance, not discover missing RFC destinations, broken mappings or basic code defects.</small><i class="material-symbols-outlined" aria-hidden="true">person_alert</i></a>
+      <a href="#anti-patterns"><strong>Automating every click</strong><small>UI-heavy scripts are expensive when the real contract can be proven by a lower, more stable layer.</small><i class="material-symbols-outlined" aria-hidden="true">ads_click</i></a>
+      <a href="#anti-patterns"><strong>Reusing dirty data</strong><small>A test that depends on yesterday’s stock, open delivery, changed customer or expired role is not a reliable regression test.</small><i class="material-symbols-outlined" aria-hidden="true">data_alert</i></a>
+      <a href="#anti-patterns"><strong>Checking everything</strong><small>Exact comparison of every field makes automation fragile. Assert the fields, statuses, postings and messages that represent the business contract.</small><i class="material-symbols-outlined" aria-hidden="true">select_check_box</i></a>
+      <a href="#anti-patterns"><strong>Ignoring recovery</strong><small>If the production support team must reprocess messages, restart queues or reverse documents, that recovery path deserves a test before go-live.</small><i class="material-symbols-outlined" aria-hidden="true">build_circle</i></a>
     </div>
   </section>
 
@@ -436,12 +435,12 @@ semantic_links:
       <p>If an assessor asks “How would you organize SAP testing?”, the structure below is more useful than naming ten tools.</p>
     </header>
     <div class="research-route-list">
-      <a href="#lead-answer"><span>1</span><strong>Start from change impact</strong><small>Identify affected business processes, integrations, roles, data and financial or operational consequences.</small><i class="material-symbols-outlined" aria-hidden="true">manage_search</i></a>
-      <a href="#test-stack"><span>2</span><strong>Push coverage down the stack</strong><small>Use ATC and unit tests for code, backend/component tests for rules and document lifecycles, and fewer expensive E2E tests for the complete process.</small><i class="material-symbols-outlined" aria-hidden="true">vertical_align_bottom</i></a>
-      <a href="#test-data"><span>3</span><strong>Own test data and expected results</strong><small>Make tests repeatable across environments and releases. Separate prerequisites, actions and assertions.</small><i class="material-symbols-outlined" aria-hidden="true">dataset</i></a>
-      <a href="#negative-tests"><span>4</span><strong>Test failure and recovery</strong><small>Cover important negative cases, authorization boundaries, retries and duplicate protection, not only the main positive flow.</small><i class="material-symbols-outlined" aria-hidden="true">restart_alt</i></a>
-      <a href="#automation"><span>5</span><strong>Automate the stable regression core</strong><small>Choose the tool by layer and deployment model. Public Edition, classic ABAP and browser-based cross-system testing can require different solutions.</small><i class="material-symbols-outlined" aria-hidden="true">smart_toy</i></a>
-      <a href="#release-gates"><span>6</span><strong>Define the release gate</strong><small>Know what must pass, which defects block release, who owns acceptance, what evidence is retained and what smoke checks run after deployment.</small><i class="material-symbols-outlined" aria-hidden="true">verified_user</i></a>
+      <a href="#lead-answer"><strong>Start from change impact</strong><small>Identify affected business processes, integrations, roles, data and financial or operational consequences.</small><i class="material-symbols-outlined" aria-hidden="true">manage_search</i></a>
+      <a href="#test-stack"><strong>Push coverage down the stack</strong><small>Use ATC and unit tests for code, backend/component tests for rules and document lifecycles, and fewer expensive E2E tests for the complete process.</small><i class="material-symbols-outlined" aria-hidden="true">vertical_align_bottom</i></a>
+      <a href="#test-data"><strong>Own test data and expected results</strong><small>Make tests repeatable across environments and releases. Separate prerequisites, actions and assertions.</small><i class="material-symbols-outlined" aria-hidden="true">dataset</i></a>
+      <a href="#negative-tests"><strong>Test failure and recovery</strong><small>Cover important negative cases, authorization boundaries, retries and duplicate protection, not only the main positive flow.</small><i class="material-symbols-outlined" aria-hidden="true">restart_alt</i></a>
+      <a href="#automation"><strong>Automate the stable regression core</strong><small>Choose the tool by layer and deployment model. Public Edition, classic ABAP and browser-based cross-system testing can require different solutions.</small><i class="material-symbols-outlined" aria-hidden="true">smart_toy</i></a>
+      <a href="#release-gates"><strong>Define the release gate</strong><small>Know what must pass, which defects block release, who owns acceptance, what evidence is retained and what smoke checks run after deployment.</small><i class="material-symbols-outlined" aria-hidden="true">verified_user</i></a>
     </div>
     <p><strong>Short version:</strong> I design SAP testing as a risk-based stack. Fast developer checks protect local logic; process and integration tests protect business rules and document flows; a smaller E2E regression pack proves the critical business journey. I control test data, include negative and recovery cases, automate stable high-value scenarios, keep traceability in the test-management layer, and define clear release and post-deployment gates.</p>
   </section>

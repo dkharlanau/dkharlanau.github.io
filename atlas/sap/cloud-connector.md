@@ -27,7 +27,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -44,14 +43,6 @@ sitemap: false
     <p class="note-subtitle">A controlled bridge from SAP BTP to selected services inside a private network.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>System integration</dd></div>
-      <div><dt>SAP area</dt><dd>Cloud Connector</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until integration claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <p>SAP Cloud Connector is the on-premise component of SAP BTP Connectivity used in hybrid scenarios. It initiates a secure connection from the private network to SAP BTP and routes approved requests to internal systems. That is why it is often described as a reverse-invoke proxy: the company does not need to make an internal SAP system generally reachable from the public internet just because a BTP application needs to call it.</p>
@@ -102,6 +93,15 @@ sitemap: false
     <h2>Verification limitations</h2>
     <p>Supported protocols, authentication options, connectivity components, version-specific features, and operational recommendations change over time. Verify the current SAP BTP Connectivity documentation and the exact consumer, protocol, and backend used in the target landscape before turning this overview into a production design.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>System integration</dd></div>
+      <div><dt>SAP area</dt><dd>Cloud Connector</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

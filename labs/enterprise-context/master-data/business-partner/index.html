@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "SAP S/4HANA Business Partner — Customer, Supplier & Cross-Functional Master Data"
+title: "Customer and supplier data by organisational unit"
 description: "A practical SAP S/4HANA Business Partner guide across Sales, Finance, Purchasing and Credit Management: roles, CVI, number ranges, field control, relationships, governance, restrictions and diagnostics."
 permalink: /labs/enterprise-context/master-data/business-partner/
 status: draft
@@ -30,19 +30,18 @@ tags:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">SAP S/4HANA / Cross-Functional Master Data / BP</p>
-      <h1>Business Partner</h1>
-      <p>The Business Partner is the shared identity layer behind customers, suppliers, contacts and other business relationships in SAP S/4HANA. Applications do not read one flat record. They use role-specific and organizational data: Sales reads sales-area customer data, Finance reads company-code data, Purchasing reads purchasing-organization supplier data, and Credit Management reads credit-segment data. The same BP can therefore participate in several processes without duplicating the core identity.</p>
+
+      <h1>Customer and supplier data by organisational unit</h1>
+      <p>Start with the sales order, invoice or purchase order that uses the partner. Its organisational unit tells you which part of the customer or supplier master to inspect.</p>
       <a class="research-canvas__button" href="#runtime">Follow the runtime path <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal">
-      <p>Object profile</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>MD.SD.BP</strong><small>Catalogue ID</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>business master</strong><small>Data class</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Object reference</summary>
+      <div class="research-canvas__signal-line"><strong>MD.SD.BP</strong><small>Catalogue ID</small></div>
+      <div class="research-canvas__signal-line"><strong>business master</strong><small>Data class</small></div>
       <em>One identity; several roles, organizational views and application consumers.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__inventory" data-reveal>
@@ -87,14 +86,14 @@ tags:
       <h2>Create the identity once; extend it only where the business needs it.</h2>
       <p>In S/4HANA the Business Partner is the leading object for customer and supplier master data. A company that is both customer and supplier normally needs one BP with several roles, not two unrelated identities. Governance therefore starts with identity ownership and continues with controlled role and organizational extensions.</p>
     </header>
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Choose the BP category</h4><p>Select <strong>Person</strong>, <strong>Organization</strong>, or <strong>Group</strong>. This drives the basic data model, especially name fields. Treat this as a structural decision, not a label.</p></div>
-      <div><span>02</span><h4>Choose grouping and numbering</h4><p>The BP grouping determines the BP number range and whether numbering is internal or external. Use a clear numbering policy before migration or integration starts.</p></div>
-      <div><span>03</span><h4>Assign only the roles that are needed</h4><p>Add customer, supplier, contact, employee, or other roles according to the real business relationship. A role activates application-specific data; it does not automatically create every organizational view.</p></div>
-      <div><span>04</span><h4>Extend organizational data</h4><p>Create the required company-code, sales-area, or purchasing-organization data. A customer role without the required sales area still cannot support that Sales process.</p></div>
-      <div><span>05</span><h4>Govern changes</h4><p>Restrict who may create, extend, block, or change BPs. For larger landscapes, use workflow or MDG-style governance so identity, tax, bank, sales, purchasing, and finance data have clear owners.</p></div>
-      <div><span>06</span><h4>Replicate through supported interfaces</h4><p>Keep BP, customer, and supplier mappings stable across systems. For S/4HANA integrations, treat BP as the identity anchor and avoid building a new customer-only or supplier-only integration model.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Choose the BP category</h3><p>Select <strong>Person</strong>, <strong>Organization</strong>, or <strong>Group</strong>. This drives the basic data model, especially name fields. Treat this as a structural decision, not a label.</p></li>
+      <li><h3>Choose grouping and numbering</h3><p>The BP grouping determines the BP number range and whether numbering is internal or external. Use a clear numbering policy before migration or integration starts.</p></li>
+      <li><h3>Assign only the roles that are needed</h3><p>Add customer, supplier, contact, employee, or other roles according to the real business relationship. A role activates application-specific data; it does not automatically create every organizational view.</p></li>
+      <li><h3>Extend organizational data</h3><p>Create the required company-code, sales-area, or purchasing-organization data. A customer role without the required sales area still cannot support that Sales process.</p></li>
+      <li><h3>Govern changes</h3><p>Restrict who may create, extend, block, or change BPs. For larger landscapes, use workflow or MDG-style governance so identity, tax, bank, sales, purchasing, and finance data have clear owners.</p></li>
+      <li><h3>Replicate through supported interfaces</h3><p>Keep BP, customer, and supplier mappings stable across systems. For S/4HANA integrations, treat BP as the identity anchor and avoid building a new customer-only or supplier-only integration model.</p></li>
+    </ol>
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">account_tree</span>
       <p><strong>Lead rule:</strong> create one identity, then add business capabilities through roles and organizational extensions. Do not create a second BP just because the same legal entity is used by another process.</p>
@@ -276,14 +275,14 @@ tags:
       <p>Customer/Vendor Integration is not just a migration topic. In S/4HANA it keeps BP, customer and supplier representations consistent. The design must align number assignment, account groups, role categories and mandatory fields.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Choose number ownership</h4><p>Decide whether BP, customer or supplier numbers are generated internally or supplied externally. Do not assume that same-number design is mandatory.</p></div>
-      <div><span>02</span><h4>Map grouping to account group</h4><p>For BP → Customer and BP → Supplier, connect the BP grouping to the correct account group. Configure the reverse direction where required by the migration or operating model.</p></div>
-      <div><span>03</span><h4>Choose same-number policy</h4><p>If the same identifier must be used, the BP and customer/supplier intervals and assignment modes must be compatible. This is a prerequisite of same-number synchronization, not a universal rule for every BP design.</p></div>
-      <div><span>04</span><h4>Map role categories</h4><p>Define which BP role categories trigger customer or supplier integration. A custom role does not become a customer or supplier only because its name looks similar.</p></div>
-      <div><span>05</span><h4>Reconcile mandatory fields</h4><p>A field required on one side and unavailable or hidden on the other can stop synchronization. Compare BP field grouping with customer/supplier field status before blaming CVI itself.</p></div>
-      <div><span>06</span><h4>Plan conversion and recovery</h4><p>For system conversion, use the supported synchronization and post-processing tools, such as the synchronization cockpit in applicable on-premise/private-cloud scenarios, and define who owns failed records.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Choose number ownership</h3><p>Decide whether BP, customer or supplier numbers are generated internally or supplied externally. Do not assume that same-number design is mandatory.</p></li>
+      <li><h3>Map grouping to account group</h3><p>For BP → Customer and BP → Supplier, connect the BP grouping to the correct account group. Configure the reverse direction where required by the migration or operating model.</p></li>
+      <li><h3>Choose same-number policy</h3><p>If the same identifier must be used, the BP and customer/supplier intervals and assignment modes must be compatible. This is a prerequisite of same-number synchronization, not a universal rule for every BP design.</p></li>
+      <li><h3>Map role categories</h3><p>Define which BP role categories trigger customer or supplier integration. A custom role does not become a customer or supplier only because its name looks similar.</p></li>
+      <li><h3>Reconcile mandatory fields</h3><p>A field required on one side and unavailable or hidden on the other can stop synchronization. Compare BP field grouping with customer/supplier field status before blaming CVI itself.</p></li>
+      <li><h3>Plan conversion and recovery</h3><p>For system conversion, use the supported synchronization and post-processing tools, such as the synchronization cockpit in applicable on-premise/private-cloud scenarios, and define who owns failed records.</p></li>
+    </ol>
 
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">sync</span>
@@ -315,12 +314,12 @@ tags:
       </table>
     </div>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Start with the purchasing organization</h4><p>Order currency, Incoterms, payment terms and supplier purchasing controls are maintained for the purchasing context, not as universal BP facts.</p></div>
-      <div><span>02</span><h4>Understand control indicators</h4><p>Examples include <strong>GR-based invoice verification</strong>, <strong>Evaluated Receipt Settlement</strong>, <strong>Acknowledgment Requirement</strong>, and <strong>Automatic Purchase Order</strong>. They control which purchasing functions are possible and which defaults are proposed into related purchasing objects.</p></div>
-      <div><span>03</span><h4>Keep partner functions separate</h4><p>An ordering address, goods supplier or invoicing party is an MM partner function. It is not the same object as the BP role <code>FLVN01</code>.</p></div>
-      <div><span>04</span><h4>Use a more-specific level only when the business differs</h4><p>Plant and supplier sub-range data can override selected purchasing-organization data. A supplier sub-range represents part of the supplier's product range and can be used in purchasing documents or info records.</p></div>
-    </div>
+    <ul class="ecg-compact-sequence">
+      <li><h3>Start with the purchasing organization</h3><p>Order currency, Incoterms, payment terms and supplier purchasing controls are maintained for the purchasing context, not as universal BP facts.</p></li>
+      <li><h3>Understand control indicators</h3><p>Examples include <strong>GR-based invoice verification</strong>, <strong>Evaluated Receipt Settlement</strong>, <strong>Acknowledgment Requirement</strong>, and <strong>Automatic Purchase Order</strong>. They control which purchasing functions are possible and which defaults are proposed into related purchasing objects.</p></li>
+      <li><h3>Keep partner functions separate</h3><p>An ordering address, goods supplier or invoicing party is an MM partner function. It is not the same object as the BP role <code>FLVN01</code>.</p></li>
+      <li><h3>Use a more-specific level only when the business differs</h3><p>Plant and supplier sub-range data can override selected purchasing-organization data. A supplier sub-range represents part of the supplier's product range and can be used in purchasing documents or info records.</p></li>
+    </ul>
 
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">shopping_cart</span>
@@ -417,13 +416,13 @@ tags:
       <h2>The same Business Partner can supply different data to different parts of the process.</h2>
       <p>At order entry the document uses specific partner roles and organizational views, not one flat customer record. Sold-to, ship-to, bill-to, and payer can contribute different context. General BP data identifies the party; customer roles make the BP usable in customer processes; company-code and sales-area data provide the organizational values consumed by Sales and Finance.</p>
     </header>
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Name the partner role</h4><p>Start from the actual sold-to, ship-to, bill-to, payer, or other partner stored in the document. “The customer” is too broad for diagnosis.</p></div>
-      <div><span>02</span><h4>Confirm the required BP role</h4><p>Check that the Business Partner is extended for the business context the process needs before reading field values.</p></div>
-      <div><span>03</span><h4>Read the owning level</h4><p>Separate general BP data from company-code and sales-area data. Use the exact sales organization, distribution channel, division, and company code from the process.</p></div>
-      <div><span>04</span><h4>Trace the consumer</h4><p>Connect the field to the mechanism that uses it: pricing, shipping, payment, partner determination, tax, account determination, or another process decision.</p></div>
-      <div><span>05</span><h4>Prove the document value</h4><p>Compare master data with what the document stored and check copy logic, interface input, replication, or manual override only after the owning master level is clear.</p></div>
-    </div>
+    <ul class="ecg-compact-sequence">
+      <li><h3>Name the partner role</h3><p>Start from the actual sold-to, ship-to, bill-to, payer, or other partner stored in the document. “The customer” is too broad for diagnosis.</p></li>
+      <li><h3>Confirm the required BP role</h3><p>Check that the Business Partner is extended for the business context the process needs before reading field values.</p></li>
+      <li><h3>Read the owning level</h3><p>Separate general BP data from company-code and sales-area data. Use the exact sales organization, distribution channel, division, and company code from the process.</p></li>
+      <li><h3>Trace the consumer</h3><p>Connect the field to the mechanism that uses it: pricing, shipping, payment, partner determination, tax, account determination, or another process decision.</p></li>
+      <li><h3>Prove the document value</h3><p>Compare master data with what the document stored and check copy logic, interface input, replication, or manual override only after the owning master level is clear.</p></li>
+    </ul>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>

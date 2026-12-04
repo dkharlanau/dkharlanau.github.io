@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/enterprise-context/inventory-management/#knowledge",
   "url": "https://dkharlanau.github.io/labs/enterprise-context/inventory-management/",
-  "title": "Inventory Management — Enterprise Context Lab",
-  "description": "A practical SAP S/4HANA Inventory Management guide to goods movements, stock state, valuation models, reservations, physical inventory, analytics, movement-type controls, and the EWM boundary.",
+  "title": "Inventory movements and stock in SAP S/4HANA",
+  "description": "Follow stock through receipts, transfers, issues and reversals in SAP Inventory Management. Reconcile one material document with the stock position.",
   "language": "en",
   "author": {
     "id": "https://dkharlanau.github.io/#dkharlanau",
@@ -54,32 +54,32 @@
   "relationships": [
     {
       "type": "integrates_with",
-      "title": "Procurement Process & Decision Map — Enterprise Context Lab",
+      "title": "SAP procurement from requisition to invoice",
       "url": "/labs/enterprise-context/procurement/"
     },
     {
       "type": "integrates_with",
-      "title": "Production Planning & Execution — Enterprise Context Lab",
+      "title": "Production planning and execution in SAP S/4HANA",
       "url": "/labs/enterprise-context/production/"
     },
     {
       "type": "integrates_with",
-      "title": "SAP EWM — Warehouse Execution, Objects and Integration Boundaries",
+      "title": "Warehouse execution and integration in SAP EWM",
       "url": "/labs/enterprise-context/ewm/"
     },
     {
       "type": "integrates_with",
-      "title": "FI/CO for Logistics — Enterprise Context Lab",
+      "title": "From a goods movement to an FI posting",
       "url": "/labs/enterprise-context/finance-logistics/"
     },
     {
       "type": "related_topic",
-      "title": "Material Valuation in Procurement — Standard Price, Moving Average Price and FI Postings",
+      "title": "SAP material valuation in procurement and FI",
       "url": "/labs/enterprise-context/procurement/material-valuation/"
     },
     {
       "type": "related_topic",
-      "title": "SAP AIF — Monitoring, Error Handling and Reprocessing",
+      "title": "Monitoring and reprocessing SAP AIF messages",
       "url": "/labs/enterprise-context/aif/"
     }
   ],

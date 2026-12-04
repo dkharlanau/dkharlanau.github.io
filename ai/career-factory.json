@@ -499,7 +499,7 @@
     {
       "source_file": "labs/ai-ready/index.md",
       "route": "/labs/ai-ready/",
-      "title": "AI Ready — Practical AI Architecture Lab",
+      "title": "AI engineering and architecture",
       "state": "mapped",
       "career_impact": "undeclared",
       "skills": [
@@ -1219,7 +1219,7 @@
     {
       "source_file": "labs/ai-ready/video-lessons/index.md",
       "route": "/labs/ai-ready/video-lessons/",
-      "title": "AI Engineer Video Lessons — Applied AI Systems, Not Just Demos",
+      "title": "AI Engineering course | 22 practical lessons",
       "state": "mapped",
       "career_impact": "mapped",
       "skills": [
@@ -1656,41 +1656,41 @@
     {
       "source_file": "labs/assessment/index.md",
       "route": "/labs/assessment/",
-      "title": "SAP Lead Assessment Lab — Reasoning Routes",
+      "title": "SAP Lead assessment practice",
       "state": "needs_decision",
       "career_impact": "undeclared",
       "skills": [],
       "reason": "",
       "suggested_skills": [
         {
-          "skill_id": "sales-o2c",
+          "skill_id": "delivery-ams",
           "score": 5,
           "matched_terms": [
-            "assessment",
-            "data",
-            "index",
-            "logistics",
-            "sales"
-          ]
-        },
-        {
-          "skill_id": "integration-ownership",
-          "score": 4,
-          "matched_terms": [
-            "architecture",
-            "data",
+            "delivery",
             "integration",
-            "logistics"
+            "mock",
+            "practice",
+            "you"
           ]
         },
         {
-          "skill_id": "logistics-master-data",
+          "skill_id": "delivery-lifecycle",
           "score": 4,
           "matched_terms": [
-            "data",
-            "practice",
-            "procurement",
-            "sales"
+            "assessment",
+            "delivery",
+            "work",
+            "you"
+          ]
+        },
+        {
+          "skill_id": "lead-decision",
+          "score": 4,
+          "matched_terms": [
+            "delivery",
+            "revisit",
+            "through",
+            "you"
           ]
         }
       ]
@@ -2051,7 +2051,7 @@
     {
       "source_file": "labs/business-ai/ai-fluency.md",
       "route": "/labs/ai-fluency/",
-      "title": "AI Fluency: Early Technical Judgment, Confidence and Tradeoffs",
+      "title": "Evaluating a business AI proposal",
       "state": "mapped",
       "career_impact": "mapped",
       "skills": [
@@ -2065,7 +2065,7 @@
     {
       "source_file": "labs/business-ai/architecture-patterns.md",
       "route": "/labs/business-ai/architecture-patterns/",
-      "title": "AI Architecture Patterns — From Reusable Shapes to First-Pass Blueprints",
+      "title": "Choosing an AI architecture for a business workflow",
       "state": "mapped",
       "career_impact": "mapped",
       "skills": [
@@ -2080,7 +2080,7 @@
     {
       "source_file": "labs/business-ai/cases.md",
       "route": "/labs/business-ai/cases/",
-      "title": "Business AI Implementation Cases — Business AI Lab",
+      "title": "Business AI implementation cases",
       "state": "needs_decision",
       "career_impact": "undeclared",
       "skills": [],
@@ -2088,30 +2088,27 @@
       "suggested_skills": [
         {
           "skill_id": "logistics-master-data",
-          "score": 4,
+          "score": 3,
           "matched_terms": [
             "business",
-            "process",
             "procurement",
             "sales"
           ]
         },
         {
-          "skill_id": "ai-readiness",
-          "score": 3,
+          "skill_id": "ai-business-value",
+          "score": 2,
           "matched_terms": [
             "business",
-            "cases",
-            "process"
+            "case"
           ]
         },
         {
-          "skill_id": "delivery-testing",
-          "score": 3,
+          "skill_id": "ai-readiness",
+          "score": 2,
           "matched_terms": [
             "business",
-            "evidence",
-            "process"
+            "cases"
           ]
         }
       ]
@@ -2119,7 +2116,7 @@
     {
       "source_file": "labs/business-ai/document-to-erp-ai.md",
       "route": "/labs/business-ai/document-to-erp-ai/",
-      "title": "Document-to-ERP AI Pilot — From PDF to Controlled Transaction",
+      "title": "From a supplier PDF to an ERP transaction",
       "state": "needs_decision",
       "career_impact": "undeclared",
       "skills": [],
@@ -2194,7 +2191,7 @@
     {
       "source_file": "labs/business-ai/erp-agent-gateway.md",
       "route": "/labs/business-ai/erp-agent-gateway/",
-      "title": "ERP Agent Gateway Pilot — Safe AI Tool Access to Enterprise Systems",
+      "title": "Controlling access to ERP tools for AI agents",
       "state": "needs_decision",
       "career_impact": "undeclared",
       "skills": [],
@@ -2207,7 +2204,7 @@
             "agents",
             "approvals",
             "mcp",
-            "tool"
+            "tools"
           ]
         },
         {
@@ -2232,7 +2229,7 @@
     {
       "source_file": "labs/business-ai/glossary.md",
       "route": "/labs/business-ai/glossary/",
-      "title": "Business AI Glossary — Plain Language for Discovery, Architecture, Governance and Delivery",
+      "title": "Business AI glossary",
       "state": "mapped",
       "career_impact": "mapped",
       "skills": [
@@ -2247,7 +2244,7 @@
     {
       "source_file": "labs/business-ai/governance-data-boundaries.md",
       "route": "/labs/business-ai/governance-data-boundaries/",
-      "title": "AI Governance and Data Boundaries — Ownership, Access, Action Risk and Validation",
+      "title": "Data access and decision ownership in AI workflows",
       "state": "mapped",
       "career_impact": "mapped",
       "skills": [
@@ -2262,7 +2259,7 @@
     {
       "source_file": "labs/business-ai/implementation-readiness.md",
       "route": "/labs/business-ai/implementation-readiness/",
-      "title": "AI Implementation Readiness — Evals, Safeguards, Observability, Release and Rollback",
+      "title": "Is an AI workflow ready for release?",
       "state": "mapped",
       "career_impact": "mapped",
       "skills": [
@@ -2327,7 +2324,7 @@
     {
       "source_file": "labs/business-ai/model-selection.md",
       "route": "/labs/business-ai/model-selection/",
-      "title": "AI Model Selection — Model Classes, Context, Latency, Cost and Evals",
+      "title": "Choosing an AI model for a business workflow",
       "state": "mapped",
       "career_impact": "mapped",
       "skills": [
@@ -2378,7 +2375,7 @@
     {
       "source_file": "labs/business-ai/open-research.md",
       "route": "/labs/business-ai/open-research/",
-      "title": "Open Enterprise AI Research — ERP Evidence, Safety, and Readiness",
+      "title": "Open research on AI in ERP",
       "state": "needs_decision",
       "career_impact": "undeclared",
       "skills": [],
@@ -2486,7 +2483,7 @@
     {
       "source_file": "labs/business-ai/platform-building-blocks.md",
       "route": "/labs/business-ai/platform-building-blocks/",
-      "title": "AI Platform Building Blocks — Capability Roles, Minimum Set and Control Boundaries",
+      "title": "Building an AI platform for a business workflow",
       "state": "mapped",
       "career_impact": "mapped",
       "skills": [
@@ -2639,23 +2636,26 @@
           "skill_id": "agent-skill-evaluation",
           "score": 3,
           "matched_terms": [
+            "compare",
             "discovery",
-            "engineering",
             "task"
           ]
         },
         {
-          "skill_id": "ai-retrieval",
-          "score": 1,
+          "skill_id": "lead-decision",
+          "score": 3,
           "matched_terms": [
-            "first"
+            "compare",
+            "delivery",
+            "options"
           ]
         },
         {
-          "skill_id": "delivery-ams",
-          "score": 1,
+          "skill_id": "delivery-lifecycle",
+          "score": 2,
           "matched_terms": [
-            "delivery"
+            "delivery",
+            "evidence"
           ]
         }
       ]
@@ -2663,38 +2663,38 @@
     {
       "source_file": "labs/business-ai/software-delivery-discovery/operating-model/governance/index.md",
       "route": "/labs/business-ai/software-delivery-discovery/operating-model/governance/",
-      "title": "Codex Governance Decisions — Risk Levels, Checkpoints, and Operating Boundaries",
+      "title": "Permissions and approvals for a Codex pilot",
       "state": "needs_decision",
       "career_impact": "undeclared",
       "skills": [],
       "reason": "",
       "suggested_skills": [
         {
-          "skill_id": "logistics-mdg",
+          "skill_id": "ai-agents-mcp",
           "score": 4,
           "matched_terms": [
-            "approval",
-            "decisions",
+            "approvals",
             "governance",
-            "operating"
+            "permissions",
+            "what"
           ]
         },
         {
-          "skill_id": "agent-skill-evaluation",
+          "skill_id": "ai-data-governance",
           "score": 3,
           "matched_terms": [
-            "engineering",
-            "runtime",
-            "task"
+            "evidence",
+            "governance",
+            "governed"
           ]
         },
         {
-          "skill_id": "lead-readiness",
+          "skill_id": "delivery-cicd",
           "score": 3,
           "matched_terms": [
-            "decision",
             "human",
-            "risk"
+            "risk",
+            "what"
           ]
         }
       ]
@@ -2702,7 +2702,7 @@
     {
       "source_file": "labs/business-ai/software-delivery-discovery/operating-model/index.md",
       "route": "/labs/business-ai/software-delivery-discovery/operating-model/",
-      "title": "Codex Pilot Operating Model — Context, Runtime, Evidence, and Accountability",
+      "title": "Codex pilot design for software delivery",
       "state": "needs_decision",
       "career_impact": "undeclared",
       "skills": [],
@@ -2712,28 +2712,28 @@
           "skill_id": "delivery-lifecycle",
           "score": 4,
           "matched_terms": [
+            "define",
+            "delivery",
+            "design",
+            "evidence"
+          ]
+        },
+        {
+          "skill_id": "ai-business-value",
+          "score": 3,
+          "matched_terms": [
+            "case",
+            "use",
+            "value"
+          ]
+        },
+        {
+          "skill_id": "delivery-memory",
+          "score": 3,
+          "matched_terms": [
             "delivery",
             "evidence",
-            "gates",
-            "into"
-          ]
-        },
-        {
-          "skill_id": "integration-deployment",
-          "score": 3,
-          "matched_terms": [
-            "architecture",
-            "model",
-            "operating"
-          ]
-        },
-        {
-          "skill_id": "logistics-mdg",
-          "score": 3,
-          "matched_terms": [
-            "governance",
-            "model",
-            "operating"
+            "one"
           ]
         }
       ]
@@ -2748,31 +2748,28 @@
       "reason": "",
       "suggested_skills": [
         {
-          "skill_id": "lead-readiness",
-          "score": 4,
+          "skill_id": "ai-security",
+          "score": 3,
           "matched_terms": [
+            "access",
             "human",
-            "not",
-            "review",
-            "stakeholders"
+            "security"
           ]
         },
         {
-          "skill_id": "delivery-cicd",
-          "score": 3,
+          "skill_id": "agent-skill-evaluation",
+          "score": 2,
           "matched_terms": [
-            "how",
-            "human",
-            "review"
+            "discovery",
+            "engineering"
           ]
         },
         {
-          "skill_id": "lead-team",
-          "score": 3,
+          "skill_id": "ai-readiness",
+          "score": 2,
           "matched_terms": [
-            "how",
-            "not",
-            "review"
+            "controls",
+            "process"
           ]
         }
       ]
@@ -3029,7 +3026,7 @@
     {
       "source_file": "labs/enterprise-context/business-ai/index.md",
       "route": "/labs/enterprise-context/business-ai/",
-      "title": "SAP Business AI and AI Platform Landscape — Enterprise Context Lab",
+      "title": "SAP Business AI architecture",
       "state": "needs_decision",
       "career_impact": "undeclared",
       "skills": [],
@@ -3172,7 +3169,7 @@
     {
       "source_file": "labs/enterprise-context/data-governance/index.md",
       "route": "/labs/enterprise-context/data-governance/",
-      "title": "Data, Master Data and Governance — Enterprise Context Lab",
+      "title": "Data governance in SAP",
       "state": "mapped",
       "career_impact": "undeclared",
       "skills": [
@@ -4268,7 +4265,7 @@
     {
       "source_file": "labs/enterprise-context/experience-platforms/index.md",
       "route": "/labs/enterprise-context/experience-platforms/",
-      "title": "Experience Platforms — Enterprise Context Lab",
+      "title": "Experience platforms in an SAP landscape",
       "state": "mapped",
       "career_impact": "mapped",
       "skills": [
@@ -4280,7 +4277,7 @@
     {
       "source_file": "labs/enterprise-context/experience-platforms/sap-build-work-zone/index.md",
       "route": "/labs/enterprise-context/experience-platforms/sap-build-work-zone/",
-      "title": "SAP Build Work Zone — Enterprise Context Lab",
+      "title": "SAP Build Work Zone for enterprise applications",
       "state": "mapped",
       "career_impact": "mapped",
       "skills": [
@@ -4361,39 +4358,44 @@
     {
       "source_file": "labs/enterprise-context/index.md",
       "route": "/labs/enterprise-context/",
-      "title": "Enterprise Context Lab — Process, Data, Rules and AI Reasoning",
+      "title": "SAP logistics, master data and integration",
       "state": "needs_decision",
       "career_impact": "undeclared",
       "skills": [],
       "reason": "",
       "suggested_skills": [
         {
-          "skill_id": "integration-ownership",
-          "score": 4,
+          "skill_id": "sales-o2c",
+          "score": 8,
           "matched_terms": [
-            "architecture",
+            "business",
+            "customer",
             "data",
-            "integration",
+            "documents",
+            "index",
             "logistics"
           ]
         },
         {
-          "skill_id": "sales-o2c",
-          "score": 4,
+          "skill_id": "integration-ownership",
+          "score": 5,
           "matched_terms": [
+            "business",
             "data",
-            "index",
+            "integration",
             "logistics",
-            "processes"
+            "outcome"
           ]
         },
         {
-          "skill_id": "delivery-testing",
-          "score": 3,
+          "skill_id": "logistics-master-data",
+          "score": 5,
           "matched_terms": [
+            "business",
             "data",
-            "process",
-            "tests"
+            "master",
+            "material",
+            "sales"
           ]
         }
       ]
@@ -4498,7 +4500,7 @@
     {
       "source_file": "labs/enterprise-context/integrations/drf/index.md",
       "route": "/labs/enterprise-context/integrations/drf/",
-      "title": "SAP DRF — Data Replication Framework",
+      "title": "Replicating SAP master data with DRF",
       "state": "mapped",
       "career_impact": "mapped",
       "skills": [
@@ -4524,7 +4526,7 @@
     {
       "source_file": "labs/enterprise-context/integrations/index.md",
       "route": "/labs/enterprise-context/integrations/",
-      "title": "SAP Integration Architecture — Logistics, Events and Data Distribution",
+      "title": "SAP enterprise integration patterns",
       "state": "mapped",
       "career_impact": "undeclared",
       "skills": [
@@ -5426,7 +5428,7 @@
     {
       "source_file": "labs/enterprise-context/mdg/consolidation/index.md",
       "route": "/labs/enterprise-context/mdg/consolidation/",
-      "title": "SAP MDG Consolidation & Golden Record — Enterprise Context Lab",
+      "title": "Consolidation and the golden record in SAP MDG",
       "state": "mapped",
       "career_impact": "mapped",
       "skills": [
@@ -5610,7 +5612,7 @@
     {
       "source_file": "labs/enterprise-context/mdg/domains/business-partner/index.md",
       "route": "/labs/enterprise-context/mdg/domains/business-partner/",
-      "title": "SAP MDG Business Partner, Customer & Supplier — Enterprise Context Lab",
+      "title": "Governing customers and suppliers in SAP MDG",
       "state": "mapped",
       "career_impact": "mapped",
       "skills": [
@@ -5773,7 +5775,7 @@
     {
       "source_file": "labs/enterprise-context/mdg/governance-engine/index.md",
       "route": "/labs/enterprise-context/mdg/governance-engine/",
-      "title": "SAP MDG Governance Engine — Enterprise Context Lab",
+      "title": "Change requests and approval workflows in SAP MDG",
       "state": "mapped",
       "career_impact": "mapped",
       "skills": [
@@ -6202,7 +6204,7 @@
     {
       "source_file": "labs/enterprise-context/mdg/replication/index.md",
       "route": "/labs/enterprise-context/mdg/replication/",
-      "title": "SAP MDG Replication & Distribution — Enterprise Context Lab",
+      "title": "Replicating and distributing master data in SAP MDG",
       "state": "mapped",
       "career_impact": "mapped",
       "skills": [
@@ -6428,7 +6430,7 @@
     {
       "source_file": "labs/enterprise-context/performance/index.md",
       "route": "/labs/enterprise-context/performance/",
-      "title": "SAP Performance and Technical Operations — Practical S/4HANA Troubleshooting",
+      "title": "Diagnosing performance in SAP S/4HANA",
       "state": "mapped",
       "career_impact": "mapped",
       "skills": [
@@ -6615,7 +6617,7 @@
     {
       "source_file": "labs/enterprise-context/procurement/material-valuation/index.md",
       "route": "/labs/enterprise-context/procurement/material-valuation/",
-      "title": "Material Valuation in Procurement — Standard Price, Moving Average Price and FI Postings",
+      "title": "SAP material valuation in procurement and FI",
       "state": "mapped",
       "career_impact": "mapped",
       "skills": [
@@ -6627,7 +6629,7 @@
     {
       "source_file": "labs/enterprise-context/procurement/mrp2-procurement-controls/index.md",
       "route": "/labs/enterprise-context/procurement/mrp2-procurement-controls/",
-      "title": "SAP MRP 2 — Procurement Types, Special Procurement and Storage Locations",
+      "title": "SAP MRP 2 procurement types and storage locations",
       "state": "mapped",
       "career_impact": "mapped",
       "skills": [
@@ -6736,7 +6738,7 @@
     {
       "source_file": "labs/enterprise-context/procurement/tax-code-determination/index.md",
       "route": "/labs/enterprise-context/procurement/tax-code-determination/",
-      "title": "Tax Code Determination in Purchasing & Invoice Receipt — SAP S/4HANA MM",
+      "title": "Tax code determination in SAP purchasing and invoice receipt",
       "state": "needs_decision",
       "career_impact": "undeclared",
       "skills": [],
@@ -6753,20 +6755,19 @@
           ]
         },
         {
-          "skill_id": "integration-patterns",
-          "score": 3,
+          "skill_id": "logistics-production-quality",
+          "score": 2,
           "matched_terms": [
-            "guide",
-            "integration",
-            "practical"
+            "procurement",
+            "trace"
           ]
         },
         {
-          "skill_id": "delivery-testing",
+          "skill_id": "sales-shipping",
           "score": 2,
           "matched_terms": [
-            "code",
-            "testing"
+            "order",
+            "trace"
           ]
         }
       ]
@@ -6809,7 +6810,7 @@
     {
       "source_file": "labs/enterprise-context/release-readiness/index.md",
       "route": "/labs/enterprise-context/release-readiness/",
-      "title": "SAP S/4HANA 2025 Release Readiness Playbook",
+      "title": "Checking feature availability in SAP S/4HANA 2025",
       "state": "needs_decision",
       "career_impact": "undeclared",
       "skills": [],
@@ -6825,19 +6826,19 @@
           ]
         },
         {
-          "skill_id": "ai-evaluation",
+          "skill_id": "integration-ownership",
           "score": 2,
           "matched_terms": [
-            "readiness",
-            "release"
+            "integration",
+            "logistics"
           ]
         },
         {
-          "skill_id": "delivery-lifecycle",
+          "skill_id": "integration-patterns",
           "score": 2,
           "matched_terms": [
-            "design",
-            "release"
+            "integration",
+            "practical"
           ]
         }
       ]
@@ -7202,7 +7203,7 @@
     {
       "source_file": "labs/enterprise-context/testing/index.md",
       "route": "/labs/enterprise-context/testing/",
-      "title": "SAP Testing Strategy for S/4HANA Delivery",
+      "title": "Testing an SAP S/4HANA change",
       "state": "mapped",
       "career_impact": "mapped",
       "skills": [
@@ -7319,36 +7320,39 @@
     {
       "source_file": "labs/index.md",
       "route": "/labs/",
-      "title": "Labs — SAP Enterprise, Assurance, AI, Interview and Assessment",
+      "title": "SAP and AI learning labs",
       "state": "needs_decision",
       "career_impact": "undeclared",
       "skills": [],
       "reason": "",
       "suggested_skills": [
         {
-          "skill_id": "integration-patterns",
-          "score": 3,
-          "matched_terms": [
-            "business",
-            "operational",
-            "practical"
-          ]
-        },
-        {
           "skill_id": "sales-o2c",
-          "score": 3,
+          "score": 5,
           "matched_terms": [
             "assessment",
-            "business",
-            "index"
+            "data",
+            "index",
+            "logistics",
+            "master"
           ]
         },
         {
           "skill_id": "delivery-ams",
-          "score": 2,
+          "score": 3,
           "matched_terms": [
-            "operational",
-            "practice"
+            "diagnosis",
+            "integration",
+            "learning"
+          ]
+        },
+        {
+          "skill_id": "integration-ownership",
+          "score": 3,
+          "matched_terms": [
+            "data",
+            "integration",
+            "logistics"
           ]
         }
       ]
@@ -7447,37 +7451,40 @@
     {
       "source_file": "labs/interview-readiness/index.md",
       "route": "/labs/interview-readiness/",
-      "title": "SAP Lead Interview Readiness — Practical Preparation Lab",
+      "title": "SAP Lead interview preparation",
       "state": "needs_decision",
       "career_impact": "undeclared",
       "skills": [],
       "reason": "",
       "suggested_skills": [
         {
-          "skill_id": "delivery-ams",
-          "score": 3,
-          "matched_terms": [
-            "delivery",
-            "integration",
-            "practice"
-          ]
-        },
-        {
-          "skill_id": "logistics-tm",
-          "score": 3,
-          "matched_terms": [
-            "delivery",
-            "logistics",
-            "sales"
-          ]
-        },
-        {
           "skill_id": "sales-o2c",
-          "score": 3,
+          "score": 5,
           "matched_terms": [
+            "data",
+            "explain",
             "index",
             "logistics",
-            "sales"
+            "one"
+          ]
+        },
+        {
+          "skill_id": "integration-ownership",
+          "score": 4,
+          "matched_terms": [
+            "data",
+            "decision",
+            "integration",
+            "logistics"
+          ]
+        },
+        {
+          "skill_id": "integration-patterns",
+          "score": 3,
+          "matched_terms": [
+            "decision",
+            "explain",
+            "integration"
           ]
         }
       ]
@@ -7624,7 +7631,7 @@
     {
       "source_file": "labs/interview-readiness/roadmap/index.md",
       "route": "/labs/interview-readiness/roadmap/",
-      "title": "SAP Lead Career Roadmap — Skills, Labs, Evidence, Practice",
+      "title": "SAP interview study roadmap",
       "state": "needs_decision",
       "career_impact": "undeclared",
       "skills": [],

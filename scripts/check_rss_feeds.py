@@ -144,6 +144,17 @@ def atom_entry_urls(root: ET.Element) -> set[str]:
     return urls
 
 
+def atom_updated(element: ET.Element, label: str) -> datetime:
+    value = text(element.find(f"{{{ATOM_NS}}}updated"))
+    try:
+        stamp = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        fail(f"invalid Atom update in {label}: {value!r}")
+    if stamp.tzinfo is None:
+        fail(f"Atom update has no timezone in {label}: {value!r}")
+    return stamp
+
+
 def validate_atom(site_dir: Path, trusted_blogs: set[str]) -> tuple[int, int]:
     root_feed = read_xml(site_dir / "feed.xml")
     blog_feed = read_xml(site_dir / "blog/feed.xml")
@@ -152,10 +163,11 @@ def validate_atom(site_dir: Path, trusted_blogs: set[str]) -> tuple[int, int]:
         fail("rendered feed.xml is not an Atom feed")
     if blog_feed.tag != expected_tag:
         fail("rendered blog/feed.xml is not an Atom feed")
-    if not text(root_feed.find(f"{{{ATOM_NS}}}updated")):
-        fail("primary Atom feed has no source-backed updated timestamp")
-    if not text(blog_feed.find(f"{{{ATOM_NS}}}updated")):
-        fail("blog Atom feed has no source-backed updated timestamp")
+    for label, feed in (("feed.xml", root_feed), ("blog/feed.xml", blog_feed)):
+        feed_time = atom_updated(feed, label)
+        for entry in feed.findall(f"{{{ATOM_NS}}}entry"):
+            if atom_updated(entry, label) > feed_time:
+                fail(f"{label} is dated earlier than one of its entries")
 
     root_blog_urls = atom_entry_urls(root_feed)
     blog_urls = atom_entry_urls(blog_feed)

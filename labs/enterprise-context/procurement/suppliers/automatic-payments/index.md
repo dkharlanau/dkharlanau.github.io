@@ -39,20 +39,19 @@ semantic_links:
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/enterprise-context/">Enterprise Context</a></li><li><a href="/labs/enterprise-context/procurement/">Procurement</a></li><li><a href="/labs/enterprise-context/procurement/suppliers/">Suppliers</a></li><li aria-current="page">Automatic Payments</li></ol></nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Supplier cluster / 02</p>
-      <h1>F110 is a decision pipeline,<br />not a payment button.</h1>
+
+      <h1>F110 is a decision pipeline, not a payment button.</h1>
       <p>The payment program selects open items, groups them, chooses payment and bank data, posts the payment result, and provides the data for payment media. A strong diagnosis identifies which decision failed.</p>
       <a class="research-canvas__button" href="#flow">Trace the run <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Automatic payment model">
-      <p>Payment run</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Select</strong><small>Which items?</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Decide</strong><small>How and from which bank?</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Post</strong><small>What accounting state?</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Payment run</summary>
+      <div class="research-canvas__signal-line"><strong>Select</strong><small>Which items?</small></div>
+      <div class="research-canvas__signal-line"><strong>Decide</strong><small>How and from which bank?</small></div>
+      <div class="research-canvas__signal-line"><strong>Post</strong><small>What accounting state?</small></div>
       <em>Classic F110 and Fiori F0770 express the same business problem through different user experiences.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>

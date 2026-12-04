@@ -1,7 +1,7 @@
 ---
 layout: blog
-title: "How to Automate SAP Regression Testing Without Creating False Confidence"
-description: "login; - application availability; - standard order creation; - a successful delivery scenario; - several technical interfaces."
+title: "Building a regression test suite for SAP"
+description: "Design a regression suite around business outcomes, exceptions and downstream documents. Assess what a successful SAP test run actually covers."
 slug: how-to-automate-sap-regression-testing-without-creating-false-confidence
 permalink: /blog/how-to-automate-sap-regression-testing-without-creating-false-confidence/
 date: 2026-07-17
@@ -12,105 +12,25 @@ tags:
   - sap-automation
   - automation
 canonical_url: https://dkharlanau.github.io/blog/how-to-automate-sap-regression-testing-without-creating-false-confidence/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+last_modified_at: 2026-12-03
+last_reviewed: 2026-12-03
+robots: index,follow
+sitemap: true
 reading_time_minutes: 23
 migration_sequence: 18
 migration_date_decision: "No reliable original publication date was present; date records the 2026-07-17 integration."
 related_articles:
   - /blog/where-automation-actually-makes-sense-in-sap-ams/
   - /blog/the-safest-sap-support-tasks-to-automate-first/
+reading_sections:
+  - {label: "4. End-to-end process testing", id: "4-end-to-end-process-testing"}
+  - {label: "Green should have a strict meaning", id: "green-should-have-a-strict-meaning"}
+  - {label: "Build a minimum critical-path suite", id: "build-a-minimum-critical-path-suite"}
+  - {label: "SAP regression-test automation checklist", id: "sap-regression-test-automation-checklist"}
+  - {label: "Product documentation", id: "sources-and-further-reading"}
 ---
-
-## On this page
-
-- [Automated execution is not automated assurance](#automated-execution-is-not-automated-assurance)
-- [Why SAP regression testing is difficult](#why-sap-regression-testing-is-difficult)
-- [The wrong goal: maximum automation percentage](#the-wrong-goal-maximum-automation-percentage)
-- [Start from business risk, not the test tool](#start-from-business-risk-not-the-test-tool)
-- [What should be automated first](#what-should-be-automated-first)
-- [What should not be automated first](#what-should-not-be-automated-first)
-- [Separate five types of SAP testing](#separate-five-types-of-sap-testing)
-- [1. Component testing](#1-component-testing)
-- [2. Application testing](#2-application-testing)
-- [3. Integration testing](#3-integration-testing)
-- [4. End-to-end process testing](#4-end-to-end-process-testing)
-- [5. Business acceptance and exploratory testing](#5-business-acceptance-and-exploratory-testing)
-- [Build a testing pyramid for SAP](#build-a-testing-pyramid-for-sap)
-- [SAP Cloud ALM as the orchestration layer](#sap-cloud-alm-as-the-orchestration-layer)
-- [Every automated test needs a purpose](#every-automated-test-needs-a-purpose)
-- [Link tests to business processes](#link-tests-to-business-processes)
-- [Link tests to changes](#link-tests-to-changes)
-- [Test the complete service after distributed changes](#test-the-complete-service-after-distributed-changes)
-- [Test data is usually the real constraint](#test-data-is-usually-the-real-constraint)
-- [A test data strategy should answer](#a-test-data-strategy-should-answer)
-- [Prefer controlled test-data creation](#prefer-controlled-test-data-creation)
-- [Do not copy production data without governance](#do-not-copy-production-data-without-governance)
-- [Flaky tests destroy trust](#flaky-tests-destroy-trust)
-- [Do not use automatic rerun as the main flakiness strategy](#do-not-use-automatic-rerun-as-the-main-flakiness-strategy)
-- [Classify failed tests before blocking a release](#classify-failed-tests-before-blocking-a-release)
-- [Use AI around testing, not as the only test oracle](#use-ai-around-testing-not-as-the-only-test-oracle)
-- [Generated tests still need review](#generated-tests-still-need-review)
-- [Test the negative path](#test-the-negative-path)
-- [Test recovery, not only normal processing](#test-recovery-not-only-normal-processing)
-- [Test observability](#test-observability)
-- [Test automation itself needs monitoring](#test-automation-itself-needs-monitoring)
-- [Green should have a strict meaning](#green-should-have-a-strict-meaning)
-- [Define release gates before execution](#define-release-gates-before-execution)
-- [Not every failed test should block a release](#not-every-failed-test-should-block-a-release)
-- [Build a minimum critical-path suite](#build-a-minimum-critical-path-suite)
-- [Add local and exception coverage deliberately](#add-local-and-exception-coverage-deliberately)
-- [Use production evidence to improve the suite](#use-production-evidence-to-improve-the-suite)
-- [Every test has lifecycle cost](#every-test-has-lifecycle-cost)
-- [Retire obsolete tests](#retire-obsolete-tests)
-- [A practical automation architecture](#a-practical-automation-architecture)
-- [1. Process and requirement layer](#1-process-and-requirement-layer)
-- [2. Change layer](#2-change-layer)
-- [3. Test management layer](#3-test-management-layer)
-- [4. Automation-provider layer](#4-automation-provider-layer)
-- [5. Test data layer](#5-test-data-layer)
-- [6. Evidence and quality layer](#6-evidence-and-quality-layer)
-- [7. Release-control layer](#7-release-control-layer)
-- [A practical rollout sequence](#a-practical-rollout-sequence)
-- [Phase 1: Inventory and remove noise](#phase-1-inventory-and-remove-noise)
-- [Phase 2: Define critical business services](#phase-2-define-critical-business-services)
-- [Phase 3: Create a small trusted suite](#phase-3-create-a-small-trusted-suite)
-- [Phase 4: Build test data management](#phase-4-build-test-data-management)
-- [Phase 5: Connect tests to requirements and changes](#phase-5-connect-tests-to-requirements-and-changes)
-- [Phase 6: Add integration and negative scenarios](#phase-6-add-integration-and-negative-scenarios)
-- [Phase 7: Introduce release gates](#phase-7-introduce-release-gates)
-- [Phase 8: Add AI assistance](#phase-8-add-ai-assistance)
-- [Phase 9: Learn from production](#phase-9-learn-from-production)
-- [A strong first pilot](#a-strong-first-pilot)
-- [Metrics that matter](#metrics-that-matter)
-- [Risk coverage](#risk-coverage)
-- [Change coverage](#change-coverage)
-- [Critical-path pass rate](#critical-path-pass-rate)
-- [Test stability](#test-stability)
-- [Flaky-test rate](#flaky-test-rate)
-- [False-confidence incidents](#false-confidence-incidents)
-- [Defect-detection lead time](#defect-detection-lead-time)
-- [Maintenance effort](#maintenance-effort)
-- [Test-data failure rate](#test-data-failure-rate)
-- [Not-executed rate](#not-executed-rate)
-- [Business verification rate](#business-verification-rate)
-- [Common mistakes](#common-mistakes)
-- [Mistake 1: Automating the current manual library without review](#mistake-1-automating-the-current-manual-library-without-review)
-- [Mistake 2: Measuring script count](#mistake-2-measuring-script-count)
-- [Mistake 3: Using one permanent test record](#mistake-3-using-one-permanent-test-record)
-- [Mistake 4: Testing only the happy path](#mistake-4-testing-only-the-happy-path)
-- [Mistake 5: Treating rerun success as a normal pass](#mistake-5-treating-rerun-success-as-a-normal-pass)
-- [Mistake 6: Testing screens instead of business outcomes](#mistake-6-testing-screens-instead-of-business-outcomes)
-- [Mistake 7: Ignoring integration and external systems](#mistake-7-ignoring-integration-and-external-systems)
-- [Mistake 8: Allowing AI to define the expected result alone](#mistake-8-allowing-ai-to-define-the-expected-result-alone)
-- [Mistake 9: Treating not executed as passed](#mistake-9-treating-not-executed-as-passed)
-- [Mistake 10: Keeping every test forever](#mistake-10-keeping-every-test-forever)
-- [Questions managers should ask](#questions-managers-should-ask)
-- [The goal is trusted evidence](#the-goal-is-trusted-evidence)
-- [SAP regression-test automation checklist](#sap-regression-test-automation-checklist)
-- [Sources and further reading](#sources-and-further-reading)
 
 A company runs 1,500 automated tests before an SAP release.
 
@@ -1379,18 +1299,7 @@ It is also what allows SAP automation to support faster change without turning e
 
 ## Sources and further reading
 
-SAP Cloud ALM for Implementation currently supports test planning and orchestration for manual and automated test cases, integration with multiple test-automation providers, SAP-delivered test cases, defect management and open APIs. It also supports traceability from processes and requirements through testing and production deployment.
 
-SAP positions SAP Cloud ALM as the central entry point for guided implementation and highly automated operations. SAP lists central test orchestration, consistent deployment and end-to-end traceability among its implementation benefits and connects test automation with faster time to market.
+- [SAP Cloud ALM for Implementation](https://support.sap.com/en/alm/sap-cloud-alm/implementation.html)
 
-Recent research using SAP HANA industrial test data highlights the operational problem of flaky tests and shows that concurrency and external dependencies can be important causes. The research also warns that high classification accuracy has limited practical value when results do not provide actionable correction guidance.
-
-*Reviewed: July 2026. SAP Cloud ALM test capabilities, supported automation providers, APIs and commercial terms can change. Testing strategies and release gates should be validated against current SAP documentation, actual landscape dependencies and business-control requirements.*
-
-## Continue exploring
-
-- [Where Automation Actually Makes Sense in SAP AMS](/blog/where-automation-actually-makes-sense-in-sap-ams/)
-- [Knowledge Atlas](/atlas/)
-- [SAP services](/services/)
-- Previous in the migration: [How to Automate SAP Master Data Exception Handling Without Automating Bad Decisions](/blog/how-to-automate-sap-master-data-exception-handling-without-automating/)
-- Next in the migration: [How to Automate SAP Release Readiness and Post-Deployment Validation Without Automating the Go-Live Decision](/blog/how-to-automate-sap-release-readiness-and-post-deployment-validation/)
+*Product scope, July 2026. SAP Cloud ALM test capabilities, supported automation providers, APIs and commercial terms can change. Testing strategies and release gates should be validated against current SAP documentation, actual landscape dependencies and business-control requirements.*

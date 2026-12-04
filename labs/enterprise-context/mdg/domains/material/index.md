@@ -7,7 +7,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-09-03
+last_modified_at: 2026-12-03
 last_reviewed: 2026-09-03
 publication_wave: "sap-mdg-review-2026-09"
 review_method: "SAP S/4HANA 2025 FPS01 MDG Material primary sources + organizational-grain review"
@@ -24,6 +24,11 @@ tags: [sap, mdg, material, product, logistics, data-model]
 source_links:
   - title: "SAP MDG Material Data Model — S/4HANA 2025 FPS01"
     url: "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d52de87aa0d4fb6a90924720a5b0549/2a500de376504b4386a04d1085a52f22.html"
+lab_contents:
+  - {id: how-i-would-build-it, label: "How I would build it"}
+  - {id: model-smell-checklist, label: "Model smell checklist"}
+  - {id: assessment-answer-shape, label: "Assessment answer shape"}
+  - {id: go-deeper, label: "Go deeper"}
 # ai-discovery-managed:start
 primary_topic: "sap-mdg"
 ai_sidecar: "/ai/pages/labs--enterprise-context--mdg--domains--material.json"
@@ -35,13 +40,13 @@ semantic_links:
     title: "SAP Master Data Governance — Enterprise Context Lab"
     url: "/labs/enterprise-context/mdg/"
   - type: "same_domain"
-    title: "Data, Master Data and Governance — Enterprise Context Lab"
+    title: "Data governance in SAP"
     url: "/labs/enterprise-context/data-governance/"
   - type: "same_domain"
     title: "SAP MDG Lead Assessment Drills — Enterprise Context Lab"
     url: "/labs/enterprise-context/mdg/assessment/"
   - type: "same_domain"
-    title: "SAP MDG Consolidation & Golden Record — Enterprise Context Lab"
+    title: "Consolidation and the golden record in SAP MDG"
     url: "/labs/enterprise-context/mdg/consolidation/"
   - type: "same_domain"
     title: "SAP MDG Matching & Survivorship — Enterprise Context Lab"
@@ -51,6 +56,8 @@ semantic_links:
 # SAP MDG Material Domain
 
 The useful mental model is not “Material has many views”. It is **one business identity with several organizational grains**.
+
+{% include lab-contents.html %}
 
 ```text
 Material
@@ -70,6 +77,8 @@ Material
 ```
 
 SAP documents the MDG-M model as based on the ERP material master and includes basic material data plus dependent entity types for plant, sales, purchasing, valuation, units, classification and other material attributes. The exact supported entities and features depend on the S/4HANA/MDG release and selected scope. [SAP Help: MDG Material data model](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d52de87aa0d4fb6a90924720a5b0549/2a500de376504b4386a04d1085a52f22.html).
+
+A plant extension depends on the material already having a global identity. When a second plant needs a different MRP controller, keep the same material and verify the planning value for that plant.
 
 ## How I would build it
 

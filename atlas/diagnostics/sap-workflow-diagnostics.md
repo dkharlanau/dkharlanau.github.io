@@ -23,7 +23,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -40,14 +39,6 @@ sitemap: false
     <p class="note-subtitle">A first-pass structure for finding why workflow items are stuck, routed to the wrong agent, or missed their deadlines.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Workflow operations</dd></div>
-      <div><dt>SAP area</dt><dd>Workflow (SWF_* )</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex, review candidate</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <h2>Core idea</h2>
@@ -131,6 +122,15 @@ sitemap: false
     <h2>Boundaries and non-goals</h2>
     <p>This page is a diagnostic frame for workflow runtime issues, not a guide to workflow design or SAP Business Workplace configuration. It does not cover complex custom binding logic, BRF+ rules, or HR organizational management redesign.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Workflow operations</dd></div>
+      <div><dt>SAP area</dt><dd>Workflow (SWF_* )</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   {% include atlas/author-block.html %}
   {% include atlas/disclaimer.html %}

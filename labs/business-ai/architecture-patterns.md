@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "AI Architecture Patterns — From Reusable Shapes to First-Pass Blueprints"
+title: "Choosing an AI architecture for a business workflow"
 description: "A practical framework for choosing a simple AI solution shape, separating patterns from capabilities and controls, and turning it into a first-pass enterprise blueprint."
 permalink: /labs/business-ai/architecture-patterns/
 status: reviewed
@@ -44,22 +44,22 @@ primary_topic: "business-ai"
 ai_sidecar: "/ai/pages/labs--business-ai--architecture-patterns.json"
 semantic_links:
   - type: "same_domain"
-    title: "AI Model Selection — Model Classes, Context, Latency, Cost and Evals"
+    title: "Choosing an AI model for a business workflow"
     url: "/labs/business-ai/model-selection/"
   - type: "same_domain"
-    title: "AI Platform Building Blocks — Capability Roles, Minimum Set and Control Boundaries"
+    title: "Building an AI platform for a business workflow"
     url: "/labs/business-ai/platform-building-blocks/"
   - type: "parent_context"
     title: "Business AI Lab — Processes, Patterns, Technologies, Evidence"
     url: "/labs/business-ai/"
   - type: "same_domain"
-    title: "Business AI Glossary — Plain Language for Discovery, Architecture, Governance and Delivery"
+    title: "Business AI glossary"
     url: "/labs/business-ai/glossary/"
   - type: "same_domain"
-    title: "Document-to-ERP AI Pilot — From PDF to Controlled Transaction"
+    title: "From a supplier PDF to an ERP transaction"
     url: "/labs/business-ai/document-to-erp-ai/"
   - type: "same_domain"
-    title: "ERP Agent Gateway Pilot — Safe AI Tool Access to Enterprise Systems"
+    title: "Controlling access to ERP tools for AI agents"
     url: "/labs/business-ai/erp-agent-gateway/"
 # ai-discovery-managed:end
 ---
@@ -68,21 +68,20 @@ semantic_links:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Business AI / architecture patterns</p>
-      <h1>Choose the smallest shape<br />that solves the workflow.</h1>
+
+      <h1>Choosing an AI architecture for a business workflow</h1>
       <p>An AI architecture pattern is a reusable arrangement of model reasoning, business context, tools, workflow logic, and control points. It helps us decide how a solution should behave before we commit to products, APIs, deployment details, or a final security design.</p>
       <a class="research-canvas__button" href="#pattern-levels">Follow the architecture model <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Architecture reasoning sequence">
-      <p>Architecture reasoning</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Work</strong><small>What must happen?</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Pattern</strong><small>What solution shape fits?</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Boundary</strong><small>What may it know and do?</small></div>
-      <div class="research-canvas__signal-line"><span>04</span><strong>Proof</strong><small>What still needs validation?</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Architecture reasoning</summary>
+      <div class="research-canvas__signal-line"><strong>Work</strong><small>What must happen?</small></div>
+      <div class="research-canvas__signal-line"><strong>Pattern</strong><small>What solution shape fits?</small></div>
+      <div class="research-canvas__signal-line"><strong>Boundary</strong><small>What may it know and do?</small></div>
+      <div class="research-canvas__signal-line"><strong>Proof</strong><small>What still needs validation?</small></div>
       <em>Complexity should be earned by the workflow.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>

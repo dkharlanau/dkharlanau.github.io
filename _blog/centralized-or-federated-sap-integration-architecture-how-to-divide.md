@@ -1,11 +1,11 @@
 ---
 layout: blog
-title: "Centralized or Federated SAP Integration Architecture: How to Divide Ownership Without Creating Chaos"
-description: "A practical operating model for deciding which SAP integration responsibilities belong centrally and which should stay with business domains."
+title: "Who owns an SAP integration platform?"
+description: "Divide responsibility for SAP integration standards, platform operations and business mappings between a central team and the domains it supports."
 slug: centralized-or-federated-sap-integration-architecture-how-to-divide
 permalink: /blog/centralized-or-federated-sap-integration-architecture-how-to-divide/
 date: 2026-07-17
-last_modified_at: 2026-08-14
+last_modified_at: 2026-12-03
 author: "Dzmitryi Kharlanau"
 language: en
 category: "SAP integration architecture"
@@ -14,132 +14,26 @@ tags:
   - integration
   - sap-architecture
 canonical_url: https://dkharlanau.github.io/blog/centralized-or-federated-sap-integration-architecture-how-to-divide/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+last_reviewed: 2026-12-03
+robots: index,follow
+sitemap: true
 reading_time_minutes: 29
 migration_sequence: 30
 migration_date_decision: "No reliable original publication date was present; date records the 2026-07-17 integration."
 related_articles:
   - /blog/modern-sap-integrations-how-to-choose-between-apis-events-files-queues/
   - /blog/where-should-mapping-logic-live-in-modern-sap-integrations/
+reading_sections:
+  - {label: "6. Business reconciliation", id: "6-business-reconciliation"}
+  - {label: "Domain contracts should be treated as products", id: "domain-contracts-should-be-treated-as-products"}
+  - {label: "A practical responsibility matrix", id: "a-practical-responsibility-matrix"}
+  - {label: "Federated SAP integration architecture checklist", id: "federated-sap-integration-architecture-checklist"}
+  - {label: "Product documentation", id: "sources-and-further-reading"}
 ---
 
-## On this page
-
-- [Integration architecture has two different problems](#integration-architecture-has-two-different-problems)
-- [Centralized runtime is not centralized architecture](#centralized-runtime-is-not-centralized-architecture)
-- [The platform team should own the integration control plane](#the-platform-team-should-own-the-integration-control-plane)
-- [Domains should own the integration products](#domains-should-own-the-integration-products)
-- [A federated model is not unrestricted decentralization](#a-federated-model-is-not-unrestricted-decentralization)
-- [What should normally be centralized](#what-should-normally-be-centralized)
-- [1. Platform selection and lifecycle](#1-platform-selection-and-lifecycle)
-- [2. Identity and security foundations](#2-identity-and-security-foundations)
-- [3. Development and deployment standards](#3-development-and-deployment-standards)
-- [4. Common observability](#4-common-observability)
-- [5. Integration catalogues](#5-integration-catalogues)
-- [6. Approved architecture patterns](#6-approved-architecture-patterns)
-- [7. Shared technical components](#7-shared-technical-components)
-- [What should normally be federated](#what-should-normally-be-federated)
-- [1. Business semantics](#1-business-semantics)
-- [2. API product ownership](#2-api-product-ownership)
-- [3. Event ownership](#3-event-ownership)
-- [4. Mapping semantics](#4-mapping-semantics)
-- [5. Business error handling](#5-business-error-handling)
-- [6. Business reconciliation](#6-business-reconciliation)
-- [The hardest responsibility: end-to-end process ownership](#the-hardest-responsibility-end-to-end-process-ownership)
-- [Platform ownership, domain ownership and process ownership are different](#platform-ownership-domain-ownership-and-process-ownership-are-different)
-- [Build a platform team, not an integration factory](#build-a-platform-team-not-an-integration-factory)
-- [Self-service requires stronger controls, not fewer controls](#self-service-requires-stronger-controls-not-fewer-controls)
-- [Use a paved road](#use-a-paved-road)
-- [Do not centralize every mapping](#do-not-centralize-every-mapping)
-- [A central canonical model is not a substitute for federation](#a-central-canonical-model-is-not-a-substitute-for-federation)
-- [Domain contracts should be treated as products](#domain-contracts-should-be-treated-as-products)
-- [API governance should not become approval theatre](#api-governance-should-not-become-approval-theatre)
-- [Event governance needs consumer transparency](#event-governance-needs-consumer-transparency)
-- [Separate event infrastructure from event ownership](#separate-event-infrastructure-from-event-ownership)
-- [Integration engineering should become a distributed capability](#integration-engineering-should-become-a-distributed-capability)
-- [Create an integration community of practice](#create-an-integration-community-of-practice)
-- [Architecture governance needs decision rights](#architecture-governance-needs-decision-rights)
-- [Local autonomy needs defined limits](#local-autonomy-needs-defined-limits)
-- [Do not force local requirements into the global core](#do-not-force-local-requirements-into-the-global-core)
-- [Funding determines architecture behaviour](#funding-determines-architecture-behaviour)
-- [Chargeback models can create bad incentives](#chargeback-models-can-create-bad-incentives)
-- [Measure total integration cost](#measure-total-integration-cost)
-- [The platform team should publish service levels](#the-platform-team-should-publish-service-levels)
-- [Domain teams must publish service expectations too](#domain-teams-must-publish-service-expectations-too)
-- [Centralized monitoring needs distributed response](#centralized-monitoring-needs-distributed-response)
-- [Incidents expose ownership quality](#incidents-expose-ownership-quality)
-- [Replay authority must be distributed carefully](#replay-authority-must-be-distributed-carefully)
-- [AI agents increase the need for federation](#ai-agents-increase-the-need-for-federation)
-- [Do not expose the platform catalogue directly as an agent toolbox](#do-not-expose-the-platform-catalogue-directly-as-an-agent-toolbox)
-- [Federated architecture needs a shared vocabulary](#federated-architecture-needs-a-shared-vocabulary)
-- [Use bounded contexts to manage different meanings](#use-bounded-contexts-to-manage-different-meanings)
-- [Create one architecture decision process](#create-one-architecture-decision-process)
-- [Automate governance evidence](#automate-governance-evidence)
-- [Governance automation cannot assess semantic quality alone](#governance-automation-cannot-assess-semantic-quality-alone)
-- [A reference federated operating model](#a-reference-federated-operating-model)
-- [1. Integration platform team](#1-integration-platform-team)
-- [2. Enterprise integration architecture](#2-enterprise-integration-architecture)
-- [3. Domain integration teams](#3-domain-integration-teams)
-- [4. End-to-end process owners](#4-end-to-end-process-owners)
-- [5. Integration operations](#5-integration-operations)
-- [A practical responsibility matrix](#a-practical-responsibility-matrix)
-- [A strong pilot for federation](#a-strong-pilot-for-federation)
-- [Pilot scope](#pilot-scope)
-- [Platform responsibilities](#platform-responsibilities)
-- [Sales-domain responsibilities](#sales-domain-responsibilities)
-- [Fulfilment responsibilities](#fulfilment-responsibilities)
-- [Process-owner responsibilities](#process-owner-responsibilities)
-- [Architecture responsibilities](#architecture-responsibilities)
-- [Pilot success criteria](#pilot-success-criteria)
-- [How to scale the model](#how-to-scale-the-model)
-- [Phase 1: Define responsibilities](#phase-1-define-responsibilities)
-- [Phase 2: Build the platform paved road](#phase-2-build-the-platform-paved-road)
-- [Phase 3: Select mature domains](#phase-3-select-mature-domains)
-- [Phase 4: Assign API and event owners](#phase-4-assign-api-and-event-owners)
-- [Phase 5: Establish communities of practice](#phase-5-establish-communities-of-practice)
-- [Phase 6: Automate governance checks](#phase-6-automate-governance-checks)
-- [Phase 7: Introduce business reconciliation](#phase-7-introduce-business-reconciliation)
-- [Phase 8: Measure bottlenecks and duplication](#phase-8-measure-bottlenecks-and-duplication)
-- [Phase 9: Adjust decision rights](#phase-9-adjust-decision-rights)
-- [Phase 10: Extend to agent integration](#phase-10-extend-to-agent-integration)
-- [Metrics that reveal whether federation works](#metrics-that-reveal-whether-federation-works)
-- [Central delivery queue time](#central-delivery-queue-time)
-- [Domain-owned contract rate](#domain-owned-contract-rate)
-- [Unknown-owner rate](#unknown-owner-rate)
-- [Reuse without forks](#reuse-without-forks)
-- [Architecture compliance](#architecture-compliance)
-- [Exception volume](#exception-volume)
-- [Consumer onboarding time](#consumer-onboarding-time)
-- [Business-logic duplication](#business-logic-duplication)
-- [Incident transfer rate](#incident-transfer-rate)
-- [End-to-end reconciliation coverage](#end-to-end-reconciliation-coverage)
-- [API version retirement time](#api-version-retirement-time)
-- [Self-service success rate](#self-service-success-rate)
-- [Platform bypass rate](#platform-bypass-rate)
-- [Common mistakes](#common-mistakes)
-- [Mistake 1: Centralizing all integration development](#mistake-1-centralizing-all-integration-development)
-- [Mistake 2: Decentralizing without mandatory controls](#mistake-2-decentralizing-without-mandatory-controls)
-- [Mistake 3: Treating the platform team as the business owner](#mistake-3-treating-the-platform-team-as-the-business-owner)
-- [Mistake 4: Assigning an API owner only on paper](#mistake-4-assigning-an-api-owner-only-on-paper)
-- [Mistake 5: Building self-service without a paved road](#mistake-5-building-self-service-without-a-paved-road)
-- [Mistake 6: Forcing every local requirement into global APIs](#mistake-6-forcing-every-local-requirement-into-global-apis)
-- [Mistake 7: Creating one central mapping team](#mistake-7-creating-one-central-mapping-team)
-- [Mistake 8: Letting domains create private mappings](#mistake-8-letting-domains-create-private-mappings)
-- [Mistake 9: Governing naming but not business behaviour](#mistake-9-governing-naming-but-not-business-behaviour)
-- [Mistake 10: Assuming event consumers are optional because they are loosely coupled](#mistake-10-assuming-event-consumers-are-optional-because-they-are-loosely-coupled)
-- [Mistake 11: Allowing the platform team to replay high-risk transactions independently](#mistake-11-allowing-the-platform-team-to-replay-high-risk-transactions-independently)
-- [Mistake 12: Exposing all enterprise APIs to AI agents](#mistake-12-exposing-all-enterprise-apis-to-ai-agents)
-- [Mistake 13: Measuring the number of integrations delivered](#mistake-13-measuring-the-number-of-integrations-delivered)
-- [Mistake 14: Forgetting the end-to-end process owner](#mistake-14-forgetting-the-end-to-end-process-owner)
-- [Questions managers and architects should ask](#questions-managers-and-architects-should-ask)
-- [The goal is centralized control without centralized meaning](#the-goal-is-centralized-control-without-centralized-meaning)
-- [Federated SAP integration architecture checklist](#federated-sap-integration-architecture-checklist)
-- [Sources and further reading](#sources-and-further-reading)
-
-### My starting position
+## My starting position
 
 I do not treat centralized and federated integration as opposite architecture styles. My default is to centralize the control plane and federate the business meaning. Security baselines, runtime standards, observability, deployment controls, and reusable technical patterns benefit from central ownership. The meaning of a customer event, a pricing rule, a procurement exception, or a reconciliation outcome belongs with the domain that can defend that meaning.
 
@@ -1835,20 +1729,7 @@ That is how integration can scale without becoming either a bottleneck or a new 
 
 ## Sources and further reading
 
-SAP currently positions SAP Integration Suite as a unified integration platform connecting AI agents, applications, data and processes across SAP and third-party environments. Its current scope includes application integration, API lifecycle management, event-driven integration, B2B, centralized governance, real-time monitoring and security.
 
-SAP currently describes API Management as providing enterprise security policies, usage and performance analytics and centralized API governance. Its API lifecycle capabilities also include Developer Hub for discovery and onboarding, Graph as a semantic access layer and governed MCP-server lifecycle management for AI-agent use.
+- [SAP Integration Solution Advisory Methodology](https://help.sap.com/docs/integration-suite/sap-integration-suite/sap-integration-solution-advisory-methodology)
 
-SAP currently presents Integration Assessment as a structured method for evaluating integration readiness and identifying architecture gaps. The SAP Integration Solution Advisory Methodology is positioned as a framework for using reference architectures, development guidelines, standards and governance to create an adaptable integration discipline.
-
-SAP currently describes its event-driven capabilities as supporting asynchronous event distribution, loose coupling, resilient processing and centralized visibility into event flows across hybrid SAP and third-party landscapes.
-
-*Reviewed: July 2026. SAP Integration Suite capabilities, packaging and product scope can change. The operating model should be designed around the organization’s actual domain ownership, skills, regulatory obligations and support structure.*
-
-## Continue exploring
-
-- [Modern SAP Integrations: How to Choose Between APIs, Events, Files, Queues, and Mapping Strategies](/blog/modern-sap-integrations-how-to-choose-between-apis-events-files-queues/)
-- [Knowledge Atlas](/atlas/)
-- [SAP services](/services/)
-- Previous in the migration: [How to Design a Transitional SAP Integration Architecture During an S/4HANA Transformation](/blog/how-to-design-a-transitional-sap-integration-architecture-during-an-s/)
-- Next in the migration: [Why Green Interfaces Still Produce Broken Business Processes: Observability and Reconciliation in SAP Integration Architecture](/blog/why-green-interfaces-still-produce-broken-business-processes/)
+*Product scope, July 2026. SAP Integration Suite capabilities, packaging and product scope can change. The operating model should be designed around the organization’s actual domain ownership, skills, regulatory obligations and support structure.*

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Consumption-Based Planning & Forecasting — SAP S/4HANA MRP"
-description: "Assessment-focused SAP S/4HANA guide to reorder point planning, forecasting, lot sizing, scheduling, MRP Live versus classic MRP, MRP areas, and special procurement."
+description: "Work through consumption-based planning in SAP S/4HANA, from reorder points and forecasting to lot sizing, scheduling and procurement proposals."
 permalink: /labs/enterprise-context/production/consumption-based-planning/
 status: draft
 verified: false
@@ -30,10 +30,10 @@ career_skills:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">MRP / Consumption-Based Planning</p>
-      <h1>Planning starts with a shortage.<br />A Lead explains why the shortage became this proposal.</h1>
+
+      <h1>Planning starts with a shortage. A Lead explains why the shortage became this proposal.</h1>
       <p>Consumption-based planning uses material master settings, stock and receipts, historical consumption, lot-sizing rules, scheduling data, and source-of-supply logic to decide when and how much to procure. The assessment skill is to trace that decision instead of memorizing one transaction.</p>
       <a class="research-canvas__button" href="#planning-chain">Follow the planning chain <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
@@ -292,12 +292,12 @@ career_skills:
       <p>Keep each answer under two minutes, then add one diagnostic follow-up.</p>
     </header>
     <div class="research-route-list">
-      <a href="#reorder-point"><span>01</span><strong>Explain VB versus VM.</strong><small>Include who maintains the reorder point and how forecasting changes the control model.</small><i class="material-symbols-outlined" aria-hidden="true">record_voice_over</i></a>
-      <a href="#lot-sizing"><span>02</span><strong>Why can a shortage of 31 become a proposal for 35?</strong><small>Separate shortage calculation from lot sizing and rounding.</small><i class="material-symbols-outlined" aria-hidden="true">calculate</i></a>
-      <a href="#scheduling"><span>03</span><strong>A requisition date is too early. Where do you look?</strong><small>Trace purchasing processing, planned delivery, GR processing, and source-specific values.</small><i class="material-symbols-outlined" aria-hidden="true">schedule</i></a>
-      <a href="#mrp-live-classic"><span>04</span><strong>Why would you still use classic MRP?</strong><small>Discuss unsupported procedures, MRP lists, and detailed creation controls.</small><i class="material-symbols-outlined" aria-hidden="true">compare_arrows</i></a>
-      <a href="#mrp-areas"><span>05</span><strong>Why can plant stock exist while one MRP area still has a shortage?</strong><small>Explain the organizational boundary of net requirements calculation.</small><i class="material-symbols-outlined" aria-hidden="true">account_tree</i></a>
-      <a href="#proposal-source"><span>06</span><strong>What is the difference between an MRP proposal and a purchasing commitment?</strong><small>Separate planning responsibility from PO execution and later supplier confirmation.</small><i class="material-symbols-outlined" aria-hidden="true">shopping_cart</i></a>
+      <a href="#reorder-point"><strong>Explain VB versus VM.</strong><small>Include who maintains the reorder point and how forecasting changes the control model.</small><i class="material-symbols-outlined" aria-hidden="true">record_voice_over</i></a>
+      <a href="#lot-sizing"><strong>Why can a shortage of 31 become a proposal for 35?</strong><small>Separate shortage calculation from lot sizing and rounding.</small><i class="material-symbols-outlined" aria-hidden="true">calculate</i></a>
+      <a href="#scheduling"><strong>A requisition date is too early. Where do you look?</strong><small>Trace purchasing processing, planned delivery, GR processing, and source-specific values.</small><i class="material-symbols-outlined" aria-hidden="true">schedule</i></a>
+      <a href="#mrp-live-classic"><strong>Why would you still use classic MRP?</strong><small>Discuss unsupported procedures, MRP lists, and detailed creation controls.</small><i class="material-symbols-outlined" aria-hidden="true">compare_arrows</i></a>
+      <a href="#mrp-areas"><strong>Why can plant stock exist while one MRP area still has a shortage?</strong><small>Explain the organizational boundary of net requirements calculation.</small><i class="material-symbols-outlined" aria-hidden="true">account_tree</i></a>
+      <a href="#proposal-source"><strong>What is the difference between an MRP proposal and a purchasing commitment?</strong><small>Separate planning responsibility from PO execution and later supplier confirmation.</small><i class="material-symbols-outlined" aria-hidden="true">shopping_cart</i></a>
     </div>
   </section>
 

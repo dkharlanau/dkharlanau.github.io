@@ -1,7 +1,7 @@
 ---
 title: SAP Invoice Split Analysis
 layout: default
-description: A focused SAP billing diagnostic for finding the first split-relevant difference when references that were expected to combine create separate billing documents.
+description: "Compare two SAP billing documents that you expected to combine and find the first header value that caused the invoice split."
 permalink: /atlas/diagnostics/sap-invoice-split-analysis/
 atlas_section: diagnostics
 domain: SAP AMS
@@ -26,7 +26,6 @@ subtitle: Start with the references you expected to combine, then find the first
 sitemap: false
 author: Dzmitryi Kharlanau
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/atlas/">Knowledge Atlas</a></li><li><a href="/atlas/diagnostics/">Diagnostics</a></li><li aria-current="page">Invoice Split Analysis</li></ol></nav>
 
 <article class="section note-detail atlas-page">
@@ -36,12 +35,6 @@ author: Dzmitryi Kharlanau
   <p class="note-subtitle">A failure-specific companion to <a href="/labs/enterprise-context/billing/">Sales Billing</a>. Use it when business users expected one billing document but SAP created two or more.</p>
   <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
 </header>
-
-<aside class="atlas-meta-panel"><dl>
-  <div><dt>Primary study page</dt><dd><a href="/labs/enterprise-context/billing/">Sales Billing</a></dd></div>
-  <div><dt>Question</dt><dd>Which split-relevant value is the first meaningful difference between items that were expected to converge?</dd></div>
-  <div><dt>Indexing</dt><dd>Noindex. This is a focused billing failure trace.</dd></div>
-</dl></aside>
 
 <div class="note-body">
   <h2>The mechanism</h2>
@@ -75,6 +68,15 @@ author: Dzmitryi Kharlanau
 
   <p class="disclaimer">This is not official SAP documentation and not a replacement for system-specific analysis.</p>
 </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+  <div><dt>Primary study page</dt><dd><a href="/labs/enterprise-context/billing/">Sales Billing</a></dd></div>
+  <div><dt>Question</dt><dd>Which split-relevant value is the first meaningful difference between items that were expected to converge?</dd></div>
+</dl>
+    </details>
+  </aside>
 
 <section class="atlas-related"><h2>Related pages</h2><ul>
   <li><a href="/labs/enterprise-context/billing/">Sales Billing — primary learning page</a></li>

@@ -1,13 +1,13 @@
 ---
 layout: default
-title: "SAP Business Partner — Roles, CVI and Organizational Data"
-description: "A practical SAP S/4HANA Business Partner guide explaining shared identity, customer and supplier roles, organizational data, CVI, number assignment, partner functions, governance, and supported integration."
+title: "Business Partner in SAP S/4HANA"
+description: "Find the Business Partner role a sales order, purchase order or FI posting needs. Diagnose missing organisational data and check CVI number assignment."
 permalink: /labs/enterprise-context/business-partner/
 status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-09-25
+last_modified_at: 2026-12-03
 last_reviewed: 2026-09-25
 publication_wave: "sap-master-data-review-2026-09"
 review_method: "SAP S/4HANA 2025 FPS01 primary-source recheck + source-registry review + full editorial pass"
@@ -15,6 +15,7 @@ search_intent: "SAP Business Partner CVI configuration roles grouping account gr
 structured_data:
   type: TechArticle
 hide_global_cta: true
+inline_provenance: true
 enterprise_context_graph: true
 tags:
   - sap-s4hana
@@ -39,280 +40,96 @@ entity_mentions:
   - "sap-integration"
 semantic_links:
   - type: "same_domain"
-    title: "SAP MDG Business Partner, Customer & Supplier — Enterprise Context Lab"
+    title: "Governing customers and suppliers in SAP MDG"
     url: "/labs/enterprise-context/mdg/domains/business-partner/"
   - type: "same_domain"
     title: "SAP MDG Interface Contracts — Enterprise Context Lab"
     url: "/labs/enterprise-context/mdg/interfaces/"
   - type: "related_topic"
-    title: "SAP Credit Management — Checks, Exposure and Release"
+    title: "Credit checks in SAP S/4HANA"
     url: "/labs/enterprise-context/credit/"
   - type: "same_domain"
-    title: "Data, Master Data and Governance — Enterprise Context Lab"
+    title: "Data governance in SAP"
     url: "/labs/enterprise-context/data-governance/"
   - type: "integrates_with"
-    title: "SAP DRF — Data Replication Framework"
+    title: "Replicating SAP master data with DRF"
     url: "/labs/enterprise-context/integrations/drf/"
   - type: "related_topic"
-    title: "SAP S/4HANA Batch Master — Data, Configuration and Determination"
+    title: "Batch master data in SAP S/4HANA"
     url: "/labs/enterprise-context/master-data/batch-master/"
 source_links:
+  - title: "Business Partner approach to customer and supplier integration"
+    url: "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/25b46c8241fd4852bf7876d87bed8fd0.html"
+  - title: "Number assignment from Business Partner to customer or supplier"
+    url: "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d31005aa10649649041a0b205f5f4f7/def9c5536a51204be10000000a174cb4.html"
   - title: "Business Partner Master Data Structure"
     url: "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/8308e6d301d54584a33cd04a9861bc52/776fbd534f22b44ce10000000a174cb4.html"
   - title: "Customers: Creating a Customer (Sold-To Party) Master Record"
     url: "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/9905622a5c1f49ba84e9076fc83a9c2c/eda80453348d2851e10000000a44538d.html"
-  - title: "Data From Master Records"
-    url: "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/b964b65334e6b54ce10000000a174cb4.html"
-  - title: "Customer Material Information"
-    url: "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/3c8bc95360267214e10000000a174cb4.html"
-  - title: "Plant and Storage Location"
-    url: "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/c9b5e9de6e674fb99fff88d72c352291/173867f400cd407a882ab70451092dde.html"
-  - title: "Partners in the Sales and Distribution Process"
-    url: "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/0b71bd534f22b44ce10000000a174cb4.html"
   - title: "Partner Determination Procedure"
     url: "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/0e71bd534f22b44ce10000000a174cb4.html"
-  - title: "Customer Sales Partner Functions"
-    url: "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/44e06f22436c43e582db6ccd5250e29b/4090d6386f234ac4bf405dd47c5e369d.html"
-  - title: "Product Master"
-    url: "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/bc6b9325fedd4344a84412b2195064fa/4e61875aa46f48e39f663ef7ccffaa9c.html"
-  - title: "Product Sales Data"
-    url: "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/9f047b05da4545ca8f9ebfc22acefd06/f8d07ba126fd422aa276fbe621e3cb21.html"
-  - title: "Basic Sales Data"
-    url: "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/18fe3fab96864826bfa0be0de4f65b85/1b0e1e3481674370a330e9955bfe9df3.html"
-  - title: "Loading Groups"
-    url: "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/c7894a248ca14f74aca67f97528e5ad7/8fd7e5ec3c984728aadc19f6b9364988.html"
+  - title: "App Extensibility: Manage Customer Master Data"
+    url: "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/74b0b157c81944ffaac6ebc07245b9dc/5f328757efd43925e10000000a4450e5.html"
+  - title: "APIs for Business Partner"
+    url: "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/44e06f22436c43e582db6ccd5250e29b/1f87f8af97a74f80a10dc76d8f8c1f2d.html"
+  - title: "Data Replication Framework Configuration"
+    url: "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/44e06f22436c43e582db6ccd5250e29b/7cf3abc6109c462f904642e63a763a78-173.html"
+  - title: "Configuring Master Data Governance for Business Partner"
+    url: "https://help.sap.com/docs/SAP_MASTER_DATA_GOVERNANCE/9514b7ff387a43fbaed7c99db391fad5/0014845270a9836ae10000000a423f68.html"
+  - title: "Set Up Data Replication Framework (DRF)"
+    url: "https://help.sap.com/docs/sap_s4hana_on-premise/6d52de87aa0d4fb6a90924720a5b0549/0607694edd87437996a93e99d7ed3e28.html"
 # ai-discovery-managed:end
 ---
 {% assign graph = site.data.labs.enterprise_context.graphs.business_partner %}
-{% assign evidence = site.data.labs.enterprise_context.sources.master_data %}
 
-<nav class="breadcrumbs" aria-label="Breadcrumb">
-  <ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/enterprise-context/">Enterprise Context</a></li><li><a href="/labs/enterprise-context/master-data/">Master Data</a></li><li aria-current="page">Business Partner</li></ol>
-</nav>
-
-<div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
-    <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Deep vertical / SAP Business Partner</p>
-      <h1>One party.<br />Several SAP contexts.</h1>
-      <p>Business Partner gives SAP S/4HANA a shared identity for a person, organization, or group. Customer and supplier roles then add the accounting, sales, and purchasing data needed by real processes. CVI connects these layers to the customer and supplier master-data objects that SAP applications still use.</p>
-      <a class="research-canvas__button" href="#bp-role-model">Understand the layers <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
-    </div>
-    <div class="research-canvas__signal" aria-label="Business Partner deep-dive inventory">
-      <p>Reviewed model</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ graph.role_model | size }}</strong><small>Core role contexts</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ graph.current_primary_source_refs | size }}</strong><small>Primary references</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>{{ graph.failure_modes | size }}</strong><small>Modeled failure patterns</small></div>
-      <em>Rechecked against SAP S/4HANA 2025 FPS01 documentation</em>
-    </div>
+<article class="policy-page lab-reading">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/labs/">Labs</a></li><li><a href="/labs/enterprise-context/master-data/">Master data</a></li></ol></nav>
+  <header>
+    <h1>Business Partner in SAP S/4HANA</h1>
+    <p class="journal-lead">A customer can receive an invoice in one company code and still be unavailable for a sales order. The identity is shared. The document needs a role and data for its own organisational unit.</p>
+    <p class="journal-byline"><a href="/about/" rel="author">{{ site.data.identity.name }}</a><span>Based on SAP S/4HANA 2025 FPS01</span></p>
   </header>
 
-  <section class="research-canvas__boundary" data-reveal>
-    <span class="material-symbols-outlined" aria-hidden="true">hub</span>
-    <div>
-      <p><strong>Useful mental model:</strong> identity → role → organizational data → process.</p>
-      <p>A saved BP is only the beginning. The party becomes usable in Sales, Procurement, or Finance when the corresponding role and organizational data are complete and CVI has synchronized the required customer or supplier object.</p>
+  <section id="bp-role-model" aria-labelledby="roles-title">
+    <h2 id="roles-title">Which role does the document need?</h2>
+    <div class="table-scroll study-table study-table--compact" role="region" tabindex="0" aria-label="Business Partner roles and organisational scope">
+      <table class="study-table__table">
+        <thead><tr><th scope="col">Role code</th><th scope="col">Process</th><th scope="col">Scope</th></tr></thead>
+        <tbody>{% for item in graph.role_model %}
+          <tr><th scope="row"><code>{{ item.role }}</code></th><td>{% case item.role %}{% when '000000' %}General identity{% when 'FLCU00' %}Customer accounting{% when 'FLCU01' %}Sales orders{% when 'FLVN00' %}Supplier accounting{% when 'FLVN01' %}Purchasing{% else %}{{ item.name | escape }}{% endcase %}</td><td>{{ item.scope | escape }}</td></tr>
+        {% endfor %}</tbody>
+      </table>
     </div>
-    <a href="#evidence">See the source boundary <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <p>A single organisation may buy finished goods and supply packaging. Its name and address can serve both relationships. Sales maintains its sales-area data, purchasing maintains the purchasing organisation, and finance maintains the company-code data.</p>
   </section>
 
-  <section class="research-canvas__inventory" id="bp-assessment-recall" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">Assessment recall</p>
-      <h2>Explain Business Partner as five layers, not as one master record.</h2>
-      <p>For a Lead answer, keep the model compact: identity → role → organizational data → CVI → process use. This is enough to explain most design questions and to locate the first missing layer in an incident.</p>
-    </header>
-    <div class="research-canvas__boundary">
-      <span class="material-symbols-outlined" aria-hidden="true">record_voice_over</span>
-      <p><strong>60-second answer:</strong> In SAP S/4HANA, Business Partner is the leading object for customer and supplier master data. I separate the BP category, the business roles, and the organizational extensions because they answer different questions. The grouping controls the BP number-range strategy, while customer or supplier account groups belong to the synchronized customer or supplier object. CVI maps these objects and their numbering. A BP can therefore exist but still be unusable in Sales if the required FLCU01 sales-area data is missing. I also keep BP relationships separate from Sales partner functions: a relationship connects identities, while partner functions define who acts as sold-to, ship-to, bill-to, payer, or another process partner.</p>
-    </div>
-    <div class="ecg-decision-columns">
-      <div><h3>What is global?</h3><p>The core identity: category, name, addresses, communication data, and other shared BP attributes.</p></div>
-      <div><h3>What is contextual?</h3><p>Company-code, sales-area, and purchasing-organization data. Process readiness can differ by organizational unit.</p></div>
-      <div><h3>What is synchronized?</h3><p>CVI connects Business Partner with the customer and supplier objects used by application processes.</p></div>
-    </div>
+  <section id="bp-assessment-recall" aria-labelledby="case-title">
+    <h2 id="case-title">A sales order works in one sales area only</h2>
+    <p>Suppose the same sold-to party works for distribution channel 10 and fails for channel 20. Take one working order and the failing order request.</p>
+    <ol>
+      <li><strong>Compare the sales areas.</strong> Record the sales organisation, distribution channel and division on each order. Check which customer master data the failing area uses, including any common distribution channel or division set up in your system.</li>
+      <li><strong>Inspect the customer in FLCU01.</strong> Is the relevant sales-area segment present? If it exists, check the field or partner function named in the order message. A missing ship-to and a missing sales-area extension need different fixes.</li>
+      <li><strong>Repeat the failing order in a test system.</strong> Use the original sales area and partners. A successful BP save alone cannot show whether order entry now works.</li>
+    </ol>
+    <p>For a supplier rejected on a purchase order, start with FLVN01 and the purchasing organisation on that document. For a posting error, inspect the FI role for the company code.</p>
   </section>
 
-  <section class="research-canvas__inventory" id="bp-role-model" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">Identity and roles</p>
-      <h2>Business Partner is not a renamed customer or supplier screen.</h2>
-      <p>The BP category describes the identity itself. Standard BP roles add the business context in which that identity can act. This is why one organization can be both a customer and a supplier without duplicating its shared identity data.</p>
-    </header>
-    <div class="ecg-determination-list">
-      {% for item in graph.role_model %}
-      <article class="ecg-determination-detail">
-        <header><div><span>{{ item.role }}</span><small>BP role</small></div><h3>{{ item.name }}</h3><p class="ecg-question">{{ item.scope }}</p></header>
-        <p>{{ item.typical_data }}</p>
-      </article>
-      {% endfor %}
-    </div>
-    <div class="ecg-diagnostic">
-      <div>
-        <h4>Category is about identity</h4>
-        <p>Person, Organization, and Group describe what kind of party the BP represents. Category affects the available identity fields; it is not the same concept as a customer or supplier role.</p>
-      </div>
-      <div>
-        <h4>Role is about business use</h4>
-        <p>FLCU00 and FLVN00 add company-code accounting context. FLCU01 adds customer sales-area data. FLVN01 adds supplier purchasing-organization data. General BP data remains shared across those contexts.</p>
-      </div>
-    </div>
+  <section id="bp-faq" aria-labelledby="cvi-title">
+    <h2 id="cvi-title">CVI, numbering and partner functions</h2>
+    <p>Customer/Vendor Integration (CVI) synchronises the Business Partner with the customer or supplier master record that the application uses. The BP grouping controls the BP number range. The account group governs number assignment and field requirements on the customer or supplier side.</p>
+    <details><summary>Does the customer number have to match the BP number?</summary><p>Both same-number and different-number designs are possible. Check grouping-to-account-group mapping, number ranges and the link to the actual customer or supplier. Matching digits alone cannot confirm that CVI completed.</p></details>
+    <details><summary>Where do I check the payer or ship-to party?</summary><p>Look at partner determination and the partner functions maintained for the relevant sales area. A BP relationship can link an organisation to a contact person. It does not assign the ship-to or payer on a sales order.</p></details>
+    <details><summary>Which changes need a wider review?</summary><p>A change to the legal name or bank details can affect several roles. A change to one purchasing organisation may affect a narrower group. For custom fields, choose the level that owns the value. After MDG approval or replication, reconcile the target keys, roles and organisational data.</p></details>
   </section>
 
-  <section class="research-canvas__inventory" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">A concrete example</p>
-      <h2>The same company can sit on both sides of the trading relationship.</h2>
-      <p>Suppose Alpine Components GmbH buys finished goods from us and also supplies packaging. If it is the same governed legal identity, a common design is one Organization BP with customer and supplier roles. Its name and address are shared; its Sales data belongs to a sales area, Purchasing data belongs to a purchasing organization, and accounting data belongs to company codes.</p>
-    </header>
-    <div class="ecg-diagnostic">
-      <div><h4>What stays shared</h4><p>Identity data such as the legal name and general address should not be copied merely because the party has more than one business role. A change here can affect several processes.</p></div>
-      <div><h4>What stays contextual</h4><p>Sales, purchasing, and company-code data can be complete for one organizational unit and missing for another. “The BP exists” therefore does not prove that the partner is process-ready everywhere.</p></div>
-    </div>
+  <section id="evidence" aria-labelledby="sources-title">
+    <h2 id="sources-title">Sources and release scope</h2>
+    <p>The configuration examples use SAP S/4HANA 2025 FPS01 on-premise documentation. Check the edition and release you run before applying them. The sources were last reviewed on <time datetime="{{ page.last_reviewed | date: '%Y-%m-%d' }}">{{ page.last_reviewed | date: '%-d %b %Y' }}</time>.</p>
+    <ul>{% for source in page.source_links limit: 2 %}<li><a href="{{ source.url | escape }}">{{ source.title | escape }}</a></li>{% endfor %}</ul>
+    <details><summary>Documentation for roles, interfaces and governance</summary>
+      <ul>{% for source in page.source_links offset: 2 %}<li><a href="{{ source.url | escape }}">{{ source.title | escape }}</a></li>{% endfor %}</ul>
+      <p>Background reading includes Jawad Akhtar’s <cite>Business Partners and Customer-Vendor Integration (CVI) in SAP S/4HANA</cite> (SAP PRESS, 2019).</p>
+    </details>
+    <p><a href="{{ page.ai_sidecar }}">Machine-readable reference</a> · <a href="/research/collaborate/#corrections">Suggest a correction</a></p>
   </section>
-
-  <section class="research-canvas__inventory" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">CVI and numbering</p>
-      <h2>CVI synchronizes related objects; it does not collapse them into one table.</h2>
-      <p>In SAP S/4HANA, Business Partner is the leading object for creating customer or supplier master data. Customer/Vendor Integration synchronizes BP with the customer and supplier objects used by downstream applications. The design therefore has to keep several concepts separate.</p>
-    </header>
-    <div class="ecg-decision-columns">
-      <div>
-        <h3>BP grouping</h3>
-        <p>Grouping controls the BP number-range strategy. It belongs to the Business Partner layer.</p>
-      </div>
-      <div>
-        <h3>Customer / supplier account group</h3>
-        <p>Account groups classify the customer or supplier master record and influence its number assignment, field status, and permitted partner functions.</p>
-      </div>
-      <div>
-        <h3>CVI mapping</h3>
-        <p>CVI connects the BP grouping and role design to the customer or supplier account group and number assignment. Equal BP and customer/supplier numbers are possible, but they are a design choice with prerequisites rather than proof that the mapping is correct.</p>
-      </div>
-    </div>
-    <p class="ecg-caption">Current SAP documentation describes Business Partner as the leading object for customer/supplier master data and documents both grouping-to-account-group mapping and same-number or different-number assignment. See <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/25b46c8241fd4852bf7876d87bed8fd0.html" rel="nofollow noopener">Business Partner Approach (Customer/Supplier Integration)</a> and <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d31005aa10649649041a0b205f5f4f7/def9c5536a51204be10000000a174cb4.html" rel="nofollow noopener">Number Assignment for Processing Direction BP to Customer/Vendor</a>.</p>
-  </section>
-
-  <section class="research-canvas__inventory" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">Organizational readiness</p>
-      <h2>General data answers who the party is. Organizational data answers where it can transact.</h2>
-      <p>This distinction explains many incidents that look mysterious from the BP overview. The identity can be correct while one required organizational slice is absent or incomplete.</p>
-    </header>
-    <div class="ecg-decision-columns">
-      <div><h3>Finance</h3><p>FLCU00 and FLVN00 carry customer or supplier accounting data at company-code level, including controls required for posting and payment processes.</p></div>
-      <div><h3>Sales</h3><p>FLCU01 carries customer data for the sales area. A customer can therefore work in one sales organization / distribution channel / division and still be unavailable in another.</p></div>
-      <div><h3>Procurement</h3><p>FLVN01 carries supplier purchasing data by purchasing organization. A valid supplier identity does not automatically make the supplier usable by every purchasing organization.</p></div>
-    </div>
-  </section>
-
-  <section class="research-canvas__inventory" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">Partner model</p>
-      <h2>Partner function and BP relationship answer different questions.</h2>
-      <p>In Sales, partner functions such as sold-to, ship-to, bill-to, and payer describe who performs a role in the commercial process. Procurement has its own partner functions. A BP relationship instead connects two BP identities — for example, an organization and a related contact or another organization. Treating the two mechanisms as interchangeable makes master-data design harder to reason about.</p>
-    </header>
-    <div class="ecg-diagnostic">
-      <div><h4>Process role</h4><p>Use partner determination when the question is “who should act as ship-to, payer, goods supplier, or another process partner?”.</p></div>
-      <div><h4>Identity relationship</h4><p>Use BP relationships when the question is “how are these two business partners related?”. The relationship does not by itself replace Sales or Purchasing partner determination.</p></div>
-    </div>
-  </section>
-
-  <section class="research-canvas__inventory" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">When the BP exists but the process still fails</p>
-      <h2>Trace the missing context before changing shared master data.</h2>
-      <p>A successful save proves that a BP record could be stored. It does not prove that every customer or supplier segment, organizational view, partner assignment, field requirement, or downstream replica is complete.</p>
-    </header>
-    <div class="ecg-determination-list">
-      <article class="ecg-determination-detail">
-        <header><div><span>SD</span><small>sales area</small></div><h3>The customer works in one sales area but not another</h3></header>
-        <p>Start with the FLCU01 sales-area extension and its required data. Do not change the general BP merely because the failing document uses the same party.</p>
-      </article>
-      <article class="ecg-determination-detail">
-        <header><div><span>MM</span><small>purchasing org</small></div><h3>The supplier exists but cannot be used by a purchasing organization</h3></header>
-        <p>Check FLVN01 and the exact purchasing-organization data. Compare the failing organizational context with one that works.</p>
-      </article>
-      <article class="ecg-determination-detail">
-        <header><div><span>CVI</span><small>mapping</small></div><h3>The BP exists but the expected customer or supplier object does not</h3></header>
-        <p>Check the BP role, grouping-to-account-group mapping, number assignment, mandatory fields, and the synchronized customer or supplier object before treating the issue as an application error.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="research-canvas__inventory" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">Governance, extensibility and distribution</p>
-      <h2>Shared identity data deserves wider impact analysis than a local sales or purchasing field.</h2>
-      <p>Names, addresses, tax identifiers, bank data, and relationships can be reused by several roles. Governance should therefore distinguish shared identity from company-code, sales-area, and purchasing-organization ownership instead of applying one approval model to every BP change.</p>
-    </header>
-    <div class="ecg-decision-columns">
-      <div>
-        <h3>Custom fields</h3>
-        <p>SAP exposes separate extensibility contexts for Business Partner, customer company, customer sales, supplier company, supplier purchasing organization, and other BP-related entities. Put a new attribute at the level that owns its meaning, then verify that the required UI and interface exposure are supported.</p>
-      </div>
-      <div>
-        <h3>Integration</h3>
-        <p>SAP's Business Partner integration documentation covers OData, IDoc, and SOAP interfaces, and Business Partner data can also participate in governed replication scenarios. Treat interface success as transport evidence; then reconcile keys, roles, organizational data, relationships, and extensions in the target.</p>
-      </div>
-      <div>
-        <h3>MDG</h3>
-        <p>SAP Master Data Governance can govern Business Partner data and replicate approved master data to client systems. The governance workflow should reinforce clear ownership; it should not hide uncertainty about whether a field is global or organizational.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="research-canvas__inventory" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">Deployment boundary</p>
-      <h2>Keep the data model stable; verify the configuration surface for the target system.</h2>
-      <p>This article uses SAP S/4HANA 2025 FPS01 on-premise / private-edition documentation for concrete BP and CVI behavior. The underlying distinctions — identity, role, organizational data, customer/supplier synchronization, and process readiness — are durable. Exact configuration activities, apps, transactions, and extensibility options depend on the deployment model and release, so implementation steps should always be checked against the target system's current documentation.</p>
-    </header>
-  </section>
-
-  <section class="research-canvas__inventory" id="bp-faq" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">FAQ / fast repetition</p>
-      <h2>Six questions that expose the model quickly.</h2>
-    </header>
-    <div class="ecg-determination-list">
-      <article class="ecg-determination-detail"><header><div><span>01</span><small>numbering</small></div><h3>BP grouping or customer account group?</h3></header><p>Grouping belongs to the Business Partner layer and controls BP numbering. The customer or supplier account group belongs to the synchronized customer or supplier object and controls its classification, numbering, and field behavior.</p></article>
-      <article class="ecg-determination-detail"><header><div><span>02</span><small>roles</small></div><h3>FLCU00 or FLCU01?</h3></header><p>FLCU00 is the customer company-code role for accounting data. FLCU01 is the customer Sales role and carries sales-area data.</p></article>
-      <article class="ecg-determination-detail"><header><div><span>03</span><small>numbers</small></div><h3>Must BP and customer numbers be identical?</h3></header><p>No. Same-number assignment is supported, but it is a configuration choice with number-range prerequisites. Different numbers are also supported.</p></article>
-      <article class="ecg-determination-detail"><header><div><span>04</span><small>partners</small></div><h3>BP relationship or Sales partner function?</h3></header><p>A BP relationship describes how two identities are related. A Sales partner function describes which party acts as sold-to, ship-to, bill-to, payer, or another role in the document process.</p></article>
-      <article class="ecg-determination-detail"><header><div><span>05</span><small>diagnosis</small></div><h3>The BP exists, but the sales order cannot use it. What first?</h3></header><p>Check the required customer role and FLCU01 extension for the exact sales area, then the required sales data, partner setup, field completeness, and CVI synchronization state.</p></article>
-      <article class="ecg-determination-detail"><header><div><span>06</span><small>design</small></div><h3>Can one organization be both customer and supplier?</h3></header><p>Yes. When it is the same governed identity, one Organization BP can carry both customer and supplier roles while keeping Sales, Purchasing, and accounting data in their own organizational contexts.</p></article>
-    </div>
-  </section>
-
-  <section class="research-canvas__inventory" id="evidence" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">Evidence</p>
-      <h2>Primary SAP documentation carries the product facts.</h2>
-      <p>The structured Lab model keeps current SAP references separate from practitioner interpretation and older study material. The references below cover BP structure and roles, supported extensibility and APIs, DRF, and MDG.</p>
-    </header>
-    <div class="ecg-source-list">
-      {% for ref in graph.current_primary_source_refs %}
-        {% for source in evidence.sources %}
-          {% if source.id == ref %}
-          <article><span>{{ source.publisher }}</span><h3>{{ source.title }}</h3><p>{{ source.product_scope }} · {{ source.release_scope }}</p><a href="{{ source.url }}" rel="nofollow noopener">Open source <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a></article>
-          {% endif %}
-        {% endfor %}
-      {% endfor %}
-    </div>
-    <p class="ecg-caption"><strong>Secondary study input:</strong> Jawad Akhtar, <em>Business Partners and Customer-Vendor Integration (CVI) in SAP S/4HANA</em>, SAP PRESS, 2019. It is kept as historical study material, not as the authority for current product behavior.</p>
-  </section>
-
-  <section class="research-canvas__inventory" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">Related context</p>
-      <h2>Continue from the party model into governance or runtime behavior.</h2>
-    </header>
-    <div class="ecg-decision-columns">
-      <div><h3><a href="/labs/enterprise-context/mdg/domains/business-partner/">MDG Business Partner, Customer & Supplier</a></h3><p>How identity, customer, and supplier slices fit into an MDG governance model.</p></div>
-      <div><h3><a href="/labs/enterprise-context/master-data/">Sales Master Data Architecture</a></h3><p>How BP data interacts with product, pricing, credit, replication, and document behavior.</p></div>
-      <div><h3><a href="/labs/enterprise-context/credit/">SAP Credit Management</a></h3><p>How Business Partner credit master data becomes part of the sales and risk process.</p></div>
-    </div>
-  </section>
-</div>
+</article>

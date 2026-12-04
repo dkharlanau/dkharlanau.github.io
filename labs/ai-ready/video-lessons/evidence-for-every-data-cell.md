@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: course-lesson
 title: "One Changed Cell, One Defensible Decision"
 description: "Practical AI Engineer lesson on data quality, evidence per change, audit, human approval. Source-based insights, SAP decisions and an exercise."
 permalink: /labs/ai-ready/video-lessons/evidence-for-every-data-cell/
@@ -13,8 +13,6 @@ tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
 career_skills: [ai-data-governance, ai-business-value, integration-ownership]
 ---
-
-[AI Ready](/labs/ai-ready/) / [Video Lessons](/labs/ai-ready/video-lessons/)
 
 # One Changed Cell, One Defensible Decision
 

@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "SAP Sales Integration Map — IDocs, APIs, Events and Handoffs"
-description: "A practical SAP S/4HANA Sales integration map: sales processes mapped to IDocs, EDI messages, released APIs, web services, business events, configuration and cross-application handoffs."
+title: "Integrating SAP sales with IDocs, APIs and events"
+description: "Follow sales-order and delivery data across partner systems. Compare IDoc, API and event handovers, ownership and the evidence that confirms receipt."
 permalink: /labs/enterprise-context/sales-processes/integrations/
 status: reviewed
 verified: true
@@ -40,16 +40,16 @@ semantic_links:
     title: "IDoc, API, or Event? — SAP Integration Decision Card"
     url: "/labs/enterprise-context/decisions/idoc-api-event/"
   - type: "parent_context"
-    title: "SAP Sales Process Atlas — Standard, Special and Cross-Process Variants"
+    title: "SAP sales processes and document flow"
     url: "/labs/enterprise-context/sales-processes/"
   - type: "integrates_with"
-    title: "SAP Integration Architecture — Logistics, Events and Data Distribution"
+    title: "SAP enterprise integration patterns"
     url: "/labs/enterprise-context/integrations/"
   - type: "integrates_with"
-    title: "SAP DRF — Data Replication Framework"
+    title: "Replicating SAP master data with DRF"
     url: "/labs/enterprise-context/integrations/drf/"
   - type: "related_topic"
-    title: "SAP S/4HANA 2025 Release Readiness Playbook"
+    title: "Checking feature availability in SAP S/4HANA 2025"
     url: "/labs/enterprise-context/release-readiness/"
   - type: "integrates_with"
     title: "SAP TM — Integration Contracts, APIs & Events"
@@ -91,21 +91,14 @@ source_links:
 </nav>
 
 <div class="research-canvas sales-process-atlas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Sales integration / cross-application map</p>
-      <h1>One order.<br />Several contracts.</h1>
+
+      <h1>Integrating SAP sales with IDocs, APIs and events</h1>
       <p>A sales process can cross the system boundary as an IDoc, a B2B document, an API call, a SOAP message or a business event. These are not interchangeable names for the same thing. The useful question is: which business document moves, who waits for an answer, and who owns the next decision?</p>
       <a class="research-canvas__button" href="#interface-contracts">Open interface catalog <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Integration inventory">
-      <p>Integration inventory</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ interface_catalog.processes | size }}</strong><small>Process contracts</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ map.origins | size }}</strong><small>Order origins</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>{{ map.handoffs | size }}</strong><small>Execution handoffs</small></div>
-      <div class="research-canvas__signal-line"><span>04</span><strong>{{ interface_catalog.configuration_playbook | size }}</strong><small>Setup patterns</small></div>
-      <em>Interface technology follows the business contract. Define the object, direction, response need, ownership, and failure model before choosing Kafka, Event Mesh, an API, or another transport.</em>
-    </div>
+
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -124,7 +117,7 @@ source_links:
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">record_voice_over</span>
       <p><strong>60-second answer:</strong> I first define the business contract: which object or business document moves, the direction, whether the caller needs an immediate answer, and which system owns the next state. A synchronous API is useful when the caller must read or change an object and wait for the result. IDoc or B2B messaging fits durable asynchronous document exchange. An event tells consumers that something happened and is useful for loose coupling; if a consumer needs the current object details, I prefer event notification plus an API read rather than putting the whole object into every event. I also design correlation, idempotency, retry, monitoring, and reconciliation from the start, because transport success is not the same as business completion.</p>
-      <a href="/labs/enterprise-context/integration-operations/">Open Integration Operations &amp; Recovery <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+      <a href="/labs/enterprise-context/integration-operations/">Open Integration Operations &amp; Recovery</a>
     </div>
 
     <div class="ecg-decision-columns">

@@ -32,10 +32,10 @@ tags:
 </nav>
 
 <div class="research-canvas sales-mechanisms">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Sales mechanism library / field reference</p>
-      <h1>How did this value<br />get into the order?</h1>
+
+      <h1>How did this value get into the order?</h1>
       <p>A field can come from master data, a predecessor, a procedure, a runtime determination, or a manual change. The useful question is not only where the field is configured. The useful question is who owns the current value, when SAP recalculates it, and what consumes it next.</p>
       <div class="sm-hero-actions">
         <a class="research-canvas__button" href="#field-provenance">Trace field provenance <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
@@ -43,14 +43,7 @@ tags:
         <a class="sm-text-link" href="/labs/enterprise-context/sales-processes/mechanisms/">Back to Mechanism Library</a>
       </div>
     </div>
-    <div class="research-canvas__signal" aria-label="Derivation inventory">
-      <p>Order construction model</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ provenance.fields | size }}</strong><small>Field traces</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ events.events | size }}</strong><small>Redetermination events</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>{{ matrix.rows | size }}</strong><small>Procedure patterns</small></div>
-      <div class="research-canvas__signal-line"><span>04</span><strong>{{ playbook.cases | size }}</strong><small>Failure drills</small></div>
-      <em>Source → rule → value → event → downstream effect.</em>
-    </div>
+
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -200,7 +193,7 @@ tags:
     <div class="sm-card-grid">
       {% for case in playbook.cases %}
       <article class="sm-card">
-        <header><code>{{ case.id }}</code><h4>{{ case.title }}</h4><p class="sm-hook">{{ case.symptom }}</p></header>
+        <header><code>{{ case.id }}</code><h3>{{ case.title }}</h3><p class="sm-hook">{{ case.symptom }}</p></header>
         <p class="sm-question"><strong>Wrong first move:</strong> {{ case.wrong_first_move }}</p>
         <div class="sm-blast"><span>Mechanisms</span>{% for code in case.mechanism_refs %}<small>{{ code }}</small>{% endfor %}</div>
         <details>

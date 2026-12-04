@@ -1,7 +1,7 @@
 ---
 layout: blog
-title: "How to Design Resilience and Disaster Recovery for SAP Integrations Without Creating Duplicate Business Transactions"
-description: "A delivery that had already been cancelled becomes active again because an older message was replayed."
+title: "Recovering SAP integrations after an outage"
+description: "Plan retries and recovery around what each SAP system has already committed. Reconcile business documents before replaying messages after an outage."
 slug: how-to-design-resilience-and-disaster-recovery-for-sap-integrations
 permalink: /blog/how-to-design-resilience-and-disaster-recovery-for-sap-integrations/
 date: 2026-07-17
@@ -12,109 +12,31 @@ tags:
   - sap-integration-architecture
   - integration
 canonical_url: https://dkharlanau.github.io/blog/how-to-design-resilience-and-disaster-recovery-for-sap-integrations/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+last_modified_at: 2026-12-03
+last_reviewed: 2026-12-03
+robots: index,follow
+sitemap: true
 reading_time_minutes: 31
 migration_sequence: 32
 migration_date_decision: "No reliable original publication date was present; date records the 2026-07-17 integration."
 related_articles:
   - /blog/modern-sap-integrations-how-to-choose-between-apis-events-files-queues/
   - /blog/where-should-mapping-logic-live-in-modern-sap-integrations/
+reading_sections:
+  - {label: "Idempotency is the foundation of safe recovery", id: "idempotency-is-the-foundation-of-safe-recovery"}
+  - {label: "Reconcile publication to business effect", id: "reconcile-publication-to-business-effect"}
+  - {label: "Example: resilient customer-order integration", id: "example-resilient-customer-order-integration"}
+  - {label: "Example: resilient payment integration", id: "example-resilient-payment-integration"}
+  - {label: "Product documentation", id: "sources-and-further-reading"}
 ---
 
-## On this page
+After a two-hour integration outage, SAP has orders to create, warehouse confirmations to receive and payments to post. Some requests reached their targets before the outage but lost their acknowledgements. Replaying the entire backlog could create a second order or post a payment twice.
 
-- [Begin with business criticality](#begin-with-business-criticality)
-- [Define RTO and RPO in business terms](#define-rto-and-rpo-in-business-terms)
-- [Map the critical path](#map-the-critical-path)
-- [The most dangerous state is an uncertain outcome](#the-most-dangerous-state-is-an-uncertain-outcome)
-- [Idempotency is the foundation of safe recovery](#idempotency-is-the-foundation-of-safe-recovery)
-- [Retry only what may improve](#retry-only-what-may-improve)
-- [Circuit breakers protect the recovering system](#circuit-breakers-protect-the-recovering-system)
-- [Queues provide resilience but create backlog risk](#queues-provide-resilience-but-create-backlog-risk)
-- [Backpressure is a business decision](#backpressure-is-a-business-decision)
-- [Disaster recovery needs an active-state model](#disaster-recovery-needs-an-active-state-model)
-- [Failover and failback are different risks](#failover-and-failback-are-different-risks)
-- [Configuration is part of the recoverable state](#configuration-is-part-of-the-recoverable-state)
-- [Idempotency storage is a critical recovery dependency](#idempotency-storage-is-a-critical-recovery-dependency)
-- [Exactly once is a business outcome, not a transport slogan](#exactly-once-is-a-business-outcome-not-a-transport-slogan)
-- [Recovery needs compensation, not database rollback](#recovery-needs-compensation-not-database-rollback)
-- [A saga needs state and ownership](#a-saga-needs-state-and-ownership)
-- [Recovery order matters](#recovery-order-matters)
-- [File recovery requires sequence control](#file-recovery-requires-sequence-control)
-- [Events require publisher and consumer recovery](#events-require-publisher-and-consumer-recovery)
-- [Dead-letter queues need business triage](#dead-letter-queues-need-business-triage)
-- [Manual fallback must be designed in advance](#manual-fallback-must-be-designed-in-advance)
-- [Read-only degraded mode can be safer than full fallback](#read-only-degraded-mode-can-be-safer-than-full-fallback)
-- [Partner recovery requires explicit agreements](#partner-recovery-requires-explicit-agreements)
-- [Recovery testing must include business effects](#recovery-testing-must-include-business-effects)
-- [Disaster-recovery runbooks should be transaction aware](#disaster-recovery-runbooks-should-be-transaction-aware)
-- [Prioritize recovery by business impact](#prioritize-recovery-by-business-impact)
-- [A reference resilience architecture](#a-reference-resilience-architecture)
-- [Example: resilient customer-order integration](#example-resilient-customer-order-integration)
-- [Example: resilient payment integration](#example-resilient-payment-integration)
-- [Example: resilient goods-movement integration](#example-resilient-goods-movement-integration)
-- [Metrics that matter](#metrics-that-matter)
-- [Common mistakes](#common-mistakes)
-- [Questions architects and managers should ask](#questions-architects-and-managers-should-ask)
-- [A practical implementation sequence](#a-practical-implementation-sequence)
-- [The goal is not zero failure](#the-goal-is-not-zero-failure)
+Start the recovery exercise with one such request. Find the original business key, check the target document and establish which message came last. The recovery plan needs an answer for transactions that completed, failed or are still uncertain.
 
-An integration platform becomes unavailable.
-
-Orders continue arriving from customers.
-
-Warehouse confirmations stop reaching SAP.
-
-Payment files wait on a server.
-
-After two hours, the platform is restored.
-
-The operations team sees a backlog and starts reprocessing messages.
-
-Most transactions complete.
-
-Some customer orders are created twice.
-
-One payment is posted twice.
-
-Several warehouse confirmations are processed in the wrong sequence.
-
-A delivery that had already been cancelled becomes active again because an older message was replayed.
-
-The technical recovery succeeded.
-
-The business recovery failed.
-
-This is the uncomfortable part of integration resilience.
-
-Restoring servers, brokers, queues and network connections is only one part of the work.
-
-The real task is to restore a trustworthy business state.
-
-A resilient SAP integration architecture must answer:
-
-- Which transactions were received before the outage?
-- Which were committed in SAP?
-- Which responses were lost?
-- Which events were published?
-- Which consumers processed them?
-- Which messages can be retried safely?
-- Which actions require business verification?
-- Which old messages have already been superseded?
-- When is the business process truly recovered?
-
-SAP currently positions SAP Integration Suite as supporting mission-critical integration through centralized governance, real-time monitoring, built-in security, hybrid connectivity and resilient asynchronous event distribution. SAP describes Event Mesh as providing reliable asynchronous communication and advanced event mesh as supporting distributed brokers and resilient event delivery across environments.
-
-Those capabilities provide infrastructure.
-
-They do not decide whether replaying one message will create a second invoice.
-
-That remains an architecture and business-control responsibility.
-
-### Availability is not the same as resilience
+## Availability is not the same as resilience
 
 A system is available when users or applications can reach it.
 
@@ -1834,26 +1756,10 @@ That is the standard a resilient SAP integration architecture should meet.
 - [ ] Failover success is followed by missing and duplicate checks.
 - [ ] The business process is not declared recovered until outcomes are trustworthy.
 
-### Sources and further reading
+## Sources and further reading
 
-SAP currently positions SAP Integration Suite as a secure integration platform for applications, APIs, events, data, partners and AI agents, with centralized governance, real-time monitoring, built-in security and support for hybrid landscapes.
 
-SAP currently describes Event Mesh as supporting reliable asynchronous communication across SAP and third-party cloud and hybrid environments. Advanced event mesh is positioned for distributed brokers, high-volume workloads, business continuity, resilient event delivery and monitoring of event flows.
+- [Exactly-once delivery in SAP Integration Suite](https://help.sap.com/docs/integration-suite/sap-integration-suite/quality-of-service-exactly-once)
+- [Design guidelines for SAP integration flows](https://help.sap.com/docs/integration-suite/isuite-integrations-and-apis/guidelines-to-design-enterprise-grade-integration-flows)
 
-SAP Cloud Integration currently supports designing, running and monitoring A2A, B2B and B2G integration flows, prebuilt content and hybrid execution, including private-landscape deployment through edge integration cell for selected requirements.
-
-NIST SP 800-34 Rev. 1 provides contingency-planning guidance intended to help organizations evaluate systems and operations, determine recovery priorities and connect contingency planning with broader organizational resilience.
-
-AWS Prescriptive Guidance describes retry with backoff as a pattern for transient failures and emphasizes idempotency, limited retries and failure handling that avoids further overloading degraded services.
-
-Microsoft’s Compensating Transaction pattern describes recovery for multi-step, eventually consistent processes where completed work cannot be rolled back through one atomic transaction. It emphasizes business-specific compensation, idempotent corrective steps, durable progress and human intervention for difficult decisions.
-
-*Reviewed: July 2026. SAP Integration Suite capabilities, deployment options, service levels and recovery responsibilities can vary by edition, region and contract. Detailed recovery designs should be validated against current SAP documentation, contractual SLAs and the actual behaviour of every connected system.*
-
-## Continue exploring
-
-- [Modern SAP Integrations: How to Choose Between APIs, Events, Files, Queues, and Mapping Strategies](/blog/modern-sap-integrations-how-to-choose-between-apis-events-files-queues/)
-- [Knowledge Atlas](/atlas/)
-- [SAP services](/services/)
-- Previous in the migration: [Why Green Interfaces Still Produce Broken Business Processes: Observability and Reconciliation in SAP Integration Architecture](/blog/why-green-interfaces-still-produce-broken-business-processes/)
-- Next in the migration: [Why One Technical User Can Defeat Your Entire SAP Integration Security Architecture](/blog/why-one-technical-user-can-defeat-your-entire-sap-integration-security/)
+*Product scope, July 2026. SAP Integration Suite capabilities, deployment options, service levels and recovery responsibilities can vary by edition, region and contract. Detailed recovery designs should be validated against current SAP documentation, contractual SLAs and the actual behaviour of every connected system.*

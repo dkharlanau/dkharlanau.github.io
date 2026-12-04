@@ -30,10 +30,10 @@ tags:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">SAP Procurement / Relationship Data</p>
-      <h1>Purchasing Info Record:<br />how this supplier supplies this material.</h1>
+
+      <h1>Purchasing Info Record: how this supplier supplies this material.</h1>
       <p>A supplier can supply many materials, and one material can have many suppliers. The Purchasing Info Record, or PIR, stores reusable purchasing data for one supplier-material relationship. It is a key source for price, delivery and ordering defaults in purchasing documents.</p>
       <a class="research-canvas__button" href="#mental-model">Start with the mental model <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
@@ -181,12 +181,12 @@ tags:
       </div>
     </div>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Create or change PO</h4><p>The buyer enters supplier, material and purchasing data.</p></div>
-      <div><span>02</span><h4>Info Update</h4><p>The purchasing item is marked for info-record update where applicable.</p></div>
-      <div><span>03</span><h4>Relationship data</h4><p>SAP creates or updates relevant PIR data for the supplier-material context.</p></div>
-      <div><span>04</span><h4>Next document</h4><p>The updated PIR can propose data in later purchasing documents.</p></div>
-    </div>
+    <ul class="ecg-compact-sequence">
+      <li><h3>Create or change PO</h3><p>The buyer enters supplier, material and purchasing data.</p></li>
+      <li><h3>Info Update</h3><p>The purchasing item is marked for info-record update where applicable.</p></li>
+      <li><h3>Relationship data</h3><p>SAP creates or updates relevant PIR data for the supplier-material context.</p></li>
+      <li><h3>Next document</h3><p>The updated PIR can propose data in later purchasing documents.</p></li>
+    </ul>
   </section>
 
   <section class="research-canvas__inventory" id="important-fields" data-reveal>
@@ -423,13 +423,13 @@ tags:
       <p>The exact result depends on the purchasing document, its references, the active calculation schema, condition records and the organizational level of the available data.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Document context</h4><p>Is the PO created with reference to a contract, quotation, requisition or another document?</p></div>
-      <div><span>02</span><h4>Valid source data</h4><p>Are valid purchasing conditions available for this supplier-material relationship?</p></div>
-      <div><span>03</span><h4>Specific level first</h4><p>Where the configuration supports it, a more specific organizational key such as plant context is checked before a more general purchasing-organization level.</p></div>
-      <div><span>04</span><h4>Condition technique</h4><p>Access sequences and condition records determine which condition values are found.</p></div>
-      <div><span>05</span><h4>Schema calculation</h4><p>The calculation schema combines the found conditions into the purchase-order price.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Document context</h3><p>Is the PO created with reference to a contract, quotation, requisition or another document?</p></li>
+      <li><h3>Valid source data</h3><p>Are valid purchasing conditions available for this supplier-material relationship?</p></li>
+      <li><h3>Specific level first</h3><p>Where the configuration supports it, a more specific organizational key such as plant context is checked before a more general purchasing-organization level.</p></li>
+      <li><h3>Condition technique</h3><p>Access sequences and condition records determine which condition values are found.</p></li>
+      <li><h3>Schema calculation</h3><p>The calculation schema combines the found conditions into the purchase-order price.</p></li>
+    </ol>
 
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">priority_high</span>
@@ -520,11 +520,11 @@ tags:
 
     <div class="ecg-diagnostic">
       <div>
-        <h4>Weak answer</h4>
+        <h3>Weak answer</h3>
         <p>“The price comes from the vendor master.”</p>
       </div>
       <div>
-        <h4>Lead answer</h4>
+        <h3>Lead answer</h3>
         <p>“I would trace the PO pricing condition to its source. For a supplier-material relationship I would check the PIR, its organizational level and condition validity, but also document references, outline agreements, access sequences and the calculation schema.”</p>
       </div>
     </div>

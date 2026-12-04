@@ -24,34 +24,27 @@ tags:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Business AI / operating practices</p>
-      <h1>Make the controls part<br />of the design.</h1>
-      <p>Enterprise AI is not production-ready because the model answers well in a demo. The operating model needs measurable outcomes, bounded authority, evaluation, source ownership, fallback, monitoring, and a way to stop.</p>
+      <h1>Design practices for business AI</h1>
+      <p>Whether a model can act depends on the cost of an error and who can reverse it. These examples cover owner approval, evaluation and fallback in a live workflow.</p>
       <a class="research-canvas__button" href="#best-practices">Open practices <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal">
-      <p>Working rules</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ library.best_practices | size }}</strong><small>Best practices</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ library.failure_patterns | size }}</strong><small>Failure patterns</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>{{ library.source_registry | size }}</strong><small>Sources</small></div>
-      <em>Architecture control is cheaper before production than after a confident mistake.</em>
-    </div>
+
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
     <span class="material-symbols-outlined" aria-hidden="true">rule</span>
     <p><strong>Problem:</strong> teams often add governance after the AI workflow is already designed, which leaves the model with more authority than the process can safely support.</p>
     <p><strong>Context:</strong> these rules combine cross-industry risk guidance with lessons from real implementations, mixed results, enforcement cases, and failed operating models.</p>
-    <a href="/labs/business-ai/scenarios/">Compare the scenario evidence <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/business-ai/scenarios/">Compare the scenario evidence</a>
   </section>
 
   <section class="research-canvas__inventory" id="best-practices" data-reveal>
     <header><p class="research-canvas__eyebrow">Best practices</p><h2>Eight rules worth carrying between vendors.</h2><p>They are intentionally vendor-neutral. A product feature may implement a control, but the architecture still owns the requirement.</p></header>
     <div class="research-route-list">
       {% for item in library.best_practices %}
-      <a href="#{{ item.id }}"><span>{{ forloop.index }}</span><strong>{{ item.title }}</strong><small>{{ item.practice }}</small><i class="material-symbols-outlined" aria-hidden="true">arrow_downward</i></a>
+      <a href="#{{ item.id }}"><strong>{{ item.title }}</strong><small>{{ item.practice }}</small><i class="material-symbols-outlined" aria-hidden="true">arrow_downward</i></a>
       {% endfor %}
     </div>
   </section>
@@ -78,13 +71,13 @@ tags:
   <section class="research-canvas__method" data-reveal>
     <div><p class="research-canvas__eyebrow">Design review</p><h2>Seven questions before production.</h2></div>
     <ol>
-      <li><span>01</span><strong>Outcome</strong><p>Which business KPI should move, and what is the baseline?</p></li>
-      <li><span>02</span><strong>Error cost</strong><p>What happens when the AI is wrong, and who pays for that error?</p></li>
-      <li><span>03</span><strong>Authority</strong><p>Does the AI answer, recommend, prepare, approve, or execute?</p></li>
-      <li><span>04</span><strong>Truth</strong><p>Which system owns policy, identity, price, balance, inventory, or transaction state?</p></li>
-      <li><span>05</span><strong>Evaluation</strong><p>Which realistic examples prove the model and the workflow are good enough?</p></li>
-      <li><span>06</span><strong>Fallback</strong><p>What happens on low confidence, conflict, missing data, or failed integration?</p></li>
-      <li><span>07</span><strong>Stop</strong><p>Which production signal causes rollback, human takeover, or shutdown?</p></li>
+      <li><strong>Outcome</strong><p>Which business KPI should move, and what is the baseline?</p></li>
+      <li><strong>Error cost</strong><p>What happens when the AI is wrong, and who pays for that error?</p></li>
+      <li><strong>Authority</strong><p>Does the AI answer, recommend, prepare, approve, or execute?</p></li>
+      <li><strong>Truth</strong><p>Which system owns policy, identity, price, balance, inventory, or transaction state?</p></li>
+      <li><strong>Evaluation</strong><p>Which realistic examples prove the model and the workflow are good enough?</p></li>
+      <li><strong>Fallback</strong><p>What happens on low confidence, conflict, missing data, or failed integration?</p></li>
+      <li><strong>Stop</strong><p>Which production signal causes rollback, human takeover, or shutdown?</p></li>
     </ol>
   </section>
 

@@ -3,11 +3,18 @@ layout: blog
 title: "The System That Waits"
 description: "Batch architecture is where fast systems admit they need rhythm, traceability, and deliberate recovery paths to survive unpredictable loads and failures."
 date: 2025-10-31
+last_modified_at: 2026-12-03
+category: Systems design
 tags:
   - batch processing
   - systems design
   - architecture
 summary: "Batch processing is not a legacy compromise; it is how large, unreliable worlds get fences, evidence, and recovery."
+reading_sections:
+  - {label: "The Shape of a Batch", id: "the-shape-of-a-batch"}
+  - {label: "Lifecycle and Status Model", id: "lifecycle-and-status-model"}
+  - {label: "Data Flow Example", id: "data-flow-example"}
+  - {label: "Output and Verification", id: "output-and-verification"}
 ---
 
 Every system starts full of optimism.  
@@ -114,7 +121,9 @@ After execution, every batch should produce three things:
 That triad allows you to debug, retry, and measure performance without manual inspection.  
 
 For large-scale data, output order shouldn’t be relied upon.  
-Instead, match results by unique job IDs — the same way professional batch APIs do.
+Match results by unique job IDs.
+
+AWS Batch offers a concrete implementation. A child in an array job has an ID derived from the parent and its array index. That lets you identify the failed input when other children completed. [Array jobs in AWS Batch](https://docs.aws.amazon.com/batch/latest/userguide/array_jobs.html).
 
 ---
  
@@ -134,5 +143,3 @@ Real-time everything is an expensive illusion if you can’t prove what actually
 
 Batch design brings back accountability.  
 It gives you checkpoints, human-readable evidence, and the chance to breathe before the next wave of data.
-
- 

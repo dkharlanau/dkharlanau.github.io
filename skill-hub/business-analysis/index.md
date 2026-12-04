@@ -1,6 +1,7 @@
 ---
 author: "Dzmitryi Kharlanau"
 layout: default
+content_model: landing_page
 title: "Business Analysis — Skill Group Index"
 description: "Practical working skills for business analysis: requirements elicitation, stakeholder analysis, process analysis, gap analysis, acceptance criteria, and business rules discovery."
 permalink: /skill-hub/business-analysis/
@@ -19,7 +20,7 @@ verified: true
 
 <section class="section atlas-hero">
   <p class="eyebrow">Skill Hub — Business Analysis</p>
-  <h1>Turn ambiguity into structured, actionable requirements.</h1>
+  <h1>Business analysis skills</h1>
   <p class="lead">Skills for eliciting needs, mapping stakeholders, analyzing processes, finding gaps, defining acceptance criteria, and discovering business rules. Usable on enterprise, SAP, and data projects.</p>
 </section>
 
@@ -60,7 +61,7 @@ verified: true
       <h3>Requirements Elicitation</h3>
       <p class="skill-memory-card__cue">Ask → clarify → verify</p>
       <p class="skill-memory-card__description">Turn vague stakeholder input into structured requirements, assumptions, constraints, risks, and acceptance criteria.</p>
-      <span class="material-symbols-outlined skill-memory-card__arrow" aria-hidden="true">arrow_forward</span>
+
     </a>
     <a class="skill-memory-card" href="/skill-hub/business-analysis/stakeholder-analysis-working-skill/">
       <div class="skill-memory-card__top">
@@ -70,7 +71,7 @@ verified: true
       <h3>Stakeholder Analysis</h3>
       <p class="skill-memory-card__cue">Who matters and why</p>
       <p class="skill-memory-card__description">Identify who affects the change, what they control, what they need, and where reliable information comes from.</p>
-      <span class="material-symbols-outlined skill-memory-card__arrow" aria-hidden="true">arrow_forward</span>
+
     </a>
     <a class="skill-memory-card" href="/skill-hub/business-analysis/process-analysis-working-skill/">
       <div class="skill-memory-card__top">
@@ -80,7 +81,7 @@ verified: true
       <h3>Process Analysis</h3>
       <p class="skill-memory-card__cue">How work really flows</p>
       <p class="skill-memory-card__description">Map steps, actors, systems, handoffs, delays, exceptions, and ownership in the real process.</p>
-      <span class="material-symbols-outlined skill-memory-card__arrow" aria-hidden="true">arrow_forward</span>
+
     </a>
     <a class="skill-memory-card" href="/skill-hub/business-analysis/gap-analysis-working-skill/">
       <div class="skill-memory-card__top">
@@ -90,7 +91,7 @@ verified: true
       <h3>Gap Analysis</h3>
       <p class="skill-memory-card__cue">Current → target → closure</p>
       <p class="skill-memory-card__description">Compare today with the required state, classify the gaps, and define effort, ownership, and closure actions.</p>
-      <span class="material-symbols-outlined skill-memory-card__arrow" aria-hidden="true">arrow_forward</span>
+
     </a>
     <a class="skill-memory-card" href="/skill-hub/business-analysis/acceptance-criteria-working-skill/">
       <div class="skill-memory-card__top">
@@ -100,7 +101,7 @@ verified: true
       <h3>Acceptance Criteria</h3>
       <p class="skill-memory-card__cue">What proves it is done?</p>
       <p class="skill-memory-card__description">Define clear, testable pass/fail conditions before implementation starts.</p>
-      <span class="material-symbols-outlined skill-memory-card__arrow" aria-hidden="true">arrow_forward</span>
+
     </a>
     <a class="skill-memory-card" href="/skill-hub/business-analysis/business-rules-discovery-working-skill/">
       <div class="skill-memory-card__top">
@@ -110,7 +111,7 @@ verified: true
       <h3>Business Rules Discovery</h3>
       <p class="skill-memory-card__cue">If → then → exception</p>
       <p class="skill-memory-card__description">Extract rules, conditions, thresholds, and decision paths independently of the systems that enforce them.</p>
-      <span class="material-symbols-outlined skill-memory-card__arrow" aria-hidden="true">arrow_forward</span>
+
     </a>
   </div>
 </section>

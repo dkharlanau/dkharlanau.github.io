@@ -8,7 +8,7 @@
 
 html {
   font-size: 100%;
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -50,8 +50,8 @@ h6 { font-size: var(--text-md); }
 .note-body h2,
 .atlas-page__body h2,
 .page-content--knowledge h2 {
-  margin-top: var(--space-8);
-  margin-bottom: var(--space-4);
+  margin-top: var(--space-6);
+  margin-bottom: var(--space-3);
 }
 
 .note-body h3,
@@ -251,7 +251,6 @@ samp {
   .breadcrumbs,
   .note-backlink,
   .article-follow,
-  .study-entry,
   .site-share,
   .cta-global,
   .page-faq,

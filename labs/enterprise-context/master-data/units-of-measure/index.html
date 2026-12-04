@@ -28,19 +28,18 @@ tags:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">SAP Sales / Logistics / Master Data / MD.SD.UOM</p>
+
       <h1>Units of Measure and Quantity Constraints</h1>
       <p>A quantity in SAP is never just a number. It is a number, a unit, and a conversion context. Sales may work in boxes, inventory in pieces, Purchasing in pallets, pricing in kilograms, and EWM in a preferred packaging unit. The design is correct only when these meanings stay consistent across the whole process.</p>
       <a class="research-canvas__button" href="#runtime">Follow the runtime path <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal">
-      <p>Object profile</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>MD.SD.UOM</strong><small>Catalogue ID</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>cross-process master</strong><small>Data class</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Object reference</summary>
+      <div class="research-canvas__signal-line"><strong>MD.SD.UOM</strong><small>Catalogue ID</small></div>
+      <div class="research-canvas__signal-line"><strong>cross-process master</strong><small>Data class</small></div>
       <em>Product, base UoM, alternative UoM, commercial units, conversion factors and quantity constraints.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__inventory" data-reveal>
@@ -109,14 +108,14 @@ tags:
       <h2>One product can use EA, BOX and PAL without creating three inventories.</h2>
       <p>Assume the base UoM is <strong>EA</strong>, one <strong>BOX = 12 EA</strong>, and one <strong>PAL = 480 EA</strong>.</p>
     </header>
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Sales enters 3 BOX</h4><p>The commercial quantity is easy for the customer to understand.</p></div>
-      <div><span>02</span><h4>SAP derives 36 EA</h4><p>The material conversion produces the base quantity used by inventory-related logic.</p></div>
-      <div><span>03</span><h4>Pricing uses its own basis</h4><p>The price may be per BOX, per EA, per KG or per pricing unit such as 100 EA. Do not assume that the pricing unit follows the Sales unit.</p></div>
-      <div><span>04</span><h4>Delivery checks executable quantity</h4><p>If the delivery unit is BOX, the quantity normally has to respect the defined delivery multiple and other delivery constraints.</p></div>
-      <div><span>05</span><h4>EWM can prefer BOX</h4><p>The warehouse may pick and store in BOX while the inventory backbone remains EA.</p></div>
-      <div><span>06</span><h4>Purchasing can order PAL</h4><p>A supplier order can use PAL while the same product is sold in BOX and stocked in EA.</p></div>
-    </div>
+    <ul class="ecg-compact-sequence">
+      <li><h3>Sales enters 3 BOX</h3><p>The commercial quantity is easy for the customer to understand.</p></li>
+      <li><h3>SAP derives 36 EA</h3><p>The material conversion produces the base quantity used by inventory-related logic.</p></li>
+      <li><h3>Pricing uses its own basis</h3><p>The price may be per BOX, per EA, per KG or per pricing unit such as 100 EA. Do not assume that the pricing unit follows the Sales unit.</p></li>
+      <li><h3>Delivery checks executable quantity</h3><p>If the delivery unit is BOX, the quantity normally has to respect the defined delivery multiple and other delivery constraints.</p></li>
+      <li><h3>EWM can prefer BOX</h3><p>The warehouse may pick and store in BOX while the inventory backbone remains EA.</p></li>
+      <li><h3>Purchasing can order PAL</h3><p>A supplier order can use PAL while the same product is sold in BOX and stocked in EA.</p></li>
+    </ul>
   </section>
 
   <section class="research-canvas__inventory" id="runtime" data-reveal>
@@ -125,14 +124,14 @@ tags:
       <h2>Trace the unit as the quantity moves through Sales, ATP, delivery, warehouse and finance.</h2>
       <p>A unit problem often appears several steps after the incorrect conversion was introduced. The fastest diagnostic method is to calculate the expected base quantity manually, then follow the consumers of that quantity.</p>
     </header>
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Capture the entered quantity</h4><p>Record the document quantity and UoM exactly as the user or interface supplied them.</p></div>
-      <div><span>02</span><h4>Validate the product conversion</h4><p>Check that the entered unit is valid for the product and recalculate the expected base quantity from the alternative-unit factor.</p></div>
-      <div><span>03</span><h4>Separate pricing</h4><p>Check condition unit, pricing unit and pricing quantity independently. A correct physical conversion can still have a wrong commercial basis.</p></div>
-      <div><span>04</span><h4>Separate availability</h4><p>If the base requirement is correct, continue into ATP or aATP scope, supply and confirmation logic instead of changing UoM master data.</p></div>
-      <div><span>05</span><h4>Check execution rules</h4><p>Delivery unit, minimum delivery quantity, packaging, rounding and warehouse-preferred units can change what is practical to execute.</p></div>
-      <div><span>06</span><h4>Check the external contract</h4><p>For API, IDoc or EDI flows, compare both the quantity and the unit code on each side. The same number with a different unit is a different business value.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Capture the entered quantity</h3><p>Record the document quantity and UoM exactly as the user or interface supplied them.</p></li>
+      <li><h3>Validate the product conversion</h3><p>Check that the entered unit is valid for the product and recalculate the expected base quantity from the alternative-unit factor.</p></li>
+      <li><h3>Separate pricing</h3><p>Check condition unit, pricing unit and pricing quantity independently. A correct physical conversion can still have a wrong commercial basis.</p></li>
+      <li><h3>Separate availability</h3><p>If the base requirement is correct, continue into ATP or aATP scope, supply and confirmation logic instead of changing UoM master data.</p></li>
+      <li><h3>Check execution rules</h3><p>Delivery unit, minimum delivery quantity, packaging, rounding and warehouse-preferred units can change what is practical to execute.</p></li>
+      <li><h3>Check the external contract</h3><p>For API, IDoc or EDI flows, compare both the quantity and the unit code on each side. The same number with a different unit is a different business value.</p></li>
+    </ol>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>
@@ -248,13 +247,13 @@ tags:
       <h2>Map unit codes; do not recreate material conversions in every interface.</h2>
       <p>Integrations often fail because teams focus on the number and treat the UoM as formatting. In reality, the UoM is part of the business contract and can have SAP-internal, ISO or network-specific external representations.</p>
     </header>
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Send quantity and UoM together</h4><p>Never send an unqualified quantity and expect the receiving system to assume EA, KG or another default.</p></div>
-      <div><span>02</span><h4>Define code mapping</h4><p>Document whether the interface uses SAP internal codes, ISO codes or another external standard such as a network-specific code list.</p></div>
-      <div><span>03</span><h4>Keep one conversion owner</h4><p>Material-specific conversion should normally have one authoritative owner. Avoid duplicating BOX-to-EA logic independently in S/4, middleware and the partner system.</p></div>
-      <div><span>04</span><h4>Reject unknown semantics</h4><p>An unknown or invalid UoM should be visible as a mapping or business error, not silently replaced with a convenient default.</p></div>
-      <div><span>05</span><h4>Test round trips</h4><p>For outbound and inbound flows, prove that the original business quantity survives code mapping, conversion and rounding in both directions.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Send quantity and UoM together</h3><p>Never send an unqualified quantity and expect the receiving system to assume EA, KG or another default.</p></li>
+      <li><h3>Define code mapping</h3><p>Document whether the interface uses SAP internal codes, ISO codes or another external standard such as a network-specific code list.</p></li>
+      <li><h3>Keep one conversion owner</h3><p>Material-specific conversion should normally have one authoritative owner. Avoid duplicating BOX-to-EA logic independently in S/4, middleware and the partner system.</p></li>
+      <li><h3>Reject unknown semantics</h3><p>An unknown or invalid UoM should be visible as a mapping or business error, not silently replaced with a convenient default.</p></li>
+      <li><h3>Test round trips</h3><p>For outbound and inbound flows, prove that the original business quantity survives code mapping, conversion and rounding in both directions.</p></li>
+    </ol>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>
@@ -328,13 +327,13 @@ tags:
       <p class="research-canvas__eyebrow">Assessment traps</p>
       <h2>Five distinctions prevent most weak answers.</h2>
     </header>
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Base UoM is not Sales UoM</h4><p>Sales can work in BOX while inventory remains in EA.</p></div>
-      <div><span>02</span><h4>Sales UoM is not pricing UoM</h4><p>A product sold in BOX can still be priced by EA, KG or a pricing unit such as 100 EA.</p></div>
-      <div><span>03</span><h4>Order unit is not order price unit</h4><p>Purchasing can order BOX and price KG. The conversion must be controlled explicitly.</p></div>
-      <div><span>04</span><h4>Batch-specific is not catch weight</h4><p>One changes the conversion by batch; the other manages parallel quantity meaning.</p></div>
-      <div><span>05</span><h4>Code mapping is not quantity conversion</h4><p>Mapping SAP code to ISO code changes representation. Converting BOX to EA changes the business quantity basis.</p></div>
-    </div>
+    <ul class="ecg-compact-sequence">
+      <li><h3>Base UoM is not Sales UoM</h3><p>Sales can work in BOX while inventory remains in EA.</p></li>
+      <li><h3>Sales UoM is not pricing UoM</h3><p>A product sold in BOX can still be priced by EA, KG or a pricing unit such as 100 EA.</p></li>
+      <li><h3>Order unit is not order price unit</h3><p>Purchasing can order BOX and price KG. The conversion must be controlled explicitly.</p></li>
+      <li><h3>Batch-specific is not catch weight</h3><p>One changes the conversion by batch; the other manages parallel quantity meaning.</p></li>
+      <li><h3>Code mapping is not quantity conversion</h3><p>Mapping SAP code to ISO code changes representation. Converting BOX to EA changes the business quantity basis.</p></li>
+    </ul>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>

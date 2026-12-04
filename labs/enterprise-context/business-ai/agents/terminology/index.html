@@ -29,20 +29,14 @@ tags:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Enterprise Context Lab / Agent vocabulary</p>
+
       <h1>{{ topic.title }}</h1>
       <p>{{ topic.summary }}</p>
       <a class="research-canvas__button" href="#terms">Open the vocabulary <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Agent terminology research status">
-      <p>Learning map</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ graph.terms | size }}</strong><small>Core terms</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ graph.patterns | size }}</strong><small>Design patterns</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>{{ graph.distinctions | size }}</strong><small>Do-not-confuse pairs</small></div>
-      <em>{{ topic.learning_model.path }}</em>
-    </div>
+
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -60,7 +54,7 @@ tags:
     </header>
     <div class="research-route-list">
       {% for rule in graph.learning_model.rules %}
-      <a href="#decision-guide"><span>{{ forloop.index }}</span><strong>Learning rule</strong><small>{{ rule }}</small><i class="material-symbols-outlined" aria-hidden="true">psychology</i></a>
+      <a href="#decision-guide"><strong>Learning rule</strong><small>{{ rule }}</small><i class="material-symbols-outlined" aria-hidden="true">psychology</i></a>
       {% endfor %}
     </div>
   </section>

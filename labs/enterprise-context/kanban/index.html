@@ -37,20 +37,19 @@ source_links:
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/enterprise-context/">Enterprise Context</a></li><li aria-current="page">Kanban</li></ol></nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">SAP Logistics / Kanban</p>
+
       <h1>A Kanban container is a control signal, not a planning document.</h1>
       <p>SAP Kanban controls short-cycle replenishment close to the point of use. When material is consumed, the container status changes. That signal can trigger production, external procurement, stock transfer, or warehouse replenishment according to the control cycle. The important idea is simple: demand is created by consumption, but the downstream document and stock posting depend on the chosen replenishment strategy.</p>
       <a class="research-canvas__button" href="#learning-path">Open the learning path <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Kanban operating model">
-      <p>Operating model</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Consume</strong><small>Material leaves the demand buffer</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Signal</strong><small>The container changes status</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Replenish</strong><small>The strategy creates the next supply step</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Operating model</summary>
+      <div class="research-canvas__signal-line"><strong>Consume</strong><small>Material leaves the demand buffer</small></div>
+      <div class="research-canvas__signal-line"><strong>Signal</strong><small>The container changes status</small></div>
+      <div class="research-canvas__signal-line"><strong>Replenish</strong><small>The strategy creates the next supply step</small></div>
       <em>The status controls the loop; it does not by itself describe every material posting behind it.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -130,12 +129,12 @@ source_links:
       <p>The hub keeps the operating model compact. The pages below cover the design and runtime details without repeating them here.</p>
     </header>
     <div class="research-route-list">
-      <a href="/labs/enterprise-context/kanban/pull-control/"><span>01</span><strong>Pull Control — When Kanban Works</strong><small>Push versus pull, MRP coexistence, process fit, buffers, and design boundaries.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/labs/enterprise-context/kanban/control-cycle/"><span>02</span><strong>Control Cycle — The Master-Data Contract</strong><small>Production supply area, storage location, containers, sizing, and source responsibility.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/labs/enterprise-context/kanban/replenishment-strategies/"><span>03</span><strong>Replenishment Strategies</strong><small>In-house production, purchasing, scheduling agreements, stock transfer, and strategy-specific execution.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/labs/enterprise-context/kanban/statuses-signals/"><span>04</span><strong>Statuses and Signals</strong><small>EMPTY, FULL, WAIT, IN PROCESS, allowed sequences, quantity signals, and signal locks.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/labs/enterprise-context/kanban/runtime-flows/"><span>05</span><strong>Runtime Flows</strong><small>Trace production, procurement, and stock-transfer replenishment from signal to document and stock evidence.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/labs/enterprise-context/kanban/operations-diagnostics/"><span>06</span><strong>Operations and Diagnostics</strong><small>Board monitoring, delayed replenishment, correction, reversals, and plant-level control.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
+      <a href="/labs/enterprise-context/kanban/pull-control/"><strong>Pull Control — When Kanban Works</strong><small>Push versus pull, MRP coexistence, process fit, buffers, and design boundaries.</small></a>
+      <a href="/labs/enterprise-context/kanban/control-cycle/"><strong>Control Cycle — The Master-Data Contract</strong><small>Production supply area, storage location, containers, sizing, and source responsibility.</small></a>
+      <a href="/labs/enterprise-context/kanban/replenishment-strategies/"><strong>Replenishment Strategies</strong><small>In-house production, purchasing, scheduling agreements, stock transfer, and strategy-specific execution.</small></a>
+      <a href="/labs/enterprise-context/kanban/statuses-signals/"><strong>Statuses and Signals</strong><small>EMPTY, FULL, WAIT, IN PROCESS, allowed sequences, quantity signals, and signal locks.</small></a>
+      <a href="/labs/enterprise-context/kanban/runtime-flows/"><strong>Runtime Flows</strong><small>Trace production, procurement, and stock-transfer replenishment from signal to document and stock evidence.</small></a>
+      <a href="/labs/enterprise-context/kanban/operations-diagnostics/"><strong>Operations and Diagnostics</strong><small>Board monitoring, delayed replenishment, correction, reversals, and plant-level control.</small></a>
     </div>
   </section>
 
@@ -155,7 +154,7 @@ source_links:
   <section class="research-canvas__boundary" data-reveal>
     <span class="material-symbols-outlined" aria-hidden="true">info</span>
     <p><strong>Release boundary:</strong> Kanban concepts are stable, but apps, transactions, strategy options, posting details, and warehouse integration vary by SAP S/4HANA edition, release, and configuration. Validate the target system before treating one runtime path as universal.</p>
-    <a href="/labs/enterprise-context/deployment-models/">Review deployment boundaries <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/enterprise-context/deployment-models/">Review deployment boundaries</a>
   </section>
 
   <div class="research-canvas__support" data-reveal>

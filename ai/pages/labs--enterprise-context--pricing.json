@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/enterprise-context/pricing/#knowledge",
   "url": "https://dkharlanau.github.io/labs/enterprise-context/pricing/",
-  "title": "SAP Sales Pricing Engine — Enterprise Context Lab",
-  "description": "A practical SAP Sales pricing guide to pricing procedure determination, condition technique, condition records, calculation, billing repricing, extensions, and diagnostics.",
+  "title": "How SAP determines a sales price",
+  "description": "Trace an SAP sales price from the document pricing procedure to condition access, records and calculation. Compare a working item with the disputed one.",
   "language": "en",
   "author": {
     "id": "https://dkharlanau.github.io/#dkharlanau",
@@ -54,32 +54,32 @@
   "relationships": [
     {
       "type": "used_by",
-      "title": "Sales Order Decision Map — Enterprise Context Lab",
+      "title": "How an SAP sales order is processed",
       "url": "/labs/enterprise-context/sales-order/"
     },
     {
       "type": "used_by",
-      "title": "Sales Billing — Enterprise Context Lab",
+      "title": "Tracing a delivery into SAP billing",
       "url": "/labs/enterprise-context/billing/"
     },
     {
       "type": "diagnose_with",
-      "title": "SAP Sales Diagnostic Casebook — Enterprise Context Lab",
+      "title": "Tracing a failed SAP sales order",
       "url": "/labs/enterprise-context/sales-diagnostics/"
     },
     {
       "type": "related_topic",
-      "title": "SAP ATP and aATP — Product Availability, Prioritization and Reconfirmation",
+      "title": "Availability checks in SAP S/4HANA",
       "url": "/labs/enterprise-context/atp/"
     },
     {
       "type": "integrates_with",
-      "title": "SAP DRF — Data Replication Framework",
+      "title": "Replicating SAP master data with DRF",
       "url": "/labs/enterprise-context/integrations/drf/"
     },
     {
       "type": "parent_context",
-      "title": "Labs — SAP Enterprise, Assurance, AI, Interview and Assessment",
+      "title": "SAP and AI learning labs",
       "url": "/labs/"
     }
   ],

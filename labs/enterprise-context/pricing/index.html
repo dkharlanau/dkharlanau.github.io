@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "SAP Sales Pricing Engine — Enterprise Context Lab"
-description: "A practical SAP Sales pricing guide to pricing procedure determination, condition technique, condition records, calculation, billing repricing, extensions, and diagnostics."
+title: "How SAP determines a sales price"
+description: "Trace an SAP sales price from the document pricing procedure to condition access, records and calculation. Compare a working item with the disputed one."
 permalink: /labs/enterprise-context/pricing/
 status: reviewed
 verified: true
@@ -34,22 +34,22 @@ entity_mentions:
   - "sap-billing"
 semantic_links:
   - type: "used_by"
-    title: "Sales Order Decision Map — Enterprise Context Lab"
+    title: "How an SAP sales order is processed"
     url: "/labs/enterprise-context/sales-order/"
   - type: "used_by"
-    title: "Sales Billing — Enterprise Context Lab"
+    title: "Tracing a delivery into SAP billing"
     url: "/labs/enterprise-context/billing/"
   - type: "diagnose_with"
-    title: "SAP Sales Diagnostic Casebook — Enterprise Context Lab"
+    title: "Tracing a failed SAP sales order"
     url: "/labs/enterprise-context/sales-diagnostics/"
   - type: "related_topic"
-    title: "SAP ATP and aATP — Product Availability, Prioritization and Reconfirmation"
+    title: "Availability checks in SAP S/4HANA"
     url: "/labs/enterprise-context/atp/"
   - type: "integrates_with"
-    title: "SAP DRF — Data Replication Framework"
+    title: "Replicating SAP master data with DRF"
     url: "/labs/enterprise-context/integrations/drf/"
   - type: "parent_context"
-    title: "Labs — SAP Enterprise, Assurance, AI, Interview and Assessment"
+    title: "SAP and AI learning labs"
     url: "/labs/"
 source_links:
   - title: "Condition Technique and Pricing"
@@ -86,20 +86,19 @@ source_links:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Deep vertical / Sales Pricing</p>
-      <h1>Pricing is a determination chain,<br />not a condition record.</h1>
-      <p>SAP Sales pricing builds a commercial value from document context, a pricing procedure, condition types, access sequences, condition records, and calculation rules. When a price looks wrong, the fastest route is usually to find the first place where that chain differs from the expected design.</p>
+
+      <h1>How SAP determines a sales price</h1>
+      <p>Start with one sales order item. Trace the pricing procedure and condition accesses to see which record supplied its price and where a manual change took effect.</p>
       <a class="research-canvas__button" href="#pricing-memory">Follow the pricing chain <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Sales pricing article scope">
-      <p>Reviewed model</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Choose</strong><small>Pricing procedure</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Search</strong><small>Condition records</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Calculate</strong><small>Commercial result</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Reviewed model</summary>
+      <div class="research-canvas__signal-line"><strong>Choose</strong><small>Pricing procedure</small></div>
+      <div class="research-canvas__signal-line"><strong>Search</strong><small>Condition records</small></div>
+      <div class="research-canvas__signal-line"><strong>Calculate</strong><small>Commercial result</small></div>
       <em>SAP S/4HANA 2025 FPS01 · SAP S/4HANA Cloud 2608</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>

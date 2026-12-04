@@ -132,156 +132,6 @@ body.site .knowledge-trust-sources__row .material-symbols-outlined {
   font-size: 1rem;
 }
 
-/* Semantic relationships are one navigation panel, not a loose bullet list. */
-body.site .semantic-related {
-  width: min(calc(100% - 2rem), 72rem);
-  box-sizing: border-box;
-  margin: 1rem auto 0;
-  overflow: hidden;
-  border: 1px solid var(--color-border, #d9e2f0);
-  border-radius: 16px;
-  background: var(--color-bg, #fff);
-  box-shadow: 0 14px 34px rgba(15, 23, 42, .045);
-}
-
-body.site .semantic-related__header {
-  display: flex;
-  gap: 1.5rem;
-  align-items: flex-start;
-  justify-content: space-between;
-  padding: 1.05rem 1.15rem 1rem;
-  background:
-    linear-gradient(135deg,
-      var(--color-surface, #f8fafc) 0%,
-      color-mix(in srgb, var(--color-accent-soft, #eef4ff) 42%, #fff) 100%);
-}
-
-body.site .semantic-related__header > div {
-  min-width: 0;
-}
-
-body.site .semantic-related__eyebrow {
-  margin: 0 0 .28rem;
-  color: var(--color-accent, #155eef);
-  font-size: .7rem;
-  font-weight: 780;
-  letter-spacing: .045em;
-  text-transform: uppercase;
-}
-
-body.site .semantic-related__header h2 {
-  margin: 0;
-  color: var(--color-text, #172033);
-  font-size: clamp(1.18rem, 1rem + .55vw, 1.5rem);
-  font-weight: 730;
-  letter-spacing: -.022em;
-  line-height: 1.2;
-}
-
-body.site .semantic-related__header p:last-child {
-  max-width: 58rem;
-  margin: .38rem 0 0;
-  color: var(--color-text-muted, #526079);
-  font-size: .85rem;
-  line-height: 1.5;
-}
-
-body.site .semantic-related__count {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  min-height: 2rem;
-  padding: .35rem .58rem;
-  border: 1px solid var(--color-border, #d9e2f0);
-  border-radius: 999px;
-  background: var(--color-bg, #fff);
-  color: var(--color-text-muted, #526079);
-  font-size: .72rem;
-  font-weight: 720;
-  line-height: 1;
-  white-space: nowrap;
-}
-
-body.site .semantic-related__grid {
-  display: grid !important;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
-  margin: 0 !important;
-  padding: 1px 0 0 !important;
-  background: var(--color-border, #e8edf5);
-  list-style: none !important;
-}
-
-body.site .semantic-related__grid > li {
-  min-width: 0;
-  margin: 0 !important;
-  padding: 0;
-  background: var(--color-bg, #fff);
-  list-style: none !important;
-}
-
-body.site .semantic-related__grid > li > a {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas:
-    "type arrow"
-    "title arrow";
-  gap: .28rem .75rem;
-  align-content: center;
-  min-height: 6.25rem;
-  box-sizing: border-box;
-  padding: .92rem 1rem;
-  color: var(--color-text, #172033);
-  text-decoration: none;
-  transition: background 140ms ease, color 140ms ease;
-}
-
-body.site .semantic-related__grid > li > a:hover {
-  background: var(--color-surface, #f8fafc);
-  color: var(--color-accent, #155eef);
-  text-decoration: none;
-}
-
-body.site .semantic-related__type {
-  grid-area: type;
-  display: inline-flex !important;
-  width: max-content;
-  max-width: 100%;
-  align-items: center;
-  padding: .22rem .42rem;
-  border-radius: 999px;
-  background: var(--color-accent-soft, #eef4ff);
-  color: var(--color-accent, #155eef) !important;
-  font-size: .66rem !important;
-  font-weight: 760;
-  letter-spacing: .025em;
-  line-height: 1.2;
-  text-transform: none;
-}
-
-body.site .semantic-related__grid strong {
-  grid-area: title;
-  min-width: 0;
-  color: inherit;
-  font-size: .91rem;
-  font-weight: 680;
-  line-height: 1.38;
-  overflow-wrap: anywhere;
-}
-
-body.site .semantic-related__arrow {
-  grid-area: arrow;
-  align-self: center;
-  color: var(--color-accent, #155eef) !important;
-  font-size: 1.05rem !important;
-  transition: transform 140ms ease;
-}
-
-body.site .semantic-related__grid > li > a:hover .semantic-related__arrow {
-  transform: translateX(2px);
-}
-
 @media (max-width: 980px) {
   body.site .knowledge-trust-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -290,11 +140,6 @@ body.site .semantic-related__grid > li > a:hover .semantic-related__arrow {
   body.site .knowledge-trust-strip__machine {
     justify-self: start;
   }
-
-  body.site .semantic-related__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
 }
 
 @media (max-width: 640px) {
@@ -305,29 +150,5 @@ body.site .semantic-related__grid > li > a:hover .semantic-related__arrow {
   body.site .knowledge-trust-strip__machine,
   body.site .knowledge-trust-sources {
     grid-column: 1;
-  }
-
-  body.site .semantic-related__header {
-    display: grid;
-    gap: .75rem;
-  }
-
-  body.site .semantic-related__count {
-    justify-self: start;
-  }
-
-  body.site .semantic-related__grid {
-    grid-template-columns: 1fr;
-  }
-
-  body.site .semantic-related__grid > li > a {
-    min-height: 5.25rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body.site .semantic-related__grid > li > a,
-  body.site .semantic-related__arrow {
-    transition: none;
   }
 }

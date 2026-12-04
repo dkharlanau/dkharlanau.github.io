@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/enterprise-context/experience-platforms/sap-build-work-zone/#knowledge",
   "url": "https://dkharlanau.github.io/labs/enterprise-context/experience-platforms/sap-build-work-zone/",
-  "title": "SAP Build Work Zone — Enterprise Context Lab",
+  "title": "SAP Build Work Zone for enterprise applications",
   "description": "Learn SAP Build Work Zone: system class, goals, editions, Fiori and SAP Start boundaries, federation, identity, tasks, Joule, and Lead design.",
   "language": "en",
   "author": {
@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-09-23",
-    "last_modified_at": "2026-09-23",
+    "last_modified_at": "2026-12-03",
     "evidence_review_mode": null,
     "publication_wave": "sap-experience-review-2026-09",
     "date_published": null,
-    "content_updated_at": "2026-09-23",
+    "content_updated_at": "2026-12-03",
     "last_reviewed_at": "2026-09-23",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-09-23"
+    "significant_lastmod": "2026-12-03"
   },
   "search": {
     "intent": "SAP Build Work Zone standard advanced edition Workspaces Workpages content federation Task Center Fiori launchpad SAP Start",
@@ -48,17 +48,17 @@
   "relationships": [
     {
       "type": "parent_context",
-      "title": "Experience Platforms — Enterprise Context Lab",
+      "title": "Experience platforms in an SAP landscape",
       "url": "/labs/enterprise-context/experience-platforms/"
     },
     {
       "type": "integrates_with",
-      "title": "Integration Operations & Recovery — Enterprise Context Lab",
+      "title": "SAP Integration Troubleshooting: IDocs and RFC Queues",
       "url": "/labs/enterprise-context/integration-operations/"
     },
     {
       "type": "integrates_with",
-      "title": "SAP Integration Architecture — Logistics, Events and Data Distribution",
+      "title": "SAP enterprise integration patterns",
       "url": "/labs/enterprise-context/integrations/"
     },
     {
@@ -68,12 +68,12 @@
     },
     {
       "type": "integrates_with",
-      "title": "SAP DRF — Data Replication Framework",
+      "title": "Replicating SAP master data with DRF",
       "url": "/labs/enterprise-context/integrations/drf/"
     },
     {
       "type": "integrates_with",
-      "title": "SAP Sales Integration Map — IDocs, APIs, Events and Handoffs",
+      "title": "Integrating SAP sales with IDocs, APIs and events",
       "url": "/labs/enterprise-context/sales-processes/integrations/"
     }
   ],

@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "SAP Integration Architecture — Logistics, Events and Data Distribution"
+title: "SAP enterprise integration patterns"
 description: "A practical decision map for SAP logistics integration: APIs, IDocs, events, queues, Kafka, files, B2B, Event Mesh, TIBCO, and data distribution."
 permalink: /labs/enterprise-context/integrations/
 status: reviewed
@@ -26,22 +26,22 @@ primary_topic: "sap-integration"
 ai_sidecar: "/ai/pages/labs--enterprise-context--integrations.json"
 semantic_links:
   - type: "used_by"
-    title: "SAP Sales Integration Map — IDocs, APIs, Events and Handoffs"
+    title: "Integrating SAP sales with IDocs, APIs and events"
     url: "/labs/enterprise-context/sales-processes/integrations/"
   - type: "integrates_with"
-    title: "Integration Operations & Recovery — Enterprise Context Lab"
+    title: "SAP Integration Troubleshooting: IDocs and RFC Queues"
     url: "/labs/enterprise-context/integration-operations/"
   - type: "integrates_with"
     title: "SAP Development Architecture — RAP, CAP, ABAP Cloud and Clean Core"
     url: "/labs/enterprise-context/development/"
   - type: "deep_dive"
-    title: "SAP DRF — Data Replication Framework"
+    title: "Replicating SAP master data with DRF"
     url: "/labs/enterprise-context/integrations/drf/"
   - type: "deep_dive"
     title: "SAP Data Migration and Controlled Bulk Loading"
     url: "/labs/enterprise-context/integrations/data-migration/"
-  - type: "related_topic"
-    title: "SAP Decision Cards — Enterprise Context Lab"
+  - type: "integrates_with"
+    title: "SAP decision cards for logistics and integration"
     url: "/labs/enterprise-context/decisions/"
 source_links:
   - title: "What Is SAP Integration Suite?"
@@ -79,21 +79,20 @@ source_links:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Enterprise Context Lab / Integration Architecture</p>
-      <h1>{{ topic.title }}</h1>
+
+      <h1>SAP enterprise integration patterns</h1>
       <p>{{ topic.summary }}</p>
       <a class="research-canvas__button" href="#architecture-stack">Start with the architecture language <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Research status">
-      <p>Reviewed architecture</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ topic.interface_types | size }}</strong><small>Interface patterns</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ topic.platforms | size }}</strong><small>Platform views</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>{{ language.terms | size }}</strong><small>Architecture terms</small></div>
-      <div class="research-canvas__signal-line"><span>04</span><strong>{{ topic.maturity.gates_complete }}/{{ topic.maturity.gates_total }}</strong><small>Maturity gates</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Reviewed architecture</summary>
+      <div class="research-canvas__signal-line"><strong>{{ topic.interface_types | size }}</strong><small>Interface patterns</small></div>
+      <div class="research-canvas__signal-line"><strong>{{ topic.platforms | size }}</strong><small>Platform views</small></div>
+      <div class="research-canvas__signal-line"><strong>{{ language.terms | size }}</strong><small>Architecture terms</small></div>
+      <div class="research-canvas__signal-line"><strong>{{ topic.maturity.gates_complete }}/{{ topic.maturity.gates_total }}</strong><small>Maturity gates</small></div>
       <em>Primary sources reviewed together {{ topic.reviewed_together_at }}</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -110,9 +109,9 @@ source_links:
       <p>Run an event stream and a work queue locally. Follow producer, broker, consumer, failure and recovery before placing either technology in an SAP architecture.</p>
     </header>
     <div class="research-route-list">
-      <a href="/labs/enterprise-context/integrations/kafka/"><span>01</span><strong>Apache Kafka — Events, Partitions, Consumer Groups and Replay</strong><small>Use Docker to publish logistics events with a business key, compare two consumer groups and examine SAP connectivity, ordering and idempotency.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/labs/enterprise-context/integrations/rabbitmq/"><span>02</span><strong>RabbitMQ — Exchanges, Queues, ACK and Dead Letters</strong><small>Set up RabbitMQ, route messages to two queues, run Python consumers, and investigate rejected deliveries and SAP adapter options.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/labs/enterprise-context/integrations/event-brokers/"><span>03</span><strong>Kafka vs RabbitMQ — SAP Integration Decision Guide</strong><small>Compare event history, task queues, replay, routing, recovery, operations and costs through realistic logistics cases and workshop questions.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
+      <a href="/labs/enterprise-context/integrations/kafka/"><strong>Apache Kafka — Events, Partitions, Consumer Groups and Replay</strong><small>Use Docker to publish logistics events with a business key, compare two consumer groups and examine SAP connectivity, ordering and idempotency.</small></a>
+      <a href="/labs/enterprise-context/integrations/rabbitmq/"><strong>RabbitMQ — Exchanges, Queues, ACK and Dead Letters</strong><small>Set up RabbitMQ, route messages to two queues, run Python consumers, and investigate rejected deliveries and SAP adapter options.</small></a>
+      <a href="/labs/enterprise-context/integrations/event-brokers/"><strong>Kafka vs RabbitMQ — SAP Integration Decision Guide</strong><small>Compare event history, task queues, replay, routing, recovery, operations and costs through realistic logistics cases and workshop questions.</small></a>
     </div>
     <p class="ecg-caption">Working learning guides. Sample implementations and release-specific integration settings require local and tenant verification.</p>
   </section>
@@ -124,7 +123,7 @@ source_links:
       <p>Electronic signatures combine application state, external recipients, secure callbacks and audit evidence. The interface is complete only when the correct signed version is connected to the right business decision.</p>
     </header>
     <div class="research-route-list">
-      <a href="/atlas/sap/docusign-sap-integration/"><span>CASE</span><strong>Docusign + SAP: a practical end-to-end integration guide</strong><small>Sales contracts, procurement and HR · packaged options versus custom Integration Suite design · visual flows, webhook controls, testing and source references. Working guide; validate release-specific details.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
+      <a href="/atlas/sap/docusign-sap-integration/"><span>CASE</span><strong>Docusign + SAP: a practical end-to-end integration guide</strong><small>Sales contracts, procurement and HR · packaged options versus custom Integration Suite design · visual flows, webhook controls, testing and source references. Working guide; validate release-specific details.</small></a>
     </div>
   </section>
 
@@ -270,7 +269,7 @@ source_links:
     </header>
     <div class="research-route-list">
       {% for principle in topic.architecture_principles %}
-      <a href="#interface-patterns"><span>{{ forloop.index }}</span><strong>{{ principle }}</strong><small>Use this as a design check, then validate the concrete interface contract.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_downward</i></a>
+      <a href="#interface-patterns"><strong>{{ principle }}</strong><small>Use this as a design check, then validate the concrete interface contract.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_downward</i></a>
       {% endfor %}
     </div>
   </section>
@@ -414,7 +413,7 @@ source_links:
     </header>
     <div class="research-route-list">
       {% for item in language.memory_model %}
-      <a href="#sources"><span>{{ forloop.index }}</span><strong>{{ item }}</strong><small>Use this sentence to explain one layer before moving to the next.</small><i class="material-symbols-outlined" aria-hidden="true">psychology</i></a>
+      <a href="#sources"><strong>{{ item }}</strong><small>Use this sentence to explain one layer before moving to the next.</small><i class="material-symbols-outlined" aria-hidden="true">psychology</i></a>
       {% endfor %}
     </div>
   </section>
@@ -426,7 +425,7 @@ source_links:
       <p>Understand what an API Provider, Proxy, Product, registered Application and Developer Hub actually do. Compare REST, OData and SOAP; see the real runtime path, implementation sequence, security choices and publicly listed SAP Integration Suite costs.</p>
     </header>
     <div class="research-route-list">
-      <a href="/labs/enterprise-context/integrations/api-management/"><span>API</span><strong>SAP API Management — Proxies, Products, Applications, Protocols and Cost</strong><small>Practical SAP Integration Suite guide with architecture, glossary, API Portal vs Business Accelerator Hub vs Developer Hub, setup steps, cost choices and negative tests.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
+      <a href="/labs/enterprise-context/integrations/api-management/"><span>API</span><strong>SAP API Management — Proxies, Products, Applications, Protocols and Cost</strong><small>Practical SAP Integration Suite guide with architecture, glossary, API Portal vs Business Accelerator Hub vs Developer Hub, setup steps, cost choices and negative tests.</small></a>
     </div>
   </section>
 
@@ -437,7 +436,7 @@ source_links:
       <p>Before building a BP interface, understand the hierarchy: central Business Partner, customer and supplier views, then company code, sales area, and purchasing organization. The deep dive also covers CVI, deep create versus updates, recovery, and assessment questions.</p>
     </header>
     <div class="research-route-list">
-      <a href="/labs/enterprise-context/integrations/business-partner-api/"><span>BP</span><strong>SAP Business Partner API — Data Model, Segments, CVI and Integration Design</strong><small>Learn how <code>API_BUSINESS_PARTNER</code> maps to real FI, SD, and MM master-data segments and how to design writes, retries, and reconciliation without treating BP as one flat payload.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
+      <a href="/labs/enterprise-context/integrations/business-partner-api/"><span>BP</span><strong>SAP Business Partner API — Data Model, Segments, CVI and Integration Design</strong><small>Learn how <code>API_BUSINESS_PARTNER</code> maps to real FI, SD, and MM master-data segments and how to design writes, retries, and reconciliation without treating BP as one flat payload.</small></a>
     </div>
   </section>
 

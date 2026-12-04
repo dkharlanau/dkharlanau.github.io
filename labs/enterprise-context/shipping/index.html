@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Shipping & Delivery Scheduling — Enterprise Context Lab"
+title: "Shipping and delivery in SAP S/4HANA"
 description: "A practical SAP shipping map for shipping point, route, scheduling, delivery due processing, EWM/TM boundaries, extensions, and diagnostics."
 permalink: /labs/enterprise-context/shipping/
 status: reviewed
@@ -34,22 +34,22 @@ entity_mentions:
   - "sap-sales"
 semantic_links:
   - type: "prerequisite"
-    title: "Sales Order Decision Map — Enterprise Context Lab"
+    title: "How an SAP sales order is processed"
     url: "/labs/enterprise-context/sales-order/"
   - type: "integrates_with"
-    title: "SAP EWM — Warehouse Execution, Objects and Integration Boundaries"
+    title: "Warehouse execution and integration in SAP EWM"
     url: "/labs/enterprise-context/ewm/"
   - type: "integrates_with"
-    title: "SAP Transportation Management — Transport to Settle"
+    title: "Freight planning and settlement in SAP TM"
     url: "/labs/enterprise-context/transportation-management/"
   - type: "used_by"
-    title: "Sales Billing — Enterprise Context Lab"
+    title: "Tracing a delivery into SAP billing"
     url: "/labs/enterprise-context/billing/"
   - type: "diagnose_with"
-    title: "SAP Sales Diagnostic Casebook — Enterprise Context Lab"
+    title: "Tracing a failed SAP sales order"
     url: "/labs/enterprise-context/sales-diagnostics/"
   - type: "related_topic"
-    title: "SAP ATP and aATP — Product Availability, Prioritization and Reconfirmation"
+    title: "Availability checks in SAP S/4HANA"
     url: "/labs/enterprise-context/atp/"
 source_links:
   - title: "Shipping Points"
@@ -86,20 +86,14 @@ source_links:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Deep vertical / Shipping & Scheduling</p>
-      <h1>A delivery date is the end of a chain,<br />not one lead-time field.</h1>
-      <p>{{ graph.summary }}</p>
+
+      <h1>Shipping and delivery in SAP S/4HANA</h1>
+      <p>When an order is ready but the warehouse cannot ship it, check the shipping point, due date and delivery status on the same order item.</p>
       <a class="research-canvas__button" href="#shipping-memory">Start with nine questions <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Shipping deep-dive inventory">
-      <p>Reviewed model</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ graph.runtime_pipeline | size }}</strong><small>Runtime stages</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ graph.failure_modes | size }}</strong><small>Failure modes</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>{{ evidence.sources | size }}</strong><small>Primary sources</small></div>
-      <em>Reviewed model · source-tracked · no client data</em>
-    </div>
+
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -529,7 +523,7 @@ source_links:
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">warehouse</span>
       <p><strong>EWM boundary:</strong> storage types, sections, bins, activity areas, quants, warehouse tasks, warehouse orders, and stock-removal strategies belong to warehouse execution. Shipping should hand over the correct delivery and warehouse context instead of duplicating EWM logic.</p>
-      <a href="/labs/enterprise-context/ewm/">Open the EWM execution map <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+      <a href="/labs/enterprise-context/ewm/">Open the EWM execution map</a>
     </div>
   </section>
 

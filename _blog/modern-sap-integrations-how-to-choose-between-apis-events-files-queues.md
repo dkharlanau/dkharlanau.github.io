@@ -1,7 +1,7 @@
 ---
 layout: blog
-title: "Modern SAP Integrations: How to Choose Between APIs, Events, Files, Queues, and Mapping Strategies"
-description: "The team discusses REST, OData, Kafka, Event Mesh, IDocs, webhooks and SAP Integration Suite."
+title: "Choosing APIs, events, queues or files for SAP"
+description: "Compare SAP integration patterns by timing, delivery guarantees, mapping ownership and recovery. Match the interface to the business process."
 slug: modern-sap-integrations-how-to-choose-between-apis-events-files-queues
 permalink: /blog/modern-sap-integrations-how-to-choose-between-apis-events-files-queues/
 date: 2026-07-17
@@ -12,72 +12,31 @@ tags:
   - sap-integration-architecture
   - integration
 canonical_url: https://dkharlanau.github.io/blog/modern-sap-integrations-how-to-choose-between-apis-events-files-queues/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+last_modified_at: 2026-12-03
+last_reviewed: 2026-12-03
+robots: index,follow
+sitemap: true
 reading_time_minutes: 28
 migration_sequence: 23
 migration_date_decision: "No reliable original publication date was present; date records the 2026-07-17 integration."
 related_articles:
   - /blog/where-should-mapping-logic-live-in-modern-sap-integrations/
   - /blog/how-to-design-event-driven-sap-integrations-without-losing-control/
+reading_sections:
+  - {label: "Mapping is a business design artefact", id: "mapping-is-a-business-design-artefact"}
+  - {label: "A practical selection framework", id: "a-practical-selection-framework"}
+  - {label: "Example: customer order integration", id: "example-customer-order-integration"}
+  - {label: "Example: supplier master data distribution", id: "example-supplier-master-data-distribution"}
+  - {label: "Product documentation", id: "sources-and-further-reading"}
 ---
 
-## On this page
+Consider two messages about the same order. At checkout the buyer needs an availability answer before they can proceed. After SAP creates a delivery, several applications may need to learn that it exists, each on its own schedule. These interactions call for different contracts even though they share an order number.
 
-- [What mapping actually means](#what-mapping-actually-means)
-- [Where should mapping logic live?](#where-should-mapping-logic-live)
-- [Point-to-point mapping versus a canonical model](#point-to-point-mapping-versus-a-canonical-model)
-- [Do not map one system’s internal model directly into every consumer](#do-not-map-one-system-s-internal-model-directly-into-every-consumer)
-- [Versioning is part of mapping design](#versioning-is-part-of-mapping-design)
-- [Error handling should be designed before the happy path](#error-handling-should-be-designed-before-the-happy-path)
-- [Reconciliation is different from monitoring](#reconciliation-is-different-from-monitoring)
-- [A practical selection framework](#a-practical-selection-framework)
-- [A practical decision table](#a-practical-decision-table)
-- [Hybrid patterns are normal](#hybrid-patterns-are-normal)
-- [Example: customer order integration](#example-customer-order-integration)
-- [Example: supplier master data distribution](#example-supplier-master-data-distribution)
-- [Integration governance should be lightweight but real](#integration-governance-should-be-lightweight-but-real)
-- [A mapping registry is often more valuable than another diagram](#a-mapping-registry-is-often-more-valuable-than-another-diagram)
-- [AI can assist integration work, but it should not define semantics](#ai-can-assist-integration-work-but-it-should-not-define-semantics)
-- [Common mistakes](#common-mistakes)
-- [Questions architects and managers should ask](#questions-architects-and-managers-should-ask)
-- [A practical implementation sequence](#a-practical-implementation-sequence)
-- [The goal is not the most modern protocol](#the-goal-is-not-the-most-modern-protocol)
+First describe what the receiver owes the sender and by when. Then ask what should happen if the receiver is offline or sees the message twice. Use those answers to choose among a synchronous API, an event, a queue, a file or a partner document.
 
-An integration project begins with a familiar question:
-
-> Should we use an API or an event?
-
-The team discusses REST, OData, Kafka, Event Mesh, IDocs, webhooks and SAP Integration Suite.
-
-Several architecture diagrams are created.
-
-But the most important questions remain unanswered:
-
-- What business result should move between the systems?
-- Does the receiving system need an immediate answer?
-- Which system owns the meaning of the data?
-- What happens when the target system is unavailable?
-- Can the same message be processed twice?
-- Does the order of messages matter?
-- Where should business rules and mappings live?
-- How will the complete process be reconciled?
-
-The technology choice is important.
-
-It should not be the first decision.
-
-A modern integration architecture starts by defining the interaction between business capabilities. Only then should the team select APIs, events, messages, files or partner standards.
-
-SAP currently positions SAP Integration Suite as an integration platform covering application and process integration, API management, event-driven integration, B2B, hybrid landscapes and agentic integration scenarios. It supports SAP and third-party environments through APIs, events, adapters, prebuilt content and integration flows.
-
-That provides a broad technical platform.
-
-It does not automatically provide a good integration architecture.
-
-### Integration is a business contract between systems
+## Integration is a business contract between systems
 
 An interface is often described technically:
 
@@ -109,7 +68,7 @@ If the business contract is unclear, changing from IDoc to REST will not solve t
 
 It will create a modern interface with the same unclear ownership.
 
-### Begin with the interaction type
+## Begin with the interaction type
 
 Most integrations can be understood through a small number of interaction patterns.
 
@@ -199,7 +158,7 @@ An event is not simply a faster API.
 
 An API is not automatically better than a file.
 
-### When a synchronous API is the right choice
+## When a synchronous API is the right choice
 
 A synchronous API works well when:
 
@@ -261,7 +220,7 @@ A common stronger pattern is:
 3. continue downstream processing asynchronously;
 4. report final status later.
 
-### When an event is the right choice
+## When an event is the right choice
 
 Events are useful when one system needs to inform other systems about a completed business-state change.
 
@@ -388,7 +347,7 @@ Define:
 
 A useful pattern is to include an object version and allow the consumer to ignore older updates.
 
-### When a message queue is the right choice
+## When a message queue is the right choice
 
 A queue supports asynchronous work between a sender and a receiver.
 
@@ -433,7 +392,7 @@ Monitoring should include:
 
 A queue that accepts every message can still hide a failing business process.
 
-### When files and batch integration are still correct
+## When files and batch integration are still correct
 
 Files are often described as legacy integration.
 
@@ -489,7 +448,7 @@ A file is a weak choice when:
 
 Creating files every few minutes may combine the weaknesses of batch and real-time integration.
 
-### B2B integrations need partner governance
+## B2B integrations need partner governance
 
 External partner integrations differ from internal application connections.
 
@@ -508,17 +467,17 @@ This is where partner-specific mapping and trading-partner management are justif
 
 The architecture should distinguish:
 
-#### Core business message
+### Core business message
 
 The company’s internal meaning of an order, invoice or delivery.
 
-#### Partner representation
+### Partner representation
 
 How a specific partner sends or receives the message.
 
 Partner-specific differences should not change the internal business meaning.
 
-### API management is not application integration
+## API management is not application integration
 
 An API gateway or API management layer can:
 
@@ -1124,11 +1083,11 @@ Use the following questions before choosing the integration style.
 
 ## A practical decision table
 
-| Requirement | Preferred starting pattern | Main risk |
+| Requirement | Starting pattern | Risk |
 |---|---|---|
 | Immediate lookup | Synchronous API | Runtime dependency |
 | Immediate validation | Synchronous API | Chain latency |
-| Create work asynchronously | Queue or asynchronous API | Duplicate execution |
+| Queue work for later | Queue or async API | Duplicate execution |
 | Announce business-state change | Event | Eventual consistency |
 | Multiple independent consumers | Event | Schema and consumer governance |
 | High-volume periodic transfer | File or bulk API | Delayed error discovery |
@@ -1593,24 +1552,10 @@ Once those are clear, choosing between an API, event, queue, file or B2B message
 - [ ] Integration and mapping catalogues remain current.
 - [ ] Technology selection follows the business interaction.
 
-### Sources and further reading
+## Sources and further reading
 
-SAP currently positions SAP Integration Suite as a cloud integration platform supporting application and process integration, API lifecycle management, event-driven architecture, B2B integration, hybrid landscapes and agentic integration scenarios across SAP and third-party environments.
 
-SAP Cloud Integration supports integration flows for application-to-application, business-to-business and business-to-government scenarios, including message mapping, adapters, prebuilt content and hybrid connectivity.
+- [SAP Integration Solution Advisory Methodology](https://help.sap.com/docs/integration-suite/sap-integration-suite/sap-integration-solution-advisory-methodology)
+- [Event Mesh in SAP Integration Suite](https://help.sap.com/docs/integration-suite/sap-integration-suite/event-mesh?locale=en-US)
 
-SAP API Management currently provides API security policies, centralized governance, usage analytics, anomaly monitoring, developer discovery and lifecycle management.
-
-SAP Event Mesh currently supports asynchronous publication and subscription of events across hybrid environments, while advanced event mesh supports distributed, high-volume event streaming and event-flow visibility.
-
-SAP Integration Assessment and SAP Integration Solution Advisory Methodology currently provide structured assessment, reference architecture and governance approaches for integration strategy and lifecycle management.
-
-*Reviewed: July 2026. SAP Integration Suite capabilities, packaging, adapters and supported scenarios can change. Architecture decisions should be validated against current SAP documentation, actual source and target systems, transaction volumes and business-control requirements.*
-
-## Continue exploring
-
-- [Where Should Mapping Logic Live in Modern SAP Integrations?](/blog/where-should-mapping-logic-live-in-modern-sap-integrations/)
-- [Knowledge Atlas](/atlas/)
-- [SAP services](/services/)
-- Previous in the migration: [Where Automation Actually Makes Sense in SAP SD Sales Order Processing](/blog/where-automation-actually-makes-sense-in-sap-sd-sales-order-processing/)
-- Next in the migration: [Where Should Mapping Logic Live in Modern SAP Integrations?](/blog/where-should-mapping-logic-live-in-modern-sap-integrations/)
+*Product scope, July 2026. SAP Integration Suite capabilities, packaging, adapters and supported scenarios can change. Architecture decisions should be validated against current SAP documentation, actual source and target systems, transaction volumes and business-control requirements.*

@@ -1,12 +1,12 @@
 html body:is(.page-context--service, .page-context--knowledge, .page-context--dataset) :is(.service-canvas, .ai-canvas, .dataset-canvas, .research-canvas, .notes-canvas, .scenario-canvas, .diagnostics-canvas, .agent-tools-canvas, .search-canvas) h1 {
-  max-width: 18ch;
-  font-size: clamp(2.25rem, 3vw, 2.85rem) !important;
-  letter-spacing: -.055em !important;
-  line-height: 1.02 !important;
+  max-width: 35ch;
+  font-size: clamp(1.9rem, 3vw, 2.55rem) !important;
+  letter-spacing: -.028em !important;
+  line-height: 1.14 !important;
 }
 :is(.profile-canvas, .service-canvas, .ai-canvas, .dataset-canvas, .research-canvas, .notes-canvas, .scenario-canvas, .diagnostics-canvas, .agent-tools-canvas, .search-canvas) > section:not(:first-child) {
   box-sizing: border-box;
-  padding-block: clamp(2.5rem, 4vw, 3.5rem) !important;
+  padding-block: clamp(1.5rem, 3vw, 2.25rem) !important;
   padding-inline: clamp(1rem, 2.2vw, 1.75rem);
 }
 :is(.service-canvas, .ai-canvas, .dataset-canvas, .research-canvas, .notes-canvas, .scenario-canvas, .diagnostics-canvas, .agent-tools-canvas, .search-canvas) :is(h2, h3) {
@@ -14,11 +14,11 @@ html body:is(.page-context--service, .page-context--knowledge, .page-context--da
 }
 @media (max-width: 760px) {
 html body:is(.page-context--service, .page-context--knowledge, .page-context--dataset) :is(.service-canvas, .ai-canvas, .dataset-canvas, .research-canvas, .notes-canvas, .scenario-canvas, .diagnostics-canvas, .agent-tools-canvas, .search-canvas) h1 {
-    max-width: 16ch;
-    font-size: clamp(2.15rem, 9vw, 2.65rem) !important;
+    max-width: 32ch;
+    font-size: clamp(1.85rem, 6vw, 2.15rem) !important;
   }
 :is(.profile-canvas, .service-canvas, .ai-canvas, .dataset-canvas, .research-canvas, .notes-canvas, .scenario-canvas, .diagnostics-canvas, .agent-tools-canvas, .search-canvas) > section:not(:first-child) {
-    padding-block: 2.25rem !important;
+    padding-block: 1.5rem !important;
     padding-inline: 1rem;
   }
 }

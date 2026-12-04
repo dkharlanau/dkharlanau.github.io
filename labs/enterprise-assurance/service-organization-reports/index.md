@@ -29,20 +29,18 @@ tags:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Service organizations / auditor evidence</p>
-      <h1>Start with the question the report is meant to answer.</h1>
-      <p>SOC 1, SOC 2 and ISAE 3402 are often grouped together as “compliance reports”. That label is too broad to be useful. The first distinction is purpose: <strong>SOC 1 and ISAE 3402 address controls relevant to financial reporting, while SOC 2 addresses controls against the Trust Services Criteria.</strong></p>
+      <h1>How to read SOC and ISAE 3402 reports</h1>
+      <p>Start with the control objective you need evidence for. Compare the report’s service scope, coverage period and tested controls with the service you plan to use.</p>
       <a class="research-canvas__button" href="#report-map">Understand the reports <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Service organization reports summary">
-      <p>Read in this order</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Purpose</strong><small>What question does the report answer?</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Scope</strong><small>Which service, entity and period are covered?</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Evidence</strong><small>What was designed, tested and excepted?</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Read in this order</summary>
+      <div class="research-canvas__signal-line"><strong>Purpose</strong><small>What question does the report answer?</small></div>
+      <div class="research-canvas__signal-line"><strong>Scope</strong><small>Which service, entity and period are covered?</small></div>
+      <div class="research-canvas__signal-line"><strong>Evidence</strong><small>What was designed, tested and excepted?</small></div>
       <em>Reviewed 23 Sep 2026 · draft learning material</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__inventory" id="report-map" data-reveal>

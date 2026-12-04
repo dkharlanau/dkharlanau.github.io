@@ -37,10 +37,10 @@ tags:
 </nav>
 
 <div class="research-canvas sales-mechanisms">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Sales process atlas / reusable mechanisms</p>
-      <h1>Processes are compositions.<br />Mechanisms are reusable.</h1>
+
+      <h1>Processes are compositions. Mechanisms are reusable.</h1>
       <p>A process tells you which branch is running. A mechanism tells you why SAP chose this item category, material, plant, route, planning behavior, confirmation, price, tax, account, partner, invoice, or output. Learn the mechanism once; reuse it across every sales variant.</p>
       <div class="sm-hero-actions">
         <a class="research-canvas__button" href="#mechanism-cards">Open mechanism cards <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
@@ -48,13 +48,12 @@ tags:
         <a class="sm-text-link" href="/labs/enterprise-context/sales-processes/control-plane/">Back to Control Plane</a>
       </div>
     </div>
-    <div class="research-canvas__signal" aria-label="Mechanism inventory">
-      <p>Reusable control layer</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ mechanism_count }}</strong><small>Mechanisms</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ library.relations.edges | size }}</strong><small>Typed dependencies</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>{{ source_count }}</strong><small>Primary references</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Reusable control layer</summary>
+      <div class="research-canvas__signal-line"><strong>{{ mechanism_count }}</strong><small>Mechanisms</small></div>
+      <div class="research-canvas__signal-line"><strong>{{ library.relations.edges | size }}</strong><small>Typed dependencies</small></div>
+      <div class="research-canvas__signal-line"><strong>{{ source_count }}</strong><small>Primary references</small></div>
       <em><code>SD.*</code> = process. <code>MEC.SD.*</code> = reusable decision/control mechanism.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>

@@ -43,20 +43,19 @@ semantic_links:
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/enterprise-context/">Enterprise Context</a></li><li><a href="/labs/enterprise-context/finance-logistics/">FI/CO for Logistics</a></li><li aria-current="page">Payments, Banks and Rejections</li></ol></nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Finance bridge / payments and bank exceptions</p>
-      <h1>A payment is a chain of states,<br />not one green status.</h1>
+
+      <h1>A payment is a chain of states, not one green status.</h1>
       <p>SAP can select an open item, decide how it should be paid or collected, post the accounting result, create a bank-facing instruction, receive bank evidence, and clear or reopen the customer position. The useful diagnostic question is simple: which of those states is the first one that no longer matches reality?</p>
       <a class="research-canvas__button" href="#payment-flow">Follow the money <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Payment process model">
-      <p>Working model</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Select</strong><small>Which item should move?</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Send</strong><small>What instruction left SAP?</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Reconcile</strong><small>What did the bank actually do?</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>How the model works</summary>
+      <div class="research-canvas__signal-line"><strong>Select</strong><small>Which item should move?</small></div>
+      <div class="research-canvas__signal-line"><strong>Send</strong><small>What instruction left SAP?</small></div>
+      <div class="research-canvas__signal-line"><strong>Reconcile</strong><small>What did the bank actually do?</small></div>
       <em>FI-AR and FI-CA share the bank boundary, but not the same processing model.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>

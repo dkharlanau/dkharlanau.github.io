@@ -33,14 +33,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
-**Source:** Practical pattern derived from SAP support experience and checked against SAP lock and mass-processing support references.
-**Date checked:** 2026-08-30
-**Confidence:** medium
-**Related page/topic:** /atlas/data-quality/sap-master-data-quality/
-**Practical implication:** Separate governance (MDG), synchronization (CVI), replication (distribution), and lock ownership before collecting evidence; each layer has different owners and tools.
-**Tags:** sap-ams, master-data, mdg, cvi, drf, locks
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -57,14 +49,6 @@ sitemap: false
     <p class="note-subtitle">A first-pass workflow for MDG activation, BP/customer/vendor replication, CVI synchronization, key mapping, duplicate detection, and mass-change lock contention.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Master data governance</dd></div>
-      <div><dt>SAP area</dt><dd>MDG / BP / CVI / Replication</dd></div>
-      <div><dt>Reviewed</dt><dd>13 Jun 2026</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <h2>Core idea</h2>
@@ -174,6 +158,21 @@ sitemap: false
     <h2>Safe automation opportunity</h2>
     <p>A support agent can compare BP, customer, and vendor keys across linked systems and flag missing CVI links or potential duplicates for human review. It should not create, change, merge, or silently suppress replication of master data records.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Sources and article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Master data governance</dd></div>
+      <div><dt>SAP area</dt><dd>MDG / BP / CVI / Replication</dd></div>
+      <div><dt>Reviewed</dt><dd>13 Jun 2026</dd></div>
+    </dl>
+    <p><strong>Source.</strong> Practical pattern derived from SAP support experience and checked against SAP lock and mass-processing support references.</p>
+    <p><strong>Date checked.</strong> 2026-08-30</p>
+    <p><strong>Confidence.</strong> medium</p>
+    <p><strong>Related reading.</strong> <a href="/atlas/data-quality/sap-master-data-quality/">sap master data quality</a></p>
+    <p><strong>Practical implication.</strong> Separate governance (MDG), synchronization (CVI), replication (distribution), and lock ownership before collecting evidence; each layer has different owners and tools.</p>
+    </details>
+  </aside>
 
   {% include atlas/author-block.html %}
   {% include atlas/disclaimer.html %}

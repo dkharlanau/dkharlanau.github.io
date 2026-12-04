@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: course-lesson
 title: "Your Old Prompts May Be Slowing Down New Models"
 description: "Practical AI Engineer lesson: prompt hygiene, cache-friendly context, train-test evals. Includes source limitations, SAP decisions and measurable exercises."
 permalink: /labs/ai-ready/video-lessons/modern-prompts-and-eval-hillclimbing/
@@ -13,8 +13,6 @@ tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
 career_skills: [ai-evaluation, ai-agents-mcp, ai-business-value]
 ---
-
-[AI Ready](/labs/ai-ready/) / [Video Lessons](/labs/ai-ready/video-lessons/)
 
 # Your Old Prompts May Be Slowing Down New Models
 

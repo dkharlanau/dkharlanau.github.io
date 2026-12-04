@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "SAP MRP 2 — Procurement Types, Special Procurement and Storage Locations"
-description: "Explain SAP MRP 2 procurement type E/F/X, special procurement keys, production storage location, proposed supply area and storage location for external procurement through business flows and diagnostics."
+title: "SAP MRP 2 procurement types and storage locations"
+description: "Trace the MRP 2 fields for procurement type, special procurement, production storage location and supply area through a material planning example."
 permalink: /labs/enterprise-context/procurement/mrp2-procurement-controls/
 status: draft
 verified: false
@@ -31,10 +31,10 @@ career_skills:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Material master / MRP 2 / MM + PP</p>
-      <h1>How do we get the material?<br />Where will it go?</h1>
+
+      <h1>How do we get the material? Where will it go?</h1>
       <p>Five fields on the MRP 2 view answer different questions. Procurement Type chooses the broad supply route. Special Procurement changes the route for a specific scenario. Three location fields propose where material is received, issued, or staged. Understanding the difference helps us explain wrong MRP proposals and warehouse problems.</p>
       <a class="research-canvas__button" href="#five-fields">Compare the five fields <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
@@ -303,7 +303,7 @@ career_skills:
   <section class="research-canvas__boundary" data-reveal>
     <span class="material-symbols-outlined" aria-hidden="true">route</span>
     <p><strong>Continue the process:</strong> Procurement owns purchasing documents and supplier decisions; Production owns orders and component requirements; Inventory Management owns ERP stock movements; EWM or Kanban may own physical staging.</p>
-    <a href="/labs/enterprise-context/production/">Open Production Planning <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/enterprise-context/production/">Open Production Planning</a>
   </section>
 
   <div class="research-canvas__support" data-reveal>{% include atlas/author-block.html %}{% include atlas/disclaimer.html %}</div>

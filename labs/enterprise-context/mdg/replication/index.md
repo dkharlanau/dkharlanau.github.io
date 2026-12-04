@@ -1,13 +1,13 @@
 ---
 layout: default
-title: "SAP MDG Replication & Distribution — Enterprise Context Lab"
+title: "Replicating and distributing master data in SAP MDG"
 description: "DRF, replication models, outbound implementations, filters, targets, key mapping, monitoring and reconciliation."
 permalink: /labs/enterprise-context/mdg/replication/
 status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-09-25
+last_modified_at: 2026-12-03
 last_reviewed: 2026-09-25
 publication_wave: "sap-mdg-review-2026-09"
 review_method: "SAP S/4HANA 2025 FPS01 primary sources + DRF/key-mapping review + BP relationship replication KBAs + page-level factual review"
@@ -33,6 +33,13 @@ source_links:
     url: "https://userapps.support.sap.com/sap/support/knowledge/en/3383495"
   - title: "SAP KBA 3568681 — Relationships deleted in the target system after BP WS replication"
     url: "https://userapps.support.sap.com/sap/support/knowledge/en/3568681"
+lab_contents:
+  - {id: design-contract, label: "Design contract"}
+  - {id: troubleshooting-order, label: "Troubleshooting order"}
+  - {id: reconcile-identities-before-subtracting-counts, label: "Reconcile identities before subtracting counts"}
+  - {id: initialization-and-delta, label: "Initialization and delta"}
+  - {id: key-mapping-is-identity-control, label: "Key mapping is identity control"}
+  - {id: operations-deep-dive, label: "Operations deep dive"}
 # ai-discovery-managed:start
 primary_topic: "sap-mdg"
 ai_sidecar: "/ai/pages/labs--enterprise-context--mdg--replication.json"
@@ -49,36 +56,32 @@ semantic_links:
     title: "SAP Master Data Governance — Enterprise Context Lab"
     url: "/labs/enterprise-context/mdg/"
   - type: "same_domain"
-    title: "SAP Business Partner — Roles, CVI and Organizational Data"
+    title: "Business Partner in SAP S/4HANA"
     url: "/labs/enterprise-context/business-partner/"
   - type: "same_domain"
-    title: "Data, Master Data and Governance — Enterprise Context Lab"
+    title: "Data governance in SAP"
     url: "/labs/enterprise-context/data-governance/"
   - type: "integrates_with"
-    title: "SAP DRF — Data Replication Framework"
+    title: "Replicating SAP master data with DRF"
     url: "/labs/enterprise-context/integrations/drf/"
 # ai-discovery-managed:end
 ---
-# Replication and Distribution
+# Replicating and distributing master data in SAP MDG
 
 Activation and replication are two different proofs.
 
+{% include lab-contents.html %}
+
 For study, keep three questions separate: which source state is ready to distribute, which IDs crossed each boundary, and which target state the business actually uses. A status at one boundary answers only part of that chain.
 
-<p><a href="#study-case-title">Work through the 12 → 10 → 10 → 8 evidence case →</a></p>
+<p><a href="#study-case-title">Trace 12 changed records through replication</a></p>
 
-```text
-Approved change
-→ Active master data
-→ Replication model
-→ Outbound implementation
-→ Filter
-→ Business system
-→ Message / service
-→ Key mapping
-→ Target persistence
-→ Business consumer
-```
+<ol class="mdg-process-steps">
+  <li><strong>Start at activation</strong> An approved change becomes active master data.</li>
+  <li><strong>Trace DRF selection</strong> Check the replication model, outbound implementation, filter and receiving business system.</li>
+  <li><strong>Follow the message</strong> Correlate the service message with key mapping and the state persisted in the target.</li>
+  <li><strong>Check the consumer</strong> Verify that the business process can use the target record.</li>
+</ol>
 
 SAP documents DRF around replication models, outbound implementations and assigned business systems. In standard MDG replication, the distribution source is active master data: unapproved changes remain in the staging process until activation. Key mapping becomes important when connected systems identify the same business object with different keys.
 

@@ -1,7 +1,7 @@
 ---
 layout: blog
-title: "Why SAP Integration Problems Are Often Ownership Problems"
-description: "The source team confirms that the message was created. The middleware team confirms that the interface worked."
+title: "Who owns an SAP integration failure?"
+description: "Follow an integration failure across the source, middleware and target to see who owns the missing business outcome and how to verify the fix."
 slug: why-sap-integration-problems-are-often-ownership-problems
 permalink: /blog/why-sap-integration-problems-are-often-ownership-problems/
 date: 2026-07-17
@@ -12,65 +12,25 @@ tags:
   - sap-ams-operations
   - integration
 canonical_url: https://dkharlanau.github.io/blog/why-sap-integration-problems-are-often-ownership-problems/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+last_modified_at: 2026-12-03
+last_reviewed: 2026-12-03
+robots: index,follow
+sitemap: true
 reading_time_minutes: 22
 migration_sequence: 6
 migration_date_decision: "No reliable original publication date was present; date records the 2026-07-17 integration."
 related_articles:
   - /blog/why-sap-teams-keep-solving-the-same-incidents/
   - /blog/sap-ams-is-not-a-ticket-factory-what-a-better-operating-model-looks-like/
+reading_sections:
+  - {label: "Reprocessing is a business decision", id: "reprocessing-is-a-business-decision"}
+  - {label: "1. Confirm the business symptom", id: "1-confirm-the-business-symptom"}
+  - {label: "Reconciliation failures", id: "reconciliation-failures"}
+  - {label: "SAP integration ownership checklist", id: "sap-integration-ownership-checklist"}
+  - {label: "Product documentation", id: "sources-and-further-reading"}
 ---
-
-## On this page
-
-- [Integration is part of the business process](#integration-is-part-of-the-business-process)
-- [Modern integration creates more ownership boundaries](#modern-integration-creates-more-ownership-boundaries)
-- [The middleware team does not own the business meaning](#the-middleware-team-does-not-own-the-business-meaning)
-- [“Message processed successfully” is not enough](#message-processed-successfully-is-not-enough)
-- [The main ownership gaps](#the-main-ownership-gaps)
-- [1. No owner for the complete process](#1-no-owner-for-the-complete-process)
-- [2. No owner for the data](#2-no-owner-for-the-data)
-- [3. No owner for the mapping](#3-no-owner-for-the-mapping)
-- [4. No owner for exception handling](#4-no-owner-for-exception-handling)
-- [5. No owner after successful delivery](#5-no-owner-after-successful-delivery)
-- [Why tickets move between teams](#why-tickets-move-between-teams)
-- [Operational ownership and technical ownership are different](#operational-ownership-and-technical-ownership-are-different)
-- [Technical owner](#technical-owner)
-- [Operational service owner](#operational-service-owner)
-- [The integration contract is more than a technical schema](#the-integration-contract-is-more-than-a-technical-schema)
-- [APIs do not remove ownership problems](#apis-do-not-remove-ownership-problems)
-- [Events create different responsibilities](#events-create-different-responsibilities)
-- [B2B integration extends ownership outside the company](#b2b-integration-extends-ownership-outside-the-company)
-- [Monitoring does not solve ownership by itself](#monitoring-does-not-solve-ownership-by-itself)
-- [Reprocessing is a business decision](#reprocessing-is-a-business-decision)
-- [Interface inventories are usually too technical](#interface-inventories-are-usually-too-technical)
-- [Change ownership is part of integration ownership](#change-ownership-is-part-of-integration-ownership)
-- [Migration does not fix a weak operating model](#migration-does-not-fix-a-weak-operating-model)
-- [A better ownership model for SAP integration](#a-better-ownership-model-for-sap-integration)
-- [1. Business process owner](#1-business-process-owner)
-- [2. Data owner](#2-data-owner)
-- [3. Integration product owner](#3-integration-product-owner)
-- [4. Technical platform owner](#4-technical-platform-owner)
-- [5. Application owner](#5-application-owner)
-- [6. Operational service owner](#6-operational-service-owner)
-- [What a useful RACI should cover](#what-a-useful-raci-should-cover)
-- [A practical incident workflow](#a-practical-incident-workflow)
-- [1. Confirm the business symptom](#1-confirm-the-business-symptom)
-- [2. Trace the end-to-end flow](#2-trace-the-end-to-end-flow)
-- [3. Identify the failure class](#3-identify-the-failure-class)
-- [4. Assign technical and service ownership](#4-assign-technical-and-service-ownership)
-- [5. Select a controlled recovery](#5-select-a-controlled-recovery)
-- [6. Verify business completion](#6-verify-business-completion)
-- [7. Decide whether the issue should become a problem](#7-decide-whether-the-issue-should-become-a-problem)
-- [Metrics that reveal ownership problems](#metrics-that-reveal-ownership-problems)
-- [What managers should ask](#what-managers-should-ask)
-- [A practical ownership review](#a-practical-ownership-review)
-- [Integration reliability is a management capability](#integration-reliability-is-a-management-capability)
-- [SAP integration ownership checklist](#sap-integration-ownership-checklist)
-- [Sources and further reading](#sources-and-further-reading)
 
 An order leaves one system but never reaches the warehouse.
 
@@ -1186,16 +1146,8 @@ Without that clarity, integration support remains a technical queue around an un
 
 ## Sources and further reading
 
-SAP describes SAP Integration Suite as a platform for connecting SAP and third-party applications, data, APIs, events, B2B partners and AI agents. Its current scope includes application integration, API lifecycle management, event-driven architecture, B2B integration, centralized monitoring, security and integration governance.
 
-SAP Cloud ALM for Operations includes Integration and Exception Monitoring. SAP states that it can correlate individual messages into end-to-end flows, detect integration exceptions, use business attributes such as order numbers and notify responsible business and IT stakeholders.
+- [SAP Integration Solution Advisory Methodology](https://help.sap.com/docs/integration-suite/sap-integration-suite/sap-integration-solution-advisory-methodology)
+- [End-to-end integration monitoring](https://help.sap.com/docs/sap-btp-guidance-framework/integration-architecture-guide/end-to-end-integration-monitoring)
 
-*Reviewed: July 2026. SAP product scope, migration tools and supported monitoring scenarios change over time. Product-specific designs should be checked against current SAP Help Portal documentation and the actual customer landscape.*
-
-## Continue exploring
-
-- [Why SAP Teams Keep Solving the Same Incidents](/blog/why-sap-teams-keep-solving-the-same-incidents/)
-- [Knowledge Atlas](/atlas/)
-- [SAP services](/services/)
-- Previous in the migration: [Why More SAP Monitoring Does Not Always Create Better Control](/blog/why-more-sap-monitoring-does-not-always-create-better-control/)
-- Next in the migration: [The Hidden Operational Cost of Poor Master Data in SAP](/blog/the-hidden-operational-cost-of-poor-master-data-in-sap/)
+*Product scope, July 2026. SAP product scope, migration tools and supported monitoring scenarios change over time. Product-specific designs should be checked against current SAP Help Portal documentation and the actual customer landscape.*

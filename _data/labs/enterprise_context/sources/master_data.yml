@@ -303,3 +303,23 @@ sources:
     release_scope: "SAP S/4HANA 2025 FPS01"
     product_scope: "Master Data Governance"
     status: source_verified
+
+  - id: SRC-SAP-MD-CVI-APPROACH
+    publisher: SAP
+    source_type: official_help
+    title: "Business Partner approach to customer and supplier integration"
+    url: "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/25b46c8241fd4852bf7876d87bed8fd0.html"
+    product_scope: "Customer/Vendor Integration"
+    release_scope: "SAP S/4HANA on-premise"
+    accessed_at: "2026-12-03"
+    status: source_verified
+
+  - id: SRC-SAP-MD-CVI-NUMBERING
+    publisher: SAP
+    source_type: official_help
+    title: "Number assignment from Business Partner to customer or supplier"
+    url: "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d31005aa10649649041a0b205f5f4f7/def9c5536a51204be10000000a174cb4.html"
+    product_scope: "Business Partner grouping and account groups"
+    release_scope: "SAP S/4HANA on-premise"
+    accessed_at: "2026-12-03"
+    status: source_verified

@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "AI Fluency: Early Technical Judgment, Confidence and Tradeoffs"
+title: "Evaluating a business AI proposal"
 description: "A practical Business AI guide for early technical judgment: four discovery layers, recommendation confidence, tradeoffs, implementation gaps, evals and guardrails."
 permalink: /labs/ai-fluency/
 status: reviewed
@@ -35,16 +35,16 @@ semantic_links:
     title: "Business AI Lab — Processes, Patterns, Technologies, Evidence"
     url: "/labs/business-ai/"
   - type: "related_topic"
-    title: "AI Ready — Practical AI Architecture Lab"
+    title: "AI engineering and architecture"
     url: "/labs/ai-ready/"
   - type: "related_topic"
-    title: "Business AI Glossary — Plain Language for Discovery, Architecture, Governance and Delivery"
+    title: "Business AI glossary"
     url: "/labs/business-ai/glossary/"
   - type: "parent_context"
-    title: "Labs — SAP Enterprise, Assurance, AI, Interview and Assessment"
+    title: "SAP and AI learning labs"
     url: "/labs/"
   - type: "related_topic"
-    title: "AI Platform Building Blocks — Capability Roles, Minimum Set and Control Boundaries"
+    title: "Building an AI platform for a business workflow"
     url: "/labs/business-ai/platform-building-blocks/"
 # ai-discovery-managed:end
 ---
@@ -53,21 +53,19 @@ semantic_links:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Business AI / AI Fluency</p>
-      <h1>Judge the path.<br />State the confidence.</h1>
-      <p>Early customer conversations rarely provide enough evidence for a final architecture. Good technical judgment means asking the right questions, naming the important tradeoffs, and being clear about how confident the recommendation should be.</p>
+      <h1>Evaluating a business AI proposal</h1>
+      <p>Use a purchase order exception to compare model choices, decision rights and the evidence needed for a pilot. The <a href="https://github.com/dkharlanau/dkharlanau.github.io/blob/main/_data/labs/business_ai/assessment_matrix.yml">assessment matrix</a> sets out the lab’s criteria.</p>
       <a class="research-canvas__button" href="#four-layers">Use the framework <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="AI fluency decision model">
-      <p>Early judgment</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Discover</strong><small>Workflow and context</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Trade</strong><small>Competing priorities</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Qualify</strong><small>Recommendation confidence</small></div>
-      <div class="research-canvas__signal-line"><span>04</span><strong>Prove</strong><small>Evals and controls</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Early judgment</summary>
+      <div class="research-canvas__signal-line"><strong>Discover</strong><small>Workflow and context</small></div>
+      <div class="research-canvas__signal-line"><strong>Trade</strong><small>Competing priorities</small></div>
+      <div class="research-canvas__signal-line"><strong>Qualify</strong><small>Recommendation confidence</small></div>
+      <div class="research-canvas__signal-line"><strong>Prove</strong><small>Evals and controls</small></div>
       <em>Do not present a preliminary route as a deployment-ready design.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -380,12 +378,12 @@ semantic_links:
   <section class="research-canvas__method" data-reveal>
     <div><p class="research-canvas__eyebrow">Assessment shortcut</p><h2>Use one sequence under pressure.</h2></div>
     <ol>
-      <li><span>01</span><strong>Work</strong><p>Who is doing what, and what should improve?</p></li>
-      <li><span>02</span><strong>Context</strong><p>What must the AI know, retrieve, or respect?</p></li>
-      <li><span>03</span><strong>Authority</strong><p>Where does it run, and what may it do?</p></li>
-      <li><span>04</span><strong>Tradeoff</strong><p>Which competing priorities can change the route?</p></li>
-      <li><span>05</span><strong>Confidence</strong><p>Is this preliminary, validated, or deployment-ready?</p></li>
-      <li><span>06</span><strong>Proof</strong><p>What evidence, evals, controls, and ownership are still required?</p></li>
+      <li><strong>Work</strong><p>Who is doing what, and what should improve?</p></li>
+      <li><strong>Context</strong><p>What must the AI know, retrieve, or respect?</p></li>
+      <li><strong>Authority</strong><p>Where does it run, and what may it do?</p></li>
+      <li><strong>Tradeoff</strong><p>Which competing priorities can change the route?</p></li>
+      <li><strong>Confidence</strong><p>Is this preliminary, validated, or deployment-ready?</p></li>
+      <li><strong>Proof</strong><p>What evidence, evals, controls, and ownership are still required?</p></li>
     </ol>
   </section>
 

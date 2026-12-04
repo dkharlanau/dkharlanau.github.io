@@ -1,68 +1,57 @@
 ---
 layout: default
 title: "Certifications | Dzmitryi Kharlanau"
-description: "Public certifications and learning record for Dzmitryi Kharlanau across SAP, AI, data, language, and delivery topics."
+description: "SAP and AI qualifications held by Dzmitryi Kharlanau. Browse the learning record by subject or issuer and open the original credential."
 permalink: /certifications/
 sitemap: true
-last_modified_at: 2026-11-15
+last_modified_at: 2026-12-03
+professional_record: true
+content_model: profile
+hide_global_cta: true
+hide_site_share: true
+featured:
+  - name: SAP Certified - Solution Architect - SAP BTP
+    label: SAP BTP Solution Architect
+    logo: sap
+  - name: Certified Partner Specialist Gemini Enterprise Agent Development
+    label: Gemini Enterprise Agent Development
+    logo: googlecloud
 ---
 
-{% assign certifications = site.data.certifications.items %}
-{% assign ai_count = certifications | where: "category", "AI and agentic systems" | size %}
-{% assign sap_count = certifications | where: "category", "SAP and enterprise systems" | size %}
-{% assign public_count = certifications | where_exp: "item", "item.url" | size %}
-{% assign grouped = certifications | group_by: "category" %}
-
-<main class="evidence-canvas certifications-page" data-evidence-canvas>
-  <section class="evidence-canvas__hero section" aria-labelledby="certification-title">
-    <div>
-      <p class="evidence-canvas__eyebrow">Public record / credentials</p>
-      <h1 id="certification-title">Credentials with a visible source.</h1>
-      <p>A public learning record across SAP, AI, data, and delivery. Links are kept where a verification source is available.</p>
-      <div class="evidence-canvas__actions">
-        <a href="#certification-register">Browse the register <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
-        <a href="/ai/certifications/">Open the Markdown dataset <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
-      </div>
-    </div>
-    <dl class="evidence-ledger" aria-label="Certification summary">
-      <div><dt>Records</dt><dd>{{ certifications | size }}</dd></div>
-      <div><dt>Public links</dt><dd>{{ public_count }}</dd></div>
-      <div><dt>AI records</dt><dd>{{ ai_count }}</dd></div>
-      <div><dt>SAP records</dt><dd>{{ sap_count }}</dd></div>
-    </dl>
-  </section>
-
-  <section class="evidence-canvas__section section" aria-labelledby="certification-scope-title">
-    <header class="evidence-canvas__heading">
-      <p class="evidence-canvas__eyebrow">How to read the record</p>
-      <h2 id="certification-scope-title">SAP remains the operating base.</h2>
-    </header>
-    <div class="evidence-signals">
-      <article><span>01</span><div><h3>Enterprise systems</h3><p>SAP process, master data, clean core, and integration learning.</p></div></article>
-      <article><span>02</span><div><h3>AI around operational work</h3><p>AI fluency, MCP, agents, and reviewable automation practices.</p></div></article>
-      <article><span>03</span><div><h3>Delivery support</h3><p>Data, analysis, collaboration, and practical working tools.</p></div></article>
-    </div>
-  </section>
-
-  <section class="evidence-canvas__section section" id="certification-register" aria-labelledby="certification-register-title">
-    <header class="evidence-canvas__heading evidence-canvas__heading--split">
-      <div><p class="evidence-canvas__eyebrow">Source register</p><h2 id="certification-register-title">Certification records</h2></div>
-      <p>{{ site.data.certifications.privacy_note }}</p>
-    </header>
-    <div class="evidence-filter" role="toolbar" aria-label="Filter certification records">
-      <button type="button" data-evidence-filter="all" aria-pressed="true">All <span>{{ certifications | size }}</span></button>
-      {% for group in grouped %}<button type="button" data-evidence-filter="{{ group.name | escape }}" aria-pressed="false">{{ group.name }} <span>{{ group.items | size }}</span></button>{% endfor %}
-    </div>
-    <p class="evidence-filter__status" aria-live="polite" data-evidence-status>{{ certifications | size }} records shown</p>
-    <ol class="evidence-register">
-      {% for item in certifications %}
-      <li data-evidence-record data-evidence-category="{{ item.category | escape }}">
-        <time datetime="{{ item.issued | default: '' }}">{{ item.issued | default: "No date" }}</time>
-        <div><p>{{ item.authority }}{% if item.expires %} · expires {{ item.expires }}{% endif %}</p><h3>{{ item.name }}</h3></div>
-        <span>{{ item.category }}</span>
-        {% if item.url %}<a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">Verify <span class="material-symbols-outlined" aria-hidden="true">north_east</span></a>{% else %}<span class="evidence-register__unlinked">No public link</span>{% endif %}
+{% assign records = site.data.certifications.items %}
+{% assign categories = records | group_by: 'category' %}
+<div class="pro-record">
+  <nav class="breadcrumbs pro-crumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/cv/">CV</a></li><li aria-current="page">Credentials</li></ol></nav>
+  <header class="pro-heading">
+    <h1 id="certification-title">Credentials</h1>
+    <p class="pro-intro">My certifications and coursework in SAP architecture, enterprise AI and data. Each issuer defines the scope of its qualifications. Open a credential to check the source and issue date.</p>
+  </header>
+  <div class="pro-featured" aria-label="Featured credentials">
+    {% for choice in page.featured %}
+    {% assign item = records | where: 'name', choice.name | first %}
+    {% if item.url %}
+    <a href="{{ item.url | escape }}"><img src="{{ '/assets/img/logos/' | append: choice.logo | append: '.svg' | relative_url }}" width="40" height="40" alt=""/><span><small>{{ item.authority }} · {{ item.issued | append: '-01' | date: '%b %Y' }}</small><strong>{{ choice.label | escape }}</strong></span><span aria-hidden="true">↗</span></a>
+    {% endif %}
+    {% endfor %}
+  </div>
+  <section class="pro-register" id="certification-register" aria-labelledby="register-title">
+    <h2 id="register-title">Credential directory</h2>
+    <form class="pro-filters" role="search" hidden>
+      <label>Search credentials<input type="search" placeholder="Name or issuer" /></label>
+      <label>Subject<select><option value="">All subjects</option>{% for group in categories %}<option value="{{ group.name | escape }}">{{ group.name | escape }}</option>{% endfor %}</select></label>
+    </form>
+    <p class="pro-status" role="status">{{ records | size }} records</p>
+    <ul class="pro-credentials">
+      {% for item in records %}
+      <li data-category="{{ item.category | escape }}">
+        <div><strong>{% if item.url %}<a href="{{ item.url | escape }}">{{ item.name | escape }} <span aria-hidden="true">↗</span></a>{% else %}{{ item.name | escape }}{% endif %}</strong>
+        <small>{{ item.authority | escape }} · {{ item.category | escape }}{% unless item.url %} · No public verification link{% endunless %}</small></div>
+        {% if item.issued or item.expires %}<div class="pro-issued">{% if item.issued %}<time datetime="{{ item.issued }}">{% if item.issued.size == 7 %}{{ item.issued | append: '-01' | date: '%b %Y' }}{% else %}{{ item.issued }}{% endif %}</time>{% endif %}{% if item.expires %}<small>Expires {{ item.expires }}</small>{% endif %}</div>{% endif %}
       </li>
       {% endfor %}
-    </ol>
+    </ul>
+    <button type="button" class="pro-more" hidden>Show more credentials</button>
   </section>
-</main>
+  <nav class="pro-sources" aria-label="Profile links"><a href="/cv/">Experience &amp; CV</a><a href="/ai/certifications/">Credential dataset</a><a href="{{ site.data.identity.profiles.linkedin }}">Get in touch</a></nav>
+</div>
+<script defer src="{{ '/assets/credential-directory.js' | relative_url }}"></script>

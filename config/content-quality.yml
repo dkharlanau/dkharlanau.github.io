@@ -70,6 +70,9 @@ content_models:
   landing_page:
     paths: ["index.md", "blog/index.md", "notes/index.md", "research/index.md", "skill-hub/index.md", "learning/index.md"]
     required_signals: [title, description, navigation]
+  policy:
+    paths: ["legal/"]
+    required_signals: [policy_subject, contact]
   reference:
     paths: ["atlas/concepts/", "atlas/maps/", "atlas/sap/"]
     required_signals: [definition, scope, limitations, related]

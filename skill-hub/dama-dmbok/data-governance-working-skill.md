@@ -1,9 +1,9 @@
 ---
 layout: default
 title: "Data Governance Working Skill"
-description: "Diagnose missing data ownership, undefined rules, and unenforced policies. Produce a governance action plan with named owners, decision rights, and enforcement mechanisms."
+description: "Define ownership for a data field, agree a quality rule and plan how exceptions will be resolved. Use the working template to record the decision."
 permalink: /skill-hub/dama-dmbok/data-governance-working-skill/
-last_modified_at: 2026-06-09
+last_modified_at: 2026-12-03
 status: reviewed
 verified: true
 ---
@@ -25,6 +25,7 @@ verified: true
   <section>
     <h2>What this skill is for</h2>
     <p>This skill turns vague complaints like "our data is a mess" into a structured governance action plan. It helps you identify who should own which data, what rules should exist, where enforcement is missing, and what decisions must be made before any tool or automation is introduced. The output is a working document that a project team or data steward can act on immediately.</p>
+    <p>Use the owner-and-steward exercise below to test one decision in your organisation, such as who approves a change to a customer’s legal name. The broader governance framework comes from <a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International’s Data Management Body of Knowledge</a>.</p>
   </section>
 
   <section>

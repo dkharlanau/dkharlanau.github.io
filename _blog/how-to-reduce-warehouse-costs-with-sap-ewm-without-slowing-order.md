@@ -1,7 +1,7 @@
 ---
 layout: blog
-title: "How to Reduce Warehouse Costs with SAP EWM Without Slowing Order Fulfilment"
-description: "more orders miss carrier cut-off; - packing queues become longer; - urgent orders wait behind large waves; - replenishment shortages stop picking; -."
+title: "Reducing warehouse costs with SAP EWM"
+description: "Evaluate changes to waves, picking and replenishment against throughput, packing queues and carrier cut-offs before counting warehouse savings."
 slug: how-to-reduce-warehouse-costs-with-sap-ewm-without-slowing-order
 permalink: /blog/how-to-reduce-warehouse-costs-with-sap-ewm-without-slowing-order/
 date: 2026-07-17
@@ -12,47 +12,25 @@ tags:
   - sap-logistics
   - supply-chain
 canonical_url: https://dkharlanau.github.io/blog/how-to-reduce-warehouse-costs-with-sap-ewm-without-slowing-order/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+last_modified_at: 2026-12-03
+last_reviewed: 2026-12-03
+robots: index,follow
+sitemap: true
 reading_time_minutes: 23
 migration_sequence: 37
 migration_date_decision: "No reliable original publication date was present; date records the 2026-07-17 integration."
 related_articles:
   - /blog/how-to-reduce-logistics-costs-in-sap-without-moving-the-problem/
   - /blog/why-inventory-reduction-programmes-often-create-more-expedites/
+reading_sections:
+  - {label: "Warehouse optimization lever 1: control order release", id: "warehouse-optimization-lever-1-control-order-release"}
+  - {label: "Labour standards should support diagnosis, not punishment", id: "labour-standards-should-support-diagnosis-not-punishment"}
+  - {label: "Build a KPI system that cannot be gamed easily", id: "build-a-kpi-system-that-cannot-be-gamed-easily"}
+  - {label: "Warehouse optimization checklist for managers", id: "warehouse-optimization-checklist-for-managers"}
+  - {label: "Product documentation", id: "sources-and-further-reading"}
 ---
-
-## On this page
-
-- [Warehouse cost is produced by physical behaviour](#warehouse-cost-is-produced-by-physical-behaviour)
-- [The warehouse should not compensate for commercial disorder](#the-warehouse-should-not-compensate-for-commercial-disorder)
-- [Start with order-profile economics](#start-with-order-profile-economics)
-- [Stop using one average productivity number](#stop-using-one-average-productivity-number)
-- [Build a warehouse cost tree](#build-a-warehouse-cost-tree)
-- [Measure flow time, not only working time](#measure-flow-time-not-only-working-time)
-- [Warehouse optimization lever 1: control order release](#warehouse-optimization-lever-1-control-order-release)
-- [Warehouse optimization lever 2: improve slotting](#warehouse-optimization-lever-2-improve-slotting)
-- [Warehouse optimization lever 3: fix replenishment](#warehouse-optimization-lever-3-fix-replenishment)
-- [Warehouse optimization lever 4: reduce travel](#warehouse-optimization-lever-4-reduce-travel)
-- [Warehouse optimization lever 5: reduce touches](#warehouse-optimization-lever-5-reduce-touches)
-- [Warehouse optimization lever 6: manage congestion](#warehouse-optimization-lever-6-manage-congestion)
-- [Warehouse optimization lever 7: balance labour by workload](#warehouse-optimization-lever-7-balance-labour-by-workload)
-- [Warehouse optimization lever 8: improve inventory accuracy](#warehouse-optimization-lever-8-improve-inventory-accuracy)
-- [Warehouse optimization lever 9: improve packaging](#warehouse-optimization-lever-9-improve-packaging)
-- [Warehouse optimization lever 10: control returns](#warehouse-optimization-lever-10-control-returns)
-- [Warehouse optimization lever 11: design exceptions separately](#warehouse-optimization-lever-11-design-exceptions-separately)
-- [Automation should follow process stability](#automation-should-follow-process-stability)
-- [SAP EWM should support the operating model](#sap-ewm-should-support-the-operating-model)
-- [Build one warehouse control view](#build-one-warehouse-control-view)
-- [Build a KPI system that cannot be gamed easily](#build-a-kpi-system-that-cannot-be-gamed-easily)
-- [Calculate ROI from removed physical work](#calculate-roi-from-removed-physical-work)
-- [A strong first pilot](#a-strong-first-pilot)
-- [A practical programme sequence](#a-practical-programme-sequence)
-- [Common mistakes](#common-mistakes)
-- [Questions managers should ask](#questions-managers-should-ask)
-- [The goal is less work per fulfilled promise](#the-goal-is-less-work-per-fulfilled-promise)
 
 A warehouse reports a productivity improvement.
 
@@ -1546,16 +1524,7 @@ It is the task the operation no longer needs to perform.
 
 ### Sources and further reading
 
-SAP currently describes SAP Extended Warehouse Management as supporting high-volume warehouse operations, detailed stock and process transparency, direct control of automation equipment and intelligent slotting intended to optimize warehouse space. SAP also positions the product as supporting lower inventory and labour cost, faster fulfilment and operational resilience.
 
-SAP’s current SAP EWM feature scope includes synchronization with production, inbound and outbound transportation and yard logistics; labour structures and standards; inbound processing; stock ownership, physical inventory and cycle counting; waves for pick, pack and ship activities; cross-docking; value-added services; and integration with warehouse robotics.
+- [SAP Extended Warehouse Management](https://help.sap.com/docs/SAP_EXTENDED_WAREHOUSE_MANAGEMENT)
 
-*Reviewed: July 2026. SAP EWM editions, deployment models and product capabilities can change. Warehouse optimization decisions should be validated against the actual order profile, physical layout, workforce model, automation landscape and SAP release.*
-
-## Continue exploring
-
-- [How to Reduce Logistics Costs in SAP Without Moving the Problem Somewhere Else](/blog/how-to-reduce-logistics-costs-in-sap-without-moving-the-problem/)
-- [Knowledge Atlas](/atlas/)
-- [SAP services](/services/)
-- Previous in the migration: [Why Inventory Reduction Programmes Often Create More Expedites, Stockouts, and Logistics Cost](/blog/why-inventory-reduction-programmes-often-create-more-expedites/)
-- Next in the migration: [How to Reduce Transportation Costs Without Destroying Delivery Reliability](/blog/how-to-reduce-transportation-costs-without-destroying-delivery/)
+*Product scope, July 2026. SAP EWM editions, deployment models and product capabilities can change. Warehouse optimization decisions should be validated against the actual order profile, physical layout, workforce model, automation landscape and SAP release.*

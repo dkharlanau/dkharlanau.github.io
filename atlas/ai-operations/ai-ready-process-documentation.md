@@ -14,7 +14,7 @@ status: reviewed
 verified: true
 level: 2
 last_reviewed: 2026-06-13
-last_modified_at: 2026-08-11
+last_modified_at: 2026-12-03
 
 tags:
   - ai-operations
@@ -34,7 +34,6 @@ h1: AI-ready process documentation
 subtitle: AI-assisted support improves when process knowledge is structured, current, scoped, and tied to evidence instead of scattered across chats and old handovers.
 author: Dzmitryi Kharlanau
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/atlas/">Knowledge Atlas</a></li><li><a href="/atlas/ai-operations/">Ai Operations</a></li><li aria-current="page">AI-Ready Process Documentation</li></ol></nav>
 
 <article class="section note-detail atlas-page">
@@ -51,11 +50,10 @@ author: Dzmitryi Kharlanau
 
 </header>
 
-<aside class="atlas-meta-panel"><dl><div><dt>Domain</dt><dd>AI-assisted operations</dd></div><div><dt>Type</dt><dd>AI operations</dd></div><div><dt>Reviewed</dt><dd>2026-06-13</dd></div><div><dt>Updated</dt><dd>2026-08-11</dd></div></dl></aside>
-
 <div class="note-body">
 
 <p><strong>Primary sources:</strong> <a href="https://airc.nist.gov/airmf-resources/airmf/5-sec-core/" target="_blank" rel="noopener noreferrer">NIST AI Risk Management Framework Core</a>; <a href="https://www.oecd.org/en/topics/ai-principles.html" target="_blank" rel="noopener noreferrer">OECD AI Principles</a>.</p>
+    <p>For example, ask a colleague to follow a delivery-block note using only the text on the page. If they still need to ask which order item to inspect, add that missing input to the procedure.</p>
 <p><strong>Date checked:</strong> 2026-08-11</p>
 <p><strong>Confidence:</strong> high for the documentation and retrieval-readiness pattern; medium for retrieval performance because it depends on the corpus, query set, access design, and implementation.</p>
 <p><strong>Practical implication:</strong> Treat every retrieved instruction as a governed knowledge object with scope, authority, review status, evidence, and an owner—not as an anonymous text fragment.</p>
@@ -133,6 +131,12 @@ author: Dzmitryi Kharlanau
 <p>Structured metadata improves control but does not prove that content is correct. Human review remains necessary, especially after process, release, authorization, or organizational changes. Do not expose client records, private ticket content, credentials, or proprietary system details to create a richer corpus. The <a href="/atlas/ai-operations/authorization-aware-ai-for-sap/">authorization-aware AI pattern</a> covers the retrieval boundary; the <a href="/atlas/concepts/enterprise-ai-around-sap-decision-framework/">AI in Business Decision Framework</a> covers value and pilot approval.</p>
 
 </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl><div><dt>Domain</dt><dd>AI-assisted operations</dd></div><div><dt>Type</dt><dd>AI operations</dd></div><div><dt>Reviewed</dt><dd>2026-06-13</dd></div><div><dt>Updated</dt><dd>2026-08-11</dd></div></dl>
+    </details>
+  </aside>
 
 <section class="atlas-related"><h2>Related pages</h2><ul>
 

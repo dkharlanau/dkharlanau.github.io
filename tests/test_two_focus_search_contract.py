@@ -117,9 +117,9 @@ def test_rendered_routes_and_graph_match_the_machine_contract():
     data = json.loads((site / "ai/focus-map.json").read_text())
     assert data == json.loads(json.dumps(focus(), default=str))
     hub = (site / "ai/index.html").read_text()
-    routes = re.search(r'<div class="ai-route-list ai-primary-routes">(.*?)</div>', hub, re.S).group(1)
+    routes = re.search(r'<section [^>]*id="ai-primary-routes"[^>]*>(.*?)</section>', hub, re.S).group(1)
     for direction in data["directions"]:
-        link = re.search(r'<a href="' + re.escape(direction["human_entry"]) + r'">(.*?)</a>', routes, re.S)
+        link = re.search(r'<a href="' + re.escape(direction["human_entry"]) + r'"[^>]*>(.*?)</a>', routes, re.S)
         assert link and direction["label"] in html.unescape(link.group(1))
         for url in direction["indexable_entry_points"]:
             rendered = (site / urlparse(url).path.strip("/") / "index.html").read_text()

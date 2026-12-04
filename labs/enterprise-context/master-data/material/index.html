@@ -29,19 +29,18 @@ tags:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">SAP S/4HANA / Cross-Logistics / Material Master</p>
+
       <h1>Material</h1>
       <p>Material master data is one of the main control surfaces in SAP Logistics. The same material can carry commercial, planning, warehouse, accounting and international-trade attributes. A Lead should never answer only “check MM03”. The useful answer names the view or classification object, field, organizational scope, validity and runtime mechanism that consumes it.</p>
       <a class="research-canvas__button" href="#material-views">Map the views <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal">
-      <p>Assessment anchor</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Material</strong><small>Shared identity</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Views</strong><small>Org-specific behavior</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Assessment notes</summary>
+      <div class="research-canvas__signal-line"><strong>Material</strong><small>Shared identity</small></div>
+      <div class="research-canvas__signal-line"><strong>Views</strong><small>Org-specific behavior</small></div>
       <em>Material → view / classification → field → determination → document.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__inventory" id="material-views" data-reveal>
@@ -125,14 +124,14 @@ tags:
       <p>In classic SAP GUI, <code>MM01</code> creates a material and also extends an existing material to new views or organizational levels. <code>MM02</code> changes data that already exists, and <code>MM03</code> displays it.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Choose material type</h4><p>The material type controls important behavior such as allowed views, number assignment, field selection and whether quantity/value updates are expected.</p></div>
-      <div><span>02</span><h4>Choose industry sector</h4><p>The industry sector also influences screen and field behavior. In the classic material master it is fixed after creation, so choose it correctly at the start.</p></div>
-      <div><span>03</span><h4>Select views</h4><p>Select only the business views needed for the process, for example Basic Data, Purchasing, MRP and Accounting.</p></div>
-      <div><span>04</span><h4>Select organization levels</h4><p>Enter the plant, storage location, sales area or valuation-area context required by the selected views.</p></div>
-      <div><span>05</span><h4>Maintain data</h4><p>SAP opens the selected screens in sequence. Mandatory fields depend on configuration and material type.</p></div>
-      <div><span>06</span><h4>Extend later</h4><p>If another plant or department starts using the same material, extend the existing material instead of creating a duplicate material number.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Choose material type</h3><p>The material type controls important behavior such as allowed views, number assignment, field selection and whether quantity/value updates are expected.</p></li>
+      <li><h3>Choose industry sector</h3><p>The industry sector also influences screen and field behavior. In the classic material master it is fixed after creation, so choose it correctly at the start.</p></li>
+      <li><h3>Select views</h3><p>Select only the business views needed for the process, for example Basic Data, Purchasing, MRP and Accounting.</p></li>
+      <li><h3>Select organization levels</h3><p>Enter the plant, storage location, sales area or valuation-area context required by the selected views.</p></li>
+      <li><h3>Maintain data</h3><p>SAP opens the selected screens in sequence. Mandatory fields depend on configuration and material type.</p></li>
+      <li><h3>Extend later</h3><p>If another plant or department starts using the same material, extend the existing material instead of creating a duplicate material number.</p></li>
+    </ol>
 
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">history</span>
@@ -171,13 +170,13 @@ tags:
       <p>The material master is important, but it is not the only source. The final PO item is the result of material data, supplier data, purchasing relationships, source documents and purchasing configuration.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Material master</h4><p>Provides generic product data such as description, material group, units and plant-specific controls.</p></div>
-      <div><span>02</span><h4>Supplier Business Partner</h4><p>Provides supplier identity, address and payment-related master data relevant to the purchasing relationship.</p></div>
-      <div><span>03</span><h4>Purchasing Info Record</h4><p>Can provide supplier-material-specific values such as price, planned delivery time, supplier material number and purchasing conditions.</p></div>
-      <div><span>04</span><h4>Reference document</h4><p>A purchase requisition, contract, quotation or previous purchasing document can supply additional values and reduce manual entry.</p></div>
-      <div><span>05</span><h4>PO and configuration</h4><p>Document type, purchasing organization, plant and Customizing interpret those defaults and determine the final purchasing behavior.</p></div>
-    </div>
+    <ul class="ecg-compact-sequence">
+      <li><h3>Material master</h3><p>Provides generic product data such as description, material group, units and plant-specific controls.</p></li>
+      <li><h3>Supplier Business Partner</h3><p>Provides supplier identity, address and payment-related master data relevant to the purchasing relationship.</p></li>
+      <li><h3>Purchasing Info Record</h3><p>Can provide supplier-material-specific values such as price, planned delivery time, supplier material number and purchasing conditions.</p></li>
+      <li><h3>Reference document</h3><p>A purchase requisition, contract, quotation or previous purchasing document can supply additional values and reduce manual entry.</p></li>
+      <li><h3>PO and configuration</h3><p>Document type, purchasing organization, plant and Customizing interpret those defaults and determine the final purchasing behavior.</p></li>
+    </ul>
 
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">troubleshoot</span>
@@ -214,11 +213,11 @@ tags:
 
     <div class="ecg-diagnostic">
       <div>
-        <h4>Simple MAP example</h4>
+        <h3>Simple MAP example</h3>
         <p>Current stock: 10 EA with total value 1,000. New receipt: 10 EA with value 1,400. New stock is 20 EA with value 2,400, so the moving average price becomes 120 per EA.</p>
       </div>
       <div>
-        <h4>Why stock coverage matters</h4>
+        <h3>Why stock coverage matters</h3>
         <p>If an invoice arrives after part of the stock has already been consumed, SAP cannot always put the full invoice difference back into the remaining stock without creating an unrealistic valuation. Part of the difference can therefore go to a price-difference account.</p>
       </div>
     </div>
@@ -288,14 +287,14 @@ tags:
       <p>In ECC, consultants often learned one material field as the statistical or commodity-code field. In current S/4HANA International Trade, the stronger mental model is a classification lifecycle: maintain a legal code system, make its content valid, assign the numbering scheme to the relevant country or region, classify the product for a validity period, and let the downstream trade process consume that classification.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Numbering scheme</h4><p>Defines the legal or statistical code system, for example an EU commodity-code scheme.</p></div>
-      <div><span>02</span><h4>Numbering-scheme content</h4><p>Contains the actual codes, descriptions, validity and, where relevant, customs units.</p></div>
-      <div><span>03</span><h4>Country / region assignment</h4><p>Connects the numbering scheme to the countries or regions for which it is relevant.</p></div>
-      <div><span>04</span><h4>Product classification</h4><p>Assigns the code to the product time-dependently. Classification can be maintained in mass.</p></div>
-      <div><span>05</span><h4>Runtime consumption</h4><p>Cross-border logistics, customs, compliance and statistical reporting read the classification needed for their legal context.</p></div>
-      <div><span>06</span><h4>Audit and reclassification</h4><p>When the tariff changes, a new valid assignment can replace the old one without losing classification history.</p></div>
-    </div>
+    <ul class="ecg-compact-sequence">
+      <li><h3>Numbering scheme</h3><p>Defines the legal or statistical code system, for example an EU commodity-code scheme.</p></li>
+      <li><h3>Numbering-scheme content</h3><p>Contains the actual codes, descriptions, validity and, where relevant, customs units.</p></li>
+      <li><h3>Country / region assignment</h3><p>Connects the numbering scheme to the countries or regions for which it is relevant.</p></li>
+      <li><h3>Product classification</h3><p>Assigns the code to the product time-dependently. Classification can be maintained in mass.</p></li>
+      <li><h3>Runtime consumption</h3><p>Cross-border logistics, customs, compliance and statistical reporting read the classification needed for their legal context.</p></li>
+      <li><h3>Audit and reclassification</h3><p>When the tariff changes, a new valid assignment can replace the old one without losing classification history.</p></li>
+    </ul>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>
@@ -387,14 +386,14 @@ tags:
       <p>A product cannot be classified correctly if the numbering scheme or its content is missing, inactive, mapped to the wrong country, or valid for the wrong period.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Define numbering scheme</h4><p>Define the classification framework for commodity codes. Customs tariff numbers have their own corresponding setup.</p></div>
-      <div><span>02</span><h4>Define scheme content</h4><p>Choose how the codes are supplied: maintained locally, loaded from a data provider, or transferred from SAP GTS.</p></div>
-      <div><span>03</span><h4>Define format and UoM system</h4><p>Maintain number length and the Unit of Measure System when supplementary/customs units are part of the content.</p></div>
-      <div><span>04</span><h4>Activate content</h4><p>Only valid and activated content should be used for product classification.</p></div>
-      <div><span>05</span><h4>Assign scheme to country/region</h4><p>This connects the legal code system to the classification countries that use it.</p></div>
-      <div><span>06</span><h4>Classify and reclassify</h4><p>Assign codes to products with validity dates. Plan annual tariff changes before the new legal period starts.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Define numbering scheme</h3><p>Define the classification framework for commodity codes. Customs tariff numbers have their own corresponding setup.</p></li>
+      <li><h3>Define scheme content</h3><p>Choose how the codes are supplied: maintained locally, loaded from a data provider, or transferred from SAP GTS.</p></li>
+      <li><h3>Define format and UoM system</h3><p>Maintain number length and the Unit of Measure System when supplementary/customs units are part of the content.</p></li>
+      <li><h3>Activate content</h3><p>Only valid and activated content should be used for product classification.</p></li>
+      <li><h3>Assign scheme to country/region</h3><p>This connects the legal code system to the classification countries that use it.</p></li>
+      <li><h3>Classify and reclassify</h3><p>Assign codes to products with validity dates. Plan annual tariff changes before the new legal period starts.</p></li>
+    </ol>
 
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">public</span>
@@ -449,13 +448,13 @@ tags:
       <p>Intrastat needs the correct product classification and the correct statistical value. When the report is wrong, first identify which of those two inputs is wrong.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Product classification</h4><p>The valid commodity code comes from International Trade classification for the relevant numbering scheme, country and date.</p></div>
-      <div><span>02</span><h4>Movement and document context</h4><p>Quantity, partner, countries, dates and other logistics data come from the relevant procurement, delivery and billing flow.</p></div>
-      <div><span>03</span><h4>Statistical value</h4><p>Standard condition type <code>GRWR</code> can calculate the statistical value in pricing and place it in <code>KOMP-GKWRT</code>.</p></div>
-      <div><span>04</span><h4>Document persistence</h4><p>SAP documents that the statistical value is stored in the respective billing or purchasing documents.</p></div>
-      <div><span>05</span><h4>Intrastat declaration</h4><p>The declaration combines the required transaction data for the reporting period.</p></div>
-    </div>
+    <ul class="ecg-compact-sequence">
+      <li><h3>Product classification</h3><p>The valid commodity code comes from International Trade classification for the relevant numbering scheme, country and date.</p></li>
+      <li><h3>Movement and document context</h3><p>Quantity, partner, countries, dates and other logistics data come from the relevant procurement, delivery and billing flow.</p></li>
+      <li><h3>Statistical value</h3><p>Standard condition type <code>GRWR</code> can calculate the statistical value in pricing and place it in <code>KOMP-GKWRT</code>.</p></li>
+      <li><h3>Document persistence</h3><p>SAP documents that the statistical value is stored in the respective billing or purchasing documents.</p></li>
+      <li><h3>Intrastat declaration</h3><p>The declaration combines the required transaction data for the reporting period.</p></li>
+    </ul>
 
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">fact_check</span>
@@ -493,13 +492,13 @@ tags:
 
   <section class="research-canvas__inventory" data-reveal>
     <header><p class="research-canvas__eyebrow">Lead diagnosis</p><h2>Trace the first wrong derived value.</h2></header>
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Name the symptom</h4><p>Wrong item category, ATP result, plant, shipping point, source, valuation, commodity code or warehouse behavior are different paths.</p></div>
-      <div><span>02</span><h4>Name the view or scheme</h4><p>Sales, plant, MRP, accounting, warehouse and International Trade data have different scopes. For trade classification add numbering scheme, country and key date.</p></div>
-      <div><span>03</span><h4>Name the field or assignment</h4><p>Find the exact master-data input that can influence the failed result.</p></div>
-      <div><span>04</span><h4>Trace the mechanism</h4><p>Configuration and runtime logic interpret the field; the material master does not make every decision by itself.</p></div>
-      <div><span>05</span><h4>Check blast radius</h4><p>A shared material or classification change can affect Sales, Procurement, MRP, Inventory, EWM, Production, Finance, customs and reporting.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Name the symptom</h3><p>Wrong item category, ATP result, plant, shipping point, source, valuation, commodity code or warehouse behavior are different paths.</p></li>
+      <li><h3>Name the view or scheme</h3><p>Sales, plant, MRP, accounting, warehouse and International Trade data have different scopes. For trade classification add numbering scheme, country and key date.</p></li>
+      <li><h3>Name the field or assignment</h3><p>Find the exact master-data input that can influence the failed result.</p></li>
+      <li><h3>Trace the mechanism</h3><p>Configuration and runtime logic interpret the field; the material master does not make every decision by itself.</p></li>
+      <li><h3>Check blast radius</h3><p>A shared material or classification change can affect Sales, Procurement, MRP, Inventory, EWM, Production, Finance, customs and reporting.</p></li>
+    </ol>
   </section>
 
   <section class="research-canvas__inventory" id="foreign-trade-diagnostics" data-reveal>
@@ -541,11 +540,11 @@ tags:
 
     <div class="ecg-diagnostic">
       <div>
-        <h4>Likely follow-up</h4>
+        <h3>Likely follow-up</h3>
         <p><strong>Why is S/4HANA better for tariff changes?</strong> Product assignments are time-dependent and can be reclassified in mass, so a new legal period does not require destroying the previous classification history.</p>
       </div>
       <div>
-        <h4>Likely follow-up</h4>
+        <h3>Likely follow-up</h3>
         <p><strong>Is GRWR the commodity code?</strong> No. <code>GRWR</code> is a pricing condition used to determine statistical value. The commodity code is product classification master data.</p>
       </div>
     </div>

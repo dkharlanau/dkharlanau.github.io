@@ -25,8 +25,8 @@ related:
   - /atlas/ai-operations/ai-agent-for-sap-support/
 robots: noindex,follow
 sitemap: false
+last_modified_at: 2026-12-03
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -44,17 +44,10 @@ sitemap: false
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Support operations</dd></div>
-      <div><dt>SAP area</dt><dd>SAP support / BTP-adjacent architecture</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until AI/ML integration claims are verified.</dd></div>
-    </dl>
-  </aside>
-
   <div class="note-body">
     <h2>Core idea</h2>
     <p>Enterprise systems like SAP were designed as deterministic machines. Every transaction posts the same way, every document follows strict rules. AI and ML, by nature, deal in probabilities — forecasts, risk scores, pattern detection. The two can coexist only when the boundary between them is explicit and respected.</p>
+    <p>Before connecting a model to a queue, check what happens to the original incident when the model is unavailable. Can the support team still read the document key and route the case?</p>
     <p>The guiding principle: <strong>deterministic stays inside; probabilistic lives outside.</strong> SAP remains the system of record. AI/ML services run as sidecars, returning results with confidence scores and reason codes, never bypassing authorization or posting directly.</p>
 
     <h2>When AI/ML makes sense (and when it does not)</h2>
@@ -116,6 +109,15 @@ sitemap: false
 
     <p><em>This is not official SAP documentation and not a replacement for system-specific analysis.</em></p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Support operations</dd></div>
+      <div><dt>SAP area</dt><dd>SAP support / BTP-adjacent architecture</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related Atlas Pages</h2>

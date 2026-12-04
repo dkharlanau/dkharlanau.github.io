@@ -10,7 +10,7 @@
   {% unless page.url == '/' %}<link rel="stylesheet" href="{{ '/assets/knowledge-trust.css' | relative_url }}" />{% endunless %}
   {% if page_faq or page.content contains 'page-faq__item' %}<link rel="stylesheet" href="{{ '/assets/page-faq.css' | relative_url }}" />{% endif %}
   {% if page.ddd_framework %}
-  <link rel="stylesheet" href="{{ '/assets/ddd-framework.css' | relative_url }}" />
+  <link rel="stylesheet" href="{{ '/assets/ddd-framework.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
   <link rel="stylesheet" href="{{ '/assets/ddd-framework-v03.css' | relative_url }}" />
   <link rel="describedby" type="application/json" href="{{ '/ddd/framework.json' | absolute_url }}" title="DDD for Acting Systems machine-readable framework" />
   <link rel="alternate" type="text/markdown" href="{{ '/ddd/agent-context.md' | absolute_url }}" title="DDD for Acting Systems agent context" />
@@ -89,9 +89,6 @@
   {% if page.url contains '/labs/' %}
   <link rel="stylesheet" href="{{ '/assets/labs-technical-content.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
   {% endif %}
-  {%- comment -%} This is deliberately the final visual layer. Route styles can
-  describe a subject, but the editorial system owns reading scale and chrome. {%- endcomment -%}
-  <link rel="stylesheet" href="{{ '/assets/editorial-system.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
   {%- comment -%} Editorial design system: tokens → base → layout → components.
   Loaded after every legacy layer so the new visual language wins while the
   legacy cascade is being retired. {%- endcomment -%}
@@ -124,6 +121,8 @@
   {% if page.signavio_reader or page.btp_reader %}
   <link rel="stylesheet" href="{{ '/assets/sap-signavio-reader.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
   {% endif %}
+  {% if page.url == '/learn/' %}<link rel="stylesheet" href="{{ '/assets/site-focus.css' | relative_url }}?v={{ site.time | date: '%s' }}" />{% endif %}
+  {% if page.professional_record %}<link rel="stylesheet" href="{{ '/assets/professional-record.css' | relative_url }}?v={{ site.time | date: '%s' }}" />{% endif %}
 </head>
 
 {% assign is_home = false %}
@@ -158,13 +157,14 @@
   <a class="skip-link" href="#content">Skip to main content</a>
   {% include header.html %}
   <main id="content" class="page-content wrapper{% if is_home %} page-content--home{% else %} page-content--knowledge{% endif %}">
-    {% assign entry_route = page.permalink | default: page.url %}
-    {% for entry_case in site.data.learning_cases %}
-    {% if entry_case.routes contains entry_route %}
-    <nav class="study-entry" aria-label="Study this page"><a href="#study-case-title">Try the visual case ↓</a></nav>
-    {% endif %}
-    {% endfor %}
+    {% if page_context == 'page-context--legal' %}
+    <article class="policy-page">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">{{ page.title | escape }}</li></ol></nav>
+      {{ content }}
+    </article>
+    {% else %}
     {{ content }}
+    {% endif %}
     {% include learning-case.html %}
     {% include learning-practice.html %}
     {% if page_faq %}{% include page-faq.html faq=page_faq %}{% endif %}
@@ -194,7 +194,7 @@
         </header>
         <div class="research-route-list">
           {% for deep_dive in lab_manifest.deep_dives %}
-          <a href="{{ deep_dive.page_url | relative_url }}"><span>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span><strong>{{ deep_dive.title }}</strong><small>{% if deep_dive.emphasis and deep_dive.emphasis.size > 0 %}{{ deep_dive.emphasis | first }}{% else %}decision map{% endif %}</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
+          <a href="{{ deep_dive.page_url | relative_url }}"><strong>{{ deep_dive.title }}</strong><small>{% if deep_dive.emphasis and deep_dive.emphasis.size > 0 %}{{ deep_dive.emphasis | first }}{% else %}decision map{% endif %}</small></a>
           {% endfor %}
         </div>
       </section>
@@ -206,14 +206,14 @@
       editorial perspective is intentionally source-authored so long pages do
       not end with repeated, template-shaped biography and sales blocks.
     {% endcomment %}
-    {% unless page.hide_global_cta %}
+    {% unless page.hide_global_cta or page_context == 'page-context--legal' %}
     {% include cta-global.html %}
     {% endunless %}
     {% unless page.hide_site_share %}
     {% include site-share-widget.html %}
     {% endunless %}
   </main>
-  <footer class="site-footer{% if is_home %} site-footer--home{% endif %}" id="site-footer">
+  <footer class="site-footer site-footer--home" id="site-footer">
     {% include footer.html %}
   </footer>
   {% assign structured_robots = page.robots | default: '' %}

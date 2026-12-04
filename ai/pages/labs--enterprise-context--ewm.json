@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/enterprise-context/ewm/#knowledge",
   "url": "https://dkharlanau.github.io/labs/enterprise-context/ewm/",
-  "title": "SAP EWM — Warehouse Execution, Objects and Integration Boundaries",
-  "description": "A practical SAP S/4HANA EWM guide to embedded and decentralized deployment, warehouse requests, tasks and orders, execution controls, production, automation, and integration boundaries.",
+  "title": "Warehouse execution and integration in SAP EWM",
+  "description": "Trace an SAP EWM warehouse request into tasks and confirmations. Check the handover to ERP when picking, packing or goods issue stalls.",
   "language": "en",
   "author": {
     "id": "https://dkharlanau.github.io/#dkharlanau",
@@ -50,32 +50,32 @@
   "relationships": [
     {
       "type": "integrates_with",
-      "title": "Shipping & Delivery Scheduling — Enterprise Context Lab",
+      "title": "Shipping and delivery in SAP S/4HANA",
       "url": "/labs/enterprise-context/shipping/"
     },
     {
       "type": "integrates_with",
-      "title": "Inventory Management — Enterprise Context Lab",
+      "title": "Inventory movements and stock in SAP S/4HANA",
       "url": "/labs/enterprise-context/inventory-management/"
     },
     {
       "type": "integrates_with",
-      "title": "SAP Transportation Management — Transport to Settle",
+      "title": "Freight planning and settlement in SAP TM",
       "url": "/labs/enterprise-context/transportation-management/"
     },
     {
-      "type": "related_topic",
-      "title": "SAP Decision Cards — Enterprise Context Lab",
+      "type": "integrates_with",
+      "title": "SAP decision cards for logistics and integration",
       "url": "/labs/enterprise-context/decisions/"
     },
     {
       "type": "related_topic",
-      "title": "SAP Automotive JIT / JIS — From Forecast to Sequenced Delivery",
+      "title": "SAP Automotive JIT and JIS delivery",
       "url": "/labs/enterprise-context/automotive-jit/"
     },
     {
       "type": "related_topic",
-      "title": "Which SAP Logistics Decisions Should AI Not Own? — Decision Card",
+      "title": "Which SAP logistics decisions need human approval?",
       "url": "/labs/enterprise-context/decisions/ai-logistics-boundary/"
     }
   ],

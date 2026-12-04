@@ -23,20 +23,14 @@ tags:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Business AI / enterprise process map</p>
-      <h1>Put AI inside a process.<br />Not beside it.</h1>
+
+      <h1>Put AI inside a process. Not beside it.</h1>
       <p>A domain tells us who owns a capability. A process tells us where work moves, where decisions happen, where systems exchange state, and where AI can actually change an outcome.</p>
       <a class="research-canvas__button" href="#process-list">Open process chains <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal">
-      <p>Process map</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ process_map.processes | size }}</strong><small>End-to-end processes</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>6+</strong><small>Cross-domain chains</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>1</strong><small>Rule: map the control point</small></div>
-      <em>This is a working enterprise taxonomy, not a claim that one vendor owns these process names.</em>
-    </div>
+
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -44,7 +38,7 @@ tags:
     <p><strong>Problem:</strong> AI use-case lists become shallow when they say “AI for Sales” or “AI for Finance” without naming the process step, input, decision, action, and control.</p>
     <p><strong>Process rule:</strong> attach AI to a stage or exception. Then connect it to the pattern, technology family, system of record, human role, and KPI.</p>
     <p><strong>Boundary rule:</strong> AI may interpret uncertainty. Exact rules, identities, approvals, hard constraints, and postings should remain explicit unless there is a very strong reason to do otherwise.</p>
-    <a href="/labs/business-ai/patterns/">Open reusable patterns <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/business-ai/patterns/">Open reusable patterns</a>
   </section>
 
   <section class="research-canvas__inventory" id="process-list" data-reveal>
@@ -80,9 +74,9 @@ tags:
   <section class="research-canvas__method" data-reveal>
     <div><p class="research-canvas__eyebrow">Design sequence</p><h2>Turn a use case into architecture.</h2></div>
     <ol>
-      <li><span>01</span><strong>Locate the step</strong><p>Name the exact stage, exception, handoff, or decision in the process chain.</p></li>
-      <li><span>02</span><strong>Choose the pattern</strong><p>Separate extraction, retrieval, prediction, optimization, recommendation, workflow, and adaptive agent behavior.</p></li>
-      <li><span>03</span><strong>Keep controls visible</strong><p>State which system owns identity, rules, approval, side effects, and audit evidence.</p></li>
+      <li><strong>Locate the step</strong><p>Name the exact stage, exception, handoff, or decision in the process chain.</p></li>
+      <li><strong>Choose the pattern</strong><p>Separate extraction, retrieval, prediction, optimization, recommendation, workflow, and adaptive agent behavior.</p></li>
+      <li><strong>Keep controls visible</strong><p>State which system owns identity, rules, approval, side effects, and audit evidence.</p></li>
     </ol>
   </section>
 

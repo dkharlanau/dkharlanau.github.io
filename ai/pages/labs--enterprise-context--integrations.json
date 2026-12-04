@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/enterprise-context/integrations/#knowledge",
   "url": "https://dkharlanau.github.io/labs/enterprise-context/integrations/",
-  "title": "SAP Integration Architecture — Logistics, Events and Data Distribution",
+  "title": "SAP enterprise integration patterns",
   "description": "A practical decision map for SAP logistics integration: APIs, IDocs, events, queues, Kafka, files, B2B, Event Mesh, TIBCO, and data distribution.",
   "language": "en",
   "author": {
@@ -47,12 +47,12 @@
   "relationships": [
     {
       "type": "used_by",
-      "title": "SAP Sales Integration Map — IDocs, APIs, Events and Handoffs",
+      "title": "Integrating SAP sales with IDocs, APIs and events",
       "url": "/labs/enterprise-context/sales-processes/integrations/"
     },
     {
       "type": "integrates_with",
-      "title": "Integration Operations & Recovery — Enterprise Context Lab",
+      "title": "SAP Integration Troubleshooting: IDocs and RFC Queues",
       "url": "/labs/enterprise-context/integration-operations/"
     },
     {
@@ -62,7 +62,7 @@
     },
     {
       "type": "deep_dive",
-      "title": "SAP DRF — Data Replication Framework",
+      "title": "Replicating SAP master data with DRF",
       "url": "/labs/enterprise-context/integrations/drf/"
     },
     {
@@ -71,8 +71,8 @@
       "url": "/labs/enterprise-context/integrations/data-migration/"
     },
     {
-      "type": "related_topic",
-      "title": "SAP Decision Cards — Enterprise Context Lab",
+      "type": "integrates_with",
+      "title": "SAP decision cards for logistics and integration",
       "url": "/labs/enterprise-context/decisions/"
     }
   ],

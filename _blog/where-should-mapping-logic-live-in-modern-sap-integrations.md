@@ -1,7 +1,7 @@
 ---
 layout: blog
-title: "Where Should Mapping Logic Live in Modern SAP Integrations?"
-description: "A partner interface removes the value completely because its format does not support it."
+title: "Where should SAP integration mappings live?"
+description: "Decide which transformations belong in the source, integration layer or target, and how teams can trace a changed value across systems."
 slug: where-should-mapping-logic-live-in-modern-sap-integrations
 permalink: /blog/where-should-mapping-logic-live-in-modern-sap-integrations/
 date: 2026-07-17
@@ -12,110 +12,31 @@ tags:
   - sap-integration-architecture
   - integration
 canonical_url: https://dkharlanau.github.io/blog/where-should-mapping-logic-live-in-modern-sap-integrations/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+last_modified_at: 2026-12-03
+last_reviewed: 2026-12-03
+robots: index,follow
+sitemap: true
 reading_time_minutes: 26
 migration_sequence: 24
 migration_date_decision: "No reliable original publication date was present; date records the 2026-07-17 integration."
 related_articles:
   - /blog/modern-sap-integrations-how-to-choose-between-apis-events-files-queues/
   - /blog/how-to-design-event-driven-sap-integrations-without-losing-control/
+reading_sections:
+  - {label: "When mapping should live in the source system", id: "when-mapping-should-live-in-the-source-system"}
+  - {label: "Unknown values should fail visibly", id: "unknown-values-should-fail-visibly"}
+  - {label: "Example: where should unit conversion live?", id: "example-where-should-unit-conversion-live"}
+  - {label: "Example: B2B order mapping", id: "example-b2b-order-mapping"}
+  - {label: "Product documentation", id: "sources-and-further-reading"}
 ---
 
-## On this page
+A customer changes classification in the source system. SAP receives a local code, CRM keeps the old value, and the warehouse receives a value derived from two fields. Each interface completed successfully. Which value should a credit analyst use?
 
-- [Why mappings become hidden business systems](#why-mappings-become-hidden-business-systems)
-- [The first principle: meaning belongs to the business domain](#the-first-principle-meaning-belongs-to-the-business-domain)
-- [The second principle: target-specific logic should remain target-specific](#the-second-principle-target-specific-logic-should-remain-target-specific)
-- [The third principle: middleware should translate, not become the policy owner](#the-third-principle-middleware-should-translate-not-become-the-policy-owner)
-- [A decision framework for mapping placement](#a-decision-framework-for-mapping-placement)
-- [When mapping should live in the source system](#when-mapping-should-live-in-the-source-system)
-- [When mapping should live in the target system](#when-mapping-should-live-in-the-target-system)
-- [When mapping should live in middleware](#when-mapping-should-live-in-middleware)
-- [When a shared mapping service makes sense](#when-a-shared-mapping-service-makes-sense)
-- [Mapping tables are not automatically master data](#mapping-tables-are-not-automatically-master-data)
-- [Canonical models: useful tool or enterprise trap?](#canonical-models-useful-tool-or-enterprise-trap)
-- [When a canonical model helps](#when-a-canonical-model-helps)
-- [When a canonical model fails](#when-a-canonical-model-fails)
-- [Prefer bounded canonical models](#prefer-bounded-canonical-models)
-- [Direct mapping is not always bad](#direct-mapping-is-not-always-bad)
-- [Mapping versioning must be explicit](#mapping-versioning-must-be-explicit)
-- [Use additive evolution where possible](#use-additive-evolution-where-possible)
-- [Defaults are business decisions](#defaults-are-business-decisions)
-- [Do not confuse fallback with truth](#do-not-confuse-fallback-with-truth)
-- [Mapping failures need their own exception model](#mapping-failures-need-their-own-exception-model)
-- [Unknown values should fail visibly](#unknown-values-should-fail-visibly)
-- [Never silently truncate or discard data](#never-silently-truncate-or-discard-data)
-- [Mapping and reconciliation belong together](#mapping-and-reconciliation-belong-together)
-- [Build mapping-level test cases](#build-mapping-level-test-cases)
-- [Use production incidents to improve mapping tests](#use-production-incidents-to-improve-mapping-tests)
-- [AI can accelerate mapping, but not approve semantics](#ai-can-accelerate-mapping-but-not-approve-semantics)
-- [Require evidence for AI-generated mappings](#require-evidence-for-ai-generated-mappings)
-- [Build a mapping registry](#build-a-mapping-registry)
-- [A mapping registry should not become a spreadsheet graveyard](#a-mapping-registry-should-not-become-a-spreadsheet-graveyard)
-- [Mapping governance can be lightweight](#mapping-governance-can-be-lightweight)
-- [SAP integration governance should include mappings](#sap-integration-governance-should-include-mappings)
-- [Example: where should sales organization determination live?](#example-where-should-sales-organization-determination-live)
-- [Example: where should unit conversion live?](#example-where-should-unit-conversion-live)
-- [Example: supplier classification mapping](#example-supplier-classification-mapping)
-- [Example: B2B order mapping](#example-b2b-order-mapping)
-- [Measure mapping quality](#measure-mapping-quality)
-- [Common mistakes](#common-mistakes)
-- [Questions architects and managers should ask](#questions-architects-and-managers-should-ask)
-- [A practical mapping-design sequence](#a-practical-mapping-design-sequence)
-- [The goal is visible business meaning](#the-goal-is-visible-business-meaning)
+Trace one example from the agreed business definition through each consuming application. A code conversion needs someone to maintain the equivalence. A rule that changes the meaning needs the approval of the person responsible for that classification. That distinction helps decide where each transformation belongs.
 
-A company changes one customer classification.
-
-The value is updated correctly in the source system.
-
-It reaches SAP S/4HANA with a different code.
-
-The CRM receives the old classification.
-
-The data warehouse receives a derived value.
-
-A partner interface removes the value completely because its format does not support it.
-
-Each integration works according to its own mapping.
-
-None of the systems now agrees on what the customer classification means.
-
-The technical interfaces are green.
-
-The business data is inconsistent.
-
-This is the real risk of integration mapping.
-
-A mapping is often treated as a technical task:
-
-> Connect source field A to target field B.
-
-But important mappings frequently contain decisions about:
-
-- business meaning;
-- ownership;
-- defaults;
-- exceptions;
-- localization;
-- organizational structure;
-- process rules.
-
-When these decisions are hidden inside middleware, the integration platform becomes an unofficial business application.
-
-When they are duplicated across source systems, target systems and integration flows, nobody knows which rule is correct.
-
-The main architecture question is therefore not:
-
-> Which mapping tool should we use?
-
-It is:
-
-> Who owns the meaning of this transformation, and where can it be implemented without creating unnecessary coupling?
-
-### Mapping is not only field transformation
+## Mapping is not only field transformation
 
 The word “mapping” is used for several different activities.
 
@@ -1802,20 +1723,9 @@ That is the difference between connected systems and a controlled integration ar
 - [ ] AI-generated suggestions require semantic review.
 - [ ] Repeated mapping failures create permanent improvement actions.
 
-### Sources and further reading
+## Sources and further reading
 
-SAP currently positions SAP Integration Suite as an iPaaS spanning application integration, APIs, events, B2B connectivity, partner integration, hybrid landscapes and governance across SAP and third-party systems. SAP also describes centralized monitoring, security, prebuilt content and AI-assisted integration development.
 
-SAP Cloud Integration currently supports building and operating integration flows for A2A, B2B and B2G scenarios, including message transformation, prebuilt content, third-party connectivity and AI- or community-assisted mapping recommendations.
+- [Design guidelines for SAP integration flows](https://help.sap.com/docs/integration-suite/isuite-integrations-and-apis/guidelines-to-design-enterprise-grade-integration-flows)
 
-SAP’s current integration strategy capabilities include Integration Assessment and SAP Integration Solution Advisory Methodology, which SAP presents as structured approaches for assessing landscapes, using reference architectures, documenting requirements and embedding integration standards and governance.
-
-*Reviewed: July 2026. SAP Integration Suite capabilities, mapping tools, packaging and supported scenarios can change. Mapping placement and governance should be validated against current SAP documentation, actual source and target ownership, and the business impact of incorrect transformations.*
-
-## Continue exploring
-
-- [Modern SAP Integrations: How to Choose Between APIs, Events, Files, Queues, and Mapping Strategies](/blog/modern-sap-integrations-how-to-choose-between-apis-events-files-queues/)
-- [Knowledge Atlas](/atlas/)
-- [SAP services](/services/)
-- Previous in the migration: [Modern SAP Integrations: How to Choose Between APIs, Events, Files, Queues, and Mapping Strategies](/blog/modern-sap-integrations-how-to-choose-between-apis-events-files-queues/)
-- Next in the migration: [How to Design Event-Driven SAP Integrations Without Losing Control](/blog/how-to-design-event-driven-sap-integrations-without-losing-control/)
+*Product scope, July 2026. SAP Integration Suite capabilities, mapping tools, packaging and supported scenarios can change. Mapping placement and governance should be validated against current SAP documentation, actual source and target ownership, and the business impact of incorrect transformations.*

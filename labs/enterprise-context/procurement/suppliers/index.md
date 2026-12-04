@@ -43,35 +43,34 @@ semantic_links:
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/enterprise-context/">Enterprise Context</a></li><li><a href="/labs/enterprise-context/procurement/">Procurement</a></li><li aria-current="page">Suppliers</li></ol></nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Procure-to-Pay / supplier cluster</p>
-      <h1>A supplier invoice is not finished<br />when it is posted.</h1>
+
+      <h1>A supplier invoice is not finished when it is posted.</h1>
       <p>The payable still needs a due date, a payment method, a bank route, a payment decision, a payment medium, bank execution, and final reconciliation. This cluster follows that chain from supplier readiness to recovery.</p>
       <a class="research-canvas__button" href="#cluster">Open the cluster <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Supplier payment model">
-      <p>Lead model</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Ready</strong><small>Can this supplier be paid correctly?</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Pay</strong><small>What did SAP decide and post?</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Prove</strong><small>What did the bank actually do?</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Lead model</summary>
+      <div class="research-canvas__signal-line"><strong>Ready</strong><small>Can this supplier be paid correctly?</small></div>
+      <div class="research-canvas__signal-line"><strong>Pay</strong><small>What did SAP decide and post?</small></div>
+      <div class="research-canvas__signal-line"><strong>Prove</strong><small>What did the bank actually do?</small></div>
       <em>Supplier master, AP item, payment run, bank, and statement are one control chain.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
     <span class="material-symbols-outlined" aria-hidden="true">hub</span>
     <p><strong>Lead rule:</strong> separate the purchasing event, the AP liability, the payment instruction, and the bank settlement. A green status in one layer does not prove the supplier was paid correctly.</p>
-    <a href="/labs/enterprise-context/finance-logistics/">Connect to FI/CO <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/enterprise-context/finance-logistics/">Connect to FI/CO</a>
   </section>
 
   <section class="research-canvas__inventory" id="cluster" data-reveal>
     <header><p class="research-canvas__eyebrow">Cluster map</p><h2>Four deep-dives cover the supplier payment chain.</h2><p>Use the hub for the full story. Open a deep-dive when the interviewer or incident moves into one failure layer.</p></header>
     <div class="research-route-list">
-      <a href="/labs/enterprise-context/procurement/suppliers/readiness/"><span>01</span><strong>Supplier payment readiness</strong><small>Business Partner, company-code data, payment terms, bank data, payment method, invoice blocks, and supplier line items.</small><i class="material-symbols-outlined" aria-hidden="true">badge</i></a>
-      <a href="/labs/enterprise-context/procurement/suppliers/automatic-payments/"><span>02</span><strong>Automatic payments</strong><small>F110 / Manage Automatic Payments, proposal logic, bank determination, payment media, controls, and approval boundary.</small><i class="material-symbols-outlined" aria-hidden="true">payments</i></a>
-      <a href="/labs/enterprise-context/procurement/suppliers/bank-clearing/"><span>03</span><strong>Bank clearing and EBS</strong><small>Payment media, bank execution, clearing accounts, F1680, F1520, bank statements, and reconciliation evidence.</small><i class="material-symbols-outlined" aria-hidden="true">account_balance</i></a>
-      <a href="/labs/enterprise-context/procurement/suppliers/rejections-recovery/"><span>04</span><strong>Rejections and recovery</strong><small>Proposal exceptions, bank-file rejection, unmatched statement items, reversal, duplicate-payment risk, and ownership.</small><i class="material-symbols-outlined" aria-hidden="true">restart_alt</i></a>
+      <a href="/labs/enterprise-context/procurement/suppliers/readiness/"><strong>Supplier payment readiness</strong><small>Business Partner, company-code data, payment terms, bank data, payment method, invoice blocks, and supplier line items.</small><i class="material-symbols-outlined" aria-hidden="true">badge</i></a>
+      <a href="/labs/enterprise-context/procurement/suppliers/automatic-payments/"><strong>Automatic payments</strong><small>F110 / Manage Automatic Payments, proposal logic, bank determination, payment media, controls, and approval boundary.</small><i class="material-symbols-outlined" aria-hidden="true">payments</i></a>
+      <a href="/labs/enterprise-context/procurement/suppliers/bank-clearing/"><strong>Bank clearing and EBS</strong><small>Payment media, bank execution, clearing accounts, F1680, F1520, bank statements, and reconciliation evidence.</small><i class="material-symbols-outlined" aria-hidden="true">account_balance</i></a>
+      <a href="/labs/enterprise-context/procurement/suppliers/rejections-recovery/"><strong>Rejections and recovery</strong><small>Proposal exceptions, bank-file rejection, unmatched statement items, reversal, duplicate-payment risk, and ownership.</small><i class="material-symbols-outlined" aria-hidden="true">restart_alt</i></a>
     </div>
   </section>
 

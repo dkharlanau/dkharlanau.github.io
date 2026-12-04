@@ -23,7 +23,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -40,14 +39,6 @@ sitemap: false
     <p class="note-subtitle">A first-pass structure for finding why a PM order cannot be created, released, confirmed, or settled.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Plant maintenance</dd></div>
-      <div><dt>SAP area</dt><dd>PM</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex, review candidate</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <h2>Core idea</h2>
@@ -130,6 +121,15 @@ sitemap: false
     <h2>Boundaries and non-goals</h2>
     <p>This page is a diagnostic frame for operational PM orders, not a guide to plant maintenance strategy, investment programs, or equipment calibration. It does not cover customer service orders or project systems.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Plant maintenance</dd></div>
+      <div><dt>SAP area</dt><dd>PM</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   {% include atlas/author-block.html %}
   {% include atlas/disclaimer.html %}

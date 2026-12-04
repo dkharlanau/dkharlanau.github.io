@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: course-lesson
 title: "Give Your On-Call an AI Teammate, Not a Production Password"
 description: "A practical SAP AMS autonomy ladder inspired by Meta's on-call AI design: investigate, propose and execute only narrow low-risk tasks."
 permalink: /labs/ai-ready/video-lessons/ai-oncall-sap-ams/
@@ -13,8 +13,6 @@ tags: [ai, operations, sap, ams, incident, autonomy, evaluation, video-learning]
 career_impact: mapped
 career_skills: [delivery-ams, ai-security, ai-business-value]
 ---
-
-[AI Ready](/labs/ai-ready/) / [Video Lessons](/labs/ai-ready/video-lessons/)
 
 # Give Your On-Call an AI Teammate, Not a Production Password
 

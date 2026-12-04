@@ -29,23 +29,22 @@ tags:
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/interview-readiness/">Interview Readiness</a></li><li aria-current="page">Memory Atlas</li></ol></nav>
 
 <div class="research-canvas ir-shell memory-atlas" id="memory-atlas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Interview Readiness / Memory Atlas</p>
-      <h1>See the map.<br />Then rebuild it.</h1>
+
+      <h1>See the map. Then rebuild it.</h1>
       <p>A Lead answer becomes easier when the process spine is already available from memory. Study the boundaries, hide the reference, and reconstruct the sequence before opening another page.</p>
       <a class="research-canvas__button" href="#atlas-workspace">Open the atlas <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
       <nav class="ir-nav" aria-label="Memory Atlas routes"><a href="/labs/interview-readiness/today/">Mastery Today</a><a href="/labs/interview-readiness/roadmap/">Career Roadmap</a><a href="/labs/assessment/practice-engine/">Assessment Practice</a></nav>
     </div>
-    <div class="research-canvas__signal" aria-label="Memory Atlas method">
-      <p>Atlas method</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Study</strong><small>See sequence, owner and boundary</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Hide</strong><small>Remove the visual reference</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Rebuild</strong><small>Place every node in order</small></div>
-      <div class="research-canvas__signal-line"><span>04</span><strong>Check</strong><small>Find the first wrong boundary</small></div>
-      <div class="research-canvas__signal-line"><span>05</span><strong>Defend</strong><small>Explain ownership and evidence</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Atlas method</summary>
+      <div class="research-canvas__signal-line"><strong>Study</strong><small>See sequence, owner and boundary</small></div>
+      <div class="research-canvas__signal-line"><strong>Hide</strong><small>Remove the visual reference</small></div>
+      <div class="research-canvas__signal-line"><strong>Rebuild</strong><small>Place every node in order</small></div>
+      <div class="research-canvas__signal-line"><strong>Check</strong><small>Find the first wrong boundary</small></div>
+      <div class="research-canvas__signal-line"><strong>Defend</strong><small>Explain ownership and evidence</small></div>
       <em>Reconstruction results stay in this browser.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>

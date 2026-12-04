@@ -530,7 +530,7 @@ html body.site #content p > :is(a,em,strong,b) { font-size: inherit!important; }
 html body.site :is(figcaption,small,.site-share__status,.portal-footer__meta,.portal-footer__meta p,.portal-footer__meta a) {
   font-size: .9375rem!important; line-height: 1.6!important;
 }
-html body.site #content :is([class*="eyebrow"],[class*="kicker"],.ej-route__label,.study-entry,.study-evidence__label,dt) {
+html body.site #content :is([class*="eyebrow"],[class*="kicker"],.ej-route__label,.study-evidence__label,dt) {
   font-size: .875rem!important; line-height: 1.55!important;
 }
 html body.site :is(.portal-footer__brand > span > span,.portal-footer__nav a,.portal-footer__social a,.site-share__action,.atlas-author__links a) {

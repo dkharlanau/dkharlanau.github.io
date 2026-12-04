@@ -36,7 +36,7 @@ from lib.content_model import (  # noqa: E402
     stable_fingerprint,
     word_count,
 )
-from lib.content_signals import rendered_review, source_review_signals  # noqa: E402
+from lib.content_signals import RenderedPage, local_path, rendered_review, source_review_signals  # noqa: E402
 
 
 CONFIG_PATH = REPO_ROOT / "config" / "content-quality.yml"
@@ -124,6 +124,8 @@ def semantic_signal_groups(page: ContentPage | None) -> dict[str, tuple[str, ...
         "constraints": ("constraint", "limitation", "boundary", "prerequisite", "depends"),
         "next_action": ("next action", "next step", "check", "try", "verify", "choose"),
         "evidence": ("evidence", "source", "reference", "observed", "measured", "tested"),
+        "policy_subject": ("privacy", "data protection", "terms of use", "licence", "accessibility", "conduct"),
+        "contact": ("contact", "get in touch", "reach me", "reach out", "report concerns"),
         "purpose": ("purpose", "used for", "use this", "helps", "provides", "describes"),
         "interface": ("interface", "input", "output", "parameter", "endpoint"),
         "definition": ("means", "refers to", "defined", " is ", " are "),
@@ -239,6 +241,10 @@ def check_source_pages(pages: list[ContentPage], parse_errors: list[dict[str, An
         groups = semantic_signal_groups(page)
         present = {name: any(term in text for term in terms) for name, terms in groups.items()}
         present.update(title=bool(page.title), description=bool(page.description))
+        if page.content_model == "landing_page":
+            # A directory can provide real destinations without a “Browse” label.
+            present["navigation"] |= any(target.startswith("/") and target not in {"/", page.permalink}
+                                         for target, _ in extract_links(page))
         missing = [name for name in config["content_models"].get(page.content_model, {}).get("required_signals", []) if not present[name]]
         for signal in missing:
             add_finding(findings, page, f"CONTENT_{signal.upper()}", "warning", f"Missing semantic content signal: {signal}.", remediation=f"Add a useful section or paragraph covering {signal}; do not copy a template mechanically.")
@@ -262,12 +268,35 @@ def check_source_pages(pages: list[ContentPage], parse_errors: list[dict[str, An
     return findings, {"pages": pages, "parse_errors": parse_errors}
 
 
-def extract_links(page: ContentPage) -> list[tuple[str, str]]:
+def extract_links(page: ContentPage, site_dir: Path | None = None) -> list[tuple[str, str]]:
     links = []
     for match in re.finditer(r"\[[^\]]*\]\(([^)\s]+)(?:\s+['\"][^)]*['\"])?\)|href=[\"']([^\"']+)", page.body, flags=re.IGNORECASE):
         target = match.group(1) or match.group(2) or ""
         if target:
             links.append((target.split("#", 1)[0], "contextual"))
+    if page.frontmatter.get("layout") == "blog":
+        for target in page.frontmatter.get("related_articles") or []:
+            if isinstance(target, str):
+                links.append((target.partition("#")[0], "related"))
+        for record in page.frontmatter.get("further_reading") or []:
+            if isinstance(record, dict) and isinstance(record.get("url"), str):
+                links.append((record["url"].partition("#")[0], "related"))
+
+    # Jekyll resolves collection indexes at build time. Count the links a reader
+    # can follow in their content, excluding menus, sidebars and the site footer.
+    if site_dir and page.permalink and re.search(r"""href\s*=\s*["']\s*{{""", page.body, re.I):
+        file = site_dir / page.permalink.strip("/")
+        if not file.suffix:
+            file = file / "index.html"
+        if file.is_file():
+            seen = {target.rstrip("/") for target, _ in links}
+            current = page.permalink.rstrip("/") or "/"
+            for href, in_main in RenderedPage(file.read_text(encoding="utf-8")).links:
+                if in_main and href.startswith("/") and not href.startswith("//"):
+                    target = local_path(href, BASE_URL + page.permalink)
+                    if target and target != current and target not in seen:
+                        links.append((target, "rendered-contextual"))
+                        seen.add(target)
     return links
 
 
@@ -308,7 +337,7 @@ def build_link_graph(pages: list[ContentPage], findings: list[Finding], site_dir
     edges = []
     inbound = Counter()
     for page in pages:
-        for target, link_type in extract_links(page):
+        for target, link_type in extract_links(page, site_dir):
             if not target.startswith("/") or target.startswith(("/assets/", "/static/")):
                 continue
             target_key = target.rstrip("/") or "/"
@@ -330,7 +359,7 @@ def build_link_graph(pages: list[ContentPage], findings: list[Finding], site_dir
     for page in pages:
         if page.is_indexable and page.permalink and page.content_model not in {"landing_page", "profile", "dataset"} and inbound[page.permalink.rstrip("/")] == 0:
             orphans.append(page.permalink)
-            add_finding(findings, page, "LINK005_ORPHAN_PAGE", "warning", "Indexable article has no inbound contextual link in source Markdown.", remediation="Add one strong contextual link from a relevant hub or related article.")
+            add_finding(findings, page, "LINK005_ORPHAN_PAGE", "warning", "Indexable article has no inbound contextual link in the inspected page content.", remediation="Add one strong contextual link from a relevant hub or related article.")
     return {"nodes": [{"url": p.canonical_url, "source_path": p.relative_path, "cluster": p.content_model, "retrieval_eligible": p.retrieval_eligible} for p in pages if p.permalink], "edges": edges, "orphans": orphans}
 
 

@@ -28,20 +28,19 @@ tags:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">SAP Sales / Master Data / MD.SD.ITEMPROPOSAL</p>
+
       <h1>Sales Item Proposal</h1>
       <p>An Item Proposal is a reusable basket for Sales order entry. It works well when a customer repeatedly buys the same group of products and the order desk should not type the same materials every time. The important design question is not only how to create one in VA51, but whether the business needs a fixed basket, a dynamic proposal, or a different mechanism completely.</p>
       <a class="research-canvas__button" href="#runtime">Follow the runtime path <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal">
-      <p>Object profile</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>VA51 / VA52 / VA53</strong><small>Maintain proposal</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>KNVV-VSORT</strong><small>Customer assignment</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Category D</strong><small>Sales document category</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Object reference</summary>
+      <div class="research-canvas__signal-line"><strong>VA51 / VA52 / VA53</strong><small>Maintain proposal</small></div>
+      <div class="research-canvas__signal-line"><strong>KNVV-VSORT</strong><small>Customer assignment</small></div>
+      <div class="research-canvas__signal-line"><strong>Category D</strong><small>Sales document category</small></div>
       <em>Think of it as controlled order-entry assistance, not as pricing, ATP, substitution, or entitlement logic.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__inventory" data-reveal>
@@ -98,13 +97,13 @@ tags:
       <p>In classic SD, the proposal is created through the Sales document framework. Many standard systems use an Item Proposal document type such as <strong>MS</strong>; customer systems may copy or rename it. The important control is the Sales document category <strong>D — Item Proposal</strong>, not the literal document-type key.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Define the proposal document type</h4><p>Review the Item Proposal document type in <strong>VOV8</strong>. A typical proposal type has document category D and no normal delivery or billing follow-on because the proposal is an entry object, not an order to fulfil.</p></div>
-      <div><span>02</span><h4>Allow it for the Sales area</h4><p>If your design restricts document types by Sales area, maintain the assignment in <strong>OVAZ</strong>. Do not diagnose VA51 first if the document type itself is not allowed for the Sales organization, distribution channel and division.</p></div>
-      <div><span>03</span><h4>Create the basket</h4><p>Use <strong>VA51</strong>, enter Item Proposal Type and Sales area, then maintain materials and proposed quantities. A description can be used as a search term. The system assigns a proposal number when you save.</p></div>
-      <div><span>04</span><h4>Assign it to the customer</h4><p>Maintain the proposal in the customer Sales-area data. In S/4HANA this is normally handled through Business Partner customer role <strong>FLCU01</strong>; classic systems may use XD02/VD02. The technical customer field is <strong>KNVV-VSORT</strong>.</p></div>
-      <div><span>05</span><h4>Use it during order entry</h4><p>In VA01, use <strong>Propose Items</strong>. The user can copy the whole list with quantities, without quantities, or use a selection list and choose only the required lines.</p></div>
-    </div>
+    <ul class="ecg-compact-sequence">
+      <li><h3>Define the proposal document type</h3><p>Review the Item Proposal document type in <strong>VOV8</strong>. A typical proposal type has document category D and no normal delivery or billing follow-on because the proposal is an entry object, not an order to fulfil.</p></li>
+      <li><h3>Allow it for the Sales area</h3><p>If your design restricts document types by Sales area, maintain the assignment in <strong>OVAZ</strong>. Do not diagnose VA51 first if the document type itself is not allowed for the Sales organization, distribution channel and division.</p></li>
+      <li><h3>Create the basket</h3><p>Use <strong>VA51</strong>, enter Item Proposal Type and Sales area, then maintain materials and proposed quantities. A description can be used as a search term. The system assigns a proposal number when you save.</p></li>
+      <li><h3>Assign it to the customer</h3><p>Maintain the proposal in the customer Sales-area data. In S/4HANA this is normally handled through Business Partner customer role <strong>FLCU01</strong>; classic systems may use XD02/VD02. The technical customer field is <strong>KNVV-VSORT</strong>.</p></li>
+      <li><h3>Use it during order entry</h3><p>In VA01, use <strong>Propose Items</strong>. The user can copy the whole list with quantities, without quantities, or use a selection list and choose only the required lines.</p></li>
+    </ul>
   </section>
 
   <section class="research-canvas__inventory" id="runtime" data-reveal>
@@ -114,12 +113,12 @@ tags:
       <p>This boundary is useful in production support. A proposal can put a material and quantity in front of the user, but it does not decide the final item category, price, confirmed date, plant, route, delivery block, billing relevance, or account determination.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Resolve the customer context</h4><p>Start with sold-to party and Sales area. For a static proposal, check whether the expected proposal is assigned to that exact customer Sales-area segment.</p></div>
-      <div><span>02</span><h4>Present proposal lines</h4><p>The user sees candidate materials and, where maintained, proposed quantities. A static proposal can also be called manually by proposal number.</p></div>
-      <div><span>03</span><h4>Convert a proposal line into an order item</h4><p>When the user copies or enters quantity for a proposed material, SAP creates a normal Sales document item. From here the usual Sales logic starts to matter.</p></div>
-      <div><span>04</span><h4>Hand off to normal SD determination</h4><p>Item-category determination, pricing, ATP/aATP, plant determination, shipping, schedule lines, delivery and billing are diagnosed from their own configuration and master data.</p></div>
-    </div>
+    <ul class="ecg-compact-sequence">
+      <li><h3>Resolve the customer context</h3><p>Start with sold-to party and Sales area. For a static proposal, check whether the expected proposal is assigned to that exact customer Sales-area segment.</p></li>
+      <li><h3>Present proposal lines</h3><p>The user sees candidate materials and, where maintained, proposed quantities. A static proposal can also be called manually by proposal number.</p></li>
+      <li><h3>Convert a proposal line into an order item</h3><p>When the user copies or enters quantity for a proposed material, SAP creates a normal Sales document item. From here the usual Sales logic starts to matter.</p></li>
+      <li><h3>Hand off to normal SD determination</h3><p>Item-category determination, pricing, ATP/aATP, plant determination, shipping, schedule lines, delivery and billing are diagnosed from their own configuration and master data.</p></li>
+    </ul>
 
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">sync_alt</span>
@@ -145,13 +144,13 @@ tags:
       </div>
     </div>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Define customer procedure</h4><p>Classify the customer for Product Proposal processing.</p></div>
-      <div><span>02</span><h4>Define document procedure</h4><p>Classify the Sales document type so different order types can use different proposal behavior.</p></div>
-      <div><span>03</span><h4>Maintain sources</h4><p>Typical sources include order history, listed materials, excluded materials, Item Proposal and Customer-Material Info Records. Customer-specific sources can also be added.</p></div>
-      <div><span>04</span><h4>Build the procedure and access sequence</h4><p>Control which sources are called, in which sequence, and how their results are combined.</p></div>
-      <div><span>05</span><h4>Choose online or background access</h4><p>For several or expensive sources, background generation can reduce online load. Online determination is useful where fresh context matters more than precomputation.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Define customer procedure</h3><p>Classify the customer for Product Proposal processing.</p></li>
+      <li><h3>Define document procedure</h3><p>Classify the Sales document type so different order types can use different proposal behavior.</p></li>
+      <li><h3>Maintain sources</h3><p>Typical sources include order history, listed materials, excluded materials, Item Proposal and Customer-Material Info Records. Customer-specific sources can also be added.</p></li>
+      <li><h3>Build the procedure and access sequence</h3><p>Control which sources are called, in which sequence, and how their results are combined.</p></li>
+      <li><h3>Choose online or background access</h3><p>For several or expensive sources, background generation can reduce online load. Online determination is useful where fresh context matters more than precomputation.</p></li>
+    </ol>
 
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">speed</span>
@@ -166,12 +165,12 @@ tags:
       <p>The customer procedure and document procedure are only part of the key. Procedure determination can also use the Sales organization, distribution channel, division, Sales office and Sales group. This gives the design a useful level of control: the same sold-to party can receive different proposal behavior in another channel, order type or Sales organization.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Customer procedure</h4><p>Read <strong>KNVV-PVKSM</strong> from the customer Sales-area data. This classifies the customer for Dynamic Product Proposal.</p></div>
-      <div><span>02</span><h4>Document procedure</h4><p>Read the Product Proposal document procedure assigned to the Sales document type. An order and a quotation do not have to behave in the same way.</p></div>
-      <div><span>03</span><h4>Organizational context</h4><p>Sales area is the main context, with Sales office and Sales group available for more specific determination where the business needs it.</p></div>
-      <div><span>04</span><h4>Resolve the DPP procedure</h4><p>The matching determination entry points to the Product Proposal procedure that contains the actual accesses and source-processing logic.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Customer procedure</h3><p>Read <strong>KNVV-PVKSM</strong> from the customer Sales-area data. This classifies the customer for Dynamic Product Proposal.</p></li>
+      <li><h3>Document procedure</h3><p>Read the Product Proposal document procedure assigned to the Sales document type. An order and a quotation do not have to behave in the same way.</p></li>
+      <li><h3>Organizational context</h3><p>Sales area is the main context, with Sales office and Sales group available for more specific determination where the business needs it.</p></li>
+      <li><h3>Resolve the DPP procedure</h3><p>The matching determination entry points to the Product Proposal procedure that contains the actual accesses and source-processing logic.</p></li>
+    </ol>
 
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">account_tree</span>
@@ -226,12 +225,12 @@ tags:
       <p>For history-based proposals, background processing can generate and persist Product Proposal data in <strong>VBPK</strong> and <strong>VBPV</strong>. Transaction <strong>SDPV</strong> and report <strong>SDPVGEN</strong> are the operational tools typically used to generate this data and schedule recurring refreshes.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Define the background procedure</h4><p>Decide which history/source accesses should be calculated outside VA01 and which selection logic controls the result.</p></div>
-      <div><span>02</span><h4>Generate proposal data</h4><p>Run SDPV or schedule <strong>SDPVGEN</strong> with a controlled variant. The accesses execute and their result is stored for later online use.</p></div>
-      <div><span>03</span><h4>Store history result</h4><p><strong>VBPK</strong> contains header-level Product Proposal data; <strong>VBPV</strong> contains the material and quantity-level result used by the proposal framework.</p></div>
-      <div><span>04</span><h4>Read fast during order entry</h4><p>VA01 can consume the prepared result instead of performing every expensive history read while the user is waiting.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Define the background procedure</h3><p>Decide which history/source accesses should be calculated outside VA01 and which selection logic controls the result.</p></li>
+      <li><h3>Generate proposal data</h3><p>Run SDPV or schedule <strong>SDPVGEN</strong> with a controlled variant. The accesses execute and their result is stored for later online use.</p></li>
+      <li><h3>Store history result</h3><p><strong>VBPK</strong> contains header-level Product Proposal data; <strong>VBPV</strong> contains the material and quantity-level result used by the proposal framework.</p></li>
+      <li><h3>Read fast during order entry</h3><p>VA01 can consume the prepared result instead of performing every expensive history read while the user is waiting.</p></li>
+    </ol>
 
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
@@ -298,13 +297,13 @@ tags:
       <h2>A small transaction set covers most support work.</h2>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>VA51</h4><p>Create Sales Item Proposal.</p></div>
-      <div><span>02</span><h4>VA52</h4><p>Change Sales Item Proposal.</p></div>
-      <div><span>03</span><h4>VA53</h4><p>Display Sales Item Proposal.</p></div>
-      <div><span>04</span><h4>VA55</h4><p>List Item Proposals and review them in bulk.</p></div>
-      <div><span>05</span><h4>VA01</h4><p>Create the Sales order and test Propose Items in the real document context.</p></div>
-    </div>
+    <ul class="ecg-compact-sequence">
+      <li><h3>VA51</h3><p>Create Sales Item Proposal.</p></li>
+      <li><h3>VA52</h3><p>Change Sales Item Proposal.</p></li>
+      <li><h3>VA53</h3><p>Display Sales Item Proposal.</p></li>
+      <li><h3>VA55</h3><p>List Item Proposals and review them in bulk.</p></li>
+      <li><h3>VA01</h3><p>Create the Sales order and test Propose Items in the real document context.</p></li>
+    </ul>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>
@@ -407,13 +406,13 @@ tags:
       <h2>Before configuration, answer the operating questions.</h2>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Who owns the basket?</h4><p>Sales operations, key-account team, product team, or automated generation? Ownership matters more than the transaction used to maintain it.</p></div>
-      <div><span>02</span><h4>How often does it change?</h4><p>Stable for months suggests static maintenance. Changing every order suggests a dynamic source or another recommendation design.</p></div>
-      <div><span>03</span><h4>Are quantities meaningful?</h4><p>Copying stale quantities can be worse than copying no quantities. Decide whether the business wants a product reminder or a true repeat-order template.</p></div>
-      <div><span>04</span><h4>Which channel consumes it?</h4><p>VA01, Fiori, Interaction Center, EDI, API, mobile sales, or another application can have different runtime support. Prove the channel before finalizing the design.</p></div>
-      <div><span>05</span><h4>How will we remove old data?</h4><p>Define review, validity and retirement rules. A proposal that nobody cleans becomes a source of wrong products and user distrust.</p></div>
-    </div>
+    <ul class="ecg-compact-sequence">
+      <li><h3>Who owns the basket?</h3><p>Sales operations, key-account team, product team, or automated generation? Ownership matters more than the transaction used to maintain it.</p></li>
+      <li><h3>How often does it change?</h3><p>Stable for months suggests static maintenance. Changing every order suggests a dynamic source or another recommendation design.</p></li>
+      <li><h3>Are quantities meaningful?</h3><p>Copying stale quantities can be worse than copying no quantities. Decide whether the business wants a product reminder or a true repeat-order template.</p></li>
+      <li><h3>Which channel consumes it?</h3><p>VA01, Fiori, Interaction Center, EDI, API, mobile sales, or another application can have different runtime support. Prove the channel before finalizing the design.</p></li>
+      <li><h3>How will we remove old data?</h3><p>Define review, validity and retirement rules. A proposal that nobody cleans becomes a source of wrong products and user distrust.</p></li>
+    </ul>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>

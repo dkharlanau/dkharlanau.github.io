@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/enterprise-context/production/#knowledge",
   "url": "https://dkharlanau.github.io/labs/enterprise-context/production/",
-  "title": "Production Planning & Execution — Enterprise Context Lab",
+  "title": "Production planning and execution in SAP S/4HANA",
   "description": "A practical SAP S/4HANA production map from demand and MRP through production method, manufacturing order, staging, confirmation, goods receipt, and settlement.",
   "language": "en",
   "author": {
@@ -52,32 +52,32 @@
   "relationships": [
     {
       "type": "integrates_with",
-      "title": "Procurement Process & Decision Map — Enterprise Context Lab",
+      "title": "SAP procurement from requisition to invoice",
       "url": "/labs/enterprise-context/procurement/"
     },
     {
       "type": "integrates_with",
-      "title": "Inventory Management — Enterprise Context Lab",
+      "title": "Inventory movements and stock in SAP S/4HANA",
       "url": "/labs/enterprise-context/inventory-management/"
     },
     {
       "type": "integrates_with",
-      "title": "Quality Management — Enterprise Context Lab",
+      "title": "Inspection lots and usage decisions in SAP QM",
       "url": "/labs/enterprise-context/quality-management/"
     },
     {
       "type": "integrates_with",
-      "title": "SAP ATP and aATP — Product Availability, Prioritization and Reconfirmation",
+      "title": "Availability checks in SAP S/4HANA",
       "url": "/labs/enterprise-context/atp/"
     },
     {
       "type": "related_topic",
-      "title": "SAP AIF — Monitoring, Error Handling and Reprocessing",
+      "title": "Monitoring and reprocessing SAP AIF messages",
       "url": "/labs/enterprise-context/aif/"
     },
     {
       "type": "related_topic",
-      "title": "Sales Billing — Enterprise Context Lab",
+      "title": "Tracing a delivery into SAP billing",
       "url": "/labs/enterprise-context/billing/"
     }
   ],

@@ -539,19 +539,6 @@ body.site .profile-canvas {
   --pc-signal: var(--ls-signal);
 }
 
-/* Search is an action surface: keep its input in the initial viewport. */
-body.site .search-canvas__hero {
-  min-height: 0 !important;
-  padding-block: clamp(3rem, 6vw, 5rem) 1.5rem !important;
-}
-body.site .search-canvas__form { padding-block: clamp(1.5rem, 3vw, 2.5rem) !important; }
-body.site .search-canvas__form button {
-  border-color: var(--ls-signal) !important;
-  background: var(--ls-signal) !important;
-  color: #151515 !important;
-}
-body.site .search-canvas__form button:hover { background: var(--ls-signal-bright) !important; }
-
 /* Contrast safety net ------------------------------------------------------
    Route styles predate the shared dark surface and retain several muted blue
    and ink-on-paper tokens. Make text hierarchy explicit here instead of

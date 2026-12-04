@@ -25,7 +25,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -42,14 +41,6 @@ sitemap: false
     <p class="note-subtitle">The key question is not only where stock moved, but which transfer process SAP used to represent the journey.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Inventory management</dd></div>
-      <div><dt>SAP area</dt><dd>MM / logistics execution</dd></div>
-      <div><dt>Reviewed</dt><dd>2026-09-22</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <h2>There is more than one way to move stock</h2>
@@ -87,6 +78,16 @@ sitemap: false
       <li><a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/af9ef57f504840d2b81be8667206d485/a35eb6531de6b64ce10000000a174cb4.html">SAP Help: Transfer Posting — From Plant to Plant</a></li>
     </ul>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Inventory management</dd></div>
+      <div><dt>SAP area</dt><dd>MM / logistics execution</dd></div>
+      <div><dt>Reviewed</dt><dd>2026-09-22</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related Atlas Pages</h2>

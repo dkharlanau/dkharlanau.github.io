@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/enterprise-context/automotive-jit/#knowledge",
   "url": "https://dkharlanau.github.io/labs/enterprise-context/automotive-jit/",
-  "title": "SAP Automotive JIT / JIS — From Forecast to Sequenced Delivery",
-  "description": "A practical SAP S/4HANA Automotive guide to scheduling agreements, forecast and JIT delivery schedules, customer JIT calls, JIS sequence control, call processing, delivery execution, and reconciliation.",
+  "title": "SAP Automotive JIT and JIS delivery",
+  "description": "Follow an automotive call-off from the forecast to a just-in-time or sequenced delivery. Check the part, quantity, time and sequence at each handover.",
   "language": "en",
   "author": {
     "id": "https://dkharlanau.github.io/#dkharlanau",
@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-09-23",
-    "last_modified_at": "2026-09-23",
+    "last_modified_at": "2026-12-03",
     "evidence_review_mode": null,
     "publication_wave": "logistics-search-wave-01",
     "date_published": null,
-    "content_updated_at": "2026-09-23",
+    "content_updated_at": "2026-12-03",
     "last_reviewed_at": "2026-09-23",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-09-23"
+    "significant_lastmod": "2026-12-03"
   },
   "search": {
     "intent": "SAP Automotive JIT and JIS process architecture",
@@ -55,34 +55,34 @@
   ],
   "relationships": [
     {
-      "type": "related_topic",
-      "title": "SAP Decision Cards — Enterprise Context Lab",
+      "type": "integrates_with",
+      "title": "SAP decision cards for logistics and integration",
       "url": "/labs/enterprise-context/decisions/"
     },
     {
       "type": "integrates_with",
-      "title": "SAP EWM — Warehouse Execution, Objects and Integration Boundaries",
+      "title": "Warehouse execution and integration in SAP EWM",
       "url": "/labs/enterprise-context/ewm/"
     },
     {
       "type": "related_topic",
-      "title": "SAP AIF — Monitoring, Error Handling and Reprocessing",
+      "title": "Monitoring and reprocessing SAP AIF messages",
       "url": "/labs/enterprise-context/aif/"
     },
     {
       "type": "related_topic",
-      "title": "SAP Business Partner — Roles, CVI and Organizational Data",
+      "title": "Business Partner in SAP S/4HANA",
       "url": "/labs/enterprise-context/business-partner/"
     },
     {
-      "type": "integrates_with",
-      "title": "SAP Integration Architecture — Logistics, Events and Data Distribution",
-      "url": "/labs/enterprise-context/integrations/"
+      "type": "related_topic",
+      "title": "Credit checks in SAP S/4HANA",
+      "url": "/labs/enterprise-context/credit/"
     },
     {
       "type": "integrates_with",
-      "title": "SAP DRF — Data Replication Framework",
-      "url": "/labs/enterprise-context/integrations/drf/"
+      "title": "SAP enterprise integration patterns",
+      "url": "/labs/enterprise-context/integrations/"
     }
   ],
   "sources": [

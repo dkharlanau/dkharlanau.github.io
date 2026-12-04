@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "SAP Transportation Management — Transport to Settle"
-description: "A practical SAP S/4HANA Transportation Management guide from order- and delivery-based demand through Freight Units, freight documents, EWM execution, carrier tendering, charges, and settlement."
+title: "Freight planning and settlement in SAP TM"
+description: "Follow transportation demand through freight planning, execution and settlement in SAP TM. Check the order, delivery and freight documents together."
 permalink: /labs/enterprise-context/transportation-management/
 status: reviewed
 verified: true
@@ -27,22 +27,22 @@ primary_topic: "sap-tm"
 ai_sidecar: "/ai/pages/labs--enterprise-context--transportation-management.json"
 semantic_links:
   - type: "integrates_with"
-    title: "Shipping & Delivery Scheduling — Enterprise Context Lab"
+    title: "Shipping and delivery in SAP S/4HANA"
     url: "/labs/enterprise-context/shipping/"
   - type: "integrates_with"
-    title: "SAP EWM — Warehouse Execution, Objects and Integration Boundaries"
+    title: "Warehouse execution and integration in SAP EWM"
     url: "/labs/enterprise-context/ewm/"
   - type: "integrates_with"
     title: "SAP TM — Integration Contracts, APIs & Events"
     url: "/labs/enterprise-context/transportation-management/integrations/"
   - type: "parent_context"
-    title: "Labs — SAP Enterprise, Assurance, AI, Interview and Assessment"
+    title: "SAP and AI learning labs"
     url: "/labs/"
   - type: "related_topic"
     title: "SAP MDG Lead Assessment Drills — Enterprise Context Lab"
     url: "/labs/enterprise-context/mdg/assessment/"
   - type: "related_topic"
-    title: "Data, Master Data and Governance — Enterprise Context Lab"
+    title: "Data governance in SAP"
     url: "/labs/enterprise-context/data-governance/"
 source_links:
   - title: "Transportation Management (TM)"
@@ -76,20 +76,19 @@ source_links:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Enterprise Context / SAP TM</p>
-      <h1>Transportation demand is not a freight plan.</h1>
+
+      <h1>Freight planning and settlement in SAP TM</h1>
       <p>SAP Transportation Management sits between the business need to move goods and the transport that is actually planned, executed, and settled. The useful chain is demand → Freight Unit → freight document → execution → charges → settlement. Each step creates a different business state, so a green status in one step does not prove that the next one exists.</p>
       <a class="research-canvas__button" href="#lead-answer-frame">Follow the transport chain <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="SAP TM process summary">
-      <p>Transport-to-settle</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Demand</strong><small>OTR / DTR</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Plan</strong><small>Freight Unit → FO / FB</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Settle</strong><small>Charges → FSD → MM</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Transport-to-settle</summary>
+      <div class="research-canvas__signal-line"><strong>Demand</strong><small>OTR / DTR</small></div>
+      <div class="research-canvas__signal-line"><strong>Plan</strong><small>Freight Unit → FO / FB</small></div>
+      <div class="research-canvas__signal-line"><strong>Settle</strong><small>Charges → FSD → MM</small></div>
       <em>SAP S/4HANA 2025 FPS01 · primary-source review</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -207,9 +206,9 @@ source_links:
       <p>The overview explains how the main TM objects connect. These pages hold the detail that would otherwise make the transport-to-settle story hard to follow.</p>
     </header>
     <div class="research-route-list">
-      <a href="/labs/enterprise-context/transportation-management/planning/"><span>01</span><strong>VSR Planning & Constraints</strong><small>Planning profiles, constraints, costs, time windows, resources, and optimizer behavior.</small><i class="material-symbols-outlined" aria-hidden="true">route</i></a>
-      <a href="/labs/enterprise-context/transportation-management/charges/"><span>02</span><strong>Charge Management</strong><small>Freight agreements, calculation sheets, rate tables, scales, and settlement amounts.</small><i class="material-symbols-outlined" aria-hidden="true">payments</i></a>
-      <a href="/labs/enterprise-context/transportation-management/integrations/"><span>03</span><strong>Integration Contracts, APIs & Events</strong><small>System boundaries, business messages, APIs, events, and external communication.</small><i class="material-symbols-outlined" aria-hidden="true">hub</i></a>
+      <a href="/labs/enterprise-context/transportation-management/planning/"><strong>VSR Planning & Constraints</strong><small>Planning profiles, constraints, costs, time windows, resources, and optimizer behavior.</small><i class="material-symbols-outlined" aria-hidden="true">route</i></a>
+      <a href="/labs/enterprise-context/transportation-management/charges/"><strong>Charge Management</strong><small>Freight agreements, calculation sheets, rate tables, scales, and settlement amounts.</small><i class="material-symbols-outlined" aria-hidden="true">payments</i></a>
+      <a href="/labs/enterprise-context/transportation-management/integrations/"><strong>Integration Contracts, APIs & Events</strong><small>System boundaries, business messages, APIs, events, and external communication.</small><i class="material-symbols-outlined" aria-hidden="true">hub</i></a>
     </div>
   </section>
 
@@ -229,6 +228,6 @@ source_links:
   <section class="research-canvas__boundary" data-reveal>
     <span class="material-symbols-outlined" aria-hidden="true">data_object</span>
     <p><strong>Machine-readable:</strong> the structured TM model remains available for retrieval and graph tooling.</p>
-    <a href="/labs/enterprise-context/data/transportation-management-graph.json">Open TM graph JSON <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/enterprise-context/data/transportation-management-graph.json">Open TM graph JSON</a>
   </section>
 </div>

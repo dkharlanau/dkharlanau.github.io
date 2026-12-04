@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "SAP Stock Transfer Orders — Intra-Company, Intercompany and Advanced STO"
-description: "A practical SAP S/4HANA STO guide covering intra-company, cross-company and Advanced Intercompany Stock Transfer with configuration, movements, billing and troubleshooting."
+title: "Intra-company and intercompany stock transfers in SAP"
+description: "Trace stock transport orders within and between company codes. Follow the goods issue, stock in transit, goods receipt and billing where it applies."
 permalink: /labs/enterprise-context/sales-processes/stock-transfer-orders/
 status: reviewed
 verified: true
@@ -24,22 +24,22 @@ entity_mentions:
   - "sap-s4hana"
 semantic_links:
   - type: "parent_context"
-    title: "SAP Sales Process Atlas — Standard, Special and Cross-Process Variants"
+    title: "SAP sales processes and document flow"
     url: "/labs/enterprise-context/sales-processes/"
   - type: "same_domain"
-    title: "SAP Sales with External Procurement — Third-Party and Individual Purchase Order"
+    title: "Third-party sales and individual purchase orders in SAP"
     url: "/labs/enterprise-context/sales-processes/external-procurement/"
   - type: "same_domain"
-    title: "SAP Intercompany Sales — Classical and Advanced Process Deep Dive"
+    title: "Classical and advanced intercompany sales in SAP"
     url: "/labs/enterprise-context/sales-processes/intercompany-sales/"
   - type: "related_topic"
     title: "STO or Intercompany Sales? — SAP Logistics Decision Card"
     url: "/labs/enterprise-context/decisions/sto-vs-intercompany/"
   - type: "same_domain"
-    title: "SAP Customer Consignment — Fill-Up, Issue, Pick-Up and Return"
+    title: "Customer consignment in SAP SD"
     url: "/labs/enterprise-context/sales-processes/customer-consignment/"
   - type: "same_domain"
-    title: "SAP Rush Order and Cash Sales — Immediate Sales Processes"
+    title: "Rush orders and cash sales in SAP SD"
     url: "/labs/enterprise-context/sales-processes/immediate-sales/"
 # ai-discovery-managed:end
 ---
@@ -48,20 +48,19 @@ semantic_links:
 </nav>
 
 <div class="research-canvas sales-process-atlas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Cross-module process / MM + Shipping + Billing</p>
-      <h1>An STO moves company stock. It is not a customer sale.</h1>
+
+      <h1>Intra-company and intercompany stock transfers in SAP</h1>
       <p>The receiving plant creates the demand through a stock transport purchase order. Shipping can execute the physical movement, and cross-company variants add internal billing because stock crosses a legal-entity boundary.</p>
       <a class="research-canvas__button" href="#comparison">Compare the variants <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="STO memory">
-      <p>Memory model</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>PO</strong><small>Leading demand</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Stock</strong><small>Internal movement</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>CC</strong><small>Billing boundary</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Concepts used here</summary>
+      <div class="research-canvas__signal-line"><strong>PO</strong><small>Leading demand</small></div>
+      <div class="research-canvas__signal-line"><strong>Stock</strong><small>Internal movement</small></div>
+      <div class="research-canvas__signal-line"><strong>CC</strong><small>Billing boundary</small></div>
       <em>If there is an external customer order as the leading document, you are solving a different process.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>

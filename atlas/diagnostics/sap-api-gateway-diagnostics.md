@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP API Gateway Diagnostics"
-description: "Diagnose SAP API Management failures by locating the first decision boundary between the consumer, API proxy, policies, route, target connection, and backend service."
+description: "Follow an SAP API Management request from the consumer through its proxy policies and target route to find the first failed check."
 permalink: /atlas/diagnostics/sap-api-gateway-diagnostics/
 atlas_section: diagnostics
 domain: SAP AMS
@@ -28,7 +28,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/atlas/">Knowledge Atlas</a></li><li><a href="/atlas/diagnostics/">Diagnostics</a></li><li aria-current="page">SAP API Gateway Diagnostics</li></ol></nav>
 
 <article class="section note-detail atlas-page">
@@ -38,8 +37,6 @@ sitemap: false
   <p class="note-subtitle">Do not debug the status code in isolation. Find the first gateway or backend step that made a different decision from the working path.</p>
   <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
 </header>
-
-<aside class="atlas-meta-panel"><dl><div><dt>Process</dt><dd>Integration operations</dd></div><div><dt>SAP area</dt><dd>API gateway / API management</dd></div><div><dt>Indexing</dt><dd>Noindex until product-specific claims are verified.</dd></div></dl></aside>
 
 <div class="note-body">
   <p>In SAP Integration Suite API Management, an API proxy is a managed boundary in front of a backend service. A request can be rejected before routing, changed by a policy, sent to another target, fail while connecting to the target, or return from the backend and then be changed again on the response path. The HTTP status seen by the consumer does not tell us which of those steps happened.</p>
@@ -109,6 +106,12 @@ sitemap: false
   <h2>Limitations and boundaries</h2>
   <p>“API gateway” is an architectural term, not one universal SAP runtime. This page primarily describes the API proxy model used by SAP Integration Suite API Management. Newer API artifacts, Edge Integration Cell deployments, SAP Gateway for ABAP OData services, hyperscaler gateways, and third-party gateways have different runtime and monitoring surfaces. Verify the exact product, environment, and current SAP documentation before changing security or traffic policies.</p>
 </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl><div><dt>Process</dt><dd>Integration operations</dd></div><div><dt>SAP area</dt><dd>API gateway / API management</dd></div></dl>
+    </details>
+  </aside>
 
 <section class="atlas-related"><h2>Related Atlas Pages</h2><ul>
   <li><a href="/atlas/sap/api-gateways/">API Gateways</a></li>

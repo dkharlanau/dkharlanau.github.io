@@ -31,20 +31,19 @@ tags:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Certification catalog / operational and industry standards</p>
+
       <h1>A standard matters when it changes what must be controlled.</h1>
       <p>A certificate is useful only when we understand the management system or industry process behind it. This catalog focuses on standards that often reach into operational data: environment, safety, energy, assets, suppliers, production, quality, traceability and compliance.</p>
       <a class="research-canvas__button" href="#operations">Open the catalog <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Certification catalog summary">
-      <p>Read by operating question</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Operate</strong><small>Environment, safety, energy, assets</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Produce</strong><small>Supply chain, food, medical, automotive</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Assure</strong><small>Compliance and regulated-service evidence</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Read by operating question</summary>
+      <div class="research-canvas__signal-line"><strong>Operate</strong><small>Environment, safety, energy, assets</small></div>
+      <div class="research-canvas__signal-line"><strong>Produce</strong><small>Supply chain, food, medical, automotive</small></div>
+      <div class="research-canvas__signal-line"><strong>Assure</strong><small>Compliance and regulated-service evidence</small></div>
       <em>Reviewed 23 Sep 2026 · draft learning material</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -59,9 +58,9 @@ tags:
       <p>Several important topics now have their own pages because the evidence model matters more than the acronym. Keeping them separate also avoids repeating the same explanation in four places.</p>
     </header>
     <div class="research-route-list">
-      <a href="/labs/enterprise-assurance/iso-management-systems/"><span>ISO</span><strong>ISO management systems</strong><small>ISO 9001:2026, ISO/IEC 27001, ISO 22301, ISO/IEC 20000-1, ISO/IEC 27701 and ISO/IEC 42001.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/labs/enterprise-assurance/service-organization-reports/"><span>REPORT</span><strong>SOC and ISAE reports</strong><small>Service-organization controls, Type 1 versus Type 2, report periods, exceptions and customer responsibilities.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/labs/enterprise-assurance/cloud-industry-assurance/"><span>CLOUD</span><strong>Cloud and industry assurance</strong><small>PCI DSS, TISAX, BSI C5, CSA STAR and ISO cloud-control guidance.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
+      <a href="/labs/enterprise-assurance/iso-management-systems/"><span>ISO</span><strong>ISO management systems</strong><small>ISO 9001:2026, ISO/IEC 27001, ISO 22301, ISO/IEC 20000-1, ISO/IEC 27701 and ISO/IEC 42001.</small></a>
+      <a href="/labs/enterprise-assurance/service-organization-reports/"><span>REPORT</span><strong>SOC and ISAE reports</strong><small>Service-organization controls, Type 1 versus Type 2, report periods, exceptions and customer responsibilities.</small></a>
+      <a href="/labs/enterprise-assurance/cloud-industry-assurance/"><span>CLOUD</span><strong>Cloud and industry assurance</strong><small>PCI DSS, TISAX, BSI C5, CSA STAR and ISO cloud-control guidance.</small></a>
     </div>
   </section>
 

@@ -25,19 +25,19 @@ entity_mentions:
   - "sap-sales"
 semantic_links:
   - type: "parent_context"
-    title: "SAP Decision Cards — Enterprise Context Lab"
+    title: "SAP decision cards for logistics and integration"
     url: "/labs/enterprise-context/decisions/"
   - type: "related_topic"
-    title: "SAP Stock Transfer Orders — Intra-Company, Intercompany and Advanced STO"
+    title: "Intra-company and intercompany stock transfers in SAP"
     url: "/labs/enterprise-context/sales-processes/stock-transfer-orders/"
   - type: "same_domain"
-    title: "Who Should Own Scarce-Supply Priority in aATP? — Decision Card"
+    title: "Who sets supply priorities in SAP aATP?"
     url: "/labs/enterprise-context/decisions/aatp-prioritization/"
   - type: "same_domain"
-    title: "Where Should Procurement Cost Ownership Live? — SAP Procurement Decision Card"
+    title: "Who owns a purchase order’s account assignment?"
     url: "/labs/enterprise-context/decisions/account-assignment-ownership/"
   - type: "same_domain"
-    title: "Which SAP Logistics Decisions Should AI Not Own? — Decision Card"
+    title: "Which SAP logistics decisions need human approval?"
     url: "/labs/enterprise-context/decisions/ai-logistics-boundary/"
   - type: "same_domain"
     title: "Who Owns a Wrong Confirmed Delivery Date? — SAP Sales Decision Card"
@@ -56,19 +56,18 @@ source_links:
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/enterprise-context/">Enterprise Context</a></li><li><a href="/labs/enterprise-context/decisions/">Decision Cards</a></li><li aria-current="page">STO or Intercompany Sales?</li></ol></nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Decision Card / Cross-functional Logistics</p>
-      <h1>STO or<br />intercompany sales?</h1>
+
+      <h1>STO or intercompany sales?</h1>
       <p>Both can cross company-code boundaries and both can include intercompany billing. The stronger question is what starts the process and where the goods are meant to arrive.</p>
     </div>
-    <div class="research-canvas__signal">
-      <p>My default question</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Who orders?</strong><small>Purchasing or Sales?</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Where to?</strong><small>Receiving plant or customer?</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Who settles?</strong><small>Physical and financial chain</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>My default question</summary>
+      <div class="research-canvas__signal-line"><strong>Who orders?</strong><small>Purchasing or Sales?</small></div>
+      <div class="research-canvas__signal-line"><strong>Where to?</strong><small>Receiving plant or customer?</small></div>
+      <div class="research-canvas__signal-line"><strong>Who settles?</strong><small>Physical and financial chain</small></div>
       <em>Billing alone does not identify the process.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -108,8 +107,8 @@ source_links:
   <section class="research-canvas__inventory" data-reveal>
     <header><p class="research-canvas__eyebrow">Scenario + evidence</p><h2>Trace both process models before choosing one.</h2></header>
     <div class="research-route-list">
-      <a href="/labs/enterprise-context/procurement/"><span>P2P</span><strong>Procurement</strong><small>Requirement, STO or PO, delivery, receipt, invoice, and settlement logic.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/labs/enterprise-context/sales-processes/"><span>O2C</span><strong>Sales</strong><small>Customer order, delivery, billing, pricing, and cross-company sales responsibilities.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
+      <a href="/labs/enterprise-context/procurement/"><span>P2P</span><strong>Procurement</strong><small>Requirement, STO or PO, delivery, receipt, invoice, and settlement logic.</small></a>
+      <a href="/labs/enterprise-context/sales-processes/"><span>O2C</span><strong>Sales</strong><small>Customer order, delivery, billing, pricing, and cross-company sales responsibilities.</small></a>
       <a href="/labs/assessment/cross-process/"><span>CASE</span><strong>Intercompany + stock-transfer cases</strong><small>Compare case 03 and case 04 and explain why the same company-code boundary produces different process ownership.</small><i class="material-symbols-outlined" aria-hidden="true">school</i></a>
       <a href="/labs/enterprise-context/finance-logistics/"><span>FI</span><strong>Finance-logistics boundary</strong><small>Valuation, billing, postings, reconciliation, and financial completion.</small><i class="material-symbols-outlined" aria-hidden="true">account_balance</i></a>
     </div>

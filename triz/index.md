@@ -26,9 +26,9 @@ tags: [triz, problem-solving, templates, architecture, business-processes, sap, 
     </div>
     <div class="research-canvas__signal" aria-label="Framework summary">
       <p>Working model</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>10</strong><small>Practice templates</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>6 + 12</strong><small>Operators + patterns</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>3</strong><small>Reasoning passes</small></div>
+      <div class="research-canvas__signal-line"><strong>10</strong><small>Practice templates</small></div>
+      <div class="research-canvas__signal-line"><strong>6 + 12</strong><small>Operators + patterns</small></div>
+      <div class="research-canvas__signal-line"><strong>3</strong><small>Reasoning passes</small></div>
       <em>Operator first. Pattern second. Technology third.</em>
     </div>
   </header>

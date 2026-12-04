@@ -7,7 +7,7 @@ status: draft
 verified: false
 robots: noindex,follow
 sitemap: false
-last_modified_at: 2026-09-09
+last_modified_at: 2026-12-03
 hide_global_cta: true
 tags:
   - sap
@@ -21,28 +21,40 @@ career_skills:
   - delivery-release
   - lead-decision
   - integration-recovery
+lab_contents:
+  - {id: factory-model, label: "Operating model"}
+  - {id: roles, label: "Ownership"}
+  - {id: environments, label: "Environment strategy"}
+  - {id: cycles, label: "Mock cycles"}
+  - {id: defects, label: "Defect burn-down"}
+  - {id: metrics, label: "Factory metrics"}
+  - {id: freeze, label: "Design freeze"}
+  - {id: evidence, label: "Evidence retention"}
+  - {id: daily, label: "Cutover control room"}
+  - {id: assessment, label: "Lead assessment"}
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/enterprise-context/">SAP Enterprise</a></li><li><a href="/labs/enterprise-context/migration/">S/4HANA Migration</a></li><li aria-current="page">Migration Factory</li></ol>
 </nav>
 
-<div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+<div class="research-canvas migration-guide">
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Greenfield migration / Operating model</p>
-      <h1>Build a migration factory<br />that learns every cycle.</h1>
+
+      <h1>Running a migration factory</h1>
       <p>The factory is not a room full of loaders. It is the operating model that turns source ownership, mapping, target configuration, object dependencies, test cycles, defect decisions and reconciliation into one repeatable production run.</p>
       <a class="research-canvas__button" href="#factory-model">Build the operating model <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Factory loop">
-      <p>Factory loop</p>
-      <div class="research-canvas__signal-line"><span>1</span><strong>Run</strong><small>Production-like cycle</small></div>
-      <div class="research-canvas__signal-line"><span>2</span><strong>Learn</strong><small>Defect + timing evidence</small></div>
-      <div class="research-canvas__signal-line"><span>3</span><strong>Freeze</strong><small>Stable cutover baseline</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Factory loop</summary>
+      <div class="research-canvas__signal-line"><strong>Run</strong><small>Production-like cycle</small></div>
+      <div class="research-canvas__signal-line"><strong>Learn</strong><small>Defect + timing evidence</small></div>
+      <div class="research-canvas__signal-line"><strong>Freeze</strong><small>Stable cutover baseline</small></div>
       <em>Every mock must reduce uncertainty.</em>
-    </div>
+    </details>
   </header>
+
+  {% include lab-contents.html %}
 
   <section class="research-canvas__boundary" data-reveal>
     <span class="material-symbols-outlined" aria-hidden="true">groups</span>
@@ -51,112 +63,112 @@ career_skills:
   </section>
 
   <section class="research-canvas__inventory" id="factory-model" data-reveal>
-    <header><p class="research-canvas__eyebrow">Operating model</p><h2>Organise by load contract and dependency, not only by module.</h2></header>
-    <div class="research-route-list">
-      <a href="/labs/enterprise-context/migration/design-register/"><span>REG</span><strong>Object register</strong><small>Every object has scope, target contract, owner, predecessors, mapping version, volume, delta, reconciliation and fallback.</small><i class="material-symbols-outlined" aria-hidden="true">fact_check</i></a>
-      <a href="#roles"><span>OWN</span><strong>Named ownership</strong><small>Source, target functional, technical load, reconciliation, business acceptance and cutover decision roles are explicit.</small><i class="material-symbols-outlined" aria-hidden="true">person</i></a>
-      <a href="/labs/enterprise-context/migration/domain-playbooks/#waves"><span>DEP</span><strong>Dependency board</strong><small>Objects are released by predecessor readiness instead of independent module calendars.</small><i class="material-symbols-outlined" aria-hidden="true">account_tree</i></a>
-      <a href="#cycles"><span>RUN</span><strong>Mock-cycle cadence</strong><small>Each cycle has frozen inputs, versioned logic, entry criteria, measured runtime, reconciliation and a defined learning objective.</small><i class="material-symbols-outlined" aria-hidden="true">repeat</i></a>
-      <a href="#defects"><span>DEF</span><strong>Defect control</strong><small>Classify the cause once, fix the governing rule, rerun affected scope and prove that the defect does not return.</small><i class="material-symbols-outlined" aria-hidden="true">bug_report</i></a>
-      <a href="#freeze"><span>FRZ</span><strong>Design freeze</strong><small>Freeze only after release contract, mappings, dependency, volume, delta and acceptance proof have converged.</small><i class="material-symbols-outlined" aria-hidden="true">lock</i></a>
-    </div>
+    <header><h2>Operating model</h2></header>
+    <ul class="migration-guide__list">
+      <li><a href="/labs/enterprise-context/migration/design-register/">Object register</a><p>Every object has scope, target contract, owner, predecessors, mapping version, volume, delta, reconciliation and fallback.</p></li>
+      <li><a href="#roles">Named ownership</a><p>Source, target functional, technical load, reconciliation, business acceptance and cutover decision roles are explicit.</p></li>
+      <li><a href="/labs/enterprise-context/migration/domain-playbooks/#waves">Dependency board</a><p>Objects are released by predecessor readiness instead of independent module calendars.</p></li>
+      <li><a href="#cycles">Mock-cycle cadence</a><p>Each cycle has frozen inputs, versioned logic, entry criteria, measured runtime, reconciliation and a defined learning objective.</p></li>
+      <li><a href="#defects">Defect control</a><p>Classify the cause once, fix the governing rule, rerun affected scope and prove that the defect does not return.</p></li>
+      <li><a href="#freeze">Design freeze</a><p>Freeze only after release contract, mappings, dependency, volume, delta and acceptance proof have converged.</p></li>
+    </ul>
   </section>
 
   <section class="research-canvas__inventory" id="roles" data-reveal>
-    <header><p class="research-canvas__eyebrow">Ownership</p><h2>A RACI is useful only when it answers real cutover questions.</h2></header>
-    <div class="research-route-list">
-      <a href="#roles"><span>SRC</span><strong>Source owner</strong><small>Explains source semantics, validates population rules, owns source remediation and signs the closing source control total.</small><i class="material-symbols-outlined" aria-hidden="true">database</i></a>
-      <a href="#roles"><span>FUNC</span><strong>Target functional owner</strong><small>Owns target business meaning, configuration prerequisites, mapping decisions, expected derivations and process validation.</small><i class="material-symbols-outlined" aria-hidden="true">settings</i></a>
-      <a href="#roles"><span>ENG</span><strong>Migration engineering</strong><small>Owns extraction, transformation, staging or API execution, version control, automation, run logs and repeatability.</small><i class="material-symbols-outlined" aria-hidden="true">terminal</i></a>
-      <a href="#roles"><span>FIN</span><strong>Finance control owner</strong><small>Owns subledger-to-G/L, inventory valuation, migration clearing and financial opening acceptance where the object has accounting impact.</small><i class="material-symbols-outlined" aria-hidden="true">account_balance</i></a>
-      <a href="#roles"><span>BUS</span><strong>Business acceptance owner</strong><small>Signs the operational outcome: the migrated object can support the day-one business process.</small><i class="material-symbols-outlined" aria-hidden="true">verified_user</i></a>
-      <a href="#roles"><span>LEAD</span><strong>Migration Lead</strong><small>Owns integrated scope, dependency sequence, run model, unresolved risk, cutover evidence and escalation to the go/no-go authority.</small><i class="material-symbols-outlined" aria-hidden="true">architecture</i></a>
-    </div>
+    <header><h2>Ownership</h2></header>
+    <ul class="migration-guide__list">
+      <li><strong>Source owner</strong><p>Explains source semantics, validates population rules, owns source remediation and signs the closing source control total.</p></li>
+      <li><strong>Target functional owner</strong><p>Owns target business meaning, configuration prerequisites, mapping decisions, expected derivations and process validation.</p></li>
+      <li><strong>Migration engineering</strong><p>Owns extraction, transformation, staging or API execution, version control, automation, run logs and repeatability.</p></li>
+      <li><strong>Finance control owner</strong><p>Owns subledger-to-G/L, inventory valuation, migration clearing and financial opening acceptance where the object has accounting impact.</p></li>
+      <li><strong>Business acceptance owner</strong><p>Signs the operational outcome: the migrated object can support the day-one business process.</p></li>
+      <li><strong>Migration Lead</strong><p>Owns integrated scope, dependency sequence, run model, unresolved risk, cutover evidence and escalation to the go/no-go authority.</p></li>
+    </ul>
   </section>
 
   <section class="research-canvas__inventory" id="environments" data-reveal>
-    <header><p class="research-canvas__eyebrow">Environment strategy</p><h2>Test the migration design in the same lifecycle used for production.</h2></header>
-    <div class="research-route-list">
-      <a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/d5699934e7004d048c4801b552f3b013/cd29e96c4def4037a9f62820d72fd4ee.html" target="_blank" rel="noopener"><span>PUB</span><strong>Public Edition: project lifecycle matters</strong><small>Current 2608 guidance describes creating the migration project in the development system, transporting it to test for test migration, and then transporting the successful project to production.</small><i class="material-symbols-outlined" aria-hidden="true">cloud</i></a>
-      <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/29193bf0ebdd4583930b2176cb993268/c67e14ff693e423aae2b96d9f3b0fc91.html" target="_blank" rel="noopener"><span>ONP</span><strong>S/4HANA / Private: test-cycle project discipline</strong><small>Current S/4HANA 2025 guidance describes test migration in a production-like test system and typically creating a new migration project for each new test transfer with the corrections learned from the previous run.</small><i class="material-symbols-outlined" aria-hidden="true">dns</i></a>
-      <a href="#environments"><span>DATA</span><strong>Keep test data representative</strong><small>Use realistic key distributions, document size, custom fields, currencies, organisational scope and known exception classes. Tiny clean samples are not volume proof.</small><i class="material-symbols-outlined" aria-hidden="true">dataset</i></a>
-      <a href="#environments"><span>CFG</span><strong>Control configuration drift</strong><small>A migration mock against different number ranges, valuation, document types or organisational settings can pass and still teach the wrong lesson.</small><i class="material-symbols-outlined" aria-hidden="true">difference</i></a>
-    </div>
+    <header><h2>Environment strategy</h2></header>
+    <ul class="migration-guide__list">
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/d5699934e7004d048c4801b552f3b013/cd29e96c4def4037a9f62820d72fd4ee.html" target="_blank" rel="noopener">Public Edition: project lifecycle matters</a><p>Current 2608 guidance describes creating the migration project in the development system, transporting it to test for test migration, and then transporting the successful project to production.</p></li>
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/29193bf0ebdd4583930b2176cb993268/c67e14ff693e423aae2b96d9f3b0fc91.html" target="_blank" rel="noopener">S/4HANA / Private: test-cycle project discipline</a><p>Current S/4HANA 2025 guidance describes test migration in a production-like test system and typically creating a new migration project for each new test transfer with the corrections learned from the previous run.</p></li>
+      <li><strong>Keep test data representative</strong><p>Use realistic key distributions, document size, custom fields, currencies, organisational scope and known exception classes. Tiny clean samples are not volume proof.</p></li>
+      <li><strong>Control configuration drift</strong><p>A migration mock against different number ranges, valuation, document types or organisational settings can pass and still teach the wrong lesson.</p></li>
+    </ul>
   </section>
 
   <section class="research-canvas__inventory" id="cycles" data-reveal>
-    <header><p class="research-canvas__eyebrow">Mock cycles</p><h2>Each cycle has a question to answer.</h2></header>
-    <div class="research-route-list">
-      <a href="/labs/enterprise-context/migration/cutover/#rehearsal"><span>M0</span><strong>Object prototype</strong><small>Question: can the target state be represented with the selected migration object or API, including keys and extensions?</small><i class="material-symbols-outlined" aria-hidden="true">science</i></a>
-      <a href="/labs/enterprise-context/migration/cutover/#rehearsal"><span>M1</span><strong>Integrated dependency run</strong><small>Question: do predecessors, generated target keys and cross-domain references work in the real sequence?</small><i class="material-symbols-outlined" aria-hidden="true">account_tree</i></a>
-      <a href="/labs/enterprise-context/migration/cutover/#performance"><span>M2</span><strong>Production-volume run</strong><small>Question: does extraction → transformation → load → post-processing → reconciliation fit the window with contingency?</small><i class="material-symbols-outlined" aria-hidden="true">speed</i></a>
-      <a href="/labs/enterprise-context/migration/cutover/#delta"><span>M3</span><strong>Delta rehearsal</strong><small>Question: can the baseline and final changes close without duplicates, missed changes or unclear source/target authority?</small><i class="material-symbols-outlined" aria-hidden="true">sync_alt</i></a>
-      <a href="/labs/enterprise-context/migration/cutover/#go-no-go"><span>M4</span><strong>Full cutover rehearsal</strong><small>Question: can the real people, controls, timings, interfaces, reconciliation and decision gates execute as one runbook?</small><i class="material-symbols-outlined" aria-hidden="true">fact_check</i></a>
-    </div>
+    <header><h2>Mock cycles</h2></header>
+    <ol class="migration-guide__list">
+      <li><a href="/labs/enterprise-context/migration/cutover/#rehearsal">Object prototype</a><p>Question: can the target state be represented with the selected migration object or API, including keys and extensions?</p></li>
+      <li><a href="/labs/enterprise-context/migration/cutover/#rehearsal">Integrated dependency run</a><p>Question: do predecessors, generated target keys and cross-domain references work in the real sequence?</p></li>
+      <li><a href="/labs/enterprise-context/migration/cutover/#performance">Production-volume run</a><p>Question: does extraction → transformation → load → post-processing → reconciliation fit the window with contingency?</p></li>
+      <li><a href="/labs/enterprise-context/migration/cutover/#delta">Delta rehearsal</a><p>Question: can the baseline and final changes close without duplicates, missed changes or unclear source/target authority?</p></li>
+      <li><a href="/labs/enterprise-context/migration/cutover/#go-no-go">Full cutover rehearsal</a><p>Question: can the real people, controls, timings, interfaces, reconciliation and decision gates execute as one runbook?</p></li>
+    </ol>
   </section>
 
   <section class="research-canvas__inventory" id="defects" data-reveal>
-    <header><p class="research-canvas__eyebrow">Defect burn-down</p><h2>Track causes, not only failed rows.</h2></header>
-    <div class="research-route-list">
-      <a href="/labs/enterprise-context/migration/cutover/#errors"><span>DATA</span><strong>Source data</strong><small>Invalid or missing source values, duplicates or inconsistent relationships. Decide whether to remediate source or transform deliberately.</small><i class="material-symbols-outlined" aria-hidden="true">data_alert</i></a>
-      <a href="/labs/enterprise-context/migration/cutover/#errors"><span>MAP</span><strong>Mapping or transformation</strong><small>A governing rule is wrong or incomplete. Correct the versioned rule and rerun all records affected by it.</small><i class="material-symbols-outlined" aria-hidden="true">transform</i></a>
-      <a href="/labs/enterprise-context/migration/cutover/#errors"><span>CFG</span><strong>Target configuration</strong><small>Missing organisation, account, scope, number range or process setup. Fix through the implementation configuration path.</small><i class="material-symbols-outlined" aria-hidden="true">settings</i></a>
-      <a href="/labs/enterprise-context/migration/cutover/#errors"><span>DEP</span><strong>Dependency</strong><small>Parent object or target key is missing. Do not patch child data to hide a broken load sequence.</small><i class="material-symbols-outlined" aria-hidden="true">account_tree</i></a>
-      <a href="/labs/enterprise-context/migration/api-led-migration/#recovery"><span>TECH</span><strong>Execution or interface</strong><small>Transient error, throttling, timeout or uncertain API result needs a restart rule that protects against duplicates.</small><i class="material-symbols-outlined" aria-hidden="true">sync_problem</i></a>
-      <a href="#defects"><span>SCOPE</span><strong>Business exception</strong><small>The source record may be valid but out of agreed target scope. Route it to an explicit business decision instead of calling it a technical defect.</small><i class="material-symbols-outlined" aria-hidden="true">gavel</i></a>
-    </div>
+    <header><h2>Defect burn-down</h2></header>
+    <ul class="migration-guide__list">
+      <li><a href="/labs/enterprise-context/migration/cutover/#errors">Source data</a><p>Invalid or missing source values, duplicates or inconsistent relationships. Decide whether to remediate source or transform deliberately.</p></li>
+      <li><a href="/labs/enterprise-context/migration/cutover/#errors">Mapping or transformation</a><p>A governing rule is wrong or incomplete. Correct the versioned rule and rerun all records affected by it.</p></li>
+      <li><a href="/labs/enterprise-context/migration/cutover/#errors">Target configuration</a><p>Missing organisation, account, scope, number range or process setup. Fix through the implementation configuration path.</p></li>
+      <li><a href="/labs/enterprise-context/migration/cutover/#errors">Dependency</a><p>Parent object or target key is missing. Do not patch child data to hide a broken load sequence.</p></li>
+      <li><a href="/labs/enterprise-context/migration/api-led-migration/#recovery">Execution or interface</a><p>Transient error, throttling, timeout or uncertain API result needs a restart rule that protects against duplicates.</p></li>
+      <li><strong>Business exception</strong><p>The source record may be valid but out of agreed target scope. Route it to an explicit business decision instead of calling it a technical defect.</p></li>
+    </ul>
   </section>
 
   <section class="research-canvas__inventory" id="metrics" data-reveal>
-    <header><p class="research-canvas__eyebrow">Factory metrics</p><h2>Measure convergence, not activity.</h2></header>
-    <div class="research-route-list">
-      <a href="#metrics"><span>FP</span><strong>First-pass acceptance</strong><small>Share of selected instances accepted without repair. Use by object and defect class; do not hide recurring mapping defects behind final 100% success.</small><i class="material-symbols-outlined" aria-hidden="true">check_circle</i></a>
-      <a href="#metrics"><span>REC</span><strong>Reconciliation pass rate</strong><small>How many object controls pass without unexplained differences: key-set, quantity, value, finance and process proof.</small><i class="material-symbols-outlined" aria-hidden="true">balance</i></a>
-      <a href="#metrics"><span>RUN</span><strong>Runtime trend</strong><small>Track the same production-like workload across cycles. Runtime improvement is useful only if scope and control quality remain comparable.</small><i class="material-symbols-outlined" aria-hidden="true">timer</i></a>
-      <a href="#metrics"><span>DEF</span><strong>Repeat-defect rate</strong><small>A defect that returns after it was marked fixed is evidence that the governing rule or regression control is weak.</small><i class="material-symbols-outlined" aria-hidden="true">replay</i></a>
-      <a href="#metrics"><span>OPEN</span><strong>Critical unresolved exceptions</strong><small>Count by business impact and owner, not only severity labels. A small number can still block a dependency wave or financial sign-off.</small><i class="material-symbols-outlined" aria-hidden="true">priority_high</i></a>
-    </div>
+    <header><h2>Factory metrics</h2></header>
+    <ul class="migration-guide__list">
+      <li><strong>First-pass acceptance</strong><p>Share of selected instances accepted without repair. Use by object and defect class; do not hide recurring mapping defects behind final 100% success.</p></li>
+      <li><strong>Reconciliation pass rate</strong><p>How many object controls pass without unexplained differences: key-set, quantity, value, finance and process proof.</p></li>
+      <li><strong>Runtime trend</strong><p>Track the same production-like workload across cycles. Runtime improvement is useful only if scope and control quality remain comparable.</p></li>
+      <li><strong>Repeat-defect rate</strong><p>A defect that returns after it was marked fixed is evidence that the governing rule or regression control is weak.</p></li>
+      <li><strong>Critical unresolved exceptions</strong><p>Count by business impact and owner, not only severity labels. A small number can still block a dependency wave or financial sign-off.</p></li>
+    </ul>
   </section>
 
   <section class="research-canvas__inventory" id="freeze" data-reveal>
-    <header><p class="research-canvas__eyebrow">Design freeze</p><h2>Freeze a proved baseline, not a calendar date.</h2></header>
-    <div class="research-route-list">
-      <a href="/labs/enterprise-context/migration/design-register/#gates"><span>OBJ</span><strong>Object contracts accepted</strong><small>Exact release, scope, dependencies, mappings, volume, delta, reconciliation and fallback are signed or have visible residual risk.</small><i class="material-symbols-outlined" aria-hidden="true">verified</i></a>
-      <a href="#freeze"><span>CHG</span><strong>Change control starts</strong><small>After freeze, a mapping, selection rule, object version or configuration change needs impact analysis and targeted regression.</small><i class="material-symbols-outlined" aria-hidden="true">change_circle</i></a>
-      <a href="#freeze"><span>BASE</span><strong>Production baseline identified</strong><small>The cutover run points to known versions of transformations, Migration Cockpit project/content, API adapter, reconciliation queries and runbook.</small><i class="material-symbols-outlined" aria-hidden="true">label</i></a>
-      <a href="/labs/enterprise-context/migration/cutover/#recovery"><span>STOP</span><strong>Recovery decisions frozen</strong><small>Last safe stop points, fallback paths and authority decisions are agreed before production data starts moving.</small><i class="material-symbols-outlined" aria-hidden="true">stop_circle</i></a>
-    </div>
+    <header><h2>Design freeze</h2></header>
+    <ul class="migration-guide__list">
+      <li><a href="/labs/enterprise-context/migration/design-register/#gates">Object contracts accepted</a><p>Exact release, scope, dependencies, mappings, volume, delta, reconciliation and fallback are signed or have visible residual risk.</p></li>
+      <li><strong>Change control starts</strong><p>After freeze, a mapping, selection rule, object version or configuration change needs impact analysis and targeted regression.</p></li>
+      <li><strong>Production baseline identified</strong><p>The cutover run points to known versions of transformations, Migration Cockpit project/content, API adapter, reconciliation queries and runbook.</p></li>
+      <li><a href="/labs/enterprise-context/migration/cutover/#recovery">Recovery decisions frozen</a><p>Last safe stop points, fallback paths and authority decisions are agreed before production data starts moving.</p></li>
+    </ul>
   </section>
 
   <section class="research-canvas__inventory" id="evidence" data-reveal>
-    <header><p class="research-canvas__eyebrow">Evidence retention</p><h2>SAP logs help operate the run. Your programme still needs its own evidence pack.</h2></header>
-    <div class="research-route-list">
-      <a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/d5699934e7004d048c4801b552f3b013/160335a19109485e9d96f5824f71de3d.html" target="_blank" rel="noopener"><span>180D</span><strong>Public Edition migration messages are retained for 180 days</strong><small>Current 2608 guidance states that migration messages are permanently deleted after the retention period. Do not make long-term audit evidence depend only on the live migration project messages.</small><i class="material-symbols-outlined" aria-hidden="true">history</i></a>
-      <a href="/labs/enterprise-context/migration/cutover/#decommission"><span>PACK</span><strong>Archive the migration record</strong><small>Keep final source controls, mapping versions, target keys, load statistics, reconciliation results, approved exceptions, sign-offs and relevant run evidence under project retention rules.</small><i class="material-symbols-outlined" aria-hidden="true">folder</i></a>
-      <a href="/labs/enterprise-context/migration/api-led-migration/#execution-ledger"><span>API</span><strong>Keep API execution lineage</strong><small>For API-led loads, preserve request identity, source key, target key, response class and final reconciled state without retaining credentials or unnecessary sensitive payloads.</small><i class="material-symbols-outlined" aria-hidden="true">receipt_long</i></a>
-    </div>
+    <header><h2>Evidence retention</h2></header>
+    <ul class="migration-guide__list">
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/d5699934e7004d048c4801b552f3b013/160335a19109485e9d96f5824f71de3d.html" target="_blank" rel="noopener">Public Edition migration messages are retained for 180 days</a><p>Current 2608 guidance states that migration messages are permanently deleted after the retention period. Do not make long-term audit evidence depend only on the live migration project messages.</p></li>
+      <li><a href="/labs/enterprise-context/migration/cutover/#decommission">Archive the migration record</a><p>Keep final source controls, mapping versions, target keys, load statistics, reconciliation results, approved exceptions, sign-offs and relevant run evidence under project retention rules.</p></li>
+      <li><a href="/labs/enterprise-context/migration/api-led-migration/#execution-ledger">Keep API execution lineage</a><p>For API-led loads, preserve request identity, source key, target key, response class and final reconciled state without retaining credentials or unnecessary sensitive payloads.</p></li>
+    </ul>
   </section>
 
   <section class="research-canvas__inventory" id="daily" data-reveal>
-    <header><p class="research-canvas__eyebrow">Cutover control room</p><h2>During cutover, report decisions and blockers, not presentation slides.</h2></header>
-    <div class="research-route-list">
-      <a href="#daily"><span>STAT</span><strong>Object state</strong><small>Not started, running, blocked, technically complete, reconciled, accepted. Keep “complete” separate from “accepted”.</small><i class="material-symbols-outlined" aria-hidden="true">monitoring</i></a>
-      <a href="#daily"><span>PATH</span><strong>Critical path</strong><small>Which blocked object delays stock, open transactions, financial opening or business release?</small><i class="material-symbols-outlined" aria-hidden="true">route</i></a>
-      <a href="#daily"><span>TIME</span><strong>Forecast vs recovery point</strong><small>Use measured runtime to forecast completion and compare it with the last safe stop point, not only the planned finish time.</small><i class="material-symbols-outlined" aria-hidden="true">schedule</i></a>
-      <a href="#daily"><span>DEC</span><strong>Open decisions</strong><small>Every exception above threshold has an owner, decision deadline and impact on go/no-go.</small><i class="material-symbols-outlined" aria-hidden="true">gavel</i></a>
-      <a href="/labs/enterprise-context/migration/cutover/#go-no-go"><span>GO</span><strong>Evidence gates</strong><small>Technical, data, finance, process and decision gates stay visible until business release.</small><i class="material-symbols-outlined" aria-hidden="true">fact_check</i></a>
-    </div>
+    <header><h2>Cutover control room</h2></header>
+    <ul class="migration-guide__list">
+      <li><strong>Object state</strong><p>Not started, running, blocked, technically complete, reconciled, accepted. Keep “complete” separate from “accepted”.</p></li>
+      <li><strong>Critical path</strong><p>Which blocked object delays stock, open transactions, financial opening or business release?</p></li>
+      <li><strong>Forecast vs recovery point</strong><p>Use measured runtime to forecast completion and compare it with the last safe stop point, not only the planned finish time.</p></li>
+      <li><strong>Open decisions</strong><p>Every exception above threshold has an owner, decision deadline and impact on go/no-go.</p></li>
+      <li><a href="/labs/enterprise-context/migration/cutover/#go-no-go">Evidence gates</a><p>Technical, data, finance, process and decision gates stay visible until business release.</p></li>
+    </ul>
   </section>
 
   <section class="research-canvas__inventory" id="assessment" data-reveal>
-    <header><p class="research-canvas__eyebrow">Lead assessment</p><h2>Explain the factory in one minute.</h2></header>
-    <div class="research-route-list">
-      <a href="#assessment"><span>1</span><strong>One object register</strong><small>Every object has a verified target contract, owner, dependency, volume, delta, recovery and acceptance proof.</small><i class="material-symbols-outlined" aria-hidden="true">fact_check</i></a>
-      <a href="#assessment"><span>2</span><strong>Mocks answer questions</strong><small>Prototype semantics, then dependencies, volume, delta and full cutover. Each cycle closes a specific uncertainty.</small><i class="material-symbols-outlined" aria-hidden="true">repeat</i></a>
-      <a href="#assessment"><span>3</span><strong>Defects fix rules</strong><small>Classify root cause and change the governing mapping, source, configuration or dependency rule instead of repeatedly repairing rows.</small><i class="material-symbols-outlined" aria-hidden="true">bug_report</i></a>
-      <a href="#assessment"><span>4</span><strong>Freeze on evidence</strong><small>Only a production-like, reconciled and recoverable baseline becomes the cutover version.</small><i class="material-symbols-outlined" aria-hidden="true">lock</i></a>
-      <a href="#assessment"><span>5</span><strong>Release on business proof</strong><small>The factory is successful when the target state is accepted and executable, not when loaders finish.</small><i class="material-symbols-outlined" aria-hidden="true">verified</i></a>
-    </div>
+    <header><h2>Lead assessment</h2></header>
+    <ul class="migration-guide__list">
+      <li><strong>One object register</strong><p>Every object has a verified target contract, owner, dependency, volume, delta, recovery and acceptance proof.</p></li>
+      <li><strong>Mocks answer questions</strong><p>Prototype semantics, then dependencies, volume, delta and full cutover. Each cycle closes a specific uncertainty.</p></li>
+      <li><strong>Defects fix rules</strong><p>Classify root cause and change the governing mapping, source, configuration or dependency rule instead of repeatedly repairing rows.</p></li>
+      <li><strong>Freeze on evidence</strong><p>Only a production-like, reconciled and recoverable baseline becomes the cutover version.</p></li>
+      <li><strong>Release on business proof</strong><p>The factory is successful when the target state is accepted and executable, not when loaders finish.</p></li>
+    </ul>
   </section>
 
   <div class="research-canvas__support" data-reveal>

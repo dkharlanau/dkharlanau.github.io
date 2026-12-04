@@ -1,9 +1,9 @@
 ---
 layout: default
 title: "Work Breakdown Planning Working Skill"
-description: "Decompose a project or phase into work packages with clear boundaries, dependencies, and deliverables so the team can estimate, assign, and execute without overlap or gaps."
+description: "Break down a project deliverable into work packages with owners, dependencies and acceptance criteria. Use the planning template on one actual change."
 permalink: /skill-hub/productivity-execution-control/work-breakdown-planning-working-skill/
-last_modified_at: 2026-06-12
+last_modified_at: 2026-12-03
 status: reviewed
 verified: true
 ---
@@ -25,6 +25,7 @@ verified: true
   <section>
     <h2>What this skill is for</h2>
     <p>Large projects fail when work is described in paragraphs instead of packages. This skill converts a project charter, scope statement, or phase objective into a Work Breakdown Structure (WBS): a hierarchical set of work packages that are mutually exclusive, collectively exhaustive, and small enough to estimate and assign. Each work package has a clear boundary statement, a deliverable, a dependency list, and an owner. The WBS becomes the foundation for scheduling, resource allocation, risk identification, and status tracking. Without it, teams duplicate effort, miss dependencies, and discover gaps when it is too late to recover.</p>
+    <p>When two packages share a dependency, name the deliverable that must pass between their owners before putting dates on the plan. <a href="https://www.nasa.gov/reference/6-1-technical-planning/">NASA’s technical planning guide</a> describes how the WBS and the dependency schedule fit together.</p>
   </section>
 
   <section>

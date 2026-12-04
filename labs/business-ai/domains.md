@@ -29,20 +29,13 @@ tags:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Business AI / enterprise domain view</p>
-      <h1>Start with the work.<br />Then place AI inside it.</h1>
-      <p>Sales, procurement, planning, logistics, manufacturing, finance, HR, service, IT, legal, data, and knowledge work do not need AI for the same reason. We use the domain view to keep the business job, system context, and ownership visible before choosing a model, agent, or platform.</p>
+      <h1>Business AI by department</h1>
+      <p>Choose a business problem, such as late deliveries or invoice exceptions, to see which decisions, data and people an AI use case would involve.</p>
       <a class="research-canvas__button" href="#domain-list">Open the domain map <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal">
-      <p>Enterprise view</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ domain_map.domains | size }}</strong><small>Business domains</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ all_cases | size }}</strong><small>Evidence cases</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>5</strong><small>Questions per domain</small></div>
-      <em>SAP may be central to the landscape, but the business domain is wider than one application.</em>
-    </div>
+
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -51,7 +44,7 @@ tags:
       <p><strong>A domain gives us the business context in which an AI idea has to survive.</strong> The same technical capability can be useful in one process and inappropriate in another because the data, authority, timing, and consequence of an error are different.</p>
       <p>That is why the map keeps process ownership, enterprise systems, data, decisions, and controls next to the AI opportunity. Exact calculations, authorizations, accounting controls, master identity, and safety constraints still belong to the systems and rules that are designed to own them.</p>
     </div>
-    <a href="/labs/business-ai/technologies/">Open the technology landscape <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/business-ai/technologies/">Open the technology landscape</a>
   </section>
 
   <section class="research-canvas__inventory" id="domain-list" data-reveal>
@@ -98,9 +91,9 @@ tags:
   <section class="research-canvas__method" data-reveal>
     <div><p class="research-canvas__eyebrow">How to read the map</p><h2>Move from business context toward technology, not the other way around.</h2></div>
     <ol>
-      <li><span>01</span><strong>Understand the business job</strong><p>Start with the process outcome and the information people or systems need to reach it.</p></li>
-      <li><span>02</span><strong>Locate the business truth</strong><p>Identify the systems, data owners, rules, and approval boundaries that already decide what is valid.</p></li>
-      <li><span>03</span><strong>Place AI in the uncertain part</strong><p>Extraction, retrieval, prediction, optimization, or agentic orchestration only make sense where they solve a real gap without replacing controls that should stay deterministic.</p></li>
+      <li><strong>Understand the business job</strong><p>Start with the process outcome and the information people or systems need to reach it.</p></li>
+      <li><strong>Locate the business truth</strong><p>Identify the systems, data owners, rules, and approval boundaries that already decide what is valid.</p></li>
+      <li><strong>Place AI in the uncertain part</strong><p>Extraction, retrieval, prediction, optimization, or agentic orchestration only make sense where they solve a real gap without replacing controls that should stay deterministic.</p></li>
     </ol>
   </section>
 

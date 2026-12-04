@@ -1,38 +1,13 @@
-{% if page.home_locale %}
 <div class="wrapper portal-footer portal-footer--home">
   <div class="portal-footer__identity">
-    <a href="{{ '/about/' | relative_url }}">Dzmitryi Kharlanau</a>
-    <span>Personal and independent project.</span>
+    <a href="/cv/">&copy; {{ site.time | date: "%Y" }} {{ site.data.identity.name | escape }}</a>
+    <span>Field notes from my research on data and AI in enterprise systems.</span>
   </div>
-  <nav class="portal-footer__social" aria-label="Social profiles">
-    <a href="{{ site.data.identity.profiles.github }}" target="_blank" rel="me noopener noreferrer">GitHub</a>
-    <a href="{{ site.data.identity.profiles.linkedin }}" target="_blank" rel="me noopener noreferrer">LinkedIn</a>
+  <nav class="portal-footer__social" aria-label="Author and resources">
+    <a href="{{ site.data.identity.profiles.linkedin }}" rel="me">LinkedIn</a>
+    <a href="/research/collaborate/">Research collaboration</a>
+    <a href="{{ site.data.identity.profiles.github }}" rel="me">GitHub</a>
+    <a href="{{ '/machine/#agent-setup' | relative_url }}">Use with AI</a>
   </nav>
+  {% include footer-usage.html %}
 </div>
-{% else %}
-<div class="wrapper portal-footer portal-footer--consulting">
-  <div class="portal-footer__primary">
-    <a class="portal-footer__brand footer-brand" href="/about/">
-      <picture>
-        <source srcset="{{ '/assets/img/DzmitryiKharlanau.avif' | relative_url }}" type="image/avif" />
-        <img class="portal-footer__avatar" src="{{ '/assets/img/DzmitryiKharlanau.webp' | relative_url }}" alt="" width="56" height="56" loading="lazy" />
-      </picture>
-      <span><strong>Dzmitryi Kharlanau</strong><span>Personal SAP &amp; AI lab · enterprise knowledge · practical experiments</span></span>
-    </a>
-    <nav class="portal-footer__social" aria-label="Social profiles">
-      <a href="{{ site.data.identity.profiles.linkedin }}" target="_blank" rel="me noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
-      <a href="{{ site.data.identity.profiles.github }}" target="_blank" rel="me noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-    </nav>
-  </div>
-  <nav class="portal-footer__nav" aria-label="Footer navigation">
-    <a href="/lab/">Lab</a>
-    <a href="/labs/">Learn &amp; prepare</a>
-    <a href="/knowledge/">Library</a>
-    <a href="/about/">About</a>
-  </nav>
-  <div class="portal-footer__meta">
-    <p>&copy; {{ "now" | date: "%Y" }} Dzmitryi Kharlanau. Personal and independent site.</p>
-    <p><a href="/legal/privacy/">Privacy</a><a href="/legal/accessibility/">Accessibility</a><a href="/legal/terms-of-engagement/">Independence</a><a href="/legal/code-of-conduct/">Conduct</a><a href="/legal/ai-crawler-policy/">AI crawlers</a><a href="/entities/">Entities</a><a href="/CITATION/">Citation</a></p>
-  </div>
-</div>
-{% endif %}

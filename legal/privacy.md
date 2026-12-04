@@ -1,42 +1,34 @@
 ---
 layout: default
-title: "Privacy Notice"
-description: "Privacy notice for dkharlanau.github.io and consulting outreach: what limited data is collected, how it is used, retention periods, and how to request updates or deletion."
+content_model: policy
+title: "Privacy"
+description: "How this site handles visits, analytics, learning progress and professional correspondence, and how to request a correction or deletion."
 permalink: /legal/privacy/
-last_modified_at: 2026-04-19
+last_modified_at: 2026-12-03
+hide_global_cta: true
+hide_site_share: true
 ---
 
-# Privacy Notice
+# Privacy
 
-As a System Analyst and Senior SAP consultant at [EPAM Systems](https://www.epam.com), I respect the privacy of visitors and partners. This notice explains what limited personal data is collected through this site and how it is used.
+You can read the site without an account. This notice covers visits to the site and messages you choose to send me.
 
-## Site visits
+## When you visit
 
-- This site is hosted on GitHub Pages. GitHub may collect standard log data such as IP address and browser information for security and analytics purposes.
-- Google Analytics is used for aggregated analytics instrumentation; no third-party advertising scripts are deployed.
-- Aggregated traffic metrics from GitHub are used only to understand high-level engagement (for example, which pages are most helpful).
+GitHub Pages hosts the site and logs visitors’ IP addresses for security. The public site uses Google Analytics to understand which pages people visit. Local previews do not send visits to Analytics. Analytics may use cookies and receive page, device and browser information. Google Fonts supplies the site’s typefaces and icons. [GitHub Pages and privacy](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) · [Google’s privacy policy](https://policies.google.com/privacy)
 
-## Contact channels
+## Progress saved on your device
 
-- When you reach out via LinkedIn or Calendly, the information you submit is used solely to respond to your enquiry and coordinate the engagement.
-- For [EPAM Systems](https://www.epam.com) projects, your data is handled in accordance with EPAM’s privacy policies and contractual commitments.
+Learning exercises can save your progress in your browser. The **Helpful** button also remembers your choice there. You can remove those records by clearing this site’s data in your browser settings.
 
-## AI-ready downloads
+## When you get in touch
 
-- Machine-readable assets (JSON, YAML, TXT) are provided for transparency and automation. They contain professional profile data that I choose to share publicly.
-- If you incorporate these assets into internal systems, you are responsible for ensuring your usage complies with applicable privacy, security, and retention requirements.
+I use the details you share to respond to your message. LinkedIn and scheduling services process information under their own policies. I keep professional correspondence for up to 24 months unless you request earlier deletion or a legal retention requirement applies. Please keep client records and confidential project data out of messages and public exercises.
 
-## Data retention
+## Questions and corrections
 
-- Communications related to potential or active engagements are retained for up to 24 months to maintain historical context, unless you request earlier deletion (subject to legal retention requirements).
-- Documentation generated during paid work is stored within [EPAM Systems](https://www.epam.com)’ or the client’s governance framework.
+Contact me to request access, a correction or deletion of information you have shared with me. For a question about a published profile, portrait or credential, include the page link so I can identify the material. [Contact Dzmitryi on LinkedIn](https://www.linkedin.com/in/dkharlanau/)
 
-## Your rights
+The terms of use explain how to cite articles and use the public professional profile and downloadable files. [Terms of use](/legal/terms-of-engagement/)
 
-- You may request access to, correction of, or deletion of personal data held about you by contacting me directly at [LinkedIn](https://www.linkedin.com/in/dkharlanau) or through [EPAM Systems](https://www.epam.com) support channels.
-- If you believe your data has been mishandled, please reach out immediately so it can be addressed.
-
-## Updates
-
-- This notice is reviewed periodically as regulations and tooling evolve. The latest version is always available on this page.
-- Canonical profile and public contact route: [/about/](/about/)
+For questions about a technical claim, you can share a public source or contact me privately. I publish independently of my employer and the vendors I cover. Release-specific guidance can change between reviews. [Editorial independence and accuracy](/legal/professional-disclosure/) · [Research corrections](/research/collaborate/#corrections)

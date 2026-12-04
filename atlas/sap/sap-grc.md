@@ -27,7 +27,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -44,14 +43,6 @@ sitemap: false
     <p class="note-subtitle">A family of governance applications for access risk, internal controls, and enterprise risk rather than one universal compliance monitor.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Governance and compliance</dd></div>
-      <div><dt>SAP area</dt><dd>GRC</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until product claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <p>“SAP GRC” is often used as if it were one application, but the useful model is a set of related governance products. <strong>SAP Access Control</strong> focuses on access risk and governed access processes. <strong>SAP Process Control</strong> manages internal controls and their testing or monitoring. <strong>SAP Risk Management</strong> manages business risks, assessments, responses, and residual risk. They can work together, but they do not answer the same question.</p>
@@ -95,6 +86,15 @@ sitemap: false
     <h2>Verification limitations</h2>
     <p>SAP GRC product versions, connector coverage, rule content, workflows, monitoring subscenarios, and integration with target systems vary by implementation. Verify the exact Access Control, Process Control, or Risk Management release and customer configuration before treating this page as a control design or audit procedure.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Governance and compliance</dd></div>
+      <div><dt>SAP area</dt><dd>GRC</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

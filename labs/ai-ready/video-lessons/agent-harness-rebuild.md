@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: course-lesson
 title: "We Built Ten Agents. Then We Went Back to One."
 description: "Lessons from Arize's production AI agent: why plans, memory, completion gates and regression tests matter more than agent count."
 permalink: /labs/ai-ready/video-lessons/agent-harness-rebuild/
@@ -13,8 +13,6 @@ tags: [ai, agents, harness, memory, evaluation, architecture, video-learning]
 career_impact: mapped
 career_skills: [ai-agents-mcp, ai-evaluation, ai-readiness]
 ---
-
-[AI Ready](/labs/ai-ready/) / [Video Lessons](/labs/ai-ready/video-lessons/)
 
 # We Built Ten Agents. Then We Went Back to One.
 

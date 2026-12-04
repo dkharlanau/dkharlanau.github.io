@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: course-lesson
 title: "Documentation for Humans and Agents: Small, Clear, Verifiable"
 description: "How to write documentation for humans and AI agents from one source, with clear evidence, compact structure and measured retrieval tests."
 permalink: /labs/ai-ready/video-lessons/agent-first-documentation/
@@ -13,8 +13,6 @@ tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
 career_skills: [ai-retrieval, ai-data-governance, ai-agents-mcp]
 ---
-
-[AI Ready](/labs/ai-ready/) / [Video Lessons](/labs/ai-ready/video-lessons/)
 
 # Documentation for Humans and Agents: Small, Clear, Verifiable
 

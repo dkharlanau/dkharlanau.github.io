@@ -26,20 +26,14 @@ tags: [sap-s4hana, sap-sd, sales, analytics, kpi, order-to-cash, lead-consulting
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Sales / KPI & Analytics</p>
-      <h1>Measure the outcome.<br />Trace the driver.</h1>
+
+      <h1>Measure the outcome. Trace the driver.</h1>
       <p>{{ model.summary }}</p>
       <a class="research-canvas__button" href="#public-edition-course-map">Connect the Public Edition course <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Sales analytics inventory">
-      <p>Business measurement layer</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ model.kpis | size }}</strong><small>KPIs and drivers</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ model.analytics_lenses | size }}</strong><small>Analytics lenses</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>{{ architecture.layers | size }}</strong><small>Analytics layers</small></div>
-      <em>{{ model.memory_path }}</em>
-    </div>
+
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -247,11 +241,11 @@ tags: [sap-s4hana, sap-sd, sales, analytics, kpi, order-to-cash, lead-consulting
           <p><strong>Business job.</strong> {{ layer.business_job }}</p>
           <p><strong>Best for.</strong> {{ layer.best_for | join: ' · ' }}</p>
           <p><strong>Data pattern.</strong> {{ layer.data_pattern }}</p>
-          <h4>Typical capabilities</h4>
+          <h3>Typical capabilities</h3>
           <p>{{ layer.typical_capabilities | join: ' · ' }}</p>
-          <h4>Strengths</h4>
+          <h3>Strengths</h3>
           <ul>{% for item in layer.strengths %}<li>{{ item }}</li>{% endfor %}</ul>
-          <h4>Limits</h4>
+          <h3>Limits</h3>
           <ul>{% for item in layer.limits %}<li>{{ item }}</li>{% endfor %}</ul>
           <p><strong>KPI examples.</strong> {{ layer.kpi_examples | join: ' · ' }}</p>
         </div>
@@ -315,13 +309,13 @@ tags: [sap-s4hana, sap-sd, sales, analytics, kpi, order-to-cash, lead-consulting
           <p><strong>Owner.</strong> {{ kpi.owner }}</p>
           <p><strong>Target policy.</strong> {{ kpi.target_policy }}</p>
 
-          <h4>Slice by</h4>
+          <h3>Slice by</h3>
           <p>{{ kpi.grain | join: ' · ' }}</p>
 
-          <h4>Evidence signals</h4>
+          <h3>Evidence signals</h3>
           <ul>{% for signal in kpi.data_signals %}<li>{{ signal }}</li>{% endfor %}</ul>
 
-          <h4>Trace into SAP</h4>
+          <h3>Trace into SAP</h3>
           <p><strong>Processes.</strong> {{ kpi.process_refs | join: ' · ' }}</p>
           <p><strong>Mechanisms.</strong> {{ kpi.mechanism_refs | join: ' · ' }}</p>
           {% if kpi.diagnostic_case_refs %}<p><strong>Diagnostic cases.</strong> {{ kpi.diagnostic_case_refs | join: ' · ' }}</p>{% endif %}

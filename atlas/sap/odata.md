@@ -35,7 +35,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -52,14 +51,6 @@ sitemap: false
     <p class="note-subtitle">An HTTP-based data protocol used widely in SAP APIs and SAP Fiori application services.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>System integration</dd></div>
-      <div><dt>SAP area</dt><dd>OData</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until technology claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <p>OData, the Open Data Protocol, is a standardized web protocol for exposing and working with structured data over HTTP. SAP uses it extensively, but OData is not an SAP-specific protocol and it is not the only API style in an SAP landscape.</p>
@@ -97,6 +88,15 @@ sitemap: false
     <h2>Verification limitations</h2>
     <p>Service availability, OData version, supported query options, write behavior, authentication, and performance characteristics are specific to the released API and SAP product version. Verify the actual service contract before designing an integration.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>System integration</dd></div>
+      <div><dt>SAP area</dt><dd>OData</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

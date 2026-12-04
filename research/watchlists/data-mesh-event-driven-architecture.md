@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Data Mesh and Event-Driven Architecture Watchlist"
-description: "Tracking data mesh principles, event-driven architecture standards, and modern data architecture patterns for enterprise SAP landscapes."
+description: "Data products, event contracts and the teams that own them as enterprise systems change."
 type: watchlist
 status: draft
 date: 2026-06-07

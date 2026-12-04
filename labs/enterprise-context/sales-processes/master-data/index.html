@@ -36,10 +36,10 @@ tags:
 </nav>
 
 <div class="research-canvas sales-master-data">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
       <p class="research-canvas__eyebrow">Sales / reference graph / {{ md.index.version }}</p>
-      <h1>Master data is the memory.<br />Mechanisms are the decisions.</h1>
+      <h1>Master data is the memory. Mechanisms are the decisions.</h1>
       <p>This page is the detailed reference graph behind the learning material. A sales order consumes party, product, relationships, validity-based records and organizational context; Sales mechanisms turn those inputs into partners, item behavior, price, promise, delivery and billing.</p>
       <div class="smd-hero-actions">
         <a class="research-canvas__button" href="/labs/enterprise-context/master-data/">Open the study guide <span class="material-symbols-outlined" aria-hidden="true">school</span></a>
@@ -48,13 +48,12 @@ tags:
         <a class="smd-text-link" href="#o2c-event-ledger">Runtime Event Ledger</a>
       </div>
     </div>
-    <div class="research-canvas__signal" aria-label="Master data graph inventory">
-      <p>Structured data layer</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ md.index.summary.entity_count }}</strong><small>Entity records</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ md.relations.edges | size }}</strong><small>Typed edges</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>{{ registry.sources | size }}</strong><small>Primary references</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Structured data layer</summary>
+      <div class="research-canvas__signal-line"><strong>{{ md.index.summary.entity_count }}</strong><small>Entity records</small></div>
+      <div class="research-canvas__signal-line"><strong>{{ md.relations.edges | size }}</strong><small>Typed edges</small></div>
+      <div class="research-canvas__signal-line"><strong>{{ registry.sources | size }}</strong><small>Primary references</small></div>
       <em><code>MD.SD.*</code> = maintained data. <code>MEC.SD.*</code> = mechanism that consumes it.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -522,7 +521,7 @@ tags:
     </header>
     <div class="research-route-list">
       {% for gap in md.index.known_gaps %}
-      <a href="/labs/enterprise-context/model/"><span>NEXT</span><strong>Boundary / next layer</strong><small>{{ gap }}</small><i class="material-symbols-outlined" aria-hidden="true">north_east</i></a>
+      <a href="/labs/enterprise-context/model/"><span>NEXT</span><strong>Boundary / next layer</strong><small>{{ gap }}</small></a>
       {% endfor %}
     </div>
   </section>

@@ -1,71 +1,97 @@
-{% comment %}Minimal English entry point for the personal SAP and AI lab.{% endcomment %}
-<link rel="stylesheet" href="{{ '/assets/site-focus.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
 <div class="focus-page focus-home">
-  <header class="focus-intro" aria-labelledby="home-title">
-    <h1 id="home-title">SAP logistics, integration and automation.</h1>
-    <p class="focus-lead">My independent technical lab and knowledge base. I share worked examples and tools for comparing SAP operating costs and deciding what to automate.</p>
-    <div class="focus-identity">
-      <img class="focus-identity__portrait" src="{{ '/assets/img/DzmitryiKharlanau.webp' | relative_url }}" alt="" width="48" height="48" />
-      <div class="focus-identity__copy">
-        <p class="focus-identity__name"><a href="{{ '/about/' | relative_url }}">Dzmitryi Kharlanau</a></p>
-        <p class="focus-identity__role"><span>SAP Consultant at <a href="https://www.epam.com/" target="_blank" rel="noopener noreferrer">EPAM Systems</a></span><a href="https://www.linkedin.com/in/dkharlanau/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
-      </div>
+  <header class="home-profile" aria-labelledby="home-title">
+    <div class="home-profile__heading">
+      <img class="home-profile__portrait" src="{{ '/assets/img/dzmitryi-kharlanau-portrait.webp' | relative_url }}" alt="{{ site.data.identity.name | escape }}" width="460" height="400" />
+      <h1 id="home-title">{{ site.data.identity.role.title | escape }} <span>SAP S/4HANA Logistics &amp; Data</span></h1>
     </div>
-    <nav class="focus-actions" aria-label="Start exploring">
-      <a class="btn btn--primary" href="{{ '/atlas/concepts/sap-ams-cost-reduction-framework/#first-year-cost' | relative_url }}" data-open-same-tab="true">Try the SAP cost calculator <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
-    </nav>
+    <p class="home-profile__bio">My SAP S/4HANA work draws on deep experience in automotive logistics and data governance, from JIT delivery schedules to the master data behind them. I build ABAP interfaces and Python tools, automate workflows with AI agents and publish my research.</p>
+    <a class="btn btn--primary home-contact" href="{{ site.data.identity.profiles.linkedin }}" rel="me">Get in touch <span aria-hidden="true">↗</span></a>
   </header>
 
-  <section class="focus-topics" aria-labelledby="focus-skills-title">
-    <header class="focus-topics__header">
-      <h2 id="focus-skills-title">Automation and architecture skills</h2>
-      <a class="focus-topics__search" href="{{ '/skill-hub/#current-skills' | relative_url }}">Practice cases <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
-    </header>
-    <nav class="research-route-list research-route-list--home" aria-label="Current skills">
-      {% for track in site.data.expert_skills.tracks %}
-      <a href="{{ '/skill-hub/#' | append: track.id | relative_url }}">
-        <span class="focus-topic-name"><strong>{{ track.title | escape }}</strong><small>{{ track.summary | escape }}</small></span>
-        <i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i>
-      </a>
-      {% endfor %}
-    </nav>
+  <section class="home-expertise" aria-labelledby="expertise-title">
+    <h2 id="expertise-title">Areas of expertise</h2>
+    {% for group in page.expertise_groups %}
+    <div class="home-expertise__group">
+      <h3>{{ group.name | escape }}</h3>
+      <ul class="home-profile__tags">
+        {% for tag in group.tags %}<li><a href="{{ '/search/' | relative_url }}?q={{ tag | url_encode }}">{{ tag | escape }}</a></li>{% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
   </section>
 
-  <section class="focus-topics" aria-labelledby="focus-start-title">
-    <header class="focus-topics__header">
-      <h2 id="focus-start-title">Explore the topics</h2>
-      <a class="focus-topics__search" href="{{ '/search/' | relative_url }}"><span class="material-symbols-outlined" aria-hidden="true">search</span>Search the site</a>
+  <section class="home-research" aria-labelledby="research-title">
+    <header class="home-research__heading">
+      <h2 id="research-title">Research</h2>
+      <a href="{{ '/research/' | relative_url }}" data-open-same-tab="true">All research <span aria-hidden="true">→</span></a>
     </header>
-    <nav class="research-route-list research-route-list--home" aria-label="Choose a topic">
-      <a href="{{ '/labs/enterprise-context/' | relative_url }}">
-        <span class="focus-topic-name"><strong>SAP &amp; enterprise systems</strong><small>Explore logistics processes, integration and data across SAP and enterprise systems.</small></span>
-        <i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i>
-      </a>
-      <a href="{{ '/labs/ai-ready/' | relative_url }}">
-        <span class="focus-topic-name"><strong>AI in the enterprise</strong><small>Explore practical AI and automation use cases for enterprise projects.</small></span>
-        <i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i>
-      </a>
-    </nav>
-    <p class="focus-explore-links"><a href="{{ '/lab/' | relative_url }}">Explore tools</a> <span aria-hidden="true">·</span> <a href="{{ '/knowledge/' | relative_url }}">Browse knowledge</a></p>
-  </section>
-  <p class="focus-ai-link">Want to explore this work with an AI assistant? <a href="{{ '/machine/#agent-setup' | relative_url }}">See how to use this site with AI <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a></p>
-  <section class="focus-topics focus-insights" aria-labelledby="insights-title">
-    <header class="focus-topics__header">
-      <h2 id="insights-title">Insights</h2>
-      <a class="focus-topics__search" href="{{ '/labs/ai-ready/video-lessons/' | relative_url }}">View all <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
-    </header>
-    <p class="focus-insights__intro">Working notes on AI, architecture and delivery.</p>
-    <nav class="research-route-list research-route-list--home" aria-label="Insights">
-      {% for insight in site.data.home_insights %}
-      {% assign insight_page = site.pages | where: 'url', insight.url | first %}
-      <a href="{{ insight.url | relative_url }}">
-        <span class="focus-topic-name">
-          {% if insight_page.last_modified_at %}<time class="focus-insights__date" datetime="{{ insight_page.last_modified_at | date: '%Y-%m-%d' }}">Updated {{ insight_page.last_modified_at | date: '%-d %b %Y' }}</time>{% endif %}
-          <strong>{{ insight.title | escape }}</strong><small>{{ insight.summary | escape }}</small>
-        </span>
-        <i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i>
-      </a>
+    <div class="home-research__items">
+      {% for item in page.featured_research %}
+      <article>
+        <p class="home-research__topic">{{ item.topic | escape }}</p>
+        <h3><a href="{{ item.url | relative_url }}" data-open-same-tab="true">{{ item.title | escape }}</a></h3>
+        <p>{{ item.summary | escape }}</p>
+      </article>
       {% endfor %}
-    </nav>
+    </div>
   </section>
+
+  <div class="home-reading">
+    {% assign articles = site.blog | sort: 'date' | reverse %}
+    {% if articles.size > 0 %}
+    <section class="home-updates" aria-labelledby="updates-title">
+      <h2 id="updates-title">Latest updates</h2>
+      <ul class="home-updates__list">
+        {% for article in articles limit: 3 %}
+        <li><a href="{{ article.url | relative_url }}"><time datetime="{{ article.date | date: '%Y-%m-%d' }}">{{ article.date | date: '%d %b %Y' }}</time><span>{{ article.title | escape }}</span></a></li>
+        {% endfor %}
+      </ul>
+      <a class="home-updates__archive" href="{{ '/blog/' | relative_url }}">All articles <span aria-hidden="true">→</span></a>
+    </section>
+    {% endif %}
+    <section class="home-course" aria-labelledby="course-title">
+      <h2 id="course-title">Business AI</h2>
+      <p>Follow a supplier invoice from PDF to ERP. See what AI can extract, how the data is checked and when an exception needs human review.</p>
+      <div class="home-course__actions">
+        <a class="btn btn--primary" aria-label="Explore Business AI" href="{{ '/labs/business-ai/' | relative_url }}">Explore</a>
+        <a class="home-course__exercise" href="{{ '/labs/business-ai/document-to-erp-ai/' | relative_url }}">See the invoice example</a>
+      </div>
+    </section>
+  </div>
+
+  <section class="home-curriculum" aria-labelledby="curriculum-title">
+    <div>
+      <h2 id="curriculum-title">AI Engineering course</h2>
+      <p>Explore a growing course on how AI agents choose tools, retrieve evidence and check their answers. The Python lab lets you score an agent’s responses to five SAP support cases.</p>
+    </div>
+    <div class="home-course__actions">
+      <a class="btn btn--primary" href="{{ '/labs/ai-ready/video-lessons/' | relative_url }}" data-open-same-tab="true">View lessons</a>
+      <a class="home-course__exercise" href="{{ '/labs/ai-ready/video-lessons/' | relative_url }}#practical-lab-run-the-synthetic-evaluator" data-open-same-tab="true">Try the SAP lab</a>
+    </div>
+  </section>
+
+  <section class="home-author" aria-labelledby="author-title">
+    <div>
+      <h2 id="author-title">{{ site.data.identity.name | escape }}</h2>
+      <p class="home-author__role">{{ site.data.identity.role.title | escape }} at {{ site.data.identity.role.organization | escape }}</p>
+    </div>
+    <div>
+      <p>12+ years in SAP logistics and master data governance. My work includes specifications, total cost of ownership (TCO) estimates, delivery planning and migration checks in Python.</p>
+      <p>I hold a BSc in Economic Informatics and research how shop-floor IoT data could explain inventory discrepancies.</p>
+    </div>
+  </section>
+  <nav class="home-record" aria-label="Professional background">
+    <a href="{{ '/cv/' | relative_url }}">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="7" width="19" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 11.5c5 3 13 3 18 0M12 12v3"/></svg>
+      <span><strong>Experience &amp; CV</strong><small>Roles at EPAM and abat</small></span>
+    </a>
+    <a href="{{ '/certifications/' | relative_url }}">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="9" r="6.5"/><path d="m8 14-1 7 5-2.5 5 2.5-1-7M9.5 9l1.7 1.7 3.4-3.5"/></svg>
+      <span><strong>Credentials</strong><small>SAP BTP &amp; Business AI Solution Architect</small></span>
+    </a>
+    <a href="{{ '/publications/' | relative_url }}">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6c-2-2-6-3-10-2v15c4-1 8 0 10 2 2-2 6-3 10-2V4c-4-1-8 0-10 2Zm0 0v15"/></svg>
+      <span><strong>Publications</strong><small>SAP Community and LinkedIn</small></span>
+    </a>
+  </nav>
 </div>

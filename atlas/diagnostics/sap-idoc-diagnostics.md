@@ -62,7 +62,6 @@ related:
 robots: index,follow,max-image-preview:large
 sitemap: true
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -79,15 +78,6 @@ sitemap: true
     <p class="note-subtitle">Treat the IDoc as a message journey. Find the last step that worked, then investigate the first step that did not.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Cross-system integration</dd></div>
-      <div><dt>SAP area</dt><dd>IDoc / ALE</dd></div>
-      <div><dt>Reviewed</dt><dd>13 Jun 2026</dd></div>
-      <div><dt>Indexing</dt><dd>Index, reviewed</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     {% include article-visual.html %}
@@ -173,6 +163,16 @@ sitemap: true
       <li><a href="/atlas/diagnostics/sap-ale-distribution-model-diagnostics/">SAP ALE Distribution Model Diagnostics</a></li>
     </ul>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Cross-system integration</dd></div>
+      <div><dt>SAP area</dt><dd>IDoc / ALE</dd></div>
+      <div><dt>Reviewed</dt><dd>13 Jun 2026</dd></div>
+    </dl>
+    </details>
+  </aside>
 </article>
 
 {% include atlas/expert-cta.html %}

@@ -1,7 +1,7 @@
 ---
 layout: blog
-title: "SAP Quality Management Explained: From Inspection Planning to Supplier Quality, Production Control, Complaints, CAPA, and Certificates"
-description: "recurring supplier defects; - production scrap; - delayed release of materials; - expired inspection lots; - customer complaints managed in email; -."
+title: "SAP quality management from inspection to corrective action"
+description: "Follow inspection planning, stock release and supplier complaints through SAP QM. Trace a finding into corrective action and quality certificates."
 slug: sap-quality-management-explained-from-inspection-planning-to-supplier
 permalink: /blog/sap-quality-management-explained-from-inspection-planning-to-supplier/
 date: 2026-07-17
@@ -13,186 +13,25 @@ tags:
   - ai-operations
   - quality-management
 canonical_url: https://dkharlanau.github.io/blog/sap-quality-management-explained-from-inspection-planning-to-supplier/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+last_modified_at: 2026-12-03
+last_reviewed: 2026-12-03
+robots: index,follow
+sitemap: true
 reading_time_minutes: 37
 migration_sequence: 48
 migration_date_decision: "No reliable original publication date was present; date records the 2026-07-17 integration."
 related_articles:
   - /blog/why-sap-car-becomes-the-most-important-retail-system-nobody-can-clearly/
   - /blog/why-sap-retail-is-not-just-sap-mm-and-sd-the-complete-architecture-from/
+reading_sections:
+  - {label: "Usage decision", id: "usage-decision"}
+  - {label: "Source inspection", id: "source-inspection"}
+  - {label: "Root-cause quality", id: "root-cause-quality"}
+  - {label: "Migration from ECC QM to S/4HANA", id: "part-xvi-migration-from-ecc-qm-to-s4hana"}
+  - {label: "Product documentation", id: "sources-and-further-reading"}
 ---
-
-## On this page
-
-- [What SAP QM actually is](#what-sap-qm-actually-is)
-- [Quality planning, control, assurance, and improvement](#quality-planning-control-assurance-and-improvement)
-- [The core SAP QM objects](#the-core-sap-qm-objects)
-- [Material or product quality settings](#material-or-product-quality-settings)
-- [Inspection type](#inspection-type)
-- [Inspection lot](#inspection-lot)
-- [Inspection plan](#inspection-plan)
-- [Master inspection characteristic](#master-inspection-characteristic)
-- [Inspection method](#inspection-method)
-- [Sampling procedure](#sampling-procedure)
-- [Dynamic modification](#dynamic-modification)
-- [Catalogue and code group](#catalogue-and-code-group)
-- [Selected set](#selected-set)
-- [Inspection point](#inspection-point)
-- [Defect record](#defect-record)
-- [Usage decision](#usage-decision)
-- [Quality notification](#quality-notification)
-- [Quality information record](#quality-information-record)
-- [Certificate profile](#certificate-profile)
-- [Quality level](#quality-level)
-- [The end-to-end inspection lifecycle](#the-end-to-end-inspection-lifecycle)
-- [Part I: Quality in procurement](#part-i-quality-in-procurement)
-- [Supplier qualification is broader than an inspection lot](#supplier-qualification-is-broader-than-an-inspection-lot)
-- [Quality in the purchasing process](#quality-in-the-purchasing-process)
-- [Quality information record in procurement](#quality-information-record-in-procurement)
-- [Source inspection](#source-inspection)
-- [Goods-receipt inspection](#goods-receipt-inspection)
-- [Stock posting after usage decision](#stock-posting-after-usage-decision)
-- [Automatic usage decision](#automatic-usage-decision)
-- [Supplier certificate at receipt](#supplier-certificate-at-receipt)
-- [Supplier complaint](#supplier-complaint)
-- [Chargeback and cost recovery](#chargeback-and-cost-recovery)
-- [Supplier quality collaboration](#supplier-quality-collaboration)
-- [Procurement-quality limitations](#procurement-quality-limitations)
-- [Part II: Quality in manufacturing](#part-ii-quality-in-manufacturing)
-- [In-process inspection](#in-process-inspection)
-- [Inspection characteristics in routing or recipe](#inspection-characteristics-in-routing-or-recipe)
-- [Process control versus laboratory control](#process-control-versus-laboratory-control)
-- [Inspection points](#inspection-points)
-- [Statistical process control](#statistical-process-control)
-- [Goods receipt from production](#goods-receipt-from-production)
-- [Rework](#rework)
-- [Scrap](#scrap)
-- [Production notification and nonconformance](#production-notification-and-nonconformance)
-- [Integration with SAP Digital Manufacturing](#integration-with-sap-digital-manufacturing)
-- [MES and machine integration](#mes-and-machine-integration)
-- [Manufacturing-quality limitations](#manufacturing-quality-limitations)
-- [Part III: Quality and EWM](#part-iii-quality-and-ewm)
-- [S/4HANA QM owns the quality disposition](#s-4hana-qm-owns-the-quality-disposition)
-- [EWM owns the physical warehouse execution](#ewm-owns-the-physical-warehouse-execution)
-- [Typical EWM quality flow](#typical-ewm-quality-flow)
-- [Inspection document and inspection lot](#inspection-document-and-inspection-lot)
-- [Handling-unit level inspection](#handling-unit-level-inspection)
-- [Partial acceptance](#partial-acceptance)
-- [Quality work centre in warehouse](#quality-work-centre-in-warehouse)
-- [Decentralised EWM](#decentralised-ewm)
-- [Quality-stock bottleneck](#quality-stock-bottleneck)
-- [Part IV: Quality in sales, delivery, and customer service](#part-iv-quality-in-sales-delivery-and-customer-service)
-- [Outbound inspection](#outbound-inspection)
-- [Customer-specific specifications](#customer-specific-specifications)
-- [Quality certificate](#quality-certificate)
-- [Certificate of analysis versus certificate of conformity](#certificate-of-analysis-versus-certificate-of-conformity)
-- [Certificate limitations](#certificate-limitations)
-- [Customer complaint](#customer-complaint)
-- [Returns](#returns)
-- [Warranty and service feedback](#warranty-and-service-feedback)
-- [Part V: Batch management, serial numbers, and traceability](#part-v-batch-management-serial-numbers-and-traceability)
-- [Batch management](#batch-management)
-- [Batch traceability](#batch-traceability)
-- [Batch status](#batch-status)
-- [Serial numbers](#serial-numbers)
-- [Traceability limitation](#traceability-limitation)
-- [Part VI: Test equipment and calibration](#part-vi-test-equipment-and-calibration)
-- [Test-equipment management](#test-equipment-management)
-- [Calibration process](#calibration-process)
-- [Out-of-tolerance equipment](#out-of-tolerance-equipment)
-- [Integration with Asset Management](#integration-with-asset-management)
-- [Part VII: Quality notifications, CAPA, and 8D](#part-vii-quality-notifications-capa-and-8d)
-- [Notification structure](#notification-structure)
-- [Containment versus corrective action](#containment-versus-corrective-action)
-- [CAPA lifecycle](#capa-lifecycle)
-- [8D](#8d)
-- [Root-cause quality](#root-cause-quality)
-- [Effectiveness check](#effectiveness-check)
-- [Part VIII: Audit management, specifications, and product development](#part-viii-audit-management-specifications-and-product-development)
-- [Product specifications](#product-specifications)
-- [Inspection specification versus product specification](#inspection-specification-versus-product-specification)
-- [Audit management](#audit-management)
-- [FMEA](#fmea)
-- [Control plan](#control-plan)
-- [Part IX: LIMS integration](#part-ix-lims-integration)
-- [Typical architecture](#typical-architecture)
-- [Integration questions](#integration-questions)
-- [Instruments](#instruments)
-- [LIMS limitation](#lims-limitation)
-- [Part X: Quality costs and financial integration](#part-x-quality-costs-and-financial-integration)
-- [Cost of quality](#cost-of-quality)
-- [SAP transactions behind quality cost](#sap-transactions-behind-quality-cost)
-- [Cost of blocked stock](#cost-of-blocked-stock)
-- [Cost recovery](#cost-recovery)
-- [Part XI: Quality analytics](#part-xi-quality-analytics)
-- [Incoming quality](#incoming-quality)
-- [Production quality](#production-quality)
-- [Customer quality](#customer-quality)
-- [Process metrics](#process-metrics)
-- [Inspection efficiency](#inspection-efficiency)
-- [Leading versus lagging indicators](#leading-versus-lagging-indicators)
-- [Part XII: AI in quality management](#part-xii-ai-in-quality-management)
-- [Useful AI scenarios](#useful-ai-scenarios)
-- [Weak AI scenarios](#weak-ai-scenarios)
-- [Computer vision](#computer-vision)
-- [AI limitation](#ai-limitation)
-- [Part XIII: Where SAP QM is strong](#part-xiii-where-sap-qm-is-strong)
-- [Where SAP QM is weaker](#where-sap-qm-is-weaker)
-- [Full document control](#full-document-control)
-- [Advanced laboratory execution](#advanced-laboratory-execution)
-- [Sophisticated CAPA](#sophisticated-capa)
-- [Advanced SPC and engineering quality](#advanced-spc-and-engineering-quality)
-- [Supplier quality portal](#supplier-quality-portal)
-- [Public-cloud scope](#public-cloud-scope)
-- [Part XIV: Main limitations and traps](#part-xiv-main-limitations-and-traps)
-- [Limitation 1: Master-data intensity](#limitation-1-master-data-intensity)
-- [Limitation 2: Inspection-plan explosion](#limitation-2-inspection-plan-explosion)
-- [Limitation 3: Result entry does not prove measurement](#limitation-3-result-entry-does-not-prove-measurement)
-- [Limitation 4: Usage decisions become bottlenecks](#limitation-4-usage-decisions-become-bottlenecks)
-- [Limitation 5: Quality stock can stop supply](#limitation-5-quality-stock-can-stop-supply)
-- [Limitation 6: Defect codes remain weak](#limitation-6-defect-codes-remain-weak)
-- [Limitation 7: Notifications become administrative archives](#limitation-7-notifications-become-administrative-archives)
-- [Limitation 8: Attachments contain the real process](#limitation-8-attachments-contain-the-real-process)
-- [Limitation 9: Supplier quality does not affect sourcing](#limitation-9-supplier-quality-does-not-affect-sourcing)
-- [Limitation 10: Quality and engineering are disconnected](#limitation-10-quality-and-engineering-are-disconnected)
-- [Limitation 11: QM and EWM statuses diverge](#limitation-11-qm-and-ewm-statuses-diverge)
-- [Limitation 12: LIMS duplicates specifications](#limitation-12-lims-duplicates-specifications)
-- [Limitation 13: Excessive inspection](#limitation-13-excessive-inspection)
-- [Limitation 14: Excessive skipping](#limitation-14-excessive-skipping)
-- [Limitation 15: Custom certificates create upgrade debt](#limitation-15-custom-certificates-create-upgrade-debt)
-- [Limitation 16: Quality cost is invisible](#limitation-16-quality-cost-is-invisible)
-- [Limitation 17: Quality ownership is unclear](#limitation-17-quality-ownership-is-unclear)
-- [Limitation 18: Regulatory expectations exceed standard configuration](#limitation-18-regulatory-expectations-exceed-standard-configuration)
-- [Part XV: Modern target architecture](#part-xv-modern-target-architecture)
-- [Architecture for discrete manufacturing](#architecture-for-discrete-manufacturing)
-- [Architecture for process industry](#architecture-for-process-industry)
-- [Architecture for pharmaceuticals or medical devices](#architecture-for-pharmaceuticals-or-medical-devices)
-- [Architecture for automotive](#architecture-for-automotive)
-- [Part XVI: Migration from ECC QM to S/4HANA](#part-xvi-migration-from-ecc-qm-to-s-4hana)
-- [Inspect the active scope](#inspect-the-active-scope)
-- [Separate active from historical data](#separate-active-from-historical-data)
-- [Open inspection lots](#open-inspection-lots)
-- [Quality stock](#quality-stock)
-- [Notifications](#notifications)
-- [Custom enhancements](#custom-enhancements)
-- [LIMS and equipment interfaces](#lims-and-equipment-interfaces)
-- [EWM integration](#ewm-integration)
-- [Part XVII: Implementation approach](#part-xvii-implementation-approach)
-- [Phase 1: Define quality risk](#phase-1-define-quality-risk)
-- [Phase 2: Map quality triggers](#phase-2-map-quality-triggers)
-- [Phase 3: Define specification authority](#phase-3-define-specification-authority)
-- [Phase 4: Design inspection plans](#phase-4-design-inspection-plans)
-- [Phase 5: Design sampling and modification](#phase-5-design-sampling-and-modification)
-- [Phase 6: Design stock consequences](#phase-6-design-stock-consequences)
-- [Phase 7: Design notification workflows](#phase-7-design-notification-workflows)
-- [Phase 8: Connect external systems](#phase-8-connect-external-systems)
-- [Phase 9: Build exception handling](#phase-9-build-exception-handling)
-- [Phase 10: Measure outcome](#phase-10-measure-outcome)
-- [Questions managers and architects should ask](#questions-managers-and-architects-should-ask)
-- [The management conclusion](#the-management-conclusion)
 
 A company has implemented SAP Quality Management.
 
@@ -2733,22 +2572,7 @@ When it is designed only around inspection transactions, the organisation become
 
 ### Sources and further reading
 
-SAP Business Network Supply Chain Collaboration currently supports supplier quality collaboration, shared visibility into quality issues and complaints, exchange of quality documentation and coordinated resolution across buyers and trading partners.
 
-SAP Digital Manufacturing currently provides cloud manufacturing-operations capabilities for production execution, process controls, scrap and rework, standardised work instructions, labour tracking and coordination with quality, inventory and logistics. SAP also states that SAP ME and SAP MII are being retired, with version 15.5 as the final release.
+- [Quality management functions in SAP S/4HANA](https://learning.sap.com/courses/applying-sap-s-4hana-quality-management/identifying-the-sap-s-4hana-quality-management-functions_cfc42f85-b1d7-4858-bd8f-eecec7d90d27)
 
-SAP Extended Warehouse Management currently provides integrated quality, production and track-and-trace processes alongside detailed warehouse-stock and physical-execution control.
-
-SAP Integrated Product Development currently supports product, raw-material and packaging specifications, requirements traceability, validation against requirements, product change control and integration with SAP S/4HANA.
-
-SAP’s current service-management portfolio connects customer returns and repairs with warranty information, logistics, service execution, billing and feedback to product improvement.
-
-*Reviewed: July 2026. SAP QM scope, Fiori applications, inspection scenarios, quality-audit functionality and integration options differ by SAP S/4HANA release, private or public cloud edition, and licensed products. Detailed design should be validated against the exact Product Availability Matrix, scope items and current SAP Help documentation.*
-
-## Continue exploring
-
-- [Why SAP CAR Becomes the Most Important Retail System Nobody Can Clearly Explain](/blog/why-sap-car-becomes-the-most-important-retail-system-nobody-can-clearly/)
-- [Knowledge Atlas](/atlas/)
-- [SAP services](/services/)
-- Previous in the migration: [SAP for Automotive Explained: The Complete Architecture from Engineering and JIT Supply to Vehicle Sales, Warranty, and Aftermarket](/blog/sap-for-automotive-explained-the-complete-architecture-from-engineering/)
-- Next in the migration: [SAP Business Data Cloud Explained: Architecture, Data Products, BW Modernization, Databricks, AI, and the Limits Behind the Marketing](/blog/sap-business-data-cloud-explained-architecture-data-products-bw/)
+*Product scope, July 2026. SAP QM scope, Fiori applications, inspection scenarios, quality-audit functionality and integration options differ by SAP S/4HANA release, private or public cloud edition, and licensed products. Detailed design should be validated against the exact Product Availability Matrix, scope items and current SAP Help documentation.*

@@ -14,7 +14,7 @@ status: reviewed
 verified: true
 last_reviewed: '2026-06-13'
 author: Dzmitryi Kharlanau
-last_modified_at: 2026-09-12
+last_modified_at: 2026-12-03
 article_visual: inbound-search-evidence
 og_image: /assets/img/articles/inbound-search-evidence.webp
 og_image_width: 1536
@@ -33,7 +33,6 @@ robots: index,follow,max-image-preview:large
 sitemap: true
 level: 2
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -51,17 +50,10 @@ level: 2
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Integration</dd></div>
-      <div><dt>SAP area</dt><dd>IDoc / ALE / inbound</dd></div>
-      <div><dt>Indexing</dt><dd>Index, reviewed</dd></div>
-    </dl>
-  </aside>
-
   <div class="note-body">
     <h2>Core idea</h2>
     <p>Inbound processing is the path from an external system into SAP. When an inbound IDoc or message is missing, stuck in status, or posts wrong data, the support goal is to trace the path from receipt through syntax check, partner profile validation, and application posting to identify where it failed and why.</p>
+    <p>Suppose a partner confirms transmission but the receiving clerk sees no delivery. Follow the partner reference through the inbound message and application log to the expected document number.</p>
 
     {% include article-visual.html %}
 
@@ -144,6 +136,15 @@ level: 2
 
     <p class="disclaimer">This is not official SAP documentation and not a replacement for system-specific analysis.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Integration</dd></div>
+      <div><dt>SAP area</dt><dd>IDoc / ALE / inbound</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related Atlas Pages</h2>

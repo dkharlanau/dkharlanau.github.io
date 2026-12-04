@@ -26,8 +26,8 @@ related:
   - /atlas/data-quality/sap-master-data-quality/
 robots: noindex,follow
 sitemap: false
+last_modified_at: 2026-12-03
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -45,17 +45,10 @@ sitemap: false
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Procure to pay</dd></div>
-      <div><dt>SAP area</dt><dd>MM procurement</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until procurement claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
-
   <div class="note-body">
     <h2>The procurement chain</h2>
     <p>The easiest way to understand SAP MM procurement is as a chain of documents with different responsibilities. A <strong>purchase requisition</strong> expresses an internal need. A <strong>purchase order</strong> turns that need into a purchasing document for a supplier. A <strong>goods receipt</strong> or <strong>service entry sheet</strong> records what the business actually received. A <strong>supplier invoice</strong> records what the supplier wants to be paid for.</p>
+    <p>A purchase order is not a record of physical receipt or payment. Follow one item through its goods receipt, invoice and any reversals before interpreting the open amount.</p>
 
     <p>These documents are connected, but they are not mandatory in exactly the same combination for every scenario. A purchase order can be created without a preceding requisition. Services use a different receipt model from stock materials. Some processes require a goods receipt before invoice verification; others do not. The process design depends on what is being procured and how the organization wants to control it.</p>
 
@@ -97,6 +90,15 @@ sitemap: false
       <li>SAP Learning — <a href="https://learning.sap.com/courses/business-processes-in-sap-s-4hana-sourcing-and-procurement/creating-a-purchase-requisition-via-self-service-process_f60912b7-a44b-4344-85d1-ccb9a8e73365">Creating a Purchase Requisition via Self-Service Process</a>.</li>
     </ul>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Procure to pay</dd></div>
+      <div><dt>SAP area</dt><dd>MM procurement</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related Atlas Pages</h2>

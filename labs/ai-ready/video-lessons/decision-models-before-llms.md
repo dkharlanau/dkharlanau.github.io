@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: course-lesson
 title: "Not Every Agent Decision Needs a Language Model"
 description: "A practical route from rules to classifiers to LLMs, inspired by recursive decision models, with an SAP exception-routing exercise."
 permalink: /labs/ai-ready/video-lessons/decision-models-before-llms/
@@ -13,8 +13,6 @@ tags: [ai, decision-models, classifiers, routing, cost, latency, sap, video-lear
 career_impact: mapped
 career_skills: [ai-business-value, ai-evaluation, ai-agents-mcp]
 ---
-
-[AI Ready](/labs/ai-ready/) / [Video Lessons](/labs/ai-ready/video-lessons/)
 
 # Not Every Agent Decision Needs a Language Model
 

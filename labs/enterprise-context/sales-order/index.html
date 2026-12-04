@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Sales Order Decision Map — Enterprise Context Lab"
+title: "How an SAP sales order is processed"
 description: "A practical map of SAP sales-order decisions, dependencies, failure patterns, and diagnostic paths for S/4HANA Sales."
 permalink: /labs/enterprise-context/sales-order/
 status: reviewed
@@ -34,25 +34,25 @@ entity_mentions:
   - "advanced-atp"
 semantic_links:
   - type: "determined_by"
-    title: "SAP Sales Pricing Engine — Enterprise Context Lab"
+    title: "How SAP determines a sales price"
     url: "/labs/enterprise-context/pricing/"
   - type: "determined_by"
-    title: "SAP ATP and aATP — Product Availability, Prioritization and Reconfirmation"
+    title: "Availability checks in SAP S/4HANA"
     url: "/labs/enterprise-context/atp/"
   - type: "used_by"
-    title: "Shipping & Delivery Scheduling — Enterprise Context Lab"
+    title: "Shipping and delivery in SAP S/4HANA"
     url: "/labs/enterprise-context/shipping/"
   - type: "used_by"
-    title: "Sales Billing — Enterprise Context Lab"
+    title: "Tracing a delivery into SAP billing"
     url: "/labs/enterprise-context/billing/"
   - type: "diagnose_with"
-    title: "SAP Sales Diagnostic Casebook — Enterprise Context Lab"
+    title: "Tracing a failed SAP sales order"
     url: "/labs/enterprise-context/sales-diagnostics/"
   - type: "integrates_with"
-    title: "SAP Sales Integration Map — IDocs, APIs, Events and Handoffs"
+    title: "Integrating SAP sales with IDocs, APIs and events"
     url: "/labs/enterprise-context/sales-processes/integrations/"
   - type: "same_domain"
-    title: "SAP Sales Process Atlas — Standard, Special and Cross-Process Variants"
+    title: "SAP sales processes and document flow"
     url: "/labs/enterprise-context/sales-processes/"
 source_links:
   - title: "How Sales Documents are Controlled"
@@ -89,19 +89,14 @@ source_links:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Enterprise Context Lab / Order-to-Cash</p>
-      <h1>A sales order is a layered business document, not one decision.</h1>
-      <p>When SAP creates a sales order, it combines document control, customer and product data, logistics context, commercial rules, and supply information. The useful question is not “where is the field stored?” but “which layer owns this behavior, which inputs produced it, and what depends on it next?”</p>
+
+      <h1>How an SAP sales order is processed</h1>
+      <p>Take one sales order item from entry to delivery and billing. Follow the master data, pricing and availability decisions that shape each document.</p>
       <a class="research-canvas__button" href="#memory-model">Read the document layers <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Decision map inventory">
-      <p>Reviewed map</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ graph.determinations | size }}</strong><small>Decision areas</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ evidence.sources | size }}</strong><small>Primary sources</small></div>
-      <em>Source-tracked · no client data</em>
-    </div>
+
   </header>
 
   <section class="research-canvas__boundary" data-reveal>

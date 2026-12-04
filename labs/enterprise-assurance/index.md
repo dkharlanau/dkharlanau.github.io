@@ -30,20 +30,19 @@ tags:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Enterprise assurance / evidence before trust</p>
+
       <h1>Trust the boundary, not the badge.</h1>
       <p>Enterprise assurance is not a collection of logos. It is the evidence we use to decide whether a provider, service or control environment is trustworthy enough for a specific business risk. The same vendor can have strong evidence for one service and weak evidence for another.</p>
       <a class="research-canvas__button" href="#evidence-shapes">Start with the evidence <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Enterprise assurance decision model">
-      <p>Decision model</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Risk</strong><small>What needs assurance?</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Boundary</strong><small>Which service and organization?</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Evidence</strong><small>What was actually assessed?</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Decision model</summary>
+      <div class="research-canvas__signal-line"><strong>Risk</strong><small>What needs assurance?</small></div>
+      <div class="research-canvas__signal-line"><strong>Boundary</strong><small>Which service and organization?</small></div>
+      <div class="research-canvas__signal-line"><strong>Evidence</strong><small>What was actually assessed?</small></div>
       <em>Reviewed 23 Sep 2026 · draft learning material</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -80,11 +79,11 @@ tags:
       <p>The cluster is deliberately split so that management systems, service reports and sector schemes are not flattened into one compliance checklist.</p>
     </header>
     <div class="research-route-list">
-      <a href="/labs/enterprise-assurance/iso-management-systems/"><span>ISO</span><strong>ISO management systems</strong><small>Understand quality, security, continuity, service management, privacy and AI-management certification — and what the certificate still leaves unproven.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/labs/enterprise-assurance/service-organization-reports/"><span>SOC</span><strong>SOC and ISAE reports</strong><small>Read report type, period, control tests, exceptions, subservice organizations and complementary user controls.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/labs/enterprise-assurance/cloud-industry-assurance/"><span>SECTOR</span><strong>Cloud and industry assurance</strong><small>Use PCI DSS, TISAX, BSI C5, CSA STAR and ISO cloud controls for the risks they were designed to address.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/labs/enterprise-assurance/certification-catalog/"><span>CAT</span><strong>Operational and industry certification catalog</strong><small>Connect environment, safety, energy, assets, compliance, supply-chain and regulated-production standards to enterprise evidence.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/labs/enterprise-assurance/vendor-due-diligence/"><span>DECIDE</span><strong>Vendor due diligence</strong><small>Turn provider evidence into a service-specific decision with explicit customer controls and residual risk.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
+      <a href="/labs/enterprise-assurance/iso-management-systems/"><span>ISO</span><strong>ISO management systems</strong><small>Understand quality, security, continuity, service management, privacy and AI-management certification — and what the certificate still leaves unproven.</small></a>
+      <a href="/labs/enterprise-assurance/service-organization-reports/"><span>SOC</span><strong>SOC and ISAE reports</strong><small>Read report type, period, control tests, exceptions, subservice organizations and complementary user controls.</small></a>
+      <a href="/labs/enterprise-assurance/cloud-industry-assurance/"><span>SECTOR</span><strong>Cloud and industry assurance</strong><small>Use PCI DSS, TISAX, BSI C5, CSA STAR and ISO cloud controls for the risks they were designed to address.</small></a>
+      <a href="/labs/enterprise-assurance/certification-catalog/"><span>CAT</span><strong>Operational and industry certification catalog</strong><small>Connect environment, safety, energy, assets, compliance, supply-chain and regulated-production standards to enterprise evidence.</small></a>
+      <a href="/labs/enterprise-assurance/vendor-due-diligence/"><span>DECIDE</span><strong>Vendor due diligence</strong><small>Turn provider evidence into a service-specific decision with explicit customer controls and residual risk.</small></a>
     </div>
   </section>
 

@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: course-lesson
 title: "How Do You Evaluate an AI Answer with No Single Right Answer?"
 description: "Practical AI Engineer lesson: human calibration, LLM judges, confidence intervals. Includes source limitations, SAP decisions and measurable exercises."
 permalink: /labs/ai-ready/video-lessons/evaluating-answers-with-no-ground-truth/
@@ -13,8 +13,6 @@ tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
 career_skills: [ai-evaluation, lead-evidence, ai-business-value]
 ---
-
-[AI Ready](/labs/ai-ready/) / [Video Lessons](/labs/ai-ready/video-lessons/)
 
 # How Do You Evaluate an AI Answer with No Single Right Answer?
 

@@ -14,7 +14,7 @@ status: reviewed
 verified: true
 level: 2
 last_reviewed: 2026-06-13
-last_modified_at: 2026-08-11
+last_modified_at: 2026-12-03
 
 tags:
   - automation
@@ -33,7 +33,6 @@ h1: Rule-based automation vs AI
 subtitle: Not every support workflow needs a model. Some need better deterministic rules, ownership, and audit trail.
 author: Dzmitryi Kharlanau
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/atlas/">Knowledge Atlas</a></li><li><a href="/atlas/automation/">Automation</a></li><li aria-current="page">Rule-Based Automation vs AI</li></ol></nav>
 
 <article class="section note-detail atlas-page">
@@ -50,11 +49,10 @@ author: Dzmitryi Kharlanau
 
 </header>
 
-<aside class="atlas-meta-panel"><dl><div><dt>Domain</dt><dd>Automation</dd></div><div><dt>Type</dt><dd>automation pattern</dd></div><div><dt>Reviewed</dt><dd>2026-06-13</dd></div><div><dt>Updated</dt><dd>2026-08-11</dd></div></dl></aside>
-
 <div class="note-body">
 
 <p><strong>Primary sources:</strong> <a href="https://airc.nist.gov/airmf-resources/airmf/5-sec-core/" target="_blank" rel="noopener noreferrer">NIST AI Risk Management Framework Core</a>; <a href="https://airc.nist.gov/airmf-resources/playbook/" target="_blank" rel="noopener noreferrer">NIST AI RMF Playbook</a>; <a href="https://www.nber.org/papers/w31161" target="_blank" rel="noopener noreferrer">NBER, Generative AI at Work</a>.</p>
+    <p>Suppose a queue contains ten messages with the same error code. A rule can group them. Interpreting free-text complaints about the related orders calls for a separate decision and a way to check the interpretation.</p>
 <p><strong>Date checked:</strong> 2026-08-11</p>
 <p><strong>Confidence:</strong> high for the control-selection method; medium for the performance of any AI-assisted task until it is tested against local examples and users.</p>
 <p><strong>Practical implication:</strong> Split a workflow into decisions and actions, then choose the least variable control that can satisfy the requirement.</p>
@@ -128,6 +126,12 @@ author: Dzmitryi Kharlanau
 <p>This framework does not certify a model, set an acceptable error rate, or replace security and process approval. Those thresholds depend on local impact and policy. NIST's AI RMF provides voluntary risk-management structure; record the framework version and the local controls used.</p>
 
 </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl><div><dt>Domain</dt><dd>Automation</dd></div><div><dt>Type</dt><dd>automation pattern</dd></div><div><dt>Reviewed</dt><dd>2026-06-13</dd></div><div><dt>Updated</dt><dd>2026-08-11</dd></div></dl>
+    </details>
+  </aside>
 
 <section class="atlas-related"><h2>Related pages</h2><ul>
 

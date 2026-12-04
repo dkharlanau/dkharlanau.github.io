@@ -15,14 +15,14 @@ tags: [sap, kanban, control-cycle, production-supply-area, sap-pp, sap-mm, maste
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/enterprise-context/">Enterprise Context</a></li><li><a href="/labs/enterprise-context/kanban/">Kanban</a></li><li aria-current="page">Control Cycle</li></ol></nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Kanban / 02</p>
-      <h1>The control cycle is the contract<br />between consumption and supply.</h1>
+
+      <h1>The control cycle is the contract between consumption and supply.</h1>
       <p>It tells SAP what material is being controlled, where the demand point is, how many containers circulate, how much each container represents, which replenishment strategy applies, and which status logic governs the loop.</p>
       <a class="research-canvas__button" href="#cycle">Build the cycle <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal"><p>Control-cycle questions</p><div class="research-canvas__signal-line"><span>WHERE</span><strong>PSA</strong><small>Where material is consumed</small></div><div class="research-canvas__signal-line"><span>HOW MUCH</span><strong>Qty</strong><small>Container and circulation size</small></div><div class="research-canvas__signal-line"><span>HOW</span><strong>Strategy</strong><small>How supply is restored</small></div><em>Master data defines the behavior before the first signal is scanned.</em></div>
+    <details class="research-canvas__signal lab-reference"><summary>Control-cycle questions</summary><div class="research-canvas__signal-line"><span>WHERE</span><strong>PSA</strong><small>Where material is consumed</small></div><div class="research-canvas__signal-line"><span>HOW MUCH</span><strong>Qty</strong><small>Container and circulation size</small></div><div class="research-canvas__signal-line"><span>HOW</span><strong>Strategy</strong><small>How supply is restored</small></div><em>Master data defines the behavior before the first signal is scanned.</em></details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal><span class="material-symbols-outlined" aria-hidden="true">account_tree</span><p><strong>Working rule:</strong> do not configure the status sequence first. Start with the physical loop: demand point, supply source, container, route, lead time, and responsibility. Then make SAP reflect that loop.</p><a href="#psa">Start with the demand point <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a></section>
@@ -93,7 +93,7 @@ tags: [sap, kanban, control-cycle, production-supply-area, sap-pp, sap-mm, maste
     <div class="ecg-lead-lens"><ul><li><strong>PK01 / PK02:</strong> create or change a control cycle in classic GUI flows.</li><li><strong>PK05:</strong> production supply area maintenance in classic implementations.</li><li><strong>PK13N:</strong> Kanban board for operational status handling.</li><li>Number ranges, storage locations, controller responsibility, replenishment strategies, status sequences, and alert behavior are also controlled by configuration and master data around the cycle.</li></ul></div>
   </section>
 
-  <section class="research-canvas__boundary" data-reveal><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span><p><strong>Next:</strong> connect the control cycle to the right supply mechanism.</p><a href="/labs/enterprise-context/kanban/replenishment-strategies/">Replenishment Strategies <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a></section>
+  <section class="research-canvas__boundary" data-reveal><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span><p><strong>Next:</strong> connect the control cycle to the right supply mechanism.</p><a href="/labs/enterprise-context/kanban/replenishment-strategies/">Replenishment Strategies</a></section>
 
   <div class="research-canvas__support" data-reveal>{% include atlas/author-block.html %}{% include atlas/disclaimer.html %}</div>
 </div>

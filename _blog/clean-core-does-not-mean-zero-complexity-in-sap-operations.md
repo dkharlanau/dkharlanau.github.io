@@ -1,7 +1,7 @@
 ---
 layout: blog
-title: "Clean Core Does Not Mean Zero Complexity in SAP Operations"
-description: "The old logic is rebuilt as an application on SAP BTP. It uses released APIs, follows the clean core direction and no longer modifies the ERP system."
+title: "Who supports an S/4HANA clean-core extension?"
+description: "Trace an extension from S/4HANA to SAP BTP to see where monitoring, integration ownership and recovery work move after a clean-core change."
 slug: clean-core-does-not-mean-zero-complexity-in-sap-operations
 permalink: /blog/clean-core-does-not-mean-zero-complexity-in-sap-operations/
 date: 2026-07-17
@@ -12,67 +12,25 @@ tags:
   - sap-ams-operations
   - sap-architecture
 canonical_url: https://dkharlanau.github.io/blog/clean-core-does-not-mean-zero-complexity-in-sap-operations/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+last_modified_at: 2026-12-03
+last_reviewed: 2026-12-03
+robots: index,follow
+sitemap: true
 reading_time_minutes: 20
 migration_sequence: 8
 migration_date_decision: "No reliable original publication date was present; date records the 2026-07-17 integration."
 related_articles:
   - /blog/why-sap-teams-keep-solving-the-same-incidents/
   - /blog/sap-ams-is-not-a-ticket-factory-what-a-better-operating-model-looks-like/
+reading_sections:
+  - {label: "Removing code without removing the rule changes little", id: "removing-code-without-removing-the-rule-changes-little"}
+  - {label: "A cleaner core can create more distributed support", id: "a-cleaner-core-can-create-more-distributed-support"}
+  - {label: "Every extension needs a business case", id: "every-extension-needs-a-business-case"}
+  - {label: "Clean core operations checklist", id: "clean-core-operations-checklist"}
+  - {label: "Product documentation", id: "sources-and-further-reading"}
 ---
-
-## On this page
-
-- [Clean core is not “no customization”](#clean-core-is-not-no-customization)
-- [The real promise of clean core](#the-real-promise-of-clean-core)
-- [Complexity does not disappear](#complexity-does-not-disappear)
-- [Clean core should move complexity to the right place](#clean-core-should-move-complexity-to-the-right-place)
-- [Fit-to-standard is a business decision](#fit-to-standard-is-a-business-decision)
-- [The hidden cost of preserving historical processes](#the-hidden-cost-of-preserving-historical-processes)
-- [Removing code without removing the rule changes little](#removing-code-without-removing-the-rule-changes-little)
-- [Side-by-side extensions create a second operating system](#side-by-side-extensions-create-a-second-operating-system)
-- [Every extension needs an operational owner](#every-extension-needs-an-operational-owner)
-- [Released APIs reduce one risk and create another dependency](#released-apis-reduce-one-risk-and-create-another-dependency)
-- [Event-driven architecture does not remove failure](#event-driven-architecture-does-not-remove-failure)
-- [A cleaner core can create more distributed support](#a-cleaner-core-can-create-more-distributed-support)
-- [Clean core changes the role of AMS](#clean-core-changes-the-role-of-ams)
-- [The “not in the core” problem](#the-not-in-the-core-problem)
-- [Standardization creates organizational complexity](#standardization-creates-organizational-complexity)
-- [Local requirements need expiration dates](#local-requirements-need-expiration-dates)
-- [Clean core is not a one-time project](#clean-core-is-not-a-one-time-project)
-- [Emergency changes are where discipline breaks](#emergency-changes-are-where-discipline-breaks)
-- [Clean core must include data](#clean-core-must-include-data)
-- [Clean core must include integration](#clean-core-must-include-integration)
-- [Clean core must include operations](#clean-core-must-include-operations)
-- [The new dependency on platform skills](#the-new-dependency-on-platform-skills)
-- [The new dependency on commercial services](#the-new-dependency-on-commercial-services)
-- [More frequent upgrades require better testing](#more-frequent-upgrades-require-better-testing)
-- [Test the complete business service](#test-the-complete-business-service)
-- [Clean core metrics can become misleading](#clean-core-metrics-can-become-misleading)
-- [Better clean core metrics](#better-clean-core-metrics)
-- [Every extension needs a business case](#every-extension-needs-a-business-case)
-- [1. What business problem does it solve?](#1-what-business-problem-does-it-solve)
-- [2. Why is standard capability insufficient?](#2-why-is-standard-capability-insufficient)
-- [3. What value does the difference create?](#3-what-value-does-the-difference-create)
-- [4. What is the full lifecycle cost?](#4-what-is-the-full-lifecycle-cost)
-- [5. What is the exit strategy?](#5-what-is-the-exit-strategy)
-- [A practical extension classification](#a-practical-extension-classification)
-- [What managers should ask](#what-managers-should-ask)
-- [A practical clean core operating model](#a-practical-clean-core-operating-model)
-- [1. Process ownership](#1-process-ownership)
-- [2. Architecture governance](#2-architecture-governance)
-- [3. Product ownership](#3-product-ownership)
-- [4. Operational readiness](#4-operational-readiness)
-- [5. Release management](#5-release-management)
-- [6. Continuous review](#6-continuous-review)
-- [7. Retirement](#7-retirement)
-- [A practical review of one extension](#a-practical-review-of-one-extension)
-- [Clean core should reduce future friction](#clean-core-should-reduce-future-friction)
-- [Clean core operations checklist](#clean-core-operations-checklist)
-- [Sources and further reading](#sources-and-further-reading)
 
 A company removes a large custom development from SAP S/4HANA.
 
@@ -1158,20 +1116,7 @@ It fails when complexity is simply moved out of sight.
 
 ## Sources and further reading
 
-SAP currently defines clean core as an up-to-date ERP environment with current releases, compliant extensions and integrations, good primary data quality and effective process design. SAP’s framework covers extensibility, processes, data, integration and operations.
 
-SAP’s clean core process guidance recommends fit-to-standard adoption, controlled deviations, process ownership and connected architecture, process and solution governance. It also states that extensions remain valid where they support regulatory, industry or measurable differentiating requirements.
+- [Clean-core extensions in SAP S/4HANA](https://learning.sap.com/courses/introducing-rise-with-sap-methodology-for-sap-partners-and-customers/exploring-how-to-make-extensions-clean-core-compliant_d285a299-b152-452f-9cb4-ed3f6e382b10)
 
-SAP’s current extensibility guidance describes side-by-side applications as extensions running on SAP BTP and using released remote APIs to access SAP S/4HANA Cloud data and processes.
-
-SAP also explains that its cloud extensibility model is intended to preserve customer differentiation while allowing smoother software updates than traditional modification-heavy approaches.
-
-*Reviewed: July 2026. SAP product names, extensibility options and clean core assessment methods continue to change. Architecture decisions should be checked against current SAP documentation and the actual deployment model.*
-
-## Continue exploring
-
-- [Why SAP Teams Keep Solving the Same Incidents](/blog/why-sap-teams-keep-solving-the-same-incidents/)
-- [Knowledge Atlas](/atlas/)
-- [SAP services](/services/)
-- Previous in the migration: [The Hidden Operational Cost of Poor Master Data in SAP](/blog/the-hidden-operational-cost-of-poor-master-data-in-sap/)
-- Next in the migration: [Why Traditional SAP AMS SLAs Reward the Wrong Behaviour](/blog/why-traditional-sap-ams-slas-reward-the-wrong-behaviour/)
+*Product scope, July 2026. SAP product names, extensibility options and clean core assessment methods continue to change. Architecture decisions should be checked against current SAP documentation and the actual deployment model.*

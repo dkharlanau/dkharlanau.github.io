@@ -28,20 +28,14 @@ tags:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Business AI / reusable patterns</p>
-      <h1>Reuse the decision pattern.<br />Do not copy the demo.</h1>
+
+      <h1>Reuse the decision pattern. Do not copy the demo.</h1>
       <p>A useful pattern describes the business job, minimum system shape, human boundary, failure modes, and evaluation. The vendor comes later.</p>
       <a class="research-canvas__button" href="#pattern-list">Open patterns <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal">
-      <p>Pattern set</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ all_patterns | size }}</strong><small>Patterns</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>7+</strong><small>Method families</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>1</strong><small>Rule: measure the business</small></div>
-      <em>Generative AI is one method family, not the definition of Business AI.</em>
-    </div>
+
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -50,7 +44,7 @@ tags:
     <p><strong>Context:</strong> these patterns abstract public cases into reusable shapes that can survive a vendor, model, or platform change.</p>
     <p><strong>Pattern test:</strong> if the same business shape can be implemented with different vendors, models, or platforms, it is probably a useful pattern.</p>
     <p><strong>Anti-pattern:</strong> “Use an LLM for procurement” says almost nothing. “Compare supplier confirmations with ERP records and route only material differences to buyers” is an implementable shape.</p>
-    <a href="/labs/business-ai/cases/">Compare with real cases <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/business-ai/cases/">Compare with real cases</a>
   </section>
 
   <section class="research-canvas__inventory" id="pattern-list" data-reveal>
@@ -93,9 +87,9 @@ tags:
   <section class="research-canvas__method" data-reveal>
     <div><p class="research-canvas__eyebrow">Architecture rule</p><h2>Use the least magical component that works.</h2></div>
     <ol>
-      <li><span>01</span><strong>Deterministic first</strong><p>Keep business rules, authorization, validation, calculations, and posting controls in deterministic systems when possible.</p></li>
-      <li><span>02</span><strong>AI for uncertainty</strong><p>Use models for language, documents, prediction, classification, ranking, or uncertain decisions where rules alone are weak.</p></li>
-      <li><span>03</span><strong>Measure the loop</strong><p>Evaluate the whole process: model output, integration, exception handling, human review, cost, quality, and business result.</p></li>
+      <li><strong>Deterministic first</strong><p>Keep business rules, authorization, validation, calculations, and posting controls in deterministic systems when possible.</p></li>
+      <li><strong>AI for uncertainty</strong><p>Use models for language, documents, prediction, classification, ranking, or uncertain decisions where rules alone are weak.</p></li>
+      <li><strong>Measure the loop</strong><p>Evaluate the whole process: model output, integration, exception handling, human review, cost, quality, and business result.</p></li>
     </ol>
   </section>
 

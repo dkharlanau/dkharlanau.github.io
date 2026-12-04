@@ -31,8 +31,8 @@ related:
   - /atlas/concepts/data-quality-controls/
 robots: noindex,follow
 sitemap: false
+last_modified_at: 2026-12-03
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -50,16 +50,9 @@ sitemap: false
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Master data governance</dd></div>
-      <div><dt>SAP area</dt><dd>MDG</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until product claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
-
   <div class="note-body">
     <p>SAP Master Data Governance (MDG) is easiest to understand as a controlled path from a proposed master-data change to active, usable data. The important idea is not simply that MDG stores master data. It gives an organization a place to apply ownership, checks, workflow, and approval before a change is activated.</p>
+    <p>Agree the scope of governance field by field. Finance can own the company-code payment terms while a sales organisation owns partner functions for the same customer.</p>
 
     <h2>The change request is the center of the governance flow</h2>
     <p>In central governance, a user does not normally change the active record directly. The user creates a change request. The proposed data is held in a staging area while the request moves through the configured workflow. Checks can run during that process, including required-field checks, validations, and duplicate checks. When the request is approved, the governed data is activated.</p>
@@ -93,6 +86,15 @@ sitemap: false
     <h2>Verification limitations</h2>
     <p>MDG data models, workflow steps, validation logic, activation behavior, replication technologies, and available applications vary by object, product version, and deployment. This page explains the durable governance model rather than a release-specific configuration recipe.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Master data governance</dd></div>
+      <div><dt>SAP area</dt><dd>MDG</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

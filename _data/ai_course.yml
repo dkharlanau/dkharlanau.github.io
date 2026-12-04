@@ -1,0 +1,80 @@
+modules:
+  - id: 1
+    title: Agent architecture
+    anchor: 1-agent-architecture-and-safe-execution
+  - id: 2
+    title: Retrieval and business data
+    anchor: 2-knowledge-retrieval-graphs-and-business-data
+  - id: 3
+    title: Evaluation
+    anchor: 3-measure-and-improve-the-whole-agent
+  - id: 4
+    title: Engineering practice
+    anchor: 4-engineering-productivity-and-real-adoption
+lessons:
+  - slug: agent-harness-rebuild
+    module: 1
+    question: "When does orchestration add more complexity than value?"
+  - slug: safe-multi-agent-handoffs
+    module: 1
+    question: "What if a worker times out after a write actually succeeded?"
+  - slug: agent-identity-delegation
+    module: 1
+    question: "Who requested the action, who executed it and who authorized it?"
+  - slug: agent-skills-supply-chain
+    module: 1
+    question: "What is the complete executable supply chain behind one instruction file?"
+  - slug: ai-oncall-sap-ams
+    module: 1
+    question: "How can an agent earn higher autonomy without uncontrolled production actions?"
+  - slug: llm-admission-control
+    module: 1
+    question: "When should the inference service admit, defer or reject an agent request?"
+  - slug: decision-models-before-llms
+    module: 1
+    question: "When do deterministic rules or narrow classifiers beat another LLM call?"
+  - slug: agent-first-documentation
+    module: 2
+    question: "How do short, useful docs serve people and retrieval without drifting?"
+  - slug: retrieval-before-model-upgrade
+    module: 2
+    question: "Is the problem missing evidence or poor model reasoning?"
+  - slug: graph-engineering-execution-context
+    module: 2
+    question: "When should we model execution, context or procedure as a graph?"
+  - slug: evidence-for-every-data-cell
+    module: 2
+    question: "Can an AI explain a mass-data correction without applying it?"
+  - slug: hybrid-ai-review-for-data-changes
+    module: 2
+    question: "Which data PR changes can safely pass without another human reviewer?"
+  - slug: graph-first-legacy-modernization
+    module: 2
+    question: "What dependencies and parity tests are needed before legacy modernization?"
+  - slug: agent-caching-task-economics
+    module: 3
+    question: "Are we measuring tokens per call or cost per accepted business result?"
+  - slug: modern-prompts-and-eval-hillclimbing
+    module: 3
+    question: "How do we remove prompt debt without overfitting an eval set?"
+  - slug: evaluating-answers-with-no-ground-truth
+    module: 3
+    question: "How do experts calibrate an LLM judge before trusting its scores?"
+  - slug: self-improving-agents-eval-gates
+    module: 3
+    question: "What stops a self-improvement loop from learning the wrong lesson?"
+  - slug: evidence-backed-ai-prs
+    module: 4
+    question: "What proof supports each generated change and its exact commit?"
+  - slug: agent-platform-beyond-model-harness
+    module: 4
+    question: "Who owns sandboxes, durable state, quotas and recovery?"
+  - slug: work-oriented-mcp-and-code-mode
+    module: 4
+    question: "Should an agent discover raw methods or use task-oriented tools and bounded code mode?"
+  - slug: product-intent-for-coding-agents
+    module: 4
+    question: "How do agents preserve product intent, decisions and historical lessons?"
+  - slug: scaling-ai-beyond-the-power-user
+    module: 4
+    question: "How do AI practices improve end-to-end business flow, not only individual productivity?"

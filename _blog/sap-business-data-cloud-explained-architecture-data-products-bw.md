@@ -1,7 +1,7 @@
 ---
 layout: blog
-title: "SAP Business Data Cloud Explained: Architecture, Data Products, BW Modernization, Databricks, AI, and the Limits Behind the Marketing"
-description: "SAP S/4HANA; - several legacy SAP ERP systems; - SAP BW; - SAP Datasphere; - SAP Analytics Cloud; - a cloud data lake; - Databricks or Snowflake; -."
+title: "SAP Business Data Cloud and BW modernisation"
+description: "Compare the roles of data products, SAP BW, Datasphere and Databricks in SAP Business Data Cloud, including how AI applications consume that data."
 slug: sap-business-data-cloud-explained-architecture-data-products-bw
 permalink: /blog/sap-business-data-cloud-explained-architecture-data-products-bw/
 date: 2026-07-17
@@ -14,136 +14,25 @@ tags:
   - sap-architecture
   - data-platforms
 canonical_url: https://dkharlanau.github.io/blog/sap-business-data-cloud-explained-architecture-data-products-bw/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+last_modified_at: 2026-12-03
+last_reviewed: 2026-12-03
+robots: index,follow
+sitemap: true
 reading_time_minutes: 35
 migration_sequence: 49
 migration_date_decision: "No reliable original publication date was present; date records the 2026-07-17 integration."
 related_articles:
   - /blog/do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and/
   - /blog/sap-pricing-explained-sales-procurement-rebates-cpq-contracts-and-the/
+reading_sections:
+  - {label: "BW Bridge", id: "bw-bridge"}
+  - {label: "Source authorization versus analytical authorization", id: "source-authorization-versus-analytical-authorization"}
+  - {label: "Commercial and cost model", id: "commercial-and-cost-model"}
+  - {label: "Decide copy versus virtual access", id: "phase-7-decide-copy-versus-virtual-access"}
+  - {label: "Product documentation", id: "sources-and-further-reading"}
 ---
-
-## On this page
-
-- [What SAP Business Data Cloud is](#what-sap-business-data-cloud-is)
-- [What Business Data Cloud is not](#what-business-data-cloud-is-not)
-- [The high-level architecture](#the-high-level-architecture)
-- [The business data fabric idea](#the-business-data-fabric-idea)
-- [Component 1: SAP Datasphere](#component-1-sap-datasphere)
-- [Datasphere spaces](#datasphere-spaces)
-- [Semantic modelling](#semantic-modelling)
-- [Virtualization versus replication](#virtualization-versus-replication)
-- [Component 2: SAP Analytics Cloud](#component-2-sap-analytics-cloud)
-- [SAC is not the enterprise semantic authority](#sac-is-not-the-enterprise-semantic-authority)
-- [Live connection versus acquired data](#live-connection-versus-acquired-data)
-- [Planning](#planning)
-- [Component 3: SAP Databricks](#component-3-sap-databricks)
-- [Where SAP Databricks fits](#where-sap-databricks-fits)
-- [Data sharing](#data-sharing)
-- [Zero-copy claims require qualification](#zero-copy-claims-require-qualification)
-- [SAP Databricks versus an existing Databricks estate](#sap-databricks-versus-an-existing-databricks-estate)
-- [Component 4: SAP data products](#component-4-sap-data-products)
-- [What a data product should contain](#what-a-data-product-should-contain)
-- [SAP-managed data products](#sap-managed-data-products)
-- [Custom data products](#custom-data-products)
-- [Data product is not a synonym for table](#data-product-is-not-a-synonym-for-table)
-- [Data-product granularity](#data-product-granularity)
-- [Data contracts and change](#data-contracts-and-change)
-- [Component 5: Business Warehouse modernization](#component-5-business-warehouse-modernization)
-- [Why BW remains important](#why-bw-remains-important)
-- [Data Product Generator for BW](#data-product-generator-for-bw)
-- [What the Data Product Generator solves](#what-the-data-product-generator-solves)
-- [What it does not solve](#what-it-does-not-solve)
-- [BW Bridge](#bw-bridge)
-- [A sensible BW modernization strategy](#a-sensible-bw-modernization-strategy)
-- [The danger of “lift and modernize later”](#the-danger-of-lift-and-modernize-later)
-- [Component 6: Intelligent content and applications](#component-6-intelligent-content-and-applications)
-- [What these applications contain in practice](#what-these-applications-contain-in-practice)
-- [Installation model](#installation-model)
-- [Entitlements](#entitlements)
-- [Extending intelligent content](#extending-intelligent-content)
-- [Formations](#formations)
-- [Formation considerations](#formation-considerations)
-- [Business Data Cloud versus S/4HANA embedded analytics](#business-data-cloud-versus-s-4hana-embedded-analytics)
-- [Business Data Cloud versus SAP BW](#business-data-cloud-versus-sap-bw)
-- [Business Data Cloud versus a generic lakehouse](#business-data-cloud-versus-a-generic-lakehouse)
-- [Business Data Cloud versus Microsoft Fabric](#business-data-cloud-versus-microsoft-fabric)
-- [Business Data Cloud versus Snowflake](#business-data-cloud-versus-snowflake)
-- [Data ownership in BDC](#data-ownership-in-bdc)
-- [Data quality](#data-quality)
-- [Master Data Governance](#master-data-governance)
-- [Security and access](#security-and-access)
-- [Row-level security](#row-level-security)
-- [Source authorization versus analytical authorization](#source-authorization-versus-analytical-authorization)
-- [Sensitive data](#sensitive-data)
-- [Freshness and operational use](#freshness-and-operational-use)
-- [BDC is not an operational event engine](#bdc-is-not-an-operational-event-engine)
-- [AI and Business Data Cloud](#ai-and-business-data-cloud)
-- [Strong AI use cases](#strong-ai-use-cases)
-- [Weak AI use cases](#weak-ai-use-cases)
-- [Knowledge graph and semantics](#knowledge-graph-and-semantics)
-- [Intelligent supply-chain applications](#intelligent-supply-chain-applications)
-- [Commercial and cost model](#commercial-and-cost-model)
-- [The hidden cost of coexistence](#the-hidden-cost-of-coexistence)
-- [Cost allocation](#cost-allocation)
-- [FinOps for analytical workloads](#finops-for-analytical-workloads)
-- [Main strengths of Business Data Cloud](#main-strengths-of-business-data-cloud)
-- [1. SAP semantics](#1-sap-semantics)
-- [2. Data products](#2-data-products)
-- [3. Integrated SAP analytical stack](#3-integrated-sap-analytical-stack)
-- [4. BW transition](#4-bw-transition)
-- [5. Databricks integration](#5-databricks-integration)
-- [6. Planning and analytics](#6-planning-and-analytics)
-- [7. AI grounding](#7-ai-grounding)
-- [8. Managed content](#8-managed-content)
-- [Main limitations and traps](#main-limitations-and-traps)
-- [Limitation 1: BDC is still a portfolio](#limitation-1-bdc-is-still-a-portfolio)
-- [Limitation 2: Product maturity varies](#limitation-2-product-maturity-varies)
-- [Limitation 3: Not every SAP dataset is a delivered data product](#limitation-3-not-every-sap-dataset-is-a-delivered-data-product)
-- [Limitation 4: Data products do not remove modelling](#limitation-4-data-products-do-not-remove-modelling)
-- [Limitation 5: “Zero copy” is scenario-dependent](#limitation-5-zero-copy-is-scenario-dependent)
-- [Limitation 6: Business context is not the same as company truth](#limitation-6-business-context-is-not-the-same-as-company-truth)
-- [Limitation 7: BW migration can become permanent coexistence](#limitation-7-bw-migration-can-become-permanent-coexistence)
-- [Limitation 8: Duplicate semantic layers](#limitation-8-duplicate-semantic-layers)
-- [Limitation 9: Another Databricks estate](#limitation-9-another-databricks-estate)
-- [Limitation 10: Intelligent content may be narrower than the marketing name](#limitation-10-intelligent-content-may-be-narrower-than-the-marketing-name)
-- [Limitation 11: Source data quality remains](#limitation-11-source-data-quality-remains)
-- [Limitation 12: Security is multi-layered](#limitation-12-security-is-multi-layered)
-- [Limitation 13: Freshness is not universal](#limitation-13-freshness-is-not-universal)
-- [Limitation 14: Commercial scope is complex](#limitation-14-commercial-scope-is-complex)
-- [Limitation 15: Vendor concentration](#limitation-15-vendor-concentration)
-- [Limitation 16: Non-SAP data may still fit better elsewhere](#limitation-16-non-sap-data-may-still-fit-better-elsewhere)
-- [When Business Data Cloud is a strong fit](#when-business-data-cloud-is-a-strong-fit)
-- [When Business Data Cloud may be excessive](#when-business-data-cloud-may-be-excessive)
-- [Target architecture pattern 1: SAP-centred enterprise](#target-architecture-pattern-1-sap-centred-enterprise)
-- [Target architecture pattern 2: BDC as SAP data-product layer](#target-architecture-pattern-2-bdc-as-sap-data-product-layer)
-- [Target architecture pattern 3: BW transition](#target-architecture-pattern-3-bw-transition)
-- [Target architecture pattern 4: AI and data science](#target-architecture-pattern-4-ai-and-data-science)
-- [A practical implementation programme](#a-practical-implementation-programme)
-- [Phase 1: Define the decision problem](#phase-1-define-the-decision-problem)
-- [Phase 2: Inventory the current landscape](#phase-2-inventory-the-current-landscape)
-- [Phase 3: Select two or three data products](#phase-3-select-two-or-three-data-products)
-- [Phase 4: Define ownership](#phase-4-define-ownership)
-- [Phase 5: Create the formation architecture](#phase-5-create-the-formation-architecture)
-- [Phase 6: Prove delivered content](#phase-6-prove-delivered-content)
-- [Phase 7: Decide copy versus virtual access](#phase-7-decide-copy-versus-virtual-access)
-- [Phase 8: Define the BW disposition](#phase-8-define-the-bw-disposition)
-- [Phase 9: Integrate the external platform](#phase-9-integrate-the-external-platform)
-- [Phase 10: Govern AI consumption](#phase-10-govern-ai-consumption)
-- [Phase 11: Measure retirement](#phase-11-measure-retirement)
-- [KPIs that matter](#kpis-that-matter)
-- [Data-product KPIs](#data-product-kpis)
-- [Platform KPIs](#platform-kpis)
-- [Semantic KPIs](#semantic-kpis)
-- [BW-modernization KPIs](#bw-modernization-kpis)
-- [Business KPIs](#business-kpis)
-- [AI-readiness KPIs](#ai-readiness-kpis)
-- [Common mistakes](#common-mistakes)
-- [Questions managers and architects should ask](#questions-managers-and-architects-should-ask)
-- [The management conclusion](#the-management-conclusion)
 
 A company has accumulated a familiar SAP data landscape:
 
@@ -2137,27 +2026,7 @@ It is a future problem described as a strategy.
 
 ### Sources and further reading
 
-SAP currently defines Business Data Cloud as a fully managed SaaS solution combining SAP and third-party data within a business data fabric and bringing together Datasphere, Analytics Cloud, Business Warehouse, SAP Databricks, data products and intelligent content.
 
-SAP Datasphere currently provides data integration, cataloguing, semantic modelling, data warehousing and virtualization across SAP and non-SAP sources.
+- [SAP Business Data Cloud](https://www.sap.com/products/data-cloud.html)
 
-SAP Databricks is currently a serverless, SAP-managed Databricks edition inside BDC, with preconfigured Delta Sharing, SAP single sign-on and support for data engineering, ML, AI and publication of derived data products.
-
-SAP-managed data products are reusable application datasets that can be activated through BDC and consumed in supported services such as Datasphere, SAP Databricks and HANA Cloud.
-
-Custom data products can be published from Datasphere through Delta Share to supported systems in a Business Data Cloud formation.
-
-SAP currently supports several BW integration and modernization patterns, including Data Product Generator, BW Bridge, semantic import and legacy connections.
-
-The Data Product Generator currently has defined BW release prerequisites and requires a compatible Business Data Cloud and private-cloud setup.
-
-Current intelligent content is delivered through SAP application data products, Datasphere models and SAP Analytics Cloud stories or analytical applications, with separate commercial entitlements and installation prerequisites.
-
-*Reviewed: July 2026. SAP Business Data Cloud capabilities, data-product availability, intelligent content, source-system support, entitlements and regional availability are evolving. Final architecture should be validated against the exact SAP source editions, current Help documentation, service catalogue, SAP Notes and signed commercial order forms.*
-
-## Continue exploring
-
-- [Do You Actually Need RISE with SAP? What It Is, What It Includes, and Where Companies Get Trapped](/blog/do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and/)
-- [Knowledge Atlas](/atlas/)
-- [SAP services](/services/)
-- Previous in the migration: [SAP Quality Management Explained: From Inspection Planning to Supplier Quality, Production Control, Complaints, CAPA, and Certificates](/blog/sap-quality-management-explained-from-inspection-planning-to-supplier/)
+*Product scope, July 2026. SAP Business Data Cloud capabilities, data-product availability, intelligent content, source-system support, entitlements and regional availability are evolving. Final architecture should be validated against the exact SAP source editions, current Help documentation, service catalogue, SAP Notes and signed commercial order forms.*
