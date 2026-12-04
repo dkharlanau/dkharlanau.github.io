@@ -450,6 +450,8 @@ Notice that both gains recover the same permission rule. The improvement is not 
 
 The [MiniLM model card](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) documents the learned vector mechanism; the fixed-slot design is our diagnostic, not a claim from the model card or an implementation of [IRCoT (ACL, July 2023)](https://aclanthology.org/2023.acl-long.557/). Both sources checked 3 December 2026.
 
+Try the [library evidence exercise](./library-evidence/) to test the same distinction on the pages of this site.
+
 ### 4.5 Exercises — change one layer at a time
 
 **A. Break and repair version control.** Remove the active-version predicate in chunks, while retaining role checks. Run the tests and inspect Q1. Restore the filter. Acceptance: no obsolete chunk reaches the analyst's ranking, and the known stale-version test passes.

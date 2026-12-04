@@ -67,6 +67,8 @@ The repository contains reviewed public material organized around practical ente
 - **Datasets** — structured public data collections and schemas
 - **AI endpoints** — machine-readable manifests, indexes, structured identity, and agent-routing surfaces
 
+To find an existing passage, check a claim, or resume an open editorial decision, use the [library evidence procedure](docs/library-evidence.md).
+
 ## Agent-ready surfaces
 
 The site exposes controlled public interfaces intended to make the same verified knowledge understandable to humans and machines:
