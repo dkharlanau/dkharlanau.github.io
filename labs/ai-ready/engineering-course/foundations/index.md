@@ -683,7 +683,7 @@ proposal = validate(parse(receipt["text"]), RECORD)
 assert proposal["status"] == "MISMATCH"
 ~~~
 
-This integration snippet is a learner exercise, not part of the five probe tests. A schema can constrain the shape of output; it cannot establish the correct business decision or prove that the evidence actually exists.
+This minimal integration snippet is a learner exercise, not part of the five probe tests. The next experiment runs the same boundary through a real loopback connection. A schema can constrain the shape of output; it cannot establish the correct business decision or prove that the evidence actually exists.
 
 **Break and fix.** In a disposable copy of the probe, replace the condition `if status != "completed":` with `if False:`. The incomplete-receipt test must fail. This mutation was executed locally: one failure, exit 1; the original passed five tests. Restore the guard. Next, use a completed fixture with a valid but incorrect MATCH proposal and confirm that `application.validate` rejects it even though the receipt state remains CANDIDATE.
 
@@ -699,6 +699,55 @@ First reproduce CANDIDATE and known fixture usage. Then reject a wrong status th
 A direct deterministic comparison needs no model; the provider call is a learning diagnostic. A production SDK may handle more response shapes and transport details. Use a narrow adapter when one controlled task is enough, and expand its supported contract only with tests for each new output type. Real provider inference, streaming, cancellation, authenticated usage reconciliation, complete cost limits and the learner's independent transfer remain open.
 
 Sources checked 3 December 2026: [Responses API create reference](https://developers.openai.com/api/reference/resources/responses/methods/create) and [Structured Outputs guide](https://developers.openai.com/api/docs/guides/structured-outputs) (living provider documentation, no pinned server version). The local fixture, receipt states and one-text-part restriction are course-specific.
+
+
+#### 2.4.6.1 Optional experiment: accept a receipt, reject its proposal
+
+An integration test sends a migration record to a model endpoint. HTTP returns 200, the provider reports completed, and the text follows the requested schema. The proposal says MATCH. The source is 1 and the target is 0. Should the application accept the proposal? If it does, the integration has confused successful execution with correctness.
+
+Download [responses_integration.py](../responses_integration.py), [responses_probe.py](../responses_probe.py), [application.py](../application.py) and [lab.py](../lab.py) from the same revision into one directory. The standard-library-only experiment needs Python 3.10+. It opens a loopback server, sends the existing fixed synthetic record once per scenario, and reads a scripted native-shaped response through the existing adapter. No provider credentials or model weights are needed.
+
+~~~text
+Existing request -> HTTP framing -> provider receipt
+  -> CANDIDATE only -> strict candidate parser -> business validator
+  -> proposal accepted or rejected
+Authoritative record -> deterministic business status (independent path)
+Receipt usage -> accounting observation (even if proposal rejected)
+~~~
+
+The new assess function calls application.run, rather than copying the migration comparison. Its adapter refuses a changed record, checks the receipt state, then parses the text. The existing application validates the proposal's status and evidence against the actual record. A model rejection does not change the independently calculated business status. The record equality check belongs to this fixed-record teaching fixture; a production integration must bind the result to the submitted snapshot or request identity.
+
+Before running, predict which of the twelve scenarios will preserve known usage and which will have an unknown outcome. In particular, the truncated scenario sends syntactically complete JSON but advertises twenty more bytes in the HTTP Content-Length header. Can JSON parsing alone detect that failure?
+
+On macOS/Linux run `python3 responses_integration.py --self-test` and `python3 responses_integration.py > integration-report.json`. On Windows use `py -3 responses_integration.py --self-test` and `py -3 responses_integration.py` (redirect or save the output as appropriate). Observed locally with Python 3.13.5: four unittest methods passed, covering twelve real loopback exchanges. A separate report run produced the following results; all token counts are invented fixture values.
+
+| Scenario | Receipt | Proposal | Reported total tokens |
+| --- | --- | --- | --- |
+| Correct | CANDIDATE | ACCEPTED | 50 |
+| Wrong status, wrong evidence, duplicate key, invalid JSON | CANDIDATE | REJECTED by business boundary | 50 each |
+| Refusal, incomplete | REFUSED or NOT_COMPLETED | REJECTED | 50 each |
+| Failed with no usage | NOT_COMPLETED | REJECTED | unknown |
+| HTTP 503 | HTTP_503 | REJECTED | unknown |
+| Truncated or oversized HTTP body | INVALID_RECEIPT | REJECTED | unknown |
+| Disconnect before response | TRANSPORT_UNKNOWN | REJECTED | unknown |
+
+One proposal was accepted and eleven rejected. All twelve retained the deterministic MISMATCH decision. Each scenario received exactly one request; there was no automatic retry, and no request carried authorization. Known usage on a rejected proposal is not evidence of accepted work. Unknown usage is not free work. The disconnect does not prove the remote operation stopped.
+
+The framing check follows [RFC 9112 section 6.3](https://www.rfc-editor.org/rfc/rfc9112.html#section-6.3) (June 2022, HTTP/1.1): a declared message length can be incomplete even if the bytes received happen to form JSON. This exercise tests one content-length case, not general HTTP conformance. The provider envelope and refusal behavior refer to the living [Responses API reference](https://developers.openai.com/api/reference/resources/responses/methods/create) and [Structured Outputs guide](https://developers.openai.com/api/docs/guides/structured-outputs), rechecked 3 December 2026. The acceptance policy, fixed record and classification names are course choices.
+
+**Break and fix.** In a disposable copy, replace the adapter's parse return with a hard-coded correct MISMATCH proposal. Predict what happens when the candidate is wrong, forged or malformed. Restore the original after running the test. The mutation was observed locally: four failing subcases (exit 1), followed by four passing test methods after restoration. A hard-coded answer is correct for this record but destroys the evidence that the proposed result was actually validated.
+
+**Transfer.** Add a valid complete candidate for a supplier invoice with an incorrect amount or missing invoice reference; then simulate a valid-looking JSON body with a larger declared length. Use a separate deterministic total and record snapshot. Decide whether the caller should retry, reconcile an unknown outcome, or escalate. Do not implement an invoice posting operation.
+
+<details markdown="1">
+<summary>Hints and acceptance criteria — after attempting</summary>
+
+Your new fixture must keep the trusted amount unchanged, reject both bad proposals, and never imply unknown usage is zero. For the changed-length case, retain the HTTP-level failure instead of interpreting the received bytes. For the oral defense, explain in English what each of the three layers owns: HTTP framing, provider completion, and business validation. Explain why a deterministic comparison should be done without a model. Tomorrow implement the composition again without looking at assess; next week adapt the same separation to another provider with a different envelope.
+
+</details>
+
+The test verifies transport and application integration using scripted envelopes, not inference quality, authentic provider accounting or latency. The previous optional paid call remains untested. A production adapter also needs a total deadline, strict framing policy, bounded request and response budgets, and a reconciliation policy for ambiguous outcomes. Avoid this extra model stage when deterministic data already answers the question.
+
 
 ### 2.5 Break and fix
 
