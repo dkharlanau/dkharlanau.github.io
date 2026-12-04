@@ -525,7 +525,7 @@
     {
       "id": "sap-master-data",
       "label": "SAP master data and governance",
-      "page_count": 129,
+      "page_count": 130,
       "indexable_count": 51,
       "retrieval_count": 35,
       "ready_count": 49,
@@ -645,6 +645,7 @@
         "https://dkharlanau.github.io/labs/",
         "https://dkharlanau.github.io/learn/packs/bp-mdg-replication/",
         "https://dkharlanau.github.io/news/",
+        "https://dkharlanau.github.io/research/notes/mdg-replication-ai-pilot/",
         "https://dkharlanau.github.io/scenarios/bp-customer-replication-downstream-impact/",
         "https://dkharlanau.github.io/scenarios/duplicate-master-data-support-cost/",
         "https://dkharlanau.github.io/scenarios/master-data-issues-blocking-sales-orders/",
@@ -1671,7 +1672,7 @@
     {
       "id": "research",
       "label": "Research and comparisons",
-      "page_count": 47,
+      "page_count": 50,
       "indexable_count": 0,
       "retrieval_count": 0,
       "ready_count": 0,
@@ -1681,6 +1682,9 @@
         "https://dkharlanau.github.io/research/executable-knowledge-architecture/",
         "https://dkharlanau.github.io/research/executable-knowledge-architecture/method/",
         "https://dkharlanau.github.io/research/",
+        "https://dkharlanau.github.io/research/notes/ai-support-benchmark/",
+        "https://dkharlanau.github.io/research/notes/mdg-replication-ai-pilot/",
+        "https://dkharlanau.github.io/research/notes/stock-transfer-diagnostics/",
         "https://dkharlanau.github.io/research/recommendations/crm-strategy-buy-build-augment/",
         "https://dkharlanau.github.io/research/recommendations/"
       ]
@@ -42602,6 +42606,123 @@
           "Architecture decisions"
         ],
         "internal_link_count": 8,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "research/notes/ai-support-benchmark.md",
+      "canonical_url": "https://dkharlanau.github.io/research/notes/ai-support-benchmark/",
+      "title": "A Read-only AI Support Benchmark",
+      "description": "A proposed offline comparison of SAP support checklists, evidence forms and a retrieval-only AI assistant.",
+      "content_type": "research",
+      "section": "notes",
+      "clusters": [
+        "research"
+      ],
+      "primary_cluster": "research",
+      "tags": [],
+      "related_urls": [],
+      "permalink": "/research/notes/ai-support-benchmark/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3139,
+        "heading_count": 1,
+        "headings": [
+          "Experiment: can read-only AI beat a deterministic support form?"
+        ],
+        "internal_link_count": 0,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "research/notes/mdg-replication-ai-pilot.md",
+      "canonical_url": "https://dkharlanau.github.io/research/notes/mdg-replication-ai-pilot/",
+      "title": "MDG Replication: A Read-only AI Pilot",
+      "description": "A proposed offline experiment for distinguishing replication status from business partner usability.",
+      "content_type": "research",
+      "section": "notes",
+      "clusters": [
+        "research",
+        "sap-master-data"
+      ],
+      "primary_cluster": "research",
+      "tags": [],
+      "related_urls": [],
+      "permalink": "/research/notes/mdg-replication-ai-pilot/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3722,
+        "heading_count": 1,
+        "headings": [
+          "AI experiment: distinguish replication from an unusable business partner"
+        ],
+        "internal_link_count": 0,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "research/notes/stock-transfer-diagnostics.md",
+      "canonical_url": "https://dkharlanau.github.io/research/notes/stock-transfer-diagnostics/",
+      "title": "SAP Stock Transfer Diagnostics: Revised Draft",
+      "description": "A draft guide to tracing goods issue, stock in transit and goods receipt in SAP S/4HANA.",
+      "content_type": "research",
+      "section": "notes",
+      "clusters": [
+        "research"
+      ],
+      "primary_cluster": "research",
+      "tags": [],
+      "related_urls": [],
+      "permalink": "/research/notes/stock-transfer-diagnostics/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 9626,
+        "heading_count": 9,
+        "headings": [
+          "The decision: where did the quantity stop?",
+          "Follow the business chain",
+          "Why the same symptom has different causes",
+          "Evidence-first diagnostic workflow",
+          "Three resolution paths",
+          "A small SAP + AI experiment: suggest the next check, never the posting",
+          "What a useful support ticket contains",
+          "Scope and sources",
+          "Related Atlas Pages"
+        ],
+        "internal_link_count": 6,
         "decision": "deferred",
         "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
         "indexable": false,
