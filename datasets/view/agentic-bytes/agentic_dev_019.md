@@ -29,12 +29,11 @@ dataset_detail_page: true
   <div class="neub-card">
     <h2>License &amp; citation</h2>
     <p>Creator: <strong>Dzmitryi Kharlanau</strong> (SAP Lead).</p>
-    <p>Canonical: <a href="https://dkharlanau.github.io/datasets/agentic-bytes/agentic_dev_019.json">https://dkharlanau.github.io/datasets/agentic-bytes/agentic_dev_019.json</a></p>
+    <p>Canonical: <a href="https://dkharlanau.github.io/datasets/view/agentic-bytes/agentic_dev_019/">https://dkharlanau.github.io/datasets/view/agentic-bytes/agentic_dev_019/</a></p>
     <p>License: <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a> (non-commercial only, attribution with source link required).</p>
-    <p>Concept DOI: <a href="https://doi.org/10.5281/zenodo.18862098" target="_blank" rel="noopener noreferrer">10.5281/zenodo.18862098</a></p>
-    <p>Version DOI (`v1.0.0`): <a href="https://doi.org/10.5281/zenodo.18862097" target="_blank" rel="noopener noreferrer">10.5281/zenodo.18862097</a></p>
+    <p>Collection: <a href="/datasets/">Dataset Bytes catalog</a></p>
     <p>Repository: <a href="https://github.com/dkharlanau/dkharlanau-datasets" target="_blank" rel="noopener noreferrer">https://github.com/dkharlanau/dkharlanau-datasets</a></p>
-    <p>Suggested citation: Dzmitryi Kharlanau. “Agent Interfaces &amp; Contracts: How Agents Communicate Safely” (dataset bytes). CC BY-NC 4.0. DOI: 10.5281/zenodo.18862098. https://dkharlanau.github.io/datasets/agentic-bytes/agentic_dev_019.json</p>
+    <p>Suggested citation: Dzmitryi Kharlanau. “Agent Interfaces &amp; Contracts: How Agents Communicate Safely” (dataset bytes). CC BY-NC 4.0. https://dkharlanau.github.io/datasets/view/agentic-bytes/agentic_dev_019/</p>
     <p>Details: <a href="/legal/datasets/">/legal/datasets/</a></p>
     <p><a class="link-arrow" href="https://www.linkedin.com/in/dkharlanau" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
   </div>
@@ -49,12 +48,12 @@ dataset_detail_page: true
   "url": "https://dkharlanau.github.io/datasets/view/agentic-bytes/agentic_dev_019/",
   "isAccessibleForFree": true,
   "license": "https://creativecommons.org/licenses/by-nc/4.0/",
-  "citation": "Dzmitryi Kharlanau. “Agent Interfaces & Contracts: How Agents Communicate Safely” (dataset bytes). CC BY-NC 4.0. DOI: 10.5281/zenodo.18862098. https://dkharlanau.github.io/datasets/agentic-bytes/agentic_dev_019.json",
-  "identifier": "https://doi.org/10.5281/zenodo.18862098",
-  "sameAs": [
-    "https://doi.org/10.5281/zenodo.18862098",
-    "https://github.com/dkharlanau/dkharlanau-datasets"
-  ],
+  "citation": "Dzmitryi Kharlanau. “Agent Interfaces & Contracts: How Agents Communicate Safely” (dataset bytes). CC BY-NC 4.0. https://dkharlanau.github.io/datasets/view/agentic-bytes/agentic_dev_019/",
+  "@id": "https://dkharlanau.github.io/datasets/view/agentic-bytes/agentic_dev_019/",
+  "identifier": "https://dkharlanau.github.io/datasets/view/agentic-bytes/agentic_dev_019/",
+  "isPartOf": {
+    "@id": "https://dkharlanau.github.io/datasets/"
+  },
   "creator": {
     "@type": "Person",
     "@id": "https://dkharlanau.github.io/#dkharlanau",
@@ -186,7 +185,7 @@ dataset_detail_page: true
     },
     "attribution": {
       "attribution_required": true,
-      "preferred_citation": "Dzmitryi Kharlanau. “Agent Interfaces &amp; Contracts: How Agents Communicate Safely” (dataset bytes). CC BY-NC 4.0. DOI: 10.5281/zenodo.18862098. https://dkharlanau.github.io/datasets/agentic-bytes/agentic_dev_019.json"
+      "preferred_citation": "Dzmitryi Kharlanau. “Agent Interfaces &amp; Contracts: How Agents Communicate Safely” (dataset bytes). CC BY-NC 4.0. https://dkharlanau.github.io/datasets/agentic-bytes/agentic_dev_019.json"
     },
     "license": {
       "name": "Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)",
@@ -213,8 +212,8 @@ dataset_detail_page: true
     "entity_subtype": "level:applied",
     "summary": "Understand how agents should communicate with other agents and systems using strict contracts instead of free text.",
     "doi": {
-      "concept": "10.5281/zenodo.18862098",
-      "version": "10.5281/zenodo.18862097",
+      "concept": "10.5281/zenodo.18862097",
+      "version": "10.5281/zenodo.18862098",
       "repository": "https://github.com/dkharlanau/dkharlanau-datasets"
     }
   }

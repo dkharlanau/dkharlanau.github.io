@@ -111,7 +111,7 @@
     },
     "attribution": {
       "attribution_required": true,
-      "preferred_citation": "Dzmitryi Kharlanau. “Cost & Latency Budgeting: Designing Agents That Are Economical” (dataset bytes). CC BY-NC 4.0. DOI: 10.5281/zenodo.18862098. https://dkharlanau.github.io/datasets/agentic-bytes/agentic_dev_015.json"
+      "preferred_citation": "Dzmitryi Kharlanau. “Cost & Latency Budgeting: Designing Agents That Are Economical” (dataset bytes). CC BY-NC 4.0. https://dkharlanau.github.io/datasets/agentic-bytes/agentic_dev_015.json"
     },
     "license": {
       "name": "Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)",
@@ -138,8 +138,8 @@
     "entity_subtype": "level:foundation",
     "summary": "Understand how to design agents with predictable cost and latency, so they are usable at scale and acceptable for business.",
     "doi": {
-      "concept": "10.5281/zenodo.18862098",
-      "version": "10.5281/zenodo.18862097",
+      "concept": "10.5281/zenodo.18862097",
+      "version": "10.5281/zenodo.18862098",
       "repository": "https://github.com/dkharlanau/dkharlanau-datasets"
     }
   }

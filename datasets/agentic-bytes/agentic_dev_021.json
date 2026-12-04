@@ -124,7 +124,7 @@
     },
     "attribution": {
       "attribution_required": true,
-      "preferred_citation": "Dzmitryi Kharlanau. “Business Value: Where Agents Create Real Impact (and Where They Don’t)” (dataset bytes). CC BY-NC 4.0. DOI: 10.5281/zenodo.18862098. https://dkharlanau.github.io/datasets/agentic-bytes/agentic_dev_021.json"
+      "preferred_citation": "Dzmitryi Kharlanau. “Business Value: Where Agents Create Real Impact (and Where They Don’t)” (dataset bytes). CC BY-NC 4.0. https://dkharlanau.github.io/datasets/agentic-bytes/agentic_dev_021.json"
     },
     "license": {
       "name": "Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)",
@@ -151,8 +151,8 @@
     "entity_subtype": "level:applied",
     "summary": "Learn to identify use cases where agents generate measurable business value, and avoid areas where they add complexity without payoff.",
     "doi": {
-      "concept": "10.5281/zenodo.18862098",
-      "version": "10.5281/zenodo.18862097",
+      "concept": "10.5281/zenodo.18862097",
+      "version": "10.5281/zenodo.18862098",
       "repository": "https://github.com/dkharlanau/dkharlanau-datasets"
     }
   }

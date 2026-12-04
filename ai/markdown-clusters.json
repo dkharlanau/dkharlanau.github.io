@@ -24802,7 +24802,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 4110,
+        "body_characters": 4024,
         "heading_count": 12,
         "headings": [
           "Decision Rights &amp; RACI for Master Data (Who decides what?)",
@@ -24818,7 +24818,7 @@
           "License &amp; citation",
           "For tools"
         ],
-        "internal_link_count": 26,
+        "internal_link_count": 27,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -24849,7 +24849,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 2808,
+        "body_characters": 2722,
         "heading_count": 6,
         "headings": [
           "Context Engineering is a Discipline, Not a Prompt Trick",
@@ -24859,7 +24859,7 @@
           "License &amp; citation",
           "For tools"
         ],
-        "internal_link_count": 14,
+        "internal_link_count": 15,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -24890,7 +24890,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 9681,
+        "body_characters": 9595,
         "heading_count": 16,
         "headings": [
           "Segmentation",
@@ -24910,7 +24910,7 @@
           "Dynamics",
           "Partial or Excessive Actions"
         ],
-        "internal_link_count": 96,
+        "internal_link_count": 97,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -24942,7 +24942,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8384,
+        "body_characters": 8298,
         "heading_count": 16,
         "headings": [
           "The Agent Loop: Observe → Plan → Act → Verify",
@@ -24962,7 +24962,7 @@
           "Cost &amp; Latency Budgeting: Designing Agents That Are Economical",
           "Versioning: How Agents and Knowledge Evolve Safely"
         ],
-        "internal_link_count": 52,
+        "internal_link_count": 53,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -24993,7 +24993,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6905,
+        "body_characters": 6819,
         "heading_count": 16,
         "headings": [
           "Enterprise AI Deployment Is Real, but Data Complexity Still Blocks Scale",
@@ -25013,7 +25013,7 @@
           "Open Enterprise AI Is Explicitly Being Framed as Multi-Provider and Composable",
           "SAP Clean Core Ties Decoupled Extensions Directly to Lower TCO"
         ],
-        "internal_link_count": 40,
+        "internal_link_count": 41,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -25045,7 +25045,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 12708,
+        "body_characters": 12622,
         "heading_count": 16,
         "headings": [
           "Chat-First AMS: One Conversation, One Trace",
@@ -25065,7 +25065,7 @@
           "Vendor and Internal Team Alignment: One System, Not a Battlefield",
           "Risk, Audit, and Control Without Slowing the System"
         ],
-        "internal_link_count": 108,
+        "internal_link_count": 109,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -25141,7 +25141,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 1189,
+        "body_characters": 1250,
         "heading_count": 1,
         "headings": [
           "Collections"
@@ -25212,7 +25212,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8017,
+        "body_characters": 8076,
         "heading_count": 16,
         "headings": [
           "The Agent Loop: Observe → Plan → Act → Verify",
@@ -25232,7 +25232,7 @@
           "Cost &amp; Latency Budgeting: Designing Agents That Are Economical",
           "Versioning: How Agents and Knowledge Evolve Safely"
         ],
-        "internal_link_count": 49,
+        "internal_link_count": 50,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -25263,7 +25263,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6538,
+        "body_characters": 6597,
         "heading_count": 16,
         "headings": [
           "Enterprise AI Deployment Is Real, but Data Complexity Still Blocks Scale",
@@ -25283,7 +25283,7 @@
           "Open Enterprise AI Is Explicitly Being Framed as Multi-Provider and Composable",
           "SAP Clean Core Ties Decoupled Extensions Directly to Lower TCO"
         ],
-        "internal_link_count": 37,
+        "internal_link_count": 38,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -25315,7 +25315,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 12347,
+        "body_characters": 12406,
         "heading_count": 16,
         "headings": [
           "Chat-First AMS: One Conversation, One Trace",
@@ -25335,7 +25335,7 @@
           "Vendor and Internal Team Alignment: One System, Not a Battlefield",
           "Risk, Audit, and Control Without Slowing the System"
         ],
-        "internal_link_count": 105,
+        "internal_link_count": 106,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -25366,7 +25366,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 2498,
+        "body_characters": 2557,
         "heading_count": 4,
         "headings": [
           "Decision Rights &amp; RACI for Master Data (Who decides what?)",
@@ -25374,7 +25374,7 @@
           "MDG Governance Maturity Model: assess current level and choose the next upgrade (Level 1–5)",
           "License &amp; citation"
         ],
-        "internal_link_count": 9,
+        "internal_link_count": 10,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -25448,7 +25448,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 2446,
+        "body_characters": 2505,
         "heading_count": 5,
         "headings": [
           "Context Engineering is a Discipline, Not a Prompt Trick",
@@ -25457,7 +25457,7 @@
           "Prompt Optimization as Engineering: From Handcrafted Prompts to Optimized Systems",
           "License &amp; citation"
         ],
-        "internal_link_count": 11,
+        "internal_link_count": 12,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -25489,7 +25489,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 2845,
+        "body_characters": 2904,
         "heading_count": 8,
         "headings": [
           "Mdg Ai Reasoning Prompt Schema V0 1",
@@ -25501,7 +25501,7 @@
           "Mdg Tool Pack V0 1",
           "License &amp; citation"
         ],
-        "internal_link_count": 17,
+        "internal_link_count": 18,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -25532,7 +25532,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8455,
+        "body_characters": 8514,
         "heading_count": 16,
         "headings": [
           "Segmentation",
@@ -25552,7 +25552,7 @@
           "Dynamics",
           "Partial or Excessive Actions"
         ],
-        "internal_link_count": 85,
+        "internal_link_count": 86,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -25583,7 +25583,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 2450,
+        "body_characters": 2509,
         "heading_count": 5,
         "headings": [
           "Contradiction Formulation (Engineering Contradiction)",
@@ -25592,7 +25592,7 @@
           "X-Operator (Exaggeration / Extremes)",
           "License &amp; citation"
         ],
-        "internal_link_count": 11,
+        "internal_link_count": 12,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -25624,12 +25624,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 12272,
+        "body_characters": 12221,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -25660,12 +25660,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 16964,
+        "body_characters": 16931,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -25697,12 +25697,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 17249,
+        "body_characters": 17204,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -25734,12 +25734,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 9579,
+        "body_characters": 9530,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -25771,12 +25771,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 16591,
+        "body_characters": 16530,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -25808,12 +25808,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 10899,
+        "body_characters": 10848,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -25845,12 +25845,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 12369,
+        "body_characters": 12302,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -25882,12 +25882,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 16079,
+        "body_characters": 16032,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -25919,12 +25919,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 12994,
+        "body_characters": 12947,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -25956,12 +25956,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 19913,
+        "body_characters": 19830,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -25992,13 +25992,13 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 12178,
+        "body_characters": 12083,
         "heading_count": 2,
         "headings": [
           "License &amp; citation",
           "Research references"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -26029,13 +26029,13 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 14112,
+        "body_characters": 14017,
         "heading_count": 2,
         "headings": [
           "License &amp; citation",
           "Research references"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -26066,13 +26066,13 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 13381,
+        "body_characters": 13286,
         "heading_count": 2,
         "headings": [
           "License &amp; citation",
           "Research references"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -26103,13 +26103,13 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 11462,
+        "body_characters": 11367,
         "heading_count": 2,
         "headings": [
           "License &amp; citation",
           "Research references"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -26140,12 +26140,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6632,
+        "body_characters": 6539,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -26176,12 +26176,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7981,
+        "body_characters": 7888,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -26212,12 +26212,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7528,
+        "body_characters": 7435,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -26248,12 +26248,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7086,
+        "body_characters": 6993,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -26284,12 +26284,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7160,
+        "body_characters": 7067,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -26320,12 +26320,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7407,
+        "body_characters": 7314,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -26356,12 +26356,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7078,
+        "body_characters": 6985,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -26392,12 +26392,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7244,
+        "body_characters": 7151,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -26428,12 +26428,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6734,
+        "body_characters": 6641,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -26464,12 +26464,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6824,
+        "body_characters": 6731,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -26500,12 +26500,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6666,
+        "body_characters": 6573,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -26536,12 +26536,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7002,
+        "body_characters": 6909,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -26572,12 +26572,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7171,
+        "body_characters": 7078,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -26608,12 +26608,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6933,
+        "body_characters": 6840,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -26644,12 +26644,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6836,
+        "body_characters": 6743,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -26680,12 +26680,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7096,
+        "body_characters": 7003,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -26716,12 +26716,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7135,
+        "body_characters": 7042,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -26752,12 +26752,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6737,
+        "body_characters": 6644,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -26788,12 +26788,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6787,
+        "body_characters": 6694,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -26824,12 +26824,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6888,
+        "body_characters": 6795,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -26860,12 +26860,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7108,
+        "body_characters": 7015,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -26896,12 +26896,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6861,
+        "body_characters": 6768,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -26932,12 +26932,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6598,
+        "body_characters": 6505,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -26968,12 +26968,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6794,
+        "body_characters": 6701,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -27004,12 +27004,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6623,
+        "body_characters": 6530,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -27040,12 +27040,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6701,
+        "body_characters": 6608,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -27076,12 +27076,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6896,
+        "body_characters": 6803,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -27112,12 +27112,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6829,
+        "body_characters": 6736,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -27148,12 +27148,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6807,
+        "body_characters": 6714,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -27184,12 +27184,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7102,
+        "body_characters": 7009,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -27220,12 +27220,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6892,
+        "body_characters": 6799,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -27256,12 +27256,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6680,
+        "body_characters": 6587,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -27292,12 +27292,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6662,
+        "body_characters": 6569,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -27328,12 +27328,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6977,
+        "body_characters": 6884,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -27364,12 +27364,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6771,
+        "body_characters": 6678,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -27400,12 +27400,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7030,
+        "body_characters": 6937,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -27436,12 +27436,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6535,
+        "body_characters": 6442,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -27472,12 +27472,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7045,
+        "body_characters": 6952,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -27508,12 +27508,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6658,
+        "body_characters": 6565,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -27544,12 +27544,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6602,
+        "body_characters": 6509,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -27580,12 +27580,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6427,
+        "body_characters": 6344,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -27616,12 +27616,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6572,
+        "body_characters": 6489,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -27652,12 +27652,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6373,
+        "body_characters": 6290,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -27688,12 +27688,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6054,
+        "body_characters": 5971,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -27724,12 +27724,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 4295,
+        "body_characters": 4202,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -27761,12 +27761,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 9787,
+        "body_characters": 9716,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -27798,12 +27798,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8514,
+        "body_characters": 8443,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -27835,12 +27835,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8047,
+        "body_characters": 7976,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -27872,12 +27872,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7421,
+        "body_characters": 7350,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -27909,12 +27909,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7614,
+        "body_characters": 7543,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -27946,12 +27946,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8186,
+        "body_characters": 8115,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -27983,12 +27983,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7854,
+        "body_characters": 7783,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -28020,12 +28020,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7452,
+        "body_characters": 7381,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -28057,12 +28057,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7043,
+        "body_characters": 6972,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -28094,12 +28094,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7109,
+        "body_characters": 7038,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -28131,12 +28131,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7549,
+        "body_characters": 7478,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -28168,12 +28168,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7496,
+        "body_characters": 7425,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -28205,12 +28205,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7612,
+        "body_characters": 7541,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -28242,12 +28242,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7732,
+        "body_characters": 7661,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -28279,12 +28279,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7628,
+        "body_characters": 7557,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -28316,12 +28316,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7040,
+        "body_characters": 6969,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -28353,12 +28353,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7740,
+        "body_characters": 7669,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -28390,12 +28390,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7625,
+        "body_characters": 7554,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -28428,12 +28428,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7115,
+        "body_characters": 7044,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -28465,12 +28465,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7509,
+        "body_characters": 7438,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -28502,12 +28502,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7888,
+        "body_characters": 7817,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -28539,12 +28539,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7790,
+        "body_characters": 7719,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -28576,12 +28576,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7627,
+        "body_characters": 7556,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -28612,12 +28612,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6797,
+        "body_characters": 6724,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -28648,12 +28648,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6263,
+        "body_characters": 6190,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -28684,12 +28684,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6439,
+        "body_characters": 6366,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -28720,12 +28720,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6242,
+        "body_characters": 6169,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -28756,12 +28756,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6135,
+        "body_characters": 6062,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -28792,12 +28792,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6187,
+        "body_characters": 6114,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -28828,12 +28828,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6306,
+        "body_characters": 6233,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -28864,12 +28864,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6440,
+        "body_characters": 6367,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -28901,12 +28901,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6733,
+        "body_characters": 6660,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -28938,12 +28938,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6606,
+        "body_characters": 6533,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -28974,12 +28974,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6766,
+        "body_characters": 6693,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -29011,12 +29011,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6701,
+        "body_characters": 6628,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -29047,12 +29047,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6861,
+        "body_characters": 6788,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -29086,12 +29086,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6630,
+        "body_characters": 6557,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -29122,12 +29122,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6721,
+        "body_characters": 6648,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -29158,12 +29158,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6435,
+        "body_characters": 6362,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -29195,12 +29195,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6602,
+        "body_characters": 6529,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -29232,12 +29232,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6974,
+        "body_characters": 6867,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -29269,12 +29269,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7502,
+        "body_characters": 7395,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -29306,12 +29306,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7083,
+        "body_characters": 6976,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -29344,12 +29344,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6469,
+        "body_characters": 6362,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -29381,12 +29381,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6566,
+        "body_characters": 6459,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -29418,12 +29418,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7039,
+        "body_characters": 6932,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -29455,12 +29455,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6422,
+        "body_characters": 6315,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -29492,12 +29492,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6543,
+        "body_characters": 6436,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -29529,12 +29529,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7596,
+        "body_characters": 7489,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -29566,12 +29566,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 10570,
+        "body_characters": 10463,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -29603,12 +29603,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 9039,
+        "body_characters": 8932,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -29640,12 +29640,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7164,
+        "body_characters": 7057,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -29677,12 +29677,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7346,
+        "body_characters": 7239,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -29714,12 +29714,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7163,
+        "body_characters": 7056,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -29751,12 +29751,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7053,
+        "body_characters": 6946,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -29788,12 +29788,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7319,
+        "body_characters": 7212,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -29825,12 +29825,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7717,
+        "body_characters": 7610,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -29862,12 +29862,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7151,
+        "body_characters": 7044,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -29899,12 +29899,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7036,
+        "body_characters": 6929,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -29936,12 +29936,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7320,
+        "body_characters": 7213,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -29973,12 +29973,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7787,
+        "body_characters": 7680,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -30010,12 +30010,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6571,
+        "body_characters": 6464,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -30047,12 +30047,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7287,
+        "body_characters": 7180,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -30085,12 +30085,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6791,
+        "body_characters": 6684,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -30122,12 +30122,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6769,
+        "body_characters": 6662,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -30159,12 +30159,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 11298,
+        "body_characters": 11191,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -30196,12 +30196,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8137,
+        "body_characters": 8030,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -30233,12 +30233,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7027,
+        "body_characters": 6920,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -30270,12 +30270,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7562,
+        "body_characters": 7455,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -30307,12 +30307,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7650,
+        "body_characters": 7543,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -30344,12 +30344,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7965,
+        "body_characters": 7858,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -30381,12 +30381,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7633,
+        "body_characters": 7526,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -30418,12 +30418,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8157,
+        "body_characters": 8050,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -30455,12 +30455,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8400,
+        "body_characters": 8293,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -30493,12 +30493,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8498,
+        "body_characters": 8391,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -30530,12 +30530,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7321,
+        "body_characters": 7214,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -30567,12 +30567,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 9884,
+        "body_characters": 9777,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -30604,12 +30604,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7537,
+        "body_characters": 7430,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -30642,12 +30642,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7738,
+        "body_characters": 7631,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -30679,12 +30679,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7437,
+        "body_characters": 7330,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -30716,12 +30716,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8109,
+        "body_characters": 8002,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -30753,12 +30753,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7402,
+        "body_characters": 7295,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -30790,12 +30790,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 9049,
+        "body_characters": 8942,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -30827,12 +30827,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8965,
+        "body_characters": 8858,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -30864,12 +30864,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 9376,
+        "body_characters": 9269,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -30901,12 +30901,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 9092,
+        "body_characters": 8985,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -30938,12 +30938,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 9593,
+        "body_characters": 9486,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -30975,12 +30975,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8951,
+        "body_characters": 8844,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -31012,12 +31012,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8453,
+        "body_characters": 8346,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -31049,12 +31049,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 9382,
+        "body_characters": 9275,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -31086,12 +31086,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8904,
+        "body_characters": 8797,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -41137,7 +41137,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 1676,
+        "body_characters": 2112,
         "heading_count": 5,
         "headings": [
           "License",
@@ -41146,7 +41146,7 @@
           "Related sources",
           "Site materials"
         ],
-        "internal_link_count": 4,
+        "internal_link_count": 5,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,

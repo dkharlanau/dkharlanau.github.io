@@ -106,7 +106,7 @@
     },
     "attribution": {
       "attribution_required": true,
-      "preferred_citation": "Dzmitryi Kharlanau. “Verification & Acceptance: Prove the Change Worked (or Don’t Close It)” (dataset bytes). CC BY-NC 4.0. DOI: 10.5281/zenodo.18862098. https://dkharlanau.github.io/datasets/ams/ams-038.json"
+      "preferred_citation": "Dzmitryi Kharlanau. “Verification & Acceptance: Prove the Change Worked (or Don’t Close It)” (dataset bytes). CC BY-NC 4.0. https://dkharlanau.github.io/datasets/ams/ams-038.json"
     },
     "license": {
       "name": "Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)",
@@ -133,8 +133,8 @@
     "entity_subtype": "",
     "summary": "Most SAP AMS work fails quietly at the end: changes are ‘done’, but nobody can prove the business is safer or faster.",
     "doi": {
-      "concept": "10.5281/zenodo.18862098",
-      "version": "10.5281/zenodo.18862097",
+      "concept": "10.5281/zenodo.18862097",
+      "version": "10.5281/zenodo.18862098",
       "repository": "https://github.com/dkharlanau/dkharlanau-datasets"
     }
   }

@@ -31,8 +31,9 @@ hide_global_cta: true
 <p class="library-directory__end">For programmatic access, use the <a href="/datasets/manifest.json">dataset manifest</a> and <a href="/datasets/schema.json">JSON schema</a>.</p>
 <section class="library-directory__section"><h2>Citation and licence</h2>
 <p><strong>Licence:</strong> <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a> — non-commercial reuse with attribution and source link.</p>
-      <p><strong>Concept DOI:</strong> <a href="https://doi.org/10.5281/zenodo.18862098" target="_blank" rel="noopener noreferrer">10.5281/zenodo.18862098</a></p>
-      <p><strong>Suggested citation:</strong> Dzmitryi Kharlanau. “&lt;Title&gt;” (dataset bytes). CC BY-NC 4.0. DOI: 10.5281/zenodo.18862098. &lt;Canonical URL&gt;</p>
+      <p><strong>Concept DOI:</strong> <a href="https://doi.org/10.5281/zenodo.18862097" target="_blank" rel="noopener noreferrer">10.5281/zenodo.18862097</a></p>
+      <p><strong>Version DOI (v1.0.0):</strong> <a href="https://doi.org/10.5281/zenodo.18862098" target="_blank" rel="noopener noreferrer">10.5281/zenodo.18862098</a></p>
+      <p><strong>Cite an individual entry:</strong> use its own page and citation. The version DOI identifies the archived release, not the current contents of this catalog.</p>
       <p class="dataset-canvas__citation-links"><a href="https://github.com/dkharlanau/dkharlanau-datasets" target="_blank" rel="noopener noreferrer">Dataset repository</a> · <a href="/CITATION/">Citation guide</a> · <a href="/legal/datasets/">Read the full data terms</a></p>
 </section>
 </div>

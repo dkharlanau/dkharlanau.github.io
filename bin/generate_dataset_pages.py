@@ -15,6 +15,7 @@ Design goals:
 
 from __future__ import annotations
 
+import argparse
 import html
 import json
 import os
@@ -32,8 +33,8 @@ DATA_LICENSE_NAME = "CC BY-NC 4.0"
 DATA_LICENSE_URL = "https://creativecommons.org/licenses/by-nc/4.0/"
 DATA_LEGAL_URL = "/legal/datasets/"
 DATASET_REPO_URL = "https://github.com/dkharlanau/dkharlanau-datasets"
-DATASET_CONCEPT_DOI = "10.5281/zenodo.18862098"
-DATASET_VERSION_DOI = "10.5281/zenodo.18862097"
+DATASET_CONCEPT_DOI = "10.5281/zenodo.18862097"
+DATASET_VERSION_DOI = "10.5281/zenodo.18862098"
 
 
 def read_site_url() -> str:
@@ -126,7 +127,7 @@ def json_ld_dataset(
     description: str,
     keywords: List[str],
 ) -> str:
-    citation = f"Dzmitryi Kharlanau. “{name}” (dataset bytes). {DATA_LICENSE_NAME}. DOI: {DATASET_CONCEPT_DOI}. {raw_url}"
+    citation = f"Dzmitryi Kharlanau. “{name}” (dataset bytes). {DATA_LICENSE_NAME}. {page_url}"
     payload: Dict[str, Any] = {
         "@context": "https://schema.org",
         "@type": "Dataset",
@@ -136,11 +137,9 @@ def json_ld_dataset(
         "isAccessibleForFree": True,
         "license": DATA_LICENSE_URL,
         "citation": citation,
-        "identifier": f"https://doi.org/{DATASET_CONCEPT_DOI}",
-        "sameAs": [
-            f"https://doi.org/{DATASET_CONCEPT_DOI}",
-            DATASET_REPO_URL,
-        ],
+        "@id": page_url,
+        "identifier": page_url,
+        "isPartOf": {"@id": f"{site_url}/datasets/"},
         "creator": {
             "@type": "Person",
             "@id": f"{site_url}/#dkharlanau",
@@ -218,7 +217,11 @@ def filter_script(*, total: int) -> str:
     )
 
 
-def main() -> int:
+def main(*, preserve_landing: bool = False) -> int:
+    landing_path = DATASETS_DIR / "index.md"
+    if preserve_landing and not landing_path.is_file():
+        print(f"ERROR: no landing page to preserve: {landing_path}")
+        return 2
     if not MANIFEST.exists():
         print(f"ERROR: missing {MANIFEST}")
         return 2
@@ -280,10 +283,11 @@ def main() -> int:
         "  <div class=\"neub-card\">\n"
         "    <h2>License &amp; citation</h2>\n"
         f"    <p>License: <a href=\"{DATA_LICENSE_URL}\" target=\"_blank\" rel=\"noopener noreferrer\">{DATA_LICENSE_NAME}</a> (non-commercial only, attribution with source link required).</p>\n"
-        f"    <p>Concept DOI: <a href=\"https://doi.org/{DATASET_CONCEPT_DOI}\" target=\"_blank\" rel=\"noopener noreferrer\">{DATASET_CONCEPT_DOI}</a></p>\n"
+        f"    <p>Archived series DOI: <a href=\"https://doi.org/{DATASET_CONCEPT_DOI}\" target=\"_blank\" rel=\"noopener noreferrer\">{DATASET_CONCEPT_DOI}</a></p>\n"
+        f"    <p>Archived v1.0.0: <a href=\"https://doi.org/{DATASET_VERSION_DOI}\">{DATASET_VERSION_DOI}</a> (fixed release).</p>\n"
         f"    <p>Dataset repo: <a href=\"{DATASET_REPO_URL}\" target=\"_blank\" rel=\"noopener noreferrer\">{DATASET_REPO_URL}</a></p>\n"
         f"    <p>Details: <a href=\"{DATA_LEGAL_URL}\">{DATA_LEGAL_URL}</a></p>\n"
-        f"    <p>Suggested citation: Dzmitryi Kharlanau. “&lt;Title&gt;” (dataset bytes). {DATA_LICENSE_NAME}. DOI: {DATASET_CONCEPT_DOI}. &lt;Canonical URL&gt;</p>\n"
+        "    <p>To cite an individual entry, use the citation on its page.</p>\n"
         "  </div>\n"
         "</div>\n\n"
         "<div class=\"dataset-kpis\">\n"
@@ -293,7 +297,8 @@ def main() -> int:
         "</div>\n\n"
         "<div class=\"dataset-collection-grid\">\n" + "\n".join(cards) + "\n</div>\n"
     )
-    write(DATASETS_DIR / "index.md", landing)
+    if not preserve_landing:
+        write(landing_path, landing)
 
     # /datasets/search/ (client-side, powered by manifest.json)
     search_page = (
@@ -524,7 +529,7 @@ def main() -> int:
             "      <h2>License &amp; citation</h2>\n"
             "      <p>Creator: <strong>Dzmitryi Kharlanau</strong> (SAP Lead).</p>\n"
             f"      <p>License: <a href=\"{DATA_LICENSE_URL}\" target=\"_blank\" rel=\"noopener noreferrer\">{DATA_LICENSE_NAME}</a> (non-commercial only, attribution with source link required).</p>\n"
-            f"      <p>Concept DOI: <a href=\"https://doi.org/{DATASET_CONCEPT_DOI}\" target=\"_blank\" rel=\"noopener noreferrer\">{DATASET_CONCEPT_DOI}</a></p>\n"
+            "      <p>Browse the <a href=\"/datasets/\">current Dataset Bytes catalog</a>. For an individual record, use its own entry citation.</p>\n"
             f"      <p>Details: <a href=\"{DATA_LEGAL_URL}\">{DATA_LEGAL_URL}</a></p>\n"
             "      <p><a class=\"link-arrow\" href=\"https://www.linkedin.com/in/dkharlanau\" target=\"_blank\" rel=\"noopener noreferrer\">LinkedIn</a></p>\n"
             "    </div>\n"
@@ -604,9 +609,8 @@ def main() -> int:
             "      <h2>License &amp; citation</h2>\n"
             "      <p>Creator: <strong>Dzmitryi Kharlanau</strong> (SAP Lead).</p>\n"
             f"      <p>License: <a href=\"{DATA_LICENSE_URL}\" target=\"_blank\" rel=\"noopener noreferrer\">{DATA_LICENSE_NAME}</a> (non-commercial only, attribution with source link required).</p>\n"
-            f"      <p>Concept DOI: <a href=\"https://doi.org/{DATASET_CONCEPT_DOI}\" target=\"_blank\" rel=\"noopener noreferrer\">{DATASET_CONCEPT_DOI}</a></p>\n"
+            "      <p>Browse the <a href=\"/datasets/\">current Dataset Bytes catalog</a>. For an individual record, use its own entry citation.</p>\n"
             f"      <p>Details: <a href=\"{DATA_LEGAL_URL}\">{DATA_LEGAL_URL}</a></p>\n"
-            f"      <p>Suggested citation: Dzmitryi Kharlanau. “&lt;Title&gt;” (dataset bytes). {DATA_LICENSE_NAME}. DOI: {DATASET_CONCEPT_DOI}. &lt;Canonical URL&gt;</p>\n"
             "      <p><a class=\"link-arrow\" href=\"https://www.linkedin.com/in/dkharlanau\" target=\"_blank\" rel=\"noopener noreferrer\">LinkedIn</a></p>\n"
             "    </div>\n"
             "    <div class=\"neub-card\">\n"
@@ -669,12 +673,11 @@ def main() -> int:
                 "  <div class=\"neub-card\">\n"
                 "    <h2>License &amp; citation</h2>\n"
                 "    <p>Creator: <strong>Dzmitryi Kharlanau</strong> (SAP Lead).</p>\n"
-                f"    <p>Canonical: <a href=\"{esc(raw_url)}\">{esc(raw_url)}</a></p>\n"
+                f"    <p>Canonical: <a href=\"{esc(page_url)}\">{esc(page_url)}</a></p>\n"
                 f"    <p>License: <a href=\"{DATA_LICENSE_URL}\" target=\"_blank\" rel=\"noopener noreferrer\">{DATA_LICENSE_NAME}</a> (non-commercial only, attribution with source link required).</p>\n"
-                f"    <p>Concept DOI: <a href=\"https://doi.org/{DATASET_CONCEPT_DOI}\" target=\"_blank\" rel=\"noopener noreferrer\">{DATASET_CONCEPT_DOI}</a></p>\n"
-                f"    <p>Version DOI (`v1.0.0`): <a href=\"https://doi.org/{DATASET_VERSION_DOI}\" target=\"_blank\" rel=\"noopener noreferrer\">{DATASET_VERSION_DOI}</a></p>\n"
+                "    <p>Collection: <a href=\"/datasets/\">Dataset Bytes catalog</a></p>\n"
                 f"    <p>Repository: <a href=\"{DATASET_REPO_URL}\" target=\"_blank\" rel=\"noopener noreferrer\">{DATASET_REPO_URL}</a></p>\n"
-                f"    <p>Suggested citation: Dzmitryi Kharlanau. “{esc(title)}” (dataset bytes). {DATA_LICENSE_NAME}. DOI: {DATASET_CONCEPT_DOI}. {esc(raw_url)}</p>\n"
+                f"    <p>Suggested citation: Dzmitryi Kharlanau. “{esc(title)}” (dataset bytes). {DATA_LICENSE_NAME}. {esc(page_url)}</p>\n"
                 f"    <p>Details: <a href=\"{DATA_LEGAL_URL}\">{DATA_LEGAL_URL}</a></p>\n"
                 "    <p><a class=\"link-arrow\" href=\"https://www.linkedin.com/in/dkharlanau\" target=\"_blank\" rel=\"noopener noreferrer\">LinkedIn</a></p>\n"
                 "  </div>\n"
@@ -713,4 +716,7 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    parser = argparse.ArgumentParser(description="Generate dataset pages from the manifest.")
+    parser.add_argument("--preserve-landing", action="store_true", help="Leave datasets/index.md unchanged.")
+    args = parser.parse_args()
+    raise SystemExit(main(preserve_landing=args.preserve_landing))
