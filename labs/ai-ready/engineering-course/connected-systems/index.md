@@ -425,7 +425,24 @@ Before running the model, read the six public cases. Predict whether two queries
 
 The encoder receives only the query text and authorized chunks, not the reference IDs. Flat retrieval uses one query and returns two IDs. Split retrieval uses two queries, takes one result from each and deduplicates. Both have the same maximum of two output passages, not necessarily the same token budget; split performs twice as many query encodings. Compare the two outputs using the required set. A negative case receives null for completeness rather than an automatic success from the empty set; inspect its returned IDs separately. No relevance threshold or answer-generation stage is present.
 
-Observed locally on 3 December 2026 with Python 3.13.5: five unit tests passed, covering a gain, a loss from duplicate slots, invalid plans, forbidden or malformed ranking IDs and unsupported queries. Replacing all-required coverage with any-hit coverage caused one test failure. These are scripted rankings. The learned run is configured in the existing CPU workflow but its results have not yet been observed. Local Transformers is unavailable.
+Observed locally on 3 December 2026 with Python 3.13.5: five unit tests passed, covering a gain, a loss from duplicate slots, invalid plans, forbidden or malformed ranking IDs and unsupported queries. Replacing all-required coverage with any-hit coverage caused one test failure. These are scripted rankings. Local Transformers is unavailable; the hosted run provides the learned evidence below.
+
+**Observed learned result.** The [CPU workflow run 47231073867](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47231073867) on revision `ba2fa263d365329da742a8448b50bc17d5c566a4` used PyTorch 2.10.0+cpu, Transformers 4.57.4 and huggingface_hub 0.36.2. Download its pretrained-evidence artifact and inspect split-query-report.json. An independent read of the ZIP verified its SHA-256 (f24e2aa86a8c82255a93f88eb6c10ca163507c6d3a19655d902f14addc2e503e), the fixture digest, the model identity and all 12 completeness fields against the separately frozen labels.
+
+| Case | Flat complete | Split complete | What changed |
+| --- | --- | --- | --- |
+| S1 | No | Yes | ACCESS replaces an unrelated missing-record passage. |
+| S2 | Yes | Yes | Both approaches find the two missing-record passages. |
+| S3 | No | Yes | ACCESS replaces the unrelated missing-record passage. |
+| S4 | Yes | Yes | Both find the required pair; only order changes. |
+| N3 | Not applicable | Not applicable | Both return unsupported evidence; split repeats ACCESS. |
+| N4 | Not applicable | Not applicable | Both return unsupported evidence; split repeats COMPARE. |
+
+Complete@2 changes from 2/4 to 4/4: two gains, zero losses and two unchanged positive cases. Both methods return candidates for both unsupported cases. Split uses 12 query encodings instead of six across the six cases, and returns ten unique-per-case passages instead of twelve. This is counted work, not measured latency, model token cost or answer quality. The receipt contains selected IDs, not the full score distribution, so it cannot establish a calibrated relevance threshold.
+
+Notice that both gains recover the same permission rule. The improvement is not four independent demonstrations of general semantic search quality. The rule already has a known dependency in this fictional process: an explicit authorized lookup of ACCESS is another valid design. Keep the split approach as a candidate for free-form questions, not as a production replacement for exact policy lookup.
+
+**Independent check:** without calling compare from the probe, count how many required IDs are absent from each returned set. The expected positive missing-count vectors in case order S1–S4 are flat [1, 0, 1, 0] and split [0, 0, 0, 0]. For N3 and N4, require null completeness and record whether candidates were emitted. As a break/fix exercise, replace ACCESS in the saved S1 split result with MISSING@2#2, and verify that your independent grader rejects the still-true completeness flag. Restore the receipt before continuing. This tests the grader, not the model.
 
 **Your decision:** report gains, losses and unchanged cases from the JSON, not only the total. If both plans fail on a required policy, inspect the corresponding search before increasing the output depth. If the split plan loses because both slots select one chunk, do not silently add a third slot: that changes the comparison. If a negative query still returns a candidate, the application needs a separate evidence-support or abstention check. An authorized exact policy lookup remains preferable where the dependency is already known.
 
