@@ -71,21 +71,29 @@ The [MCP maintainers' release guidance, 11 November 2026](https://blog.modelcont
 
 Observed source audit at a4239c7: mcp_wire.py is a teaching subset with tools capability only; mcp_modern_probe.py uses SDK 2.3.0 for list_tools and allowed/denied call_tool cases. Neither contains the Skills extension identifier or its list/get/directory methods. Prior stdio receipts therefore do not prove skill discovery or activation interoperability.
 
-**Reproduce the byte check.** With Python 3.10+ (macOS: python3; Windows: py -3), save the two supporting files from the beta specification's Worked Example (PDF processing), using UTF-8 and the stated final LF. Run the following from their directory:
+**Reproduce the byte check.** With Python 3.10+ (macOS: python3; Windows: py -3), save the two supporting files from the beta specification's [Example Message Flow](https://skills.extensions.modelcontextprotocol.io/specification/beta/skills#example-message-flow) (PDF processing), using UTF-8 and the stated final LF. Run the following from their directory:
 
 ~~~python
 from hashlib import sha256
 from pathlib import Path
 
-for name, size in [("invoice.md", 29), ("purchase-order.md", 35)]:
+manifest = {
+    "invoice.md": (29, "61f4ea6d2c75fde1b4977219e7e3107d491c3c26aefb6686e84d6281c088d9ee"),
+    "purchase-order.md": (35, "f2ff774b1737ff3dec81c47946f9976f18a1a9f69dda0a81f22eabd95173c158"),
+}
+ok = True
+for name, expected in manifest.items():
     raw = Path(name).read_bytes()
-    print(name, len(raw), sha256(raw).hexdigest())
-    assert len(raw) == size
+    actual = (len(raw), sha256(raw).hexdigest())
+    match = actual == expected
+    print(name, actual[0], "MATCH" if match else "REJECT")
+    ok = ok and match
+raise SystemExit(0 if ok else 1)
 ~~~
 
-Compare each digest with the corresponding manifest entry in that same example, not a different listing earlier in the specification. Actual local Python 3.13.5 replay on 4 December: both lengths (29 and 35) and both SHA-256 digests match. First comparison against a digest from a different illustrative listing failed; pairing the correct example and manifest resolved it. Converting LF to CRLF produced 33 and 39 bytes and two mismatched hashes; both original entries rejected. Computing fresh digests for the changed bytes makes new entries, not evidence of original approval. This is a local byte-level check, not an MCP execution or an extension conformance test.
+Compare each digest with the corresponding manifest entry in that same example, not a different listing earlier in the specification. Actual local Python 3.13.5 replay on 4 December: both lengths (29 and 35) and both SHA-256 digests match. First comparison against a digest from a different illustrative listing failed; pairing the correct example and manifest resolved it. Converting LF to CRLF produced 33 and 39 bytes and two mismatched hashes; both original entries rejected. A same-size mutation (replace the first hash character in each Markdown file with an exclamation mark) also rejected both entries, despite unchanged lengths. The exact embedded program returned 0, 1, 1, 0 for original, CRLF, same-size mutation and restored bytes. Computing fresh digests for the changed bytes makes new entries, not evidence of original approval. This is a local byte-level check, not an MCP execution or an extension conformance test.
 
-Predict before running: does changing line endings preserve approval? Break/fix: compare the changed bytes against the original manifest, then restore the exact bytes. Transfer: a supplier-invoice skill gains a new executable helper after review. Decide whether to load it, retain the original manifest and explain in English why a fresh digest cannot substitute for trust or permission. Hint: distinguish identity, byte integrity and authority. Solution: reject the changed file set under the old approval; establish the trusted origin, review the new version and separately enforce the execution policy. Acceptance: both original comparisons match, both line-ending mutations fail and the learner identifies who owns each decision.
+Predict before running: does changing line endings preserve approval? Break/fix: compare the changed bytes against the original manifest, then restore the exact bytes. Transfer: a supplier-invoice skill gains a new executable helper after review. Decide whether to load it, retain the original manifest and explain in English why a fresh digest cannot substitute for trust or permission. Hint: distinguish identity, byte integrity and authority. Solution: reject the changed file set under the old approval; establish the trusted origin, review the new version and separately enforce the execution policy. Acceptance: both original comparisons match, both line-ending and same-size mutations fail and the learner identifies who owns each decision.
 
 Decision: include this as an optional review candidate in the existing noindex register only. Defer a real Skills extension client/server lab until an independently tested compatible implementation is available; do not infer extension support from the base SDK version. The next practical gate is a raw discovery/read trace, manifest drift and host refusal test with separately retained approval evidence. Local SDK unavailable; no provider key, live extension call or independent language labels. Full checkout remains DNS-blocked. No new route, generator, publication metadata, or learner status change.
 
