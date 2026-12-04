@@ -135,6 +135,17 @@ jobs:
           python -m pip freeze > "$RUNNER_TEMP/mcp-evidence/dependencies.txt"
           python mcp_structured.py --self-test 2>&1 | tee "$RUNNER_TEMP/mcp-evidence/structured-tests.log"
           timeout 60s python mcp_structured.py > "$RUNNER_TEMP/mcp-evidence/structured-report.json"
+      - name: Probe modern and legacy compatibility in isolated SDK v2 environment
+        run: |
+          python mcp_modern_probe.py --self-test 2>&1 | tee "$RUNNER_TEMP/mcp-evidence/modern-tests.log"
+          python -m venv "$RUNNER_TEMP/modern-mcp"
+          modern="$RUNNER_TEMP/modern-mcp/bin/python"
+          mkdir -p "$RUNNER_TEMP/modern-wheel"
+          "$modern" -m pip download --only-binary=:all: --no-deps --dest "$RUNNER_TEMP/modern-wheel" 'mcp==2.3.0'
+          (cd "$RUNNER_TEMP/modern-wheel" && echo "dd0c44c089d16453e8ae31a3877a0054d7a2314caaa81f5e0541b9b1734b2377  mcp-2.3.0-py3-none-any.whl" | sha256sum -c -)
+          "$modern" -m pip install --only-binary=:all: "$RUNNER_TEMP/modern-wheel/mcp-2.3.0-py3-none-any.whl"
+          "$modern" -m pip freeze > "$RUNNER_TEMP/mcp-evidence/modern-dependencies.txt"
+          timeout 60s "$modern" mcp_modern_probe.py > "$RUNNER_TEMP/mcp-evidence/modern-report.json"
       - name: Retain interoperability evidence
         if: always()
         uses: actions/upload-artifact@v4

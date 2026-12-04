@@ -806,6 +806,46 @@ A version mismatch is not a missing field. Check required metadata before select
 Explain in English why a new worker can process a modern request and why it still needs a trusted identity to read a quotation. Decide whether to keep a legacy adapter for existing clients or use a modern SDK when every client supports it. Do not rewrite a stable integration merely because the standard changed; first prove the required version and test the actual SDK/transport path.
 
 
+#### Test both protocol eras with the same SDK
+
+Your new client connects to a partner's older server and reports a successful read. Did it actually use the modern protocol, or did it fall back? A correct business value cannot answer that question.
+
+The [Python SDK 2.3.0 release](https://pypi.org/project/mcp/2.3.0/) (2 October 2026) supports the v2 API. The [client version modes](https://py.sdk.modelcontextprotocol.io/protocol-versions/) and [stdio transport](https://py.sdk.modelcontextprotocol.io/client/transports/) explain how it connects; checked 4 December 2026. Version selection is SDK behavior built on the protocol's [compatibility rules](https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning). Auto mode probes and can fall back; legacy mode intentionally uses the handshake. A modern version pin, in contrast, can set the local version without probing. Reading the pinned value alone is not proof that the server supports it.
+
+Download [mcp_modern_probe.py](../mcp_modern_probe.py) and [mcp_wire.py](../mcp_wire.py) from the same revision. The probe launches a fresh subprocess for each row, lists the tools, reads fictional record 100 and attempts to read denied record 500. The modern SDK server has exactly one allowed record; the earlier teaching server has a larger fixed scope. Only the shared allowed/denied cases are compared. No external service, model or credentials are required.
+
+~~~text
+SDK client -> stdio -> dual-era SDK server or legacy teaching server
+           <- normalized tool results and observed SDK protocol version
+reviewer   -> compare version + tool list + evidence + denial contract
+~~~
+
+Use Python 3.12 in a separate environment so the original SDK 1.30.0 lab remains reproducible. On macOS:
+
+~~~bash
+python3 -m venv .venv-modern
+.venv-modern/bin/python -m pip install mcp==2.3.0
+.venv-modern/bin/python mcp_modern_probe.py --self-test
+.venv-modern/bin/python mcp_modern_probe.py
+~~~
+
+On Windows, use py -3.12 -m venv .venv-modern, followed by .venv-modern\Scripts\python.exe for each subsequent command.
+
+Predict the following outcomes before execution. These are **acceptance criteria, not observed SDK results**. The local policy and receipt-grader tests passed on Python 3.13.5 (four test methods); the SDK itself could not be installed in the editorial environment. The candidate CI step uses the published wheel checksum and retains the dependency list and report.
+
+| Server | Client mode | Expected version | Expected read 100 / 500 |
+| --- | --- | --- | --- |
+| SDK v2 | auto | 2026-07-28 | evidence / denied |
+| SDK v2 | legacy | 2025-11-25 | evidence / denied |
+| Legacy teaching server | auto | 2025-11-25 | evidence / denied |
+
+The successful report must have three rows and gate=true. A missing row, wrong version, changed record, exposed structured data on denial or generic crash instead of the expected denial fails the grader. The exact error text is a local regression contract, not an MCP requirement; the SDK's [handling errors guide](https://py.sdk.modelcontextprotocol.io/servers/handling-errors/) explains the difference between a deliberate ToolError and an unexpected exception. The probe uses normalized SDK properties, not a raw frame capture. It does not certify the complete server, authenticate identities, or test HTTP.
+
+**Break/fix:** change the expected version for the legacy-auto row to modern in a disposable test result. The grader must reject it even when the returned business record is unchanged. Then remove the scope check in the modern server, predict which row will fail, and restore it. Do not claim the SDK experiment passed unless the actual three-row run passes.
+
+**Transfer:** a warehouse tool must remain available while one consumer still uses legacy MCP. Design a migration acceptance matrix with allowed and forbidden plant IDs and one unsupported protocol scenario. Hint: track the observed version separately from the business verdict. Reference solution: compare the common tool surface and permitted values on each supported version; reject unexpected fallback when a consumer needs a modern-only capability. Test denied reads on every supported path, keep trusted authorization independent of negotiation, and retire the legacy path only after consumer evidence supports that decision. Explain in English why a version pin does not replace an interoperability test.
+
+
 A skill describes a reusable method, for example: identify the requested record, call the permitted reader, classify missing evidence, compare exact values in code, and escalate when no conclusion is justified. Repository instructions such as AGENTS.md can give coding agents conventions; they are not a universal skill format. A host decides how skills are discovered and loaded.
 
 Try a skill experiment with an approved host: use the same six cases with the skill disabled and enabled, log actual discovery and calls, and score evidence and denial behavior using module 3. A better explanation with the wrong record must still fail. If no host is available, write the procedure and evaluate a scripted planner, labeling it as such. Do not report a skill's effectiveness without running that comparison.
