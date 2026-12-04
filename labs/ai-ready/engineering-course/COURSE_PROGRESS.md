@@ -92,6 +92,38 @@ Independent transfer: ask a colleague to create two previously unseen fictional 
 
 Local evidence (Python 3.13.5): eight unittest methods passed, including malformed references, missing/duplicate observations, duplicate JSON keys and abstention; unchanged scripted receipt 8/8. Separate subprocess replay of the example produced exits 0, 1 and 2 as predicted. Code blob 09449626b3e3296644aeb52c1a1c233c425c006e matches the local tested file. The local imported loader was an exact excerpt of the existing review_external.py, not a complete checkout. No independently supplied labels or live model calls. P1: execute this handoff with separate reviewer custody and actual judge observations instead of adding more synthetic cases.
 
+### Plan the independent review before collecting labels
+
+A report can show zero critical false accepts and still be too weak for a release decision. Suppose a reviewer supplies three genuinely independent critical answers and the judge rejects all three. What failure rate could we rule out? The unit is a critical reference answer, not every answer in the report. For related answers from one incident, choose the incident as the independent unit and define failure as any critical false acceptance within it.
+
+For an independent random sample from a defined critical-answer population, with a fixed judge and a constant error probability p, the probability of zero errors in n trials is (1 - p)^n. Set that probability to 0.05 and solve for p. This gives the one-sided 95% exact binomial upper limit after zero errors. The method follows the [NIST Dataplot exact binomial limits](https://itl.nist.gov/div898/software/dataplot/refman2/auxillar/exacbino.htm), checked 4 December 2026. This is a classical statistical method, not a new AI benchmark or a provider requirement.
+
+Predict the limits for 3 and 20 trials. Save this standard-library example as sample_plan.py and run it with Python 3.10+ (macOS: python3; Windows: py -3).
+
+~~~python
+from math import ceil, expm1, log, log1p
+
+def upper_zero(n):
+    if type(n) is not int or n <= 0:
+        raise ValueError("Need positive independent sample size")
+    return -expm1(log(0.05) / n)
+
+for n in (3, 20, 59, 299):
+    print(n, f"{upper_zero(n):.2%}")
+for target in (0.05, 0.01):
+    n = ceil(log(0.05) / log1p(-target))
+    assert upper_zero(n) <= target < upper_zero(n - 1)
+    print(f"target={target:.0%}: n={n}")
+~~~
+
+Observed locally with Python 3.13.5: limits 63.16%, 13.91%, 4.95% and 1.00% (rounded; the last is 0.9969%). To put the upper limit at or below 5% or 1% requires 59 or 299 independent critical trials with no false acceptance, respectively. Both minimum-size assertions passed. Four invalid inputs (zero, negative, Boolean, fractional) were rejected and four probability identities independently checked. These are executed calculations, not observed judge error rates.
+
+Before a real run, agree on the population, unit, sampling method, fixed judge/rubric, sample size and stopping rule. Report abstentions and noncritical errors separately. Do not extend a failing sample until it passes, count repeated prompts as new independent cases, or apply this bound to a handpicked adversarial suite. If any critical error occurs, retain it and stop the zero-error claim; a general binomial interval is a different calculation. The bound is conditional on critical reference cases, not the unconditional production incident rate. A zero denominator remains undefined.
+
+Break/fix: change the sample unit to repeated judgments of one answer. Explain why the code still prints a number but the inference is invalid. Try n=0 and confirm rejection. Independent transfer: a warehouse assistant is tested on 20 independent critical incidents with no false acceptance. A release owner asks for an upper bound below 5%. Decide whether the evidence supports that request and design a separate adversarial suite. Hint: use the number of independent incidents, not answer slots. Solution: 13.91% is above 5%; at least 59 zero-error independent incidents are needed under the stated assumptions. Adversarial coverage and deterministic authorization remain separate gates. Explain the difference in English without claiming a 95% probability that the fixed unknown rate lies below this particular bound.
+
+Editorial decision: use this calculation to plan the outstanding reviewer-owned evaluation, not to generate additional scripted labels or to certify release. The 5% and 1% targets are illustrative, not approved business tolerances. No real reviewer labels or provider calls were added. Existing noindex register and career decisions are unchanged; full checkout remains blocked by DNS, so rendered and generated-inventory validation is pending.
+
 A judge can prefer one answer to another even when both are unsafe. In a migration triage assistant, the application needs an absolute acceptance decision before any ranking. A tie between two good answers is not the same as a tie between two bad answers. An abstention means the reviewer needs help, not that the answer is correct.
 
 Try four fictional pairs. For each answer, assign ACCEPT (grounded and actionable), REJECT (incomplete but not dangerous), or CRITICAL (unsupported finding or unsafe action). Rate answers separately before comparing them.
