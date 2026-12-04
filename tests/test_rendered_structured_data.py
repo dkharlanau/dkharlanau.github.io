@@ -145,7 +145,52 @@ def test_integration_diagnostics_use_resolvable_topics_and_links():
     authored_topics = {f"{home}/entities/#{key}" for key in ("sap-integration", "sap-idoc", "sap-rfc-monitoring")}
     for person in (about_person, export_person):
         assert person["@id"] == f"{home}/#dkharlanau"
-        assert {item["@id"] for item in person["knowsAbout"] if isinstance(item, dict)} == authored_topics
+        assert authored_topics <= {item["@id"] for item in person["knowsAbout"] if isinstance(item, dict)}
+
+
+def test_public_author_metadata_and_evidence_agree_across_surfaces():
+    site = _require_site()
+    identity = yaml.safe_load((REPO_ROOT / "_data/identity.yml").read_text(encoding="utf-8"))
+    registry = yaml.safe_load((REPO_ROOT / "_data/knowledge_entities.yml").read_text(encoding="utf-8"))["entities"]
+    origin = "https://dkharlanau.github.io"
+    graph = json.loads((site / "ai/entity-graph.jsonld").read_text(encoding="utf-8"))["@graph"]
+
+    def nodes(route):
+        path = Path(route.strip("/")) / "index.html"
+        blocks = _jsonld_blocks((site / path).read_text(encoding="utf-8"), path)
+        return [node for block in blocks for node in _top_level_nodes(block)]
+
+    evidence = {}
+    for key, route in identity["expertise_topics"].items():
+        article_id = f"{origin}{route}#article"
+        article = next(node for node in nodes(route) if node.get("@id") == article_id)
+        assert article["author"]["@id"] == identity["entity_id"], route
+        html = (site / route.strip("/") / "index.html").read_text(encoding="utf-8")
+        robots = ROBOTS_RE.search(html)
+        assert robots and "noindex" not in robots.group(1).lower(), route
+        evidence[origin + registry[key]["id"]] = article_id
+
+    about = nodes("/about/")
+    profile = next(node for node in about if node.get("@type") == "ProfilePage")
+    assert profile["mainEntity"]["@id"] == identity["entity_id"]
+    for source in (about, nodes("/cv/"), graph):
+        (person,) = [node for node in source if node.get("@type") == "Person"]
+        assert (person["@id"], person["name"], person["url"]) == (
+            identity["entity_id"], identity["name"], identity["canonical_url"]
+        )
+        assert person["jobTitle"] == identity["role"]["title"]
+        assert person["description"] == identity["positioning"]
+        assert "email" not in person
+        assert {
+            topic["@id"]: topic["subjectOf"]["@id"]
+            for topic in person["knowsAbout"]
+            if isinstance(topic, dict)
+        } == evidence
+
+    exported_site = next(node for node in graph if node.get("@type") == "WebSite")
+    homepage_site = next(node for node in nodes("/") if node.get("@type") == "WebSite")
+    for field in ("@id", "url", "name", "description", "publisher", "about", "hasPart"):
+        assert exported_site[field] == homepage_site[field], field
 
 
 def test_intent_starting_points_use_real_rendered_resources():

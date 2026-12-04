@@ -2,9 +2,10 @@
   {% for label in include.labels %}
     {{ label | jsonify }}{% unless forloop.last %},{% endunless %}
   {% endfor %}
-  {% for key in site.data.identity.expertise_topics %}
+  {% for entry in site.data.identity.expertise_topics %}
+    {% assign key = entry[0] %}
     {% assign topic = site.data.knowledge_entities.entities[key] %}
     {% if include.labels.size > 0 or forloop.index > 1 %},{% endif %}
-    {"@id": {{ topic.id | absolute_url | jsonify }}}
+    {"@id": {{ topic.id | absolute_url | jsonify }}, "subjectOf": {"@id": {{ entry[1] | absolute_url | append: '#article' | jsonify }}}}
   {% endfor %}
 ]

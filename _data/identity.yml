@@ -5,13 +5,16 @@ role:
   title: Lead SAP Consultant
   organization: EPAM Systems
   organization_url: https://www.epam.com
-positioning: Personal SAP & AI Lab — Logistics, Integration, Master Data, Enterprise Engineering and AI Agents
+positioning: Dzmitryi Kharlanau is a lead SAP consultant and systems analyst working on S/4HANA logistics, master data governance and integration. He writes about diagnosing interface failures and evaluating AI agents for SAP support.
 site_purpose: Personal knowledge base, engineering lab, and technology research.
 commercial_boundary: This website publishes technical material for learning and research. It does not offer independent commercial consulting.
 expertise_topics:
-  - sap-integration
-  - sap-idoc
-  - sap-rfc-monitoring
+  sap-sales: /atlas/concepts/order-to-cash/
+  sap-mdg: /labs/enterprise-context/mdg/replication/
+  sap-integration: /labs/enterprise-context/integration-operations/
+  sap-idoc: /atlas/diagnostics/sap-idoc-diagnostics/
+  sap-rfc-monitoring: /atlas/diagnostics/sap-qrfc-trfc-diagnostics/
+  ai-architecture: /atlas/ai-operations/ai-agent-for-sap-support/
 scope:
   - "SAP Logistics: SD, MM, O2C, P2P and cross-functional logistics"
   - "SAP Integration: IDoc, APIs, OData, events and interface operations"
@@ -30,7 +33,7 @@ profiles:
   accredible: https://www.credential.net/profile/dzmitryikharlanau546809/wallet
   google_partner_skills: https://partner.skills.google/public_profiles/7e34cf52-f611-49ca-b1e5-6ca810783f08
   x: https://x.com/dkharlanau
-updated_at: 2026-12-03
+updated_at: 2026-12-04
 notes:
   - This file is the canonical public positioning layer for HTML, machine-readable profile surfaces, and retrieval guidance.
   - Employment at EPAM Systems is professional identity context. This website is personal and independent and does not offer commercial consulting services.

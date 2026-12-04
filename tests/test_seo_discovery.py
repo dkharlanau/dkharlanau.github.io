@@ -372,12 +372,20 @@ def test_structured_data_include_exists():
 
 def _clean_jekyll_json_block(block: str) -> str:
     """Remove Jekyll/Liquid markup so the result is valid-ish JSON for testing."""
-    clean = block
+    include = re.compile(r'{%\s*include\s+([\w./-]+)[^%]*%}')
+
+    def expand_include(match):
+        partial = (REPO_ROOT / "_includes" / match[1]).read_text(encoding="utf-8")
+        return include.sub(expand_include, partial)
+
+    clean = include.sub(expand_include, block)
 
     # Remove comments and silent tags that produce no output.
     clean = re.sub(r'{%\s*comment\s*%}.*?{%\s*endcomment\s*%}', '', clean, flags=re.DOTALL)
     clean = re.sub(r'{%\s*assign\s+.*?%}', '', clean)
     clean = re.sub(r'{%\s*capture\s+.*?%}.*?{%\s*endcapture\s*%}', '', clean, flags=re.DOTALL)
+    # Each loop body is sampled once, so its only item is also the last.
+    clean = re.sub(r'{%\s*unless\s+forloop\.last\s*%}\s*,\s*{%\s*endunless\s*%}', '', clean)
     clean = re.sub(
         r'{%\s*unless\s+first_eligible_related\s*%}.*?{%\s*endunless\s*%}',
         '',

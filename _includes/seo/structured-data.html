@@ -217,11 +217,11 @@ Rules:
   "mainEntity": {
     "@id": "{{ author_id }}"
   },
-  "hasPart": [
-    {"@id": "{{ '/ai/' | absolute_url }}#webpage"},
-    {"@id": "{{ '/services/' | absolute_url }}#webpage"},
-    {"@id": "{{ '/notes/' | absolute_url }}#webpage"},
-    {"@id": "{{ '/datasets/' | absolute_url }}#webpage"}
+  "relatedLink": [
+    {{ '/cv/' | absolute_url | jsonify }},
+    {{ '/research/' | absolute_url | jsonify }},
+    {{ '/publications/' | absolute_url | jsonify }},
+    {{ '/certifications/' | absolute_url | jsonify }}
   ],
   {% endif %}
   "author": {
@@ -390,31 +390,20 @@ Rules:
 {% comment %} ProfilePage entities {% endcomment %}
 {% if page_type == 'ProfilePage' %}
 {% assign author_scope = resume.schema.knowsAbout | default: resume.skills | slice: 0, 25 %}
-{% capture author_topics %}{% include seo/author-topics.html labels=author_scope %}{% endcapture %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "@id": "{{ author_id }}",
-  "name": {{ resume.name | jsonify }},
-  "url": "{{ canonical_url }}",
+  {% include seo/person-identity.html labels=author_scope %},
   "mainEntityOfPage": "{{ canonical_url }}",
   "image": {{ resume.image | jsonify }},
-  "jobTitle": {{ resume.headline | jsonify }},
-  "description": {{ resume.summary | jsonify }},
   "worksFor": {
     "@id": "{{ organization_id }}"
   },
   "sameAs": {{ resume.schema.sameAs | jsonify }},
-  "knowsAbout": {{ author_topics }},
   "alumniOf": {{ resume.schema.alumniOf | jsonify }},
   "subjectOf": [
-    {"@id": "{{ '/ai/' | absolute_url }}#webpage"},
-    {"@id": "{{ '/services/' | absolute_url }}#webpage"},
-    {"@id": "{{ '/notes/' | absolute_url }}#webpage"},
-    {"@id": "{{ '/datasets/' | absolute_url }}#webpage"},
-    {"@id": "https://dkharlanau.github.io/llms.txt#document"},
-    {"@id": "https://dkharlanau.github.io/ai/profile-audit.json#document"}
+    {"@id": "{{ '/cv/' | absolute_url }}#webpage"},
+    {"@id": "{{ '/ai/identity.json' | absolute_url }}#document"}
   ]{% if resume.schema.hasCredential %},
   "hasCredential": {{ resume.schema.hasCredential | jsonify }}{% endif %}
 }

@@ -1,11 +1,12 @@
 ---
 layout: default
 title: "About the author | Dzmitryi Kharlanau"
-description: "Dzmitryi Kharlanau writes about data, software design and applied AI, drawing on work in SAP logistics, integration and master data."
+seo_title: "Dzmitryi Kharlanau | SAP Consultant and Systems Analyst"
+description: "Dzmitryi Kharlanau is a lead SAP consultant and systems analyst. His publications cover S/4HANA logistics, integration, master data governance and applied AI."
 permalink: /about/
 last_modified_at: 2026-12-03
 content_updated_at: 2026-12-03
-schema_updated_at: 2026-11-21
+schema_updated_at: 2026-12-04
 last_reviewed: 2026-10-05
 profile_page: true
 professional_record: true

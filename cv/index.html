@@ -1,9 +1,10 @@
 ---
 layout: default
 title: "Dzmitryi Kharlanau — Lead SAP Consultant | CV"
-description: "Career history of Dzmitryi Kharlanau in logistics, data governance, integration and automation, spanning SAP S/4HANA, automotive supply and retail."
+description: "Dzmitryi Kharlanau’s CV covers SAP SD and MM, automotive logistics, master data governance and integration, with ABAP and Python for migration checks."
 permalink: /cv/
 last_modified_at: 2026-12-03
+schema_updated_at: 2026-12-04
 professional_record: true
 hide_global_cta: true
 hide_site_share: true
@@ -50,11 +51,6 @@ hide_site_share: true
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "@id": "{{ '/' | absolute_url }}#dkharlanau",
-  "name": {{ resume.name | jsonify }},
-  "jobTitle": {{ site.data.identity.role.title | jsonify }},
-  "url": {{ resume.contact.site | jsonify }},
   "image": {{ '/assets/img/DzmitryiKharlanau.png' | absolute_url | jsonify }},
   "worksFor": {
     "@type": "Organization",
@@ -72,15 +68,12 @@ hide_site_share: true
     }
   ],
   {% endif %}
-  {% if resume.contact.email %}
-  "email": {{ resume.contact.email | prepend: 'mailto:' | jsonify }},
-  {% endif %}
   {% if primary_education.school %}
   "alumniOf": {
     "@type": "EducationalOrganization",
     "name": {{ primary_education.school | jsonify }}
   },
   {% endif %}
-  "knowsAbout": {{ knowledge_topics | jsonify }}
+  {% include seo/person-identity.html labels=knowledge_topics %}
 }
 </script>

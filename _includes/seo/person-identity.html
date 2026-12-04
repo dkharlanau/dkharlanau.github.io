@@ -1,0 +1,8 @@
+{% assign person = site.data.identity -%}
+"@type": "Person",
+"@id": {{ person.entity_id | jsonify }},
+"name": {{ person.name | jsonify }},
+"url": {{ person.canonical_url | jsonify }},
+"jobTitle": {{ person.role.title | jsonify }},
+"description": {{ person.positioning | jsonify }},
+"knowsAbout": {% include seo/author-topics.html labels=include.labels %}
