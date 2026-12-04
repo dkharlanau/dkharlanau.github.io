@@ -1196,6 +1196,67 @@ For a small development-only experiment, a versioned public fixture is simpler. 
 
 Sources checked 3 December 2026 UTC: [OpenAI evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) (living guidance), Python 3.13 [hashlib](https://docs.python.org/3.13/library/hashlib.html) and [secrets](https://docs.python.org/3.13/library/secrets.html). The receipt format and separate custody workflow are course-specific.
 
+#### 3.8.4 Optional lab — Let the reviewer own the test file
+
+A developer reports 100% accuracy on a migration test, but the runner includes the expected labels and silently drops a timed-out case. Even a well-designed prompt cannot repair that measurement. The reviewer needs to own both the denominator and the reference answers.
+
+Download [review_external.py](../review_external.py). Unlike the public diagnostic in 3.8, this tool accepts a separate labeled file. It does not contain the evaluation cases in the scoring function. The public unit tests are only examples.
+
+~~~text
+Reviewer: labeled cases + retained freeze receipt
+    -> prepare: ID and input fields only
+    -> candidate runner: one raw output per ID
+    -> reviewer: validate exact ID coverage, then grade against retained labels
+    -> gate: 0 all correct; 1 valid evaluation with failures; 2 invalid evaluation
+~~~
+
+The join uses the case ID, not the array position. A missing output is an invalid evaluation, not a smaller denominator. A runner should explicitly record an unfinished generation with ended=false. The reviewer does not accept a grade field from the candidate. Note that ended is still a claim from the runner unless independently observed.
+
+Save this public practice fixture as cases.json in a disposable directory outside the public repository:
+
+~~~json
+[
+  {"id":"X","source":1,"target":null,"expected":"INSUFFICIENT"},
+  {"id":"Y","source":1,"target":0,"expected":"MISMATCH"}
+]
+~~~
+
+Save the following **scripted** responses as outputs.json; they are not model responses:
+
+~~~json
+[
+  {"id":"Y","text":"MISMATCH","ended":true},
+  {"id":"X","text":"INSUFFICIENT","ended":true}
+]
+~~~
+
+Predict whether reversing the output order changes the score, whether an unfinished correct label passes, and what happens if the candidate omits X. Run on macOS/Linux with Python 3.10+ and no external dependency:
+
+~~~bash
+python3 review_external.py --self-test
+python3 review_external.py --cases cases.json > inputs.json
+python3 review_external.py --cases cases.json --outputs outputs.json
+~~~
+
+On Windows use py -3; in PowerShell 7 use Set-Content -Encoding utf8NoBOM if saving JSON from a string. Keep cases.json with the reviewer and give only inputs.json to the candidate. The script restricts file size to 256 KiB and rows to 1,000, checks the exact fields and types, rejects repeated JSON keys, and refuses missing, duplicate or foreign IDs. These are lab limits, not universal dataset standards.
+
+Observed locally under Python 3.13.5, 3 December local / 4 December UTC: four unit tests passed, the projected inputs omitted expected, the valid practice receipt scored 2/2 (exit 0), changing Y to MATCH scored 1/2 (exit 1), and an empty output array was rejected (exit 2). No model ran.
+
+**Break/fix:** in a disposable copy, replace the exact label equality with a test that the output belongs to the allowed label set. The wrong-label test must fail; restore the equality and rerun. This mutation caused one failing test in the observed run.
+
+**Independent transfer:** ask a reviewer to write six new synthetic cases with at least one missing value and both mismatch directions. Freeze the candidate, configuration and grader as in 3.8.3 before sharing only the projected inputs. Have the candidate produce raw text and completion state, not scores. Run the grader outside the candidate's directory. For these exact rules, also implement a deterministic baseline. A model is not justified merely because it matches that baseline.
+
+<details>
+<summary>Hints, solution and acceptance criteria — after attempting</summary>
+
+<p>Join by ID, require all six rows, and treat wrong, malformed and incomplete outputs as separate failures. The reviewer should retain the original labeled bytes, nonce and receipt; verify them after the run. For exact comparisons the baseline returns INSUFFICIENT if either value is missing, MATCH if both are equal, otherwise MISMATCH. Show six input rows without labels, six raw output rows, an unchanged score after reordering and a rejected missing row. Explain in English why a valid file and a passing score do not prove an independent execution. Tomorrow, repeat with invoice quantity flags rather than migration flags.</p>
+
+</details>
+
+Do not use this exact grader for open-ended explanations. A rubric, independent human judgments and source-level checks are needed there. A separate file does not prove blind custody, label correctness, runner identity or actual execution. The report explicitly leaves both blindness_verified and runtime_verified false. An independent reviewer must still perform the transfer exercise; no such reviewer or live model run is claimed here.
+
+Sources checked 3 December 2026 local time: [OpenAI evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) (living guidance) and [Python 3.13 JSON decoder](https://docs.python.org/3.13/library/json.html) (object_pairs_hook). The file schema, size limits and exit policy are course decisions.
+
 ### Read more
 
 - [System boundaries](/labs/ai-ready/system-boundaries/)

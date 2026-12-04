@@ -59,6 +59,9 @@ jobs:
           python freeze_eval.py --self-test 2>&1 | tee "$RUNNER_TEMP/course-evidence/freeze-tests.log"
           python freeze_eval.py > "$RUNNER_TEMP/course-evidence/freeze-report.json"
 
+      - name: Test reviewer-side external evaluation
+        run: python review_external.py --self-test 2>&1 | tee "$RUNNER_TEMP/course-evidence/external-review-tests.log"
+
       - name: Measure multi-passage retrieval and packing
         run: |
           python evidence_coverage.py --self-test 2>&1 | tee "$RUNNER_TEMP/course-evidence/coverage-tests.log"
