@@ -40,6 +40,14 @@ The synchronized HEAD 0e8b61f passed [Site CI 47319097741](https://github.com/dk
 
 P0: verify successor CI and current-main compatibility. P1: independent reviewer-controlled language evals and authorized provider-native inference. Section 3.8.5 now distinguishes exhaustive exact-rule coverage from language generalization. Human review and learner mastery remain unconfirmed.
 
+## Successor gate evidence — 4 December 2026
+
+At draft #569 HEAD [70d878d](https://github.com/dkharlanau/dkharlanau.github.io/commit/70d878d42698cfd446fc51a3f8db4c5ef69d2c3d), the optional AI factory lesson is already present. [Site CI 47341841739](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47341841739) passed: 859 Python tests, 43 skipped, Jekyll, rendered Markdown (1,589 HTML files, 15 fragile source patterns reported), 38 route/viewport combinations with no blocking layout failure, changed-content quality, links, SEO and Lab publication checks. [Course CI 47341841853](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47341841853) passed all three jobs; Career Factory and ARWP validation also passed. These are historical receipts, not live provider evaluation.
+
+The separate [Knowledge Publication Contract job](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47341841736/job/145071420803) failed with the same 25 route/field issues as [the pre-extension job](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47338684831/job/145060561491). Each of the five promoted teaching routes lacks primary_topic, search_intent, last_reviewed, ai_sidecar and at least two semantic links. The new factory lesson remains outside that gate. Do not fabricate a human review date, hand-edit generated sidecars or weaken the checker. Resolve the publication decision separately from passing technical tests. Keep new experiments in explicitly unreviewed material.
+
+At inspection, main 2d703a4 was one commit ahead of the merge base, with no changed course source files but an overlapping generated markdown-clusters.json change. Do not replace that generated inventory with either branch's stale copy. Regenerate on a full integration checkout. Local git ls-remote still fails DNS. P0 remains the publication contract and current-base integration; P1 remains separate-custody language evaluation and authorized native inference. No new learner mastery evidence.
+
 ## Module 11 extension — AI factories, 4 December 2026
 
 The [AI factory lesson](../production/ai-factories/) uses public examples from EPAM, Google Cloud, OpenAI, NVIDIA, EuroHPC and AWS. It adds a synthetic case-routing exercise using the existing enterprise.py fixtures, a duplicate-event handoff and a cost-per-accepted-case decision. The extension is a separate review candidate. Independent learner transfer and human editorial review remain open.
