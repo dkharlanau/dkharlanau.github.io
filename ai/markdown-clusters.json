@@ -6,14 +6,14 @@
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1008,
+    "markdown_pages": 1038,
     "indexable_pages": 465,
     "reviewed_retrieval_pages": 251,
     "routing_pages": 7,
     "ready_pages": 458,
     "needs_metadata": 1,
     "needs_depth": 6,
-    "deferred_pages": 543
+    "deferred_pages": 573
   },
   "clusters": [
     {
@@ -266,7 +266,7 @@
     {
       "id": "sap-integration",
       "label": "SAP integration and interoperability",
-      "page_count": 235,
+      "page_count": 249,
       "indexable_count": 88,
       "retrieval_count": 70,
       "ready_count": 84,
@@ -369,6 +369,20 @@
         "https://dkharlanau.github.io/atlas/sap/business-events/",
         "https://dkharlanau.github.io/atlas/sap/cicd/",
         "https://dkharlanau.github.io/atlas/sap/cloud-connector/",
+        "https://dkharlanau.github.io/atlas/sap/development-patterns/adapter/",
+        "https://dkharlanau.github.io/atlas/sap/development-patterns/chain-of-responsibility/",
+        "https://dkharlanau.github.io/atlas/sap/development-patterns/command/",
+        "https://dkharlanau.github.io/atlas/sap/development-patterns/decorator/",
+        "https://dkharlanau.github.io/atlas/sap/development-patterns/design-review/",
+        "https://dkharlanau.github.io/atlas/sap/development-patterns/factory-method/",
+        "https://dkharlanau.github.io/atlas/sap/development-patterns/released-api-boundary/",
+        "https://dkharlanau.github.io/atlas/sap/development-patterns/repository-and-dependency-injection/",
+        "https://dkharlanau.github.io/atlas/sap/development-patterns/specification/",
+        "https://dkharlanau.github.io/atlas/sap/development-patterns/state/",
+        "https://dkharlanau.github.io/atlas/sap/development-patterns/test-data-builder/",
+        "https://dkharlanau.github.io/atlas/sap/development-patterns/thin-entry-point/",
+        "https://dkharlanau.github.io/atlas/sap/development-patterns/thin-rap-handler/",
+        "https://dkharlanau.github.io/atlas/sap/development-patterns/unit-of-work/",
         "https://dkharlanau.github.io/atlas/sap/docusign-sap-integration/",
         "https://dkharlanau.github.io/atlas/sap/edi/",
         "https://dkharlanau.github.io/atlas/sap/enterprise-technology-domain/",
@@ -795,11 +809,12 @@
     {
       "id": "ai-agents",
       "label": "AI agents, MCP, and agent workflows",
-      "page_count": 141,
+      "page_count": 142,
       "indexable_count": 55,
       "retrieval_count": 19,
       "ready_count": 54,
       "urls": [
+        "https://dkharlanau.github.io/blog/enterprise-ai-deployment-decision-map/",
         "https://dkharlanau.github.io/blog/how-to-automate-sap-incident-triage-without-building-an-unreliable-ai/",
         "https://dkharlanau.github.io/blog/how-to-build-ai-workflows-around-sap-without-creating-a-second/",
         "https://dkharlanau.github.io/radar/mulesoft-developer-hub-serves-humans-and-ai-agents/",
@@ -941,7 +956,7 @@
     {
       "id": "atlas",
       "label": "Knowledge Atlas",
-      "page_count": 277,
+      "page_count": 305,
       "indexable_count": 54,
       "retrieval_count": 54,
       "ready_count": 54,
@@ -1155,6 +1170,34 @@
         "https://dkharlanau.github.io/atlas/sap/cicd/",
         "https://dkharlanau.github.io/atlas/sap/cloud-connector/",
         "https://dkharlanau.github.io/atlas/sap/data-quality-lineage/",
+        "https://dkharlanau.github.io/atlas/sap/development-patterns/adapter/",
+        "https://dkharlanau.github.io/atlas/sap/development-patterns/anti-corruption-layer/",
+        "https://dkharlanau.github.io/atlas/sap/development-patterns/behavior-rule-placement/",
+        "https://dkharlanau.github.io/atlas/sap/development-patterns/cap-event-handler/",
+        "https://dkharlanau.github.io/atlas/sap/development-patterns/cap-service-facade/",
+        "https://dkharlanau.github.io/atlas/sap/development-patterns/chain-of-responsibility/",
+        "https://dkharlanau.github.io/atlas/sap/development-patterns/command/",
+        "https://dkharlanau.github.io/atlas/sap/development-patterns/decision-table/",
+        "https://dkharlanau.github.io/atlas/sap/development-patterns/decorator/",
+        "https://dkharlanau.github.io/atlas/sap/development-patterns/delta-aware-merge/",
+        "https://dkharlanau.github.io/atlas/sap/development-patterns/design-review/",
+        "https://dkharlanau.github.io/atlas/sap/development-patterns/draft-workflow/",
+        "https://dkharlanau.github.io/atlas/sap/development-patterns/factory-method/",
+        "https://dkharlanau.github.io/atlas/sap/development-patterns/idempotent-consumer/",
+        "https://dkharlanau.github.io/atlas/sap/development-patterns/",
+        "https://dkharlanau.github.io/atlas/sap/development-patterns/managed-rap-business-object/",
+        "https://dkharlanau.github.io/atlas/sap/development-patterns/released-api-boundary/",
+        "https://dkharlanau.github.io/atlas/sap/development-patterns/repository-and-dependency-injection/",
+        "https://dkharlanau.github.io/atlas/sap/development-patterns/retry-and-dead-letter/",
+        "https://dkharlanau.github.io/atlas/sap/development-patterns/specification/",
+        "https://dkharlanau.github.io/atlas/sap/development-patterns/state/",
+        "https://dkharlanau.github.io/atlas/sap/development-patterns/strategy-policy/",
+        "https://dkharlanau.github.io/atlas/sap/development-patterns/test-data-builder/",
+        "https://dkharlanau.github.io/atlas/sap/development-patterns/thin-entry-point/",
+        "https://dkharlanau.github.io/atlas/sap/development-patterns/thin-rap-handler/",
+        "https://dkharlanau.github.io/atlas/sap/development-patterns/transactional-outbox/",
+        "https://dkharlanau.github.io/atlas/sap/development-patterns/unit-of-work/",
+        "https://dkharlanau.github.io/atlas/sap/development-patterns/unmanaged-rap-facade/",
         "https://dkharlanau.github.io/atlas/sap/documentation-as-code/",
         "https://dkharlanau.github.io/atlas/sap/docusign-sap-integration/",
         "https://dkharlanau.github.io/atlas/sap/edi/",
@@ -1228,7 +1271,7 @@
     {
       "id": "skill-hub",
       "label": "Skill Hub",
-      "page_count": 145,
+      "page_count": 146,
       "indexable_count": 101,
       "retrieval_count": 101,
       "ready_count": 101,
@@ -1245,6 +1288,7 @@
         "https://dkharlanau.github.io/skill-hub/ai-assisted-analysis/ai-prompt-briefing-work-artifacts-working-skill/",
         "https://dkharlanau.github.io/skill-hub/ai-assisted-analysis/business-problem-to-backlog-working-skill/",
         "https://dkharlanau.github.io/skill-hub/ai-assisted-analysis/convert-notes-to-requirements-working-skill/",
+        "https://dkharlanau.github.io/skill-hub/ai-assisted-analysis/enterprise-ai-deployment-review/",
         "https://dkharlanau.github.io/skill-hub/ai-assisted-analysis/",
         "https://dkharlanau.github.io/skill-hub/ai-assisted-analysis/validate-ai-generated-requirements-working-skill/",
         "https://dkharlanau.github.io/skill-hub/ai-assisted-development/ai-coding-agent-task-design/",
@@ -1624,12 +1668,13 @@
     {
       "id": "blog",
       "label": "Blog and Journal",
-      "page_count": 54,
+      "page_count": 55,
       "indexable_count": 53,
       "retrieval_count": 50,
       "ready_count": 52,
       "urls": [
         "https://dkharlanau.github.io/blog/15-sap-ams-tasks-that-should-be-automated-and-10-that-should-not/",
+        "https://dkharlanau.github.io/blog/enterprise-ai-deployment-decision-map/",
         "https://dkharlanau.github.io/blog/build-a-sap-aif-fiori-mass-validation-workbench/",
         "https://dkharlanau.github.io/blog/centralized-or-federated-sap-integration-architecture-how-to-divide/",
         "https://dkharlanau.github.io/blog/clean-core-does-not-mean-zero-complexity-in-sap-operations/",
@@ -1946,6 +1991,60 @@
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
         "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "_blog/2026-11-25-enterprise-ai-deployment-decision-map.md",
+      "canonical_url": "https://dkharlanau.github.io/blog/enterprise-ai-deployment-decision-map/",
+      "title": "Enterprise AI Deployment: From Access to Accountability",
+      "description": "A vendor-independent framework for rolling out enterprise AI: business value, identity boundaries, agent authority, governance, cost, observability and safe scaling, with a synthetic SAP example.",
+      "content_type": "_blog",
+      "section": "2026-11-25-enterprise-ai-deployment-decision-map.md",
+      "clusters": [
+        "blog",
+        "ai-agents"
+      ],
+      "primary_cluster": "blog",
+      "tags": [
+        "enterprise-ai",
+        "architecture",
+        "governance",
+        "finops",
+        "agents",
+        "sap"
+      ],
+      "related_urls": [],
+      "permalink": "/blog/enterprise-ai-deployment-decision-map/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 13425,
+        "heading_count": 11,
+        "headings": [
+          "My AI Deployment Decision Map",
+          "1. Define a useful job before choosing a model",
+          "2. Design identity and data boundaries first",
+          "3. Separate access from business authority",
+          "4. Govern reusable workflows, not individual prompts",
+          "5. Manage cost per useful result",
+          "6. Make visibility a launch condition",
+          "A change-impact example",
+          "What I would approve before go-live",
+          "Put it to work",
+          "Sources and scope"
+        ],
+        "internal_link_count": 3,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
         "routing_eligible": false
       }
     },
@@ -19106,6 +19205,1434 @@
       }
     },
     {
+      "source_file": "atlas/sap/development-patterns/adapter.md",
+      "canonical_url": "https://dkharlanau.github.io/atlas/sap/development-patterns/adapter/",
+      "title": "Adapter Pattern for ABAP, RAP and CAP | Implementation Guide",
+      "description": "Adapter programming pattern with an SAP case, interface/class contract, clear method responsibilities, code sketch, test checks and trade-offs.",
+      "content_type": "atlas",
+      "section": "sap",
+      "clusters": [
+        "atlas",
+        "sap-integration"
+      ],
+      "primary_cluster": "atlas",
+      "tags": [
+        "sap",
+        "abap",
+        "rap",
+        "cap",
+        "design-patterns",
+        "software-architecture"
+      ],
+      "related_urls": [
+        "/atlas/sap/development-patterns/",
+        "/labs/enterprise-context/development/"
+      ],
+      "permalink": "/atlas/sap/development-patterns/adapter/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3027,
+        "heading_count": 8,
+        "headings": [
+          "The situation",
+          "Classes and responsibilities",
+          "Apply it in four steps",
+          "Illustrative implementation",
+          "Short technical specification",
+          "Acceptance tests",
+          "Distinguish it from similar patterns",
+          "Sources and constraints"
+        ],
+        "internal_link_count": 4,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "atlas/sap/development-patterns/anti-corruption-layer.md",
+      "canonical_url": "https://dkharlanau.github.io/atlas/sap/development-patterns/anti-corruption-layer/",
+      "title": "Anti-Corruption Layer (ACL) | SAP Development Patterns",
+      "description": "Translate legacy or external meanings once, before they reach core rules. Practical SAP ABAP, RAP, CAP architecture pattern.",
+      "content_type": "atlas",
+      "section": "sap",
+      "clusters": [
+        "atlas"
+      ],
+      "primary_cluster": "atlas",
+      "tags": [
+        "sap",
+        "abap",
+        "software-architecture",
+        "design-patterns"
+      ],
+      "related_urls": [],
+      "permalink": "/atlas/sap/development-patterns/anti-corruption-layer/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 2824,
+        "heading_count": 9,
+        "headings": [
+          "The situation",
+          "The mental model",
+          "How to apply it",
+          "A small SAP example",
+          "Say it in a design review",
+          "Trade-offs and failure modes",
+          "Acceptance question",
+          "References and scope",
+          "Continue the design"
+        ],
+        "internal_link_count": 7,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "atlas/sap/development-patterns/behavior-rule-placement.md",
+      "canonical_url": "https://dkharlanau.github.io/atlas/sap/development-patterns/behavior-rule-placement/",
+      "title": "RAP Validation vs Determination vs Action | SAP Development Patterns",
+      "description": "Use the RAP behavior concept that matches the business meaning. Practical SAP ABAP, RAP, CAP architecture pattern.",
+      "content_type": "atlas",
+      "section": "sap",
+      "clusters": [
+        "atlas"
+      ],
+      "primary_cluster": "atlas",
+      "tags": [
+        "sap",
+        "abap",
+        "software-architecture",
+        "design-patterns"
+      ],
+      "related_urls": [],
+      "permalink": "/atlas/sap/development-patterns/behavior-rule-placement/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 2791,
+        "heading_count": 9,
+        "headings": [
+          "The situation",
+          "The mental model",
+          "How to apply it",
+          "A small SAP example",
+          "Say it in a design review",
+          "Trade-offs and failure modes",
+          "Acceptance question",
+          "References and scope",
+          "Continue the design"
+        ],
+        "internal_link_count": 7,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "atlas/sap/development-patterns/cap-event-handler.md",
+      "canonical_url": "https://dkharlanau.github.io/atlas/sap/development-patterns/cap-event-handler/",
+      "title": "CAP Event Handler / Lifecycle Hook | SAP Development Patterns",
+      "description": "Add custom logic around CAP's service events while keeping the service contract in charge. Practical SAP ABAP, RAP, CAP architecture pattern.",
+      "content_type": "atlas",
+      "section": "sap",
+      "clusters": [
+        "atlas"
+      ],
+      "primary_cluster": "atlas",
+      "tags": [
+        "sap",
+        "abap",
+        "software-architecture",
+        "design-patterns"
+      ],
+      "related_urls": [],
+      "permalink": "/atlas/sap/development-patterns/cap-event-handler/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 2773,
+        "heading_count": 9,
+        "headings": [
+          "The situation",
+          "The mental model",
+          "How to apply it",
+          "A small SAP example",
+          "Say it in a design review",
+          "Trade-offs and failure modes",
+          "Acceptance question",
+          "References and scope",
+          "Continue the design"
+        ],
+        "internal_link_count": 7,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "atlas/sap/development-patterns/cap-service-facade.md",
+      "canonical_url": "https://dkharlanau.github.io/atlas/sap/development-patterns/cap-service-facade/",
+      "title": "CAP Service Facade | SAP Development Patterns",
+      "description": "Expose a purpose-built service contract instead of publishing the database model verbatim. Practical SAP ABAP, RAP, CAP architecture pattern.",
+      "content_type": "atlas",
+      "section": "sap",
+      "clusters": [
+        "atlas"
+      ],
+      "primary_cluster": "atlas",
+      "tags": [
+        "sap",
+        "abap",
+        "software-architecture",
+        "design-patterns"
+      ],
+      "related_urls": [],
+      "permalink": "/atlas/sap/development-patterns/cap-service-facade/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 2843,
+        "heading_count": 9,
+        "headings": [
+          "The situation",
+          "The mental model",
+          "How to apply it",
+          "A small SAP example",
+          "Say it in a design review",
+          "Trade-offs and failure modes",
+          "Acceptance question",
+          "References and scope",
+          "Continue the design"
+        ],
+        "internal_link_count": 7,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "atlas/sap/development-patterns/chain-of-responsibility.md",
+      "canonical_url": "https://dkharlanau.github.io/atlas/sap/development-patterns/chain-of-responsibility/",
+      "title": "Chain of Responsibility Pattern for ABAP, RAP and CAP | Implementation Guide",
+      "description": "Chain of Responsibility programming pattern with an SAP case, interface/class contract, clear method responsibilities, code sketch, test checks and trade-offs.",
+      "content_type": "atlas",
+      "section": "sap",
+      "clusters": [
+        "atlas",
+        "sap-integration"
+      ],
+      "primary_cluster": "atlas",
+      "tags": [
+        "sap",
+        "abap",
+        "rap",
+        "cap",
+        "design-patterns",
+        "software-architecture"
+      ],
+      "related_urls": [
+        "/atlas/sap/development-patterns/",
+        "/labs/enterprise-context/development/"
+      ],
+      "permalink": "/atlas/sap/development-patterns/chain-of-responsibility/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3180,
+        "heading_count": 8,
+        "headings": [
+          "The situation",
+          "Classes and responsibilities",
+          "Apply it in four steps",
+          "Illustrative implementation",
+          "Short technical specification",
+          "Acceptance tests",
+          "Distinguish it from similar patterns",
+          "Sources and constraints"
+        ],
+        "internal_link_count": 4,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "atlas/sap/development-patterns/command.md",
+      "canonical_url": "https://dkharlanau.github.io/atlas/sap/development-patterns/command/",
+      "title": "Command Pattern for ABAP, RAP and CAP | Implementation Guide",
+      "description": "Command programming pattern with an SAP case, interface/class contract, clear method responsibilities, code sketch, test checks and trade-offs.",
+      "content_type": "atlas",
+      "section": "sap",
+      "clusters": [
+        "atlas",
+        "sap-integration"
+      ],
+      "primary_cluster": "atlas",
+      "tags": [
+        "sap",
+        "abap",
+        "rap",
+        "cap",
+        "design-patterns",
+        "software-architecture"
+      ],
+      "related_urls": [
+        "/atlas/sap/development-patterns/",
+        "/labs/enterprise-context/development/"
+      ],
+      "permalink": "/atlas/sap/development-patterns/command/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3309,
+        "heading_count": 8,
+        "headings": [
+          "The situation",
+          "Classes and responsibilities",
+          "Apply it in four steps",
+          "Illustrative implementation",
+          "Short technical specification",
+          "Acceptance tests",
+          "Distinguish it from similar patterns",
+          "Sources and constraints"
+        ],
+        "internal_link_count": 4,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "atlas/sap/development-patterns/decision-table.md",
+      "canonical_url": "https://dkharlanau.github.io/atlas/sap/development-patterns/decision-table/",
+      "title": "Decision Table / Rules as Data | SAP Development Patterns",
+      "description": "When the business owns many combinations, stop encoding them as nested IF statements. Practical SAP ABAP, RAP, CAP architecture pattern.",
+      "content_type": "atlas",
+      "section": "sap",
+      "clusters": [
+        "atlas"
+      ],
+      "primary_cluster": "atlas",
+      "tags": [
+        "sap",
+        "abap",
+        "software-architecture",
+        "design-patterns"
+      ],
+      "related_urls": [],
+      "permalink": "/atlas/sap/development-patterns/decision-table/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 2650,
+        "heading_count": 9,
+        "headings": [
+          "The situation",
+          "The mental model",
+          "How to apply it",
+          "A small SAP example",
+          "Say it in a design review",
+          "Trade-offs and failure modes",
+          "Acceptance question",
+          "References and scope",
+          "Continue the design"
+        ],
+        "internal_link_count": 7,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "atlas/sap/development-patterns/decorator.md",
+      "canonical_url": "https://dkharlanau.github.io/atlas/sap/development-patterns/decorator/",
+      "title": "Decorator Pattern for ABAP, RAP and CAP | Implementation Guide",
+      "description": "Decorator programming pattern with an SAP case, interface/class contract, clear method responsibilities, code sketch, test checks and trade-offs.",
+      "content_type": "atlas",
+      "section": "sap",
+      "clusters": [
+        "atlas",
+        "sap-integration"
+      ],
+      "primary_cluster": "atlas",
+      "tags": [
+        "sap",
+        "abap",
+        "rap",
+        "cap",
+        "design-patterns",
+        "software-architecture"
+      ],
+      "related_urls": [
+        "/atlas/sap/development-patterns/",
+        "/labs/enterprise-context/development/"
+      ],
+      "permalink": "/atlas/sap/development-patterns/decorator/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 2806,
+        "heading_count": 8,
+        "headings": [
+          "The situation",
+          "Classes and responsibilities",
+          "Apply it in four steps",
+          "Illustrative implementation",
+          "Short technical specification",
+          "Acceptance tests",
+          "Distinguish it from similar patterns",
+          "Sources and constraints"
+        ],
+        "internal_link_count": 4,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "atlas/sap/development-patterns/delta-aware-merge.md",
+      "canonical_url": "https://dkharlanau.github.io/atlas/sap/development-patterns/delta-aware-merge/",
+      "title": "Delta-Aware Merge / Patch Semantics | SAP Development Patterns",
+      "description": "A missing field, an explicitly cleared field and a deleted segment must not mean the same thing. Practical SAP ABAP, RAP, CAP architecture pattern.",
+      "content_type": "atlas",
+      "section": "sap",
+      "clusters": [
+        "atlas"
+      ],
+      "primary_cluster": "atlas",
+      "tags": [
+        "sap",
+        "abap",
+        "software-architecture",
+        "design-patterns"
+      ],
+      "related_urls": [],
+      "permalink": "/atlas/sap/development-patterns/delta-aware-merge/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3124,
+        "heading_count": 9,
+        "headings": [
+          "The situation",
+          "The mental model",
+          "How to apply it",
+          "A small SAP example",
+          "Say it in a design review",
+          "Trade-offs and failure modes",
+          "Acceptance question",
+          "References and scope",
+          "Continue the design"
+        ],
+        "internal_link_count": 7,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "atlas/sap/development-patterns/design-review.md",
+      "canonical_url": "https://dkharlanau.github.io/atlas/sap/development-patterns/design-review/",
+      "title": "Architecture Design Review — SAP Pattern Vocabulary",
+      "description": "An executable architecture discussion format for ABAP, RAP, CAP and integration design reviews.",
+      "content_type": "atlas",
+      "section": "sap",
+      "clusters": [
+        "atlas",
+        "sap-integration"
+      ],
+      "primary_cluster": "atlas",
+      "tags": [
+        "sap",
+        "abap",
+        "software-architecture",
+        "design-patterns"
+      ],
+      "related_urls": [],
+      "permalink": "/atlas/sap/development-patterns/design-review/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3047,
+        "heading_count": 6,
+        "headings": [
+          "A useful review comment",
+          "A weak comment",
+          "Copy this architecture decision record",
+          "Five questions that reveal a real architecture",
+          "Use names precisely",
+          "Try the method"
+        ],
+        "internal_link_count": 3,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "atlas/sap/development-patterns/draft-workflow.md",
+      "canonical_url": "https://dkharlanau.github.io/atlas/sap/development-patterns/draft-workflow/",
+      "title": "RAP Draft Workflow | SAP Development Patterns",
+      "description": "Separate 'I am editing' from 'the active business state has changed'. Practical SAP ABAP, RAP, CAP architecture pattern.",
+      "content_type": "atlas",
+      "section": "sap",
+      "clusters": [
+        "atlas"
+      ],
+      "primary_cluster": "atlas",
+      "tags": [
+        "sap",
+        "abap",
+        "software-architecture",
+        "design-patterns"
+      ],
+      "related_urls": [],
+      "permalink": "/atlas/sap/development-patterns/draft-workflow/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 2603,
+        "heading_count": 9,
+        "headings": [
+          "The situation",
+          "The mental model",
+          "How to apply it",
+          "A small SAP example",
+          "Say it in a design review",
+          "Trade-offs and failure modes",
+          "Acceptance question",
+          "References and scope",
+          "Continue the design"
+        ],
+        "internal_link_count": 7,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "atlas/sap/development-patterns/factory-method.md",
+      "canonical_url": "https://dkharlanau.github.io/atlas/sap/development-patterns/factory-method/",
+      "title": "Factory Method Pattern for ABAP, RAP and CAP | Implementation Guide",
+      "description": "Factory Method programming pattern with an SAP case, interface/class contract, clear method responsibilities, code sketch, test checks and trade-offs.",
+      "content_type": "atlas",
+      "section": "sap",
+      "clusters": [
+        "atlas",
+        "sap-integration"
+      ],
+      "primary_cluster": "atlas",
+      "tags": [
+        "sap",
+        "abap",
+        "rap",
+        "cap",
+        "design-patterns",
+        "software-architecture"
+      ],
+      "related_urls": [
+        "/atlas/sap/development-patterns/",
+        "/labs/enterprise-context/development/"
+      ],
+      "permalink": "/atlas/sap/development-patterns/factory-method/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 2881,
+        "heading_count": 8,
+        "headings": [
+          "The situation",
+          "Classes and responsibilities",
+          "Apply it in four steps",
+          "Illustrative implementation",
+          "Short technical specification",
+          "Acceptance tests",
+          "Distinguish it from similar patterns",
+          "Sources and constraints"
+        ],
+        "internal_link_count": 4,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "atlas/sap/development-patterns/idempotent-consumer.md",
+      "canonical_url": "https://dkharlanau.github.io/atlas/sap/development-patterns/idempotent-consumer/",
+      "title": "Idempotent Consumer | SAP Development Patterns",
+      "description": "A retry must not create a second business effect. Practical SAP ABAP, RAP, CAP architecture pattern.",
+      "content_type": "atlas",
+      "section": "sap",
+      "clusters": [
+        "atlas"
+      ],
+      "primary_cluster": "atlas",
+      "tags": [
+        "sap",
+        "abap",
+        "software-architecture",
+        "design-patterns"
+      ],
+      "related_urls": [],
+      "permalink": "/atlas/sap/development-patterns/idempotent-consumer/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 2754,
+        "heading_count": 9,
+        "headings": [
+          "The situation",
+          "The mental model",
+          "How to apply it",
+          "A small SAP example",
+          "Say it in a design review",
+          "Trade-offs and failure modes",
+          "Acceptance question",
+          "References and scope",
+          "Continue the design"
+        ],
+        "internal_link_count": 7,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "atlas/sap/development-patterns/index.md",
+      "canonical_url": "https://dkharlanau.github.io/atlas/sap/development-patterns/",
+      "title": "SAP Development Pattern Library — 150+ Design and Programming Patterns",
+      "description": "153 practical design-pattern terms for SAP ABAP, RAP and CAP, with implementation guides, SAP examples, trade-offs and review vocabulary.",
+      "content_type": "atlas",
+      "section": "sap",
+      "clusters": [
+        "atlas"
+      ],
+      "primary_cluster": "atlas",
+      "tags": [
+        "sap",
+        "abap",
+        "rap",
+        "cap",
+        "clean-core",
+        "design-patterns",
+        "programming-patterns",
+        "architecture"
+      ],
+      "related_urls": [
+        "/labs/enterprise-context/development/",
+        "/atlas/sap/rap/",
+        "/atlas/sap/abap-cloud/"
+      ],
+      "permalink": "/atlas/sap/development-patterns/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 10299,
+        "heading_count": 6,
+        "headings": [
+          "Which problem do you actually have?",
+          "One shared vocabulary for architects and developers.",
+          "Search by name, problem or SAP use case.",
+          "·",
+          "Start with a concrete case and class contract.",
+          "Five questions before approving a pattern."
+        ],
+        "internal_link_count": 40,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "atlas/sap/development-patterns/managed-rap-business-object.md",
+      "canonical_url": "https://dkharlanau.github.io/atlas/sap/development-patterns/managed-rap-business-object/",
+      "title": "Managed RAP Business Object | SAP Development Patterns",
+      "description": "Let the RAP runtime own ordinary persistence, locking and transactional plumbing for custom data. Practical SAP ABAP, RAP, CAP architecture pattern.",
+      "content_type": "atlas",
+      "section": "sap",
+      "clusters": [
+        "atlas"
+      ],
+      "primary_cluster": "atlas",
+      "tags": [
+        "sap",
+        "abap",
+        "software-architecture",
+        "design-patterns"
+      ],
+      "related_urls": [],
+      "permalink": "/atlas/sap/development-patterns/managed-rap-business-object/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 2753,
+        "heading_count": 9,
+        "headings": [
+          "The situation",
+          "The mental model",
+          "How to apply it",
+          "A small SAP example",
+          "Say it in a design review",
+          "Trade-offs and failure modes",
+          "Acceptance question",
+          "References and scope",
+          "Continue the design"
+        ],
+        "internal_link_count": 7,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "atlas/sap/development-patterns/released-api-boundary.md",
+      "canonical_url": "https://dkharlanau.github.io/atlas/sap/development-patterns/released-api-boundary/",
+      "title": "Released API Boundary (Clean Core) | SAP Development Patterns",
+      "description": "Depend on an intentional SAP contract, not on a convenient internal table or implementation detail. Practical SAP ABAP, RAP, CAP architecture pattern.",
+      "content_type": "atlas",
+      "section": "sap",
+      "clusters": [
+        "atlas",
+        "sap-integration"
+      ],
+      "primary_cluster": "atlas",
+      "tags": [
+        "sap",
+        "abap",
+        "software-architecture",
+        "design-patterns"
+      ],
+      "related_urls": [],
+      "permalink": "/atlas/sap/development-patterns/released-api-boundary/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 2808,
+        "heading_count": 9,
+        "headings": [
+          "The situation",
+          "The mental model",
+          "How to apply it",
+          "A small SAP example",
+          "Say it in a design review",
+          "Trade-offs and failure modes",
+          "Acceptance question",
+          "References and scope",
+          "Continue the design"
+        ],
+        "internal_link_count": 7,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "atlas/sap/development-patterns/repository-and-dependency-injection.md",
+      "canonical_url": "https://dkharlanau.github.io/atlas/sap/development-patterns/repository-and-dependency-injection/",
+      "title": "Repository + Dependency Injection | SAP Development Patterns",
+      "description": "Hide database and SAP API calls behind a testable boundary. Practical SAP ABAP, RAP, CAP architecture pattern.",
+      "content_type": "atlas",
+      "section": "sap",
+      "clusters": [
+        "atlas",
+        "sap-integration"
+      ],
+      "primary_cluster": "atlas",
+      "tags": [
+        "sap",
+        "abap",
+        "software-architecture",
+        "design-patterns"
+      ],
+      "related_urls": [],
+      "permalink": "/atlas/sap/development-patterns/repository-and-dependency-injection/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 2841,
+        "heading_count": 9,
+        "headings": [
+          "The situation",
+          "The mental model",
+          "How to apply it",
+          "A small SAP example",
+          "Say it in a design review",
+          "Trade-offs and failure modes",
+          "Acceptance question",
+          "References and scope",
+          "Continue the design"
+        ],
+        "internal_link_count": 7,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "atlas/sap/development-patterns/retry-and-dead-letter.md",
+      "canonical_url": "https://dkharlanau.github.io/atlas/sap/development-patterns/retry-and-dead-letter/",
+      "title": "Retry + Dead Letter / Quarantine | SAP Development Patterns",
+      "description": "Retry a temporary outage; quarantine bad data; never run an infinite retry storm. Practical SAP ABAP, RAP, CAP architecture pattern.",
+      "content_type": "atlas",
+      "section": "sap",
+      "clusters": [
+        "atlas"
+      ],
+      "primary_cluster": "atlas",
+      "tags": [
+        "sap",
+        "abap",
+        "software-architecture",
+        "design-patterns"
+      ],
+      "related_urls": [],
+      "permalink": "/atlas/sap/development-patterns/retry-and-dead-letter/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 2773,
+        "heading_count": 9,
+        "headings": [
+          "The situation",
+          "The mental model",
+          "How to apply it",
+          "A small SAP example",
+          "Say it in a design review",
+          "Trade-offs and failure modes",
+          "Acceptance question",
+          "References and scope",
+          "Continue the design"
+        ],
+        "internal_link_count": 7,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "atlas/sap/development-patterns/specification.md",
+      "canonical_url": "https://dkharlanau.github.io/atlas/sap/development-patterns/specification/",
+      "title": "Specification Pattern for ABAP, RAP and CAP | Implementation Guide",
+      "description": "Specification programming pattern with an SAP case, interface/class contract, clear method responsibilities, code sketch, test checks and trade-offs.",
+      "content_type": "atlas",
+      "section": "sap",
+      "clusters": [
+        "atlas",
+        "sap-integration"
+      ],
+      "primary_cluster": "atlas",
+      "tags": [
+        "sap",
+        "abap",
+        "rap",
+        "cap",
+        "design-patterns",
+        "software-architecture"
+      ],
+      "related_urls": [
+        "/atlas/sap/development-patterns/",
+        "/labs/enterprise-context/development/"
+      ],
+      "permalink": "/atlas/sap/development-patterns/specification/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3271,
+        "heading_count": 8,
+        "headings": [
+          "The situation",
+          "Classes and responsibilities",
+          "Apply it in four steps",
+          "Illustrative implementation",
+          "Short technical specification",
+          "Acceptance tests",
+          "Distinguish it from similar patterns",
+          "Sources and constraints"
+        ],
+        "internal_link_count": 4,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "atlas/sap/development-patterns/state.md",
+      "canonical_url": "https://dkharlanau.github.io/atlas/sap/development-patterns/state/",
+      "title": "State Pattern for ABAP, RAP and CAP | Implementation Guide",
+      "description": "State programming pattern with an SAP case, interface/class contract, clear method responsibilities, code sketch, test checks and trade-offs.",
+      "content_type": "atlas",
+      "section": "sap",
+      "clusters": [
+        "atlas",
+        "sap-integration"
+      ],
+      "primary_cluster": "atlas",
+      "tags": [
+        "sap",
+        "abap",
+        "rap",
+        "cap",
+        "design-patterns",
+        "software-architecture"
+      ],
+      "related_urls": [
+        "/atlas/sap/development-patterns/",
+        "/labs/enterprise-context/development/"
+      ],
+      "permalink": "/atlas/sap/development-patterns/state/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 2964,
+        "heading_count": 8,
+        "headings": [
+          "The situation",
+          "Classes and responsibilities",
+          "Apply it in four steps",
+          "Illustrative implementation",
+          "Short technical specification",
+          "Acceptance tests",
+          "Distinguish it from similar patterns",
+          "Sources and constraints"
+        ],
+        "internal_link_count": 4,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "atlas/sap/development-patterns/strategy-policy.md",
+      "canonical_url": "https://dkharlanau.github.io/atlas/sap/development-patterns/strategy-policy/",
+      "title": "Strategy / Policy Resolver | SAP Development Patterns",
+      "description": "Replace a forest of country, channel or organization CASE branches with named policies. Practical SAP ABAP, RAP, CAP architecture pattern.",
+      "content_type": "atlas",
+      "section": "sap",
+      "clusters": [
+        "atlas"
+      ],
+      "primary_cluster": "atlas",
+      "tags": [
+        "sap",
+        "abap",
+        "software-architecture",
+        "design-patterns"
+      ],
+      "related_urls": [],
+      "permalink": "/atlas/sap/development-patterns/strategy-policy/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 2764,
+        "heading_count": 9,
+        "headings": [
+          "The situation",
+          "The mental model",
+          "How to apply it",
+          "A small SAP example",
+          "Say it in a design review",
+          "Trade-offs and failure modes",
+          "Acceptance question",
+          "References and scope",
+          "Continue the design"
+        ],
+        "internal_link_count": 7,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "atlas/sap/development-patterns/test-data-builder.md",
+      "canonical_url": "https://dkharlanau.github.io/atlas/sap/development-patterns/test-data-builder/",
+      "title": "Test Data Builder Pattern for ABAP, RAP and CAP | Implementation Guide",
+      "description": "Test Data Builder programming pattern with an SAP case, interface/class contract, clear method responsibilities, code sketch, test checks and trade-offs.",
+      "content_type": "atlas",
+      "section": "sap",
+      "clusters": [
+        "atlas",
+        "sap-integration"
+      ],
+      "primary_cluster": "atlas",
+      "tags": [
+        "sap",
+        "abap",
+        "rap",
+        "cap",
+        "design-patterns",
+        "software-architecture"
+      ],
+      "related_urls": [
+        "/atlas/sap/development-patterns/",
+        "/labs/enterprise-context/development/"
+      ],
+      "permalink": "/atlas/sap/development-patterns/test-data-builder/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 2832,
+        "heading_count": 8,
+        "headings": [
+          "The situation",
+          "Classes and responsibilities",
+          "Apply it in four steps",
+          "Illustrative implementation",
+          "Short technical specification",
+          "Acceptance tests",
+          "Distinguish it from similar patterns",
+          "Sources and constraints"
+        ],
+        "internal_link_count": 4,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "atlas/sap/development-patterns/thin-entry-point.md",
+      "canonical_url": "https://dkharlanau.github.io/atlas/sap/development-patterns/thin-entry-point/",
+      "title": "Thin Entry Point | SAP Development Patterns",
+      "description": "A BAdI, user exit or IDoc hook should route work, not become the application. Practical SAP ABAP, RAP, CAP architecture pattern.",
+      "content_type": "atlas",
+      "section": "sap",
+      "clusters": [
+        "atlas",
+        "sap-integration"
+      ],
+      "primary_cluster": "atlas",
+      "tags": [
+        "sap",
+        "abap",
+        "software-architecture",
+        "design-patterns"
+      ],
+      "related_urls": [],
+      "permalink": "/atlas/sap/development-patterns/thin-entry-point/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 2858,
+        "heading_count": 9,
+        "headings": [
+          "The situation",
+          "The mental model",
+          "How to apply it",
+          "A small SAP example",
+          "Say it in a design review",
+          "Trade-offs and failure modes",
+          "Acceptance question",
+          "References and scope",
+          "Continue the design"
+        ],
+        "internal_link_count": 7,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "atlas/sap/development-patterns/thin-rap-handler.md",
+      "canonical_url": "https://dkharlanau.github.io/atlas/sap/development-patterns/thin-rap-handler/",
+      "title": "Thin RAP Handler Pattern for ABAP, RAP and CAP | Implementation Guide",
+      "description": "Thin RAP Handler programming pattern with an SAP case, interface/class contract, clear method responsibilities, code sketch, test checks and trade-offs.",
+      "content_type": "atlas",
+      "section": "sap",
+      "clusters": [
+        "atlas",
+        "sap-integration"
+      ],
+      "primary_cluster": "atlas",
+      "tags": [
+        "sap",
+        "abap",
+        "rap",
+        "cap",
+        "design-patterns",
+        "software-architecture"
+      ],
+      "related_urls": [
+        "/atlas/sap/development-patterns/",
+        "/labs/enterprise-context/development/"
+      ],
+      "permalink": "/atlas/sap/development-patterns/thin-rap-handler/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3350,
+        "heading_count": 8,
+        "headings": [
+          "The situation",
+          "Classes and responsibilities",
+          "Apply it in four steps",
+          "Illustrative implementation",
+          "Short technical specification",
+          "Acceptance tests",
+          "Distinguish it from similar patterns",
+          "Sources and constraints"
+        ],
+        "internal_link_count": 4,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "atlas/sap/development-patterns/transactional-outbox.md",
+      "canonical_url": "https://dkharlanau.github.io/atlas/sap/development-patterns/transactional-outbox/",
+      "title": "Transactional Outbox / Commit-Then-Publish | SAP Development Patterns",
+      "description": "Never claim an event was delivered just because business code reached its last line. Practical SAP ABAP, RAP, CAP architecture pattern.",
+      "content_type": "atlas",
+      "section": "sap",
+      "clusters": [
+        "atlas"
+      ],
+      "primary_cluster": "atlas",
+      "tags": [
+        "sap",
+        "abap",
+        "software-architecture",
+        "design-patterns"
+      ],
+      "related_urls": [],
+      "permalink": "/atlas/sap/development-patterns/transactional-outbox/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 2855,
+        "heading_count": 9,
+        "headings": [
+          "The situation",
+          "The mental model",
+          "How to apply it",
+          "A small SAP example",
+          "Say it in a design review",
+          "Trade-offs and failure modes",
+          "Acceptance question",
+          "References and scope",
+          "Continue the design"
+        ],
+        "internal_link_count": 7,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "atlas/sap/development-patterns/unit-of-work.md",
+      "canonical_url": "https://dkharlanau.github.io/atlas/sap/development-patterns/unit-of-work/",
+      "title": "Unit of Work Pattern for ABAP, RAP and CAP | Implementation Guide",
+      "description": "Unit of Work programming pattern with an SAP case, interface/class contract, clear method responsibilities, code sketch, test checks and trade-offs.",
+      "content_type": "atlas",
+      "section": "sap",
+      "clusters": [
+        "atlas",
+        "sap-integration"
+      ],
+      "primary_cluster": "atlas",
+      "tags": [
+        "sap",
+        "abap",
+        "rap",
+        "cap",
+        "design-patterns",
+        "software-architecture"
+      ],
+      "related_urls": [
+        "/atlas/sap/development-patterns/",
+        "/labs/enterprise-context/development/"
+      ],
+      "permalink": "/atlas/sap/development-patterns/unit-of-work/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3409,
+        "heading_count": 8,
+        "headings": [
+          "The situation",
+          "Classes and responsibilities",
+          "Apply it in four steps",
+          "Illustrative implementation",
+          "Short technical specification",
+          "Acceptance tests",
+          "Distinguish it from similar patterns",
+          "Sources and constraints"
+        ],
+        "internal_link_count": 4,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "atlas/sap/development-patterns/unmanaged-rap-facade.md",
+      "canonical_url": "https://dkharlanau.github.io/atlas/sap/development-patterns/unmanaged-rap-facade/",
+      "title": "Unmanaged RAP Facade | SAP Development Patterns",
+      "description": "Modernize the service contract around proven transactional logic without rewriting the engine first. Practical SAP ABAP, RAP, CAP architecture pattern.",
+      "content_type": "atlas",
+      "section": "sap",
+      "clusters": [
+        "atlas"
+      ],
+      "primary_cluster": "atlas",
+      "tags": [
+        "sap",
+        "abap",
+        "software-architecture",
+        "design-patterns"
+      ],
+      "related_urls": [],
+      "permalink": "/atlas/sap/development-patterns/unmanaged-rap-facade/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 2732,
+        "heading_count": 9,
+        "headings": [
+          "The situation",
+          "The mental model",
+          "How to apply it",
+          "A small SAP example",
+          "Say it in a design review",
+          "Trade-offs and failure modes",
+          "Acceptance question",
+          "References and scope",
+          "Continue the design"
+        ],
+        "internal_link_count": 7,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
       "source_file": "atlas/sap/documentation-as-code.md",
       "canonical_url": "https://dkharlanau.github.io/atlas/sap/documentation-as-code/",
       "title": "Documentation as Code",
@@ -19830,9 +21357,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3297,
+        "body_characters": 4209,
         "heading_count": 16,
         "headings": [
+          "Speak the same pattern language.",
+          "SAP Development Pattern Library",
+          "A common pattern vocabulary for SAP code",
           "Reviewed SAP topic",
           "SAP Pricing Procedure Debugging",
           "SAP Partner Determination Failures",
@@ -19845,12 +21375,9 @@
           "SAP Product Portfolio",
           "SAP Business AI Platform &amp; BTP",
           "SAP SuccessFactors",
-          "SAP Commerce Cloud",
-          "SAP Concur",
-          "SAP Fieldglass",
-          "SAP Business One"
+          "SAP Commerce Cloud"
         ],
-        "internal_link_count": 21,
+        "internal_link_count": 23,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -30485,7 +32012,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 11366,
+        "body_characters": 11513,
         "heading_count": 7,
         "headings": [
           "Start from the job, not the buzzword.",
@@ -30496,7 +32023,7 @@
           "Translate the pattern to SAP support",
           "Lead decision"
         ],
-        "internal_link_count": 32,
+        "internal_link_count": 34,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -34529,9 +36056,10 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8332,
+        "body_characters": 9325,
         "heading_count": 16,
         "headings": [
+          "From architecture choices to reusable class designs.",
           "Build close to the business boundary, not close to the current fashion.",
           "Separate language, data model, programming model, UI, runtime and tooling.",
           "What each building block actually owns.",
@@ -34546,10 +36074,9 @@
           "Know the dependency graph before you change the object.",
           "Do not memorize one path for every S/4HANA product.",
           "Status:",
-          "Build outside S/4HANA when independence is part of the requirement.",
-          "SAP Build, BAS, CAP and BTP ABAP Environment solve different parts of the stack."
+          "Build outside S/4HANA when independence is part of the requirement."
         ],
-        "internal_link_count": 19,
+        "internal_link_count": 22,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -43913,6 +45440,46 @@
       }
     },
     {
+      "source_file": "skill-hub/ai-assisted-analysis/enterprise-ai-deployment-review.md",
+      "canonical_url": "https://dkharlanau.github.io/skill-hub/ai-assisted-analysis/enterprise-ai-deployment-review/",
+      "title": "Enterprise AI Deployment Review — Working Skill",
+      "description": "Run a vendor-neutral enterprise AI architecture workshop and produce a rollout decision register, authority matrix, cost model, evaluation plan and go-live recommendation.",
+      "content_type": "skill-hub",
+      "section": "ai-assisted-analysis",
+      "clusters": [
+        "skill-hub"
+      ],
+      "primary_cluster": "skill-hub",
+      "tags": [],
+      "related_urls": [],
+      "permalink": "/skill-hub/ai-assisted-analysis/enterprise-ai-deployment-review/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3925,
+        "heading_count": 5,
+        "headings": [
+          "Run a discovery workshop",
+          "Decision record template",
+          "Launch gate",
+          "Practice case",
+          "Related methods"
+        ],
+        "internal_link_count": 4,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
       "source_file": "skill-hub/ai-assisted-analysis/index.md",
       "canonical_url": "https://dkharlanau.github.io/skill-hub/ai-assisted-analysis/",
       "title": "AI-Assisted Analysis — Skill Group Index",
@@ -43935,12 +45502,13 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6980,
+        "body_characters": 7182,
         "heading_count": 16,
         "headings": [
           "What this group covers",
           "When to use this group",
           "Skills in this group",
+          "Enterprise AI Deployment Review",
           "AI-Generated Operational Dashboards with OpenDashboards",
           "AI Accountability",
           "AI Prompt Briefing for Work Artifacts",
@@ -43952,10 +45520,9 @@
           "AI-Assisted Meeting Synthesis",
           "AI-Assisted Status Reporting",
           "Business Problem to Backlog",
-          "Recommended path through this group",
-          "How this group connects to other skills"
+          "Recommended path through this group"
         ],
-        "internal_link_count": 26,
+        "internal_link_count": 27,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,

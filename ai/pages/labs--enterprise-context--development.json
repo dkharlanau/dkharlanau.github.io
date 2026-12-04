@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-09-24",
-    "last_modified_at": "2026-09-24",
+    "last_modified_at": "2026-11-17",
     "evidence_review_mode": null,
     "publication_wave": "lead-architecture-search-wave-03",
     "date_published": null,
-    "content_updated_at": "2026-09-24",
+    "content_updated_at": "2026-11-17",
     "last_reviewed_at": "2026-09-24",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-09-24"
+    "significant_lastmod": "2026-11-17"
   },
   "search": {
     "intent": "SAP clean core development with ABAP Cloud, RAP, CAP and BTP",
