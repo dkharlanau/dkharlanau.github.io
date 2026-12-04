@@ -93,6 +93,15 @@ def exchange(connection, model, key=None):
         with connection.getresponse() as response:
             if response.status != 200:
                 return {"state": "HTTP_" + str(response.status), "usage": None, "text": None}
+            lengths = response.headers.get_all("Content-Length", [])
+            encodings = response.headers.get_all("Transfer-Encoding", [])
+            # Deliberately narrow: one decimal length or one chunked coding.
+            if encodings:
+                if lengths or len(encodings) != 1 or encodings[0].strip().lower() != "chunked":
+                    raise ValueError("FRAMING")
+            elif (len(lengths) != 1 or not lengths[0].strip().isascii()
+                  or not lengths[0].strip().isdecimal()):
+                raise ValueError("FRAMING")
             raw = response.read(LIMIT + 1)
             if len(raw) > LIMIT:
                 raise ValueError("RESPONSE_LIMIT")
@@ -146,6 +155,56 @@ class Tests(unittest.TestCase):
                 inspect(fixture(usage=counts))
         with self.assertRaisesRegex(ValueError, "DUPLICATE_KEY"):
             decode(b'{"status":"completed","status":"failed"}')
+
+    def test_explicit_response_framing(self):
+        body = json.dumps(fixture()).encode()
+        length = str(len(body))
+        chunked = f"{len(body):x}\r\n".encode() + body + b"\r\n0\r\n\r\n"
+        cases = (
+            ("length", [("Content-Length", length)], body, "CANDIDATE"),
+            ("chunked", [("Transfer-Encoding", "chunked")], chunked, "CANDIDATE"),
+            ("conflicting", [("Content-Length", length), ("Content-Length", str(len(body) + 1))], body, "INVALID_RECEIPT"),
+            ("duplicate", [("Content-Length", length)] * 2, body, "INVALID_RECEIPT"),
+            ("combined", [("Content-Length", length + ", " + length)], body, "INVALID_RECEIPT"),
+            ("signed", [("Content-Length", "+" + length)], body, "INVALID_RECEIPT"),
+            ("dual", [("Content-Length", length), ("Transfer-Encoding", "chunked")], chunked, "INVALID_RECEIPT"),
+            ("unsupported", [("Transfer-Encoding", "identity")], body, "INVALID_RECEIPT"),
+            ("close-delimited", [], body, "INVALID_RECEIPT"),
+            ("truncated", [("Content-Length", str(len(body) + 1))], body, "INVALID_RECEIPT"),
+        )
+        for name, fields, wire, expected in cases:
+            with self.subTest(name=name):
+                class Handler(BaseHTTPRequestHandler):
+                    protocol_version = "HTTP/1.1"
+
+                    def do_POST(self):
+                        self.rfile.read(int(self.headers["Content-Length"]))
+                        self.send_response(200)
+                        self.send_header("Connection", "close")
+                        for field, value in fields:
+                            self.send_header(field, value)
+                        self.end_headers()
+                        self.wfile.write(wire)
+                        self.close_connection = True
+
+                    def log_message(self, *args):
+                        pass
+
+                with HTTPServer(("127.0.0.1", 0), Handler) as server:
+                    thread = Thread(target=server.serve_forever, kwargs={"poll_interval": .01})
+                    thread.start()
+                    try:
+                        result = exchange(http.client.HTTPConnection("127.0.0.1", server.server_port, timeout=2), "fixture")
+                    finally:
+                        server.shutdown()
+                        thread.join()
+                self.assertEqual(result["state"], expected)
+                if expected == "INVALID_RECEIPT":
+                    self.assertIsNone(result["text"])
+                    self.assertIsNone(result["usage"])
+                else:
+                    self.assertEqual(result["usage"]["total_tokens"], 50)
+
 
     def test_actual_loopback_exchange(self):
         seen = []
