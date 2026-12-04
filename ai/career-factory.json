@@ -7,11 +7,11 @@
   "summary": {
     "skills": 43,
     "tracks": 6,
-    "lab_pages": 344,
-    "mapped": 152,
+    "lab_pages": 345,
+    "mapped": 153,
     "excluded": 3,
     "needs_decision": 189,
-    "decision_coverage_percent": 45.1
+    "decision_coverage_percent": 45.2
   },
   "track_stats": {
     "sales": {
@@ -528,6 +528,19 @@
         "ai-agents-mcp",
         "ai-evaluation",
         "ai-readiness"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/ai-ready/engineering-course/production/ai-factories/index.md",
+      "route": "/labs/ai-ready/engineering-course/production/ai-factories/",
+      "title": "What makes an AI factory?",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "ai-agents-mcp",
+        "ai-business-value",
+        "ai-evaluation"
       ],
       "reason": ""
     },

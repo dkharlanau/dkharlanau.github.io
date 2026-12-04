@@ -221,6 +221,10 @@ Explain in B2 English, without notes, why a correctly authorized API call can st
 
 **Optional deep dive:** in an approved sandbox, inspect release-specific API metadata, test a narrowly scoped read client with a separately managed identity, record access and response evidence, and compare the result with the known record. Test denial and dependency failure before connecting an LLM. No real SAP access, network transport, authentication, BTP deployment or inference has been tested here.
 
+### 11.7 What makes an AI factory?
+
+Can a repository with MCP tools and a skill operate a migration review after its author goes on holiday? [Work through the AI factory case](./ai-factories/) and compare EPAM Hyperfactory, hyperscale infrastructure and an agent workflow that checks its own outcome.
+
 ## 12. Capstone — defend the system
 
 **Core track: 2–3 hours for the reference lab, followed by an independent project. Prerequisites:** modules 01–11. Download [capstone.py](../capstone.py) and [enterprise.py](../enterprise.py) into the same directory.

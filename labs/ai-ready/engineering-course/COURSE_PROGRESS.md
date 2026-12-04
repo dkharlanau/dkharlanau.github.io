@@ -40,6 +40,10 @@ The synchronized HEAD 0e8b61f passed [Site CI 47319097741](https://github.com/dk
 
 P0: verify successor CI and current-main compatibility. P1: independent reviewer-controlled language evals and authorized provider-native inference. Section 3.8.5 now distinguishes exhaustive exact-rule coverage from language generalization. Human review and learner mastery remain unconfirmed.
 
+## Module 11 extension — AI factories, 4 December 2026
+
+The [AI factory lesson](../production/ai-factories/) uses public examples from EPAM, Google Cloud, OpenAI, NVIDIA, EuroHPC and AWS. It adds a synthetic case-routing exercise using the existing enterprise.py fixtures, a duplicate-event handoff and a cost-per-accepted-case decision. The extension is a separate review candidate. Independent learner transfer and human editorial review remain open.
+
 ## Definition of done
 
 A complete core lesson must enable the learner to predict a result before running code, build or modify a small implementation, diagnose a deliberately introduced failure, compare alternatives using evidence, and defend a decision. It must contain a new transfer problem, not merely the same example with different names. Put solutions after the independent exercise, separated from the question.
