@@ -38,7 +38,7 @@ expert_context:
     - interface monitoring
     - IDoc and RFC diagnostics
     - incident resolution
-  service_url: /services/sap-integration-reliability-assessment/
+  service_url: /labs/enterprise-context/integrations/
   evidence_urls:
     - /atlas/diagnostics/sap-idoc-diagnostics/
     - /atlas/diagnostics/sap-idoc-status-diagnostics/

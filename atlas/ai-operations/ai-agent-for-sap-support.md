@@ -20,7 +20,7 @@ expert_context:
     - AI-assisted SAP support
     - controlled workflows
     - support knowledge systems
-  service_url: /services/sap-ai-ml-enablement/
+  service_url: /labs/business-ai/
   evidence_urls:
     - /atlas/ai-operations/authorization-aware-ai-for-sap/
     - /atlas/ai-operations/ai-ready-process-documentation/

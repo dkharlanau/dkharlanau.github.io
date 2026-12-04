@@ -19,7 +19,7 @@ expert_context:
     - IDoc diagnostics
     - partner profiles
     - integration incident resolution
-  service_url: /services/sap-integration-reliability-assessment/
+  service_url: /labs/enterprise-context/integrations/
   evidence_urls:
     - /atlas/diagnostics/sap-idoc-status-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/

@@ -223,6 +223,8 @@ exclude:
   - _site
   - _site/
   - docs/templates/
+  - docs/design/kimi-code-prompt-martenweave-style.md
+  - docs/design/martenweave-style-adoption-brief.md
   - docs/seo/
   - docs/superpowers/
   - docs/templates/signal-radar.md

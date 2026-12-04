@@ -45,7 +45,7 @@
           "unstructured support knowledge",
           "unclear authorization and escalation boundaries"
         ],
-        "service_url": "/services/sap-ai-ml-enablement/",
+        "service_url": "/labs/business-ai/",
         "evidence_urls": [
           "/atlas/ai-operations/ai-agent-for-sap-support/",
           "/atlas/ai-operations/ai-ready-process-documentation/",
@@ -54,7 +54,7 @@
           "/atlas/automation/operational-memory-for-sap-ams/"
         ],
         "cta_variant": "ai-readiness",
-        "cta_heading": "Working on a related SAP AI problem?",
+        "cta_heading": "Related SAP AI material",
         "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
         "placement": "layout"
       }
@@ -88,7 +88,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
@@ -97,7 +97,7 @@
           "/atlas/diagnostics/sap-idoc-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -130,7 +130,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
@@ -139,7 +139,7 @@
           "/atlas/diagnostics/sap-idoc-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -172,7 +172,7 @@
           "high change cost",
           "unclear modernization boundaries"
         ],
-        "service_url": "/services/sap-integration-architecture/",
+        "service_url": "/labs/enterprise-context/integrations/",
         "evidence_urls": [
           "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
           "/blog/your-atp-is-not-a-stock-check-how-sap-aatp-gatp-ibp-allocation-and/",
@@ -181,7 +181,7 @@
           "/skill-hub/architecture/capability-mapping-working-skill/"
         ],
         "cta_variant": "architecture-review",
-        "cta_heading": "Working on a related SAP architecture problem?",
+        "cta_heading": "Related SAP architecture material",
         "cta_copy": "Related personal-lab material covers architecture boundaries, decision trade-offs, clean-core choices, and transformation practice.",
         "placement": "layout"
       }
@@ -214,7 +214,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
@@ -223,7 +223,7 @@
           "/atlas/diagnostics/sap-idoc-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -258,7 +258,7 @@
           "unstructured support knowledge",
           "unclear authorization and escalation boundaries"
         ],
-        "service_url": "/services/sap-ai-ml-enablement/",
+        "service_url": "/labs/business-ai/",
         "evidence_urls": [
           "/atlas/ai-operations/ai-agent-for-sap-support/",
           "/atlas/ai-operations/ai-ready-process-documentation/",
@@ -267,7 +267,7 @@
           "/atlas/automation/operational-memory-for-sap-ams/"
         ],
         "cta_variant": "ai-readiness",
-        "cta_heading": "Working on a related SAP AI problem?",
+        "cta_heading": "Related SAP AI material",
         "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
         "placement": "layout"
       }
@@ -301,7 +301,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
@@ -310,7 +310,7 @@
           "/atlas/diagnostics/sap-idoc-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -344,7 +344,7 @@
           "data-quality drift",
           "unclear ownership of master-data defects"
         ],
-        "service_url": "/services/sap-master-data-stability-assessment/",
+        "service_url": "/labs/enterprise-context/mdg/",
         "evidence_urls": [
           "/atlas/data-quality/master-data-governance-failure-modes/",
           "/atlas/data-quality/sap-master-data-quality/",
@@ -353,7 +353,7 @@
           "/atlas/diagnostics/sap-cvi-synchronization-diagnostics/"
         ],
         "cta_variant": "master-data-replication",
-        "cta_heading": "Working on a related SAP master-data problem?",
+        "cta_heading": "Related SAP master-data material",
         "cta_copy": "Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.",
         "placement": "layout"
       }
@@ -386,7 +386,7 @@
           "unstructured support knowledge",
           "unclear authorization and escalation boundaries"
         ],
-        "service_url": "/services/sap-ai-ml-enablement/",
+        "service_url": "/labs/business-ai/",
         "evidence_urls": [
           "/atlas/ai-operations/ai-agent-for-sap-support/",
           "/atlas/ai-operations/ai-ready-process-documentation/",
@@ -395,7 +395,7 @@
           "/atlas/automation/operational-memory-for-sap-ams/"
         ],
         "cta_variant": "ai-readiness",
-        "cta_heading": "Working on a related SAP AI problem?",
+        "cta_heading": "Related SAP AI material",
         "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
         "placement": "layout"
       }
@@ -428,7 +428,7 @@
           "unstructured support knowledge",
           "unclear authorization and escalation boundaries"
         ],
-        "service_url": "/services/sap-ai-ml-enablement/",
+        "service_url": "/labs/business-ai/",
         "evidence_urls": [
           "/atlas/ai-operations/ai-agent-for-sap-support/",
           "/atlas/ai-operations/ai-ready-process-documentation/",
@@ -437,7 +437,7 @@
           "/atlas/automation/operational-memory-for-sap-ams/"
         ],
         "cta_variant": "ai-readiness",
-        "cta_heading": "Working on a related SAP AI problem?",
+        "cta_heading": "Related SAP AI material",
         "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
         "placement": "layout"
       }
@@ -470,7 +470,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
@@ -479,7 +479,7 @@
           "/atlas/diagnostics/sap-idoc-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -513,7 +513,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
@@ -522,7 +522,7 @@
           "/atlas/diagnostics/sap-idoc-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -555,7 +555,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
@@ -564,7 +564,7 @@
           "/atlas/diagnostics/sap-idoc-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -598,7 +598,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
@@ -607,7 +607,7 @@
           "/atlas/diagnostics/sap-idoc-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -640,7 +640,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
@@ -649,7 +649,7 @@
           "/atlas/diagnostics/sap-idoc-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -682,7 +682,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
@@ -691,7 +691,7 @@
           "/atlas/diagnostics/sap-idoc-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -725,7 +725,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
@@ -734,7 +734,7 @@
           "/atlas/diagnostics/sap-idoc-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -767,7 +767,7 @@
           "master-data and configuration ambiguity",
           "cross-team diagnostic delays"
         ],
-        "service_url": "/services/sap-o2c-process-audit/",
+        "service_url": "/atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/",
         "evidence_urls": [
           "/atlas/concepts/sap-stock-exists-not-promisable/",
           "/atlas/concepts/store-receiving-sap-retail/",
@@ -776,7 +776,7 @@
           "/atlas/diagnostics/sap-material-document-diagnostics/"
         ],
         "cta_variant": "diagnostic-review",
-        "cta_heading": "Working on a related SAP process problem?",
+        "cta_heading": "Related SAP process material",
         "cta_copy": "Related personal-lab material covers SAP SD/MM diagnostics, document flow, logistics decisions, and practice scenarios.",
         "placement": "layout"
       }
@@ -809,7 +809,7 @@
           "master-data and configuration ambiguity",
           "cross-team diagnostic delays"
         ],
-        "service_url": "/services/sap-o2c-process-audit/",
+        "service_url": "/atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/",
         "evidence_urls": [
           "/atlas/concepts/sap-stock-exists-not-promisable/",
           "/atlas/concepts/store-receiving-sap-retail/",
@@ -818,7 +818,7 @@
           "/atlas/diagnostics/sap-material-document-diagnostics/"
         ],
         "cta_variant": "diagnostic-review",
-        "cta_heading": "Working on a related SAP process problem?",
+        "cta_heading": "Related SAP process material",
         "cta_copy": "Related personal-lab material covers SAP SD/MM diagnostics, document flow, logistics decisions, and practice scenarios.",
         "placement": "layout"
       }
@@ -851,7 +851,7 @@
           "master-data and configuration ambiguity",
           "cross-team diagnostic delays"
         ],
-        "service_url": "/services/sap-o2c-process-audit/",
+        "service_url": "/atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/",
         "evidence_urls": [
           "/atlas/concepts/sap-stock-exists-not-promisable/",
           "/atlas/concepts/store-receiving-sap-retail/",
@@ -860,7 +860,7 @@
           "/atlas/diagnostics/sap-material-document-diagnostics/"
         ],
         "cta_variant": "diagnostic-review",
-        "cta_heading": "Working on a related SAP process problem?",
+        "cta_heading": "Related SAP process material",
         "cta_copy": "Related personal-lab material covers SAP SD/MM diagnostics, document flow, logistics decisions, and practice scenarios.",
         "placement": "layout"
       }
@@ -893,7 +893,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
@@ -902,7 +902,7 @@
           "/atlas/diagnostics/sap-idoc-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -935,7 +935,7 @@
           "weak support ownership",
           "knowledge loss during handover"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/diagnostics/sap-application-log-diagnostics/",
@@ -944,7 +944,7 @@
           "/atlas/diagnostics/sap-transport-governance-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
-        "cta_heading": "Working on a related SAP AMS problem?",
+        "cta_heading": "Related SAP operations material",
         "cta_copy": "Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.",
         "placement": "layout"
       }
@@ -979,7 +979,7 @@
           "unstructured support knowledge",
           "unclear authorization and escalation boundaries"
         ],
-        "service_url": "/services/sap-ai-ml-enablement/",
+        "service_url": "/labs/business-ai/",
         "evidence_urls": [
           "/atlas/ai-operations/ai-agent-for-sap-support/",
           "/atlas/ai-operations/ai-ready-process-documentation/",
@@ -988,7 +988,7 @@
           "/atlas/automation/operational-memory-for-sap-ams/"
         ],
         "cta_variant": "ai-readiness",
-        "cta_heading": "Working on a related SAP AI problem?",
+        "cta_heading": "Related SAP AI material",
         "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
         "placement": "layout"
       }
@@ -1022,7 +1022,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
@@ -1031,7 +1031,7 @@
           "/atlas/diagnostics/sap-idoc-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -1067,7 +1067,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
@@ -1076,7 +1076,7 @@
           "/atlas/diagnostics/sap-idoc-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -1110,7 +1110,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
@@ -1119,7 +1119,7 @@
           "/atlas/diagnostics/sap-idoc-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -1153,7 +1153,7 @@
           "data-quality drift",
           "unclear ownership of master-data defects"
         ],
-        "service_url": "/services/sap-master-data-stability-assessment/",
+        "service_url": "/labs/enterprise-context/mdg/",
         "evidence_urls": [
           "/atlas/data-quality/master-data-governance-failure-modes/",
           "/atlas/data-quality/sap-master-data-quality/",
@@ -1162,7 +1162,7 @@
           "/atlas/diagnostics/sap-cvi-synchronization-diagnostics/"
         ],
         "cta_variant": "master-data-replication",
-        "cta_heading": "Working on a related SAP master-data problem?",
+        "cta_heading": "Related SAP master-data material",
         "cta_copy": "Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.",
         "placement": "layout"
       }
@@ -1198,7 +1198,7 @@
           "data-quality drift",
           "unclear ownership of master-data defects"
         ],
-        "service_url": "/services/sap-master-data-stability-assessment/",
+        "service_url": "/labs/enterprise-context/mdg/",
         "evidence_urls": [
           "/atlas/data-quality/master-data-governance-failure-modes/",
           "/atlas/data-quality/sap-master-data-quality/",
@@ -1207,7 +1207,7 @@
           "/atlas/diagnostics/sap-cvi-synchronization-diagnostics/"
         ],
         "cta_variant": "master-data-replication",
-        "cta_heading": "Working on a related SAP master-data problem?",
+        "cta_heading": "Related SAP master-data material",
         "cta_copy": "Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.",
         "placement": "layout"
       }
@@ -1240,7 +1240,7 @@
           "data-quality drift",
           "unclear ownership of master-data defects"
         ],
-        "service_url": "/services/sap-master-data-stability-assessment/",
+        "service_url": "/labs/enterprise-context/mdg/",
         "evidence_urls": [
           "/atlas/data-quality/master-data-governance-failure-modes/",
           "/atlas/data-quality/sap-master-data-quality/",
@@ -1249,7 +1249,7 @@
           "/atlas/diagnostics/sap-cvi-synchronization-diagnostics/"
         ],
         "cta_variant": "master-data-replication",
-        "cta_heading": "Working on a related SAP master-data problem?",
+        "cta_heading": "Related SAP master-data material",
         "cta_copy": "Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.",
         "placement": "layout"
       }
@@ -1283,7 +1283,7 @@
           "unstructured support knowledge",
           "unclear authorization and escalation boundaries"
         ],
-        "service_url": "/services/sap-ai-ml-enablement/",
+        "service_url": "/labs/business-ai/",
         "evidence_urls": [
           "/atlas/ai-operations/ai-agent-for-sap-support/",
           "/atlas/ai-operations/ai-ready-process-documentation/",
@@ -1292,7 +1292,7 @@
           "/atlas/automation/operational-memory-for-sap-ams/"
         ],
         "cta_variant": "ai-readiness",
-        "cta_heading": "Working on a related SAP AI problem?",
+        "cta_heading": "Related SAP AI material",
         "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
         "placement": "layout"
       }
@@ -1326,7 +1326,7 @@
           "unstructured support knowledge",
           "unclear authorization and escalation boundaries"
         ],
-        "service_url": "/services/sap-ai-ml-enablement/",
+        "service_url": "/labs/business-ai/",
         "evidence_urls": [
           "/atlas/ai-operations/ai-agent-for-sap-support/",
           "/atlas/ai-operations/ai-ready-process-documentation/",
@@ -1335,7 +1335,7 @@
           "/atlas/automation/operational-memory-for-sap-ams/"
         ],
         "cta_variant": "ai-readiness",
-        "cta_heading": "Working on a related SAP AI problem?",
+        "cta_heading": "Related SAP AI material",
         "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
         "placement": "layout"
       }
@@ -1368,7 +1368,7 @@
           "master-data and configuration ambiguity",
           "cross-team diagnostic delays"
         ],
-        "service_url": "/services/sap-o2c-process-audit/",
+        "service_url": "/atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/",
         "evidence_urls": [
           "/atlas/concepts/sap-stock-exists-not-promisable/",
           "/atlas/concepts/store-receiving-sap-retail/",
@@ -1377,7 +1377,7 @@
           "/atlas/diagnostics/sap-material-document-diagnostics/"
         ],
         "cta_variant": "diagnostic-review",
-        "cta_heading": "Working on a related SAP process problem?",
+        "cta_heading": "Related SAP process material",
         "cta_copy": "Related personal-lab material covers SAP SD/MM diagnostics, document flow, logistics decisions, and practice scenarios.",
         "placement": "layout"
       }
@@ -1411,7 +1411,7 @@
           "unstructured support knowledge",
           "unclear authorization and escalation boundaries"
         ],
-        "service_url": "/services/sap-ai-ml-enablement/",
+        "service_url": "/labs/business-ai/",
         "evidence_urls": [
           "/atlas/ai-operations/ai-agent-for-sap-support/",
           "/atlas/ai-operations/ai-ready-process-documentation/",
@@ -1420,7 +1420,7 @@
           "/atlas/automation/operational-memory-for-sap-ams/"
         ],
         "cta_variant": "ai-readiness",
-        "cta_heading": "Working on a related SAP AI problem?",
+        "cta_heading": "Related SAP AI material",
         "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
         "placement": "layout"
       }
@@ -1454,7 +1454,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
@@ -1463,7 +1463,7 @@
           "/atlas/diagnostics/sap-idoc-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -1496,7 +1496,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
@@ -1505,7 +1505,7 @@
           "/atlas/diagnostics/sap-idoc-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -1538,7 +1538,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
@@ -1547,7 +1547,7 @@
           "/atlas/diagnostics/sap-idoc-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -1581,7 +1581,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
@@ -1590,7 +1590,7 @@
           "/atlas/diagnostics/sap-idoc-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -1623,7 +1623,7 @@
           "master-data and configuration ambiguity",
           "cross-team diagnostic delays"
         ],
-        "service_url": "/services/sap-o2c-process-audit/",
+        "service_url": "/atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/",
         "evidence_urls": [
           "/atlas/concepts/sap-stock-exists-not-promisable/",
           "/atlas/concepts/store-receiving-sap-retail/",
@@ -1632,7 +1632,7 @@
           "/atlas/diagnostics/sap-material-document-diagnostics/"
         ],
         "cta_variant": "diagnostic-review",
-        "cta_heading": "Working on a related SAP process problem?",
+        "cta_heading": "Related SAP process material",
         "cta_copy": "Related personal-lab material covers SAP SD/MM diagnostics, document flow, logistics decisions, and practice scenarios.",
         "placement": "layout"
       }
@@ -1667,7 +1667,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
@@ -1676,7 +1676,7 @@
           "/atlas/diagnostics/sap-idoc-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -1708,7 +1708,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
@@ -1717,7 +1717,7 @@
           "/atlas/diagnostics/sap-idoc-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -1752,7 +1752,7 @@
           "unstructured support knowledge",
           "unclear authorization and escalation boundaries"
         ],
-        "service_url": "/services/sap-ai-ml-enablement/",
+        "service_url": "/labs/business-ai/",
         "evidence_urls": [
           "/atlas/ai-operations/ai-agent-for-sap-support/",
           "/atlas/ai-operations/ai-ready-process-documentation/",
@@ -1761,7 +1761,7 @@
           "/atlas/automation/operational-memory-for-sap-ams/"
         ],
         "cta_variant": "ai-readiness",
-        "cta_heading": "Working on a related SAP AI problem?",
+        "cta_heading": "Related SAP AI material",
         "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
         "placement": "layout"
       }
@@ -1795,7 +1795,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
@@ -1804,7 +1804,7 @@
           "/atlas/diagnostics/sap-idoc-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -1837,7 +1837,7 @@
           "weak support ownership",
           "knowledge loss during handover"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/diagnostics/sap-application-log-diagnostics/",
@@ -1846,7 +1846,7 @@
           "/atlas/diagnostics/sap-transport-governance-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
-        "cta_heading": "Working on a related SAP AMS problem?",
+        "cta_heading": "Related SAP operations material",
         "cta_copy": "Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.",
         "placement": "layout"
       }
@@ -1880,7 +1880,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
@@ -1889,7 +1889,7 @@
           "/atlas/diagnostics/sap-idoc-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -1922,7 +1922,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
@@ -1931,7 +1931,7 @@
           "/atlas/diagnostics/sap-idoc-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -1964,7 +1964,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
@@ -1973,7 +1973,7 @@
           "/atlas/diagnostics/sap-idoc-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -2008,7 +2008,7 @@
           "unstructured support knowledge",
           "unclear authorization and escalation boundaries"
         ],
-        "service_url": "/services/sap-ai-ml-enablement/",
+        "service_url": "/labs/business-ai/",
         "evidence_urls": [
           "/atlas/ai-operations/ai-agent-for-sap-support/",
           "/atlas/ai-operations/ai-ready-process-documentation/",
@@ -2017,7 +2017,7 @@
           "/atlas/automation/operational-memory-for-sap-ams/"
         ],
         "cta_variant": "ai-readiness",
-        "cta_heading": "Working on a related SAP AI problem?",
+        "cta_heading": "Related SAP AI material",
         "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
         "placement": "layout"
       }
@@ -2050,7 +2050,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
@@ -2059,7 +2059,7 @@
           "/atlas/diagnostics/sap-idoc-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -2092,7 +2092,7 @@
           "weak support ownership",
           "knowledge loss during handover"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/diagnostics/sap-application-log-diagnostics/",
@@ -2101,7 +2101,7 @@
           "/atlas/diagnostics/sap-transport-governance-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
-        "cta_heading": "Working on a related SAP AMS problem?",
+        "cta_heading": "Related SAP operations material",
         "cta_copy": "Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.",
         "placement": "layout"
       }
@@ -2134,7 +2134,7 @@
           "high change cost",
           "unclear modernization boundaries"
         ],
-        "service_url": "/services/sap-integration-architecture/",
+        "service_url": "/labs/enterprise-context/integrations/",
         "evidence_urls": [
           "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
           "/blog/do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and/",
@@ -2143,7 +2143,7 @@
           "/skill-hub/architecture/capability-mapping-working-skill/"
         ],
         "cta_variant": "architecture-review",
-        "cta_heading": "Working on a related SAP architecture problem?",
+        "cta_heading": "Related SAP architecture material",
         "cta_copy": "Related personal-lab material covers architecture boundaries, decision trade-offs, clean-core choices, and transformation practice.",
         "placement": "layout"
       }
@@ -2197,7 +2197,7 @@
           "unstructured support knowledge",
           "unclear authorization and escalation boundaries"
         ],
-        "service_url": "/services/sap-ai-ml-enablement/",
+        "service_url": "/labs/business-ai/",
         "evidence_urls": [
           "/atlas/ai-operations/authorization-aware-ai-for-sap/",
           "/atlas/ai-operations/ai-ready-process-documentation/",
@@ -2206,7 +2206,7 @@
           "/atlas/automation/rule-based-automation-vs-ai/"
         ],
         "cta_variant": "ai-readiness",
-        "cta_heading": "Working on a related SAP AI problem?",
+        "cta_heading": "Related SAP AI material",
         "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
         "placement": "source"
       }
@@ -2242,7 +2242,7 @@
           "unstructured support knowledge",
           "unclear authorization and escalation boundaries"
         ],
-        "service_url": "/services/sap-ai-ml-enablement/",
+        "service_url": "/labs/business-ai/",
         "evidence_urls": [
           "/atlas/concepts/enterprise-ai-around-sap-decision-framework/",
           "/atlas/ai-operations/ai-agent-for-sap-support/",
@@ -2251,7 +2251,7 @@
           "/atlas/automation/agent-assisted-development-workflows/"
         ],
         "cta_variant": "ai-readiness",
-        "cta_heading": "Working on a related SAP AI problem?",
+        "cta_heading": "Related SAP AI material",
         "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
         "placement": "layout"
       }
@@ -2287,7 +2287,7 @@
           "unstructured support knowledge",
           "unclear authorization and escalation boundaries"
         ],
-        "service_url": "/services/sap-ai-ml-enablement/",
+        "service_url": "/labs/business-ai/",
         "evidence_urls": [
           "/atlas/concepts/enterprise-ai-around-sap-decision-framework/",
           "/atlas/ai-operations/ai-agent-for-sap-support/",
@@ -2296,7 +2296,7 @@
           "/atlas/automation/agent-assisted-development-workflows/"
         ],
         "cta_variant": "ai-readiness",
-        "cta_heading": "Working on a related SAP AI problem?",
+        "cta_heading": "Related SAP AI material",
         "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
         "placement": "layout"
       }
@@ -2364,7 +2364,7 @@
           "unstructured support knowledge",
           "unclear authorization and escalation boundaries"
         ],
-        "service_url": "/services/sap-ai-ml-enablement/",
+        "service_url": "/labs/business-ai/",
         "evidence_urls": [
           "/atlas/automation/rule-based-automation-vs-ai/",
           "/atlas/ai-operations/ai-agent-for-sap-support/",
@@ -2373,7 +2373,7 @@
           "/atlas/automation/operational-memory-for-sap-ams/"
         ],
         "cta_variant": "ai-readiness",
-        "cta_heading": "Working on a related SAP AI problem?",
+        "cta_heading": "Related SAP AI material",
         "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
         "placement": "layout"
       }
@@ -2407,7 +2407,7 @@
           "unstructured support knowledge",
           "unclear authorization and escalation boundaries"
         ],
-        "service_url": "/services/sap-ai-ml-enablement/",
+        "service_url": "/labs/business-ai/",
         "evidence_urls": [
           "/atlas/ai-operations/ai-ready-process-documentation/",
           "/atlas/ai-operations/ai-agent-for-sap-support/",
@@ -2416,7 +2416,7 @@
           "/atlas/automation/agent-assisted-development-workflows/"
         ],
         "cta_variant": "ai-readiness",
-        "cta_heading": "Working on a related SAP AI problem?",
+        "cta_heading": "Related SAP AI material",
         "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
         "placement": "layout"
       }
@@ -2452,7 +2452,7 @@
           "unstructured support knowledge",
           "unclear authorization and escalation boundaries"
         ],
-        "service_url": "/services/sap-ai-ml-enablement/",
+        "service_url": "/labs/business-ai/",
         "evidence_urls": [
           "/atlas/concepts/enterprise-ai-around-sap-decision-framework/",
           "/atlas/ai-operations/ai-agent-for-sap-support/",
@@ -2461,7 +2461,7 @@
           "/atlas/automation/agent-assisted-development-workflows/"
         ],
         "cta_variant": "ai-readiness",
-        "cta_heading": "Working on a related SAP AI problem?",
+        "cta_heading": "Related SAP AI material",
         "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
         "placement": "layout"
       }
@@ -2515,7 +2515,7 @@
           "unstructured support knowledge",
           "unclear authorization and escalation boundaries"
         ],
-        "service_url": "/services/sap-ai-ml-enablement/",
+        "service_url": "/labs/business-ai/",
         "evidence_urls": [
           "/atlas/automation/rule-based-automation-vs-ai/",
           "/atlas/ai-operations/ai-ready-process-documentation/",
@@ -2524,7 +2524,7 @@
           "/atlas/automation/agent-assisted-development-workflows/"
         ],
         "cta_variant": "ai-readiness",
-        "cta_heading": "Working on a related SAP AI problem?",
+        "cta_heading": "Related SAP AI material",
         "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
         "placement": "layout"
       }
@@ -2557,7 +2557,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/sap-atp-is-not-inventory/",
           "/atlas/concepts/sap-stock-exists-not-promisable/",
@@ -2566,7 +2566,7 @@
           "/atlas/concepts/sap-transformation-recovery-framework/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -2601,7 +2601,7 @@
           "weak support ownership",
           "knowledge loss during handover"
         ],
-        "service_url": "/services/ams-cost-center-catalyst/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/automation/operational-memory-for-sap-ams/",
           "/atlas/ai-operations/ai-agent-for-sap-support/",
@@ -2610,7 +2610,7 @@
           "/atlas/diagnostics/sap-application-log-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
-        "cta_heading": "Working on a related SAP AMS problem?",
+        "cta_heading": "Related SAP operations material",
         "cta_copy": "Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.",
         "placement": "source"
       }
@@ -2644,7 +2644,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-stock-exists-not-promisable/",
@@ -2653,7 +2653,7 @@
           "/atlas/diagnostics/sap-idoc-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -2688,7 +2688,7 @@
           "high change cost",
           "unclear modernization boundaries"
         ],
-        "service_url": "/services/sap-integration-architecture/",
+        "service_url": "/labs/enterprise-context/integrations/",
         "evidence_urls": [
           "/atlas/concepts/sap-transformation-recovery-framework/",
           "/blog/do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and/",
@@ -2697,7 +2697,7 @@
           "/skill-hub/architecture/architecture-decision-record-working-skill/"
         ],
         "cta_variant": "architecture-review",
-        "cta_heading": "Working on a related SAP architecture problem?",
+        "cta_heading": "Related SAP architecture material",
         "cta_copy": "Related personal-lab material covers architecture boundaries, decision trade-offs, clean-core choices, and transformation practice.",
         "placement": "layout"
       }
@@ -2861,7 +2861,7 @@
           "master-data and configuration ambiguity",
           "cross-team diagnostic delays"
         ],
-        "service_url": "/services/sap-o2c-process-audit/",
+        "service_url": "/atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/",
         "evidence_urls": [
           "/atlas/concepts/sap-atp-is-not-inventory/",
           "/atlas/concepts/order-to-cash/",
@@ -2870,7 +2870,7 @@
           "/atlas/diagnostics/sap-invoice-verification-diagnostics/"
         ],
         "cta_variant": "diagnostic-review",
-        "cta_heading": "Working on a related SAP process problem?",
+        "cta_heading": "Related SAP process material",
         "cta_copy": "Related personal-lab material covers SAP SD/MM diagnostics, document flow, logistics decisions, and practice scenarios.",
         "placement": "layout"
       }
@@ -2905,7 +2905,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
           "/atlas/concepts/order-to-cash/",
@@ -2914,7 +2914,7 @@
           "/atlas/diagnostics/sap-idoc-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -2948,7 +2948,7 @@
           "master-data and configuration ambiguity",
           "cross-team diagnostic delays"
         ],
-        "service_url": "/services/sap-o2c-process-audit/",
+        "service_url": "/atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/",
         "evidence_urls": [
           "/atlas/concepts/sap-stock-exists-not-promisable/",
           "/atlas/data-quality/sap-master-data-quality/",
@@ -2957,7 +2957,7 @@
           "/atlas/diagnostics/sap-material-document-diagnostics/"
         ],
         "cta_variant": "diagnostic-review",
-        "cta_heading": "Working on a related SAP process problem?",
+        "cta_heading": "Related SAP process material",
         "cta_copy": "Related personal-lab material covers SAP SD/MM diagnostics, document flow, logistics decisions, and practice scenarios.",
         "placement": "layout"
       }
@@ -3008,7 +3008,7 @@
           "data-quality drift",
           "unclear ownership of master-data defects"
         ],
-        "service_url": "/services/sap-master-data-stability-assessment/",
+        "service_url": "/labs/enterprise-context/mdg/",
         "evidence_urls": [
           "/atlas/data-quality/sap-master-data-quality/",
           "/atlas/ai-operations/authorization-aware-ai-for-sap/",
@@ -3017,7 +3017,7 @@
           "/atlas/diagnostics/sap-customer-master-replication-diagnostics/"
         ],
         "cta_variant": "master-data-replication",
-        "cta_heading": "Working on a related SAP master-data problem?",
+        "cta_heading": "Related SAP master-data material",
         "cta_copy": "Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.",
         "placement": "layout"
       }
@@ -3051,7 +3051,7 @@
           "data-quality drift",
           "unclear ownership of master-data defects"
         ],
-        "service_url": "/services/sap-master-data-stability-assessment/",
+        "service_url": "/labs/enterprise-context/mdg/",
         "evidence_urls": [
           "/atlas/data-quality/master-data-governance-failure-modes/",
           "/atlas/ai-operations/ai-ready-process-documentation/",
@@ -3060,7 +3060,7 @@
           "/atlas/diagnostics/sap-customer-master-replication-diagnostics/"
         ],
         "cta_variant": "master-data-replication",
-        "cta_heading": "Working on a related SAP master-data problem?",
+        "cta_heading": "Related SAP master-data material",
         "cta_copy": "Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.",
         "placement": "layout"
       }
@@ -3112,7 +3112,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/diagnostics/sap-idoc-status-diagnostics/",
           "/atlas/diagnostics/sap-key-mapping-diagnostics/",
@@ -3121,7 +3121,7 @@
           "/atlas/concepts/sap-transformation-recovery-framework/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -3157,7 +3157,7 @@
           "weak support ownership",
           "knowledge loss during handover"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/diagnostics/sap-interface-monitoring-diagnostics/",
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
@@ -3166,7 +3166,7 @@
           "/atlas/diagnostics/sap-transport-governance-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
-        "cta_heading": "Working on a related SAP AMS problem?",
+        "cta_heading": "Related SAP operations material",
         "cta_copy": "Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.",
         "placement": "layout"
       }
@@ -3202,7 +3202,7 @@
           "weak support ownership",
           "knowledge loss during handover"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/diagnostics/sap-business-partner-replication-diagnostics/",
           "/atlas/diagnostics/sap-customer-master-replication-diagnostics/",
@@ -3211,7 +3211,7 @@
           "/atlas/diagnostics/sap-incident-triage-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
-        "cta_heading": "Working on a related SAP AMS problem?",
+        "cta_heading": "Related SAP operations material",
         "cta_copy": "Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.",
         "placement": "layout"
       }
@@ -3246,7 +3246,7 @@
           "data-quality drift",
           "unclear ownership of master-data defects"
         ],
-        "service_url": "/services/sap-master-data-stability-assessment/",
+        "service_url": "/labs/enterprise-context/mdg/",
         "evidence_urls": [
           "/atlas/diagnostics/sap-customer-master-replication-diagnostics/",
           "/atlas/diagnostics/sap-vendor-master-replication-diagnostics/",
@@ -3255,7 +3255,7 @@
           "/atlas/diagnostics/sap-cvi-synchronization-diagnostics/"
         ],
         "cta_variant": "master-data-replication",
-        "cta_heading": "Working on a related SAP master-data problem?",
+        "cta_heading": "Related SAP master-data material",
         "cta_copy": "Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.",
         "placement": "source"
       }
@@ -3290,7 +3290,7 @@
           "data-quality drift",
           "unclear ownership of master-data defects"
         ],
-        "service_url": "/services/sap-master-data-stability-assessment/",
+        "service_url": "/labs/enterprise-context/mdg/",
         "evidence_urls": [
           "/atlas/diagnostics/sap-business-partner-replication-diagnostics/",
           "/atlas/diagnostics/sap-cvi-synchronization-diagnostics/",
@@ -3299,7 +3299,7 @@
           "/atlas/data-quality/master-data-governance-failure-modes/"
         ],
         "cta_variant": "master-data-replication",
-        "cta_heading": "Working on a related SAP master-data problem?",
+        "cta_heading": "Related SAP master-data material",
         "cta_copy": "Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.",
         "placement": "layout"
       }
@@ -3334,7 +3334,7 @@
           "data-quality drift",
           "unclear ownership of master-data defects"
         ],
-        "service_url": "/services/sap-master-data-stability-assessment/",
+        "service_url": "/labs/enterprise-context/mdg/",
         "evidence_urls": [
           "/atlas/diagnostics/sap-business-partner-replication-diagnostics/",
           "/atlas/diagnostics/sap-vendor-master-replication-diagnostics/",
@@ -3343,7 +3343,7 @@
           "/atlas/data-quality/sap-master-data-quality/"
         ],
         "cta_variant": "master-data-replication",
-        "cta_heading": "Working on a related SAP master-data problem?",
+        "cta_heading": "Related SAP master-data material",
         "cta_copy": "Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.",
         "placement": "layout"
       }
@@ -3379,7 +3379,7 @@
           "master-data and configuration ambiguity",
           "cross-team diagnostic delays"
         ],
-        "service_url": "/services/sap-o2c-process-audit/",
+        "service_url": "/atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/",
         "evidence_urls": [
           "/atlas/maps/procure-to-pay-map/",
           "/atlas/diagnostics/sap-invoice-verification-diagnostics/",
@@ -3388,7 +3388,7 @@
           "/atlas/diagnostics/sap-material-document-diagnostics/"
         ],
         "cta_variant": "diagnostic-review",
-        "cta_heading": "Working on a related SAP process problem?",
+        "cta_heading": "Related SAP process material",
         "cta_copy": "Related personal-lab material covers SAP SD/MM diagnostics, document flow, logistics decisions, and practice scenarios.",
         "placement": "layout"
       }
@@ -3424,7 +3424,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/labs/enterprise-context/integrations/",
         "evidence_urls": [
           "/atlas/diagnostics/sap-idoc-status-diagnostics/",
           "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
@@ -3433,7 +3433,7 @@
           "/atlas/diagnostics/sap-outbound-processing-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "source"
       }
@@ -3468,7 +3468,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/diagnostics/sap-inbound-processing-diagnostics/",
           "/atlas/diagnostics/sap-outbound-processing-diagnostics/",
@@ -3477,7 +3477,7 @@
           "/atlas/concepts/order-to-cash/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -3512,7 +3512,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/diagnostics/sap-idoc-status-diagnostics/",
           "/atlas/concepts/order-to-cash/",
@@ -3521,7 +3521,7 @@
           "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -3557,7 +3557,7 @@
           "weak support ownership",
           "knowledge loss during handover"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/diagnostics/sap-application-log-diagnostics/",
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
@@ -3566,7 +3566,7 @@
           "/blog/sap-ams-is-not-a-ticket-factory-what-a-better-operating-model-looks-like/"
         ],
         "cta_variant": "ams-improvement",
-        "cta_heading": "Working on a related SAP AMS problem?",
+        "cta_heading": "Related SAP operations material",
         "cta_copy": "Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.",
         "placement": "layout"
       }
@@ -3601,7 +3601,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/labs/enterprise-context/integrations/",
         "evidence_urls": [
           "/atlas/diagnostics/sap-idoc-diagnostics/",
           "/atlas/diagnostics/sap-idoc-status-diagnostics/",
@@ -3610,7 +3610,7 @@
           "/atlas/concepts/sap-atp-is-not-inventory/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "source"
       }
@@ -3645,7 +3645,7 @@
           "master-data and configuration ambiguity",
           "cross-team diagnostic delays"
         ],
-        "service_url": "/services/sap-o2c-process-audit/",
+        "service_url": "/atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/",
         "evidence_urls": [
           "/atlas/diagnostics/sap-goods-receipt-diagnostics/",
           "/atlas/diagnostics/sap-three-way-match-diagnostics/",
@@ -3654,7 +3654,7 @@
           "/atlas/concepts/sap-stock-exists-not-promisable/"
         ],
         "cta_variant": "diagnostic-review",
-        "cta_heading": "Working on a related SAP process problem?",
+        "cta_heading": "Related SAP process material",
         "cta_copy": "Related personal-lab material covers SAP SD/MM diagnostics, document flow, logistics decisions, and practice scenarios.",
         "placement": "layout"
       }
@@ -3689,7 +3689,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/diagnostics/sap-business-partner-replication-diagnostics/",
           "/atlas/diagnostics/sap-vendor-master-replication-diagnostics/",
@@ -3698,7 +3698,7 @@
           "/atlas/concepts/sap-atp-is-not-inventory/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -3733,7 +3733,7 @@
           "master-data and configuration ambiguity",
           "cross-team diagnostic delays"
         ],
-        "service_url": "/services/sap-o2c-process-audit/",
+        "service_url": "/atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/",
         "evidence_urls": [
           "/atlas/diagnostics/sap-movement-types-diagnostics/",
           "/atlas/diagnostics/sap-goods-receipt-diagnostics/",
@@ -3742,7 +3742,7 @@
           "/atlas/concepts/store-receiving-sap-retail/"
         ],
         "cta_variant": "diagnostic-review",
-        "cta_heading": "Working on a related SAP process problem?",
+        "cta_heading": "Related SAP process material",
         "cta_copy": "Related personal-lab material covers SAP SD/MM diagnostics, document flow, logistics decisions, and practice scenarios.",
         "placement": "layout"
       }
@@ -3777,7 +3777,7 @@
           "master-data and configuration ambiguity",
           "cross-team diagnostic delays"
         ],
-        "service_url": "/services/sap-o2c-process-audit/",
+        "service_url": "/atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/",
         "evidence_urls": [
           "/atlas/diagnostics/sap-goods-receipt-diagnostics/",
           "/atlas/diagnostics/sap-material-document-diagnostics/",
@@ -3786,7 +3786,7 @@
           "/atlas/concepts/store-receiving-sap-retail/"
         ],
         "cta_variant": "diagnostic-review",
-        "cta_heading": "Working on a related SAP process problem?",
+        "cta_heading": "Related SAP process material",
         "cta_copy": "Related personal-lab material covers SAP SD/MM diagnostics, document flow, logistics decisions, and practice scenarios.",
         "placement": "layout"
       }
@@ -3821,7 +3821,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/diagnostics/sap-idoc-status-diagnostics/",
           "/atlas/concepts/order-to-cash/",
@@ -3830,7 +3830,7 @@
           "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -3865,7 +3865,7 @@
           "data-quality drift",
           "unclear ownership of master-data defects"
         ],
-        "service_url": "/services/sap-master-data-stability-assessment/",
+        "service_url": "/labs/enterprise-context/mdg/",
         "evidence_urls": [
           "/atlas/diagnostics/sap-source-determination-diagnostics/",
           "/atlas/diagnostics/sap-release-strategy-diagnostics/",
@@ -3874,7 +3874,7 @@
           "/atlas/data-quality/master-data-governance-failure-modes/"
         ],
         "cta_variant": "master-data-replication",
-        "cta_heading": "Working on a related SAP master-data problem?",
+        "cta_heading": "Related SAP master-data material",
         "cta_copy": "Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.",
         "placement": "layout"
       }
@@ -3909,7 +3909,7 @@
           "data-quality drift",
           "unclear ownership of master-data defects"
         ],
-        "service_url": "/services/sap-master-data-stability-assessment/",
+        "service_url": "/labs/enterprise-context/mdg/",
         "evidence_urls": [
           "/atlas/diagnostics/sap-purchase-order-creation-diagnostics/",
           "/atlas/diagnostics/sap-release-strategy-diagnostics/",
@@ -3918,7 +3918,7 @@
           "/atlas/data-quality/master-data-governance-failure-modes/"
         ],
         "cta_variant": "master-data-replication",
-        "cta_heading": "Working on a related SAP master-data problem?",
+        "cta_heading": "Related SAP master-data material",
         "cta_copy": "Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.",
         "placement": "layout"
       }
@@ -3953,7 +3953,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/diagnostics/sap-idoc-status-diagnostics/",
           "/atlas/diagnostics/sap-interface-monitoring-diagnostics/",
@@ -3962,7 +3962,7 @@
           "/atlas/concepts/sap-transformation-recovery-framework/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -3997,7 +3997,7 @@
           "master-data and configuration ambiguity",
           "cross-team diagnostic delays"
         ],
-        "service_url": "/services/sap-o2c-process-audit/",
+        "service_url": "/atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/",
         "evidence_urls": [
           "/atlas/diagnostics/sap-purchase-order-creation-diagnostics/",
           "/atlas/diagnostics/sap-purchase-requisition-diagnostics/",
@@ -4006,7 +4006,7 @@
           "/atlas/diagnostics/sap-goods-receipt-diagnostics/"
         ],
         "cta_variant": "diagnostic-review",
-        "cta_heading": "Working on a related SAP process problem?",
+        "cta_heading": "Related SAP process material",
         "cta_copy": "Related personal-lab material covers SAP SD/MM diagnostics, document flow, logistics decisions, and practice scenarios.",
         "placement": "layout"
       }
@@ -4042,7 +4042,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/diagnostics/sap-qrfc-trfc-diagnostics/",
           "/atlas/diagnostics/sap-idoc-status-diagnostics/",
@@ -4051,7 +4051,7 @@
           "/atlas/concepts/order-to-cash/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -4086,7 +4086,7 @@
           "master-data and configuration ambiguity",
           "cross-team diagnostic delays"
         ],
-        "service_url": "/services/sap-o2c-process-audit/",
+        "service_url": "/atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/",
         "evidence_urls": [
           "/atlas/diagnostics/sap-purchase-order-creation-diagnostics/",
           "/atlas/maps/procure-to-pay-map/",
@@ -4095,7 +4095,7 @@
           "/atlas/diagnostics/sap-goods-receipt-diagnostics/"
         ],
         "cta_variant": "diagnostic-review",
-        "cta_heading": "Working on a related SAP process problem?",
+        "cta_heading": "Related SAP process material",
         "cta_copy": "Related personal-lab material covers SAP SD/MM diagnostics, document flow, logistics decisions, and practice scenarios.",
         "placement": "layout"
       }
@@ -4130,7 +4130,7 @@
           "master-data and configuration ambiguity",
           "cross-team diagnostic delays"
         ],
-        "service_url": "/services/sap-o2c-process-audit/",
+        "service_url": "/atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/",
         "evidence_urls": [
           "/atlas/diagnostics/sap-movement-types-diagnostics/",
           "/atlas/diagnostics/sap-material-document-diagnostics/",
@@ -4139,7 +4139,7 @@
           "/atlas/concepts/store-receiving-sap-retail/"
         ],
         "cta_variant": "diagnostic-review",
-        "cta_heading": "Working on a related SAP process problem?",
+        "cta_heading": "Related SAP process material",
         "cta_copy": "Related personal-lab material covers SAP SD/MM diagnostics, document flow, logistics decisions, and practice scenarios.",
         "placement": "layout"
       }
@@ -4174,7 +4174,7 @@
           "master-data and configuration ambiguity",
           "cross-team diagnostic delays"
         ],
-        "service_url": "/services/sap-o2c-process-audit/",
+        "service_url": "/atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/",
         "evidence_urls": [
           "/atlas/diagnostics/sap-invoice-verification-diagnostics/",
           "/atlas/diagnostics/sap-goods-receipt-diagnostics/",
@@ -4183,7 +4183,7 @@
           "/atlas/concepts/sap-stock-exists-not-promisable/"
         ],
         "cta_variant": "diagnostic-review",
-        "cta_heading": "Working on a related SAP process problem?",
+        "cta_heading": "Related SAP process material",
         "cta_copy": "Related personal-lab material covers SAP SD/MM diagnostics, document flow, logistics decisions, and practice scenarios.",
         "placement": "layout"
       }
@@ -4219,7 +4219,7 @@
           "weak support ownership",
           "knowledge loss during handover"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/diagnostics/sap-authorization-diagnostics/",
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
@@ -4228,7 +4228,7 @@
           "/blog/sap-ams-is-not-a-ticket-factory-what-a-better-operating-model-looks-like/"
         ],
         "cta_variant": "ams-improvement",
-        "cta_heading": "Working on a related SAP AMS problem?",
+        "cta_heading": "Related SAP operations material",
         "cta_copy": "Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.",
         "placement": "layout"
       }
@@ -4263,7 +4263,7 @@
           "data-quality drift",
           "unclear ownership of master-data defects"
         ],
-        "service_url": "/services/sap-master-data-stability-assessment/",
+        "service_url": "/labs/enterprise-context/mdg/",
         "evidence_urls": [
           "/atlas/diagnostics/sap-business-partner-replication-diagnostics/",
           "/atlas/diagnostics/sap-cvi-synchronization-diagnostics/",
@@ -4272,7 +4272,7 @@
           "/atlas/data-quality/master-data-governance-failure-modes/"
         ],
         "cta_variant": "master-data-replication",
-        "cta_heading": "Working on a related SAP master-data problem?",
+        "cta_heading": "Related SAP master-data material",
         "cta_copy": "Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.",
         "placement": "layout"
       }
@@ -4359,7 +4359,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/diagnostics/sap-goods-receipt-diagnostics/",
           "/atlas/data-quality/sap-master-data-quality/",
@@ -4368,7 +4368,7 @@
           "/atlas/concepts/order-to-cash/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -5317,7 +5317,7 @@
           "unstructured support knowledge",
           "unclear authorization and escalation boundaries"
         ],
-        "service_url": "/services/sap-ai-ml-enablement/",
+        "service_url": "/labs/business-ai/",
         "evidence_urls": [
           "/atlas/concepts/enterprise-ai-around-sap-decision-framework/",
           "/atlas/automation/rule-based-automation-vs-ai/",
@@ -5326,7 +5326,7 @@
           "/atlas/ai-operations/ai-ready-process-documentation/"
         ],
         "cta_variant": "ai-readiness",
-        "cta_heading": "Working on a related SAP AI problem?",
+        "cta_heading": "Related SAP AI material",
         "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
         "placement": "layout"
       }
@@ -5361,7 +5361,7 @@
           "high change cost",
           "unclear modernization boundaries"
         ],
-        "service_url": "/services/sap-integration-architecture/",
+        "service_url": "/labs/enterprise-context/integrations/",
         "evidence_urls": [
           "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
           "/atlas/concepts/sap-transformation-recovery-framework/",
@@ -5370,7 +5370,7 @@
           "/skill-hub/architecture/architecture-decision-record-working-skill/"
         ],
         "cta_variant": "architecture-review",
-        "cta_heading": "Working on a related SAP architecture problem?",
+        "cta_heading": "Related SAP architecture material",
         "cta_copy": "Related personal-lab material covers architecture boundaries, decision trade-offs, clean-core choices, and transformation practice.",
         "placement": "layout"
       }
@@ -5405,7 +5405,7 @@
           "weak support ownership",
           "knowledge loss during handover"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/automation/operational-memory-for-sap-ams/",
@@ -5414,7 +5414,7 @@
           "/atlas/diagnostics/sap-incident-triage-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
-        "cta_heading": "Working on a related SAP AMS problem?",
+        "cta_heading": "Related SAP operations material",
         "cta_copy": "Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.",
         "placement": "layout"
       }
@@ -5470,7 +5470,7 @@
           "unstructured support knowledge",
           "unclear authorization and escalation boundaries"
         ],
-        "service_url": "/services/sap-ai-ml-enablement/",
+        "service_url": "/labs/business-ai/",
         "evidence_urls": [
           "/atlas/ai-operations/ai-agent-for-sap-support/",
           "/atlas/ai-operations/ai-ready-process-documentation/",
@@ -5479,7 +5479,7 @@
           "/atlas/automation/operational-memory-for-sap-ams/"
         ],
         "cta_variant": "ai-readiness",
-        "cta_heading": "Working on a related SAP AI problem?",
+        "cta_heading": "Related SAP AI material",
         "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
         "placement": "layout"
       }
@@ -5509,7 +5509,7 @@
           "unstructured support knowledge",
           "unclear authorization and escalation boundaries"
         ],
-        "service_url": "/services/sap-ai-ml-enablement/",
+        "service_url": "/labs/business-ai/",
         "evidence_urls": [
           "/atlas/ai-operations/ai-agent-for-sap-support/",
           "/atlas/ai-operations/ai-ready-process-documentation/",
@@ -5518,7 +5518,7 @@
           "/atlas/automation/operational-memory-for-sap-ams/"
         ],
         "cta_variant": "ai-readiness",
-        "cta_heading": "Working on a related SAP AI problem?",
+        "cta_heading": "Related SAP AI material",
         "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
         "placement": "layout"
       }
@@ -5548,7 +5548,7 @@
           "unstructured support knowledge",
           "unclear authorization and escalation boundaries"
         ],
-        "service_url": "/services/sap-ai-ml-enablement/",
+        "service_url": "/labs/business-ai/",
         "evidence_urls": [
           "/atlas/ai-operations/ai-agent-for-sap-support/",
           "/atlas/ai-operations/ai-ready-process-documentation/",
@@ -5557,7 +5557,7 @@
           "/atlas/automation/operational-memory-for-sap-ams/"
         ],
         "cta_variant": "ai-readiness",
-        "cta_heading": "Working on a related SAP AI problem?",
+        "cta_heading": "Related SAP AI material",
         "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
         "placement": "layout"
       }
@@ -5587,7 +5587,7 @@
           "unstructured support knowledge",
           "unclear authorization and escalation boundaries"
         ],
-        "service_url": "/services/sap-ai-ml-enablement/",
+        "service_url": "/labs/business-ai/",
         "evidence_urls": [
           "/atlas/ai-operations/ai-agent-for-sap-support/",
           "/atlas/ai-operations/ai-ready-process-documentation/",
@@ -5596,7 +5596,7 @@
           "/atlas/automation/operational-memory-for-sap-ams/"
         ],
         "cta_variant": "ai-readiness",
-        "cta_heading": "Working on a related SAP AI problem?",
+        "cta_heading": "Related SAP AI material",
         "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
         "placement": "layout"
       }
@@ -5626,7 +5626,7 @@
           "unstructured support knowledge",
           "unclear authorization and escalation boundaries"
         ],
-        "service_url": "/services/sap-ai-ml-enablement/",
+        "service_url": "/labs/business-ai/",
         "evidence_urls": [
           "/atlas/ai-operations/ai-agent-for-sap-support/",
           "/atlas/ai-operations/ai-ready-process-documentation/",
@@ -5635,7 +5635,7 @@
           "/atlas/automation/operational-memory-for-sap-ams/"
         ],
         "cta_variant": "ai-readiness",
-        "cta_heading": "Working on a related SAP AI problem?",
+        "cta_heading": "Related SAP AI material",
         "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
         "placement": "layout"
       }
@@ -5665,7 +5665,7 @@
           "unstructured support knowledge",
           "unclear authorization and escalation boundaries"
         ],
-        "service_url": "/services/sap-ai-ml-enablement/",
+        "service_url": "/labs/business-ai/",
         "evidence_urls": [
           "/atlas/ai-operations/ai-agent-for-sap-support/",
           "/atlas/ai-operations/ai-ready-process-documentation/",
@@ -5674,7 +5674,7 @@
           "/atlas/automation/operational-memory-for-sap-ams/"
         ],
         "cta_variant": "ai-readiness",
-        "cta_heading": "Working on a related SAP AI problem?",
+        "cta_heading": "Related SAP AI material",
         "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
         "placement": "layout"
       }
@@ -5704,7 +5704,7 @@
           "unstructured support knowledge",
           "unclear authorization and escalation boundaries"
         ],
-        "service_url": "/services/sap-ai-ml-enablement/",
+        "service_url": "/labs/business-ai/",
         "evidence_urls": [
           "/atlas/ai-operations/ai-agent-for-sap-support/",
           "/atlas/ai-operations/ai-ready-process-documentation/",
@@ -5713,7 +5713,7 @@
           "/atlas/automation/operational-memory-for-sap-ams/"
         ],
         "cta_variant": "ai-readiness",
-        "cta_heading": "Working on a related SAP AI problem?",
+        "cta_heading": "Related SAP AI material",
         "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
         "placement": "layout"
       }
@@ -5743,7 +5743,7 @@
           "unstructured support knowledge",
           "unclear authorization and escalation boundaries"
         ],
-        "service_url": "/services/sap-ai-ml-enablement/",
+        "service_url": "/labs/business-ai/",
         "evidence_urls": [
           "/atlas/ai-operations/ai-agent-for-sap-support/",
           "/atlas/ai-operations/ai-ready-process-documentation/",
@@ -5752,7 +5752,7 @@
           "/atlas/automation/operational-memory-for-sap-ams/"
         ],
         "cta_variant": "ai-readiness",
-        "cta_heading": "Working on a related SAP AI problem?",
+        "cta_heading": "Related SAP AI material",
         "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
         "placement": "layout"
       }
@@ -5782,7 +5782,7 @@
           "unstructured support knowledge",
           "unclear authorization and escalation boundaries"
         ],
-        "service_url": "/services/sap-ai-ml-enablement/",
+        "service_url": "/labs/business-ai/",
         "evidence_urls": [
           "/atlas/ai-operations/ai-agent-for-sap-support/",
           "/atlas/ai-operations/ai-ready-process-documentation/",
@@ -5791,7 +5791,7 @@
           "/atlas/automation/operational-memory-for-sap-ams/"
         ],
         "cta_variant": "ai-readiness",
-        "cta_heading": "Working on a related SAP AI problem?",
+        "cta_heading": "Related SAP AI material",
         "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
         "placement": "layout"
       }
@@ -5821,7 +5821,7 @@
           "unstructured support knowledge",
           "unclear authorization and escalation boundaries"
         ],
-        "service_url": "/services/sap-ai-ml-enablement/",
+        "service_url": "/labs/business-ai/",
         "evidence_urls": [
           "/atlas/ai-operations/ai-agent-for-sap-support/",
           "/atlas/ai-operations/ai-ready-process-documentation/",
@@ -5830,7 +5830,7 @@
           "/atlas/automation/operational-memory-for-sap-ams/"
         ],
         "cta_variant": "ai-readiness",
-        "cta_heading": "Working on a related SAP AI problem?",
+        "cta_heading": "Related SAP AI material",
         "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
         "placement": "layout"
       }
@@ -5873,7 +5873,7 @@
           "unstructured support knowledge",
           "unclear authorization and escalation boundaries"
         ],
-        "service_url": "/services/sap-ai-ml-enablement/",
+        "service_url": "/labs/business-ai/",
         "evidence_urls": [
           "/atlas/ai-operations/ai-agent-for-sap-support/",
           "/atlas/ai-operations/ai-ready-process-documentation/",
@@ -5882,7 +5882,7 @@
           "/atlas/automation/operational-memory-for-sap-ams/"
         ],
         "cta_variant": "ai-readiness",
-        "cta_heading": "Working on a related SAP AI problem?",
+        "cta_heading": "Related SAP AI material",
         "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
         "placement": "layout"
       }
@@ -5912,7 +5912,7 @@
           "unstructured support knowledge",
           "unclear authorization and escalation boundaries"
         ],
-        "service_url": "/services/sap-ai-ml-enablement/",
+        "service_url": "/labs/business-ai/",
         "evidence_urls": [
           "/atlas/ai-operations/ai-agent-for-sap-support/",
           "/atlas/ai-operations/ai-ready-process-documentation/",
@@ -5921,7 +5921,7 @@
           "/atlas/automation/operational-memory-for-sap-ams/"
         ],
         "cta_variant": "ai-readiness",
-        "cta_heading": "Working on a related SAP AI problem?",
+        "cta_heading": "Related SAP AI material",
         "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
         "placement": "layout"
       }
@@ -5951,7 +5951,7 @@
           "unstructured support knowledge",
           "unclear authorization and escalation boundaries"
         ],
-        "service_url": "/services/sap-ai-ml-enablement/",
+        "service_url": "/labs/business-ai/",
         "evidence_urls": [
           "/atlas/ai-operations/ai-agent-for-sap-support/",
           "/atlas/ai-operations/ai-ready-process-documentation/",
@@ -5960,7 +5960,7 @@
           "/atlas/automation/operational-memory-for-sap-ams/"
         ],
         "cta_variant": "ai-readiness",
-        "cta_heading": "Working on a related SAP AI problem?",
+        "cta_heading": "Related SAP AI material",
         "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
         "placement": "layout"
       }
@@ -5990,7 +5990,7 @@
           "unstructured support knowledge",
           "unclear authorization and escalation boundaries"
         ],
-        "service_url": "/services/sap-ai-ml-enablement/",
+        "service_url": "/labs/business-ai/",
         "evidence_urls": [
           "/atlas/ai-operations/ai-agent-for-sap-support/",
           "/atlas/ai-operations/ai-ready-process-documentation/",
@@ -5999,7 +5999,7 @@
           "/atlas/automation/operational-memory-for-sap-ams/"
         ],
         "cta_variant": "ai-readiness",
-        "cta_heading": "Working on a related SAP AI problem?",
+        "cta_heading": "Related SAP AI material",
         "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
         "placement": "layout"
       }
@@ -6029,7 +6029,7 @@
           "unstructured support knowledge",
           "unclear authorization and escalation boundaries"
         ],
-        "service_url": "/services/sap-ai-ml-enablement/",
+        "service_url": "/labs/business-ai/",
         "evidence_urls": [
           "/atlas/ai-operations/ai-agent-for-sap-support/",
           "/atlas/ai-operations/ai-ready-process-documentation/",
@@ -6038,7 +6038,7 @@
           "/atlas/automation/operational-memory-for-sap-ams/"
         ],
         "cta_variant": "ai-readiness",
-        "cta_heading": "Working on a related SAP AI problem?",
+        "cta_heading": "Related SAP AI material",
         "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
         "placement": "layout"
       }
@@ -6081,7 +6081,7 @@
           "high change cost",
           "unclear modernization boundaries"
         ],
-        "service_url": "/services/sap-integration-architecture/",
+        "service_url": "/labs/enterprise-context/integrations/",
         "evidence_urls": [
           "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
           "/blog/do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and/",
@@ -6090,7 +6090,7 @@
           "/skill-hub/architecture/capability-mapping-working-skill/"
         ],
         "cta_variant": "architecture-review",
-        "cta_heading": "Working on a related SAP architecture problem?",
+        "cta_heading": "Related SAP architecture material",
         "cta_copy": "Related personal-lab material covers architecture boundaries, decision trade-offs, clean-core choices, and transformation practice.",
         "placement": "layout"
       }
@@ -6120,7 +6120,7 @@
           "high change cost",
           "unclear modernization boundaries"
         ],
-        "service_url": "/services/sap-integration-architecture/",
+        "service_url": "/labs/enterprise-context/integrations/",
         "evidence_urls": [
           "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
           "/blog/do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and/",
@@ -6129,7 +6129,7 @@
           "/skill-hub/architecture/architecture-decision-record-working-skill/"
         ],
         "cta_variant": "architecture-review",
-        "cta_heading": "Working on a related SAP architecture problem?",
+        "cta_heading": "Related SAP architecture material",
         "cta_copy": "Related personal-lab material covers architecture boundaries, decision trade-offs, clean-core choices, and transformation practice.",
         "placement": "layout"
       }
@@ -6159,7 +6159,7 @@
           "high change cost",
           "unclear modernization boundaries"
         ],
-        "service_url": "/services/sap-integration-architecture/",
+        "service_url": "/labs/enterprise-context/integrations/",
         "evidence_urls": [
           "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
           "/blog/do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and/",
@@ -6168,7 +6168,7 @@
           "/skill-hub/architecture/architecture-decision-record-working-skill/"
         ],
         "cta_variant": "architecture-review",
-        "cta_heading": "Working on a related SAP architecture problem?",
+        "cta_heading": "Related SAP architecture material",
         "cta_copy": "Related personal-lab material covers architecture boundaries, decision trade-offs, clean-core choices, and transformation practice.",
         "placement": "layout"
       }
@@ -6198,7 +6198,7 @@
           "high change cost",
           "unclear modernization boundaries"
         ],
-        "service_url": "/services/sap-integration-architecture/",
+        "service_url": "/labs/enterprise-context/integrations/",
         "evidence_urls": [
           "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
           "/blog/do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and/",
@@ -6207,7 +6207,7 @@
           "/skill-hub/architecture/architecture-decision-record-working-skill/"
         ],
         "cta_variant": "architecture-review",
-        "cta_heading": "Working on a related SAP architecture problem?",
+        "cta_heading": "Related SAP architecture material",
         "cta_copy": "Related personal-lab material covers architecture boundaries, decision trade-offs, clean-core choices, and transformation practice.",
         "placement": "layout"
       }
@@ -6237,7 +6237,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
@@ -6246,7 +6246,7 @@
           "/atlas/diagnostics/sap-idoc-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -6302,7 +6302,7 @@
           "weak handovers",
           "unreviewed delivery decisions"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/skill-hub/business-analysis/assumption-constraint-mapping-working-skill/",
           "/skill-hub/business-analysis/business-rules-discovery-working-skill/",
@@ -6311,7 +6311,7 @@
           "/skill-hub/business-analysis/requirements-elicitation-working-skill/"
         ],
         "cta_variant": "focused-implementation",
-        "cta_heading": "Working on a related delivery problem?",
+        "cta_heading": "Related enterprise-engineering material",
         "cta_copy": "Related personal-lab material covers enterprise analysis, documentation, delivery controls, and AI-assisted working methods.",
         "placement": "layout"
       }
@@ -6341,7 +6341,7 @@
           "weak handovers",
           "unreviewed delivery decisions"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/skill-hub/business-analysis/acceptance-criteria-working-skill/",
           "/skill-hub/business-analysis/business-rules-discovery-working-skill/",
@@ -6350,7 +6350,7 @@
           "/skill-hub/business-analysis/requirements-elicitation-working-skill/"
         ],
         "cta_variant": "focused-implementation",
-        "cta_heading": "Working on a related delivery problem?",
+        "cta_heading": "Related enterprise-engineering material",
         "cta_copy": "Related personal-lab material covers enterprise analysis, documentation, delivery controls, and AI-assisted working methods.",
         "placement": "layout"
       }
@@ -6380,7 +6380,7 @@
           "weak handovers",
           "unreviewed delivery decisions"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/skill-hub/business-analysis/acceptance-criteria-working-skill/",
           "/skill-hub/business-analysis/assumption-constraint-mapping-working-skill/",
@@ -6389,7 +6389,7 @@
           "/skill-hub/business-analysis/requirements-elicitation-working-skill/"
         ],
         "cta_variant": "focused-implementation",
-        "cta_heading": "Working on a related delivery problem?",
+        "cta_heading": "Related enterprise-engineering material",
         "cta_copy": "Related personal-lab material covers enterprise analysis, documentation, delivery controls, and AI-assisted working methods.",
         "placement": "layout"
       }
@@ -6419,7 +6419,7 @@
           "weak handovers",
           "unreviewed delivery decisions"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/skill-hub/business-analysis/acceptance-criteria-working-skill/",
           "/skill-hub/business-analysis/assumption-constraint-mapping-working-skill/",
@@ -6428,7 +6428,7 @@
           "/skill-hub/business-analysis/requirements-elicitation-working-skill/"
         ],
         "cta_variant": "focused-implementation",
-        "cta_heading": "Working on a related delivery problem?",
+        "cta_heading": "Related enterprise-engineering material",
         "cta_copy": "Related personal-lab material covers enterprise analysis, documentation, delivery controls, and AI-assisted working methods.",
         "placement": "layout"
       }
@@ -6458,7 +6458,7 @@
           "weak handovers",
           "unreviewed delivery decisions"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/skill-hub/business-analysis/acceptance-criteria-working-skill/",
           "/skill-hub/business-analysis/assumption-constraint-mapping-working-skill/",
@@ -6467,7 +6467,7 @@
           "/skill-hub/business-analysis/requirements-elicitation-working-skill/"
         ],
         "cta_variant": "focused-implementation",
-        "cta_heading": "Working on a related delivery problem?",
+        "cta_heading": "Related enterprise-engineering material",
         "cta_copy": "Related personal-lab material covers enterprise analysis, documentation, delivery controls, and AI-assisted working methods.",
         "placement": "layout"
       }
@@ -6497,7 +6497,7 @@
           "weak handovers",
           "unreviewed delivery decisions"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/skill-hub/business-analysis/acceptance-criteria-working-skill/",
           "/skill-hub/business-analysis/assumption-constraint-mapping-working-skill/",
@@ -6506,7 +6506,7 @@
           "/skill-hub/business-analysis/process-analysis-working-skill/"
         ],
         "cta_variant": "focused-implementation",
-        "cta_heading": "Working on a related delivery problem?",
+        "cta_heading": "Related enterprise-engineering material",
         "cta_copy": "Related personal-lab material covers enterprise analysis, documentation, delivery controls, and AI-assisted working methods.",
         "placement": "layout"
       }
@@ -6536,7 +6536,7 @@
           "weak handovers",
           "unreviewed delivery decisions"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/skill-hub/business-analysis/acceptance-criteria-working-skill/",
           "/skill-hub/business-analysis/assumption-constraint-mapping-working-skill/",
@@ -6545,7 +6545,7 @@
           "/skill-hub/business-analysis/process-analysis-working-skill/"
         ],
         "cta_variant": "focused-implementation",
-        "cta_heading": "Working on a related delivery problem?",
+        "cta_heading": "Related enterprise-engineering material",
         "cta_copy": "Related personal-lab material covers enterprise analysis, documentation, delivery controls, and AI-assisted working methods.",
         "placement": "layout"
       }
@@ -6575,7 +6575,7 @@
           "weak handovers",
           "unreviewed delivery decisions"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/skill-hub/business-analysis/acceptance-criteria-working-skill/",
           "/skill-hub/business-analysis/assumption-constraint-mapping-working-skill/",
@@ -6584,7 +6584,7 @@
           "/skill-hub/business-analysis/process-analysis-working-skill/"
         ],
         "cta_variant": "focused-implementation",
-        "cta_heading": "Working on a related delivery problem?",
+        "cta_heading": "Related enterprise-engineering material",
         "cta_copy": "Related personal-lab material covers enterprise analysis, documentation, delivery controls, and AI-assisted working methods.",
         "placement": "layout"
       }
@@ -6614,7 +6614,7 @@
           "weak handovers",
           "unreviewed delivery decisions"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/skill-hub/business-analysis/acceptance-criteria-working-skill/",
           "/skill-hub/business-analysis/assumption-constraint-mapping-working-skill/",
@@ -6623,7 +6623,7 @@
           "/skill-hub/business-analysis/process-analysis-working-skill/"
         ],
         "cta_variant": "focused-implementation",
-        "cta_heading": "Working on a related delivery problem?",
+        "cta_heading": "Related enterprise-engineering material",
         "cta_copy": "Related personal-lab material covers enterprise analysis, documentation, delivery controls, and AI-assisted working methods.",
         "placement": "layout"
       }
@@ -6653,7 +6653,7 @@
           "weak handovers",
           "unreviewed delivery decisions"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/skill-hub/business-analysis/acceptance-criteria-working-skill/",
           "/skill-hub/business-analysis/assumption-constraint-mapping-working-skill/",
@@ -6662,7 +6662,7 @@
           "/skill-hub/business-analysis/process-analysis-working-skill/"
         ],
         "cta_variant": "focused-implementation",
-        "cta_heading": "Working on a related delivery problem?",
+        "cta_heading": "Related enterprise-engineering material",
         "cta_copy": "Related personal-lab material covers enterprise analysis, documentation, delivery controls, and AI-assisted working methods.",
         "placement": "layout"
       }
@@ -6705,7 +6705,7 @@
           "weak handovers",
           "unreviewed delivery decisions"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/skill-hub/business-analysis/acceptance-criteria-working-skill/",
           "/skill-hub/business-analysis/assumption-constraint-mapping-working-skill/",
@@ -6714,7 +6714,7 @@
           "/skill-hub/business-analysis/process-analysis-working-skill/"
         ],
         "cta_variant": "focused-implementation",
-        "cta_heading": "Working on a related delivery problem?",
+        "cta_heading": "Related enterprise-engineering material",
         "cta_copy": "Related personal-lab material covers enterprise analysis, documentation, delivery controls, and AI-assisted working methods.",
         "placement": "layout"
       }
@@ -6744,7 +6744,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
@@ -6753,7 +6753,7 @@
           "/atlas/diagnostics/sap-idoc-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -6783,7 +6783,7 @@
           "high change cost",
           "unclear modernization boundaries"
         ],
-        "service_url": "/services/sap-integration-architecture/",
+        "service_url": "/labs/enterprise-context/integrations/",
         "evidence_urls": [
           "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
           "/blog/do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and/",
@@ -6792,7 +6792,7 @@
           "/skill-hub/architecture/architecture-decision-record-working-skill/"
         ],
         "cta_variant": "architecture-review",
-        "cta_heading": "Working on a related SAP architecture problem?",
+        "cta_heading": "Related SAP architecture material",
         "cta_copy": "Related personal-lab material covers architecture boundaries, decision trade-offs, clean-core choices, and transformation practice.",
         "placement": "layout"
       }
@@ -6822,7 +6822,7 @@
           "weak handovers",
           "unreviewed delivery decisions"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/skill-hub/business-analysis/acceptance-criteria-working-skill/",
           "/skill-hub/business-analysis/assumption-constraint-mapping-working-skill/",
@@ -6831,7 +6831,7 @@
           "/skill-hub/business-analysis/process-analysis-working-skill/"
         ],
         "cta_variant": "focused-implementation",
-        "cta_heading": "Working on a related delivery problem?",
+        "cta_heading": "Related enterprise-engineering material",
         "cta_copy": "Related personal-lab material covers enterprise analysis, documentation, delivery controls, and AI-assisted working methods.",
         "placement": "layout"
       }
@@ -6861,7 +6861,7 @@
           "data-quality drift",
           "unclear ownership of master-data defects"
         ],
-        "service_url": "/services/sap-master-data-stability-assessment/",
+        "service_url": "/labs/enterprise-context/mdg/",
         "evidence_urls": [
           "/atlas/data-quality/master-data-governance-failure-modes/",
           "/atlas/data-quality/sap-master-data-quality/",
@@ -6870,7 +6870,7 @@
           "/atlas/diagnostics/sap-cvi-synchronization-diagnostics/"
         ],
         "cta_variant": "master-data-replication",
-        "cta_heading": "Working on a related SAP master-data problem?",
+        "cta_heading": "Related SAP master-data material",
         "cta_copy": "Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.",
         "placement": "layout"
       }
@@ -6900,7 +6900,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
@@ -6909,7 +6909,7 @@
           "/atlas/diagnostics/sap-idoc-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -6939,7 +6939,7 @@
           "weak handovers",
           "unreviewed delivery decisions"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/skill-hub/business-analysis/acceptance-criteria-working-skill/",
           "/skill-hub/business-analysis/assumption-constraint-mapping-working-skill/",
@@ -6948,7 +6948,7 @@
           "/skill-hub/business-analysis/process-analysis-working-skill/"
         ],
         "cta_variant": "focused-implementation",
-        "cta_heading": "Working on a related delivery problem?",
+        "cta_heading": "Related enterprise-engineering material",
         "cta_copy": "Related personal-lab material covers enterprise analysis, documentation, delivery controls, and AI-assisted working methods.",
         "placement": "layout"
       }
@@ -6991,7 +6991,7 @@
           "master-data and configuration ambiguity",
           "cross-team diagnostic delays"
         ],
-        "service_url": "/services/sap-o2c-process-audit/",
+        "service_url": "/atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/",
         "evidence_urls": [
           "/atlas/concepts/sap-stock-exists-not-promisable/",
           "/atlas/concepts/store-receiving-sap-retail/",
@@ -7000,7 +7000,7 @@
           "/atlas/diagnostics/sap-material-document-diagnostics/"
         ],
         "cta_variant": "diagnostic-review",
-        "cta_heading": "Working on a related SAP process problem?",
+        "cta_heading": "Related SAP process material",
         "cta_copy": "Related personal-lab material covers SAP SD/MM diagnostics, document flow, logistics decisions, and practice scenarios.",
         "placement": "layout"
       }
@@ -7030,7 +7030,7 @@
           "weak handovers",
           "unreviewed delivery decisions"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/skill-hub/business-analysis/acceptance-criteria-working-skill/",
           "/skill-hub/business-analysis/assumption-constraint-mapping-working-skill/",
@@ -7039,7 +7039,7 @@
           "/skill-hub/business-analysis/process-analysis-working-skill/"
         ],
         "cta_variant": "focused-implementation",
-        "cta_heading": "Working on a related delivery problem?",
+        "cta_heading": "Related enterprise-engineering material",
         "cta_copy": "Related personal-lab material covers enterprise analysis, documentation, delivery controls, and AI-assisted working methods.",
         "placement": "layout"
       }
@@ -7069,7 +7069,7 @@
           "weak handovers",
           "unreviewed delivery decisions"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/skill-hub/business-analysis/acceptance-criteria-working-skill/",
           "/skill-hub/business-analysis/assumption-constraint-mapping-working-skill/",
@@ -7078,7 +7078,7 @@
           "/skill-hub/business-analysis/process-analysis-working-skill/"
         ],
         "cta_variant": "focused-implementation",
-        "cta_heading": "Working on a related delivery problem?",
+        "cta_heading": "Related enterprise-engineering material",
         "cta_copy": "Related personal-lab material covers enterprise analysis, documentation, delivery controls, and AI-assisted working methods.",
         "placement": "layout"
       }
@@ -7108,7 +7108,7 @@
           "weak handovers",
           "unreviewed delivery decisions"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/skill-hub/business-analysis/acceptance-criteria-working-skill/",
           "/skill-hub/business-analysis/assumption-constraint-mapping-working-skill/",
@@ -7117,7 +7117,7 @@
           "/skill-hub/business-analysis/process-analysis-working-skill/"
         ],
         "cta_variant": "focused-implementation",
-        "cta_heading": "Working on a related delivery problem?",
+        "cta_heading": "Related enterprise-engineering material",
         "cta_copy": "Related personal-lab material covers enterprise analysis, documentation, delivery controls, and AI-assisted working methods.",
         "placement": "layout"
       }
@@ -7147,7 +7147,7 @@
           "weak handovers",
           "unreviewed delivery decisions"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/skill-hub/business-analysis/acceptance-criteria-working-skill/",
           "/skill-hub/business-analysis/assumption-constraint-mapping-working-skill/",
@@ -7156,7 +7156,7 @@
           "/skill-hub/business-analysis/process-analysis-working-skill/"
         ],
         "cta_variant": "focused-implementation",
-        "cta_heading": "Working on a related delivery problem?",
+        "cta_heading": "Related enterprise-engineering material",
         "cta_copy": "Related personal-lab material covers enterprise analysis, documentation, delivery controls, and AI-assisted working methods.",
         "placement": "layout"
       }
@@ -7186,7 +7186,7 @@
           "weak handovers",
           "unreviewed delivery decisions"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/skill-hub/business-analysis/acceptance-criteria-working-skill/",
           "/skill-hub/business-analysis/assumption-constraint-mapping-working-skill/",
@@ -7195,7 +7195,7 @@
           "/skill-hub/business-analysis/process-analysis-working-skill/"
         ],
         "cta_variant": "focused-implementation",
-        "cta_heading": "Working on a related delivery problem?",
+        "cta_heading": "Related enterprise-engineering material",
         "cta_copy": "Related personal-lab material covers enterprise analysis, documentation, delivery controls, and AI-assisted working methods.",
         "placement": "layout"
       }
@@ -7225,7 +7225,7 @@
           "weak handovers",
           "unreviewed delivery decisions"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/skill-hub/business-analysis/acceptance-criteria-working-skill/",
           "/skill-hub/business-analysis/assumption-constraint-mapping-working-skill/",
@@ -7234,7 +7234,7 @@
           "/skill-hub/business-analysis/process-analysis-working-skill/"
         ],
         "cta_variant": "focused-implementation",
-        "cta_heading": "Working on a related delivery problem?",
+        "cta_heading": "Related enterprise-engineering material",
         "cta_copy": "Related personal-lab material covers enterprise analysis, documentation, delivery controls, and AI-assisted working methods.",
         "placement": "layout"
       }
@@ -7303,7 +7303,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
@@ -7312,7 +7312,7 @@
           "/atlas/diagnostics/sap-idoc-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -7342,7 +7342,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
@@ -7351,7 +7351,7 @@
           "/atlas/diagnostics/sap-idoc-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -7381,7 +7381,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
@@ -7390,7 +7390,7 @@
           "/atlas/diagnostics/sap-idoc-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -7420,7 +7420,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
@@ -7429,7 +7429,7 @@
           "/atlas/diagnostics/sap-idoc-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -7459,7 +7459,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
@@ -7468,7 +7468,7 @@
           "/atlas/diagnostics/sap-idoc-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -7498,7 +7498,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
@@ -7507,7 +7507,7 @@
           "/atlas/diagnostics/sap-idoc-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -7537,7 +7537,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
@@ -7546,7 +7546,7 @@
           "/atlas/diagnostics/sap-idoc-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -7589,7 +7589,7 @@
           "weak handovers",
           "unreviewed delivery decisions"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/skill-hub/business-analysis/acceptance-criteria-working-skill/",
           "/skill-hub/business-analysis/assumption-constraint-mapping-working-skill/",
@@ -7598,7 +7598,7 @@
           "/skill-hub/business-analysis/process-analysis-working-skill/"
         ],
         "cta_variant": "focused-implementation",
-        "cta_heading": "Working on a related delivery problem?",
+        "cta_heading": "Related enterprise-engineering material",
         "cta_copy": "Related personal-lab material covers enterprise analysis, documentation, delivery controls, and AI-assisted working methods.",
         "placement": "layout"
       }
@@ -7628,7 +7628,7 @@
           "weak handovers",
           "unreviewed delivery decisions"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/skill-hub/business-analysis/acceptance-criteria-working-skill/",
           "/skill-hub/business-analysis/assumption-constraint-mapping-working-skill/",
@@ -7637,7 +7637,7 @@
           "/skill-hub/business-analysis/process-analysis-working-skill/"
         ],
         "cta_variant": "focused-implementation",
-        "cta_heading": "Working on a related delivery problem?",
+        "cta_heading": "Related enterprise-engineering material",
         "cta_copy": "Related personal-lab material covers enterprise analysis, documentation, delivery controls, and AI-assisted working methods.",
         "placement": "layout"
       }
@@ -7667,7 +7667,7 @@
           "weak support ownership",
           "knowledge loss during handover"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/diagnostics/sap-application-log-diagnostics/",
@@ -7676,7 +7676,7 @@
           "/atlas/diagnostics/sap-transport-governance-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
-        "cta_heading": "Working on a related SAP AMS problem?",
+        "cta_heading": "Related SAP operations material",
         "cta_copy": "Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.",
         "placement": "layout"
       }
@@ -7706,7 +7706,7 @@
           "master-data and configuration ambiguity",
           "cross-team diagnostic delays"
         ],
-        "service_url": "/services/sap-o2c-process-audit/",
+        "service_url": "/atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/",
         "evidence_urls": [
           "/atlas/concepts/sap-stock-exists-not-promisable/",
           "/atlas/concepts/store-receiving-sap-retail/",
@@ -7715,7 +7715,7 @@
           "/atlas/diagnostics/sap-material-document-diagnostics/"
         ],
         "cta_variant": "diagnostic-review",
-        "cta_heading": "Working on a related SAP process problem?",
+        "cta_heading": "Related SAP process material",
         "cta_copy": "Related personal-lab material covers SAP SD/MM diagnostics, document flow, logistics decisions, and practice scenarios.",
         "placement": "layout"
       }
@@ -7745,7 +7745,7 @@
           "weak handovers",
           "unreviewed delivery decisions"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/skill-hub/business-analysis/acceptance-criteria-working-skill/",
           "/skill-hub/business-analysis/assumption-constraint-mapping-working-skill/",
@@ -7754,7 +7754,7 @@
           "/skill-hub/business-analysis/process-analysis-working-skill/"
         ],
         "cta_variant": "focused-implementation",
-        "cta_heading": "Working on a related delivery problem?",
+        "cta_heading": "Related enterprise-engineering material",
         "cta_copy": "Related personal-lab material covers enterprise analysis, documentation, delivery controls, and AI-assisted working methods.",
         "placement": "layout"
       }
@@ -7784,7 +7784,7 @@
           "weak handovers",
           "unreviewed delivery decisions"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/skill-hub/business-analysis/acceptance-criteria-working-skill/",
           "/skill-hub/business-analysis/assumption-constraint-mapping-working-skill/",
@@ -7793,7 +7793,7 @@
           "/skill-hub/business-analysis/process-analysis-working-skill/"
         ],
         "cta_variant": "focused-implementation",
-        "cta_heading": "Working on a related delivery problem?",
+        "cta_heading": "Related enterprise-engineering material",
         "cta_copy": "Related personal-lab material covers enterprise analysis, documentation, delivery controls, and AI-assisted working methods.",
         "placement": "layout"
       }
@@ -7823,7 +7823,7 @@
           "master-data and configuration ambiguity",
           "cross-team diagnostic delays"
         ],
-        "service_url": "/services/sap-o2c-process-audit/",
+        "service_url": "/atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/",
         "evidence_urls": [
           "/atlas/concepts/sap-stock-exists-not-promisable/",
           "/atlas/concepts/store-receiving-sap-retail/",
@@ -7832,7 +7832,7 @@
           "/atlas/diagnostics/sap-material-document-diagnostics/"
         ],
         "cta_variant": "diagnostic-review",
-        "cta_heading": "Working on a related SAP process problem?",
+        "cta_heading": "Related SAP process material",
         "cta_copy": "Related personal-lab material covers SAP SD/MM diagnostics, document flow, logistics decisions, and practice scenarios.",
         "placement": "layout"
       }
@@ -7862,7 +7862,7 @@
           "weak handovers",
           "unreviewed delivery decisions"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/skill-hub/business-analysis/acceptance-criteria-working-skill/",
           "/skill-hub/business-analysis/assumption-constraint-mapping-working-skill/",
@@ -7871,7 +7871,7 @@
           "/skill-hub/business-analysis/process-analysis-working-skill/"
         ],
         "cta_variant": "focused-implementation",
-        "cta_heading": "Working on a related delivery problem?",
+        "cta_heading": "Related enterprise-engineering material",
         "cta_copy": "Related personal-lab material covers enterprise analysis, documentation, delivery controls, and AI-assisted working methods.",
         "placement": "layout"
       }
@@ -7927,7 +7927,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
@@ -7936,7 +7936,7 @@
           "/atlas/diagnostics/sap-idoc-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -7966,7 +7966,7 @@
           "weak support ownership",
           "knowledge loss during handover"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/diagnostics/sap-application-log-diagnostics/",
@@ -7975,7 +7975,7 @@
           "/atlas/diagnostics/sap-transport-governance-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
-        "cta_heading": "Working on a related SAP AMS problem?",
+        "cta_heading": "Related SAP operations material",
         "cta_copy": "Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.",
         "placement": "layout"
       }
@@ -8005,7 +8005,7 @@
           "weak support ownership",
           "knowledge loss during handover"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/diagnostics/sap-application-log-diagnostics/",
@@ -8014,7 +8014,7 @@
           "/atlas/diagnostics/sap-transport-governance-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
-        "cta_heading": "Working on a related SAP AMS problem?",
+        "cta_heading": "Related SAP operations material",
         "cta_copy": "Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.",
         "placement": "layout"
       }
@@ -8044,7 +8044,7 @@
           "weak support ownership",
           "knowledge loss during handover"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/diagnostics/sap-application-log-diagnostics/",
@@ -8053,7 +8053,7 @@
           "/atlas/diagnostics/sap-transport-governance-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
-        "cta_heading": "Working on a related SAP AMS problem?",
+        "cta_heading": "Related SAP operations material",
         "cta_copy": "Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.",
         "placement": "layout"
       }
@@ -8083,7 +8083,7 @@
           "weak support ownership",
           "knowledge loss during handover"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/diagnostics/sap-application-log-diagnostics/",
@@ -8092,7 +8092,7 @@
           "/atlas/diagnostics/sap-transport-governance-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
-        "cta_heading": "Working on a related SAP AMS problem?",
+        "cta_heading": "Related SAP operations material",
         "cta_copy": "Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.",
         "placement": "layout"
       }
@@ -8148,7 +8148,7 @@
           "unclear incident ownership",
           "insufficient operational visibility"
         ],
-        "service_url": "/services/sap-integration-reliability-assessment/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
@@ -8157,7 +8157,7 @@
           "/atlas/diagnostics/sap-idoc-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
-        "cta_heading": "Working on a related SAP integration problem?",
+        "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
@@ -8187,7 +8187,7 @@
           "weak handovers",
           "unreviewed delivery decisions"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/skill-hub/business-analysis/acceptance-criteria-working-skill/",
           "/skill-hub/business-analysis/assumption-constraint-mapping-working-skill/",
@@ -8196,7 +8196,7 @@
           "/skill-hub/business-analysis/process-analysis-working-skill/"
         ],
         "cta_variant": "focused-implementation",
-        "cta_heading": "Working on a related delivery problem?",
+        "cta_heading": "Related enterprise-engineering material",
         "cta_copy": "Related personal-lab material covers enterprise analysis, documentation, delivery controls, and AI-assisted working methods.",
         "placement": "layout"
       }
@@ -8239,7 +8239,7 @@
           "weak handovers",
           "unreviewed delivery decisions"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/skill-hub/business-analysis/acceptance-criteria-working-skill/",
           "/skill-hub/business-analysis/assumption-constraint-mapping-working-skill/",
@@ -8248,7 +8248,7 @@
           "/skill-hub/business-analysis/process-analysis-working-skill/"
         ],
         "cta_variant": "focused-implementation",
-        "cta_heading": "Working on a related delivery problem?",
+        "cta_heading": "Related enterprise-engineering material",
         "cta_copy": "Related personal-lab material covers enterprise analysis, documentation, delivery controls, and AI-assisted working methods.",
         "placement": "layout"
       }
@@ -8278,7 +8278,7 @@
           "weak handovers",
           "unreviewed delivery decisions"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/skill-hub/business-analysis/acceptance-criteria-working-skill/",
           "/skill-hub/business-analysis/assumption-constraint-mapping-working-skill/",
@@ -8287,7 +8287,7 @@
           "/skill-hub/business-analysis/process-analysis-working-skill/"
         ],
         "cta_variant": "focused-implementation",
-        "cta_heading": "Working on a related delivery problem?",
+        "cta_heading": "Related enterprise-engineering material",
         "cta_copy": "Related personal-lab material covers enterprise analysis, documentation, delivery controls, and AI-assisted working methods.",
         "placement": "layout"
       }
@@ -8317,7 +8317,7 @@
           "weak handovers",
           "unreviewed delivery decisions"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/skill-hub/business-analysis/acceptance-criteria-working-skill/",
           "/skill-hub/business-analysis/assumption-constraint-mapping-working-skill/",
@@ -8326,7 +8326,7 @@
           "/skill-hub/business-analysis/process-analysis-working-skill/"
         ],
         "cta_variant": "focused-implementation",
-        "cta_heading": "Working on a related delivery problem?",
+        "cta_heading": "Related enterprise-engineering material",
         "cta_copy": "Related personal-lab material covers enterprise analysis, documentation, delivery controls, and AI-assisted working methods.",
         "placement": "layout"
       }
@@ -8356,7 +8356,7 @@
           "weak handovers",
           "unreviewed delivery decisions"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/skill-hub/business-analysis/acceptance-criteria-working-skill/",
           "/skill-hub/business-analysis/assumption-constraint-mapping-working-skill/",
@@ -8365,7 +8365,7 @@
           "/skill-hub/business-analysis/process-analysis-working-skill/"
         ],
         "cta_variant": "focused-implementation",
-        "cta_heading": "Working on a related delivery problem?",
+        "cta_heading": "Related enterprise-engineering material",
         "cta_copy": "Related personal-lab material covers enterprise analysis, documentation, delivery controls, and AI-assisted working methods.",
         "placement": "layout"
       }
@@ -8395,7 +8395,7 @@
           "weak handovers",
           "unreviewed delivery decisions"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/skill-hub/business-analysis/acceptance-criteria-working-skill/",
           "/skill-hub/business-analysis/assumption-constraint-mapping-working-skill/",
@@ -8404,7 +8404,7 @@
           "/skill-hub/business-analysis/process-analysis-working-skill/"
         ],
         "cta_variant": "focused-implementation",
-        "cta_heading": "Working on a related delivery problem?",
+        "cta_heading": "Related enterprise-engineering material",
         "cta_copy": "Related personal-lab material covers enterprise analysis, documentation, delivery controls, and AI-assisted working methods.",
         "placement": "layout"
       }
@@ -8434,7 +8434,7 @@
           "weak handovers",
           "unreviewed delivery decisions"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/skill-hub/business-analysis/acceptance-criteria-working-skill/",
           "/skill-hub/business-analysis/assumption-constraint-mapping-working-skill/",
@@ -8443,7 +8443,7 @@
           "/skill-hub/business-analysis/process-analysis-working-skill/"
         ],
         "cta_variant": "focused-implementation",
-        "cta_heading": "Working on a related delivery problem?",
+        "cta_heading": "Related enterprise-engineering material",
         "cta_copy": "Related personal-lab material covers enterprise analysis, documentation, delivery controls, and AI-assisted working methods.",
         "placement": "layout"
       }
@@ -8473,7 +8473,7 @@
           "weak handovers",
           "unreviewed delivery decisions"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/skill-hub/business-analysis/acceptance-criteria-working-skill/",
           "/skill-hub/business-analysis/assumption-constraint-mapping-working-skill/",
@@ -8482,7 +8482,7 @@
           "/skill-hub/business-analysis/process-analysis-working-skill/"
         ],
         "cta_variant": "focused-implementation",
-        "cta_heading": "Working on a related delivery problem?",
+        "cta_heading": "Related enterprise-engineering material",
         "cta_copy": "Related personal-lab material covers enterprise analysis, documentation, delivery controls, and AI-assisted working methods.",
         "placement": "layout"
       }
@@ -8512,7 +8512,7 @@
           "weak handovers",
           "unreviewed delivery decisions"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/skill-hub/business-analysis/acceptance-criteria-working-skill/",
           "/skill-hub/business-analysis/assumption-constraint-mapping-working-skill/",
@@ -8521,7 +8521,7 @@
           "/skill-hub/business-analysis/process-analysis-working-skill/"
         ],
         "cta_variant": "focused-implementation",
-        "cta_heading": "Working on a related delivery problem?",
+        "cta_heading": "Related enterprise-engineering material",
         "cta_copy": "Related personal-lab material covers enterprise analysis, documentation, delivery controls, and AI-assisted working methods.",
         "placement": "layout"
       }
@@ -8564,7 +8564,7 @@
           "master-data and configuration ambiguity",
           "cross-team diagnostic delays"
         ],
-        "service_url": "/services/sap-o2c-process-audit/",
+        "service_url": "/atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/",
         "evidence_urls": [
           "/atlas/concepts/sap-stock-exists-not-promisable/",
           "/atlas/concepts/store-receiving-sap-retail/",
@@ -8573,7 +8573,7 @@
           "/atlas/diagnostics/sap-material-document-diagnostics/"
         ],
         "cta_variant": "diagnostic-review",
-        "cta_heading": "Working on a related SAP process problem?",
+        "cta_heading": "Related SAP process material",
         "cta_copy": "Related personal-lab material covers SAP SD/MM diagnostics, document flow, logistics decisions, and practice scenarios.",
         "placement": "layout"
       }
@@ -8603,7 +8603,7 @@
           "weak support ownership",
           "knowledge loss during handover"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/diagnostics/sap-application-log-diagnostics/",
@@ -8612,7 +8612,7 @@
           "/atlas/diagnostics/sap-transport-governance-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
-        "cta_heading": "Working on a related SAP AMS problem?",
+        "cta_heading": "Related SAP operations material",
         "cta_copy": "Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.",
         "placement": "layout"
       }
@@ -8642,7 +8642,7 @@
           "weak support ownership",
           "knowledge loss during handover"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/diagnostics/sap-application-log-diagnostics/",
@@ -8651,7 +8651,7 @@
           "/atlas/diagnostics/sap-transport-governance-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
-        "cta_heading": "Working on a related SAP AMS problem?",
+        "cta_heading": "Related SAP operations material",
         "cta_copy": "Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.",
         "placement": "layout"
       }
@@ -8681,7 +8681,7 @@
           "weak support ownership",
           "knowledge loss during handover"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/diagnostics/sap-application-log-diagnostics/",
@@ -8690,7 +8690,7 @@
           "/atlas/diagnostics/sap-transport-governance-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
-        "cta_heading": "Working on a related SAP AMS problem?",
+        "cta_heading": "Related SAP operations material",
         "cta_copy": "Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.",
         "placement": "layout"
       }
@@ -8720,7 +8720,7 @@
           "weak support ownership",
           "knowledge loss during handover"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/diagnostics/sap-application-log-diagnostics/",
@@ -8729,7 +8729,7 @@
           "/atlas/diagnostics/sap-transport-governance-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
-        "cta_heading": "Working on a related SAP AMS problem?",
+        "cta_heading": "Related SAP operations material",
         "cta_copy": "Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.",
         "placement": "layout"
       }
@@ -8759,7 +8759,7 @@
           "weak support ownership",
           "knowledge loss during handover"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/diagnostics/sap-application-log-diagnostics/",
@@ -8768,7 +8768,7 @@
           "/atlas/diagnostics/sap-transport-governance-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
-        "cta_heading": "Working on a related SAP AMS problem?",
+        "cta_heading": "Related SAP operations material",
         "cta_copy": "Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.",
         "placement": "layout"
       }
@@ -8798,7 +8798,7 @@
           "weak support ownership",
           "knowledge loss during handover"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/diagnostics/sap-application-log-diagnostics/",
@@ -8807,7 +8807,7 @@
           "/atlas/diagnostics/sap-transport-governance-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
-        "cta_heading": "Working on a related SAP AMS problem?",
+        "cta_heading": "Related SAP operations material",
         "cta_copy": "Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.",
         "placement": "layout"
       }
@@ -8837,7 +8837,7 @@
           "weak support ownership",
           "knowledge loss during handover"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/diagnostics/sap-application-log-diagnostics/",
@@ -8846,7 +8846,7 @@
           "/atlas/diagnostics/sap-transport-governance-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
-        "cta_heading": "Working on a related SAP AMS problem?",
+        "cta_heading": "Related SAP operations material",
         "cta_copy": "Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.",
         "placement": "layout"
       }
@@ -8876,7 +8876,7 @@
           "weak support ownership",
           "knowledge loss during handover"
         ],
-        "service_url": "/services/sap-ams-consulting/",
+        "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/diagnostics/sap-application-log-diagnostics/",
@@ -8885,7 +8885,7 @@
           "/atlas/diagnostics/sap-transport-governance-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
-        "cta_heading": "Working on a related SAP AMS problem?",
+        "cta_heading": "Related SAP operations material",
         "cta_copy": "Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.",
         "placement": "layout"
       }

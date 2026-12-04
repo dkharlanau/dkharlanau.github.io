@@ -46,7 +46,7 @@ def test_expert_context_links_are_valid_and_evidence_is_reviewed():
         expert = fm["expert_context"]
         service = permalink_map.get(expert.get("service_url"))
         assert service, f"{rel_path}: invalid service_url"
-        assert service["file"].startswith("services/"), f"{rel_path}: service_url must target services/"
+        assert service["file"].startswith(("atlas/", "labs/")), rel_path
         evidence_urls = expert.get("evidence_urls") or []
         assert 2 <= len(evidence_urls) <= 5, f"{rel_path}: provide two to five evidence links"
         for url in evidence_urls:
@@ -99,7 +99,8 @@ def test_generated_sitewide_config_covers_all_suitable_reviewed_pages():
         assert gen._expert_candidate(info["file"], info["fm"]), url
         assert expert["domain"] in gen.EXPERT_DOMAIN_META, url
         assert 2 <= len(expert.get("evidence_urls", [])) <= 5, url
-        assert expert["service_url"].startswith("/services/")
+        resource = permalink_map.get(expert["service_url"])
+        assert resource and resource["file"].startswith(("atlas/", "labs/")), url
         for evidence_url in expert["evidence_urls"]:
             evidence = permalink_map.get(evidence_url)
             assert evidence and gen._expert_candidate(evidence["file"], evidence["fm"]), evidence_url

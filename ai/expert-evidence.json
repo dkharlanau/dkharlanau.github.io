@@ -377,7 +377,7 @@
         }
       ],
       "practice_routes": [
-        "https://dkharlanau.github.io/services/sap-integration-reliability-assessment/"
+        "https://dkharlanau.github.io/atlas/diagnostics/"
       ]
     },
     {
@@ -482,7 +482,7 @@
         }
       ],
       "practice_routes": [
-        "https://dkharlanau.github.io/services/sap-master-data-stability-assessment/"
+        "https://dkharlanau.github.io/labs/enterprise-context/mdg/"
       ]
     },
     {
@@ -650,7 +650,7 @@
         }
       ],
       "practice_routes": [
-        "https://dkharlanau.github.io/services/sap-ams-consulting/"
+        "https://dkharlanau.github.io/atlas/diagnostics/"
       ]
     },
     {
@@ -895,7 +895,7 @@
         }
       ],
       "practice_routes": [
-        "https://dkharlanau.github.io/services/sap-ai-ml-enablement/"
+        "https://dkharlanau.github.io/labs/business-ai/"
       ]
     },
     {
@@ -972,7 +972,7 @@
         }
       ],
       "practice_routes": [
-        "https://dkharlanau.github.io/services/sap-integration-architecture/"
+        "https://dkharlanau.github.io/labs/enterprise-context/integrations/"
       ]
     },
     {
@@ -1119,7 +1119,7 @@
         }
       ],
       "practice_routes": [
-        "https://dkharlanau.github.io/services/sap-o2c-process-audit/"
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/"
       ]
     },
     {
@@ -1364,7 +1364,7 @@
         }
       ],
       "practice_routes": [
-        "https://dkharlanau.github.io/services/sap-ams-consulting/"
+        "https://dkharlanau.github.io/atlas/diagnostics/"
       ]
     }
   ]

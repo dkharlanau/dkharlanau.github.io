@@ -6,6 +6,8 @@ role:
   organization: EPAM Systems
   organization_url: https://www.epam.com
 positioning: Personal SAP & AI Lab — Logistics, Integration, Master Data, Enterprise Engineering and AI Agents
+site_purpose: Personal knowledge base, engineering lab, and technology research.
+commercial_boundary: This website publishes technical material for learning and research. It does not offer independent commercial consulting.
 expertise_topics:
   - sap-integration
   - sap-idoc

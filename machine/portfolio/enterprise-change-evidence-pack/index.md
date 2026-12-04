@@ -124,10 +124,10 @@ tags:
     <header>
       <p class="research-canvas__eyebrow">Continue with evidence</p>
       <h2 id="case-actions-title">Challenge the pack or propose one bounded edge.</h2>
-      <p>The local validator checks the retained pack. Full regeneration requires the participating product checkouts and their documented commands.</p>
+      <p>The local validator checks the retained pack. The reproduction guide pins the four participating product checkouts and explains how to compare the resulting files.</p>
     </header>
     <div>
-      <a href="{{ case.urls.source }}" target="_blank" rel="noopener noreferrer"><span>01</span><strong>Read the source guide</strong><small>Use the complete regeneration sequence, product prerequisites, and expected results.</small><em aria-hidden="true">↗</em></a>
+      <a href="{{ case.urls.source }}#reproduce-the-implemented-product-steps" target="_blank" rel="noopener noreferrer"><strong>Reproduce the pinned handoff</strong><small>Run the reproduction script with four pinned checkouts and inspect the output comparisons.</small></a>
       <a href="{{ case.urls.expected_artifacts }}"><span>02</span><strong>Inspect exact digests</strong><small>Review the byte counts, SHA-256 bindings, and bounded assertions.</small><em aria-hidden="true">↗</em></a>
       <a href="{{ case.urls.integration_proposal }}" target="_blank" rel="noopener noreferrer"><span>03</span><strong>Propose an integration</strong><small>Name the producer, consumer, safe fixture, trust boundary, and verification command.</small><em aria-hidden="true">↗</em></a>
     </div>

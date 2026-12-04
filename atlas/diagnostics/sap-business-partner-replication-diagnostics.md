@@ -20,7 +20,7 @@ expert_context:
     - Business Partner replication
     - master-data governance
     - customer and supplier data
-  service_url: /services/sap-master-data-stability-assessment/
+  service_url: /labs/enterprise-context/mdg/
   evidence_urls:
     - /atlas/diagnostics/sap-customer-master-replication-diagnostics/
     - /atlas/diagnostics/sap-vendor-master-replication-diagnostics/

@@ -19,7 +19,7 @@ expert_context:
     - SAP AMS cost reduction
     - recurring incidents
     - support operating model
-  service_url: /services/ams-cost-center-catalyst/
+  service_url: /atlas/diagnostics/
   evidence_urls:
     - /atlas/automation/operational-memory-for-sap-ams/
     - /atlas/ai-operations/ai-agent-for-sap-support/
