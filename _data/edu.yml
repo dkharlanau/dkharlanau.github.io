@@ -100,7 +100,7 @@ timeline:
       kind: certification
       emphasis: Emerging direction
       summary: Recent public credentials across Claude API usage, MCP, subagents, agent skills, and architecture foundations.
-      url: "https://verify.skilljar.com/c/jmge56n6m5ga"
+      url: "https://www.credly.com/badges/bcb4d42b-0a3c-48b2-882d-81e34985df2f"
     - title: Gemini Enterprise Agent Development
       provider: Google Cloud
       date: "2026-09"
@@ -180,8 +180,8 @@ featured_credentials:
     - name: Claude Certified Architect - Foundations
       issuer: Anthropic
       issued: "2026-04"
-      note: Expired in October 2026.
-      url: "https://verify.skilljar.com/c/jmge56n6m5ga"
+      note: Credly records expiry in April 2027.
+      url: "https://www.credly.com/badges/bcb4d42b-0a3c-48b2-882d-81e34985df2f"
     - name: "Model Context Protocol: Advanced Topics"
       issuer: Anthropic
       issued: "2026-03"

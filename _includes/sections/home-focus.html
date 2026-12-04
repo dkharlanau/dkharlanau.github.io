@@ -2,9 +2,10 @@
   <header class="home-profile" aria-labelledby="home-title">
     <div class="home-profile__heading">
       <img class="home-profile__portrait" src="{{ '/assets/img/dzmitryi-kharlanau-portrait.webp' | relative_url }}" alt="{{ site.data.identity.name | escape }}" width="460" height="400" />
-      <h1 id="home-title">SAP Consultant, Systems Analyst &amp; AI <span>SAP S/4HANA · Logistics · Data · Integration</span></h1>
+      <h1 id="home-title">SAP Consultant &amp; Systems Analyst</h1>
+      <p class="home-profile__specialties">SAP S/4HANA · Logistics · Data · Integration · AI&nbsp;Engineering · AI&nbsp;for&nbsp;Business</p>
     </div>
-    <p class="home-profile__bio">Extensive experience in SAP S/4HANA projects across logistics and data, including SAP SD, SAP MM, SAP LE and automotive JIT. I design integrations, develop in ABAP and Python, and use AI agents to automate workflows and investigate complex problems.</p>
+    <p class="home-profile__bio">SAP S/4HANA project experience across logistics and data, including SAP SD, SAP MM, SAP LE and automotive JIT. Integration, ABAP and Python development, process automation and AI agents.</p>
     <a class="btn btn--primary home-contact" href="{{ site.data.identity.profiles.linkedin }}" rel="me">Get in touch <span aria-hidden="true">↗</span></a>
   </header>
 
@@ -70,16 +71,32 @@
     </div>
   </section>
 
-  <section class="home-author" aria-labelledby="author-title">
-    <div>
-      <h2 id="author-title">{{ site.data.identity.name | escape }}</h2>
-      <p class="home-author__role">SAP Consultant at {{ site.data.identity.role.organization | escape }}</p>
+  <section class="home-credentials" aria-labelledby="credentials-title">
+    <div class="home-credentials__heading">
+      <h2 id="credentials-title">Selected credentials</h2>
+      <a href="{{ '/certifications/' | relative_url }}">All credentials</a>
     </div>
-    <div>
-      <p>12+ years in SAP logistics and master data governance. My work includes specifications, total cost of ownership (TCO) estimates, delivery planning and migration checks in Python.</p>
-      <p>I hold a BSc in Economic Informatics and research how shop-floor IoT data could explain inventory discrepancies.</p>
-    </div>
+    <ul class="home-credentials__list">
+      {% for choice in page.featured_credentials %}
+      {% assign credential = site.data.certifications.items | where: 'name', choice.name | first %}
+      {% if credential %}
+      <li>
+        <a href="{% if credential.url %}{{ credential.url | escape }}{% else %}{{ '/certifications/#certification-register' | relative_url }}{% endif %}" aria-label="{{ credential.name | escape }}">
+          <span class="home-credentials__mark{% unless choice.badge_image %} home-credentials__mark--logo{% endunless %}">
+            {% if choice.badge_image %}
+            <img src="{{ '/assets/img/credentials/' | append: choice.badge_image | relative_url }}" alt="" width="68" height="68" loading="lazy" />
+            {% else %}
+            <img src="{{ '/assets/img/logos/' | append: choice.logo | append: '.svg' | relative_url }}" alt="" width="40" height="40" loading="lazy" />
+            {% endif %}
+          </span>
+          <span><strong>{{ choice.label | escape }}</strong></span>
+        </a>
+      </li>
+      {% endif %}
+      {% endfor %}
+    </ul>
   </section>
+
   <nav class="home-record" aria-label="Professional background">
     <a href="{{ '/cv/' | relative_url }}">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="7" width="19" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 11.5c5 3 13 3 18 0M12 12v3"/></svg>

@@ -9,15 +9,21 @@ hide_global_cta: true
 hide_site_share: true
 last_modified_at: 2026-12-03
 sections: [home-focus]
+featured_credentials:
+  - {name: "SAP Certified - Solution Architect - SAP Business AI Platform", label: "Business AI Platform", logo: sap, badge_image: "sap-business-ai.png"}
+  - {name: "SAP Certified - Solution Architect - SAP BTP", label: "BTP Solution Architect", logo: sap, badge_image: "sap-btp.png"}
+  - {name: "Certified Partner Specialist Gemini Enterprise Agent Development", label: "Gemini Agent Development", logo: googlecloud, badge_image: "google-gemini.png"}
+  - {name: "OpenAI Technical Practitioner", label: "OpenAI Technical Practitioner", logo: openai}
+  - {name: "Claude Certified Architect - Foundations", label: "Claude Architect Foundations", logo: anthropic, badge_image: "claude-architect.png"}
 expertise_groups:
   - name: SAP logistics
-    tags: [SAP S/4HANA, SAP SD, SAP MM, SAP PP, SAP LE, Automotive JIT, Order-to-cash, Batch management]
+    tags: [SAP S/4HANA, SAP SD, SAP MM, SAP PP, SAP LE, Procure-to-pay, Order-to-cash, Supply chain, Warehouse operations, Automotive JIT, Batch management]
   - name: Data & integration
-    tags: [SAP MDG, Data governance, Data quality, Data migration, IDoc, OData, Event-driven architecture]
+    tags: [SAP MDG, Master data, Data governance, Data quality, Data migration, SAP integration, IDoc, OData, Event-driven architecture]
   - name: Development
     tags: [ABAP, Python, SAP BTP, Process automation]
   - name: AI & architecture
-    tags: [SAP solution architecture, SAP Joule, Joule Studio, Business AI, AI agent architecture, AI agents, OpenAI, OpenAI Codex]
+    tags: [SAP solution architecture, SAP Joule, Joule Studio, AI engineering, Business AI, AI agent architecture, AI agents, OpenAI, OpenAI Codex]
 # Additional search terms for the same experience.
 expertise:
   - SAP logistics
