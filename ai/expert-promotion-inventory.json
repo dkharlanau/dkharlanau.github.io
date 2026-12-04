@@ -5,7 +5,7 @@
   "summary": {
     "enabled": 180,
     "excluded": 71,
-    "deferred": 710
+    "deferred": 711
   },
   "entries": [
     {
@@ -8359,6 +8359,18 @@
       "expert_domain": "sap-integration",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/enterprise-context/performance/adaptive-mass-processing/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/enterprise-context/performance/adaptive-mass-processing/",
+      "indexable": false,
+      "verified": false,
+      "status": "needs_verification",
+      "title": "SAP S/4HANA Adaptive Mass Processing — Millions of Material Updates",
+      "expert_domain": "",
+      "decision": "deferred",
+      "reason": "Not promoted until human verification and indexability requirements are met."
     },
     {
       "source_file": "labs/enterprise-context/pricing/cash-discount/index.md",

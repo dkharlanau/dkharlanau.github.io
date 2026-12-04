@@ -7,11 +7,11 @@
   "summary": {
     "skills": 43,
     "tracks": 6,
-    "lab_pages": 332,
-    "mapped": 141,
+    "lab_pages": 333,
+    "mapped": 142,
     "excluded": 2,
     "needs_decision": 189,
-    "decision_coverage_percent": 43.1
+    "decision_coverage_percent": 43.2
   },
   "track_stats": {
     "sales": {
@@ -6424,6 +6424,19 @@
       "career_impact": "undeclared",
       "skills": [
         "sales-o2c"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/enterprise-context/performance/adaptive-mass-processing/index.md",
+      "route": "/labs/enterprise-context/performance/adaptive-mass-processing/",
+      "title": "SAP S/4HANA Adaptive Mass Processing — Millions of Material Updates",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "delivery-observability",
+        "integration-recovery",
+        "logistics-master-data"
       ],
       "reason": ""
     },
