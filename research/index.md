@@ -37,6 +37,10 @@ groups:
         <li><a href="/lab/documentation-contracts/" data-open-same-tab="true"><strong>Documentation Contract Lab</strong><small>Edit and import fact records, inspect their evidence, and export complete context views under a byte budget.</small></a></li>
       </ul>
     </section>
+    <section class="library-directory__section" aria-labelledby="recommendations-title">
+      <h2 id="recommendations-title">Architecture decisions</h2>
+      <ul class="research-route-list research-route-list--directory" role="list"><li><a href="/research/recommendations/" data-open-same-tab="true"><strong>Independent recommendations</strong><small>Compare options, trade-offs and open questions in enterprise architecture.</small></a></li></ul>
+    </section>
     {% for group in page.groups %}
     {% assign entries = site.pages | where: 'type', group.type | sort: 'title' %}
     <section class="library-directory__section" id="{{ group.id }}" aria-labelledby="{{ group.id }}-title">

@@ -6,14 +6,14 @@
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1049,
+    "markdown_pages": 1053,
     "indexable_pages": 465,
     "reviewed_retrieval_pages": 251,
     "routing_pages": 7,
     "ready_pages": 458,
     "needs_metadata": 1,
     "needs_depth": 6,
-    "deferred_pages": 584
+    "deferred_pages": 588
   },
   "clusters": [
     {
@@ -525,7 +525,7 @@
     {
       "id": "sap-master-data",
       "label": "SAP master data and governance",
-      "page_count": 129,
+      "page_count": 130,
       "indexable_count": 51,
       "retrieval_count": 35,
       "ready_count": 49,
@@ -645,6 +645,7 @@
         "https://dkharlanau.github.io/labs/",
         "https://dkharlanau.github.io/learn/packs/bp-mdg-replication/",
         "https://dkharlanau.github.io/news/",
+        "https://dkharlanau.github.io/research/notes/mdg-replication-ai-pilot/",
         "https://dkharlanau.github.io/scenarios/bp-customer-replication-downstream-impact/",
         "https://dkharlanau.github.io/scenarios/duplicate-master-data-support-cost/",
         "https://dkharlanau.github.io/scenarios/master-data-issues-blocking-sales-orders/",
@@ -814,7 +815,7 @@
     {
       "id": "ai-agents",
       "label": "AI agents, MCP, and agent workflows",
-      "page_count": 148,
+      "page_count": 150,
       "indexable_count": 54,
       "retrieval_count": 19,
       "ready_count": 54,
@@ -952,6 +953,8 @@
         "https://dkharlanau.github.io/machine/",
         "https://dkharlanau.github.io/mcp/sap-assessment-mcp/",
         "https://dkharlanau.github.io/mcp/sap-diagnostics-mcp/",
+        "https://dkharlanau.github.io/research/recommendations/crm-strategy-buy-build-augment/",
+        "https://dkharlanau.github.io/research/recommendations/",
         "https://dkharlanau.github.io/services/enterprise-ai-pilot-design/",
         "https://dkharlanau.github.io/skill-hub/agent-usage-guide/",
         "https://dkharlanau.github.io/skill-hub/ai-assisted-analysis/ai-agent-authority-design-working-skill/",
@@ -1666,7 +1669,7 @@
     {
       "id": "research",
       "label": "Research and comparisons",
-      "page_count": 46,
+      "page_count": 50,
       "indexable_count": 0,
       "retrieval_count": 0,
       "ready_count": 0,
@@ -1676,7 +1679,11 @@
         "https://dkharlanau.github.io/research/executable-knowledge-architecture/",
         "https://dkharlanau.github.io/research/executable-knowledge-architecture/method/",
         "https://dkharlanau.github.io/research/",
-        "https://dkharlanau.github.io/research/notes/stock-transfer-diagnostics/"
+        "https://dkharlanau.github.io/research/notes/ai-support-benchmark/",
+        "https://dkharlanau.github.io/research/notes/mdg-replication-ai-pilot/",
+        "https://dkharlanau.github.io/research/notes/stock-transfer-diagnostics/",
+        "https://dkharlanau.github.io/research/recommendations/crm-strategy-buy-build-augment/",
+        "https://dkharlanau.github.io/research/recommendations/"
       ]
     },
     {
@@ -42443,12 +42450,86 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 1639,
+        "body_characters": 1786,
+        "heading_count": 2,
+        "headings": [
+          "Original engineering studies",
+          "Architecture decisions"
+        ],
+        "internal_link_count": 8,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "research/notes/ai-support-benchmark.md",
+      "canonical_url": "https://dkharlanau.github.io/research/notes/ai-support-benchmark/",
+      "title": "A Read-only AI Support Benchmark",
+      "description": "A proposed offline comparison of SAP support checklists, evidence forms and a retrieval-only AI assistant.",
+      "content_type": "research",
+      "section": "notes",
+      "clusters": [
+        "research"
+      ],
+      "primary_cluster": "research",
+      "tags": [],
+      "related_urls": [],
+      "permalink": "/research/notes/ai-support-benchmark/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3139,
         "heading_count": 1,
         "headings": [
-          "Original engineering studies"
+          "Experiment: can read-only AI beat a deterministic support form?"
         ],
-        "internal_link_count": 7,
+        "internal_link_count": 0,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "research/notes/mdg-replication-ai-pilot.md",
+      "canonical_url": "https://dkharlanau.github.io/research/notes/mdg-replication-ai-pilot/",
+      "title": "MDG Replication: A Read-only AI Pilot",
+      "description": "A proposed offline experiment for distinguishing replication status from business partner usability.",
+      "content_type": "research",
+      "section": "notes",
+      "clusters": [
+        "research",
+        "sap-master-data"
+      ],
+      "primary_cluster": "research",
+      "tags": [],
+      "related_urls": [],
+      "permalink": "/research/notes/mdg-replication-ai-pilot/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3722,
+        "heading_count": 1,
+        "headings": [
+          "AI experiment: distinguish replication from an unusable business partner"
+        ],
+        "internal_link_count": 0,
         "decision": "deferred",
         "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
         "indexable": false,
@@ -42493,6 +42574,106 @@
           "Related Atlas Pages"
         ],
         "internal_link_count": 6,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "research/recommendations/crm-strategy-buy-build-augment.md",
+      "canonical_url": "https://dkharlanau.github.io/research/recommendations/crm-strategy-buy-build-augment/",
+      "title": "CRM Strategy in 2026: Buy, Build, or Augment?",
+      "description": "An independent SAP-centric CRM architecture recommendation comparing SAP Sales Cloud V2, major CRM alternatives, custom builds, and governed AI agents.",
+      "content_type": "research",
+      "section": "recommendations",
+      "clusters": [
+        "research",
+        "ai-agents"
+      ],
+      "primary_cluster": "research",
+      "tags": [],
+      "related_urls": [],
+      "permalink": "/research/recommendations/crm-strategy-buy-build-augment/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 23976,
+        "heading_count": 16,
+        "headings": [
+          "The decision I would make",
+          "Why I challenge the question",
+          "Buy: Which CRM belongs on the shortlist?",
+          "Is SAP C4C the right platform?",
+          "When another CRM may be better",
+          "Build: How much CRM can AI really replace?",
+          "A composable architecture I would consider",
+          "Example: A better quote process without replacing the CRM",
+          "The decision is not a vendor popularity contest",
+          "What the real cost comparison must include",
+          "How I would make the decision in eight weeks",
+          "What would change my recommendation?",
+          "The recommendation I would defend in an architecture board",
+          "Questions I would ask at the first workshop",
+          "Evidence and limitations",
+          "Related work"
+        ],
+        "internal_link_count": 5,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "research/recommendations/index.md",
+      "canonical_url": "https://dkharlanau.github.io/research/recommendations/",
+      "title": "Independent Recommendations — SAP, Enterprise Architecture, and AI",
+      "description": "Vendor-neutral architecture advice for SAP and enterprise AI: decision scope, evidence, findings, trade-offs, risks, and decision triggers.",
+      "content_type": "research",
+      "section": "recommendations",
+      "clusters": [
+        "research",
+        "ai-agents"
+      ],
+      "primary_cluster": "research",
+      "tags": [
+        "enterprise-architecture",
+        "sap",
+        "crm-strategy",
+        "ai-agents",
+        "technology-decisions"
+      ],
+      "related_urls": [],
+      "permalink": "/research/recommendations/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3020,
+        "heading_count": 6,
+        "headings": [
+          "What these recommendations are for",
+          "Scope and evidence",
+          "Decision papers",
+          "How to read the conclusions",
+          "Findings from the current decision paper",
+          "Related research"
+        ],
+        "internal_link_count": 5,
         "decision": "deferred",
         "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
         "indexable": false,
