@@ -640,6 +640,66 @@ Keep the reservation unresolved until trusted usage is available or a separate f
 
 For a small synchronous classification call, background mode may add unnecessary state, retention and recovery complexity. Use it only when its cancellation or resumability contract is needed. This fixture is preparation for an authorized live test, not evidence that a real provider cancelled a request or billed a specific amount.
 
+#### 2.4.6 Optional experiment: read a native Responses API receipt
+
+The assistant receives HTTP 200 and a JSON response. The response contains an output item with reasoning metadata before the assistant message. A naive adapter reads the first item as the answer. Another adapter sees valid JSON and approves a migration decision even though the provider reports an incomplete response. Neither adapter understands the boundary it owns.
+
+In this exercise we use the raw, non-streaming OpenAI Responses API contract, not an Ollama message envelope or our custom token-event protocol. The request uses `POST /v1/responses`, `text.format` with a strict JSON schema, and an explicit `max_output_tokens`. The output limit includes reasoning tokens as well as visible output. A structured-output request can still end in a refusal or an incomplete response. These are provider-specific details; the application's business validation remains the same.
+
+~~~text
+Synthetic record -> request with schema and output cap
+  -> HTTP response -> status and receipt usage
+  -> locate completed assistant message (not reasoning or a tool)
+  -> refusal / not completed / candidate text
+  -> existing application validator -> accepted proposal or rejection
+  -> deterministic business decision remains independent
+~~~
+
+Download [responses_probe.py](../responses_probe.py). It uses Python 3.10+ and the standard library. In the same directory keep `application.py` and `lab.py` for the final business-validation exercise. No SDK installation or API key is needed for the fixture. Before running, predict whether a complete response containing a refusal, a complete response containing the wrong status, or an incomplete response containing valid JSON should reach the business validator.
+
+On macOS/Linux run `python3 responses_probe.py --self-test` and `python3 responses_probe.py --fixture`. On Windows PowerShell use `py -3 responses_probe.py --self-test` and `py -3 responses_probe.py --fixture`. The test makes a real HTTP POST to a loopback server on an ephemeral port, then inspects scripted response envelopes. It verifies the path, lack of authorization header in fixture mode and the submitted payload. No provider call is made.
+
+Observed locally with Python 3.13.5: five unittest methods passed. The fixture prints the following receipt (invented token counts, not measured usage):
+
+| Scripted provider receipt | Adapter state | Text forwarded | Known total tokens |
+| --- | --- | --- | --- |
+| Complete message after reasoning item | CANDIDATE | yes | 50 |
+| Incomplete with complete-looking text | NOT_COMPLETED | no | 50 |
+| Complete with refusal | REFUSED | no | 50 |
+| Failed with no usage | NOT_COMPLETED | no | unknown |
+| Unexpected output or inconsistent usage | INVALID_RECEIPT at HTTP boundary | no | unknown |
+
+The adapter accepts exactly one nonempty final text part and refuses unexpected tool output or commentary. This is a deliberately narrow contract, not a universal Responses API decoder. It never treats `CANDIDATE` as business acceptance. It checks token-count consistency and preserves known counts on a well-formed refusal or incomplete receipt; an invalid envelope or a lost transport gives unknown usage, not zero usage. These counts are not a bill. Pricing, caching, service tiers, retention and accounting require separate policy.
+
+**Act.** Pass the candidate text through the existing validator, rather than adding a second implementation of the migration rule:
+
+~~~python
+from responses_probe import inspect, fixture, RECORD
+from application import parse, validate
+
+receipt = inspect(fixture())
+assert receipt["state"] == "CANDIDATE"
+proposal = validate(parse(receipt["text"]), RECORD)
+assert proposal["status"] == "MISMATCH"
+~~~
+
+This integration snippet is a learner exercise, not part of the five probe tests. A schema can constrain the shape of output; it cannot establish the correct business decision or prove that the evidence actually exists.
+
+**Break and fix.** In a disposable copy of the probe, replace the condition `if status != "completed":` with `if False:`. The incomplete-receipt test must fail. This mutation was executed locally: one failure, exit 1; the original passed five tests. Restore the guard. Next, use a completed fixture with a valid but incorrect MATCH proposal and confirm that `application.validate` rejects it even though the receipt state remains CANDIDATE.
+
+**Optional live step, with explicit consent and a budget.** Only if you have an approved OpenAI project and a model that supports the requested schema, configure `OPENAI_API_KEY` in your local environment through your approved secret manager. Do not paste credentials into a command, commit, screenshot or report. Check current pricing and project spending limits first. Run `python3 responses_probe.py --live YOUR_MODEL_ID` (Windows: `py -3 responses_probe.py --live YOUR_MODEL_ID`). This sends one potentially billable HTTPS request to the fixed official host, with one small synthetic record, no tools, no background mode, no automatic retries and a 128-output-token cap. The cap is not a monetary limit. The socket timeout is not an end-to-end deadline; an ambiguous network failure is not proof that work stopped. The `store: false` request setting is not a zero-retention guarantee. Do not use real customer data. Do not put a provider key in public pull-request CI. This live step has not been executed by the course editor.
+
+<details markdown="1">
+<summary>Hints and acceptance criteria — after attempting</summary>
+
+First reproduce CANDIDATE and known fixture usage. Then reject a wrong status through the existing business validator, preserve the 50-token fixture receipt for a refusal and keep missing usage unknown. Explain in English why an HTTP success, a completed response, structured output and business acceptance are four separate facts. Transfer the approach to a supplier invoice extractor: change the expected document fields, add an incomplete response with plausible JSON, and prove it cannot trigger posting. Tomorrow recreate the receipt classifier from memory; next week apply it to a different provider without reusing the provider envelope.
+
+</details>
+
+A direct deterministic comparison needs no model; the provider call is a learning diagnostic. A production SDK may handle more response shapes and transport details. Use a narrow adapter when one controlled task is enough, and expand its supported contract only with tests for each new output type. Real provider inference, streaming, cancellation, authenticated usage reconciliation, complete cost limits and the learner's independent transfer remain open.
+
+Sources checked 3 December 2026: [Responses API create reference](https://developers.openai.com/api/reference/resources/responses/methods/create) and [Structured Outputs guide](https://developers.openai.com/api/docs/guides/structured-outputs) (living provider documentation, no pinned server version). The local fixture, receipt states and one-text-part restriction are course-specific.
+
 ### 2.5 Break and fix
 
 1. Basic: change GOOD to use record:999. Predict the outcome of the ok scenario and explain why the HTTP request still succeeds. Restore the fixture.
