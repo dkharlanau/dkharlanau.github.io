@@ -21,21 +21,19 @@ tags:
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/interview-readiness/">Interview Readiness</a></li><li aria-current="page">Progress</li></ol></nav>
 
 <div class="research-canvas ir-shell">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Interview Readiness / Progress</p>
-      <h1>See the gap.<br />Change the next session.</h1>
-      <p>Progress is useful when it changes your preparation. This view combines roadmap depth with recent Interview Mode sessions and shows where confidence is still thin.</p>
+      <h1>Your SAP interview practice</h1>
+      <p>Choose your next practice topic by checking recent sessions against the roadmap. The picture depends on the self-ratings saved in this browser.</p>
       <a class="research-canvas__button" href="#practice-history">See recent practice <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
       <nav class="ir-nav" aria-label="Interview Readiness sections"><a href="/labs/interview-readiness/">Overview</a><a href="/labs/interview-readiness/roadmap/">Roadmap</a><a href="/labs/interview-readiness/questions/">Questions</a><a href="/labs/interview-readiness/stories/">Stories</a><a href="/labs/interview-readiness/practice/">Practice</a></nav>
     </div>
-    <div class="research-canvas__signal" aria-label="Progress model">
-      <p>Two signals</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Roadmap</strong><small>What depth you report by topic</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Practice</strong><small>How mixed interview answers went</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Stories</strong><small>Whether evidence is ready</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Two signals</summary>
+      <div class="research-canvas__signal-line"><strong>Roadmap</strong><small>What depth you report by topic</small></div>
+      <div class="research-canvas__signal-line"><strong>Practice</strong><small>How mixed interview answers went</small></div>
+      <div class="research-canvas__signal-line"><strong>Stories</strong><small>Whether evidence is ready</small></div>
       <em>All three stay local to this browser.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__inventory" data-reveal>

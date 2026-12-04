@@ -15,13 +15,13 @@ tags: [sap-s4hana, sap-ewm, warehouse-product, master-data, logistics]
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/enterprise-context/">SAP Enterprise</a></li><li><a href="/labs/enterprise-context/master-data/">Master Data</a></li><li aria-current="page">Warehouse Product</li></ol></nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">SAP S/4HANA / EWM / Warehouse Product</p>
+
       <h1>Warehouse Product</h1>
       <p>The generic material/product describes what the product is. EWM adds warehouse-specific product data that controls how the product should behave inside a warehouse. This is the layer to inspect when Sales and Inventory data look correct but putaway, picking, replenishment or warehouse-task behavior is still wrong.</p>
     </div>
-    <div class="research-canvas__signal"><p>Diagnostic split</p><div class="research-canvas__signal-line"><span>01</span><strong>Product</strong><small>Enterprise default</small></div><div class="research-canvas__signal-line"><span>02</span><strong>Warehouse</strong><small>EWM behavior</small></div><em>Same product, different warehouse execution context.</em></div>
+    <details class="research-canvas__signal lab-reference"><summary>Diagnostic split</summary><div class="research-canvas__signal-line"><strong>Product</strong><small>Enterprise default</small></div><div class="research-canvas__signal-line"><strong>Warehouse</strong><small>EWM behavior</small></div><em>Same product, different warehouse execution context.</em></details>
   </header>
 
   <section class="research-canvas__inventory" data-reveal>

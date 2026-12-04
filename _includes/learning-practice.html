@@ -11,26 +11,20 @@
     {% assign group = site.data.career.question_bank.skills | where: 'skill_id', skill.id | first %}
     {% if group %}
       {% assign study_count = study_count | plus: 1 %}
-      <details class="study-skill" {% if study_count == 1 %}open{% endif %}>
+      <details class="study-skill">
         <summary>
           <h3 class="study-skill__summary" id="study-{{ skill.id }}">
-            <span class="study-kicker">{{ skill.track | escape }} / Practice</span>
             <span class="study-skill__title">{{ skill.title | escape }}</span>
             <span class="study-skill__count">{{ group.questions | size }} questions</span>
           </h3>
         </summary>
-        <p class="study-skill__description">{{ skill.interview_signal | escape }}</p>
         <div class="study-questions">
         {% for question in group.questions %}
           {% assign question_type = site.data.career.question_bank.types[question.type] %}
           <article class="study-question">
-            <div class="study-question__meta">
-              <span class="study-question__number">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
-              <span>{{ question_type.label | escape }}</span>
-            </div>
             <h4>{{ question.prompt | escape }}</h4>
             <details class="study-answer">
-              <summary>Show answer guide</summary>
+              <summary>Answer guide</summary>
               <div class="study-answer__body">
                 <div>
                   <span class="study-answer__label">Evidence to include</span>
@@ -40,7 +34,6 @@
                   <span class="study-answer__label">Follow-up</span>
                   <p>{{ question.follow_up | default: question_type.pressure | escape }}</p>
                 </div>
-                <a href="{{ '/labs/interview-readiness/questions/' | relative_url }}">Practise another question →</a>
               </div>
             </details>
           </article>
@@ -54,21 +47,15 @@
 {% if study_count > 0 %}
 <aside class="study-workbench" aria-labelledby="study-title">
   <header class="study-workbench__intro">
-    <p class="study-kicker">Read → Recall → Defend</p>
-    <h2 id="study-title">Turn this material into an answer.</h2>
-    <p class="study-workbench__lead">Close your notes. Choose one question, answer it aloud, then open the answer guide and check your evidence.</p>
-    <div class="study-workbench__flow" aria-label="Practice sequence">
-      <span><strong>1</strong> Read the question</span>
-      <span><strong>2</strong> Answer aloud</span>
-      <span><strong>3</strong> Check evidence</span>
-    </div>
+    <h2 id="study-title">Practice questions</h2>
+    <p class="study-workbench__lead">Choose a question, then compare your answer with the guide.</p>
   </header>
   <div class="study-workbench__body">
     {{ study_questions }}
   </div>
   <footer class="study-workbench__footer">
-    <a href="{{ '/labs/interview-readiness/practice/' | relative_url }}">Run a mixed interview →</a>
-    <a href="{{ '/labs/interview-readiness/stories/' | relative_url }}">Build project evidence →</a>
+    <a href="{{ '/labs/interview-readiness/practice/' | relative_url }}">Practice a mixed interview</a>
+    <a href="{{ '/labs/interview-readiness/stories/' | relative_url }}">Prepare a project example</a>
   </footer>
 </aside>
 {% endif %}

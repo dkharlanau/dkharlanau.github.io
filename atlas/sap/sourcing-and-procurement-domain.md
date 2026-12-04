@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Sourcing and Procurement — SAP S/4HANA Domain"
-description: "A clear overview of SAP S/4HANA Sourcing and Procurement: requirements, sources of supply, purchasing documents, receipt, invoice verification, and the link to Finance."
+description: "Follow an SAP S/4HANA purchase from the initial requirement to sourcing, receipt, invoice verification and the resulting FI document."
 permalink: /atlas/sap/sourcing-and-procurement-domain/
 atlas_section: sap
 domain: SAP operations
@@ -26,8 +26,8 @@ related:
   - /atlas/diagnostics/sap-source-determination-diagnostics/
 robots: noindex,follow
 sitemap: false
+last_modified_at: 2026-12-03
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -45,17 +45,10 @@ sitemap: false
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Procure to pay</dd></div>
-      <div><dt>SAP area</dt><dd>MM / Sourcing and Procurement</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until domain claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
-
   <div class="note-body">
     <h2>Procurement starts with a requirement</h2>
     <p>SAP S/4HANA Sourcing and Procurement covers the process of turning a business requirement into an order with a supplier and then recording what was received and invoiced. The familiar procure-to-pay chain often contains a purchase requisition, source-of-supply decision, purchase order, goods receipt or service entry, and supplier invoice. Payment itself belongs to Finance, but procurement supplies much of the document history and accounting context behind it.</p>
+    <p>To set the scope of a procurement workshop, follow one requisition to its PO, receipt and invoice. Agree where the buyer’s responsibility passes to receiving and accounts payable.</p>
 
     <p>The process is deliberately document-based. A purchase requisition describes what the organization needs. A purchase order creates the purchasing commitment to the supplier. Receipt documents record that goods arrived or services were accepted. Invoice verification checks the supplier invoice against the purchasing history before the financial liability continues through Accounts Payable.</p>
 
@@ -92,6 +85,15 @@ sitemap: false
       <li>SAP Help Portal — <a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/0e602d466b99490187fcbb30d1dc897c/57c7e45776bddf12e10000000a4450e5.html">Manage Sources of Supply</a>.</li>
     </ul>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Procure to pay</dd></div>
+      <div><dt>SAP area</dt><dd>MM / Sourcing and Procurement</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

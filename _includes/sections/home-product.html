@@ -61,7 +61,7 @@
         <span>{{ item.label }}</span>
         <strong>{{ item.title }}</strong>
         <small>{{ item.detail }}</small>
-        <i class="material-symbols-outlined" aria-hidden="true">arrow_outward</i>
+
       </a>
       {% endfor %}
     </div>
@@ -74,7 +74,7 @@
     </header>
     <div class="personal-machine__paths">
       {% for item in personal.machine.paths %}
-      <a href="{{ item.href }}"><span>{{ item.label }}</span><strong>{{ item.title }}</strong><small>{{ item.detail }}</small><i aria-hidden="true">→</i></a>
+      <a href="{{ item.href }}"><span>{{ item.label }}</span><strong>{{ item.title }}</strong><small>{{ item.detail }}</small></a>
       {% endfor %}
     </div>
   </section>
@@ -86,9 +86,9 @@
     </header>
     <div class="personal-evidence__list">
       {% for item in personal.evidence.items %}
-      <a href="{{ item.href }}"><span>{{ item.type }}</span><strong>{{ item.title }}</strong><small>{{ item.detail }}</small><i class="material-symbols-outlined" aria-hidden="true">north_east</i></a>
+      <a href="{{ item.href }}"><span>{{ item.type }}</span><strong>{{ item.title }}</strong><small>{{ item.detail }}</small></a>
       {% endfor %}
-      <a href="{{ public_portfolio.homepage.entry_href }}"><span>{{ public_portfolio.homepage.entry_type }} · {{ public_portfolio.scope.repository_count }} repositories</span><strong>{{ public_portfolio.homepage.entry_title }}</strong><small>{{ public_portfolio.homepage.entry_detail }}</small><i class="material-symbols-outlined" aria-hidden="true">arrow_outward</i></a>
+      <a href="{{ public_portfolio.homepage.entry_href }}"><span>{{ public_portfolio.homepage.entry_type }} · {{ public_portfolio.scope.repository_count }} repositories</span><strong>{{ public_portfolio.homepage.entry_title }}</strong><small>{{ public_portfolio.homepage.entry_detail }}</small></a>
     </div>
   </section>
 

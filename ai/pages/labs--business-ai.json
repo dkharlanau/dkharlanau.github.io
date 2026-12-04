@@ -47,32 +47,32 @@
   "relationships": [
     {
       "type": "deep_dive",
-      "title": "Document-to-ERP AI Pilot — From PDF to Controlled Transaction",
+      "title": "From a supplier PDF to an ERP transaction",
       "url": "/labs/business-ai/document-to-erp-ai/"
     },
     {
       "type": "deep_dive",
-      "title": "ERP Agent Gateway Pilot — Safe AI Tool Access to Enterprise Systems",
+      "title": "Controlling access to ERP tools for AI agents",
       "url": "/labs/business-ai/erp-agent-gateway/"
     },
     {
       "type": "deep_dive",
-      "title": "Business AI Glossary — Plain Language for Discovery, Architecture, Governance and Delivery",
+      "title": "Business AI glossary",
       "url": "/labs/business-ai/glossary/"
     },
     {
       "type": "deep_dive",
-      "title": "AI Implementation Readiness — Evals, Safeguards, Observability, Release and Rollback",
+      "title": "Is an AI workflow ready for release?",
       "url": "/labs/business-ai/implementation-readiness/"
     },
     {
       "type": "deep_dive",
-      "title": "AI Model Selection — Model Classes, Context, Latency, Cost and Evals",
+      "title": "Choosing an AI model for a business workflow",
       "url": "/labs/business-ai/model-selection/"
     },
     {
       "type": "deep_dive",
-      "title": "Open Enterprise AI Research — ERP Evidence, Safety, and Readiness",
+      "title": "Open research on AI in ERP",
       "url": "/labs/business-ai/open-research/"
     }
   ],

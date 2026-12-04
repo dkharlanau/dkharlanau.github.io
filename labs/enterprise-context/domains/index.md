@@ -26,20 +26,19 @@ tags:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Enterprise Context Lab / Business domains</p>
+
       <h1>{{ topic.title }}</h1>
       <p>An enterprise map becomes confusing when it puts business ownership, SAP modules, products, data objects, and technical platforms on the same level. This page keeps those layers separate. We start with who owns a business capability, then connect the processes, data, decisions, and systems that support it.</p>
       <a class="research-canvas__button" href="#business-domains">Open the domain map <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Domain model status">
-      <p>Research status</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ topic.business_domains | size }}</strong><small>Business domains</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ topic.platform_domains | size }}</strong><small>Platform areas</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>{{ topic.maturity.gates_complete }}/{{ topic.maturity.gates_total }}</strong><small>Maturity gates</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Research status</summary>
+      <div class="research-canvas__signal-line"><strong>{{ topic.business_domains | size }}</strong><small>Business domains</small></div>
+      <div class="research-canvas__signal-line"><strong>{{ topic.platform_domains | size }}</strong><small>Platform areas</small></div>
+      <div class="research-canvas__signal-line"><strong>{{ topic.maturity.gates_complete }}/{{ topic.maturity.gates_total }}</strong><small>Maturity gates</small></div>
       <em>Last reviewed together {{ topic.reviewed_together_at }}</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -48,7 +47,7 @@ tags:
       <p><strong>A business domain is mainly about ownership and responsibility.</strong> It is not another name for a SAP module. Sales can remain a business domain even if the implementation moves from one application landscape to another.</p>
       <p>Cross-cutting areas such as data, integration, security, and AI are different again: they support several domains and need their own platform or governance view.</p>
     </div>
-    <a href="/labs/enterprise-context/data-governance/">See the data-governance example <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/enterprise-context/data-governance/">See the data-governance example</a>
   </section>
 
   <section class="research-canvas__inventory" id="business-domains" data-reveal>
@@ -87,13 +86,13 @@ tags:
       <p>The data area shows why the distinction matters. Data governance is the enterprise concern; master-data governance is one domain inside it; SAP MDG is an application family that supports parts of that domain; Business Partner, material, supplier, customer, and other entities are governed business objects.</p>
     </header>
     <div class="research-route-list">
-      <a href="/labs/enterprise-context/data-governance/"><span>01</span><strong>{{ data_topic.hierarchy.area.title }}</strong><small>Cross-cutting enterprise area. {{ data_topic.hierarchy.area.role }}</small><i class="material-symbols-outlined" aria-hidden="true">hub</i></a>
+      <a href="/labs/enterprise-context/data-governance/"><strong>{{ data_topic.hierarchy.area.title }}</strong><small>Cross-cutting enterprise area. {{ data_topic.hierarchy.area.role }}</small><i class="material-symbols-outlined" aria-hidden="true">hub</i></a>
       {% for domain in data_topic.hierarchy.domains %}
-      <a href="/labs/enterprise-context/data-governance/"><span>02</span><strong>{{ domain.title }}</strong><small>{{ domain.remember }} {{ domain.purpose }}</small><i class="material-symbols-outlined" aria-hidden="true">category</i></a>
+      <a href="/labs/enterprise-context/data-governance/"><strong>{{ domain.title }}</strong><small>{{ domain.remember }} {{ domain.purpose }}</small><i class="material-symbols-outlined" aria-hidden="true">category</i></a>
       {% endfor %}
-      <a href="/labs/enterprise-context/mdg/"><span>03</span><strong>SAP Master Data Governance</strong><small>Application family supporting governance, consolidation, quality, mass processing, and replication capabilities for relevant master-data domains.</small><i class="material-symbols-outlined" aria-hidden="true">deployed_code</i></a>
+      <a href="/labs/enterprise-context/mdg/"><strong>SAP Master Data Governance</strong><small>Application family supporting governance, consolidation, quality, mass processing, and replication capabilities for relevant master-data domains.</small><i class="material-symbols-outlined" aria-hidden="true">deployed_code</i></a>
       {% for object in data_topic.master_data_objects %}
-      <a href="/labs/enterprise-context/data-governance/#objects"><span>04</span><strong>{{ object.title }}</strong><small>{{ object.business_role }}</small><i class="material-symbols-outlined" aria-hidden="true">database</i></a>
+      <a href="/labs/enterprise-context/data-governance/#objects"><strong>{{ object.title }}</strong><small>{{ object.business_role }}</small><i class="material-symbols-outlined" aria-hidden="true">database</i></a>
       {% endfor %}
     </div>
   </section>
@@ -105,10 +104,10 @@ tags:
       <p>Once ownership is clear, a decision page can frame a design choice, a scenario can test it in an end-to-end flow, and reviewed Atlas material can provide the technical explanation or evidence. Keeping those roles distinct makes navigation and reasoning cleaner.</p>
     </header>
     <div class="research-route-list">
-      <a href="/labs/enterprise-context/domains/"><span>01</span><strong>Domain</strong><small>Business ownership or a cross-cutting platform concern.</small><i class="material-symbols-outlined" aria-hidden="true">domain</i></a>
-      <a href="/labs/enterprise-context/decisions/"><span>02</span><strong>Decision</strong><small>A design question with explicit drivers, constraints, and exceptions.</small><i class="material-symbols-outlined" aria-hidden="true">fork_right</i></a>
-      <a href="/scenarios/"><span>03</span><strong>Scenario</strong><small>An end-to-end process, incident, integration flow, or transformation case where the decision has consequences.</small><i class="material-symbols-outlined" aria-hidden="true">route</i></a>
-      <a href="/atlas/"><span>04</span><strong>Evidence and explanation</strong><small>Reviewed knowledge used to understand the objects, mechanisms, dependencies, and technical facts behind the scenario.</small><i class="material-symbols-outlined" aria-hidden="true">fact_check</i></a>
+      <a href="/labs/enterprise-context/domains/"><strong>Domain</strong><small>Business ownership or a cross-cutting platform concern.</small><i class="material-symbols-outlined" aria-hidden="true">domain</i></a>
+      <a href="/labs/enterprise-context/decisions/"><strong>Decision</strong><small>A design question with explicit drivers, constraints, and exceptions.</small><i class="material-symbols-outlined" aria-hidden="true">fork_right</i></a>
+      <a href="/scenarios/"><strong>Scenario</strong><small>An end-to-end process, incident, integration flow, or transformation case where the decision has consequences.</small><i class="material-symbols-outlined" aria-hidden="true">route</i></a>
+      <a href="/atlas/"><strong>Evidence and explanation</strong><small>Reviewed knowledge used to understand the objects, mechanisms, dependencies, and technical facts behind the scenario.</small><i class="material-symbols-outlined" aria-hidden="true">fact_check</i></a>
     </div>
   </section>
 

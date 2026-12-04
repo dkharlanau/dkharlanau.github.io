@@ -29,20 +29,19 @@ tags:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">SAP Sales / Master Data / MD.SD.PRODHIER</p>
+
       <h1>Product Hierarchies &amp; Sales Grouping</h1>
       <p>A product hierarchy answers a commercial question: <strong>which family does this product belong to?</strong> SAP can then use that answer above individual material level for pricing, analytics, listing and exclusion, planning, or integration.</p>
       <a class="research-canvas__button" href="#models">Compare the two hierarchy models <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal">
-      <p>Object profile</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>classification</strong><small>What group is this product in?</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>assignment</strong><small>Which product and scope?</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>consumer</strong><small>Which rule reads the hierarchy?</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Object reference</summary>
+      <div class="research-canvas__signal-line"><strong>classification</strong><small>What group is this product in?</small></div>
+      <div class="research-canvas__signal-line"><strong>assignment</strong><small>Which product and scope?</small></div>
+      <div class="research-canvas__signal-line"><strong>consumer</strong><small>Which rule reads the hierarchy?</small></div>
       <em>The hierarchy stores structure. Pricing, analytics and other processes decide what that structure means at runtime.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__inventory" data-reveal>
@@ -51,12 +50,12 @@ tags:
       <h2>A hierarchy is not a pricing rule. It is reusable classification that other rules can consume.</h2>
       <p>Keep three layers separate. First, define the hierarchy. Second, assign products to it. Third, configure a business function to read it. This separation is the fastest way to diagnose hierarchy problems.</p>
     </header>
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Structure</h4><p>Define nodes such as Electronics → Appliances → Dishwashers.</p></div>
-      <div><span>02</span><h4>Assignment</h4><p>Place the product in the expected node and scope.</p></div>
-      <div><span>03</span><h4>Consumption</h4><p>Pricing, analytics or another process must explicitly use the hierarchy.</p></div>
-      <div><span>04</span><h4>Runtime</h4><p>Prove which node the document actually sees, not which node you expected.</p></div>
-    </div>
+    <ul class="ecg-compact-sequence">
+      <li><h3>Structure</h3><p>Define nodes such as Electronics → Appliances → Dishwashers.</p></li>
+      <li><h3>Assignment</h3><p>Place the product in the expected node and scope.</p></li>
+      <li><h3>Consumption</h3><p>Pricing, analytics or another process must explicitly use the hierarchy.</p></li>
+      <li><h3>Runtime</h3><p>Prove which node the document actually sees, not which node you expected.</p></li>
+    </ul>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>
@@ -142,12 +141,12 @@ tags:
       <h2>Think in versions, assignments and purpose.</h2>
       <p>The newer framework is more explicit than the classical concatenated key. This is useful, but it creates more objects to govern.</p>
     </header>
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Configure allowed nodes</h4><p>Use <strong>Configure Nodes for Product Hierarchies</strong>. SAP currently allows a hierarchy node/subnode ID of up to 24 characters.</p></div>
-      <div><span>02</span><h4>Create the hierarchy</h4><p>Use <strong>Manage Product Hierarchies</strong> (F4359) to create the tree, products and validity-based hierarchy versions.</p></div>
-      <div><span>03</span><h4>Assign the hierarchy</h4><p>For Sales, assign the relevant hierarchy to the Sales purpose and distribution chain with the hierarchy assignment app.</p></div>
-      <div><span>04</span><h4>Configure the consumer</h4><p>Pricing, listing/exclusion or analytics must be configured to evaluate the hierarchy.</p></div>
-    </div>
+    <ul class="ecg-compact-sequence">
+      <li><h3>Configure allowed nodes</h3><p>Use <strong>Configure Nodes for Product Hierarchies</strong>. SAP currently allows a hierarchy node/subnode ID of up to 24 characters.</p></li>
+      <li><h3>Create the hierarchy</h3><p>Use <strong>Manage Product Hierarchies</strong> (F4359) to create the tree, products and validity-based hierarchy versions.</p></li>
+      <li><h3>Assign the hierarchy</h3><p>For Sales, assign the relevant hierarchy to the Sales purpose and distribution chain with the hierarchy assignment app.</p></li>
+      <li><h3>Configure the consumer</h3><p>Pricing, listing/exclusion or analytics must be configured to evaluate the hierarchy.</p></li>
+    </ul>
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
       <p><strong>Validity is part of the design.</strong> A hierarchy version is time-dependent. When troubleshooting, use the document date and the valid hierarchy assignment instead of checking only the structure that is active today.</p>
@@ -159,13 +158,13 @@ tags:
       <p class="research-canvas__eyebrow">Runtime use</p>
       <h2>The useful question is not “is the hierarchy maintained?” but “which consumer evaluates which node?”</h2>
     </header>
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Start from the document</h4><p>Take the product, sales organization, distribution channel and relevant date from the actual sales document.</p></div>
-      <div><span>02</span><h4>Resolve the hierarchy</h4><p>Confirm the product assignment and the hierarchy/version that is valid for this scope.</p></div>
-      <div><span>03</span><h4>Resolve the node</h4><p>Identify the exact node or hierarchy path that the runtime logic sees.</p></div>
-      <div><span>04</span><h4>Trace the consumer</h4><p>Inspect the pricing access, listing/exclusion access, analytics model or integration mapping that uses the node.</p></div>
-      <div><span>05</span><h4>Compare expected vs actual</h4><p>If the hierarchy is correct but the consumer never reads it, master-data changes will not fix the business result.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Start from the document</h3><p>Take the product, sales organization, distribution channel and relevant date from the actual sales document.</p></li>
+      <li><h3>Resolve the hierarchy</h3><p>Confirm the product assignment and the hierarchy/version that is valid for this scope.</p></li>
+      <li><h3>Resolve the node</h3><p>Identify the exact node or hierarchy path that the runtime logic sees.</p></li>
+      <li><h3>Trace the consumer</h3><p>Inspect the pricing access, listing/exclusion access, analytics model or integration mapping that uses the node.</p></li>
+      <li><h3>Compare expected vs actual</h3><p>If the hierarchy is correct but the consumer never reads it, master-data changes will not fix the business result.</p></li>
+    </ol>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>
@@ -230,13 +229,13 @@ tags:
       <p class="research-canvas__eyebrow">Architecture decisions</p>
       <h2>Before creating a hierarchy, answer what it is supposed to control.</h2>
     </header>
-    <div class="ecg-compact-sequence">
-      <div><span>A</span><h4>Purpose</h4><p>Pricing, analytics, planning, listing/exclusion, integration, or several of them?</p></div>
-      <div><span>B</span><h4>Scope</h4><p>Global product classification or different commercial views by sales organization and distribution channel?</p></div>
-      <div><span>C</span><h4>Depth</h4><p>How many levels are useful to a business user? More technical depth is not automatically more business value.</p></div>
-      <div><span>D</span><h4>Ownership</h4><p>Who may create nodes, move products and approve hierarchy changes?</p></div>
-      <div><span>E</span><h4>Change impact</h4><p>Which pricing records, reports, integrations and historical comparisons depend on node IDs?</p></div>
-    </div>
+    <ul class="ecg-compact-sequence">
+      <li><h3>Purpose</h3><p>Pricing, analytics, planning, listing/exclusion, integration, or several of them?</p></li>
+      <li><h3>Scope</h3><p>Global product classification or different commercial views by sales organization and distribution channel?</p></li>
+      <li><h3>Depth</h3><p>How many levels are useful to a business user? More technical depth is not automatically more business value.</p></li>
+      <li><h3>Ownership</h3><p>Who may create nodes, move products and approve hierarchy changes?</p></li>
+      <li><h3>Change impact</h3><p>Which pricing records, reports, integrations and historical comparisons depend on node IDs?</p></li>
+    </ul>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>

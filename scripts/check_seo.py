@@ -103,6 +103,8 @@ def main() -> int:
 
     html_files = sorted(root.rglob("*.html"))
     errors = []
+    indexable_journal_pages = set()
+    noindex_journal_pages = set()
 
     for file_path in html_files:
         rel = file_path.relative_to(root)
@@ -115,6 +117,16 @@ def main() -> int:
         og_url = pick(OG_URL_RE, content)
         is_noindex = "noindex" in robots
         is_404 = rel.as_posix() == "404.html"
+
+        if rel.parts[0] == "blog" and rel.name == "index.html":
+            route = "/" + rel.parent.as_posix() + "/"
+            expected = site_url.rstrip("/") + route
+            if is_noindex:
+                noindex_journal_pages.add(expected)
+            else:
+                indexable_journal_pages.add(expected)
+                if canonical != expected:
+                    errors.append(f"{rel}: journal canonical must match {expected}")
 
         if not title:
             errors.append(f"{rel}: missing <title>")
@@ -227,7 +239,12 @@ def main() -> int:
             else:
                 errors.append(f"sitemap.xml: unsupported root element {sitemap_kind}")
 
-            if len(page_locs) != len(set(page_locs)):
+            listed = set(page_locs)
+            for url in sorted(indexable_journal_pages - listed):
+                errors.append(f"sitemap.xml: missing indexable journal page {url}")
+            for url in sorted(noindex_journal_pages & listed):
+                errors.append(f"sitemap.xml: lists noindex journal page {url}")
+            if len(page_locs) != len(listed):
                 errors.append("sitemap.xml: duplicate URL entries across sitemap set")
             if site_url not in page_locs:
                 errors.append("sitemap.xml: canonical homepage is missing")

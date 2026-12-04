@@ -28,27 +28,20 @@ tags:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Enterprise Context Lab / MDG architecture</p>
-      <h1>Build the governance path, not only the application.</h1>
-      <p>{{ topic.summary }}</p>
+      <h1>SAP MDG solution architecture</h1>
+      <p>Check where a change request is approved, which record becomes active and how the result reaches its consuming systems.</p>
       <a class="research-canvas__button" href="#build-map">Open the build map <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Architecture research status">
-      <p>Build model</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ topic.architecture_layers | size }}</strong><small>Architecture layers</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ topic.interface_catalog | size }}</strong><small>Interface patterns</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>{{ topic.application_build_patterns | size }}</strong><small>Build patterns</small></div>
-      <em>Source scan {{ topic.source_reviewed_at }}</em>
-    </div>
+
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
     <span class="material-symbols-outlined" aria-hidden="true">architecture</span>
     <p><strong>Memory line:</strong> {{ topic.memory_model.phrase }}.</p>
     <p><strong>Design rule:</strong> {{ topic.memory_model.principle }}</p>
-    <a href="/labs/enterprise-context/mdg/implementation/">Move from architecture to implementation <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/enterprise-context/mdg/implementation/">Move from architecture to implementation</a>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>

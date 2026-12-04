@@ -640,3 +640,89 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* The framework reads as an essay, with lists for steps and definitions. */
+.ddd-reading {
+  width: min(100%, 48rem);
+}
+
+body.site .ddd-reading .ddd-hero {
+  display: block;
+  padding: .5rem 0 1.5rem;
+}
+
+body.site .ddd-reading .ddd-hero h1 {
+  max-width: 22ch;
+  font: 600 clamp(1.9rem, 1.4rem + 1.4vw, 2.8rem)/1.12 var(--font-serif);
+}
+
+.ddd-reading .ddd-hero__lead,
+.ddd-reading .ddd-hero p {
+  max-width: 65ch;
+  margin: .9rem 0 0;
+}
+
+.ddd-reading__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.ddd-reading .ddd-section {
+  padding-block: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.ddd-reading .ddd-section__head {
+  display: block;
+  margin-bottom: 1rem;
+}
+
+body.site .ddd-reading .ddd-section h2 {
+  max-width: 34ch;
+  margin: 0 0 .6rem;
+  font-size: clamp(1.35rem, 1.2rem + .55vw, 1.75rem);
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
+.ddd-reading .ddd-section p {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.ddd-reading .ddd-unit {
+  grid-template-columns: minmax(8rem, .45fr) minmax(0, 1fr);
+  padding-block: .85rem;
+}
+
+.ddd-reading .ddd-decision-grid,
+.ddd-reading__sequence {
+  display: block;
+  padding-inline-start: 1.65rem;
+  list-style: decimal;
+  background: transparent;
+  border: 0;
+}
+
+.ddd-reading .ddd-decision-step {
+  min-height: 0;
+  margin: .75rem 0;
+  padding: 0;
+  border: 0;
+}
+
+.ddd-reading .ddd-decision-step strong { display: inline; }
+
+.ddd-reading .ddd-case,
+.ddd-reading .ddd-machine-panel {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ddd-reading .ddd-source-list a {
+  grid-template-columns: minmax(0, 1fr);
+  gap: .25rem;
+}
+
+@media (max-width: 40rem) {
+  .ddd-reading .ddd-unit { grid-template-columns: minmax(0, 1fr); gap: .3rem; }
+}

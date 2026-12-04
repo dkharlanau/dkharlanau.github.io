@@ -1,7 +1,7 @@
 ---
 layout: blog
-title: "Why SAP Retail Is Not Just SAP MM and SD: The Complete Architecture from Product Onboarding to Omnichannel Fulfilment"
-description: "products are materials; - stores are plants; - purchases are purchase orders; - sales are sales orders; - stock is inventory; - customers are."
+title: "SAP Retail from assortment to fulfilment"
+description: "Follow retail data from article creation and assortments through store replenishment, pricing and fulfilment to see how the SAP processes fit together."
 slug: why-sap-retail-is-not-just-sap-mm-and-sd-the-complete-architecture-from
 permalink: /blog/why-sap-retail-is-not-just-sap-mm-and-sd-the-complete-architecture-from/
 date: 2026-07-17
@@ -14,172 +14,25 @@ tags:
   - sap-architecture
   - retail
 canonical_url: https://dkharlanau.github.io/blog/why-sap-retail-is-not-just-sap-mm-and-sd-the-complete-architecture-from/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+last_modified_at: 2026-12-03
+last_reviewed: 2026-12-03
+robots: index,follow
+sitemap: true
 reading_time_minutes: 41
 migration_sequence: 44
 migration_date_decision: "No reliable original publication date was present; date records the 2026-07-17 integration."
 related_articles:
   - /blog/why-sap-car-becomes-the-most-important-retail-system-nobody-can-clearly/
   - /blog/sap-for-automotive-explained-the-complete-architecture-from-engineering/
+reading_sections:
+  - {label: "Price publication", id: "price-publication"}
+  - {label: "Allocation to warehouse execution", id: "allocation-to-warehouse-execution"}
+  - {label: "Inventory visibility versus availability", id: "inventory-visibility-versus-availability"}
+  - {label: "Migration to S/4HANA Retail", id: "part-xvi-migration-to-s4hana-retail"}
+  - {label: "Product documentation", id: "sources-and-further-reading"}
 ---
-
-## On this page
-
-- [What “SAP for Retail” means today](#what-sap-for-retail-means-today)
-- [The retail operating model](#the-retail-operating-model)
-- [The merchandise-management core](#the-merchandise-management-core)
-- [Part I: The retail organizational model](#part-i-the-retail-organizational-model)
-- [Company code](#company-code)
-- [Purchasing organization](#purchasing-organization)
-- [Sales organization and distribution channel](#sales-organization-and-distribution-channel)
-- [Site](#site)
-- [Store versus distribution centre](#store-versus-distribution-centre)
-- [Storage location and warehouse number](#storage-location-and-warehouse-number)
-- [Part II: Retail product and article master](#part-ii-retail-product-and-article-master)
-- [Article versus material](#article-versus-material)
-- [Single article](#single-article)
-- [Generic article and variants](#generic-article-and-variants)
-- [Structured and grouped product concepts](#structured-and-grouped-product-concepts)
-- [Merchandise category](#merchandise-category)
-- [Product hierarchy and category management](#product-hierarchy-and-category-management)
-- [Units of measure and packaging hierarchy](#units-of-measure-and-packaging-hierarchy)
-- [GTIN and barcode management](#gtin-and-barcode-management)
-- [Product lifecycle states](#product-lifecycle-states)
-- [Product onboarding integration](#product-onboarding-integration)
-- [Part III: Supplier and sourcing model](#part-iii-supplier-and-sourcing-model)
-- [Business partner and supplier](#business-partner-and-supplier)
-- [Purchasing info and source relationships](#purchasing-info-and-source-relationships)
-- [Contracts and scheduling agreements](#contracts-and-scheduling-agreements)
-- [Supplier collaboration](#supplier-collaboration)
-- [Direct store delivery](#direct-store-delivery)
-- [Cross-docking and flow-through](#cross-docking-and-flow-through)
-- [Part IV: Assortment and listing](#part-iv-assortment-and-listing)
-- [Assortment](#assortment)
-- [Listing](#listing)
-- [Listing is not inventory](#listing-is-not-inventory)
-- [Listing is not only a technical extension](#listing-is-not-only-a-technical-extension)
-- [Store clustering](#store-clustering)
-- [Assortment Planning and CAR](#assortment-planning-and-car)
-- [Part V: Retail pricing](#part-v-retail-pricing)
-- [Purchase price versus retail price](#purchase-price-versus-retail-price)
-- [Price zones](#price-zones)
-- [Price publication](#price-publication)
-- [Promotional pricing](#promotional-pricing)
-- [Omnichannel Promotion Pricing](#omnichannel-promotion-pricing)
-- [Offline stores](#offline-stores)
-- [Returns and promotion reconstruction](#returns-and-promotion-reconstruction)
-- [Supplier-funded promotions](#supplier-funded-promotions)
-- [Part VI: Planning, allocation and replenishment](#part-vi-planning-allocation-and-replenishment)
-- [Merchandise financial planning](#merchandise-financial-planning)
-- [Assortment planning](#assortment-planning)
-- [Allocation](#allocation)
-- [Replenishment](#replenishment)
-- [Allocation Management](#allocation-management)
-- [Predictive Replenishment](#predictive-replenishment)
-- [Order and Delivery Scheduling](#order-and-delivery-scheduling)
-- [Fresh products](#fresh-products)
-- [Fashion and seasonal retail](#fashion-and-seasonal-retail)
-- [Part VII: Distribution-centre execution](#part-vii-distribution-centre-execution)
-- [SAP EWM](#sap-ewm)
-- [Store order versus e-commerce order](#store-order-versus-e-commerce-order)
-- [Allocation to warehouse execution](#allocation-to-warehouse-execution)
-- [Distribution-centre replenishment](#distribution-centre-replenishment)
-- [Transportation Management](#transportation-management)
-- [Part VIII: Store operations](#part-viii-store-operations)
-- [Store receiving](#store-receiving)
-- [Shelf replenishment](#shelf-replenishment)
-- [Inventory adjustment](#inventory-adjustment)
-- [RFID](#rfid)
-- [Store fulfilment](#store-fulfilment)
-- [Part IX: POS, CAR and financial posting](#part-ix-pos-car-and-financial-posting)
-- [POS outbound integration](#pos-outbound-integration)
-- [POS inbound integration](#pos-inbound-integration)
-- [Sales audit](#sales-audit)
-- [Aggregation](#aggregation)
-- [Tender reconciliation](#tender-reconciliation)
-- [Part X: Omnichannel commerce and order management](#part-x-omnichannel-commerce-and-order-management)
-- [Commerce Cloud](#commerce-cloud)
-- [Order Management foundation](#order-management-foundation)
-- [Sourcing and availability](#sourcing-and-availability)
-- [Inventory visibility versus availability](#inventory-visibility-versus-availability)
-- [aATP versus OMS availability](#aatp-versus-oms-availability)
-- [Sourcing objectives](#sourcing-objectives)
-- [Ship from store](#ship-from-store)
-- [Click and collect](#click-and-collect)
-- [Endless aisle](#endless-aisle)
-- [Returns](#returns)
-- [Part XI: The integration architecture](#part-xi-the-integration-architecture)
-- [Master-data integration](#master-data-integration)
-- [Transactional APIs](#transactional-apis)
-- [Events](#events)
-- [High-volume replication](#high-volume-replication)
-- [Batch and file integration](#batch-and-file-integration)
-- [Integration Suite](#integration-suite)
-- [Product integration map](#product-integration-map)
-- [Inventory integration map](#inventory-integration-map)
-- [Order integration map](#order-integration-map)
-- [Sales integration map](#sales-integration-map)
-- [Supplier integration map](#supplier-integration-map)
-- [Part XII: Finance and profitability](#part-xii-finance-and-profitability)
-- [Inventory valuation](#inventory-valuation)
-- [Cost of goods sold](#cost-of-goods-sold)
-- [Markdown](#markdown)
-- [Shrinkage](#shrinkage)
-- [Gross margin return on inventory](#gross-margin-return-on-inventory)
-- [Vendor rebates](#vendor-rebates)
-- [Part XIII: Data and analytics](#part-xiii-data-and-analytics)
-- [CAR as operational retail data foundation](#car-as-operational-retail-data-foundation)
-- [Business Data Cloud and Datasphere](#business-data-cloud-and-datasphere)
-- [Real-time versus historical truth](#real-time-versus-historical-truth)
-- [AI in retail](#ai-in-retail)
-- [Part XIV: Main limitations and traps](#part-xiv-main-limitations-and-traps)
-- [Trap 1: Treating Retail as a standard ERP template](#trap-1-treating-retail-as-a-standard-erp-template)
-- [Trap 2: Extending every product to every site](#trap-2-extending-every-product-to-every-site)
-- [Trap 3: Using one product hierarchy for every purpose](#trap-3-using-one-product-hierarchy-for-every-purpose)
-- [Trap 4: Making CAR the owner of everything](#trap-4-making-car-the-owner-of-everything)
-- [Trap 5: Publishing stock without reservation](#trap-5-publishing-stock-without-reservation)
-- [Trap 6: Calculating promotions in every channel](#trap-6-calculating-promotions-in-every-channel)
-- [Trap 7: Running several forecast engines without authority](#trap-7-running-several-forecast-engines-without-authority)
-- [Trap 8: Replenishing against sales rather than demand](#trap-8-replenishing-against-sales-rather-than-demand)
-- [Trap 9: Ignoring supplier pack size and schedules](#trap-9-ignoring-supplier-pack-size-and-schedules)
-- [Trap 10: Using store inventory as if it were perfectly accurate](#trap-10-using-store-inventory-as-if-it-were-perfectly-accurate)
-- [Trap 11: Direct integration to tables](#trap-11-direct-integration-to-tables)
-- [Trap 12: Confusing inventory, availability and fulfilment capacity](#trap-12-confusing-inventory-availability-and-fulfilment-capacity)
-- [Trap 13: Aggregating POS data too early](#trap-13-aggregating-pos-data-too-early)
-- [Trap 14: Sending every POS receipt to ERP individually](#trap-14-sending-every-pos-receipt-to-erp-individually)
-- [Trap 15: Migrating ECC Retail configuration one to one](#trap-15-migrating-ecc-retail-configuration-one-to-one)
-- [Trap 16: Assuming cloud products replace the merchandise core](#trap-16-assuming-cloud-products-replace-the-merchandise-core)
-- [Trap 17: Creating one omnichannel order in several systems](#trap-17-creating-one-omnichannel-order-in-several-systems)
-- [Trap 18: Ignoring degraded operations](#trap-18-ignoring-degraded-operations)
-- [Part XV: Modern target architectures](#part-xv-modern-target-architectures)
-- [Architecture A: Traditional store-centric retailer](#architecture-a-traditional-store-centric-retailer)
-- [Architecture B: Omnichannel retailer](#architecture-b-omnichannel-retailer)
-- [Architecture C: High-volume grocery](#architecture-c-high-volume-grocery)
-- [Architecture D: Fashion and seasonal](#architecture-d-fashion-and-seasonal)
-- [Architecture E: Multi-ERP global retailer](#architecture-e-multi-erp-global-retailer)
-- [Part XVI: Migration to S/4HANA Retail](#part-xvi-migration-to-s-4hana-retail)
-- [Product migration](#product-migration)
-- [Site migration](#site-migration)
-- [Supplier and Business Partner conversion](#supplier-and-business-partner-conversion)
-- [Pricing and promotions](#pricing-and-promotions)
-- [POS integration](#pos-integration)
-- [CAR integration](#car-integration)
-- [Inventory cutover](#inventory-cutover)
-- [Open documents](#open-documents)
-- [Parallel operations](#parallel-operations)
-- [Part XVII: Implementation approach](#part-xvii-implementation-approach)
-- [Phase 1: Define the retail business model](#phase-1-define-the-retail-business-model)
-- [Phase 2: Assign system authority](#phase-2-assign-system-authority)
-- [Phase 3: Build identity model](#phase-3-build-identity-model)
-- [Phase 4: Design lifecycle before interfaces](#phase-4-design-lifecycle-before-interfaces)
-- [Phase 5: Design integration contracts](#phase-5-design-integration-contracts)
-- [Phase 6: Pilot one complete flow](#phase-6-pilot-one-complete-flow)
-- [Phase 7: Measure operational results](#phase-7-measure-operational-results)
-- [Questions managers and architects should ask](#questions-managers-and-architects-should-ask)
-- [The management conclusion](#the-management-conclusion)
 
 A retailer implements SAP S/4HANA.
 
@@ -2933,32 +2786,8 @@ When the answer is no, the retailer has a collection of powerful SAP products co
 
 ### Sources and further reading
 
-SAP’s current retail industry portfolio connects merchandise management, demand and supply planning, omnichannel commerce, store fulfilment, customer engagement, finance and workforce operations. It lists S/4HANA Retail, CAR, Predictive Replenishment, EWM, TM, Commerce, OPP and Order Management as distinct but connected capabilities.
 
-SAP currently describes SAP S/4HANA Retail for merchandise management as the ERP-based retail core connecting finance, supply chain, manufacturing, sales, distribution, store operations and customer-centric merchandise management.
+- [Omnichannel article availability and sourcing](https://help.sap.com/docs/IPR/e06664caf4074dca8be8f67c3efb4d52/3a1851b8212b4e3eb3881ed85c4d5ab0.html)
+- [SAP Customer Activity Repository](https://help.sap.com/docs/SAP_CUSTOMER_ACTIVITY_REPOSITORY)
 
-SAP CAR currently provides a multichannel sales repository, inventory and customer-activity insight, demand forecasting, assortment planning, allocation, replenishment and promotion-management capabilities. Its private-edition commercial model requires ERP or S/4HANA as the source master-data system and identifies SLT as the exchange mechanism.
-
-SAP Commerce Cloud currently provides B2B, B2C and B2B2C commerce, product-catalogue management, pricing, promotions, search, discovery and storefront capabilities.
-
-SAP Order Management foundation currently centralizes order, fulfilment and return orchestration across channels and distributed execution systems through a modular cloud architecture.
-
-SAP Order Management for sourcing and availability currently provides multi-backend inventory visibility, reservations and objective-based fulfilment sourcing with integration to S/4HANA and customer-experience applications.
-
-SAP Predictive Replenishment currently automates order-proposal calculation using demand, service, minimum-order and coverage constraints and provides prebuilt integrations with S/4HANA Retail, CAR UDF and Order and Delivery Scheduling.
-
-SAP Order and Delivery Scheduling currently manages retail supply-network combinations, ordering patterns, delivery patterns and holiday exceptions and generates schedules for downstream fulfilment systems.
-
-SAP Business Network Supply Chain Collaboration currently supports forecast collaboration, purchase-order and confirmation exchange, shipment visibility, supplier-managed inventory, replenishment and manufacturing collaboration.
-
-SAP Omnichannel Promotion Pricing currently centralizes promotion data and calculation across web, POS and sales-order channels and includes coupon creation, reservation and redemption services.
-
-*Reviewed: July 2026. SAP Retail scope, licensing, deployment models and integration mechanisms differ by S/4HANA, CAR and cloud-service release. Detailed architecture should be validated against the exact Product Availability Matrix, scope items, service descriptions and current SAP road maps.*
-
-## Continue exploring
-
-- [Why SAP CAR Becomes the Most Important Retail System Nobody Can Clearly Explain](/blog/why-sap-car-becomes-the-most-important-retail-system-nobody-can-clearly/)
-- [Knowledge Atlas](/atlas/)
-- [SAP services](/services/)
-- Previous in the migration: [Why SAP CAR Becomes the Most Important Retail System Nobody Can Clearly Explain](/blog/why-sap-car-becomes-the-most-important-retail-system-nobody-can-clearly/)
-- Next in the migration: [SAP EWM Explained: Processes, Integrations, Deployment Choices, and the Limitations Nobody Should Ignore](/blog/sap-ewm-explained-processes-integrations-deployment-choices-and-the/)
+*Product scope, July 2026. SAP Retail scope, licensing, deployment models and integration mechanisms differ by S/4HANA, CAR and cloud-service release. Detailed architecture should be validated against the exact Product Availability Matrix, scope items, service descriptions and current SAP road maps.*

@@ -20,27 +20,25 @@ tags: [sap, mdg, material, logistics, drf, idoc, scenario, assessment]
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">MDG / synthetic enterprise case</p>
-      <h1>Prove the master data in the business process.</h1>
-      <p>{{ scenario.business_goal }}</p>
+      <h1>Governing a material change in SAP MDG</h1>
+      <p>Follow a synthetic material change through approval and replication. What you check next depends on whether the receiving system accepted the change and whether logistics can use it.</p>
       <a class="research-canvas__button" href="#scenario-flow">Follow the case <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal">
-      <p>Scenario</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Material</strong><small>Governed object</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>S/4 MDG</strong><small>Product choice</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>5</strong><small>Business areas prove use</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Scenario</summary>
+      <div class="research-canvas__signal-line"><strong>Material</strong><small>Governed object</small></div>
+      <div class="research-canvas__signal-line"><strong>S/4 MDG</strong><small>Product choice</small></div>
+      <div class="research-canvas__signal-line"><strong>5</strong><small>Business areas prove use</small></div>
       <em>Synthetic learning case · no client data</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
     <span class="material-symbols-outlined" aria-hidden="true">factory</span>
     <p><strong>Enterprise:</strong> {{ scenario.enterprise }} is fictional.</p>
     <p><strong>Why S/4HANA MDG:</strong> {{ scenario.reason }}</p>
-    <a href="/labs/enterprise-context/mdg/interfaces/">See the Material interface contract <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/enterprise-context/mdg/interfaces/">See the Material interface contract</a>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>
@@ -64,7 +62,7 @@ tags: [sap, mdg, material, logistics, drf, idoc, scenario, assessment]
     </header>
     <div class="research-route-list">
       {% for step in scenario.flow %}
-      <a href="/labs/enterprise-context/data/topics.json"><span>{{ forloop.index }}</span><strong>{{ step.title }}</strong><small>{{ step.detail }}</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
+      <a href="/labs/enterprise-context/data/topics.json"><strong>{{ step.title }}</strong><small>{{ step.detail }}</small></a>
       {% endfor %}
     </div>
   </section>
@@ -103,7 +101,7 @@ tags: [sap, mdg, material, logistics, drf, idoc, scenario, assessment]
     </header>
     <div class="research-route-list">
       {% for item in scenario.injected_failure.diagnosis_path %}
-      <a href="/labs/enterprise-context/data/topics.json"><span>{{ forloop.index }}</span><strong>{{ item }}</strong><small>Follow the contract from business need to target-side acceptance.</small><i class="material-symbols-outlined" aria-hidden="true">troubleshoot</i></a>
+      <a href="/labs/enterprise-context/data/topics.json"><strong>{{ item }}</strong><small>Follow the contract from business need to target-side acceptance.</small><i class="material-symbols-outlined" aria-hidden="true">troubleshoot</i></a>
       {% endfor %}
     </div>
   </section>
@@ -112,7 +110,7 @@ tags: [sap, mdg, material, logistics, drf, idoc, scenario, assessment]
     <span class="material-symbols-outlined" aria-hidden="true">lightbulb</span>
     <p><strong>Architecture lesson:</strong> {{ scenario.injected_failure.architecture_lesson }}</p>
     <p><strong>Assessment memory:</strong> {{ topic.lead_assessment_patterns[2].answer }}</p>
-    <a href="/labs/enterprise-context/mdg/extensions/">Open the extension matrix <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/enterprise-context/mdg/extensions/">Open the extension matrix</a>
   </section>
 
   <div class="research-canvas__support" data-reveal>

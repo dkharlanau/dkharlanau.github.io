@@ -20,20 +20,14 @@ tags: [sap-s4hana, sap-sd, pricing, casebook, free-goods, billing, rebates, inte
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Deep vertical / Pricing Casebook</p>
-      <h1>Know the expected number<br />before opening the order.</h1>
+
+      <h1>Know the expected number before opening the order.</h1>
       <p>{{ graph.summary }}</p>
       <a class="research-canvas__button" href="#worked-cases">Open worked cases <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Pricing casebook inventory">
-      <p>Casebook</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ graph.worked_cases | size }}</strong><small>Worked cases</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ graph.assessment_drills | size }}</strong><small>Assessment drills</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>{{ graph.case_design_rules | size }}</strong><small>Design rules</small></div>
-      <em>{{ graph.memory_path }}</em>
-    </div>
+
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -62,7 +56,7 @@ tags: [sap-s4hana, sap-sd, pricing, casebook, free-goods, billing, rebates, inte
           <p><strong>Commercial rule.</strong> {{ case.commercial_rule }}</p>
 
           {% if case.trace %}
-          <h4>Pricing / process trace</h4>
+          <h3>Pricing / process trace</h3>
           <div class="research-route-list">
             {% for row in case.trace %}
             <a href="#"><span>{{ row.step }}</span><strong>{{ row.role | replace: '_', ' ' }}</strong><small>{% if row.base %}Base: {{ row.base }} · {% endif %}{% if row.rate %}Rate: {{ row.rate }} · {% endif %}{% if row.value %}Value: {{ row.value }} · {% endif %}Owner: {{ row.owner | replace: '_', ' ' }}{% if row.status %} · {{ row.status }}{% endif %}</small><i class="material-symbols-outlined" aria-hidden="true">functions</i></a>
@@ -71,7 +65,7 @@ tags: [sap-s4hana, sap-sd, pricing, casebook, free-goods, billing, rebates, inte
           {% endif %}
 
           {% if case.calculation %}
-          <h4>Calculation checkpoint</h4>
+          <h3>Calculation checkpoint</h3>
           <div class="ecg-control-stack">
             {% for pair in case.calculation %}
             <article><span>{{ pair[0] | replace: '_', ' ' }}</span><h3>{{ pair[1] }}</h3></article>
@@ -80,7 +74,7 @@ tags: [sap-s4hana, sap-sd, pricing, casebook, free-goods, billing, rebates, inte
           {% endif %}
 
           {% if case.expected %}
-          <h4>Expected result</h4>
+          <h3>Expected result</h3>
           <div class="ecg-control-stack">
             {% for pair in case.expected %}
             <article><span>{{ pair[0] | replace: '_', ' ' }}</span><h3>{{ pair[1] }}</h3></article>
@@ -89,7 +83,7 @@ tags: [sap-s4hana, sap-sd, pricing, casebook, free-goods, billing, rebates, inte
           {% endif %}
 
           {% if case.variants %}
-          <h4>Variants</h4>
+          <h3>Variants</h3>
           <div class="ecg-determination-list">
             {% for variant in case.variants %}
             <article class="ecg-determination-card"><div class="ecg-determination-card__index">{{ forloop.index }}</div><div class="ecg-determination-card__copy"><h3>{% if variant.mode %}{{ variant.mode }}{% else %}Pricing type {{ variant.pricing_type }}{% endif %}</h3><p>{% if variant.mental_model %}{{ variant.mental_model }}{% elsif variant.simplified_effect %}{{ variant.simplified_effect }}{% endif %}</p></div></article>
@@ -98,7 +92,7 @@ tags: [sap-s4hana, sap-sd, pricing, casebook, free-goods, billing, rebates, inte
           {% endif %}
 
           {% if case.diagnostic_questions %}
-          <h4>Diagnostic questions</h4>
+          <h3>Diagnostic questions</h3>
           <ul>{% for q in case.diagnostic_questions %}<li>{{ q }}</li>{% endfor %}</ul>
           {% endif %}
 

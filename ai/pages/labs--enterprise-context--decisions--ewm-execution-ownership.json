@@ -52,17 +52,17 @@
   "relationships": [
     {
       "type": "parent_context",
-      "title": "SAP Decision Cards — Enterprise Context Lab",
+      "title": "SAP decision cards for logistics and integration",
       "url": "/labs/enterprise-context/decisions/"
     },
     {
       "type": "same_domain",
-      "title": "What Can Break After a Purchase Order Change? — SAP Procurement Decision Card",
+      "title": "What changes downstream when a purchase order changes?",
       "url": "/labs/enterprise-context/decisions/po-change-impact/"
     },
     {
       "type": "integrates_with",
-      "title": "When Is an SAP Integration Retry Safe? — Decision Card",
+      "title": "When can an SAP integration message be retried?",
       "url": "/labs/enterprise-context/decisions/retry-idempotency/"
     },
     {

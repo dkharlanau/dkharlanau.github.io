@@ -25,27 +25,20 @@ tags:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Model / authoring contract</p>
-      <h1>One topic in.<br />Reusable context out.</h1>
-      <p>This contract defines how a research topic becomes structured enterprise knowledge with stable identifiers, dates, evidence states, typed relationships, expert reasoning, synthetic examples, and AI-evaluation targets.</p>
+      <h1>How the SAP Enterprise Lab is organized</h1>
+      <p>A topic’s place in the lab depends on its source, review state and relationship to the business process. The model links those details to examples and assessment questions.</p>
       <a class="research-canvas__button" href="#topic-lifecycle">Open the topic lifecycle <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Model inventory">
-      <p>Schema v{{ schema.version }}</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ schema.node_types | size }}</strong><small>Node types</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ schema.edge_types | size }}</strong><small>Edge types</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>{{ schema.evidence_types | size }}</strong><small>Evidence states</small></div>
-      <em>Updated {{ schema.updated_at }}</em>
-    </div>
+
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
     <span class="material-symbols-outlined" aria-hidden="true">rule</span>
     <p><strong>Problem:</strong> a knowledge graph becomes unreliable when entity types, evidence, and authoring rules are implicit.</p>
     <p><strong>Author once, project many times.</strong> Structured files are the working contract. Human pages, JSON endpoints, progress views, graph projections, and later AI tools should derive from the same facts instead of maintaining parallel copies.</p>
-    <a href="/labs/enterprise-context/data/schema.json">Open schema JSON <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/enterprise-context/data/schema.json">Open schema JSON</a>
   </section>
 
   <section class="research-canvas__inventory" id="topic-lifecycle" data-reveal>
@@ -176,10 +169,10 @@ anti_patterns:
   <section class="research-canvas__method" data-reveal>
     <div><p class="research-canvas__eyebrow">Storage rule</p><h2>Keep the model maintainable as it grows.</h2></div>
     <ol>
-      <li><span>01</span><strong>Topic file</strong><p>One study topic per structured file under the lab data tree.</p></li>
-      <li><span>02</span><strong>Reusable entities</strong><p>Promote recurring processes, objects, terms, rules, and failures to stable IDs instead of duplicating them.</p></li>
-      <li><span>03</span><strong>Source registry</strong><p>Register evidence once, then reference the source ID from assertions and topics.</p></li>
-      <li><span>04</span><strong>Generated views</strong><p>Human pages and machine JSON should be projections of the same structured model.</p></li>
+      <li><strong>Topic file</strong><p>One study topic per structured file under the lab data tree.</p></li>
+      <li><strong>Reusable entities</strong><p>Promote recurring processes, objects, terms, rules, and failures to stable IDs instead of duplicating them.</p></li>
+      <li><strong>Source registry</strong><p>Register evidence once, then reference the source ID from assertions and topics.</p></li>
+      <li><strong>Generated views</strong><p>Human pages and machine JSON should be projections of the same structured model.</p></li>
     </ol>
   </section>
 

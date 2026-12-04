@@ -1,7 +1,7 @@
 ---
 layout: blog
-title: "The Hidden Operational Cost of Poor Master Data in SAP"
-description: "A delivery reaches the wrong location because an old partner relationship is still active."
+title: "What bad SAP master data costs downstream"
+description: "Follow incorrect master data into delivery, purchasing and support work. Look for the repeat effort behind a single incorrect SAP record."
 slug: the-hidden-operational-cost-of-poor-master-data-in-sap
 permalink: /blog/the-hidden-operational-cost-of-poor-master-data-in-sap/
 date: 2026-07-17
@@ -12,72 +12,25 @@ tags:
   - sap-ams-operations
   - master-data
 canonical_url: https://dkharlanau.github.io/blog/the-hidden-operational-cost-of-poor-master-data-in-sap/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+last_modified_at: 2026-12-03
+last_reviewed: 2026-12-03
+robots: index,follow
+sitemap: true
 reading_time_minutes: 20
 migration_sequence: 7
 migration_date_decision: "No reliable original publication date was present; date records the 2026-07-17 integration."
 related_articles:
   - /blog/why-sap-teams-keep-solving-the-same-incidents/
   - /blog/sap-ams-is-not-a-ticket-factory-what-a-better-operating-model-looks-like/
+reading_sections:
+  - {label: "A workflow does not guarantee good data", id: "a-workflow-does-not-guarantee-good-data"}
+  - {label: "Data ownership is usually too broad", id: "data-ownership-is-usually-too-broad"}
+  - {label: "Measuring the real cost", id: "measuring-the-real-cost"}
+  - {label: "SAP master data operations checklist", id: "sap-master-data-operations-checklist"}
+  - {label: "Product documentation", id: "sources-and-further-reading"}
 ---
-
-## On this page
-
-- [Master data is operational infrastructure](#master-data-is-operational-infrastructure)
-- [The error appears far from its source](#the-error-appears-far-from-its-source)
-- [Poor master data creates several types of cost](#poor-master-data-creates-several-types-of-cost)
-- [1. Transaction failure](#1-transaction-failure)
-- [2. Manual workarounds](#2-manual-workarounds)
-- [3. Support and investigation](#3-support-and-investigation)
-- [4. Process delay](#4-process-delay)
-- [5. Incorrect transactions](#5-incorrect-transactions)
-- [6. Reporting and decision errors](#6-reporting-and-decision-errors)
-- [7. Compliance and fraud risk](#7-compliance-and-fraud-risk)
-- [8. Integration cost](#8-integration-cost)
-- [Why master data problems become AMS problems](#why-master-data-problems-become-ams-problems)
-- [A workflow does not guarantee good data](#a-workflow-does-not-guarantee-good-data)
-- [Technical completeness is not business readiness](#technical-completeness-is-not-business-readiness)
-- [The business partner model increases the need for clarity](#the-business-partner-model-increases-the-need-for-clarity)
-- [Replication success does not mean process success](#replication-success-does-not-mean-process-success)
-- [Duplicate records create more than reporting noise](#duplicate-records-create-more-than-reporting-noise)
-- [Organizational data is often the real problem](#organizational-data-is-often-the-real-problem)
-- [Local flexibility creates global inconsistency](#local-flexibility-creates-global-inconsistency)
-- [Data ownership is usually too broad](#data-ownership-is-usually-too-broad)
-- [Data quality rules need business consequences](#data-quality-rules-need-business-consequences)
-- [Quality percentages can hide operational risk](#quality-percentages-can-hide-operational-risk)
-- [Master data correction is not data governance](#master-data-correction-is-not-data-governance)
-- [AI makes trusted master data more important](#ai-makes-trusted-master-data-more-important)
-- [The hidden cost of data cleanup projects](#the-hidden-cost-of-data-cleanup-projects)
-- [Measuring the real cost](#measuring-the-real-cost)
-- [Useful operational metrics](#useful-operational-metrics)
-- [Master-data-related incident rate](#master-data-related-incident-rate)
-- [First-time-right rate](#first-time-right-rate)
-- [Time to business readiness](#time-to-business-readiness)
-- [Replication-to-readiness gap](#replication-to-readiness-gap)
-- [Manual correction volume](#manual-correction-volume)
-- [Duplicate usage rate](#duplicate-usage-rate)
-- [Data-owner decision time](#data-owner-decision-time)
-- [Recurring rule violation rate](#recurring-rule-violation-rate)
-- [Business-user effort](#business-user-effort)
-- [High-impact data defects](#high-impact-data-defects)
-- [What managers should ask](#what-managers-should-ask)
-- [A practical operating model](#a-practical-operating-model)
-- [1. Define the business purpose of the object](#1-define-the-business-purpose-of-the-object)
-- [2. Define readiness criteria](#2-define-readiness-criteria)
-- [3. Assign attribute ownership](#3-assign-attribute-ownership)
-- [4. Validate before distribution](#4-validate-before-distribution)
-- [5. Confirm target readiness](#5-confirm-target-readiness)
-- [6. Connect production incidents to data rules](#6-connect-production-incidents-to-data-rules)
-- [7. Measure recurrence](#7-measure-recurrence)
-- [8. Maintain an operational data backlog](#8-maintain-an-operational-data-backlog)
-- [A practical review of one master data object](#a-practical-review-of-one-master-data-object)
-- [The goal is not one perfect golden record](#the-goal-is-not-one-perfect-golden-record)
-- [Master data should be managed as part of operations](#master-data-should-be-managed-as-part-of-operations)
-- [SAP master data operations checklist](#sap-master-data-operations-checklist)
-- [Sources and further reading](#sources-and-further-reading)
 
 A customer order is blocked because the ship-to address is incomplete.
 
@@ -1069,18 +1022,7 @@ It is also much closer to the real cost.
 
 ## Sources and further reading
 
-SAP currently positions SAP Master Data Governance as a central governance layer for business-critical data, covering governed models, matching, consolidation, workflows, business rules, data-quality monitoring and auditable change processes.
 
-SAP distinguishes master data management from master data integration: governance and quality processes manage the meaning and reliability of data, while integration distributes the existing data across applications.
+- [SAP Master Data Governance](https://help.sap.com/docs/master-data-governance)
 
-SAP also states that more automated SAP S/4HANA processes depend on clean and correct master data and recommends preparing and curating data before implementation.
-
-*Reviewed: July 2026. SAP Master Data Governance positioning, packaging and capabilities can change. Product-specific functionality and deployment choices should be verified against current SAP documentation and the customer landscape.*
-
-## Continue exploring
-
-- [Why SAP Teams Keep Solving the Same Incidents](/blog/why-sap-teams-keep-solving-the-same-incidents/)
-- [Knowledge Atlas](/atlas/)
-- [SAP services](/services/)
-- Previous in the migration: [Why SAP Integration Problems Are Often Ownership Problems](/blog/why-sap-integration-problems-are-often-ownership-problems/)
-- Next in the migration: [Clean Core Does Not Mean Zero Complexity in SAP Operations](/blog/clean-core-does-not-mean-zero-complexity-in-sap-operations/)
+*Product scope, July 2026. SAP Master Data Governance positioning, packaging and capabilities can change. Product-specific functionality and deployment choices should be verified against current SAP documentation and the customer landscape.*

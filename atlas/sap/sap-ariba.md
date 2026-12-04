@@ -28,7 +28,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -45,14 +44,6 @@ sitemap: false
     <p class="note-subtitle">A family of cloud procurement solutions for sourcing, supplier management, buying, contracts, and invoicing.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Strategic sourcing and procurement</dd></div>
-      <div><dt>SAP area</dt><dd>Ariba</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until product claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <h2>SAP Ariba is a portfolio, not one procurement module</h2>
@@ -99,6 +90,15 @@ sitemap: false
     <h2>Verification limitations</h2>
     <p>SAP Ariba packaging, naming, integration content, APIs, and supported process combinations change frequently. Verify the exact subscribed solution, tenant release, S/4HANA deployment, and integration scenario before treating a product-level description as an implementation design.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Strategic sourcing and procurement</dd></div>
+      <div><dt>SAP area</dt><dd>Ariba</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

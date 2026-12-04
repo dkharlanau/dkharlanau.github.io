@@ -28,9 +28,9 @@ tags: [triz, workshop, problem-solving, architecture, sap, business-processes, a
     </div>
     <div class="research-canvas__signal" aria-label="Workbench behavior">
       <p>Workbench</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>6</strong><small>Separation operators checked</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>3</strong><small>Different system shapes</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>1</strong><small>Machine-readable draft</small></div>
+      <div class="research-canvas__signal-line"><strong>6</strong><small>Separation operators checked</small></div>
+      <div class="research-canvas__signal-line"><strong>3</strong><small>Different system shapes</small></div>
+      <div class="research-canvas__signal-line"><strong>1</strong><small>Machine-readable draft</small></div>
       <em>No model call. No server-side form submission.</em>
     </div>
   </header>

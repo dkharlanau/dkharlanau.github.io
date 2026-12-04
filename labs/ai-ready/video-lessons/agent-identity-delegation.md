@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: course-lesson
 title: "Your AI Agent Used a Token. Who Actually Did the Work?"
 description: "Agent identity and delegated access explained through a synthetic SAP integration incident: requester, runtime identity, authorization and audit."
 permalink: /labs/ai-ready/video-lessons/agent-identity-delegation/
@@ -13,8 +13,6 @@ tags: [ai, authorization, oauth, identity, integration, sap, video-learning]
 career_impact: mapped
 career_skills: [ai-security, integration-ownership, ai-agents-mcp]
 ---
-
-[AI Ready](/labs/ai-ready/) / [Video Lessons](/labs/ai-ready/video-lessons/)
 
 # Your AI Agent Used a Token. Who Actually Did the Work?
 

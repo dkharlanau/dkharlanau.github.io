@@ -1,7 +1,7 @@
 ---
 layout: blog
-title: "Why SAP AMS Costs Keep Growing Even When Ticket Volumes Fall"
-description: "SAP ticket volume is down by 18%. More incidents are resolved automatically. Users have better self-service instructions."
+title: "Why SAP support costs rise as ticket volumes fall"
+description: "See how repeat investigations, specialist effort and work outside the ticket queue can drive up SAP support costs even as reported volume falls."
 slug: why-sap-ams-costs-keep-growing-even-when-ticket-volumes-fall
 permalink: /blog/why-sap-ams-costs-keep-growing-even-when-ticket-volumes-fall/
 date: 2026-07-17
@@ -12,52 +12,25 @@ tags:
   - sap-ams-operations
   - sap-ams
 canonical_url: https://dkharlanau.github.io/blog/why-sap-ams-costs-keep-growing-even-when-ticket-volumes-fall/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+last_modified_at: 2026-12-03
+last_reviewed: 2026-12-03
+robots: index,follow
+sitemap: true
 reading_time_minutes: 16
 migration_sequence: 3
 migration_date_decision: "No reliable original publication date was present; date records the 2026-07-17 integration."
 related_articles:
   - /blog/why-sap-teams-keep-solving-the-same-incidents/
   - /blog/sap-ams-is-not-a-ticket-factory-what-a-better-operating-model-looks-like/
+reading_sections:
+  - {label: "Ticket volume is a weak measure of support demand", id: "ticket-volume-is-a-weak-measure-of-support-demand"}
+  - {label: "Why automation does not create immediate savings", id: "why-automation-does-not-create-immediate-savings"}
+  - {label: "Fixed capacity can hide falling demand", id: "fixed-capacity-can-hide-falling-demand"}
+  - {label: "How managers should review SAP AMS cost", id: "how-managers-should-review-sap-ams-cost"}
+  - {label: "Product documentation", id: "sources-and-further-reading"}
 ---
-
-## On this page
-
-- [Ticket volume is a weak measure of support demand](#ticket-volume-is-a-weak-measure-of-support-demand)
-- [Fewer tickets may simply mean that work moved elsewhere](#fewer-tickets-may-simply-mean-that-work-moved-elsewhere)
-- [The main cost drivers of modern SAP AMS](#the-main-cost-drivers-of-modern-sap-ams)
-- [1. Landscape complexity](#1-landscape-complexity)
-- [2. Integration workload](#2-integration-workload)
-- [3. Change volume](#3-change-volume)
-- [4. Knowledge debt](#4-knowledge-debt)
-- [5. Master data correction](#5-master-data-correction)
-- [6. Manual operational controls](#6-manual-operational-controls)
-- [7. Provider and ownership fragmentation](#7-provider-and-ownership-fragmentation)
-- [8. Risk and compliance requirements](#8-risk-and-compliance-requirements)
-- [Why automation does not create immediate savings](#why-automation-does-not-create-immediate-savings)
-- [AI changes the cost structure, not only the cost level](#ai-changes-the-cost-structure-not-only-the-cost-level)
-- [Cloud does not remove AMS](#cloud-does-not-remove-ams)
-- [The problem with duplicated tools](#the-problem-with-duplicated-tools)
-- [Fixed capacity can hide falling demand](#fixed-capacity-can-hide-falling-demand)
-- [Low ticket volume can be a warning sign](#low-ticket-volume-can-be-a-warning-sign)
-- [The difference between cost reduction and cost movement](#the-difference-between-cost-reduction-and-cost-movement)
-- [A better SAP AMS cost model](#a-better-sap-ams-cost-model)
-- [1. Service restoration cost](#1-service-restoration-cost)
-- [2. Routine operations cost](#2-routine-operations-cost)
-- [3. Change cost](#3-change-cost)
-- [4. Complexity cost](#4-complexity-cost)
-- [5. Risk cost](#5-risk-cost)
-- [6. Improvement investment](#6-improvement-investment)
-- [The cost of doing nothing](#the-cost-of-doing-nothing)
-- [How managers should review SAP AMS cost](#how-managers-should-review-sap-ams-cost)
-- [A practical method for finding hidden AMS cost](#a-practical-method-for-finding-hidden-ams-cost)
-- [The correct goal is not the cheapest support team](#the-correct-goal-is-not-the-cheapest-support-team)
-- [SAP AMS cost should fall through learning](#sap-ams-cost-should-fall-through-learning)
-- [SAP AMS cost review checklist](#sap-ams-cost-review-checklist)
-- [Sources and further reading](#sources-and-further-reading)
 
 A company reports good news.
 
@@ -918,14 +891,7 @@ That question separates investment from waste.
 
 ## Sources and further reading
 
-SAP describes SAP Cloud ALM as a cloud solution for implementation, operations and service management. Its current operations scope includes business process performance, analytics, anomaly prediction, automation, transparent SLA reporting and monitoring of custom applications and SAP BTP extensions. SAP also states that usage rights are included for eligible SAP cloud subscriptions and support agreements.
 
-*Reviewed: July 2026. Product capabilities, usage rights and service terms can change. Current SAP documentation and contracts should be checked before making product or cost decisions.*
+- [SAP Cloud ALM for Operations](https://support.sap.com/en/alm/sap-cloud-alm/operations.html)
 
-## Continue exploring
-
-- [Why SAP Teams Keep Solving the Same Incidents](/blog/why-sap-teams-keep-solving-the-same-incidents/)
-- [Knowledge Atlas](/atlas/)
-- [SAP services](/services/)
-- Previous in the migration: [SAP AMS Is Not a Ticket Factory: What a Better Operating Model Looks Like](/blog/sap-ams-is-not-a-ticket-factory-what-a-better-operating-model-looks-like/)
-- Next in the migration: [What Managers Should Know Before Adding AI to SAP Support](/blog/what-managers-should-know-before-adding-ai-to-sap-support/)
+*Product scope, July 2026. Product capabilities, usage rights and service terms can change. Current SAP documentation and contracts should be checked before making product or cost decisions.*

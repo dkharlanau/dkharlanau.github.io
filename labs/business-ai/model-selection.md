@@ -1,13 +1,13 @@
 ---
 layout: default
-title: "AI Model Selection — Model Classes, Context, Latency, Cost and Evals"
-description: "A practical enterprise AI model-selection framework using stable capability classes, workflow fit, context, reasoning depth, latency, cost, scale, and representative evals."
+title: "Choosing an AI model for a business workflow"
+description: "Compare models using the work they must do, the context they need, response time, cost and evaluation results from a representative task."
 permalink: /labs/business-ai/model-selection/
 status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-09-24
+last_modified_at: 2026-12-03
 last_reviewed: 2026-09-24
 hide_global_cta: true
 publication_wave: "business-ai-model-selection-01"
@@ -39,19 +39,19 @@ semantic_links:
     title: "Business AI Lab — Processes, Patterns, Technologies, Evidence"
     url: "/labs/business-ai/"
   - type: "same_domain"
-    title: "AI Architecture Patterns — From Reusable Shapes to First-Pass Blueprints"
+    title: "Choosing an AI architecture for a business workflow"
     url: "/labs/business-ai/architecture-patterns/"
   - type: "same_domain"
-    title: "AI Platform Building Blocks — Capability Roles, Minimum Set and Control Boundaries"
+    title: "Building an AI platform for a business workflow"
     url: "/labs/business-ai/platform-building-blocks/"
   - type: "same_domain"
-    title: "Document-to-ERP AI Pilot — From PDF to Controlled Transaction"
+    title: "From a supplier PDF to an ERP transaction"
     url: "/labs/business-ai/document-to-erp-ai/"
   - type: "same_domain"
-    title: "ERP Agent Gateway Pilot — Safe AI Tool Access to Enterprise Systems"
+    title: "Controlling access to ERP tools for AI agents"
     url: "/labs/business-ai/erp-agent-gateway/"
   - type: "same_domain"
-    title: "Business AI Glossary — Plain Language for Discovery, Architecture, Governance and Delivery"
+    title: "Business AI glossary"
     url: "/labs/business-ai/glossary/"
 # ai-discovery-managed:end
 ---
@@ -60,35 +60,19 @@ semantic_links:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Business AI / model selection</p>
-      <h1>Choose the job first.<br />Then choose the model.</h1>
-      <p>A model is only one part of an AI workflow. The production choice also depends on the output contract, approved context, tools, reasoning settings, risk, latency, cost, and the evidence used to judge the result. Good model selection starts with the work and ends with a measured trade-off.</p>
-      <a class="research-canvas__button" href="#selection-sequence">Follow the decision <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
-    </div>
-    <div class="research-canvas__signal" aria-label="Model selection principle">
-      <p>Selection principle</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Define</strong><small>Task and output</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Compare</strong><small>Credible candidates</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Prove</strong><small>Representative cases</small></div>
-      <em>The strongest model is not automatically the best production choice.</em>
+
+      <h1>Choosing an AI model for a business workflow</h1>
+      <p>Suppose two models can route a support ticket. Which one sends it to the right team, how often must a person correct it, and what does each usable result cost? Compare the candidates on the same tickets, with the same context and tools.</p>
+      <a class="research-canvas__button" href="#selection-sequence">Plan a model comparison</a>
     </div>
   </header>
 
-  <section class="research-canvas__boundary" data-reveal aria-label="Model selection boundary">
-    <span class="material-symbols-outlined" aria-hidden="true">tune</span>
-    <div>
-      <p><strong>Separate three decisions.</strong> Model capability answers what the model can do. Runtime configuration answers how much reasoning, context, or output it should use. Workflow controls answer what data and tools it may access, what format it must return, and what still needs deterministic validation or human approval.</p>
-      <p>If these are mixed together, teams often solve an architecture problem by buying a larger model. Sometimes that works. Often the real issue is missing context, a weak output contract, unsafe tool design, or poor evaluation.</p>
-    </div>
-  </section>
-
   <section class="research-canvas__inventory" id="selection-sequence" data-reveal>
     <header>
-      <p class="research-canvas__eyebrow">Selection sequence</p>
-      <h2>Move from a business task to a measurable choice.</h2>
-      <p>Do not start with a model name. Start with the result the workflow must produce and the cost of getting it wrong.</p>
+      <h2>Design the comparison</h2>
+      <p>Define what a correct result looks like, who uses it, and what happens when it is wrong.</p>
     </header>
 
     <div class="research-canvas__table-wrap">
@@ -108,8 +92,7 @@ semantic_links:
 
   <section class="research-canvas__inventory" id="model-classes" data-reveal>
     <header>
-      <p class="research-canvas__eyebrow">Model capability</p>
-      <h2>Use capability differences, not a permanent taxonomy of model names.</h2>
+      <h2>Capabilities to test</h2>
       <p>Product names and limits change. The useful question is which capability is needed for this task and whether a cheaper or faster option still meets the acceptance criteria.</p>
     </header>
 
@@ -137,8 +120,7 @@ semantic_links:
 
   <section class="research-canvas__inventory" id="capabilities-and-architecture" data-reveal>
     <header>
-      <p class="research-canvas__eyebrow">Workflow contract</p>
-      <h2>Do not ask the model to solve controls that belong around it.</h2>
+      <h2>Workflow controls and permissions</h2>
       <p>A stronger model cannot replace a missing permission check, an unstable source of truth, or a transaction rule. Keep those responsibilities visible in the application design.</p>
     </header>
 
@@ -159,8 +141,7 @@ semantic_links:
 
   <section class="research-canvas__inventory" id="selection-factors" data-reveal>
     <header>
-      <p class="research-canvas__eyebrow">Production constraints</p>
-      <h2>Context, latency, cost, and volume can change the winner.</h2>
+      <h2>Latency, volume and cost</h2>
       <p>A candidate that looks best in a small demo may be the wrong choice once the workflow runs every minute, waits on several tools, or needs access-controlled operational data.</p>
     </header>
 
@@ -189,8 +170,7 @@ semantic_links:
 
   <section class="research-canvas__inventory" id="success-criteria" data-reveal>
     <header>
-      <p class="research-canvas__eyebrow">Acceptance criteria</p>
-      <h2>Measure what can change the release decision.</h2>
+      <h2>Set the acceptance thresholds</h2>
       <p>A useful comparison needs explicit acceptance criteria before the preferred model is known. Otherwise the team can keep adding metrics until the favorite option appears to win.</p>
     </header>
 
@@ -207,12 +187,12 @@ semantic_links:
       </table>
       <p>State the threshold as well as the metric. “We measure schema validity” is weaker than “an invalid payload blocks release.”</p>
     </div>
+    <p><a href="#study-case-title">Work through a 100-task AI evaluation</a></p>
   </section>
 
   <section class="research-canvas__inventory" id="eval-seed-set" data-reveal>
     <header>
-      <p class="research-canvas__eyebrow">Evaluation set</p>
-      <h2>Use representative cases, including the cases most likely to change the decision.</h2>
+      <h2>Build a representative test set</h2>
       <p>Start with a small set that the team can inspect. Add production-like examples, difficult boundaries, and known failure modes. For tasks with an objective answer, keep a reference or human-labelled ground truth; for judgment-heavy work, define a review rubric before running the comparison.</p>
     </header>
 
@@ -233,8 +213,7 @@ semantic_links:
 
   <section class="research-canvas__inventory" id="representative-examples" data-reveal>
     <header>
-      <p class="research-canvas__eyebrow">Fair comparison</p>
-      <h2>Change one decision at a time where possible.</h2>
+      <h2>Keep the comparison fair</h2>
       <p>Comparisons become hard to interpret when the model, prompt, retrieval, tool catalog, and grader all change together. Keep the important conditions equivalent unless that layer is the thing being tested.</p>
     </header>
 
@@ -255,8 +234,7 @@ semantic_links:
 
   <section class="research-canvas__inventory" id="workflow-examples" data-reveal>
     <header>
-      <p class="research-canvas__eyebrow">Examples</p>
-      <h2>The same model is not the right starting point for every job.</h2>
+      <h2>Model choices for common tasks</h2>
     </header>
 
     <div class="research-canvas__table-wrap">
@@ -275,8 +253,7 @@ semantic_links:
 
   <section class="research-canvas__inventory" id="lead-questions" data-reveal>
     <header>
-      <p class="research-canvas__eyebrow">Decision record</p>
-      <h2>A model choice should be explainable after the demo is over.</h2>
+      <h2>Record the decision</h2>
       <p>Record the decision in a few sentences: the workflow and output contract, the candidates compared, the representative cases, the acceptance thresholds, the selected configuration, and the trade-off accepted. Also record the trigger for retesting—for example a new model family, a material cost change, a new failure mode, or a change in workload.</p>
     </header>
     <div class="research-canvas__boundary">
@@ -290,19 +267,18 @@ semantic_links:
 
   <section class="research-canvas__inventory" id="primary-references" data-reveal>
     <header>
-      <p class="research-canvas__eyebrow">Current implementation references</p>
-      <h2>Recheck concrete model details when you implement.</h2>
+      <h2>Provider documentation</h2>
       <p>The framework above is deliberately stable. Model families, reasoning settings, supported tools, limits, pricing, and evaluation products change faster. The links below point to current OpenAI primary documentation as one concrete implementation reference; use equivalent primary documentation when another provider is under evaluation.</p>
     </header>
     <div class="research-route-list">
-      <a href="https://developers.openai.com/api/docs/guides/model-selection" target="_blank" rel="noopener"><span>01</span><strong>Model selection</strong><small>Current model and reasoning-effort guidance for choosing between quality, latency, and cost.</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
-      <a href="https://developers.openai.com/api/docs/models" target="_blank" rel="noopener"><span>02</span><strong>Model catalog</strong><small>Current capabilities, tools, context, limits, and model-specific details.</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
-      <a href="https://developers.openai.com/api/docs/guides/structured-outputs" target="_blank" rel="noopener"><span>03</span><strong>Structured Outputs</strong><small>Schema-constrained responses and the limits of supported JSON Schema features.</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
-      <a href="https://developers.openai.com/api/docs/guides/function-calling" target="_blank" rel="noopener"><span>04</span><strong>Function calling</strong><small>The model-to-application tool-call loop and tool definition contract.</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
-      <a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices" target="_blank" rel="noopener"><span>05</span><strong>Evaluation best practices</strong><small>How to design tests around production behavior and model variability.</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
-      <a href="https://developers.openai.com/api/docs/guides/evaluation-getting-started" target="_blank" rel="noopener"><span>06</span><strong>Datasets for evaluation</strong><small>The current starting point for building and comparing evaluation cases.</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
-      <a href="https://developers.openai.com/api/docs/guides/latency-optimization" target="_blank" rel="noopener"><span>07</span><strong>Latency optimization</strong><small>End-to-end levers including fewer requests, shorter outputs, parallel work, and simpler models.</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
-      <a href="https://developers.openai.com/api/docs/guides/cost-optimization" target="_blank" rel="noopener"><span>08</span><strong>Cost optimization</strong><small>Cost and latency trade-offs, batching, flex processing, and smaller-model options.</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
+      <a href="https://developers.openai.com/api/docs/guides/model-selection" target="_blank" rel="noopener"><strong>Model selection</strong><small>Current model and reasoning-effort guidance for choosing between quality, latency, and cost.</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
+      <a href="https://developers.openai.com/api/docs/models" target="_blank" rel="noopener"><strong>Model catalog</strong><small>Current capabilities, tools, context, limits, and model-specific details.</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
+      <a href="https://developers.openai.com/api/docs/guides/structured-outputs" target="_blank" rel="noopener"><strong>Structured Outputs</strong><small>Schema-constrained responses and the limits of supported JSON Schema features.</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
+      <a href="https://developers.openai.com/api/docs/guides/function-calling" target="_blank" rel="noopener"><strong>Function calling</strong><small>The model-to-application tool-call loop and tool definition contract.</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
+      <a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices" target="_blank" rel="noopener"><strong>Evaluation best practices</strong><small>How to design tests around production behavior and model variability.</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
+      <a href="https://developers.openai.com/api/docs/guides/evaluation-getting-started" target="_blank" rel="noopener"><strong>Datasets for evaluation</strong><small>The current starting point for building and comparing evaluation cases.</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
+      <a href="https://developers.openai.com/api/docs/guides/latency-optimization" target="_blank" rel="noopener"><strong>Latency optimization</strong><small>End-to-end levers including fewer requests, shorter outputs, parallel work, and simpler models.</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
+      <a href="https://developers.openai.com/api/docs/guides/cost-optimization" target="_blank" rel="noopener"><strong>Cost optimization</strong><small>Cost and latency trade-offs, batching, flex processing, and smaller-model options.</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
     </div>
   </section>
 

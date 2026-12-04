@@ -1,7 +1,7 @@
 ---
 layout: blog
-title: "SAP for Automotive Explained: The Complete Architecture from Engineering and JIT Supply to Vehicle Sales, Warranty, and Aftermarket"
-description: "long-term forecasts; - delivery schedules; - just-in-time calls; - sequence calls; - engineering changes; - cumulative quantities; - self-billing."
+title: "Automotive JIT and JIS supply in SAP"
+description: "Follow engineering changes, delivery schedules and just-in-time calls through automotive supply, then trace the handover to vehicle sales and warranty."
 slug: sap-for-automotive-explained-the-complete-architecture-from-engineering
 permalink: /blog/sap-for-automotive-explained-the-complete-architecture-from-engineering/
 date: 2026-07-17
@@ -15,250 +15,27 @@ tags:
   - sap-architecture
   - automotive
 canonical_url: https://dkharlanau.github.io/blog/sap-for-automotive-explained-the-complete-architecture-from-engineering/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+last_modified_at: 2026-12-03
+last_reviewed: 2026-12-03
+robots: index,follow
+sitemap: true
 reading_time_minutes: 38
 migration_sequence: 47
 migration_date_decision: "No reliable original publication date was present; date records the 2026-07-17 integration."
 related_articles:
   - /blog/why-sap-car-becomes-the-most-important-retail-system-nobody-can-clearly/
   - /blog/why-sap-retail-is-not-just-sap-mm-and-sd-the-complete-architecture-from/
+reading_sections:
+  - {label: "Forecast delivery schedule", id: "forecast-delivery-schedule"}
+  - {label: "How JIT and JIS calls differ", id: "part-iv-jit-and-jis"}
+  - {label: "Warehouse supply versus JIT supply", id: "warehouse-supply-versus-jit-supply"}
+  - {label: "Exchanging data with Catena-X", id: "part-xiv-catena-x-and-sap-industry-network-for-automotive"}
+  - {label: "Product documentation", id: "sources-and-further-reading"}
 ---
 
-## On this page
-
-- [There is no single SAP Automotive architecture](#there-is-no-single-sap-automotive-architecture)
-- [Automotive OEM](#automotive-oem)
-- [Tier-1 supplier](#tier-1-supplier)
-- [Tier-2 or component supplier](#tier-2-or-component-supplier)
-- [National sales company or importer](#national-sales-company-or-importer)
-- [Dealer group](#dealer-group)
-- [Aftermarket and service organisation](#aftermarket-and-service-organisation)
-- [The complete SAP Automotive architecture](#the-complete-sap-automotive-architecture)
-- [Part I: Product development and the automotive digital thread](#part-i-product-development-and-the-automotive-digital-thread)
-- [Engineering BOM versus manufacturing BOM](#engineering-bom-versus-manufacturing-bom)
-- [Engineering change management](#engineering-change-management)
-- [Software-defined vehicle problem](#software-defined-vehicle-problem)
-- [Product Lifecycle Costing](#product-lifecycle-costing)
-- [Part II: Configurable products and vehicle structures](#part-ii-configurable-products-and-vehicle-structures)
-- [Variant configuration](#variant-configuration)
-- [Configuration is not only sales logic](#configuration-is-not-only-sales-logic)
-- [Super BOM and super routing](#super-bom-and-super-routing)
-- [Configuration lifecycle](#configuration-lifecycle)
-- [Part III: Demand in automotive is usually schedule-driven](#part-iii-demand-in-automotive-is-usually-schedule-driven)
-- [Scheduling agreement](#scheduling-agreement)
-- [Forecast delivery schedule](#forecast-delivery-schedule)
-- [JIT delivery schedule or call](#jit-delivery-schedule-or-call)
-- [Sequenced JIT call](#sequenced-jit-call)
-- [Release horizons](#release-horizons)
-- [EDI in automotive](#edi-in-automotive)
-- [Cumulative quantities](#cumulative-quantities)
-- [The most dangerous EDI mistake](#the-most-dangerous-edi-mistake)
-- [Part IV: JIT and JIS](#part-iv-jit-and-jis)
-- [Just in time](#just-in-time)
-- [Just in sequence](#just-in-sequence)
-- [A simplified JIS flow](#a-simplified-jis-flow)
-- [Sequence reference](#sequence-reference)
-- [JIS is fragile by design](#jis-is-fragile-by-design)
-- [Sequence changes](#sequence-changes)
-- [JIT/JIS systems boundary](#jit-jis-systems-boundary)
-- [Do not use JIS where the process is not stable enough](#do-not-use-jis-where-the-process-is-not-stable-enough)
-- [Part V: Supply planning and procurement](#part-v-supply-planning-and-procurement)
-- [SAP IBP](#sap-ibp)
-- [IBP is not JIT execution](#ibp-is-not-jit-execution)
-- [S/4HANA MRP](#s-4hana-mrp)
-- [PP/DS](#pp-ds)
-- [Supplier collaboration](#supplier-collaboration)
-- [Supplier commitment hierarchy](#supplier-commitment-hierarchy)
-- [Quota and alternative sourcing](#quota-and-alternative-sourcing)
-- [Part VI: Manufacturing and sequence execution](#part-vi-manufacturing-and-sequence-execution)
-- [S/4HANA Manufacturing](#s-4hana-manufacturing)
-- [Digital Manufacturing](#digital-manufacturing)
-- [MES integration](#mes-integration)
-- [Takt and production sequence](#takt-and-production-sequence)
-- [Production backflush](#production-backflush)
-- [Serialised genealogy](#serialised-genealogy)
-- [Rework](#rework)
-- [Part VII: Warehouse, line supply, and returnable packaging](#part-vii-warehouse-line-supply-and-returnable-packaging)
-- [SAP EWM](#sap-ewm)
-- [Production supply](#production-supply)
-- [Warehouse supply versus JIT supply](#warehouse-supply-versus-jit-supply)
-- [Handling units](#handling-units)
-- [Returnable packaging](#returnable-packaging)
-- [Returnable-container loop](#returnable-container-loop)
-- [Container management limitations](#container-management-limitations)
-- [Finished vehicle yard](#finished-vehicle-yard)
-- [Part VIII: Transportation and inbound control](#part-viii-transportation-and-inbound-control)
-- [SAP Transportation Management](#sap-transportation-management)
-- [Inbound milk run](#inbound-milk-run)
-- [JIT transport](#jit-transport)
-- [TM and EWM integration](#tm-and-ewm-integration)
-- [Global Trade Services](#global-trade-services)
-- [Finished vehicle logistics](#finished-vehicle-logistics)
-- [Part IX: Vehicle Management](#part-ix-vehicle-management)
-- [Vehicle identity](#vehicle-identity)
-- [Vehicle Management System](#vehicle-management-system)
-- [Vehicle action and status model](#vehicle-action-and-status-model)
-- [Why VMS implementations become complex](#why-vms-implementations-become-complex)
-- [VMS is not automatically a modern dealer platform](#vms-is-not-automatically-a-modern-dealer-platform)
-- [Vehicle object versus equipment](#vehicle-object-versus-equipment)
-- [Part X: Sales, outbound logistics, and customer collaboration](#part-x-sales-outbound-logistics-and-customer-collaboration)
-- [Sales scheduling agreement fulfilment](#sales-scheduling-agreement-fulfilment)
-- [Delivery creation](#delivery-creation)
-- [Advance shipping notification](#advance-shipping-notification)
-- [Customer material number](#customer-material-number)
-- [Pricing](#pricing)
-- [Part XI: Self-billing](#part-xi-self-billing)
-- [Self-billing process](#self-billing-process)
-- [Common differences](#common-differences)
-- [Self-billing is not simple EDI posting](#self-billing-is-not-simple-edi-posting)
-- [Dangerous automation](#dangerous-automation)
-- [Part XII: Quality, traceability, and complaints](#part-xii-quality-traceability-and-complaints)
-- [Supplier quality collaboration](#supplier-quality-collaboration)
-- [Complaint process](#complaint-process)
-- [8D and corrective action](#8d-and-corrective-action)
-- [Part traceability](#part-traceability)
-- [Recall scope](#recall-scope)
-- [Warranty](#warranty)
-- [Warranty is both service and quality data](#warranty-is-both-service-and-quality-data)
-- [Part XIII: Service and aftermarket](#part-xiii-service-and-aftermarket)
-- [Extended service parts planning](#extended-service-parts-planning)
-- [Service-parts supersession](#service-parts-supersession)
-- [Intermittent demand](#intermittent-demand)
-- [Service management](#service-management)
-- [Repair process](#repair-process)
-- [Remanufacturing](#remanufacturing)
-- [Part XIV: Catena-X and SAP Industry Network for Automotive](#part-xiv-catena-x-and-sap-industry-network-for-automotive)
-- [Catena-X is not one central database](#catena-x-is-not-one-central-database)
-- [Potential use cases](#potential-use-cases)
-- [Business Partner Number](#business-partner-number)
-- [Eclipse Dataspace Connector](#eclipse-dataspace-connector)
-- [Catena-X limitations](#catena-x-limitations)
-- [Part XV: Finance and controlling](#part-xv-finance-and-controlling)
-- [Product costing](#product-costing)
-- [Actual cost and variance](#actual-cost-and-variance)
-- [Tooling](#tooling)
-- [Customer profitability](#customer-profitability)
-- [Part XVI: System ownership](#part-xvi-system-ownership)
-- [Part XVII: Integration architecture](#part-xvii-integration-architecture)
-- [EDI gateway](#edi-gateway)
-- [Integration Suite](#integration-suite)
-- [Event-driven integration](#event-driven-integration)
-- [Exactly-once processing](#exactly-once-processing)
-- [Timing and clocks](#timing-and-clocks)
-- [Part XVIII: Main limitations and traps](#part-xviii-main-limitations-and-traps)
-- [Limitation 1: SAP for Automotive is not one licensed package](#limitation-1-sap-for-automotive-is-not-one-licensed-package)
-- [Limitation 2: Private and public cloud scope differs](#limitation-2-private-and-public-cloud-scope-differs)
-- [Limitation 3: Legacy automotive customisation is deep](#limitation-3-legacy-automotive-customisation-is-deep)
-- [Limitation 4: Customer-specific EDI never disappears completely](#limitation-4-customer-specific-edi-never-disappears-completely)
-- [Limitation 5: JIS has little tolerance for system failure](#limitation-5-jis-has-little-tolerance-for-system-failure)
-- [Limitation 6: Several systems may own production sequence](#limitation-6-several-systems-may-own-production-sequence)
-- [Limitation 7: Product configuration can become untestable](#limitation-7-product-configuration-can-become-untestable)
-- [Limitation 8: Engineering and manufacturing structures diverge](#limitation-8-engineering-and-manufacturing-structures-diverge)
-- [Limitation 9: Supplier collaboration depends on supplier maturity](#limitation-9-supplier-collaboration-depends-on-supplier-maturity)
-- [Limitation 10: Cumulative quantity errors are financially material](#limitation-10-cumulative-quantity-errors-are-financially-material)
-- [Limitation 11: Returnable packaging is often poorly scanned](#limitation-11-returnable-packaging-is-often-poorly-scanned)
-- [Limitation 12: Traceability creates large data volume](#limitation-12-traceability-creates-large-data-volume)
-- [Limitation 13: Dealer operations may need partner solutions](#limitation-13-dealer-operations-may-need-partner-solutions)
-- [Limitation 14: Warranty remains disconnected from engineering](#limitation-14-warranty-remains-disconnected-from-engineering)
-- [Limitation 15: Catena-X can become a technology programme without a use case](#limitation-15-catena-x-can-become-a-technology-programme-without-a-use-case)
-- [Limitation 16: Automation reduces buffers but increases dependency](#limitation-16-automation-reduces-buffers-but-increases-dependency)
-- [Part XIX: Architecture by company type](#part-xix-architecture-by-company-type)
-- [OEM target architecture](#oem-target-architecture)
-- [Tier-1 supplier target architecture](#tier-1-supplier-target-architecture)
-- [Dealer or importer target architecture](#dealer-or-importer-target-architecture)
-- [Aftermarket target architecture](#aftermarket-target-architecture)
-- [Part XX: Implementation approach](#part-xx-implementation-approach)
-- [Phase 1: Identify the business archetype](#phase-1-identify-the-business-archetype)
-- [Phase 2: Map external commitments](#phase-2-map-external-commitments)
-- [Phase 3: Establish product identity](#phase-3-establish-product-identity)
-- [Phase 4: Design configuration governance](#phase-4-design-configuration-governance)
-- [Phase 5: Choose planning authority](#phase-5-choose-planning-authority)
-- [Phase 6: Build EDI canonical models](#phase-6-build-edi-canonical-models)
-- [Phase 7: Design the exception model](#phase-7-design-the-exception-model)
-- [Phase 8: Connect physical execution](#phase-8-connect-physical-execution)
-- [Phase 9: Close the financial loop](#phase-9-close-the-financial-loop)
-- [Phase 10: Close the product feedback loop](#phase-10-close-the-product-feedback-loop)
-- [KPIs that matter](#kpis-that-matter)
-- [Customer schedules](#customer-schedules)
-- [Supply](#supply)
-- [JIT/JIS](#jit-jis)
-- [Production](#production)
-- [Logistics](#logistics)
-- [Quality](#quality)
-- [Commercial and finance](#commercial-and-finance)
-- [Aftermarket](#aftermarket)
-- [Questions managers should ask](#questions-managers-should-ask)
-- [The management conclusion](#the-management-conclusion)
-
-An automotive company says it is implementing SAP S/4HANA.
-
-The programme scope includes:
-
-- procurement;
-- production;
-- sales;
-- logistics;
-- finance.
-
-This sounds similar to any manufacturing transformation.
-
-Then the real requirements appear.
-
-The customer does not send ordinary purchase orders. It sends:
-
-- long-term forecasts;
-- delivery schedules;
-- just-in-time calls;
-- sequence calls;
-- engineering changes;
-- cumulative quantities;
-- self-billing documents.
-
-The product is not one stable material.
-
-It may have:
-
-- thousands of configuration combinations;
-- engineering and manufacturing BOMs;
-- country-specific homologation;
-- software versions;
-- customer-specific components;
-- serialised traceability.
-
-The finished vehicle is not only inventory.
-
-It has:
-
-- a VIN;
-- configuration;
-- production status;
-- physical location;
-- ownership;
-- dealer assignment;
-- registration and sales history;
-- warranty and service lifecycle.
-
-This is why SAP for Automotive cannot be reduced to standard MM, SD and PP.
-
-Those capabilities remain the foundation.
-
-The automotive operating model adds several tightly connected requirements:
-
-- highly configurable products;
-- repetitive and sequenced manufacturing;
-- long-term scheduling agreements;
-- JIT and JIS supply;
-- multi-tier supplier collaboration;
-- returnable container loops;
-- customer self-billing;
-- component and vehicle traceability;
-- warranty and complaint recovery;
-- dealer and aftermarket operations.
-
-SAP’s current automotive portfolio spans product development, sourcing, supply-chain collaboration, manufacturing, warehouse and transportation management, vehicle sales, service parts, customer service, trade compliance, self-billing and industry-network scenarios. It is therefore better understood as a portfolio around the ERP core rather than one automotive application.
+A supplier receives a forecast on Monday and a sequenced call for a particular assembly slot on Thursday. Match the part, quantity and delivery point on both messages. Then ask which call the warehouse used to pick the parts. A shipment can contain the right quantity and still reach the line in the wrong sequence.
 
 ## There is no single SAP Automotive architecture
 
@@ -2666,36 +2443,7 @@ When the answer is no, the landscape may process millions of messages while the 
 
 ### Sources and further reading
 
-SAP’s current automotive industry portfolio covers product development, procurement, supplier collaboration, supply-chain planning, manufacturing, warehousing, transportation, vehicle sales, service parts, self-billing and industry-network use cases.
 
-SAP Integrated Product Development currently supports requirements traceability, product and specification data, change control, engineering collaboration, digital twins and integration with S/4HANA.
+- [Just-in-time and just-in-sequence supply](https://learning.sap.com/courses/describing-sap-for-automotive-supply-chain-and-manufacturing/operating-supply-to-customer-processes-in-sap-solutions-just-in-time-just-in-sequence_ffa985cf-33e4-477e-a5e1-09608dcf5ed2)
 
-SAP IBP currently combines S&OP, demand, inventory, response and supply planning and supports multilevel network planning and scenario simulation.
-
-SAP Business Network Supply Chain Collaboration currently supports supplier forecasts and commitments, purchase orders, scheduling agreements, inventory collaboration, quality and contract-manufacturing processes.
-
-SAP S/4HANA Manufacturing for planning and scheduling currently provides embedded constrained planning, detailed scheduling and feedback integration across ERP, manufacturing and logistics.
-
-SAP Digital Manufacturing currently provides cloud manufacturing-operations management, execution worklists, resource orchestration, labour and shop-floor controls.
-
-SAP EWM currently supports high-volume warehousing, production integration, automation, serial and batch control, yard coordination and advanced warehouse execution.
-
-SAP TM currently supports transport planning, tendering, execution visibility and freight settlement.
-
-SAP Returnable Packaging Management currently supports packaging-account balances, planning, rental management, agreements and partner collaboration.
-
-SAP Self-Billing Cockpit currently supports receipt, matching, simulation and reconciliation of customer self-billing documents.
-
-SAP S/4HANA Supply Chain for extended service parts planning currently supports demand history, stocking decisions, multi-echelon inventory optimisation and service-parts distribution planning.
-
-SAP Industry Network for Automotive currently provides Catena-X-ready packages for parts traceability, demand and capacity management, carbon footprint, quality and circular-economy processes.
-
-*Reviewed: July 2026. Automotive scope differs significantly across SAP S/4HANA on-premises, SAP Cloud ERP Private, SAP Cloud ERP Public, add-ons and partner products. JIT/JIS, Vehicle Management, warranty, dealer and industry-network designs must be validated against the exact release, Product Availability Matrix, licensing documents and current SAP road maps.*
-
-## Continue exploring
-
-- [Why SAP CAR Becomes the Most Important Retail System Nobody Can Clearly Explain](/blog/why-sap-car-becomes-the-most-important-retail-system-nobody-can-clearly/)
-- [Knowledge Atlas](/atlas/)
-- [SAP services](/services/)
-- Previous in the migration: [How to Build AI Workflows Around SAP Without Creating a Second Uncontrolled ERP](/blog/how-to-build-ai-workflows-around-sap-without-creating-a-second/)
-- Next in the migration: [SAP Quality Management Explained: From Inspection Planning to Supplier Quality, Production Control, Complaints, CAPA, and Certificates](/blog/sap-quality-management-explained-from-inspection-planning-to-supplier/)
+*Product scope, July 2026. Automotive scope differs significantly across SAP S/4HANA on-premises, SAP Cloud ERP Private, SAP Cloud ERP Public, add-ons and partner products. JIT/JIS, Vehicle Management, warranty, dealer and industry-network designs must be validated against the exact release, Product Availability Matrix, licensing documents and current SAP road maps.*

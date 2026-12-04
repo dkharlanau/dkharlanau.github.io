@@ -27,7 +27,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -44,14 +43,6 @@ sitemap: false
     <p class="note-subtitle">Cloud applications for contingent workers, external services, and visibility over nonpayroll workers.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>External workforce management</dd></div>
-      <div><dt>SAP area</dt><dd>Fieldglass</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until product claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <p>SAP Fieldglass is SAP's vendor-management portfolio for external labor and services. The important distinction is between <strong>contingent workforce management</strong>, where an individual worker is engaged for an assignment, and <strong>services procurement</strong>, where a supplier delivers work under a statement of work. SAP Fieldglass Worker Profile Management adds another use case: tracking nonpayroll workers who may not have entered through either sourcing flow.</p>
@@ -93,6 +84,15 @@ sitemap: false
     <h2>Verification limitations</h2>
     <p>SAP Fieldglass editions, workflow configuration, connectors, document mappings, and S/4HANA integration patterns vary by customer and release. Verify the subscribed Fieldglass solution and the exact integration scenario before treating these object relationships as a system-specific design.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>External workforce management</dd></div>
+      <div><dt>SAP area</dt><dd>Fieldglass</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

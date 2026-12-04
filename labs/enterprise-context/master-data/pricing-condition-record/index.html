@@ -30,20 +30,19 @@ tags:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">SAP Sales / Master Data / MD.SD.PRICE</p>
+
       <h1>Pricing Condition Record</h1>
       <p>A condition record is where the commercial number lives. It may store a price, discount, surcharge, freight value, tax-related rate or another pricing value for a defined key and validity period. It does not decide whether SAP will search for that value.</p>
       <a class="research-canvas__button" href="#runtime">Trace the pricing path <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal">
-      <p>Lead mental model</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>record</strong><small>commercial data</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>access</strong><small>search logic</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>price element</strong><small>document result</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Decision notes</summary>
+      <div class="research-canvas__signal-line"><strong>record</strong><small>commercial data</small></div>
+      <div class="research-canvas__signal-line"><strong>access</strong><small>search logic</small></div>
+      <div class="research-canvas__signal-line"><strong>price element</strong><small>document result</small></div>
       <em>Do not debug all three layers as if they were the same object.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__inventory" data-reveal>
@@ -160,11 +159,11 @@ tags:
 
     <div class="ecg-diagnostic">
       <div>
-        <h4>Example</h4>
+        <h3>Example</h3>
         <p>Access 10 may search Customer + Material, access 20 Customer Group + Material, and access 30 Material only. The sequence expresses business priority. The record itself does not.</p>
       </div>
       <div>
-        <h4>Lead check</h4>
+        <h3>Lead check</h3>
         <p>Before adding a new key combination, estimate record volume and ask who will maintain it during price changes, annual renewals, acquisitions, product launches and customer reorganizations.</p>
       </div>
     </div>
@@ -177,38 +176,20 @@ tags:
       <p>Debug pricing in the same order in which SAP builds the answer. Starting directly in VK13 or a condition table often proves only that some record exists, not that the document can use it.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div>
-        <span>01</span>
-        <h4>Prove the pricing procedure</h4>
-        <p>Confirm which pricing procedure the actual document uses. In classic SD, the determination combines sales area, document pricing procedure and customer pricing procedure.</p>
-      </div>
-      <div>
-        <span>02</span>
-        <h4>Find the expected condition type</h4>
-        <p>Check that the condition type is present in the procedure and that requirements or other controls do not make it irrelevant.</p>
-      </div>
-      <div>
-        <span>03</span>
-        <h4>Read the access sequence</h4>
-        <p>Follow the accesses in order. Check which condition table each access uses and whether the access was executed or skipped.</p>
-      </div>
-      <div>
-        <span>04</span>
-        <h4>Compare the runtime key</h4>
-        <p>Use the document values SAP actually used: customer, material, sales area, hierarchy node, price list, customer group or other fields in the key.</p>
-      </div>
-      <div>
-        <span>05</span>
-        <h4>Validate the record</h4>
-        <p>Check validity, release status, amount, currency, pricing unit, UoM, scales and any condition-specific fields.</p>
-      </div>
-      <div>
-        <span>06</span>
-        <h4>Continue into calculation</h4>
-        <p>If the correct record was found, move to base value, calculation type, formulas, exclusion, group logic, subtotals, manual changes and repricing behavior.</p>
-      </div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Prove the pricing procedure</h3>
+        <p>Confirm which pricing procedure the actual document uses. In classic SD, the determination combines sales area, document pricing procedure and customer pricing procedure.</p></li>
+      <li><h3>Find the expected condition type</h3>
+        <p>Check that the condition type is present in the procedure and that requirements or other controls do not make it irrelevant.</p></li>
+      <li><h3>Read the access sequence</h3>
+        <p>Follow the accesses in order. Check which condition table each access uses and whether the access was executed or skipped.</p></li>
+      <li><h3>Compare the runtime key</h3>
+        <p>Use the document values SAP actually used: customer, material, sales area, hierarchy node, price list, customer group or other fields in the key.</p></li>
+      <li><h3>Validate the record</h3>
+        <p>Check validity, release status, amount, currency, pricing unit, UoM, scales and any condition-specific fields.</p></li>
+      <li><h3>Continue into calculation</h3>
+        <p>If the correct record was found, move to base value, calculation type, formulas, exclusion, group logic, subtotals, manual changes and repricing behavior.</p></li>
+    </ol>
 
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">fork_right</span>
@@ -380,11 +361,11 @@ tags:
 
     <div class="ecg-diagnostic">
       <div>
-        <h4>Before load</h4>
+        <h3>Before load</h3>
         <p>Freeze the key design, clean duplicate and overlapping records, define ownership, validate currencies/UoM, and agree the effective date.</p>
       </div>
       <div>
-        <h4>After load</h4>
+        <h3>After load</h3>
         <p>Test representative orders across specific and fallback accesses, scale boundaries, future-dated prices, billing repricing and exceptional customer/product combinations.</p>
       </div>
     </div>
@@ -426,38 +407,20 @@ tags:
       <p>Pricing Analysis is normally stronger evidence than browsing condition records in isolation because it shows what the document tried to do.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div>
-        <span>01</span>
-        <h4>Define the symptom</h4>
-        <p>One customer, one product, one sales area, one date, one quantity? Or a broad population? This tells you whether to suspect data or design first.</p>
-      </div>
-      <div>
-        <span>02</span>
-        <h4>Open pricing analysis</h4>
-        <p>Identify the condition type, the accesses attempted, skipped or successful, and the reason SAP gives for the result.</p>
-      </div>
-      <div>
-        <span>03</span>
-        <h4>Prove the key</h4>
-        <p>Compare the actual runtime fields with the record key. Do not substitute what the user expected the customer group or material to be.</p>
-      </div>
-      <div>
-        <span>04</span>
-        <h4>Check the record lifecycle</h4>
-        <p>Validate pricing date, validity, release status and overlap history.</p>
-      </div>
-      <div>
-        <span>05</span>
-        <h4>Check units and scales</h4>
-        <p>Validate currency, pricing unit, UoM and threshold behavior.</p>
-      </div>
-      <div>
-        <span>06</span>
-        <h4>Move downstream</h4>
-        <p>If the correct rate was found, investigate calculation base, formulas, exclusions, group conditions, manual changes, copy control and billing repricing.</p>
-      </div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Define the symptom</h3>
+        <p>One customer, one product, one sales area, one date, one quantity? Or a broad population? This tells you whether to suspect data or design first.</p></li>
+      <li><h3>Open pricing analysis</h3>
+        <p>Identify the condition type, the accesses attempted, skipped or successful, and the reason SAP gives for the result.</p></li>
+      <li><h3>Prove the key</h3>
+        <p>Compare the actual runtime fields with the record key. Do not substitute what the user expected the customer group or material to be.</p></li>
+      <li><h3>Check the record lifecycle</h3>
+        <p>Validate pricing date, validity, release status and overlap history.</p></li>
+      <li><h3>Check units and scales</h3>
+        <p>Validate currency, pricing unit, UoM and threshold behavior.</p></li>
+      <li><h3>Move downstream</h3>
+        <p>If the correct rate was found, investigate calculation base, formulas, exclusions, group conditions, manual changes, copy control and billing repricing.</p></li>
+    </ol>
 
     <div class="table-scroll study-table" tabindex="0" role="region" aria-label="Pricing condition diagnostic patterns">
       <table class="study-table__table">
@@ -581,11 +544,11 @@ tags:
 
     <div class="ecg-diagnostic">
       <div>
-        <h4>Likely follow-up</h4>
+        <h3>Likely follow-up</h3>
         <p><strong>Why can a record exist but not be used?</strong> Wrong pricing procedure, condition type not active, access skipped, runtime key mismatch, invalid date, release status, wrong scale context or another pricing interaction.</p>
       </div>
       <div>
-        <h4>Lead-level follow-up</h4>
+        <h3>Lead-level follow-up</h3>
         <p><strong>How would you design price maintenance?</strong> Start from commercial ownership and volume, keep the key as small as possible, define intentional fallback, use deployment-appropriate maintenance, control approvals and prove representative business results after mass change.</p>
       </div>
     </div>

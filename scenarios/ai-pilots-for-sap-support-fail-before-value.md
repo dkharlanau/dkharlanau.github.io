@@ -3,7 +3,7 @@ layout: default
 title: "Why AI pilots in SAP support fail before they create value"
 description: "Why SAP support AI pilots stall without structured knowledge, measurable value, clear review rules, and boundaries between AI and deterministic control."
 permalink: /scenarios/ai-pilots-for-sap-support-fail-before-value/
-last_modified_at: 2026-08-11
+last_modified_at: 2026-12-03
 scenario_cluster: Technology Shift Scenarios
 domain: AI-assisted support
 subdomain: AI pilot design
@@ -30,7 +30,6 @@ related:
 robots: index,follow
 sitemap: true
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -47,17 +46,10 @@ sitemap: true
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Support and control workflows</dd></div>
-      <div><dt>SAP area</dt><dd>AI-assisted SAP support / operator workflows</dd></div>
-      <div><dt>Indexing</dt><dd>Indexed after review against public SAP and AI governance evidence.</dd></div>
-    </dl>
-  </aside>
-
   <div class="note-body">
     <h2>Business pain</h2>
     <p>A leadership team approves an AI pilot for SAP support because the prototype summarizes tickets well and answers basic diagnostic questions. Months later, analysts still do not trust it in live work. The pilot did not create measurable cost reduction, faster resolution, or safer change. The failure is usually not model quality alone. It is that the organisation tried to add AI to a workflow whose knowledge, controls, and ownership were already weak.</p>
+    <p>For the pilot, record the decision the agent can influence, a known failure case and the person who can stop the trial. The NIST framework provides a vocabulary for discussing those risks. <a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST AI Risk Management Framework</a>.</p>
 
     <h2>Process context</h2>
     <p>SAP support decisions often depend on landscape-specific context: custom logic, integration sequence, master data rules, approval boundaries, and reversible versus irreversible actions. A pilot that ignores those constraints can look productive in workshops and still be unusable in operations.</p>
@@ -130,6 +122,15 @@ sitemap: true
     <h2>Verification status and limitations</h2>
     <p>This scenario is a conservative operating pattern, not a product evaluation. Model capability, security controls, and SAP integration options change quickly. Validate current product behaviour, data sensitivity, and review design against your own environment before committing to an AI support pilot.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Support and control workflows</dd></div>
+      <div><dt>SAP area</dt><dd>AI-assisted SAP support / operator workflows</dd></div>
+    </dl>
+    </details>
+  </aside>
 </article>
 
 {% include atlas/author-block.html %}

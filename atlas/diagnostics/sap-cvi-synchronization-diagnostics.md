@@ -30,14 +30,6 @@ robots: index,follow
 sitemap: true
 level: 2
 ---
-
-**Sources:** [SAP Business Partner Approach for Customer/Supplier Integration](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/74b0b157c81944ffaac6ebc07245b9dc/25b46c8241fd4852bf7876d87bed8fd0.html?locale=en-US), [SAP synchronization processing scenarios](https://help.sap.com/docs/SAP_ERP/6db8ae6e26e64854bc6f369d2dfd395f/36f8c5536a51204be10000000a174cb4.html), and [SAP customer and supplier synchronization guidance](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/3cb1182b4a184bdd93f8d62e3f1f0741/d1a0c753b1081d4be10000000a174cb4-824.html).
-**Date checked:** 2026-08-11
-**Confidence:** high for the object-pair and role diagnostic sequence; medium for cockpit, postprocessing, and table details that vary by release.
-**Related page/topic:** /atlas/diagnostics/sap-business-partner-replication-diagnostics/
-**Practical implication:** Establish the intended object pair, active synchronization direction, role scope, grouping/account-group mapping, and existing link before creating or resynchronizing anything.
-**Tags:** master-data, sap-mdg, diagnostics, cvi, business-partner, customer, supplier
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -54,14 +46,6 @@ level: 2
     <p class="note-subtitle">A link-first workflow for missing, incomplete, or duplicate Business Partner, customer, and supplier object pairs.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Master data governance</dd></div>
-      <div><dt>SAP area</dt><dd>CVI / BP / customer / vendor</dd></div>
-      <div><dt>Indexing</dt><dd>Index, reviewed</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <h2>Core idea</h2>
@@ -181,6 +165,20 @@ level: 2
 - [ ] Safety limit: do not manually create a customer/vendor for a BP that should be synchronized; fix CVI config first.
 </div>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Sources and article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Master data governance</dd></div>
+      <div><dt>SAP area</dt><dd>CVI / BP / customer / vendor</dd></div>
+    </dl>
+    <p><strong>Sources.</strong> <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/74b0b157c81944ffaac6ebc07245b9dc/25b46c8241fd4852bf7876d87bed8fd0.html?locale=en-US">SAP Business Partner Approach for Customer/Supplier Integration</a>, <a href="https://help.sap.com/docs/SAP_ERP/6db8ae6e26e64854bc6f369d2dfd395f/36f8c5536a51204be10000000a174cb4.html">SAP synchronization processing scenarios</a>, and <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/3cb1182b4a184bdd93f8d62e3f1f0741/d1a0c753b1081d4be10000000a174cb4-824.html">SAP customer and supplier synchronization guidance</a>.</p>
+    <p><strong>Date checked.</strong> 2026-08-11</p>
+    <p><strong>Confidence.</strong> high for the object-pair and role diagnostic sequence; medium for cockpit, postprocessing, and table details that vary by release.</p>
+    <p><strong>Related reading.</strong> <a href="/atlas/diagnostics/sap-business-partner-replication-diagnostics/">sap business partner replication diagnostics</a></p>
+    <p><strong>Practical implication.</strong> Establish the intended object pair, active synchronization direction, role scope, grouping/account-group mapping, and existing link before creating or resynchronizing anything.</p>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Automate the CVI readiness check</h2>

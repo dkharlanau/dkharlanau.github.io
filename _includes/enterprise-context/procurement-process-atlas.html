@@ -187,7 +187,7 @@
   </header>
   <div class="research-route-list">
     {% for item in procurement_atlas.assessment_path %}
-    <a href="#procurement-memory-cards"><span>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span><strong>{{ item }}</strong><small>Use one concrete procurement variant as the example.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_upward</i></a>
+    <a href="#procurement-memory-cards"><strong>{{ item }}</strong><small>Use one concrete procurement variant as the example.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_upward</i></a>
     {% endfor %}
   </div>
 </section>

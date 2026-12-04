@@ -26,19 +26,18 @@ tags:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">SAP Sales / Master Data / MD.SD.PARTNERREL</p>
+
       <h1>Customer Sales Partner Functions</h1>
       <p>Sales documents rarely contain only one customer role. Sold-to, ship-to, bill-to and payer can be different Business Partners. Customer sales partner functions store the maintained relationships that allow SAP to propose those roles consistently for a sales area.</p>
       <a class="research-canvas__button" href="#runtime">Follow the runtime path <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal">
-      <p>Object profile</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>MD.SD.PARTNERREL</strong><small>Catalogue ID</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>relationship record</strong><small>Data class</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Object reference</summary>
+      <div class="research-canvas__signal-line"><strong>MD.SD.PARTNERREL</strong><small>Catalogue ID</small></div>
+      <div class="research-canvas__signal-line"><strong>relationship record</strong><small>Data class</small></div>
       <em>Customer, sales area, partner function and partner counter.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__inventory" data-reveal>
@@ -185,13 +184,13 @@ tags:
       <p class="research-canvas__eyebrow">Control model</p>
       <h2>A partner function is useful only when the full determination chain is coherent.</h2>
     </header>
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Define the function</h4><p>Know the business meaning and the partner type that supplies the number: customer, supplier, personnel or contact person.</p></div>
-      <div><span>02</span><h4>Place it in a procedure</h4><p>Decide whether the role is required, optional, repeatable, changeable and where SAP should search for it.</p></div>
-      <div><span>03</span><h4>Assign the procedure</h4><p>Connect the procedure to the relevant master-data or document context such as a customer account group, sales document header/item design or delivery design.</p></div>
-      <div><span>04</span><h4>Maintain the relationship</h4><p>For customer partner functions, maintain the actual assigned partner in the correct sales area and use the partner counter when several assignments are allowed.</p></div>
-      <div><span>05</span><h4>Prove the document result</h4><p>The document partner set is the runtime truth. Reference documents, interfaces, manual changes and item-level deviations can produce a result different from the master-data default.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Define the function</h3><p>Know the business meaning and the partner type that supplies the number: customer, supplier, personnel or contact person.</p></li>
+      <li><h3>Place it in a procedure</h3><p>Decide whether the role is required, optional, repeatable, changeable and where SAP should search for it.</p></li>
+      <li><h3>Assign the procedure</h3><p>Connect the procedure to the relevant master-data or document context such as a customer account group, sales document header/item design or delivery design.</p></li>
+      <li><h3>Maintain the relationship</h3><p>For customer partner functions, maintain the actual assigned partner in the correct sales area and use the partner counter when several assignments are allowed.</p></li>
+      <li><h3>Prove the document result</h3><p>The document partner set is the runtime truth. Reference documents, interfaces, manual changes and item-level deviations can produce a result different from the master-data default.</p></li>
+    </ol>
   </section>
 
   <section class="research-canvas__inventory" id="sources" data-reveal>
@@ -225,13 +224,13 @@ tags:
       <h2>The document resolves roles first, then downstream processes consume those roles.</h2>
       <p>At document creation the partner-determination procedure defines which partner functions are relevant and how they are resolved. Customer or Business Partner master data supplies maintained relationships. The document stores the resulting sold-to, ship-to, bill-to, payer, and any other relevant partners, and later processes consume the role that matters to them.</p>
     </header>
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Name the wrong role</h4><p>Do not say “the customer is wrong.” State whether the wrong value is sold-to, ship-to, bill-to, payer, or another partner function.</p></div>
-      <div><span>02</span><h4>Read the procedure</h4><p>Check whether that role is required, optional, repeatable, or otherwise controlled by the active partner-determination design.</p></div>
-      <div><span>03</span><h4>Read the relationship</h4><p>Verify the maintained partner assignment for the relevant customer and sales area, including multiple relationships where they are allowed.</p></div>
-      <div><span>04</span><h4>Prove the document partner</h4><p>Compare the master relationship with the partner actually stored in the sales document and check whether a user, reference document, or interface changed it.</p></div>
-      <div><span>05</span><h4>Follow the consequence</h4><p>Trace only the downstream behavior owned by that role: destination, invoice recipient, payer context, output recipient, or another role-specific result.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Name the wrong role</h3><p>Do not say “the customer is wrong.” State whether the wrong value is sold-to, ship-to, bill-to, payer, or another partner function.</p></li>
+      <li><h3>Read the procedure</h3><p>Check whether that role is required, optional, repeatable, or otherwise controlled by the active partner-determination design.</p></li>
+      <li><h3>Read the relationship</h3><p>Verify the maintained partner assignment for the relevant customer and sales area, including multiple relationships where they are allowed.</p></li>
+      <li><h3>Prove the document partner</h3><p>Compare the master relationship with the partner actually stored in the sales document and check whether a user, reference document, or interface changed it.</p></li>
+      <li><h3>Follow the consequence</h3><p>Trace only the downstream behavior owned by that role: destination, invoice recipient, payer context, output recipient, or another role-specific result.</p></li>
+    </ol>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>

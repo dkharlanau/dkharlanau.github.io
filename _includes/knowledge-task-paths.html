@@ -10,9 +10,8 @@
 {% assign task_lookup_pages = site.pages | where_exp: 'candidate', 'task_lookup_urls contains candidate.permalink' %}
 <section class="section atlas-pathfinder" id="{{ path_scope }}-task-paths" data-atlas-pathfinder aria-labelledby="{{ path_scope }}-pathfinder-title">
   <header class="section-heading">
-    <p class="eyebrow">Problem → method → reusable output</p>
-    <h2 id="{{ path_scope }}-pathfinder-title">What needs to move forward?</h2>
-    <p class="lead">Choose a task, check the evidence, and leave with a record your team can use. Working material is marked where human review is still pending.</p>
+    <h2 id="{{ path_scope }}-pathfinder-title">Diagnose an SAP problem</h2>
+    <p class="lead">Choose the symptom to find a diagnostic, a worked method and a template for recording your findings.</p>
   </header>
   <div class="atlas-pathfinder__layout">
     <nav class="atlas-pathfinder__steps" aria-label="Work starting points" data-path-tabs>

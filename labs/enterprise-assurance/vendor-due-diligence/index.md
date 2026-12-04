@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Vendor Due Diligence — Enterprise Assurance"
-description: "A practical vendor-assurance guide for SAP, SaaS, cloud, AI and outsourced services: match business risk to evidence, service scope, customer controls and residual risk."
+description: "Assess a vendor against the service you will actually use. Check the scope of its controls, record gaps and decide who owns the residual risk."
 permalink: /labs/enterprise-assurance/vendor-due-diligence/
 status: draft
 verified: false
@@ -29,20 +29,18 @@ tags:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Vendor assurance / decision evidence</p>
-      <h1>A certificate is evidence. The decision is still ours.</h1>
-      <p>Vendor due diligence is useful when it connects a business risk to the exact service we intend to use, tests whether the supplied evidence really covers that service, and makes the remaining customer responsibilities visible. A folder of certificates cannot do that on its own.</p>
+      <h1>Vendor due diligence</h1>
+      <p>A certificate can cover a different service, region or period from the one you intend to use. The goal is to identify that gap and give it an owner before the decision.</p>
       <a class="research-canvas__button" href="#decision-flow">Follow the decision flow <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Vendor assurance decision model">
-      <p>Decision chain</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Risk</strong><small>What can the service affect?</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Proof</strong><small>What evidence covers it?</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Gap</strong><small>What remains with us?</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Decision chain</summary>
+      <div class="research-canvas__signal-line"><strong>Risk</strong><small>What can the service affect?</small></div>
+      <div class="research-canvas__signal-line"><strong>Proof</strong><small>What evidence covers it?</small></div>
+      <div class="research-canvas__signal-line"><strong>Gap</strong><small>What remains with us?</small></div>
       <em>Reviewed 23 Sep 2026 · draft learning material</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -133,9 +131,9 @@ tags:
       <h2>Use the evidence-specific page when the artifact itself needs interpretation.</h2>
     </header>
     <div class="research-route-list">
-      <a href="/labs/enterprise-assurance/iso-management-systems/"><span>ISO</span><strong>ISO management systems</strong><small>Interpret management-system scope, editions and what certification can and cannot establish.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/labs/enterprise-assurance/service-organization-reports/"><span>SOC</span><strong>SOC and ISAE reports</strong><small>Read Type 1 and Type 2 reports, periods, exceptions, complementary user controls and subservice organizations.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/labs/enterprise-assurance/cloud-industry-assurance/"><span>SECTOR</span><strong>Cloud and industry assurance</strong><small>Understand PCI DSS, TISAX, BSI C5, CSA STAR and cloud-specific ISO guidance.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
+      <a href="/labs/enterprise-assurance/iso-management-systems/"><span>ISO</span><strong>ISO management systems</strong><small>Interpret management-system scope, editions and what certification can and cannot establish.</small></a>
+      <a href="/labs/enterprise-assurance/service-organization-reports/"><span>SOC</span><strong>SOC and ISAE reports</strong><small>Read Type 1 and Type 2 reports, periods, exceptions, complementary user controls and subservice organizations.</small></a>
+      <a href="/labs/enterprise-assurance/cloud-industry-assurance/"><span>SECTOR</span><strong>Cloud and industry assurance</strong><small>Understand PCI DSS, TISAX, BSI C5, CSA STAR and cloud-specific ISO guidance.</small></a>
     </div>
   </section>
 

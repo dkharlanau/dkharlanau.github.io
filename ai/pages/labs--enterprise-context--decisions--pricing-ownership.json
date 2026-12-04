@@ -51,22 +51,22 @@
   "relationships": [
     {
       "type": "parent_context",
-      "title": "SAP Decision Cards — Enterprise Context Lab",
+      "title": "SAP decision cards for logistics and integration",
       "url": "/labs/enterprise-context/decisions/"
     },
     {
       "type": "same_domain",
-      "title": "Who Owns Wrong Tax in an SAP Sales Order? — Decision Card",
+      "title": "Who investigates incorrect tax on a sales order?",
       "url": "/labs/enterprise-context/decisions/tax-ownership/"
     },
     {
       "type": "same_domain",
-      "title": "Who Should Own Scarce-Supply Priority in aATP? — Decision Card",
+      "title": "Who sets supply priorities in SAP aATP?",
       "url": "/labs/enterprise-context/decisions/aatp-prioritization/"
     },
     {
       "type": "same_domain",
-      "title": "Which SAP Logistics Decisions Should AI Not Own? — Decision Card",
+      "title": "Which SAP logistics decisions need human approval?",
       "url": "/labs/enterprise-context/decisions/ai-logistics-boundary/"
     },
     {

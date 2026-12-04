@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP Integration Suite vs Event-Driven Architecture"
-description: "When to use SAP's managed iPaaS versus native event mesh, Kafka, or custom event-driven architecture."
+description: "Where SAP Integration Suite, Event Mesh and Kafka fit when applications exchange business events."
 type: comparison
 status: draft
 date: 2026-06-07

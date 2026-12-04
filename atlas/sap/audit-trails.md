@@ -26,7 +26,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -43,14 +42,6 @@ sitemap: false
     <p class="note-subtitle">SAP does not have one universal audit log: different mechanisms record different kinds of evidence.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Operations and observability</dd></div>
-      <div><dt>SAP area</dt><dd>Audit Trails</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until technology claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <p>When someone asks for “the SAP audit trail,” the first useful question is: <strong>audit trail for what?</strong> A changed business field, a security-relevant logon, a read of sensitive data, a customizing table update, and a transported repository object are different events. SAP records them through different mechanisms, with different configuration and retention rules.</p>
@@ -96,6 +87,15 @@ sitemap: false
     <h2>Verification limitations</h2>
     <p>Logging coverage, configuration tools, storage, retention, and application-specific change-document behavior depend on the SAP product and release. Verify the concrete mechanism in the target system and confirm that it was enabled for the relevant object and period before treating the absence of a record as evidence that an event did not occur.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Operations and observability</dd></div>
+      <div><dt>SAP area</dt><dd>Audit Trails</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

@@ -1,7 +1,7 @@
 ---
 layout: blog
-title: "SAP AMS Is Not a Ticket Factory: What a Better Operating Model Looks Like"
-description: "A ticket enters the system. It receives a category, priority and owner."
+title: "Organising SAP support around recurring problems"
+description: "Compare a ticket queue with an SAP support model organised around recurring faults, business impact and the people who can resolve them."
 slug: sap-ams-is-not-a-ticket-factory-what-a-better-operating-model-looks-like
 permalink: /blog/sap-ams-is-not-a-ticket-factory-what-a-better-operating-model-looks-like/
 date: 2026-07-17
@@ -12,46 +12,25 @@ tags:
   - sap-ams-operations
   - sap-ams
 canonical_url: https://dkharlanau.github.io/blog/sap-ams-is-not-a-ticket-factory-what-a-better-operating-model-looks-like/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+last_modified_at: 2026-12-03
+last_reviewed: 2026-12-03
+robots: index,follow
+sitemap: true
 reading_time_minutes: 16
 migration_sequence: 2
 migration_date_decision: "No reliable original publication date was present; date records the 2026-07-17 integration."
 related_articles:
   - /blog/why-sap-teams-keep-solving-the-same-incidents/
   - /blog/why-sap-ams-costs-keep-growing-even-when-ticket-volumes-fall/
+reading_sections:
+  - {label: "1. Business service restoration", id: "1-business-service-restoration"}
+  - {label: "The role of the business process owner", id: "the-role-of-the-business-process-owner"}
+  - {label: "Metrics for a better operating model", id: "metrics-for-a-better-operating-model"}
+  - {label: "Practical AMS operating model checklist", id: "practical-ams-operating-model-checklist"}
+  - {label: "Product documentation", id: "sources-and-further-reading"}
 ---
-
-## On this page
-
-- [What is a ticket factory?](#what-is-a-ticket-factory)
-- [The ticket is not the business problem](#the-ticket-is-not-the-business-problem)
-- [Why the ticket factory model survives](#why-the-ticket-factory-model-survives)
-- [Closing demand is not the same as reducing demand](#closing-demand-is-not-the-same-as-reducing-demand)
-- [SAP AMS must manage a business system, not only an application](#sap-ams-must-manage-a-business-system-not-only-an-application)
-- [A better SAP AMS operating model](#a-better-sap-ams-operating-model)
-- [1. Business service restoration](#1-business-service-restoration)
-- [2. Problem elimination](#2-problem-elimination)
-- [3. Change reliability](#3-change-reliability)
-- [4. Operational knowledge](#4-operational-knowledge)
-- [5. Continuous process improvement](#5-continuous-process-improvement)
-- [Organize support around services and processes](#organize-support-around-services-and-processes)
-- [The role of the business process owner](#the-role-of-the-business-process-owner)
-- [The role of the AMS provider](#the-role-of-the-ams-provider)
-- [What an AMS governance meeting should discuss](#what-an-ams-governance-meeting-should-discuss)
-- [Metrics for a better operating model](#metrics-for-a-better-operating-model)
-- [Service restoration](#service-restoration)
-- [Reliability](#reliability)
-- [Improvement](#improvement)
-- [Knowledge and resilience](#knowledge-and-resilience)
-- [Automation in the new model](#automation-in-the-new-model)
-- [A practical transition from ticket factory to modern AMS](#a-practical-transition-from-ticket-factory-to-modern-ams)
-- [Questions managers should ask](#questions-managers-should-ask)
-- [SAP AMS should reduce the need for itself](#sap-ams-should-reduce-the-need-for-itself)
-- [Practical AMS operating model checklist](#practical-ams-operating-model-checklist)
-- [Sources and further reading](#sources-and-further-reading)
 
 Many SAP support organizations are managed like production lines.
 
@@ -834,14 +813,7 @@ Use this checklist to review the current support model:
 
 ## Sources and further reading
 
-SAP describes SAP Cloud ALM as a central solution covering implementation, operations and service. Its operations and business continuity scope includes business process performance, analytics, anomaly prediction, automated resolution support, transparent reporting and monitoring of SAP BTP applications and extensions.
 
-*Reviewed: July 2026. Product capabilities, usage rights and terminology can change. Product-specific decisions should be checked against the current SAP documentation.*
+- [SAP Cloud ALM for Operations](https://support.sap.com/en/alm/sap-cloud-alm/operations.html)
 
-## Continue exploring
-
-- [Why SAP Teams Keep Solving the Same Incidents](/blog/why-sap-teams-keep-solving-the-same-incidents/)
-- [Knowledge Atlas](/atlas/)
-- [SAP services](/services/)
-- Previous in the migration: [Why SAP Teams Keep Solving the Same Incidents](/blog/why-sap-teams-keep-solving-the-same-incidents/)
-- Next in the migration: [Why SAP AMS Costs Keep Growing Even When Ticket Volumes Fall](/blog/why-sap-ams-costs-keep-growing-even-when-ticket-volumes-fall/)
+*Product scope, July 2026. Product capabilities, usage rights and terminology can change. Product-specific decisions should be checked against the current SAP documentation.*

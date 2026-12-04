@@ -25,8 +25,8 @@ related:
 - /atlas/diagnostics/sap-authorization-diagnostics/
 robots: index,follow
 sitemap: true
+last_modified_at: 2026-12-03
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -44,17 +44,10 @@ sitemap: true
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>SAP AMS support</dd></div>
-      <div><dt>SAP area</dt><dd>Change and transport governance</dd></div>
-      <div><dt>Indexing</dt><dd>Index, reviewed</dd></div>
-    </dl>
-  </aside>
-
   <div class="note-body">
     <h2>First decide what kind of failure you have</h2>
     <p>A failed import, a wrong production result, an overwritten object, and an unapproved request in the queue are different problems. They may meet in STMS, but they should not be diagnosed as one generic “transport issue.”</p>
+    <p>Suppose a change works in QA but has no effect in production. Check the target’s import history for the request, its sequence and its return codes before requesting another transport. <a href="https://help.sap.com/docs/ABAP_PLATFORM_NEW/4a368c163b08418890a406d413933ba7/85b8e942db8911d2b449006094b9ea64.html">Reading the transport import history</a>.</p>
     <p>The first job is to reconstruct the change path: which request carried which objects, which requests depended on it, where each request was imported, in what order, with which return code, and what the release plan expected.</p>
 
     <h2>Separate technical import evidence from governance evidence</h2>
@@ -110,4 +103,13 @@ sitemap: true
     <h2>Boundaries</h2>
     <p>This page is a diagnostic frame, not a complete transport strategy or SAP Cloud ALM, Solution Manager, ChaRM, gCTS, or third-party release-management design. The exact controls depend on the landscape and delivery model.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>SAP AMS support</dd></div>
+      <div><dt>SAP area</dt><dd>Change and transport governance</dd></div>
+    </dl>
+    </details>
+  </aside>
 </article>

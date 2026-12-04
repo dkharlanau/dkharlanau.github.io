@@ -26,7 +26,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -43,14 +42,6 @@ sitemap: false
     <p class="note-subtitle">A first-pass structure for tracing blocked transactions back to customer, vendor, or Business Partner master data gaps.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Cross-process operations</dd></div>
-      <div><dt>SAP area</dt><dd>SD / MM / FI / BP / CVI</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <h2>Core idea</h2>
@@ -137,6 +128,15 @@ sitemap: false
 
     <p><em>This is not official SAP documentation and not a replacement for system-specific analysis.</em></p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Cross-process operations</dd></div>
+      <div><dt>SAP area</dt><dd>SD / MM / FI / BP / CVI</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related Atlas Pages</h2>

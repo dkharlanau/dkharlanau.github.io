@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/enterprise-context/decisions/po-change-impact/#knowledge",
   "url": "https://dkharlanau.github.io/labs/enterprise-context/decisions/po-change-impact/",
-  "title": "What Can Break After a Purchase Order Change? — SAP Procurement Decision Card",
+  "title": "What changes downstream when a purchase order changes?",
   "description": "A SAP Lead impact-analysis model for evaluating purchase order changes across approval, output, logistics, integration, receipt, invoice, and reconciliation.",
   "language": "en",
   "author": {
@@ -52,12 +52,12 @@
   "relationships": [
     {
       "type": "parent_context",
-      "title": "SAP Decision Cards — Enterprise Context Lab",
+      "title": "SAP decision cards for logistics and integration",
       "url": "/labs/enterprise-context/decisions/"
     },
     {
       "type": "same_domain",
-      "title": "Where Should Procurement Cost Ownership Live? — SAP Procurement Decision Card",
+      "title": "Who owns a purchase order’s account assignment?",
       "url": "/labs/enterprise-context/decisions/account-assignment-ownership/"
     },
     {
@@ -72,7 +72,7 @@
     },
     {
       "type": "integrates_with",
-      "title": "When Is an SAP Integration Retry Safe? — Decision Card",
+      "title": "When can an SAP integration message be retried?",
       "url": "/labs/enterprise-context/decisions/retry-idempotency/"
     },
     {

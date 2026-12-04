@@ -38,26 +38,25 @@ semantic_links:
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/enterprise-context/">Enterprise Context</a></li><li><a href="/labs/enterprise-context/procurement/">Procurement</a></li><li><a href="/labs/enterprise-context/procurement/suppliers/">Suppliers</a></li><li aria-current="page">Readiness</li></ol></nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Supplier cluster / payment readiness</p>
-      <h1>The payment run sees<br />the payable you created.</h1>
+
+      <h1>The payment run sees the payable you created.</h1>
       <p>Automatic payment processing does not repair a supplier invoice. It evaluates an AP item that already has an owner, amount, due date, payment controls and, where required, recipient bank data. When an invoice is missing from a proposal, the useful first question is not “what is wrong with the payment run?” but “what state did this payable reach before the run started?”</p>
       <a class="research-canvas__button" href="#readiness-map">Trace the payable <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Supplier readiness model">
-      <p>Readiness boundary</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Master</strong><small>Defaults and payment identity</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Item</strong><small>The posted AP state</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Proposal</strong><small>Selection starts here</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Readiness boundary</summary>
+      <div class="research-canvas__signal-line"><strong>Master</strong><small>Defaults and payment identity</small></div>
+      <div class="research-canvas__signal-line"><strong>Item</strong><small>The posted AP state</small></div>
+      <div class="research-canvas__signal-line"><strong>Proposal</strong><small>Selection starts here</small></div>
       <em>Master data supplies defaults. The posted line item is the evidence.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
     <span class="material-symbols-outlined" aria-hidden="true">account_tree</span>
     <p><strong>Keep the layers separate.</strong> In S/4HANA, the Business Partner is the central object, but supplier data still has different scopes. General BP data can hold bank details; the Supplier (Financial Accounting) role carries company-code accounting and payment data; the Supplier (Purchasing) role carries purchasing-organization data. A value that is correct for purchasing is not automatically the value that controls an AP payment.</p>
-    <a href="/labs/enterprise-context/business-partner/">Open Business Partner <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/enterprise-context/business-partner/">Open Business Partner</a>
   </section>
 
   <section class="research-canvas__inventory" id="readiness-map" data-reveal>
@@ -125,10 +124,10 @@ semantic_links:
       <p>Once the item is open, due, not validly blocked and compatible with an executable payment method, the next evidence belongs to the payment proposal. That is where run parameters, method selection, bank determination and proposal exceptions become the subject.</p>
     </header>
     <div class="research-route-list">
-      <a href="/labs/enterprise-context/procurement/suppliers/automatic-payments/"><span>01</span><strong>Item looks ready, but the proposal excludes it</strong><small>Move to the automatic-payment layer and inspect the run parameters and proposal evidence.</small><i class="material-symbols-outlined" aria-hidden="true">payments</i></a>
-      <a href="#readiness-map"><span>02</span><strong>Due date is unexpected</strong><small>Trace the item’s payment terms and baseline date before changing the next payment date in a run.</small><i class="material-symbols-outlined" aria-hidden="true">event</i></a>
-      <a href="#readiness-map"><span>03</span><strong>Payment block exists</strong><small>Find its origin. A Logistics Invoice Verification block is evidence about the invoice, not a reason to start with payment customizing.</small><i class="material-symbols-outlined" aria-hidden="true">block</i></a>
-      <a href="#readiness-map"><span>04</span><strong>Electronic method has no usable recipient bank data</strong><small>Check the supplier/BP bank information and payment-method requirements. House-bank ranking is a later, payer-side decision.</small><i class="material-symbols-outlined" aria-hidden="true">account_balance</i></a>
+      <a href="/labs/enterprise-context/procurement/suppliers/automatic-payments/"><strong>Item looks ready, but the proposal excludes it</strong><small>Move to the automatic-payment layer and inspect the run parameters and proposal evidence.</small><i class="material-symbols-outlined" aria-hidden="true">payments</i></a>
+      <a href="#readiness-map"><strong>Due date is unexpected</strong><small>Trace the item’s payment terms and baseline date before changing the next payment date in a run.</small><i class="material-symbols-outlined" aria-hidden="true">event</i></a>
+      <a href="#readiness-map"><strong>Payment block exists</strong><small>Find its origin. A Logistics Invoice Verification block is evidence about the invoice, not a reason to start with payment customizing.</small><i class="material-symbols-outlined" aria-hidden="true">block</i></a>
+      <a href="#readiness-map"><strong>Electronic method has no usable recipient bank data</strong><small>Check the supplier/BP bank information and payment-method requirements. House-bank ranking is a later, payer-side decision.</small><i class="material-symbols-outlined" aria-hidden="true">account_balance</i></a>
     </div>
   </section>
 

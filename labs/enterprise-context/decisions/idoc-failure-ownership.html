@@ -24,7 +24,7 @@ entity_mentions:
   - "sap-integration"
 semantic_links:
   - type: "parent_context"
-    title: "SAP Decision Cards — Enterprise Context Lab"
+    title: "SAP decision cards for logistics and integration"
     url: "/labs/enterprise-context/decisions/"
   - type: "integrates_with"
     title: "IDoc, API, or Event? — SAP Integration Decision Card"
@@ -33,13 +33,13 @@ semantic_links:
     title: "Who Owns a Warehouse Execution Mismatch? — SAP EWM Decision Card"
     url: "/labs/enterprise-context/decisions/ewm-execution-ownership/"
   - type: "same_domain"
-    title: "Where Should Master-Data Validation Live? — SAP Decision Card"
+    title: "Where should SAP master data validation run?"
     url: "/labs/enterprise-context/decisions/master-data-validation/"
   - type: "integrates_with"
-    title: "When Does SAP Integration Need Message Ordering? — Decision Card"
+    title: "When does SAP integration need message ordering?"
     url: "/labs/enterprise-context/decisions/ordering-sequence-guarantees/"
   - type: "same_domain"
-    title: "What Can Break After a Purchase Order Change? — SAP Procurement Decision Card"
+    title: "What changes downstream when a purchase order changes?"
     url: "/labs/enterprise-context/decisions/po-change-impact/"
 source_links:
   - title: "Monitor IDocs"
@@ -57,13 +57,13 @@ source_links:
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/enterprise-context/">Enterprise Context</a></li><li><a href="/labs/enterprise-context/decisions/">Decision Cards</a></li><li aria-current="page">IDoc failure ownership</li></ol></nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Decision Card / Integration Operations</p>
-      <h1>Who owns an<br />IDoc failure?</h1>
+
+      <h1>Who owns an IDoc failure?</h1>
       <p>“The IDoc failed” is not an ownership model. The useful question is which boundary failed, who can correct it, and who proves that the business process finished.</p>
     </div>
-    <div class="research-canvas__signal"><p>My default</p><div class="research-canvas__signal-line"><span>01</span><strong>Classify</strong><small>Find the failed boundary</small></div><div class="research-canvas__signal-line"><span>02</span><strong>Recover</strong><small>Assign the correcting team</small></div><div class="research-canvas__signal-line"><span>03</span><strong>Reconcile</strong><small>Prove business completion</small></div><em>Technical success is not the end state.</em></div>
+    <details class="research-canvas__signal lab-reference"><summary>Decision notes</summary><div class="research-canvas__signal-line"><strong>Classify</strong><small>Find the failed boundary</small></div><div class="research-canvas__signal-line"><strong>Recover</strong><small>Assign the correcting team</small></div><div class="research-canvas__signal-line"><strong>Reconcile</strong><small>Prove business completion</small></div><em>Technical success is not the end state.</em></details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal><span class="material-symbols-outlined" aria-hidden="true">rule</span><p><strong>Decision in one sentence:</strong> ownership should follow the failed boundary, but one process owner must remain accountable for end-to-end reconciliation so that a technically repaired IDoc does not become an invisible business gap.</p></section>
@@ -91,5 +91,5 @@ source_links:
 
   <section class="research-canvas__boundary" data-reveal><span class="material-symbols-outlined" aria-hidden="true">warning</span><p><strong>I reject the design when:</strong> ownership is based only on the technical component, replay is allowed without duplicate checks, monitoring stops at message status, or nobody reconciles the receiving business object.</p><p><strong>Operational rule:</strong> classify first, correct second, replay only when safe, then reconcile the business outcome. If the same pattern repeats, convert it into a problem record and remove the cause.</p></section>
 
-  <section class="research-canvas__inventory" data-reveal><header><p class="research-canvas__eyebrow">Evidence path</p><h2>Connect the incident to the wider operating model.</h2></header><div class="research-route-list"><a href="/labs/enterprise-context/integration-operations/"><span>01</span><strong>Integration operations</strong><small>Monitoring, recovery, replay, reconciliation, and support ownership.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a><a href="/labs/enterprise-context/integrations/"><span>02</span><strong>Integration architecture</strong><small>Contracts, interaction styles, interfaces, platforms, and architectural boundaries.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a><a href="/labs/enterprise-context/decisions/idoc-api-event/"><span>03</span><strong>IDoc, API, or event?</strong><small>Choose the interaction pattern before deciding how failures will be operated.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a></div></section>
+  <section class="research-canvas__inventory" data-reveal><header><p class="research-canvas__eyebrow">Evidence path</p><h2>Connect the incident to the wider operating model.</h2></header><div class="research-route-list"><a href="/labs/enterprise-context/integration-operations/"><strong>Integration operations</strong><small>Monitoring, recovery, replay, reconciliation, and support ownership.</small></a><a href="/labs/enterprise-context/integrations/"><strong>Integration architecture</strong><small>Contracts, interaction styles, interfaces, platforms, and architectural boundaries.</small></a><a href="/labs/enterprise-context/decisions/idoc-api-event/"><strong>IDoc, API, or event?</strong><small>Choose the interaction pattern before deciding how failures will be operated.</small></a></div></section>
 </div>

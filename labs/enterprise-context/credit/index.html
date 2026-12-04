@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "SAP Credit Management — Checks, Exposure and Release"
+title: "Credit checks in SAP S/4HANA"
 description: "A practical SAP S/4HANA Credit Management guide to credit accounts, segments, check rules, exposure, document blocks, rechecks, and release decisions."
 permalink: /labs/enterprise-context/credit/
 status: reviewed
@@ -34,23 +34,23 @@ entity_mentions:
   - "sap-integration"
 semantic_links:
   - type: "related_topic"
-    title: "Sales Billing — Enterprise Context Lab"
+    title: "Tracing a delivery into SAP billing"
     url: "/labs/enterprise-context/billing/"
   - type: "related_topic"
-    title: "SAP Business Partner — Roles, CVI and Organizational Data"
+    title: "Business Partner in SAP S/4HANA"
     url: "/labs/enterprise-context/business-partner/"
   - type: "related_topic"
-    title: "Sales Order Decision Map — Enterprise Context Lab"
+    title: "How an SAP sales order is processed"
     url: "/labs/enterprise-context/sales-order/"
   - type: "integrates_with"
-    title: "SAP DRF — Data Replication Framework"
+    title: "Replicating SAP master data with DRF"
     url: "/labs/enterprise-context/integrations/drf/"
-  - type: "diagnose_with"
-    title: "SAP Sales Diagnostic Casebook — Enterprise Context Lab"
-    url: "/labs/enterprise-context/sales-diagnostics/"
   - type: "parent_context"
-    title: "Labs — SAP Enterprise, Assurance, AI, Interview and Assessment"
+    title: "SAP and AI learning labs"
     url: "/labs/"
+  - type: "integrates_with"
+    title: "SAP decision cards for logistics and integration"
+    url: "/labs/enterprise-context/decisions/"
 source_links:
   - title: "Credit Check Process"
     url: "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/4e63bf186cc943be821bc0b8be3557a6.html"
@@ -86,11 +86,11 @@ source_links:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Enterprise Context Lab / Credit Management</p>
-      <h1>A credit block is the result of a policy decision, not just a low free limit.</h1>
-      <p>SAP Credit Management connects the sales document to the payer's credit data, the relevant credit segment, current exposure, and a configured checking rule. The useful question is therefore not simply “does the customer have enough limit?” but “which account was checked, with which rule, against which exposure, at which document event?”</p>
+
+      <h1>Credit checks in SAP S/4HANA</h1>
+      <p>A sales order can be blocked even when the customer appears to have credit available. Trace the payer, credit segment, exposure and checking rule that applied when the order was saved.</p>
       <a class="research-canvas__button" href="#credit-memory">Follow the decision <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
   </header>
@@ -101,7 +101,7 @@ source_links:
       <p><strong>Keep three things separate:</strong> the commercial document that triggers the check, the credit master data that defines policy, and the exposure that represents current financial commitment.</p>
       <p>Changing one of them can alter the result, but they are not interchangeable. Raising a limit does not repair a wrong payer, a wrong credit segment, stale exposure, or a failed overdue-item check.</p>
     </div>
-    <a href="/labs/enterprise-context/business-partner/">Review Business Partner structure <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/enterprise-context/business-partner/">Review Business Partner structure</a>
   </section>
 
   <section class="research-canvas__inventory" id="credit-assessment-recall" data-reveal>
@@ -218,9 +218,9 @@ source_links:
       <p>The sales order supplies the commercial event; Business Partner holds credit policy and segment data; SD and FI contribute exposure; the credit analyst owns the risk decision when a document is blocked. Keeping those boundaries visible makes both support and design conversations much clearer.</p>
     </header>
     <div class="research-route-list">
-      <a href="/labs/enterprise-context/sales-order/"><span>SD</span><strong>Sales Order</strong><small>See how partner, document, pricing, availability, and follow-on controls are determined before credit becomes one of the execution gates.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/labs/enterprise-context/business-partner/"><span>BP</span><strong>Business Partner</strong><small>Review the difference between shared BP identity, roles, organizational data, and process-specific extensions.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/labs/enterprise-context/billing/"><span>FI</span><strong>Billing and Receivables</strong><small>Follow how fulfillment becomes billing and then financial exposure after the sales-side commitment changes.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
+      <a href="/labs/enterprise-context/sales-order/"><span>SD</span><strong>Sales Order</strong><small>See how partner, document, pricing, availability, and follow-on controls are determined before credit becomes one of the execution gates.</small></a>
+      <a href="/labs/enterprise-context/business-partner/"><span>BP</span><strong>Business Partner</strong><small>Review the difference between shared BP identity, roles, organizational data, and process-specific extensions.</small></a>
+      <a href="/labs/enterprise-context/billing/"><span>FI</span><strong>Billing and Receivables</strong><small>Follow how fulfillment becomes billing and then financial exposure after the sales-side commitment changes.</small></a>
     </div>
   </section>
 

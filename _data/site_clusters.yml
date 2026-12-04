@@ -14,8 +14,8 @@ primary_navigation:
     url: /learn/
   - label: Library
     url: /knowledge/
-  - label: About
-    url: /about/
+  - label: CV
+    url: /cv/
 
 # Existing non-English header and supporting footer retain these reference destinations.
 fallback_navigation:
@@ -25,8 +25,8 @@ fallback_navigation:
     url: /labs/
   - label: Library
     url: /knowledge/
-  - label: About
-    url: /about/
+  - label: CV
+    url: /cv/
 
 clusters:
   profile:

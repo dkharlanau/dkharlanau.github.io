@@ -7,7 +7,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-09-03
+last_modified_at: 2026-12-03
 last_reviewed: 2026-09-03
 publication_wave: "sap-mdg-review-2026-09"
 review_method: "SAP S/4HANA 2025 FPS01 matching, Match Review, best-record and active-record consolidation primary sources + policy review"
@@ -30,18 +30,26 @@ source_links:
     url: "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d52de87aa0d4fb6a90924720a5b0549/866c1271ed9f49a382ce6ed93ddcb05c.html"
   - title: "Consolidation of Active Records"
     url: "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d52de87aa0d4fb6a90924720a5b0549/399dfaaa10204570a94f126c64f30718.html"
+lab_contents:
+  - {id: matching-policy, label: "Matching policy"}
+  - {id: evidence-hierarchy, label: "Evidence hierarchy"}
+  - {id: survivorship-rules, label: "Survivorship rules"}
+  - {id: manual-override, label: "Manual override"}
+  - {id: duplicate-strategy, label: "Duplicate strategy"}
+  - {id: metrics, label: "Metrics"}
+  - {id: machine-readable-model, label: "Machine-readable model"}
 # ai-discovery-managed:start
 primary_topic: "sap-mdg"
 ai_sidecar: "/ai/pages/labs--enterprise-context--mdg--consolidation--survivorship.json"
 semantic_links:
   - type: "parent_context"
-    title: "SAP MDG Consolidation & Golden Record — Enterprise Context Lab"
+    title: "Consolidation and the golden record in SAP MDG"
     url: "/labs/enterprise-context/mdg/consolidation/"
   - type: "parent_context"
     title: "SAP Master Data Governance — Enterprise Context Lab"
     url: "/labs/enterprise-context/mdg/"
   - type: "same_domain"
-    title: "Data, Master Data and Governance — Enterprise Context Lab"
+    title: "Data governance in SAP"
     url: "/labs/enterprise-context/data-governance/"
   - type: "same_domain"
     title: "SAP MDG Lead Assessment Drills — Enterprise Context Lab"
@@ -50,7 +58,7 @@ semantic_links:
     title: "SAP MDG Domain Engineering — Enterprise Context Lab"
     url: "/labs/enterprise-context/mdg/domains/"
   - type: "same_domain"
-    title: "SAP MDG Business Partner, Customer & Supplier — Enterprise Context Lab"
+    title: "Governing customers and suppliers in SAP MDG"
     url: "/labs/enterprise-context/mdg/domains/business-partner/"
 # ai-discovery-managed:end
 ---
@@ -58,12 +66,16 @@ semantic_links:
 
 Two decisions are often mixed together:
 
+{% include lab-contents.html %}
+
 ```text
 Matching     = Are these records probably the same real-world object?
 Survivorship = Which source/table/field value should become the best record?
 ```
 
 They need different rules and different evidence.
+
+For example, a supplier’s legal name may come from a registry while its delivery address comes from procurement. First check that both records represent the same supplier. Then choose the source for each field and record why its value should survive.
 
 ## Matching policy
 

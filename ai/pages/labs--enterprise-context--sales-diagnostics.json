@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/enterprise-context/sales-diagnostics/#knowledge",
   "url": "https://dkharlanau.github.io/labs/enterprise-context/sales-diagnostics/",
-  "title": "SAP Sales Diagnostic Casebook — Enterprise Context Lab",
-  "description": "A practical SAP Sales diagnostic casebook for finding the first wrong process state, proving ownership, and validating the fix across Sales, Billing, Logistics, and integrations.",
+  "title": "Tracing a failed SAP sales order",
+  "description": "Trace a failed sales order through SAP pricing, availability, delivery and billing. Start with one document and compare it with a working case.",
   "language": "en",
   "author": {
     "id": "https://dkharlanau.github.io/#dkharlanau",
@@ -56,33 +56,33 @@
   "relationships": [
     {
       "type": "related_topic",
-      "title": "SAP Sales Pricing Engine — Enterprise Context Lab",
+      "title": "How SAP determines a sales price",
       "url": "/labs/enterprise-context/pricing/"
     },
     {
       "type": "related_topic",
-      "title": "SAP ATP and aATP — Product Availability, Prioritization and Reconfirmation",
+      "title": "Availability checks in SAP S/4HANA",
       "url": "/labs/enterprise-context/atp/"
     },
     {
       "type": "related_topic",
-      "title": "SAP Automotive JIT / JIS — From Forecast to Sequenced Delivery",
+      "title": "SAP Automotive JIT and JIS delivery",
       "url": "/labs/enterprise-context/automotive-jit/"
     },
     {
       "type": "parent_context",
-      "title": "Labs — SAP Enterprise, Assurance, AI, Interview and Assessment",
+      "title": "SAP and AI learning labs",
       "url": "/labs/"
     },
     {
       "type": "integrates_with",
-      "title": "SAP DRF — Data Replication Framework",
-      "url": "/labs/enterprise-context/integrations/drf/"
+      "title": "SAP decision cards for logistics and integration",
+      "url": "/labs/enterprise-context/decisions/"
     },
     {
       "type": "integrates_with",
-      "title": "SAP Sales Integration Map — IDocs, APIs, Events and Handoffs",
-      "url": "/labs/enterprise-context/sales-processes/integrations/"
+      "title": "Replicating SAP master data with DRF",
+      "url": "/labs/enterprise-context/integrations/drf/"
     }
   ],
   "sources": [],

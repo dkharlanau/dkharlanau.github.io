@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP Product Portfolio"
-description: "A practical map of the current SAP product portfolio: how cloud ERP, line-of-business applications, data, AI, BTP, networks, and transformation products fit together."
+description: "See how SAP cloud ERP, line-of-business applications, BTP, AI and business networks fit together when choosing systems for a project."
 permalink: /atlas/sap/sap-product-portfolio/
 atlas_section: sap
 domain: SAP operations
@@ -31,7 +31,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -48,15 +47,6 @@ sitemap: false
     <p class="note-subtitle">A practical map of the SAP landscape: which products run the business, which extend it, and where the important system boundaries sit.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Scope</dt><dd>Current portfolio structure and major product families</dd></div>
-      <div><dt>Source</dt><dd>SAP public product pages and product documentation</dd></div>
-      <div><dt>Last synced</dt><dd>2026-09-23</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until product claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <h2>Read the portfolio as a landscape, not a shopping list</h2>
@@ -172,6 +162,16 @@ sitemap: false
     <h2>Verification limitations</h2>
     <p>This page is a landscape map, not a licensing catalog. SAP changes product names, packaging, commercial offers, and feature availability over time. Verify the exact product edition, release, region, license, and supported integration before using this page for a purchasing or implementation decision.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Scope</dt><dd>Current portfolio structure and major product families</dd></div>
+      <div><dt>Source</dt><dd>SAP public product pages and product documentation</dd></div>
+      <div><dt>Last synced</dt><dd>2026-09-23</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

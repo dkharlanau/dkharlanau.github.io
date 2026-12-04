@@ -38,7 +38,6 @@ related:
 robots: index,follow
 sitemap: true
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -55,14 +54,6 @@ sitemap: true
     <p class="note-subtitle">Separate lower operating cost from better-looking ticket reports.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Domain</dt><dd>Business operations</dd></div>
-      <div><dt>Type</dt><dd>decision framework</dd></div>
-      <div><dt>Reviewed</dt><dd>2026-07-25</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <h2>Core idea</h2>
@@ -194,6 +185,16 @@ sitemap: true
 
     <p>The wrong target is the cheapest support team. The right target is a landscape that needs less expensive intervention to stay stable.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Domain</dt><dd>Business operations</dd></div>
+      <div><dt>Type</dt><dd>decision framework</dd></div>
+      <div><dt>Reviewed</dt><dd>2026-07-25</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

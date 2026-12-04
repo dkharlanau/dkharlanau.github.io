@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Which SAP Logistics Decisions Should AI Not Own? — Decision Card"
+title: "Which SAP logistics decisions need human approval?"
 description: "A SAP Lead decision model for separating AI assistance from accountable logistics decisions, controls, and postings."
 permalink: /labs/enterprise-context/decisions/ai-logistics-boundary/
 status: reviewed
@@ -24,7 +24,7 @@ entity_mentions:
   - "ai-architecture"
 semantic_links:
   - type: "parent_context"
-    title: "SAP Decision Cards — Enterprise Context Lab"
+    title: "SAP decision cards for logistics and integration"
     url: "/labs/enterprise-context/decisions/"
   - type: "same_domain"
     title: "Where Should SAP Extension Logic Live? — Clean Core Decision Card"
@@ -33,13 +33,13 @@ semantic_links:
     title: "IDoc, API, or Event? — SAP Integration Decision Card"
     url: "/labs/enterprise-context/decisions/idoc-api-event/"
   - type: "same_domain"
-    title: "Where Should Master-Data Validation Live? — SAP Decision Card"
+    title: "Where should SAP master data validation run?"
     url: "/labs/enterprise-context/decisions/master-data-validation/"
   - type: "same_domain"
     title: "Where Should SAP Sales Pricing Logic Live? — Decision Card"
     url: "/labs/enterprise-context/decisions/pricing-ownership/"
   - type: "same_domain"
-    title: "Where Should Supplier Selection Logic Live? — SAP Procurement Decision Card"
+    title: "Who owns supplier selection in SAP procurement?"
     url: "/labs/enterprise-context/decisions/source-selection-ownership/"
 source_links:
   - title: "SAP Global AI Ethics Policy"
@@ -57,7 +57,7 @@ source_links:
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/enterprise-context/">Enterprise Context</a></li><li><a href="/labs/enterprise-context/decisions/">Decision Cards</a></li><li aria-current="page">AI logistics boundary</li></ol></nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal><div class="research-canvas__hero-copy"><p class="research-canvas__eyebrow">Decision Card / AI + Logistics</p><h1>Which logistics decisions<br />should AI not own?</h1><p>AI can reduce investigation and coordination work. That does not mean it should become the accountable owner of pricing, credit, inventory, postings, compliance, or irreversible process changes.</p></div><div class="research-canvas__signal"><p>My default</p><div class="research-canvas__signal-line"><span>READ</span><strong>Assist</strong><small>Find and summarise evidence</small></div><div class="research-canvas__signal-line"><span>THINK</span><strong>Propose</strong><small>Classify and recommend</small></div><div class="research-canvas__signal-line"><span>WRITE</span><strong>Control</strong><small>Gate consequential actions</small></div><em>Increase autonomy only with evidence, bounds, and recovery.</em></div></header>
+  <header class="research-canvas__hero lab-intro" data-reveal><div class="research-canvas__hero-copy"><h1>Which SAP logistics decisions need human approval?</h1><p>AI can reduce investigation and coordination work. That does not mean it should become the accountable owner of pricing, credit, inventory, postings, compliance, or irreversible process changes.</p></div><details class="research-canvas__signal lab-reference"><summary>Decision notes</summary><div class="research-canvas__signal-line"><span>READ</span><strong>Assist</strong><small>Find and summarise evidence</small></div><div class="research-canvas__signal-line"><span>THINK</span><strong>Propose</strong><small>Classify and recommend</small></div><div class="research-canvas__signal-line"><span>WRITE</span><strong>Control</strong><small>Gate consequential actions</small></div><em>Increase autonomy only with evidence, bounds, and recovery.</em></details></header>
 
   <section class="research-canvas__boundary" data-reveal><span class="material-symbols-outlined" aria-hidden="true">rule</span><p><strong>Decision in one sentence:</strong> let AI own low-risk evidence work first; require deterministic controls or accountable human approval for actions that create financial, inventory, legal, customer, or irreversible process consequences.</p></section>
 
@@ -78,14 +78,14 @@ source_links:
   </tbody></table></div></section>
 
   <section class="research-canvas__inventory" data-reveal><header><p class="research-canvas__eyebrow">Decision drivers</p><h2>Five gates before more autonomy.</h2></header><div class="research-route-list">
-    <a href="#boundary"><span>01</span><strong>Consequence</strong><small>Can the action move money, stock, legal responsibility, or customer commitment?</small><i class="material-symbols-outlined" aria-hidden="true">arrow_downward</i></a>
-    <a href="#boundary"><span>02</span><strong>Reversibility</strong><small>Can the result be safely undone or compensated?</small><i class="material-symbols-outlined" aria-hidden="true">arrow_downward</i></a>
-    <a href="#boundary"><span>03</span><strong>Determinism</strong><small>Can inputs and allowed outcomes be checked by rules outside the model?</small><i class="material-symbols-outlined" aria-hidden="true">arrow_downward</i></a>
-    <a href="#boundary"><span>04</span><strong>Authority</strong><small>Does the execution identity have only the minimum permissions needed?</small><i class="material-symbols-outlined" aria-hidden="true">arrow_downward</i></a>
-    <a href="#boundary"><span>05</span><strong>Proof</strong><small>Can the system verify the business state after the action, not only the tool response?</small><i class="material-symbols-outlined" aria-hidden="true">arrow_downward</i></a>
+    <a href="#boundary"><strong>Consequence</strong><small>Can the action move money, stock, legal responsibility, or customer commitment?</small><i class="material-symbols-outlined" aria-hidden="true">arrow_downward</i></a>
+    <a href="#boundary"><strong>Reversibility</strong><small>Can the result be safely undone or compensated?</small><i class="material-symbols-outlined" aria-hidden="true">arrow_downward</i></a>
+    <a href="#boundary"><strong>Determinism</strong><small>Can inputs and allowed outcomes be checked by rules outside the model?</small><i class="material-symbols-outlined" aria-hidden="true">arrow_downward</i></a>
+    <a href="#boundary"><strong>Authority</strong><small>Does the execution identity have only the minimum permissions needed?</small><i class="material-symbols-outlined" aria-hidden="true">arrow_downward</i></a>
+    <a href="#boundary"><strong>Proof</strong><small>Can the system verify the business state after the action, not only the tool response?</small><i class="material-symbols-outlined" aria-hidden="true">arrow_downward</i></a>
   </div></section>
 
   <section class="research-canvas__boundary" id="boundary" data-reveal><span class="material-symbols-outlined" aria-hidden="true">warning</span><p><strong>I increase autonomy when:</strong> the action is narrow and repeatable, source data is trusted, permissions are bounded, deterministic validation surrounds the model, the action is reversible or compensatable, and monitoring can prove the resulting business state.</p><p><strong>Authority rule:</strong> confidence is not authority. A model can be very confident and still lack permission to release a business control, change stock, or alter a customer commitment.</p><p><strong>Failure ownership:</strong> an AI agent is not an accountable business owner. Every automated action still needs an owning process, a technical execution identity, a recovery path, and a person or team authorised to accept the residual risk.</p></section>
 
-  <section class="research-canvas__inventory" data-reveal><header><p class="research-canvas__eyebrow">Scenario + evidence</p><h2>Use AI inside the operating model, not above it.</h2></header><div class="research-route-list"><a href="/labs/business-ai/"><span>BIZ</span><strong>Business AI</strong><small>Patterns, controls, outcomes, evidence, and failed or mixed cases.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a><a href="/labs/ai-ready/"><span>ARCH</span><strong>AI Ready Architecture</strong><small>Data, retrieval, tools, agents, evaluations, security, and production boundaries.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a><a href="/labs/enterprise-context/business-ai/agents/"><span>AGENT</span><strong>Enterprise Agent Architecture</strong><small>Identity, tools, permissions, interoperability, observability, and agent boundaries.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a><a href="/labs/assessment/cross-process/"><span>CASE</span><strong>AI logistics authority case</strong><small>An agent can change dates, replay an IDoc, and release a block. Decide which actions it may actually own.</small><i class="material-symbols-outlined" aria-hidden="true">school</i></a></div></section>
+  <section class="research-canvas__inventory" data-reveal><header><p class="research-canvas__eyebrow">Scenario + evidence</p><h2>Use AI inside the operating model, not above it.</h2></header><div class="research-route-list"><a href="/labs/business-ai/"><span>BIZ</span><strong>Business AI</strong><small>Patterns, controls, outcomes, evidence, and failed or mixed cases.</small></a><a href="/labs/ai-ready/"><span>ARCH</span><strong>AI Ready Architecture</strong><small>Data, retrieval, tools, agents, evaluations, security, and production boundaries.</small></a><a href="/labs/enterprise-context/business-ai/agents/"><span>AGENT</span><strong>Enterprise Agent Architecture</strong><small>Identity, tools, permissions, interoperability, observability, and agent boundaries.</small></a><a href="/labs/assessment/cross-process/"><span>CASE</span><strong>AI logistics authority case</strong><small>An agent can change dates, replay an IDoc, and release a block. Decide which actions it may actually own.</small><i class="material-symbols-outlined" aria-hidden="true">school</i></a></div></section>
 </div>

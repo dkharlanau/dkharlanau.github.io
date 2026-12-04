@@ -1,9 +1,9 @@
 ---
 layout: default
 title: "AI Tool Selection for Development"
-description: "Choose between Repomix, Claude Code, Codex, Cursor, Copilot, Aider, MCP, CodeRabbit, and similar tools based on task type, access level, autonomy, privacy risk, and validation depth."
+description: "Select an AI coding tool for one development task. Compare access, repository context, review effort and evidence from a representative change."
 permalink: /skill-hub/ai-assisted-development/ai-tool-selection-for-development/
-last_modified_at: 2026-06-13
+last_modified_at: 2026-12-03
 status: reviewed
 verified: true
 ---
@@ -25,6 +25,7 @@ verified: true
   <section>
     <h2>What this skill is for</h2>
     <p>This skill prevents tool-mismatch waste. It produces a documented tool choice with rationale for a specific development task, considering workflow fit, data exposure, expected output, and review requirements.</p>
+    <p>For example, give two coding tools the same failing test in a small repository. Compare the patches, the time you spend reviewing them and whether either tool needs extra access. <a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github">GitHub’s guide to Copilot tasks and review</a> describes one workflow you can use for the comparison.</p>
   </section>
 
   <section>

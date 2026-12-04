@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP IBP Integration Overview"
-description: "How SAP Integrated Business Planning exchanges time-series and order-based planning data with SAP S/4HANA, including current integration paths and monitoring boundaries."
+description: "Compare time-series and order-based data exchange between SAP IBP and SAP S/4HANA and identify where to monitor each handover."
 permalink: /atlas/sap/sap-ibp-integration-overview/
 atlas_section: sap
 domain: SAP operations
@@ -27,7 +27,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -44,14 +43,6 @@ sitemap: false
     <p class="note-subtitle">There is no single IBP-to-S/4 interface: the integration path depends on whether the planning process is time-series based or order based.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Planning to procurement</dd></div>
-      <div><dt>SAP area</dt><dd>MM / IBP / supply chain planning</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <p>The first question in an SAP IBP integration design is not “CPI or CIF?” It is <strong>what kind of planning data are we exchanging?</strong> SAP IBP supports several integration scenarios, and the right technical path depends on the planning model, source system, direction of transfer, and objects involved.</p>
@@ -99,6 +90,15 @@ sitemap: false
     <h2>Verification limitations</h2>
     <p>Supported objects, integration technologies, planning-area models, and licensing conditions change over time. The distinctions on this page were checked against current SAP IBP and SAP S/4HANA supply-chain integration documentation in September 2026; implementation details still need to be verified for the exact IBP release, S/4HANA release, planning area, and license.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Planning to procurement</dd></div>
+      <div><dt>SAP area</dt><dd>MM / IBP / supply chain planning</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related Atlas Pages</h2>

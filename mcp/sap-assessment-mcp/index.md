@@ -17,16 +17,15 @@ tags: [sap, assessment, mcp, ai-agents, machine-readable]
 <div class="research-canvas">
   <header class="research-canvas__hero" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">MCP / assessment practice</p>
-      <h1>Use the case corpus<br />without copying it.</h1>
-      <p>This local read-only server exposes committed SAP Lead assessment cases as MCP resources and deterministic tools. It uses stdio, has no runtime dependencies, and keeps private progress outside the server.</p>
+      <h1>SAP Assessment MCP</h1>
+      <p>This local server provides SAP Lead practice cases and deterministic tools over stdio. It reads the published case files and keeps practice progress on your computer.</p>
       <a class="research-canvas__button" href="#setup">Set up the server <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
     <div class="research-canvas__signal" aria-label="SAP Assessment MCP boundary">
       <p>Server boundary</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Read</strong><small>Committed public data</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Local</strong><small>stdio process</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>0</strong><small>SAP credentials</small></div>
+      <div class="research-canvas__signal-line"><strong>Read</strong><small>Committed public data</small></div>
+      <div class="research-canvas__signal-line"><strong>Local</strong><small>stdio process</small></div>
+      <div class="research-canvas__signal-line"><strong>0</strong><small>SAP credentials</small></div>
       <em>The server selects and exposes practice material. It does not own the assessment result.</em>
     </div>
   </header>
@@ -81,12 +80,12 @@ tags: [sap, assessment, mcp, ai-agents, machine-readable]
   <section class="research-canvas__method" data-reveal>
     <div><p class="research-canvas__eyebrow">Practice loop</p><h2>Keep the rubric hidden until the answer exists.</h2></div>
     <ol>
-      <li><span>01</span><strong>Select</strong><p>Search or build a practice set.</p></li>
-      <li><span>02</span><strong>Ask</strong><p>Present only the title and prompt for realistic practice.</p></li>
-      <li><span>03</span><strong>Answer</strong><p>Explain the business goal, ownership, flow, logic, boundary, proof, and trade-off.</p></li>
-      <li><span>04</span><strong>Reveal</strong><p>Compare the answer with expected points, follow-ups, and red flags.</p></li>
-      <li><span>05</span><strong>Study</strong><p>Open only the linked human routes that cover the weak area.</p></li>
-      <li><span>06</span><strong>Repeat</strong><p>Use another case to test whether the reasoning improved.</p></li>
+      <li><strong>Select</strong><p>Search or build a practice set.</p></li>
+      <li><strong>Ask</strong><p>Present only the title and prompt for realistic practice.</p></li>
+      <li><strong>Answer</strong><p>Explain the business goal, ownership, flow, logic, boundary, proof, and trade-off.</p></li>
+      <li><strong>Reveal</strong><p>Compare the answer with expected points, follow-ups, and red flags.</p></li>
+      <li><strong>Study</strong><p>Open only the linked human routes that cover the weak area.</p></li>
+      <li><strong>Repeat</strong><p>Use another case to test whether the reasoning improved.</p></li>
     </ol>
   </section>
 

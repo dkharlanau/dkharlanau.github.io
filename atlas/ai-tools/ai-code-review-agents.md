@@ -30,7 +30,6 @@ related:
   - /atlas/automation/agent-assisted-development-workflows/
   - /skill-hub/ai-assisted-development/ai-generated-code-review/
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -48,14 +47,6 @@ related:
   <p class="note-subtitle">AI reviewers are good at catching surface issues fast. They are not good at architecture, intent, or business logic. Use them as a first pass, not a final gate.</p>
   <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
 </header>
-
-<aside class="atlas-meta-panel">
-  <dl>
-    <div><dt>Domain</dt><dd>AI-assisted development</dd></div>
-    <div><dt>Type</dt><dd>workflow pattern</dd></div>
-    <div><dt>Last reviewed</dt><dd>2026-06-13</dd></div>
-  </dl>
-</aside>
 
 <div class="note-body">
 
@@ -169,6 +160,16 @@ related:
 <p>Primary sources: CodeRabbit documentation and changelog, GitHub Copilot code review documentation, public benchmark reporting. Benchmark scores vary by source and methodology; treat them as directional. No AI review tool replaces human judgment on architecture, intent, or accountability.</p>
 
 </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+    <div><dt>Domain</dt><dd>AI-assisted development</dd></div>
+    <div><dt>Type</dt><dd>workflow pattern</dd></div>
+    <div><dt>Last reviewed</dt><dd>2026-06-13</dd></div>
+  </dl>
+    </details>
+  </aside>
 
 {% include atlas/author-block.html %}
 {% include atlas/disclaimer.html %}

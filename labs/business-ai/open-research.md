@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Open Enterprise AI Research — ERP Evidence, Safety, and Readiness"
+title: "Open research on AI in ERP"
 description: "An open research programme for ERP and Enterprise AI covering evidence quality, agent safety, AI readiness, document benchmarks, and reproducible tests."
 permalink: /labs/business-ai/open-research/
 status: reviewed
@@ -32,22 +32,22 @@ semantic_links:
     title: "Business AI Lab — Processes, Patterns, Technologies, Evidence"
     url: "/labs/business-ai/"
   - type: "related_topic"
-    title: "AI Ready — Practical AI Architecture Lab"
+    title: "AI engineering and architecture"
     url: "/labs/ai-ready/"
   - type: "integrates_with"
-    title: "Enterprise Agent Architecture — Tools, Identity, Autonomy and Governance"
+    title: "Enterprise AI agents, tools and permissions"
     url: "/labs/enterprise-context/business-ai/agents/"
   - type: "related_topic"
     title: "Open Enterprise AI Pilots — ERP, Documents, Agents, and Controls"
     url: "/labs/business-ai/pilots/"
   - type: "related_topic"
-    title: "Document-to-ERP AI Pilot — From PDF to Controlled Transaction"
+    title: "From a supplier PDF to an ERP transaction"
     url: "/labs/business-ai/document-to-erp-ai/"
   - type: "related_topic"
-    title: "ERP Agent Gateway Pilot — Safe AI Tool Access to Enterprise Systems"
+    title: "Controlling access to ERP tools for AI agents"
     url: "/labs/business-ai/erp-agent-gateway/"
   - type: "same_domain"
-    title: "AI Governance and Data Boundaries — Ownership, Access, Action Risk and Validation"
+    title: "Data access and decision ownership in AI workflows"
     url: "/labs/business-ai/governance-data-boundaries/"
 # ai-discovery-managed:end
 ---
@@ -56,20 +56,18 @@ semantic_links:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Business AI / open research</p>
-      <h1>I would rather publish<br />a failed test than a perfect slide.</h1>
-      <p>Enterprise AI has enough promises. This programme is for the less glamorous part: checking claims, defining failure cases, building small benchmarks, and publishing what can and cannot be trusted.</p>
+      <h1>Open research on AI in ERP</h1>
+      <p>I use small tests to investigate where enterprise AI fails. One example follows a document from extraction to a proposed ERP transaction. The <a href="https://github.com/dkharlanau/dkharlanau.github.io/blob/main/_data/labs/business_ai/catalog.yml">case catalogue</a> records the sources behind the lab.</p>
       <a class="research-canvas__button" href="#research-tracks">Open the research tracks <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Research principles">
-      <p>Research rules</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Source</strong><small>Prefer primary evidence</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Test</strong><small>Make failure visible</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Share</strong><small>Publish reusable results</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Research rules</summary>
+      <div class="research-canvas__signal-line"><strong>Source</strong><small>Prefer primary evidence</small></div>
+      <div class="research-canvas__signal-line"><strong>Test</strong><small>Make failure visible</small></div>
+      <div class="research-canvas__signal-line"><strong>Share</strong><small>Publish reusable results</small></div>
       <em>No confidential production data is required. Synthetic examples are often better because anyone can repeat the test.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal aria-label="Research boundary">
@@ -146,10 +144,10 @@ semantic_links:
   <section class="research-canvas__method" data-reveal>
     <div><p class="research-canvas__eyebrow">Assessment output</p><h2>Readiness should end with a decision, not a score.</h2></div>
     <ol>
-      <li><span>01</span><strong>Ready for pilot</strong><p>The process has enough clarity, data, integration, and control to justify a limited experiment.</p></li>
-      <li><span>02</span><strong>Fix foundations first</strong><p>The main blockers are process, master data, interface, identity, or observability problems that AI would only hide.</p></li>
-      <li><span>03</span><strong>Assist, do not automate</strong><p>AI may help with retrieval, explanation, classification, or proposal generation, but transaction authority stays manual.</p></li>
-      <li><span>04</span><strong>Do not pursue</strong><p>The expected value is too small, the risk is too high, or a simpler deterministic solution solves the problem better.</p></li>
+      <li><strong>Ready for pilot</strong><p>The process has enough clarity, data, integration, and control to justify a limited experiment.</p></li>
+      <li><strong>Fix foundations first</strong><p>The main blockers are process, master data, interface, identity, or observability problems that AI would only hide.</p></li>
+      <li><strong>Assist, do not automate</strong><p>AI may help with retrieval, explanation, classification, or proposal generation, but transaction authority stays manual.</p></li>
+      <li><strong>Do not pursue</strong><p>The expected value is too small, the risk is too high, or a simpler deterministic solution solves the problem better.</p></li>
     </ol>
   </section>
 

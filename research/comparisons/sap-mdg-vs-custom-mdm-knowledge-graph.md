@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP MDG vs Custom MDM / Knowledge Graph Layer"
-description: "Central governance with SAP MDG versus decentralized knowledge graphs and custom master data management layers."
+description: "Compare approval, distribution and ownership when master data spans several enterprise systems."
 type: comparison
 status: draft
 date: 2026-06-07

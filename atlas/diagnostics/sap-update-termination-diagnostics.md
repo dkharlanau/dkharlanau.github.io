@@ -28,14 +28,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
-**Source:** Practical pattern derived from SAP support experience. Not yet verified against public SAP documentation.
-**Date checked:** 2026-06-13
-**Confidence:** medium
-**Related page/topic:** /atlas/diagnostics/sap-application-log-diagnostics/
-**Practical implication:** Use SM13 to identify the terminated update module and error text, then decide whether the fix is a data correction, a lock release, or a code change before retrying.
-**Tags:** sap-ams, update-termination, sm13, diagnostics
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -52,14 +44,6 @@ sitemap: false
     <p class="note-subtitle">A first-pass structure for finding why a V1 or V2 update request terminated and left follow-on posting incomplete.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>SAP AMS support</dd></div>
-      <div><dt>SAP area</dt><dd>Update requests / SM13</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until claims are verified against public SAP documentation.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <h2>Core idea</h2>
@@ -145,6 +129,20 @@ sitemap: false
       <li><a href="/atlas/diagnostics/sap-incident-triage-diagnostics/">SAP Incident Triage Diagnostics</a></li>
     </ul>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Sources and article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>SAP AMS support</dd></div>
+      <div><dt>SAP area</dt><dd>Update requests / SM13</dd></div>
+    </dl>
+    <p><strong>Source.</strong> Practical pattern derived from SAP support experience. Not yet verified against public SAP documentation.</p>
+    <p><strong>Date checked.</strong> 2026-06-13</p>
+    <p><strong>Confidence.</strong> medium</p>
+    <p><strong>Related reading.</strong> <a href="/atlas/diagnostics/sap-application-log-diagnostics/">sap application log diagnostics</a></p>
+    <p><strong>Practical implication.</strong> Use SM13 to identify the terminated update module and error text, then decide whether the fix is a data correction, a lock release, or a code change before retrying.</p>
+    </details>
+  </aside>
 
   {% include atlas/author-block.html %}
   {% include atlas/disclaimer.html %}

@@ -25,9 +25,9 @@ tags:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">SAP Procurement / Source of Supply</p>
+
       <h1>Source List: which sources may be used?</h1>
       <p>Supplier and Purchasing Info Record data can exist and still be unusable for a requirement. Source List adds time-dependent source eligibility for a material and plant and can mark sources as fixed or blocked.</p>
       <a class="research-canvas__button" href="#mental-model">Start with the mental model <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
@@ -193,20 +193,20 @@ tags:
 
   <section class="research-canvas__inventory" data-reveal>
     <header><p class="research-canvas__eyebrow">Runtime use</p><h2>Source determination combines several kinds of evidence.</h2><p>A source list can point toward a source, while source determination can also consider info records, quota arrangements, and outline agreements according to the scenario.</p></header>
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Requirement</h4><p>Start with material, plant, date, and procurement type.</p></div>
-      <div><span>02</span><h4>Eligibility</h4><p>Read the source list valid for the requirement date.</p></div>
-      <div><span>03</span><h4>Control</h4><p>Check fixed and blocked indicators and MRP relevance.</p></div>
-      <div><span>04</span><h4>Source detail</h4><p>Resolve supplier, info record, supplying plant, or agreement context.</p></div>
-      <div><span>05</span><h4>Document</h4><p>Verify which source was actually assigned to the requisition or purchase order.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Requirement</h3><p>Start with material, plant, date, and procurement type.</p></li>
+      <li><h3>Eligibility</h3><p>Read the source list valid for the requirement date.</p></li>
+      <li><h3>Control</h3><p>Check fixed and blocked indicators and MRP relevance.</p></li>
+      <li><h3>Source detail</h3><p>Resolve supplier, info record, supplying plant, or agreement context.</p></li>
+      <li><h3>Document</h3><p>Verify which source was actually assigned to the requisition or purchase order.</p></li>
+    </ol>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>
     <header><p class="research-canvas__eyebrow">Lead diagnosis</p><h2>Find the owning layer before changing data.</h2><p>A common failure is proving that a supplier exists but never proving that it is a valid source for this material, plant, and date.</p></header>
     <div class="ecg-diagnostic">
-      <div><h4>Start here</h4><p>Check material + plant → validity → source record → fixed/blocked/MRP flags → referenced source → resulting PR/PO.</p></div>
-      <div><h4>Do not jump here</h4><p>Do not assume the newest source-list record wins. The actual date, fixed or blocked state, and source-determination context matter.</p></div>
+      <div><h3>Start here</h3><p>Check material + plant → validity → source record → fixed/blocked/MRP flags → referenced source → resulting PR/PO.</p></div>
+      <div><h3>Do not jump here</h3><p>Do not assume the newest source-list record wins. The actual date, fixed or blocked state, and source-determination context matter.</p></div>
     </div>
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">record_voice_over</span>

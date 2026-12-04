@@ -1,89 +1,45 @@
 ---
 layout: default
-title: "AI Engineer Video Lessons — Applied AI Systems, Not Just Demos"
+title: "AI Engineering course | 22 practical lessons"
 description: "22 practical AI Engineer lessons on agent architecture, AI tools, data, RAG, graph engineering, cost, evaluation and SAP operations."
 permalink: /labs/ai-ready/video-lessons/
 status: draft
 verified: false
 robots: noindex,follow
 sitemap: false
-last_modified_at: 2026-11-22
+last_modified_at: 2026-12-03
 hide_global_cta: true
 tags: [ai, video-learning, agents, sap, architecture, security, evaluation, tools]
 career_impact: mapped
 career_skills: [ai-agents-mcp, ai-security, ai-evaluation]
 ---
 
-[AI Ready](/labs/ai-ready/) / Video Lessons
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/learn/">Learn</a></li><li aria-current="page">AI Engineering course</li></ol></nav>
 
-# AI Engineer: 22 Lessons to Build Better AI Systems
+# AI Engineering course
 
-**From an interesting talk to a decision you can defend and an experiment you can run.**
+The 22 lessons follow an AI agent from its first tool call to evaluation and production use. Each pairs a talk with a decision you can practise in an SAP project.
 
-*Curated from AI Engineer talks published in the 12 October–11 November 2026 window. Research cut-off: 11 November 2026.*
+<nav class="course-topics" aria-label="Course contents">
+  {% for module in site.data.ai_course.modules %}<a href="#{{ module.anchor }}">{{ module.title }}</a>{% endfor %}
+  <a href="#practical-lab-run-the-synthetic-evaluator">Python lab</a>
+</nav>
 
-An LLM can write an impressive answer. The engineering work starts when that answer must use the right data, preserve state, handle tool failures, respect permissions, and deliver a business result. These lessons focus on **practical agent use, tooling, evaluation, documentation and enterprise process design**.
-
-Each article is an original, B2-English interpretation of its source talk. It includes what the speaker reports, a practical explanation, a **synthetic SAP or engineering scenario**, a measurable exercise, and a question an architect should be able to defend. The articles are not transcripts and do not claim independent verification of vendor performance.
-
-## Want to build something now?
-
-Start with [**Tool Selection Playbook**](/labs/ai-ready/video-lessons/tool-selection-playbook/). It compares LangGraph, Phoenix, Braintrust, DSPy/GEPA, Neo4j GraphRAG, LiteLLM, vLLM, Standard Agents and reusable source-owned data tools. It includes three bounded experiments with cost, quality and risk decisions.
-
-A [dependency-free evaluation example](https://github.com/dkharlanau/dkharlanau.github.io/tree/main/labs/ai-ready/video-lessons/examples) shows how to score 12 synthetic SAP diagnostic outcomes. No production access is required.
-
-## November follow-up: AI engineering skills
-
-[**AI Engineering Skills to Practise and Retest**](/labs/ai-ready/video-lessons/ai-engineering-skills-refresh/) turns five talks into a working stack and a read-only SAP exercise. Compare the same tasks with an agent skill available and absent, inspect the tool receipts, and record when to keep, revise, or retire the skill. Sources checked 22 November 2026.
-
-## New tool study: OpenDashboards (22 November 2026)
-
-A separate practical lesson, inspired by [this OpenDashboards video](https://www.youtube.com/watch?v=ypLpjnnHSZw): [**Build AI-Generated Operational Dashboards with OpenDashboards**](/skill-hub/ai-assisted-analysis/ai-generated-dashboards-with-opendashboards/). Try the tool with eight synthetic SAP-style migration records, validate its counts with SQL, and decide whether the cloud boundary is acceptable. This is an additional Skill Hub study, not part of the 22-talk series below.
-
-## 1. Agent architecture and safe execution
-
-| Learn | The engineering decision |
-| --- | --- |
-| [**Standard Agents: Small Specialists, One Controlled System**](/labs/ai-ready/standard-agents/) | Can an agent be a portable specialist, and what must the runtime enforce? |
-| [**We Built Ten Agents. Then We Went Back to One**](/labs/ai-ready/video-lessons/agent-harness-rebuild/) | When does orchestration add more complexity than value? |
-| [**Your Subagents Are a Distributed System**](/labs/ai-ready/video-lessons/safe-multi-agent-handoffs/) | What if a worker times out after a write actually succeeded? |
-| [**Your AI Agent Used a Token. Who Actually Did the Work?**](/labs/ai-ready/video-lessons/agent-identity-delegation/) | Who requested the action, who executed it and who authorized it? |
-| [**A Skill File Is Not a Security Review**](/labs/ai-ready/video-lessons/agent-skills-supply-chain/) | What is the complete executable supply chain behind one instruction file? |
-| [**AI On-Call for SAP AMS**](/labs/ai-ready/video-lessons/ai-oncall-sap-ams/) | How can an agent earn higher autonomy without uncontrolled production actions? |
-| [**Your Self-Hosted LLM Must Learn to Say No**](/labs/ai-ready/video-lessons/llm-admission-control/) | When should the inference service admit, defer or reject an agent request? |
-| [**Not Every Agent Decision Needs a Language Model**](/labs/ai-ready/video-lessons/decision-models-before-llms/) | When do deterministic rules or narrow classifiers beat another LLM call? |
-
-## 2. Knowledge, retrieval, graphs and business data
-
-| Learn | The engineering decision |
-| --- | --- |
-| [**Documentation for Humans and Agents**](/labs/ai-ready/video-lessons/agent-first-documentation/) | How do short, useful docs serve people and retrieval without drifting? |
-| [**Fix Retrieval Before Buying a Smarter Model**](/labs/ai-ready/video-lessons/retrieval-before-model-upgrade/) | Is the problem missing evidence or poor model reasoning? |
-| [**Three Graphs Behind a Dependable Agent**](/labs/ai-ready/video-lessons/graph-engineering-execution-context/) | When should we model execution, context or procedure as a graph? |
-| [**One Changed Cell, One Defensible Decision**](/labs/ai-ready/video-lessons/evidence-for-every-data-cell/) | Can an AI explain a mass-data correction without applying it? |
-| [**Let Rules Prove Facts, AI Review Context, Humans Own Risk**](/labs/ai-ready/video-lessons/hybrid-ai-review-for-data-changes/) | Which data PR changes can safely pass without another human reviewer? |
-| [**AI Can Translate Code. Can It Preserve the Business Process?**](/labs/ai-ready/video-lessons/graph-first-legacy-modernization/) | What dependencies and parity tests are needed before legacy modernization? |
-
-## 3. Measure and improve the whole agent
-
-| Learn | The engineering decision |
-| --- | --- |
-| [**A Cheap Model Can Still Run an Expensive Agent**](/labs/ai-ready/video-lessons/agent-caching-task-economics/) | Are we measuring tokens per call or cost per accepted business result? |
-| [**Your Old Prompts May Be Slowing Down New Models**](/labs/ai-ready/video-lessons/modern-prompts-and-eval-hillclimbing/) | How do we remove prompt debt without overfitting an eval set? |
-| [**How Do You Evaluate an Answer with No Single Right Answer?**](/labs/ai-ready/video-lessons/evaluating-answers-with-no-ground-truth/) | How do experts calibrate an LLM judge before trusting its scores? |
-| [**Can an Agent Improve Itself Without Breaking Production?**](/labs/ai-ready/video-lessons/self-improving-agents-eval-gates/) | What stops a self-improvement loop from learning the wrong lesson? |
-
-## 4. Engineering productivity and real adoption
-
-| Learn | The engineering decision |
-| --- | --- |
-| [**Your PR Says Tests Passed. Show the Evidence.**](/labs/ai-ready/video-lessons/evidence-backed-ai-prs/) | What proof supports each generated change and its exact commit? |
-| [**The Agent Was Fine. The Platform Failed.**](/labs/ai-ready/video-lessons/agent-platform-beyond-model-harness/) | Who owns sandboxes, durable state, quotas and recovery? |
-| [**Stop Exposing Every API Method as an Agent Tool**](/labs/ai-ready/video-lessons/work-oriented-mcp-and-code-mode/) | Should an agent discover raw methods or use task-oriented tools and bounded code mode? |
-| [**The Code Is Correct. Is It the Right Change?**](/labs/ai-ready/video-lessons/product-intent-for-coding-agents/) | How do agents preserve product intent, decisions and historical lessons? |
-| [**One Consultant Gets Faster. Why Does the Team Still Work the Same?**](/labs/ai-ready/video-lessons/scaling-ai-beyond-the-power-user/) | How do AI practices improve end-to-end business flow, not only individual productivity? |
-
-**Count note:** The original Standard Agents guide is a prerequisite, not one of the 22 video-lesson pages above. The page catalog contains **22 new and previously prepared video lessons** (7 architecture + 6 data + 4 evaluation + 5 engineering/product), plus the Standard Agents prerequisite and a separate Tool Selection Playbook.
+{% assign lesson_base = '/labs/ai-ready/video-lessons/' %}
+{% for module in site.data.ai_course.modules %}
+<section class="course-module" aria-labelledby="{{ module.anchor }}">
+  <h2 id="{{ module.anchor }}">{{ module.title }}</h2>
+  {% if forloop.first %}<p class="course-prerequisite">New to agent runtimes? Read the <a href="/labs/ai-ready/standard-agents/" data-open-same-tab="true">Standard Agents primer</a>.</p>{% endif %}
+  <ul class="research-route-list research-route-list--directory" role="list">
+    {% assign module_lessons = site.data.ai_course.lessons | where: 'module', module.id %}
+    {% for lesson in module_lessons %}
+      {% assign lesson_url = lesson_base | append: lesson.slug | append: '/' %}
+      {% assign lesson_page = site.pages | where: 'url', lesson_url | first %}
+      <li><a href="{{ lesson_url | relative_url }}" data-open-same-tab="true"><strong>{{ lesson_page.title | escape }}</strong><small>{{ lesson.question | escape }}</small></a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}
 
 ## A four-week practice path
 
@@ -127,7 +83,15 @@ Before recommending technology, give five deliverables:
 
 **Defend the trade-off in B2 English:** “I would start with a read-only diagnostic workflow. If evidence gathering needs adaptive decisions, I would add a bounded agent. I would consider specialists only when independent permissions or domain ownership justify their coordination cost. Any production write would remain behind a separately authorized and auditable path.”
 
+## More practice
+
+- [Tool Selection Playbook](/labs/ai-ready/video-lessons/tool-selection-playbook/) compares tools for retrieval, tracing and evaluation across three experiments.
+- [AI Engineering Skills to Practise and Retest](/labs/ai-ready/video-lessons/ai-engineering-skills-refresh/) compares the same SAP tasks with a reusable skill enabled and disabled.
+- [Operational dashboards with OpenDashboards](/skill-hub/ai-assisted-analysis/ai-generated-dashboards-with-opendashboards/) uses eight synthetic migration records to test a generated dashboard against SQL. [Original video](https://www.youtube.com/watch?v=ypLpjnnHSZw)
+
 ## Editorial and source checks
+
+These lessons draw on AI Engineer talks published from 12 October to 11 November 2026. Each pairs an interpretation of the talk with a synthetic SAP or engineering scenario, an exercise and a question for discussion.
 
 This is a selective **October–November 2026 research archive** drawn from recent AI Engineer recordings and accompanying transcripts. It is not a complete list of the channel's uploads. Links to the speaker's talk or transcript live in every lesson.
 

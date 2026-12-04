@@ -25,7 +25,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -42,14 +41,6 @@ sitemap: false
     <p class="note-subtitle">A focused companion for one question: why did this Sales document fail its credit decision, and what evidence would justify a recheck or release?</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Primary study page</dt><dd><a href="/labs/enterprise-context/credit/">SAP Credit Management — Checks, Exposure and Release</a></dd></div>
-      <div><dt>Diagnostic unit</dt><dd>Document event → credit account/segment → policy → exposure → result → decision</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex. This page is for a blocked-document investigation, not a second Credit Management guide.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <h2>Find the first wrong input</h2>
@@ -92,6 +83,15 @@ sitemap: false
 
     <p class="disclaimer">This is not official SAP documentation and not a replacement for system-specific analysis or an authorized credit decision.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Primary study page</dt><dd><a href="/labs/enterprise-context/credit/">SAP Credit Management — Checks, Exposure and Release</a></dd></div>
+      <div><dt>Diagnostic unit</dt><dd>Document event → credit account/segment → policy → exposure → result → decision</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related diagnostics</h2>

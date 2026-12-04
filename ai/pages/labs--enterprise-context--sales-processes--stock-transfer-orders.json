@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/enterprise-context/sales-processes/stock-transfer-orders/#knowledge",
   "url": "https://dkharlanau.github.io/labs/enterprise-context/sales-processes/stock-transfer-orders/",
-  "title": "SAP Stock Transfer Orders — Intra-Company, Intercompany and Advanced STO",
-  "description": "A practical SAP S/4HANA STO guide covering intra-company, cross-company and Advanced Intercompany Stock Transfer with configuration, movements, billing and troubleshooting.",
+  "title": "Intra-company and intercompany stock transfers in SAP",
+  "description": "Trace stock transport orders within and between company codes. Follow the goods issue, stock in transit, goods receipt and billing where it applies.",
   "language": "en",
   "author": {
     "id": "https://dkharlanau.github.io/#dkharlanau",
@@ -52,17 +52,17 @@
   "relationships": [
     {
       "type": "parent_context",
-      "title": "SAP Sales Process Atlas — Standard, Special and Cross-Process Variants",
+      "title": "SAP sales processes and document flow",
       "url": "/labs/enterprise-context/sales-processes/"
     },
     {
       "type": "same_domain",
-      "title": "SAP Sales with External Procurement — Third-Party and Individual Purchase Order",
+      "title": "Third-party sales and individual purchase orders in SAP",
       "url": "/labs/enterprise-context/sales-processes/external-procurement/"
     },
     {
       "type": "same_domain",
-      "title": "SAP Intercompany Sales — Classical and Advanced Process Deep Dive",
+      "title": "Classical and advanced intercompany sales in SAP",
       "url": "/labs/enterprise-context/sales-processes/intercompany-sales/"
     },
     {
@@ -72,12 +72,12 @@
     },
     {
       "type": "same_domain",
-      "title": "SAP Customer Consignment — Fill-Up, Issue, Pick-Up and Return",
+      "title": "Customer consignment in SAP SD",
       "url": "/labs/enterprise-context/sales-processes/customer-consignment/"
     },
     {
       "type": "same_domain",
-      "title": "SAP Rush Order and Cash Sales — Immediate Sales Processes",
+      "title": "Rush orders and cash sales in SAP SD",
       "url": "/labs/enterprise-context/sales-processes/immediate-sales/"
     }
   ],

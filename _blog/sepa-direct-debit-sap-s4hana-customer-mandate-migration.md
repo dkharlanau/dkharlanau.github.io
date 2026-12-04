@@ -1,11 +1,11 @@
 ---
 layout: blog
-title: "SEPA Direct Debit in SAP S/4HANA: Customer Mandates and Migration"
-description: "A practical guide to SEPA customer mandates in SAP: how direct debit works, what a Business Partner must have, how to migrate mandates, and how to test."
+title: "Migrating SEPA customer mandates to SAP S/4HANA"
+description: "Check creditor details, mandate references and FI-AR open items when moving SEPA Direct Debit mandates to SAP S/4HANA. Includes a collection test."
 slug: sepa-direct-debit-sap-s4hana-customer-mandate-migration
 permalink: /blog/sepa-direct-debit-sap-s4hana-customer-mandate-migration/
 date: 2026-10-29
-last_modified_at: 2026-10-29
+last_modified_at: 2026-12-03
 author: "Dzmitryi Kharlanau"
 language: en
 category: "SAP master data"
@@ -16,25 +16,25 @@ tags:
   - sepa
   - data-migration
 canonical_url: https://dkharlanau.github.io/blog/sepa-direct-debit-sap-s4hana-customer-mandate-migration/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+last_reviewed: 2026-12-03
+robots: index,follow
+sitemap: true
 reading_time_minutes: 14
 related_articles:
   - /blog/the-hidden-operational-cost-of-poor-master-data-in-sap/
   - /blog/why-master-data-distribution-fails-even-when-every-interface-is-green/
+reading_sections:
+  - {label: "Customer, account and mandate", id: "a-customer-a-bank-account-and-a-mandate-are-different-objects"}
+  - {label: "Migration plan", id: "migration-plan-customers-already-exist-in-s4hana"}
+  - {label: "Reconciliation and a collection test", id: "step-7--reconcile-then-test-the-business-flow"}
+  - {label: "Cutover delta", id: "step-8--plan-the-cutover-delta"}
+  - {label: "Troubleshooting failed collections", id: "common-problems-and-how-to-narrow-them-down"}
+  - {label: "Sources and scope", id: "sources-and-scope"}
 ---
 
-A customer is already in SAP S/4HANA. Their address is correct. Their bank account is available. The finance team now asks: **“Have we migrated SEPA?”**
-
-It sounds like another customer master data field. It is not.
-
-If the company wants to collect money directly from that customer's bank account, it needs more than an IBAN. It needs a valid **SEPA Direct Debit mandate**: the customer's authorisation to collect payments.
-
-This difference is easy to miss during migration. A customer can be fully available for sales and invoicing, but still be unable to pay by direct debit.
-
-This guide explains what SEPA means, where the data lives in SAP, what needs to move to S/4HANA, and how to check that the result works. The focus is **incoming customer payments in FI-AR**, not supplier payments or an FI-CA implementation.
+A migrated customer can be ready for invoicing while direct debit still fails. Check the Business Partner’s bank details, the mandate reference and the creditor that will submit the collection. In FI-AR, those records must work together before an open invoice can be collected.
 
 ## First: SEPA is not one payment method
 

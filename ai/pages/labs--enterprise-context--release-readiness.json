@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/enterprise-context/release-readiness/#knowledge",
   "url": "https://dkharlanau.github.io/labs/enterprise-context/release-readiness/",
-  "title": "SAP S/4HANA 2025 Release Readiness Playbook",
+  "title": "Checking feature availability in SAP S/4HANA 2025",
   "description": "A practical SAP Lead playbook for checking whether an S/4HANA 2025 feature is released, supported, convertible, and safe to design around.",
   "language": "en",
   "author": {
@@ -59,23 +59,23 @@
   ],
   "relationships": [
     {
-      "type": "related_topic",
-      "title": "SAP Decision Cards — Enterprise Context Lab",
+      "type": "integrates_with",
+      "title": "SAP decision cards for logistics and integration",
       "url": "/labs/enterprise-context/decisions/"
     },
     {
       "type": "same_domain",
-      "title": "SAP Testing Strategy for S/4HANA Delivery",
+      "title": "Testing an SAP S/4HANA change",
       "url": "/labs/enterprise-context/testing/"
     },
     {
       "type": "same_domain",
-      "title": "SAP Performance and Technical Operations — Practical S/4HANA Troubleshooting",
+      "title": "Diagnosing performance in SAP S/4HANA",
       "url": "/labs/enterprise-context/performance/"
     },
     {
       "type": "parent_context",
-      "title": "Labs — SAP Enterprise, Assurance, AI, Interview and Assessment",
+      "title": "SAP and AI learning labs",
       "url": "/labs/"
     },
     {

@@ -4,9 +4,9 @@
     - /labs/enterprise-context/mdg/replication/
     - /labs/enterprise-context/mdg/interfaces/
     - /labs/enterprise-context/integrations/drf/
-  title: Delivered ≠ applied.
-  context: Twelve distinct records changed at the source. For this exercise, the outbound and delivered sets contain the same ten IDs, and the eight correct targets belong to that set.
-  scope: Synthetic case. Same observation window, distinct record IDs, nested populations. These counts are not production measurements.
+  title: Which records failed to replicate?
+  context: A source system changed 12 business partners overnight. Match their IDs across the outbound log, delivery receipts and the receiving system. Where does the trail stop?
+  scope: Synthetic example from one observation window. The ten delivered IDs match the outbound set. All eight correct target records belong to that set.
   stages:
     - {label: Source changed, value: '12', note: Expected record IDs}
     - {label: Outbound, value: '10', note: Payload evidence exists}
@@ -30,9 +30,9 @@
   topic: Availability / ATP
   routes:
     - /labs/enterprise-context/atp/
-  title: Stock is a quantity. A promise has a date.
-  context: A simplified exercise starts with 100 units on hand. Twenty are excluded from the exercise scope and fifty are already committed in the relevant window. A customer requests forty units.
-  scope: Synthetic arithmetic model, not the SAP ATP calculation. Actual scope, dates, receipts, demand and configuration must be checked in the system.
+  title: Can you promise 40 units?
+  context: A customer asks for 40 units. You have 100 on hand, but some are outside the check and others are already committed. What can you promise?
+  scope: Synthetic exercise using simplified quantities. A live SAP availability check also depends on dates, receipts, competing demand and configuration.
   stages:
     - {label: On hand, value: '100', note: Starting quantity}
     - {label: In scope, value: '80', note: 100 minus 20 excluded}
@@ -58,9 +58,9 @@
     - /labs/ai-ready/evals-reliability/
     - /labs/business-ai/implementation-readiness/
     - /labs/business-ai/model-selection/
-  title: Completion is only the first gate.
-  context: One synthetic evaluation run contains 100 tasks. Sixty finish, thirty-five of those pass the stated acceptance checks, and thirty-two of the accepted results need no further correction.
-  scope: Synthetic nested populations from one run. An acceptance result is conditional on the test criteria; no benchmark or vendor comparison is implied.
+  title: How many AI results were usable?
+  context: A team is deciding whether to expand an AI pilot. It ran the same workflow on 100 tasks and checked every completed result against its acceptance criteria.
+  scope: Synthetic exercise. Each group is a subset of the previous group. A result counts as usable when a reviewer can use it without corrections.
   stages:
     - {label: Tasks, value: '100', note: Fixed evaluation set}
     - {label: Completed, value: '60', note: Returned a result}
@@ -85,9 +85,9 @@
   topic: AMS diagnostics
   routes:
     - /labs/enterprise-context/integration-operations/
-  title: Count the repeat work. Then choose the intervention.
-  context: Forty synthetic incidents are assigned to mutually exclusive initial investigation groups. Twenty concern repeated process issues, twelve master-data errors and eight interface exceptions.
-  scope: Synthetic investigation groups, not confirmed causes. Counts alone do not represent severity, effort, business loss or automation value.
+  title: Which incidents would you tackle first?
+  context: A support team has time to investigate one recurring issue. It has grouped 40 incidents by the first place an analyst looked. What else would you need to choose?
+  scope: Synthetic example. Each incident appears in one group. The categories describe the initial investigation. Severity, effort and root cause need separate evidence.
   stages:
     - {label: All incidents, value: '40', note: One observation window}
     - {label: Process group, value: '20', note: 50% of the sample}

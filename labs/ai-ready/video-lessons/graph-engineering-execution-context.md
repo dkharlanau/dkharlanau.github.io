@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: course-lesson
 title: "Three Graphs Behind a Dependable Agent"
 description: "Three graphs for predictable agents: execution, context and procedure, with a synthetic SAP exception walkthrough."
 permalink: /labs/ai-ready/video-lessons/graph-engineering-execution-context/
@@ -13,8 +13,6 @@ tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
 career_skills: [ai-agents-mcp, integration-ownership, ai-retrieval]
 ---
-
-[AI Ready](/labs/ai-ready/) / [Video Lessons](/labs/ai-ready/video-lessons/)
 
 # Three Graphs Behind a Dependable Agent
 

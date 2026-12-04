@@ -29,8 +29,8 @@ related:
   - /atlas/data-quality/master-data-governance-failure-modes/
 robots: index,follow
 sitemap: true
+last_modified_at: 2026-12-03
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -48,17 +48,10 @@ sitemap: true
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Master data governance</dd></div>
-      <div><dt>SAP area</dt><dd>Vendor master / CVI / replication</dd></div>
-      <div><dt>Indexing</dt><dd>Index, reviewed</dd></div>
-    </dl>
-  </aside>
-
   <div class="note-body">
     <h2>Core idea</h2>
     <p>Vendor master replication moves supplier data through ALE, CVI, or MDG. The failures that matter most are missing purchasing organization or company code data, duplicate vendors in the target, and bank or tax details that differ between source and target. The diagnostic job is to separate replication model gaps from CVI synchronization gaps from key mapping gaps.</p>
+    <p>Suppose purchasing can find a supplier by name but cannot create a PO in a second purchasing organisation. Compare the supplier role, the organisational extension and the target key after replication. <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/25b46c8241fd4852bf7876d87bed8fd0.html">Business Partner approach to customer and supplier integration</a>.</p>
 
     <h2>Common symptoms</h2>
     <ul>
@@ -131,6 +124,15 @@ sitemap: true
 
     <p class="disclaimer">This is not official SAP documentation and not a replacement for system-specific analysis.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Master data governance</dd></div>
+      <div><dt>SAP area</dt><dd>Vendor master / CVI / replication</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related Atlas Pages</h2>

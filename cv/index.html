@@ -1,192 +1,49 @@
 ---
 layout: default
-title: "Curriculum Vitae — Dzmitryi Kharlanau | SAP O2C & Integration"
-description: "Full SAP O2C and integration CV with measurable outcomes, skills, certifications, and delivery references for Dzmitryi Kharlanau."
+title: "Dzmitryi Kharlanau — Lead SAP Consultant | CV"
+description: "Career history of Dzmitryi Kharlanau in logistics, data governance, integration and automation, spanning SAP S/4HANA, automotive supply and retail."
 permalink: /cv/
+last_modified_at: 2026-12-03
+professional_record: true
+hide_global_cta: true
+hide_site_share: true
 ---
-
-{%- assign resume = site.data.resume -%}
-{%- assign skills_primary = resume.skills | slice: 0, 24 -%}
-{%- assign primary_education = resume.education | first -%}
-
-<main class="cv-canvas">
-  <section class="section cv-canvas__hero" aria-labelledby="cv-title">
-    <div class="cv-canvas__copy">
-      <p class="cv-canvas__eyebrow">Professional record</p>
-      <h1 id="cv-title">SAP delivery record.</h1>
-      <p>Operations, logistics, master data, integration, and support work—with the source record kept visible.</p>
-      <div class="cv-canvas__actions">
-        <a href="#experience">Review experience <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
-        <a href="/about/">Open profile <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
-      </div>
+{% assign resume = site.data.resume %}
+{% assign skills_primary = resume.skills %}
+{% assign primary_education = resume.education | first %}
+<div class="pro-record">
+  <nav class="breadcrumbs pro-crumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">CV</li></ol></nav>
+  <header class="pro-profile">
+    <img src="{{ '/assets/img/DzmitryiKharlanau.webp' | relative_url }}" width="100" height="100" alt="" />
+    <div>
+      <h1 id="cv-title">{{ site.data.identity.name | escape }}</h1>
+      <p class="pro-role"><strong>{{ site.data.identity.role.title }}</strong> at {{ site.data.identity.role.organization }}</p>
+      <p class="pro-intro">My career started in SAP logistics. Automotive and retail projects brought me closer to the software and data behind each handoff. Today I lead SAP work, write ABAP and Python, and investigate how automation and AI can help teams handle recurring operational problems.</p>
+      <div class="pro-actions"><a class="btn btn--primary" href="{{ site.data.identity.profiles.linkedin }}" rel="me">Get in touch</a><a href="#experience">Career history</a></div>
     </div>
-    <dl class="cv-canvas__record" aria-label="Professional record summary">
-      <div><dt>Record owner</dt><dd>{{ resume.name }}</dd></div>
-      <div><dt>Current company</dt><dd><a href="https://www.epam.com" target="_blank" rel="noopener">EPAM Systems</a></dd></div>
-      <div><dt>Public profile</dt>{% if resume.contact.linkedin %}<dd><a href="{{ resume.contact.linkedin }}" target="_blank" rel="noopener">LinkedIn <span class="material-symbols-outlined" aria-hidden="true">north_east</span></a></dd>{% endif %}</div>
-      <div><dt>Source formats</dt><dd><a href="{{ '/ai/resume.yml' | relative_url }}" download>YAML</a><span aria-hidden="true"> · </span><a href="{{ '/ai/resume.json' | relative_url }}" download>JSON</a></dd></div>
-    </dl>
-  </section>
-
-{% if resume.summary %}
-<section class="section cv-canvas__section">
-  <div class="section-shell">
-    <header class="section-header">
-      <div class="section-header__meta">
-        <p class="cv-canvas__eyebrow">Operating scope</p>
-        <h2 class="section-header__title">Where the work sits</h2>
-      </div>
-    </header>
-    <div class="prose">
-      <p>{{ resume.summary }}</p>
-      <p>This public record stays specific about what can be shown. The recurring work sits at boundaries: process and logistics, master data and replication, SAP application logic and integration, support recovery and durable improvement.</p>
-    </div>
-  </div>
-</section>
-{% endif %}
-
-<section class="section cv-canvas__section">
-  <div class="section-shell">
-    <header class="section-header">
-      <div class="section-header__meta"><p class="cv-canvas__eyebrow">Working approach</p><h2 class="section-header__title">How the work is approached</h2></div>
-    </header>
-    <div class="evidence-grid">
-      <article class="evidence-card"><h3>Process-first diagnosis</h3><p>Trace an operational symptom through SD, MM, O2C, P2P, data, configuration, custom logic, and interfaces before assigning a root-cause label.</p></article>
-      <article class="evidence-card"><h3>Functional and technical translation</h3><p>Work across business, functional, ABAP, integration, and AMS teams without turning a handover into a loss of meaning.</p></article>
-      <article class="evidence-card"><h3>Operational memory</h3><p>Leave behind a decision, evidence checklist, runbook, or backlog item that helps the next person avoid rediscovering the same issue.</p></article>
-      <article class="evidence-card"><h3>Practical AI boundaries</h3><p>Use AI for retrieval, comparison, and drafting where it helps; keep business postings, approvals, and irreversible changes under deterministic and human control.</p></article>
-    </div>
-  </div>
-</section>
-
-<section class="section cv-canvas__section">
-  <div class="section-shell">
-    <header class="section-header"><div class="section-header__meta"><p class="cv-canvas__eyebrow">Delivery contexts</p><h2 class="section-header__title">Connected SAP problems across delivery work</h2></div></header>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="Delivery contexts and experience"><table><thead><tr><th>Period and context</th><th>Publicly evidenced focus</th><th>What that adds to delivery work</th></tr></thead><tbody>
-      <tr><td>2013 onward · SAP SD/MM foundation</td><td>SD/MM process configuration, integration scenarios, ABAP enhancements, debugging, testing, and delivery documentation.</td><td>Comfort with the full path from a business requirement to system behaviour and validation.</td></tr>
-      <tr><td>2016–2019 · Retail / AFS AMS</td><td>Pricing, delivery, stock handling, configuration, testing, and cross-process coordination.</td><td>Recognition that operational reliability depends on process flow, not isolated transactions.</td></tr>
-      <tr><td>2019–2025 · Automotive, SD, and ABAP</td><td>S/4HANA sales, delivery, billing, logistics enhancements, JIT processes, incident resolution, and cross-functional integrations.</td><td>Evidence-led problem solving in environments where timing, data, and interfaces matter as much as configuration.</td></tr>
-      <tr><td>2025 onward · AMS transformation</td><td>Logistics and data-flow stability across SD, MM, and MDG; data checks, migration work, recurring-issue prevention, AI/RAG, and knowledge engineering.</td><td>A stronger operating-model view: reduce rediscovery, clarify ownership, and protect the core while improving the edge.</td></tr>
-    </tbody></table></div>
-    <p class="notes">The public source includes overlapping current titles. They are retained below as separate entries rather than combined into a claim that the source does not support.</p>
-  </div>
-</section>
-
-{% if resume.experience %}
-<section class="section cv-canvas__section" id="experience">
-  <header class="section-heading">
-    <p class="cv-canvas__eyebrow">Chronology</p>
-    <h2 class="section-title">Experience record</h2>
   </header>
-  
-  <div class="resume-list editorial-feed">
-    {% for role in resume.experience %}
-    <article class="resume-item feed-item">
-      <div class="feed-item__side">
-        <p class="feed-item__date">
-          {% if role.start %}
-            {%- assign start_date = role.start -%}
-            {%- if start_date.size == 4 -%}{{ start_date }}{%- else -%}{{ start_date | append: '-01' | date: '%b %Y' }}{%- endif -%}
-          {% endif %}
-          –
-          {% if role.current %}Present{% elsif role.end %}
-            {%- assign end_date = role.end -%}
-            {%- if end_date.size == 4 -%}{{ end_date }}{%- else -%}{{ end_date | append: '-01' | date: '%b %Y' }}{%- endif -%}
-          {% else %}Previous{% endif %}
-        </p>
-      </div>
-      <div class="feed-item__main">
-        <h3 class="feed-item__title">{{ role.title }}</h3>
-        <p class="feed-item__subtitle">{% if role.url %}<a href="{{ role.url }}" target="_blank" rel="noopener">{{ role.company }}</a>{% else %}{{ role.company }}{% endif %}{% if role.location %} &middot; {{ role.location }}{% endif %}</p>
-        
-        {% if role.summary %}
-        <div class="feed-item__desc">
-          <p>{{ role.summary }}</p>
-        </div>
-        {% endif %}
-        
-        {% if role.highlights %}
-        <ul class="resume-highlights editorial-list">
-          {% for bullet in role.highlights %}
-          <li>{{ bullet }}</li>
-          {% endfor %}
-        </ul>
-        {% endif %}
-      </div>
-    </article>
-    {% endfor %}
+  <div class="pro-columns">
+    <section id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience</h2>
+      <ol class="pro-timeline">
+        <li><p class="pro-date">2025 – present</p><h3>EPAM Systems</h3><p class="pro-position">{{ site.data.identity.role.title }}</p><p>SAP logistics, master data governance and integration. I use ABAP and Python for migration checks and investigate recurring failures across SD, MM and downstream systems.</p></li>
+        <li><p class="pro-date">2019 – 2025</p><h3>abat</h3><p class="pro-position">SAP SD &amp; Automotive Consultant · ABAP Developer</p><p>Supported just-in-time supply in automotive plants and S/4HANA sales, delivery and billing. My work included logistics enhancements, interface diagnosis and ABAP debugging.</p></li>
+        <li><p class="pro-date">2016 – 2019</p><h3>EPAM Systems</h3><p class="pro-position">Senior SAP SD Consultant</p><p>Supported apparel and retail operations on SAP AFS, including pricing, stock handling, deliveries and cross-process testing.</p></li>
+        <li><p class="pro-date">2013 – 2014</p><h3>EPAM Systems</h3><p class="pro-position">SAP SD Consultant</p><p>Configured SD and MM processes, tested integration scenarios and worked on ABAP enhancements.</p></li>
+      </ol>
+    </section>
+    <aside class="pro-aside" aria-label="Education and professional references">
+      <h2>Education</h2>
+      <p><strong>BSc in Economic Informatics</strong><br/>Belarus State Economic University</p>
+      <a href="/education/">Education timeline →</a>
+      <h2>Selected work</h2>
+      <ul class="pro-links"><li><a href="/atlas/diagnostics/sap-idoc-status-diagnostics/">Tracing an SAP IDoc failure</a></li><li><a href="/ddd/">Designing decisions across systems</a></li><li><a href="/labs/ai-ready/evals-reliability/">Evaluating an AI workflow</a></li><li><a href="/publications/">Publications and original sources</a></li></ul>
+      <h2>Credentials</h2>
+      <p>SAP certifications in solution architecture, sourcing and sales.</p><a href="/certifications/">View credentials →</a>
+    </aside>
   </div>
-</section>
-{% endif %}
-
-<hr class="divider" />
-
-{% if resume.education %}
-<section class="section cv-canvas__section">
-  <div class="section-shell section-shell--flat">
-    <header class="section-header">
-      <div class="section-header__meta">
-        <p class="cv-canvas__eyebrow">Academics</p>
-        <h2 class="section-header__title">Education</h2>
-      </div>
-      <div class="section-header__actions">
-        <a class="link-arrow" href="{{ '/education/' | relative_url }}">View timeline</a>
-      </div>
-    </header>
-    <div class="resume-list">
-      {% for edu in resume.education %}
-      <div class="resume-item-simple">
-        <h3 class="h4">{{ edu.school }}{% if edu.degree %}, {{ edu.degree }}{% endif %}</h3>
-        <p class="meta">{{ edu.start }}{% if edu.end %} – {{ edu.end }}{% endif %}{% if edu.field %} &middot; {{ edu.field }}{% endif %}</p>
-        {% if edu.notes %}<p class="notes">{{ edu.notes }}</p>{% endif %}
-      </div>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-{% endif %}
-
-{% if skills_primary %}
-<section class="section cv-canvas__section">
-  <header class="section-heading">
-    <p class="cv-canvas__eyebrow">Capabilities</p>
-    <h2 class="section-title">Working domains</h2>
-  </header>
-  <ul class="pill-cloud">
-    {% for skill in skills_primary %}
-    <li class="pill">{{ skill }}</li>
-    {% endfor %}
-  </ul>
-</section>
-{% endif %}
-
-{% if resume.certifications %}
-<section class="section cv-canvas__section">
-  <div class="section-shell">
-    <header class="section-header">
-      <div class="section-header__meta">
-        <p class="cv-canvas__eyebrow">Credentials</p>
-        <h2 class="section-header__title">Selected sources</h2>
-      </div>
-      <div class="section-header__actions">
-        <a class="link-arrow" href="{{ '/education/' | relative_url }}">Browse all</a>
-      </div>
-    </header>
-    <div class="resume-list grid-two-col">
-      {% for cert in resume.certifications %}
-      <div class="cert-item">
-        <h3 class="h4">{{ cert.name }}</h3>
-        <p class="meta">{% if cert.issuer == "EPAM Systems" %}<a href="https://www.epam.com" target="_blank" rel="noopener">EPAM Systems</a>{% elsif cert.issuer %}{{ cert.issuer }}{% endif %}{% if cert.issued %} &middot; {{ cert.issued }}{% endif %}</p>
-        {% if cert.url %}<a class="link" href="{{ cert.url }}" target="_blank" rel="noopener">View cert</a>{% endif %}
-      </div>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-{% endif %}
-
-</main>
-
+  <nav class="pro-sources" aria-label="CV references"><a href="/CITATION/">Cite this profile</a><a href="/ai/resume.json" download>Download JSON</a><a href="/ai/resume.yml" download>Download YAML</a></nav>
+</div>
 
 {% assign same_as = resume.schema.sameAs %}
 {% assign knowledge_topics = skills_primary | slice: 0, 12 %}
@@ -196,7 +53,7 @@ permalink: /cv/
   "@type": "Person",
   "@id": "{{ '/' | absolute_url }}#dkharlanau",
   "name": {{ resume.name | jsonify }},
-  "jobTitle": {{ resume.headline | jsonify }},
+  "jobTitle": {{ site.data.identity.role.title | jsonify }},
   "url": {{ resume.contact.site | jsonify }},
   "image": {{ '/assets/img/DzmitryiKharlanau.png' | absolute_url | jsonify }},
   "worksFor": {
@@ -209,7 +66,7 @@ permalink: /cv/
   "contactPoint": [
     {
       "@type": "ContactPoint",
-      "contactType": "Business inquiries",
+      "contactType": "Professional correspondence",
       "url": {{ resume.contact.linkedin | jsonify }},
       "availableLanguage": ["English"]
     }

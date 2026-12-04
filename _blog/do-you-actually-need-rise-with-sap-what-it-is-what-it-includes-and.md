@@ -1,11 +1,11 @@
 ---
 layout: blog
-title: "Do You Actually Need RISE with SAP? What It Is, What It Includes, and Where Companies Get Trapped"
-description: "A practical framework for evaluating RISE with SAP across transformation intent, operating model, architecture, commercial boundaries, and exit."
+title: "What changes when you choose RISE with SAP?"
+description: "Compare what RISE with SAP includes with the responsibilities your team retains. Examine architecture, commercial boundaries and exit options."
 slug: do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and
 permalink: /blog/do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and/
 date: 2026-07-17
-last_modified_at: 2026-08-14
+last_modified_at: 2026-12-03
 author: "Dzmitryi Kharlanau"
 language: en
 category: "SAP solution architecture"
@@ -13,66 +13,26 @@ tags:
   - sap-solution-architecture
   - sap-architecture
 canonical_url: https://dkharlanau.github.io/blog/do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+last_reviewed: 2026-12-03
+robots: index,follow
+sitemap: true
 reading_time_minutes: 24
 migration_sequence: 39
 migration_date_decision: "No reliable original publication date was present; date records the 2026-07-17 integration."
 related_articles:
   - /blog/sap-pricing-explained-sales-procurement-rebates-cpq-contracts-and-the/
   - /blog/your-atp-is-not-a-stock-check-how-sap-aatp-gatp-ibp-allocation-and/
+reading_sections:
+  - {label: "What remains the customer’s responsibility?", id: "what-remains-the-customers-responsibility"}
+  - {label: "Where companies get trapped", id: "where-companies-get-trapped"}
+  - {label: "When RISE is likely to be rational", id: "when-rise-is-likely-to-be-rational"}
+  - {label: "RISE with SAP decision checklist", id: "rise-with-sap-decision-checklist"}
+  - {label: "Product documentation", id: "sources-and-further-reading"}
 ---
 
-## On this page
-
-- [What is RISE with SAP in 2026?](#what-is-rise-with-sap-in-2026)
-- [RISE with SAP is not the same as SAP S/4HANA](#rise-with-sap-is-not-the-same-as-sap-s-4hana)
-- [RISE with SAP is not the public cloud edition](#rise-with-sap-is-not-the-public-cloud-edition)
-- [What is normally included?](#what-is-normally-included)
-- [What does SAP manage?](#what-does-sap-manage)
-- [What remains the customer’s responsibility?](#what-remains-the-customer-s-responsibility)
-- [RISE does not replace an implementation partner](#rise-does-not-replace-an-implementation-partner)
-- [RISE does not automatically create a clean core](#rise-does-not-automatically-create-a-clean-core)
-- [RISE does not automatically produce business transformation](#rise-does-not-automatically-produce-business-transformation)
-- [Why companies choose RISE with SAP](#why-companies-choose-rise-with-sap)
-- [1. The company wants to exit infrastructure operations](#1-the-company-wants-to-exit-infrastructure-operations)
-- [2. The company wants one contractual lead for the ERP stack](#2-the-company-wants-one-contractual-lead-for-the-erp-stack)
-- [3. The company needs private-cloud flexibility](#3-the-company-needs-private-cloud-flexibility)
-- [4. The company wants to accelerate the move to S/4HANA](#4-the-company-wants-to-accelerate-the-move-to-s-4hana)
-- [5. The company accepts continuous lifecycle management](#5-the-company-accepts-continuous-lifecycle-management)
-- [6. The company wants closer access to SAP’s cloud innovation model](#6-the-company-wants-closer-access-to-sap-s-cloud-innovation-model)
-- [Where companies get trapped](#where-companies-get-trapped)
-- [Trap 1: Buying RISE before defining the target operating model](#trap-1-buying-rise-before-defining-the-target-operating-model)
-- [Trap 2: Assuming one contract means one operational team](#trap-2-assuming-one-contract-means-one-operational-team)
-- [Trap 3: Treating the package as unlimited](#trap-3-treating-the-package-as-unlimited)
-- [Trap 4: Comparing subscription cost only with hardware cost](#trap-4-comparing-subscription-cost-only-with-hardware-cost)
-- [Trap 5: Underestimating dual-run cost](#trap-5-underestimating-dual-run-cost)
-- [Trap 6: Believing SAP will own custom-code risk](#trap-6-believing-sap-will-own-custom-code-risk)
-- [Trap 7: Postponing integration analysis](#trap-7-postponing-integration-analysis)
-- [Trap 8: Misunderstanding the SLA](#trap-8-misunderstanding-the-sla)
-- [Trap 9: Assuming disaster recovery covers the complete process](#trap-9-assuming-disaster-recovery-covers-the-complete-process)
-- [Trap 10: Ignoring release and upgrade obligations](#trap-10-ignoring-release-and-upgrade-obligations)
-- [Trap 11: Assuming all innovations arrive automatically](#trap-11-assuming-all-innovations-arrive-automatically)
-- [Trap 12: Weak control over hyperscaler and location decisions](#trap-12-weak-control-over-hyperscaler-and-location-decisions)
-- [Trap 13: Losing internal SAP capability](#trap-13-losing-internal-sap-capability)
-- [Trap 14: Ignoring exit architecture](#trap-14-ignoring-exit-architecture)
-- [RISE versus other deployment choices](#rise-versus-other-deployment-choices)
-- [When RISE is likely to be rational](#when-rise-is-likely-to-be-rational)
-- [When RISE may be a poor fit](#when-rise-may-be-a-poor-fit)
-- [RISE may solve the wrong problem](#rise-may-solve-the-wrong-problem)
-- [A practical decision framework](#a-practical-decision-framework)
-- [1. Strategic case](#1-strategic-case)
-- [2. Operating-model case](#2-operating-model-case)
-- [3. Architecture case](#3-architecture-case)
-- [4. Commercial case](#4-commercial-case)
-- [5. Exit case](#5-exit-case)
-- [Questions to answer before signing](#questions-to-answer-before-signing)
-- [Build the TCO correctly](#build-the-tco-correctly)
-- [A realistic management conclusion](#a-realistic-management-conclusion)
-
-### My decision test
+## My decision test
 
 I would not start a RISE with SAP discussion with a hosting comparison. I would start with the operating problem the company is trying to solve: lifecycle risk, infrastructure ownership, transformation capacity, clean-core discipline, access to cloud innovation, or some combination of these. If the problem is not explicit, the commercial package becomes the architecture by accident.
 
@@ -1227,24 +1187,7 @@ The wrong decision is signing before the company understands what it is buying.
 
 ### Sources and further reading
 
-SAP currently defines RISE with SAP as a guided transformation journey for existing SAP ERP customers moving from on-premises ERP to SAP’s cloud-based Business Suite, supported by methodology, tools and expert guidance.
 
-SAP’s current RISE methodology uses the stages Discover, Prepare, Explore, Realize, Deploy and Run and includes fit-to-standard analysis, transformation planning, testing, deployment and continuous improvement.
+- [RISE with SAP](https://www.sap.com/products/erp/rise.html)
 
-SAP currently describes SAP Cloud ERP Private as a tailored-to-fit, SAP-managed private-cloud ERP for customers migrating existing ECC, SAP ERP or S/4HANA investments. SAP states that it supports deployment on hyperscaler, private-data-centre and sovereign-cloud options.
-
-SAP’s current Cloud ERP Private package is presented as combining business applications, transformation tools and services, optimization and extensibility applications, infrastructure, technical cloud services, cloud support and operational tooling.
-
-SAP describes Cloud ERP Private operations as covering managed infrastructure, operating system, SAP HANA database and application-level technical services, while also referring to shared responsibility for security, compliance and data protection.
-
-SAP’s Trust Center states that a cloud contract includes several contractual components, including the order form, cloud-service description, data-processing agreement, terms, support schedules and SLA documents. These documents define the actual commercial scope and service commitments.
-
-*Reviewed: July 2026. SAP product names, package composition, AI entitlements, commercial metrics and service descriptions can change. Any RISE decision must be validated against the current signed order form, service-description guides, support schedules, SLAs and responsibility documents.*
-
-## Continue exploring
-
-- [SAP Pricing Explained: Sales, Procurement, Rebates, CPQ, Contracts, and the Right Solution for Each Business Model](/blog/sap-pricing-explained-sales-procurement-rebates-cpq-contracts-and-the/)
-- [Knowledge Atlas](/atlas/)
-- [SAP services](/services/)
-- Previous in the migration: [How to Reduce Transportation Costs Without Destroying Delivery Reliability](/blog/how-to-reduce-transportation-costs-without-destroying-delivery/)
-- Next in the migration: [SAP Pricing Explained: Sales, Procurement, Rebates, CPQ, Contracts, and the Right Solution for Each Business Model](/blog/sap-pricing-explained-sales-procurement-rebates-cpq-contracts-and-the/)
+*Product scope, July 2026. SAP product names, package composition, AI entitlements, commercial metrics and service descriptions can change. Any RISE decision must be validated against the current signed order form, service-description guides, support schedules, SLAs and responsibility documents.*

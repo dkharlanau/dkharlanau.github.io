@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/enterprise-context/atp/#knowledge",
   "url": "https://dkharlanau.github.io/labs/enterprise-context/atp/",
-  "title": "SAP ATP and aATP — Product Availability, Prioritization and Reconfirmation",
-  "description": "A practical SAP S/4HANA guide to classic ATP and advanced ATP: control chain, scope of check, confirmations, Product Allocation, Supply Protection, Backorder Processing, alternatives and troubleshooting.",
+  "title": "Availability checks in SAP S/4HANA",
+  "description": "Trace an SAP availability check for one order item. Compare the checking rule, stock and requirements behind the confirmed date and quantity.",
   "language": "en",
   "author": {
     "id": "https://dkharlanau.github.io/#dkharlanau",
@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-09-23",
-    "last_modified_at": "2026-10-01",
+    "last_modified_at": "2026-12-03",
     "evidence_review_mode": null,
     "publication_wave": "logistics-search-wave-01",
     "date_published": null,
-    "content_updated_at": "2026-10-01",
+    "content_updated_at": "2026-12-03",
     "last_reviewed_at": "2026-09-23",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-10-01"
+    "significant_lastmod": "2026-12-03"
   },
   "search": {
     "intent": "SAP ATP vs aATP availability check product confirmation",
@@ -57,32 +57,32 @@
   "relationships": [
     {
       "type": "used_by",
-      "title": "Sales Order Decision Map — Enterprise Context Lab",
+      "title": "How an SAP sales order is processed",
       "url": "/labs/enterprise-context/sales-order/"
     },
     {
       "type": "integrates_with",
-      "title": "Production Planning & Execution — Enterprise Context Lab",
+      "title": "Production planning and execution in SAP S/4HANA",
       "url": "/labs/enterprise-context/production/"
     },
     {
       "type": "integrates_with",
-      "title": "Inventory Management — Enterprise Context Lab",
+      "title": "Inventory movements and stock in SAP S/4HANA",
       "url": "/labs/enterprise-context/inventory-management/"
     },
     {
       "type": "diagnose_with",
-      "title": "SAP Sales Diagnostic Casebook — Enterprise Context Lab",
+      "title": "Tracing a failed SAP sales order",
       "url": "/labs/enterprise-context/sales-diagnostics/"
     },
     {
       "type": "related_topic",
-      "title": "Who Should Own Scarce-Supply Priority in aATP? — Decision Card",
+      "title": "Who sets supply priorities in SAP aATP?",
       "url": "/labs/enterprise-context/decisions/aatp-prioritization/"
     },
     {
       "type": "related_topic",
-      "title": "Sales Billing — Enterprise Context Lab",
+      "title": "Tracing a delivery into SAP billing",
       "url": "/labs/enterprise-context/billing/"
     }
   ],

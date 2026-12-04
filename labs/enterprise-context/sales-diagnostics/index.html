@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "SAP Sales Diagnostic Casebook — Enterprise Context Lab"
-description: "A practical SAP Sales diagnostic casebook for finding the first wrong process state, proving ownership, and validating the fix across Sales, Billing, Logistics, and integrations."
+title: "Tracing a failed SAP sales order"
+description: "Trace a failed sales order through SAP pricing, availability, delivery and billing. Start with one document and compare it with a working case."
 permalink: /labs/enterprise-context/sales-diagnostics/
 status: reviewed
 verified: true
@@ -28,23 +28,23 @@ entity_mentions:
   - "sap-billing"
 semantic_links:
   - type: "related_topic"
-    title: "SAP Sales Pricing Engine — Enterprise Context Lab"
+    title: "How SAP determines a sales price"
     url: "/labs/enterprise-context/pricing/"
   - type: "related_topic"
-    title: "SAP ATP and aATP — Product Availability, Prioritization and Reconfirmation"
+    title: "Availability checks in SAP S/4HANA"
     url: "/labs/enterprise-context/atp/"
   - type: "related_topic"
-    title: "SAP Automotive JIT / JIS — From Forecast to Sequenced Delivery"
+    title: "SAP Automotive JIT and JIS delivery"
     url: "/labs/enterprise-context/automotive-jit/"
   - type: "parent_context"
-    title: "Labs — SAP Enterprise, Assurance, AI, Interview and Assessment"
+    title: "SAP and AI learning labs"
     url: "/labs/"
   - type: "integrates_with"
-    title: "SAP DRF — Data Replication Framework"
-    url: "/labs/enterprise-context/integrations/drf/"
+    title: "SAP decision cards for logistics and integration"
+    url: "/labs/enterprise-context/decisions/"
   - type: "integrates_with"
-    title: "SAP Sales Integration Map — IDocs, APIs, Events and Handoffs"
-    url: "/labs/enterprise-context/sales-processes/integrations/"
+    title: "Replicating SAP master data with DRF"
+    url: "/labs/enterprise-context/integrations/drf/"
 # ai-discovery-managed:end
 ---
 {% assign graph = site.data.labs.enterprise_context.graphs.sales_diagnostic_casebook %}
@@ -54,26 +54,20 @@ semantic_links:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Sales / Diagnostic Casebook</p>
-      <h1>Find the first wrong state.<br />Then prove the owner.</h1>
-      <p>{{ graph.summary }} The goal is not to list every possible cause. It is to find the first point where the actual process differs from the expected process, then move the investigation to the right owner.</p>
+
+      <h1>Tracing a failed SAP sales order</h1>
+      <p>Find the first document where the result differs from the order. Its status, references and partner data identify the next check.</p>
       <a class="research-canvas__button" href="#diagnostic-cases">Open cases <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Sales diagnostic inventory">
-      <p>Reasoning layer</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ graph.diagnostic_cases | size }}</strong><small>Diagnostic cases</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ graph.assessment_drills | size }}</strong><small>Assessment drills</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>{{ graph.case_design_rules | size }}</strong><small>Reasoning rules</small></div>
-      <em>{{ graph.memory_path }}</em>
-    </div>
+
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
     <span class="material-symbols-outlined" aria-hidden="true">account_tree</span>
     <p><strong>Boundary:</strong> this casebook is authored diagnostic reasoning. SAP sources anchor product behavior and release-sensitive limits. A case is not a replacement for system evidence.</p>
-    <a href="/labs/enterprise-context/data/sales-diagnostic-casebook.json">Open casebook JSON <span class="material-symbols-outlined" aria-hidden="true">data_object</span></a>
+    <a href="/labs/enterprise-context/data/sales-diagnostic-casebook.json">Sales Diagnostic Casebook (JSON)</a>
   </section>
 
   <section class="research-canvas__inventory" id="sales-diagnostics-assessment-recall" data-reveal>
@@ -212,24 +206,24 @@ semantic_links:
           <p><strong>Boundary.</strong> {{ case.boundary }}</p>
           <p><strong>Business impact.</strong> {{ case.business_impact }}</p>
 
-          <h4>Observable symptoms</h4>
+          <h3>Observable symptoms</h3>
           <ul>{% for item in case.symptoms %}<li>{{ item }}</li>{% endfor %}</ul>
 
-          <h4>Diagnostic path</h4>
+          <h3>Diagnostic path</h3>
           <div class="research-route-list">
             {% for step in case.diagnostic_path %}
             <a href="#"><span>{{ step.order }}</span><strong>{{ step.check }}</strong><small>Evidence: {{ step.evidence }} · Decision: {{ step.decision }}</small><i class="material-symbols-outlined" aria-hidden="true">troubleshoot</i></a>
             {% endfor %}
           </div>
 
-          <h4>Competing failure modes</h4>
+          <h3>Competing failure modes</h3>
           <div class="ecg-determination-list">
             {% for failure in case.failure_modes %}
             <article class="ecg-determination-card"><div class="ecg-determination-card__index">{{ forloop.index }}</div><div class="ecg-determination-card__copy"><h3>{{ failure.cause }}</h3><p>{{ failure.discriminator }}</p><small>Owner: {{ failure.owner }}</small></div></article>
             {% endfor %}
           </div>
 
-          <h4>Handoff package</h4>
+          <h3>Handoff package</h3>
           <p><strong>Primary owner.</strong> {{ case.handoff.primary_owner }}</p>
           <ul>{% for item in case.handoff.evidence_package %}<li>{{ item }}</li>{% endfor %}</ul>
           <p><strong>Proof of fix.</strong> {{ case.handoff.proof_of_fix }}</p>

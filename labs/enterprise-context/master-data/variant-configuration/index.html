@@ -30,19 +30,18 @@ tags:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">SAP Sales / Logistics / Master Data / MD.SD.VC</p>
+
       <h1>Variant Configuration</h1>
       <p>Variant Configuration lets one configurable product represent many valid product combinations. The customer chooses or receives characteristic values, the model checks the rules, and SAP turns the configuration into executable consequences: price, BOM components, routing operations, planning, procurement and production.</p>
       <a class="research-canvas__button" href="#runtime">Follow the runtime path <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal">
-      <p>Object profile</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>MD.SD.VC</strong><small>Catalogue ID</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>cross-process product model</strong><small>Data class</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Object reference</summary>
+      <div class="research-canvas__signal-line"><strong>MD.SD.VC</strong><small>Catalogue ID</small></div>
+      <div class="research-canvas__signal-line"><strong>cross-process product model</strong><small>Data class</small></div>
       <em>Configurable product, class type 300, characteristics, profile, dependencies, product structure and configuration instances.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__inventory" data-reveal>
@@ -153,16 +152,16 @@ tags:
       <p>Starting with dependencies before the product semantics are stable usually creates a model that is difficult to test and maintain.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Create the configurable product</h4><p>Set the material as configurable and maintain the Sales, plant and planning views required by the target process. Standard <code>KMAT</code> is common, but other material types can be configurable when the material type and classification settings allow it.</p></div>
-      <div><span>02</span><h4>Design characteristics</h4><p>Create characteristics with clear values, ranges and units. Decide which values are entered by the user, defaulted, derived or hidden from the commercial UI.</p></div>
-      <div><span>03</span><h4>Create the variant class</h4><p>Group the characteristics in class type <code>300</code> and assign the configurable material. The class describes the configuration vocabulary.</p></div>
-      <div><span>04</span><h4>Create the configuration profile</h4><p>Assign the class and define how configuration should run: engine mode, process, BOM explosion, profile priority and other scenario-specific settings.</p></div>
-      <div><span>05</span><h4>Build the product structure</h4><p>Create a super BOM and, where production needs it, a super routing. Include all variant and non-variant components or operations that can be required.</p></div>
-      <div><span>06</span><h4>Add dependencies</h4><p>Restrict impossible choices, derive values and select the correct components or operations. Keep rules explainable and avoid duplicating the same business rule in many local objects.</p></div>
-      <div><span>07</span><h4>Add pricing and planning behavior</h4><p>Map configuration values to variant condition keys where price changes by option, and select the planning strategy and requirements behavior that fit MTO, MTS or procurement.</p></div>
-      <div><span>08</span><h4>Simulate before business use</h4><p>Test valid and invalid combinations, BOM and routing results, pricing, material-variant matching and downstream planning. Classic LO-VC can use tools such as <code>CU50</code>; AVC provides its own simulation environment.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Create the configurable product</h3><p>Set the material as configurable and maintain the Sales, plant and planning views required by the target process. Standard <code>KMAT</code> is common, but other material types can be configurable when the material type and classification settings allow it.</p></li>
+      <li><h3>Design characteristics</h3><p>Create characteristics with clear values, ranges and units. Decide which values are entered by the user, defaulted, derived or hidden from the commercial UI.</p></li>
+      <li><h3>Create the variant class</h3><p>Group the characteristics in class type <code>300</code> and assign the configurable material. The class describes the configuration vocabulary.</p></li>
+      <li><h3>Create the configuration profile</h3><p>Assign the class and define how configuration should run: engine mode, process, BOM explosion, profile priority and other scenario-specific settings.</p></li>
+      <li><h3>Build the product structure</h3><p>Create a super BOM and, where production needs it, a super routing. Include all variant and non-variant components or operations that can be required.</p></li>
+      <li><h3>Add dependencies</h3><p>Restrict impossible choices, derive values and select the correct components or operations. Keep rules explainable and avoid duplicating the same business rule in many local objects.</p></li>
+      <li><h3>Add pricing and planning behavior</h3><p>Map configuration values to variant condition keys where price changes by option, and select the planning strategy and requirements behavior that fit MTO, MTS or procurement.</p></li>
+      <li><h3>Simulate before business use</h3><p>Test valid and invalid combinations, BOM and routing results, pricing, material-variant matching and downstream planning. Classic LO-VC can use tools such as <code>CU50</code>; AVC provides its own simulation environment.</p></li>
+    </ol>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>
@@ -230,13 +229,13 @@ tags:
       <p>A super BOM contains components used by all variants and components used only by some variants. A super routing follows the same idea for operations. Object dependencies turn the full superset into the structure needed for one configuration.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Interactive configuration</h4><p>The customer or sales user selects the product values.</p></div>
-      <div><span>02</span><h4>High-level rules</h4><p>Preconditions, procedures and constraints validate or derive characteristic values.</p></div>
-      <div><span>03</span><h4>BOM explosion</h4><p>Selection conditions determine which variant components survive the explosion.</p></div>
-      <div><span>04</span><h4>Routing selection</h4><p>Operations and resources required by the chosen variant are selected.</p></div>
-      <div><span>05</span><h4>Planning and execution</h4><p>MRP and production consume the selected structure according to the planning scenario.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Interactive configuration</h3><p>The customer or sales user selects the product values.</p></li>
+      <li><h3>High-level rules</h3><p>Preconditions, procedures and constraints validate or derive characteristic values.</p></li>
+      <li><h3>BOM explosion</h3><p>Selection conditions determine which variant components survive the explosion.</p></li>
+      <li><h3>Routing selection</h3><p>Operations and resources required by the chosen variant are selected.</p></li>
+      <li><h3>Planning and execution</h3><p>MRP and production consume the selected structure according to the planning scenario.</p></li>
+    </ol>
 
     <p class="ecg-caption">Do not confuse high-level interactive configuration with low-level background configuration. In planning and production, SAP can explode BOMs and routings again using the configuration values transferred from the originating requirement.</p>
   </section>
@@ -392,13 +391,13 @@ tags:
       <p>When product configuration runs outside the S/4HANA transaction — for example through SAP Variant Configuration and Pricing or a commerce/CPQ channel — model replication and version control become part of the architecture.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Model in S/4HANA</h4><p>Maintain the configurable product, classes, characteristics, dependencies, BOMs and profiles in their owning product-model environment.</p></div>
-      <div><span>02</span><h4>Create a knowledge base / runtime version where required</h4><p>SAP Variant Configuration and Pricing cannot simply read live S/4HANA master data during every remote configuration call. Relevant model data is packaged and replicated as runtime content.</p></div>
-      <div><span>03</span><h4>Keep identifiers stable</h4><p>External channels should exchange stable product, characteristic and value identifiers rather than UI labels that can be translated or renamed.</p></div>
-      <div><span>04</span><h4>Control model version</h4><p>A quote created against one model version must not silently be reinterpreted against a later incompatible model. Effectivity and release governance matter.</p></div>
-      <div><span>05</span><h4>Trace configuration and pricing separately</h4><p>When an external order is wrong, prove which values the configurator produced and which price conditions were returned before debugging S/4HANA order processing.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Model in S/4HANA</h3><p>Maintain the configurable product, classes, characteristics, dependencies, BOMs and profiles in their owning product-model environment.</p></li>
+      <li><h3>Create a knowledge base / runtime version where required</h3><p>SAP Variant Configuration and Pricing cannot simply read live S/4HANA master data during every remote configuration call. Relevant model data is packaged and replicated as runtime content.</p></li>
+      <li><h3>Keep identifiers stable</h3><p>External channels should exchange stable product, characteristic and value identifiers rather than UI labels that can be translated or renamed.</p></li>
+      <li><h3>Control model version</h3><p>A quote created against one model version must not silently be reinterpreted against a later incompatible model. Effectivity and release governance matter.</p></li>
+      <li><h3>Trace configuration and pricing separately</h3><p>When an external order is wrong, prove which values the configurator produced and which price conditions were returned before debugging S/4HANA order processing.</p></li>
+    </ol>
   </section>
 
   <section class="research-canvas__inventory" id="runtime" data-reveal>
@@ -408,15 +407,15 @@ tags:
       <p>This is the assessment-level flow to remember. The exact document types and planning details depend on the scenario.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Sales enters the configurable product</h4><p>The order item starts from the KMAT or another configurable product and its active profile.</p></div>
-      <div><span>02</span><h4>User and rules complete the configuration</h4><p>Values are selected, defaulted or derived. Preconditions and constraints prevent invalid combinations.</p></div>
-      <div><span>03</span><h4>Pricing evaluates the commercial result</h4><p>Variant condition keys can add surcharges or discounts for selected options.</p></div>
-      <div><span>04</span><h4>Demand reaches planning</h4><p>The requirements class, strategy and schedule-line logic determine how the sales requirement enters planning.</p></div>
-      <div><span>05</span><h4>MRP explodes the selected structure</h4><p>The transferred configuration controls the required BOM components and routing operations during low-level configuration.</p></div>
-      <div><span>06</span><h4>Production or procurement executes</h4><p>The selected product structure drives supply creation according to the make/buy design.</p></div>
-      <div><span>07</span><h4>Delivery and billing follow the material flow</h4><p>Once the configured demand is supplied and available, normal fulfillment controls take over.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Sales enters the configurable product</h3><p>The order item starts from the KMAT or another configurable product and its active profile.</p></li>
+      <li><h3>User and rules complete the configuration</h3><p>Values are selected, defaulted or derived. Preconditions and constraints prevent invalid combinations.</p></li>
+      <li><h3>Pricing evaluates the commercial result</h3><p>Variant condition keys can add surcharges or discounts for selected options.</p></li>
+      <li><h3>Demand reaches planning</h3><p>The requirements class, strategy and schedule-line logic determine how the sales requirement enters planning.</p></li>
+      <li><h3>MRP explodes the selected structure</h3><p>The transferred configuration controls the required BOM components and routing operations during low-level configuration.</p></li>
+      <li><h3>Production or procurement executes</h3><p>The selected product structure drives supply creation according to the make/buy design.</p></li>
+      <li><h3>Delivery and billing follow the material flow</h3><p>Once the configured demand is supplied and available, normal fulfillment controls take over.</p></li>
+    </ol>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>

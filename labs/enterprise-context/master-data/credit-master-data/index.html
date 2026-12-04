@@ -31,20 +31,19 @@ tags:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">SAP Sales / Master Data / MD.SD.CREDIT</p>
+
       <h1>Credit Master Data</h1>
       <p>Credit master data is not one customer-level credit limit. SAP Credit Management separates global policy in the Business Partner credit profile from segment-specific capacity. Runtime exposure then changes as orders, deliveries, billing and receivables move through the process.</p>
       <a class="research-canvas__button" href="#profile-vs-segment">Read the credit model <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal">
-      <p>Lead mental model</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>profile</strong><small>global risk policy</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>segment</strong><small>credit capacity</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>exposure</strong><small>runtime commitment</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Decision notes</summary>
+      <div class="research-canvas__signal-line"><strong>profile</strong><small>global risk policy</small></div>
+      <div class="research-canvas__signal-line"><strong>segment</strong><small>credit capacity</small></div>
+      <div class="research-canvas__signal-line"><strong>exposure</strong><small>runtime commitment</small></div>
       <em>Do not solve a runtime exposure problem by changing master data before you know which layer is wrong.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__inventory" id="profile-vs-segment" data-reveal>
@@ -154,13 +153,13 @@ tags:
       <p>SAP Credit Management can calculate the score, derive a risk class and calculate credit limits using configured rules. The value is not “smart” by itself: it is the output of formulas, input data, validity and process governance.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Collect credit signals</h4><p>Internal information can include payment behavior and other credit-relevant master or transaction data. External ratings can add another source of risk information.</p></div>
-      <div><span>02</span><h4>Calculate or maintain score</h4><p>The scoring rule turns selected inputs into a score. Depending on design, the score can also be entered or adjusted manually.</p></div>
-      <div><span>03</span><h4>Derive risk class</h4><p>The risk class translates the score into a policy category that is easier to use in checks, analysis and governance.</p></div>
-      <div><span>04</span><h4>Calculate segment limit</h4><p>Credit-limit formulas can produce limits for the relevant credit segments. Different segments can therefore have different approved capacity for the same Business Partner.</p></div>
-      <div><span>05</span><h4>Apply governance</h4><p>Manual overrides, approvals, validity and change history matter because credit values are business-risk decisions, not only system calculations.</p></div>
-    </div>
+    <ul class="ecg-compact-sequence">
+      <li><h3>Collect credit signals</h3><p>Internal information can include payment behavior and other credit-relevant master or transaction data. External ratings can add another source of risk information.</p></li>
+      <li><h3>Calculate or maintain score</h3><p>The scoring rule turns selected inputs into a score. Depending on design, the score can also be entered or adjusted manually.</p></li>
+      <li><h3>Derive risk class</h3><p>The risk class translates the score into a policy category that is easier to use in checks, analysis and governance.</p></li>
+      <li><h3>Calculate segment limit</h3><p>Credit-limit formulas can produce limits for the relevant credit segments. Different segments can therefore have different approved capacity for the same Business Partner.</p></li>
+      <li><h3>Apply governance</h3><p>Manual overrides, approvals, validity and change history matter because credit values are business-risk decisions, not only system calculations.</p></li>
+    </ul>
 
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">psychology_alt</span>
@@ -203,58 +202,28 @@ tags:
       <p>I configure Credit Management from the business policy outward. First decide what risk we want to control, then build segments, rules and Sales integration around that decision. Starting from transactions normally creates configuration without a clear operating model.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div>
-        <span>01</span>
-        <h4>Define the credit operating model</h4>
-        <p>Decide who owns credit policy, who can change a limit, who can release a blocked document, which customers need credit checks, and what should happen when a check fails. Agree this before configuration.</p>
-      </div>
-      <div>
-        <span>02</span>
-        <h4>Design credit segments</h4>
-        <p>Create only the segments that represent a real risk boundary, for example a business line or region that needs its own limit. Define the segment currency and decide whether a main segment is needed for an additional aggregated control.</p>
-      </div>
-      <div>
-        <span>03</span>
-        <h4>Connect Sales organization to the segment</h4>
-        <p>Sales determines a credit-control context and SAP Credit Management maps that context to a credit segment. Prove the full chain from Sales Area to Credit Control Area to Credit Segment. A wrong mapping means the correct customer can still be checked against the wrong limit.</p>
-      </div>
-      <div>
-        <span>04</span>
-        <h4>Define risk classes and check rules</h4>
-        <p>Create a small number of risk classes that the business can explain. Then define check rules for the required policy. The check rule should contain only checks that lead to a real business action.</p>
-      </div>
-      <div>
-        <span>05</span>
-        <h4>Configure the check steps</h4>
-        <p>Typical checks include static or dynamic credit-limit checks, maximum document value, overdue items, oldest open item or dunning-related checks. Define the threshold and reaction deliberately. A warning, block and analyst review are different operating choices.</p>
-      </div>
-      <div>
-        <span>06</span>
-        <h4>Build scoring and limit logic</h4>
-        <p>If limits or risk classes are calculated automatically, define the calculation rule, formulas, input data and validity. Keep the formula understandable enough that a credit analyst can explain why the result changed.</p>
-      </div>
-      <div>
-        <span>07</span>
-        <h4>Activate the Sales integration</h4>
-        <p>Decide which sales document types, delivery events and item categories are credit-relevant. Make sure the relevant item values update exposure. In classic on-premise or Private Cloud configuration, Sales provides the trigger and FSCM owns the actual credit-check logic.</p>
-      </div>
-      <div>
-        <span>08</span>
-        <h4>Prepare Business Partner credit data</h4>
-        <p>Assign role <strong>UKM000</strong>, maintain the Credit Profile, create the required segment data, set limits and validity, and define defaults for new accounts if the project wants automatic profile creation.</p>
-      </div>
-      <div>
-        <span>09</span>
-        <h4>Configure analyst workflow and authorization</h4>
-        <p>Blocked documents need an owner. Define who receives documented credit decisions, who may release or reject them, which amounts need additional approval, and who is allowed to change credit master data.</p>
-      </div>
-      <div>
-        <span>10</span>
-        <h4>Test policy, not only configuration</h4>
-        <p>Test a new customer, a customer close to the limit, an overdue customer, different segments, a released order that is changed later, a payment that reduces exposure, and a delivery recheck. The test set should prove the business policy end to end.</p>
-      </div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Define the credit operating model</h3>
+        <p>Decide who owns credit policy, who can change a limit, who can release a blocked document, which customers need credit checks, and what should happen when a check fails. Agree this before configuration.</p></li>
+      <li><h3>Design credit segments</h3>
+        <p>Create only the segments that represent a real risk boundary, for example a business line or region that needs its own limit. Define the segment currency and decide whether a main segment is needed for an additional aggregated control.</p></li>
+      <li><h3>Connect Sales organization to the segment</h3>
+        <p>Sales determines a credit-control context and SAP Credit Management maps that context to a credit segment. Prove the full chain from Sales Area to Credit Control Area to Credit Segment. A wrong mapping means the correct customer can still be checked against the wrong limit.</p></li>
+      <li><h3>Define risk classes and check rules</h3>
+        <p>Create a small number of risk classes that the business can explain. Then define check rules for the required policy. The check rule should contain only checks that lead to a real business action.</p></li>
+      <li><h3>Configure the check steps</h3>
+        <p>Typical checks include static or dynamic credit-limit checks, maximum document value, overdue items, oldest open item or dunning-related checks. Define the threshold and reaction deliberately. A warning, block and analyst review are different operating choices.</p></li>
+      <li><h3>Build scoring and limit logic</h3>
+        <p>If limits or risk classes are calculated automatically, define the calculation rule, formulas, input data and validity. Keep the formula understandable enough that a credit analyst can explain why the result changed.</p></li>
+      <li><h3>Activate the Sales integration</h3>
+        <p>Decide which sales document types, delivery events and item categories are credit-relevant. Make sure the relevant item values update exposure. In classic on-premise or Private Cloud configuration, Sales provides the trigger and FSCM owns the actual credit-check logic.</p></li>
+      <li><h3>Prepare Business Partner credit data</h3>
+        <p>Assign role <strong>UKM000</strong>, maintain the Credit Profile, create the required segment data, set limits and validity, and define defaults for new accounts if the project wants automatic profile creation.</p></li>
+      <li><h3>Configure analyst workflow and authorization</h3>
+        <p>Blocked documents need an owner. Define who receives documented credit decisions, who may release or reject them, which amounts need additional approval, and who is allowed to change credit master data.</p></li>
+      <li><h3>Test policy, not only configuration</h3>
+        <p>Test a new customer, a customer close to the limit, an overdue customer, different segments, a released order that is changed later, a payment that reduces exposure, and a delivery recheck. The test set should prove the business policy end to end.</p></li>
+    </ol>
 
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">architecture</span>
@@ -269,63 +238,30 @@ tags:
       <p>The process is easier to remember as a sequence of decisions. Sales identifies the commercial context, Credit Management evaluates risk, and the credit analyst handles exceptions.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div>
-        <span>01</span>
-        <h4>Sales document starts the check</h4>
-        <p>A user creates or changes a credit-relevant sales document. Depending on the design, the check can also run at delivery or another configured checkpoint.</p>
-      </div>
-      <div>
-        <span>02</span>
-        <h4>Determine the credit account</h4>
-        <p>Sales identifies the account whose creditworthiness is checked. In the standard Sales flow the payer is central. This is why sold-to and credit account are not always the same business partner.</p>
-      </div>
-      <div>
-        <span>03</span>
-        <h4>Determine the credit segment</h4>
-        <p>The Sales organizational context leads to a Credit Control Area, which is mapped to the relevant Credit Segment. The segment tells Credit Management which limit and exposure scope to use.</p>
-      </div>
-      <div>
-        <span>04</span>
-        <h4>Read the Credit Profile</h4>
-        <p>The system reads global policy data such as risk class and check rule, plus the relevant segment limit and validity. Additional information such as blocks, ratings or exceptions can also affect the decision model.</p>
-      </div>
-      <div>
-        <span>05</span>
-        <h4>Build the current exposure picture</h4>
-        <p>Credit Management considers the commitments that belong to the account and segment. Open orders, deliveries and receivables can consume capacity at different stages of the process.</p>
-      </div>
-      <div>
-        <span>06</span>
-        <h4>Execute the check rule</h4>
-        <p>The check rule runs its configured steps. One step may test limit utilization, another overdue debt, another document value or payment behavior. The first useful diagnostic question is therefore “which step failed?”</p>
-      </div>
-      <div>
-        <span>07</span>
-        <h4>Pass or block</h4>
-        <p>If the policy is satisfied, processing continues. If a blocking check fails, the document receives a credit block and Credit Management can create a documented credit decision with the evidence behind the negative result.</p>
-      </div>
-      <div>
-        <span>08</span>
-        <h4>Credit analyst reviews the exception</h4>
-        <p>The analyst reviews the account, exposure, failed checks and supporting information. The analyst can wait for the risk situation to change, reject the business, or make an authorized exception decision.</p>
-      </div>
-      <div>
-        <span>09</span>
-        <h4>Recheck, release or reject</h4>
-        <p><strong>Recheck</strong> means run the policy again using current data. <strong>Release</strong> means accept the risk and allow processing despite the negative result. <strong>Reject</strong> means the business should not continue under the current conditions.</p>
-      </div>
-      <div>
-        <span>10</span>
-        <h4>Exposure moves with the document flow</h4>
-        <p>As the process moves from order to delivery, billing and Financial Accounting, the composition of exposure changes. The commitment should move between stages rather than remain duplicated.</p>
-      </div>
-      <div>
-        <span>11</span>
-        <h4>Later events can check again</h4>
-        <p>A released order is not permanently “credit safe”. Relevant changes, delivery processing or another configured event can trigger a new check using the latest master data and exposure.</p>
-      </div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Sales document starts the check</h3>
+        <p>A user creates or changes a credit-relevant sales document. Depending on the design, the check can also run at delivery or another configured checkpoint.</p></li>
+      <li><h3>Determine the credit account</h3>
+        <p>Sales identifies the account whose creditworthiness is checked. In the standard Sales flow the payer is central. This is why sold-to and credit account are not always the same business partner.</p></li>
+      <li><h3>Determine the credit segment</h3>
+        <p>The Sales organizational context leads to a Credit Control Area, which is mapped to the relevant Credit Segment. The segment tells Credit Management which limit and exposure scope to use.</p></li>
+      <li><h3>Read the Credit Profile</h3>
+        <p>The system reads global policy data such as risk class and check rule, plus the relevant segment limit and validity. Additional information such as blocks, ratings or exceptions can also affect the decision model.</p></li>
+      <li><h3>Build the current exposure picture</h3>
+        <p>Credit Management considers the commitments that belong to the account and segment. Open orders, deliveries and receivables can consume capacity at different stages of the process.</p></li>
+      <li><h3>Execute the check rule</h3>
+        <p>The check rule runs its configured steps. One step may test limit utilization, another overdue debt, another document value or payment behavior. The first useful diagnostic question is therefore “which step failed?”</p></li>
+      <li><h3>Pass or block</h3>
+        <p>If the policy is satisfied, processing continues. If a blocking check fails, the document receives a credit block and Credit Management can create a documented credit decision with the evidence behind the negative result.</p></li>
+      <li><h3>Credit analyst reviews the exception</h3>
+        <p>The analyst reviews the account, exposure, failed checks and supporting information. The analyst can wait for the risk situation to change, reject the business, or make an authorized exception decision.</p></li>
+      <li><h3>Recheck, release or reject</h3>
+        <p><strong>Recheck</strong> means run the policy again using current data. <strong>Release</strong> means accept the risk and allow processing despite the negative result. <strong>Reject</strong> means the business should not continue under the current conditions.</p></li>
+      <li><h3>Exposure moves with the document flow</h3>
+        <p>As the process moves from order to delivery, billing and Financial Accounting, the composition of exposure changes. The commitment should move between stages rather than remain duplicated.</p></li>
+      <li><h3>Later events can check again</h3>
+        <p>A released order is not permanently “credit safe”. Relevant changes, delivery processing or another configured event can trigger a new check using the latest master data and exposure.</p></li>
+    </ol>
 
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">sync_alt</span>
@@ -417,14 +353,14 @@ tags:
       <p>SAP documentation names risk class, check rule and credit-limit settings as the minimum Business Partner data for credit-check execution. The check then evaluates the relevant account and segment against current exposure and the configured check steps.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Resolve the credit account</h4><p>Start from the account actually checked by the Sales process. In standard Sales integration the payer is central; do not assume the sold-to party is always the credit account.</p></div>
-      <div><span>02</span><h4>Resolve the credit segment</h4><p>Prove the organizational mapping that selects the segment. A wrong segment makes every later comparison misleading.</p></div>
-      <div><span>03</span><h4>Read the Credit Profile</h4><p>Check risk class, check rule, score or external information and whether the profile is blocked or requires special attention.</p></div>
-      <div><span>04</span><h4>Read segment capacity</h4><p>Check the segment limit, validity and other segment-specific data. Then keep it separate from the runtime exposure.</p></div>
-      <div><span>05</span><h4>Read exposure and failed step</h4><p>Find which commitments consume capacity and which configured check step produced the negative result.</p></div>
-      <div><span>06</span><h4>Choose recheck or release</h4><p>Recheck after the underlying data or exposure changes. Release only when an authorized credit decision accepts the risk.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Resolve the credit account</h3><p>Start from the account actually checked by the Sales process. In standard Sales integration the payer is central; do not assume the sold-to party is always the credit account.</p></li>
+      <li><h3>Resolve the credit segment</h3><p>Prove the organizational mapping that selects the segment. A wrong segment makes every later comparison misleading.</p></li>
+      <li><h3>Read the Credit Profile</h3><p>Check risk class, check rule, score or external information and whether the profile is blocked or requires special attention.</p></li>
+      <li><h3>Read segment capacity</h3><p>Check the segment limit, validity and other segment-specific data. Then keep it separate from the runtime exposure.</p></li>
+      <li><h3>Read exposure and failed step</h3><p>Find which commitments consume capacity and which configured check step produced the negative result.</p></li>
+      <li><h3>Choose recheck or release</h3><p>Recheck after the underlying data or exposure changes. Release only when an authorized credit decision accepts the risk.</p></li>
+    </ol>
 
     <nav class="ecg-context-links" aria-label="Credit runtime deep dive">
       <span>Runtime detail</span>
@@ -521,16 +457,16 @@ tags:
       <p>A disciplined investigation follows the same order as the runtime decision. Each step removes a different class of root cause.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Which account was checked?</h4><p>Prove payer and credit-account identity. If the wrong account is used, every profile comparison is irrelevant.</p></div>
-      <div><span>02</span><h4>Which segment was checked?</h4><p>Prove the credit-control-to-segment mapping and the segment actually used by the document.</p></div>
-      <div><span>03</span><h4>Is the profile complete?</h4><p>Check UKM000 role, risk class, check rule, block status, score and any relevant external information.</p></div>
-      <div><span>04</span><h4>Is the segment data correct?</h4><p>Check credit limit, validity and segment-specific controls. Compare calculated and manually maintained values where relevant.</p></div>
-      <div><span>05</span><h4>Is exposure correct?</h4><p>Reconcile the amount to Sales, delivery, billing and receivables. Exposure is a separate runtime layer.</p></div>
-      <div><span>06</span><h4>Which check step failed?</h4><p>Read the credit-check result and log. A customer can fail for reasons other than simple limit utilization.</p></div>
-      <div><span>07</span><h4>What changed?</h4><p>Use change history to correlate the first failure with changes to rule, risk class, limit, block reason or other maintained data.</p></div>
-      <div><span>08</span><h4>What proves the fix?</h4><p>Recheck the document after correcting the real cause. Do not use a manual release as proof that the defect is gone.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Which account was checked?</h3><p>Prove payer and credit-account identity. If the wrong account is used, every profile comparison is irrelevant.</p></li>
+      <li><h3>Which segment was checked?</h3><p>Prove the credit-control-to-segment mapping and the segment actually used by the document.</p></li>
+      <li><h3>Is the profile complete?</h3><p>Check UKM000 role, risk class, check rule, block status, score and any relevant external information.</p></li>
+      <li><h3>Is the segment data correct?</h3><p>Check credit limit, validity and segment-specific controls. Compare calculated and manually maintained values where relevant.</p></li>
+      <li><h3>Is exposure correct?</h3><p>Reconcile the amount to Sales, delivery, billing and receivables. Exposure is a separate runtime layer.</p></li>
+      <li><h3>Which check step failed?</h3><p>Read the credit-check result and log. A customer can fail for reasons other than simple limit utilization.</p></li>
+      <li><h3>What changed?</h3><p>Use change history to correlate the first failure with changes to rule, risk class, limit, block reason or other maintained data.</p></li>
+      <li><h3>What proves the fix?</h3><p>Recheck the document after correcting the real cause. Do not use a manual release as proof that the defect is gone.</p></li>
+    </ol>
 
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">troubleshoot</span>

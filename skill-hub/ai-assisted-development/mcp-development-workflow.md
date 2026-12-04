@@ -1,9 +1,9 @@
 ---
 layout: default
 title: "MCP Development Workflow"
-description: "Use MCP and tool servers safely for development workflows: read-only vs write-capable tools, permission boundaries, local filesystem risks, GitHub write risks, and audit logging."
+description: "Design and test an MCP development workflow. Define tools and their inputs, choose permissions and verify the result with a small reproducible task."
 permalink: /skill-hub/ai-assisted-development/mcp-development-workflow/
-last_modified_at: 2026-06-13
+last_modified_at: 2026-12-03
 status: reviewed
 verified: true
 ---
@@ -25,6 +25,7 @@ verified: true
   <section>
     <h2>What this skill is for</h2>
     <p>This skill helps you connect MCP servers to coding agents without over-privileging them. The output is an MCP server inventory with classification, scopes, approval rules, and audit steps.</p>
+    <p>For example, expose a read-only tool that returns the status of one test order. Check the input schema and the result for an unknown order before connecting it to a larger workflow. The protocol distinguishes callable tools, readable resources and prompts. <a href="https://modelcontextprotocol.io/docs/learn/server-concepts">MCP server concepts</a>.</p>
   </section>
 
   <section>

@@ -267,7 +267,15 @@ async function auditPage(page, viewport) {
       .map((el) => ({ label: label(el), fontSize: window.getComputedStyle(el).fontSize }));
 
     const rawMarkdownSignals = [];
-    const bodyText = document.body.innerText || '';
+    const prose = [];
+    const textWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let node = textWalker.nextNode(); node; node = textWalker.nextNode()) {
+      const parent = node.parentElement;
+      if (parent && !parent.closest('pre, code, samp, textarea, script, style, template') && isVisible(parent)) {
+        prose.push(node.textContent);
+      }
+    }
+    const bodyText = prose.join('\n');
     if (/^\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)+\|?\s*$/m.test(bodyText)) rawMarkdownSignals.push('table delimiter row visible');
     if (/^\s*(?:```+|~~~+)/m.test(bodyText)) rawMarkdownSignals.push('fenced-code marker visible');
 

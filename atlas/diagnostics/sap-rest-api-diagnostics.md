@@ -28,7 +28,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/atlas/">Knowledge Atlas</a></li><li><a href="/atlas/diagnostics/">Diagnostics</a></li><li aria-current="page">SAP REST API Diagnostics</li></ol></nav>
 
 <article class="section note-detail atlas-page">
@@ -38,8 +37,6 @@ sitemap: false
   <p class="note-subtitle">Reproduce one call, identify the component that rejected it, then verify the business result instead of debugging by HTTP code alone.</p>
   <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
 </header>
-
-<aside class="atlas-meta-panel"><dl><div><dt>Process</dt><dd>Integration operations</dd></div><div><dt>SAP area</dt><dd>REST / HTTP / OData / APIs</dd></div><div><dt>Indexing</dt><dd>Noindex until product-specific claims are verified.</dd></div></dl></aside>
 
 <div class="note-body">
   <h2>The problem has two parts: technical response and business outcome</h2>
@@ -86,6 +83,12 @@ sitemap: false
   <h2>Limitations and boundaries</h2>
   <p>REST, OData, SAP Gateway, RAP services, BTP APIs, external APIs, and custom HTTP endpoints do not share one universal diagnostic transaction or table. Authentication and logging also vary by deployment model. Use this page as the reasoning structure and verify the concrete service contract and release-specific tooling before changing configuration.</p>
 </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl><div><dt>Process</dt><dd>Integration operations</dd></div><div><dt>SAP area</dt><dd>REST / HTTP / OData / APIs</dd></div></dl>
+    </details>
+  </aside>
 
 <section class="atlas-related"><h2>Related Atlas Pages</h2><ul>
   <li><a href="/atlas/sap/rest-apis/">REST APIs</a></li>

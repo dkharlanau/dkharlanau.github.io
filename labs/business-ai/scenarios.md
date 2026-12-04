@@ -24,27 +24,21 @@ tags:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Business AI / scenario outcomes</p>
-      <h1>Study what worked.<br />Study what broke.</h1>
+
+      <h1>Study what worked. Study what broke.</h1>
       <p>A useful AI catalog needs failed pilots, mixed results, legal problems, biased decisions, and bad economics as much as successful customer stories. This page compares the whole operating pattern.</p>
       <a class="research-canvas__button" href="#scenario-list">Open scenarios <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal">
-      <p>Scenario set</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ library.scenarios | where: "status", "strong_pattern" | size }}</strong><small>Strong patterns</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ library.scenarios | where: "status", "mixed_result" | size }}</strong><small>Mixed results</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>{{ library.scenarios | where: "status", "failure" | size }}</strong><small>Failures</small></div>
-      <em>Failure is evidence too. It often tells us which control the success story forgot to mention.</em>
-    </div>
+
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
     <span class="material-symbols-outlined" aria-hidden="true">rule</span>
     <p><strong>Problem:</strong> public AI material is biased toward successful launches, while failed pilots and weak controls are harder to find.</p>
     <p><strong>Context:</strong> scenarios are classified by business process, operating boundary, evidence quality, failure mode, and lesson. A stopped pilot is not automatically a bad project; sometimes stopping is the correct control.</p>
-    <a href="/labs/business-ai/practices/">Open the best-practice rules <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/business-ai/practices/">Open the best-practice rules</a>
   </section>
 
   <section class="research-canvas__inventory" id="scenario-list" data-reveal>
@@ -100,7 +94,7 @@ tags:
     <header><p class="research-canvas__eyebrow">Failure-pattern index</p><h2>Failures repeat more often than company names do.</h2><p>These patterns are meant for design reviews and assessment answers.</p></header>
     <div class="research-route-list">
       {% for item in library.failure_patterns %}
-      <a href="/labs/business-ai/practices/#{{ item.id }}"><span>!</span><strong>{{ item.title }}</strong><small>{{ item.signal }} · Controls: {{ item.controls | join: ", " }}</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
+      <a href="/labs/business-ai/practices/#{{ item.id }}"><span>!</span><strong>{{ item.title }}</strong><small>{{ item.signal }} · Controls: {{ item.controls | join: ", " }}</small></a>
       {% endfor %}
     </div>
   </section>

@@ -24,20 +24,14 @@ tags:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Business AI / enterprise technology landscape</p>
-      <h1>Choose a capability.<br />Not a logo.</h1>
+
+      <h1>Choose a capability. Not a logo.</h1>
       <p>Enterprise AI is a stack of different jobs: model access, prediction, optimization, document intelligence, retrieval, workflow, agents, integration, data, evaluation, and governance. One platform can cover several jobs, but no platform removes the need to design the process boundary.</p>
       <a class="research-canvas__button" href="#family-list">Open technology families <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal">
-      <p>Technology map</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ tech.families | size }}</strong><small>Capability families</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ tech.platforms | size }}</strong><small>Platform examples</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>{{ tech.source_registry | size }}</strong><small>Primary sources</small></div>
-      <em>Platform names change faster than business patterns. Capability families are the more stable layer.</em>
-    </div>
+
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -45,7 +39,7 @@ tags:
     <p><strong>Problem:</strong> enterprise AI architecture becomes vendor-led when teams select a platform before separating prediction, language, workflow, integration, deterministic rules, and process ownership.</p>
     <p><strong>Selection rule:</strong> start from the business pattern and required controls. Then map the smallest technology set that can implement it.</p>
     <p><strong>Composition rule:</strong> a serious solution often combines several families. Example: document extraction → deterministic validation → workflow → human approval → ERP posting.</p>
-    <a href="/labs/business-ai/model-selection/">Choose model classes from workflow evidence <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/business-ai/model-selection/">Choose model classes from workflow evidence</a>
   </section>
 
   <section class="research-canvas__inventory" id="family-list" data-reveal>
@@ -56,7 +50,7 @@ tags:
     </header>
     <div class="research-route-list">
       {% for family in tech.families %}
-      <a href="#{{ family.id }}"><span>{{ forloop.index }}</span><strong>{{ family.title }}</strong><small>{{ family.job }}</small><i class="material-symbols-outlined" aria-hidden="true">arrow_downward</i></a>
+      <a href="#{{ family.id }}"><strong>{{ family.title }}</strong><small>{{ family.job }}</small><i class="material-symbols-outlined" aria-hidden="true">arrow_downward</i></a>
       {% endfor %}
     </div>
   </section>
@@ -104,17 +98,17 @@ tags:
       <p>Fabric IQ is a useful example of how a data platform can combine semantic models, ontology, graph relationships, and agents. The case study keeps the SAP integration and transaction boundary separate from the semantic layer.</p>
     </header>
     <div class="research-route-list">
-      <a href="/labs/ai-ready/labs/semantic-knowledge/#platform-case-study-microsoft-fabric-iq"><span>IQ</span><strong>Fabric IQ: ontology, graph, agents, SAP boundary</strong><small>OneLake → semantic model → ontology → Graph → data and operations agents, with O2C/P2P examples and Lead-level risks.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
+      <a href="/labs/ai-ready/labs/semantic-knowledge/#platform-case-study-microsoft-fabric-iq"><span>IQ</span><strong>Fabric IQ: ontology, graph, agents, SAP boundary</strong><small>OneLake → semantic model → ontology → Graph → data and operations agents, with O2C/P2P examples and Lead-level risks.</small></a>
     </div>
   </section>
 
   <section class="research-canvas__method" data-reveal>
     <div><p class="research-canvas__eyebrow">Architecture sequence</p><h2>Separate four decisions.</h2></div>
     <ol>
-      <li><span>01</span><strong>Business pattern</strong><p>What task or decision changes, and how will the business measure it?</p></li>
-      <li><span>02</span><strong>System boundary</strong><p>Where do identity, rules, records, approvals, and side effects remain deterministic?</p></li>
-      <li><span>03</span><strong>AI capability</strong><p>Which uncertain part needs extraction, retrieval, prediction, optimization, generation, or agentic planning?</p></li>
-      <li><span>04</span><strong>Platform fit</strong><p>Choose products by integration, security, operating model, skills, cost, and lifecycle requirements.</p></li>
+      <li><strong>Business pattern</strong><p>What task or decision changes, and how will the business measure it?</p></li>
+      <li><strong>System boundary</strong><p>Where do identity, rules, records, approvals, and side effects remain deterministic?</p></li>
+      <li><strong>AI capability</strong><p>Which uncertain part needs extraction, retrieval, prediction, optimization, generation, or agentic planning?</p></li>
+      <li><strong>Platform fit</strong><p>Choose products by integration, security, operating model, skills, cost, and lifecycle requirements.</p></li>
     </ol>
   </section>
 

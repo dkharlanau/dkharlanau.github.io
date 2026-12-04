@@ -40,20 +40,19 @@ semantic_links:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Business AI / vertical context</p>
-      <h1>Same pattern.<br />Different operating reality.</h1>
+
+      <h1>Same pattern. Different operating reality.</h1>
       <p>Many AI workflow patterns repeat across industries. Teams review documents, prepare summaries, answer questions, investigate issues, make decisions, and coordinate work. The pattern may repeat. The conditions around the work often do not.</p>
       <a class="research-canvas__button" href="#vertical-evidence">Read the five evidence areas <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Vertical context logic">
-      <p>Context chain</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Work</strong><small>Workflow and people</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Control</strong><small>Risk and governance</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Value</strong><small>Success measures</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Context chain</summary>
+      <div class="research-canvas__signal-line"><strong>Work</strong><small>Workflow and people</small></div>
+      <div class="research-canvas__signal-line"><strong>Control</strong><small>Risk and governance</small></div>
+      <div class="research-canvas__signal-line"><strong>Value</strong><small>Success measures</small></div>
       <em>Industry context should change the questions and evidence, not replace them.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -174,18 +173,18 @@ semantic_links:
   <section class="research-canvas__method" data-reveal>
     <div><p class="research-canvas__eyebrow">Lead vertical check</p><h2>Five questions before adapting the recommendation.</h2></div>
     <ol>
-      <li><span>01</span><strong>Workflow</strong><p>What is different about how this customer performs the work?</p></li>
-      <li><span>02</span><strong>Stakeholders</strong><p>Who uses, owns, approves, governs, and operates the workflow?</p></li>
-      <li><span>03</span><strong>Risk and governance</strong><p>Which errors, permissions, approvals, or audit needs could change the acceptable route?</p></li>
-      <li><span>04</span><strong>Success</strong><p>Which outcome matters here, and how would the customer know the workflow improved?</p></li>
-      <li><span>05</span><strong>Gap</strong><p>Which vertical assumption still needs evidence, and who is the right person to validate it?</p></li>
+      <li><strong>Workflow</strong><p>What is different about how this customer performs the work?</p></li>
+      <li><strong>Stakeholders</strong><p>Who uses, owns, approves, governs, and operates the workflow?</p></li>
+      <li><strong>Risk and governance</strong><p>Which errors, permissions, approvals, or audit needs could change the acceptable route?</p></li>
+      <li><strong>Success</strong><p>Which outcome matters here, and how would the customer know the workflow improved?</p></li>
+      <li><strong>Gap</strong><p>Which vertical assumption still needs evidence, and who is the right person to validate it?</p></li>
     </ol>
   </section>
 
   <section class="research-canvas__boundary" data-reveal>
     <span class="material-symbols-outlined" aria-hidden="true">rule</span>
     <p><strong>Vertical application rule:</strong> adapt the questions and recommendation to the customer's environment, but do not invent industry facts. Use known context to improve the route and turn unknown context into explicit validation work.</p>
-    <a href="/labs/business-ai/routing/">Return to solution routing <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/business-ai/routing/">Return to solution routing</a>
   </section>
 
   <div class="research-canvas__support" data-reveal>{% include atlas/author-block.html %}{% include atlas/disclaimer.html %}</div>

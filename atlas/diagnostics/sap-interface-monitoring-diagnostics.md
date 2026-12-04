@@ -3,7 +3,7 @@ layout: default
 title: SAP Interface Monitoring Diagnostics
 description: "A source-backed SAP interface monitoring guide for IDoc and RFC errors, backlog thresholds, blind spots, alert quality, and safe triage."
 permalink: /atlas/diagnostics/sap-interface-monitoring-diagnostics/
-last_modified_at: 2026-09-12
+last_modified_at: 2026-12-03
 atlas_section: diagnostics
 domain: SAP AMS
 subdomain: Integration and interfaces
@@ -44,14 +44,6 @@ expert_context:
     - /atlas/diagnostics/sap-idoc-status-diagnostics/
     - /atlas/diagnostics/sap-qrfc-trfc-diagnostics/
 ---
-
-**Sources:** [SAP IDoc Channel monitoring guidance](https://support.sap.com/en/alm/solution-manager/expert-portal/monitoring-of-integration-scenarios/idoc-channel.html), [SAP end-to-end integration monitoring guidance](https://help.sap.com/docs/sap-btp-guidance-framework/integration-architecture-guide/end-to-end-integration-monitoring), and [SAP Cloud ALM message monitoring](https://help.sap.com/docs/cloud-alm/applicationhelp/monitoring-messages).
-**Date checked:** 2026-09-12
-**Confidence:** high for monitoring-design principles; medium for tool-specific coverage, which depends on product, release, and landscape configuration.
-**Related page/topic:** /atlas/diagnostics/sap-idoc-status-diagnostics/
-**Practical implication:** Monitor both explicit failures and aged intermediate states, then correlate each alert to a business flow and a recovery owner.
-**Tags:** integration, sap-ale, diagnostics, monitoring, idoc, rfc
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -69,17 +61,10 @@ expert_context:
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Integration</dd></div>
-      <div><dt>SAP area</dt><dd>IDoc / ALE / monitoring</dd></div>
-      <div><dt>Indexing</dt><dd>Index, reviewed</dd></div>
-    </dl>
-  </aside>
-
   <div class="note-body">
     <h2>Core idea</h2>
     <p>Interface monitoring must detect more than explicit error states. Messages can remain in technically valid intermediate statuses, queues can grow without a hard failure, and one healthy component can hide a broken end-to-end business path. The diagnostic task is to compare the failed flow with the monitor's actual scope, status selection, age and volume thresholds, collection health, business context, and alert ownership.</p>
+    <p>Suppose a message was processed twice and only one sales order should exist. Use the external order reference and target document count alongside the two technical message IDs.</p>
 
     {% include article-visual.html %}
 
@@ -198,6 +183,20 @@ expert_context:
 
     <p class="disclaimer">This is not official SAP documentation and not a replacement for system-specific analysis.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Sources and article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Integration</dd></div>
+      <div><dt>SAP area</dt><dd>IDoc / ALE / monitoring</dd></div>
+    </dl>
+    <p><strong>Sources.</strong> <a href="https://support.sap.com/en/alm/solution-manager/expert-portal/monitoring-of-integration-scenarios/idoc-channel.html">SAP IDoc Channel monitoring guidance</a>, <a href="https://help.sap.com/docs/sap-btp-guidance-framework/integration-architecture-guide/end-to-end-integration-monitoring">SAP end-to-end integration monitoring guidance</a>, and <a href="https://help.sap.com/docs/cloud-alm/applicationhelp/monitoring-messages">SAP Cloud ALM message monitoring</a>.</p>
+    <p><strong>Date checked.</strong> 2026-09-12</p>
+    <p><strong>Confidence.</strong> high for monitoring-design principles; medium for tool-specific coverage, which depends on product, release, and landscape configuration.</p>
+    <p><strong>Related reading.</strong> <a href="/atlas/diagnostics/sap-idoc-status-diagnostics/">sap idoc status diagnostics</a></p>
+    <p><strong>Practical implication.</strong> Monitor both explicit failures and aged intermediate states, then correlate each alert to a business flow and a recovery owner.</p>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related Atlas Pages</h2>

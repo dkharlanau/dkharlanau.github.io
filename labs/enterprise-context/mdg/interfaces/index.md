@@ -7,7 +7,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-08-16
+last_modified_at: 2026-12-03
 hide_global_cta: true
 tags: [sap, mdg, integration, drf, soap, idoc, mdi, master-data]
 last_reviewed: 2026-08-16
@@ -26,19 +26,19 @@ semantic_links:
     title: "SAP Master Data Governance — Enterprise Context Lab"
     url: "/labs/enterprise-context/mdg/"
   - type: "same_domain"
-    title: "SAP MDG Replication & Distribution — Enterprise Context Lab"
+    title: "Replicating and distributing master data in SAP MDG"
     url: "/labs/enterprise-context/mdg/replication/"
   - type: "same_domain"
     title: "SAP MDG DRF Operations & Replay — Enterprise Context Lab"
     url: "/labs/enterprise-context/mdg/replication/operations/"
   - type: "same_domain"
-    title: "SAP Business Partner — Roles, CVI and Organizational Data"
+    title: "Business Partner in SAP S/4HANA"
     url: "/labs/enterprise-context/business-partner/"
   - type: "same_domain"
-    title: "Data, Master Data and Governance — Enterprise Context Lab"
+    title: "Data governance in SAP"
     url: "/labs/enterprise-context/data-governance/"
   - type: "integrates_with"
-    title: "SAP DRF — Data Replication Framework"
+    title: "Replicating SAP master data with DRF"
     url: "/labs/enterprise-context/integrations/drf/"
 source_links:
   - title: "What Is SAP Integration Suite?"
@@ -74,20 +74,18 @@ source_links:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">MDG / object interface contracts</p>
-      <h1>An interface is finished when the consumer can use the object.</h1>
-      <p>{{ topic.summary }}</p>
+      <h1>SAP MDG interface contracts</h1>
+      <p>A business partner can be approved in MDG while a receiving application still has the old record. Use this example to check mapping, replication status and ownership.</p>
       <a class="research-canvas__button" href="#contracts">Open the contracts <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal">
-      <p>Memory model</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Owner</strong><small>Who is authoritative?</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Contract</strong><small>What is transported?</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Proof</strong><small>Can the consumer use it?</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Concepts used here</summary>
+      <div class="research-canvas__signal-line"><strong>Owner</strong><small>Who is authoritative?</small></div>
+      <div class="research-canvas__signal-line"><strong>Contract</strong><small>What is transported?</small></div>
+      <div class="research-canvas__signal-line"><strong>Proof</strong><small>Can the consumer use it?</small></div>
       <em>{{ topic.memory_model.phrase }}</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -95,7 +93,7 @@ source_links:
     <p><strong>Problem:</strong> transport success can hide a master-data failure. The consumer may receive a message but still reject, misidentify, or fail to use the governed object.</p>
     <p><strong>Boundary:</strong> a successful message is not the business outcome. The target still has to identify the object, map codes, accept the data, and use it in a transaction. For source-side selection and outbound control, use the <a href="/labs/enterprise-context/integrations/drf/">SAP DRF operating guide</a>.</p>
     <p><strong>Material warning:</strong> one business object can require several technical messages. MATMAS alone must not be assumed to cover classification, revision, quality, or every dependent data set.</p>
-    <a href="/labs/enterprise-context/mdg/extensions/">Choose an extension path <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/enterprise-context/mdg/extensions/">Choose an extension path</a>
   </section>
 
   <section class="research-canvas__inventory" id="contracts" data-reveal>
@@ -109,6 +107,7 @@ source_links:
       <a href="/labs/enterprise-context/data/topics.json"><span>INT</span><strong>{{ contract.title }}</strong><small>{{ contract.purpose }}{% if contract.architecture_boundary %} <b>Boundary:</b> {{ contract.architecture_boundary }}{% endif %}{% if contract.deployment_boundary %} <b>Boundary:</b> {{ contract.deployment_boundary }}{% endif %}</small><i class="material-symbols-outlined" aria-hidden="true">hub</i></a>
       {% endfor %}
     </div>
+    <p><a href="#study-case-title">Trace 12 changed records through delivery</a></p>
   </section>
 
   {% for contract in topic.object_contracts %}
@@ -135,7 +134,7 @@ source_links:
     </header>
     <div class="research-route-list">
       {% for item in topic.contract_design_checklist %}
-      <a href="/labs/enterprise-context/data/topics.json"><span>{{ forloop.index }}</span><strong>{{ item }}</strong><small>Capture the answer in the object contract and operating model.</small><i class="material-symbols-outlined" aria-hidden="true">checklist</i></a>
+      <a href="/labs/enterprise-context/data/topics.json"><strong>{{ item }}</strong><small>Capture the answer in the object contract and operating model.</small><i class="material-symbols-outlined" aria-hidden="true">checklist</i></a>
       {% endfor %}
     </div>
   </section>
@@ -143,7 +142,7 @@ source_links:
   <section class="research-canvas__boundary" data-reveal>
     <span class="material-symbols-outlined" aria-hidden="true">psychology</span>
     <p><strong>Assessment answer:</strong> {{ topic.lead_assessment_patterns[0].answer }}</p>
-    <a href="/labs/enterprise-context/mdg/scenario/">Run the synthetic Material case <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/enterprise-context/mdg/scenario/">Run the synthetic Material case</a>
   </section>
 
   <div class="research-canvas__support" data-reveal>

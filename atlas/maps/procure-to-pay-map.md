@@ -33,14 +33,6 @@ h1: Procure to pay map
 subtitle: A practical map for connecting procurement demand, purchasing documents, goods receipt, invoice verification, and financial clearing.
 author: Dzmitryi Kharlanau
 ---
-
-**Sources:** [SAP goods receipts for purchase orders](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/240fcdcc71c640ea9aa9691500b34889/a363bd534f22b44ce10000000a174cb4.html), [SAP invoice processing](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/ed84b70c199d4470ae2e5ccb93b2e45b/ab6fb6531de6b64ce10000000a174cb4.html), and [SAP invoices for purchase orders](https://help.sap.com/docs/SAP_S4HANA_ON-PREMI-SE/af9ef57f504840d2b81be8667206d485/be5eb6531de6b64ce10000000a174cb4.html).
-**Date checked:** 2026-08-11
-**Confidence:** high for the standard purchasing, receipt, and invoice checkpoints; medium for landscape-specific approvals and payment controls.
-**Related page/topic:** /atlas/sap/gr-ir-clearing-explained/
-**Practical implication:** Reconcile the purchasing document, receipt evidence, invoice evidence, and accounting result before treating a blocked payment as a finance-only issue.
-**Tags:** procure-to-pay, sap-mm, procurement, invoice-verification, gr-ir
-
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/atlas/">Knowledge Atlas</a></li><li><a href="/atlas/maps/">Maps</a></li><li aria-current="page">Procure to Pay Map</li></ol></nav>
 
 <article class="section note-detail atlas-page">
@@ -56,8 +48,6 @@ author: Dzmitryi Kharlanau
 <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
 
 </header>
-
-<aside class="atlas-meta-panel"><dl><div><dt>Domain</dt><dd>Business operations</dd></div><div><dt>Type</dt><dd>process map</dd></div><div><dt>Reviewed</dt><dd>2026-05-06</dd></div></dl></aside>
 
 <div class="note-body">
 
@@ -124,6 +114,17 @@ author: Dzmitryi Kharlanau
 </ul>
 
 </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Sources and article details</summary>
+    <dl><div><dt>Domain</dt><dd>Business operations</dd></div><div><dt>Type</dt><dd>process map</dd></div><div><dt>Reviewed</dt><dd>2026-05-06</dd></div></dl>
+    <p><strong>Sources.</strong> <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/240fcdcc71c640ea9aa9691500b34889/a363bd534f22b44ce10000000a174cb4.html">SAP goods receipts for purchase orders</a>, <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/ed84b70c199d4470ae2e5ccb93b2e45b/ab6fb6531de6b64ce10000000a174cb4.html">SAP invoice processing</a>, and <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMI-SE/af9ef57f504840d2b81be8667206d485/be5eb6531de6b64ce10000000a174cb4.html">SAP invoices for purchase orders</a>.</p>
+    <p><strong>Date checked.</strong> 2026-08-11</p>
+    <p><strong>Confidence.</strong> high for the standard purchasing, receipt, and invoice checkpoints; medium for landscape-specific approvals and payment controls.</p>
+    <p><strong>Related reading.</strong> <a href="/atlas/sap/gr-ir-clearing-explained/">gr ir clearing explained</a></p>
+    <p><strong>Practical implication.</strong> Reconcile the purchasing document, receipt evidence, invoice evidence, and accounting result before treating a blocked payment as a finance-only issue.</p>
+    </details>
+  </aside>
 
 <section class="atlas-related"><h2>Related pages</h2><ul>
 

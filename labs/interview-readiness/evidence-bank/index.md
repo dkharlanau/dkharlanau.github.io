@@ -28,21 +28,20 @@ tags:
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/interview-readiness/">Interview Readiness</a></li><li><a href="/labs/interview-readiness/drills/">Drills</a></li><li aria-current="page">Evidence Bank</li></ol></nav>
 
 <div class="research-canvas ir-shell">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Lead drills / Evidence Bank</p>
-      <h1>A strong claim<br />needs a real story.</h1>
+
+      <h1>A strong claim needs a real story.</h1>
       <p>This page reads only the project stories already stored in your browser. It checks structural coverage, not truth. A complete story can still be unsupported, and a short story can still be well proven.</p>
       <a class="research-canvas__button" href="#coverage">Check coverage <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
       <nav class="ir-nav" aria-label="Lead drills"><a href="/labs/interview-readiness/stories/">Story Bank</a><a href="/labs/interview-readiness/drills/">Drills</a><a href="/labs/interview-readiness/boss-battles/">Boss Battles</a><a href="/labs/assessment/evidence-coverage/">Assessment Evidence</a></nav>
     </div>
-    <div class="research-canvas__signal" aria-label="Evidence structure">
-      <p>Story evidence</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Role</strong><small>What you actually owned</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Decision</strong><small>What changed because of you</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Trade-off</strong><small>What cost or risk was accepted</small></div>
-      <div class="research-canvas__signal-line"><span>04</span><strong>Result</strong><small>What outcome changed</small></div>
-    </div>
+    <details class="research-canvas__signal lab-reference"><summary>Story evidence</summary>
+      <div class="research-canvas__signal-line"><strong>Role</strong><small>What you actually owned</small></div>
+      <div class="research-canvas__signal-line"><strong>Decision</strong><small>What changed because of you</small></div>
+      <div class="research-canvas__signal-line"><strong>Trade-off</strong><small>What cost or risk was accepted</small></div>
+      <div class="research-canvas__signal-line"><strong>Result</strong><small>What outcome changed</small></div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>

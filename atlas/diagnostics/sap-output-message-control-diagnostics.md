@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP Sales Output Diagnostics"
-description: "Diagnose SAP Sales output by separating output determination, receiver and channel selection, form rendering, and transmission, with clear Public Edition and classic boundaries."
+description: "Trace a missing SAP sales output from determination and recipient choice through form rendering and transmission. Check the edition you run."
 permalink: /atlas/diagnostics/sap-output-message-control-diagnostics/
 atlas_section: diagnostics
 domain: SAP AMS
@@ -29,7 +29,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -46,14 +45,6 @@ sitemap: false
     <p class="note-subtitle">The sales document can be correct while its output is missing, wrong, or unsent. Find the exact output stage that failed before changing rules or resending anything.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Order to cash</dd></div>
-      <div><dt>SAP area</dt><dd>Sales Output Management</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex; editorially reviewed, still awaiting human verification.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <p>An order confirmation or invoice has two lives: the business document inside SAP and the output sent to a customer. Creating the document does not prove that the right output type was determined, that the right receiver and channel were selected, that the form rendered, or that transmission completed.</p>
@@ -134,6 +125,15 @@ sitemap: false
 
     <p class="disclaimer">This is not official SAP documentation and not a replacement for system-specific analysis. Verification and indexing boundaries remain unchanged.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Order to cash</dd></div>
+      <div><dt>SAP area</dt><dd>Sales Output Management</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related Atlas Pages</h2>

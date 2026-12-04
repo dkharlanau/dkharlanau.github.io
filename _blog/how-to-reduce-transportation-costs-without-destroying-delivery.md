@@ -1,7 +1,7 @@
 ---
 layout: blog
-title: "How to Reduce Transportation Costs Without Destroying Delivery Reliability"
-description: "Transportation planners are instructed to consolidate more orders and select cheaper carriers."
+title: "Reducing freight costs while keeping delivery promises"
+description: "Evaluate load consolidation, carrier selection and delivery windows together to see how each transport saving affects customer commitments."
 slug: how-to-reduce-transportation-costs-without-destroying-delivery
 permalink: /blog/how-to-reduce-transportation-costs-without-destroying-delivery/
 date: 2026-07-17
@@ -12,56 +12,25 @@ tags:
   - sap-logistics
   - supply-chain
 canonical_url: https://dkharlanau.github.io/blog/how-to-reduce-transportation-costs-without-destroying-delivery/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+last_modified_at: 2026-12-03
+last_reviewed: 2026-12-03
+robots: index,follow
+sitemap: true
 reading_time_minutes: 25
 migration_sequence: 38
 migration_date_decision: "No reliable original publication date was present; date records the 2026-07-17 integration."
 related_articles:
   - /blog/how-to-reduce-logistics-costs-in-sap-without-moving-the-problem/
   - /blog/why-inventory-reduction-programmes-often-create-more-expedites/
+reading_sections:
+  - {label: "Transport planning begins with a reliable ready date", id: "transport-planning-begins-with-a-reliable-ready-date"}
+  - {label: "Carrier performance must affect future allocation", id: "carrier-performance-must-affect-future-allocation"}
+  - {label: "Failed delivery is an end-to-end defect", id: "failed-delivery-is-an-end-to-end-defect"}
+  - {label: "A strong first pilot", id: "a-strong-first-pilot"}
+  - {label: "Product documentation", id: "sources-and-further-reading"}
 ---
-
-## On this page
-
-- [Freight cost is usually created before transportation planning begins](#freight-cost-is-usually-created-before-transportation-planning-begins)
-- [Transportation cost has several layers](#transportation-cost-has-several-layers)
-- [Start with the transportation demand profile](#start-with-the-transportation-demand-profile)
-- [Service must be defined before transport is optimized](#service-must-be-defined-before-transport-is-optimized)
-- [Transport planning begins with a reliable ready date](#transport-planning-begins-with-a-reliable-ready-date)
-- [Order stability is a transport parameter](#order-stability-is-a-transport-parameter)
-- [Consolidation is an economic decision, not a universal rule](#consolidation-is-an-economic-decision-not-a-universal-rule)
-- [Vehicle utilization needs a complete definition](#vehicle-utilization-needs-a-complete-definition)
-- [Packaging data is transportation data](#packaging-data-is-transportation-data)
-- [Mode selection should consider total lead time and risk](#mode-selection-should-consider-total-lead-time-and-risk)
-- [Stable lanes should use strategic planning](#stable-lanes-should-use-strategic-planning)
-- [Contracts without compliance create false savings](#contracts-without-compliance-create-false-savings)
-- [Tendering should balance rate, capacity, and reliability](#tendering-should-balance-rate-capacity-and-reliability)
-- [Carrier performance must affect future allocation](#carrier-performance-must-affect-future-allocation)
-- [Capacity reliability can be worth more than a low rate](#capacity-reliability-can-be-worth-more-than-a-low-rate)
-- [Keep backup capacity deliberate](#keep-backup-capacity-deliberate)
-- [Dock waiting is transportation cost](#dock-waiting-is-transportation-cost)
-- [Warehouse and transport planning must use the same departure plan](#warehouse-and-transport-planning-must-use-the-same-departure-plan)
-- [Visibility should trigger a decision](#visibility-should-trigger-a-decision)
-- [Estimated arrival time should be compared with actual result](#estimated-arrival-time-should-be-compared-with-actual-result)
-- [Freight settlement is an optimization source](#freight-settlement-is-an-optimization-source)
-- [Accessorial charges deserve separate management](#accessorial-charges-deserve-separate-management)
-- [Failed delivery is an end-to-end defect](#failed-delivery-is-an-end-to-end-defect)
-- [Returns need planned transport flows](#returns-need-planned-transport-flows)
-- [Sustainability and cost often share drivers](#sustainability-and-cost-often-share-drivers)
-- [Do not automate a transport policy that does not exist](#do-not-automate-a-transport-policy-that-does-not-exist)
-- [AI should explain transport decisions before it executes them](#ai-should-explain-transport-decisions-before-it-executes-them)
-- [Build a transport decision architecture](#build-a-transport-decision-architecture)
-- [Build a transportation KPI tree](#build-a-transportation-kpi-tree)
-- [Measure premium freight as a failure process](#measure-premium-freight-as-a-failure-process)
-- [Calculate transportation ROI carefully](#calculate-transportation-roi-carefully)
-- [A strong first pilot](#a-strong-first-pilot)
-- [A practical programme sequence](#a-practical-programme-sequence)
-- [Common mistakes](#common-mistakes)
-- [Questions managers should ask](#questions-managers-should-ask)
-- [The goal is reliable movement at controlled total cost](#the-goal-is-reliable-movement-at-controlled-total-cost)
 
 A company launches a freight-cost reduction programme.
 
@@ -1626,16 +1595,7 @@ That is the level on which transportation should be managed.
 
 ### Sources and further reading
 
-SAP currently describes SAP Transportation Management as an application for integrating fleet and logistics management across a transportation network. Its current scope includes transportation and demand planning, interactive freight tendering, freight settlement, strategic freight management, rate determination, order management, optimized goods movement and process visibility.
 
-SAP currently describes SAP Business Network Freight Collaboration as a cloud solution connecting shippers with carriers and logistics service providers. Its current capabilities include digital requests for quotation and freight orders, multimodal collaboration, competitive market-price transparency, dock appointment scheduling, shipment milestones, business-document exchange, proof of pickup and delivery, and collaboration from contracting through settlement.
+- [Transportation management in SAP S/4HANA](https://learning.sap.com/learning-journeys/implementing-transportation-management-in-sap-s-4hana-cloud)
 
-*Reviewed: July 2026. SAP Transportation Management and SAP Business Network capabilities, packaging, integrations and supported scenarios can change. Transportation decisions should be validated against actual lane economics, contractual terms, warehouse capacity, customer service requirements and the deployed SAP editions.*
-
-## Continue exploring
-
-- [How to Reduce Logistics Costs in SAP Without Moving the Problem Somewhere Else](/blog/how-to-reduce-logistics-costs-in-sap-without-moving-the-problem/)
-- [Knowledge Atlas](/atlas/)
-- [SAP services](/services/)
-- Previous in the migration: [How to Reduce Warehouse Costs with SAP EWM Without Slowing Order Fulfilment](/blog/how-to-reduce-warehouse-costs-with-sap-ewm-without-slowing-order/)
-- Next in the migration: [Do You Actually Need RISE with SAP? What It Is, What It Includes, and Where Companies Get Trapped](/blog/do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and/)
+*Product scope, July 2026. SAP Transportation Management and SAP Business Network capabilities, packaging, integrations and supported scenarios can change. Transportation decisions should be validated against actual lane economics, contractual terms, warehouse capacity, customer service requirements and the deployed SAP editions.*

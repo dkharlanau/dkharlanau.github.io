@@ -30,7 +30,6 @@ related:
   - /skill-hub/ai-assisted-development/ai-generated-code-review/
   - /skill-hub/ai-assisted-analysis/ai-assisted-test-case-generation-working-skill/
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -48,14 +47,6 @@ related:
   <p class="note-subtitle">AI can draft tests, propose assertions, and run repair loops. The human still owns coverage, edge cases, and whether the tests prove what matters.</p>
   <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
 </header>
-
-<aside class="atlas-meta-panel">
-  <dl>
-    <div><dt>Domain</dt><dd>AI-assisted development</dd></div>
-    <div><dt>Type</dt><dd>workflow pattern</dd></div>
-    <div><dt>Last reviewed</dt><dd>2026-06-13</dd></div>
-  </dl>
-</aside>
 
 <div class="note-body">
 
@@ -164,6 +155,16 @@ related:
 <p>Derived from public vendor documentation for Cursor, GitHub Copilot, Claude Code, Aider, Qodo, and test-generation tooling; combined with established testing practice. AI test generation is rapidly evolving; verify current capabilities on official sites. No generated test replaces human verification of intent and coverage.</p>
 
 </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+    <div><dt>Domain</dt><dd>AI-assisted development</dd></div>
+    <div><dt>Type</dt><dd>workflow pattern</dd></div>
+    <div><dt>Last reviewed</dt><dd>2026-06-13</dd></div>
+  </dl>
+    </details>
+  </aside>
 
 {% include atlas/author-block.html %}
 {% include atlas/disclaimer.html %}

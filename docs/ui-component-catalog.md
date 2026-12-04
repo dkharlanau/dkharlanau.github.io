@@ -63,7 +63,7 @@ Markup contract:
     </div>
 
 Use semantic th elements. Wide tables scroll horizontally. Do not add a second
-route-local table skin on top of this component.
+route-local table skin on top of this component. For compact lookups such as Business Partner roles, add .study-table--compact to the wrapper. Its code, purpose and scope columns can wrap within a phone viewport.
 
 Reference implementation:
 /labs/enterprise-context/master-data/#high-leverage-fields
@@ -85,7 +85,7 @@ Reference implementation:
 ## research-section-intro
 
 Purpose: keep eyebrow, section heading, and supporting paragraph together as one
-reading unit on Labs and research pages.
+reading unit on Labs and research pages. A Lab page header uses .lab-intro. Title, paragraphs and links flow vertically. Put additional reference fields in a native details element.
 
 The heading is the primary signal. The eyebrow is secondary. Do not split the heading
 and explanation into narrow columns simply to fill horizontal space.
@@ -112,16 +112,9 @@ One row equals one destination. The row should contain enough information to cho
 the route without adding a duplicate button. Do not use route lists for facts that
 are not links.
 
-The homepage uses `.research-route-list--home`: a readable title and short
-destination hint grouped together, with a decorative arrow. The whole row is one
-link at desktop and mobile widths. This projection shares the route-list owner in
-`assets/research-canvas.css`. For dated insights, the update date comes from the
-destination page's `last_modified_at` and is omitted when no date is available.
+Library and course directories use `.research-route-list--directory` with a linked title and an optional description. Use a semantic list with one destination per row. Dates and domain codes can help identify entries. A link title and its focus style supply the navigation cue.
 
-Reference implementation:
-/labs/enterprise-context/pricing/
-
-Homepage projection: `/`.
+Reference implementations include /research/ and /labs/enterprise-context/pricing/.
 
 ## faceted-route-grid
 
@@ -191,8 +184,7 @@ Use only while every block remains comfortably readable. Paragraph-heavy concept
 wrap into fewer columns. If the content becomes a dense matrix, use a study table.
 If it becomes a sequence, use a process or sequence component.
 
-Reference implementation:
-/labs/enterprise-context/pricing/
+Reference implementations include /research/ and /labs/enterprise-context/pricing/.
 
 ## determination-detail
 
@@ -218,10 +210,9 @@ Reference implementation:
 
 Status: candidate.
 
-This Master Data pattern is useful for short ordered recall sequences because the
-number rail stays narrow while the explanation keeps a normal reading measure.
-Do not copy it outside its current scope yet. Prefer the semantic process-map system
-for reusable cross-domain process visuals.
+Use an ordered list for steps that depend on each other and an unordered list
+for alternative checks or concepts. Each item holds its heading and explanation.
+Native markers keep the number beside the action at any viewport width.
 
 Reference implementation:
 /labs/enterprise-context/master-data/#master-data-o2c
@@ -279,7 +270,7 @@ article JSON-LD; review dates come only from explicit review metadata. Omit an
 unknown date rather than substituting another kind of date. The independent research
 disclosure points readers to sources without claiming that every fact was verified.
 
-Status remains text, and dates use semantic `time` elements. The metadata row wraps
+An Atlas or scenario article leads with its title and a brief status. Sources and scope follow the explanation in a native disclosure. A compact byline links to the author. Status remains text, and dates use semantic `time` elements. The metadata row wraps
 on small screens. An update after the recorded review does not imply that the new
 content has been human reviewed.
 
@@ -292,11 +283,11 @@ Purpose: provide standard share, copy-link, citation, email, and lightweight
 feedback actions without depending on the width of the current route canvas.
 
 Use the shared include _includes/site-share-widget.html. The component owns its own
-centered width, yellow utility surface, action sizing, and mobile collapse. Route CSS
+centered width, neutral surface, 44px actions and spacing before the footer. Copy link uses the shared blue accent. On narrow screens actions wrap below the heading. Route CSS
 must not stretch it to the viewport edge or create a second share treatment.
 
 Reference implementation:
-/about/
+/blog/
 
 ## Component ownership
 

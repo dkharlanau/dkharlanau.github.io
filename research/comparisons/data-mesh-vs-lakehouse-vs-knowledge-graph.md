@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Data Mesh vs Lakehouse vs Knowledge Graph"
-description: "Three competing paradigms for enterprise data architecture: decentralization, centralization, and semantic linking."
+description: "Compare who owns the data, where it lives and how teams find relationships across systems."
 type: comparison
 status: draft
 date: 2026-06-07

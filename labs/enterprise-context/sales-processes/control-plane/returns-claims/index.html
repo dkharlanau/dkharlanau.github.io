@@ -34,20 +34,14 @@ tags:
 </nav>
 
 <div class="research-canvas sales-control-plane">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Reverse logistics / control plane</p>
-      <h1>Received is not owned.<br />Owned is not refunded.</h1>
+
+      <h1>Received is not owned. Owned is not refunded.</h1>
       <p>{{ rc.memory_rule }} Customer Returns becomes much easier when physical receipt, ownership, inspection, disposition, and customer compensation are treated as separate decisions instead of one large “return” status.</p>
       <a class="research-canvas__button" href="#public-edition-complaints">Start with the Public Edition complaint map <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Returns and claims inventory">
-      <p>Deep vertical</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ rc.records | size }}</strong><small>Deep process traces</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ rc.follow_up_map | size }}</strong><small>Follow-up branches</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>{{ notes.architecture_traps | size }}</strong><small>Architecture traps</small></div>
-      <em>One complaint can create logistics, billing, purchasing and service documents. The control plane tells us why.</em>
-    </div>
+
   </header>
 
   <section class="research-canvas__boundary" data-reveal>

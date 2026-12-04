@@ -1,7 +1,7 @@
 ---
 layout: blog
-title: "How to Design a Modern SAP Integration Architecture Without Creating a New Middleware Monolith"
-description: "Around it are SAP S/4HANA, CRM, procurement, warehouses, banks, partners, data platforms, mobile applications and AI agents."
+title: "Which rules belong in SAP middleware?"
+description: "Decide which routing and transformation rules belong in SAP middleware and which belong to application teams as integrations grow."
 slug: how-to-design-a-modern-sap-integration-architecture-without-creating-a
 permalink: /blog/how-to-design-a-modern-sap-integration-architecture-without-creating-a/
 date: 2026-07-17
@@ -13,105 +13,31 @@ tags:
   - integration
   - sap-architecture
 canonical_url: https://dkharlanau.github.io/blog/how-to-design-a-modern-sap-integration-architecture-without-creating-a/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+last_modified_at: 2026-12-03
+last_reviewed: 2026-12-03
+robots: index,follow
+sitemap: true
 reading_time_minutes: 30
 migration_sequence: 28
 migration_date_decision: "No reliable original publication date was present; date records the 2026-07-17 integration."
 related_articles:
   - /blog/modern-sap-integrations-how-to-choose-between-apis-events-files-queues/
   - /blog/where-should-mapping-logic-live-in-modern-sap-integrations/
+reading_sections:
+  - {label: "Reconciliation is an architectural component", id: "reconciliation-is-an-architectural-component"}
+  - {label: "Example: sales organization determination", id: "example-sales-organization-determination"}
+  - {label: "Example: credit block release", id: "example-credit-block-release"}
+  - {label: "Architecture decision records", id: "architecture-decision-records"}
+  - {label: "Product documentation", id: "sources-and-further-reading"}
 ---
 
-## On this page
+A target architecture diagram can fit on one page while hiding the hardest decision on the project. Consider an order from CRM that arrives in SAP with a different sales organisation. The integration flow converted the customer identifier, chose a sales organisation and sent the order on. Who can tell whether that choice was correct?
 
-- [A practical target SAP integration architecture](#a-practical-target-sap-integration-architecture)
-- [Where should logic live?](#where-should-logic-live)
-- [The anti-corruption layer in SAP transformations](#the-anti-corruption-layer-in-sap-transformations)
-- [Canonical models should be bounded](#canonical-models-should-be-bounded)
-- [Separate operational integration from analytical integration](#separate-operational-integration-from-analytical-integration)
-- [Separate operational events from data replication](#separate-operational-events-from-data-replication)
-- [Design failure boundaries](#design-failure-boundaries)
-- [Security architecture should follow business capability](#security-architecture-should-follow-business-capability)
-- [AI should not become another integration layer](#ai-should-not-become-another-integration-layer)
-- [Design-time and runtime architecture should be connected](#design-time-and-runtime-architecture-should-be-connected)
-- [The architecture repository should contain decisions](#the-architecture-repository-should-contain-decisions)
-- [Architecture decision records](#architecture-decision-records)
-- [Architecture reviews should focus on a small number of questions](#architecture-reviews-should-focus-on-a-small-number-of-questions)
-- [Common architecture failures](#common-architecture-failures)
-- [A practical architecture programme](#a-practical-architecture-programme)
-- [A strong pilot: order-to-fulfilment architecture](#a-strong-pilot-order-to-fulfilment-architecture)
-- [Metrics for integration architecture](#metrics-for-integration-architecture)
-- [Questions managers should ask](#questions-managers-should-ask)
-- [The architecture should make change local](#the-architecture-should-make-change-local)
+Put the three responsibilities on the diagram. Name the system that owns the sales rule, the team that maintains the mapping and the application that records the resulting order. You can then decide what belongs in SAP Integration Suite and what each domain must expose to its neighbours.
 
-A company draws its target SAP integration architecture.
-
-At the centre is one large box:
-
-> Integration Platform
-
-Around it are SAP S/4HANA, CRM, procurement, warehouses, banks, partners, data platforms, mobile applications and AI agents.
-
-Every line passes through the central box.
-
-The diagram looks controlled.
-
-Then the implementation begins.
-
-The integration platform starts to contain:
-
-- customer matching;
-- sales organization determination;
-- supplier classification;
-- material conversion;
-- pricing adjustments;
-- routing;
-- workflow decisions;
-- retries;
-- temporary databases;
-- process state;
-- partner-specific exceptions;
-- AI-agent tools.
-
-Five years later, the company has reduced direct point-to-point connections.
-
-It has also created a new central monolith.
-
-The ERP still contains business logic.
-
-The connected applications contain business logic.
-
-The integration platform now contains another version of the same business logic.
-
-No team can change a process without analysing all three.
-
-This is the architectural problem that integration projects often miss.
-
-A modern SAP integration architecture is not defined by the number of APIs, events or cloud services it contains.
-
-It is defined by where responsibility lives.
-
-A good architecture should make it possible to answer:
-
-- Which system owns each business fact?
-- Which domain owns each decision?
-- Which layer translates data?
-- Which layer coordinates processes?
-- Which layer exposes capabilities?
-- Which layer observes the result?
-- What happens when one part is unavailable?
-- How can one system be replaced without rebuilding every consumer?
-
-SAP currently positions Integration Suite as a unified platform for connecting SAP and third-party applications, APIs, events, data, business partners and AI agents, with centralized governance, monitoring and security.
-
-That is a platform scope.
-
-Architecture begins one level above the platform.
-
-### Architecture is the allocation of responsibility
+## Architecture is the allocation of responsibility
 
 An integration diagram usually shows components and connections.
 
@@ -149,7 +75,7 @@ That is not integration.
 
 That is accidental master data and process governance.
 
-### Start with business domains, not applications
+## Start with business domains, not applications
 
 Applications are implementation choices.
 
@@ -211,7 +137,7 @@ But several SAP and non-SAP components maintain different parts of the object.
 
 Integration then becomes a constant attempt to synchronize records without a clear ownership model.
 
-### The target architecture should separate six responsibilities
+## The target architecture should separate six responsibilities
 
 A practical modern SAP integration architecture can be divided into six main responsibilities:
 
@@ -228,7 +154,7 @@ They do not always require six separate products.
 
 The separation matters because each responsibility changes for different reasons.
 
-### Layer 1: Domain systems and business capabilities
+## Layer 1: Domain systems and business capabilities
 
 This layer contains the applications that own business state.
 
@@ -249,7 +175,7 @@ These systems should own their domain behaviour.
 
 For example:
 
-#### SAP sales domain
+### SAP sales domain
 
 May own:
 
@@ -259,7 +185,7 @@ May own:
 - delivery relevance;
 - billing relevance.
 
-#### Warehouse domain
+### Warehouse domain
 
 May own:
 
@@ -269,7 +195,7 @@ May own:
 - physical stock movement;
 - warehouse execution status.
 
-#### Supplier governance domain
+### Supplier governance domain
 
 May own:
 
@@ -298,7 +224,7 @@ The external contract should describe a business capability.
 
 It should not require consumers to understand internal tables, status values or technical configuration unless those details are genuinely part of the business contract.
 
-### Layer 2: Interaction contracts
+## Layer 2: Interaction contracts
 
 This layer defines how domains communicate.
 
@@ -403,7 +329,7 @@ This is one of the most important goals of an integration architecture:
 
 > Consumers depend on capabilities, not on migration projects.
 
-### Layer 3: Integration execution
+## Layer 3: Integration execution
 
 This is the layer most commonly associated with middleware.
 
@@ -517,7 +443,7 @@ Owner:
 
 Do not hide these decisions in integration code.
 
-### Layer 4: Process coordination
+## Layer 4: Process coordination
 
 Some business processes cross several domains and require explicit coordination.
 
@@ -646,7 +572,7 @@ Those responsibilities belong to the relevant domains.
 
 The orchestrator owns process state, not every rule.
 
-### Layer 5: Control and governance
+## Layer 5: Control and governance
 
 A modern integration platform needs a control plane.
 
@@ -768,7 +694,7 @@ Teams should choose from these patterns and justify exceptions.
 
 This is faster and safer than building a new architecture for every project.
 
-### Layer 6: Operational and business observability
+## Layer 6: Operational and business observability
 
 Integration observability is often too technical.
 
@@ -1243,7 +1169,7 @@ The contracts and consumers are different.
 
 For example:
 
-#### Business event
+### Business event
 
 `Invoice.Posted`
 
@@ -1253,7 +1179,7 @@ Used to:
 - trigger collection process;
 - start downstream business action.
 
-#### Data replication
+### Data replication
 
 Invoice records and line items copied to analytics.
 
@@ -1957,24 +1883,9 @@ When the answer is no, the organization may have modern technology, but it still
 - [ ] Architecture decisions and mappings are searchable.
 - [ ] Success is measured through change isolation and business reliability.
 
-### Sources and further reading
+## Sources and further reading
 
-SAP currently positions SAP Integration Suite as a unified, secure integration platform for SAP and third-party applications, APIs, events, business partners, data and AI agents. Its current product scope includes centralized governance, monitoring, security, prebuilt content and support for cloud, on-premises and hybrid landscapes.
 
-SAP Cloud Integration currently supports A2A, B2B and B2G integration flows, prebuilt content, third-party connectivity, mapping assistance and private runtime through edge integration cell for selected hybrid requirements.
+- [SAP Integration Solution Advisory Methodology](https://help.sap.com/docs/integration-suite/sap-integration-suite/sap-integration-solution-advisory-methodology)
 
-SAP currently describes Event Mesh as supporting reliable asynchronous distribution of business events across SAP and third-party hybrid landscapes, while advanced event mesh supports distributed brokers, high-volume event streaming and event-flow visibility.
-
-SAP currently describes API Management as providing security policies, analytics, centralized controls and API lifecycle governance. Its API capabilities also include Developer Hub, Graph and governed MCP server lifecycle management for AI-agent access.
-
-SAP Integration Assessment and the SAP Integration Solution Advisory Methodology are currently positioned as structured approaches for assessing integration landscapes, using reference architectures and embedding governance and development standards.
-
-*Reviewed: July 2026. SAP Integration Suite capabilities, packaging, deployment options and product naming can change. The target architecture should be validated against current SAP documentation, the deployed system editions and the organization’s actual domain ownership and operational requirements.*
-
-## Continue exploring
-
-- [Modern SAP Integrations: How to Choose Between APIs, Events, Files, Queues, and Mapping Strategies](/blog/modern-sap-integrations-how-to-choose-between-apis-events-files-queues/)
-- [Knowledge Atlas](/atlas/)
-- [SAP services](/services/)
-- Previous in the migration: [How to Modernize SAP IDoc and File Integrations Without Rewriting the Entire Landscape](/blog/how-to-modernize-sap-idoc-and-file-integrations-without-rewriting-the/)
-- Next in the migration: [How to Design a Transitional SAP Integration Architecture During an S/4HANA Transformation](/blog/how-to-design-a-transitional-sap-integration-architecture-during-an-s/)
+*Product scope, July 2026. SAP Integration Suite capabilities, packaging, deployment options and product naming can change. The target architecture should be validated against current SAP documentation, the deployed system editions and the organization’s actual domain ownership and operational requirements.*

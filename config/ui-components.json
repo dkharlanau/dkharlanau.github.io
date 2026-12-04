@@ -48,7 +48,7 @@
       "title": "Atlas provenance",
       "status": "domain",
       "scope": "reviewed knowledge pages",
-      "intent": "Show review status and genuine modification dates without conflating them.",
+      "intent": "Show review status and genuine modification dates without conflating them. Keep the byline compact and offer the source and scope record after the article.",
       "selectors": [
         ".atlas-pill-row",
         ".article-provenance"
@@ -89,7 +89,8 @@
       "intent": "Compare structured facts, fields, objects, rules, or assessment knowledge without shrinking text.",
       "selectors": [
         ".table-scroll.study-table",
-        ".study-table__table"
+        ".study-table__table",
+        ".study-table--compact"
       ],
       "source_files": [
         "assets/css/components.css"
@@ -120,12 +121,17 @@
       "responsive": [
         "Keep normal text size.",
         "Use horizontal scrolling instead of compressed columns.",
-        "Preserve normal wrapping inside cells."
+        "Preserve normal wrapping inside cells.",
+        "Use the compact variant for short code lookups when all columns naturally fit on a phone."
       ],
       "examples": [
         {
           "route": "/labs/enterprise-context/master-data/#high-leverage-fields",
           "source_file": "labs/enterprise-context/master-data/index.html"
+        },
+        {
+          "route": "/labs/enterprise-context/business-partner/#bp-role-model",
+          "source_file": "labs/enterprise-context/business-partner/index.html"
         }
       ],
       "documentation_anchor": "study-table"
@@ -183,10 +189,12 @@
       "scope": "research-canvas",
       "intent": "Introduce one substantial section with eyebrow, heading, and supporting copy as one readable unit.",
       "selectors": [
-        ".research-canvas__inventory > header"
+        ".research-canvas__inventory > header",
+        ".lab-intro"
       ],
       "source_files": [
-        "assets/research-canvas.css"
+        "assets/research-canvas.css",
+        "assets/labs-technical-content.css"
       ],
       "content_signals": [
         "section heading",
@@ -207,13 +215,17 @@
         "Do not use the eyebrow as the only section label."
       ],
       "responsive": [
-        "Desktop may center the intro.",
-        "Enterprise Context switches to left alignment on narrow screens."
+        "Keep the title, paragraphs and primary action in normal block flow so additional paragraphs never overlap.",
+        "Give long copy a single readable column. Move optional reference fields into a native disclosure."
       ],
       "examples": [
         {
           "route": "/labs/enterprise-context/master-data/#sales-master-data-catalog",
           "source_file": "labs/enterprise-context/master-data/index.html"
+        },
+        {
+          "route": "/labs/enterprise-context/master-data/batch-master/",
+          "source_file": "labs/enterprise-context/master-data/batch-master/index.html"
         }
       ],
       "documentation_anchor": "research-section-intro"
@@ -264,11 +276,12 @@
       "id": "route-list",
       "title": "Route list",
       "status": "domain",
-      "scope": "research-canvas and homepage",
+      "scope": "research-canvas",
       "intent": "Help the reader choose among peer destinations using one clear linked row per route.",
       "selectors": [
         ".research-route-list",
-        ".research-route-list--home"
+        ".research-route-list--home",
+        ".research-route-list--directory"
       ],
       "source_files": [
         "assets/research-canvas.css"
@@ -289,7 +302,7 @@
       ],
       "accessibility": [
         "Use one primary link target per row.",
-        "Keep directional icons decorative."
+        "Use clear link titles and visible keyboard focus. Directory rows omit ornamental arrows and sequence numbers."
       ],
       "responsive": [
         "Fields stack in source order.",
@@ -300,10 +313,6 @@
         {
           "route": "/labs/enterprise-context/pricing/",
           "source_file": "labs/enterprise-context/pricing/index.html"
-        },
-        {
-          "route": "/",
-          "source_file": "_includes/sections/home-focus.html"
         }
       ],
       "documentation_anchor": "route-list"
@@ -517,13 +526,13 @@
       ],
       "responsive": [
         "The panel owns its own centered width instead of inheriting route-canvas width.",
-        "Two columns collapse to one before the action group becomes cramped.",
+        "On smaller screens actions wrap below the heading. Keep a visible gap between the panel and the footer.",
         "Action labels remain at metadata reading size or larger."
       ],
       "examples": [
         {
-          "route": "/about/",
-          "source_file": "about.md"
+          "route": "/blog/",
+          "source_file": "blog/index.md"
         }
       ],
       "documentation_anchor": "site-share"
@@ -532,8 +541,8 @@
       "id": "compact-sequence",
       "title": "Compact sequence",
       "status": "candidate",
-      "scope": "enterprise-context-master-data",
-      "intent": "Present a short ordered learning sequence with a narrow step rail and full reading-width explanation.",
+      "scope": "enterprise-context",
+      "intent": "Present a short process or reference list in the order it will be read.",
       "selectors": [
         ".ecg-compact-sequence"
       ],
@@ -546,18 +555,17 @@
         "process summary"
       ],
       "use_when": [
-        "Order matters and each step needs a short explanation."
+        "The reader needs to follow steps or scan a few related concepts with short explanations."
       ],
       "avoid_when": [
         "The sequence is cross-domain enough to need a semantic process map.",
         "The same information is better represented as a table."
       ],
       "accessibility": [
-        "Step numbers supplement headings.",
-        "The reading order follows DOM order."
+        "Use ol when order matters and ul for an unordered reference. Lists retain their native semantics without JavaScript."
       ],
       "responsive": [
-        "Keep the narrow number rail and full-width text column."
+        "Allow each entry to use the full text column."
       ],
       "examples": [
         {

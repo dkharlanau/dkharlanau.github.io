@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: course-lesson
 title: "Your PR Says Tests Passed. Show the Evidence."
 description: "How to keep AI-generated pull requests reviewable: source provenance, exact commit tested, trace evidence and falsifiable claims."
 permalink: /labs/ai-ready/video-lessons/evidence-backed-ai-prs/
@@ -13,8 +13,6 @@ tags: [ai, pull-requests, github, testing, evidence, provenance, video-learning]
 career_impact: mapped
 career_skills: [delivery-cicd, delivery-testing, lead-evidence]
 ---
-
-[AI Ready](/labs/ai-ready/) / [Video Lessons](/labs/ai-ready/video-lessons/)
 
 # Your PR Says Tests Passed. Show the Evidence.
 

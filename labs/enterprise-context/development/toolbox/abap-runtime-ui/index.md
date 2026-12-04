@@ -28,20 +28,14 @@ tags:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Enterprise Context Lab / ABAP runtime and UI</p>
+
       <h1>{{ topic.title }}</h1>
       <p>{{ topic.summary }}</p>
       <a class="research-canvas__button" href="#decision-matrix">Start with the decision <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="ABAP runtime and UI research status">
-      <p>Toolkit scope</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ topic.utility_groups | size }}</strong><small>Utility groups</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ topic.decision_matrix | size }}</strong><small>Decision cases</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>{{ topic.logistics_scenarios | size }}</strong><small>Logistics scenarios</small></div>
-      <em>Reviewed {{ topic.reviewed_together_at }}</em>
-    </div>
+
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -59,7 +53,7 @@ tags:
     </header>
     <div class="research-route-list">
       {% for principle in topic.lead_thesis %}
-      <a href="#decision-matrix"><span>{{ forloop.index }}</span><strong>Working rule</strong><small>{{ principle }}</small><i class="material-symbols-outlined" aria-hidden="true">architecture</i></a>
+      <a href="#decision-matrix"><strong>Working rule</strong><small>{{ principle }}</small><i class="material-symbols-outlined" aria-hidden="true">architecture</i></a>
       {% endfor %}
     </div>
   </section>

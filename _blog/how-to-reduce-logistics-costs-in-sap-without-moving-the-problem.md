@@ -1,7 +1,7 @@
 ---
 layout: blog
-title: "How to Reduce Logistics Costs in SAP Without Moving the Problem Somewhere Else"
-description: "Transportation cost rises because consolidated routes are replaced by premium deliveries."
+title: "Where SAP logistics savings move costs downstream"
+description: "Follow a proposed saving through purchasing, warehousing and transport. Check whether the change reduces total logistics cost or shifts it downstream."
 slug: how-to-reduce-logistics-costs-in-sap-without-moving-the-problem
 permalink: /blog/how-to-reduce-logistics-costs-in-sap-without-moving-the-problem/
 date: 2026-07-17
@@ -12,47 +12,25 @@ tags:
   - sap-logistics
   - supply-chain
 canonical_url: https://dkharlanau.github.io/blog/how-to-reduce-logistics-costs-in-sap-without-moving-the-problem/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+last_modified_at: 2026-12-03
+last_reviewed: 2026-12-03
+robots: index,follow
+sitemap: true
 reading_time_minutes: 25
 migration_sequence: 35
 migration_date_decision: "No reliable original publication date was present; date records the 2026-07-17 integration."
 related_articles:
   - /blog/why-inventory-reduction-programmes-often-create-more-expedites/
   - /blog/how-to-reduce-warehouse-costs-with-sap-ewm-without-slowing-order/
+reading_sections:
+  - {label: "Cost to serve is more useful than average logistics cost", id: "cost-to-serve-is-more-useful-than-average-logistics-cost"}
+  - {label: "Planning and execution must share one feedback loop", id: "planning-and-execution-must-share-one-feedback-loop"}
+  - {label: "Create a logistics KPI tree", id: "create-a-logistics-kpi-tree"}
+  - {label: "Logistics optimization checklist for managers", id: "logistics-optimization-checklist-for-managers"}
+  - {label: "Product documentation", id: "sources-and-further-reading"}
 ---
-
-## On this page
-
-- [Logistics optimization is a trade-off, not a technical feature](#logistics-optimization-is-a-trade-off-not-a-technical-feature)
-- [Start with the customer promise](#start-with-the-customer-promise)
-- [Service segmentation must come before process standardization](#service-segmentation-must-come-before-process-standardization)
-- [Cost to serve is more useful than average logistics cost](#cost-to-serve-is-more-useful-than-average-logistics-cost)
-- [The first optimization is often removing avoidable demand for logistics](#the-first-optimization-is-often-removing-avoidable-demand-for-logistics)
-- [Optimize the flow, not the transaction](#optimize-the-flow-not-the-transaction)
-- [The four management layers of logistics](#the-four-management-layers-of-logistics)
-- [Logistics optimization lever 1: improve order quality](#logistics-optimization-lever-1-improve-order-quality)
-- [Logistics optimization lever 2: stabilize the order promise](#logistics-optimization-lever-2-stabilize-the-order-promise)
-- [Logistics optimization lever 3: manage inventory by variability and service](#logistics-optimization-lever-3-manage-inventory-by-variability-and-service)
-- [Logistics optimization lever 4: reduce warehouse travel and handling](#logistics-optimization-lever-4-reduce-warehouse-travel-and-handling)
-- [Logistics optimization lever 5: design waves around service and capacity](#logistics-optimization-lever-5-design-waves-around-service-and-capacity)
-- [Logistics optimization lever 6: optimize transport with real constraints](#logistics-optimization-lever-6-optimize-transport-with-real-constraints)
-- [Logistics optimization lever 7: control partial deliveries](#logistics-optimization-lever-7-control-partial-deliveries)
-- [Logistics optimization lever 8: reduce exception cost](#logistics-optimization-lever-8-reduce-exception-cost)
-- [Master data is logistics infrastructure](#master-data-is-logistics-infrastructure)
-- [Planning and execution must share one feedback loop](#planning-and-execution-must-share-one-feedback-loop)
-- [Do not automate unstable decisions](#do-not-automate-unstable-decisions)
-- [AI should reduce decision preparation, not hide weak control](#ai-should-reduce-decision-preparation-not-hide-weak-control)
-- [Build a logistics decision architecture](#build-a-logistics-decision-architecture)
-- [Create a logistics KPI tree](#create-a-logistics-kpi-tree)
-- [Calculate ROI through removed operational behaviour](#calculate-roi-through-removed-operational-behaviour)
-- [A strong first logistics optimization pilot](#a-strong-first-logistics-optimization-pilot)
-- [A practical programme sequence](#a-practical-programme-sequence)
-- [Common mistakes](#common-mistakes)
-- [Questions managers should ask](#questions-managers-should-ask)
-- [The goal is controlled flow, not maximum automation](#the-goal-is-controlled-flow-not-maximum-automation)
 
 A warehouse manager reduces picking cost by increasing batch sizes.
 
@@ -1515,18 +1493,8 @@ That is how logistics optimization becomes a management capability rather than a
 
 ### Sources and further reading
 
-SAP currently describes SAP Integrated Business Planning as a cloud planning solution combining S&OP, demand forecasting, response and supply planning, demand-driven replenishment and inventory planning. Its current capabilities include simulations, alerts, machine learning, multilevel planning and the balancing of inventory, service and stockout trade-offs.
 
-SAP currently describes SAP Extended Warehouse Management as a warehouse management system for high-volume operations, complex logistics processes, warehouse automation, intelligent slotting, inventory transparency, resource optimization and integration with production and quality processes.
+- [SAP Integrated Business Planning](https://help.sap.com/docs/SAP_INTEGRATED_BUSINESS_PLANNING)
+- [Transportation management in SAP S/4HANA](https://learning.sap.com/learning-journeys/implementing-transportation-management-in-sap-s-4hana-cloud)
 
-SAP currently describes SAP Transportation Management as supporting transportation planning, freight tendering, rate determination, freight settlement, order management, visibility and optimized resource utilization. Related SAP Business Network capabilities support carrier collaboration and shipment tracking.
-
-*Reviewed: July 2026. SAP product scope and functionality continue to evolve. Logistics optimization decisions should be validated against the actual process, system edition, network constraints, operational data and measurable cost-to-serve model.*
-
-## Continue exploring
-
-- [Why Inventory Reduction Programmes Often Create More Expedites, Stockouts, and Logistics Cost](/blog/why-inventory-reduction-programmes-often-create-more-expedites/)
-- [Knowledge Atlas](/atlas/)
-- [SAP services](/services/)
-- Previous in the migration: [Why Master Data Distribution Fails Even When Every Interface Is Green](/blog/why-master-data-distribution-fails-even-when-every-interface-is-green/)
-- Next in the migration: [Why Inventory Reduction Programmes Often Create More Expedites, Stockouts, and Logistics Cost](/blog/why-inventory-reduction-programmes-often-create-more-expedites/)
+*Product scope, July 2026. SAP product scope and functionality continue to evolve. Logistics optimization decisions should be validated against the actual process, system edition, network constraints, operational data and measurable cost-to-serve model.*

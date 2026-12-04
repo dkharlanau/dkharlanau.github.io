@@ -67,21 +67,20 @@ source_links:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">SAP Enterprise / BTP / Integration Architecture</p>
+
       <h1>SAP API Management: from a backend service to a controlled API</h1>
       <p>An S/4HANA service already has a URL. Why put another service in front of it? Because making an API available and managing who may use it, at what rate, under which contract, are different responsibilities.</p>
       <a class="research-canvas__button" href="#mental-model">Follow an API call <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="The four things to remember">
-      <p>Four objects to remember</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Provider</strong><small>Backend connection</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Proxy</strong><small>Managed endpoint</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Product</strong><small>Publish a bundle</small></div>
-      <div class="research-canvas__signal-line"><span>04</span><strong>Application</strong><small>Registered consumer</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Four objects to remember</summary>
+      <div class="research-canvas__signal-line"><strong>Provider</strong><small>Backend connection</small></div>
+      <div class="research-canvas__signal-line"><strong>Proxy</strong><small>Managed endpoint</small></div>
+      <div class="research-canvas__signal-line"><strong>Product</strong><small>Publish a bundle</small></div>
+      <div class="research-canvas__signal-line"><strong>Application</strong><small>Registered consumer</small></div>
       <em>Current SAP cloud documentation reviewed: 3 November 2026. Product availability and contract terms must be checked per tenant.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -212,14 +211,14 @@ Accept: application/json
       <p>This is a reproducible design sequence, not a claim that every tenant uses identical menu labels. Start with a permitted non-production environment and a real released API for its SAP product and edition.</p>
     </header>
     <div class="research-route-list">
-      <a href="https://developers.sap.com/tutorials/api-mgmt-isuite-initial-setup" target="_blank" rel="noopener"><span>01</span><strong>Check entitlement and activate the capability</strong><small>Provision SAP Integration Suite and the required roles in a BTP subaccount. In Integration Suite, add the <b>Manage APIs</b> capability; enable Developer Hub if the scenario needs a consumer portal. Verify the actual subscribed plan first.</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
-      <a href="https://api.sap.com/" target="_blank" rel="noopener"><span>02</span><strong>Select a real backend API and its contract</strong><small>Find a suitable SAP API in Business Accelerator Hub. Verify Public Cloud vs Private Cloud/on-premise edition, API version, available operations, communication scenario, roles, business permissions and activation requirements.</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
-      <a href="https://developers.sap.com/tutorials/hcp-apim-create-provider" target="_blank" rel="noopener"><span>03</span><strong>Configure an API Provider or supported target connection</strong><small>Define the backend target, correct HTTPS/trust and authentication, and required connectivity. For private/on-premise hosts, evaluate SAP Cloud Connector/private connectivity as supported. Test the target without exposing credentials.</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
-      <a href="https://developers.sap.com/tutorials/hcp-apim-create-api" target="_blank" rel="noopener"><span>04</span><strong>Create an API Proxy</strong><small>Use the API Provider or suitable target URL to create a managed external base path, configure routing, inspect the imported service contract and deploy. Start with a harmless GET before adding writes.</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
-      <a href="https://developers.sap.com/tutorials/hcp-apim-verify-api" target="_blank" rel="noopener"><span>05</span><strong>Add and test policies</strong><small>Apply the appropriate client authentication/verification policy, then quota, spike protection and safe logging as needed. Test anonymous, expired, unauthorized and over-limit calls. An API key alone is rarely sufficient for sensitive business writes.</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
-      <a href="https://developers.sap.com/tutorials/hcp-apim-create-product" target="_blank" rel="noopener"><span>06</span><strong>Create and publish an API Product</strong><small>Group the proxy with a meaningful business name, description, owner and version. Publish it for the right audience in Developer Hub. A Product groups access; it is not an executable intermediary.</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
-      <a href="https://help.sap.com/docs/integration-suite/sap-integration-suite/important-concepts-of-api-management" target="_blank" rel="noopener"><span>07</span><strong>Register a consumer Application</strong><small>In the applicable Developer Hub flow, create an Application, associate/subscribe to the Product and obtain the permitted credentials. Store secrets outside browser code and source control. Confirm the access and approval model.</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
-      <a href="#verification" ><span>08</span><strong>Prove the outcome and prepare operations</strong><small>Call the proxy with a controlled test client. Confirm routing, response, analytics, backend authorization, trace ID, quota behavior, failure handling and the real ERP read result. Repeat in QA before production promotion.</small><i class="material-symbols-outlined" aria-hidden="true">fact_check</i></a>
+      <a href="https://developers.sap.com/tutorials/api-mgmt-isuite-initial-setup" target="_blank" rel="noopener"><strong>Check entitlement and activate the capability</strong><small>Provision SAP Integration Suite and the required roles in a BTP subaccount. In Integration Suite, add the <b>Manage APIs</b> capability; enable Developer Hub if the scenario needs a consumer portal. Verify the actual subscribed plan first.</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
+      <a href="https://api.sap.com/" target="_blank" rel="noopener"><strong>Select a real backend API and its contract</strong><small>Find a suitable SAP API in Business Accelerator Hub. Verify Public Cloud vs Private Cloud/on-premise edition, API version, available operations, communication scenario, roles, business permissions and activation requirements.</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
+      <a href="https://developers.sap.com/tutorials/hcp-apim-create-provider" target="_blank" rel="noopener"><strong>Configure an API Provider or supported target connection</strong><small>Define the backend target, correct HTTPS/trust and authentication, and required connectivity. For private/on-premise hosts, evaluate SAP Cloud Connector/private connectivity as supported. Test the target without exposing credentials.</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
+      <a href="https://developers.sap.com/tutorials/hcp-apim-create-api" target="_blank" rel="noopener"><strong>Create an API Proxy</strong><small>Use the API Provider or suitable target URL to create a managed external base path, configure routing, inspect the imported service contract and deploy. Start with a harmless GET before adding writes.</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
+      <a href="https://developers.sap.com/tutorials/hcp-apim-verify-api" target="_blank" rel="noopener"><strong>Add and test policies</strong><small>Apply the appropriate client authentication/verification policy, then quota, spike protection and safe logging as needed. Test anonymous, expired, unauthorized and over-limit calls. An API key alone is rarely sufficient for sensitive business writes.</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
+      <a href="https://developers.sap.com/tutorials/hcp-apim-create-product" target="_blank" rel="noopener"><strong>Create and publish an API Product</strong><small>Group the proxy with a meaningful business name, description, owner and version. Publish it for the right audience in Developer Hub. A Product groups access; it is not an executable intermediary.</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
+      <a href="https://help.sap.com/docs/integration-suite/sap-integration-suite/important-concepts-of-api-management" target="_blank" rel="noopener"><strong>Register a consumer Application</strong><small>In the applicable Developer Hub flow, create an Application, associate/subscribe to the Product and obtain the permitted credentials. Store secrets outside browser code and source control. Confirm the access and approval model.</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
+      <a href="#verification" ><strong>Prove the outcome and prepare operations</strong><small>Call the proxy with a controlled test client. Confirm routing, response, analytics, backend authorization, trace ID, quota behavior, failure handling and the real ERP read result. Repeat in QA before production promotion.</small><i class="material-symbols-outlined" aria-hidden="true">fact_check</i></a>
     </div>
     <p><strong>Illustrative managed call:</strong> host, path and API-key header depend on the deployed proxy and selected policy.</p>
     <pre><code># Set DEMO_API_HEADER to the complete test header in your test client.

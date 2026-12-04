@@ -32,22 +32,22 @@ semantic_links:
     title: "Business AI Lab — Processes, Patterns, Technologies, Evidence"
     url: "/labs/business-ai/"
   - type: "related_topic"
-    title: "AI Ready — Practical AI Architecture Lab"
+    title: "AI engineering and architecture"
     url: "/labs/ai-ready/"
   - type: "integrates_with"
-    title: "Enterprise Agent Architecture — Tools, Identity, Autonomy and Governance"
+    title: "Enterprise AI agents, tools and permissions"
     url: "/labs/enterprise-context/business-ai/agents/"
   - type: "related_topic"
-    title: "Document-to-ERP AI Pilot — From PDF to Controlled Transaction"
+    title: "From a supplier PDF to an ERP transaction"
     url: "/labs/business-ai/document-to-erp-ai/"
   - type: "related_topic"
-    title: "ERP Agent Gateway Pilot — Safe AI Tool Access to Enterprise Systems"
+    title: "Controlling access to ERP tools for AI agents"
     url: "/labs/business-ai/erp-agent-gateway/"
   - type: "related_topic"
-    title: "Open Enterprise AI Research — ERP Evidence, Safety, and Readiness"
+    title: "Open research on AI in ERP"
     url: "/labs/business-ai/open-research/"
   - type: "same_domain"
-    title: "AI Governance and Data Boundaries — Ownership, Access, Action Risk and Validation"
+    title: "Data access and decision ownership in AI workflows"
     url: "/labs/business-ai/governance-data-boundaries/"
 # ai-discovery-managed:end
 ---
@@ -56,20 +56,13 @@ semantic_links:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Business AI / open pilots</p>
-      <h1>Stop debating AI.<br />Give it a process and a failure case.</h1>
-      <p>I am building small Enterprise AI pilots around ERP systems, documents, agents, and controls. The goal is not to make a chatbot look clever for five minutes. The goal is to find where AI can enter a real business process without making the process harder to trust.</p>
+      <h1>Enterprise AI pilots</h1>
+      <p>Each pilot starts with a business task and a failure to test. One example follows a document into ERP, where a person can check the proposed transaction before approving it.</p>
       <a class="research-canvas__button" href="#pilot-map">Open the pilot map <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Pilot programme status">
-      <p>Current programme</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>2</strong><small>Flagship pilots</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>3</strong><small>Open research tracks</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>0</strong><small>Required vendor locks</small></div>
-      <em>SAP is a primary context, not a prison. The same questions matter in Dynamics 365, Oracle, and other ERP landscapes.</em>
-    </div>
+
   </header>
 
   <section class="research-canvas__boundary" data-reveal aria-label="Pilot boundary">
@@ -85,8 +78,8 @@ semantic_links:
       <p>Both pilots start vendor-neutral. Adapters can target SAP, Microsoft Dynamics 365, Oracle Fusion, a mock ERP, or a small reference API. The interesting part is the boundary between uncertain AI output and deterministic business execution.</p>
     </header>
     <div class="research-route-list">
-      <a href="/labs/business-ai/document-to-erp-ai/"><span>01</span><strong>Document-to-ERP AI</strong><small>Turn a business document into a validated ERP proposal with master-data checks, confidence, human approval, transaction control, and a complete audit trail.</small><i class="material-symbols-outlined" aria-hidden="true">description</i></a>
-      <a href="/labs/business-ai/erp-agent-gateway/"><span>02</span><strong>ERP Agent Gateway</strong><small>Let an AI agent use ERP tools through a controlled gateway with read, plan, and write modes, policy checks, confirmations, and traceable actions.</small><i class="material-symbols-outlined" aria-hidden="true">hub</i></a>
+      <a href="/labs/business-ai/document-to-erp-ai/"><strong>Document-to-ERP AI</strong><small>Turn a business document into a validated ERP proposal with master-data checks, confidence, human approval, transaction control, and a complete audit trail.</small><i class="material-symbols-outlined" aria-hidden="true">description</i></a>
+      <a href="/labs/business-ai/erp-agent-gateway/"><strong>ERP Agent Gateway</strong><small>Let an AI agent use ERP tools through a controlled gateway with read, plan, and write modes, policy checks, confirmations, and traceable actions.</small><i class="material-symbols-outlined" aria-hidden="true">hub</i></a>
     </div>
   </section>
 
@@ -107,13 +100,13 @@ semantic_links:
   <section class="research-canvas__method" data-reveal>
     <div><p class="research-canvas__eyebrow">Pilot contract</p><h2>Every experiment answers the same seven questions.</h2></div>
     <ol>
-      <li><span>01</span><strong>Process</strong><p>Which real business step becomes faster, safer, or easier to operate?</p></li>
-      <li><span>02</span><strong>Source of truth</strong><p>Which ERP, document store, database, or service owns the final business state?</p></li>
-      <li><span>03</span><strong>Uncertainty</strong><p>Which part may be probabilistic, and which part must remain deterministic?</p></li>
-      <li><span>04</span><strong>Authority</strong><p>What can the AI read, propose, execute, or never touch?</p></li>
-      <li><span>05</span><strong>Control</strong><p>Where are validation, confirmation, fallback, rollback, and audit enforced?</p></li>
-      <li><span>06</span><strong>Metric</strong><p>What result is measured beyond model accuracy?</p></li>
-      <li><span>07</span><strong>Failure</strong><p>Which bad outcome would make the pilot unacceptable even if the average result looks good?</p></li>
+      <li><strong>Process</strong><p>Which real business step becomes faster, safer, or easier to operate?</p></li>
+      <li><strong>Source of truth</strong><p>Which ERP, document store, database, or service owns the final business state?</p></li>
+      <li><strong>Uncertainty</strong><p>Which part may be probabilistic, and which part must remain deterministic?</p></li>
+      <li><strong>Authority</strong><p>What can the AI read, propose, execute, or never touch?</p></li>
+      <li><strong>Control</strong><p>Where are validation, confirmation, fallback, rollback, and audit enforced?</p></li>
+      <li><strong>Metric</strong><p>What result is measured beyond model accuracy?</p></li>
+      <li><strong>Failure</strong><p>Which bad outcome would make the pilot unacceptable even if the average result looks good?</p></li>
     </ol>
   </section>
 

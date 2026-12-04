@@ -236,7 +236,7 @@ en:
   close:
     kicker: "Build from one repeatable case"
     title: "Start with one costly workflow. Prove the control, then scale the model."
-    role: "Senior SAP Consultant at EPAM Systems"
+    role: "Lead SAP Consultant at EPAM Systems"
     primary_action: "Explore next-generation AMS"
     secondary_action: "Discuss on LinkedIn"
 
@@ -275,7 +275,7 @@ de:
     privacy: "Datenschutz"
     personal_site: "Persönliche Website."
   hero:
-    kicker: "Senior SAP Consultant bei EPAM Systems"
+    kicker: "Lead SAP Consultant bei EPAM Systems"
     title: "Wiederkehrende SAP-Probleme sichtbar machen, bevor sie zum Delivery-Risiko werden."
     lead: "Ich helfe Teams, ein unscharfes operatives Symptom in ein gemeinsames Bild von Prozess, Nachweisen und der nächsten belastbaren Entscheidung zu überführen."
     primary_action: "Mit einer Diagnose starten"
@@ -587,7 +587,7 @@ it:
     privacy: "Privacy"
     personal_site: "Sito personale."
   hero:
-    kicker: "Senior SAP Consultant presso EPAM Systems"
+    kicker: "Lead SAP Consultant presso EPAM Systems"
     title: "Rendere visibili i problemi SAP ricorrenti prima che diventino un rischio per la delivery."
     lead: "Aiuto i team a trasformare un sintomo operativo poco chiaro in una visione condivisa del processo, delle evidenze e della prossima decisione difendibile."
     primary_action: "Partire da una diagnosi"
@@ -691,7 +691,7 @@ nl:
     privacy: "Privacy"
     personal_site: "Persoonlijke site."
   hero:
-    kicker: "Senior SAP-consultant bij EPAM Systems"
+    kicker: "Lead SAP-consultant bij EPAM Systems"
     title: "Maak terugkerende SAP-problemen zichtbaar voordat ze een risico voor de uitvoering worden."
     lead: "Ik help teams een vaag operationeel symptoom om te zetten in een gedeeld beeld van het proces, het bewijs en de volgende verdedigbare beslissing."
     primary_action: "Start met een diagnose"

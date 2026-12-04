@@ -1,8 +1,5 @@
 (() => {
-  // Site-wide navigation contract: page-to-page HTTP(S) links open in a new
-  // browser tab. Same-page anchors and non-navigation actions keep their
-  // native behavior. Use data-open-same-tab="true" only for deliberate
-  // component-level exceptions.
+  // Keep local reading journeys in one tab. External references can be read alongside the article.
   const shouldOpenInNewTab = (link) => {
     if (!(link instanceof HTMLAnchorElement)) return false;
     if (link.dataset.openSameTab === "true" || link.hasAttribute("download")) return false;
@@ -12,6 +9,7 @@
 
     try {
       const url = new URL(href, window.location.href);
+      if (url.origin === window.location.origin || link.hasAttribute("target")) return false;
       return url.protocol === "http:" || url.protocol === "https:";
     } catch {
       return false;
@@ -79,7 +77,7 @@
       if (event.target.closest("a")) closeMenu();
     });
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
+      if (event.key === "Escape" && header.classList.contains("site-header--menu-open")) {
         closeMenu();
         toggle?.focus();
         return;

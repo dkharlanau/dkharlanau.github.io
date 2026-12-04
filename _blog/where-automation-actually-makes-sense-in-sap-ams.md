@@ -1,7 +1,7 @@
 ---
 layout: blog
-title: "Where Automation Actually Makes Sense in SAP AMS"
-description: "A consultant opens several monitoring tools, copies document numbers into a spreadsheet, checks whether the same error happened before and sends."
+title: "Choosing what to automate in SAP support"
+description: "Identify the repeated checks, evidence collection and reporting that can be automated in SAP support, and decide where a person should act."
 slug: where-automation-actually-makes-sense-in-sap-ams
 permalink: /blog/where-automation-actually-makes-sense-in-sap-ams/
 date: 2026-07-17
@@ -13,89 +13,25 @@ tags:
   - sap-ams
   - automation
 canonical_url: https://dkharlanau.github.io/blog/where-automation-actually-makes-sense-in-sap-ams/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+last_modified_at: 2026-12-03
+last_reviewed: 2026-12-03
+robots: index,follow
+sitemap: true
 reading_time_minutes: 20
 migration_sequence: 11
 migration_date_decision: "No reliable original publication date was present; date records the 2026-07-17 integration."
 related_articles:
   - /blog/the-safest-sap-support-tasks-to-automate-first/
   - /blog/15-sap-ams-tasks-that-should-be-automated-and-10-that-should-not/
+reading_sections:
+  - {label: "The best automation candidates share several properties", id: "the-best-automation-candidates-share-several-properties"}
+  - {label: "Start with work around the decision", id: "start-with-work-around-the-decision"}
+  - {label: "7. Controlled retries", id: "7-controlled-retries"}
+  - {label: "SAP AMS automation assessment checklist", id: "sap-ams-automation-assessment-checklist"}
+  - {label: "Product documentation", id: "sources-and-further-reading"}
 ---
-
-## On this page
-
-- [Automation should remove work, not responsibility](#automation-should-remove-work-not-responsibility)
-- [There is no single type of automation](#there-is-no-single-type-of-automation)
-- [1. Rule-based automation](#1-rule-based-automation)
-- [2. Workflow automation](#2-workflow-automation)
-- [3. Robotic process automation](#3-robotic-process-automation)
-- [4. Integration automation](#4-integration-automation)
-- [5. AI-assisted automation](#5-ai-assisted-automation)
-- [6. Agentic automation](#6-agentic-automation)
-- [The best automation candidates share several properties](#the-best-automation-candidates-share-several-properties)
-- [High frequency](#high-frequency)
-- [Stable input](#stable-input)
-- [Clear decision rules](#clear-decision-rules)
-- [Low exception rate](#low-exception-rate)
-- [Reversible action](#reversible-action)
-- [Visible result](#visible-result)
-- [Limited failure impact](#limited-failure-impact)
-- [Clear ownership](#clear-ownership)
-- [Start with work around the decision](#start-with-work-around-the-decision)
-- [Where automation usually makes sense in SAP AMS](#where-automation-usually-makes-sense-in-sap-ams)
-- [1. Incident enrichment](#1-incident-enrichment)
-- [2. Evidence collection](#2-evidence-collection)
-- [3. Ticket routing](#3-ticket-routing)
-- [4. Similar-incident detection](#4-similar-incident-detection)
-- [5. Known-error matching](#5-known-error-matching)
-- [6. Monitoring and situation detection](#6-monitoring-and-situation-detection)
-- [7. Controlled retries](#7-controlled-retries)
-- [8. Routine reconciliation](#8-routine-reconciliation)
-- [9. Knowledge maintenance](#9-knowledge-maintenance)
-- [10. Change-impact preparation](#10-change-impact-preparation)
-- [11. Regression-test execution](#11-regression-test-execution)
-- [12. Operational reporting](#12-operational-reporting)
-- [Where automation requires caution](#where-automation-requires-caution)
-- [Master data correction](#master-data-correction)
-- [Financial postings](#financial-postings)
-- [Inventory and logistics actions](#inventory-and-logistics-actions)
-- [Authorization changes](#authorization-changes)
-- [Production changes](#production-changes)
-- [Customer and supplier communication](#customer-and-supplier-communication)
-- [Where automation usually fails](#where-automation-usually-fails)
-- [The process is not understood](#the-process-is-not-understood)
-- [Ownership is missing](#ownership-is-missing)
-- [Input quality is poor](#input-quality-is-poor)
-- [The process changes constantly](#the-process-changes-constantly)
-- [Exceptions are normal](#exceptions-are-normal)
-- [The action cannot be verified](#the-action-cannot-be-verified)
-- [The failure impact is high](#the-failure-impact-is-high)
-- [The business case counts only removed clicks](#the-business-case-counts-only-removed-clicks)
-- [A practical automation decision model](#a-practical-automation-decision-model)
-- [1. Volume](#1-volume)
-- [2. Manual effort](#2-manual-effort)
-- [3. Rule stability](#3-rule-stability)
-- [4. Data quality](#4-data-quality)
-- [5. Exception rate](#5-exception-rate)
-- [6. Reversibility](#6-reversibility)
-- [7. Business impact](#7-business-impact)
-- [8. Observability](#8-observability)
-- [Use the lowest sufficient level of autonomy](#use-the-lowest-sufficient-level-of-autonomy)
-- [Deterministic and AI steps should work together](#deterministic-and-ai-steps-should-work-together)
-- [Every automation needs an exception process](#every-automation-needs-an-exception-process)
-- [Every automation needs an owner](#every-automation-needs-an-owner)
-- [Measure the work that really disappears](#measure-the-work-that-really-disappears)
-- [Automation should improve the process metric](#automation-should-improve-the-process-metric)
-- [A practical SAP AMS automation backlog](#a-practical-sap-ams-automation-backlog)
-- [Start with one narrow loop](#start-with-one-narrow-loop)
-- [Questions managers should ask](#questions-managers-should-ask)
-- [A better sequence for SAP automation](#a-better-sequence-for-sap-automation)
-- [The goal is controlled reduction of work](#the-goal-is-controlled-reduction-of-work)
-- [SAP AMS automation assessment checklist](#sap-ams-automation-assessment-checklist)
-- [Sources and further reading](#sources-and-further-reading)
 
 A support team spends every morning checking failed interfaces.
 
@@ -1215,18 +1151,8 @@ It makes the process easier to understand, safer to control and cheaper to opera
 
 ## Sources and further reading
 
-SAP Build Process Automation currently combines low-code workflows, business rules, robotic process automation, document processing, generative AI and connections to SAP and third-party applications. SAP describes deterministic and agentic automation as complementary methods that can be used within the same process.
 
-SAP Cloud ALM for Operations currently supports business-process, integration, job, user, application and service monitoring. SAP also describes intelligent event processing, built-in operation flows, automated routine execution and governed remediation with human oversight, guardrails and auditability.
+- [SAP Cloud ALM for Operations](https://support.sap.com/en/alm/sap-cloud-alm/operations.html)
+- [How Joule agents work](https://learning.sap.com/courses/introducing-joule/getting-to-know-joule-agents_f9d18ca0-1021-4c1a-a044-4c00ec8c2898)
 
-SAP presents Joule Studio as an environment for building custom agents, applications and workflows with business context, managed runtime, identity, observability and lifecycle controls across SAP and non-SAP environments.
-
-*Reviewed: July 2026. SAP automation and agent capabilities, availability, licensing and supported scenarios can change. Product choices and action permissions should be verified against current SAP documentation and the customer’s actual landscape.*
-
-## Continue exploring
-
-- [The Safest SAP Support Tasks to Automate First](/blog/the-safest-sap-support-tasks-to-automate-first/)
-- [Knowledge Atlas](/atlas/)
-- [SAP services](/services/)
-- Previous in the migration: [Why SAP Knowledge Disappears After Every Support Transition](/blog/why-sap-knowledge-disappears-after-every-support-transition/)
-- Next in the migration: [The Safest SAP Support Tasks to Automate First](/blog/the-safest-sap-support-tasks-to-automate-first/)
+*Product scope, July 2026. SAP automation and agent capabilities, availability, licensing and supported scenarios can change. Product choices and action permissions should be verified against current SAP documentation and the customer’s actual landscape.*

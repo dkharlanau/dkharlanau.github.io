@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/business-ai/platform-building-blocks/#knowledge",
   "url": "https://dkharlanau.github.io/labs/business-ai/platform-building-blocks/",
-  "title": "AI Platform Building Blocks — Capability Roles, Minimum Set and Control Boundaries",
-  "description": "A practical framework for selecting reusable AI platform capabilities by workflow role, dependency, control boundary, and implementation evidence rather than by feature list.",
+  "title": "Building an AI platform for a business workflow",
+  "description": "Decide which AI platform components a workflow needs for model access, tools, evaluation and monitoring, and document who owns each control.",
   "language": "en",
   "author": {
     "id": "https://dkharlanau.github.io/#dkharlanau",
@@ -51,17 +51,17 @@
   "relationships": [
     {
       "type": "same_domain",
-      "title": "Business AI Glossary — Plain Language for Discovery, Architecture, Governance and Delivery",
+      "title": "Business AI glossary",
       "url": "/labs/business-ai/glossary/"
     },
     {
       "type": "same_domain",
-      "title": "AI Architecture Patterns — From Reusable Shapes to First-Pass Blueprints",
+      "title": "Choosing an AI architecture for a business workflow",
       "url": "/labs/business-ai/architecture-patterns/"
     },
     {
       "type": "same_domain",
-      "title": "AI Model Selection — Model Classes, Context, Latency, Cost and Evals",
+      "title": "Choosing an AI model for a business workflow",
       "url": "/labs/business-ai/model-selection/"
     },
     {
@@ -71,12 +71,12 @@
     },
     {
       "type": "same_domain",
-      "title": "ERP Agent Gateway Pilot — Safe AI Tool Access to Enterprise Systems",
+      "title": "Controlling access to ERP tools for AI agents",
       "url": "/labs/business-ai/erp-agent-gateway/"
     },
     {
       "type": "same_domain",
-      "title": "AI Implementation Readiness — Evals, Safeguards, Observability, Release and Rollback",
+      "title": "Is an AI workflow ready for release?",
       "url": "/labs/business-ai/implementation-readiness/"
     }
   ],

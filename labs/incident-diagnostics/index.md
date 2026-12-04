@@ -25,7 +25,7 @@ tags:
   - root-cause-analysis
 ---
 
-<link rel="stylesheet" href="/assets/css/incident-diagnostics.css" />
+<link rel="stylesheet" href="{{ '/assets/css/incident-diagnostics.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li aria-current="page">SAP Incident Diagnostics</li></ol>

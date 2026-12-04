@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/enterprise-context/business-partner/#knowledge",
   "url": "https://dkharlanau.github.io/labs/enterprise-context/business-partner/",
-  "title": "SAP Business Partner — Roles, CVI and Organizational Data",
-  "description": "A practical SAP S/4HANA Business Partner guide explaining shared identity, customer and supplier roles, organizational data, CVI, number assignment, partner functions, governance, and supported integration.",
+  "title": "Business Partner in SAP S/4HANA",
+  "description": "Find the Business Partner role a sales order, purchase order or FI posting needs. Diagnose missing organisational data and check CVI number assignment.",
   "language": "en",
   "author": {
     "id": "https://dkharlanau.github.io/#dkharlanau",
@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-09-25",
-    "last_modified_at": "2026-09-25",
+    "last_modified_at": "2026-12-03",
     "evidence_review_mode": null,
     "publication_wave": "sap-master-data-review-2026-09",
     "date_published": null,
-    "content_updated_at": "2026-09-25",
+    "content_updated_at": "2026-12-03",
     "last_reviewed_at": "2026-09-25",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-09-25"
+    "significant_lastmod": "2026-12-03"
   },
   "search": {
     "intent": "SAP Business Partner CVI configuration roles grouping account groups number ranges field control customer supplier S4HANA",
@@ -59,7 +59,7 @@
   "relationships": [
     {
       "type": "same_domain",
-      "title": "SAP MDG Business Partner, Customer & Supplier — Enterprise Context Lab",
+      "title": "Governing customers and suppliers in SAP MDG",
       "url": "/labs/enterprise-context/mdg/domains/business-partner/"
     },
     {
@@ -69,26 +69,34 @@
     },
     {
       "type": "related_topic",
-      "title": "SAP Credit Management — Checks, Exposure and Release",
+      "title": "Credit checks in SAP S/4HANA",
       "url": "/labs/enterprise-context/credit/"
     },
     {
       "type": "same_domain",
-      "title": "Data, Master Data and Governance — Enterprise Context Lab",
+      "title": "Data governance in SAP",
       "url": "/labs/enterprise-context/data-governance/"
     },
     {
       "type": "integrates_with",
-      "title": "SAP DRF — Data Replication Framework",
+      "title": "Replicating SAP master data with DRF",
       "url": "/labs/enterprise-context/integrations/drf/"
     },
     {
       "type": "related_topic",
-      "title": "SAP S/4HANA Batch Master — Data, Configuration and Determination",
+      "title": "Batch master data in SAP S/4HANA",
       "url": "/labs/enterprise-context/master-data/batch-master/"
     }
   ],
   "sources": [
+    {
+      "title": "Business Partner approach to customer and supplier integration",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/25b46c8241fd4852bf7876d87bed8fd0.html"
+    },
+    {
+      "title": "Number assignment from Business Partner to customer or supplier",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d31005aa10649649041a0b205f5f4f7/def9c5536a51204be10000000a174cb4.html"
+    },
     {
       "title": "Business Partner Master Data Structure",
       "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/8308e6d301d54584a33cd04a9861bc52/776fbd534f22b44ce10000000a174cb4.html"
@@ -98,44 +106,28 @@
       "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/9905622a5c1f49ba84e9076fc83a9c2c/eda80453348d2851e10000000a44538d.html"
     },
     {
-      "title": "Data From Master Records",
-      "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/b964b65334e6b54ce10000000a174cb4.html"
-    },
-    {
-      "title": "Customer Material Information",
-      "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/3c8bc95360267214e10000000a174cb4.html"
-    },
-    {
-      "title": "Plant and Storage Location",
-      "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/c9b5e9de6e674fb99fff88d72c352291/173867f400cd407a882ab70451092dde.html"
-    },
-    {
-      "title": "Partners in the Sales and Distribution Process",
-      "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/0b71bd534f22b44ce10000000a174cb4.html"
-    },
-    {
       "title": "Partner Determination Procedure",
       "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/0e71bd534f22b44ce10000000a174cb4.html"
     },
     {
-      "title": "Customer Sales Partner Functions",
-      "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/44e06f22436c43e582db6ccd5250e29b/4090d6386f234ac4bf405dd47c5e369d.html"
+      "title": "App Extensibility: Manage Customer Master Data",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/74b0b157c81944ffaac6ebc07245b9dc/5f328757efd43925e10000000a4450e5.html"
     },
     {
-      "title": "Product Master",
-      "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/bc6b9325fedd4344a84412b2195064fa/4e61875aa46f48e39f663ef7ccffaa9c.html"
+      "title": "APIs for Business Partner",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/44e06f22436c43e582db6ccd5250e29b/1f87f8af97a74f80a10dc76d8f8c1f2d.html"
     },
     {
-      "title": "Product Sales Data",
-      "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/9f047b05da4545ca8f9ebfc22acefd06/f8d07ba126fd422aa276fbe621e3cb21.html"
+      "title": "Data Replication Framework Configuration",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/44e06f22436c43e582db6ccd5250e29b/7cf3abc6109c462f904642e63a763a78-173.html"
     },
     {
-      "title": "Basic Sales Data",
-      "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/18fe3fab96864826bfa0be0de4f65b85/1b0e1e3481674370a330e9955bfe9df3.html"
+      "title": "Configuring Master Data Governance for Business Partner",
+      "url": "https://help.sap.com/docs/SAP_MASTER_DATA_GOVERNANCE/9514b7ff387a43fbaed7c99db391fad5/0014845270a9836ae10000000a423f68.html"
     },
     {
-      "title": "Loading Groups",
-      "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/c7894a248ca14f74aca67f97528e5ad7/8fd7e5ec3c984728aadc19f6b9364988.html"
+      "title": "Set Up Data Replication Framework (DRF)",
+      "url": "https://help.sap.com/docs/sap_s4hana_on-premise/6d52de87aa0d4fb6a90924720a5b0549/0607694edd87437996a93e99d7ed3e28.html"
     }
   ],
   "factual_review": {

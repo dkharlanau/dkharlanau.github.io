@@ -29,7 +29,6 @@ subtitle: Sold-to, ship-to, bill-to, and payer are document roles. Partner deter
 sitemap: false
 author: Dzmitryi Kharlanau
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/atlas/">Knowledge Atlas</a></li><li><a href="/atlas/sap/">SAP</a></li><li aria-current="page">Partner Determination in Sales</li></ol></nav>
 
 <article class="section note-detail atlas-page">
@@ -39,8 +38,6 @@ author: Dzmitryi Kharlanau
 <p class="note-subtitle">Sold-to, ship-to, bill-to, and payer are document roles. Partner determination decides which roles are required and where their partners come from.</p>
 <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
 </header>
-
-<aside class="atlas-meta-panel"><dl><div><dt>Domain</dt><dd>SAP operations</dd></div><div><dt>Type</dt><dd>SAP concept</dd></div><div><dt>Reviewed</dt><dd>2026-09-22</dd></div></dl></aside>
 
 <div class="note-body">
 <h2>A partner function is a role in the transaction</h2>
@@ -75,6 +72,12 @@ author: Dzmitryi Kharlanau
   <li><a href="https://help.sap.com/docs/SAP_ERP/248c3cdd7e6548999a7f5b95118f4522/806fbd534f22b44ce10000000a174cb4.html">SAP Help: Partner Functions</a></li>
 </ul>
 </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl><div><dt>Domain</dt><dd>SAP operations</dd></div><div><dt>Type</dt><dd>SAP concept</dd></div><div><dt>Reviewed</dt><dd>2026-09-22</dd></div></dl>
+    </details>
+  </aside>
 
 <section class="atlas-related"><h2>Related pages</h2><ul>
 <li><a href="/atlas/concepts/order-to-cash/">Order to Cash</a></li>

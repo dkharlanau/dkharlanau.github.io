@@ -1,9 +1,10 @@
 ---
 layout: default
-title: "SAP operations, integration, and automation blog"
-description: "Practical long-form articles on SAP AMS operations, integration architecture, logistics, data, and automation."
+title: "Field notes on data, software and operations"
+description: "Dzmitryi Kharlanau writes about software and business operations, from batch design and integration failures to SAP logistics, data migrations and AI."
 permalink: /blog/
 schema_type: CollectionPage
+last_modified_at: 2026-12-03
 hide_global_cta: true
 ---
 
@@ -11,45 +12,35 @@ hide_global_cta: true
 {% assign featured = posts | first %}
 
 <div class="journal-canvas">
-  <header class="journal-canvas__hero" data-reveal>
-    <div>
-      <p class="journal-canvas__eyebrow">Journal / field notes</p>
-      <h1>Technical writing for SAP operating decisions.</h1>
-      <p>Long-form analysis of support work, integration architecture, logistics, data, and controlled automation. Each article starts with the operating constraint rather than a product pitch.</p>
-    </div>
-    <dl class="journal-canvas__scope">
-      <div><dt>Read for</dt><dd>Evidence, boundaries, and practical next checks.</dd></div>
-      <div><dt>Use with</dt><dd><a href="/atlas/">Knowledge Atlas</a> for diagnostic context.</dd></div>
-      <div><dt>Browse by</dt><dd><a href="/blog/topics/">Categories and tags</a></dd></div>
-    </dl>
+  <header class="journal-canvas__hero">
+    <h1>Field notes</h1>
+    <p>Most of these pieces start with a practical question. What survives a partial failure? Who says a migration is done? How much work does automation actually remove? I write about the decisions behind the answers.</p>
   </header>
 
   {% if featured %}
-  {% assign featured_tag = featured.tags | first | default: featured.category | default: 'Field note' %}
   {% assign featured_on = featured.date | default: featured.published %}
-  <section class="journal-canvas__featured blog-featured" data-reveal aria-labelledby="journal-featured-title">
-    <p class="journal-canvas__eyebrow">Latest article</p>
-    <a href="{{ featured.url }}">
-      <span class="journal-canvas__featured-meta">{{ featured_tag }}{% if featured_on %} · {{ featured_on | date: '%d %b %Y' }}{% endif %}</span>
-      <h2 id="journal-featured-title">{{ featured.title }}</h2>
-      <p>{{ featured.summary | default: featured.description | default: featured.excerpt | strip_html | truncate: 220 }}</p>
-      <span class="journal-canvas__read">Read the article <i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></span>
-    </a>
+  <section class="blog-featured" aria-labelledby="journal-featured-title">
+    <div class="blog-featured__meta"><strong>Latest article</strong>{% if featured_on %}<time datetime="{{ featured_on | date_to_xmlschema }}">{{ featured_on | date: '%d %b %Y' }}</time>{% endif %}</div>
+    <h2 id="journal-featured-title"><a href="{{ featured.url | relative_url }}">{{ featured.title | escape }}</a></h2>
+    <p>{{ featured.summary | default: featured.description | default: featured.excerpt | strip_html | truncate: 220 | escape }}</p>
   </section>
   {% endif %}
 
-  <section class="journal-canvas__archive" data-reveal aria-labelledby="journal-archive-title">
-    <header><p class="journal-canvas__eyebrow">Article archive</p><h2 id="journal-archive-title">Choose the question that matches the work.</h2><a href="/blog/topics/">Browse topics <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a></header>
+  <section class="journal-canvas__archive" aria-labelledby="journal-archive-title">
+    <header><h2 id="journal-archive-title">All articles</h2><a href="/blog/topics/">Browse topics</a></header>
     {% if posts == empty %}
     <p class="journal-canvas__empty">No articles have been published yet.</p>
     {% else %}
-    <ol class="journal-route-list blog-list">
-      {% for post in posts offset: 1 %}
-      {% assign published_on = post.date | default: post.published %}
-      {% assign post_tag = post.tags | first | default: post.category | default: 'Field note' %}
-      <li><a href="{{ post.url }}"><time datetime="{{ published_on | date_to_xmlschema }}">{% if published_on %}{{ published_on | date: '%Y.%m.%d' }}{% endif %}</time><strong>{{ post.title }}</strong><small>{{ post_tag }}</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a></li>
+    {% assign archive = posts | slice: 1, posts.size %}
+    {% assign months = archive | group_by_exp: 'post', "post.date | date: '%B %Y'" %}
+    {% for month in months %}
+    <h3 class="journal-month">{{ month.name }}</h3>
+    <ul class="journal-route-list blog-list" role="list">
+      {% for post in month.items %}
+      <li><a href="{{ post.url | relative_url }}"><strong>{{ post.title | escape }}</strong>{% if post.category %}<small>{{ post.category | escape }}</small>{% endif %}</a></li>
       {% endfor %}
-    </ol>
+    </ul>
+    {% endfor %}
     {% endif %}
   </section>
 </div>

@@ -7,29 +7,27 @@ status: needs_verification
 verified: false
 robots: noindex,follow
 sitemap: false
-last_modified_at: 2026-08-16
+last_modified_at: 2026-12-03
 hide_global_cta: true
 tags: [sap, mdg, migration, data-load, reconciliation, cutover]
+lab_contents:
+  - {id: migration-controls, label: "Migration controls"}
+  - {id: cutover-decision, label: "Cutover decision"}
 ---
 
-# Migration and Load Strategy
+# Migrating data into SAP MDG
+{: #migration-and-load-strategy}
 
-A load job finishing successfully is not a migration acceptance criterion. The hard problem is preserving identity, organizational completeness and business meaning.
+A load can succeed while the planning problem remains. If a plant still cannot plan a material, trace its legacy key and check the plant-specific fields the target process depends on.
 
-```text
-Discover
-→ Profile
-→ Map
-→ Clean
-→ Match
-→ Load
-→ Validate
-→ Activate
-→ Reconcile
-→ Delta
-→ Cutover
-→ Operate
-```
+{% include lab-contents.html %}
+
+<ol class="mdg-process-steps">
+  <li><strong>Prepare the source</strong> Discover, profile and map the records. Clean them and match existing identities.</li>
+  <li><strong>Load and activate</strong> Load records, validate them, then activate the accepted data.</li>
+  <li><strong>Reconcile before cutover</strong> Compare source and target keys, then capture and check the final delta.</li>
+  <li><strong>Hand over to operations</strong> Cut over once the evidence is accepted and hand over monitoring and recovery.</li>
+</ol>
 
 SAP MDG provides several supported data-transfer and mass/consolidation paths depending on domain and scenario, including file upload and consolidation imports. [SAP Help: File Upload](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d52de87aa0d4fb6a90924720a5b0549/50f230eee73e485c8afcdff84f62b391.html), [Import Master Data - Business Partners](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d52de87aa0d4fb6a90924720a5b0549/2a84422a36aa47968fcddf86e90d31bd.html), and [Mass Processing](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d52de87aa0d4fb6a90924720a5b0549/18d97d57fb883925e10000000a4450e5.html).
 

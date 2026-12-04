@@ -28,7 +28,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -45,14 +44,6 @@ sitemap: false
     <p class="note-subtitle">A cloud planning environment for turning demand, supply, inventory, and network data into an agreed supply-chain plan.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Supply chain planning</dd></div>
-      <div><dt>SAP area</dt><dd>IBP</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until product claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <p>SAP Integrated Business Planning (SAP IBP) is a cloud application for supply-chain planning. It brings demand, supply, inventory, capacity, and other planning data into a common model so planners can calculate a plan, compare alternatives, and coordinate decisions before execution takes place in systems such as SAP S/4HANA.</p>
@@ -100,6 +91,15 @@ sitemap: false
     <h2>Verification limitations</h2>
     <p>SAP IBP capabilities, planning algorithms, sample planning areas, integration options, and supported object types evolve by release. This page explains the durable planning model and uses current SAP IBP 2608 documentation for the product-specific boundaries above.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Supply chain planning</dd></div>
+      <div><dt>SAP area</dt><dd>IBP</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

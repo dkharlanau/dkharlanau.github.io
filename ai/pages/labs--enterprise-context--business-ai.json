@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/enterprise-context/business-ai/#knowledge",
   "url": "https://dkharlanau.github.io/labs/enterprise-context/business-ai/",
-  "title": "SAP Business AI and AI Platform Landscape — Enterprise Context Lab",
+  "title": "SAP Business AI architecture",
   "description": "A compact map of SAP Business AI, Joule, agents, Joule Studio, AI Core, AI Launchpad, generative AI hub, grounding, and governance.",
   "language": "en",
   "author": {
@@ -49,22 +49,22 @@
   "relationships": [
     {
       "type": "deep_dive",
-      "title": "Enterprise Agent Architecture — Tools, Identity, Autonomy and Governance",
+      "title": "Enterprise AI agents, tools and permissions",
       "url": "/labs/enterprise-context/business-ai/agents/"
     },
     {
       "type": "integrates_with",
-      "title": "SAP Integration Architecture — Logistics, Events and Data Distribution",
+      "title": "SAP enterprise integration patterns",
       "url": "/labs/enterprise-context/integrations/"
     },
     {
       "type": "parent_context",
-      "title": "Labs — SAP Enterprise, Assurance, AI, Interview and Assessment",
+      "title": "SAP and AI learning labs",
       "url": "/labs/"
     },
     {
-      "type": "related_topic",
-      "title": "SAP Decision Cards — Enterprise Context Lab",
+      "type": "integrates_with",
+      "title": "SAP decision cards for logistics and integration",
       "url": "/labs/enterprise-context/decisions/"
     },
     {

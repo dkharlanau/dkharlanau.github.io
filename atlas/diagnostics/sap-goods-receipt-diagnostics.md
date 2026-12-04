@@ -33,8 +33,8 @@ h1: SAP goods receipt diagnostics
 subtitle: A goods receipt connects a physical event to purchasing, stock, accounting, quality, and later invoice matching.
 sitemap: true
 level: 2
+last_modified_at: 2026-12-03
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/atlas/">Knowledge Atlas</a></li><li><a href="/atlas/diagnostics/">Diagnostics</a></li><li aria-current="page">Goods Receipt Diagnostics</li></ol></nav>
 
 <article class="section note-detail atlas-page">
@@ -45,11 +45,10 @@ level: 2
   <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
 </header>
 
-<aside class="atlas-meta-panel"><dl><div><dt>Domain</dt><dd>SAP AMS</dd></div><div><dt>Type</dt><dd>Diagnostic guide</dd></div><div><dt>Reviewed</dt><dd>2026-06-13</dd></div></dl></aside>
-
 <div class="note-body">
   <h2>Begin with three versions of reality</h2>
   <p>For a goods-receipt incident, compare three things: what physically arrived, what the purchase order expects, and what SAP already posted. Most confusion starts when one of these is treated as the truth without checking the other two.</p>
+    <p>For a PO with two partial receipts, compare the expected open quantity with its material documents and any cancellations before deciding whether another receipt is due. <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/9905622a5c1f49ba84e9076fc83a9c2c/a663bd534f22b44ce10000000a174cb4.html">Entering a Goods Receipt for a Purchase Order</a>.</p>
   <p>A truck at the gate does not prove that the PO item is open. A PO with open quantity does not prove that the material can be posted to the requested plant or stock type. A material document does not prove that stock is available for the business use the user expects.</p>
 
   <h2>First identify the exact failure</h2>
@@ -97,6 +96,12 @@ level: 2
   <h2>The useful end state</h2>
   <p>A goods-receipt incident is solved when physical delivery, PO history, material document, and resulting stock tell the same story. If support only makes the posting screen accept the entry, the interesting problems have merely been moved downstream to invoice verification or inventory reconciliation, where humans traditionally rediscover them at a worse time.</p>
 </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl><div><dt>Domain</dt><dd>SAP AMS</dd></div><div><dt>Type</dt><dd>Diagnostic guide</dd></div><div><dt>Reviewed</dt><dd>2026-06-13</dd></div></dl>
+    </details>
+  </aside>
 
 <section class="atlas-related"><h2>Related pages</h2><ul>
   <li><a href="/atlas/maps/procure-to-pay-map/">Procure to Pay Map</a></li>

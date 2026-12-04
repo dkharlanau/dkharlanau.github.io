@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/enterprise-context/logistics-capabilities/#knowledge",
   "url": "https://dkharlanau.github.io/labs/enterprise-context/logistics-capabilities/",
-  "title": "Cross-Process Logistics Capabilities — Enterprise Context Lab",
+  "title": "SAP logistics capabilities across the supply chain",
   "description": "A practical SAP S/4HANA map of Batch Management, Handling Units, serial numbers, classification, split valuation, and stock determination across logistics processes.",
   "language": "en",
   "author": {
@@ -52,32 +52,32 @@
   "relationships": [
     {
       "type": "same_domain",
-      "title": "FI/CO for Logistics — Enterprise Context Lab",
+      "title": "From a goods movement to an FI posting",
       "url": "/labs/enterprise-context/finance-logistics/"
     },
     {
       "type": "same_domain",
-      "title": "SAP S/4HANA Batch Master — Data, Configuration and Determination",
+      "title": "Batch master data in SAP S/4HANA",
       "url": "/labs/enterprise-context/master-data/batch-master/"
     },
     {
       "type": "parent_context",
-      "title": "Labs — SAP Enterprise, Assurance, AI, Interview and Assessment",
+      "title": "SAP and AI learning labs",
       "url": "/labs/"
     },
     {
       "type": "same_domain",
-      "title": "SAP S/4HANA 2025 Release Readiness Playbook",
+      "title": "Checking feature availability in SAP S/4HANA 2025",
       "url": "/labs/enterprise-context/release-readiness/"
     },
     {
       "type": "same_domain",
-      "title": "SAP Testing Strategy for S/4HANA Delivery",
+      "title": "Testing an SAP S/4HANA change",
       "url": "/labs/enterprise-context/testing/"
     },
     {
       "type": "related_topic",
-      "title": "SAP Automotive JIT / JIS — From Forecast to Sequenced Delivery",
+      "title": "SAP Automotive JIT and JIS delivery",
       "url": "/labs/enterprise-context/automotive-jit/"
     }
   ],

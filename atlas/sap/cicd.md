@@ -27,7 +27,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -44,14 +43,6 @@ sitemap: false
     <p class="note-subtitle">How source changes become tested release candidates, then move through SAP-specific deployment and transport paths.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Application development</dd></div>
-      <div><dt>SAP area</dt><dd>CI/CD</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until technology claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <h2>A pipeline verifies a change; it does not replace transport management</h2>
@@ -104,6 +95,15 @@ sitemap: false
     <h2>Verification limitations</h2>
     <p>Pipeline templates, supported transport content, lifecycle APIs, and available deployment options change by SAP product and release. Verify the exact artifact type and target landscape before applying one delivery pattern to another.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Application development</dd></div>
+      <div><dt>SAP area</dt><dd>CI/CD</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

@@ -26,8 +26,8 @@ related:
   - /atlas/sap/sap-s4hana/
 robots: noindex,follow
 sitemap: false
+last_modified_at: 2026-12-03
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -45,17 +45,10 @@ sitemap: false
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Order to cash</dd></div>
-      <div><dt>SAP area</dt><dd>SD / Sales</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until domain claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
-
   <div class="note-body">
     <h2>Sales is a document flow, not one module screen</h2>
     <p>In SAP S/4HANA, Sales represents the commercial side of the customer process. We may start with an inquiry or quotation, but the central object is usually the sales order. From there, SAP can create follow-on documents for delivery and billing, while Finance receives the accounting impact of the billing document.</p>
+    <p>Define the scope using one sales-order item. Pricing, confirmation, picking and invoice posting involve different owners. A saved order is not a reliable indication that the item can ship.</p>
 
     <p>The useful way to understand the domain is to follow this chain rather than memorize transactions. A sales order describes what the customer wants and under which commercial terms. Schedule lines hold quantities and dates. An outbound delivery turns the confirmed demand into a logistics document. The billing document turns the fulfilled or billable quantity into a customer invoice. The exact flow varies by scenario: some processes are delivery-related, while others can be billed directly from the order.</p>
 
@@ -89,6 +82,15 @@ sitemap: false
       <li>SAP Help Portal — <a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/0e70b6535fe6b74ce10000000a174cb4.html">Invoice</a>.</li>
     </ul>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Order to cash</dd></div>
+      <div><dt>SAP area</dt><dd>SD / Sales</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

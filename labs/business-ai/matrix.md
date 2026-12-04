@@ -25,20 +25,13 @@ tags:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Business AI / assessment matrix</p>
-      <h1>Capability is only<br />one part of the answer.</h1>
-      <p>An AI system may be able to summarize, classify, negotiate, recommend, or act. That still does not tell us whether it should have authority inside a business process. The matrix connects technical capability with the process, system ownership, business risk, controls, and result we expect to improve.</p>
+      <h1>Business AI assessment matrix</h1>
+      <p>Choose a workflow and compare the value of a prediction, recommendation or automated action with the cost of getting it wrong.</p>
       <a class="research-canvas__button" href="#profiles">Open the matrix <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal">
-      <p>Decision framework</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ matrix.profiles | size }}</strong><small>Scenario profiles</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ matrix.autonomy_levels | size }}</strong><small>Autonomy levels</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>{{ matrix.decision_rules | size }}</strong><small>Architecture rules</small></div>
-      <em>Model capability is not the same thing as business authority.</em>
-    </div>
+
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -48,7 +41,7 @@ tags:
       <p>{{ matrix.reading_rule }}</p>
       <p>Two solutions can use similar models and still need very different operating boundaries. Drafting a reply for an employee is not the same kind of action as changing a contract, posting an accounting document, or sending a supplier commitment.</p>
     </div>
-    <a href="/labs/business-ai/scenarios/">Compare with scenario evidence <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/business-ai/scenarios/">Compare with scenario evidence</a>
   </section>
 
   <section class="research-canvas__inventory" id="autonomy" data-reveal>

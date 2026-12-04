@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "AI Governance and Data Boundaries — Ownership, Access, Action Risk and Validation"
+title: "Data access and decision ownership in AI workflows"
 description: "A practical enterprise AI governance framework for data ownership, access, action authority, approval, evidence, validation, and escalation."
 permalink: /labs/business-ai/governance-data-boundaries/
 status: reviewed
@@ -50,19 +50,19 @@ semantic_links:
     title: "Business AI Lab — Processes, Patterns, Technologies, Evidence"
     url: "/labs/business-ai/"
   - type: "same_domain"
-    title: "Document-to-ERP AI Pilot — From PDF to Controlled Transaction"
+    title: "From a supplier PDF to an ERP transaction"
     url: "/labs/business-ai/document-to-erp-ai/"
   - type: "same_domain"
-    title: "AI Implementation Readiness — Evals, Safeguards, Observability, Release and Rollback"
+    title: "Is an AI workflow ready for release?"
     url: "/labs/business-ai/implementation-readiness/"
   - type: "same_domain"
-    title: "Open Enterprise AI Research — ERP Evidence, Safety, and Readiness"
+    title: "Open research on AI in ERP"
     url: "/labs/business-ai/open-research/"
   - type: "same_domain"
     title: "Open Enterprise AI Pilots — ERP, Documents, Agents, and Controls"
     url: "/labs/business-ai/pilots/"
   - type: "same_domain"
-    title: "AI Architecture Patterns — From Reusable Shapes to First-Pass Blueprints"
+    title: "Choosing an AI architecture for a business workflow"
     url: "/labs/business-ai/architecture-patterns/"
 # ai-discovery-managed:end
 ---
@@ -71,21 +71,20 @@ semantic_links:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Business AI / governance and data boundaries</p>
-      <h1>Govern the business decision,<br />not only the model.</h1>
+
+      <h1>Data access and decision ownership in AI workflows</h1>
       <p>An enterprise AI workflow becomes risky when it can see data, recommend decisions, or change business state without a clear authority model. Good governance connects the user, approved sources, business rules, tools, approvals, and evidence so we can answer three questions: what may the workflow know, what may it do, and who remains accountable for the result?</p>
       <a class="research-canvas__button" href="#governance-model">Follow the boundary model <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Governance boundary sequence">
-      <p>Governance boundary</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Purpose</strong><small>Why the workflow exists</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Permission</strong><small>What it may know</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Authority</strong><small>What it may do</small></div>
-      <div class="research-canvas__signal-line"><span>04</span><strong>Evidence</strong><small>What can be reconstructed</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Governance boundary</summary>
+      <div class="research-canvas__signal-line"><strong>Purpose</strong><small>Why the workflow exists</small></div>
+      <div class="research-canvas__signal-line"><strong>Permission</strong><small>What it may know</small></div>
+      <div class="research-canvas__signal-line"><strong>Authority</strong><small>What it may do</small></div>
+      <div class="research-canvas__signal-line"><strong>Evidence</strong><small>What can be reconstructed</small></div>
       <em>Technical connectivity is not business permission.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>

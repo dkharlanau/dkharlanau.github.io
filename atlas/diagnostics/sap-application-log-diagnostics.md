@@ -1,7 +1,7 @@
 ---
 layout: default
 title: SAP Application Log Diagnostics
-description: A source-backed guide to choosing SAP application logs, ABAP short dumps, system logs, job logs, and traces from the failed processing step instead of searching every monitor.
+description: "Use the failed SAP processing step to choose among application logs, ABAP dumps, job logs and system traces. Start from the document and timestamp."
 permalink: /atlas/diagnostics/sap-application-log-diagnostics/
 atlas_section: diagnostics
 domain: SAP AMS
@@ -27,7 +27,6 @@ related:
 robots: index,follow
 sitemap: true
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -44,14 +43,6 @@ sitemap: true
     <p class="note-subtitle">Start from the failed processing step, then choose the evidence source that can actually explain it.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>SAP AMS support</dd></div>
-      <div><dt>SAP area</dt><dd>Application logs / runtime evidence</dd></div>
-      <div><dt>Indexing</dt><dd>Index, reviewed</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <h2>There is no single SAP log for an incident</h2>
@@ -105,6 +96,15 @@ sitemap: true
     <h2>Boundaries and non-goals</h2>
     <p>This page explains how to choose and correlate evidence in ABAP-based SAP systems. Exact application-log objects, dedicated monitors, retention settings, authorizations, cloud tooling, and trace procedures vary by product, release, and landscape. Use the relevant SAP product documentation and local production rules before changing log settings or enabling traces.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>SAP AMS support</dd></div>
+      <div><dt>SAP area</dt><dd>Application logs / runtime evidence</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related Atlas Pages</h2>

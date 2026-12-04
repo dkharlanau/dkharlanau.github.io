@@ -31,7 +31,6 @@ related:
 robots: index,follow
 sitemap: true
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -48,14 +47,6 @@ sitemap: true
     <p class="note-subtitle">Clean core decisions are useful only when they reduce future operating friction.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Domain</dt><dd>Business operations</dd></div>
-      <div><dt>Type</dt><dd>decision framework</dd></div>
-      <div><dt>Reviewed</dt><dd>2026-07-25</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <h2>Core idea</h2>
@@ -116,6 +107,16 @@ sitemap: true
 
     <p>The useful clean-core question is not "can this be moved out of SAP?" It is "will the business need less expensive coordination after we do it?"</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Domain</dt><dd>Business operations</dd></div>
+      <div><dt>Type</dt><dd>decision framework</dd></div>
+      <div><dt>Reviewed</dt><dd>2026-07-25</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

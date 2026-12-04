@@ -50,7 +50,7 @@
   "relationships": [
     {
       "type": "parent_context",
-      "title": "SAP Decision Cards — Enterprise Context Lab",
+      "title": "SAP decision cards for logistics and integration",
       "url": "/labs/enterprise-context/decisions/"
     },
     {
@@ -65,17 +65,17 @@
     },
     {
       "type": "same_domain",
-      "title": "Where Should Master-Data Validation Live? — SAP Decision Card",
+      "title": "Where should SAP master data validation run?",
       "url": "/labs/enterprise-context/decisions/master-data-validation/"
     },
     {
       "type": "integrates_with",
-      "title": "When Does SAP Integration Need Message Ordering? — Decision Card",
+      "title": "When does SAP integration need message ordering?",
       "url": "/labs/enterprise-context/decisions/ordering-sequence-guarantees/"
     },
     {
       "type": "same_domain",
-      "title": "What Can Break After a Purchase Order Change? — SAP Procurement Decision Card",
+      "title": "What changes downstream when a purchase order changes?",
       "url": "/labs/enterprise-context/decisions/po-change-impact/"
     }
   ],

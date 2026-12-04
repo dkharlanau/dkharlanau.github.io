@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "Business AI Glossary — Plain Language for Discovery, Architecture, Governance and Delivery"
-description: "A plain-English Business AI glossary and language guide connecting workflow, architecture, governance, security evidence, model selection, evaluation, and implementation terms."
+title: "Business AI glossary"
+description: "Look up business AI terms used in discovery, architecture, evaluation and governance. Follow each definition into a project decision or example."
 permalink: /labs/business-ai/glossary/
 status: reviewed
 verified: true
@@ -39,22 +39,22 @@ primary_topic: "business-ai"
 ai_sidecar: "/ai/pages/labs--business-ai--glossary.json"
 semantic_links:
   - type: "same_domain"
-    title: "AI Platform Building Blocks — Capability Roles, Minimum Set and Control Boundaries"
+    title: "Building an AI platform for a business workflow"
     url: "/labs/business-ai/platform-building-blocks/"
   - type: "parent_context"
     title: "Business AI Lab — Processes, Patterns, Technologies, Evidence"
     url: "/labs/business-ai/"
   - type: "same_domain"
-    title: "AI Architecture Patterns — From Reusable Shapes to First-Pass Blueprints"
+    title: "Choosing an AI architecture for a business workflow"
     url: "/labs/business-ai/architecture-patterns/"
   - type: "same_domain"
-    title: "ERP Agent Gateway Pilot — Safe AI Tool Access to Enterprise Systems"
+    title: "Controlling access to ERP tools for AI agents"
     url: "/labs/business-ai/erp-agent-gateway/"
   - type: "same_domain"
-    title: "AI Implementation Readiness — Evals, Safeguards, Observability, Release and Rollback"
+    title: "Is an AI workflow ready for release?"
     url: "/labs/business-ai/implementation-readiness/"
   - type: "same_domain"
-    title: "AI Model Selection — Model Classes, Context, Latency, Cost and Evals"
+    title: "Choosing an AI model for a business workflow"
     url: "/labs/business-ai/model-selection/"
 # ai-discovery-managed:end
 ---
@@ -69,23 +69,21 @@ semantic_links:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Business AI / language guide</p>
-      <h1>One term.<br />One meaning.</h1>
-      <p>Business AI becomes harder than it needs to be when the same idea gets a new name on every slide. This glossary keeps the main terms simple and consistent across discovery, architecture, governance, security, model selection, implementation, and assessment answers.</p>
+      <h1>Business AI glossary</h1>
+      <p>Look up the terms used in this lab. A purchase order example shows the difference between a model’s confidence and a person’s approval. The <a href="https://github.com/dkharlanau/dkharlanau.github.io/blob/main/_data/labs/business_ai/glossary.yml">glossary source</a> contains the structured definitions.</p>
       <a class="research-canvas__button" href="#journey">Open the common language <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Business AI language sequence">
-      <p>Common journey</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Discover</strong><small>Problem and workflow</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Shape</strong><small>Capabilities and pattern</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Bound</strong><small>Data and authority</small></div>
-      <div class="research-canvas__signal-line"><span>04</span><strong>Choose</strong><small>Model and options</small></div>
-      <div class="research-canvas__signal-line"><span>05</span><strong>Prove</strong><small>Evidence and controls</small></div>
-      <div class="research-canvas__signal-line"><span>06</span><strong>Release</strong><small>Operate and recover</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Common journey</summary>
+      <div class="research-canvas__signal-line"><strong>Discover</strong><small>Problem and workflow</small></div>
+      <div class="research-canvas__signal-line"><strong>Shape</strong><small>Capabilities and pattern</small></div>
+      <div class="research-canvas__signal-line"><strong>Bound</strong><small>Data and authority</small></div>
+      <div class="research-canvas__signal-line"><strong>Choose</strong><small>Model and options</small></div>
+      <div class="research-canvas__signal-line"><strong>Prove</strong><small>Evidence and controls</small></div>
+      <div class="research-canvas__signal-line"><strong>Release</strong><small>Operate and recover</small></div>
       <em>Use the phase names for the overall journey. Use each framework's local sequence for detailed reasoning inside a phase.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -130,12 +128,12 @@ semantic_links:
       <p>The glossary is large enough now that scrolling from A to vaguely-near-Z is no longer a serious navigation model.</p>
     </header>
     <div class="research-route-list">
-      <a href="#workflow"><span>01</span><strong>Workflow and problem</strong><small>Business problem, workflow, context, owner, evidence, tradeoffs.</small><i class="material-symbols-outlined" aria-hidden="true">route</i></a>
-      <a href="#architecture-pattern"><span>02</span><strong>Solution shape</strong><small>Building blocks, patterns, blueprint, retrieval, tools, orchestration, state.</small><i class="material-symbols-outlined" aria-hidden="true">account_tree</i></a>
-      <a href="#action-authority"><span>03</span><strong>Authority and governance</strong><small>Authentication, authorization, access, approval, tool boundaries, safeguards.</small><i class="material-symbols-outlined" aria-hidden="true">policy</i></a>
-      <a href="#bounded-evaluation"><span>04</span><strong>Evidence and validation</strong><small>Bounded evaluation, evidence ceiling, source fact, inference, runtime proof, revalidation.</small><i class="material-symbols-outlined" aria-hidden="true">fact_check</i></a>
-      <a href="#model-class"><span>05</span><strong>Model choice</strong><small>Model class, reasoning depth, latency, modality, representative comparison.</small><i class="material-symbols-outlined" aria-hidden="true">tune</i></a>
-      <a href="#implementation-readiness"><span>06</span><strong>Release and operation</strong><small>Implementation readiness, release, fallback, rollback, observability, operating owner.</small><i class="material-symbols-outlined" aria-hidden="true">rocket_launch</i></a>
+      <a href="#workflow"><strong>Workflow and problem</strong><small>Business problem, workflow, context, owner, evidence, tradeoffs.</small><i class="material-symbols-outlined" aria-hidden="true">route</i></a>
+      <a href="#architecture-pattern"><strong>Solution shape</strong><small>Building blocks, patterns, blueprint, retrieval, tools, orchestration, state.</small><i class="material-symbols-outlined" aria-hidden="true">account_tree</i></a>
+      <a href="#action-authority"><strong>Authority and governance</strong><small>Authentication, authorization, access, approval, tool boundaries, safeguards.</small><i class="material-symbols-outlined" aria-hidden="true">policy</i></a>
+      <a href="#bounded-evaluation"><strong>Evidence and validation</strong><small>Bounded evaluation, evidence ceiling, source fact, inference, runtime proof, revalidation.</small><i class="material-symbols-outlined" aria-hidden="true">fact_check</i></a>
+      <a href="#model-class"><strong>Model choice</strong><small>Model class, reasoning depth, latency, modality, representative comparison.</small><i class="material-symbols-outlined" aria-hidden="true">tune</i></a>
+      <a href="#implementation-readiness"><strong>Release and operation</strong><small>Implementation readiness, release, fallback, rollback, observability, operating owner.</small><i class="material-symbols-outlined" aria-hidden="true">rocket_launch</i></a>
     </div>
   </section>
 

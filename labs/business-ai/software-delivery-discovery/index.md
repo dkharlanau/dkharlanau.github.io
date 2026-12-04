@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Qualifying AI for Software Delivery — From Friction to a Testable Task"
-description: "An evidence-led discovery playbook for identifying real software delivery bottlenecks, checking AI coding fit, and defining a verifiable first engineering task with SAP examples."
+description: "Find a software delivery task worth testing with AI. Use project evidence to define the problem, compare alternatives and scope a trial."
 permalink: /labs/business-ai/software-delivery-discovery/
 status: reviewed
 verified: false
@@ -14,10 +14,10 @@ tags: [business-ai, discovery, software-delivery, codex, sap, presales]
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/business-ai/">Business AI</a></li><li aria-current="page">Software delivery discovery</li></ol></nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Business AI / Discovery playbook</p>
-      <h1>Do not sell the tool.<br>Find the work worth fixing.</h1>
+
+      <h1>Do not sell the tool. Find the work worth fixing.</h1>
       <p>An engineering leader may be frustrated with slow releases, yet have no viable AI evaluation in mind. This guide turns a general complaint into evidence about work, business consequences, ownership, and a small task the team can actually check.</p>
       <a class="research-canvas__button" href="#discovery-lens">Work through the lens <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
@@ -505,7 +505,7 @@ tags: [business-ai, discovery, software-delivery, codex, sap, presales]
     <span class="material-symbols-outlined" aria-hidden="true">verified_user</span>
     <div>
       <p><strong>Next: stakeholder trust and adoption.</strong> Engineering, platform, product, and governance teams need different evidence from the same coding-agent evaluation. Explore access and context concerns, agent review boundaries, visibility, and human accountability before promising rollout.</p>
-      <a href="/labs/business-ai/software-delivery-discovery/stakeholder-trust/">Stakeholder Trust in AI-Assisted Engineering <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+      <a href="/labs/business-ai/software-delivery-discovery/stakeholder-trust/">Stakeholder Trust in AI-Assisted Engineering</a>
     </div>
   </section>
 
@@ -513,7 +513,7 @@ tags: [business-ai, discovery, software-delivery, codex, sap, presales]
     <span class="material-symbols-outlined" aria-hidden="true">account_tree</span>
     <div>
       <p><strong>Next: design the pilot operating model.</strong> After opportunity qualification and stakeholder discovery, define the agent's context, execution environment, human decision rights, evidence, and safeguards before choosing a Codex surface.</p>
-      <a href="/labs/business-ai/software-delivery-discovery/operating-model/">Codex Pilot Operating Model <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+      <a href="/labs/business-ai/software-delivery-discovery/operating-model/">Codex Pilot Operating Model</a>
     </div>
   </section>
 

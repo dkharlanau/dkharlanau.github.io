@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "When Is an SAP Integration Retry Safe? — Decision Card"
+title: "When can an SAP integration message be retried?"
 description: "A SAP Lead decision model for retry, duplicate protection, idempotency, receiver state, ordering, and business reconciliation."
 permalink: /labs/enterprise-context/decisions/retry-idempotency/
 status: reviewed
@@ -24,16 +24,16 @@ entity_mentions:
   - "sap-integration"
 semantic_links:
   - type: "parent_context"
-    title: "SAP Decision Cards — Enterprise Context Lab"
+    title: "SAP decision cards for logistics and integration"
     url: "/labs/enterprise-context/decisions/"
   - type: "same_domain"
     title: "Who Owns a Warehouse Execution Mismatch? — SAP EWM Decision Card"
     url: "/labs/enterprise-context/decisions/ewm-execution-ownership/"
   - type: "integrates_with"
-    title: "When Does SAP Integration Need Message Ordering? — Decision Card"
+    title: "When does SAP integration need message ordering?"
     url: "/labs/enterprise-context/decisions/ordering-sequence-guarantees/"
   - type: "same_domain"
-    title: "What Can Break After a Purchase Order Change? — SAP Procurement Decision Card"
+    title: "What changes downstream when a purchase order changes?"
     url: "/labs/enterprise-context/decisions/po-change-impact/"
   - type: "same_domain"
     title: "Who Owns an Open GR/IR Balance? — SAP Procurement Decision Card"
@@ -54,7 +54,7 @@ source_links:
 
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/enterprise-context/">Enterprise Context</a></li><li><a href="/labs/enterprise-context/decisions/">Decision Cards</a></li><li aria-current="page">Retry safety</li></ol></nav>
 <div class="research-canvas">
-<header class="research-canvas__hero" data-reveal><div class="research-canvas__hero-copy"><p class="research-canvas__eyebrow">Decision Card / Integration Operations</p><h1>When is an integration<br />retry safe?</h1><p>A red message does not prove that the receiver changed nothing. Before replay, I prove the message identity, receiver state, duplicate behavior, ordering dependency, and the business effect that must exist after recovery.</p></div><div class="research-canvas__signal"><p>My default</p><div class="research-canvas__signal-line"><span>STATE</span><strong>Check receiver</strong><small>Did it commit?</small></div><div class="research-canvas__signal-line"><span>ID</span><strong>Protect duplicates</strong><small>Can the same business event repeat?</small></div><div class="research-canvas__signal-line"><span>PROOF</span><strong>Reconcile</strong><small>Verify business state after replay</small></div><em>Retry is a business action, not a monitor button.</em></div></header>
+<header class="research-canvas__hero lab-intro" data-reveal><div class="research-canvas__hero-copy"><h1>When can an SAP integration message be retried?</h1><p>A red message does not prove that the receiver changed nothing. Before replay, I prove the message identity, receiver state, duplicate behavior, ordering dependency, and the business effect that must exist after recovery.</p></div><details class="research-canvas__signal lab-reference"><summary>Decision notes</summary><div class="research-canvas__signal-line"><span>STATE</span><strong>Check receiver</strong><small>Did it commit?</small></div><div class="research-canvas__signal-line"><span>ID</span><strong>Protect duplicates</strong><small>Can the same business event repeat?</small></div><div class="research-canvas__signal-line"><span>PROOF</span><strong>Reconcile</strong><small>Verify business state after replay</small></div><em>Retry is a business action, not a monitor button.</em></details></header>
 <section class="research-canvas__boundary" data-reveal><span class="material-symbols-outlined" aria-hidden="true">rule</span><p><strong>Decision in one sentence:</strong> retry only when the business identity is stable, receiver commit state is understood, duplicate handling is safe, ordering constraints are known, and the recovered business result can be reconciled.</p></section>
 <section class="research-canvas__inventory" data-reveal><header><p class="research-canvas__eyebrow">Five gates</p><h2>Do not replay from technical status alone.</h2></header><div class="ecg-decision-columns"><div><h3>Identity</h3><p>Use a stable message or business key. A new technical message ID can hide a duplicate business event.</p></div><div><h3>Receiver state</h3><p>Distinguish “not delivered” from “delivered but acknowledgement lost”. A timeout can leave the receiver committed.</p></div><div><h3>Idempotency</h3><p>Prefer duplicate handling close to the application that writes the business state. Middleware protection reduces risk but cannot always prove receiver commit state.</p></div><div><h3>Ordering</h3><p>Check whether another message depends on this one. A safe duplicate check does not make an out-of-order business sequence correct.</p></div><div><h3>Reconciliation</h3><p>After replay, prove the target document, quantity, value, status, and downstream effects expected by the business process.</p></div></div></section>
 <section class="research-canvas__inventory" data-reveal><header><p class="research-canvas__eyebrow">Failure classes</p><h2>The same retry button has different risk.</h2></header><div class="decision-table"><table><thead><tr><th>Situation</th><th>Default</th></tr></thead><tbody><tr><td>Receiver proves nothing was committed</td><td><strong>Retry can be reasonable</strong> after the original cause is removed.</td></tr><tr><td>Receiver is idempotent with stable identity</td><td><strong>Retry is safer</strong>, but still check ordering and final business state.</td></tr><tr><td>Timeout after the receiver call</td><td><strong>Do not blind-retry.</strong> First prove whether the receiver committed.</td></tr><tr><td>Receiver is not idempotent</td><td><strong>Use stronger duplicate protection</strong> and accept that middleware-only handling can leave residual risk.</td></tr><tr><td>Business event has downstream side effects</td><td><strong>Reconcile before and after replay</strong>; transport success is not enough.</td></tr></tbody></table></div></section>

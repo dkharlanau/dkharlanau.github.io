@@ -1,0 +1,12 @@
+{%- assign latest_epoch = nil -%}
+{%- assign latest = site.data.changelog.release.date -%}
+{%- for item in include.entries limit: include.limit -%}
+  {%- if item.robots contains 'noindex' or item.sitemap == false -%}{%- continue -%}{%- endif -%}
+  {%- assign updated = item.last_modified_at | default: item.updated | default: item.date -%}
+  {%- assign epoch = updated | date: '%s' | plus: 0 -%}
+  {%- if latest_epoch == nil or epoch > latest_epoch -%}
+    {%- assign latest_epoch = epoch -%}
+    {%- assign latest = updated -%}
+  {%- endif -%}
+{%- endfor -%}
+{{- latest | date_to_xmlschema -}}

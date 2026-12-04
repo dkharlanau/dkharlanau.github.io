@@ -7,7 +7,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-09-03
+last_modified_at: 2026-12-03
 last_reviewed: 2026-09-03
 publication_wave: "sap-mdg-review-2026-09"
 review_method: "synthetic case review against reviewed MDG Material, Business Partner, governance and replication modules"
@@ -30,7 +30,7 @@ semantic_links:
     title: "SAP Master Data Governance — Enterprise Context Lab"
     url: "/labs/enterprise-context/mdg/"
   - type: "same_domain"
-    title: "Data, Master Data and Governance — Enterprise Context Lab"
+    title: "Data governance in SAP"
     url: "/labs/enterprise-context/data-governance/"
   - type: "same_domain"
     title: "SAP MDG Material Domain — Enterprise Context Lab"
@@ -39,10 +39,10 @@ semantic_links:
     title: "SAP MDG Change Request Type Matrix — Enterprise Context Lab"
     url: "/labs/enterprise-context/mdg/governance-engine/change-request-matrix/"
   - type: "same_domain"
-    title: "SAP Business Partner — Roles, CVI and Organizational Data"
+    title: "Business Partner in SAP S/4HANA"
     url: "/labs/enterprise-context/business-partner/"
   - type: "same_domain"
-    title: "SAP MDG Consolidation & Golden Record — Enterprise Context Lab"
+    title: "Consolidation and the golden record in SAP MDG"
     url: "/labs/enterprise-context/mdg/consolidation/"
 # ai-discovery-managed:end
 ---
@@ -74,6 +74,8 @@ Global identity
 Do not answer “centralize everything”. Plant planning, local warehouse execution and shared legal identity do not have the same business owner.
 
 A strong answer also explains what stays central, what can be proposed locally, what needs local approval and what can be derived automatically.
+
+For example, ask the reviewer to follow one approved change request to the active master and the receiving application. Capture the request ID, mapping and target value so a second person can repeat the check. [Configuration of the Change Request Process](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d52de87aa0d4fb6a90924720a5b0549/0e88c0547489476e8e572c429289f59c.html).
 
 ## Case 2 — Active Material, broken plant
 

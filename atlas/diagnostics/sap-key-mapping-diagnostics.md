@@ -12,7 +12,7 @@ business_process: Master data governance
 status: reviewed
 verified: true
 last_reviewed: '2026-06-13'
-last_modified_at: 2026-08-15
+last_modified_at: 2026-12-03
 author: Dzmitryi Kharlanau
 tags:
 - master-data
@@ -28,7 +28,6 @@ robots: index,follow
 sitemap: true
 level: 2
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/atlas/">Knowledge Atlas</a></li><li><a href="/atlas/diagnostics/">Diagnostics</a></li><li aria-current="page">SAP Key Mapping Diagnostics</li></ol></nav>
 
 <article class="section note-detail atlas-page">
@@ -39,11 +38,10 @@ level: 2
   <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
 </header>
 
-<aside class="atlas-meta-panel"><dl><div><dt>Process</dt><dd>Master data governance</dd></div><div><dt>SAP area</dt><dd>Key mapping / multi-system</dd></div><div><dt>Indexing</dt><dd>Index, reviewed</dd></div></dl></aside>
-
 <div class="note-body">
   <h2>The problem is identity across systems</h2>
   <p>In a distributed landscape, one supplier, customer, product, or business partner may legitimately use different identifiers in different systems. Key mapping preserves the statement that these identifiers describe the same business object.</p>
+    <p>Start with one external supplier identifier. Ask which target object, logical system and identifier it should resolve to, then compare that expectation with the maintained mapping. <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/8308e6d301d54584a33cd04a9861bc52/253415ec927e4c27bcc639c1ba4f1d9f.html">Key Mapping</a>.</p>
   <p>An incident appears when that statement is missing, wrong, or ambiguous. Replication may create a duplicate, an interface may update the wrong object, a follow-on document may lose its reference, or analytics may split one business entity into several technical records.</p>
 
   <h2>First decide what kind of identity failure you have</h2>
@@ -87,6 +85,12 @@ level: 2
   <h2>Limitations and boundaries</h2>
   <p>Key mapping is implemented differently across SAP MDG domains, replication frameworks, migration tools, and custom landscapes. There is no single universal mapping table or correction transaction. BP/customer/vendor relationships also have their own application semantics. Verify the active framework before editing identity data or recommending a merge.</p>
 </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl><div><dt>Process</dt><dd>Master data governance</dd></div><div><dt>SAP area</dt><dd>Key mapping / multi-system</dd></div></dl>
+    </details>
+  </aside>
 
 <section class="atlas-related"><h2>Related Atlas Pages</h2><ul>
   <li><a href="/atlas/diagnostics/sap-business-partner-replication-diagnostics/">SAP Business Partner Replication Diagnostics</a></li>

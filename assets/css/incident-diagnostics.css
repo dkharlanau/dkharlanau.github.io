@@ -10,8 +10,10 @@
   --incident-border: color-mix(in srgb, var(--rc-line) 78%, transparent);
   --incident-panel: color-mix(in srgb, var(--rc-paper) 96%, var(--rc-line));
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.4rem;
 }
+.incident-diagnostics :is(section, header, div, label, input, select, textarea) { min-width: 0; }
 .incident-diagnostics__hero,
 .incident-diagnostics__workspace,
 .incident-diagnostics__results,
@@ -149,12 +151,12 @@
 .incident-diagnostics__boundary strong { color: var(--rc-ink); }
 @media (max-width: 860px) {
   .incident-diagnostics__hero,
-  .incident-diagnostics__workspace { grid-template-columns: 1fr; }
+  .incident-diagnostics__workspace { grid-template-columns: minmax(0, 1fr); }
   .incident-diagnostics__panel + .incident-diagnostics__panel { border-left: 0; border-top: 1px solid var(--incident-border); }
-  .incident-diagnostics__reference-list { grid-template-columns: 1fr; }
+  .incident-diagnostics__reference-list { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
-  .incident-diagnostics__summary { grid-template-columns: 1fr; }
+  .incident-diagnostics__summary { grid-template-columns: minmax(0, 1fr); }
   .incident-diagnostics__summary > section { grid-column: auto; }
   .incident-diagnostics__actions .incident-diagnostics__button { width: 100%; }
 }

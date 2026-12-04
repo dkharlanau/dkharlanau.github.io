@@ -1,7 +1,7 @@
 ---
 layout: blog
-title: "How to Design a Sales Solution for Subscription and Usage-Based Offers with SAP BRIM"
-description: "a monthly platform fee; - a fixed amount of included usage; - an additional fee above the limit; - a discount for a two-year commitment."
+title: "Designing subscription and usage-based sales in SAP"
+description: "Map recurring fees, included usage, overages and discounts to a subscription contract, charging rules and billing documents in SAP BRIM."
 slug: how-to-design-a-sales-solution-for-subscription-and-usage-based-offers
 permalink: /blog/how-to-design-a-sales-solution-for-subscription-and-usage-based-offers/
 date: 2026-07-17
@@ -12,72 +12,31 @@ tags:
   - sap-commercial-processes
   - sap-sd
 canonical_url: https://dkharlanau.github.io/blog/how-to-design-a-sales-solution-for-subscription-and-usage-based-offers/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+last_modified_at: 2026-12-03
+last_reviewed: 2026-12-03
+robots: index,follow
+sitemap: true
 reading_time_minutes: 21
 migration_sequence: 21
 migration_date_decision: "No reliable original publication date was present; date records the 2026-07-17 integration."
 related_articles:
   - /blog/when-standard-sap-billing-is-no-longer-enough-what-sap-brim-actually/
   - /blog/where-automation-actually-makes-sense-in-sap-sd-sales-order-processing/
+reading_sections:
+  - {label: "The most important object is the commercial offer", id: "the-most-important-object-is-the-commercial-offer"}
+  - {label: "Define the source of truth for every object", id: "define-the-source-of-truth-for-every-object"}
+  - {label: "Billing-readiness checks", id: "billing-readiness-checks"}
+  - {label: "BRIM sales-solution design checklist", id: "brim-sales-solution-design-checklist"}
+  - {label: "Product documentation", id: "sources-and-further-reading"}
 ---
 
-## On this page
+Take a signed offer with a monthly fee, an included usage allowance and a higher rate for the excess. The customer upgrades halfway through the month. Could your billing team reproduce the first invoice from that quotation, the effective date and the usage records?
 
-- [The most important object is the commercial offer](#the-most-important-object-is-the-commercial-offer)
+Follow one offer through quotation, subscription activation, fulfilment, rating and invoicing. At each handover, identify who owns the price and which version the receiver applies. The mid-month change makes a better design test than a quotation that never changes.
 
-A company introduces a new digital service.
-
-The commercial model looks simple:
-
-- a monthly platform fee;
-- a fixed amount of included usage;
-- an additional fee above the limit;
-- a discount for a two-year commitment.
-
-The sales team creates a quotation in CRM.
-
-The contract is signed.
-
-Then the operational questions begin:
-
-- Which system creates the subscription?
-- Where is the agreed price stored?
-- What happens when the customer adds users?
-- How is the included usage tracked?
-- Which system applies the overage rate?
-- How is a mid-month upgrade calculated?
-- What must appear on the invoice?
-- Which team owns a backdated contract correction?
-
-The problem is no longer only billing.
-
-It is the complete sales and monetization process.
-
-This is where a BRIM sales solution should begin.
-
-Not with the invoice.
-
-Not with the activation of a billing component.
-
-It should begin with the commercial promise made to the customer and follow that promise through:
-
-1. opportunity;
-2. offer configuration;
-3. quotation;
-4. approval;
-5. contract or subscription;
-6. fulfilment;
-7. usage;
-8. rating;
-9. invoicing;
-10. receivables and payment.
-
-If these stages are designed separately, the company creates a technically integrated landscape with no stable commercial truth.
-
-### Standard sales processes assume a relatively stable product
+## Standard sales processes assume a relatively stable product
 
 A traditional SAP sales process usually works well when the company sells:
 
@@ -152,7 +111,7 @@ to:
 
 > what will be provisioned, measured, rated and invoiced.
 
-### What the sales-side architecture may include
+## What the sales-side architecture may include
 
 A complete SAP solution can include several product and process layers.
 
@@ -259,7 +218,7 @@ These responsibilities may sit in S/4HANA, entitlement management, BTP applicati
 
 The architecture should identify them explicitly.
 
-### A practical end-to-end process
+## A practical end-to-end process
 
 A useful BRIM sales solution can be understood as one continuous commercial flow.
 
@@ -751,7 +710,7 @@ A scalable model usually has:
 
 The objective is configurable flexibility, not unrestricted creativity.
 
-### Contract changes need their own sales process
+## Contract changes need their own sales process
 
 After activation, the customer may request:
 
@@ -811,7 +770,7 @@ That process may include:
 6. execute correction;
 7. communicate with the customer.
 
-### Quote-to-cash needs end-to-end ownership
+## Quote-to-cash needs end-to-end ownership
 
 Each system may have an owner.
 
@@ -889,7 +848,7 @@ The sales organization should understand whether signed business became operatio
 
 A signed quote that cannot be activated or billed is not a successful sale.
 
-### Automation opportunities in the BRIM sales process
+## Automation opportunities in the BRIM sales process
 
 Several stages are suitable for automation.
 
@@ -967,7 +926,7 @@ AI may help:
 
 AI should not invent prices or approve non-standard financial commitments.
 
-### A practical implementation sequence
+## A practical implementation sequence
 
 ### Phase 1: Choose one sellable offer
 
@@ -1038,13 +997,13 @@ Include:
 
 Add more products only when the first pattern operates reliably.
 
-### A strong pilot scenario
+## A strong pilot scenario
 
 A practical pilot could be:
 
 > Business software subscription with a base monthly fee, 100 included users and a per-user charge above the allowance.
 
-#### Sales process
+### Sales process
 
 - opportunity created;
 - seller configures plan;
@@ -1052,20 +1011,20 @@ A practical pilot could be:
 - approved discount applied;
 - quote generated and accepted.
 
-#### Subscription process
+### Subscription process
 
 - subscription created;
 - billing start date confirmed;
 - included user allowance stored;
 - renewal rule activated.
 
-#### Usage process
+### Usage process
 
 - active-user count received monthly;
 - duplicate usage record rejected;
 - usage linked to the correct subscription.
 
-#### Billing process
+### Billing process
 
 - base fee calculated;
 - included users excluded;
@@ -1073,20 +1032,20 @@ A practical pilot could be:
 - discount applied;
 - invoice generated.
 
-#### Finance process
+### Finance process
 
 - receivable created;
 - payment received and allocated;
 - posting reconciled.
 
-#### Contract-change test
+### Contract-change test
 
 - customer adds users mid-period;
 - effective date applied;
 - proration calculated;
 - next invoice explains the change.
 
-#### Success measures
+### Success measures
 
 - quote-to-activation time;
 - manual handover effort;
@@ -1095,7 +1054,7 @@ A practical pilot could be:
 - contract-change processing time;
 - customer dispute rate.
 
-### Common mistakes
+## Common mistakes
 
 ### Mistake 1: Starting the design with billing
 
@@ -1137,7 +1096,7 @@ Signed contracts should be tracked through activation and revenue.
 
 Quote-to-cash needs one end-to-end accountable owner.
 
-### Questions managers should ask
+## Questions managers should ask
 
 1. What exactly is the customer buying?
 2. Can every quoted term be represented in the subscription and billing systems?
@@ -1187,7 +1146,7 @@ That is the real role of BRIM in sales.
 
 ---
 
-### BRIM sales-solution design checklist
+## BRIM sales-solution design checklist
 
 - [ ] Opportunity data captures expected commercial and usage context.
 - [ ] Product configuration prevents invalid offer combinations.
@@ -1211,22 +1170,10 @@ That is the real role of BRIM in sales.
 - [ ] The first implementation uses one complete commercial scenario.
 - [ ] Expansion follows reusable product and process patterns.
 
-### Sources and further reading
+## Sources and further reading
 
-SAP currently describes SAP Sales Cloud as supporting sales automation, customer acquisition, guided selling, pipeline and forecast management, analytics and AI-assisted sales processes.
 
-SAP CPQ currently supports configuration and quotation of complex products and services, customer- and channel-specific pricing, margin guardrails, approval workflows, proposal generation and connection with CRM, commerce and ERP platforms. SAP also states that quotes can combine subscriptions, services and hardware.
+- [Configuring subscription orders](https://learning.sap.com/courses/implementing-sap-subscription-order-management/customizing-the-subscription-order)
+- [The SAP BRIM invoicing process](https://learning.sap.com/courses/implementing-sap-subscription-order-management/explaining-the-brim-invoicing-process)
 
-SAP Subscription Billing currently supports one-time, recurring and usage-based fees, flexible subscription changes, real-time and offline rating, customer-specific offerings, data enrichment, unified billing streams and integration with order-to-cash processes.
-
-SAP S/4HANA Cloud for contract accounting and invoicing currently supports convergence of billing streams, subscription- and consumption-based invoicing, high-volume receivables and payments through a unified subledger, and integration with S/4HANA Finance.
-
-*Reviewed: July 2026. SAP product naming, packaging, licensing and supported integration scenarios can change. The final sales architecture should be verified against the current SAP documentation and the organization’s real commercial model.*
-
-## Continue exploring
-
-- [When Standard SAP Billing Is No Longer Enough: What SAP BRIM Actually Solves](/blog/when-standard-sap-billing-is-no-longer-enough-what-sap-brim-actually/)
-- [Knowledge Atlas](/atlas/)
-- [SAP services](/services/)
-- Previous in the migration: [When Standard SAP Billing Is No Longer Enough: What SAP BRIM Actually Solves](/blog/when-standard-sap-billing-is-no-longer-enough-what-sap-brim-actually/)
-- Next in the migration: [Where Automation Actually Makes Sense in SAP SD Sales Order Processing](/blog/where-automation-actually-makes-sense-in-sap-sd-sales-order-processing/)
+*Product scope, July 2026. SAP product naming, packaging, licensing and supported integration scenarios can change. The final sales architecture should be verified against the current SAP documentation and the organization’s real commercial model.*

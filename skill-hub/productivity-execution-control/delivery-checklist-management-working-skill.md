@@ -1,9 +1,9 @@
 ---
 layout: default
 title: "Delivery Checklist Management Working Skill"
-description: "Build and maintain a delivery checklist that confirms every prerequisite is complete, every risk is addressed, and every stakeholder is ready before a milestone is declared done."
+description: "Build a delivery checklist around a real handover. Record evidence for each check, who performs it and what happens if a condition is missing."
 permalink: /skill-hub/productivity-execution-control/delivery-checklist-management-working-skill/
-last_modified_at: 2026-06-12
+last_modified_at: 2026-12-03
 status: reviewed
 verified: true
 ---
@@ -25,6 +25,7 @@ verified: true
   <section>
     <h2>What this skill is for</h2>
     <p>Projects go live with missing prerequisites because no one checked systematically. A transport is imported but the authorization role was never updated. A report is delivered but the user training was skipped. A data migration is declared complete but the reconciliation was never run. This skill prevents those failures by creating a Delivery Checklist: a structured list of prerequisites, verifications, and approvals that must be satisfied before a milestone is declared complete. The checklist is not a generic template; it is built for the specific milestone based on the work packages, risks, and stakeholders involved. It is reviewed and signed off by the people who have the authority to say yes. The checklist turns a subjective "I think we are ready" into an objective "These 12 items are all green."</p>
+    <p>For a software handover, tie a checklist item to an observable result, such as a signed-off reconciliation. If the team uses Scrum, align the quality criteria with its <a href="https://scrumguides.org/scrum-guide.html#commitment-definition-of-done">Definition of Done in the Scrum Guide</a>.</p>
   </section>
 
   <section>

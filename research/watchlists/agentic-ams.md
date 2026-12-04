@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Agentic AMS Watchlist"
-description: "Tracking AI agents for IT operations, AIOps, incident triage, and application management services."
+description: "Developments in AI-assisted incident triage, from classifying a ticket to handing it over to an engineer."
 type: watchlist
 status: draft
 date: 2026-06-07

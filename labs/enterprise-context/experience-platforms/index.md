@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Experience Platforms — Enterprise Context Lab"
+title: "Experience platforms in an SAP landscape"
 description: "Learn enterprise experience platforms: central entry points, digital workplaces, task access, mobile entry, and SAP Build Work Zone."
 permalink: /labs/enterprise-context/experience-platforms/
 status: reviewed
@@ -44,22 +44,22 @@ primary_topic: "sap-integration"
 ai_sidecar: "/ai/pages/labs--enterprise-context--experience-platforms.json"
 semantic_links:
   - type: "deep_dive"
-    title: "SAP Build Work Zone — Enterprise Context Lab"
+    title: "SAP Build Work Zone for enterprise applications"
     url: "/labs/enterprise-context/experience-platforms/sap-build-work-zone/"
   - type: "integrates_with"
-    title: "Integration Operations & Recovery — Enterprise Context Lab"
+    title: "SAP Integration Troubleshooting: IDocs and RFC Queues"
     url: "/labs/enterprise-context/integration-operations/"
   - type: "integrates_with"
-    title: "SAP Integration Architecture — Logistics, Events and Data Distribution"
+    title: "SAP enterprise integration patterns"
     url: "/labs/enterprise-context/integrations/"
   - type: "integrates_with"
     title: "SAP Data Migration and Controlled Bulk Loading"
     url: "/labs/enterprise-context/integrations/data-migration/"
   - type: "integrates_with"
-    title: "SAP DRF — Data Replication Framework"
+    title: "Replicating SAP master data with DRF"
     url: "/labs/enterprise-context/integrations/drf/"
   - type: "integrates_with"
-    title: "SAP Sales Integration Map — IDocs, APIs, Events and Handoffs"
+    title: "Integrating SAP sales with IDocs, APIs and events"
     url: "/labs/enterprise-context/sales-processes/integrations/"
 # ai-discovery-managed:end
 ---
@@ -68,20 +68,18 @@ semantic_links:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Experience platforms / the layer people actually enter</p>
-      <h1>The business systems can be correct.<br />The workplace can still be broken.</h1>
-      <p>A user may need S/4HANA, Ariba, SuccessFactors, IBP, custom BTP apps, and third-party tools in one day. An experience platform gives that user a simpler front door without pretending that all business logic lives in one system.</p>
+      <h1>Experience platforms in an SAP landscape</h1>
+      <p>A buyer may need purchasing, supplier and approval apps during one task. This example shows how the choice of entry point depends on identity, roles and the systems behind those apps.</p>
       <a class="research-canvas__button" href="/labs/enterprise-context/experience-platforms/sap-build-work-zone/">Study SAP Build Work Zone <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Experience platform boundary">
-      <p>Architecture class</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Engage</strong><small>User entry and experience</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Compose</strong><small>Apps, tasks, content</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Route</strong><small>Back to source systems</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Architecture class</summary>
+      <div class="research-canvas__signal-line"><strong>Engage</strong><small>User entry and experience</small></div>
+      <div class="research-canvas__signal-line"><strong>Compose</strong><small>Apps, tasks, content</small></div>
+      <div class="research-canvas__signal-line"><strong>Route</strong><small>Back to source systems</small></div>
       <em>The experience can be central while execution remains distributed.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -111,7 +109,7 @@ semantic_links:
       <p>Study Work Zone as an enterprise experience and digital-workplace product, not as a sales or procurement module. That makes its boundaries much easier to remember.</p>
     </header>
     <div class="research-route-list">
-      <a href="/labs/enterprise-context/experience-platforms/sap-build-work-zone/"><span>WZ</span><strong>SAP Build Work Zone</strong><small>System class, goals, Standard vs Advanced, content federation, source-system boundaries, Fiori launchpad, SAP Start, Task Center, identity, Joule, mobile, diagnostics, and Lead assessment answers.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
+      <a href="/labs/enterprise-context/experience-platforms/sap-build-work-zone/"><span>WZ</span><strong>SAP Build Work Zone</strong><small>System class, goals, Standard vs Advanced, content federation, source-system boundaries, Fiori launchpad, SAP Start, Task Center, identity, Joule, mobile, diagnostics, and Lead assessment answers.</small></a>
     </div>
   </section>
 
@@ -196,6 +194,6 @@ semantic_links:
   <section class="research-canvas__boundary" data-reveal>
     <span class="material-symbols-outlined" aria-hidden="true">psychology</span>
     <p><strong>Lead memory rule:</strong> central experience does not mean central execution.</p>
-    <a href="/labs/enterprise-context/experience-platforms/sap-build-work-zone/">Open the Work Zone deep dive <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/enterprise-context/experience-platforms/sap-build-work-zone/">Open the Work Zone deep dive</a>
   </section>
 </div>

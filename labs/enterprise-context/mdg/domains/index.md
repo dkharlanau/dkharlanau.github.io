@@ -7,7 +7,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-09-03
+last_modified_at: 2026-12-03
 last_reviewed: 2026-09-03
 publication_wave: "sap-mdg-review-2026-09"
 review_method: "reviewed MDG Material, Business Partner, governance and replication modules + navigation-layer review"
@@ -26,7 +26,7 @@ primary_topic: "sap-mdg"
 ai_sidecar: "/ai/pages/labs--enterprise-context--mdg--domains.json"
 semantic_links:
   - type: "deep_dive"
-    title: "SAP MDG Business Partner, Customer & Supplier — Enterprise Context Lab"
+    title: "Governing customers and suppliers in SAP MDG"
     url: "/labs/enterprise-context/mdg/domains/business-partner/"
   - type: "deep_dive"
     title: "SAP MDG Material Domain — Enterprise Context Lab"
@@ -35,10 +35,10 @@ semantic_links:
     title: "SAP Master Data Governance — Enterprise Context Lab"
     url: "/labs/enterprise-context/mdg/"
   - type: "same_domain"
-    title: "SAP Business Partner — Roles, CVI and Organizational Data"
+    title: "Business Partner in SAP S/4HANA"
     url: "/labs/enterprise-context/business-partner/"
   - type: "same_domain"
-    title: "Data, Master Data and Governance — Enterprise Context Lab"
+    title: "Data governance in SAP"
     url: "/labs/enterprise-context/data-governance/"
   - type: "same_domain"
     title: "SAP MDG Lead Assessment Drills — Enterprise Context Lab"
@@ -67,6 +67,8 @@ Business identity
 - [Business Partner / Customer / Supplier](/labs/enterprise-context/mdg/domains/business-partner/) — shared party identity, roles and application-specific organizational slices.
 
 These pages use current SAP S/4HANA 2025 FPS01 MDG sources for the product model and keep ownership/grain guidance as explicit architecture reasoning.
+
+Suppose a supplier can be found in two systems under different numbers. Check the business identity and key mapping before comparing fields. Which team can approve a change depends on the domain and organisational level. [Key Mapping](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/8308e6d301d54584a33cd04a9861bc52/253415ec927e4c27bcc639c1ba4f1d9f.html).
 
 ## Governance mechanics
 

@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "SAP Sales Process Atlas — Standard, Special and Cross-Process Variants"
+title: "SAP sales processes and document flow"
 description: "A memory-first map of SAP S/4HANA sales processes: steps, control points, data hinges, impacts, constraints, extensions, and stable mnemonic codes."
 permalink: /labs/enterprise-context/sales-processes/
 status: reviewed
@@ -31,22 +31,22 @@ entity_mentions:
   - "sap-s4hana"
 semantic_links:
   - type: "deep_dive"
-    title: "SAP Customer Consignment — Fill-Up, Issue, Pick-Up and Return"
+    title: "Customer consignment in SAP SD"
     url: "/labs/enterprise-context/sales-processes/customer-consignment/"
   - type: "deep_dive"
-    title: "SAP Sales with External Procurement — Third-Party and Individual Purchase Order"
+    title: "Third-party sales and individual purchase orders in SAP"
     url: "/labs/enterprise-context/sales-processes/external-procurement/"
   - type: "deep_dive"
-    title: "SAP Rush Order and Cash Sales — Immediate Sales Processes"
+    title: "Rush orders and cash sales in SAP SD"
     url: "/labs/enterprise-context/sales-processes/immediate-sales/"
   - type: "deep_dive"
-    title: "SAP Intercompany Sales — Classical and Advanced Process Deep Dive"
+    title: "Classical and advanced intercompany sales in SAP"
     url: "/labs/enterprise-context/sales-processes/intercompany-sales/"
   - type: "deep_dive"
-    title: "SAP Make-to-Order — Sales, Production and Sales Order Stock"
+    title: "Make-to-order sales and production in SAP"
     url: "/labs/enterprise-context/sales-processes/make-to-order/"
   - type: "deep_dive"
-    title: "SAP Returns and Free-of-Charge Processes — Returns, FOC and Replacement"
+    title: "Customer returns and free-of-charge replacements in SAP"
     url: "/labs/enterprise-context/sales-processes/returns-free-of-charge/"
 source_links:
   - title: "Claims, Returns, and Refund Management"
@@ -91,10 +91,10 @@ source_links:
 </nav>
 
 <div class="research-canvas sales-process-atlas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Sales process atlas / memory first</p>
-      <h1>Learn the branch, not the transaction code.</h1>
+
+      <h1>SAP sales processes and document flow</h1>
       <p>A special sales process becomes memorable when you can explain what changed from ordinary sell-from-stock: ownership, procurement, legal entity, production, billing, customer recovery, or the customer promise. Start from the baseline and trace the changed control rule.</p>
       <a class="research-canvas__button" href="#process-groups">Open the process groups <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
@@ -102,13 +102,12 @@ source_links:
       <img src="/assets/img/systems/logistics-fulfilment-journal.webp" alt="A logistics fulfilment flow from demand and allocation through warehouse picking, packing and staging to transport handoff and delivery confirmation." width="1728" height="1081" decoding="async" fetchpriority="high" />
       <figcaption>Sales variants become understandable when the changed fulfilment control is visible.</figcaption>
     </figure>
-    <div class="research-canvas__signal" aria-label="Atlas inventory">
-      <p>Reviewed inventory</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ process_count }}</strong><small>Processes & overlays</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ group_keys | size }}</strong><small>Process groups</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>{{ registry.sources | size }}</strong><small>Primary references</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Reviewed inventory</summary>
+      <div class="research-canvas__signal-line"><strong>{{ process_count }}</strong><small>Processes & overlays</small></div>
+      <div class="research-canvas__signal-line"><strong>{{ group_keys | size }}</strong><small>Process groups</small></div>
+      <div class="research-canvas__signal-line"><strong>{{ registry.sources | size }}</strong><small>Primary references</small></div>
       <em>Author codes are stable memory keys. SAP scope-item IDs remain external references.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -150,7 +149,7 @@ source_links:
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">route</span>
       <p><strong>Baseline stays separate.</strong> Standard sell-from-stock remains on the Order-to-Cash page. The deep dives above exist only where the process adds a meaningful branch in legal entity, procurement, production, ownership, reverse logistics, or payment behavior.</p>
-      <a href="/atlas/concepts/order-to-cash/">Open standard Order-to-Cash <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+      <a href="/atlas/concepts/order-to-cash/">Open standard Order-to-Cash</a>
     </div>
   </section>
 
@@ -256,7 +255,7 @@ source_links:
     <div class="research-route-list">
       {% for group_key in group_keys %}
       {% assign group = atlas_groups[group_key] %}
-      <a href="#group-{{ group_key | replace: '_', '-' }}"><span>{{ forloop.index }}</span><strong>{{ group.title }}</strong><small>{{ group.processes | size }} processes / variants</small><i class="material-symbols-outlined" aria-hidden="true">arrow_downward</i></a>
+      <a href="#group-{{ group_key | replace: '_', '-' }}"><strong>{{ group.title }}</strong><small>{{ group.processes | size }} processes / variants</small><i class="material-symbols-outlined" aria-hidden="true">arrow_downward</i></a>
       {% endfor %}
     </div>
   </section>

@@ -27,7 +27,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -44,14 +43,6 @@ sitemap: false
     <p class="note-subtitle">Extended Warehouse Management turns logistics demand into executable work inside the warehouse.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Warehouse operations</dd></div>
-      <div><dt>SAP area</dt><dd>EWM</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until product claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <p>SAP Extended Warehouse Management (EWM) controls work inside a warehouse: receiving, putaway, internal movements, picking, packing, staging, loading, physical inventory, and other warehouse-specific processes. The useful distinction is that an ERP document expresses a business requirement, while EWM turns that requirement into physical warehouse execution.</p>
@@ -111,6 +102,15 @@ sitemap: false
 
     <p class="disclaimer">This is not official SAP documentation and not a replacement for system-specific analysis.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Warehouse operations</dd></div>
+      <div><dt>SAP area</dt><dd>EWM</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

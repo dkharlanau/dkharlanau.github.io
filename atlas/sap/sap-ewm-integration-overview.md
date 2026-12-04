@@ -26,7 +26,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -43,14 +42,6 @@ sitemap: false
     <p class="note-subtitle">Follow the delivery handoff into EWM, the warehouse execution inside it, and the confirmation back.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Inventory management</dd></div>
-      <div><dt>SAP area</dt><dd>MM / EWM / logistics</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <p>An SAP EWM integration problem is easier to diagnose when we separate three states: the <strong>enterprise document</strong>, the <strong>EWM warehouse document</strong>, and the <strong>physical execution result</strong>. A delivery can be correct in SAP S/4HANA and still fail before EWM creates executable warehouse work. Conversely, warehouse work can finish while a follow-on confirmation has not yet updated the enterprise document.</p>
@@ -108,6 +99,15 @@ sitemap: false
 
     <p><em>This is not official SAP documentation and not a replacement for system-specific analysis.</em></p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Inventory management</dd></div>
+      <div><dt>SAP area</dt><dd>MM / EWM / logistics</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related Atlas Pages</h2>

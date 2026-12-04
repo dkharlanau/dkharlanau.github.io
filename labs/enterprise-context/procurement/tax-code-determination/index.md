@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "Tax Code Determination in Purchasing & Invoice Receipt — SAP S/4HANA MM"
-description: "A practical SAP MM guide to tax-code determination in purchase orders and Logistics Invoice Verification, including deductible, non-deductible, zero-rate, automatic determination, testing, and FI integration."
+title: "Tax code determination in SAP purchasing and invoice receipt"
+description: "Trace the tax code from a purchase order item to supplier invoice verification, including determination, defaults and common inconsistencies."
 permalink: /labs/enterprise-context/procurement/tax-code-determination/
 status: reviewed
 verified: true
@@ -44,23 +44,23 @@ entity_mentions:
   - "sap-s4hana"
 semantic_links:
   - type: "parent_context"
-    title: "Procurement Process & Decision Map — Enterprise Context Lab"
+    title: "SAP procurement from requisition to invoice"
     url: "/labs/enterprise-context/procurement/"
   - type: "same_domain"
-    title: "Material Valuation in Procurement — Standard Price, Moving Average Price and FI Postings"
+    title: "SAP material valuation in procurement and FI"
     url: "/labs/enterprise-context/procurement/material-valuation/"
   - type: "related_topic"
-    title: "SAP Business Partner — Roles, CVI and Organizational Data"
+    title: "Business Partner in SAP S/4HANA"
     url: "/labs/enterprise-context/business-partner/"
-  - type: "related_topic"
-    title: "SAP Decision Cards — Enterprise Context Lab"
+  - type: "integrates_with"
+    title: "SAP decision cards for logistics and integration"
     url: "/labs/enterprise-context/decisions/"
   - type: "related_topic"
-    title: "Where Should Procurement Cost Ownership Live? — SAP Procurement Decision Card"
+    title: "Who owns a purchase order’s account assignment?"
     url: "/labs/enterprise-context/decisions/account-assignment-ownership/"
-  - type: "parent_context"
-    title: "Labs — SAP Enterprise, Assurance, AI, Interview and Assessment"
-    url: "/labs/"
+  - type: "related_topic"
+    title: "Who Owns an Open GR/IR Balance? — SAP Procurement Decision Card"
+    url: "/labs/enterprise-context/decisions/grir-ownership/"
 # ai-discovery-managed:end
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -74,10 +74,10 @@ semantic_links:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">SAP MM / Purchase Order → Invoice Verification → FI</p>
-      <h1>The tax code is decided early.<br />The financial effect appears later.</h1>
+
+      <h1>Tax code determination in SAP purchasing and invoice receipt</h1>
       <p>In purchasing, the tax code belongs to the PO item and later becomes important during supplier invoice processing. A strong MM answer separates three questions: where the tax code came from, how SAP calculates tax, and where the amount is posted.</p>
       <a class="research-canvas__button" href="#memory-model">Learn the flow <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
@@ -89,7 +89,7 @@ semantic_links:
       <p><strong>Assessment rule:</strong> do not treat tax code determination, tax calculation, and tax account determination as one configuration step.</p>
       <p><strong>Runtime chain:</strong> purchasing context → tax code → PO → supplier invoice → Logistics Invoice Verification → FI tax posting.</p>
     </div>
-    <a href="/labs/enterprise-context/procurement/">Open the Procurement decision map <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/enterprise-context/procurement/">Open the Procurement decision map</a>
   </section>
 
   <section class="research-canvas__inventory" id="memory-model" data-reveal>
@@ -182,8 +182,8 @@ semantic_links:
   <section class="research-canvas__inventory" id="invoice-verification" data-reveal>
     <header>
       <p class="research-canvas__eyebrow">Logistics Invoice Verification</p>
-      <h2>MIRO is not just “copy PO and post”.</h2>
-      <p>With PO reference, SAP proposes invoice items from the purchasing document and PO history. Invoice tax data still has to be correct for the supplier document and the active tax procedure.</p>
+      <h2>Checking invoice tax in MIRO</h2>
+      <p>With PO reference, SAP proposes invoice items from the purchasing document and PO history. Check the invoice tax against the supplier document and the active tax procedure. For differences between the receipt and invoice amounts, see <a href="/labs/enterprise-context/procurement/material-valuation/" data-open-same-tab="true">material valuation and FI postings</a>.</p>
     </header>
     <div class="ecg-determination-list">
       <article class="ecg-determination-detail">
@@ -337,7 +337,7 @@ semantic_links:
       <p><strong>Localization boundary:</strong> tax procedures, tax-code names, rates, reporting rules, jurisdiction logic, and legal treatment are country-specific.</p>
       <p>Examples such as V0, V1, 18%, VST, or NVV are learning examples or classic references. Confirm the target-country design before using them in a project.</p>
     </div>
-    <a href="/labs/enterprise-context/tax/">Review tax across SD, MM and FI <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/enterprise-context/tax/">Review tax across SD, MM and FI</a>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>

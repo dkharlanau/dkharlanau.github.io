@@ -31,7 +31,6 @@ related:
   - /atlas/ai-operations/authorization-aware-ai-for-sap/
   - /skill-hub/ai-assisted-development/ai-generated-code-review/
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -49,14 +48,6 @@ related:
   <p class="note-subtitle">AI-generated code can introduce the same vulnerabilities as human code, faster. The difference is that no human wrote every line, so review discipline matters more, not less.</p>
   <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
 </header>
-
-<aside class="atlas-meta-panel">
-  <dl>
-    <div><dt>Domain</dt><dd>AI-assisted development</dd></div>
-    <div><dt>Type</dt><dd>operating pattern</dd></div>
-    <div><dt>Last reviewed</dt><dd>2026-06-13</dd></div>
-  </dl>
-</aside>
 
 <div class="note-body">
 
@@ -177,6 +168,16 @@ related:
 <p>Primary sources: GitHub Advanced Security documentation, CodeQL documentation, GitHub Copilot Autofix documentation, MCP security research and advisories from 2025–2026. Security tooling changes continuously; verify current rule coverage and supported languages on official sites. No automated tool guarantees security.</p>
 
 </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+    <div><dt>Domain</dt><dd>AI-assisted development</dd></div>
+    <div><dt>Type</dt><dd>operating pattern</dd></div>
+    <div><dt>Last reviewed</dt><dd>2026-06-13</dd></div>
+  </dl>
+    </details>
+  </aside>
 
 {% include atlas/author-block.html %}
 {% include atlas/disclaimer.html %}

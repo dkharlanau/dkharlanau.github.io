@@ -66,21 +66,20 @@ source_links:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Enterprise Context Lab / Master Data Integration</p>
+
       <h1>SAP Business Partner API: understand the object before the endpoint</h1>
       <p><code>API_BUSINESS_PARTNER</code> is not one flat customer endpoint. It exposes a hierarchy around the S/4HANA Business Partner, with customer and supplier branches and organizational segments for Finance, Sales, and Purchasing.</p>
       <a class="research-canvas__button" href="#mental-model">Start with the mental model <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Learning scope">
-      <p>What this module covers</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>BP</strong><small>Leading object</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>SD</strong><small>Customer sales area</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>MM</strong><small>Supplier purchasing org</small></div>
-      <div class="research-canvas__signal-line"><span>04</span><strong>FI</strong><small>Company code views</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>What this module covers</summary>
+      <div class="research-canvas__signal-line"><strong>BP</strong><small>Leading object</small></div>
+      <div class="research-canvas__signal-line"><strong>SD</strong><small>Customer sales area</small></div>
+      <div class="research-canvas__signal-line"><strong>MM</strong><small>Supplier purchasing org</small></div>
+      <div class="research-canvas__signal-line"><strong>FI</strong><small>Company code views</small></div>
       <em>Source scope: S/4HANA On-Premise 2025 FPS01 plus current Public Cloud API documentation</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -182,10 +181,10 @@ source_links:
       <p>A clean interface design makes ownership explicit for each level instead of sending one oversized “customer payload”.</p>
     </header>
     <div class="research-route-list">
-      <a href="#supplier"><span>1</span><strong>Customer general · A_Customer</strong><small>Customer-wide attributes that are not specific to a company code or sales area. The BP-to-customer relationship is one-to-zero-or-one at the API root.</small><i class="material-symbols-outlined" aria-hidden="true">looks_one</i></a>
-      <a href="#supplier"><span>2</span><strong>Company code · A_CustomerCompany</strong><small>Accounting behavior for one company code. Ask: can FI-AR post and manage the receivable correctly for this customer?</small><i class="material-symbols-outlined" aria-hidden="true">looks_two</i></a>
-      <a href="#supplier"><span>3</span><strong>Sales area · A_CustomerSalesArea</strong><small>SD behavior for one sales org + distribution channel + division. Ask: can this customer participate in the intended order-to-cash flow in this sales area?</small><i class="material-symbols-outlined" aria-hidden="true">looks_3</i></a>
-      <a href="#supplier"><span>4</span><strong>Sales-area children</strong><small>Tax data, partner functions, text, and address-dependent sales information have their own entities. Missing child data can break a process even when the sales-area row exists.</small><i class="material-symbols-outlined" aria-hidden="true">account_tree</i></a>
+      <a href="#supplier"><strong>Customer general · A_Customer</strong><small>Customer-wide attributes that are not specific to a company code or sales area. The BP-to-customer relationship is one-to-zero-or-one at the API root.</small><i class="material-symbols-outlined" aria-hidden="true">looks_one</i></a>
+      <a href="#supplier"><strong>Company code · A_CustomerCompany</strong><small>Accounting behavior for one company code. Ask: can FI-AR post and manage the receivable correctly for this customer?</small><i class="material-symbols-outlined" aria-hidden="true">looks_two</i></a>
+      <a href="#supplier"><strong>Sales area · A_CustomerSalesArea</strong><small>SD behavior for one sales org + distribution channel + division. Ask: can this customer participate in the intended order-to-cash flow in this sales area?</small><i class="material-symbols-outlined" aria-hidden="true">looks_3</i></a>
+      <a href="#supplier"><strong>Sales-area children</strong><small>Tax data, partner functions, text, and address-dependent sales information have their own entities. Missing child data can break a process even when the sales-area row exists.</small><i class="material-symbols-outlined" aria-hidden="true">account_tree</i></a>
     </div>
     <p class="ecg-caption"><strong>Assessment clue:</strong> if a sales order cannot be created for an otherwise valid customer, check the sales role and the exact sales area before searching the integration middleware.</p>
   </section>
@@ -197,10 +196,10 @@ source_links:
       <p>The same supplier can behave differently across company codes and purchasing organizations.</p>
     </header>
     <div class="research-route-list">
-      <a href="#addresses"><span>1</span><strong>Supplier general · A_Supplier</strong><small>Supplier-wide attributes. The BP root can have zero or one supplier branch.</small><i class="material-symbols-outlined" aria-hidden="true">looks_one</i></a>
-      <a href="#addresses"><span>2</span><strong>Company code · A_SupplierCompany</strong><small>Accounting behavior for one company code. Ask: can FI-AP post and pay correctly?</small><i class="material-symbols-outlined" aria-hidden="true">looks_two</i></a>
-      <a href="#addresses"><span>3</span><strong>Purchasing org · A_SupplierPurchasingOrg</strong><small>Procurement behavior for one purchasing organization. Ask: can MM buy from this supplier under the intended purchasing organization?</small><i class="material-symbols-outlined" aria-hidden="true">looks_3</i></a>
-      <a href="#addresses"><span>4</span><strong>Purchasing children</strong><small>Partner functions and purchasing-organization texts are separate entities. The wider supplier model can also include data at further retention levels depending on the business scenario.</small><i class="material-symbols-outlined" aria-hidden="true">account_tree</i></a>
+      <a href="#addresses"><strong>Supplier general · A_Supplier</strong><small>Supplier-wide attributes. The BP root can have zero or one supplier branch.</small><i class="material-symbols-outlined" aria-hidden="true">looks_one</i></a>
+      <a href="#addresses"><strong>Company code · A_SupplierCompany</strong><small>Accounting behavior for one company code. Ask: can FI-AP post and pay correctly?</small><i class="material-symbols-outlined" aria-hidden="true">looks_two</i></a>
+      <a href="#addresses"><strong>Purchasing org · A_SupplierPurchasingOrg</strong><small>Procurement behavior for one purchasing organization. Ask: can MM buy from this supplier under the intended purchasing organization?</small><i class="material-symbols-outlined" aria-hidden="true">looks_3</i></a>
+      <a href="#addresses"><strong>Purchasing children</strong><small>Partner functions and purchasing-organization texts are separate entities. The wider supplier model can also include data at further retention levels depending on the business scenario.</small><i class="material-symbols-outlined" aria-hidden="true">account_tree</i></a>
     </div>
   </section>
 
@@ -278,11 +277,11 @@ source_links:
       <p>The safest API design is usually smaller than the master-data model.</p>
     </header>
     <div class="research-route-list">
-      <a href="#read-strategy"><span>1</span><strong>Define the source of truth per segment</strong><small>Who owns central BP identity? Who owns tax and bank data? Who owns company-code, sales-area, and purchasing-organization records? Do not give every producer write access to every segment.</small><i class="material-symbols-outlined" aria-hidden="true">filter_1</i></a>
-      <a href="#read-strategy"><span>2</span><strong>Choose stable external identity</strong><small>Decide how the sender identifies the BP and how SAP number assignment works. Store the mapping outside transient middleware state.</small><i class="material-symbols-outlined" aria-hidden="true">filter_2</i></a>
-      <a href="#read-strategy"><span>3</span><strong>Create only the views required by the process</strong><small>A supplier-only scenario does not need random customer roles. A customer used only in one sales area does not need every sales-area combination.</small><i class="material-symbols-outlined" aria-hidden="true">filter_3</i></a>
-      <a href="#read-strategy"><span>4</span><strong>Make retries duplicate-safe</strong><small>Do not blindly repeat POST after a timeout. Re-read by your known key or mapping, determine whether the object was committed, then continue from the first missing segment.</small><i class="material-symbols-outlined" aria-hidden="true">filter_4</i></a>
-      <a href="#read-strategy"><span>5</span><strong>Reconcile the business state</strong><small>Prove that the intended role and organizational records exist. For SD, validate the required sales area. For MM, validate the purchasing organization. For FI, validate the correct company-code view.</small><i class="material-symbols-outlined" aria-hidden="true">filter_5</i></a>
+      <a href="#read-strategy"><strong>Define the source of truth per segment</strong><small>Who owns central BP identity? Who owns tax and bank data? Who owns company-code, sales-area, and purchasing-organization records? Do not give every producer write access to every segment.</small><i class="material-symbols-outlined" aria-hidden="true">filter_1</i></a>
+      <a href="#read-strategy"><strong>Choose stable external identity</strong><small>Decide how the sender identifies the BP and how SAP number assignment works. Store the mapping outside transient middleware state.</small><i class="material-symbols-outlined" aria-hidden="true">filter_2</i></a>
+      <a href="#read-strategy"><strong>Create only the views required by the process</strong><small>A supplier-only scenario does not need random customer roles. A customer used only in one sales area does not need every sales-area combination.</small><i class="material-symbols-outlined" aria-hidden="true">filter_3</i></a>
+      <a href="#read-strategy"><strong>Make retries duplicate-safe</strong><small>Do not blindly repeat POST after a timeout. Re-read by your known key or mapping, determine whether the object was committed, then continue from the first missing segment.</small><i class="material-symbols-outlined" aria-hidden="true">filter_4</i></a>
+      <a href="#read-strategy"><strong>Reconcile the business state</strong><small>Prove that the intended role and organizational records exist. For SD, validate the required sales area. For MM, validate the purchasing organization. For FI, validate the correct company-code view.</small><i class="material-symbols-outlined" aria-hidden="true">filter_5</i></a>
     </div>
   </section>
 
@@ -384,13 +383,13 @@ source_links:
       <p>This sequence works better than jumping directly between middleware traces and transaction screens.</p>
     </header>
     <div class="research-route-list">
-      <a href="#worked-example"><span>1</span><strong>Was the HTTP request accepted?</strong><small>Capture method, URL, entity key, response code, error body, and correlation information.</small><i class="material-symbols-outlined" aria-hidden="true">filter_1</i></a>
-      <a href="#worked-example"><span>2</span><strong>Does the BP exist once?</strong><small>Confirm the intended Business Partner and the expected number/key mapping. Rule out a duplicate created by a retry.</small><i class="material-symbols-outlined" aria-hidden="true">filter_2</i></a>
-      <a href="#worked-example"><span>3</span><strong>Is the expected role present?</strong><small>Check FI Customer, Sales Customer, FI Supplier, or Supplier role as required by the business scenario.</small><i class="material-symbols-outlined" aria-hidden="true">filter_3</i></a>
-      <a href="#worked-example"><span>4</span><strong>Does the customer/supplier branch exist?</strong><small>Confirm that CVI produced the intended customer or supplier view and that grouping/account-group logic is correct.</small><i class="material-symbols-outlined" aria-hidden="true">filter_4</i></a>
-      <a href="#worked-example"><span>5</span><strong>Does the organizational segment exist?</strong><small>Check the exact company code, sales area, or purchasing organization. Do not accept “customer exists” as proof.</small><i class="material-symbols-outlined" aria-hidden="true">filter_5</i></a>
-      <a href="#worked-example"><span>6</span><strong>Are required child records present?</strong><small>For example partner functions, tax data, address usage, or other values needed by the concrete process.</small><i class="material-symbols-outlined" aria-hidden="true">filter_6</i></a>
-      <a href="#worked-example"><span>7</span><strong>Can the real process use it?</strong><small>Create the bounded business proof: sales-order eligibility, purchase-order eligibility, FI posting readiness, or the exact scenario under test.</small><i class="material-symbols-outlined" aria-hidden="true">done_all</i></a>
+      <a href="#worked-example"><strong>Was the HTTP request accepted?</strong><small>Capture method, URL, entity key, response code, error body, and correlation information.</small><i class="material-symbols-outlined" aria-hidden="true">filter_1</i></a>
+      <a href="#worked-example"><strong>Does the BP exist once?</strong><small>Confirm the intended Business Partner and the expected number/key mapping. Rule out a duplicate created by a retry.</small><i class="material-symbols-outlined" aria-hidden="true">filter_2</i></a>
+      <a href="#worked-example"><strong>Is the expected role present?</strong><small>Check FI Customer, Sales Customer, FI Supplier, or Supplier role as required by the business scenario.</small><i class="material-symbols-outlined" aria-hidden="true">filter_3</i></a>
+      <a href="#worked-example"><strong>Does the customer/supplier branch exist?</strong><small>Confirm that CVI produced the intended customer or supplier view and that grouping/account-group logic is correct.</small><i class="material-symbols-outlined" aria-hidden="true">filter_4</i></a>
+      <a href="#worked-example"><strong>Does the organizational segment exist?</strong><small>Check the exact company code, sales area, or purchasing organization. Do not accept “customer exists” as proof.</small><i class="material-symbols-outlined" aria-hidden="true">filter_5</i></a>
+      <a href="#worked-example"><strong>Are required child records present?</strong><small>For example partner functions, tax data, address usage, or other values needed by the concrete process.</small><i class="material-symbols-outlined" aria-hidden="true">filter_6</i></a>
+      <a href="#worked-example"><strong>Can the real process use it?</strong><small>Create the bounded business proof: sales-order eligibility, purchase-order eligibility, FI posting readiness, or the exact scenario under test.</small><i class="material-symbols-outlined" aria-hidden="true">done_all</i></a>
     </div>
   </section>
 
@@ -401,12 +400,12 @@ source_links:
       <p>The exact mandatory fields depend on configuration. The purpose of this example is to show the dependency order, not to provide a universal payload.</p>
     </header>
     <div class="research-route-list">
-      <a href="#lead-checklist"><span>1</span><strong>Create or identify the BP</strong><small>Resolve grouping, numbering, organization/person category, name, address, language, and the external identity mapping.</small><i class="material-symbols-outlined" aria-hidden="true">person_add</i></a>
-      <a href="#lead-checklist"><span>2</span><strong>Add the customer roles</strong><small>Use the FI and/or Sales Customer role required by the scenario. Do not add roles only because a template contains them.</small><i class="material-symbols-outlined" aria-hidden="true">badge</i></a>
-      <a href="#lead-checklist"><span>3</span><strong>Create customer/company-code data</strong><small>Add the FI-AR company-code segment when the process requires accounting postings.</small><i class="material-symbols-outlined" aria-hidden="true">account_balance</i></a>
-      <a href="#lead-checklist"><span>4</span><strong>Create the exact sales area</strong><small>Add Sales Organization + Distribution Channel + Division and the required SD values for that commercial context.</small><i class="material-symbols-outlined" aria-hidden="true">store</i></a>
-      <a href="#lead-checklist"><span>5</span><strong>Add required children</strong><small>Examples can include tax classification and partner functions. Validate the target configuration instead of copying every field from another customer.</small><i class="material-symbols-outlined" aria-hidden="true">account_tree</i></a>
-      <a href="#lead-checklist"><span>6</span><strong>Re-read and prove the process</strong><small>Read back the BP/customer/sales-area state and execute a bounded O2C validation. A 201 response alone is not enough.</small><i class="material-symbols-outlined" aria-hidden="true">verified</i></a>
+      <a href="#lead-checklist"><strong>Create or identify the BP</strong><small>Resolve grouping, numbering, organization/person category, name, address, language, and the external identity mapping.</small><i class="material-symbols-outlined" aria-hidden="true">person_add</i></a>
+      <a href="#lead-checklist"><strong>Add the customer roles</strong><small>Use the FI and/or Sales Customer role required by the scenario. Do not add roles only because a template contains them.</small><i class="material-symbols-outlined" aria-hidden="true">badge</i></a>
+      <a href="#lead-checklist"><strong>Create customer/company-code data</strong><small>Add the FI-AR company-code segment when the process requires accounting postings.</small><i class="material-symbols-outlined" aria-hidden="true">account_balance</i></a>
+      <a href="#lead-checklist"><strong>Create the exact sales area</strong><small>Add Sales Organization + Distribution Channel + Division and the required SD values for that commercial context.</small><i class="material-symbols-outlined" aria-hidden="true">store</i></a>
+      <a href="#lead-checklist"><strong>Add required children</strong><small>Examples can include tax classification and partner functions. Validate the target configuration instead of copying every field from another customer.</small><i class="material-symbols-outlined" aria-hidden="true">account_tree</i></a>
+      <a href="#lead-checklist"><strong>Re-read and prove the process</strong><small>Read back the BP/customer/sales-area state and execute a bounded O2C validation. A 201 response alone is not enough.</small><i class="material-symbols-outlined" aria-hidden="true">verified</i></a>
     </div>
   </section>
 

@@ -52,9 +52,9 @@
     </header>
     <div class="intent-brief__routes">
       <section><h3>Next checks</h3><ol>{% for step in intent.routing %}<li>{{ step }}</li>{% endfor %}</ol></section>
-      {% if intent.related.datasets.size > 0 %}<section><h3>Datasets</h3><ul>{% for item in intent.related.datasets %}<li><a href="{{ item.url }}">{{ item.label }} <span aria-hidden="true">↗</span></a></li>{% endfor %}</ul></section>{% endif %}
-      {% if intent.related.notes.size > 0 %}<section><h3>Notes</h3><ul>{% for item in intent.related.notes %}<li><a href="{{ item.url }}">{{ item.label }} <span aria-hidden="true">↗</span></a></li>{% endfor %}</ul></section>{% endif %}
-      {% if intent.related.services.size > 0 %}<section><h3>Services</h3><ul>{% for item in intent.related.services %}<li><a href="{{ item.url }}">{{ item.label }} <span aria-hidden="true">↗</span></a></li>{% endfor %}</ul></section>{% endif %}
+      {% if intent.related.datasets.size > 0 %}<section><h3>Datasets</h3><ul>{% for item in intent.related.datasets %}<li><a href="{{ item.url }}">{{ item.label }}</a></li>{% endfor %}</ul></section>{% endif %}
+      {% if intent.related.notes.size > 0 %}<section><h3>Notes</h3><ul>{% for item in intent.related.notes %}<li><a href="{{ item.url }}">{{ item.label }}</a></li>{% endfor %}</ul></section>{% endif %}
+      {% if intent.related.services.size > 0 %}<section><h3>Services</h3><ul>{% for item in intent.related.services %}<li><a href="{{ item.url }}">{{ item.label }}</a></li>{% endfor %}</ul></section>{% endif %}
     </div>
   </section>
 

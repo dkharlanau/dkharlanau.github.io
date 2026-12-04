@@ -1,13 +1,13 @@
 ---
 layout: default
-title: "SAP MDG Business Partner, Customer & Supplier — Enterprise Context Lab"
+title: "Governing customers and suppliers in SAP MDG"
 description: "Deep domain engineering for shared Business Partner identity and customer/supplier organizational extensions."
 permalink: /labs/enterprise-context/mdg/domains/business-partner/
 status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-09-03
+last_modified_at: 2026-12-03
 last_reviewed: 2026-09-03
 publication_wave: "sap-mdg-review-2026-09"
 review_method: "SAP S/4HANA 2025 FPS01 Business Partner and MDG primary sources + page-level domain review"
@@ -38,20 +38,20 @@ semantic_links:
     title: "SAP Master Data Governance — Enterprise Context Lab"
     url: "/labs/enterprise-context/mdg/"
   - type: "same_domain"
-    title: "SAP Business Partner — Roles, CVI and Organizational Data"
+    title: "Business Partner in SAP S/4HANA"
     url: "/labs/enterprise-context/business-partner/"
   - type: "same_domain"
-    title: "Data, Master Data and Governance — Enterprise Context Lab"
+    title: "Data governance in SAP"
     url: "/labs/enterprise-context/data-governance/"
   - type: "same_domain"
     title: "SAP MDG Lead Assessment Drills — Enterprise Context Lab"
     url: "/labs/enterprise-context/mdg/assessment/"
   - type: "same_domain"
-    title: "SAP MDG Consolidation & Golden Record — Enterprise Context Lab"
+    title: "Consolidation and the golden record in SAP MDG"
     url: "/labs/enterprise-context/mdg/consolidation/"
 # ai-discovery-managed:end
 ---
-# Business Partner, Customer and Supplier
+# Governing customers and suppliers in SAP MDG
 
 A customer and a supplier can represent the same real-world party. That is why I separate **identity** from **business role** and then from **organizational behavior**.
 
@@ -79,6 +79,8 @@ SAP's current MDG documentation exposes separate Business Partner, Customer and 
 **Supplier data** answers “how can we buy from and pay this party?” Purchasing-organization and finance slices have different business owners.
 
 CVI/synchronization is important technically, but it does not decide who owns a business meaning. Ownership must be defined before implementation.
+
+Suppose the FI team approves new payment terms and Sales still sees the previous value. Check the company code and sales area separately, then compare the activated record with the target customer.
 
 ## Hard cases
 

@@ -29,7 +29,6 @@ related:
   - /atlas/ai-operations/ai-ready-process-documentation/
   - /skill-hub/ai-assisted-development/repository-context-packing-with-repomix/
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -47,14 +46,6 @@ related:
   <p class="note-subtitle">AI analysis of a codebase starts with the right context. Packaging too little hides structure; packaging too much wastes tokens and risks leaking what should stay private.</p>
   <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
 </header>
-
-<aside class="atlas-meta-panel">
-  <dl>
-    <div><dt>Domain</dt><dd>AI-assisted development</dd></div>
-    <div><dt>Type</dt><dd>workflow pattern</dd></div>
-    <div><dt>Last reviewed</dt><dd>2026-06-13</dd></div>
-  </dl>
-</aside>
 
 <div class="note-body">
 
@@ -166,6 +157,16 @@ related:
 <p>Primary sources: Repomix GitHub repository and local verification; llmstxt.org specification; public vendor documentation. Limitations: Tool availability and pricing change frequently; verify current capabilities on official sites. <code>llms.txt</code> is a proposed convention, not a formal W3C standard, and major search crawlers do not consistently read it.</p>
 
 </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+    <div><dt>Domain</dt><dd>AI-assisted development</dd></div>
+    <div><dt>Type</dt><dd>workflow pattern</dd></div>
+    <div><dt>Last reviewed</dt><dd>2026-06-13</dd></div>
+  </dl>
+    </details>
+  </aside>
 
 {% include atlas/author-block.html %}
 {% include atlas/disclaimer.html %}

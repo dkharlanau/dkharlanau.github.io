@@ -27,7 +27,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -44,14 +43,6 @@ sitemap: false
     <p class="note-subtitle">From a person's identity to authentication, provisioning, roles, and the authorization checks that protect business data.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Operations and observability</dd></div>
-      <div><dt>SAP area</dt><dd>Identity and Access</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until technology claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <p>Identity and access is not one SAP feature. It is a chain of decisions that starts with <strong>who the person or technical client is</strong>, continues with <strong>how that identity is authenticated and provisioned</strong>, and ends with <strong>what the target application authorizes it to do</strong>. Mixing those layers is one reason access incidents become difficult to diagnose.</p>
@@ -97,6 +88,15 @@ sitemap: false
     <h2>Verification limitations</h2>
     <p>Identity architecture and authorization behavior vary by SAP product, edition, authentication method, application, and customer role design. Verify the concrete trust configuration, provisioning path, role model, and target-system authorization checks before applying this model to an incident or security design.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Operations and observability</dd></div>
+      <div><dt>SAP area</dt><dd>Identity and Access</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: course-lesson
 title: "Your Subagents Are a Distributed System. Act Like It."
 description: "A practical introduction to partial failures, unknown outcomes, stale evidence and SAFE handoffs for multi-agent SAP operations."
 permalink: /labs/ai-ready/video-lessons/safe-multi-agent-handoffs/
@@ -13,8 +13,6 @@ tags: [ai, agents, distributed-systems, consistency, idempotency, sap, video-lea
 career_impact: mapped
 career_skills: [ai-agents-mcp, integration-recovery, integration-ownership]
 ---
-
-[AI Ready](/labs/ai-ready/) / [Video Lessons](/labs/ai-ready/video-lessons/)
 
 # Your Subagents Are a Distributed System. Act Like It.
 

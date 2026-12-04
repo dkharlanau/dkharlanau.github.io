@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: course-lesson
 title: "Can an Agent Improve Itself Without Breaking Production?"
 description: "Practical AI Engineer lesson: GEPA, self-improvement, replay, holdout, approvals. Includes source limitations, SAP decisions and measurable exercises."
 permalink: /labs/ai-ready/video-lessons/self-improving-agents-eval-gates/
@@ -13,8 +13,6 @@ tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
 career_skills: [ai-evaluation, delivery-cicd, ai-security]
 ---
-
-[AI Ready](/labs/ai-ready/) / [Video Lessons](/labs/ai-ready/video-lessons/)
 
 # Can an Agent Improve Itself Without Breaking Production?
 

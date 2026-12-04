@@ -2,75 +2,49 @@
 layout: default
 ---
 {% assign published_on = page.date | default: page.published %}
-{% assign updated_on = page.updated %}
-{% assign related_posts = site.blog | where_exp: 'post', 'page.related_articles contains post.url' %}
+{% assign revised_on = page.significant_lastmod | default: page.content_updated_at | default: page.last_modified_at | default: page.updated %}
+{% assign reviewed_on = page.last_reviewed_at | default: page.last_reviewed %}
+{% assign byline = page.author | default: site.data.identity.name %}
+{% assign topic = page.category | default: page.eyebrow %}
+{% assign intro = page.subtitle | default: page.description %}
 
 <section class="section note-detail">
-  <nav class="note-backlink" aria-label="Breadcrumb">
-    <a href="/">Home</a><span aria-hidden="true"> / </span><a href="/blog/">Blog</a><span aria-hidden="true"> / </span><span aria-current="page">{{ page.title }}</span>
+  <nav class="breadcrumbs note-backlink" aria-label="Breadcrumb">
+    <ol><li><a href="/">Home</a></li><li><a href="/blog/">Journal</a></li></ol>
   </nav>
-  <article class="note-article neub-card">
+  <article class="note-article journal-article">
     <header class="note-header">
-      {% if page.eyebrow or page.category %}
-      <p class="eyebrow">{{ page.eyebrow | default: page.category }}</p>
-      {% endif %}
-      <h1>{{ page.title }}</h1>
-      {% if page.subtitle %}<p class="note-subtitle">{{ page.subtitle }}</p>{% endif %}
-      {% if published_on or updated_on or page.tags %}
-      <dl class="note-meta">
-        {% if page.author %}
-        <div><dt>Author</dt><dd><a href="/about/">{{ page.author }}</a></dd></div>
-        {% endif %}
-        {% if published_on %}
-        <div>
-          <dt>Published</dt>
-          <dd>{{ published_on | date: "%d %b %Y" }}</dd>
-        </div>
-        {% endif %}
-        {% if updated_on %}
-        <div>
-          <dt>Updated</dt>
-          <dd>{{ updated_on | date: "%d %b %Y" }}</dd>
-        </div>
-        {% endif %}
-        {% if page.tags %}
-        <div>
-          <dt>Tags</dt>
-          <dd>
-            <ul class="note-tags">
-              {% for tag in page.tags %}<li>{{ tag }}</li>{% endfor %}
-            </ul>
-          </dd>
-        </div>
-        {% endif %}
-        {% if page.reading_time_minutes %}
-        <div><dt>Reading time</dt><dd>{{ page.reading_time_minutes }} min</dd></div>
-        {% endif %}
-      </dl>
-      {% endif %}
+      {% if topic %}<a class="journal-topic" href="/blog/topics/#{{ topic | slugify }}">{{ topic | escape }}</a>{% endif %}
+      <h1>{{ page.title | escape }}</h1>
+      {% if intro %}<p class="journal-lead">{{ intro | escape }}</p>{% endif %}
+      <p class="journal-byline">
+        <a href="/about/" rel="author">{{ byline | escape }}</a>
+        {% if published_on %}<span>{% if page.migration_sequence %}Added{% else %}Published{% endif %} <time datetime="{{ published_on | date_to_xmlschema }}">{{ published_on | date: "%-d %b %Y" }}</time></span>{% endif %}
+        {% if reviewed_on %}<span>Reviewed <time datetime="{{ reviewed_on | date: '%Y-%m-%d' }}">{{ reviewed_on | date: "%-d %b %Y" }}</time></span>{% elsif revised_on and revised_on != published_on %}<span>Updated <time datetime="{{ revised_on | date_to_xmlschema }}">{{ revised_on | date: "%-d %b %Y" }}</time></span>{% endif %}
+        {% if page.reading_time_minutes %}<span>{{ page.reading_time_minutes }} min read</span>{% endif %}
+      </p>
     </header>
+    {% if page.reading_sections %}
+    <nav id="on-this-page" class="journal-contents" aria-label="Article sections">
+      <details><summary>In this article</summary>
+        <ul>{% for section in page.reading_sections %}<li><a href="#{{ section.id | escape }}">{{ section.label | escape }}</a></li>{% endfor %}</ul>
+      </details>
+    </nav>
+    {% endif %}
     <div class="note-body">
       {{ content }}
     </div>
-    {% if related_posts.size > 0 %}
-    <aside class="note-further" aria-labelledby="related-articles-title">
-      <h2 id="related-articles-title">Related articles</h2>
-      <ul class="note-further__list">{% for post in related_posts %}<li><a href="{{ post.url }}" class="link-arrow">{{ post.title }}</a></li>{% endfor %}</ul>
-    </aside>
-    {% endif %}
-    {% if page.further_reading %}
-    <aside class="note-further">
-      <h2>Further reading</h2>
-      <ul class="note-further__list">
-        {% for item in page.further_reading %}
-        <li><a href="{{ item.url }}" class="link-arrow">{{ item.label }}</a></li>
-        {% endfor %}
-      </ul>
-    </aside>
-    {% endif %}
-    <nav class="article-follow" aria-label="Continue exploring">
-      <a href="/blog/"><span>Journal</span><strong>More field notes</strong></a>
-      <a href="/atlas/"><span>Knowledge Atlas</span><strong>Diagnostic routes and concepts</strong></a>
-    </nav>
+    <footer class="journal-afterword" id="continue-exploring">
+      {% if page.related_articles or page.further_reading %}
+      <nav aria-labelledby="related-articles-title">
+        <h2 id="related-articles-title">Further reading</h2>
+        <ul>
+          {% for url in page.related_articles %}{% assign post = site.blog | where: 'url', url | first %}{% if post %}<li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>{% endif %}{% endfor %}
+          {% for item in page.further_reading %}<li><a href="{{ item.url | escape }}">{{ item.label | escape }}</a></li>{% endfor %}
+        </ul>
+      </nav>
+      {% endif %}
+      <p><a href="/research/collaborate/#corrections">Suggest a correction</a> <span aria-hidden="true">·</span> <a href="/blog/">All articles</a></p>
+    </footer>
   </article>
 </section>

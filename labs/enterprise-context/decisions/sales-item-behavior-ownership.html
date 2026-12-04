@@ -24,10 +24,10 @@ entity_mentions:
   - "sap-sales"
 semantic_links:
   - type: "parent_context"
-    title: "SAP Decision Cards — Enterprise Context Lab"
+    title: "SAP decision cards for logistics and integration"
     url: "/labs/enterprise-context/decisions/"
   - type: "same_domain"
-    title: "Who Should Own Scarce-Supply Priority in aATP? — Decision Card"
+    title: "Who sets supply priorities in SAP aATP?"
     url: "/labs/enterprise-context/decisions/aatp-prioritization/"
   - type: "same_domain"
     title: "Where Should SAP Extension Logic Live? — Clean Core Decision Card"
@@ -55,19 +55,18 @@ source_links:
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/enterprise-context/">Enterprise Context</a></li><li><a href="/labs/enterprise-context/decisions/">Decision Cards</a></li><li aria-current="page">Sales item behavior</li></ol></nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Decision Card / Sales Architecture</p>
-      <h1>Where should sales<br />item behavior live?</h1>
+
+      <h1>Where should sales item behavior live?</h1>
       <p>When a sales item behaves differently, my first question is which standard control layer owns that behavior. Custom code is the last layer, not the first reflex.</p>
     </div>
-    <div class="research-canvas__signal">
-      <p>Control stack</p>
+    <details class="research-canvas__signal lab-reference"><summary>Control stack</summary>
       <div class="research-canvas__signal-line"><span>HDR</span><strong>Document type</strong><small>Commercial frame</small></div>
       <div class="research-canvas__signal-line"><span>ITM</span><strong>Item category</strong><small>Item business behavior</small></div>
       <div class="research-canvas__signal-line"><span>SCH</span><strong>Schedule line</strong><small>Quantity and supply behavior</small></div>
       <em>Use the narrowest standard owner that matches the business meaning.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>

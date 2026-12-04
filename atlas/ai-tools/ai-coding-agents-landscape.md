@@ -34,7 +34,6 @@ related:
   - /skill-hub/ai-assisted-development/ai-coding-agent-task-design/
   - /skill-hub/ai-assisted-development/ai-tool-selection-for-development/
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -52,14 +51,6 @@ related:
   <p class="note-subtitle">The right agent depends on where you work, how much context you can share, and how much autonomy you are willing to delegate.</p>
   <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
 </header>
-
-<aside class="atlas-meta-panel">
-  <dl>
-    <div><dt>Domain</dt><dd>AI-assisted development</dd></div>
-    <div><dt>Type</dt><dd>decision framework</dd></div>
-    <div><dt>Last reviewed</dt><dd>2026-06-13</dd></div>
-  </dl>
-</aside>
 
 <div class="note-body">
 
@@ -190,6 +181,16 @@ related:
 <p>Primary sources: official product pages and GitHub repositories for Codex CLI, Claude Code, Aider, Cursor, Windsurf, GitHub Copilot, OpenHands, and SWE-agent. Pricing and feature availability change frequently; verify on official sites. Claims about benchmark performance are vendor or third-party reported and should be treated as directional, not proof of suitability for a specific codebase.</p>
 
 </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+    <div><dt>Domain</dt><dd>AI-assisted development</dd></div>
+    <div><dt>Type</dt><dd>decision framework</dd></div>
+    <div><dt>Last reviewed</dt><dd>2026-06-13</dd></div>
+  </dl>
+    </details>
+  </aside>
 
 {% include atlas/author-block.html %}
 {% include atlas/disclaimer.html %}

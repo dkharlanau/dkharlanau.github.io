@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-09-25",
-    "last_modified_at": "2026-09-25",
+    "last_modified_at": "2026-12-03",
     "evidence_review_mode": null,
     "publication_wave": "sap-mdg-review-2026-09",
     "date_published": null,
-    "content_updated_at": "2026-09-25",
+    "content_updated_at": "2026-12-03",
     "last_reviewed_at": "2026-09-25",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-09-25"
+    "significant_lastmod": "2026-12-03"
   },
   "search": {
     "intent": "SAP MDG DRF operations replay Business Partner replication locks key mapping DRFOUT reconciliation",
@@ -50,7 +50,7 @@
   "relationships": [
     {
       "type": "parent_context",
-      "title": "SAP MDG Replication & Distribution — Enterprise Context Lab",
+      "title": "Replicating and distributing master data in SAP MDG",
       "url": "/labs/enterprise-context/mdg/replication/"
     },
     {
@@ -65,17 +65,17 @@
     },
     {
       "type": "same_domain",
-      "title": "SAP Business Partner — Roles, CVI and Organizational Data",
+      "title": "Business Partner in SAP S/4HANA",
       "url": "/labs/enterprise-context/business-partner/"
     },
     {
       "type": "same_domain",
-      "title": "Data, Master Data and Governance — Enterprise Context Lab",
+      "title": "Data governance in SAP",
       "url": "/labs/enterprise-context/data-governance/"
     },
     {
       "type": "integrates_with",
-      "title": "SAP DRF — Data Replication Framework",
+      "title": "Replicating SAP master data with DRF",
       "url": "/labs/enterprise-context/integrations/drf/"
     }
   ],

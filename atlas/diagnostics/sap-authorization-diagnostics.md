@@ -26,7 +26,6 @@ related:
 robots: index,follow
 sitemap: true
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -43,14 +42,6 @@ sitemap: true
     <p class="note-subtitle">Start from the authorization check that actually failed, then prove which identity, field value, and role state caused it.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>SAP AMS support</dd></div>
-      <div><dt>SAP area</dt><dd>Authorization / roles / security</dd></div>
-      <div><dt>Indexing</dt><dd>Index, reviewed</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <p>An authorization incident becomes much easier once we stop asking, “Which role is missing?” and ask a narrower question: <strong>which authorization check failed, for which user, with which field values, while doing which business action?</strong></p>
@@ -119,4 +110,13 @@ sitemap: true
       <li>SAP S/4HANA 2025 FPS01 — <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/22bbe89ef68b4d0e98d05f0d56a7f6c8/cd6e1b6b87dd423ca491f2cd38b7bf4f.html">General Authorizations Required for SAP Fiori</a>.</li>
     </ul>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>SAP AMS support</dd></div>
+      <div><dt>SAP area</dt><dd>Authorization / roles / security</dd></div>
+    </dl>
+    </details>
+  </aside>
 </article>

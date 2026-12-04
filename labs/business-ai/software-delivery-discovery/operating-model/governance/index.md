@@ -1,23 +1,23 @@
 ---
 layout: default
-title: "Codex Governance Decisions — Risk Levels, Checkpoints, and Operating Boundaries"
-description: "An original enterprise AI decision kit for selecting Codex controls in proportion to task risk, distinguishing runtime permission from human approval, and validating a governed engineering pilot."
+title: "Permissions and approvals for a Codex pilot"
+description: "Choose permissions, approval checkpoints and evidence for a Codex pilot. Match the control to the action the engineering team needs to take."
 permalink: /labs/business-ai/software-delivery-discovery/operating-model/governance/
 status: reviewed
 verified: false
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-11-26
+last_modified_at: 2026-12-03
 tags: [codex, enterprise-ai, governance, risk-management, approval, observability, software-delivery, sap]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/business-ai/">Business AI</a></li><li><a href="/labs/business-ai/software-delivery-discovery/">AI Delivery Discovery</a></li><li><a href="/labs/business-ai/software-delivery-discovery/operating-model/">Pilot Operating Model</a></li><li aria-current="page">Governance Decisions</li></ol></nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Architecture practice / Risk & controls</p>
-      <h1>Govern the action.<br>Not the buzzword.</h1>
+
+      <h1>Permissions and approvals for a Codex pilot</h1>
       <p>Two Codex tasks can use the same model and carry very different risks. Explaining an ABAP method is not the same as modifying a transport or contacting a productive SAP system. Use this decision kit to identify the right collaboration pattern, action boundaries, checkpoints, and evidence before approving an engineering pilot.</p>
       <a class="research-canvas__button" href="#risk-levels">Start with risk <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>

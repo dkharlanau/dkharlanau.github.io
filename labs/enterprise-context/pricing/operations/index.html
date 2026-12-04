@@ -21,20 +21,14 @@ tags: [sap-s4hana, sap-sd, pricing, migration, cutover, governance, support, ope
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Deep vertical / Pricing Delivery & Operations</p>
-      <h1>A price is not live<br />because Customizing is done.</h1>
+
+      <h1>A price is not live because Customizing is done.</h1>
       <p>{{ graph.summary }}</p>
       <a class="research-canvas__button" href="#lifecycle">Follow the delivery lifecycle <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Pricing operations inventory">
-      <p>Operating model</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ graph.delivery_lifecycle | size }}</strong><small>Lifecycle stages</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ graph.migration_cutover.steps | size }}</strong><small>Cutover steps</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>{{ graph.production_runbook.steps | size }}</strong><small>Incident steps</small></div>
-      <em>{{ graph.memory_path }}</em>
-    </div>
+
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -46,12 +40,12 @@ tags: [sap-s4hana, sap-sd, pricing, migration, cutover, governance, support, ope
   <section class="research-canvas__inventory" data-reveal>
     <header><p class="research-canvas__eyebrow">Pricing stack</p><h2>Six views of the same pricing problem.</h2><p>Each page answers a different question. I do not mix runtime diagnosis, configuration design, commercial scenarios and production ownership into one giant diagram.</p></header>
     <div class="research-route-list">
-      <a href="/labs/enterprise-context/pricing/"><span>01</span><strong>Pricing Engine</strong><small>Runtime path and diagnostics.</small><i class="material-symbols-outlined" aria-hidden="true">route</i></a>
-      <a href="/labs/enterprise-context/pricing/anatomy/"><span>02</span><strong>Pricing Anatomy</strong><small>Rates, bases, scales and interaction.</small><i class="material-symbols-outlined" aria-hidden="true">account_tree</i></a>
-      <a href="/labs/enterprise-context/pricing/configuration/"><span>03</span><strong>Configuration Playbook</strong><small>Build order and design guardrails.</small><i class="material-symbols-outlined" aria-hidden="true">tune</i></a>
-      <a href="/labs/enterprise-context/pricing/scenarios/"><span>04</span><strong>Advanced Scenarios</strong><small>Commercial mechanism selection.</small><i class="material-symbols-outlined" aria-hidden="true">schema</i></a>
-      <a href="/labs/enterprise-context/pricing/casebook/"><span>05</span><strong>Pricing Casebook</strong><small>Worked calculations and proof paths.</small><i class="material-symbols-outlined" aria-hidden="true">calculate</i></a>
-      <a href="#lifecycle"><span>06</span><strong>Delivery & Operations</strong><small>Workshop to cutover, maintenance and support.</small><i class="material-symbols-outlined" aria-hidden="true">engineering</i></a>
+      <a href="/labs/enterprise-context/pricing/"><strong>Pricing Engine</strong><small>Runtime path and diagnostics.</small><i class="material-symbols-outlined" aria-hidden="true">route</i></a>
+      <a href="/labs/enterprise-context/pricing/anatomy/"><strong>Pricing Anatomy</strong><small>Rates, bases, scales and interaction.</small><i class="material-symbols-outlined" aria-hidden="true">account_tree</i></a>
+      <a href="/labs/enterprise-context/pricing/configuration/"><strong>Configuration Playbook</strong><small>Build order and design guardrails.</small><i class="material-symbols-outlined" aria-hidden="true">tune</i></a>
+      <a href="/labs/enterprise-context/pricing/scenarios/"><strong>Advanced Scenarios</strong><small>Commercial mechanism selection.</small><i class="material-symbols-outlined" aria-hidden="true">schema</i></a>
+      <a href="/labs/enterprise-context/pricing/casebook/"><strong>Pricing Casebook</strong><small>Worked calculations and proof paths.</small><i class="material-symbols-outlined" aria-hidden="true">calculate</i></a>
+      <a href="#lifecycle"><strong>Delivery & Operations</strong><small>Workshop to cutover, maintenance and support.</small><i class="material-symbols-outlined" aria-hidden="true">engineering</i></a>
     </div>
   </section>
 

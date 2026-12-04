@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/enterprise-context/sales-order/#knowledge",
   "url": "https://dkharlanau.github.io/labs/enterprise-context/sales-order/",
-  "title": "Sales Order Decision Map — Enterprise Context Lab",
+  "title": "How an SAP sales order is processed",
   "description": "A practical map of SAP sales-order decisions, dependencies, failure patterns, and diagnostic paths for S/4HANA Sales.",
   "language": "en",
   "author": {
@@ -54,37 +54,37 @@
   "relationships": [
     {
       "type": "determined_by",
-      "title": "SAP Sales Pricing Engine — Enterprise Context Lab",
+      "title": "How SAP determines a sales price",
       "url": "/labs/enterprise-context/pricing/"
     },
     {
       "type": "determined_by",
-      "title": "SAP ATP and aATP — Product Availability, Prioritization and Reconfirmation",
+      "title": "Availability checks in SAP S/4HANA",
       "url": "/labs/enterprise-context/atp/"
     },
     {
       "type": "used_by",
-      "title": "Shipping & Delivery Scheduling — Enterprise Context Lab",
+      "title": "Shipping and delivery in SAP S/4HANA",
       "url": "/labs/enterprise-context/shipping/"
     },
     {
       "type": "used_by",
-      "title": "Sales Billing — Enterprise Context Lab",
+      "title": "Tracing a delivery into SAP billing",
       "url": "/labs/enterprise-context/billing/"
     },
     {
       "type": "diagnose_with",
-      "title": "SAP Sales Diagnostic Casebook — Enterprise Context Lab",
+      "title": "Tracing a failed SAP sales order",
       "url": "/labs/enterprise-context/sales-diagnostics/"
     },
     {
       "type": "integrates_with",
-      "title": "SAP Sales Integration Map — IDocs, APIs, Events and Handoffs",
+      "title": "Integrating SAP sales with IDocs, APIs and events",
       "url": "/labs/enterprise-context/sales-processes/integrations/"
     },
     {
       "type": "same_domain",
-      "title": "SAP Sales Process Atlas — Standard, Special and Cross-Process Variants",
+      "title": "SAP sales processes and document flow",
       "url": "/labs/enterprise-context/sales-processes/"
     }
   ],

@@ -29,8 +29,8 @@ related:
   - /atlas/data-quality/master-data-governance-failure-modes/
 robots: index,follow
 sitemap: true
+last_modified_at: 2026-12-03
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -48,17 +48,10 @@ sitemap: true
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Master data governance</dd></div>
-      <div><dt>SAP area</dt><dd>Customer master / CVI / replication</dd></div>
-      <div><dt>Indexing</dt><dd>Index, reviewed</dd></div>
-    </dl>
-  </aside>
-
   <div class="note-body">
     <h2>Core idea</h2>
     <p>Customer master replication moves customer data through ALE, CVI, or MDG. The failures that matter most are missing sales area or company code data, duplicate customers in the target, and CVI links that look connected but carry different data. The diagnostic job is to separate replication model gaps from CVI synchronization gaps from key mapping gaps.</p>
+    <p>Suppose a customer appears in the target after replication but order entry still fails for one sales area. Compare the activated BP role and organisational segment with the target record using its mapped key. <a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/a630d57fc5004c6383e7a81efee7a8bb/88e3f5577c84bc12e10000000a4450e5.html">Data Replication Framework</a>.</p>
 
     <h2>Common symptoms</h2>
     <ul>
@@ -131,6 +124,15 @@ sitemap: true
 
     <p class="disclaimer">This is not official SAP documentation and not a replacement for system-specific analysis.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Master data governance</dd></div>
+      <div><dt>SAP area</dt><dd>Customer master / CVI / replication</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related Atlas Pages</h2>

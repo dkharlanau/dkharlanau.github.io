@@ -1,13 +1,13 @@
 ---
 layout: default
-title: "Business AI Implementation Cases — Business AI Lab"
-description: "Public Business AI implementation cases with process context, technology stack, reported metrics, evidence grade, limitations, and consultant notes."
+title: "Business AI implementation cases"
+description: "Explore public AI projects in sales, procurement, manufacturing and service. Each case links to the original report and identifies who measured the result."
 permalink: /labs/business-ai/cases/
 status: draft
 verified: false
 robots: noindex,follow
 sitemap: false
-last_modified_at: 2026-09-22
+last_modified_at: 2026-12-03
 last_reviewed: 2026-09-22
 hide_global_cta: true
 tags:
@@ -32,40 +32,24 @@ tags:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Business AI / implementation cases</p>
-      <h1>Read the case.<br />Keep the evidence separate.</h1>
-      <p>We use public implementation stories to understand what a company tried, where AI entered the process, and what result was reported. The useful part is not the headline number by itself. It is the combination of process context, implementation detail, source quality, and the limits that remain visible around the claim.</p>
-      <a class="research-canvas__button" href="#case-list">Open cases <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
-    </div>
-    <div class="research-canvas__signal">
-      <p>Evidence set</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ all_cases | size }}</strong><small>Cases</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ all_sources | size }}</strong><small>Sources</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>0</strong><small>Grade A so far</small></div>
-      <em>That zero is useful. Public case studies often describe outcomes without enough measurement detail for the strongest evidence grade.</em>
-    </div>
-  </header>
 
-  <section class="research-canvas__boundary" data-reveal>
-    <span class="material-symbols-outlined" aria-hidden="true">fact_check</span>
-    <div>
-      <p><strong>A case study is evidence, but it is not neutral evidence.</strong> Vendor and customer stories can show that a solution existed, which process it touched, and what the participants reported. They do not automatically tell us what would happen in another company.</p>
-      <p>For every result we therefore keep the source owner, reported metric, known baseline or period, and the missing pieces visible when the source provides them. We do not turn an absent KPI into an estimate.</p>
+      <h1>Business AI implementation cases</h1>
+      <p>How did a company use AI, and who measured the outcome? Each case traces one business process back to a public report and identifies the evidence behind its results.</p>
+      <a class="research-canvas__button" href="#case-list">Find a case by company</a>
     </div>
-    <a href="/labs/business-ai/patterns/">Open reusable patterns <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
-  </section>
+
+  </header>
 
   <section class="research-canvas__inventory" id="case-list" data-reveal>
     <header>
-      <p class="research-canvas__eyebrow">Case index</p>
-      <h2>Different processes, different reasons to use AI.</h2>
-      <p>The collection spans sales, procurement, planning, manufacturing, service, master data, and other enterprise work. It also mixes several technical approaches: generative AI, document processing, forecasting, recommendation, optimization, and data foundations. We keep them together because the business job is the more useful comparison point than the technology label.</p>
+      <h2>Cases by company</h2>
+      <p>Each entry names the process. For a comparison across companies, see the <a href="/labs/business-ai/patterns/">implementation patterns</a>.</p>
     </header>
     <div class="research-route-list">
       {% for item in all_cases %}
-      <a href="#{{ item.id }}"><span>{{ item.evidence_grade }}</span><strong>{{ item.company }} · {{ item.title }}</strong><small>{{ item.process }} · Pattern: {{ item.pattern }}{% if item.case_kind %} · {{ item.case_kind }}{% endif %}</small><i class="material-symbols-outlined" aria-hidden="true">arrow_downward</i></a>
+      <a href="#{{ item.id }}"><strong>{{ item.company }} · {{ item.title }}</strong><small>{{ item.process }} · Pattern: {{ item.pattern }}{% if item.case_kind %} · {{ item.case_kind }}{% endif %}</small></a>
       {% endfor %}
     </div>
   </section>
@@ -108,6 +92,7 @@ tags:
       <h2>The source tells us how confidently we can read the result.</h2>
       <p>The grade does not score the company or the technology. It describes how much support the public material gives to the reported outcome. That distinction matters when we compare a measured deployment with a polished customer story that gives only a headline claim.</p>
     </header>
+    <p>For context, check which process step changed and who measured the result. How much you can infer from a reported saving depends on whether the report gives a baseline, a timeframe and a comparable workload.</p>
     <div class="case-evidence-list case-evidence-list--grades">
       {% for grade_pair in catalog.evidence_grades %}
       {% assign grade_id = grade_pair[0] %}

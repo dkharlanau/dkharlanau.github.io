@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: course-lesson
 title: "AI Can Translate Code. Can It Preserve the Whole Business Process?"
 description: "Practical AI Engineer lesson about legacy modernization, graph lineage, parity testing, applied to synthetic SAP decisions and reproducible evaluation."
 permalink: /labs/ai-ready/video-lessons/graph-first-legacy-modernization/
@@ -13,8 +13,6 @@ tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
 career_skills: [integration-ownership, integration-recovery, ai-data-governance]
 ---
-
-[AI Ready](/labs/ai-ready/) / [Video Lessons](/labs/ai-ready/video-lessons/)
 
 # AI Can Translate Code. Can It Preserve the Whole Business Process?
 

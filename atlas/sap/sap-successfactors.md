@@ -27,7 +27,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -44,14 +43,6 @@ sitemap: false
     <p class="note-subtitle">SAP's cloud HCM portfolio for core HR, talent, time, payroll, and connected workforce processes.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Human capital management</dd></div>
-      <div><dt>SAP area</dt><dd>SuccessFactors</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until product claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <p>SAP SuccessFactors is a cloud HCM portfolio, not one HR database with a set of screens around it. <strong>SAP SuccessFactors Employee Central</strong> provides the core HRIS foundation when it is deployed, while other SuccessFactors solutions support processes such as recruiting, onboarding, learning, performance, compensation, time, and payroll. A customer may use only part of that portfolio, so the exact system boundary depends on the subscribed products and the HR architecture.</p>
@@ -93,6 +84,15 @@ sitemap: false
     <h2>Verification limitations</h2>
     <p>SAP SuccessFactors packaging, integration options, country scope, release features, and migration guidance change over time. Verify the exact subscribed solutions, Employee Central deployment, S/4HANA target, integration add-on, and current release documentation before using this page as a system-specific design.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Human capital management</dd></div>
+      <div><dt>SAP area</dt><dd>SuccessFactors</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

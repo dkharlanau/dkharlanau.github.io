@@ -31,9 +31,9 @@ tags:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">SAP Cross-Application / Logistics Master Data</p>
+
       <h1>Classification: reusable attributes across logistics objects.</h1>
       <p>Classification lets SAP describe materials, batches, equipment, documents and other supported objects with structured characteristics. It gives many applications one reusable attribute model instead of adding a dedicated field for every business property.</p>
       <a class="research-canvas__button" href="#mental-model">Start with the mental model <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
@@ -92,13 +92,13 @@ tags:
       <p>A clean setup separates reusable attribute definitions from classes and object-specific values.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Define the characteristic</h4><p>Use <code>CT04</code>. Choose the data type, length, decimal places, unit of measure, single or multiple values, allowed values, intervals and descriptions.</p></div>
-      <div><span>02</span><h4>Create the class</h4><p>Use <code>CL01</code>/<code>CL02</code> and select the correct class type. Add the characteristics that describe the object family.</p></div>
-      <div><span>03</span><h4>Assign the object</h4><p>Classify the object through its application UI or with classification transactions such as <code>CL20N</code>/<code>CL24N</code>, depending on object and scenario.</p></div>
-      <div><span>04</span><h4>Maintain values</h4><p>Enter the actual characteristic values for the object. Validate that required values, ranges and units match the business definition.</p></div>
-      <div><span>05</span><h4>Search and consume</h4><p>Use <code>CL30N</code> or the consuming process to prove that the object can be found and that the expected runtime mechanism reads the classification.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Define the characteristic</h3><p>Use <code>CT04</code>. Choose the data type, length, decimal places, unit of measure, single or multiple values, allowed values, intervals and descriptions.</p></li>
+      <li><h3>Create the class</h3><p>Use <code>CL01</code>/<code>CL02</code> and select the correct class type. Add the characteristics that describe the object family.</p></li>
+      <li><h3>Assign the object</h3><p>Classify the object through its application UI or with classification transactions such as <code>CL20N</code>/<code>CL24N</code>, depending on object and scenario.</p></li>
+      <li><h3>Maintain values</h3><p>Enter the actual characteristic values for the object. Validate that required values, ranges and units match the business definition.</p></li>
+      <li><h3>Search and consume</h3><p>Use <code>CL30N</code> or the consuming process to prove that the object can be found and that the expected runtime mechanism reads the classification.</p></li>
+    </ol>
 
     <h3>Characteristic design choices</h3>
     <div class="table-scroll study-table" tabindex="0" role="region" aria-label="Characteristic design choices">
@@ -140,8 +140,8 @@ tags:
       <p>Classes can be arranged in hierarchical structures. Characteristics assigned higher in the hierarchy can be inherited by subordinate classes, which helps avoid repeating the same definitions in every class.</p>
     </header>
     <div class="ecg-diagnostic">
-      <div><h4>Good use</h4><p>A parent class defines attributes common to all industrial motors, while child classes add attributes for AC and DC motor families.</p></div>
-      <div><h4>Risk</h4><p>A very deep hierarchy becomes hard to govern. Before adding another level, ask whether the distinction belongs in class structure, a characteristic value, product hierarchy, or another master-data object.</p></div>
+      <div><h3>Good use</h3><p>A parent class defines attributes common to all industrial motors, while child classes add attributes for AC and DC motor families.</p></div>
+      <div><h3>Risk</h3><p>A very deep hierarchy becomes hard to govern. Before adding another level, ask whether the distinction belongs in class structure, a characteristic value, product hierarchy, or another master-data object.</p></div>
     </div>
   </section>
 
@@ -164,12 +164,12 @@ tags:
       <h2>A batch is often selected by what it contains, not only by its batch number.</h2>
       <p>Batch characteristics can hold values such as potency, country of origin, production date, quality grade, concentration or other lot-specific properties. Batch determination can then use those values as selection criteria.</p>
     </header>
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Create batch characteristics</h4><p>Define the lot attributes and controlled values.</p></div>
-      <div><span>02</span><h4>Build the batch class</h4><p>Use the batch class type relevant to the configured batch level, commonly <code>023</code> or <code>022</code>.</p></div>
-      <div><span>03</span><h4>Classify the material and/or batch</h4><p>Maintain values at the correct object level. Class type 023 supports a material-to-batch object hierarchy.</p></div>
-      <div><span>04</span><h4>Consume in determination</h4><p>A batch search strategy can use characteristic values to identify batches that satisfy the business requirement.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Create batch characteristics</h3><p>Define the lot attributes and controlled values.</p></li>
+      <li><h3>Build the batch class</h3><p>Use the batch class type relevant to the configured batch level, commonly <code>023</code> or <code>022</code>.</p></li>
+      <li><h3>Classify the material and/or batch</h3><p>Maintain values at the correct object level. Class type 023 supports a material-to-batch object hierarchy.</p></li>
+      <li><h3>Consume in determination</h3><p>A batch search strategy can use characteristic values to identify batches that satisfy the business requirement.</p></li>
+    </ol>
 
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">science</span>
@@ -200,13 +200,13 @@ tags:
       <h2>Classification can select an approval strategy.</h2>
       <p>In the classic release procedure with classification, purchasing document values are passed to the Classification system. If they match the characteristic conditions of a release strategy, SAP assigns that strategy.</p>
     </header>
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Communication structure</h4><p>Relevant purchasing document fields are exposed to the release-classification model.</p></div>
-      <div><span>02</span><h4>Characteristics</h4><p>Characteristics represent fields such as document value, purchasing group, plant or other supported release criteria.</p></div>
-      <div><span>03</span><h4>Class</h4><p>The release class groups the characteristics, typically in class type <code>032</code>.</p></div>
-      <div><span>04</span><h4>Strategy values</h4><p>Each release strategy carries the characteristic values or ranges that define when it should be selected.</p></div>
-      <div><span>05</span><h4>Runtime determination</h4><p>When the document is created or changed, SAP compares its values with the strategy conditions and determines the matching release strategy.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Communication structure</h3><p>Relevant purchasing document fields are exposed to the release-classification model.</p></li>
+      <li><h3>Characteristics</h3><p>Characteristics represent fields such as document value, purchasing group, plant or other supported release criteria.</p></li>
+      <li><h3>Class</h3><p>The release class groups the characteristics, typically in class type <code>032</code>.</p></li>
+      <li><h3>Strategy values</h3><p>Each release strategy carries the characteristic values or ranges that define when it should be selected.</p></li>
+      <li><h3>Runtime determination</h3><p>When the document is created or changed, SAP compares its values with the strategy conditions and determines the matching release strategy.</p></li>
+    </ol>
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">approval</span>
       <p><strong>Diagnostic point:</strong> if the wrong strategy is selected, do not start with workflow. First prove the document values, characteristic mapping and classification values that determine the strategy. Workflow processes the approval after strategy determination.</p>
@@ -280,14 +280,14 @@ tags:
       <h2>Trace the value from definition to consumer.</h2>
       <p>When a result is wrong, prove each link in order instead of changing global classification master data immediately.</p>
     </header>
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Class type</h4><p>Is the object classified in the correct class type?</p></div>
-      <div><span>02</span><h4>Characteristic</h4><p>Is the characteristic definition correct: type, units, values and restrictions?</p></div>
-      <div><span>03</span><h4>Class</h4><p>Is the characteristic actually assigned to the class used by this object?</p></div>
-      <div><span>04</span><h4>Object assignment</h4><p>Is the exact material, batch, equipment or document assigned to the expected class?</p></div>
-      <div><span>05</span><h4>Valuation</h4><p>Does the object carry the expected value, including units and multiple-value behavior?</p></div>
-      <div><span>06</span><h4>Consumer</h4><p>Does the search, batch strategy, release logic, configuration model or interface read that exact characteristic?</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Class type</h3><p>Is the object classified in the correct class type?</p></li>
+      <li><h3>Characteristic</h3><p>Is the characteristic definition correct: type, units, values and restrictions?</p></li>
+      <li><h3>Class</h3><p>Is the characteristic actually assigned to the class used by this object?</p></li>
+      <li><h3>Object assignment</h3><p>Is the exact material, batch, equipment or document assigned to the expected class?</p></li>
+      <li><h3>Valuation</h3><p>Does the object carry the expected value, including units and multiple-value behavior?</p></li>
+      <li><h3>Consumer</h3><p>Does the search, batch strategy, release logic, configuration model or interface read that exact characteristic?</p></li>
+    </ol>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>

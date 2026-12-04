@@ -1,5 +1,6 @@
 ---
 layout: default
+content_model: policy
 title: "Accessibility Statement"
 description: "Accessibility statement for dkharlanau.github.io and my consulting deliverables — keyboard-friendly layouts, WCAG-minded contrast, semantic HTML, and an ongoing improvement loop."
 permalink: /legal/accessibility/
@@ -7,7 +8,7 @@ permalink: /legal/accessibility/
 
 # Accessibility Statement
 
-I am a System Analyst and Senior SAP consultant at [EPAM Systems](https://www.epam.com), and I aim to make this website—and the solutions I deliver—usable by as many people as possible.
+I am a System Analyst and Lead SAP Consultant at [EPAM Systems](https://www.epam.com), and I aim to make this website—and the solutions I deliver—usable by as many people as possible.
 
 ## Site experience
 

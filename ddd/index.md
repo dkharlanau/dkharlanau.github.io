@@ -1,9 +1,9 @@
 ---
 layout: default
 title: "Domain-Driven Design for Acting Systems"
-description: "A working DDD framework for systems where people, deterministic software, AI models, and agents can decide, delegate, commit, and learn."
+description: "Follow a refund request to see how domain-driven design separates evidence, permissions and business actions. Apply the framework in the Decision Canvas."
 permalink: /ddd/
-last_modified_at: 2026-08-15
+last_modified_at: 2026-12-03
 status: needs_verification
 verified: false
 author: Dzmitryi Kharlanau
@@ -13,59 +13,32 @@ hide_global_cta: true
 ddd_framework: true
 ---
 
-<div class="ddd-canvas">
+<div class="ddd-canvas ddd-reading">
   <nav class="breadcrumbs" aria-label="Breadcrumb">
     <ol><li><a href="/">Home</a></li><li aria-current="page">DDD for Acting Systems</li></ol>
   </nav>
 
   <header class="ddd-hero" aria-labelledby="ddd-title">
-    <div>
-      <p class="ddd-kicker">Working framework · v0.3</p>
-      <h1 id="ddd-title">Domain-Driven Design for acting systems.</h1>
-      <p class="ddd-hero__lead">DDD protects business meaning. I keep that discipline, but extend it for software that can interpret context, make a choice, delegate work, call a tool, change business state, and learn from the result.</p>
-    </div>
-    <aside class="ddd-hero__aside" aria-label="Framework thesis">
-      <p class="ddd-label">Core proposition</p>
-      <strong>Meaning is only the first boundary. Acting systems also need boundaries for decisions, commitments, authority, and learning.</strong>
-      <p>My working formula is: Meaning → Decision → Commitment → Evidence → Learning.</p>
-      <div class="ddd-machine-links" aria-label="Framework files and tools">
-        <a href="/ddd/decision-canvas/">Decision Canvas</a>
-        <a href="/ddd/framework.json">framework.json</a>
-        <a href="/ddd/decision.schema.json">decision.schema.json</a>
-        <a href="/ddd/examples.json">SAP examples</a>
-        <a href="/ddd/agent-context.md">agent-context.md</a>
-      </div>
-    </aside>
+    <h1 id="ddd-title">Domain-driven design for systems that can act</h1>
+    <p class="ddd-hero__lead">Suppose a support agent reads a request to refund an order. It can find the order and summarise the policy. Who can approve the refund? Which system knows whether the money already went out? And what should the agent do if the payment service times out?</p>
+    <p>I use domain-driven design to give those questions a home. Here’s how I map decisions, permissions and the records a team will need to review what happened.</p>
+    <nav class="ddd-reading__links" aria-label="Explore the framework">
+      <a href="#ddd-decision">Follow a decision</a>
+      <a href="#ddd-cases">Read worked cases</a>
+      <a href="/ddd/decision-canvas/">Try the Decision Canvas</a>
+    </nav>
   </header>
 
   <section class="ddd-section" aria-labelledby="ddd-why">
-    <div class="ddd-section__head">
-      <div><p class="ddd-label">01 · The rethink</p><h2 id="ddd-why">DDD still works. The missing part is the right to make something real.</h2></div>
-      <div>
-        <p>I do not see AI as a reason to abandon bounded contexts or ubiquitous language. It is almost the opposite. Once a model can read business language and choose an action, a semantic mistake can become an operational mistake.</p>
-        <p>The architecture question is no longer only “where does this logic live?” It is also “who may decide, who may commit, what is trusted, and what is allowed to change after we learn from production?”</p>
-      </div>
-    </div>
-
-    <div class="ddd-note">
-      <p>A fluent answer is cheap. A valid business commitment is not. The framework should make the distance between the two explicit.</p>
-    </div>
-
-    <div class="ddd-compare" style="margin-top:2.5rem">
-      <article><h3>I keep bounded contexts.</h3><p>A model is valid inside a semantic boundary. Sales, Availability, Delivery, Finance, Master Data, and Warehouse Execution may use the same word differently.</p></article>
-      <article><h3>I add decision boundaries.</h3><p>An important choice needs an owner, authoritative inputs, invariants, allowed judgment, and an authority rule.</p></article>
-      <article><h3>I keep invariants.</h3><p>If a rule must always hold, deterministic logic should protect it. AI may explain the rule, not become the rule.</p></article>
-      <article><h3>I add commitment boundaries.</h3><p>A recommendation becomes business reality only when an authorized actor creates a promise, transaction, approval, reservation, or state change.</p></article>
-      <article><h3>I keep context maps.</h3><p>Crossing a context still needs a contract and semantic translation. RAG and agent-to-agent calls do not remove that requirement.</p></article>
-      <article><h3>I add authority envelopes.</h3><p>Authority has scope, value, frequency, time, approval, and reversibility limits. It belongs to an action, not to an agent personality.</p></article>
-      <article><h3>I keep domain events.</h3><p>Events are not only integration messages. They are also temporal memory that tells us what really happened.</p></article>
-      <article><h3>I add learning boundaries.</h3><p>Production feedback can propose a change. It should not silently rewrite policy, permissions, prompts, invariants, or autonomy.</p></article>
-    </div>
+    <h2 id="ddd-why">Who can make the decision stick?</h2>
+    <p>Commerce can show that an order was cancelled while Payments still shows a refund in progress. Both records can be correct. Give each team ownership of its own state, then define what evidence can cross the boundary.</p>
+    <p>For the refund, I’d give the agent the order and payment evidence it needs to prepare a recommendation. The payment service checks the duplicate rule and approval limit before it can issue the refund. If a call times out, look up the transaction by its request ID before anyone tries again.</p>
+    <p>That is the distinction I want the design to carry all the way into the code. One actor can gather evidence, another can approve, and the system of record can prove whether the money moved.</p>
   </section>
 
   <section class="ddd-section" aria-labelledby="ddd-planes">
     <div class="ddd-section__head">
-      <div><p class="ddd-label">02 · Three planes</p><h2 id="ddd-planes">Separate meaning, action, and learning.</h2></div>
+      <div><h2 id="ddd-planes">The domain, the action and the feedback</h2></div>
       <p>I find this split more useful than putting every new concept into one giant architecture diagram. Each plane answers a different kind of question.</p>
     </div>
 
@@ -78,36 +51,36 @@ ddd_framework: true
 
   <section class="ddd-section" aria-labelledby="ddd-units">
     <div class="ddd-section__head">
-      <div><p class="ddd-label">03 · Design units</p><h2 id="ddd-units">Eight things I want to see on the map.</h2></div>
+      <div><h2 id="ddd-units">What to put on the design map</h2></div>
       <p>Context is a unit of semantic integrity. Autonomy belongs in the action plane. That distinction matters once software can act.</p>
     </div>
 
     <div class="ddd-units">
-      <article class="ddd-unit"><span class="ddd-unit__number">01</span><div><h3>Context</h3><p>Semantic integrity.</p></div><div><p>A boundary where one domain model and language are coherent.</p><p class="ddd-unit__question">Where is this meaning valid?</p></div></article>
-      <article class="ddd-unit"><span class="ddd-unit__number">02</span><div><h3>Capability</h3><p>Value ownership.</p></div><div><p>A business ability with an accountable owner and outcome.</p><p class="ddd-unit__question">Who owns this ability?</p></div></article>
-      <article class="ddd-unit"><span class="ddd-unit__number">03</span><div><h3>Contract</h3><p>Boundary crossing.</p></div><div><p>An explicit interface for facts, events, commands, tools, or delegated tasks.</p><p class="ddd-unit__question">What may cross the boundary?</p></div></article>
-      <article class="ddd-unit"><span class="ddd-unit__number">04</span><div><h3>Decision</h3><p>Judgment.</p></div><div><p>A choice with evidence, rules, uncertainty, authority, and consequences.</p><p class="ddd-unit__question">What is being decided?</p></div></article>
-      <article class="ddd-unit"><span class="ddd-unit__number">05</span><div><h3>Commitment</h3><p>Business effect.</p></div><div><p>A durable promise, transaction, approval, reservation, or state change.</p><p class="ddd-unit__question">Who may make the result real?</p></div></article>
-      <article class="ddd-unit"><span class="ddd-unit__number">06</span><div><h3>Event</h3><p>Temporal memory.</p></div><div><p>A durable statement that something relevant happened.</p><p class="ddd-unit__question">What should remain observable?</p></div></article>
-      <article class="ddd-unit"><span class="ddd-unit__number">07</span><div><h3>Evidence</h3><p>Trust.</p></div><div><p>Traceable information used to justify or reconstruct a decision and action.</p><p class="ddd-unit__question">Why was this accepted?</p></div></article>
-      <article class="ddd-unit"><span class="ddd-unit__number">08</span><div><h3>Evaluation</h3><p>Learning.</p></div><div><p>A controlled test of behavior against real domain cases and failure modes.</p><p class="ddd-unit__question">What evidence is enough to change behavior?</p></div></article>
+      <article class="ddd-unit"><div><h3>Context</h3><p>Semantic integrity.</p></div><div><p>A boundary where one domain model and language are coherent.</p><p class="ddd-unit__question">Where is this meaning valid?</p></div></article>
+      <article class="ddd-unit"><div><h3>Capability</h3><p>Value ownership.</p></div><div><p>A business ability with an accountable owner and outcome.</p><p class="ddd-unit__question">Who owns this ability?</p></div></article>
+      <article class="ddd-unit"><div><h3>Contract</h3><p>Boundary crossing.</p></div><div><p>An explicit interface for facts, events, commands, tools, or delegated tasks.</p><p class="ddd-unit__question">What may cross the boundary?</p></div></article>
+      <article class="ddd-unit"><div><h3>Decision</h3><p>Judgment.</p></div><div><p>A choice with evidence, rules, uncertainty, authority, and consequences.</p><p class="ddd-unit__question">What is being decided?</p></div></article>
+      <article class="ddd-unit"><div><h3>Commitment</h3><p>Business effect.</p></div><div><p>A durable promise, transaction, approval, reservation, or state change.</p><p class="ddd-unit__question">Who may make the result real?</p></div></article>
+      <article class="ddd-unit"><div><h3>Event</h3><p>Temporal memory.</p></div><div><p>A durable statement that something relevant happened.</p><p class="ddd-unit__question">What should remain observable?</p></div></article>
+      <article class="ddd-unit"><div><h3>Evidence</h3><p>Trust.</p></div><div><p>Traceable information used to justify or reconstruct a decision and action.</p><p class="ddd-unit__question">Why was this accepted?</p></div></article>
+      <article class="ddd-unit"><div><h3>Evaluation</h3><p>Learning.</p></div><div><p>A controlled test of behavior against real domain cases and failure modes.</p><p class="ddd-unit__question">What evidence is enough to change behavior?</p></div></article>
     </div>
   </section>
 
   <section class="ddd-section" aria-labelledby="ddd-decision">
     <div class="ddd-section__head">
-      <div><p class="ddd-label">04 · Decision and commitment</p><h2 id="ddd-decision">Do not stop at “the agent decided”.</h2></div>
+      <div><h2 id="ddd-decision">From a decision to a recorded action</h2></div>
       <p>An acting system has at least six steps. I want each material decision to make them visible.</p>
     </div>
 
-    <div class="ddd-decision-grid" aria-label="Decision to commitment sequence">
-      <div class="ddd-decision-step"><span>01</span><strong>Truth</strong><p>Which business object or system is authoritative for current state?</p></div>
-      <div class="ddd-decision-step"><span>02</span><strong>Evidence</strong><p>Which facts, events, documents, and observations may support the choice?</p></div>
-      <div class="ddd-decision-step"><span>03</span><strong>Judgment</strong><p>What is deterministic, and where is bounded interpretation useful?</p></div>
-      <div class="ddd-decision-step"><span>04</span><strong>Authority</strong><p>Which actor may perform which action inside which limits?</p></div>
-      <div class="ddd-decision-step"><span>05</span><strong>Commitment</strong><p>Which command creates the durable business effect?</p></div>
-      <div class="ddd-decision-step"><span>06</span><strong>Observation</strong><p>Which event and evidence prove what actually happened?</p></div>
-    </div>
+    <ol class="ddd-decision-grid">
+      <li class="ddd-decision-step"><strong>Truth</strong><p>Which business object or system is authoritative for current state?</p></li>
+      <li class="ddd-decision-step"><strong>Evidence</strong><p>Which facts, events, documents, and observations may support the choice?</p></li>
+      <li class="ddd-decision-step"><strong>Judgment</strong><p>What is deterministic, and where is bounded interpretation useful?</p></li>
+      <li class="ddd-decision-step"><strong>Authority</strong><p>Which actor may perform which action inside which limits?</p></li>
+      <li class="ddd-decision-step"><strong>Commitment</strong><p>Which command creates the durable business effect?</p></li>
+      <li class="ddd-decision-step"><strong>Observation</strong><p>Which event and evidence prove what actually happened?</p></li>
+    </ol>
 
     <div class="ddd-note" style="margin-top:2.5rem">
       <p>Recommendation ≠ commitment. Capability ≠ authority. Tool success ≠ valid business state.</p>
@@ -116,7 +89,7 @@ ddd_framework: true
 
   <section class="ddd-section" aria-labelledby="ddd-authority">
     <div class="ddd-section__head">
-      <div><p class="ddd-label">05 · Authority envelope</p><h2 id="ddd-authority">Autonomy needs shape, not a badge.</h2></div>
+      <div><h2 id="ddd-authority">Set the limits of a permission</h2></div>
       <p>A0 to A4 is useful, but one number is not enough. A material action also needs a narrow authority envelope.</p>
     </div>
 
@@ -144,7 +117,7 @@ ddd_framework: true
 
   <section class="ddd-section" aria-labelledby="ddd-economics">
     <div class="ddd-section__head">
-      <div><p class="ddd-label">06 · Decision economics</p><h2 id="ddd-economics">Not every judgment deserves an agent.</h2></div>
+      <div><h2 id="ddd-economics">Where AI earns its place</h2></div>
       <p>AI adds uncertainty, latency, cost, evaluation work, and governance. It should earn its place in the process.</p>
     </div>
 
@@ -158,7 +131,7 @@ ddd_framework: true
 
   <section class="ddd-section" aria-labelledby="ddd-truth">
     <div class="ddd-section__head">
-      <div><p class="ddd-label">07 · Truth and time</p><h2 id="ddd-truth">Correct data can still be wrong if it is old.</h2></div>
+      <div><h2 id="ddd-truth">Which record is current?</h2></div>
       <p>Agentic systems make stale truth more dangerous because a model can build a convincing explanation around it. For material actions I want source context and time to be part of the evidence model.</p>
     </div>
 
@@ -172,7 +145,7 @@ ddd_framework: true
 
   <section class="ddd-section" aria-labelledby="ddd-agents">
     <div class="ddd-section__head">
-      <div><p class="ddd-label">08 · Agents and contracts</p><h2 id="ddd-agents">Protocols solve connectivity. They do not solve domain authority.</h2></div>
+      <div><h2 id="ddd-agents">What a tool contract needs</h2></div>
       <p>MCP can expose tools and resources. A2A can describe agents, tasks, and artifacts. Useful infrastructure still needs a business contract around meaning, authority, commitment, and evidence.</p>
     </div>
 
@@ -188,20 +161,20 @@ ddd_framework: true
 
   <section class="ddd-section" aria-labelledby="ddd-learning">
     <div class="ddd-section__head">
-      <div><p class="ddd-label">09 · Learning boundary</p><h2 id="ddd-learning">Learning is a promotion process, not self-editing.</h2></div>
+      <div><h2 id="ddd-learning">Turn production evidence into a tested change</h2></div>
       <p>I want production systems to learn from evidence, but I do not want a production agent to quietly rewrite the rules that control its own behavior.</p>
     </div>
 
-    <div class="ddd-loop" aria-label="Learning promotion flow">
-      <div><span>01</span><strong>Observe</strong></div>
-      <div><span>02</span><strong>Curate</strong></div>
-      <div><span>03</span><strong>Evaluate</strong></div>
-      <div><span>04</span><strong>Propose</strong></div>
-      <div><span>05</span><strong>Test</strong></div>
-      <div><span>06</span><strong>Review</strong></div>
-      <div><span>07</span><strong>Promote</strong></div>
-      <div><span>08</span><strong>Monitor</strong></div>
-    </div>
+    <ol class="ddd-reading__sequence" aria-label="Learning promotion flow">
+      <li>Observe</li>
+      <li>Curate</li>
+      <li>Evaluate</li>
+      <li>Propose</li>
+      <li>Test</li>
+      <li>Review</li>
+      <li>Promote</li>
+      <li>Monitor</li>
+</ol>
 
     <div class="ddd-note" style="margin-top:2.5rem">
       <p>Production evidence may suggest a better prompt, model, retrieval rule, tool schema, authority policy, or even domain model. It does not get to promote that change by itself.</p>
@@ -210,7 +183,7 @@ ddd_framework: true
 
   <section class="ddd-section" aria-labelledby="ddd-practical">
     <div class="ddd-section__head">
-      <div><p class="ddd-label">10 · Practical layer</p><h2 id="ddd-practical">Turn the framework into a contract.</h2></div>
+      <div><h2 id="ddd-practical">Design a decision in the canvas</h2></div>
       <p>Architecture prose is useful for thinking, but it is weak as an interface between people and agents. v0.3 adds a typed Decision Card and an interactive canvas.</p>
     </div>
 
@@ -227,14 +200,14 @@ ddd_framework: true
         <h3>Design one decision before designing one agent.</h3>
         <p>The canvas asks for business outcome, bounded context, authoritative truth, freshness, invariants, allowed judgment, decision economics, authority envelope, commitment, evidence, and evaluation cases.</p>
         <p>It produces JSON that follows the Decision Card schema. The goal is not bureaucracy. The goal is to expose missing authority or truth before those gaps become hidden inside orchestration code.</p>
-        <div class="ddd-machine-links"><a href="/ddd/decision-canvas/">Open Decision Canvas →</a></div>
+        <div class="ddd-machine-links"><a href="/ddd/decision-canvas/">Open Decision Canvas</a></div>
       </div>
     </div>
   </section>
 
   <section class="ddd-section" aria-labelledby="ddd-cases">
     <div class="ddd-section__head">
-      <div><p class="ddd-label">11 · SAP reference cases</p><h2 id="ddd-cases">The same model should survive different domains.</h2></div>
+      <div><h2 id="ddd-cases">Examples from sales, procurement and warehousing</h2></div>
       <p>I use several SAP-heavy cases because they force the framework to deal with different kinds of truth, risk, ownership, and commitment. If the model only works for a chatbot, it is not much of an enterprise model.</p>
     </div>
 
@@ -247,29 +220,29 @@ ddd_framework: true
       <article class="ddd-artifact"><h3>Why five cases?</h3><p>Sales tests promises, Procurement tests financial commitment, Credit tests authority, Master Data tests truth creation, and EWM tests fast reversible execution.</p></article>
     </div>
 
-    <div class="ddd-machine-links"><a href="/ddd/examples.json">Open all machine-readable cases →</a></div>
+    <div class="ddd-machine-links"><a href="/ddd/examples.json">Download the worked cases (JSON)</a></div>
   </section>
 
   <section class="ddd-section" aria-labelledby="ddd-method">
     <div class="ddd-section__head">
-      <div><p class="ddd-label">12 · Working method</p><h2 id="ddd-method">Explore → Bound → Contract → Decide → Commit → Observe → Learn.</h2></div>
+      <div><h2 id="ddd-method">A workshop sequence</h2></div>
       <p>The order matters. If the first workshop question is “which agent framework should we use?”, we have skipped the business architecture and moved directly to plumbing.</p>
     </div>
 
-    <div class="ddd-loop" aria-label="Framework lifecycle">
-      <div><span>01</span><strong>Explore</strong></div>
-      <div><span>02</span><strong>Bound</strong></div>
-      <div><span>03</span><strong>Contract</strong></div>
-      <div><span>04</span><strong>Decide</strong></div>
-      <div><span>05</span><strong>Commit</strong></div>
-      <div><span>06</span><strong>Observe</strong></div>
-      <div><span>07</span><strong>Learn</strong></div>
-    </div>
+    <ol class="ddd-reading__sequence" aria-label="Framework lifecycle">
+      <li>Explore</li>
+      <li>Bound</li>
+      <li>Contract</li>
+      <li>Decide</li>
+      <li>Commit</li>
+      <li>Observe</li>
+      <li>Learn</li>
+</ol>
   </section>
 
   <section class="ddd-section" aria-labelledby="ddd-antipatterns">
     <div class="ddd-section__head">
-      <div><p class="ddd-label">13 · Anti-patterns</p><h2 id="ddd-antipatterns">Where this usually goes wrong.</h2></div>
+      <div><h2 id="ddd-antipatterns">Common design failures</h2></div>
       <p>Most failures I worry about are not model failures. They are architecture failures that the model makes easier to hide.</p>
     </div>
 
@@ -290,27 +263,27 @@ ddd_framework: true
 
   <section class="ddd-section" aria-labelledby="ddd-signals">
     <div class="ddd-section__head">
-      <div><p class="ddd-label">14 · Signals behind the rethink</p><h2 id="ddd-signals">The technical standards are becoming more explicit. The domain model should do the same.</h2></div>
+      <div><h2 id="ddd-signals">Sources and influences</h2></div>
       <p>This framework is my synthesis, not a wrapper around one protocol. I use current standards as signals for where architecture needs clearer contracts.</p>
     </div>
 
     <div class="ddd-source-list">
-      <a href="https://www.domainlanguage.com/ddd/reference/" rel="noopener"><strong>DDD Reference · Eric Evans</strong><span>The original strategic and tactical vocabulary I keep as the base.</span><i>↗</i></a>
-      <a href="https://www.domainlanguage.com/articles/ai-components-deterministic-system/" rel="noopener"><strong>AI Components for a Deterministic System · Eric Evans</strong><span>A useful separation between probabilistic classification and deliberate domain modeling.</span><i>↗</i></a>
-      <a href="https://www.domainlanguage.com/articles/context-mapping-an-ai-based-component/" rel="noopener"><strong>Context Mapping with an AI-based Component · Eric Evans</strong><span>A current discussion of placing a probabilistic component inside a structured deterministic system.</span><i>↗</i></a>
-      <a href="https://modelcontextprotocol.io/specification/draft/server/tools" rel="noopener"><strong>Model Context Protocol</strong><span>Tools and resources are explicit technical capabilities. I keep business authority as a separate domain concern.</span><i>↗</i></a>
-      <a href="https://a2a-protocol.org/dev/specification/" rel="noopener"><strong>Agent2Agent Protocol</strong><span>Tasks, artifacts, discovery, and remote execution make delegation a real architecture boundary.</span><i>↗</i></a>
-      <a href="https://opentelemetry.io/docs/specs/semconv/registry/attributes/gen-ai/" rel="noopener"><strong>OpenTelemetry GenAI semantic conventions</strong><span>Model, retrieval, agent, and tool execution are becoming observable operations.</span><i>↗</i></a>
-      <a href="https://json-schema.org/draft/2020-12" rel="noopener"><strong>JSON Schema · Draft 2020-12</strong><span>The Decision Card uses a machine-validatable contract instead of relying only on prose.</span><i>↗</i></a>
-      <a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence" rel="noopener"><strong>NIST AI RMF · Generative AI Profile</strong><span>Risk and evaluation belong across the lifecycle, not only at deployment time.</span><i>↗</i></a>
+      <a href="https://www.domainlanguage.com/ddd/reference/" rel="noopener"><strong>DDD Reference · Eric Evans</strong><span>The original strategic and tactical vocabulary I keep as the base.</span></a>
+      <a href="https://www.domainlanguage.com/articles/ai-components-deterministic-system/" rel="noopener"><strong>AI Components for a Deterministic System · Eric Evans</strong><span>A useful separation between probabilistic classification and deliberate domain modeling.</span></a>
+      <a href="https://www.domainlanguage.com/articles/context-mapping-an-ai-based-component/" rel="noopener"><strong>Context Mapping with an AI-based Component · Eric Evans</strong><span>A current discussion of placing a probabilistic component inside a structured deterministic system.</span></a>
+      <a href="https://modelcontextprotocol.io/specification/draft/server/tools" rel="noopener"><strong>Model Context Protocol</strong><span>Tools and resources are explicit technical capabilities. I keep business authority as a separate domain concern.</span></a>
+      <a href="https://a2a-protocol.org/dev/specification/" rel="noopener"><strong>Agent2Agent Protocol</strong><span>Tasks, artifacts, discovery, and remote execution make delegation a real architecture boundary.</span></a>
+      <a href="https://opentelemetry.io/docs/specs/semconv/registry/attributes/gen-ai/" rel="noopener"><strong>OpenTelemetry GenAI semantic conventions</strong><span>Model, retrieval, agent, and tool execution are becoming observable operations.</span></a>
+      <a href="https://json-schema.org/draft/2020-12" rel="noopener"><strong>JSON Schema · Draft 2020-12</strong><span>The Decision Card uses a machine-validatable contract instead of relying only on prose.</span></a>
+      <a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence" rel="noopener"><strong>NIST AI RMF · Generative AI Profile</strong><span>Risk and evaluation belong across the lifecycle, not only at deployment time.</span></a>
     </div>
   </section>
 
   <section class="ddd-section" aria-labelledby="ddd-machine">
     <div class="ddd-machine-panel">
       <div>
-        <p class="ddd-label">15 · For agents and tools</p>
-        <h2 id="ddd-machine">The machine model is stricter than the prose.</h2>
+
+        <h2 id="ddd-machine">Framework files</h2>
         <p>The canonical files contain the three planes, design units, decision and commitment boundaries, authority envelopes, decision economics, integration contracts, learning rules, reference cases, and a typed Decision Card schema.</p>
         <div class="ddd-machine-links">
           <a href="/ddd/framework.json">framework.json</a>
@@ -334,7 +307,7 @@ change proposal ──X──────▶ direct policy rewrite</pre>
 
   <section class="ddd-section" aria-labelledby="ddd-close">
     <div class="ddd-section__head">
-      <div><p class="ddd-label">16 · Working conclusion</p><h2 id="ddd-close">Design meaning. Design judgment. Design the right to commit.</h2></div>
+      <div><h2 id="ddd-close">What to take into the next design review</h2></div>
       <div>
         <p>The part of DDD I value most is the discipline of making business meaning explicit before technical convenience takes over.</p>
         <p>For acting systems I extend the same discipline one step further. Make the decision explicit. Separate it from the commitment. Limit authority. Keep evidence with time and source context. Let production teach us, but make learning pass through a controlled boundary.</p>

@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "Codex Pilot Operating Model — Context, Runtime, Evidence, and Accountability"
-description: "An architect's practical guide to converting a qualified software delivery opportunity into a bounded, reviewable Codex pilot, with a fictional SAP/ABAP case and evidence gates."
+title: "Codex pilot design for software delivery"
+description: "Plan a Codex pilot around one engineering workflow. Define the execution environment, approved changes, review responsibilities and evidence of value."
 permalink: /labs/business-ai/software-delivery-discovery/operating-model/
 status: reviewed
 verified: false
@@ -13,10 +13,10 @@ tags: [enterprise-ai, codex, software-delivery, operating-model, governance, sap
 
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/business-ai/">Business AI</a></li><li><a href="/labs/business-ai/software-delivery-discovery/">AI Delivery Discovery</a></li><li aria-current="page">Pilot Operating Model</li></ol></nav>
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Enterprise AI / Architecture playbook</p>
-      <h1>A promising use case<br>is not a pilot plan.</h1>
+
+      <h1>A promising use case is not a pilot plan.</h1>
       <p>Discovery identifies work worth improving. An operating model explains where an engineering agent can work, which information it may use, what people must approve, and what evidence will justify the next decision. Design that boundary before selecting a Codex client.</p>
       <a class="research-canvas__button" href="#three-lenses">Examine the operating model <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
@@ -483,7 +483,7 @@ tags: [enterprise-ai, codex, software-delivery, operating-model, governance, sap
     <span class="material-symbols-outlined" aria-hidden="true">shield</span>
     <div>
       <p><strong>Next: decide which controls the pilot actually needs.</strong> Compare task risk, context sensitivity, execution permissions, customer approvals, validation evidence, and escalation. Includes a practical SAP control record.</p>
-      <a href="/labs/business-ai/software-delivery-discovery/operating-model/governance/">Codex Governance Decisions: Risk & Operating Boundaries <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+      <a href="/labs/business-ai/software-delivery-discovery/operating-model/governance/">Codex Governance Decisions: Risk & Operating Boundaries</a>
     </div>
   </section>
 

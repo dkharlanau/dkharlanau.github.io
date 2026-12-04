@@ -28,23 +28,22 @@ tags:
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/interview-readiness/">Interview Readiness</a></li><li aria-current="page">Mastery Today</li></ol></nav>
 
 <div class="research-canvas ir-shell mastery-today" id="mastery-today">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Interview Readiness / Mastery Loop</p>
-      <h1>Close the notes.<br />Build the answer.</h1>
+
+      <h1>Close the notes. Build the answer.</h1>
       <p>Reading creates familiarity. This session checks whether the useful model can be rebuilt from memory, connected to neighbouring processes, applied to a new case, and defended under challenge.</p>
       <a class="research-canvas__button" href="#session">Start today's session <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
       <nav class="ir-nav" aria-label="Interview Readiness sections"><a href="/labs/interview-readiness/">Overview</a><a href="/labs/interview-readiness/contrast/">Contrast Lab</a><a href="/labs/interview-readiness/memory-atlas/">Memory Atlas</a><a href="/labs/interview-readiness/learning-science/">Learning Science</a><a href="/labs/interview-readiness/roadmap/">Career Roadmap</a><a href="/labs/assessment/practice-engine/">Assessment Practice</a><a href="/labs/assessment/progress/">Assessment Progress</a></nav>
     </div>
-    <div class="research-canvas__signal" aria-label="Mastery loop">
-      <p>Mastery loop</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Recall</strong><small>Rebuild the Five-Link model</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Connect</strong><small>Place it in the wider process</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Apply</strong><small>Use it in a new scenario</small></div>
-      <div class="research-canvas__signal-line"><span>04</span><strong>Defend</strong><small>Handle a Lead-level challenge</small></div>
-      <div class="research-canvas__signal-line"><span>05</span><strong>Retain</strong><small>Retrieve it again after time</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Mastery loop</summary>
+      <div class="research-canvas__signal-line"><strong>Recall</strong><small>Rebuild the Five-Link model</small></div>
+      <div class="research-canvas__signal-line"><strong>Connect</strong><small>Place it in the wider process</small></div>
+      <div class="research-canvas__signal-line"><strong>Apply</strong><small>Use it in a new scenario</small></div>
+      <div class="research-canvas__signal-line"><strong>Defend</strong><small>Handle a Lead-level challenge</small></div>
+      <div class="research-canvas__signal-line"><strong>Retain</strong><small>Retrieve it again after time</small></div>
       <em>Progress stays in this browser.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>

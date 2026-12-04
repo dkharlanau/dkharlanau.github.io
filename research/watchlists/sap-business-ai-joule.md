@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP Business AI and Joule Watchlist"
-description: "Tracking SAP Business AI, Joule copilot, Joule agents, embedded AI scenarios, and AI Foundation on BTP."
+description: "Follow changes to Joule in S/4HANA, its embedded AI features and the BTP services behind them."
 type: watchlist
 status: draft
 date: 2026-06-07

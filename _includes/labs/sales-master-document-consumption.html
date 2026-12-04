@@ -35,10 +35,10 @@
           <small>{{ event.owner }} · {{ event.main_object }}</small>
         </summary>
         <div class="smd-event-ledger__body">
-          <section><h4>Reads</h4><ul>{% for item in event.reads %}<li>{{ item }}</li>{% endfor %}</ul></section>
-          <section><h4>Writes / updates</h4><ul>{% for item in event.writes %}<li>{{ item }}</li>{% endfor %}</ul></section>
-          <section><h4>Cross-process boundary</h4><ul>{% for item in event.cross_process %}<li>{{ item }}</li>{% endfor %}</ul></section>
-          <section><h4>Proof / evidence</h4><ul>{% for item in event.proof %}<li>{{ item }}</li>{% endfor %}</ul></section>
+          <section><h3>Reads</h3><ul>{% for item in event.reads %}<li>{{ item }}</li>{% endfor %}</ul></section>
+          <section><h3>Writes / updates</h3><ul>{% for item in event.writes %}<li>{{ item }}</li>{% endfor %}</ul></section>
+          <section><h3>Cross-process boundary</h3><ul>{% for item in event.cross_process %}<li>{{ item }}</li>{% endfor %}</ul></section>
+          <section><h3>Proof / evidence</h3><ul>{% for item in event.proof %}<li>{{ item }}</li>{% endfor %}</ul></section>
         </div>
       </details>
       {% endfor %}

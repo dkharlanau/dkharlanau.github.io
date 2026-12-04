@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP Business Network"
-description: "SAP Business Network explained: buyer-supplier document exchange, supply-chain collaboration, partner relationships, and its boundary with SAP Ariba and S/4HANA."
+description: "Trace a purchase document between a buyer and a supplier. See where SAP Business Network, SAP Ariba and SAP S/4HANA each participate."
 permalink: /atlas/sap/sap-business-network/
 atlas_section: sap
 domain: SAP operations
@@ -28,8 +28,8 @@ related:
   - /atlas/sap/sap-ariba-integration-context/
 robots: noindex,follow
 sitemap: false
+last_modified_at: 2026-12-03
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -47,17 +47,10 @@ sitemap: false
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>B2B collaboration</dd></div>
-      <div><dt>SAP area</dt><dd>Business Network</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until product claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
-
   <div class="note-body">
     <h2>The network sits between independent companies</h2>
     <p>SAP Business Network is a B2B collaboration platform for companies that need to transact and share information with trading partners. The procurement side is the successor to what was widely known as <strong>Ariba Network</strong>. SAP also uses the Business Network name for collaboration capabilities across supply chain, logistics, and asset-management scenarios.</p>
+    <p>Clarify the scope of an order confirmation with the supplier. Record which document acknowledges the purchase order and where the buyer will see a changed delivery date.</p>
 
     <p>The important architectural point is the company boundary. A buyer's S/4HANA system and a supplier's ERP remain independent systems with their own master data and transaction processing. The network provides a shared channel between them. It does not turn two companies into one ERP landscape.</p>
 
@@ -103,6 +96,15 @@ sitemap: false
     <h2>Verification limitations</h2>
     <p>SAP Business Network capabilities, packaging, user experience, integration services, document support, and migration paths change with the network offering and release. Verify the exact collaboration product and buyer/supplier scenario before applying implementation-specific assumptions.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>B2B collaboration</dd></div>
+      <div><dt>SAP area</dt><dd>Business Network</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

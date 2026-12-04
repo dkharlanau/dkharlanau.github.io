@@ -34,7 +34,6 @@ h1: Authorization-aware AI for SAP
 subtitle: An AI support layer must respect the same access boundaries that protect SAP data from human misuse.
 author: Dzmitryi Kharlanau
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/atlas/">Knowledge Atlas</a></li><li><a href="/atlas/ai-operations/">Ai Operations</a></li><li aria-current="page">Authorization-Aware AI</li></ol></nav>
 
 <article class="section note-detail atlas-page">
@@ -50,8 +49,6 @@ author: Dzmitryi Kharlanau
 <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
 
 </header>
-
-<aside class="atlas-meta-panel"><dl><div><dt>Domain</dt><dd>AI-assisted operations</dd></div><div><dt>Type</dt><dd>AI operations</dd></div><div><dt>Reviewed</dt><dd>2026-06-13</dd></div><div><dt>Updated</dt><dd>2026-08-11</dd></div></dl></aside>
 
 <div class="note-body">
 
@@ -136,6 +133,12 @@ author: Dzmitryi Kharlanau
 <p>This pattern is architectural guidance, not a completed authorization design. It does not map specific SAP roles or certify compliance. Use current product and identity-platform documentation, local security policy, privacy requirements, and legal review. Retest whenever roles, source classifications, retrieval configuration, model providers, tools, or logging change. The <a href="/atlas/ai-operations/ai-ready-process-documentation/">AI-ready documentation pattern</a> covers source status and classification; the <a href="/atlas/concepts/enterprise-ai-around-sap-decision-framework/">AI in Business Decision Framework</a> covers business approval and pilot gates.</p>
 
 </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl><div><dt>Domain</dt><dd>AI-assisted operations</dd></div><div><dt>Type</dt><dd>AI operations</dd></div><div><dt>Reviewed</dt><dd>2026-06-13</dd></div><div><dt>Updated</dt><dd>2026-08-11</dd></div></dl>
+    </details>
+  </aside>
 
 <section class="atlas-related"><h2>Related pages</h2><ul>
 

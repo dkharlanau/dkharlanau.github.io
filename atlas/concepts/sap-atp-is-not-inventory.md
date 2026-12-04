@@ -35,14 +35,6 @@ related:
 robots: index,follow,max-image-preview:large
 sitemap: true
 ---
-
-**Sources:** [SAP scope of availability check](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/f132c385e0234fe68ae9ff35b2da178c/d0960a564b52fb37e10000000a44147b.html), [SAP ATP checking rules](https://help.sap.com/docs/SAP_S4HANA_CLOUD/32da8359c8ee4e8b8e8c5e15cacba5aa/10e9ab50bc27406296b0b78eff3f9fba.html), and [SAP supply protection integration](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/f132c385e0234fe68ae9ff35b2da178c/e541e617043545a0bb60e5067d037046.html).
-**Date checked:** 2026-08-11
-**Confidence:** high for the checking-group/rule/scope relationship; medium for the result of any customer-specific ATP design.
-**Related page/topic:** /atlas/concepts/sap-stock-exists-not-promisable/
-**Practical implication:** Compare the ATP result with its included supply, demand, date, location, and prioritization rules—not with a standalone stock total.
-**Tags:** order-to-cash, sap-sd, atp, availability-check, inventory, diagnostics
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -59,14 +51,6 @@ sitemap: true
     <p class="note-subtitle">ATP is promise logic. Inventory is stock visibility. Confusing the two creates bad support tickets and bad customer commitments.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Order to cash</dd></div>
-      <div><dt>SAP area</dt><dd>Availability check / ATP</dd></div>
-      <div><dt>Reviewed</dt><dd>06 May 2026</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     {% include article-visual.html %}
@@ -132,6 +116,21 @@ sitemap: true
       <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/f132c385e0234fe68ae9ff35b2da178c/e541e617043545a0bb60e5067d037046.html">SAP: supply protection integration with product availability check</a></li>
     </ul>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Sources and article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Order to cash</dd></div>
+      <div><dt>SAP area</dt><dd>Availability check / ATP</dd></div>
+      <div><dt>Reviewed</dt><dd>06 May 2026</dd></div>
+    </dl>
+    <p><strong>Sources.</strong> <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/f132c385e0234fe68ae9ff35b2da178c/d0960a564b52fb37e10000000a44147b.html">SAP scope of availability check</a>, <a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/32da8359c8ee4e8b8e8c5e15cacba5aa/10e9ab50bc27406296b0b78eff3f9fba.html">SAP ATP checking rules</a>, and <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/f132c385e0234fe68ae9ff35b2da178c/e541e617043545a0bb60e5067d037046.html">SAP supply protection integration</a>.</p>
+    <p><strong>Date checked.</strong> 2026-08-11</p>
+    <p><strong>Confidence.</strong> high for the checking-group/rule/scope relationship; medium for the result of any customer-specific ATP design.</p>
+    <p><strong>Related reading.</strong> <a href="/atlas/concepts/sap-stock-exists-not-promisable/">sap stock exists not promisable</a></p>
+    <p><strong>Practical implication.</strong> Compare the ATP result with its included supply, demand, date, location, and prioritization rules—not with a standalone stock total.</p>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related Atlas Pages</h2>

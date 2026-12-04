@@ -3,7 +3,7 @@ layout: default
 signavio_reader: true
 hide_global_cta: true
 title: "SAP Signavio Product Guide"
-description: "A concise Lead-level guide to SAP Signavio: product map, components, licensing boundaries, BPMN and DMN, collaboration, journeys, governance, process intelligence, transformation management, integrations, administration, best practices, and glossary."
+description: "A guide to SAP Signavio products for process analysis, modeling and transformation, with examples of the business questions each product can answer."
 permalink: /atlas/sap/sap-signavio/
 atlas_section: sap
 domain: SAP operations
@@ -61,9 +61,9 @@ sitemap: false
     </div>
     <aside class="research-canvas__signal" aria-label="Learning outcomes">
       <p>After reading, you can</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Explain business value</strong></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Choose the right component</strong></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Explain boundaries and trade-offs</strong></div>
+      <div class="research-canvas__signal-line"><strong>Explain business value</strong></div>
+      <div class="research-canvas__signal-line"><strong>Choose the right component</strong></div>
+      <div class="research-canvas__signal-line"><strong>Explain boundaries and trade-offs</strong></div>
       <em>One practical reference for product knowledge, SAP Lead assessment, and client discussions.</em>
     </aside>
   </header>
@@ -1224,10 +1224,10 @@ sitemap: false
       <h2 id="signavio-related-title">Related SAP topics</h2>
     </header>
     <div class="research-route-list">
-      <a href="/labs/assessment/"><span>ASSESS</span><strong>SAP Lead Assessment Lab</strong><small>Practice product choices, ownership, architecture, and scenario answers.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/atlas/maps/sap-technology-landscape-map/"><span>MAP</span><strong>SAP Technology Landscape Map</strong><small>Understand the SAP product and integration context.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/atlas/sap/sap-btp/"><span>BTP</span><strong>SAP BTP</strong><small>Review platform, extension, identity, and connectivity boundaries.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/atlas/sap/sap-s4hana/"><span>ERP</span><strong>SAP S/4HANA</strong><small>Connect process analysis to the transactional system.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
+      <a href="/labs/assessment/"><span>ASSESS</span><strong>SAP Lead Assessment Lab</strong><small>Practice product choices, ownership, architecture, and scenario answers.</small></a>
+      <a href="/atlas/maps/sap-technology-landscape-map/"><span>MAP</span><strong>SAP Technology Landscape Map</strong><small>Understand the SAP product and integration context.</small></a>
+      <a href="/atlas/sap/sap-btp/"><span>BTP</span><strong>SAP BTP</strong><small>Review platform, extension, identity, and connectivity boundaries.</small></a>
+      <a href="/atlas/sap/sap-s4hana/"><span>ERP</span><strong>SAP S/4HANA</strong><small>Connect process analysis to the transactional system.</small></a>
     </div>
   </section>
 

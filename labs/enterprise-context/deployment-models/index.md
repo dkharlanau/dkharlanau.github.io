@@ -26,22 +26,22 @@ primary_topic: "sap-s4hana"
 ai_sidecar: "/ai/pages/labs--enterprise-context--deployment-models.json"
 semantic_links:
   - type: "parent_context"
-    title: "Labs — SAP Enterprise, Assurance, AI, Interview and Assessment"
+    title: "SAP and AI learning labs"
     url: "/labs/"
   - type: "same_domain"
-    title: "SAP Performance and Technical Operations — Practical S/4HANA Troubleshooting"
+    title: "Diagnosing performance in SAP S/4HANA"
     url: "/labs/enterprise-context/performance/"
   - type: "same_domain"
-    title: "SAP S/4HANA 2025 Release Readiness Playbook"
+    title: "Checking feature availability in SAP S/4HANA 2025"
     url: "/labs/enterprise-context/release-readiness/"
   - type: "same_domain"
-    title: "SAP Testing Strategy for S/4HANA Delivery"
+    title: "Testing an SAP S/4HANA change"
     url: "/labs/enterprise-context/testing/"
   - type: "same_domain"
     title: "SAP Development Architecture — RAP, CAP, ABAP Cloud and Clean Core"
     url: "/labs/enterprise-context/development/"
   - type: "same_domain"
-    title: "FI/CO for Logistics — Enterprise Context Lab"
+    title: "From a goods movement to an FI posting"
     url: "/labs/enterprise-context/finance-logistics/"
 source_links:
   - title: "Offering Comparison"
@@ -77,29 +77,27 @@ source_links:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Enterprise Context Lab / Deployment models</p>
-      <h1>{{ topic.title }}</h1>
-      <p>{{ topic.summary }}</p>
+      <h1>SAP S/4HANA deployment models</h1>
+      <p>An extension that needs a particular interface is one example of a requirement that can change the deployment choice. Compare the operating responsibilities and constraints of each model.</p>
       <a class="research-canvas__button" href="#deployment-models">Compare the three models <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Deployment model status">
-      <p>Research status</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>3</strong><small>Deployment models</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ topic.memory_compare | size }}</strong><small>Comparison points</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>{{ topic.maturity.gates_complete }}/{{ topic.maturity.gates_total }}</strong><small>Maturity gates</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Research status</summary>
+      <div class="research-canvas__signal-line"><strong>3</strong><small>Deployment models</small></div>
+      <div class="research-canvas__signal-line"><strong>{{ topic.memory_compare | size }}</strong><small>Comparison points</small></div>
+      <div class="research-canvas__signal-line"><strong>{{ topic.maturity.gates_complete }}/{{ topic.maturity.gates_total }}</strong><small>Maturity gates</small></div>
       <em>Last reviewed together {{ topic.reviewed_together_at }}</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
     <span class="material-symbols-outlined" aria-hidden="true">cloud</span>
     <p><strong>Problem:</strong> the three S/4HANA deployment models share a product family but differ in scope, extensibility, upgrades, and operations.</p>
     <p><strong>Remember:</strong> deployment changes scope, extensions, upgrades, and operations. It does not replace the business process.</p>
-    <a href="/labs/enterprise-context/release-readiness/">Check release and conversion readiness <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
-    <a href="/labs/enterprise-context/industries/">Open industry solutions <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
-    <a href="/labs/enterprise-context/development/">Choose the development architecture <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/enterprise-context/release-readiness/">Check release and conversion readiness</a>
+    <a href="/labs/enterprise-context/industries/">Open industry solutions</a>
+    <a href="/labs/enterprise-context/development/">Choose the development architecture</a>
   </section>
 
   <section class="research-canvas__inventory" id="deployment-models" data-reveal>

@@ -1,7 +1,7 @@
 ---
 layout: blog
-title: "SAP Pricing Explained: Sales, Procurement, Rebates, CPQ, Contracts, and the Right Solution for Each Business Model"
-description: "Suppliers send invoices with additional freight and commodity surcharges that were not visible when the purchase order was created."
+title: "SAP pricing from quotation to settlement"
+description: "Follow a price from quotation and contract through an order and settlement. Compare the roles of SAP pricing, rebates and CPQ across business models."
 slug: sap-pricing-explained-sales-procurement-rebates-cpq-contracts-and-the
 permalink: /blog/sap-pricing-explained-sales-procurement-rebates-cpq-contracts-and-the/
 date: 2026-07-17
@@ -13,129 +13,25 @@ tags:
   - ai-operations
   - sap-sd
 canonical_url: https://dkharlanau.github.io/blog/sap-pricing-explained-sales-procurement-rebates-cpq-contracts-and-the/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+last_modified_at: 2026-12-03
+last_reviewed: 2026-12-03
+robots: index,follow
+sitemap: true
 reading_time_minutes: 39
 migration_sequence: 40
 migration_date_decision: "No reliable original publication date was present; date records the 2026-07-17 integration."
 related_articles:
   - /blog/do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and/
   - /blog/your-atp-is-not-a-stock-check-how-sap-aatp-gatp-ibp-allocation-and/
+reading_sections:
+  - {label: "Pricing procedure", id: "pricing-procedure"}
+  - {label: "Condition contract", id: "condition-contract"}
+  - {label: "Rating versus billing", id: "rating-versus-billing"}
+  - {label: "How to choose the right solution", id: "part-x-how-to-choose-the-right-solution"}
+  - {label: "Product documentation", id: "sources-and-further-reading"}
 ---
-
-## On this page
-
-- [Pricing is a management system, not only a calculation](#pricing-is-a-management-system-not-only-a-calculation)
-- [The vocabulary must be clear](#the-vocabulary-must-be-clear)
-- [Sales-side values](#sales-side-values)
-- [Procurement-side values](#procurement-side-values)
-- [The SAP pricing landscape](#the-sap-pricing-landscape)
-- [Part I: Sales pricing in SAP S/4HANA](#part-i-sales-pricing-in-sap-s-4hana)
-- [The main components of the condition technique](#the-main-components-of-the-condition-technique)
-- [Pricing-procedure determination](#pricing-procedure-determination)
-- [Pricing date and validity](#pricing-date-and-validity)
-- [Scales](#scales)
-- [Header and item conditions](#header-and-item-conditions)
-- [Group conditions](#group-conditions)
-- [Statistical conditions](#statistical-conditions)
-- [Requirements and formulas](#requirements-and-formulas)
-- [Condition exclusion](#condition-exclusion)
-- [Manual pricing](#manual-pricing)
-- [Price copying and redetermination across documents](#price-copying-and-redetermination-across-documents)
-- [Mass maintenance and pricing governance](#mass-maintenance-and-pricing-governance)
-- [Where S/4HANA sales pricing is the right solution](#where-s-4hana-sales-pricing-is-the-right-solution)
-- [Where core sales pricing becomes difficult](#where-core-sales-pricing-becomes-difficult)
-- [Part II: Procurement pricing in SAP S/4HANA](#part-ii-procurement-pricing-in-sap-s-4hana)
-- [Purchasing conditions](#purchasing-conditions)
-- [Purchasing info record](#purchasing-info-record)
-- [Purchasing contract](#purchasing-contract)
-- [Scheduling agreement](#scheduling-agreement)
-- [Supplier quotation and RFQ](#supplier-quotation-and-rfq)
-- [Planned delivery costs](#planned-delivery-costs)
-- [Price-unit and order-unit risks](#price-unit-and-order-unit-risks)
-- [Indexed procurement prices](#indexed-procurement-prices)
-- [Purchase-order price versus invoice price](#purchase-order-price-versus-invoice-price)
-- [Purchase price variance](#purchase-price-variance)
-- [Procurement pricing is connected to material valuation but is not the same](#procurement-pricing-is-connected-to-material-valuation-but-is-not-the-same)
-- [Part III: Strategic procurement and SAP Ariba capabilities](#part-iii-strategic-procurement-and-sap-ariba-capabilities)
-- [When strategic sourcing is needed](#when-strategic-sourcing-is-needed)
-- [Source-to-contract versus procure-to-pay](#source-to-contract-versus-procure-to-pay)
-- [Contract leakage](#contract-leakage)
-- [Negotiated savings versus realized savings](#negotiated-savings-versus-realized-savings)
-- [Contract lifecycle management](#contract-lifecycle-management)
-- [Part IV: Customer and supplier rebates with Settlement Management](#part-iv-customer-and-supplier-rebates-with-settlement-management)
-- [Immediate discount versus retrospective rebate](#immediate-discount-versus-retrospective-rebate)
-- [Condition contract](#condition-contract)
-- [Business volume](#business-volume)
-- [Accrual](#accrual)
-- [Partial and final settlement](#partial-and-final-settlement)
-- [Sales and procurement rebates should not be managed only in spreadsheets](#sales-and-procurement-rebates-should-not-be-managed-only-in-spreadsheets)
-- [Part V: SAP CPQ for complex quotations](#part-v-sap-cpq-for-complex-quotations)
-- [When CPQ is appropriate](#when-cpq-is-appropriate)
-- [CPQ responsibilities](#cpq-responsibilities)
-- [CPQ should not become an isolated pricing island](#cpq-should-not-become-an-isolated-pricing-island)
-- [ERP pricing versus CPQ pricing](#erp-pricing-versus-cpq-pricing)
-- [Margin guardrails](#margin-guardrails)
-- [Variant configuration](#variant-configuration)
-- [Part VI: Subscription and usage-based pricing](#part-vi-subscription-and-usage-based-pricing)
-- [When subscription pricing is appropriate](#when-subscription-pricing-is-appropriate)
-- [Rating versus billing](#rating-versus-billing)
-- [When not to introduce subscription billing](#when-not-to-introduce-subscription-billing)
-- [Part VII: Which system should own the price?](#part-vii-which-system-should-own-the-price)
-- [Recommended ownership model](#recommended-ownership-model)
-- [The binding-price principle](#the-binding-price-principle)
-- [Do not place core pricing logic in middleware](#do-not-place-core-pricing-logic-in-middleware)
-- [Part VIII: Pricing governance](#part-viii-pricing-governance)
-- [Price ownership](#price-ownership)
-- [Validity governance](#validity-governance)
-- [Price-change approval](#price-change-approval)
-- [Four-eye principle](#four-eye-principle)
-- [Simulation before activation](#simulation-before-activation)
-- [Regression testing](#regression-testing)
-- [Explainability](#explainability)
-- [Part IX: Common pricing failures](#part-ix-common-pricing-failures)
-- [Failure 1: Too many condition tables](#failure-1-too-many-condition-tables)
-- [Failure 2: Customer-material prices everywhere](#failure-2-customer-material-prices-everywhere)
-- [Failure 3: One pricing procedure per country or business request](#failure-3-one-pricing-procedure-per-country-or-business-request)
-- [Failure 4: Unrestricted manual discounting](#failure-4-unrestricted-manual-discounting)
-- [Failure 5: Cost-plus pricing using unreliable cost](#failure-5-cost-plus-pricing-using-unreliable-cost)
-- [Failure 6: Quotation and order recalculate differently](#failure-6-quotation-and-order-recalculate-differently)
-- [Failure 7: Sourcing award does not reach the purchase order](#failure-7-sourcing-award-does-not-reach-the-purchase-order)
-- [Failure 8: Supplier invoice differences become normal](#failure-8-supplier-invoice-differences-become-normal)
-- [Failure 9: Rebates are calculated outside the transaction landscape](#failure-9-rebates-are-calculated-outside-the-transaction-landscape)
-- [Failure 10: Pricing logic duplicated in CPQ and ERP](#failure-10-pricing-logic-duplicated-in-cpq-and-erp)
-- [Failure 11: AI recommendation becomes automatic authority](#failure-11-ai-recommendation-becomes-automatic-authority)
-- [Failure 12: Procurement optimizes unit price only](#failure-12-procurement-optimizes-unit-price-only)
-- [Part X: How to choose the right solution](#part-x-how-to-choose-the-right-solution)
-- [Scenario 1: Standard B2B sales](#scenario-1-standard-b2b-sales)
-- [Scenario 2: Complex engineered equipment](#scenario-2-complex-engineered-equipment)
-- [Scenario 3: Strategic direct-material procurement](#scenario-3-strategic-direct-material-procurement)
-- [Scenario 4: Annual customer rebate](#scenario-4-annual-customer-rebate)
-- [Scenario 5: Supplier bonus](#scenario-5-supplier-bonus)
-- [Scenario 6: SaaS or equipment subscription](#scenario-6-saas-or-equipment-subscription)
-- [Scenario 7: Simple recurring service invoice](#scenario-7-simple-recurring-service-invoice)
-- [Scenario 8: Price recommendation](#scenario-8-price-recommendation)
-- [Solution-selection matrix](#solution-selection-matrix)
-- [Part XI: Pricing analytics managers actually need](#part-xi-pricing-analytics-managers-actually-need)
-- [Sales pricing metrics](#sales-pricing-metrics)
-- [Procurement pricing metrics](#procurement-pricing-metrics)
-- [Pricing-operation metrics](#pricing-operation-metrics)
-- [Price waterfall](#price-waterfall)
-- [Part XII: A practical pricing-transformation programme](#part-xii-a-practical-pricing-transformation-programme)
-- [Phase 1: Define pricing domains](#phase-1-define-pricing-domains)
-- [Phase 2: Identify price authorities](#phase-2-identify-price-authorities)
-- [Phase 3: Map the price lifecycle](#phase-3-map-the-price-lifecycle)
-- [Phase 4: Inventory existing logic](#phase-4-inventory-existing-logic)
-- [Phase 5: Remove dead complexity](#phase-5-remove-dead-complexity)
-- [Phase 6: Define target architecture](#phase-6-define-target-architecture)
-- [Phase 7: Establish governance](#phase-7-establish-governance)
-- [Phase 8: Build regression evidence](#phase-8-build-regression-evidence)
-- [Phase 9: Pilot one pricing archetype](#phase-9-pilot-one-pricing-archetype)
-- [Phase 10: Measure realized value](#phase-10-measure-realized-value)
-- [Questions managers should ask](#questions-managers-should-ask)
-- [The management conclusion](#the-management-conclusion)
 
 A company has a pricing problem.
 
@@ -2554,26 +2450,7 @@ It has several competing versions of commercial truth.
 
 ### Sources and further reading
 
-SAP’s official pricing course for SAP S/4HANA Sales covers condition technique, pricing configuration, condition records, special pricing functions, tax determination and Condition Contract Management.
 
-SAP explains that condition tables define condition-record keys and that access sequences specify the ordered condition tables searched for valid prices, discounts and surcharges.
+- [The condition technique in SAP sales pricing](https://learning.sap.com/courses/configuring-pricing-in-sap-s-4hana-sales/introducing-the-condition-technique_dce0f313-dee6-470e-8851-3f1773cb5d45)
 
-SAP’s learning content describes condition-record maintenance, validity changes, mass updates, copying rules, release processing and change-document monitoring.
-
-SAP describes Condition Contract Management as a standardized solution for customer and supplier conditions settled after the original logistics transaction, supporting business-volume determination, accruals, partial and final settlement and retrospective agreements.
-
-SAP currently positions SAP CPQ for complex configuration, customer- and channel-specific pricing, proposal generation, margin protection, discount guardrails and integration with CRM, commerce and ERP.
-
-SAP currently positions Strategic Procurement as an integrated source-to-contract solution covering sourcing events, constraint-based optimization, contract lifecycle management and supplier qualification and performance.
-
-SAP Subscription Billing currently supports one-time, recurring and usage-based fees, contract lifecycle changes, real-time and offline rating, bundles, invoice discounting and integrated quote-to-cash scenarios.
-
-*Reviewed: July 2026. SAP product names, cloud packaging, available integrations and supported scenarios may change. Detailed pricing configuration should be validated against the deployed SAP edition, current SAP documentation, accounting policy and signed commercial agreements.*
-
-## Continue exploring
-
-- [Do You Actually Need RISE with SAP? What It Is, What It Includes, and Where Companies Get Trapped](/blog/do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and/)
-- [Knowledge Atlas](/atlas/)
-- [SAP services](/services/)
-- Previous in the migration: [Do You Actually Need RISE with SAP? What It Is, What It Includes, and Where Companies Get Trapped](/blog/do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and/)
-- Next in the migration: [Your ATP Is Not a Stock Check: How SAP aATP, gATP, IBP, Allocation, and Backorder Processing Actually Work](/blog/your-atp-is-not-a-stock-check-how-sap-aatp-gatp-ibp-allocation-and/)
+*Product scope, July 2026. SAP product names, cloud packaging, available integrations and supported scenarios may change. Detailed pricing configuration should be validated against the deployed SAP edition, current SAP documentation, accounting policy and signed commercial agreements.*

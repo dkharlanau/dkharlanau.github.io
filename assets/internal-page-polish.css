@@ -79,6 +79,19 @@ body.page-context--knowledge .atlas-page > .note-body {
   margin-top: 0;
 }
 
+/* A freestanding contents list occupies the side rail across both opening
+   rows. Its height must not push the article body below the introduction. */
+@media (min-width: 981px) {
+  body.page-context--knowledge .atlas-page > .reader-toc {
+    grid-area: meta;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--header-height) + 1rem);
+    max-height: calc(100vh - var(--header-height) - 2rem);
+    overflow-y: auto;
+  }
+}
+
 body.page-context--knowledge .atlas-page > .atlas-meta-panel {
   grid-area: meta;
   align-self: start;
@@ -212,4 +225,72 @@ body.page-context--skill-hub .atlas-page.reader-structure--normalised { display:
   .compatibility-route,
   .compatibility-route__breadcrumbs { width: min(calc(100% - 2rem), 44rem); }
 .article-disclosure { grid-template-columns: 1fr; gap: .55rem !important; }
+}
+
+/* Atlas, scenario and skill articles keep the reader's place in a single column.
+   Secondary research metadata follows the explanation in source order. */
+body.page-context--knowledge .atlas-page:has(> .atlas-record),
+body.page-context--skill-hub .atlas-page.reader-structure--normalised {
+  display: block;
+  width: min(100%, 46rem);
+  max-width: 46rem;
+  margin-inline: auto;
+  padding-top: 0 !important;
+}
+body:is(.page-context--knowledge, .page-context--skill-hub) .page-content:has(> .atlas-page) > .breadcrumbs {
+  width: min(100%, 46rem);
+  margin-inline: auto;
+}
+body .atlas-page:is(:has(> .atlas-record), .reader-structure--normalised) > .reader-toc {
+  position: static;
+  transform: none;
+  width: auto;
+  max-height: none;
+  padding: 0;
+  margin: .7rem 0 1.15rem;
+}
+body .atlas-page:is(:has(> .atlas-record), .reader-structure--normalised) > .reader-toc .reader-toc__summary {
+  display: list-item;
+}
+body .atlas-page:is(:has(> .atlas-record), .reader-structure--normalised) > .reader-toc .reader-toc__disclosure {
+  position: static;
+}
+body.page-context--knowledge .atlas-page > .atlas-record {
+  position: static;
+  max-height: none;
+  overflow: visible;
+  padding: 0;
+  margin: 1.75rem 0;
+  border: 0;
+}
+.atlas-record-info > summary, .article-provenance summary {
+  cursor: pointer;
+  font: 600 .94rem/1.5 var(--font-sans, sans-serif);
+  padding-block: .6rem;
+}
+.atlas-record-info dl { margin: .25rem 0 1rem; }
+.atlas-record-info p { margin-block: .4rem; }
+body .atlas-author.atlas-trust.article-provenance {
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 1rem 0 !important;
+}
+body .article-author.atlas-byline {
+  display: flex !important;
+  gap: .8rem !important;
+  align-items: center;
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid var(--color-border) !important;
+  padding: 1rem 0 !important;
+  margin: 1rem 0 0 !important;
+}
+body .article-author.atlas-byline .article-author__portrait,
+body .article-author.atlas-byline img { width: 40px; height: 40px; border-radius: 50%; }
+body .article-author.atlas-byline p { margin: 0; line-height: 1.45; font-size: .94rem; }
+body .atlas-disclaimer.article-disclosure {
+  display: block !important;
+  width: 100%;
+  margin: .4rem 0 !important;
+  padding: 0 0 1rem !important;
 }

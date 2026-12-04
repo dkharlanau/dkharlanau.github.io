@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "SAP Sales with External Procurement — Third-Party and Individual Purchase Order"
-description: "A compact SAP S/4HANA comparison of third-party sales and individual purchase-order processing with TAS/TAB controls, purchasing integration, stock ownership and troubleshooting."
+title: "Third-party sales and individual purchase orders in SAP"
+description: "Trace an SAP sale fulfilled by a supplier. Compare third-party delivery to the customer with individual procurement into your own stock."
 permalink: /labs/enterprise-context/sales-processes/external-procurement/
 status: reviewed
 verified: true
@@ -25,22 +25,22 @@ entity_mentions:
   - "sap-procurement"
 semantic_links:
   - type: "parent_context"
-    title: "SAP Sales Process Atlas — Standard, Special and Cross-Process Variants"
+    title: "SAP sales processes and document flow"
     url: "/labs/enterprise-context/sales-processes/"
   - type: "same_domain"
-    title: "SAP Customer Consignment — Fill-Up, Issue, Pick-Up and Return"
+    title: "Customer consignment in SAP SD"
     url: "/labs/enterprise-context/sales-processes/customer-consignment/"
   - type: "same_domain"
-    title: "SAP Rush Order and Cash Sales — Immediate Sales Processes"
+    title: "Rush orders and cash sales in SAP SD"
     url: "/labs/enterprise-context/sales-processes/immediate-sales/"
   - type: "same_domain"
-    title: "SAP Intercompany Sales — Classical and Advanced Process Deep Dive"
+    title: "Classical and advanced intercompany sales in SAP"
     url: "/labs/enterprise-context/sales-processes/intercompany-sales/"
   - type: "same_domain"
-    title: "SAP Make-to-Order — Sales, Production and Sales Order Stock"
+    title: "Make-to-order sales and production in SAP"
     url: "/labs/enterprise-context/sales-processes/make-to-order/"
   - type: "same_domain"
-    title: "SAP Returns and Free-of-Charge Processes — Returns, FOC and Replacement"
+    title: "Customer returns and free-of-charge replacements in SAP"
     url: "/labs/enterprise-context/sales-processes/returns-free-of-charge/"
 # ai-discovery-managed:end
 ---
@@ -49,19 +49,18 @@ semantic_links:
 </nav>
 
 <div class="research-canvas sales-process-atlas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Special fulfillment / SD + MM</p>
-      <h1>The supplier can ship to the customer or to you. That one choice changes the process.</h1>
+
+      <h1>Third-party sales and individual purchase orders in SAP</h1>
       <p>Third-party processing and individual purchase orders both create procurement from a sales order. The decisive difference is where the supplier sends the goods and whether your company ever owns physical stock before customer delivery.</p>
       <a class="research-canvas__button" href="#comparison">Compare TAS and TAB <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="External procurement memory">
-      <p>Memory model</p>
+    <details class="research-canvas__signal lab-reference"><summary>Concepts used here</summary>
       <div class="research-canvas__signal-line"><span>TAS</span><strong>Direct</strong><small>Vendor → customer</small></div>
       <div class="research-canvas__signal-line"><span>TAB</span><strong>Via us</strong><small>Vendor → plant → customer</small></div>
       <em>Item and schedule-line keys shown here are common standard keys. Verify the active system.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__inventory" id="comparison" data-reveal>

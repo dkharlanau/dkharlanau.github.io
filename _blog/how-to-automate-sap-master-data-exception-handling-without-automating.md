@@ -1,7 +1,7 @@
 ---
 layout: blog
-title: "How to Automate SAP Master Data Exception Handling Without Automating Bad Decisions"
-description: "The record exists. The approval workflow is complete. Replication shows a successful status."
+title: "Handling SAP master data exceptions"
+description: "Distinguish a failed replication from an incomplete or incorrect record. Use source and target evidence to decide which exceptions can be routed automatically."
 slug: how-to-automate-sap-master-data-exception-handling-without-automating
 permalink: /blog/how-to-automate-sap-master-data-exception-handling-without-automating/
 date: 2026-07-17
@@ -13,136 +13,25 @@ tags:
   - automation
   - master-data
 canonical_url: https://dkharlanau.github.io/blog/how-to-automate-sap-master-data-exception-handling-without-automating/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+last_modified_at: 2026-12-03
+last_reviewed: 2026-12-03
+robots: index,follow
+sitemap: true
 reading_time_minutes: 25
 migration_sequence: 17
 migration_date_decision: "No reliable original publication date was present; date records the 2026-07-17 integration."
 related_articles:
   - /blog/where-automation-actually-makes-sense-in-sap-ams/
   - /blog/the-safest-sap-support-tasks-to-automate-first/
+reading_sections:
+  - {label: "6. Detect business-readiness gaps", id: "6-detect-business-readiness-gaps"}
+  - {label: "Source-of-truth conflicts", id: "source-of-truth-conflicts"}
+  - {label: "Example: automating a supplier-readiness exception", id: "example-automating-a-supplier-readiness-exception"}
+  - {label: "SAP master data exception automation checklist", id: "sap-master-data-exception-automation-checklist"}
+  - {label: "Product documentation", id: "sources-and-further-reading"}
 ---
-
-## On this page
-
-- [Master data exceptions are operational incidents](#master-data-exceptions-are-operational-incidents)
-- [A master data exception is not one type of problem](#a-master-data-exception-is-not-one-type-of-problem)
-- [1. Completeness exception](#1-completeness-exception)
-- [2. Format or reference exception](#2-format-or-reference-exception)
-- [3. Duplicate exception](#3-duplicate-exception)
-- [4. Organizational-readiness exception](#4-organizational-readiness-exception)
-- [5. Replication exception](#5-replication-exception)
-- [6. Policy exception](#6-policy-exception)
-- [7. Semantic exception](#7-semantic-exception)
-- [8. Sensitive-change exception](#8-sensitive-change-exception)
-- [Break exception handling into separate stages](#break-exception-handling-into-separate-stages)
-- [Stage 1: Detect](#stage-1-detect)
-- [Stage 2: Classify](#stage-2-classify)
-- [Stage 3: Enrich](#stage-3-enrich)
-- [Stage 4: Route](#stage-4-route)
-- [Stage 5: Recommend](#stage-5-recommend)
-- [Stage 6: Approve](#stage-6-approve)
-- [Stage 7: Execute](#stage-7-execute)
-- [Stage 8: Replicate](#stage-8-replicate)
-- [Stage 9: Verify](#stage-9-verify)
-- [Stage 10: Learn](#stage-10-learn)
-- [What SAP MDG already provides — and what it does not decide](#what-sap-mdg-already-provides-and-what-it-does-not-decide)
-- [The safest master data tasks to automate](#the-safest-master-data-tasks-to-automate)
-- [1. Validate requests before workflow begins](#1-validate-requests-before-workflow-begins)
-- [2. Identify missing business context](#2-identify-missing-business-context)
-- [3. Route exceptions to attribute owners](#3-route-exceptions-to-attribute-owners)
-- [4. Detect possible duplicates](#4-detect-possible-duplicates)
-- [5. Prepare duplicate-review evidence](#5-prepare-duplicate-review-evidence)
-- [6. Detect business-readiness gaps](#6-detect-business-readiness-gaps)
-- [7. Monitor replication and target readiness](#7-monitor-replication-and-target-readiness)
-- [8. Build an exception evidence pack](#8-build-an-exception-evidence-pack)
-- [9. Detect recurring rule violations](#9-detect-recurring-rule-violations)
-- [10. Draft correction proposals](#10-draft-correction-proposals)
-- [11. Execute deterministic low-risk corrections](#11-execute-deterministic-low-risk-corrections)
-- [12. Coordinate approval escalation](#12-coordinate-approval-escalation)
-- [13. Verify the result after change](#13-verify-the-result-after-change)
-- [14. Create operational knowledge from exceptions](#14-create-operational-knowledge-from-exceptions)
-- [15. Prepare mass-change previews](#15-prepare-mass-change-previews)
-- [What should not be corrected autonomously](#what-should-not-be-corrected-autonomously)
-- [Sensitive bank data](#sensitive-bank-data)
-- [Legal and tax identity](#legal-and-tax-identity)
-- [Ambiguous duplicate merges](#ambiguous-duplicate-merges)
-- [Payment terms and methods](#payment-terms-and-methods)
-- [Blocking and unblocking decisions](#blocking-and-unblocking-decisions)
-- [Organizational extensions without request context](#organizational-extensions-without-request-context)
-- [Source-of-truth conflicts](#source-of-truth-conflicts)
-- [High-impact classifications](#high-impact-classifications)
-- [Mass changes with weak rollback](#mass-changes-with-weak-rollback)
-- [Deletion or irreversible consolidation](#deletion-or-irreversible-consolidation)
-- [Use a risk-based autonomy model](#use-a-risk-based-autonomy-model)
-- [Level 1: Technical normalization](#level-1-technical-normalization)
-- [Level 2: Derived operational data](#level-2-derived-operational-data)
-- [Level 3: Business-policy data](#level-3-business-policy-data)
-- [Level 4: Sensitive and regulated data](#level-4-sensitive-and-regulated-data)
-- [AI should propose evidence, not invent authority](#ai-should-propose-evidence-not-invent-authority)
-- [Combine probabilistic interpretation with deterministic control](#combine-probabilistic-interpretation-with-deterministic-control)
-- [Build a master data exception catalogue](#build-a-master-data-exception-catalogue)
-- [A reference automation architecture](#a-reference-automation-architecture)
-- [1. Intake layer](#1-intake-layer)
-- [2. Context layer](#2-context-layer)
-- [3. Quality layer](#3-quality-layer)
-- [4. Decision-support layer](#4-decision-support-layer)
-- [5. Workflow layer](#5-workflow-layer)
-- [6. Execution layer](#6-execution-layer)
-- [7. Verification layer](#7-verification-layer)
-- [Example: automating a supplier-readiness exception](#example-automating-a-supplier-readiness-exception)
-- [Step 1: Detect](#step-1-detect)
-- [Step 2: Enrich](#step-2-enrich)
-- [Step 3: Classify](#step-3-classify)
-- [Step 4: Validate context](#step-4-validate-context)
-- [Step 5: Prepare correction](#step-5-prepare-correction)
-- [Step 6: Approve](#step-6-approve)
-- [Step 7: Execute](#step-7-execute)
-- [Step 8: Replicate](#step-8-replicate)
-- [Step 9: Verify](#step-9-verify)
-- [Step 10: Learn](#step-10-learn)
-- [Do not use workflow completion as the final KPI](#do-not-use-workflow-completion-as-the-final-kpi)
-- [Monitor cross-system readiness](#monitor-cross-system-readiness)
-- [Exception automation needs a manual fallback](#exception-automation-needs-a-manual-fallback)
-- [Prevent automation loops](#prevent-automation-loops)
-- [Use preview and sampling for mass changes](#use-preview-and-sampling-for-mass-changes)
-- [Automation economics](#automation-economics)
-- [Metrics that matter](#metrics-that-matter)
-- [First-time-right rate](#first-time-right-rate)
-- [Time to business readiness](#time-to-business-readiness)
-- [Automatic-detection rate](#automatic-detection-rate)
-- [Evidence-preparation time](#evidence-preparation-time)
-- [Owner-identification time](#owner-identification-time)
-- [Recommendation acceptance rate](#recommendation-acceptance-rate)
-- [Automatic-correction safety rate](#automatic-correction-safety-rate)
-- [Replication-to-readiness gap](#replication-to-readiness-gap)
-- [Recurrence rate](#recurrence-rate)
-- [Manual exception rate](#manual-exception-rate)
-- [Sensitive-change compliance](#sensitive-change-compliance)
-- [Common mistakes](#common-mistakes)
-- [Mistake 1: Automating the field instead of the business decision](#mistake-1-automating-the-field-instead-of-the-business-decision)
-- [Mistake 2: Using the most common historical value](#mistake-2-using-the-most-common-historical-value)
-- [Mistake 3: Closing after activation](#mistake-3-closing-after-activation)
-- [Mistake 4: Treating duplicate similarity as identity proof](#mistake-4-treating-duplicate-similarity-as-identity-proof)
-- [Mistake 5: Applying one risk model to the entire object](#mistake-5-applying-one-risk-model-to-the-entire-object)
-- [Mistake 6: Replicating incorrect data faster](#mistake-6-replicating-incorrect-data-faster)
-- [Mistake 7: Automating unclear ownership](#mistake-7-automating-unclear-ownership)
-- [Mistake 8: Measuring only approval time](#mistake-8-measuring-only-approval-time)
-- [Mistake 9: Building an AI data steward with broad change rights](#mistake-9-building-an-ai-data-steward-with-broad-change-rights)
-- [Mistake 10: Keeping every automated workaround permanently](#mistake-10-keeping-every-automated-workaround-permanently)
-- [A practical rollout sequence](#a-practical-rollout-sequence)
-- [Phase 1: Detection and evidence](#phase-1-detection-and-evidence)
-- [Phase 2: Decision preparation](#phase-2-decision-preparation)
-- [Phase 3: Deterministic low-risk correction](#phase-3-deterministic-low-risk-correction)
-- [Phase 4: Approval-based business changes](#phase-4-approval-based-business-changes)
-- [Phase 5: Cross-system verification](#phase-5-cross-system-verification)
-- [Phase 6: Preventive improvement](#phase-6-preventive-improvement)
-- [Questions managers should ask](#questions-managers-should-ask)
-- [The goal is governed straight-through processing](#the-goal-is-governed-straight-through-processing)
-- [SAP master data exception automation checklist](#sap-master-data-exception-automation-checklist)
-- [Sources and further reading](#sources-and-further-reading)
 
 A supplier cannot be used in a purchase order.
 
@@ -1670,20 +1559,8 @@ Automation handles the repetitive path around that decision.
 
 ## Sources and further reading
 
-SAP currently describes SAP Master Data Governance as a central governance layer for business-critical data, with governed models, matching and consolidation, change-request workflows, ownership of attributes, business-rule validation, continuous data-quality monitoring, mass processing and auditable changes.
 
-SAP also distinguishes master data integration from master data management: integration distributes data in its current state, while governance, consolidation and quality management are required to control and improve the data itself.
+- [SAP Master Data Governance](https://help.sap.com/docs/master-data-governance)
+- [Data replication in SAP Master Data Governance](https://help.sap.com/docs/SAP_MASTER_DATA_GOVERNANCE/db97296fe85d45f9b846e8cd2a580fbd/104bf4bff9c54d7796d266605a4111fd.html?locale=en-US)
 
-SAP Build Process Automation currently supports custom workflows, rule-based decisions, generative AI, RPA, forms and connections to SAP and third-party applications. SAP positions deterministic and agentic automation as complementary methods and emphasizes centralized governance, explainability and auditability.
-
-SAP Cloud ALM for Operations is currently positioned as a central operations platform for hybrid SAP landscapes, providing end-to-end monitoring, event correlation, business-process visibility and governed automated remediation.
-
-*Reviewed: July 2026. SAP MDG, SAP Build and SAP Cloud ALM functionality, packaging and supported scenarios can change. Automation rights and validation rules should be verified against the deployed products, business ownership model and applicable control requirements.*
-
-## Continue exploring
-
-- [Where Automation Actually Makes Sense in SAP AMS](/blog/where-automation-actually-makes-sense-in-sap-ams/)
-- [Knowledge Atlas](/atlas/)
-- [SAP services](/services/)
-- Previous in the migration: [How to Automate SAP Background Job Monitoring and Restart Safely](/blog/how-to-automate-sap-background-job-monitoring-and-restart-safely/)
-- Next in the migration: [How to Automate SAP Regression Testing Without Creating False Confidence](/blog/how-to-automate-sap-regression-testing-without-creating-false-confidence/)
+*Product scope, July 2026. SAP MDG, SAP Build and SAP Cloud ALM functionality, packaging and supported scenarios can change. Automation rights and validation rules should be verified against the deployed products, business ownership model and applicable control requirements.*

@@ -30,8 +30,8 @@ short_title: Governance Failure Modes
 h1: Master data governance failure modes
 subtitle: A bad record is visible. A weak governance system is the reason the same kind of bad record keeps coming back.
 author: Dzmitryi Kharlanau
+last_modified_at: 2026-12-03
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/atlas/">Knowledge Atlas</a></li><li><a href="/atlas/data-quality/">Data Quality</a></li><li aria-current="page">Governance Failure Modes</li></ol></nav>
 
 <article class="section note-detail atlas-page">
@@ -42,11 +42,10 @@ author: Dzmitryi Kharlanau
   <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
 </header>
 
-<aside class="atlas-meta-panel"><dl><div><dt>Domain</dt><dd>Data operations</dd></div><div><dt>Type</dt><dd>Data quality</dd></div><div><dt>Reviewed</dt><dd>2026-06-13</dd></div></dl></aside>
-
 <div class="note-body">
   <h2>Governance becomes visible when the process fails</h2>
   <p>Master data governance often looks healthy on paper. There is an owner, a workflow, a policy, and perhaps an MDG system. Then a sales order fails because the customer extension is missing, a supplier is duplicated, or a material reaches production with the wrong control value.</p>
+    <p>Suppose two teams each approve an address correction and a third system still ships to the old address. Trace the change request, target key and effective address to find where responsibility ended. <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d52de87aa0d4fb6a90924720a5b0549/0e88c0547489476e8e572c429289f59c.html">Configuration of the Change Request Process</a>.</p>
   <p>The useful question is not whether governance exists. It is whether the governance path catches the important defect before the business process has to catch it.</p>
 
   <h2>Seven failure modes worth looking for</h2>
@@ -94,6 +93,12 @@ author: Dzmitryi Kharlanau
   <h2>The practical test</h2>
   <p>Take a recent master-data incident and ask four questions: who owned the value, where it should have been checked, why the invalid state was allowed, and what changed afterwards to prevent recurrence. If the fourth answer is “nothing”, you have a support fix, not governance.</p>
 </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl><div><dt>Domain</dt><dd>Data operations</dd></div><div><dt>Type</dt><dd>Data quality</dd></div><div><dt>Reviewed</dt><dd>2026-06-13</dd></div></dl>
+    </details>
+  </aside>
 
 <section class="atlas-related"><h2>Related pages</h2><ul>
   <li><a href="/atlas/data-quality/sap-master-data-quality/">SAP Master Data Quality</a></li>

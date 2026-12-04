@@ -1,6 +1,6 @@
 ---
 title: "AMS Next Gen"
-description: "A practical SAP operations decision system: recover business flow, remove repeat work, govern change, automate known work, and turn operations evidence into better decisions."
+description: "Explore SAP application management patterns for recurring incidents, recovery and service ownership. Start from an operational problem or a support decision."
 subtitle: "From ticket queue to operations decision system."
 permalink: /notes/ams/
 tags:
@@ -11,7 +11,7 @@ tags:
   - Decision Systems
 excerpt: "Signals become decisions, verified actions, reusable knowledge, and less future work."
 date: 2025-10-03
-last_modified_at: 2026-08-16
+last_modified_at: 2026-12-03
 further_reading:
   - label: "Practice evidence-first diagnosis in Incident Lab"
     url: "/datasets/incident-lab/"
@@ -94,6 +94,7 @@ further_reading:
       <a class="ams-next__link" href="#maturity">Check maturity</a>
       <a class="ams-next__link" href="#knowledge">Explore the knowledge system</a>
     </div>
+      <p>When the same support action recurs, measure how much manual work it consumes before choosing what to automate. <a href="https://sre.google/sre-book/eliminating-toil/">Google SRE on eliminating toil</a>.</p>
   </section>
 
   <section class="ams-next__section" aria-labelledby="ams-loop-title">

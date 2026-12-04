@@ -29,7 +29,6 @@ subtitle: Find the first missing handoff between the store transaction, central 
 sitemap: false
 author: Dzmitryi Kharlanau
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/atlas/">Knowledge Atlas</a></li><li><a href="/atlas/diagnostics/">Diagnostics</a></li><li aria-current="page">POS Sales Not Reflected</li></ol></nav>
 
 <article class="section note-detail atlas-page">
@@ -39,8 +38,6 @@ author: Dzmitryi Kharlanau
   <p class="note-subtitle">Find the first missing handoff between the store transaction, central retail processing, SAP inbound processing, and the business result you expected.</p>
   <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
 </header>
-
-<aside class="atlas-meta-panel"><dl><div><dt>Domain</dt><dd>Retail operations</dd></div><div><dt>Type</dt><dd>Diagnostic guide</dd></div><div><dt>Reviewed</dt><dd>2026-09-24</dd></div></dl></aside>
 
 <div class="note-body">
   <h2>“Not reflected” is not one failure</h2>
@@ -106,6 +103,12 @@ author: Dzmitryi Kharlanau
   </ul>
   <p><strong>Source check:</strong> 24 September 2026. Retail POS architectures differ substantially. The references above describe specific SAP S/4HANA Retail, SAP Customer Activity Repository, and SAP Omnichannel Sales Transfer and Audit capabilities; they do not imply that all three layers exist in one landscape. Verify the implemented product, release, integration contract, aggregation rules, and recovery design before changing or replaying data. This page remains noindex until human verification.</p>
 </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl><div><dt>Domain</dt><dd>Retail operations</dd></div><div><dt>Type</dt><dd>Diagnostic guide</dd></div><div><dt>Reviewed</dt><dd>2026-09-24</dd></div></dl>
+    </details>
+  </aside>
 
 <section class="atlas-related"><h2>Related pages</h2><ul>
   <li><a href="/atlas/concepts/store-receiving-sap-retail/">Store Receiving in SAP Retail</a></li>

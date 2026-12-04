@@ -1,9 +1,9 @@
 ---
 layout: default
 title: "Business Rules Discovery Working Skill"
-description: "Extract the decision logic that governs how a business operates, document it independently of any system, and identify where current systems enforce, violate, or ignore it."
+description: "Discover a business rule from documents and interviews. Record the decision, inputs, exceptions and examples that a process owner can verify."
 permalink: /skill-hub/business-analysis/business-rules-discovery-working-skill/
-last_modified_at: 2026-09-26
+last_modified_at: 2026-12-03
 status: reviewed
 verified: true
 ---
@@ -25,6 +25,7 @@ verified: true
   <section>
     <h2>What this skill is for</h2>
     <p>Business rules are the decision logic that determines what happens when: who approves what, which customers get which terms, when an order blocks, how a price is calculated. Most of this logic lives in people's heads, scattered spreadsheets, or buried in code. This skill extracts rules independently of any system, documents them with conditions and outcomes, and maps where they are enforced, violated, or missing. The output prevents the common failure where a new system is built without critical logic, or where existing systems enforce rules that the business no longer wants.</p>
+    <p>Two analysts should get the same decision for the same input. Agree on the expected outcome for a borderline case with the rule owner, then record it alongside the rule. <a href="https://www.omg.org/spec/DMN/1.5/About-DMN">OMG’s Decision Model and Notation specification</a> provides a formal representation for decisions and decision tables.</p>
   </section>
 
   <section>

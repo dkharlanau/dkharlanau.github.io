@@ -25,7 +25,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -42,14 +41,6 @@ sitemap: false
     <p class="note-subtitle">An integrated ERP for small businesses that combines finance, purchasing, inventory, sales, and customer operations in one application.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Enterprise operations</dd></div>
-      <div><dt>SAP area</dt><dd>Business One</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until product claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <p>SAP Business One is SAP's ERP product for small businesses. SAP positions it as one integrated application for accounting and financials, purchasing, inventory, sales, customer relationships, reporting, and analytics. It can also support production and service processes, depending on the business scope.</p>
@@ -95,6 +86,15 @@ sitemap: false
     <h2>Verification limitations</h2>
     <p>Functional coverage, localization, supported database versions, Web Client scope, APIs, and platform requirements depend on the SAP Business One 10.0 feature package and deployment. Verify the exact release documentation and support matrix before making a technical or licensing decision.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Enterprise operations</dd></div>
+      <div><dt>SAP area</dt><dd>Business One</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

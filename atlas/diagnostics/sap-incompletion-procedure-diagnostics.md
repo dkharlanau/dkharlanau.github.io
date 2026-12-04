@@ -31,7 +31,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -48,14 +47,6 @@ sitemap: false
     <p class="note-subtitle">A saved sales document can still be incomplete. Trace the missing data, the configured consequence, and the first follow-on step that cannot continue.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Order to cash</dd></div>
-      <div><dt>SAP area</dt><dd>Sales document incompleteness</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex; editorially reviewed, still awaiting human verification.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <p>Incompletion is not a generic “order block.” It is a configured check that asks whether required information is present at a particular document level and, if it is missing, which later business functions should be restricted. For Sales preparation, the useful chain is <strong>document level → incompletion procedure → missing field → status group → follow-on consequence</strong>.</p>
@@ -235,6 +226,15 @@ sitemap: false
 
     <p class="disclaimer">This is not official SAP documentation and not a replacement for system-specific analysis. Verification and indexing boundaries remain unchanged.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Order to cash</dd></div>
+      <div><dt>SAP area</dt><dd>Sales document incompleteness</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related Atlas Pages</h2>

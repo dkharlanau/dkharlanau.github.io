@@ -28,8 +28,8 @@ related:
   - /atlas/diagnostics/sap-reservation-diagnostics/
 robots: index,follow
 sitemap: true
+last_modified_at: 2026-12-03
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -47,17 +47,10 @@ sitemap: true
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Procure to pay / Inventory</dd></div>
-      <div><dt>SAP area</dt><dd>MM inventory management</dd></div>
-      <div><dt>Indexing</dt><dd>Index, reviewed</dd></div>
-    </dl>
-  </aside>
-
   <div class="note-body">
     <h2>Movement type is the system expression of a business event</h2>
     <p>A goods receipt, reversal, transfer, issue to production, return, scrapping, or inventory adjustment may all move stock, but they mean different things. The movement type helps SAP control that meaning together with reference documents, stock type, quantity/value update, account determination, field control, and follow-on logic.</p>
+    <p>Suppose available stock fell during a transfer. Check both ends of the material document and the stock categories involved before interpreting the total as a consumption posting. <a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/32da8359c8ee4e8b8e8c5e15cacba5aa/840b924d5a60497c8eba690bab1c5bdc.html">The Movement Type Concept</a>.</p>
     <p>This is why “use another movement type” is a poor first fix. A technically postable movement can still describe the wrong business event and create a stock or accounting problem that appears later.</p>
 
     <h2>Start with the expected result</h2>
@@ -109,6 +102,15 @@ sitemap: true
     <h2>The practical end state</h2>
     <p>A movement-type diagnosis should explain why the posted movement did or did not represent the intended business event. “Wrong movement type” is only the beginning. The useful answer connects physical reality, document reference, stock status, valuation, and downstream process.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Procure to pay / Inventory</dd></div>
+      <div><dt>SAP area</dt><dd>MM inventory management</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related Atlas Pages</h2>

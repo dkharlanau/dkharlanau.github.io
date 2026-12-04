@@ -23,7 +23,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -40,14 +39,6 @@ sitemap: false
     <p class="note-subtitle">A first-pass structure for finding why request for quotation, quotation comparison, or quota arrangement source split behaves unexpectedly.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Procure to pay</dd></div>
-      <div><dt>SAP area</dt><dd>MM purchasing</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex, review candidate</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <h2>Core idea</h2>
@@ -129,6 +120,15 @@ sitemap: false
     <h2>Boundaries and non-goals</h2>
     <p>This page is a diagnostic frame for operational RFQ, quotation, and quota arrangement behavior, not a guide to supplier negotiation, strategic sourcing, or SAP Ariba integration.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Procure to pay</dd></div>
+      <div><dt>SAP area</dt><dd>MM purchasing</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   {% include atlas/author-block.html %}
   {% include atlas/disclaimer.html %}

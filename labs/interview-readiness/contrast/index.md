@@ -28,22 +28,20 @@ tags:
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/interview-readiness/">Interview Readiness</a></li><li aria-current="page">Contrast Lab</li></ol></nav>
 
 <div class="research-canvas ir-shell contrast-lab" id="contrast-lab">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Interview Readiness / Contrast Engine</p>
-      <h1>Similar words.<br />Different decision.</h1>
-      <p>Lead-level mistakes often come from choosing the wrong model too early. This Lab mixes boundaries that look related and asks one objective question: which model should lead the next decision?</p>
+      <h1>SAP interview practice: distinguish similar cases</h1>
+      <p>Choose between two plausible interpretations of a case, then check which detail changes the decision.</p>
       <a class="research-canvas__button" href="#contrast-session">Start contrast session <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
       <nav class="ir-nav" aria-label="Learning system sections"><a href="/labs/interview-readiness/today/">Mastery Today</a><a href="/labs/interview-readiness/memory-atlas/">Memory Atlas</a><a href="/labs/interview-readiness/learning-science/">Learning Science</a><a href="/labs/assessment/practice-engine/">Assessment Practice</a></nav>
     </div>
-    <div class="research-canvas__signal" aria-label="Contrast loop">
-      <p>Contrast loop</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Classify</strong><small>Choose the model before feedback</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Calibrate</strong><small>Commit confidence with the choice</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Explain</strong><small>Read why the boundary matters</small></div>
-      <div class="research-canvas__signal-line"><span>04</span><strong>Interleave</strong><small>Switch to another confusable pair</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Contrast loop</summary>
+      <div class="research-canvas__signal-line"><strong>Classify</strong><small>Choose the model before feedback</small></div>
+      <div class="research-canvas__signal-line"><strong>Calibrate</strong><small>Commit confidence with the choice</small></div>
+      <div class="research-canvas__signal-line"><strong>Explain</strong><small>Read why the boundary matters</small></div>
+      <div class="research-canvas__signal-line"><strong>Interleave</strong><small>Switch to another confusable pair</small></div>
       <em>Answers are scored automatically. History stays in this browser.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>

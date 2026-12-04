@@ -24,20 +24,18 @@ tags:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">MDG / Assessment Reasoning</p>
-      <h1>Facts are the input. The assessment tests the decision.</h1>
-      <p>{{ topic.summary }}</p>
+      <h1>SAP MDG assessment cases</h1>
+      <p>Choose a case, explain what you would check first and compare your reasoning with the evidence available at each stage.</p>
       <a class="research-canvas__button" href="#cases">Open the cases <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Reasoning memory">
-      <p>Answer path</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Boundary</strong><small>What is the real scope?</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Decision</strong><small>Why this pattern?</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Proof</strong><small>What evidence closes it?</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Answer path</summary>
+      <div class="research-canvas__signal-line"><strong>Boundary</strong><small>What is the real scope?</small></div>
+      <div class="research-canvas__signal-line"><strong>Decision</strong><small>Why this pattern?</small></div>
+      <div class="research-canvas__signal-line"><strong>Proof</strong><small>What evidence closes it?</small></div>
       <em>{{ topic.memory_model.phrase }}</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -52,7 +50,7 @@ tags:
     </header>
     <div class="research-route-list">
       {% for type in topic.question_types %}
-      <a href="#cases"><span>{{ forloop.index }}</span><strong>{{ type.title }}</strong><small>{{ type.purpose }} <b>Score:</b> {{ type.scoring_focus | join: ", " }}</small><i class="material-symbols-outlined" aria-hidden="true">school</i></a>
+      <a href="#cases"><strong>{{ type.title }}</strong><small>{{ type.purpose }} <b>Score:</b> {{ type.scoring_focus | join: ", " }}</small><i class="material-symbols-outlined" aria-hidden="true">school</i></a>
       {% endfor %}
     </div>
   </section>
@@ -64,7 +62,7 @@ tags:
     </header>
     <div class="research-route-list">
       {% for step in topic.answer_contract.strong_answer_sequence %}
-      <a href="#cases"><span>{{ forloop.index }}</span><strong>{{ step }}</strong><small>Keep the reasoning short enough to follow, but explicit enough to defend.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
+      <a href="#cases"><strong>{{ step }}</strong><small>Keep the reasoning short enough to follow, but explicit enough to defend.</small></a>
       {% endfor %}
     </div>
   </section>

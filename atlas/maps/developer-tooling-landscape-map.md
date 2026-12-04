@@ -27,7 +27,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -44,14 +43,6 @@ sitemap: false
     <p class="note-subtitle">A navigation frame for developer technologies around SAP and modern platform engineering.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Domain</dt><dd>SAP operations</dd></div>
-      <div><dt>Type</dt><dd>landscape map</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until tooling positioning and integration claims are verified.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <h2>What this map is</h2>
@@ -142,6 +133,15 @@ sitemap: false
 
     <p class="disclaimer">This is not official SAP documentation and not a replacement for system-specific analysis.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Domain</dt><dd>SAP operations</dd></div>
+      <div><dt>Type</dt><dd>landscape map</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

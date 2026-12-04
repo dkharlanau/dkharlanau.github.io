@@ -32,21 +32,20 @@ tags:
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/interview-readiness/">Interview Readiness</a></li><li><a href="/labs/interview-readiness/drills/">Drills</a></li><li aria-current="page">Boss Battles</li></ol></nav>
 
 <div class="research-canvas ir-shell">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Lead drills / Boss Battles</p>
-      <h1>The first answer<br />is only round one.</h1>
+
+      <h1>The first answer is only round one.</h1>
       <p>Boss Battles are 20–30 minute cases. The problem changes while you answer. You need to keep the business outcome, architecture, evidence, ownership, and delivery constraints connected under pressure.</p>
       <a class="research-canvas__button" href="#battle">Enter battle <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
       <nav class="ir-nav" aria-label="Lead drills"><a href="/labs/interview-readiness/drills/">Drills</a><a href="/labs/interview-readiness/decision-cards/">Decision Cards</a><a href="/labs/interview-readiness/diagnostic-lab/">Diagnostic Lab</a><a href="/labs/interview-readiness/evidence-bank/">Evidence Bank</a></nav>
     </div>
-    <div class="research-canvas__signal" aria-label="Battle sequence">
-      <p>Battle sequence</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Frame</strong><small>Scope and business impact</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Diagnose</strong><small>Evidence and failure boundary</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Design</strong><small>Options and controls</small></div>
-      <div class="research-canvas__signal-line"><span>04</span><strong>Defend</strong><small>Cost, time, outage, stakeholder pressure</small></div>
-    </div>
+    <details class="research-canvas__signal lab-reference"><summary>Battle sequence</summary>
+      <div class="research-canvas__signal-line"><strong>Frame</strong><small>Scope and business impact</small></div>
+      <div class="research-canvas__signal-line"><strong>Diagnose</strong><small>Evidence and failure boundary</small></div>
+      <div class="research-canvas__signal-line"><strong>Design</strong><small>Options and controls</small></div>
+      <div class="research-canvas__signal-line"><strong>Defend</strong><small>Cost, time, outage, stakeholder pressure</small></div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>

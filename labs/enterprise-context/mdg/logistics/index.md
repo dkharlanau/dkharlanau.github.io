@@ -19,27 +19,25 @@ tags: [sap, mdg, logistics, material, business-partner, o2c, p2p]
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">MDG / logistics</p>
-      <h1>Master data is upstream of almost every logistics exception.</h1>
-      <p>A sales order, purchase order, MRP run, warehouse task, or freight document may fail far away from the place where the wrong master-data decision was made.</p>
+      <h1>SAP MDG for logistics</h1>
+      <p>When a sales order, MRP run or warehouse task fails, check the material or partner data the document used and trace it back to the governed change.</p>
       <a class="research-canvas__button" href="#dependencies">Trace the dependencies <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal">
-      <p>Four questions</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Who?</strong><small>Customer / Supplier / BP</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>What?</strong><small>Material / Product</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Where?</strong><small>Plant / sales / purchasing context</small></div>
-      <div class="research-canvas__signal-line"><span>04</span><strong>Can it flow?</strong><small>Replicated and compatible?</small></div>
-    </div>
+    <details class="research-canvas__signal lab-reference"><summary>Four questions</summary>
+      <div class="research-canvas__signal-line"><strong>Who?</strong><small>Customer / Supplier / BP</small></div>
+      <div class="research-canvas__signal-line"><strong>What?</strong><small>Material / Product</small></div>
+      <div class="research-canvas__signal-line"><strong>Where?</strong><small>Plant / sales / purchasing context</small></div>
+      <div class="research-canvas__signal-line"><strong>Can it flow?</strong><small>Replicated and compatible?</small></div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
     <span class="material-symbols-outlined" aria-hidden="true">hub</span>
     <p><strong>Design rule:</strong> central governance should own the attributes that need enterprise control. Application-specific attributes should stay with the system or role that understands their business logic unless the selected MDG scope intentionally governs them.</p>
     <p><strong>Cloud consequence:</strong> current MDG cloud edition is a core Business Partner solution. It does not remove the need to decide who owns supplier, customer, material, plant, sales-area, and purchasing-organization application data.</p>
-    <a href="/labs/enterprise-context/mdg/deployments/">Compare deployment boundaries <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/enterprise-context/mdg/deployments/">Compare deployment boundaries</a>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>

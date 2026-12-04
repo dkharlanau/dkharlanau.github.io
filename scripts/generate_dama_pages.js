@@ -3,6 +3,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const { createHash } = require("node:crypto");
 
 const repoRoot = process.cwd();
 const datasetsDir = path.join(repoRoot, "datasets", "DAMA");
@@ -186,12 +187,26 @@ function renderTags(tags, basePath) {
 </div>`;
 }
 
+const damaCss = buildCss();
+const cssVersion = createHash("sha256").update(damaCss).digest("hex").slice(0, 10);
+const footerUsage = fs.readFileSync(path.join(repoRoot, "_includes", "footer-usage.html"), "utf8").trim();
+const siteIdentity = JSON.parse(fs.readFileSync(path.join(repoRoot, "_data", "site_identity.json"), "utf8"));
+
+function renderFooter(indexHref) {
+  const backLink = indexHref ? `
+    <a href="${escapeHtml(indexHref)}">Back to DAMA index</a>` : "";
+  return `<footer class="dama-footer" id="site-footer">${backLink}
+    <p><a href="/cv/">&copy; ${new Date().getUTCFullYear()} ${escapeHtml(siteIdentity.siteName)}</a></p>
+    ${footerUsage}
+  </footer>`;
+}
+
 function renderBreadcrumb(title, basePath) {
   return `
-<nav class="breadcrumb">
+<nav class="breadcrumb" aria-label="Breadcrumb">
   <a href="${basePath}index.html">DAMA</a>
-  <span>/</span>
-  <span>${escapeHtml(title)}</span>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">${escapeHtml(title)}</span>
 </nav>`;
 }
 
@@ -256,7 +271,7 @@ function renderDecisionPage(data, slug) {
   <meta name="twitter:title" content="${escapeHtml(title)}" />
   <meta name="twitter:description" content="${escapeHtml(description)}" />
 ${renderAnalyticsSnippet()}
-  <link rel="stylesheet" href="${basePath}assets/dama.css" />
+  <link rel="stylesheet" href="${basePath}assets/dama.css?v=${cssVersion}" />
 </head>
 <body>
   <div class="page">
@@ -364,9 +379,7 @@ ${renderAnalyticsSnippet()}
         .join("")}
     </section>
 
-    <footer>
-      <a href="${basePath}index.html">Back to DAMA index</a>
-    </footer>
+    ${renderFooter(basePath + "index.html")}
   </div>
 </body>
 </html>`;
@@ -405,7 +418,7 @@ function renderIndexPage(items, siteBase) {
   <meta property="og:url" content="${escapeHtml(canonicalUrl)}" />
   <meta name="twitter:card" content="summary" />
 ${renderAnalyticsSnippet()}
-  <link rel="stylesheet" href="${basePath}assets/dama.css" />
+  <link rel="stylesheet" href="${basePath}assets/dama.css?v=${cssVersion}" />
 </head>
 <body>
   <div class="page">
@@ -416,8 +429,8 @@ ${renderAnalyticsSnippet()}
     </header>
 
     <section class="filters">
-      <input id="search" type="search" placeholder="Search by title or decision question" />
-      <select id="tagFilter">
+      <input id="search" aria-label="Search decision blocks" type="search" placeholder="Search by title or decision question" />
+      <select id="tagFilter" aria-label="Filter by tag">
         <option value="">All tags</option>
         ${tags.map((tag) => `<option value="${escapeHtml(tag)}">${escapeHtml(tag)}</option>`).join("")}
       </select>
@@ -426,6 +439,7 @@ ${renderAnalyticsSnippet()}
     <section>
       <div id="results" class="cards"></div>
     </section>
+    ${renderFooter()}
   </div>
 
   <script>
@@ -523,14 +537,14 @@ function renderTagPage(tag, items, siteBase) {
   <meta property="og:url" content="${escapeHtml(canonicalUrl)}" />
   <meta name="twitter:card" content="summary" />
 ${renderAnalyticsSnippet()}
-  <link rel="stylesheet" href="${basePath}assets/dama.css" />
+  <link rel="stylesheet" href="${basePath}assets/dama.css?v=${cssVersion}" />
 </head>
 <body>
   <div class="page">
-    <nav class="breadcrumb">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="${basePath}index.html">DAMA</a>
-      <span>/</span>
-      <span>${escapeHtml(tag)}</span>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">${escapeHtml(tag)}</span>
     </nav>
 
     <header>
@@ -560,9 +574,7 @@ ${renderAnalyticsSnippet()}
       </div>
     </section>
 
-    <footer>
-      <a href="${basePath}index.html">Back to DAMA index</a>
-    </footer>
+    ${renderFooter(basePath + "index.html")}
   </div>
 </body>
 </html>`;
@@ -830,9 +842,13 @@ select {
   color: var(--muted);
 }
 
-footer {
-  margin-top: 40px;
-}
+.page :is(h1, h2, h3, code, a, .tag) { overflow-wrap: anywhere; }
+.page section > table { display: block; max-width: 100%; overflow-x: auto; }
+.dama-footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .9375rem; }
+.dama-footer p { margin: .35rem 0; }
+.dama-footer nav { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+.dama-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+.dama-footer a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 `;
 }
 
@@ -864,7 +880,7 @@ function main() {
   ensureDir(tagsDir);
   ensureDir(assetsDir);
 
-  fs.writeFileSync(path.join(assetsDir, "dama.css"), buildCss(), "utf8");
+  fs.writeFileSync(path.join(assetsDir, "dama.css"), damaCss, "utf8");
 
   for (const entry of entries) {
     const html = renderDecisionPage(entry.data, entry.slug);

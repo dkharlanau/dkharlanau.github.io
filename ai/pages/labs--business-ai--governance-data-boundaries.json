@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/business-ai/governance-data-boundaries/#knowledge",
   "url": "https://dkharlanau.github.io/labs/business-ai/governance-data-boundaries/",
-  "title": "AI Governance and Data Boundaries — Ownership, Access, Action Risk and Validation",
+  "title": "Data access and decision ownership in AI workflows",
   "description": "A practical enterprise AI governance framework for data ownership, access, action authority, approval, evidence, validation, and escalation.",
   "language": "en",
   "author": {
@@ -56,17 +56,17 @@
     },
     {
       "type": "same_domain",
-      "title": "Document-to-ERP AI Pilot — From PDF to Controlled Transaction",
+      "title": "From a supplier PDF to an ERP transaction",
       "url": "/labs/business-ai/document-to-erp-ai/"
     },
     {
       "type": "same_domain",
-      "title": "AI Implementation Readiness — Evals, Safeguards, Observability, Release and Rollback",
+      "title": "Is an AI workflow ready for release?",
       "url": "/labs/business-ai/implementation-readiness/"
     },
     {
       "type": "same_domain",
-      "title": "Open Enterprise AI Research — ERP Evidence, Safety, and Readiness",
+      "title": "Open research on AI in ERP",
       "url": "/labs/business-ai/open-research/"
     },
     {
@@ -76,7 +76,7 @@
     },
     {
       "type": "same_domain",
-      "title": "AI Architecture Patterns — From Reusable Shapes to First-Pass Blueprints",
+      "title": "Choosing an AI architecture for a business workflow",
       "url": "/labs/business-ai/architecture-patterns/"
     }
   ],

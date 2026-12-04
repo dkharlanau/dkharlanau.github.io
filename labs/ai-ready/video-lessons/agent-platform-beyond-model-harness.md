@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: course-lesson
 title: "The Agent Was Fine. The Platform Failed."
 description: "How to build reliable agent platforms with sandboxes, durable state, scheduling, tenancy and recovery for enterprise work."
 permalink: /labs/ai-ready/video-lessons/agent-platform-beyond-model-harness/
@@ -13,8 +13,6 @@ tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
 career_skills: [delivery-cicd, delivery-observability, ai-security]
 ---
-
-[AI Ready](/labs/ai-ready/) / [Video Lessons](/labs/ai-ready/video-lessons/)
 
 # The Agent Was Fine. The Platform Failed.
 
@@ -49,7 +47,7 @@ Authorized task request
 
 For SAP work, the workspace should receive **synthetic data by default**. Production read access requires an approved adapter, minimal scope and auditable identity; production write access is separate and narrowly approved. Avoid putting a privileged SAP credential into a general-purpose sandbox environment.
 
-## Four uncomfortable design questions
+## Four checks for an agent platform
 
 **Who owns the job after the model process crashes?** The durable job record and orchestrator, not the conversation alone.
 

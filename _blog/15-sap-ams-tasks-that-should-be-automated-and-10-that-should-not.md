@@ -1,7 +1,7 @@
 ---
 layout: blog
-title: "15 SAP AMS Tasks That Should Be Automated \u2014 and 10 That Should Not"
-description: "Consultants collect logs, check queues, compare documents, prepare reports, search old incidents and send status updates."
+title: "15 SAP support tasks to automate and 10 to keep under review"
+description: "Compare 15 SAP support activities suited to automation with 10 that need human judgement, using business impact and reversibility as criteria."
 slug: 15-sap-ams-tasks-that-should-be-automated-and-10-that-should-not
 permalink: /blog/15-sap-ams-tasks-that-should-be-automated-and-10-that-should-not/
 date: 2026-07-17
@@ -13,70 +13,31 @@ tags:
   - sap-ams
   - automation
 canonical_url: https://dkharlanau.github.io/blog/15-sap-ams-tasks-that-should-be-automated-and-10-that-should-not/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+last_modified_at: 2026-12-03
+last_reviewed: 2026-12-03
+robots: index,follow
+sitemap: true
 reading_time_minutes: 23
 migration_sequence: 13
 migration_date_decision: "No reliable original publication date was present; date records the 2026-07-17 integration."
 related_articles:
   - /blog/where-automation-actually-makes-sense-in-sap-ams/
   - /blog/the-safest-sap-support-tasks-to-automate-first/
+reading_sections:
+  - {label: "15 SAP AMS tasks that should be automated", id: "15-sap-ams-tasks-that-should-be-automated"}
+  - {label: "10 SAP AMS tasks that should not be automated autonomously", id: "10-sap-ams-tasks-that-should-not-be-automated-autonomously"}
+  - {label: "A scoring method for automation candidates", id: "a-scoring-method-for-automation-candidates"}
+  - {label: "Every automated action needs four checks", id: "every-automated-action-needs-four-checks"}
+  - {label: "Product documentation", id: "sources-and-further-reading"}
 ---
 
-## On this page
+Two daily queue checks can look identical on a timesheet. One gathers the failed document numbers and routes them to an owner. The other resubmits a posting that may already exist in FI. The first saves someone a search. The second needs evidence of the original outcome before it can run.
 
-- [15 SAP AMS tasks that should be automated](#15-sap-ams-tasks-that-should-be-automated)
-- [10 SAP AMS tasks that should not be automated autonomously](#10-sap-ams-tasks-that-should-not-be-automated-autonomously)
-- [The important distinction: do not automate the decision, automate the preparation](#the-important-distinction-do-not-automate-the-decision-automate-the-preparation)
-- [A practical autonomy model](#a-practical-autonomy-model)
-- [Use AI only where uncertainty exists](#use-ai-only-where-uncertainty-exists)
-- [A scoring method for automation candidates](#a-scoring-method-for-automation-candidates)
-- [A three-zone portfolio](#a-three-zone-portfolio)
-- [What a balanced first portfolio looks like](#what-a-balanced-first-portfolio-looks-like)
-- [How automation creates hidden work](#how-automation-creates-hidden-work)
-- [Monitor what the automation hides](#monitor-what-the-automation-hides)
-- [Every automated action needs four checks](#every-automated-action-needs-four-checks)
-- [Every automation needs a stop condition](#every-automation-needs-a-stop-condition)
-- [Questions managers should ask](#questions-managers-should-ask)
-- [A practical implementation sequence](#a-practical-implementation-sequence)
-- [The objective is not maximum automation](#the-objective-is-not-maximum-automation)
+Use the examples below to decide how far an automation may go. For each task, identify what it reads or changes, what proves the result and who can authorise an exception.
 
-SAP support contains a large amount of repetitive work.
-
-Consultants collect logs, check queues, compare documents, prepare reports, search old incidents and send status updates. Much of this work is necessary, but it does not always require expert judgment.
-
-At the same time, SAP support includes decisions that affect:
-
-- financial postings;
-- inventory;
-- customer deliveries;
-- supplier payments;
-- master data;
-- access rights;
-- compliance;
-- production stability.
-
-These decisions may look repetitive too.
-
-That does not make them safe automation candidates.
-
-The main mistake in SAP automation is treating every repeated activity as the same type of work.
-
-It is not.
-
-Some tasks involve collecting facts.
-
-Some apply known rules.
-
-Some coordinate people.
-
-Others require judgment, authority and acceptance of business risk.
-
-A reliable automation strategy should separate them.
-
-### The basic rule
+## The basic rule
 
 A task is a strong automation candidate when:
 
@@ -1517,20 +1478,10 @@ Preserve human authority where the organization must understand context, accept 
 - [ ] Every automation has stop conditions and manual fallback.
 - [ ] Net operational value is measured after lifecycle costs.
 
-### Sources and further reading
+## Sources and further reading
 
-SAP Build Process Automation currently combines low-code workflows, AI-supported and rule-based automation, RPA, document processing, prebuilt content and connectivity to SAP and third-party applications. SAP states that agentic and deterministic steps can be combined according to the needs of each process.
 
-SAP Cloud ALM for Operations currently includes business-process, integration, user, job, application, configuration, health and business-service monitoring. SAP also describes intelligent event processing, operation flows, routine-task automation and governed remediation with human oversight and auditability.
+- [SAP Cloud ALM for Operations](https://support.sap.com/en/alm/sap-cloud-alm/operations.html)
+- [How Joule agents work](https://learning.sap.com/courses/introducing-joule/getting-to-know-joule-agents_f9d18ca0-1021-4c1a-a044-4c00ec8c2898)
 
-SAP currently presents Joule Studio as an AI-first environment for developing agents, applications and workflows with business context, managed runtime, MCP and A2A connectivity, access management, observability and lifecycle controls.
-
-*Reviewed: July 2026. SAP automation and agent capabilities, product availability, licensing and supported integrations can change. Production authority should be based on current documentation, actual system behaviour and the organization’s risk controls.*
-
-## Continue exploring
-
-- [Where Automation Actually Makes Sense in SAP AMS](/blog/where-automation-actually-makes-sense-in-sap-ams/)
-- [Knowledge Atlas](/atlas/)
-- [SAP services](/services/)
-- Previous in the migration: [The Safest SAP Support Tasks to Automate First](/blog/the-safest-sap-support-tasks-to-automate-first/)
-- Next in the migration: [How to Automate SAP Incident Triage Without Building an Unreliable AI Agent](/blog/how-to-automate-sap-incident-triage-without-building-an-unreliable-ai/)
+*Product scope, July 2026. SAP automation and agent capabilities, product availability, licensing and supported integrations can change. Production authority should be based on current documentation, actual system behaviour and the organization’s risk controls.*

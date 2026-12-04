@@ -1,7 +1,7 @@
 ---
 layout: blog
-title: "Your ATP Is Not a Stock Check: How SAP aATP, gATP, IBP, Allocation, and Backorder Processing Actually Work"
-description: "Another customer has received the available stock. A production receipt was delayed. The warehouse cannot complete the delivery before the carrier cut-off."
+title: "How SAP ATP and backorder processing allocate supply"
+description: "Trace an availability promise through supply, allocation and backorder processing. Compare where ATP, aATP, gATP and SAP IBP enter the decision."
 slug: your-atp-is-not-a-stock-check-how-sap-aatp-gatp-ibp-allocation-and
 permalink: /blog/your-atp-is-not-a-stock-check-how-sap-aatp-gatp-ibp-allocation-and/
 date: 2026-07-17
@@ -12,91 +12,25 @@ tags:
   - sap-solution-architecture
   - sap-sd
 canonical_url: https://dkharlanau.github.io/blog/your-atp-is-not-a-stock-check-how-sap-aatp-gatp-ibp-allocation-and/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+last_modified_at: 2026-12-03
+last_reviewed: 2026-12-03
+robots: index,follow
+sitemap: true
 reading_time_minutes: 31
 migration_sequence: 41
 migration_date_decision: "No reliable original publication date was present; date records the 2026-07-17 integration."
 related_articles:
   - /blog/do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and/
   - /blog/sap-pricing-explained-sales-procurement-rebates-cpq-contracts-and-the/
+reading_sections:
+  - {label: "Scope of check is a business decision", id: "scope-of-check-is-a-business-decision"}
+  - {label: "Backorder Processing", id: "backorder-processing"}
+  - {label: "ATP and Transportation Management", id: "atp-and-transportation-management"}
+  - {label: "SAP ATP architecture checklist", id: "sap-atp-architecture-checklist"}
+  - {label: "Product documentation", id: "sources-and-further-reading"}
 ---
-
-## On this page
-
-- [What ATP actually does](#what-atp-actually-does)
-- [ATP is not inventory](#atp-is-not-inventory)
-- [ATP is not forecasting](#atp-is-not-forecasting)
-- [ATP is not MRP](#atp-is-not-mrp)
-- [ATP is not capacity planning](#atp-is-not-capacity-planning)
-- [ATP is not transportation planning](#atp-is-not-transportation-planning)
-- [ATP is not allocation policy](#atp-is-not-allocation-policy)
-- [The evolution from classic ATP to gATP and aATP](#the-evolution-from-classic-atp-to-gatp-and-aatp)
-- [Classic ATP in SAP ERP and S/4HANA](#classic-atp-in-sap-erp-and-s-4hana)
-- [SAP APO Global Available-to-Promise](#sap-apo-global-available-to-promise)
-- [SAP S/4HANA Advanced Available-to-Promise](#sap-s-4hana-advanced-available-to-promise)
-- [Product Availability Check](#product-availability-check)
-- [Checking horizon and replenishment lead time](#checking-horizon-and-replenishment-lead-time)
-- [Full and partial confirmation](#full-and-partial-confirmation)
-- [Product Allocation](#product-allocation)
-- [Supply Protection](#supply-protection)
-- [Alternative-Based Confirmation](#alternative-based-confirmation)
-- [Backorder Processing](#backorder-processing)
-- [BOP prioritization should be commercially governed](#bop-prioritization-should-be-commercially-governed)
-- [Release for Delivery](#release-for-delivery)
-- [Classic ATP versus aATP](#classic-atp-versus-aatp)
-- [gATP versus aATP](#gatp-versus-aatp)
-- [Why gATP migrations become difficult](#why-gatp-migrations-become-difficult)
-- [SAP IBP Response & Supply](#sap-ibp-response-supply)
-- [aATP and IBP are not competitors by default](#aatp-and-ibp-are-not-competitors-by-default)
-- [When IBP adds value](#when-ibp-adds-value)
-- [PP/DS and capable-to-promise](#pp-ds-and-capable-to-promise)
-- [ATP, PP/DS and IBP answer different horizons](#atp-pp-ds-and-ibp-answer-different-horizons)
-- [What “global ATP” should mean today](#what-global-atp-should-mean-today)
-- [One S/4HANA system](#one-s-4hana-system)
-- [Multiple S/4HANA or ERP systems](#multiple-s-4hana-or-erp-systems)
-- [Global ATP requires global identity](#global-atp-requires-global-identity)
-- [Global ATP requires freshness](#global-atp-requires-freshness)
-- [ATP for e-commerce and omnichannel](#atp-for-e-commerce-and-omnichannel)
-- [ATP and warehouse execution](#atp-and-warehouse-execution)
-- [ATP and Transportation Management](#atp-and-transportation-management)
-- [Confirmation should have levels of confidence](#confirmation-should-have-levels-of-confidence)
-- [The hardest ATP problem is fairness under shortage](#the-hardest-atp-problem-is-fairness-under-shortage)
-- [Do not hide scarcity policy inside technical filters](#do-not-hide-scarcity-policy-inside-technical-filters)
-- [Manual confirmation changes need governance](#manual-confirmation-changes-need-governance)
-- [Modern ATP architecture patterns](#modern-atp-architecture-patterns)
-- [Pattern 1: Simple stocked-product business](#pattern-1-simple-stocked-product-business)
-- [Pattern 2: Constrained B2B distribution](#pattern-2-constrained-b2b-distribution)
-- [Pattern 3: Multi-plant fulfilment](#pattern-3-multi-plant-fulfilment)
-- [Pattern 4: Complex manufacturing](#pattern-4-complex-manufacturing)
-- [Pattern 5: Global multi-ERP landscape](#pattern-5-global-multi-erp-landscape)
-- [Pattern 6: Omnichannel commerce](#pattern-6-omnichannel-commerce)
-- [Pattern 7: APO gATP migration](#pattern-7-apo-gatp-migration)
-- [How to migrate from APO gATP](#how-to-migrate-from-apo-gatp)
-- [Step 1: Inventory real usage](#step-1-inventory-real-usage)
-- [Step 2: Identify business outcomes](#step-2-identify-business-outcomes)
-- [Step 3: Remove unused complexity](#step-3-remove-unused-complexity)
-- [Step 4: Select the target owner](#step-4-select-the-target-owner)
-- [Step 5: Compare promise results](#step-5-compare-promise-results)
-- [Step 6: Test disruption](#step-6-test-disruption)
-- [Step 7: Reconcile during transition](#step-7-reconcile-during-transition)
-- [A practical implementation programme](#a-practical-implementation-programme)
-- [Phase 1: Define the customer promise](#phase-1-define-the-customer-promise)
-- [Phase 2: Segment the business](#phase-2-segment-the-business)
-- [Phase 3: Clean the supply picture](#phase-3-clean-the-supply-picture)
-- [Phase 4: Configure basic PAC correctly](#phase-4-configure-basic-pac-correctly)
-- [Phase 5: Define scarcity policy](#phase-5-define-scarcity-policy)
-- [Phase 6: Add alternatives](#phase-6-add-alternatives)
-- [Phase 7: Connect planning](#phase-7-connect-planning)
-- [Phase 8: Connect execution](#phase-8-connect-execution)
-- [Phase 9: Build reconciliation](#phase-9-build-reconciliation)
-- [Phase 10: Measure customer reliability](#phase-10-measure-customer-reliability)
-- [KPIs that matter](#kpis-that-matter)
-- [Common mistakes](#common-mistakes)
-- [Questions managers should ask](#questions-managers-should-ask)
-- [The management conclusion](#the-management-conclusion)
 
 A customer requests 1,000 units for delivery next Friday.
 
@@ -1934,16 +1868,7 @@ It becomes one of the central control mechanisms of the supply chain.
 
 ### Sources and further reading
 
-SAP currently describes SAP Integrated Business Planning as a cloud planning solution combining S&OP, demand, inventory, response and supply, demand-driven replenishment and supply-chain visibility.
 
-SAP’s current IBP feature description states that Response and Supply Planning supports multilevel network modelling, constrained and unconstrained supply planning, rough-cut capacity planning, and operational or order-based response management with allocations and repromising based on prioritization rules.
+- [Advanced available-to-promise in SAP S/4HANA](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/f132c385e0234fe68ae9ff35b2da178c/00497dff45fa4c50b11be4c653de094d.html)
 
-*Reviewed: July 2026. SAP aATP, PP/DS and IBP functionality, licensing and available scope differ by S/4HANA edition, deployment model and release. Detailed solution design should be validated against the exact SAP release, current product documentation and the company’s real order-promising policy.*
-
-## Continue exploring
-
-- [Do You Actually Need RISE with SAP? What It Is, What It Includes, and Where Companies Get Trapped](/blog/do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and/)
-- [Knowledge Atlas](/atlas/)
-- [SAP services](/services/)
-- Previous in the migration: [SAP Pricing Explained: Sales, Procurement, Rebates, CPQ, Contracts, and the Right Solution for Each Business Model](/blog/sap-pricing-explained-sales-procurement-rebates-cpq-contracts-and-the/)
-- Next in the migration: [Why MRP Alone Cannot Run Your Supply Chain: The Complete SAP Landscape for Demand, Supply, and Replenishment Planning](/blog/why-mrp-alone-cannot-run-your-supply-chain-the-complete-sap-landscape/)
+*Product scope, July 2026. SAP aATP, PP/DS and IBP functionality, licensing and available scope differ by S/4HANA edition, deployment model and release. Detailed solution design should be validated against the exact SAP release, current product documentation and the company’s real order-promising policy.*

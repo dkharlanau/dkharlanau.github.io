@@ -28,7 +28,6 @@ related:
   - /atlas/diagnostics/sap-reservation-diagnostics/
   - /atlas/diagnostics/sap-stock-transfer-diagnostics/
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -45,14 +44,6 @@ related:
     <p class="note-subtitle">A first-pass structure for finding why MRP produces exception messages, why planned orders or purchase requisitions are not created, or why a material appears overstocked or short.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Material requirements planning</dd></div>
-      <div><dt>SAP area</dt><dd>MM / PP MRP</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until MRP behavior claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <h2>Core idea</h2>
@@ -134,6 +125,15 @@ related:
 
     <p class="disclaimer">This is not official SAP documentation and not a replacement for system-specific analysis.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Material requirements planning</dd></div>
+      <div><dt>SAP area</dt><dd>MM / PP MRP</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related Atlas Pages</h2>

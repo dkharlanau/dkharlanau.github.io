@@ -29,20 +29,19 @@ tags:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">SAP Sales / Master Data / MD.SD.MATDET</p>
+
       <h1>Material Determination Record</h1>
       <p>Material determination lets Sales translate a material entered by a user or interface into another product according to maintained rules. The simple case is a direct replacement. The more interesting case is product selection: SAP can evaluate several alternatives, use availability, and build the Sales item structure from the result.</p>
       <a class="research-canvas__button" href="#runtime">Follow the runtime path <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal">
-      <p>Object profile</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>VB11 / VB12 / VB13</strong><small>Maintain record</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>condition technique</strong><small>Search model</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>requested → substitute</strong><small>Business rule</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Object reference</summary>
+      <div class="research-canvas__signal-line"><strong>VB11 / VB12 / VB13</strong><small>Maintain record</small></div>
+      <div class="research-canvas__signal-line"><strong>condition technique</strong><small>Search model</small></div>
+      <div class="research-canvas__signal-line"><strong>requested → substitute</strong><small>Business rule</small></div>
       <em>The record stores the mapping. Configuration decides how SAP finds it and what happens after it is found.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__inventory" data-reveal>
@@ -151,16 +150,16 @@ tags:
       <p>The classic/private/on-premise configuration follows the same pattern as other SD determination techniques. The important assessment point is the ownership of each object, not memorizing transaction codes without the dependency between them.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>OV26 — Field catalog</h4><p>Defines which fields are available for material-determination keys. Classic extensibility can add customer fields when the standard catalog is not enough.</p></div>
-      <div><span>02</span><h4>OV16 — Condition tables</h4><p>Build the key combination, for example entered material only or a more specific customer/Sales-context/material key.</p></div>
-      <div><span>03</span><h4>OV11 — Access sequences</h4><p>Define which condition tables are searched and in which order. Put specific business rules before deliberate fallback rules.</p></div>
-      <div><span>04</span><h4>OV12 — Determination types</h4><p>Assign the access sequence to the material-determination type. This object connects the business determination to the search path.</p></div>
-      <div><span>05</span><h4>OV13 — Procedures</h4><p>Group one or more determination types into the procedure that a Sales document can use.</p></div>
-      <div><span>06</span><h4>OV14 — Assign procedure</h4><p>Assign the material-determination procedure to the relevant Sales document type. Without the assignment, the expected determination is not triggered for that document type.</p></div>
-      <div><span>07</span><h4>OVRQ — Substitution reasons</h4><p>Configure how the found alternative should behave. This is where a simple mapping becomes a user message, a manual choice, automatic product selection or later redetermination behavior.</p></div>
-      <div><span>08</span><h4>VB11 — Maintain records</h4><p>Create the actual requested-to-substitute mapping, validity and alternatives. VB12 changes it and VB13 displays it.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>OV26 — Field catalog</h3><p>Defines which fields are available for material-determination keys. Classic extensibility can add customer fields when the standard catalog is not enough.</p></li>
+      <li><h3>OV16 — Condition tables</h3><p>Build the key combination, for example entered material only or a more specific customer/Sales-context/material key.</p></li>
+      <li><h3>OV11 — Access sequences</h3><p>Define which condition tables are searched and in which order. Put specific business rules before deliberate fallback rules.</p></li>
+      <li><h3>OV12 — Determination types</h3><p>Assign the access sequence to the material-determination type. This object connects the business determination to the search path.</p></li>
+      <li><h3>OV13 — Procedures</h3><p>Group one or more determination types into the procedure that a Sales document can use.</p></li>
+      <li><h3>OV14 — Assign procedure</h3><p>Assign the material-determination procedure to the relevant Sales document type. Without the assignment, the expected determination is not triggered for that document type.</p></li>
+      <li><h3>OVRQ — Substitution reasons</h3><p>Configure how the found alternative should behave. This is where a simple mapping becomes a user message, a manual choice, automatic product selection or later redetermination behavior.</p></li>
+      <li><h3>VB11 — Maintain records</h3><p>Create the actual requested-to-substitute mapping, validity and alternatives. VB12 changes it and VB13 displays it.</p></li>
+    </ol>
 
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">account_tree</span>
@@ -175,14 +174,14 @@ tags:
       <p>When a product is entered, SAP first has to reach a valid material-determination record. What happens next depends on the substitution reason and the configured product-selection behavior.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Capture the entered product and context</h4><p>Start from what the user or interface actually entered, the Sales document type, Sales area, customer context and requested delivery date.</p></div>
-      <div><span>02</span><h4>Determine the procedure and type</h4><p>Read the procedure assigned to the Sales document type, then the determination type and its access sequence.</p></div>
-      <div><span>03</span><h4>Build the runtime key</h4><p>For each access, SAP fills the condition-table fields from the document. If a required field is empty or different, an apparently correct VB11 record will never match.</p></div>
-      <div><span>04</span><h4>Find a valid record</h4><p>Check key fields, determination type, validity and the alternatives stored in the record. Do not use today’s date as the only validity test in product-selection scenarios.</p></div>
-      <div><span>05</span><h4>Apply substitution behavior</h4><p>SAP can replace directly, present alternatives for selection, or evaluate alternatives through product-selection logic and availability.</p></div>
-      <div><span>06</span><h4>Continue with the resulting Sales item</h4><p>Pricing, ATP, item category, plant, shipping, batch and later delivery behavior must be explained from the material and item structure that actually result from substitution.</p></div>
-    </div>
+    <ul class="ecg-compact-sequence">
+      <li><h3>Capture the entered product and context</h3><p>Start from what the user or interface actually entered, the Sales document type, Sales area, customer context and requested delivery date.</p></li>
+      <li><h3>Determine the procedure and type</h3><p>Read the procedure assigned to the Sales document type, then the determination type and its access sequence.</p></li>
+      <li><h3>Build the runtime key</h3><p>For each access, SAP fills the condition-table fields from the document. If a required field is empty or different, an apparently correct VB11 record will never match.</p></li>
+      <li><h3>Find a valid record</h3><p>Check key fields, determination type, validity and the alternatives stored in the record. Do not use today’s date as the only validity test in product-selection scenarios.</p></li>
+      <li><h3>Apply substitution behavior</h3><p>SAP can replace directly, present alternatives for selection, or evaluate alternatives through product-selection logic and availability.</p></li>
+      <li><h3>Continue with the resulting Sales item</h3><p>Pricing, ATP, item category, plant, shipping, batch and later delivery behavior must be explained from the material and item structure that actually result from substitution.</p></li>
+    </ul>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>
@@ -445,14 +444,14 @@ tags:
       <h2>Before configuration, answer the operating questions.</h2>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>What business decision is being automated?</h4><p>Identifier translation, successor product, promotion, shortage protection and supply substitution have different ownership and downstream risks.</p></div>
-      <div><span>02</span><h4>Who is allowed to decide the substitute?</h4><p>The system, the order-entry user, Sales operations or supply policy? This determines whether silent, manual or availability-driven behavior is appropriate.</p></div>
-      <div><span>03</span><h4>What date controls the rule?</h4><p>Define whether the replacement follows requested delivery date, a launch date, phase-out date or another business milestone. Then test boundary dates explicitly.</p></div>
-      <div><span>04</span><h4>Can the substitute change later?</h4><p>Decide whether rescheduling or delivery may redetermine the product. If not, protect the commitment intentionally instead of assuming SAP will keep the first result.</p></div>
-      <div><span>05</span><h4>Which downstream rules follow the substitute?</h4><p>Check pricing, plant, ATP, shipping, batch, outputs, delivery and billing. A technically correct substitution can still be a bad end-to-end design.</p></div>
-      <div><span>06</span><h4>Is classic SD or aATP the real owner?</h4><p>Put the decision in one layer. Duplicate substitution logic creates conflicting answers and difficult production diagnostics.</p></div>
-    </div>
+    <ul class="ecg-compact-sequence">
+      <li><h3>What business decision is being automated?</h3><p>Identifier translation, successor product, promotion, shortage protection and supply substitution have different ownership and downstream risks.</p></li>
+      <li><h3>Who is allowed to decide the substitute?</h3><p>The system, the order-entry user, Sales operations or supply policy? This determines whether silent, manual or availability-driven behavior is appropriate.</p></li>
+      <li><h3>What date controls the rule?</h3><p>Define whether the replacement follows requested delivery date, a launch date, phase-out date or another business milestone. Then test boundary dates explicitly.</p></li>
+      <li><h3>Can the substitute change later?</h3><p>Decide whether rescheduling or delivery may redetermine the product. If not, protect the commitment intentionally instead of assuming SAP will keep the first result.</p></li>
+      <li><h3>Which downstream rules follow the substitute?</h3><p>Check pricing, plant, ATP, shipping, batch, outputs, delivery and billing. A technically correct substitution can still be a bad end-to-end design.</p></li>
+      <li><h3>Is classic SD or aATP the real owner?</h3><p>Put the decision in one layer. Duplicate substitution logic creates conflicting answers and difficult production diagnostics.</p></li>
+    </ul>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>

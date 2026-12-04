@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/business-ai/erp-agent-gateway/#knowledge",
   "url": "https://dkharlanau.github.io/labs/business-ai/erp-agent-gateway/",
-  "title": "ERP Agent Gateway Pilot — Safe AI Tool Access to Enterprise Systems",
+  "title": "Controlling access to ERP tools for AI agents",
   "description": "A vendor-neutral Enterprise AI pilot for controlled agent access to ERP data and actions through MCP, APIs, policy checks, approvals, and audit trails.",
   "language": "en",
   "author": {
@@ -56,12 +56,12 @@
     },
     {
       "type": "related_topic",
-      "title": "AI Ready — Practical AI Architecture Lab",
+      "title": "AI engineering and architecture",
       "url": "/labs/ai-ready/"
     },
     {
       "type": "integrates_with",
-      "title": "Enterprise Agent Architecture — Tools, Identity, Autonomy and Governance",
+      "title": "Enterprise AI agents, tools and permissions",
       "url": "/labs/enterprise-context/business-ai/agents/"
     },
     {
@@ -71,17 +71,17 @@
     },
     {
       "type": "related_topic",
-      "title": "Document-to-ERP AI Pilot — From PDF to Controlled Transaction",
+      "title": "From a supplier PDF to an ERP transaction",
       "url": "/labs/business-ai/document-to-erp-ai/"
     },
     {
       "type": "related_topic",
-      "title": "Open Enterprise AI Research — ERP Evidence, Safety, and Readiness",
+      "title": "Open research on AI in ERP",
       "url": "/labs/business-ai/open-research/"
     },
     {
       "type": "same_domain",
-      "title": "Business AI Glossary — Plain Language for Discovery, Architecture, Governance and Delivery",
+      "title": "Business AI glossary",
       "url": "/labs/business-ai/glossary/"
     }
   ],

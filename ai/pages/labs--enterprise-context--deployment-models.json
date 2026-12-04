@@ -49,22 +49,22 @@
   "relationships": [
     {
       "type": "parent_context",
-      "title": "Labs — SAP Enterprise, Assurance, AI, Interview and Assessment",
+      "title": "SAP and AI learning labs",
       "url": "/labs/"
     },
     {
       "type": "same_domain",
-      "title": "SAP Performance and Technical Operations — Practical S/4HANA Troubleshooting",
+      "title": "Diagnosing performance in SAP S/4HANA",
       "url": "/labs/enterprise-context/performance/"
     },
     {
       "type": "same_domain",
-      "title": "SAP S/4HANA 2025 Release Readiness Playbook",
+      "title": "Checking feature availability in SAP S/4HANA 2025",
       "url": "/labs/enterprise-context/release-readiness/"
     },
     {
       "type": "same_domain",
-      "title": "SAP Testing Strategy for S/4HANA Delivery",
+      "title": "Testing an SAP S/4HANA change",
       "url": "/labs/enterprise-context/testing/"
     },
     {
@@ -74,7 +74,7 @@
     },
     {
       "type": "same_domain",
-      "title": "FI/CO for Logistics — Enterprise Context Lab",
+      "title": "From a goods movement to an FI posting",
       "url": "/labs/enterprise-context/finance-logistics/"
     }
   ],

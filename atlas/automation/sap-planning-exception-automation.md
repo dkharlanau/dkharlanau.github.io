@@ -31,7 +31,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -48,16 +47,6 @@ sitemap: false
     <p class="note-subtitle">A conservative operating model for turning planning signals into useful review work without letting a sidecar tool silently change supply, allocation, or customer promises.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Planning exception review and fulfillment decisions</dd></div>
-      <div><dt>SAP area</dt><dd>Planning / MRP / IBP / aATP</dd></div>
-      <div><dt>Source</dt><dd><a href="https://help.sap.com/docs/SAP_INTEGRATED_BUSINESS_PLANNING/feae3cea3cc549aaa9d9de7d363a83e6/3fbecc72ba3a41fb8c867e4ee16289bd.html">SAP IBP Exception Management</a> and <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/f132c385e0234fe68ae9ff35b2da178c/cfc8aa5747c46c10e10000000a441470.html">SAP Product Allocation</a></dd></div>
-      <div><dt>Checked</dt><dd>2026-07-24 · medium confidence</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until the operating pattern receives human verification.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <h2>When to use this pattern</h2>
@@ -133,6 +122,17 @@ sitemap: false
     </ul>
     <p><strong>Confidence:</strong> medium. The SAP capability context is source-backed; the control pattern requires human review before promotion.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Planning exception review and fulfillment decisions</dd></div>
+      <div><dt>SAP area</dt><dd>Planning / MRP / IBP / aATP</dd></div>
+      <div><dt>Source</dt><dd><a href="https://help.sap.com/docs/SAP_INTEGRATED_BUSINESS_PLANNING/feae3cea3cc549aaa9d9de7d363a83e6/3fbecc72ba3a41fb8c867e4ee16289bd.html">SAP IBP Exception Management</a> and <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/f132c385e0234fe68ae9ff35b2da178c/cfc8aa5747c46c10e10000000a441470.html">SAP Product Allocation</a></dd></div>
+      <div><dt>Checked</dt><dd>2026-07-24 · medium confidence</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   {% include atlas/author-block.html %}
   {% include atlas/disclaimer.html %}

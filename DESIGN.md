@@ -4,7 +4,7 @@ Technical SEO, structured data, indexing, and discovery rules live in [`docs/SEO
 
 ## Purpose
 
-The site is the public professional space of Dzmitryi Kharlanau: a Senior SAP Consultant at EPAM Systems. It should make complex SAP operating situations easier to understand, discuss, and act on.
+The site is the public professional space of Dzmitryi Kharlanau: a Lead SAP Consultant at EPAM Systems. It should make complex SAP operating situations easier to understand, discuss, and act on.
 
 The site is not a generic knowledge directory and not a lead-generation landing page. It combines three roles in a clear order:
 
@@ -14,7 +14,7 @@ The site is not a generic knowledge directory and not a lead-generation landing 
 
 ## Positioning and voice
 
-- Use: `Senior SAP Consultant at EPAM Systems` where current professional context matters.
+- Use: `Lead SAP Consultant at EPAM Systems` where current professional context matters.
 - Use: `SAP operations · transformation · practical AI` as the compact descriptor.
 - Do not position the site as `independent consulting`.
 - Do not imply EPAM endorsement of the personal site or its materials.
@@ -37,8 +37,8 @@ Non-negotiables:
 
 ## Navigation and homepage
 
-- Primary navigation stays product-level and short (EN: Learn, Library, About, Search; locale variants keep their labels). Labs, frameworks, career material, and machine-readable work are reached from hubs, not from every screen.
-- Page-to-page HTTP(S) links open in a new browser tab by default. Same-page anchors, downloads, and non-navigation protocols keep native behavior; use `data-open-same-tab="true"` only for a deliberate component exception.
+- Primary navigation stays product-level and short (EN: Learn, Library, CV, Search; locale variants keep their labels). Labs, frameworks, career material, and machine-readable work are reached from hubs, not from every screen.
+- Internal navigation uses the current tab so Back returns readers to their place. External references may open alongside the article. Explicit link targets, downloads and fragment links keep their native behavior.
 - The homepage answers within seconds: what this is, who it is for, what to do next. Two entry routes (learn / AMS improvement), search, and a start-from-a-topic list. No competing cards, no metric strips.
 
 ## Content states and trust

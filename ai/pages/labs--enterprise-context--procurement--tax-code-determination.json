@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/enterprise-context/procurement/tax-code-determination/#knowledge",
   "url": "https://dkharlanau.github.io/labs/enterprise-context/procurement/tax-code-determination/",
-  "title": "Tax Code Determination in Purchasing & Invoice Receipt — SAP S/4HANA MM",
-  "description": "A practical SAP MM guide to tax-code determination in purchase orders and Logistics Invoice Verification, including deductible, non-deductible, zero-rate, automatic determination, testing, and FI integration.",
+  "title": "Tax code determination in SAP purchasing and invoice receipt",
+  "description": "Trace the tax code from a purchase order item to supplier invoice verification, including determination, defaults and common inconsistencies.",
   "language": "en",
   "author": {
     "id": "https://dkharlanau.github.io/#dkharlanau",
@@ -54,33 +54,33 @@
   "relationships": [
     {
       "type": "parent_context",
-      "title": "Procurement Process & Decision Map — Enterprise Context Lab",
+      "title": "SAP procurement from requisition to invoice",
       "url": "/labs/enterprise-context/procurement/"
     },
     {
       "type": "same_domain",
-      "title": "Material Valuation in Procurement — Standard Price, Moving Average Price and FI Postings",
+      "title": "SAP material valuation in procurement and FI",
       "url": "/labs/enterprise-context/procurement/material-valuation/"
     },
     {
       "type": "related_topic",
-      "title": "SAP Business Partner — Roles, CVI and Organizational Data",
+      "title": "Business Partner in SAP S/4HANA",
       "url": "/labs/enterprise-context/business-partner/"
     },
     {
-      "type": "related_topic",
-      "title": "SAP Decision Cards — Enterprise Context Lab",
+      "type": "integrates_with",
+      "title": "SAP decision cards for logistics and integration",
       "url": "/labs/enterprise-context/decisions/"
     },
     {
       "type": "related_topic",
-      "title": "Where Should Procurement Cost Ownership Live? — SAP Procurement Decision Card",
+      "title": "Who owns a purchase order’s account assignment?",
       "url": "/labs/enterprise-context/decisions/account-assignment-ownership/"
     },
     {
-      "type": "parent_context",
-      "title": "Labs — SAP Enterprise, Assurance, AI, Interview and Assessment",
-      "url": "/labs/"
+      "type": "related_topic",
+      "title": "Who Owns an Open GR/IR Balance? — SAP Procurement Decision Card",
+      "url": "/labs/enterprise-context/decisions/grir-ownership/"
     }
   ],
   "sources": [],

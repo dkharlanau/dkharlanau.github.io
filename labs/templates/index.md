@@ -22,20 +22,19 @@ tags:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Lab 05 / Operational Templates</p>
-      <h1>Follow the protocol.<br />Then use judgment.</h1>
+
+      <h1>Follow the protocol. Then use judgment.</h1>
       <p>Reusable templates for incidents, root cause analysis, process deviations, integration failures, changes, decisions, cutover, and repeatable operational work.</p>
       <a class="research-canvas__button" href="#template-library">Open the template library <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Protocol model">
-      <p>Default reasoning chain</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Impact</strong><small>What is broken?</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Evidence</strong><small>What do we know?</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Cause</strong><small>What explains it?</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Default reasoning chain</summary>
+      <div class="research-canvas__signal-line"><strong>Impact</strong><small>What is broken?</small></div>
+      <div class="research-canvas__signal-line"><strong>Evidence</strong><small>What do we know?</small></div>
+      <div class="research-canvas__signal-line"><strong>Cause</strong><small>What explains it?</small></div>
       <em>A fix is not complete until the result is validated.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal aria-label="Template rules">
@@ -66,14 +65,14 @@ tags:
   <section class="research-canvas__method" data-reveal>
     <div><p class="research-canvas__eyebrow">Common protocol</p><h2>Eight steps before closure.</h2></div>
     <ol>
-      <li><span>01</span><strong>Impact</strong><p>State the business effect, affected users or objects, severity, and time window.</p></li>
-      <li><span>02</span><strong>Expected</strong><p>Describe what should happen. Use a known-good case when possible.</p></li>
-      <li><span>03</span><strong>Evidence</strong><p>Collect document IDs, timestamps, logs, status records, payloads, screenshots, and recent changes.</p></li>
-      <li><span>04</span><strong>Scope</strong><p>Find what is affected and what is not. Scope often removes weak hypotheses quickly.</p></li>
-      <li><span>05</span><strong>Isolate</strong><p>Test process, master data, configuration, code, integration, authorization, job, and platform layers.</p></li>
-      <li><span>06</span><strong>Cause</strong><p>Build a causal chain and verify the root cause against evidence.</p></li>
-      <li><span>07</span><strong>Action</strong><p>Separate containment, correction, prevention, owner, risk, and rollback.</p></li>
-      <li><span>08</span><strong>Validate</strong><p>Prove the business outcome, record evidence, and define what will show a recurrence.</p></li>
+      <li><strong>Impact</strong><p>State the business effect, affected users or objects, severity, and time window.</p></li>
+      <li><strong>Expected</strong><p>Describe what should happen. Use a known-good case when possible.</p></li>
+      <li><strong>Evidence</strong><p>Collect document IDs, timestamps, logs, status records, payloads, screenshots, and recent changes.</p></li>
+      <li><strong>Scope</strong><p>Find what is affected and what is not. Scope often removes weak hypotheses quickly.</p></li>
+      <li><strong>Isolate</strong><p>Test process, master data, configuration, code, integration, authorization, job, and platform layers.</p></li>
+      <li><strong>Cause</strong><p>Build a causal chain and verify the root cause against evidence.</p></li>
+      <li><strong>Action</strong><p>Separate containment, correction, prevention, owner, risk, and rollback.</p></li>
+      <li><strong>Validate</strong><p>Prove the business outcome, record evidence, and define what will show a recurrence.</p></li>
     </ol>
   </section>
 
@@ -370,11 +369,11 @@ For every activity record: **sequence, owner, planned time, dependency, evidence
   <section class="research-canvas__method" data-reveal>
     <div><p class="research-canvas__eyebrow">Lead answer pattern</p><h2>Make the reasoning visible.</h2></div>
     <ol>
-      <li><span>01</span><strong>Impact</strong><p>Start with the business problem and scope.</p></li>
-      <li><span>02</span><strong>Evidence</strong><p>Show what you would inspect before changing anything.</p></li>
-      <li><span>03</span><strong>Isolation</strong><p>Explain how you separate process, data, configuration, code, integration, and platform causes.</p></li>
-      <li><span>04</span><strong>Action</strong><p>Separate recovery from permanent correction and prevention.</p></li>
-      <li><span>05</span><strong>Validation</strong><p>Close with business proof, monitoring, and ownership.</p></li>
+      <li><strong>Impact</strong><p>Start with the business problem and scope.</p></li>
+      <li><strong>Evidence</strong><p>Show what you would inspect before changing anything.</p></li>
+      <li><strong>Isolation</strong><p>Explain how you separate process, data, configuration, code, integration, and platform causes.</p></li>
+      <li><strong>Action</strong><p>Separate recovery from permanent correction and prevention.</p></li>
+      <li><strong>Validation</strong><p>Close with business proof, monitoring, and ownership.</p></li>
     </ol>
   </section>
 

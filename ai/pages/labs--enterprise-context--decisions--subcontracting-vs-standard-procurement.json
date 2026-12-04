@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/enterprise-context/decisions/subcontracting-vs-standard-procurement/#knowledge",
   "url": "https://dkharlanau.github.io/labs/enterprise-context/decisions/subcontracting-vs-standard-procurement/",
-  "title": "Subcontracting or Standard External Procurement? — SAP Procurement Decision Card",
+  "title": "When does a purchase order need subcontracting?",
   "description": "A SAP Lead decision model for choosing subcontracting versus standard external procurement based on component ownership, supplier execution, stock, and reconciliation.",
   "language": "en",
   "author": {
@@ -51,17 +51,17 @@
   "relationships": [
     {
       "type": "parent_context",
-      "title": "SAP Decision Cards — Enterprise Context Lab",
+      "title": "SAP decision cards for logistics and integration",
       "url": "/labs/enterprise-context/decisions/"
     },
     {
       "type": "same_domain",
-      "title": "Where Should Supplier Selection Logic Live? — SAP Procurement Decision Card",
+      "title": "Who owns supplier selection in SAP procurement?",
       "url": "/labs/enterprise-context/decisions/source-selection-ownership/"
     },
     {
       "type": "same_domain",
-      "title": "Where Should Procurement Cost Ownership Live? — SAP Procurement Decision Card",
+      "title": "Who owns a purchase order’s account assignment?",
       "url": "/labs/enterprise-context/decisions/account-assignment-ownership/"
     },
     {
@@ -76,7 +76,7 @@
     },
     {
       "type": "same_domain",
-      "title": "What Can Break After a Purchase Order Change? — SAP Procurement Decision Card",
+      "title": "What changes downstream when a purchase order changes?",
       "url": "/labs/enterprise-context/decisions/po-change-impact/"
     }
   ],

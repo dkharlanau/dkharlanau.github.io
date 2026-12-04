@@ -24,20 +24,19 @@ tags:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">MDG / Ownership and Federation</p>
+
       <h1>Central system does not mean central ownership of every field.</h1>
       <p>{{ topic.summary }}</p>
       <a class="research-canvas__button" href="#owners">Map the owners <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Ownership memory">
-      <p>Ownership model</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Core</strong><small>Shared identity</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Application</strong><small>Business-specific attributes</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Orchestrate</strong><small>One controlled object</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Ownership model</summary>
+      <div class="research-canvas__signal-line"><strong>Core</strong><small>Shared identity</small></div>
+      <div class="research-canvas__signal-line"><strong>Application</strong><small>Business-specific attributes</small></div>
+      <div class="research-canvas__signal-line"><strong>Orchestrate</strong><small>One controlled object</small></div>
       <em>{{ topic.memory_model.phrase }}</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -54,7 +53,7 @@ tags:
     </header>
     <div class="research-route-list">
       {% for concept in topic.concepts %}
-      <a href="#layers"><span>{{ forloop.index }}</span><strong>{{ concept.title }}</strong><small>{{ concept.definition }}{% if concept.current_boundary %} <b>Boundary:</b> {{ concept.current_boundary }}{% endif %}</small><i class="material-symbols-outlined" aria-hidden="true">person_check</i></a>
+      <a href="#layers"><strong>{{ concept.title }}</strong><small>{{ concept.definition }}{% if concept.current_boundary %} <b>Boundary:</b> {{ concept.current_boundary }}{% endif %}</small><i class="material-symbols-outlined" aria-hidden="true">person_check</i></a>
       {% endfor %}
     </div>
   </section>
@@ -66,7 +65,7 @@ tags:
     </header>
     <div class="research-route-list">
       {% for layer in topic.ownership_layers %}
-      <a href="#bp-example"><span>{{ forloop.index }}</span><strong>{{ layer.layer }}</strong><small><b>{{ layer.question }}</b> {{ layer.examples | join: ", " }}. <b>Pattern:</b> {{ layer.owner_pattern }}</small><i class="material-symbols-outlined" aria-hidden="true">layers</i></a>
+      <a href="#bp-example"><strong>{{ layer.layer }}</strong><small><b>{{ layer.question }}</b> {{ layer.examples | join: ", " }}. <b>Pattern:</b> {{ layer.owner_pattern }}</small><i class="material-symbols-outlined" aria-hidden="true">layers</i></a>
       {% endfor %}
     </div>
   </section>
@@ -92,7 +91,7 @@ tags:
     </header>
     <div class="research-route-list">
       {% for step in topic.federation_flow %}
-      <a href="#anti-patterns"><span>{{ step.order }}</span><strong>{{ step.title }}</strong><small><b>Owner:</b> {{ step.owner }}. {{ step.result }}</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
+      <a href="#anti-patterns"><span>{{ step.order }}</span><strong>{{ step.title }}</strong><small><b>Owner:</b> {{ step.owner }}. {{ step.result }}</small></a>
       {% endfor %}
     </div>
   </section>

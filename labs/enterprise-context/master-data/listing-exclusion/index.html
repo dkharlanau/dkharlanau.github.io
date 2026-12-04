@@ -26,19 +26,18 @@ tags:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">SAP Sales / Master Data / MD.SD.LISTEXCL</p>
+
       <h1>Material Listing / Exclusion</h1>
       <p>Listing and exclusion control whether a customer is allowed to order a product. A listing is restrictive in a positive way: only listed products are allowed for the relevant context. An exclusion blocks specific products. Both act before downstream fulfillment can proceed normally.</p>
       <a class="research-canvas__button" href="#runtime">Follow the runtime path <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal">
-      <p>Object profile</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>MD.SD.LISTEXCL</strong><small>Catalogue ID</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>condition record</strong><small>Data class</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Object reference</summary>
+      <div class="research-canvas__signal-line"><strong>MD.SD.LISTEXCL</strong><small>Catalogue ID</small></div>
+      <div class="research-canvas__signal-line"><strong>condition record</strong><small>Data class</small></div>
       <em>Listing/exclusion type, customer/partner context, product and validity.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__inventory" data-reveal>
@@ -82,12 +81,12 @@ tags:
       <h2>The check asks whether this customer may buy this product in this context.</h2>
       <p>During order entry the configured procedure controls which listing or exclusion rules are evaluated. Exclusion is a negative rule: a matching record can block the product. Listing is a positive rule: the product must belong to the allowed set for the relevant key and validity.</p>
     </header>
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Name the gate</h4><p>Establish whether the business uses listing, exclusion, or both. They answer opposite eligibility questions.</p></div>
-      <div><span>02</span><h4>Follow the active procedure</h4><p>Confirm which condition types and accesses are evaluated for this Sales context instead of searching every maintained record.</p></div>
-      <div><span>03</span><h4>Build the runtime key</h4><p>Use the actual customer or partner context, product, date, and configured key fields. A record for a different key or validity does not control this item.</p></div>
-      <div><span>04</span><h4>Prove the eligibility result</h4><p>For exclusion, prove the blocking match. For listing, prove whether an allowed match exists. Then explain the order reaction from that result.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Name the gate</h3><p>Establish whether the business uses listing, exclusion, or both. They answer opposite eligibility questions.</p></li>
+      <li><h3>Follow the active procedure</h3><p>Confirm which condition types and accesses are evaluated for this Sales context instead of searching every maintained record.</p></li>
+      <li><h3>Build the runtime key</h3><p>Use the actual customer or partner context, product, date, and configured key fields. A record for a different key or validity does not control this item.</p></li>
+      <li><h3>Prove the eligibility result</h3><p>For exclusion, prove the blocking match. For listing, prove whether an allowed match exists. Then explain the order reaction from that result.</p></li>
+    </ol>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>

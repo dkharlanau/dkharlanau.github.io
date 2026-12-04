@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/enterprise-context/quality-management/#knowledge",
   "url": "https://dkharlanau.github.io/labs/enterprise-context/quality-management/",
-  "title": "Quality Management — Enterprise Context Lab",
-  "description": "A practical SAP S/4HANA Quality Management map from inspection trigger and lot creation through results, usage decision, stock disposition, corrective action, and customer quality evidence.",
+  "title": "Inspection lots and usage decisions in SAP QM",
+  "description": "Follow an inspection lot from creation to results, usage decision and stock posting. Trace the point where a quality hold affects logistics.",
   "language": "en",
   "author": {
     "id": "https://dkharlanau.github.io/#dkharlanau",
@@ -51,33 +51,33 @@
   "relationships": [
     {
       "type": "related_topic",
-      "title": "FI/CO for Logistics — Enterprise Context Lab",
+      "title": "From a goods movement to an FI posting",
       "url": "/labs/enterprise-context/finance-logistics/"
     },
     {
       "type": "related_topic",
-      "title": "Sales Order Decision Map — Enterprise Context Lab",
+      "title": "How an SAP sales order is processed",
       "url": "/labs/enterprise-context/sales-order/"
     },
     {
       "type": "related_topic",
-      "title": "SAP AIF — Monitoring, Error Handling and Reprocessing",
+      "title": "Monitoring and reprocessing SAP AIF messages",
       "url": "/labs/enterprise-context/aif/"
     },
     {
       "type": "integrates_with",
-      "title": "SAP DRF — Data Replication Framework",
+      "title": "Replicating SAP master data with DRF",
       "url": "/labs/enterprise-context/integrations/drf/"
     },
     {
       "type": "parent_context",
-      "title": "Labs — SAP Enterprise, Assurance, AI, Interview and Assessment",
+      "title": "SAP and AI learning labs",
       "url": "/labs/"
     },
     {
       "type": "integrates_with",
-      "title": "SAP EWM — Warehouse Execution, Objects and Integration Boundaries",
-      "url": "/labs/enterprise-context/ewm/"
+      "title": "SAP decision cards for logistics and integration",
+      "url": "/labs/enterprise-context/decisions/"
     }
   ],
   "sources": [

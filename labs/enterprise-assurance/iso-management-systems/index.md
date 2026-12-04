@@ -30,20 +30,19 @@ tags:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">ISO / management systems</p>
+
       <h1>A certificate describes a management system, not your whole risk.</h1>
       <p>ISO management-system certification can be strong evidence that an organization has defined and audited ways of managing a particular area. The useful question is not simply “is the vendor ISO certified?” It is which management system was assessed, whose operations are in scope, and whether that scope matches the service and risk we care about.</p>
       <a class="research-canvas__button" href="#management-systems">Read the management-system map <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="ISO assurance model">
-      <p>Read evidence in this order</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>System</strong><small>What is being managed?</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Scope</strong><small>Which entity and operations?</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Fit</strong><small>What does the decision still need?</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Read evidence in this order</summary>
+      <div class="research-canvas__signal-line"><strong>System</strong><small>What is being managed?</small></div>
+      <div class="research-canvas__signal-line"><strong>Scope</strong><small>Which entity and operations?</small></div>
+      <div class="research-canvas__signal-line"><strong>Fit</strong><small>What does the decision still need?</small></div>
       <em>Reviewed 23 Sep 2026 · draft learning material</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -148,8 +147,8 @@ tags:
     <p>A managed SAP service may need quality and service-management evidence, an SAP cloud service may need information-security and continuity evidence, and an AI service may add AI-management evidence. None of those combinations is automatic. The service boundary, data, business criticality, regulatory context and customer responsibilities determine what evidence is proportionate.</p>
     <p>That is why ISO certification is most useful as one part of an assurance chain. The next step is to connect it to the exact provider service and to the controls that remain with us.</p>
     <div class="research-route-list">
-      <a href="/labs/enterprise-assurance/vendor-due-diligence/"><span>NEXT</span><strong>Vendor due diligence</strong><small>Turn provider evidence into a service-specific risk decision.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/labs/enterprise-assurance/service-organization-reports/"><span>REPORTS</span><strong>SOC and ISAE reports</strong><small>Understand control reports, periods, exceptions and customer responsibilities.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
+      <a href="/labs/enterprise-assurance/vendor-due-diligence/"><span>NEXT</span><strong>Vendor due diligence</strong><small>Turn provider evidence into a service-specific risk decision.</small></a>
+      <a href="/labs/enterprise-assurance/service-organization-reports/"><span>REPORTS</span><strong>SOC and ISAE reports</strong><small>Understand control reports, periods, exceptions and customer responsibilities.</small></a>
     </div>
   </section>
 

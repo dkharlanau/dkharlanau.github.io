@@ -19,27 +19,26 @@ tags: [sap, mdg, extensibility, rap, abap-cloud, clean-core, architecture]
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">MDG / extension decisions</p>
+
       <h1>Extend the governed object, not every nearby requirement.</h1>
       <p>Use configuration first. Then choose a released field, logic, node, or service extension. If the responsibility is no longer master-data governance, keep it side-by-side.</p>
       <a class="research-canvas__button" href="#matrix">Open the decision matrix <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal">
-      <p>Extension order</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Config</strong><small>No code if possible</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Extend</strong><small>Released points only</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Separate</strong><small>Side-by-side when needed</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Extension order</summary>
+      <div class="research-canvas__signal-line"><strong>Config</strong><small>No code if possible</small></div>
+      <div class="research-canvas__signal-line"><strong>Extend</strong><small>Released points only</small></div>
+      <div class="research-canvas__signal-line"><strong>Separate</strong><small>Side-by-side when needed</small></div>
       <em>{{ topic.memory_model.extension_phrase }}</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
     <span class="material-symbols-outlined" aria-hidden="true">extension</span>
     <p><strong>Cloud-ready rule:</strong> RAP extensibility is opt-in. Data model, behavior, nodes, and service exposure must be explicitly enabled by the business-object provider.</p>
     <p><strong>Architecture rule:</strong> a technical extension point does not prove that the requirement belongs inside MDG.</p>
-    <a href="/labs/enterprise-context/mdg/architecture/">See the full solution architecture <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/enterprise-context/mdg/architecture/">See the full solution architecture</a>
   </section>
 
   <section class="research-canvas__inventory" id="matrix" data-reveal>
@@ -73,7 +72,7 @@ tags: [sap, mdg, extensibility, rap, abap-cloud, clean-core, architecture]
   <section class="research-canvas__boundary" data-reveal>
     <span class="material-symbols-outlined" aria-hidden="true">psychology</span>
     <p><strong>Assessment answer:</strong> {{ topic.lead_assessment_patterns[1].answer }}</p>
-    <a href="/labs/enterprise-context/mdg/interfaces/">Return to object contracts <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/enterprise-context/mdg/interfaces/">Return to object contracts</a>
   </section>
 
   <div class="research-canvas__support" data-reveal>

@@ -30,10 +30,10 @@ tags:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">SAP Procurement / Business Partner / FI-AP</p>
-      <h1>Supplier master data connects identity,<br />purchasing, and accounting.</h1>
+
+      <h1>Supplier master data connects identity, purchasing, and accounting.</h1>
       <p>In SAP S/4HANA, the Business Partner is the leading object. Procurement then needs the correct supplier roles and organizational views. A supplier can exist globally and still be unusable for a purchase order, invoice, or payment because one required view is missing.</p>
       <a class="research-canvas__button" href="#procurement-master-data-map">Start with the object map <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
@@ -118,11 +118,11 @@ tags:
 
     <div class="ecg-diagnostic">
       <div>
-        <h4>Typical failure</h4>
+        <h3>Typical failure</h3>
         <p>The BP exists and looks correct, but the purchasing organization view is missing. The user can find the partner but cannot use it correctly in purchasing.</p>
       </div>
       <div>
-        <h4>Another failure</h4>
+        <h3>Another failure</h3>
         <p>The supplier is extended for purchasing but not for the required company code. A PO may be possible while invoice/payment processing fails later.</p>
       </div>
     </div>
@@ -135,12 +135,12 @@ tags:
       <p>SAP S/4HANA uses Customer/Vendor Integration to synchronize Business Partner data with the technical customer and supplier account structures used by applications such as Financial Accounting.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Choose BP grouping</h4><p>The grouping controls BP number assignment and is mapped to the relevant customer/supplier account-group design.</p></div>
-      <div><span>02</span><h4>Add supplier role</h4><p>Add the FI and/or purchasing supplier role required by the business process.</p></div>
-      <div><span>03</span><h4>Maintain organizational views</h4><p>Extend the supplier to the company code and purchasing organization that will use it.</p></div>
-      <div><span>04</span><h4>CVI synchronizes</h4><p>Configured mappings keep the BP and technical supplier account representation consistent.</p></div>
-    </div>
+    <ul class="ecg-compact-sequence">
+      <li><h3>Choose BP grouping</h3><p>The grouping controls BP number assignment and is mapped to the relevant customer/supplier account-group design.</p></li>
+      <li><h3>Add supplier role</h3><p>Add the FI and/or purchasing supplier role required by the business process.</p></li>
+      <li><h3>Maintain organizational views</h3><p>Extend the supplier to the company code and purchasing organization that will use it.</p></li>
+      <li><h3>CVI synchronizes</h3><p>Configured mappings keep the BP and technical supplier account representation consistent.</p></li>
+    </ul>
 
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">warning</span>
@@ -149,11 +149,11 @@ tags:
 
     <div class="ecg-diagnostic">
       <div>
-        <h4>Configuration objects to remember</h4>
+        <h3>Configuration objects to remember</h3>
         <p>BP grouping and number range · supplier account group and number range · CVI mapping and synchronization settings · field-control compatibility.</p>
       </div>
       <div>
-        <h4>Lead diagnosis</h4>
+        <h3>Lead diagnosis</h3>
         <p>If synchronization fails, check the first inconsistent field or mapping. Do not solve a CVI problem by creating a duplicate supplier identity.</p>
       </div>
     </div>
@@ -249,14 +249,14 @@ tags:
     <h3>Partner determination configuration chain</h3>
     <p>To understand why a partner is or is not determined, follow the configuration chain instead of checking only the supplier master.</p>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Define the partner role</h4><p>Define or use the required purchasing partner function. The <strong>Unique</strong> indicator controls whether only one partner can be maintained for this function at an organizational level. Without it, several partners can be available and one of them can be marked as the default.</p></div>
-      <div><span>02</span><h4>Allow the role for the account group</h4><p>The account group of the alternative partner must allow that partner function. This controls which types of suppliers may perform which roles.</p></div>
-      <div><span>03</span><h4>Supplier partner schema</h4><p>A supplier partner schema defines which partner functions are valid in the supplier master. For each role, it can require the function or prevent changes after entry. Assigning this schema to an account group is optional; if a schema is assigned, the entered partner must be allowed by it.</p></div>
-      <div><span>04</span><h4>Purchasing-document partner schema</h4><p>If partners from the supplier master must be proposed into a purchasing document, the relevant document type needs a partner schema that contains these roles.</p></div>
-      <div><span>05</span><h4>Maintain the actual partner</h4><p>Maintain the alternative Business Partner at the correct purchasing organization, plant and/or supplier sub-range level.</p></div>
-      <div><span>06</span><h4>Prove the document result</h4><p>Create the purchasing document and check the partners that were actually determined. The document result is the runtime evidence.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Define the partner role</h3><p>Define or use the required purchasing partner function. The <strong>Unique</strong> indicator controls whether only one partner can be maintained for this function at an organizational level. Without it, several partners can be available and one of them can be marked as the default.</p></li>
+      <li><h3>Allow the role for the account group</h3><p>The account group of the alternative partner must allow that partner function. This controls which types of suppliers may perform which roles.</p></li>
+      <li><h3>Supplier partner schema</h3><p>A supplier partner schema defines which partner functions are valid in the supplier master. For each role, it can require the function or prevent changes after entry. Assigning this schema to an account group is optional; if a schema is assigned, the entered partner must be allowed by it.</p></li>
+      <li><h3>Purchasing-document partner schema</h3><p>If partners from the supplier master must be proposed into a purchasing document, the relevant document type needs a partner schema that contains these roles.</p></li>
+      <li><h3>Maintain the actual partner</h3><p>Maintain the alternative Business Partner at the correct purchasing organization, plant and/or supplier sub-range level.</p></li>
+      <li><h3>Prove the document result</h3><p>Create the purchasing document and check the partners that were actually determined. The document result is the runtime evidence.</p></li>
+    </ol>
 
     <div class="table-scroll study-table" tabindex="0" role="region" aria-label="Partner schema control indicators in purchasing">
       <table class="study-table__table">
@@ -272,11 +272,11 @@ tags:
 
     <div class="ecg-diagnostic">
       <div>
-        <h4>Single plant / sub-range</h4>
+        <h3>Single plant / sub-range</h3>
         <p>With determination at the end, SAP can check whether all PO items use the same plant or supplier sub-range and then use the partner maintained at that more specific level.</p>
       </div>
       <div>
-        <h4>Several plants in one PO</h4>
+        <h3>Several plants in one PO</h3>
         <p>If PO items use different plants, partner determination falls back to purchasing-organization level. A header partner cannot represent several conflicting plant-specific partners at the same time.</p>
       </div>
     </div>
@@ -358,11 +358,11 @@ tags:
 
     <div class="ecg-diagnostic">
       <div>
-        <h4>Good use</h4>
+        <h3>Good use</h3>
         <p>Low-frequency, low-reuse supplier where the business accepts controlled document-level maintenance.</p>
       </div>
       <div>
-        <h4>Governance risk</h4>
+        <h3>Governance risk</h3>
         <p>Overuse reduces supplier-level history, analytics and controls. Repeated suppliers should normally move to governed permanent master data.</p>
       </div>
     </div>
@@ -375,12 +375,12 @@ tags:
       <p>Procurement documents combine supplier, material, relationship data and configuration. A wrong PO value is not automatically a supplier-master problem.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Supplier selected</h4><p>Supplier identity, purchasing organization view, address and partner context become available.</p></div>
-      <div><span>02</span><h4>Material selected</h4><p>Material description, units, material group, purchasing text and plant-dependent controls can be proposed.</p></div>
-      <div><span>03</span><h4>Relationship found</h4><p>A valid Purchasing Info Record can provide supplier-material-specific conditions and logistics data.</p></div>
-      <div><span>04</span><h4>PO owns the result</h4><p>The purchasing document stores the final values that were determined, proposed or entered for this transaction.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Supplier selected</h3><p>Supplier identity, purchasing organization view, address and partner context become available.</p></li>
+      <li><h3>Material selected</h3><p>Material description, units, material group, purchasing text and plant-dependent controls can be proposed.</p></li>
+      <li><h3>Relationship found</h3><p>A valid Purchasing Info Record can provide supplier-material-specific conditions and logistics data.</p></li>
+      <li><h3>PO owns the result</h3><p>The purchasing document stores the final values that were determined, proposed or entered for this transaction.</p></li>
+    </ol>
 
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">troubleshoot</span>
@@ -395,14 +395,14 @@ tags:
       <p>The exact UI differs by deployment and app, but the logical data model stays the same.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Identity</h4><p>Create or reuse the correct Business Partner. Check duplicates before creating a new legal identity.</p></div>
-      <div><span>02</span><h4>Grouping</h4><p>Select the BP grouping and verify number-range/CVI mapping to the intended supplier account group.</p></div>
-      <div><span>03</span><h4>FI role</h4><p>Add FLVN00 when AP processing is required and maintain company-code data including the reconciliation account.</p></div>
-      <div><span>04</span><h4>Purchasing role</h4><p>Add FLVN01 and extend to the required purchasing organization with purchasing defaults and partner functions.</p></div>
-      <div><span>05</span><h4>Relationship data</h4><p>Create Purchasing Info Record, source list or quota data only when the business process requires those more specific sourcing objects.</p></div>
-      <div><span>06</span><h4>Test end to end</h4><p>Create a PO, verify defaults and partners, then prove goods receipt, invoice receipt and AP posting behavior.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Identity</h3><p>Create or reuse the correct Business Partner. Check duplicates before creating a new legal identity.</p></li>
+      <li><h3>Grouping</h3><p>Select the BP grouping and verify number-range/CVI mapping to the intended supplier account group.</p></li>
+      <li><h3>FI role</h3><p>Add FLVN00 when AP processing is required and maintain company-code data including the reconciliation account.</p></li>
+      <li><h3>Purchasing role</h3><p>Add FLVN01 and extend to the required purchasing organization with purchasing defaults and partner functions.</p></li>
+      <li><h3>Relationship data</h3><p>Create Purchasing Info Record, source list or quota data only when the business process requires those more specific sourcing objects.</p></li>
+      <li><h3>Test end to end</h3><p>Create a PO, verify defaults and partners, then prove goods receipt, invoice receipt and AP posting behavior.</p></li>
+    </ol>
   </section>
 
   <section class="research-canvas__inventory" id="assessment-recall" data-reveal>
@@ -419,11 +419,11 @@ tags:
 
     <div class="ecg-diagnostic">
       <div>
-        <h4>If a PO cannot use a supplier</h4>
+        <h3>If a PO cannot use a supplier</h3>
         <p>Check BP identity → supplier role → purchasing organization extension → purchasing block/status → source-of-supply restrictions.</p>
       </div>
       <div>
-        <h4>If invoice posting fails</h4>
+        <h3>If invoice posting fails</h3>
         <p>Check invoicing party → company-code extension → reconciliation account → payment/tax/accounting data → document-specific invoice settings.</p>
       </div>
     </div>

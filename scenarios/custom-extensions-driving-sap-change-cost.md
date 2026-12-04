@@ -3,7 +3,7 @@ layout: default
 title: "When SAP custom extensions make change slower and more expensive"
 description: "A landscape full of inherited enhancements, sidecar apps, and local exceptions can make every SAP release slower, riskier, and more costly."
 permalink: /scenarios/custom-extensions-driving-sap-change-cost/
-last_modified_at: 2026-07-25
+last_modified_at: 2026-12-03
 scenario_cluster: Management & Architecture Decisions
 domain: SAP architecture
 subdomain: Extension portfolio and clean core
@@ -28,7 +28,6 @@ related:
 robots: index,follow
 sitemap: true
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -45,17 +44,10 @@ sitemap: true
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Cross-process operations</dd></div>
-      <div><dt>SAP area</dt><dd>SAP extensibility / clean core / custom development</dd></div>
-      <div><dt>Indexing</dt><dd>Indexed after review against public SAP and architecture guidance.</dd></div>
-    </dl>
-  </aside>
-
   <div class="note-body">
     <h2>Business pain</h2>
     <p>Each release planning cycle starts with uncertainty. Nobody knows which custom reports, exits, sidecar apps, enhancement spots, workflow add-ons, or mapping rules will be affected. The programme wants faster change, but every change now requires extra testing, cross-team review, and post-go-live support. Management begins to ask which custom developments should be removed, retained, or rebuilt, but the organisation lacks a disciplined way to decide.</p>
+    <p>Pick one extension affected by a recent upgrade. Record the SAP object it depends on, who owns its tests and the change needed to keep it working. Compare the findings with the supported extension options for the edition. <a href="https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/clean-core-extensibility-and-abap-based-extensions">Clean Core Extensibility and ABAP-Based Extensions</a>.</p>
 
     <h2>Process context</h2>
     <p>Custom logic enters an SAP landscape for many reasons: local market requirements, gaps in historic standard capability, urgent operational workarounds, or differentiation. Over time those reasons blur. The system remembers the code. The organisation forgets the decision. That is why extension complexity often surfaces during upgrades, carve-outs, S/4 transformations, or provider transitions rather than during the original build.</p>
@@ -126,6 +118,15 @@ sitemap: true
     <h2>Verification status and limitations</h2>
     <p>This scenario is a public-safe decision pattern. Specific extension objects, SAP product capabilities, and lifecycle economics vary by release, industry solution, and programme history. Validate object inventories and technical dependencies in your own landscape before acting.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Cross-process operations</dd></div>
+      <div><dt>SAP area</dt><dd>SAP extensibility / clean core / custom development</dd></div>
+    </dl>
+    </details>
+  </aside>
 </article>
 
 {% include atlas/author-block.html %}

@@ -27,8 +27,8 @@ related:
   - /atlas/sap/fiori-ui5/
 robots: noindex,follow
 sitemap: false
+last_modified_at: 2026-12-03
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -46,17 +46,10 @@ sitemap: false
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Application development</dd></div>
-      <div><dt>SAP area</dt><dd>CAP</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until technology claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
-
   <div class="note-body">
     <h2>CAP starts from the domain model</h2>
     <p>SAP Cloud Application Programming Model (CAP) is a framework and set of conventions for building enterprise cloud applications. Its central idea is to describe the domain and services declaratively, then let the runtime handle much of the repetitive application plumbing. CAP supports Node.js and Java runtimes, while Core Data Services (CDS) provides the common modeling language for data structures and service definitions.</p>
+    <p>Decide the scope of the extension before modelling its service. For a supplier portal, distinguish the onboarding data the portal owns from fields that it reads from the ERP.</p>
 
     <p>That makes CAP different from a simple web framework. We do not begin only with HTTP routes and database calls. We define entities, relationships, services, annotations, and behavior around a business model. The runtime can then expose services and apply common enterprise concerns around them.</p>
 
@@ -94,6 +87,15 @@ sitemap: false
     <h2>Verification limitations</h2>
     <p>CAP evolves frequently. Supported runtimes, adapters, persistence options, plugins, and deployment patterns should be checked against the current CAP documentation for the application version in use.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Application development</dd></div>
+      <div><dt>SAP area</dt><dd>CAP</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

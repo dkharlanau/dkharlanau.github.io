@@ -26,8 +26,8 @@ related:
   - /atlas/sap/cds-views/
 robots: noindex,follow
 sitemap: false
+last_modified_at: 2026-12-03
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -45,16 +45,9 @@ sitemap: false
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Reporting and analytics</dd></div>
-      <div><dt>SAP area</dt><dd>Embedded analytics / Datasphere</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until domain claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
-
   <div class="note-body">
     <p>SAP analytics is easier to understand when we separate three questions: <strong>where the data is processed, where business meaning is modeled, and where people consume the result</strong>. SAP S/4HANA can answer operational questions close to the transaction. SAP Datasphere can combine and model data across sources. SAP Analytics Cloud can provide stories, analytical applications, and planning experiences on top of supported data sources. These products overlap at the edges, but they are not one interchangeable analytics stack.</p>
+    <p>Set the reporting scope with one question. Does the warehouse supervisor need today’s open deliveries in the transaction system, or a historical trend joined to carrier data?</p>
 
     <h2>Embedded analytics starts close to the transaction</h2>
     <p>In SAP S/4HANA, embedded analytics uses the application data and semantic models available in the ABAP stack. CDS-based virtual data models can describe dimensions, measures, associations, and analytical queries without first copying every operational dataset into a separate warehouse. This is a strong fit for questions that should reflect the current state of an operational process: open sales orders, purchasing activity, inventory, or financial positions.</p>
@@ -87,6 +80,15 @@ sitemap: false
     <h2>Verification limitations</h2>
     <p>Available CDS content, Datasphere connection types, SAC connection modes, and product capabilities depend on the exact SAP product, edition, tenant, and release. Verify the supported source and consumption path before treating this landscape model as a solution design.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Reporting and analytics</dd></div>
+      <div><dt>SAP area</dt><dd>Embedded analytics / Datasphere</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

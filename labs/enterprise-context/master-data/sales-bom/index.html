@@ -29,21 +29,20 @@ tags:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">SAP Sales / Master Data / MD.SD.BOM</p>
+
       <h1>Sales BOM: structure is only half of the design</h1>
       <p>A Sales BOM lets one sellable header product represent a structure of components in a sales document. The BOM answers which components belong to the product. Sales configuration decides which level carries price, availability, delivery, billing and requirements.</p>
       <p>This distinction is the key to both implementation and troubleshooting. A correct BOM can still behave incorrectly in Sales, and a correct item-category design cannot repair a BOM that selected the wrong structure.</p>
       <a class="research-canvas__button" href="#runtime">Follow the runtime path <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal">
-      <p>Object profile</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Structure</strong><small>BOM header + components</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Explosion</strong><small>Usage + application + scope</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Behavior</strong><small>Item + schedule-line control</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Object reference</summary>
+      <div class="research-canvas__signal-line"><strong>Structure</strong><small>BOM header + components</small></div>
+      <div class="research-canvas__signal-line"><strong>Explosion</strong><small>Usage + application + scope</small></div>
+      <div class="research-canvas__signal-line"><strong>Behavior</strong><small>Item + schedule-line control</small></div>
       <em>First prove what exploded. Then prove which level owns the business process.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__inventory" data-reveal>
@@ -85,15 +84,15 @@ tags:
       <p>The exact UI depends on deployment. The transaction codes below are useful classic S/4HANA on-premise or private-edition references; do not assume the same maintenance path in Public Cloud.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Choose the business model</h4><p>Decide whether the customer buys one assembled product, a kit of separate components, or a hybrid where pricing and logistics live at different levels. This decision comes before the SAP codes.</p></div>
-      <div><span>02</span><h4>Maintain the header material</h4><p>Set the Sales item category group that represents the intended processing model. Classic examples are <code>ERLA</code> for header-level processing and <code>LUMF</code> for component-level processing.</p></div>
-      <div><span>03</span><h4>Create the material BOM</h4><p>In classic GUI, <code>CS01</code> creates the material BOM. Maintain material, plant where relevant, BOM usage, validity, alternative BOM, components and quantities. Standard Sales BOM examples commonly use BOM usage <code>5</code>.</p></div>
-      <div><span>04</span><h4>Check item-category determination</h4><p>In classic SD, item categories are defined in <code>VOV7</code> and determined through <code>VOV4</code>. For subitems, the higher-level item category is an important determination input.</p></div>
-      <div><span>05</span><h4>Enable the required structure scope</h4><p>The main item category must allow the required BOM or configuration structure. Do not memorize one structure-scope code as universal: the relevant value depends on the scenario and release.</p></div>
-      <div><span>06</span><h4>Add variant-configuration controls when needed</h4><p>For configurable materials, the configuration profile adds another control plane: process type, single- or multi-level explosion, BOM application and filters. A standard Sales Order SET profile commonly uses Sales Order processing and application <code>SD01</code>.</p></div>
-      <div><span>07</span><h4>Prove the result in a sales order</h4><p>Enter the header product and inspect the hierarchy, selected item categories, schedule lines, pricing, confirmations and delivery relevance. The document result is the proof that the configuration chain works together.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Choose the business model</h3><p>Decide whether the customer buys one assembled product, a kit of separate components, or a hybrid where pricing and logistics live at different levels. This decision comes before the SAP codes.</p></li>
+      <li><h3>Maintain the header material</h3><p>Set the Sales item category group that represents the intended processing model. Classic examples are <code>ERLA</code> for header-level processing and <code>LUMF</code> for component-level processing.</p></li>
+      <li><h3>Create the material BOM</h3><p>In classic GUI, <code>CS01</code> creates the material BOM. Maintain material, plant where relevant, BOM usage, validity, alternative BOM, components and quantities. Standard Sales BOM examples commonly use BOM usage <code>5</code>.</p></li>
+      <li><h3>Check item-category determination</h3><p>In classic SD, item categories are defined in <code>VOV7</code> and determined through <code>VOV4</code>. For subitems, the higher-level item category is an important determination input.</p></li>
+      <li><h3>Enable the required structure scope</h3><p>The main item category must allow the required BOM or configuration structure. Do not memorize one structure-scope code as universal: the relevant value depends on the scenario and release.</p></li>
+      <li><h3>Add variant-configuration controls when needed</h3><p>For configurable materials, the configuration profile adds another control plane: process type, single- or multi-level explosion, BOM application and filters. A standard Sales Order SET profile commonly uses Sales Order processing and application <code>SD01</code>.</p></li>
+      <li><h3>Prove the result in a sales order</h3><p>Enter the header product and inspect the hierarchy, selected item categories, schedule lines, pricing, confirmations and delivery relevance. The document result is the proof that the configuration chain works together.</p></li>
+    </ol>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>
@@ -185,14 +184,14 @@ tags:
       <p>A Sales BOM problem becomes easier when you follow the same order in which the system needs the information.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Enter the header product</h4><p>The sales order first receives the material, sales area, plant context and sales-document type that drive later determination.</p></div>
-      <div><span>02</span><h4>Determine the main item category</h4><p>The header material's item category group participates in item-category determination. This is where the ERLA/LUMF processing model starts to become document behavior.</p></div>
-      <div><span>03</span><h4>Select a valid BOM</h4><p>The system needs a BOM that is valid for the relevant material, plant/application context, date, usage, status and alternative-selection rules.</p></div>
-      <div><span>04</span><h4>Explode the allowed structure</h4><p>The BOM application, structure scope and any configuration-profile filters decide what is copied into the sales document and how deep the explosion goes.</p></div>
-      <div><span>05</span><h4>Determine subitem categories</h4><p>Each copied component receives Sales behavior through item-category determination. For subitems, the relationship to the higher-level item is part of the logic.</p></div>
-      <div><span>06</span><h4>Run downstream functions at the active level</h4><p>Pricing, schedule lines, requirements, ATP, delivery and billing now act on the header or components according to the resulting document controls.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Enter the header product</h3><p>The sales order first receives the material, sales area, plant context and sales-document type that drive later determination.</p></li>
+      <li><h3>Determine the main item category</h3><p>The header material's item category group participates in item-category determination. This is where the ERLA/LUMF processing model starts to become document behavior.</p></li>
+      <li><h3>Select a valid BOM</h3><p>The system needs a BOM that is valid for the relevant material, plant/application context, date, usage, status and alternative-selection rules.</p></li>
+      <li><h3>Explode the allowed structure</h3><p>The BOM application, structure scope and any configuration-profile filters decide what is copied into the sales document and how deep the explosion goes.</p></li>
+      <li><h3>Determine subitem categories</h3><p>Each copied component receives Sales behavior through item-category determination. For subitems, the relationship to the higher-level item is part of the logic.</p></li>
+      <li><h3>Run downstream functions at the active level</h3><p>Pricing, schedule lines, requirements, ATP, delivery and billing now act on the header or components according to the resulting document controls.</p></li>
+    </ol>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>
@@ -213,14 +212,14 @@ tags:
       </div>
     </div>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Prove the header control</h4><p>Check the material item category group and the actual main item category created in the sales order.</p></div>
-      <div><span>02</span><h4>Prove a valid BOM candidate</h4><p>Confirm material, plant/application context, usage, validity, status and alternative. If SAP has no eligible BOM, there is nothing to explode.</p></div>
-      <div><span>03</span><h4>Prove the explosion application</h4><p>Check which BOM application is active and which BOM usages it searches in which priority. A technically valid BOM can still be the wrong candidate for Sales.</p></div>
-      <div><span>04</span><h4>Prove structure scope and filters</h4><p>For configurable products, verify the configuration profile, explosion depth and filters. A filter can intentionally remove components from the document.</p></div>
-      <div><span>05</span><h4>Prove Sales relevance</h4><p>In Sales Order SET processing, only BOM items relevant to Sales are copied as sales-order subitems. Do not assume every BOM item must appear.</p></div>
-      <div><span>06</span><h4>Prove the resulting item controls</h4><p>When the hierarchy is correct, inspect the actual item and schedule-line categories before changing master data. They explain most pricing, ATP and delivery differences.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Prove the header control</h3><p>Check the material item category group and the actual main item category created in the sales order.</p></li>
+      <li><h3>Prove a valid BOM candidate</h3><p>Confirm material, plant/application context, usage, validity, status and alternative. If SAP has no eligible BOM, there is nothing to explode.</p></li>
+      <li><h3>Prove the explosion application</h3><p>Check which BOM application is active and which BOM usages it searches in which priority. A technically valid BOM can still be the wrong candidate for Sales.</p></li>
+      <li><h3>Prove structure scope and filters</h3><p>For configurable products, verify the configuration profile, explosion depth and filters. A filter can intentionally remove components from the document.</p></li>
+      <li><h3>Prove Sales relevance</h3><p>In Sales Order SET processing, only BOM items relevant to Sales are copied as sales-order subitems. Do not assume every BOM item must appear.</p></li>
+      <li><h3>Prove the resulting item controls</h3><p>When the hierarchy is correct, inspect the actual item and schedule-line categories before changing master data. They explain most pricing, ATP and delivery differences.</p></li>
+    </ol>
 
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">troubleshoot</span>
@@ -263,13 +262,13 @@ tags:
       <p>For LO-VC or Advanced Variant Configuration scenarios, the configuration profile controls more than characteristics. It also controls when and how the BOM is exploded.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Define Sales Order processing</h4><p>Use a configuration profile designed for Sales Order processing. Standard SET processing can use application <code>SD01</code>.</p></div>
-      <div><span>02</span><h4>Choose explosion depth</h4><p>Single-level processing exposes only the first BOM level. Multi-level processing can continue into subordinate configurable assemblies when their profiles allow it.</p></div>
-      <div><span>03</span><h4>Mark the Sales-relevant BOM items</h4><p>SET processing copies only Sales-relevant BOM items into the sales order. The BOM can therefore contain technical components that remain outside the Sales document.</p></div>
-      <div><span>04</span><h4>Align item-category behavior</h4><p>If component-level requirements transfer and pricing are required, the configurable header must use a processing model that creates the needed sales-relevant subitems. Standard SET examples use item category group <code>0004</code>.</p></div>
-      <div><span>05</span><h4>Test configuration and logistics together</h4><p>A configuration can be logically complete but still fail later because a selected component has no confirmation, wrong plant, wrong item category or missing delivery relevance.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Define Sales Order processing</h3><p>Use a configuration profile designed for Sales Order processing. Standard SET processing can use application <code>SD01</code>.</p></li>
+      <li><h3>Choose explosion depth</h3><p>Single-level processing exposes only the first BOM level. Multi-level processing can continue into subordinate configurable assemblies when their profiles allow it.</p></li>
+      <li><h3>Mark the Sales-relevant BOM items</h3><p>SET processing copies only Sales-relevant BOM items into the sales order. The BOM can therefore contain technical components that remain outside the Sales document.</p></li>
+      <li><h3>Align item-category behavior</h3><p>If component-level requirements transfer and pricing are required, the configurable header must use a processing model that creates the needed sales-relevant subitems. Standard SET examples use item category group <code>0004</code>.</p></li>
+      <li><h3>Test configuration and logistics together</h3><p>A configuration can be logically complete but still fail later because a selected component has no confirmation, wrong plant, wrong item category or missing delivery relevance.</p></li>
+    </ol>
 
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">layers</span>
@@ -412,12 +411,12 @@ tags:
       <p>When components are the executable items, SAP can correlate them through a delivery group. The goal is to prevent one component from being promised as if the rest of the kit did not exist.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>ATP confirms components</h4><p>Each delivery-relevant component can have its own confirmation date and quantity.</p></div>
-      <div><span>02</span><h4>Delivery group correlates the dates</h4><p>The system can align the BOM items to the first date on which all required items in the group can be delivered together.</p></div>
-      <div><span>03</span><h4>The latest constraint drives the group</h4><p>If one component is available later than the others, that later component can determine the executable date for the whole delivery group.</p></div>
-      <div><span>04</span><h4>Configuration decides the correlation rule</h4><p>The main-item category controls whether correlated schedule lines are generated. Current S/4HANA documentation supports delivery-group modes for date correlation and date-plus-quantity correlation.</p></div>
-    </div>
+    <ul class="ecg-compact-sequence">
+      <li><h3>ATP confirms components</h3><p>Each delivery-relevant component can have its own confirmation date and quantity.</p></li>
+      <li><h3>Delivery group correlates the dates</h3><p>The system can align the BOM items to the first date on which all required items in the group can be delivered together.</p></li>
+      <li><h3>The latest constraint drives the group</h3><p>If one component is available later than the others, that later component can determine the executable date for the whole delivery group.</p></li>
+      <li><h3>Configuration decides the correlation rule</h3><p>The main-item category controls whether correlated schedule lines are generated. Current S/4HANA documentation supports delivery-group modes for date correlation and date-plus-quantity correlation.</p></li>
+    </ul>
 
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">local_shipping</span>
@@ -506,12 +505,12 @@ tags:
       <p>A returns process is not only a negative copy of the original order. Follow-on documents must preserve the higher-level item relationship if item-category determination and BOM structure still depend on it.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Trace the source hierarchy</h4><p>Record the BOM header, subitems and higher-level item references in the returns order.</p></div>
-      <div><span>02</span><h4>Inspect the generated credit memo request</h4><p>Check whether the parent-child relationship is still present. In classic document structures, field <code>UEPOS</code> identifies the higher-level item.</p></div>
-      <div><span>03</span><h4>Re-check item-category determination</h4><p>If the hierarchy is lost, SAP can determine an unexpected item category or fail to reproduce the intended BOM header/subitems.</p></div>
-      <div><span>04</span><h4>Separate product logic from a known product defect</h4><p>SAP KBA 3122379 documents this symptom for advanced returns: BOM hierarchy information can be lost when the credit memo request is generated.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Trace the source hierarchy</h3><p>Record the BOM header, subitems and higher-level item references in the returns order.</p></li>
+      <li><h3>Inspect the generated credit memo request</h3><p>Check whether the parent-child relationship is still present. In classic document structures, field <code>UEPOS</code> identifies the higher-level item.</p></li>
+      <li><h3>Re-check item-category determination</h3><p>If the hierarchy is lost, SAP can determine an unexpected item category or fail to reproduce the intended BOM header/subitems.</p></li>
+      <li><h3>Separate product logic from a known product defect</h3><p>SAP KBA 3122379 documents this symptom for advanced returns: BOM hierarchy information can be lost when the credit memo request is generated.</p></li>
+    </ol>
 
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">assignment_return</span>
@@ -578,13 +577,13 @@ tags:
       <p>When an external channel, CPQ solution or integration creates a sales document, decide whether SAP should derive the BOM hierarchy or whether the incoming document already owns the component structure.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Define the structural owner</h4><p>If SAP owns the product structure, send the header product and the configuration inputs required for SAP to determine the correct components.</p></div>
-      <div><span>02</span><h4>Avoid duplicate explosion</h4><p>If a preceding document already contains an authoritative hierarchy, test reference creation carefully so follow-on processing does not recreate the same subitems a second time.</p></div>
-      <div><span>03</span><h4>Preserve parent-child identity</h4><p>Integration mappings must preserve higher-level item relationships, quantities and configuration references. A flat list of materials is not equivalent to a BOM hierarchy.</p></div>
-      <div><span>04</span><h4>Prefer released interfaces</h4><p>For Order BOM integration, SAP provides a released Order Bills of Material OData service in current S/4HANA on-premise documentation. Prefer released APIs over designing new integrations around unreleased or legacy function modules.</p></div>
-      <div><span>05</span><h4>Reconcile the result</h4><p>After creation, compare the expected hierarchy with the actual sales document or Order BOM. The interface response alone does not prove that downstream pricing and logistics behavior is correct.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Define the structural owner</h3><p>If SAP owns the product structure, send the header product and the configuration inputs required for SAP to determine the correct components.</p></li>
+      <li><h3>Avoid duplicate explosion</h3><p>If a preceding document already contains an authoritative hierarchy, test reference creation carefully so follow-on processing does not recreate the same subitems a second time.</p></li>
+      <li><h3>Preserve parent-child identity</h3><p>Integration mappings must preserve higher-level item relationships, quantities and configuration references. A flat list of materials is not equivalent to a BOM hierarchy.</p></li>
+      <li><h3>Prefer released interfaces</h3><p>For Order BOM integration, SAP provides a released Order Bills of Material OData service in current S/4HANA on-premise documentation. Prefer released APIs over designing new integrations around unreleased or legacy function modules.</p></li>
+      <li><h3>Reconcile the result</h3><p>After creation, compare the expected hierarchy with the actual sales document or Order BOM. The interface response alone does not prove that downstream pricing and logistics behavior is correct.</p></li>
+    </ol>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>

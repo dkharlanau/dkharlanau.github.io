@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "SAP Performance and Technical Operations — Practical S/4HANA Troubleshooting"
+title: "Diagnosing performance in SAP S/4HANA"
 description: "A practical SAP S/4HANA performance guide for locating response time across work processes, locks and updates, remote calls, ABAP runtime, SQL/HANA, and cloud monitoring."
 permalink: /labs/enterprise-context/performance/
 status: reviewed
@@ -100,16 +100,16 @@ entity_mentions:
   - "sap-integration"
 semantic_links:
   - type: "same_domain"
-    title: "SAP Testing Strategy for S/4HANA Delivery"
+    title: "Testing an SAP S/4HANA change"
     url: "/labs/enterprise-context/testing/"
   - type: "same_domain"
-    title: "SAP S/4HANA 2025 Release Readiness Playbook"
+    title: "Checking feature availability in SAP S/4HANA 2025"
     url: "/labs/enterprise-context/release-readiness/"
   - type: "parent_context"
-    title: "Labs — SAP Enterprise, Assurance, AI, Interview and Assessment"
+    title: "SAP and AI learning labs"
     url: "/labs/"
   - type: "related_topic"
-    title: "SAP AIF — Monitoring, Error Handling and Reprocessing"
+    title: "Monitoring and reprocessing SAP AIF messages"
     url: "/labs/enterprise-context/aif/"
   - type: "same_domain"
     title: "SAP S/4HANA Deployment Models — Enterprise Context Lab"
@@ -124,20 +124,19 @@ semantic_links:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">SAP Enterprise / Performance and technical operations</p>
-      <h1>Find where the time goes<br />before you change the system.</h1>
+
+      <h1>Diagnosing performance in SAP S/4HANA</h1>
       <p>A slow SAP transaction is not a diagnosis. Response time can accumulate before a work process starts, inside ABAP, while waiting for a lock or update, during a remote call, or in SQL and HANA. The useful skill is to locate that boundary with evidence, then choose the narrowest tool that can explain it.</p>
       <a class="research-canvas__button" href="#five-minute-path">Start with the symptom <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Performance investigation model">
-      <p>Three questions</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Scope</strong><small>One request or many users?</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Time</strong><small>Where is elapsed time accumulating?</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>State</strong><small>Is the wait safe to change?</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Three questions</summary>
+      <div class="research-canvas__signal-line"><strong>Scope</strong><small>One request or many users?</small></div>
+      <div class="research-canvas__signal-line"><strong>Time</strong><small>Where is elapsed time accumulating?</small></div>
+      <div class="research-canvas__signal-line"><strong>State</strong><small>Is the wait safe to change?</small></div>
       <em>Diagnosis before intervention</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -146,7 +145,7 @@ semantic_links:
       <p><strong>Performance, failure, and business completion are different questions.</strong> A request can be slow and still succeed. It can return quickly while an asynchronous update or integration fails later. A queue can be healthy while the business waits because an earlier message is correctly blocking later work.</p>
       <p>Start by locating elapsed time. Change locks, updates, processes, or queues only after you understand the business state they protect.</p>
     </div>
-    <a href="/labs/enterprise-context/integration-operations/">For message recovery, use Integration Operations <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/enterprise-context/integration-operations/">For message recovery, use Integration Operations</a>
   </section>
 
   <section class="research-canvas__inventory" id="five-minute-path" data-reveal>
@@ -220,8 +219,8 @@ semantic_links:
     <p>SM12 shows SAP lock entries managed by the enqueue service. A lock can be completely valid while another user experiences it as a delay. Before deleting anything, identify the lock object and owner, check whether the owning session or background work is still active, and understand which business transaction the lock protects.</p>
     <p>SM13 belongs to update processing. With asynchronous updating, the calling program hands work to the update system and does not wait for its result. With synchronous updating, the caller waits for the update result. That distinction matters during recovery: SAP explicitly documents that a failed synchronous update cannot simply be processed a second time in SM13.</p>
     <div class="ecg-diagnostic" id="lock-check">
-      <div><h4>Before changing a lock</h4><p>Correlate owner, active session or job, work-process state, update state, and the business object. An old timestamp alone is not enough evidence that a lock is stale.</p></div>
-      <div><h4>Before repeating an update</h4><p>Read the update type, failing module, error, and resulting document state. Recovery rules depend on how the application issued the update and what already committed.</p></div>
+      <div><h3>Before changing a lock</h3><p>Correlate owner, active session or job, work-process state, update state, and the business object. An old timestamp alone is not enough evidence that a lock is stale.</p></div>
+      <div><h3>Before repeating an update</h3><p>Read the update type, failing module, error, and resulting document state. Recovery rules depend on how the application issued the update and what already committed.</p></div>
     </div>
   </section>
 

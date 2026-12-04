@@ -26,19 +26,18 @@ tags:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">SAP Sales / Master Data / MD.SD.ADDRESS</p>
+
       <h1>Business Partner Address / Address Usage</h1>
       <p>A Business Partner can have several physical addresses. The important question is therefore not only which BP is used, but which address is valid for a specific role, date and business context. Address usage gives SAP a controlled way to select the correct address instead of treating every address as interchangeable.</p>
       <a class="research-canvas__button" href="#runtime">Follow the runtime path <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal">
-      <p>Object profile</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>MD.SD.ADDRESS</strong><small>Catalogue ID</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>relationship record</strong><small>Data class</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Object reference</summary>
+      <div class="research-canvas__signal-line"><strong>MD.SD.ADDRESS</strong><small>Catalogue ID</small></div>
+      <div class="research-canvas__signal-line"><strong>relationship record</strong><small>Data class</small></div>
       <em>Business Partner, address UUID, address usage, validity and partner/document context.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__inventory" data-reveal>
@@ -68,12 +67,12 @@ tags:
       <h2>One Business Partner can be correct while the document address is still wrong.</h2>
       <p>Partner determination resolves the Business Partner for a role. Address logic then resolves which valid physical address of that partner belongs to the document context. The selected address can be copied into Sales, delivery, billing, output, or integration payloads and can matter for execution and location-dependent processing.</p>
     </header>
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Name the partner role</h4><p>Start with the actual ship-to, bill-to, payer, or other partner in the document. Do not diagnose an address before confirming the correct Business Partner was selected.</p></div>
-      <div><span>02</span><h4>Read address usage and validity</h4><p>Check which address UUID is valid for the relevant usage and document date. Multiple addresses are expected; the question is which one qualifies.</p></div>
-      <div><span>03</span><h4>Compare the document snapshot</h4><p>Verify the address that was copied into the Sales document. A later master-data change does not automatically prove what the document originally contained.</p></div>
-      <div><span>04</span><h4>Follow downstream consumers</h4><p>Check whether delivery, billing, tax context, output, or an interface consumed the document address or performed its own determination.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Name the partner role</h3><p>Start with the actual ship-to, bill-to, payer, or other partner in the document. Do not diagnose an address before confirming the correct Business Partner was selected.</p></li>
+      <li><h3>Read address usage and validity</h3><p>Check which address UUID is valid for the relevant usage and document date. Multiple addresses are expected; the question is which one qualifies.</p></li>
+      <li><h3>Compare the document snapshot</h3><p>Verify the address that was copied into the Sales document. A later master-data change does not automatically prove what the document originally contained.</p></li>
+      <li><h3>Follow downstream consumers</h3><p>Check whether delivery, billing, tax context, output, or an interface consumed the document address or performed its own determination.</p></li>
+    </ol>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>

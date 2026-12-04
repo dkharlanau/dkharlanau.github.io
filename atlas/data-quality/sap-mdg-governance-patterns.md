@@ -27,7 +27,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -44,14 +43,6 @@ sitemap: false
     <p class="note-subtitle">The useful question in an MDG incident is not simply whether the record exists. It is which governance state the change reached, and where the chain stopped.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Cross-process operations</dd></div>
-      <div><dt>SAP area</dt><dd>MDG / master data governance</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <h2>Read MDG as a sequence of states</h2>
@@ -124,6 +115,15 @@ sitemap: false
     <h2>Verification limitations</h2>
     <p>Workflow steps, change-request types, validation logic, duplicate-check technology, activation behavior, and replication mechanisms vary by governed object, deployment, configuration, and SAP release. Verify the exact process in the target system before using this page as a configuration guide.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Cross-process operations</dd></div>
+      <div><dt>SAP area</dt><dd>MDG / master data governance</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related Atlas Pages</h2>

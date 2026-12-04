@@ -45,14 +45,6 @@ robots: index,follow,max-image-preview:large
 sitemap: true
 level: 2
 ---
-
-**Sources:** [SAP guidance for SMQ1 and SMQ2](https://help.sap.com/saphelp_snc70/helpdata/EN/76/e12041c877f623e10000000a155106/content.htm?no_cache=true), [SAP qRFC queue status guidance](https://help.sap.com/docs/SAP_NETWEAVER_700/109c9fd96c53101484f0ceb38844e91e/48c1642f425831ebe10000000a42189b.html), and the [SAP ALE troubleshooting guide](https://help.sap.com/docs/SUPPORT_CONTENT/techtsg/3362710617.html).
-**Date checked:** 2026-08-11
-**Confidence:** high for monitor purpose and recovery boundaries; medium for status handling that depends on the application and release.
-**Related page/topic:** /atlas/diagnostics/sap-rfc-destination-diagnostics/
-**Practical implication:** Identify direction and the first blocking unit before restarting anything; a healthy destination does not rule out an application or serialization failure.
-**Tags:** integration, sap-ale, diagnostics, rfc, qrfc, trfc
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -69,14 +61,6 @@ level: 2
     <p class="note-subtitle">A direction-first workflow for blocked transactional and queued RFC calls in SM58, SMQ1, and SMQ2.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Integration</dd></div>
-      <div><dt>SAP area</dt><dd>RFC / ALE / integration</dd></div>
-      <div><dt>Indexing</dt><dd>Index, reviewed</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     {% include article-visual.html %}
@@ -230,6 +214,20 @@ level: 2
 - [ ] Safety limit: do not repeat, delete, or move a failed unit until the underlying cause, original outcome, and recovery owner are documented.
 </div>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Sources and article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Integration</dd></div>
+      <div><dt>SAP area</dt><dd>RFC / ALE / integration</dd></div>
+    </dl>
+    <p><strong>Sources.</strong> <a href="https://help.sap.com/saphelp_snc70/helpdata/EN/76/e12041c877f623e10000000a155106/content.htm?no_cache=true">SAP guidance for SMQ1 and SMQ2</a>, <a href="https://help.sap.com/docs/SAP_NETWEAVER_700/109c9fd96c53101484f0ceb38844e91e/48c1642f425831ebe10000000a42189b.html">SAP qRFC queue status guidance</a>, and the <a href="https://help.sap.com/docs/SUPPORT_CONTENT/techtsg/3362710617.html">SAP ALE troubleshooting guide</a>.</p>
+    <p><strong>Date checked.</strong> 2026-08-11</p>
+    <p><strong>Confidence.</strong> high for monitor purpose and recovery boundaries; medium for status handling that depends on the application and release.</p>
+    <p><strong>Related reading.</strong> <a href="/atlas/diagnostics/sap-rfc-destination-diagnostics/">sap rfc destination diagnostics</a></p>
+    <p><strong>Practical implication.</strong> Identify direction and the first blocking unit before restarting anything; a healthy destination does not rule out an application or serialization failure.</p>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related Atlas Pages</h2>

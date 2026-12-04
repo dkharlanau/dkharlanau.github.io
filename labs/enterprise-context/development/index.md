@@ -32,19 +32,19 @@ semantic_links:
     title: "SAP S/4HANA Deployment Models — Enterprise Context Lab"
     url: "/labs/enterprise-context/deployment-models/"
   - type: "integrates_with"
-    title: "SAP Integration Architecture — Logistics, Events and Data Distribution"
+    title: "SAP enterprise integration patterns"
     url: "/labs/enterprise-context/integrations/"
   - type: "parent_context"
-    title: "Labs — SAP Enterprise, Assurance, AI, Interview and Assessment"
+    title: "SAP and AI learning labs"
     url: "/labs/"
   - type: "related_topic"
     title: "Where Should SAP Extension Logic Live? — Clean Core Decision Card"
     url: "/labs/enterprise-context/decisions/clean-core-extension-placement/"
   - type: "related_topic"
-    title: "SAP Business AI and AI Platform Landscape — Enterprise Context Lab"
+    title: "SAP Business AI architecture"
     url: "/labs/enterprise-context/business-ai/"
-  - type: "related_topic"
-    title: "SAP Decision Cards — Enterprise Context Lab"
+  - type: "integrates_with"
+    title: "SAP decision cards for logistics and integration"
     url: "/labs/enterprise-context/decisions/"
 source_links:
   - title: "Extend SAP S/4HANA in the cloud and on premise with ABAP-based extensions"
@@ -80,20 +80,18 @@ source_links:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Enterprise Context Lab / Development architecture</p>
-      <h1>{{ topic.title }}</h1>
-      <p>{{ topic.summary }}</p>
+      <h1>SAP development architecture</h1>
+      <p>For a sales extension, compare an ABAP implementation with a side-by-side application on BTP. This example brings the API contract, data access and ownership into the same decision.</p>
       <a class="research-canvas__button" href="#decision-matrix">Start with the decision <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Development architecture research status">
-      <p>Research status</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ topic.building_blocks | size }}</strong><small>Core building blocks</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ topic.decision_matrix | size }}</strong><small>Decision scenarios</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>{{ topic.maturity.gates_complete }}/{{ topic.maturity.gates_total }}</strong><small>Maturity gates</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Research status</summary>
+      <div class="research-canvas__signal-line"><strong>{{ topic.building_blocks | size }}</strong><small>Core building blocks</small></div>
+      <div class="research-canvas__signal-line"><strong>{{ topic.decision_matrix | size }}</strong><small>Decision scenarios</small></div>
+      <div class="research-canvas__signal-line"><strong>{{ topic.maturity.gates_complete }}/{{ topic.maturity.gates_total }}</strong><small>Maturity gates</small></div>
       <em>Reviewed together {{ topic.reviewed_together_at }}</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -111,7 +109,7 @@ source_links:
     </header>
     <div class="research-route-list">
       {% for principle in topic.architecture_thesis %}
-      <a href="/labs/enterprise-context/data/development.json"><span>{{ forloop.index }}</span><strong>Decision rule</strong><small>{{ principle }}</small><i class="material-symbols-outlined" aria-hidden="true">rule</i></a>
+      <a href="/labs/enterprise-context/data/development.json"><strong>Decision rule</strong><small>{{ principle }}</small><i class="material-symbols-outlined" aria-hidden="true">rule</i></a>
       {% endfor %}
     </div>
   </section>

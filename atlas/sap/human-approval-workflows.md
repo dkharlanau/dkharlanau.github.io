@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Human Approval Workflows"
-description: "Human approval workflows add an explicit decision point before selected AI-assisted actions take effect; the approval must be tied to the exact action, evidence, and authority being exercised."
+description: "Design the approval step for an AI-assisted action. Identify who can approve, what evidence they see and which change their approval covers."
 permalink: /atlas/sap/human-approval-workflows/
 atlas_section: sap
 domain: SAP operations
@@ -28,7 +28,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -45,14 +44,6 @@ sitemap: false
     <p class="note-subtitle">A control pattern for actions that need an accountable human decision before execution.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>AI-assisted operations</dd></div>
-      <div><dt>SAP area</dt><dd>Approval Workflows</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until verified against current SAP docs.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <p>A human approval workflow inserts an explicit decision before a selected action takes effect. In an AI-assisted process, the system may prepare a proposal, collect evidence, or recommend an action, but the workflow waits for an authorized person before the controlled step runs.</p>
@@ -106,6 +97,15 @@ sitemap: false
 
     <p class="disclaimer">This is not official SAP documentation and not a replacement for system-specific analysis.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>AI-assisted operations</dd></div>
+      <div><dt>SAP area</dt><dd>Approval Workflows</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

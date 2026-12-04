@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "SAP Returns and Free-of-Charge Processes — Returns, FOC and Replacement"
-description: "A practical SAP S/4HANA guide to customer returns, free-of-charge delivery and free-of-charge subsequent delivery with configuration, stock effects, billing logic and troubleshooting."
+title: "Customer returns and free-of-charge replacements in SAP"
+description: "Follow a customer complaint through a return, replacement or free-of-charge delivery. Check the reference document and expected financial result."
 permalink: /labs/enterprise-context/sales-processes/returns-free-of-charge/
 status: reviewed
 verified: true
@@ -24,22 +24,22 @@ entity_mentions:
   - "sap-s4hana"
 semantic_links:
   - type: "parent_context"
-    title: "SAP Sales Process Atlas — Standard, Special and Cross-Process Variants"
+    title: "SAP sales processes and document flow"
     url: "/labs/enterprise-context/sales-processes/"
   - type: "same_domain"
-    title: "SAP Customer Consignment — Fill-Up, Issue, Pick-Up and Return"
+    title: "Customer consignment in SAP SD"
     url: "/labs/enterprise-context/sales-processes/customer-consignment/"
   - type: "same_domain"
-    title: "SAP Sales with External Procurement — Third-Party and Individual Purchase Order"
+    title: "Third-party sales and individual purchase orders in SAP"
     url: "/labs/enterprise-context/sales-processes/external-procurement/"
   - type: "same_domain"
-    title: "SAP Rush Order and Cash Sales — Immediate Sales Processes"
+    title: "Rush orders and cash sales in SAP SD"
     url: "/labs/enterprise-context/sales-processes/immediate-sales/"
   - type: "same_domain"
-    title: "SAP Intercompany Sales — Classical and Advanced Process Deep Dive"
+    title: "Classical and advanced intercompany sales in SAP"
     url: "/labs/enterprise-context/sales-processes/intercompany-sales/"
   - type: "same_domain"
-    title: "SAP Make-to-Order — Sales, Production and Sales Order Stock"
+    title: "Make-to-order sales and production in SAP"
     url: "/labs/enterprise-context/sales-processes/make-to-order/"
 # ai-discovery-managed:end
 ---
@@ -48,20 +48,19 @@ semantic_links:
 </nav>
 
 <div class="research-canvas sales-process-atlas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">After-sales / complaints / replacement</p>
-      <h1>A complaint can reverse goods, reverse money, replace goods, or do more than one.</h1>
+
+      <h1>Customer returns and free-of-charge replacements in SAP</h1>
       <p>Returns and free-of-charge processes are easier when you separate the physical question from the financial question. Is the customer sending goods back? Are we refunding money? Are we shipping a replacement? These decisions create different document flows.</p>
       <a class="research-canvas__button" href="#decision-table">Choose the branch <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Returns memory">
-      <p>Memory model</p>
+    <details class="research-canvas__signal lab-reference"><summary>Concepts used here</summary>
       <div class="research-canvas__signal-line"><span>RE</span><strong>Return</strong><small>Goods come back</small></div>
       <div class="research-canvas__signal-line"><span>FOC</span><strong>Free</strong><small>No customer charge</small></div>
       <div class="research-canvas__signal-line"><span>REF</span><strong>Reference</strong><small>Replacement follows history</small></div>
       <em>“Free” does not mean “no logistics or accounting impact.”</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__inventory" id="decision-table" data-reveal>

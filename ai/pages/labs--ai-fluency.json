@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/ai-fluency/#knowledge",
   "url": "https://dkharlanau.github.io/labs/ai-fluency/",
-  "title": "AI Fluency: Early Technical Judgment, Confidence and Tradeoffs",
+  "title": "Evaluating a business AI proposal",
   "description": "A practical Business AI guide for early technical judgment: four discovery layers, recommendation confidence, tradeoffs, implementation gaps, evals and guardrails.",
   "language": "en",
   "author": {
@@ -52,22 +52,22 @@
     },
     {
       "type": "related_topic",
-      "title": "AI Ready — Practical AI Architecture Lab",
+      "title": "AI engineering and architecture",
       "url": "/labs/ai-ready/"
     },
     {
       "type": "related_topic",
-      "title": "Business AI Glossary — Plain Language for Discovery, Architecture, Governance and Delivery",
+      "title": "Business AI glossary",
       "url": "/labs/business-ai/glossary/"
     },
     {
       "type": "parent_context",
-      "title": "Labs — SAP Enterprise, Assurance, AI, Interview and Assessment",
+      "title": "SAP and AI learning labs",
       "url": "/labs/"
     },
     {
       "type": "related_topic",
-      "title": "AI Platform Building Blocks — Capability Roles, Minimum Set and Control Boundaries",
+      "title": "Building an AI platform for a business workflow",
       "url": "/labs/business-ai/platform-building-blocks/"
     }
   ],

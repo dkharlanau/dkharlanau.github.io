@@ -1,6 +1,7 @@
 ---
 author: "Dzmitryi Kharlanau"
 layout: default
+content_model: landing_page
 title: "Integration Architecture — Skill Group Index"
 description: "Practical working skills for designing, owning, monitoring, and troubleshooting enterprise integrations in SAP and mixed landscapes."
 permalink: /skill-hub/integration-architecture/
@@ -19,7 +20,7 @@ verified: true
 
 <section class="section atlas-hero">
   <p class="eyebrow">Skill Hub — Integration Architecture</p>
-  <h1>Design, own, monitor, and fix integrations.</h1>
+  <h1>Integration architecture skills</h1>
   <p class="lead">Practical working skills for integration architects and operators who need to make integration decisions, <mark class="key-idea">assign ownership, define contracts, handle failures, and build observability</mark> in SAP and mixed enterprise landscapes.</p>
   <dl class="hero-evidence-rail" aria-label="Integration Architecture content inventory">
     <div>
@@ -72,43 +73,43 @@ verified: true
       <span class="facet-route-card__index" aria-hidden="true">01</span>
       <h3>Interface Ownership</h3>
       <p>Assign clear ownership to every interface. Document who decides what. Prevent failures from sitting unresolved because no one is responsible.</p>
-      <span class="facet-route-card__arrow" aria-hidden="true">→</span>
+
     </a>
     <a class="facet-route-card" href="/skill-hub/integration-architecture/integration-sla-working-skill/">
       <span class="facet-route-card__index" aria-hidden="true">02</span>
       <h3>SLA &amp; SLO Design</h3>
       <p>Turn business expectations into measurable availability, latency, throughput, and freshness objectives with clear KPIs and breach actions.</p>
-      <span class="facet-route-card__arrow" aria-hidden="true">→</span>
+
     </a>
     <a class="facet-route-card" href="/skill-hub/integration-architecture/api-integration-working-skill/">
       <span class="facet-route-card__index" aria-hidden="true">03</span>
       <h3>API Integration</h3>
       <p>Choose the right protocol, define contracts, handle versioning, auth, and rate limits for REST, OData, SOAP, and SAP OData services.</p>
-      <span class="facet-route-card__arrow" aria-hidden="true">→</span>
+
     </a>
     <a class="facet-route-card" href="/skill-hub/integration-architecture/event-driven-architecture-working-skill/">
       <span class="facet-route-card__index" aria-hidden="true">04</span>
       <h3>Event-Driven Architecture</h3>
       <p>Decide whether an event should exist, who owns it, what its contract is, and how failures are monitored and handled.</p>
-      <span class="facet-route-card__arrow" aria-hidden="true">→</span>
+
     </a>
     <a class="facet-route-card" href="/skill-hub/integration-architecture/integration-observability-working-skill/">
       <span class="facet-route-card__index" aria-hidden="true">05</span>
       <h3>Integration Observability</h3>
       <p>Design monitoring and alerting so failures are detected before business impact, and diagnostics are fast and repeatable.</p>
-      <span class="facet-route-card__arrow" aria-hidden="true">→</span>
+
     </a>
     <a class="facet-route-card" href="/skill-hub/integration-architecture/integration-error-handling-working-skill/">
       <span class="facet-route-card__index" aria-hidden="true">06</span>
       <h3>Integration Error Handling</h3>
       <p>Design retry, dead letter, and escalation logic so transient failures recover safely and permanent failures escalate correctly.</p>
-      <span class="facet-route-card__arrow" aria-hidden="true">→</span>
+
     </a>
     <a class="facet-route-card" href="/skill-hub/integration-architecture/data-mesh-working-skill/">
       <span class="facet-route-card__index" aria-hidden="true">07</span>
       <h3>Data Mesh</h3>
       <p>Apply data mesh principles to SAP and enterprise landscapes: identify domains, define data products, assign ownership, choose integration patterns.</p>
-      <span class="facet-route-card__arrow" aria-hidden="true">→</span>
+
     </a>
   </div>
 </section>

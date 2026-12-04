@@ -29,7 +29,6 @@ related:
   - /atlas/automation/agent-assisted-development-workflows/
   - /skill-hub/ai-assisted-development/repository-context-packing-with-repomix/
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -47,14 +46,6 @@ related:
   <p class="note-subtitle">Repomix turns a repository into a structured text bundle. Used well, it is a fast way to audit architecture, scope work, and brief a coding agent without exposing secrets or private drafts.</p>
   <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
 </header>
-
-<aside class="atlas-meta-panel">
-  <dl>
-    <div><dt>Domain</dt><dd>AI-assisted development</dd></div>
-    <div><dt>Type</dt><dd>tool guide</dd></div>
-    <div><dt>Last reviewed</dt><dd>2026-06-13</dd></div>
-  </dl>
-</aside>
 
 <div class="note-body">
 
@@ -210,6 +201,16 @@ npx repomix@latest \
 <p>Primary source: Repomix GitHub repository (github.com/yamadashy/repomix) and local execution of <code>npx repomix@latest</code> on this repository. The token counts cited are from a single run on 2026-06-13 and will vary with repository state. Always verify current behavior with the latest version.</p>
 
 </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+    <div><dt>Domain</dt><dd>AI-assisted development</dd></div>
+    <div><dt>Type</dt><dd>tool guide</dd></div>
+    <div><dt>Last reviewed</dt><dd>2026-06-13</dd></div>
+  </dl>
+    </details>
+  </aside>
 
 {% include atlas/author-block.html %}
 {% include atlas/disclaimer.html %}

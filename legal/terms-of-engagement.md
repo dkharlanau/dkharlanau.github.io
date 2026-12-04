@@ -1,41 +1,34 @@
 ---
 layout: default
-title: "Site Independence and Use"
-description: "Independence and usage notes for Dzmitryi Kharlanau's personal SAP and AI lab."
+content_model: policy
+title: "Terms of use"
+description: "How to reference Dzmitryi Kharlanau’s professional profile, cite articles and reuse materials under the site’s published licences."
 permalink: /legal/terms-of-engagement/
-last_modified_at: 2026-10-05
+last_modified_at: 2026-12-03
+hide_global_cta: true
+hide_site_share: true
 ---
 
-# Site Independence and Use
+# Terms of use
 
-This website is my personal technical lab, public knowledge base, and professional learning space.
+You are welcome to link to this site and cite my work. Use the original page so readers can check the author, context and latest version. [How to cite this site](/CITATION/)
 
-I work at [EPAM Systems](https://www.epam.com). That employment is part of my public professional profile, but this website is not an official EPAM Systems publication and does not represent the views, services, commitments, or offers of EPAM Systems.
+## My profile, skills and credentials
 
-## No commercial service offer
+My CV, project history, qualifications and skill descriptions identify me. Please keep my name attached when sharing my profile. Do not present this information as another person’s experience, submit my CV on my behalf or imply that I endorse a product or service without my written permission. This also applies to the downloadable profile.
 
-This website does not offer commercial consulting, contracting, implementation, advisory, or managed services.
+Please ask before reusing my portrait. Certification badges, trademarks and third-party images belong to their respective owners. Link to the issuing organisation’s credential record when referencing a qualification. [Credential records](/certifications/)
 
-Pages under older `/services/` URLs are kept for link stability. They are practice playbooks, analysis patterns, architecture exercises, and technical experiments. They are not proposals, statements of work, prices, or promises of delivery.
+## Articles, datasets and code
 
-## Independent technical content
+- **Articles and profile text** may be shared unchanged for non-commercial purposes with attribution and a link to the licence. Contact me about commercial reuse or publishing an adaptation. [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)
+- **Dataset content and metadata** may be reused and adapted for non-commercial purposes with attribution. Link to the source and identify your changes. [Dataset licence and citation](/legal/datasets/)
+- **Code, templates, design assets and media** require written permission to reuse unless the individual resource specifies a different licence. Check the package notice when using an agent skill or learning tool. [Repository licence](https://github.com/dkharlanau/dkharlanau.github.io/blob/main/LICENSE)
 
-References to SAP, OpenAI, Microsoft, Google, Anthropic, AWS, and other companies describe technologies, public sources, or products used in analysis. They do not imply endorsement, partnership, or official affiliation.
+## Professional independence
 
-SAP-related content is independent learning and engineering material. It is not official SAP documentation.
+I publish this site in a personal capacity. I work at EPAM Systems. The articles express my own views. This site has no official affiliation with SAP or other vendors discussed here. Product guidance can change between reviews. Check the current documentation for your edition and release, and test an example in your own environment before using it. [Editorial independence and accuracy](/legal/professional-disclosure/)
 
-## Public and synthetic data
+For permissions, include the page or asset and describe how you want to use it. [Get in touch on LinkedIn](https://www.linkedin.com/in/dkharlanau/)
 
-Do not send or publish client data, credentials, internal tickets, proprietary configuration, private documents, or confidential system exports through this site.
-
-Examples should use public, synthetic, or safely anonymised information.
-
-## Production decisions
-
-The material can support learning, analysis, and design discussion. It does not replace system-specific validation, security review, change approval, legal review, or accountable production ownership.
-
-Any configuration, integration, automation, AI, or architecture decision must be validated in the relevant environment.
-
-## Contact
-
-LinkedIn and GitHub links are provided for professional identity, networking, and public technical discussion. They are not a service-ordering channel.
+[Privacy](/legal/privacy/) · [Research attribution](/legal/research-attribution/) · [AI crawler policy](/legal/ai-crawler-policy/) · [Code of conduct](/legal/code-of-conduct/)

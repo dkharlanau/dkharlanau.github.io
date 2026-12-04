@@ -27,7 +27,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -44,14 +43,6 @@ sitemap: false
     <p class="note-subtitle">Separate detection, alert creation, notification, and response before changing thresholds.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>SAP AMS support</dd></div>
-      <div><dt>SAP area</dt><dd>Monitoring / alerting</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until product-specific claims are verified.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <h2>Alerting starts after the system has observed something</h2>
@@ -118,4 +109,13 @@ sitemap: false
 
     <p class="disclaimer">This is not official SAP documentation and not a replacement for system-specific analysis.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>SAP AMS support</dd></div>
+      <div><dt>SAP area</dt><dd>Monitoring / alerting</dd></div>
+    </dl>
+    </details>
+  </aside>
 </article>

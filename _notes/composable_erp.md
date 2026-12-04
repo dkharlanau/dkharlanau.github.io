@@ -1,6 +1,6 @@
 ---
 title: "Composable ERP Strategy for SAP Finance & Logistics"
-description: "Composable ERP strategy for SAP finance and logistics: keep clean-core S/4HANA, protect order-to-cash, and run event-driven integrations on portable technology with cost guardrails."
+description: "Explore composable ERP decisions in SAP Finance and Logistics, including domain boundaries, operational ownership and integration between systems."
 eyebrow: "Opinionated essay"
 subtitle: "S/4HANA as the core. Best‑of‑breed at the edges. Open contracts. Zero drama."
 permalink: /notes/composable-erp/
@@ -12,7 +12,7 @@ tags:
   - Composable Enterprise
 excerpt: "Composable ERP strategy for SAP finance, logistics, and integration teams that want clean-core S/4HANA with portable edge services."
 date: 2025-10-03
-last_modified_at: 2026-03-11
+last_modified_at: 2026-12-03
 further_reading:
   - label: "Cut MTTR with the SAP AMS order-to-cash stabilisation approach"
     url: "/notes/ams/"
@@ -57,6 +57,8 @@ Composable ERP is capability‑driven, not vendor‑driven. The S/4 core remains
 Keep **inside S/4**: postings, document flow, inventory, BP master data consistency, legal compliance, credit control gating.
 
 Push **to the edges**: pricing exploration and what‑ifs, pre‑posting validation (BP/CVI, addresses, duplicates), reconciliations across SAP/partners, operational analytics and dashboards, integration adapters, orchestration and automation.
+
+For an S/4HANA Cloud integration, confirm that a published API covers the fields and operations the extension needs. [SAP Business Accelerator Hub’s S/4HANA Cloud API catalogue](https://api.sap.com/products/SAPS4HANACloud/apis/all).
 
 ## Lock‑in tests I run
 

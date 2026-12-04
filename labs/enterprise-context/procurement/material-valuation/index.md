@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "Material Valuation in Procurement — Standard Price, Moving Average Price and FI Postings"
-description: "A practical SAP S/4HANA MM guide to material and accounting documents, GR/IR, standard price, moving average price, price differences, stock coverage, and FI postings for goods receipt and invoice receipt."
+title: "SAP material valuation in procurement and FI"
+description: "Follow goods receipts and invoice postings under standard and moving average prices, with worked examples of stock coverage and price differences."
 permalink: /labs/enterprise-context/procurement/material-valuation/
 status: reviewed
 verified: true
@@ -51,22 +51,22 @@ entity_mentions:
   - "sap-inventory-management"
 semantic_links:
   - type: "same_domain"
-    title: "Tax Code Determination in Purchasing & Invoice Receipt — SAP S/4HANA MM"
+    title: "Tax code determination in SAP purchasing and invoice receipt"
     url: "/labs/enterprise-context/procurement/tax-code-determination/"
   - type: "parent_context"
-    title: "Procurement Process & Decision Map — Enterprise Context Lab"
+    title: "SAP procurement from requisition to invoice"
     url: "/labs/enterprise-context/procurement/"
   - type: "related_topic"
-    title: "Inventory Management — Enterprise Context Lab"
+    title: "Inventory movements and stock in SAP S/4HANA"
     url: "/labs/enterprise-context/inventory-management/"
   - type: "related_topic"
-    title: "SAP Business Partner — Roles, CVI and Organizational Data"
+    title: "Business Partner in SAP S/4HANA"
     url: "/labs/enterprise-context/business-partner/"
   - type: "related_topic"
     title: "Who Owns an Open GR/IR Balance? — SAP Procurement Decision Card"
     url: "/labs/enterprise-context/decisions/grir-ownership/"
   - type: "parent_context"
-    title: "Labs — SAP Enterprise, Assurance, AI, Interview and Assessment"
+    title: "SAP and AI learning labs"
     url: "/labs/"
 # ai-discovery-managed:end
 ---
@@ -81,10 +81,10 @@ semantic_links:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">SAP MM / Goods Receipt → Invoice Verification → FI</p>
-      <h1>The quantity changes in logistics.<br />The value change depends on price control.</h1>
+
+      <h1>SAP material valuation in procurement and FI</h1>
       <p>Material valuation connects a physical event with an accounting result. The same purchase order can produce different FI postings depending on whether the material uses standard price or moving average price, whether the invoice differs from the PO, and whether enough stock still exists when the invoice is posted.</p>
       <a class="research-canvas__button" href="#mental-model">Build the model <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
@@ -96,7 +96,7 @@ semantic_links:
       <p><strong>Assessment rule:</strong> separate the document event from the valuation rule.</p>
       <p><strong>Fast chain:</strong> PO sets the commercial reference → GR changes stock and may create FI → IR creates the supplier liability and resolves price differences → price control decides whether the difference stays in inventory or goes to a price-difference account.</p>
     </div>
-    <a href="/labs/enterprise-context/procurement/">Back to Procurement <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/enterprise-context/procurement/">Back to Procurement</a>
   </section>
 
   <section class="research-canvas__inventory" id="mental-model" data-reveal>
@@ -367,10 +367,10 @@ semantic_links:
       <h2>Material valuation sits between Procurement, Inventory, and Finance.</h2>
     </header>
     <div class="research-route-list">
-      <a href="/labs/enterprise-context/procurement/"><span>MM</span><strong>Procurement Process & Decision Map</strong><small>Requirement, source, PO, receipt, invoice, and reconciliation.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/labs/enterprise-context/inventory-management/"><span>IM</span><strong>Inventory Management</strong><small>Movement types, stock categories, quantity updates, and inventory evidence.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/labs/enterprise-context/finance-logistics/"><span>FI</span><strong>FI/CO for Logistics</strong><small>Accounting consequences, G/L logic, clearing, and reconciliation across logistics.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="/labs/enterprise-context/procurement/tax-code-determination/"><span>TAX</span><strong>Tax Code Determination</strong><small>PO tax code, invoice tax, deductible and non-deductible treatment.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
+      <a href="/labs/enterprise-context/procurement/"><span>MM</span><strong>Procurement Process & Decision Map</strong><small>Requirement, source, PO, receipt, invoice, and reconciliation.</small></a>
+      <a href="/labs/enterprise-context/inventory-management/"><span>IM</span><strong>Inventory Management</strong><small>Movement types, stock categories, quantity updates, and inventory evidence.</small></a>
+      <a href="/labs/enterprise-context/finance-logistics/"><span>FI</span><strong>FI/CO for Logistics</strong><small>Accounting consequences, G/L logic, clearing, and reconciliation across logistics.</small></a>
+      <a href="/labs/enterprise-context/procurement/tax-code-determination/"><span>TAX</span><strong>Tax Code Determination</strong><small>PO tax code, invoice tax, deductible and non-deductible treatment.</small></a>
     </div>
   </section>
 

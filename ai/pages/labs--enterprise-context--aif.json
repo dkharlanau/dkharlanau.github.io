@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/enterprise-context/aif/#knowledge",
   "url": "https://dkharlanau.github.io/labs/enterprise-context/aif/",
-  "title": "SAP AIF — Monitoring, Error Handling and Reprocessing",
+  "title": "Monitoring and reprocessing SAP AIF messages",
   "description": "A practical guide to SAP Application Interface Framework: how interfaces are modeled, monitored, assigned, corrected and reprocessed in the SAP application layer.",
   "language": "en",
   "author": {
@@ -58,17 +58,17 @@
   "relationships": [
     {
       "type": "integrates_with",
-      "title": "SAP DRF — Data Replication Framework",
+      "title": "Replicating SAP master data with DRF",
       "url": "/labs/enterprise-context/integrations/drf/"
     },
     {
       "type": "related_topic",
-      "title": "SAP Performance and Technical Operations — Practical S/4HANA Troubleshooting",
+      "title": "Diagnosing performance in SAP S/4HANA",
       "url": "/labs/enterprise-context/performance/"
     },
     {
       "type": "related_topic",
-      "title": "SAP Credit Management — Checks, Exposure and Release",
+      "title": "Credit checks in SAP S/4HANA",
       "url": "/labs/enterprise-context/credit/"
     },
     {
@@ -83,7 +83,7 @@
     },
     {
       "type": "integrates_with",
-      "title": "Integration Operations & Recovery — Enterprise Context Lab",
+      "title": "SAP Integration Troubleshooting: IDocs and RFC Queues",
       "url": "/labs/enterprise-context/integration-operations/"
     }
   ],

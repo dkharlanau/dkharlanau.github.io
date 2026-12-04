@@ -24,8 +24,8 @@ related:
   - /atlas/maps/procure-to-pay-map/
 robots: noindex,follow
 sitemap: false
+last_modified_at: 2026-12-03
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -43,17 +43,10 @@ sitemap: false
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Procure to pay / Inventory management</dd></div>
-      <div><dt>SAP area</dt><dd>MM inventory management</dd></div>
-      <div><dt>Reviewed</dt><dd>2026-09-22</dd></div>
-    </dl>
-  </aside>
-
   <div class="note-body">
     <h2>The movement type gives a goods movement its meaning</h2>
     <p>In SAP Inventory Management, a movement type is a three-digit key that describes the business purpose of a goods movement. A quantity of 10 pieces is not enough information by itself. SAP also needs to know whether those 10 pieces are being received from a supplier, issued to a cost object, transferred between locations, released from another stock type, or used to reverse an earlier posting.</p>
+    <p>A movement type alone is not a complete explanation of a stock change. Compare the material document, stock type, quantity, unit and any reversal before drawing a conclusion.</p>
 
     <p>That business meaning drives system behavior. SAP documentation describes movement types as control keys for quantity updates, stock and material valuation, consumption accounts, field selection, and in some cases the creation of follow-on business objects or accounting documents. This is why changing a movement type can change much more than the sign of a stock quantity.</p>
 
@@ -82,6 +75,16 @@ sitemap: false
       <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/91b21005dded4984bcccf4a69ae1300c/9e64bd534f22b44ce10000000a174cb4.html">SAP Help: Transfer Postings and Stock Transfers — Overview</a></li>
     </ul>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Procure to pay / Inventory management</dd></div>
+      <div><dt>SAP area</dt><dd>MM inventory management</dd></div>
+      <div><dt>Reviewed</dt><dd>2026-09-22</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related Atlas Pages</h2>

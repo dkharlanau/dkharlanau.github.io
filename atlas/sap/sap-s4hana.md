@@ -35,7 +35,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -52,14 +51,6 @@ sitemap: false
     <p class="note-subtitle">SAP's ERP application suite for running core business transactions on the SAP HANA database.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Enterprise operations</dd></div>
-      <div><dt>SAP area</dt><dd>S/4HANA core</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until product claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <p>SAP S/4HANA is an ERP application suite built for the SAP HANA database. It runs the business transactions behind areas such as finance, sales, sourcing and procurement, manufacturing, asset management, service, and supply-chain execution, depending on the licensed scope and deployment.</p>
@@ -107,6 +98,15 @@ sitemap: false
     <h2>Verification limitations</h2>
     <p>Feature scope, terminology, lifecycle policy, available APIs, and extension options differ across SAP S/4HANA deployments and releases. Verify a requirement against the documentation for the exact target product and release before treating it as implementable.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Enterprise operations</dd></div>
+      <div><dt>SAP area</dt><dd>S/4HANA core</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

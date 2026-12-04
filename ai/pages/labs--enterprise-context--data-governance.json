@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/enterprise-context/data-governance/#knowledge",
   "url": "https://dkharlanau.github.io/labs/enterprise-context/data-governance/",
-  "title": "Data, Master Data and Governance — Enterprise Context Lab",
+  "title": "Data governance in SAP",
   "description": "A practical map of enterprise data governance, master-data domains, SAP MDG capabilities, governed objects, and logistics dependencies.",
   "language": "en",
   "author": {
@@ -69,12 +69,12 @@
     },
     {
       "type": "same_domain",
-      "title": "SAP Business Partner — Roles, CVI and Organizational Data",
+      "title": "Business Partner in SAP S/4HANA",
       "url": "/labs/enterprise-context/business-partner/"
     },
     {
       "type": "same_domain",
-      "title": "SAP MDG Consolidation & Golden Record — Enterprise Context Lab",
+      "title": "Consolidation and the golden record in SAP MDG",
       "url": "/labs/enterprise-context/mdg/consolidation/"
     }
   ],

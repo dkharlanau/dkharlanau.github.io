@@ -1,7 +1,7 @@
 ---
 layout: blog
-title: "Why Green Interfaces Still Produce Broken Business Processes: Observability and Reconciliation in SAP Integration Architecture"
-description: "The order exists in SAP, but the warehouse request was never created."
+title: "When a green SAP interface hides a missing order"
+description: "Trace a document from sender to receiver to see why a green interface can hide a failed business process. Define reconciliation checks and ownership."
 slug: why-green-interfaces-still-produce-broken-business-processes
 permalink: /blog/why-green-interfaces-still-produce-broken-business-processes/
 date: 2026-07-17
@@ -13,97 +13,31 @@ tags:
   - integration
   - sap-architecture
 canonical_url: https://dkharlanau.github.io/blog/why-green-interfaces-still-produce-broken-business-processes/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+last_modified_at: 2026-12-03
+last_reviewed: 2026-12-03
+robots: index,follow
+sitemap: true
 reading_time_minutes: 31
 migration_sequence: 31
 migration_date_decision: "No reliable original publication date was present; date records the 2026-07-17 integration."
 related_articles:
   - /blog/modern-sap-integrations-how-to-choose-between-apis-events-files-queues/
   - /blog/where-should-mapping-logic-live-in-modern-sap-integrations/
+reading_sections:
+  - {label: "Design an observability envelope", id: "design-an-observability-envelope"}
+  - {label: "Reconcile at the right granularity", id: "reconcile-at-the-right-granularity"}
+  - {label: "Example: observability for order to cash", id: "example-observability-for-order-to-cash"}
+  - {label: "Example: observability for supplier distribution", id: "example-observability-for-supplier-distribution"}
+  - {label: "Product documentation", id: "sources-and-further-reading"}
 ---
 
-## On this page
+Three days after a customer placed an order, the warehouse still had no picking request. The commerce platform had received an HTTP 200, SAP had created the sales order, and the delivery event had reached the broker. The warehouse rejected the unit of measure. Its error queue was outside the sales team’s monitoring.
 
-- [A green message is not a completed business transaction](#a-green-message-is-not-a-completed-business-transaction)
-- [Business observability begins with identity](#business-observability-begins-with-identity)
-- [Correlation must survive asynchronous boundaries](#correlation-must-survive-asynchronous-boundaries)
-- [Design an observability envelope](#design-an-observability-envelope)
-- [Logs, metrics and traces serve different purposes](#logs-metrics-and-traces-serve-different-purposes)
-- [Business timelines are different from technical traces](#business-timelines-are-different-from-technical-traces)
-- [Reconciliation is a comparison between expectation and evidence](#reconciliation-is-a-comparison-between-expectation-and-evidence)
-- [Build a transaction control register](#build-a-transaction-control-register)
-- [SAP Cloud ALM can support different observability layers](#sap-cloud-alm-can-support-different-observability-layers)
-- [Design a layered observability architecture](#design-a-layered-observability-architecture)
-- [Alert on business impact, not every technical fluctuation](#alert-on-business-impact-not-every-technical-fluctuation)
-- [Use service-level indicators that reflect the business](#use-service-level-indicators-that-reflect-the-business)
-- [Missing events require special detection](#missing-events-require-special-detection)
-- [Retries and replays must be observable](#retries-and-replays-must-be-observable)
-- [Exceptions need ownership by cause](#exceptions-need-ownership-by-cause)
-- [Example: observability for order to cash](#example-observability-for-order-to-cash)
-- [Example: observability for supplier distribution](#example-observability-for-supplier-distribution)
-- [Example: observability for payment files](#example-observability-for-payment-files)
-- [Observability for AI-assisted integration processes](#observability-for-ai-assisted-integration-processes)
-- [Retention must follow operational and legal needs](#retention-must-follow-operational-and-legal-needs)
-- [A practical implementation sequence](#a-practical-implementation-sequence)
-- [A strong first pilot](#a-strong-first-pilot)
-- [Metrics that matter](#metrics-that-matter)
-- [Common mistakes](#common-mistakes)
-- [Questions architects and managers should ask](#questions-architects-and-managers-should-ask)
-- [The goal is provable business completion](#the-goal-is-provable-business-completion)
+To find where this order stopped, take its external reference and trace it to the SAP document, the event and the warehouse acknowledgement. Decide which warehouse record should exist by which time. That gives the team a reconciliation check it can run on tomorrow’s orders.
 
-A customer places an order.
-
-The commerce platform reports success.
-
-The API gateway returns HTTP 200.
-
-The integration flow is green.
-
-SAP creates a sales order.
-
-The outbound event is published successfully.
-
-Three days later, the customer asks why nothing has been delivered.
-
-The support team begins checking systems.
-
-The order exists in SAP, but the warehouse request was never created. The event reached the broker, but the warehouse consumer rejected it because of an unknown unit of measure. The error remained in a technical queue that nobody from sales or fulfilment monitored.
-
-Every central integration component was available.
-
-The business process still failed.
-
-This is the gap between integration monitoring and business observability.
-
-Monitoring tells us what individual components reported.
-
-Observability helps us reconstruct what happened across the landscape.
-
-Reconciliation proves whether the expected business result actually exists.
-
-These are related capabilities, but they are not the same.
-
-A modern SAP integration architecture needs all three.
-
-SAP currently positions SAP Integration Suite as providing centralized governance, real-time monitoring and visibility across integrations, APIs, events and partner interactions. SAP Cloud ALM provides Integration and Exception Monitoring for cross-component message tracking and Business Process Monitoring for end-to-end process health based on business KPIs.
-
-These capabilities can provide a strong foundation.
-
-The architecture still needs to define:
-
-- which business transaction should be tracked;
-- which identifiers connect its steps;
-- which result proves completion;
-- which delays are acceptable;
-- which discrepancies must create an exception;
-- who owns the response.
-
-Without this model, the company gets more dashboards but not more control.
-
-### Monitoring, observability and reconciliation answer different questions
+## Monitoring, observability and reconciliation answer different questions
 
 The terms are often used interchangeably.
 
@@ -672,15 +606,15 @@ A reconciliation control needs three things:
 
 For example:
 
-#### Expected
+### Expected
 
 All posted goods issues for billable deliveries.
 
-#### Observed
+### Observed
 
 Invoices created for those deliveries.
 
-#### Rule
+### Rule
 
 Every billable goods issue must produce one invoice within four hours unless a documented billing block exists.
 
@@ -1889,24 +1823,10 @@ When discrepancies are found before customers, suppliers or finance report them,
 - [ ] Repeated exceptions create permanent corrective actions.
 - [ ] Success is measured by provable end-to-end business completion.
 
-### Sources and further reading
+## Sources and further reading
 
-SAP currently positions SAP Integration Suite as a secure integration platform with centralized governance, real-time monitoring and visibility across application integrations, APIs, events and B2B interactions.
 
-SAP describes SAP Cloud ALM as a central solution for managing SAP landscapes, establishing end-to-end traceability, protecting business continuity and improving process performance and operational transparency.
+- [End-to-end integration monitoring](https://help.sap.com/docs/sap-btp-guidance-framework/integration-architecture-guide/end-to-end-integration-monitoring)
+- [Business process monitoring in SAP Cloud ALM](https://help.sap.com/docs/cloud-alm/applicationhelp/business-process-monitoring)
 
-SAP Cloud ALM Integration and Exception Monitoring currently supports cross-component message monitoring, tracking through business context attributes, alerts, drilldown and selected business-object monitoring scenarios.
-
-SAP Cloud ALM Business Process Monitoring currently provides process-health visibility through predefined and custom KPIs, including process structures for Lead to Cash, Source to Pay, Design to Operate and Recruit to Retire.
-
-OpenTelemetry is a vendor-neutral observability framework for generating, collecting and exporting telemetry such as traces, metrics and logs. Its concepts include context propagation, trace relationships, structured logs and runtime metrics.
-
-*Reviewed: July 2026. SAP Integration Suite, SAP Cloud ALM and supported monitoring scenarios continue to evolve. The final observability design should be validated against the actual SAP editions, connected applications, available telemetry and the organization’s business-control requirements.*
-
-## Continue exploring
-
-- [Modern SAP Integrations: How to Choose Between APIs, Events, Files, Queues, and Mapping Strategies](/blog/modern-sap-integrations-how-to-choose-between-apis-events-files-queues/)
-- [Knowledge Atlas](/atlas/)
-- [SAP services](/services/)
-- Previous in the migration: [Centralized or Federated SAP Integration Architecture: How to Divide Ownership Without Creating Chaos](/blog/centralized-or-federated-sap-integration-architecture-how-to-divide/)
-- Next in the migration: [How to Design Resilience and Disaster Recovery for SAP Integrations Without Creating Duplicate Business Transactions](/blog/how-to-design-resilience-and-disaster-recovery-for-sap-integrations/)
+*Product scope, July 2026. SAP Integration Suite, SAP Cloud ALM and supported monitoring scenarios continue to evolve. The final observability design should be validated against the actual SAP editions, connected applications, available telemetry and the organization’s business-control requirements.*

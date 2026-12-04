@@ -21,20 +21,14 @@ tags: [sap-s4hana, sap-mm, settlement-management, condition-contract-management,
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">CCM / Procurement</p>
+
       <h1>Supplier rebate: first identify the economic event.</h1>
       <p>{{ model.purpose }}</p>
       <a class="research-canvas__button" href="#procurement-ccm-runtime">Follow the runtime <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal">
-      <p>Memory path</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ model.runtime | size }}</strong><small>Runtime steps</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ model.fiori_apps | size }}</strong><small>Fiori anchors</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>{{ model.failure_modes | size }}</strong><small>Failure groups</small></div>
-      <em>{{ model.memory_path }}</em>
-    </div>
+
   </header>
 
   <section class="research-canvas__boundary" data-reveal>

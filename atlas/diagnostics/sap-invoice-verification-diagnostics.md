@@ -29,8 +29,8 @@ related:
   - /atlas/maps/procure-to-pay-map/
 robots: index,follow
 sitemap: true
+last_modified_at: 2026-12-03
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -48,17 +48,10 @@ sitemap: true
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Procure to pay</dd></div>
-      <div><dt>SAP area</dt><dd>MM invoice verification</dd></div>
-      <div><dt>Indexing</dt><dd>Index, reviewed</dd></div>
-    </dl>
-  </aside>
-
   <div class="note-body">
     <h2>First distinguish an error from a block</h2>
     <p>An invoice that cannot be posted is different from an invoice that posts but is blocked for payment. A parked document is different again. These states have different diagnostic paths, so the first useful question is simple: what document exists now, and what exactly prevents the next step?</p>
+    <p>Suppose a supplier invoices 100 units and the PO history shows receipts of 60 and 30. Check the invoice item’s reference and any reversal before deciding whether the difference is quantity, timing or price. <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/af9ef57f504840d2b81be8667206d485/a97eb65334e6b54ce10000000a174cb4.html">Goods-Receipt-Based Invoice Verification</a>.</p>
     <p>Invoice verification sits in the middle of several truths: the commercial agreement in the PO, the physical event in goods receipt or service entry, the supplier invoice, tax/accounting rules, and configured tolerances. The system is useful precisely because it refuses to pretend these always match.</p>
 
     <h2>Read the mismatch as a process signal</h2>
@@ -113,6 +106,15 @@ sitemap: true
       <li><a href="/atlas/sap/gr-ir-clearing-explained/">GR/IR Clearing Explained</a> for the financial bridge between receipt and invoice.</li>
     </ul>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Procure to pay</dd></div>
+      <div><dt>SAP area</dt><dd>MM invoice verification</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related Atlas Pages</h2>

@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Enterprise Agent Architecture — Tools, Identity, Autonomy and Governance"
+title: "Enterprise AI agents, tools and permissions"
 description: "A practical enterprise agent architecture for tools, MCP, A2A, identity, autonomy, human control, observability, and SAP implementation choices."
 permalink: /labs/enterprise-context/business-ai/agents/
 status: reviewed
@@ -30,19 +30,19 @@ entity_mentions:
   - "business-ai"
 semantic_links:
   - type: "parent_context"
-    title: "SAP Business AI and AI Platform Landscape — Enterprise Context Lab"
+    title: "SAP Business AI architecture"
     url: "/labs/enterprise-context/business-ai/"
   - type: "integrates_with"
-    title: "SAP Integration Architecture — Logistics, Events and Data Distribution"
+    title: "SAP enterprise integration patterns"
     url: "/labs/enterprise-context/integrations/"
   - type: "parent_context"
-    title: "Labs — SAP Enterprise, Assurance, AI, Interview and Assessment"
+    title: "SAP and AI learning labs"
     url: "/labs/"
-  - type: "related_topic"
-    title: "SAP Decision Cards — Enterprise Context Lab"
+  - type: "integrates_with"
+    title: "SAP decision cards for logistics and integration"
     url: "/labs/enterprise-context/decisions/"
   - type: "related_topic"
-    title: "Which SAP Logistics Decisions Should AI Not Own? — Decision Card"
+    title: "Which SAP logistics decisions need human approval?"
     url: "/labs/enterprise-context/decisions/ai-logistics-boundary/"
   - type: "related_topic"
     title: "Where Should SAP Extension Logic Live? — Clean Core Decision Card"
@@ -82,20 +82,19 @@ source_links:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Enterprise Context Lab / Agent architecture</p>
-      <h1>{{ topic.title }}</h1>
+
+      <h1>Enterprise AI agents, tools and permissions</h1>
       <p>{{ topic.summary }}</p>
       <a class="research-canvas__button" href="#decision-boundary">Start with the boundary <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Agent architecture research status">
-      <p>Research status</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ topic.maturity.gates_complete }}/{{ topic.maturity.gates_total }}</strong><small>Maturity gates</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>{{ graph.agent_anatomy | size }}</strong><small>Agent responsibilities</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>{{ graph.autonomy_levels | size }}</strong><small>Autonomy levels</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Research status</summary>
+      <div class="research-canvas__signal-line"><strong>{{ topic.maturity.gates_complete }}/{{ topic.maturity.gates_total }}</strong><small>Maturity gates</small></div>
+      <div class="research-canvas__signal-line"><strong>{{ graph.agent_anatomy | size }}</strong><small>Agent responsibilities</small></div>
+      <div class="research-canvas__signal-line"><strong>{{ graph.autonomy_levels | size }}</strong><small>Autonomy levels</small></div>
       <em>Reviewed together {{ topic.reviewed_together_at }}</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" id="decision-boundary" data-reveal>
@@ -113,7 +112,7 @@ source_links:
     </header>
     <div class="research-route-list">
       {% for rule in graph.architecture_thesis %}
-      <a href="/labs/enterprise-context/data/agent-architecture-graph.json"><span>{{ forloop.index }}</span><strong>Design rule</strong><small>{{ rule }}</small><i class="material-symbols-outlined" aria-hidden="true">rule</i></a>
+      <a href="/labs/enterprise-context/data/agent-architecture-graph.json"><strong>Design rule</strong><small>{{ rule }}</small><i class="material-symbols-outlined" aria-hidden="true">rule</i></a>
       {% endfor %}
     </div>
   </section>
@@ -126,7 +125,7 @@ source_links:
     </header>
     <div class="research-route-list">
       {% for item in graph.automation_boundary.sequence %}
-      <a href="/labs/enterprise-context/data/agent-architecture-graph.json"><span>{{ forloop.index }}</span><strong>{{ item.title }}</strong><small><b>{{ item.memory }}</b> {{ item.use_when }}</small><i class="material-symbols-outlined" aria-hidden="true">account_tree</i></a>
+      <a href="/labs/enterprise-context/data/agent-architecture-graph.json"><strong>{{ item.title }}</strong><small><b>{{ item.memory }}</b> {{ item.use_when }}</small><i class="material-symbols-outlined" aria-hidden="true">account_tree</i></a>
       {% endfor %}
     </div>
   </section>
@@ -233,7 +232,7 @@ source_links:
     </header>
     <div class="research-route-list">
       {% for step in graph.lifecycle %}
-      <a href="/labs/enterprise-context/data/agent-architecture-graph.json"><span>{{ forloop.index }}</span><strong>{{ step.stage }}</strong><small>{{ step.question }} Evidence: {{ step.evidence }}</small><i class="material-symbols-outlined" aria-hidden="true">cycle</i></a>
+      <a href="/labs/enterprise-context/data/agent-architecture-graph.json"><strong>{{ step.stage }}</strong><small>{{ step.question }} Evidence: {{ step.evidence }}</small><i class="material-symbols-outlined" aria-hidden="true">cycle</i></a>
       {% endfor %}
     </div>
   </section>

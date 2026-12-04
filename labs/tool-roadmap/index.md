@@ -114,20 +114,18 @@ tags:
 </style>
 
 <div class="research-canvas tool-roadmap-page">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Lab / Product roadmap</p>
-      <h1>Build portable models<br />around enterprise change.</h1>
-      <p>This roadmap focuses on tools that remain useful even when SAP products improve. The target is project knowledge that companies still own themselves: mappings, process variants, interfaces, cross-system relationships, reconciliation rules, change impact, cutover dependencies, decisions, tests, and evidence.</p>
+      <h1>SAP engineering tool roadmap</h1>
+      <p>The priority of each tool depends on the project work it can simplify. The roadmap covers mappings, process variants, migration checks and the handover to operations.</p>
       <a class="research-canvas__button" href="#roadmap">Open the roadmap <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Roadmap principles">
-      <p>Selection rule</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Portable</strong><small>Git, files, open formats</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Cross-system</strong><small>Not owned by one ERP</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Compounding</strong><small>Each artifact strengthens the model</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Selection rule</summary>
+      <div class="research-canvas__signal-line"><strong>Portable</strong><small>Git, files, open formats</small></div>
+      <div class="research-canvas__signal-line"><strong>Cross-system</strong><small>Not owned by one ERP</small></div>
+      <div class="research-canvas__signal-line"><strong>Compounding</strong><small>Each artifact strengthens the model</small></div>
       <em>Prefer tools that can export to SAP, Signavio, LeanIX, ALM, Jira, or agent systems rather than trying to replace them.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal aria-label="Product boundary">
@@ -243,11 +241,11 @@ Decision ─────────── Test
   <section class="research-canvas__method" data-reveal>
     <div><p class="research-canvas__eyebrow">Execution order</p><h2>Build the model through useful products.</h2></div>
     <ol>
-      <li><span>01</span><strong>Mapping</strong><p>Build Mapping as Code first: Excel import, canonical mapping schema, validation, diff and visual lineage.</p></li>
-      <li><span>02</span><strong>Graph</strong><p>Build Transformation Graph around a small shared enterprise model and ingest mapping/process/interface artifacts.</p></li>
-      <li><span>03</span><strong>Interfaces</strong><p>Add Interface as Code so mappings, contracts, operations and tests become connected rather than separate documents.</p></li>
-      <li><span>04</span><strong>Reconcile</strong><p>Add Reconciliation as Code and evidence so the model proves what changed across systems instead of only documenting intent.</p></li>
-      <li><span>05</span><strong>Expand</strong><p>Only then add Process as Code, Enterprise Change Graph, Cutover Graph and Project Evidence Graph as views over stable schemas.</p></li>
+      <li><strong>Mapping</strong><p>Build Mapping as Code first: Excel import, canonical mapping schema, validation, diff and visual lineage.</p></li>
+      <li><strong>Graph</strong><p>Build Transformation Graph around a small shared enterprise model and ingest mapping/process/interface artifacts.</p></li>
+      <li><strong>Interfaces</strong><p>Add Interface as Code so mappings, contracts, operations and tests become connected rather than separate documents.</p></li>
+      <li><strong>Reconcile</strong><p>Add Reconciliation as Code and evidence so the model proves what changed across systems instead of only documenting intent.</p></li>
+      <li><strong>Expand</strong><p>Only then add Process as Code, Enterprise Change Graph, Cutover Graph and Project Evidence Graph as views over stable schemas.</p></li>
     </ol>
   </section>
 </div>

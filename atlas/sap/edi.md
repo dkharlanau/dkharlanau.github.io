@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "EDI"
-description: "EDI in SAP explained: business-document standards, partner agreements, message implementation and mapping, transport, acknowledgments, and the relationship with IDoc and SAP Integration Suite."
+description: "Follow an EDI business document between trading partners. Connect message standards, mapping and acknowledgements to IDocs and SAP Integration Suite."
 permalink: /atlas/sap/edi/
 atlas_section: sap
 domain: SAP operations
@@ -26,8 +26,8 @@ related:
   - /atlas/sap/idoc/
 robots: noindex,follow
 sitemap: false
+last_modified_at: 2026-12-03
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -45,16 +45,9 @@ sitemap: false
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>System integration</dd></div>
-      <div><dt>SAP area</dt><dd>EDI</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until integration claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
-
   <div class="note-body">
     <p>Electronic Data Interchange, or EDI, is the structured exchange of business documents between organizations. A purchase order, dispatch advice, invoice, or acknowledgment is represented in a machine-readable format agreed by the trading partners instead of being re-entered from paper or email.</p>
+    <p>In the trading-partner agreement, spell out the scope of each acknowledgement. Receiving an interchange and accepting a purchase order are separate events and may have different owners.</p>
 
     <p>EDI is not one SAP technology and it is not synonymous with IDoc. Standards such as UN/EDIFACT and ASC X12 define external message structures. SAP applications may use IDocs, APIs, XML, or other application interfaces on their side of the exchange. Middleware connects those worlds by validating, transforming, routing, securing, and monitoring the partner message.</p>
 
@@ -93,6 +86,15 @@ sitemap: false
     <h2>Verification limitations</h2>
     <p>Supported standards, transports, acknowledgments, type-system versions, partner-management features, and SAP application interfaces depend on the product and release. Verify the exact partner specification and runtime capabilities before implementing or migrating a B2B interface.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>System integration</dd></div>
+      <div><dt>SAP area</dt><dd>EDI</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

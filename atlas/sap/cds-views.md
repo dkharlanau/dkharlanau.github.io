@@ -28,8 +28,8 @@ related:
   - /atlas/sap/odata/
 robots: noindex,follow
 sitemap: false
+last_modified_at: 2026-12-03
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -47,17 +47,10 @@ sitemap: false
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Data access and analytics</dd></div>
-      <div><dt>SAP area</dt><dd>CDS</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until technology claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
-
   <div class="note-body">
     <h2>Why CDS exists</h2>
     <p>ABAP Core Data Services (CDS) lets developers define reusable data models close to the application semantics instead of making every consumer reconstruct business meaning from database tables. A CDS entity can select and combine data, define relationships, add semantic annotations, and become a building block for other CDS entities or ABAP applications.</p>
+    <p>Test the aggregation scope with an order that has two items and two currencies. What should one row in the result represent, and which amounts may be added?</p>
 
     <p>This is the useful shift: a table tells us how data is stored; a CDS model can tell us what the data represents and how it relates to the rest of the business model. That distinction is especially important in SAP S/4HANA, where application consumers should not assume that a physical table is the best long-term interface.</p>
 
@@ -99,6 +92,15 @@ sitemap: false
     <h2>Verification limitations</h2>
     <p>Available CDS features, annotations, release states, and framework behavior depend on the ABAP product and release. Verify the specific entity and its release contract in the target environment before using it as a stable extension interface.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Data access and analytics</dd></div>
+      <div><dt>SAP area</dt><dd>CDS</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

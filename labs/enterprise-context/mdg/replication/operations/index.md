@@ -7,7 +7,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-09-25
+last_modified_at: 2026-12-03
 last_reviewed: 2026-09-25
 publication_wave: "sap-mdg-review-2026-09"
 review_method: "SAP S/4HANA 2025 FPS01 DRF/key-mapping primary sources + SAP BP relationship deletion and package-size KBAs + operational safety review"
@@ -38,6 +38,12 @@ source_links:
     url: "https://userapps.support.sap.com/sap/support/knowledge/en/3520081"
   - title: "SAP KBA 3445939 — BP replication message exceeds configured size limit"
     url: "https://userapps.support.sap.com/sap/support/knowledge/en/3445939"
+lab_contents:
+  - {id: error-classes, label: "Error classes"}
+  - {id: replay-decision, label: "Replay decision"}
+  - {id: initial-load-to-ongoing-changes, label: "Initial load to ongoing changes"}
+  - {id: operational-metrics, label: "Operational metrics"}
+  - {id: runbook, label: "Runbook"}
 # ai-discovery-managed:start
 primary_topic: "sap-mdg"
 ai_sidecar: "/ai/pages/labs--enterprise-context--mdg--replication--operations.json"
@@ -45,7 +51,7 @@ entity_mentions:
   - "sap-integration"
 semantic_links:
   - type: "parent_context"
-    title: "SAP MDG Replication & Distribution — Enterprise Context Lab"
+    title: "Replicating and distributing master data in SAP MDG"
     url: "/labs/enterprise-context/mdg/replication/"
   - type: "same_domain"
     title: "SAP MDG Interface Contracts — Enterprise Context Lab"
@@ -54,30 +60,27 @@ semantic_links:
     title: "SAP Master Data Governance — Enterprise Context Lab"
     url: "/labs/enterprise-context/mdg/"
   - type: "same_domain"
-    title: "SAP Business Partner — Roles, CVI and Organizational Data"
+    title: "Business Partner in SAP S/4HANA"
     url: "/labs/enterprise-context/business-partner/"
   - type: "same_domain"
-    title: "Data, Master Data and Governance — Enterprise Context Lab"
+    title: "Data governance in SAP"
     url: "/labs/enterprise-context/data-governance/"
   - type: "integrates_with"
-    title: "SAP DRF — Data Replication Framework"
+    title: "Replicating SAP master data with DRF"
     url: "/labs/enterprise-context/integrations/drf/"
 # ai-discovery-managed:end
 ---
 # SAP MDG DRF Operations & Replay
 
-A replication incident is not solved when the message becomes green. The useful trace is longer:
+A green replication log can coexist with a missing record in the target. Follow one record all the way to the business process that needs it.
 
-```text
-Active source
-→ DRF selection
-→ Outbound payload
-→ Transport
-→ Identity mapping
-→ Target validation
-→ Persistence
-→ Business consumer
-```
+{% include lab-contents.html %}
+
+<ol class="mdg-process-steps">
+  <li><strong>Trace the source</strong> Confirm the active record, DRF selection and outbound payload.</li>
+  <li><strong>Check transport and identity</strong> Correlate the delivered message with the mapped target key.</li>
+  <li><strong>Prove the target result</strong> Check validation, persistence and whether the business consumer can use the record.</li>
+</ol>
 
 SAP DRF configuration connects replication models, outbound implementations and receiving business systems. Key mapping is relevant when source and target IDs are not the same. Those are configuration facts. Operations needs an additional contract for recovery and proof.
 
@@ -91,6 +94,8 @@ SAP DRF configuration connects replication models, outbound implementations and 
 | Target rejected | Target application error | Fix semantic contract; do not resend unchanged data forever |
 | Key mapping failed | Source key + target key + mapping state | Repair identity mapping only after checking collisions and target existence |
 | Persisted but not used | Target record + consumer trace | Continue diagnosis in the consuming process |
+
+Suppose an outbound change timed out after the target committed it. Check the target key and value before replaying the message, then confirm that reconciliation returns the same result.
 
 ## Replay decision
 

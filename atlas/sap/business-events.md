@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Business Events"
-description: "SAP business events explained: object-change notifications, publish-subscribe delivery, Event Mesh, and what event-driven integration does and does not guarantee."
+description: "Follow an SAP business event from an object change to the subscriber. See what Event Mesh delivery can confirm and what the receiver must check."
 permalink: /atlas/sap/business-events/
 atlas_section: sap
 domain: SAP operations
@@ -26,8 +26,8 @@ related:
   - /atlas/sap/sap-integration-suite/
 robots: noindex,follow
 sitemap: false
+last_modified_at: 2026-12-03
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -45,17 +45,10 @@ sitemap: false
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>System integration</dd></div>
-      <div><dt>SAP area</dt><dd>Business Events</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until integration claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
-
   <div class="note-body">
     <h2>An event says that something happened</h2>
     <p>In SAP S/4HANA, a business event is a message that notifies a consumer that a business object has changed. Typical event types represent changes such as creation, update, or deletion of an object. The event is not the same thing as the business transaction itself, and it should not automatically be treated as a complete copy of the changed object.</p>
+    <p>Agree the scope of an event with its subscribers. A delivery-created event can tell a warehouse that a delivery exists. The warehouse still owns confirmation that it received and processed the request.</p>
 
     <p>This distinction is important. An event can tell a downstream application that a sales order changed, while the consumer may still need an API call or another data source to retrieve the business data required for processing. Event-driven integration separates the notification from the full data contract.</p>
 
@@ -94,6 +87,15 @@ sitemap: false
     <h2>Verification limitations</h2>
     <p>Available event types, payloads, protocols, subscription mechanisms, and delivery behavior vary by SAP product, release, and event service. Verify the event catalog and messaging contract for the target landscape.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>System integration</dd></div>
+      <div><dt>SAP area</dt><dd>Business Events</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

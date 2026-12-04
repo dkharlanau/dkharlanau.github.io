@@ -2,7 +2,7 @@ name: Dzmitryi Kharlanau
 entity_id: https://dkharlanau.github.io/#dkharlanau
 canonical_url: https://dkharlanau.github.io/about/
 role:
-  title: Senior SAP Consultant
+  title: Lead SAP Consultant
   organization: EPAM Systems
   organization_url: https://www.epam.com
 positioning: Personal SAP & AI Lab — Logistics, Integration, Master Data, Enterprise Engineering and AI Agents
@@ -25,7 +25,7 @@ profiles:
   linkedin: https://www.linkedin.com/in/dkharlanau/
   github: https://github.com/dkharlanau
   x: https://x.com/dkharlanau
-updated_at: 2026-10-05
+updated_at: 2026-12-03
 notes:
   - This file is the canonical public positioning layer for HTML, machine-readable profile surfaces, and retrieval guidance.
   - Employment at EPAM Systems is professional identity context. This website is personal and independent and does not offer commercial consulting services.

@@ -1,41 +1,30 @@
 ---
 layout: default
-title: "Professional Disclosure"
-description: "Professional disclosure for Dzmitryi Kharlanau: current employment at EPAM Systems and the independence boundary of this personal SAP and AI lab."
+content_model: policy
+title: "Editorial independence and accuracy"
+description: "Who publishes this SAP research, how it relates to EPAM and SAP, how to check release-specific guidance, and where readers can send corrections."
 permalink: /legal/professional-disclosure/
-last_modified_at: 2026-10-05
+last_modified_at: 2026-12-03
+hide_global_cta: true
+hide_site_share: true
 ---
 
-# Professional Disclosure
+# Editorial independence and accuracy
 
-## Employment
+I’m Dzmitryi Kharlanau, a Lead SAP Consultant at EPAM Systems. I publish this site in my own name. I choose the questions, write the analysis and take responsibility for corrections. My employment and credentials are listed in my [professional profile](/cv/).
 
-I work at [EPAM Systems](https://www.epam.com) as an SAP consultant and system analyst. My current employer is shown on this site as professional identity context.
+The site has no official affiliation with SAP or the other vendors discussed here. EPAM Systems, SAP and those vendors do not publish or endorse these articles. Product names identify the software covered in the research.
 
-This website is my personal project. It is not an EPAM Systems website, publication, service channel, or statement of company policy.
+## Check the release and the source
 
-## Site scope
+I revisit articles and welcome corrections. An SAP release, a licensing term or an AI service can change between reviews. Where a review date appears, it identifies the last recorded check.
 
-The site contains my personal learning notes, public technical analysis, SAP and enterprise knowledge, AI-agent experiments, reusable methods, open-source tools, and assessment practice.
+Before applying a recommendation, open the linked primary source and check your product edition, release and configuration. If the change affects a live process, test the relevant case in your own environment first.
 
-It does not offer commercial consulting or independent client delivery.
+## Examples and corrections
 
-## Affiliations
+I use public material and synthetic examples to explain technical decisions. The explanation reflects my interpretation. You can inspect the original source, suggest a different explanation or point out something that has changed.
 
-References to SAP, EPAM Systems, OpenAI, Microsoft, Google, Anthropic, AWS, and other organisations do not imply that this site is endorsed by or officially affiliated with those organisations.
+For questions about privacy or attribution, [contact me](/research/collaborate/).
 
-Where official documentation or public sources are used, the source should be checked directly for current product behaviour and policy.
-
-## Confidentiality
-
-I do not intentionally publish client names, private project material, internal incidents, proprietary configuration, credentials, or confidential system data.
-
-Public examples should use synthetic, public, or safely anonymised information.
-
-## Communication
-
-Use the public profile links for professional networking, reference checks, and technical discussion.
-
-- LinkedIn: [linkedin.com/in/dkharlanau](https://www.linkedin.com/in/dkharlanau)
-- GitHub: [github.com/dkharlanau](https://github.com/dkharlanau)
-- Canonical profile: [/about/](/about/)
+[Send a correction or share a source](/research/collaborate/#corrections) · [How I credit research](/legal/research-attribution/)

@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/enterprise-context/procurement/#knowledge",
   "url": "https://dkharlanau.github.io/labs/enterprise-context/procurement/",
-  "title": "Procurement Process & Decision Map — Enterprise Context Lab",
-  "description": "A practical SAP S/4HANA procurement guide connecting requirements, source-of-supply logic, purchase-order controls, receipts, invoice verification, and GR/IR reconciliation.",
+  "title": "SAP procurement from requisition to invoice",
+  "description": "Follow a purchase requisition through sourcing, purchase order, receipt and invoice. Find the document and owner for the next purchasing decision.",
   "language": "en",
   "author": {
     "id": "https://dkharlanau.github.io/#dkharlanau",
@@ -53,32 +53,32 @@
   "relationships": [
     {
       "type": "integrates_with",
-      "title": "Inventory Management — Enterprise Context Lab",
+      "title": "Inventory movements and stock in SAP S/4HANA",
       "url": "/labs/enterprise-context/inventory-management/"
     },
     {
       "type": "integrates_with",
-      "title": "Production Planning & Execution — Enterprise Context Lab",
+      "title": "Production planning and execution in SAP S/4HANA",
       "url": "/labs/enterprise-context/production/"
     },
     {
       "type": "integrates_with",
-      "title": "Quality Management — Enterprise Context Lab",
+      "title": "Inspection lots and usage decisions in SAP QM",
       "url": "/labs/enterprise-context/quality-management/"
     },
     {
       "type": "integrates_with",
-      "title": "FI/CO for Logistics — Enterprise Context Lab",
+      "title": "From a goods movement to an FI posting",
       "url": "/labs/enterprise-context/finance-logistics/"
     },
     {
       "type": "deep_dive",
-      "title": "Tax Code Determination in Purchasing & Invoice Receipt — SAP S/4HANA MM",
+      "title": "Tax code determination in SAP purchasing and invoice receipt",
       "url": "/labs/enterprise-context/procurement/tax-code-determination/"
     },
     {
       "type": "deep_dive",
-      "title": "Material Valuation in Procurement — Standard Price, Moving Average Price and FI Postings",
+      "title": "SAP material valuation in procurement and FI",
       "url": "/labs/enterprise-context/procurement/material-valuation/"
     }
   ],

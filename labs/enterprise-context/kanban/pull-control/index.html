@@ -15,14 +15,14 @@ tags: [sap, kanban, sap-pp, mrp, pull-system, replenishment]
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/enterprise-context/">Enterprise Context</a></li><li><a href="/labs/enterprise-context/kanban/">Kanban</a></li><li aria-current="page">Pull Control</li></ol></nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Kanban / 01</p>
-      <h1>Pull is not “MRP switched off.”<br />It is a different control point.</h1>
+
+      <h1>Pull is not “MRP switched off.” It is a different control point.</h1>
       <p>In a push model, planning decides what should be available and when. In a Kanban pull loop, the demand point says: this container was consumed, replace it. The difference looks simple, but it changes where inventory, responsibility, and execution decisions sit.</p>
       <a class="research-canvas__button" href="#decision">Use the fit test <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal"><p>Memory model</p><div class="research-canvas__signal-line"><span>PUSH</span><strong>Plan</strong><small>Supply follows calculated requirements</small></div><div class="research-canvas__signal-line"><span>PULL</span><strong>Use</strong><small>Supply follows consumption</small></div><div class="research-canvas__signal-line"><span>LEAD</span><strong>Fit</strong><small>Choose by operating conditions</small></div><em>The control method must match the physical process.</em></div>
+    <details class="research-canvas__signal lab-reference"><summary>Concepts used here</summary><div class="research-canvas__signal-line"><span>PUSH</span><strong>Plan</strong><small>Supply follows calculated requirements</small></div><div class="research-canvas__signal-line"><span>PULL</span><strong>Use</strong><small>Supply follows consumption</small></div><div class="research-canvas__signal-line"><span>LEAD</span><strong>Fit</strong><small>Choose by operating conditions</small></div><em>The control method must match the physical process.</em></details>
   </header>
 
   <section class="research-canvas__inventory" data-reveal>
@@ -37,7 +37,7 @@ tags: [sap, kanban, sap-pp, mrp, pull-system, replenishment]
   <section class="research-canvas__boundary" data-reveal>
     <span class="material-symbols-outlined" aria-hidden="true">warning</span>
     <p><strong>Anti-pattern:</strong> using Kanban to compensate for unstable production, long supplier lead times, bad master data, or missing capacity. A pull loop exposes these problems; it does not remove them.</p>
-    <a href="/labs/enterprise-context/kanban/operations-diagnostics/">Open diagnostics <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/enterprise-context/kanban/operations-diagnostics/">Open diagnostics</a>
   </section>
 
   <section class="research-canvas__inventory" id="decision" data-reveal>
@@ -76,7 +76,7 @@ tags: [sap, kanban, sap-pp, mrp, pull-system, replenishment]
     <div class="ecg-lead-lens"><ul><li>Why can MRP be technically correct while Kanban still improves line-side execution?</li><li>What happens if replenishment time becomes longer than the protection offered by the remaining containers?</li><li>Why is adding more containers not always the right fix?</li><li>When would you exclude a storage-location segment from MRP, and what visibility do you lose?</li><li>Which business conditions would make you reject Kanban for a material?</li></ul></div>
   </section>
 
-  <section class="research-canvas__boundary" data-reveal><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span><p><strong>Next:</strong> once the pull model is justified, define the master-data contract that makes it executable.</p><a href="/labs/enterprise-context/kanban/control-cycle/">Control Cycle — The Master-Data Contract <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a></section>
+  <section class="research-canvas__boundary" data-reveal><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span><p><strong>Next:</strong> once the pull model is justified, define the master-data contract that makes it executable.</p><a href="/labs/enterprise-context/kanban/control-cycle/">Control Cycle — The Master-Data Contract</a></section>
 
   <div class="research-canvas__support" data-reveal>{% include atlas/author-block.html %}{% include atlas/disclaimer.html %}</div>
 </div>

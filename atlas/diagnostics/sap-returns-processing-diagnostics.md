@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP Returns Processing Diagnostics"
-description: "Failure-specific diagnostics for SAP customer returns: choose the complaint path, find the first wrong state, and separate receipt, disposition, compensation, and financial completion."
+description: "Trace a customer return through goods receipt, disposition and compensation to find which SAP document still needs action."
 permalink: /atlas/diagnostics/sap-returns-processing-diagnostics/
 atlas_section: diagnostics
 domain: SAP AMS
@@ -26,8 +26,8 @@ related:
   - /labs/enterprise-context/sales-processes/control-plane/returns-claims/
   - /atlas/diagnostics/sap-delivery-processing-diagnostics/
   - /atlas/diagnostics/sap-billing-block-analysis/
+last_modified_at: 2026-12-03
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -45,17 +45,10 @@ related:
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Primary study page</dt><dd><a href="/labs/enterprise-context/sales-processes/control-plane/returns-claims/">Customer Returns and Claims Control Plane</a></dd></div>
-      <div><dt>Question</dt><dd>Which return state is the first one that differs from the intended business outcome?</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex. This is a diagnostic companion, not a second Sales learning route.</dd></div>
-    </dl>
-  </aside>
-
   <div class="note-body">
     <h2>Start with the complaint type</h2>
     <p>Do not begin with a transaction code. First decide whether the customer needs a financial correction only, a physical return with a simple logistics path, or a physical return where inspection and follow-up decisions matter. In the current SAP S/4HANA Cloud Public Edition Sales Complaint Processing course, Customer Returns Management (BKP) and Lean Customer Returns (BDD) are taught as separate return processes alongside credit/debit memo and invoice-correction paths.</p>
+    <p>For a returns problem involving a missing credit, trace one item from the returns order to the receipt, disposition and expected financial document. The first missing document identifies the team that can investigate.</p>
     <p>This distinction changes the expected document flow. A financial correction does not require a goods movement. A physical return does not mean the refund must wait for every warehouse step. The expected path must be clear before the failure can be diagnosed.</p>
 
     <h2>Trace five states, not one "return status"</h2>
@@ -93,6 +86,15 @@ related:
 
     <p class="disclaimer">This is not official SAP documentation and not a replacement for system-specific analysis.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Primary study page</dt><dd><a href="/labs/enterprise-context/sales-processes/control-plane/returns-claims/">Customer Returns and Claims Control Plane</a></dd></div>
+      <div><dt>Question</dt><dd>Which return state is the first one that differs from the intended business outcome?</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related diagnostics</h2>

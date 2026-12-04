@@ -15,20 +15,14 @@ tags: [sap, assessment, sap-lead, logistics, integration, business-ai]
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/assessment/">SAP Lead Assessment</a></li><li aria-current="page">Start Here</li></ol></nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Assessment / operating guide</p>
-      <h1>Prepare like a Lead,<br />not like a glossary.</h1>
+
+      <h1>Prepare like a Lead, not like a glossary.</h1>
       <p>Use the site to move from process knowledge to decision ownership. Read only what supports the next practice task, then explain, diagnose, design, and defend the result.</p>
       <a class="research-canvas__button" href="#route">Use the route <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Assessment operating model">
-      <p>Preparation model</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>4</strong><small>Assessment tracks</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>5</strong><small>Reasoning levels</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>87</strong><small>Structured cases</small></div>
-      <em>Depth comes from repeated reasoning, not from opening more tabs.</em>
-    </div>
+
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -40,11 +34,11 @@ tags: [sap, assessment, sap-lead, logistics, integration, business-ai]
   <section class="research-canvas__inventory" id="route" data-reveal>
     <header><p class="research-canvas__eyebrow">Core route</p><h2>Five steps for every topic.</h2><p>The same loop works for Sales, Procurement & Logistics, Integration & Architecture, and AI & Data.</p></header>
     <div class="research-route-list">
-      <a href="/labs/assessment/core/"><span>01</span><strong>Map the decision</strong><small>Learn the business goal, owner, documents, data, rules, integration boundaries, and completion proof.</small><i class="material-symbols-outlined" aria-hidden="true">account_tree</i></a>
-      <a href="/labs/enterprise-context/"><span>02</span><strong>Read the domain source</strong><small>Use SAP Enterprise only for the process or mechanism required by the current question.</small><i class="material-symbols-outlined" aria-hidden="true">menu_book</i></a>
-      <a href="/labs/assessment/practice-engine/"><span>03</span><strong>Answer one case</strong><small>Give the answer aloud or in writing before opening expected points and follow-up questions.</small><i class="material-symbols-outlined" aria-hidden="true">record_voice_over</i></a>
-      <a href="/labs/assessment/mock/"><span>04</span><strong>Add pressure</strong><small>Use mock, Board Mode, and cross-process cases when single-topic answers become stable.</small><i class="material-symbols-outlined" aria-hidden="true">timer</i></a>
-      <a href="/labs/assessment/review/"><span>05</span><strong>Review the weak signal</strong><small>Return to the exact weak dimension or track, then repeat a related case instead of rereading everything.</small><i class="material-symbols-outlined" aria-hidden="true">target</i></a>
+      <a href="/labs/assessment/core/"><strong>Map the decision</strong><small>Learn the business goal, owner, documents, data, rules, integration boundaries, and completion proof.</small><i class="material-symbols-outlined" aria-hidden="true">account_tree</i></a>
+      <a href="/labs/enterprise-context/"><strong>Read the domain source</strong><small>Use SAP Enterprise only for the process or mechanism required by the current question.</small><i class="material-symbols-outlined" aria-hidden="true">menu_book</i></a>
+      <a href="/labs/assessment/practice-engine/"><strong>Answer one case</strong><small>Give the answer aloud or in writing before opening expected points and follow-up questions.</small><i class="material-symbols-outlined" aria-hidden="true">record_voice_over</i></a>
+      <a href="/labs/assessment/mock/"><strong>Add pressure</strong><small>Use mock, Board Mode, and cross-process cases when single-topic answers become stable.</small><i class="material-symbols-outlined" aria-hidden="true">timer</i></a>
+      <a href="/labs/assessment/review/"><strong>Review the weak signal</strong><small>Return to the exact weak dimension or track, then repeat a related case instead of rereading everything.</small><i class="material-symbols-outlined" aria-hidden="true">target</i></a>
     </div>
   </section>
 
@@ -62,13 +56,13 @@ tags: [sap, assessment, sap-lead, logistics, integration, business-ai]
   <section class="research-canvas__method" data-reveal>
     <div><p class="research-canvas__eyebrow">Answer frame</p><h2>Use seven moves, then stop.</h2></div>
     <ol>
-      <li><span>01</span><strong>Business goal</strong><p>State the outcome before the SAP mechanism.</p></li>
-      <li><span>02</span><strong>Owner</strong><p>Name the domain or system that owns the decision or durable state.</p></li>
-      <li><span>03</span><strong>Flow</strong><p>Trace the important documents, events, and state changes.</p></li>
-      <li><span>04</span><strong>Decision logic</strong><p>Explain the master data, configuration, rules, or algorithms that shape the result.</p></li>
-      <li><span>05</span><strong>Boundary</strong><p>Show where responsibility crosses module, system, company, or partner.</p></li>
-      <li><span>06</span><strong>Proof</strong><p>State what evidence proves the first wrong state and the corrected result.</p></li>
-      <li><span>07</span><strong>Trade-off</strong><p>Explain why the chosen solution is reasonable and what would change the decision.</p></li>
+      <li><strong>Business goal</strong><p>State the outcome before the SAP mechanism.</p></li>
+      <li><strong>Owner</strong><p>Name the domain or system that owns the decision or durable state.</p></li>
+      <li><strong>Flow</strong><p>Trace the important documents, events, and state changes.</p></li>
+      <li><strong>Decision logic</strong><p>Explain the master data, configuration, rules, or algorithms that shape the result.</p></li>
+      <li><strong>Boundary</strong><p>Show where responsibility crosses module, system, company, or partner.</p></li>
+      <li><strong>Proof</strong><p>State what evidence proves the first wrong state and the corrected result.</p></li>
+      <li><strong>Trade-off</strong><p>Explain why the chosen solution is reasonable and what would change the decision.</p></li>
     </ol>
   </section>
 
@@ -95,7 +89,7 @@ tags: [sap, assessment, sap-lead, logistics, integration, business-ai]
   <section class="research-canvas__boundary" data-reveal>
     <span class="material-symbols-outlined" aria-hidden="true">terminal</span>
     <p><strong>Using an MCP client?</strong> The assessment data can be exposed as MCP resources and filtered through read-only tools. The server reads the same committed case sets used by the site.</p>
-    <a href="/mcp/sap-assessment-mcp/">Open SAP Assessment MCP <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/mcp/sap-assessment-mcp/">Open SAP Assessment MCP</a>
   </section>
 
   <div class="research-canvas__support" data-reveal>{% include atlas/author-block.html %}{% include atlas/disclaimer.html %}</div>

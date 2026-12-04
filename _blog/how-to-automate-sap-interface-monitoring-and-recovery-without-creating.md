@@ -1,7 +1,7 @@
 ---
 layout: blog
-title: "How to Automate SAP Interface Monitoring and Recovery Without Creating Duplicate Transactions"
-description: "A second automation restarts the integration flow. The original message continues processing at the same time. Both attempts reach the target system."
+title: "When to retry a failed SAP interface"
+description: "Work through timeout and replay scenarios to decide when a failed SAP interface can be restarted without creating duplicate business transactions."
 slug: how-to-automate-sap-interface-monitoring-and-recovery-without-creating
 permalink: /blog/how-to-automate-sap-interface-monitoring-and-recovery-without-creating/
 date: 2026-07-17
@@ -13,101 +13,25 @@ tags:
   - automation
   - integration
 canonical_url: https://dkharlanau.github.io/blog/how-to-automate-sap-interface-monitoring-and-recovery-without-creating/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+last_modified_at: 2026-12-03
+last_reviewed: 2026-12-03
+robots: index,follow
+sitemap: true
 reading_time_minutes: 22
 migration_sequence: 15
 migration_date_decision: "No reliable original publication date was present; date records the 2026-07-17 integration."
 related_articles:
   - /blog/where-automation-actually-makes-sense-in-sap-ams/
   - /blog/the-safest-sap-support-tasks-to-automate-first/
+reading_sections:
+  - {label: "Idempotency is a business property", id: "idempotency-is-a-business-property"}
+  - {label: "Reconciliation is part of recovery", id: "reconciliation-is-part-of-recovery"}
+  - {label: "Visibility", id: "phase-1-visibility"}
+  - {label: "SAP integration-recovery automation checklist", id: "sap-integration-recovery-automation-checklist"}
+  - {label: "Product documentation", id: "sources-and-further-reading"}
 ---
-
-## On this page
-
-- [Integration automation is not one use case](#integration-automation-is-not-one-use-case)
-- [Begin with the business transaction](#begin-with-the-business-transaction)
-- [The five main classes of integration failure](#the-five-main-classes-of-integration-failure)
-- [1. Temporary technical failure](#1-temporary-technical-failure)
-- [2. Authentication or connectivity failure](#2-authentication-or-connectivity-failure)
-- [3. Technical format or mapping failure](#3-technical-format-or-mapping-failure)
-- [4. Business validation failure](#4-business-validation-failure)
-- [5. Partial or uncertain processing](#5-partial-or-uncertain-processing)
-- [Why “failed” does not always mean “not processed”](#why-failed-does-not-always-mean-not-processed)
-- [Duplicate prevention begins with identity](#duplicate-prevention-begins-with-identity)
-- [Idempotency is a business property](#idempotency-is-a-business-property)
-- [Exactly-once language can create false confidence](#exactly-once-language-can-create-false-confidence)
-- [Sequence can matter as much as duplication](#sequence-can-matter-as-much-as-duplication)
-- [The safe automation pipeline](#the-safe-automation-pipeline)
-- [Stage 1: Detect](#stage-1-detect)
-- [Stage 2: Correlate](#stage-2-correlate)
-- [Stage 3: Classify](#stage-3-classify)
-- [Stage 4: Assess business impact](#stage-4-assess-business-impact)
-- [Stage 5: Check recovery eligibility](#stage-5-check-recovery-eligibility)
-- [Stage 6: Select the recovery level](#stage-6-select-the-recovery-level)
-- [Stage 7: Execute](#stage-7-execute)
-- [Stage 8: Verify business completion](#stage-8-verify-business-completion)
-- [Stage 9: Learn](#stage-9-learn)
-- [Which failures can usually be retried automatically?](#which-failures-can-usually-be-retried-automatically)
-- [Which failures should normally require approval?](#which-failures-should-normally-require-approval)
-- [Which failures should not be retried?](#which-failures-should-not-be-retried)
-- [A recovery decision table](#a-recovery-decision-table)
-- [Use deterministic rules for execution](#use-deterministic-rules-for-execution)
-- [Use AI to explain uncertainty](#use-ai-to-explain-uncertainty)
-- [Build an approved-recovery catalogue](#build-an-approved-recovery-catalogue)
-- [Do not put all errors into one queue](#do-not-put-all-errors-into-one-queue)
-- [Monitoring should include business-volume expectations](#monitoring-should-include-business-volume-expectations)
-- [Reconciliation is part of recovery](#reconciliation-is-part-of-recovery)
-- [Create a recovery ledger](#create-a-recovery-ledger)
-- [Prevent parallel recovery](#prevent-parallel-recovery)
-- [Pause automation during uncertain events](#pause-automation-during-uncertain-events)
-- [Rate limits protect the business](#rate-limits-protect-the-business)
-- [Prioritize by business need](#prioritize-by-business-need)
-- [SAP Integration Suite is a platform, not the operating model](#sap-integration-suite-is-a-platform-not-the-operating-model)
-- [Cloud ALM and integration-platform monitoring serve different views](#cloud-alm-and-integration-platform-monitoring-serve-different-views)
-- [A reference automation architecture](#a-reference-automation-architecture)
-- [1. Signal layer](#1-signal-layer)
-- [2. Correlation layer](#2-correlation-layer)
-- [3. Classification layer](#3-classification-layer)
-- [4. Control layer](#4-control-layer)
-- [5. Execution layer](#5-execution-layer)
-- [6. Verification layer](#6-verification-layer)
-- [7. Learning layer](#7-learning-layer)
-- [A practical rollout sequence](#a-practical-rollout-sequence)
-- [Phase 1: Visibility](#phase-1-visibility)
-- [Phase 2: Recovery recommendations](#phase-2-recovery-recommendations)
-- [Phase 3: Approval-based execution](#phase-3-approval-based-execution)
-- [Phase 4: Narrow automatic retries](#phase-4-narrow-automatic-retries)
-- [Phase 5: Controlled backlog recovery](#phase-5-controlled-backlog-recovery)
-- [Phase 6: Continuous improvement](#phase-6-continuous-improvement)
-- [A strong first use case](#a-strong-first-use-case)
-- [Metrics that matter](#metrics-that-matter)
-- [Detection coverage](#detection-coverage)
-- [Classification accuracy](#classification-accuracy)
-- [Safe automatic-recovery rate](#safe-automatic-recovery-rate)
-- [Duplicate rate](#duplicate-rate)
-- [Verification failure rate](#verification-failure-rate)
-- [Manual intervention rate](#manual-intervention-rate)
-- [Hidden-recurrence rate](#hidden-recurrence-rate)
-- [Time to business recovery](#time-to-business-recovery)
-- [Reconciliation completion](#reconciliation-completion)
-- [Questions managers should ask](#questions-managers-should-ask)
-- [Common mistakes](#common-mistakes)
-- [Mistake 1: Retrying every technical error](#mistake-1-retrying-every-technical-error)
-- [Mistake 2: Trusting the source status](#mistake-2-trusting-the-source-status)
-- [Mistake 3: Using only technical message IDs](#mistake-3-using-only-technical-message-ids)
-- [Mistake 4: Ignoring message sequence](#mistake-4-ignoring-message-sequence)
-- [Mistake 5: Verifying only green status](#mistake-5-verifying-only-green-status)
-- [Mistake 6: Allowing parallel manual recovery](#mistake-6-allowing-parallel-manual-recovery)
-- [Mistake 7: Releasing the full backlog at once](#mistake-7-releasing-the-full-backlog-at-once)
-- [Mistake 8: Hiding recurrence](#mistake-8-hiding-recurrence)
-- [Mistake 9: Giving an AI agent direct replay authority](#mistake-9-giving-an-ai-agent-direct-replay-authority)
-- [Mistake 10: Treating the platform as the governance model](#mistake-10-treating-the-platform-as-the-governance-model)
-- [Automatic recovery should remain boring](#automatic-recovery-should-remain-boring)
-- [SAP integration-recovery automation checklist](#sap-integration-recovery-automation-checklist)
-- [Sources and further reading](#sources-and-further-reading)
 
 An interface fails at 02:10.
 
@@ -1321,16 +1245,8 @@ It is to automate only the errors the organization understands well enough to re
 
 ## Sources and further reading
 
-SAP Cloud ALM for Operations currently includes Integration and Exception Monitoring, which SAP describes as correlating individual messages into end-to-end flows, detecting integration exceptions in real time, enabling business-context searches and triggering context-aware operation flows. Its wider operations scope includes intelligent event processing, business-process monitoring and governed automated remediation.
 
-SAP currently positions SAP Integration Suite as a platform for connecting applications, APIs, events, data, B2B partners and AI agents across SAP and third-party environments. SAP describes centralized governance, real-time monitoring, security, API analytics and event-flow tracing among its capabilities.
+- [Integration and exception monitoring](https://support.sap.com/en/alm/sap-cloud-alm/operations/expert-portal/integration-monitoring.html?anchorId=section)
+- [Exactly-once delivery in SAP Integration Suite](https://help.sap.com/docs/integration-suite/sap-integration-suite/quality-of-service-exactly-once)
 
-*Reviewed: July 2026. SAP integration, monitoring and automation capabilities, supported scenarios and commercial terms can change. Retry and duplicate-prevention rules must be verified against the actual source and target applications, interface contracts and business controls.*
-
-## Continue exploring
-
-- [Where Automation Actually Makes Sense in SAP AMS](/blog/where-automation-actually-makes-sense-in-sap-ams/)
-- [Knowledge Atlas](/atlas/)
-- [SAP services](/services/)
-- Previous in the migration: [How to Automate SAP Incident Triage Without Building an Unreliable AI Agent](/blog/how-to-automate-sap-incident-triage-without-building-an-unreliable-ai/)
-- Next in the migration: [How to Automate SAP Background Job Monitoring and Restart Safely](/blog/how-to-automate-sap-background-job-monitoring-and-restart-safely/)
+*Product scope, July 2026. SAP integration, monitoring and automation capabilities, supported scenarios and commercial terms can change. Retry and duplicate-prevention rules must be verified against the actual source and target applications, interface contracts and business controls.*

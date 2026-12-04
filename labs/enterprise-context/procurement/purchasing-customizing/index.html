@@ -32,10 +32,10 @@ tags:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">SAP Procurement / Selected Customizing</p>
-      <h1>Document type controls the document.<br />Field selection controls the fields.</h1>
+
+      <h1>Document type controls the document. Field selection controls the fields.</h1>
       <p>In Purchasing, several configuration layers work together. A document type defines the business variant and allowed structure. Item categories define item behavior. Field-selection keys decide whether a field is hidden, display-only, required, or optional. EVO and EFB add user-specific defaults and function controls.</p>
       <a class="research-canvas__button" href="#mental-model">Start with the control model <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
@@ -54,13 +54,13 @@ tags:
       <p class="research-canvas__eyebrow">Mental model</p>
       <h2>Read the control stack from business document to user.</h2>
     </header>
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Document category</h4><p>PR, RFQ, PO, contract, or scheduling agreement.</p></div>
-      <div><span>02</span><h4>Document type</h4><p>Number ranges, field-selection key, and process-specific behavior.</p></div>
-      <div><span>03</span><h4>Item category</h4><p>Controls item-level process behavior and must be allowed for the document type.</p></div>
-      <div><span>04</span><h4>Field selection</h4><p>Combines transaction, activity, document type, item category, EFB, and release status.</p></div>
-      <div><span>05</span><h4>User controls</h4><p>EVO proposes defaults. EFB restricts selected purchasing functions.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Document category</h3><p>PR, RFQ, PO, contract, or scheduling agreement.</p></li>
+      <li><h3>Document type</h3><p>Number ranges, field-selection key, and process-specific behavior.</p></li>
+      <li><h3>Item category</h3><p>Controls item-level process behavior and must be allowed for the document type.</p></li>
+      <li><h3>Field selection</h3><p>Combines transaction, activity, document type, item category, EFB, and release status.</p></li>
+      <li><h3>User controls</h3><p>EVO proposes defaults. EFB restricts selected purchasing functions.</p></li>
+    </ol>
   </section>
 
   <section class="research-canvas__inventory" id="document-types" data-reveal>
@@ -231,11 +231,11 @@ tags:
     </header>
 
     <div class="ecg-diagnostic">
-      <div><h4>Why is a PO field required although NBF says optional?</h4><p>Another active key can be stricter. Check transaction, activity, item category, EFB, and release status. PT0F can make Material Group required.</p></div>
-      <div><h4>Why can User A enter conditions but User B cannot?</h4><p>Check EFB and field selection before changing document-type configuration.</p></div>
-      <div><h4>Why does a new copied document type have missing partner behavior?</h4><p>The partner schema assignment is not copied automatically. Assign it explicitly.</p></div>
-      <div><h4>Why does source determination differ between ME51N and MRP?</h4><p>EVO can influence manual defaults and delivery-date checks, but EVO is not considered by the planning run.</p></div>
-      <div><h4>Why did InfoUpdate not change the supplier price condition?</h4><p>Because InfoUpdate is about PIR creation/update. It is not a condition-maintenance mechanism.</p></div>
+      <div><h3>Why is a PO field required although NBF says optional?</h3><p>Another active key can be stricter. Check transaction, activity, item category, EFB, and release status. PT0F can make Material Group required.</p></div>
+      <div><h3>Why can User A enter conditions but User B cannot?</h3><p>Check EFB and field selection before changing document-type configuration.</p></div>
+      <div><h3>Why does a new copied document type have missing partner behavior?</h3><p>The partner schema assignment is not copied automatically. Assign it explicitly.</p></div>
+      <div><h3>Why does source determination differ between ME51N and MRP?</h3><p>EVO can influence manual defaults and delivery-date checks, but EVO is not considered by the planning run.</p></div>
+      <div><h3>Why did InfoUpdate not change the supplier price condition?</h3><p>Because InfoUpdate is about PIR creation/update. It is not a condition-maintenance mechanism.</p></div>
     </div>
 
     <div class="research-canvas__boundary">

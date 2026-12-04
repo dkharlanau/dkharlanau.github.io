@@ -31,14 +31,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
-**Source:** Practical pattern derived from SAP support experience. Not yet verified against public SAP documentation.
-**Date checked:** 2026-06-13
-**Confidence:** medium
-**Related page/topic:** /atlas/maps/procure-to-pay-map/
-**Practical implication:** Use the contract number, target quantity, cumulative release quantity, validity period, and release status to decide whether the failure is in sourcing, quantities, conditions, or release strategy before opening a support ticket.
-**Tags:** diagnostics, sap-ams, contract, outline-agreement
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -55,14 +47,6 @@ sitemap: false
     <p class="note-subtitle">Find why a supplier contract cannot be used as expected without confusing a purchasing outline agreement with a Sales contract.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Procure to pay</dd></div>
-      <div><dt>SAP area</dt><dd>MM purchasing / Outline agreements</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex, review candidate</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <h2>Reader boundary: this is Procurement, not Sales Contract Management</h2>
@@ -158,6 +142,20 @@ sitemap: false
       <li><a href="/atlas/maps/procure-to-pay-map/">Procure-to-Pay Map</a></li>
     </ul>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Sources and article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Procure to pay</dd></div>
+      <div><dt>SAP area</dt><dd>MM purchasing / Outline agreements</dd></div>
+    </dl>
+    <p><strong>Source.</strong> Practical pattern derived from SAP support experience. Not yet verified against public SAP documentation.</p>
+    <p><strong>Date checked.</strong> 2026-06-13</p>
+    <p><strong>Confidence.</strong> medium</p>
+    <p><strong>Related reading.</strong> <a href="/atlas/maps/procure-to-pay-map/">procure to pay map</a></p>
+    <p><strong>Practical implication.</strong> Use the contract number, target quantity, cumulative release quantity, validity period, and release status to decide whether the failure is in sourcing, quantities, conditions, or release strategy before opening a support ticket.</p>
+    </details>
+  </aside>
 
   {% include atlas/author-block.html %}
   {% include atlas/disclaimer.html %}

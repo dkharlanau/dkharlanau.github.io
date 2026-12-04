@@ -35,14 +35,6 @@ h1: SAP Stock Exists but Is Not Promisable
 subtitle: A practical explanation of why visible stock can still fail availability, ATP, allocation, or channel commitment checks.
 author: Dzmitryi Kharlanau
 ---
-
-**Sources:** [SAP scope of availability check](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/f132c385e0234fe68ae9ff35b2da178c/d0960a564b52fb37e10000000a44147b.html), [SAP availability-check levels](https://help.sap.com/docs/SAP_S4HANA_CLOUD/32da8359c8ee4e8b8e8c5e15cacba5aa/199d86d0f85e4ea982a529c6e0409660.html?locale=en-us), and [SAP stock protection with product allocation](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/9905622a5c1f49ba84e9076fc83a9c2c/e7582f68181d476ab37550c6ebe6d25e.html).
-**Date checked:** 2026-08-11
-**Confidence:** high for the availability-scope distinction; medium for the exact result in a configured customer landscape.
-**Related page/topic:** /atlas/concepts/sap-atp-is-not-inventory/
-**Practical implication:** Reproduce the promise check in the same material, location, date, and document context before comparing its result with an inventory report.
-**Tags:** order-to-cash, sap-sd, atp, inventory, allocation, diagnostics
-
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/atlas/">Knowledge Atlas</a></li><li><a href="/atlas/concepts/">Concepts</a></li><li aria-current="page">Stock Exists but Is Not Promisable</li></ol></nav>
 
 <article class="section note-detail atlas-page">
@@ -58,8 +50,6 @@ author: Dzmitryi Kharlanau
 <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
 
 </header>
-
-<aside class="atlas-meta-panel"><dl><div><dt>Domain</dt><dd>SAP operations</dd></div><div><dt>Type</dt><dd>business concept</dd></div><div><dt>Reviewed</dt><dd>2026-06-13</dd></div></dl></aside>
 
 <div class="note-body">
 
@@ -147,6 +137,17 @@ author: Dzmitryi Kharlanau
 <p>Stock visibility and promisable stock answer different questions. The gap is diagnostic evidence: locate the scope, date, demand, location, or prioritization rule that explains it before changing inventory or ATP settings.</p>
 
 </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Sources and article details</summary>
+    <dl><div><dt>Domain</dt><dd>SAP operations</dd></div><div><dt>Type</dt><dd>business concept</dd></div><div><dt>Reviewed</dt><dd>2026-06-13</dd></div></dl>
+    <p><strong>Sources.</strong> <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/f132c385e0234fe68ae9ff35b2da178c/d0960a564b52fb37e10000000a44147b.html">SAP scope of availability check</a>, <a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/32da8359c8ee4e8b8e8c5e15cacba5aa/199d86d0f85e4ea982a529c6e0409660.html?locale=en-us">SAP availability-check levels</a>, and <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/9905622a5c1f49ba84e9076fc83a9c2c/e7582f68181d476ab37550c6ebe6d25e.html">SAP stock protection with product allocation</a>.</p>
+    <p><strong>Date checked.</strong> 2026-08-11</p>
+    <p><strong>Confidence.</strong> high for the availability-scope distinction; medium for the exact result in a configured customer landscape.</p>
+    <p><strong>Related reading.</strong> <a href="/atlas/concepts/sap-atp-is-not-inventory/">sap atp is not inventory</a></p>
+    <p><strong>Practical implication.</strong> Reproduce the promise check in the same material, location, date, and document context before comparing its result with an inventory report.</p>
+    </details>
+  </aside>
 
 <section class="atlas-related"><h2>Related pages</h2><ul>
 

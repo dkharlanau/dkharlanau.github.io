@@ -123,3 +123,12 @@ def test_changed_scope_never_hides_hard_publication_failure(monkeypatch):
     audit = {"summary": {"changed_paths": ["changed.md"]}, "findings": [{"severity": "error", "source_path": "unchanged.md", "rule_id": "PRIVACY002_SENSITIVE_VALUE", "message": "Redacted safety finding."}]}
     monkeypatch.setattr(quality, "run_audit", lambda *args: audit)
     assert quality.main(["check", "--changed-from", "origin/main"]) == 2
+
+
+def test_reference_count_includes_sources_rendered_from_frontmatter():
+    source = {"title": "Public guide", "url": "https://example.test/guide/"}
+    checked = page("A short reference.", frontmatter={"source_links": [source, source, {}, {"url": "/internal/"}]})
+    report = source_review_signals([checked])
+    assert report["pages"]["guide.md"]["external_reference_count"] == 1
+    checked.frontmatter["source_links"] = [{"url": "https://"}, "unfinished"]
+    assert source_review_signals([checked])["pages"]["guide.md"]["external_reference_count"] == 0

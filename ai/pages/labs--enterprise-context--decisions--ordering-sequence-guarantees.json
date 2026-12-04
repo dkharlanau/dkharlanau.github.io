@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/enterprise-context/decisions/ordering-sequence-guarantees/#knowledge",
   "url": "https://dkharlanau.github.io/labs/enterprise-context/decisions/ordering-sequence-guarantees/",
-  "title": "When Does SAP Integration Need Message Ordering? — Decision Card",
+  "title": "When does SAP integration need message ordering?",
   "description": "A SAP Lead decision model for sequence guarantees, EOIO, queue scope, throughput, blocking, and recovery.",
   "language": "en",
   "author": {
@@ -50,12 +50,12 @@
   "relationships": [
     {
       "type": "parent_context",
-      "title": "SAP Decision Cards — Enterprise Context Lab",
+      "title": "SAP decision cards for logistics and integration",
       "url": "/labs/enterprise-context/decisions/"
     },
     {
       "type": "integrates_with",
-      "title": "When Is an SAP Integration Retry Safe? — Decision Card",
+      "title": "When can an SAP integration message be retried?",
       "url": "/labs/enterprise-context/decisions/retry-idempotency/"
     },
     {
@@ -75,7 +75,7 @@
     },
     {
       "type": "same_domain",
-      "title": "Where Should Master-Data Validation Live? — SAP Decision Card",
+      "title": "Where should SAP master data validation run?",
       "url": "/labs/enterprise-context/decisions/master-data-validation/"
     }
   ],

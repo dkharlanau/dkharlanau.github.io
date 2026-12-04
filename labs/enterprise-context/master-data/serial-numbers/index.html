@@ -29,9 +29,9 @@ tags:
 </nav>
 
 <div class="research-canvas context-graph">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">SAP Logistics / Traceability</p>
+
       <h1>Serial numbers: identity below the material level.</h1>
       <p>Material identifies the product. Batch identifies a lot. Serial number identifies one exact physical unit. This distinction matters when the business needs unit-level traceability, service history, warranty, or controlled goods movements.</p>
       <a class="research-canvas__button" href="#mental-model">Start with the mental model <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
@@ -85,14 +85,14 @@ tags:
       <p>In classic S/4HANA configuration, a four-character Serial Number Profile is defined in <code>OIS2</code> and assigned to the material at plant level. In the classic material master, the plant-level profile is represented by <code>MARC-SERNP</code>. Public Cloud uses configuration activities and Fiori product apps instead of assuming the same GUI path.</p>
     </header>
 
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Decide the control point</h4><p>Goods receipt, production, sales order, delivery, warehouse movement, return, service, or several of these. Start from the business need, not from the transaction.</p></div>
-      <div><span>02</span><h4>Define the profile</h4><p>Set the general rules for serial-number existence, stock consistency, automatic number creation, equipment requirement, and equipment category where equipment integration is needed.</p></div>
-      <div><span>03</span><h4>Add serialization procedures</h4><p>Each procedure represents a business operation. The usage then tells SAP whether serial entry is inactive, optional, obligatory, or automatic where supported.</p></div>
-      <div><span>04</span><h4>Assign the profile to the material</h4><p>The assignment is plant-specific. The same product can therefore be serialized in one plant and not in another, subject to the logistics design and transfer constraints.</p></div>
-      <div><span>05</span><h4>Align EWM if used</h4><p>ERP/LE and EWM serialization must be compatible. Decide whether the warehouse needs document-level, warehouse-level, or exact bin-level serial tracking.</p></div>
-      <div><span>06</span><h4>Test the full lifecycle</h4><p>Test inbound, internal movement, outbound, return, production, and service handoffs. A profile that works at goods receipt can still fail later at picking or PGI.</p></div>
-    </div>
+    <ul class="ecg-compact-sequence">
+      <li><h3>Decide the control point</h3><p>Goods receipt, production, sales order, delivery, warehouse movement, return, service, or several of these. Start from the business need, not from the transaction.</p></li>
+      <li><h3>Define the profile</h3><p>Set the general rules for serial-number existence, stock consistency, automatic number creation, equipment requirement, and equipment category where equipment integration is needed.</p></li>
+      <li><h3>Add serialization procedures</h3><p>Each procedure represents a business operation. The usage then tells SAP whether serial entry is inactive, optional, obligatory, or automatic where supported.</p></li>
+      <li><h3>Assign the profile to the material</h3><p>The assignment is plant-specific. The same product can therefore be serialized in one plant and not in another, subject to the logistics design and transfer constraints.</p></li>
+      <li><h3>Align EWM if used</h3><p>ERP/LE and EWM serialization must be compatible. Decide whether the warehouse needs document-level, warehouse-level, or exact bin-level serial tracking.</p></li>
+      <li><h3>Test the full lifecycle</h3><p>Test inbound, internal movement, outbound, return, production, and service handoffs. A profile that works at goods receipt can still fail later at picking or PGI.</p></li>
+    </ul>
 
     <h3>Serial Number Usage</h3>
     <div class="table-scroll study-table" tabindex="0" role="region" aria-label="Serial number usage values">
@@ -142,13 +142,13 @@ tags:
       <h2>Trace the exact unit through the document flow.</h2>
       <p>The creation and entry point varies by process. Follow the material profile and the actual document where the serial was assigned.</p>
     </header>
-    <div class="ecg-compact-sequence">
-      <div><span>01</span><h4>Profile</h4><p>Check the material serial-number profile and the procedure relevant to the process.</p></div>
-      <div><span>02</span><h4>Document</h4><p>Identify the goods movement, delivery, receipt, or service step that requires the serial.</p></div>
-      <div><span>03</span><h4>Assignment</h4><p>Check which serial number was entered or generated for the material.</p></div>
-      <div><span>04</span><h4>Status</h4><p>Verify that the serial status allows the intended movement or follow-on step.</p></div>
-      <div><span>05</span><h4>Trace</h4><p>Follow the serial across documents instead of stopping at material or batch level.</p></div>
-    </div>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Profile</h3><p>Check the material serial-number profile and the procedure relevant to the process.</p></li>
+      <li><h3>Document</h3><p>Identify the goods movement, delivery, receipt, or service step that requires the serial.</p></li>
+      <li><h3>Assignment</h3><p>Check which serial number was entered or generated for the material.</p></li>
+      <li><h3>Status</h3><p>Verify that the serial status allows the intended movement or follow-on step.</p></li>
+      <li><h3>Trace</h3><p>Follow the serial across documents instead of stopping at material or batch level.</p></li>
+    </ol>
   </section>
 
 
@@ -268,12 +268,12 @@ tags:
     </header>
 
     <div class="ecg-diagnostic">
-      <div><h4>“Serial number is required”</h4><p>Check material/profile → active procedure → usage → concrete movement or delivery context. Do not change the profile until you know which rule made this step mandatory.</p></div>
-      <div><h4>“Serial already exists / cannot be received”</h4><p>Display the serial and its history. Prove whether it is already in stock, assigned to another open document, delivered, installed, or otherwise in a conflicting status.</p></div>
-      <div><h4>Delivery cannot PGI</h4><p>Compare delivery quantity with assigned serials, then inspect delivery serialization/completeness rules and the serials returned from warehouse execution.</p></div>
-      <div><h4>EWM serial mismatch</h4><p>Check ERP/LE and EWM profile compatibility, the active A/B/C/D requirement, whether the serial was copied from the upstream delivery, and where EWM requires capture.</p></div>
-      <div><h4>Serial exists but stock is wrong</h4><p>Separate master existence from stock state. Trace the latest material or warehouse movement and serial history before attempting a master-data correction.</p></div>
-      <div><h4>Profile change is blocked</h4><p>For EWM-managed stock, inspect warehouse stock, open warehouse tasks, and open delivery documents. Serialization changes can require stock migration or profile repair.</p></div>
+      <div><h3>“Serial number is required”</h3><p>Check material/profile → active procedure → usage → concrete movement or delivery context. Do not change the profile until you know which rule made this step mandatory.</p></div>
+      <div><h3>“Serial already exists / cannot be received”</h3><p>Display the serial and its history. Prove whether it is already in stock, assigned to another open document, delivered, installed, or otherwise in a conflicting status.</p></div>
+      <div><h3>Delivery cannot PGI</h3><p>Compare delivery quantity with assigned serials, then inspect delivery serialization/completeness rules and the serials returned from warehouse execution.</p></div>
+      <div><h3>EWM serial mismatch</h3><p>Check ERP/LE and EWM profile compatibility, the active A/B/C/D requirement, whether the serial was copied from the upstream delivery, and where EWM requires capture.</p></div>
+      <div><h3>Serial exists but stock is wrong</h3><p>Separate master existence from stock state. Trace the latest material or warehouse movement and serial history before attempting a master-data correction.</p></div>
+      <div><h3>Profile change is blocked</h3><p>For EWM-managed stock, inspect warehouse stock, open warehouse tasks, and open delivery documents. Serialization changes can require stock migration or profile repair.</p></div>
     </div>
 
     <div class="research-canvas__boundary">

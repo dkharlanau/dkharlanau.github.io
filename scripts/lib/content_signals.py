@@ -74,6 +74,13 @@ def source_review_signals(pages):
         paragraphs = [re.sub(r"\s+", " ", p).strip() for p in re.split(r"\n\s*\n", readable)]
         content_paragraphs = [p for p in paragraphs if not p.startswith(("#", "|", "{%", "<!--")) and len(p.split()) >= 18]
         first_paragraph = next((p for p in paragraphs if p and not p.startswith(("#", "|", "{%", "<!--")) and len(p.split()) >= 18), None)
+        references = set(re.findall(r"https?://[^\s)<>\"']+", text))
+        source_links = page.frontmatter.get("source_links")
+        if isinstance(source_links, list):
+            for source in source_links:
+                url = source.get("url") if isinstance(source, dict) else None
+                if isinstance(url, str) and re.fullmatch(r"https?://[^/\s]+(?:/[^\s]*)?", url):
+                    references.add(url)
         evidence = {
             "source_sha256": hashlib.sha256(page.body.encode()).hexdigest(),
             "model": page.content_model,
@@ -81,7 +88,7 @@ def source_review_signals(pages):
             "example_signal": bool(re.search(r"\b(?:example|for instance|suppose|sample|например|пример)\b", text, re.I)),
             "decision_signal": bool(re.search(r"\b(?:if|when|unless|choose|compare|если|когда|выберите)\b", text, re.I)),
             "boundary_signal": bool(re.search(r"\b(?:limitation|boundary|caveat|risk|depends|does not|cannot|ограничен\w*|риск\w*)\b", text, re.I)),
-            "external_reference_count": len(set(re.findall(r"https?://[^\s)<>\"']+", text))),
+            "external_reference_count": len(references),
             "substantive_paragraphs": len(content_paragraphs),
             "review_required": True,
         }

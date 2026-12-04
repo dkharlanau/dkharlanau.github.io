@@ -1,7 +1,7 @@
 {
   "schema": "dkharlanau.atlas.manifest",
   "schema_version": "2.0",
-  "generated_at": "2026-11-26T00:00:00Z",
+  "generated_at": "2026-12-03T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/atlas/manifest.json",
   "description": "Canonical manifest of reviewed, verified, indexable Atlas articles and their eligible public relationships.",
   "count": 44,
@@ -580,10 +580,10 @@
         "service_url": "/services/sap-integration-architecture/",
         "evidence_urls": [
           "/atlas/concepts/sap-transformation-recovery-framework/",
+          "/blog/do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and/",
+          "/blog/your-atp-is-not-a-stock-check-how-sap-aatp-gatp-ibp-allocation-and/",
           "/scenarios/custom-extensions-driving-sap-change-cost/",
-          "/skill-hub/architecture/architecture-decision-record-working-skill/",
-          "/skill-hub/architecture/capability-mapping-working-skill/",
-          "/skill-hub/architecture/non-functional-requirements-working-skill/"
+          "/skill-hub/architecture/architecture-decision-record-working-skill/"
         ],
         "cta_variant": "architecture-review",
         "cta_heading": "Working on a related SAP architecture problem?",
@@ -898,7 +898,7 @@
     },
     {
       "title": "SAP Application Log Diagnostics",
-      "description": "A source-backed guide to choosing SAP application logs, ABAP short dumps, system logs, job logs, and traces from the failed processing step instead of searching every monitor.",
+      "description": "Use the failed SAP processing step to choose among application logs, ABAP dumps, job logs and system traces. Start from the document and timestamp.",
       "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-application-log-diagnostics/",
       "atlas_section": "diagnostics",
       "domain": "SAP AMS",
@@ -1417,7 +1417,7 @@
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/diagnostics/sap-authorization-diagnostics/",
           "/atlas/diagnostics/sap-transport-governance-diagnostics/",
-          "/scenarios/sap-support-costs-growing-without-ticket-growth/"
+          "/blog/sap-ams-is-not-a-ticket-factory-what-a-better-operating-model-looks-like/"
         ],
         "cta_variant": "ams-improvement",
         "cta_heading": "Working on a related SAP AMS problem?",
@@ -2197,7 +2197,7 @@
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/diagnostics/sap-application-log-diagnostics/",
           "/atlas/diagnostics/sap-incident-triage-diagnostics/",
-          "/scenarios/sap-support-costs-growing-without-ticket-growth/"
+          "/blog/sap-ams-is-not-a-ticket-factory-what-a-better-operating-model-looks-like/"
         ],
         "cta_variant": "ams-improvement",
         "cta_heading": "Working on a related SAP AMS problem?",

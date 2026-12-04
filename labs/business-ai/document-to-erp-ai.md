@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Document-to-ERP AI Pilot — From PDF to Controlled Transaction"
+title: "From a supplier PDF to an ERP transaction"
 description: "A vendor-neutral Enterprise AI pilot for turning business documents into validated ERP proposals with controls, approvals, metrics, and audit trails."
 permalink: /labs/business-ai/document-to-erp-ai/
 status: reviewed
@@ -38,22 +38,22 @@ semantic_links:
     title: "Business AI Lab — Processes, Patterns, Technologies, Evidence"
     url: "/labs/business-ai/"
   - type: "related_topic"
-    title: "AI Ready — Practical AI Architecture Lab"
+    title: "AI engineering and architecture"
     url: "/labs/ai-ready/"
   - type: "integrates_with"
-    title: "Enterprise Agent Architecture — Tools, Identity, Autonomy and Governance"
+    title: "Enterprise AI agents, tools and permissions"
     url: "/labs/enterprise-context/business-ai/agents/"
   - type: "related_topic"
     title: "Open Enterprise AI Pilots — ERP, Documents, Agents, and Controls"
     url: "/labs/business-ai/pilots/"
   - type: "related_topic"
-    title: "ERP Agent Gateway Pilot — Safe AI Tool Access to Enterprise Systems"
+    title: "Controlling access to ERP tools for AI agents"
     url: "/labs/business-ai/erp-agent-gateway/"
   - type: "related_topic"
-    title: "Open Enterprise AI Research — ERP Evidence, Safety, and Readiness"
+    title: "Open research on AI in ERP"
     url: "/labs/business-ai/open-research/"
   - type: "same_domain"
-    title: "AI Governance and Data Boundaries — Ownership, Access, Action Risk and Validation"
+    title: "Data access and decision ownership in AI workflows"
     url: "/labs/business-ai/governance-data-boundaries/"
 # ai-discovery-managed:end
 ---
@@ -62,20 +62,19 @@ semantic_links:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Pilot 01 / documents → ERP</p>
-      <h1>A document can be read correctly<br />and still produce the wrong transaction.</h1>
+
+      <h1>From a supplier PDF to an ERP transaction</h1>
       <p>The difficult part of document automation is not extracting a supplier, quantity, date, or total. It is deciding what those values mean in the current business context, proving that the proposal is valid, and controlling the moment when ERP state changes.</p>
       <a class="research-canvas__button" href="#pilot-design">Follow the transaction boundary <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Document-to-ERP control chain">
-      <p>Control chain</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Evidence</strong><small>What the document actually says</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Proposal</strong><small>What the system thinks it means</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Authority</strong><small>What may change ERP state</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Control chain</summary>
+      <div class="research-canvas__signal-line"><strong>Evidence</strong><small>What the document actually says</small></div>
+      <div class="research-canvas__signal-line"><strong>Proposal</strong><small>What the system thinks it means</small></div>
+      <div class="research-canvas__signal-line"><strong>Authority</strong><small>What may change ERP state</small></div>
       <em>Extraction confidence is evidence about reading. It is not permission to post.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal aria-label="Problem statement">

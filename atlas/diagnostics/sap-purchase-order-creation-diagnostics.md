@@ -28,8 +28,8 @@ related:
   - /atlas/diagnostics/sap-invoice-verification-diagnostics/
 robots: index,follow
 sitemap: true
+last_modified_at: 2026-12-03
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -47,17 +47,10 @@ sitemap: true
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Procure to pay</dd></div>
-      <div><dt>SAP area</dt><dd>MM purchasing</dd></div>
-      <div><dt>Indexing</dt><dd>Index, reviewed</dd></div>
-    </dl>
-  </aside>
-
   <div class="note-body">
     <h2>Define what should have happened</h2>
     <p>“PO creation failed” can describe several different problems: a requisition cannot be converted, a supplier cannot be used, sourcing finds no valid source, the document cannot be saved, approval is missing, or the PO exists but contains the wrong price, date, account assignment, or partner data.</p>
+    <p>Suppose one requester can convert a requisition item and another item fails. Compare the supplier, purchasing organisation, plant and account assignment from the two items against the exact message. <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/af9ef57f504840d2b81be8667206d485/9d7eb65334e6b54ce10000000a174cb4.html">Purchase Orders (MM-PUR-PO)</a>.</p>
     <p>Start by naming the expected procurement path. Was the PO created manually, from a requisition, from planning, from a contract or scheduling agreement, or by another automated process? The source matters because it explains which data should have been copied or determined.</p>
 
     <h2>Separate creation from release and follow-on processing</h2>
@@ -117,6 +110,15 @@ sitemap: true
       <li><a href="/atlas/diagnostics/sap-account-assignment-diagnostics/">SAP Account Assignment Diagnostics</a> — when the cost object or accounting context blocks the document.</li>
     </ul>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Procure to pay</dd></div>
+      <div><dt>SAP area</dt><dd>MM purchasing</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related Atlas Pages</h2>

@@ -7,7 +7,7 @@ status: draft
 verified: false
 robots: noindex,follow
 sitemap: false
-last_modified_at: 2026-09-22
+last_modified_at: 2026-12-03
 career_impact: mapped
 career_skills: [ai-evaluation, ai-readiness]
 hide_global_cta: true
@@ -89,7 +89,7 @@ Evaluation results are easy to make impressive by changing the denominator.
 
 Suppose 100 tasks are offered, 60 are completed, 35 are accepted by a reviewer, and 32 are usable without further correction. We can describe completion as `60/100` and usable output as `32/100`. The ratio `32/60` answers a different question: usable output among completed tasks.
 
-Both numbers can be valid. They are not interchangeable.
+[Work through the 100-task evaluation](#study-case-title) and decide whether the pilot is ready to expand.
 
 The same principle applies when comparing two runs. Keep the evaluation population, success criteria, observation window, and review effort comparable. If the same number of outputs becomes usable but human correction time doubles, the operating result changed even if a headline pass rate did not.
 

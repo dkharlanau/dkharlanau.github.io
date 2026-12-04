@@ -1,7 +1,7 @@
 ---
 layout: blog
-title: "What Managers Should Know Before Adding AI to SAP Support"
-description: "It can search thousands of documents, explain an error message, compare similar incidents and prepare a possible response."
+title: "Where AI can help an SAP support team"
+description: "Decide which SAP support tasks an AI assistant can handle, what evidence it needs and which decisions belong with an accountable person."
 slug: what-managers-should-know-before-adding-ai-to-sap-support
 permalink: /blog/what-managers-should-know-before-adding-ai-to-sap-support/
 date: 2026-07-17
@@ -13,50 +13,25 @@ tags:
   - sap-ams
   - ai-operations
 canonical_url: https://dkharlanau.github.io/blog/what-managers-should-know-before-adding-ai-to-sap-support/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+last_modified_at: 2026-12-03
+last_reviewed: 2026-12-03
+robots: index,follow
+sitemap: true
 reading_time_minutes: 19
 migration_sequence: 4
 migration_date_decision: "No reliable original publication date was present; date records the 2026-07-17 integration."
 related_articles:
   - /blog/why-sap-teams-keep-solving-the-same-incidents/
   - /blog/sap-ams-is-not-a-ticket-factory-what-a-better-operating-model-looks-like/
+reading_sections:
+  - {label: "Level 2: AI recommends an action", id: "level-2-ai-recommends-an-action"}
+  - {label: "Human review is not one control", id: "human-review-is-not-one-control"}
+  - {label: "The baseline must exist before the pilot", id: "the-baseline-must-exist-before-the-pilot"}
+  - {label: "SAP support AI readiness checklist", id: "sap-support-ai-readiness-checklist"}
+  - {label: "Product documentation", id: "sources-and-further-reading"}
 ---
-
-## On this page
-
-- [AI does not know your SAP system](#ai-does-not-know-your-sap-system)
-- [Start with the support problem, not the AI product](#start-with-the-support-problem-not-the-ai-product)
-- [Three different levels of AI in SAP support](#three-different-levels-of-ai-in-sap-support)
-- [Level 1: AI provides information](#level-1-ai-provides-information)
-- [Level 2: AI recommends an action](#level-2-ai-recommends-an-action)
-- [Level 3: AI executes an action](#level-3-ai-executes-an-action)
-- [The safest use cases are often not the most exciting](#the-safest-use-cases-are-often-not-the-most-exciting)
-- [AI quality depends on operational knowledge](#ai-quality-depends-on-operational-knowledge)
-- [Current information matters in SAP](#current-information-matters-in-sap)
-- [Access control is more complex than chat access](#access-control-is-more-complex-than-chat-access)
-- [Human review is not one control](#human-review-is-not-one-control)
-- [AI confidence is not business confidence](#ai-confidence-is-not-business-confidence)
-- [Read-only is a useful first boundary](#read-only-is-a-useful-first-boundary)
-- [Evaluation must use real support cases](#evaluation-must-use-real-support-cases)
-- [The baseline must exist before the pilot](#the-baseline-must-exist-before-the-pilot)
-- [Productivity claims need careful reading](#productivity-claims-need-careful-reading)
-- [AI may reduce junior work and increase senior review](#ai-may-reduce-junior-work-and-increase-senior-review)
-- [AI should not become a new source of incidents](#ai-should-not-become-a-new-source-of-incidents)
-- [Agentic AI changes the control model](#agentic-ai-changes-the-control-model)
-- [A practical risk model for SAP support AI](#a-practical-risk-model-for-sap-support-ai)
-- [1. Data sensitivity](#1-data-sensitivity)
-- [2. Decision impact](#2-decision-impact)
-- [3. Action reversibility](#3-action-reversibility)
-- [4. Detectability](#4-detectability)
-- [A better implementation sequence](#a-better-implementation-sequence)
-- [Questions managers should ask before approval](#questions-managers-should-ask-before-approval)
-- [What a good first year should produce](#what-a-good-first-year-should-produce)
-- [AI should improve decisions, not only produce answers](#ai-should-improve-decisions-not-only-produce-answers)
-- [SAP support AI readiness checklist](#sap-support-ai-readiness-checklist)
-- [Sources and further reading](#sources-and-further-reading)
 
 AI can summarize a ticket in seconds.
 
@@ -968,18 +943,7 @@ It also leads to better production systems.
 
 ## Sources and further reading
 
-SAP currently presents Joule as a family of assistants, agents and role-specific AI capabilities. SAP states that Joule Assistants use role and process context to coordinate agents and workflows, while Joule for Consultants is grounded in SAP-curated knowledge and can be extended with organization-specific material.
 
-SAP’s responsible AI materials describe an approach based on ethics, security and compliance, including human oversight, transparency, risk classification and impact assessment. SAP also publishes information about customer-data processing, third-party models and AI security controls. These details should be validated against the specific contract and deployed service.
+- [How Joule agents work](https://learning.sap.com/courses/introducing-joule/getting-to-know-joule-agents_f9d18ca0-1021-4c1a-a044-4c00ec8c2898)
 
-NIST’s Generative AI Profile complements the AI Risk Management Framework and provides voluntary guidance for incorporating trustworthiness into the design, use and evaluation of generative AI systems.
-
-*Reviewed: July 2026. SAP AI products, commercial terms, regional availability and technical capabilities can change. Product-specific claims and data-processing conditions should be verified in current SAP documentation and contracts.*
-
-## Continue exploring
-
-- [Why SAP Teams Keep Solving the Same Incidents](/blog/why-sap-teams-keep-solving-the-same-incidents/)
-- [Knowledge Atlas](/atlas/)
-- [SAP services](/services/)
-- Previous in the migration: [Why SAP AMS Costs Keep Growing Even When Ticket Volumes Fall](/blog/why-sap-ams-costs-keep-growing-even-when-ticket-volumes-fall/)
-- Next in the migration: [Why More SAP Monitoring Does Not Always Create Better Control](/blog/why-more-sap-monitoring-does-not-always-create-better-control/)
+*Product scope, July 2026. SAP AI products, commercial terms, regional availability and technical capabilities can change. Product-specific claims and data-processing conditions should be verified in current SAP documentation and contracts.*

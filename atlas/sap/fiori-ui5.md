@@ -29,8 +29,8 @@ related:
   - /atlas/sap/cap/
 robots: noindex,follow
 sitemap: false
+last_modified_at: 2026-12-03
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -48,16 +48,9 @@ sitemap: false
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>User interface</dd></div>
-      <div><dt>SAP area</dt><dd>Fiori / UI5</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until technology claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
-
   <div class="note-body">
     <p>SAP Fiori and SAPUI5 are closely related, but they are not the same thing. <strong>SAP Fiori</strong> is SAP's user-experience concept and design system. It defines principles such as role-based, adaptive, simple, and coherent interaction. <strong>SAPUI5</strong> is a client-side web UI technology based on JavaScript, CSS, and HTML5 that SAP uses to build many business applications.</p>
+    <p>Set the scope of a screen change with one user task. Changing which field a buyer sees in a Fiori app and changing who may approve the requisition require different work.</p>
 
     <h2>Fiori describes how the experience should work</h2>
     <p>The Fiori design language is concerned with the user's task, information hierarchy, navigation, interaction patterns, visual consistency, and behavior across devices. It is therefore broader than a particular JavaScript library. A screen does not become a good Fiori application simply because it uses SAPUI5 controls.</p>
@@ -97,6 +90,15 @@ sitemap: false
     <h2>Verification limitations</h2>
     <p>Available Fiori apps, launchpad/workspace products, SAPUI5 versions, supported floorplans, extension mechanisms, and deployment options vary by SAP product and release. Verify the target landscape before treating an implementation pattern as universal.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>User interface</dd></div>
+      <div><dt>SAP area</dt><dd>Fiori / UI5</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

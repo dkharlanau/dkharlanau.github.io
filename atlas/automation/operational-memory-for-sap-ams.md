@@ -35,7 +35,6 @@ source_links:
   - title: "Google SRE: Postmortem Culture: Learning from Failure"
     url: https://sre.google/sre-book/postmortem-culture/
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/atlas/">Knowledge Atlas</a></li><li><a href="/atlas/automation/">Automation</a></li><li aria-current="page">Operational Memory for SAP AMS</li></ol></nav>
 
 <article class="section note-detail atlas-page">
@@ -51,8 +50,6 @@ source_links:
 <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
 
 </header>
-
-<aside class="atlas-meta-panel"><dl><div><dt>Domain</dt><dd>Automation</dd></div><div><dt>Type</dt><dd>automation pattern</dd></div><div><dt>Reviewed</dt><dd>2026-06-13</dd></div></dl></aside>
 
 <div class="note-body">
 
@@ -136,6 +133,12 @@ source_links:
 <p>The method is teachable. Review a small set of recent cases with the team, identify where the reasoning disappeared between diagnosis and closure, agree a minimum entry template, and use it for the next relevant incidents. The goal is not more documentation. It is faster, safer orientation for the next person who has to make a decision under pressure.</p>
 
 </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl><div><dt>Domain</dt><dd>Automation</dd></div><div><dt>Type</dt><dd>automation pattern</dd></div><div><dt>Reviewed</dt><dd>2026-06-13</dd></div></dl>
+    </details>
+  </aside>
 
 <section class="atlas-related"><h2>Related pages</h2><ul>
 

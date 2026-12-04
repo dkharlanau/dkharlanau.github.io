@@ -25,7 +25,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -42,14 +41,6 @@ sitemap: false
     <p class="note-subtitle">Billing calculates commercial values first. Revenue account determination decides where the relevant values are posted in Financial Accounting.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Order to cash</dd></div>
-      <div><dt>SAP area</dt><dd>SD-FI integration</dd></div>
-      <div><dt>Reviewed</dt><dd>2026-09-22</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <h2>Pricing and account determination solve different problems</h2>
@@ -84,6 +75,16 @@ sitemap: false
       <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/5e23dc8fe9be4fd496f8ab556667ea05/2b1a451dc17540e9b0e320c3ef523f48.html">SAP Help: Statistical Sales Conditions — account keys and account determination</a></li>
     </ul>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Order to cash</dd></div>
+      <div><dt>SAP area</dt><dd>SD-FI integration</dd></div>
+      <div><dt>Reviewed</dt><dd>2026-09-22</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related Atlas Pages</h2>

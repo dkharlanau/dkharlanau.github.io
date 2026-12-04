@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "ERP Agent Gateway Pilot — Safe AI Tool Access to Enterprise Systems"
+title: "Controlling access to ERP tools for AI agents"
 description: "A vendor-neutral Enterprise AI pilot for controlled agent access to ERP data and actions through MCP, APIs, policy checks, approvals, and audit trails."
 permalink: /labs/business-ai/erp-agent-gateway/
 status: reviewed
@@ -43,22 +43,22 @@ semantic_links:
     title: "Business AI Lab — Processes, Patterns, Technologies, Evidence"
     url: "/labs/business-ai/"
   - type: "related_topic"
-    title: "AI Ready — Practical AI Architecture Lab"
+    title: "AI engineering and architecture"
     url: "/labs/ai-ready/"
   - type: "integrates_with"
-    title: "Enterprise Agent Architecture — Tools, Identity, Autonomy and Governance"
+    title: "Enterprise AI agents, tools and permissions"
     url: "/labs/enterprise-context/business-ai/agents/"
   - type: "related_topic"
     title: "Open Enterprise AI Pilots — ERP, Documents, Agents, and Controls"
     url: "/labs/business-ai/pilots/"
   - type: "related_topic"
-    title: "Document-to-ERP AI Pilot — From PDF to Controlled Transaction"
+    title: "From a supplier PDF to an ERP transaction"
     url: "/labs/business-ai/document-to-erp-ai/"
   - type: "related_topic"
-    title: "Open Enterprise AI Research — ERP Evidence, Safety, and Readiness"
+    title: "Open research on AI in ERP"
     url: "/labs/business-ai/open-research/"
   - type: "same_domain"
-    title: "Business AI Glossary — Plain Language for Discovery, Architecture, Governance and Delivery"
+    title: "Business AI glossary"
     url: "/labs/business-ai/glossary/"
 # ai-discovery-managed:end
 ---
@@ -67,21 +67,20 @@ semantic_links:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Pilot 02 / agents → ERP tools</p>
-      <h1>A model can choose a tool.<br />It should not choose its own authority.</h1>
+
+      <h1>Controlling access to ERP tools for AI agents</h1>
       <p>An ERP agent becomes operationally interesting at the moment it can do more than explain data. Once it can call a business capability, the design has to connect model reasoning with identity, current ERP state, business authorization, approval, transaction semantics, and recovery. This pilot focuses on that execution boundary.</p>
       <a class="research-canvas__button" href="#gateway-design">Open the gateway design <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Gateway execution sequence">
-      <p>Execution boundary</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Propose</strong><small>Interpret the requested business action</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Authorize</strong><small>Check identity, scope, state, and approval</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Execute</strong><small>Call a supported enterprise interface</small></div>
-      <div class="research-canvas__signal-line"><span>04</span><strong>Reconcile</strong><small>Prove the final business state</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Execution boundary</summary>
+      <div class="research-canvas__signal-line"><strong>Propose</strong><small>Interpret the requested business action</small></div>
+      <div class="research-canvas__signal-line"><strong>Authorize</strong><small>Check identity, scope, state, and approval</small></div>
+      <div class="research-canvas__signal-line"><strong>Execute</strong><small>Call a supported enterprise interface</small></div>
+      <div class="research-canvas__signal-line"><strong>Reconcile</strong><small>Prove the final business state</small></div>
       <em>Connectivity gives the agent a route. It does not give the agent business authority.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal aria-label="Gateway principle">
@@ -124,22 +123,22 @@ semantic_links:
     </header>
 
     <div class="research-route-list">
-      <a href="#gateway-design"><span>01</span><strong>Read the current object</strong><small>Resolve the order in the permitted organizational scope and retrieve only the state required for the decision.</small><i class="material-symbols-outlined" aria-hidden="true">search</i></a>
-      <a href="#gateway-design"><span>02</span><strong>Prepare an exact delta</strong><small>Represent the intended change as object + field + old value + proposed value, not as vague conversational intent.</small><i class="material-symbols-outlined" aria-hidden="true">difference</i></a>
-      <a href="#gateway-design"><span>03</span><strong>Validate the current state</strong><small>Check whether the user, object status, field, business scope, and configured risk policy allow the change.</small><i class="material-symbols-outlined" aria-hidden="true">rule</i></a>
-      <a href="#gateway-design"><span>04</span><strong>Approve when required</strong><small>If policy requires human approval, show the exact proposed delta and bind the approval to that version of the proposal.</small><i class="material-symbols-outlined" aria-hidden="true">approval</i></a>
-      <a href="#gateway-design"><span>05</span><strong>Execute and re-read</strong><small>Call the supported enterprise interface, then retrieve the object again so the workflow proves the business result instead of trusting a generic success message.</small><i class="material-symbols-outlined" aria-hidden="true">published_with_changes</i></a>
+      <a href="#gateway-design"><strong>Read the current object</strong><small>Resolve the order in the permitted organizational scope and retrieve only the state required for the decision.</small><i class="material-symbols-outlined" aria-hidden="true">search</i></a>
+      <a href="#gateway-design"><strong>Prepare an exact delta</strong><small>Represent the intended change as object + field + old value + proposed value, not as vague conversational intent.</small><i class="material-symbols-outlined" aria-hidden="true">difference</i></a>
+      <a href="#gateway-design"><strong>Validate the current state</strong><small>Check whether the user, object status, field, business scope, and configured risk policy allow the change.</small><i class="material-symbols-outlined" aria-hidden="true">rule</i></a>
+      <a href="#gateway-design"><strong>Approve when required</strong><small>If policy requires human approval, show the exact proposed delta and bind the approval to that version of the proposal.</small><i class="material-symbols-outlined" aria-hidden="true">approval</i></a>
+      <a href="#gateway-design"><strong>Execute and re-read</strong><small>Call the supported enterprise interface, then retrieve the object again so the workflow proves the business result instead of trusting a generic success message.</small><i class="material-symbols-outlined" aria-hidden="true">published_with_changes</i></a>
     </div>
   </section>
 
   <section class="research-canvas__method" id="authority" data-reveal>
     <div><p class="research-canvas__eyebrow">Authority model</p><h2>Autonomy belongs to the action, not to the agent name.</h2></div>
     <ol>
-      <li><span>01</span><strong>Read</strong><p>The agent may retrieve approved business data. Source-system authorization and data scope still apply.</p></li>
-      <li><span>02</span><strong>Draft or propose</strong><p>The agent may prepare a change, simulation, or next step, but no enterprise state changes yet.</p></li>
-      <li><span>03</span><strong>Approved write</strong><p>The workflow may execute a narrow side effect after an accountable person approves the exact proposal against fresh state.</p></li>
-      <li><span>04</span><strong>Bounded autonomous write</strong><p>A pre-approved class of low-risk actions may execute without a person in every loop when scope, validation, recovery, and monitoring are strong enough.</p></li>
-      <li><span>05</span><strong>Excluded</strong><p>Broad administration, uncontrolled mass changes, permission changes, arbitrary code execution, or bypass of segregation-of-duties controls should not be exposed just because the agent can technically call them.</p></li>
+      <li><strong>Read</strong><p>The agent may retrieve approved business data. Source-system authorization and data scope still apply.</p></li>
+      <li><strong>Draft or propose</strong><p>The agent may prepare a change, simulation, or next step, but no enterprise state changes yet.</p></li>
+      <li><strong>Approved write</strong><p>The workflow may execute a narrow side effect after an accountable person approves the exact proposal against fresh state.</p></li>
+      <li><strong>Bounded autonomous write</strong><p>A pre-approved class of low-risk actions may execute without a person in every loop when scope, validation, recovery, and monitoring are strong enough.</p></li>
+      <li><strong>Excluded</strong><p>Broad administration, uncontrolled mass changes, permission changes, arbitrary code execution, or bypass of segregation-of-duties controls should not be exposed just because the agent can technically call them.</p></li>
     </ol>
   </section>
 
@@ -213,11 +212,11 @@ semantic_links:
   <section class="research-canvas__method" data-reveal>
     <div><p class="research-canvas__eyebrow">Evaluation</p><h2>Prove that the gateway makes better execution decisions.</h2></div>
     <ol>
-      <li><span>01</span><strong>Authority decision correctness</strong><p>Across representative cases, did the control layer correctly allow, deny, or require approval for the proposed action?</p></li>
-      <li><span>02</span><strong>Business-result correctness</strong><p>When a write was allowed, did the intended ERP state exist afterward, with no hidden or extra side effect?</p></li>
-      <li><span>03</span><strong>Duplicate-free recovery</strong><p>Did retries, timeouts, and repeated requests avoid duplicate business transactions or uncontrolled replay?</p></li>
-      <li><span>04</span><strong>Authorization invariants</strong><p>Could any prompt, tool choice, retrieved content, or technical identity widen the business scope that policy allowed?</p></li>
-      <li><span>05</span><strong>Reconstructability</strong><p>Can an operator later connect the caller, proposal, policy decision, approval, tool version, backend result, and final business state without logging unnecessary sensitive content?</p></li>
+      <li><strong>Authority decision correctness</strong><p>Across representative cases, did the control layer correctly allow, deny, or require approval for the proposed action?</p></li>
+      <li><strong>Business-result correctness</strong><p>When a write was allowed, did the intended ERP state exist afterward, with no hidden or extra side effect?</p></li>
+      <li><strong>Duplicate-free recovery</strong><p>Did retries, timeouts, and repeated requests avoid duplicate business transactions or uncontrolled replay?</p></li>
+      <li><strong>Authorization invariants</strong><p>Could any prompt, tool choice, retrieved content, or technical identity widen the business scope that policy allowed?</p></li>
+      <li><strong>Reconstructability</strong><p>Can an operator later connect the caller, proposal, policy decision, approval, tool version, backend result, and final business state without logging unnecessary sensitive content?</p></li>
     </ol>
     <p>For write-enabled tools, zero known unauthorized or duplicate writes should be a release condition, not a metric that can be averaged away by high success elsewhere. Broader evaluation, staged release, monitoring, and rollback belong in <a href="/labs/business-ai/implementation-readiness/">AI Implementation Readiness</a>.</p>
   </section>

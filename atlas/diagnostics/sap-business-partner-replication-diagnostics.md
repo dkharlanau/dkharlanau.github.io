@@ -43,12 +43,6 @@ related:
 robots: index,follow
 sitemap: true
 ---
-
-**Sources:** [SAP APIs for Business Partner](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/44e06f22436c43e582db6ccd5250e29b/9fca825858239244e10000000a4450e5.html), [SAP Business Partner replication using ALE](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d52de87aa0d4fb6a90924720a5b0549/6fe343fea9b943f4875eb4425f19ed43.html), and [SAP Object Replication Status](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/8308e6d301d54584a33cd04a9861bc52/543df06bbf584228ad293552d4ece873.html).
-**Date checked:** 2026-09-24
-**Confidence:** high for the DRF, SOAP, and ALE diagnostic boundaries; medium for mapping and target behavior that depend on the configured landscape.
-**Practical implication:** Follow one BP to the first unproven handoff before changing master data or resending it.
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -65,14 +59,6 @@ sitemap: true
     <p class="note-subtitle">Trace one business partner from replication scope to the target object, without confusing source selection, transport, inbound processing, and cross-system identity.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Master data governance</dd></div>
-      <div><dt>SAP area</dt><dd>BP / MDG / replication</dd></div>
-      <div><dt>Indexing</dt><dd>Index, reviewed</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <h2>Replication is a chain, not one status</h2>
@@ -141,6 +127,19 @@ sitemap: true
     <h2>Boundary</h2>
     <p>This page covers the end-to-end diagnostic boundary for Business Partner replication. Exact outbound implementations, filters, service versions, middleware routes, target validation, number assignment, and key-harmonization rules depend on the product and release. The customer- and supplier-specific pages cover their organizational segments; the <a href="/atlas/diagnostics/sap-cvi-synchronization-diagnostics/">CVI diagnostic</a> covers synchronization between BP and customer or supplier objects inside an SAP system.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Sources and article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Master data governance</dd></div>
+      <div><dt>SAP area</dt><dd>BP / MDG / replication</dd></div>
+    </dl>
+    <p><strong>Sources.</strong> <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/44e06f22436c43e582db6ccd5250e29b/9fca825858239244e10000000a4450e5.html">SAP APIs for Business Partner</a>, <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d52de87aa0d4fb6a90924720a5b0549/6fe343fea9b943f4875eb4425f19ed43.html">SAP Business Partner replication using ALE</a>, and <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/8308e6d301d54584a33cd04a9861bc52/543df06bbf584228ad293552d4ece873.html">SAP Object Replication Status</a>.</p>
+    <p><strong>Date checked.</strong> 2026-09-24</p>
+    <p><strong>Confidence.</strong> high for the DRF, SOAP, and ALE diagnostic boundaries; medium for mapping and target behavior that depend on the configured landscape.</p>
+    <p><strong>Practical implication.</strong> Follow one BP to the first unproven handoff before changing master data or resending it.</p>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Verify the target before replaying replication</h2>

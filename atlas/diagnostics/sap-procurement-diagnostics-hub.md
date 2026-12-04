@@ -28,14 +28,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
-**Source:** Practical pattern derived from SAP support experience. Not yet verified against public SAP documentation.
-**Date checked:** 2026-06-13
-**Confidence:** medium
-**Related page/topic:** /atlas/maps/procure-to-pay-map/
-**Practical implication:** Use the symptom matrix to decide whether a procurement blocker is master data, release strategy, price/quantity, or integration before collecting deeper evidence.
-**Tags:** sap-ams, p2p, procurement
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -52,14 +44,6 @@ sitemap: false
     <p class="note-subtitle">A first-pass map for procure-to-pay blockers, from requisition and sourcing to goods receipt and invoice verification.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Procure to pay</dd></div>
-      <div><dt>SAP area</dt><dd>Materials Management / Procurement</dd></div>
-      <div><dt>Reviewed</dt><dd>13 Jun 2026</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <h2>Core idea</h2>
@@ -153,6 +137,21 @@ sitemap: false
     <h2>Safe automation opportunity</h2>
     <p>A support agent can summarize document status, release strategy, recent goods-receipt history, and open invoice blocks from the purchase order header to reduce the time spent on status collection. The agent should not change documents or propose customizing changes.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Sources and article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Procure to pay</dd></div>
+      <div><dt>SAP area</dt><dd>Materials Management / Procurement</dd></div>
+      <div><dt>Reviewed</dt><dd>13 Jun 2026</dd></div>
+    </dl>
+    <p><strong>Source.</strong> Practical pattern derived from SAP support experience. Not yet verified against public SAP documentation.</p>
+    <p><strong>Date checked.</strong> 2026-06-13</p>
+    <p><strong>Confidence.</strong> medium</p>
+    <p><strong>Related reading.</strong> <a href="/atlas/maps/procure-to-pay-map/">procure to pay map</a></p>
+    <p><strong>Practical implication.</strong> Use the symptom matrix to decide whether a procurement blocker is master data, release strategy, price/quantity, or integration before collecting deeper evidence.</p>
+    </details>
+  </aside>
 
   {% include atlas/author-block.html %}
   {% include atlas/disclaimer.html %}

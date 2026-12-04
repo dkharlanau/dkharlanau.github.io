@@ -1,13 +1,13 @@
 ---
 layout: default
-title: "SAP Lead Assessment Lab — Reasoning Routes"
-description: "SAP Lead assessment practice across Sales, Procurement, Logistics, Integration, AI, data, diagnostics, and architecture decisions."
+title: "SAP Lead assessment practice"
+description: "Work through SAP delivery, procurement and integration scenarios. Practice a single case, take a mock assessment or revisit decisions you found difficult."
 permalink: /labs/assessment/
 status: draft
 verified: false
 robots: noindex,follow
 sitemap: false
-last_modified_at: 2026-10-07
+last_modified_at: 2026-12-03
 hide_global_cta: true
 tags: [sap, assessment, sap-lead, logistics, integration, business-ai]
 ---
@@ -15,31 +15,18 @@ tags: [sap, assessment, sap-lead, logistics, integration, business-ai]
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li aria-current="page">SAP Lead Assessment</li></ol></nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Assessment route / SAP Lead</p>
-      <h1>Know the process.<br />Explain the decision.</h1>
-      <p>The target is not to remember more SAP terms. The target is to explain ownership, trace a process, diagnose a failure, design a solution, and defend the trade-offs.</p>
-      <a class="research-canvas__button" href="#practice-modes">Start practice <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
+
+      <h1>SAP Lead assessment practice</h1>
+      <p>A delivery is blocked. Who owns the next check, and what would convince you that the issue is resolved? These cases let you practice that decision and compare your reasoning with a worked answer.</p>
+      <a class="research-canvas__button" href="#practice-modes">Choose a practice mode</a>
     </div>
-    <div class="research-canvas__signal" aria-label="Assessment route status">
-      <p>Current practice model</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>4</strong><small>Assessment tracks</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>5</strong><small>Reasoning levels</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>87</strong><small>Structured practice cases</small></div>
-      <em>The vertical backlog is closed. The practice layer now adapts to scoring history.</em>
-    </div>
+
   </header>
 
-  <section class="research-canvas__boundary" data-reveal>
-    <span class="material-symbols-outlined" aria-hidden="true">psychology_alt</span>
-    <p><strong>Working rule:</strong> a Lead answer connects business intent, system responsibility, data, decision logic, integration, financial or operational impact, and proof.</p>
-    <p><strong>Diagnostic rule:</strong> find the first wrong decision. Do not repair the final document, message, call, stock balance, or journal entry before you understand why it received that state.</p>
-    <a href="/labs/assessment/data/case-sets.json">Open all practice case sets <span class="material-symbols-outlined" aria-hidden="true">data_object</span></a>
-  </section>
-
   <section class="research-canvas__inventory" id="practice-modes" data-reveal>
-    <header><p class="research-canvas__eyebrow">Practice modes</p><h2>Use a different mode for a different job.</h2><p>Single-case practice builds weak dimensions. Mock sessions test range. Review Queue turns low scores into focused reading and repeat practice.</p></header>
+    <header><h2>Choose a practice mode</h2><p>Work through one case, try a mock interview or return to questions you found difficult.</p></header>
     <div class="research-route-list">
       <a href="/labs/assessment/start-here/"><span>START</span><strong>Start Here</strong><small>Use the site as a Lead preparation system: map, read, practice, add pressure, and review.</small><i class="material-symbols-outlined" aria-hidden="true">route</i></a>
       <a href="/labs/assessment/leadership-toolkit/"><span>LEAD OS</span><strong>Leadership Toolkit</strong><small>Practical methods for decisions, conflict, feedback, delegation, motivation, planning, reporting, meetings, negotiation, and self-management.</small><i class="material-symbols-outlined" aria-hidden="true">groups</i></a>
@@ -72,11 +59,11 @@ tags: [sap, assessment, sap-lead, logistics, integration, business-ai]
   <section class="research-canvas__inventory" data-reveal>
     <header><p class="research-canvas__eyebrow">Reasoning levels</p><h2>Move from knowledge to ownership.</h2><p>The same SAP topic can be tested at five levels.</p></header>
     <div class="research-route-list">
-      <a href="#assessment-tracks"><span>01</span><strong>Explain</strong><small>Business purpose, objects, process flow, and boundary.</small><i class="material-symbols-outlined" aria-hidden="true">record_voice_over</i></a>
-      <a href="#assessment-tracks"><span>02</span><strong>Trace</strong><small>Follow one requirement through data, rules, documents, integrations, and impact.</small><i class="material-symbols-outlined" aria-hidden="true">route</i></a>
-      <a href="#assessment-tracks"><span>03</span><strong>Diagnose</strong><small>Start from a symptom, compare hypotheses, find the first wrong decision, and prove the fix.</small><i class="material-symbols-outlined" aria-hidden="true">troubleshoot</i></a>
-      <a href="#assessment-tracks"><span>04</span><strong>Design</strong><small>Choose ownership, integration style, controls, extension point, and operating model.</small><i class="material-symbols-outlined" aria-hidden="true">architecture</i></a>
-      <a href="#assessment-tracks"><span>05</span><strong>Challenge</strong><small>Explain trade-offs, limits, alternatives, and what would change the decision.</small><i class="material-symbols-outlined" aria-hidden="true">balance</i></a>
+      <a href="#assessment-tracks"><strong>Explain</strong><small>Business purpose, objects, process flow, and boundary.</small><i class="material-symbols-outlined" aria-hidden="true">record_voice_over</i></a>
+      <a href="#assessment-tracks"><strong>Trace</strong><small>Follow one requirement through data, rules, documents, integrations, and impact.</small><i class="material-symbols-outlined" aria-hidden="true">route</i></a>
+      <a href="#assessment-tracks"><strong>Diagnose</strong><small>Start from a symptom, compare hypotheses, find the first wrong decision, and prove the fix.</small><i class="material-symbols-outlined" aria-hidden="true">troubleshoot</i></a>
+      <a href="#assessment-tracks"><strong>Design</strong><small>Choose ownership, integration style, controls, extension point, and operating model.</small><i class="material-symbols-outlined" aria-hidden="true">architecture</i></a>
+      <a href="#assessment-tracks"><strong>Challenge</strong><small>Explain trade-offs, limits, alternatives, and what would change the decision.</small><i class="material-symbols-outlined" aria-hidden="true">balance</i></a>
     </div>
   </section>
 
@@ -197,13 +184,13 @@ tags: [sap, assessment, sap-lead, logistics, integration, business-ai]
   <section class="research-canvas__method" data-reveal>
     <div><p class="research-canvas__eyebrow">Answer shape</p><h2>A compact Lead answer in seven moves.</h2></div>
     <ol>
-      <li><span>01</span><strong>Business goal</strong><p>What outcome matters?</p></li>
-      <li><span>02</span><strong>Owner</strong><p>Who owns the decision or state?</p></li>
-      <li><span>03</span><strong>Flow</strong><p>Which objects and process steps connect it?</p></li>
-      <li><span>04</span><strong>Decision logic</strong><p>Which data, configuration, or rule shapes the result?</p></li>
-      <li><span>05</span><strong>Boundary</strong><p>Where does responsibility cross system or domain?</p></li>
-      <li><span>06</span><strong>Failure</strong><p>What can fail and how do you prove the cause?</p></li>
-      <li><span>07</span><strong>Trade-off</strong><p>Why this design, and what would change it?</p></li>
+      <li><strong>Business goal</strong><p>What outcome matters?</p></li>
+      <li><strong>Owner</strong><p>Who owns the decision or state?</p></li>
+      <li><strong>Flow</strong><p>Which objects and process steps connect it?</p></li>
+      <li><strong>Decision logic</strong><p>Which data, configuration, or rule shapes the result?</p></li>
+      <li><strong>Boundary</strong><p>Where does responsibility cross system or domain?</p></li>
+      <li><strong>Failure</strong><p>What can fail and how do you prove the cause?</p></li>
+      <li><strong>Trade-off</strong><p>Why this design, and what would change it?</p></li>
     </ol>
   </section>
 

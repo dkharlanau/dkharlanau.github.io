@@ -69,3 +69,18 @@ def test_non_html_analytics_marker_fails(tmp_path: Path):
     assert code == 2
     assert summary["non_html_files_with_analytics"] == 1
     assert any(f.path == "llms.txt" for f in findings)
+
+
+def test_only_noindex_errors_and_immediate_redirects_are_untracked(tmp_path):
+    noindex = '<meta name="robots" content="noindex, follow">'
+    redirect = '<meta content="0; url=/current/" http-equiv="refresh">'
+    write(tmp_path / "404.html", noindex)
+    write(tmp_path / "legacy/index.html", noindex + redirect)
+    write(tmp_path / "search/index.html", noindex)
+    code, counts, findings = analytics.check_site(tmp_path)
+    assert code == 2 and counts["navigation_only_html_pages"] == 2
+    assert [issue.path for issue in findings] == ["search/index.html"]
+    write(tmp_path / "search/index.html", noindex + GA4)
+    write(tmp_path / "legacy/index.html", noindex + redirect + GA4)
+    _, _, findings = analytics.check_site(tmp_path)
+    assert [issue.path for issue in findings] == ["legacy/index.html"]

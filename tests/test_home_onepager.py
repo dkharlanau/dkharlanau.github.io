@@ -200,21 +200,20 @@ def test_portrait_corner_audit_behaviour():
 
 def test_footer_is_compact_and_trust_oriented():
     text = (REPO_ROOT / "_includes/footer.html").read_text(encoding="utf-8")
-    home_footer, other_footer = text.split("{% else %}", 1)
-    assert "{% if page.home_locale %}" in home_footer
-    assert "portal-footer--home" in home_footer
-    assert "Personal and independent project." in home_footer
-    assert "site.data.identity.profiles.linkedin" in home_footer
-    assert "site.data.identity.profiles.github" in home_footer
-    assert "<img" not in home_footer
-    assert "portal-footer__nav" in other_footer
-    assert "footer-brand" in other_footer
-    assert 'href="/lab/"' in other_footer
+    assert "portal-footer--home" in text
+    assert '&copy; {{ site.time | date: "%Y" }} {{ site.data.identity.name' in text
+    assert "site.data.identity.profiles.linkedin" in text
+    assert "site.data.identity.profiles.github" in text
+    text += (REPO_ROOT / "_includes/footer-usage.html").read_text(encoding="utf-8")
+    assert 'href="/CITATION/"' in text
+    assert 'href="/legal/privacy/"' in text and 'href="/legal/terms-of-engagement/"' in text
+    assert "unless page.home_locale" not in text
 
 
-def test_head_loads_site_footer_globally():
-    text = (REPO_ROOT / "_includes/head.html").read_text(encoding="utf-8")
-    assert "/assets/site-footer.css" in text
+def test_default_layout_loads_shared_footer_and_its_styles():
+    layout = (REPO_ROOT / "_layouts/default.html").read_text(encoding="utf-8")
+    assert "{% include footer.html %}" in layout
+    assert "/assets/css/layout.css" in layout
 
 
 def test_blog_index_uses_ruled_list():

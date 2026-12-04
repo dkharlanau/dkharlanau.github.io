@@ -23,8 +23,8 @@ related:
   - /atlas/concepts/sap-extension-retain-rebuild-retire-framework/
 robots: index,follow
 sitemap: true
+last_modified_at: 2026-12-03
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -42,17 +42,10 @@ sitemap: true
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Domain</dt><dd>Business operations</dd></div>
-      <div><dt>Type</dt><dd>decision framework</dd></div>
-      <div><dt>Reviewed</dt><dd>2026-07-25</dd></div>
-    </dl>
-  </aside>
-
   <div class="note-body">
     <h2>Core idea</h2>
     <p>Transformation programmes rarely fail because the target slide was wrong. They fail because temporary states become permanent, ownership stays blurred, and the cost of coordination grows faster than the value of the change. Recovery means restoring decision clarity: what should be simplified now, what debt is temporary, who owns each business state, and which parts of the programme are only moving complexity around.</p>
+    <p>For a recovery workshop, choose one failed flow and reconstruct the expected documents and owners from the last successful run. Business-process monitoring can give the team a shared point of reference. <a href="https://help.sap.com/docs/cloud-alm/applicationhelp/integration-exception-monitoring">Integration &amp; Exception Monitoring</a>.</p>
 
     <h2>Signals that recovery is needed</h2>
     <ul>
@@ -105,6 +98,16 @@ sitemap: true
 
     <p>Recovery becomes possible when the programme stops asking how to deliver the next wave faster and starts asking which part of the landscape should become easier to live with afterwards.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Domain</dt><dd>Business operations</dd></div>
+      <div><dt>Type</dt><dd>decision framework</dd></div>
+      <div><dt>Reviewed</dt><dd>2026-07-25</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

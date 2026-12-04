@@ -28,8 +28,8 @@ related:
   - /atlas/sap/fiori-ui5/
 robots: noindex,follow
 sitemap: false
+last_modified_at: 2026-12-03
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -47,17 +47,10 @@ sitemap: false
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Application development</dd></div>
-      <div><dt>SAP area</dt><dd>RAP</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until technology claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
-
   <div class="note-body">
     <h2>A business object model, not just an OData generator</h2>
     <p>RAP, the ABAP RESTful Application Programming Model, is SAP's model for building transactional applications and services on the ABAP platform. It brings the data model, business-object behavior and service exposure into one development approach. OData is an important output, especially for SAP Fiori applications and web APIs, but the business object is the central idea.</p>
+    <p>When defining the scope of a RAP business object, choose which changes must succeed together. A header change and its dependent item can expose a different consistency requirement from a read-only list.</p>
 
     <p>That distinction matters. A customer order is not simply a set of database rows exposed through HTTP. It has a structure, permitted operations, validations, determinations, actions, locking rules and a save sequence. RAP gives those rules an explicit place instead of leaving them scattered across UI code, service implementations and database updates.</p>
 
@@ -105,6 +98,15 @@ sitemap: false
 
     <p class="disclaimer">This is not official SAP documentation and not a replacement for system-specific analysis.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Application development</dd></div>
+      <div><dt>SAP area</dt><dd>RAP</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

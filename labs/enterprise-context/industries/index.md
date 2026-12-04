@@ -25,27 +25,26 @@ tags:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Enterprise Context Lab / Industry solutions</p>
+
       <h1>{{ topic.title }}</h1>
       <p>{{ topic.summary }}</p>
       <a class="research-canvas__button" href="#industry-map">Open the industry map <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal" aria-label="Industry map status">
-      <p>Research status</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>{{ topic.industries | size }}</strong><small>Industry patterns</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>3</strong><small>S/4 deployment models</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>{{ topic.maturity.gates_complete }}/{{ topic.maturity.gates_total }}</strong><small>Maturity gates</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Research status</summary>
+      <div class="research-canvas__signal-line"><strong>{{ topic.industries | size }}</strong><small>Industry patterns</small></div>
+      <div class="research-canvas__signal-line"><strong>3</strong><small>S/4 deployment models</small></div>
+      <div class="research-canvas__signal-line"><strong>{{ topic.maturity.gates_complete }}/{{ topic.maturity.gates_total }}</strong><small>Maturity gates</small></div>
       <em>Last reviewed together {{ topic.reviewed_together_at }}</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
     <span class="material-symbols-outlined" aria-hidden="true">factory</span>
     <p><strong>Problem:</strong> industry labels are not useful unless they explain what changes in the standard process.</p>
     <p><strong>Remember:</strong> industry is an overlay. Keep the standard process, then add industry differences and deployment constraints.</p>
-    <a href="/labs/enterprise-context/deployment-models/">Compare Public, Private, and On-Premise <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/enterprise-context/deployment-models/">Compare Public, Private, and On-Premise</a>
   </section>
 
   <section class="research-canvas__inventory" id="industry-map" data-reveal>

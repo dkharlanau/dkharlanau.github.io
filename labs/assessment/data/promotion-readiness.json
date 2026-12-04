@@ -58,7 +58,7 @@
       "status": "draft",
       "robots": "noindex,follow",
       "sitemap": false,
-      "body_characters": 40226,
+      "body_characters": 38498,
       "internal_link_count": 78,
       "machine_link_count": 28
     },
@@ -97,7 +97,7 @@
       "status": "draft",
       "robots": "noindex,follow",
       "sitemap": false,
-      "body_characters": 16594,
+      "body_characters": 16471,
       "internal_link_count": 6,
       "machine_link_count": 2
     },
@@ -136,7 +136,7 @@
       "status": "draft",
       "robots": "noindex,follow",
       "sitemap": false,
-      "body_characters": 8423,
+      "body_characters": 7767,
       "internal_link_count": 6,
       "machine_link_count": 2
     },
@@ -175,7 +175,7 @@
       "status": "draft",
       "robots": "noindex,follow",
       "sitemap": false,
-      "body_characters": 11018,
+      "body_characters": 10393,
       "internal_link_count": 5,
       "machine_link_count": 1
     },
@@ -214,7 +214,7 @@
       "status": "draft",
       "robots": "noindex,follow",
       "sitemap": false,
-      "body_characters": 13275,
+      "body_characters": 13085,
       "internal_link_count": 23,
       "machine_link_count": 2
     },
@@ -253,7 +253,7 @@
       "status": "draft",
       "robots": "noindex,follow",
       "sitemap": false,
-      "body_characters": 8955,
+      "body_characters": 8029,
       "internal_link_count": 23,
       "machine_link_count": 2
     },
@@ -292,7 +292,7 @@
       "status": "draft",
       "robots": "noindex,follow",
       "sitemap": false,
-      "body_characters": 8691,
+      "body_characters": 8564,
       "internal_link_count": 5,
       "machine_link_count": 1
     },
@@ -331,7 +331,7 @@
       "status": "draft",
       "robots": "noindex,follow",
       "sitemap": false,
-      "body_characters": 13182,
+      "body_characters": 13067,
       "internal_link_count": 31,
       "machine_link_count": 2
     },
@@ -370,7 +370,7 @@
       "status": "draft",
       "robots": "noindex,follow",
       "sitemap": false,
-      "body_characters": 9868,
+      "body_characters": 9578,
       "internal_link_count": 20,
       "machine_link_count": 3
     },
@@ -409,7 +409,7 @@
       "status": "draft",
       "robots": "noindex,follow",
       "sitemap": false,
-      "body_characters": 17656,
+      "body_characters": 17062,
       "internal_link_count": 7,
       "machine_link_count": 1
     },
@@ -448,7 +448,7 @@
       "status": "draft",
       "robots": "noindex,follow",
       "sitemap": false,
-      "body_characters": 13029,
+      "body_characters": 12897,
       "internal_link_count": 6,
       "machine_link_count": 2
     },
@@ -487,7 +487,7 @@
       "status": "draft",
       "robots": "noindex,follow",
       "sitemap": false,
-      "body_characters": 7073,
+      "body_characters": 6954,
       "internal_link_count": 6,
       "machine_link_count": 1
     },
@@ -526,7 +526,7 @@
       "status": "draft",
       "robots": "noindex,follow",
       "sitemap": false,
-      "body_characters": 11993,
+      "body_characters": 11878,
       "internal_link_count": 7,
       "machine_link_count": 5
     },
@@ -565,7 +565,7 @@
       "status": "draft",
       "robots": "noindex,follow",
       "sitemap": false,
-      "body_characters": 6368,
+      "body_characters": 6252,
       "internal_link_count": 4,
       "machine_link_count": 1
     },
@@ -604,7 +604,7 @@
       "status": "draft",
       "robots": "noindex,follow",
       "sitemap": false,
-      "body_characters": 4925,
+      "body_characters": 4424,
       "internal_link_count": 5,
       "machine_link_count": 2
     },
@@ -643,7 +643,7 @@
       "status": "draft",
       "robots": "noindex,follow",
       "sitemap": false,
-      "body_characters": 12164,
+      "body_characters": 11582,
       "internal_link_count": 6,
       "machine_link_count": 1
     },
@@ -682,7 +682,7 @@
       "status": "draft",
       "robots": "noindex,follow",
       "sitemap": false,
-      "body_characters": 16403,
+      "body_characters": 15807,
       "internal_link_count": 6,
       "machine_link_count": 2
     },
@@ -721,7 +721,7 @@
       "status": "draft",
       "robots": "noindex,follow",
       "sitemap": false,
-      "body_characters": 23475,
+      "body_characters": 22901,
       "internal_link_count": 6,
       "machine_link_count": 1
     },
@@ -760,7 +760,7 @@
       "status": "draft",
       "robots": "noindex,follow",
       "sitemap": false,
-      "body_characters": 23986,
+      "body_characters": 23397,
       "internal_link_count": 10,
       "machine_link_count": 5
     },
@@ -799,7 +799,7 @@
       "status": "draft",
       "robots": "noindex,follow",
       "sitemap": false,
-      "body_characters": 8898,
+      "body_characters": 8267,
       "internal_link_count": 4,
       "machine_link_count": 1
     },
@@ -841,7 +841,7 @@
       "status": "reviewed",
       "robots": "index,follow",
       "sitemap": true,
-      "body_characters": 21064,
+      "body_characters": 20624,
       "internal_link_count": 26,
       "machine_link_count": 3
     },
@@ -883,7 +883,7 @@
       "status": "reviewed",
       "robots": "index,follow",
       "sitemap": true,
-      "body_characters": 61474,
+      "body_characters": 60187,
       "internal_link_count": 21,
       "machine_link_count": 6
     },
@@ -924,7 +924,7 @@
       "status": "reviewed",
       "robots": "index,follow",
       "sitemap": true,
-      "body_characters": 18170,
+      "body_characters": 17326,
       "internal_link_count": 10,
       "machine_link_count": 1
     },
@@ -966,7 +966,7 @@
       "status": "reviewed",
       "robots": "index,follow",
       "sitemap": true,
-      "body_characters": 46646,
+      "body_characters": 46395,
       "internal_link_count": 7,
       "machine_link_count": 3
     },
@@ -1008,7 +1008,7 @@
       "status": "reviewed",
       "robots": "index,follow",
       "sitemap": true,
-      "body_characters": 12892,
+      "body_characters": 10712,
       "internal_link_count": 6,
       "machine_link_count": 1
     },
@@ -1050,7 +1050,7 @@
       "status": "reviewed",
       "robots": "index,follow",
       "sitemap": true,
-      "body_characters": 24244,
+      "body_characters": 23979,
       "internal_link_count": 7,
       "machine_link_count": 1
     },
@@ -1092,7 +1092,7 @@
       "status": "reviewed",
       "robots": "index,follow",
       "sitemap": true,
-      "body_characters": 9228,
+      "body_characters": 9223,
       "internal_link_count": 4,
       "machine_link_count": 1
     },
@@ -1134,7 +1134,7 @@
       "status": "reviewed",
       "robots": "index,follow",
       "sitemap": true,
-      "body_characters": 15883,
+      "body_characters": 15668,
       "internal_link_count": 9,
       "machine_link_count": 3
     },
@@ -1176,7 +1176,7 @@
       "status": "reviewed",
       "robots": "index,follow",
       "sitemap": true,
-      "body_characters": 17176,
+      "body_characters": 16596,
       "internal_link_count": 7,
       "machine_link_count": 2
     },
@@ -1219,7 +1219,7 @@
       "status": "reviewed",
       "robots": "index,follow",
       "sitemap": true,
-      "body_characters": 9090,
+      "body_characters": 8137,
       "internal_link_count": 8,
       "machine_link_count": 1
     },
@@ -1261,7 +1261,7 @@
       "status": "reviewed",
       "robots": "index,follow",
       "sitemap": true,
-      "body_characters": 19590,
+      "body_characters": 19396,
       "internal_link_count": 6,
       "machine_link_count": 1
     },
@@ -1303,7 +1303,7 @@
       "status": "reviewed",
       "robots": "index,follow",
       "sitemap": true,
-      "body_characters": 21259,
+      "body_characters": 21242,
       "internal_link_count": 3,
       "machine_link_count": 1
     },
@@ -1345,7 +1345,7 @@
       "status": "reviewed",
       "robots": "index,follow",
       "sitemap": true,
-      "body_characters": 18912,
+      "body_characters": 18705,
       "internal_link_count": 17,
       "machine_link_count": 6
     },
@@ -1387,7 +1387,7 @@
       "status": "reviewed",
       "robots": "index,follow",
       "sitemap": true,
-      "body_characters": 15687,
+      "body_characters": 15319,
       "internal_link_count": 6,
       "machine_link_count": 1
     },
@@ -1429,7 +1429,7 @@
       "status": "reviewed",
       "robots": "index,follow",
       "sitemap": true,
-      "body_characters": 16385,
+      "body_characters": 16193,
       "internal_link_count": 6,
       "machine_link_count": 1
     },
@@ -1471,7 +1471,7 @@
       "status": "reviewed",
       "robots": "index,follow",
       "sitemap": true,
-      "body_characters": 26662,
+      "body_characters": 25986,
       "internal_link_count": 9,
       "machine_link_count": 1
     },
@@ -1513,7 +1513,7 @@
       "status": "reviewed",
       "robots": "index,follow",
       "sitemap": true,
-      "body_characters": 44452,
+      "body_characters": 44377,
       "internal_link_count": 8,
       "machine_link_count": 1
     },
@@ -1555,7 +1555,7 @@
       "status": "reviewed",
       "robots": "index,follow",
       "sitemap": true,
-      "body_characters": 9583,
+      "body_characters": 8933,
       "internal_link_count": 3,
       "machine_link_count": 1
     },
@@ -1597,7 +1597,7 @@
       "status": "reviewed",
       "robots": "index,follow",
       "sitemap": true,
-      "body_characters": 10746,
+      "body_characters": 10444,
       "internal_link_count": 14,
       "machine_link_count": 1
     },
@@ -1639,7 +1639,7 @@
       "status": "reviewed",
       "robots": "index,follow",
       "sitemap": true,
-      "body_characters": 6097,
+      "body_characters": 6021,
       "internal_link_count": 7,
       "machine_link_count": 1
     },
@@ -1681,7 +1681,7 @@
       "status": "reviewed",
       "robots": "index,follow",
       "sitemap": true,
-      "body_characters": 191193,
+      "body_characters": 191006,
       "internal_link_count": 19,
       "machine_link_count": 3
     },
@@ -1723,7 +1723,7 @@
       "status": "reviewed",
       "robots": "index,follow",
       "sitemap": true,
-      "body_characters": 13901,
+      "body_characters": 13719,
       "internal_link_count": 6,
       "machine_link_count": 1
     },
@@ -1765,7 +1765,7 @@
       "status": "reviewed",
       "robots": "index,follow",
       "sitemap": true,
-      "body_characters": 17647,
+      "body_characters": 17506,
       "internal_link_count": 8,
       "machine_link_count": 1
     },
@@ -1807,7 +1807,7 @@
       "status": "reviewed",
       "robots": "index,follow",
       "sitemap": true,
-      "body_characters": 32875,
+      "body_characters": 32165,
       "internal_link_count": 12,
       "machine_link_count": 2
     },
@@ -1849,7 +1849,7 @@
       "status": "reviewed",
       "robots": "index,follow",
       "sitemap": true,
-      "body_characters": 30351,
+      "body_characters": 30116,
       "internal_link_count": 16,
       "machine_link_count": 2
     },
@@ -1891,7 +1891,7 @@
       "status": "reviewed",
       "robots": "index,follow",
       "sitemap": true,
-      "body_characters": 18451,
+      "body_characters": 17369,
       "internal_link_count": 5,
       "machine_link_count": 1
     },
@@ -1933,7 +1933,7 @@
       "status": "reviewed",
       "robots": "index,follow",
       "sitemap": true,
-      "body_characters": 40076,
+      "body_characters": 39377,
       "internal_link_count": 7,
       "machine_link_count": 1
     },
@@ -1975,7 +1975,7 @@
       "status": "reviewed",
       "robots": "index,follow",
       "sitemap": true,
-      "body_characters": 14164,
+      "body_characters": 13919,
       "internal_link_count": 9,
       "machine_link_count": 1
     },
@@ -2017,7 +2017,7 @@
       "status": "reviewed",
       "robots": "index,follow",
       "sitemap": true,
-      "body_characters": 6144,
+      "body_characters": 5974,
       "internal_link_count": 4,
       "machine_link_count": 1
     },
@@ -2059,7 +2059,7 @@
       "status": "reviewed",
       "robots": "index,follow",
       "sitemap": true,
-      "body_characters": 45063,
+      "body_characters": 44776,
       "internal_link_count": 11,
       "machine_link_count": 4
     }

@@ -127,11 +127,11 @@ def sync_assessment_copy(total: int) -> list[str]:
         before = path.read_text(encoding="utf-8")
         after = before
         after = re.sub(
-            r"(<span>03</span><strong>)\d+(</strong><small>Structured practice cases</small>)",
+            r"(<strong>)\d+(</strong><small>Structured practice cases</small>)",
             rf"\g<1>{total}\g<2>", after,
         )
         after = re.sub(
-            r"(<span>03</span><strong>)\d+(</strong><small>Structured cases</small>)",
+            r"(<strong>)\d+(</strong><small>Structured cases</small>)",
             rf"\g<1>{total}\g<2>", after,
         )
         after = re.sub(r"\b\d+(?= structured cases\b)", str(total), after)

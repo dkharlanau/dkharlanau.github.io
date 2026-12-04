@@ -29,7 +29,6 @@ related:
 robots: noindex,follow
 sitemap: false
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -46,14 +45,6 @@ sitemap: false
     <p class="note-subtitle">A development model that keeps custom ABAP behind released interfaces instead of coupling it directly to SAP internals.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
-
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Process</dt><dd>Platform and development</dd></div>
-      <div><dt>SAP area</dt><dd>ABAP Cloud</dd></div>
-      <div><dt>Indexing</dt><dd>Noindex until technology claims are verified against public SAP docs.</dd></div>
-    </dl>
-  </aside>
 
   <div class="note-body">
     <h2>The idea behind ABAP Cloud</h2>
@@ -91,6 +82,15 @@ sitemap: false
     <h2>Verification limitations</h2>
     <p>Exact API availability, release contracts, extension options, and migration paths depend on the SAP product and release. Verify the required interfaces in the target system before treating a design as implementable.</p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Process</dt><dd>Platform and development</dd></div>
+      <div><dt>SAP area</dt><dd>ABAP Cloud</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

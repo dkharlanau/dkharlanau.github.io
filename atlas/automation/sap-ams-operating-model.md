@@ -25,8 +25,8 @@ related:
   - /atlas/automation/rule-based-automation-vs-ai/
 robots: noindex,follow
 sitemap: false
+last_modified_at: 2026-12-03
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -44,17 +44,10 @@ sitemap: false
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
-  <aside class="atlas-meta-panel">
-    <dl>
-      <div><dt>Domain</dt><dd>Automation</dd></div>
-      <div><dt>Type</dt><dd>operating pattern</dd></div>
-      <div><dt>Reviewed</dt><dd>2026-06-05</dd></div>
-    </dl>
-  </aside>
-
   <div class="note-body">
     <h2>Core idea</h2>
     <p>Application Management Support in SAP is often run as a patch queue: tickets arrive, symptoms are fixed, SLAs turn green, and the same problem returns next week with a new number. A knowledge-driven AMS operating model treats every incident as input for design change: repeats become automation targets, weak spots become standard patterns, and tribal knowledge becomes structured runbooks.</p>
+    <p>Check one incident that changed queues twice. Identify where the receiving team lacked a document number, an owner or authority to act. The useful handover depends on which of those was missing.</p>
 
     <h2>What AMS is</h2>
     <ul>
@@ -92,6 +85,16 @@ sitemap: false
 
     <p><em>This is not official SAP documentation and not a replacement for system-specific analysis.</em></p>
   </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl>
+      <div><dt>Domain</dt><dd>Automation</dd></div>
+      <div><dt>Type</dt><dd>operating pattern</dd></div>
+      <div><dt>Reviewed</dt><dd>2026-06-05</dd></div>
+    </dl>
+    </details>
+  </aside>
 
   <section class="atlas-related">
     <h2>Related pages</h2>

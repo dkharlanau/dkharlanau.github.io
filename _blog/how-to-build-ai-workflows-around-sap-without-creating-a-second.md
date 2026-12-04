@@ -1,7 +1,7 @@
 ---
 layout: blog
-title: "How to Build AI Workflows Around SAP Without Creating a Second Uncontrolled ERP"
-description: "analyse blocked sales orders; - classify supplier confirmations; - resolve invoice discrepancies; - prepare material-master changes; - investigate."
+title: "Designing AI workflows around SAP transactions"
+description: "Use sales, invoice and master data examples to decide what an AI agent may read, recommend or change, and where SAP keeps control of the transaction."
 slug: how-to-build-ai-workflows-around-sap-without-creating-a-second
 permalink: /blog/how-to-build-ai-workflows-around-sap-without-creating-a-second/
 date: 2026-07-17
@@ -12,108 +12,25 @@ tags:
   - sap-data-and-ai
   - ai-operations
 canonical_url: https://dkharlanau.github.io/blog/how-to-build-ai-workflows-around-sap-without-creating-a-second/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+last_modified_at: 2026-12-03
+last_reviewed: 2026-12-03
+robots: index,follow
+sitemap: true
 reading_time_minutes: 31
 migration_sequence: 46
 migration_date_decision: "No reliable original publication date was present; date records the 2026-07-17 integration."
 related_articles:
   - /blog/why-sap-teams-keep-solving-the-same-incidents/
   - /blog/sap-ams-is-not-a-ticket-factory-what-a-better-operating-model-looks-like/
+reading_sections:
+  - {label: "Layer 6: Human decision", id: "layer-6-human-decision"}
+  - {label: "Read tools and write tools should be separated", id: "read-tools-and-write-tools-should-be-separated"}
+  - {label: "Examples of good SAP AI workflows", id: "examples-of-good-sap-ai-workflows"}
+  - {label: "Evidence provenance", id: "evidence-provenance"}
+  - {label: "Product documentation", id: "sources-and-further-reading"}
 ---
-
-## On this page
-
-- [What is an AI workflow?](#what-is-an-ai-workflow)
-- [1. Deterministic workflow](#1-deterministic-workflow)
-- [2. Robotic process automation](#2-robotic-process-automation)
-- [3. AI-assisted workflow](#3-ai-assisted-workflow)
-- [4. Agentic workflow](#4-agentic-workflow)
-- [5. Autonomous business agent](#5-autonomous-business-agent)
-- [Where AI adds real value](#where-ai-adds-real-value)
-- [Where AI usually adds little value](#where-ai-usually-adds-little-value)
-- [The most useful design rule](#the-most-useful-design-rule)
-- [The current SAP-native stack](#the-current-sap-native-stack)
-- [SAP S/4HANA native workflow](#sap-s-4hana-native-workflow)
-- [SAP Build Process Automation](#sap-build-process-automation)
-- [Joule Studio](#joule-studio)
-- [SAP AI services, models, and generative AI hub](#sap-ai-services-models-and-generative-ai-hub)
-- [SAP Integration Suite](#sap-integration-suite)
-- [Events and SAP transactions](#events-and-sap-transactions)
-- [MCP and A2A](#mcp-and-a2a)
-- [The main alternatives](#the-main-alternatives)
-- [Camunda](#camunda)
-- [Temporal](#temporal)
-- [Microsoft Power Automate and Copilot Studio](#microsoft-power-automate-and-copilot-studio)
-- [UiPath](#uipath)
-- [ServiceNow](#servicenow)
-- [n8n](#n8n)
-- [LangGraph](#langgraph)
-- [OpenAI Agents SDK](#openai-agents-sdk)
-- [Platform selection matrix](#platform-selection-matrix)
-- [The architecture I would use around SAP](#the-architecture-i-would-use-around-sap)
-- [Layer 1: SAP transactional core](#layer-1-sap-transactional-core)
-- [Layer 2: Governed action API](#layer-2-governed-action-api)
-- [Layer 3: Integration boundary](#layer-3-integration-boundary)
-- [Layer 4: Durable workflow engine](#layer-4-durable-workflow-engine)
-- [Layer 5: AI reasoning service](#layer-5-ai-reasoning-service)
-- [Layer 6: Human decision](#layer-6-human-decision)
-- [Layer 7: Controlled execution](#layer-7-controlled-execution)
-- [Layer 8: Evidence, observability, and evaluation](#layer-8-evidence-observability-and-evaluation)
-- [Why the agent should not call SAP directly](#why-the-agent-should-not-call-sap-directly)
-- [Excessive permissions](#excessive-permissions)
-- [Missing business identity](#missing-business-identity)
-- [Weak parameter control](#weak-parameter-control)
-- [Concurrency risk](#concurrency-risk)
-- [Retry risk](#retry-risk)
-- [Poor segregation of duties](#poor-segregation-of-duties)
-- [The transaction gateway pattern](#the-transaction-gateway-pattern)
-- [Read tools and write tools should be separated](#read-tools-and-write-tools-should-be-separated)
-- [Examples of good SAP AI workflows](#examples-of-good-sap-ai-workflows)
-- [Use case 1: Sales-order delivery-block investigation](#use-case-1-sales-order-delivery-block-investigation)
-- [Use case 2: Supplier confirmation processing](#use-case-2-supplier-confirmation-processing)
-- [Use case 3: Supplier-invoice exception](#use-case-3-supplier-invoice-exception)
-- [Use case 4: Material-master change proposal](#use-case-4-material-master-change-proposal)
-- [Use case 5: Logistics exception investigation](#use-case-5-logistics-exception-investigation)
-- [Use case 6: SAP support and incident triage](#use-case-6-sap-support-and-incident-triage)
-- [Weak or dangerous use cases](#weak-or-dangerous-use-cases)
-- [Autonomous pricing](#autonomous-pricing)
-- [Autonomous payments](#autonomous-payments)
-- [Unrestricted master-data maintenance](#unrestricted-master-data-maintenance)
-- [Automatic inventory allocation](#automatic-inventory-allocation)
-- [Automatic production-plan changes](#automatic-production-plan-changes)
-- [Computer-use automation inside SAP](#computer-use-automation-inside-sap)
-- [The hardest technical issues](#the-hardest-technical-issues)
-- [Idempotency](#idempotency)
-- [Concurrency](#concurrency)
-- [Compensation](#compensation)
-- [Long-running state](#long-running-state)
-- [Prompt injection](#prompt-injection)
-- [Evidence provenance](#evidence-provenance)
-- [Model variability](#model-variability)
-- [Cost](#cost)
-- [Security model](#security-model)
-- [Least privilege](#least-privilege)
-- [User delegation](#user-delegation)
-- [Segregation of duties](#segregation-of-duties)
-- [Data minimization](#data-minimization)
-- [Sensitive data](#sensitive-data)
-- [Emergency stop](#emergency-stop)
-- [How I would choose the platform](#how-i-would-choose-the-platform)
-- [SAP-heavy landscape with BTP already adopted](#sap-heavy-landscape-with-btp-already-adopted)
-- [Cross-enterprise process with several major systems](#cross-enterprise-process-with-several-major-systems)
-- [Engineering-led digital platform](#engineering-led-digital-platform)
-- [Microsoft-dominant user environment](#microsoft-dominant-user-environment)
-- [Legacy SAP GUI-heavy environment](#legacy-sap-gui-heavy-environment)
-- [Rapid pilot](#rapid-pilot)
-- [The first pilot I would implement](#the-first-pilot-i-would-implement)
-- [Evaluation before autonomy](#evaluation-before-autonomy)
-- [Metrics that matter](#metrics-that-matter)
-- [Common mistakes](#common-mistakes)
-- [Questions managers should ask](#questions-managers-should-ask)
-- [The management conclusion](#the-management-conclusion)
 
 A company wants to introduce AI into its SAP processes.
 
@@ -2067,32 +1984,7 @@ It has given a probabilistic system access to its books, inventory and customer 
 
 ### Sources and further reading
 
-SAP currently describes SAP Build Process Automation as a low-code platform that combines AI and rule-based workflows, RPA, intelligent document processing, human tasks and SAP and third-party integration.
 
-SAP currently positions Joule Studio as a managed environment for building agents, applications and workflows with SAP context, low-code and pro-code development, MCP and A2A connectivity, multi-agent orchestration, governance and observability.
+- [How Joule agents work](https://learning.sap.com/courses/introducing-joule/getting-to-know-joule-agents_f9d18ca0-1021-4c1a-a044-4c00ec8c2898)
 
-SAP’s current AI services include generative AI hub, SAP Knowledge Graph, Document AI, SAP-specific models and governed access to third-party models.
-
-SAP currently describes Integration Suite as an integration platform connecting agents, APIs, events, applications and data across SAP and non-SAP landscapes, with agent-ready APIs, event-driven integration, API governance and centralized monitoring.
-
-Camunda’s current documentation describes BPMN-based orchestration of human tasks, APIs and microservices through durable process instances and job workers.
-
-Temporal currently describes its platform as a durable execution runtime that preserves workflow state and progress through failures, outages and long waiting periods.
-
-Microsoft currently describes autonomous Copilot Studio agents as event-triggered agents operating within scoped permissions, decision boundaries, guardrails and audit requirements.
-
-n8n currently supports AI agent nodes, tools, multiple model providers, persistence, human fallback and human review of tool calls inside visual workflows.
-
-LangGraph currently provides a low-level runtime for long-running stateful agents with persistence, durable execution, human-in-the-loop controls and observability.
-
-OpenAI’s current agent platform provides agent definitions, orchestration, guardrails, state management, observability, evaluations and tool and MCP connectivity.
-
-*Reviewed: July 2026. Agent products, licensing, availability, supported protocols and runtime capabilities are changing rapidly. Every production design should be validated against current product documentation, contracts, regional availability and the organization’s SAP release and security model.*
-
-## Continue exploring
-
-- [Why SAP Teams Keep Solving the Same Incidents](/blog/why-sap-teams-keep-solving-the-same-incidents/)
-- [Knowledge Atlas](/atlas/)
-- [SAP services](/services/)
-- Previous in the migration: [SAP EWM Explained: Processes, Integrations, Deployment Choices, and the Limitations Nobody Should Ignore](/blog/sap-ewm-explained-processes-integrations-deployment-choices-and-the/)
-- Next in the migration: [SAP for Automotive Explained: The Complete Architecture from Engineering and JIT Supply to Vehicle Sales, Warranty, and Aftermarket](/blog/sap-for-automotive-explained-the-complete-architecture-from-engineering/)
+*Product scope, July 2026. Agent products, licensing, availability, supported protocols and runtime capabilities are changing rapidly. Every production design should be validated against current product documentation, contracts, regional availability and the organization’s SAP release and security model.*

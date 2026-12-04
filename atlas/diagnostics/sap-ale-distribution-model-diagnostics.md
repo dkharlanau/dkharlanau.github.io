@@ -27,7 +27,6 @@ robots: index,follow
 sitemap: true
 level: 2
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/atlas/">Knowledge Atlas</a></li><li><a href="/atlas/diagnostics/">Diagnostics</a></li><li aria-current="page">SAP ALE Distribution Model Diagnostics</li></ol></nav>
 
 <article class="section note-detail atlas-page">
@@ -37,8 +36,6 @@ level: 2
   <p class="note-subtitle">BD64 answers who may receive a message. Change pointers, IDoc generation, partner profiles, transport, and target posting answer different questions.</p>
   <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
 </header>
-
-<aside class="atlas-meta-panel"><dl><div><dt>Process</dt><dd>Integration</dd></div><div><dt>SAP area</dt><dd>ALE / master data distribution</dd></div><div><dt>Indexing</dt><dd>Index, reviewed</dd></div></dl></aside>
 
 <div class="note-body">
   <h2>BD64 is only one decision point</h2>
@@ -101,6 +98,12 @@ level: 2
   <h2>Boundary</h2>
   <p>This page covers classic ALE/IDoc distribution logic. Exact message types, filters, change-pointer relevance, transactions, processing modes, and target behavior depend on the object and release. Modern master-data replication can use DRF, SOA services, APIs, events, or application-specific frameworks instead. For example, SAP currently recommends SOA-based Business Partner replication to SAP S/4HANA because ALE does not cover all BP-related attributes. Confirm the active replication mechanism before applying an ALE-specific correction.</p>
 </div>
+
+  <aside class="atlas-meta-panel atlas-record">
+    <details class="atlas-record-info"><summary>Article details</summary>
+    <dl><div><dt>Process</dt><dd>Integration</dd></div><div><dt>SAP area</dt><dd>ALE / master data distribution</dd></div></dl>
+    </details>
+  </aside>
 
 <section class="atlas-related"><h2>Related Atlas Pages</h2><ul>
   <li><a href="/atlas/diagnostics/idoc-aif-integration-diagnostics/">IDoc and AIF Integration Diagnostics</a></li>

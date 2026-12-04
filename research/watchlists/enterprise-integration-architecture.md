@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Enterprise Integration Architecture Watchlist"
-description: "Tracking SAP Integration Suite, event mesh, API management, cloud-to-on-premise connectivity, and integration standards."
+description: "Changes to SAP Integration Suite, Event Mesh and API management that affect hybrid landscapes."
 type: watchlist
 status: draft
 date: 2026-06-07

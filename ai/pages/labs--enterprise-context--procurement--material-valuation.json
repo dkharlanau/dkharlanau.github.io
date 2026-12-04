@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/enterprise-context/procurement/material-valuation/#knowledge",
   "url": "https://dkharlanau.github.io/labs/enterprise-context/procurement/material-valuation/",
-  "title": "Material Valuation in Procurement — Standard Price, Moving Average Price and FI Postings",
-  "description": "A practical SAP S/4HANA MM guide to material and accounting documents, GR/IR, standard price, moving average price, price differences, stock coverage, and FI postings for goods receipt and invoice receipt.",
+  "title": "SAP material valuation in procurement and FI",
+  "description": "Follow goods receipts and invoice postings under standard and moving average prices, with worked examples of stock coverage and price differences.",
   "language": "en",
   "author": {
     "id": "https://dkharlanau.github.io/#dkharlanau",
@@ -55,22 +55,22 @@
   "relationships": [
     {
       "type": "same_domain",
-      "title": "Tax Code Determination in Purchasing & Invoice Receipt — SAP S/4HANA MM",
+      "title": "Tax code determination in SAP purchasing and invoice receipt",
       "url": "/labs/enterprise-context/procurement/tax-code-determination/"
     },
     {
       "type": "parent_context",
-      "title": "Procurement Process & Decision Map — Enterprise Context Lab",
+      "title": "SAP procurement from requisition to invoice",
       "url": "/labs/enterprise-context/procurement/"
     },
     {
       "type": "related_topic",
-      "title": "Inventory Management — Enterprise Context Lab",
+      "title": "Inventory movements and stock in SAP S/4HANA",
       "url": "/labs/enterprise-context/inventory-management/"
     },
     {
       "type": "related_topic",
-      "title": "SAP Business Partner — Roles, CVI and Organizational Data",
+      "title": "Business Partner in SAP S/4HANA",
       "url": "/labs/enterprise-context/business-partner/"
     },
     {
@@ -80,7 +80,7 @@
     },
     {
       "type": "parent_context",
-      "title": "Labs — SAP Enterprise, Assurance, AI, Interview and Assessment",
+      "title": "SAP and AI learning labs",
       "url": "/labs/"
     }
   ],

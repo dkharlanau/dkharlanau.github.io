@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Subcontracting or Standard External Procurement? — SAP Procurement Decision Card"
+title: "When does a purchase order need subcontracting?"
 description: "A SAP Lead decision model for choosing subcontracting versus standard external procurement based on component ownership, supplier execution, stock, and reconciliation."
 permalink: /labs/enterprise-context/decisions/subcontracting-vs-standard-procurement/
 status: reviewed
@@ -24,13 +24,13 @@ entity_mentions:
   - "sap-procurement"
 semantic_links:
   - type: "parent_context"
-    title: "SAP Decision Cards — Enterprise Context Lab"
+    title: "SAP decision cards for logistics and integration"
     url: "/labs/enterprise-context/decisions/"
   - type: "same_domain"
-    title: "Where Should Supplier Selection Logic Live? — SAP Procurement Decision Card"
+    title: "Who owns supplier selection in SAP procurement?"
     url: "/labs/enterprise-context/decisions/source-selection-ownership/"
   - type: "same_domain"
-    title: "Where Should Procurement Cost Ownership Live? — SAP Procurement Decision Card"
+    title: "Who owns a purchase order’s account assignment?"
     url: "/labs/enterprise-context/decisions/account-assignment-ownership/"
   - type: "same_domain"
     title: "Who Owns a Warehouse Execution Mismatch? — SAP EWM Decision Card"
@@ -39,7 +39,7 @@ semantic_links:
     title: "Who Owns an Open GR/IR Balance? — SAP Procurement Decision Card"
     url: "/labs/enterprise-context/decisions/grir-ownership/"
   - type: "same_domain"
-    title: "What Can Break After a Purchase Order Change? — SAP Procurement Decision Card"
+    title: "What changes downstream when a purchase order changes?"
     url: "/labs/enterprise-context/decisions/po-change-impact/"
 source_links:
   - title: "Provision of Components"
@@ -55,19 +55,18 @@ source_links:
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/enterprise-context/">Enterprise Context</a></li><li><a href="/labs/enterprise-context/decisions/">Decision Cards</a></li><li aria-current="page">Subcontracting or standard procurement</li></ol></nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Decision Card / Special Procurement</p>
-      <h1>Subcontracting or<br />standard external procurement?</h1>
+
+      <h1>When does a purchase order need subcontracting?</h1>
       <p>The key question is not whether a supplier performs work. It is who owns the components, how they move, and what the goods receipt must consume and reconcile.</p>
     </div>
-    <div class="research-canvas__signal">
-      <p>My default</p>
+    <details class="research-canvas__signal lab-reference"><summary>Decision notes</summary>
       <div class="research-canvas__signal-line"><span>STD</span><strong>Standard PO</strong><small>Supplier owns its production inputs</small></div>
       <div class="research-canvas__signal-line"><span>SUB</span><strong>Subcontracting</strong><small>We provide controlled components</small></div>
       <div class="research-canvas__signal-line"><span>PROOF</span><strong>Reconcile</strong><small>Finished receipt + component consumption</small></div>
       <em>Choose from ownership and material flow, not from the supplier contract name.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>

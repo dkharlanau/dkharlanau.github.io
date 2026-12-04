@@ -21,20 +21,14 @@ tags:
 </nav>
 
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Business AI / graph model</p>
-      <h1>Processes create context.<br />Edges create knowledge.</h1>
+
+      <h1>Processes create context. Edges create knowledge.</h1>
       <p>The model separates enterprise ownership, end-to-end processes, reusable AI patterns, technology capabilities, concrete platforms, implementation outcomes, decision profiles, failures, controls, and evidence.</p>
       <a class="research-canvas__button" href="#node-types">Open the model <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <div class="research-canvas__signal">
-      <p>Graph contract</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>17</strong><small>Core node types</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>26+</strong><small>Relationship types</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>3</strong><small>Outcome states</small></div>
-      <em>Products can change. Process, authority, control, evidence, and failure relationships should remain stable.</em>
-    </div>
+
   </header>
 
   <section class="research-canvas__boundary" data-reveal>
@@ -42,7 +36,7 @@ tags:
     <p><strong>Problem:</strong> a flat AI catalog mixes departments, process steps, technical patterns, products, success stories, and failures until none of them can be compared properly.</p>
     <p><strong>Boundary:</strong> Business AI models enterprise use, decisions, technologies, outcomes, controls, and evidence. AI Ready keeps deeper engineering patterns. Enterprise Context keeps detailed SAP and business-system models.</p>
     <p><strong>Cross-link rule.</strong> SAP is one platform landscape connected to the graph, alongside other enterprise and horizontal AI platforms.</p>
-    <a href="/labs/business-ai/processes/">Open enterprise processes <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+    <a href="/labs/business-ai/processes/">Open enterprise processes</a>
   </section>
 
   <section class="research-canvas__inventory" id="case-kinds" data-reveal>
@@ -92,43 +86,43 @@ tags:
       <p>The useful graph path should answer: where in the business, what pattern, which technology, which platform, how much authority, what happened, what evidence, and which control.</p>
     </header>
     <div class="research-route-list">
-      <a href="#edge-types"><span>→</span><strong>EndToEndProcess CROSSES BusinessDomain</strong><small>A process may cross several ownership areas.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="#edge-types"><span>→</span><strong>EndToEndProcess HAS_STAGE ProcessStage</strong><small>Locates AI at a concrete place in the process.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="#edge-types"><span>→</span><strong>ProcessStage USES_PATTERN Pattern</strong><small>Connects a business problem to a reusable AI or automation shape.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="#edge-types"><span>→</span><strong>Pattern NEEDS TechnologyFamily</strong><small>Shows capability requirements without choosing a vendor yet.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="#edge-types"><span>→</span><strong>EnterprisePlatform PROVIDES TechnologyFamily</strong><small>Maps platform capabilities to the stable technology layer.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="#edge-types"><span>→</span><strong>ProcessStage HAS_CONTROL ControlPoint</strong><small>Keeps exact rules, approvals, identity, safety, and side effects visible.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="#edge-types"><span>→</span><strong>Company IMPLEMENTS BusinessAICase</strong><small>Who operates or publishes the implementation context.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="#edge-types"><span>→</span><strong>BusinessAICase IMPLEMENTS_PATTERN Pattern</strong><small>One primary pattern and optional secondary patterns classify the case.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="#edge-types"><span>→</span><strong>BusinessAICase APPLIES_TO EndToEndProcess or ProcessStage</strong><small>Links public evidence to the process map.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="#edge-types"><span>→</span><strong>BusinessAICase USES EnterprisePlatform</strong><small>Only platforms disclosed by a public source are attached.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="#edge-types"><span>→</span><strong>BusinessAICase OCCURS_IN Industry</strong><small>Keeps industry context explicit.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="#edge-types"><span>→</span><strong>BusinessAICase REPORTS Metric</strong><small>A business or operational result reported for the implementation.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="#edge-types"><span>→</span><strong>ScenarioOutcome ABOUT EndToEndProcess or ProcessStage</strong><small>Places a success, mixed result, or failure inside the business process.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="#edge-types"><span>→</span><strong>ScenarioOutcome USES_PATTERN Pattern</strong><small>Shows which reusable design shape was involved in the observed outcome.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="#edge-types"><span>→</span><strong>ScenarioOutcome EXHIBITS FailurePattern</strong><small>Turns one company incident into a reusable architecture warning.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="#edge-types"><span>→</span><strong>BestPractice MITIGATES FailurePattern</strong><small>Connects a failure lesson to a concrete design or operating control.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="#edge-types"><span>→</span><strong>BestPractice APPLIES_TO ProcessStage</strong><small>Lets a design review ask which controls belong at each step.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="#edge-types"><span>→</span><strong>DecisionProfile APPLIES_TO EndToEndProcess or ProcessStage</strong><small>Places the assessment decision inside a real business flow.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="#edge-types"><span>→</span><strong>DecisionProfile USES_PATTERN Pattern</strong><small>Connects the process decision to reusable AI behavior rather than a vendor name.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="#edge-types"><span>→</span><strong>DecisionProfile REQUIRES ControlPoint</strong><small>States the minimum control boundary for the recommended autonomy.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="#edge-types"><span>→</span><strong>DecisionProfile MEASURES Metric</strong><small>Separates model metrics from the business scorecard.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="#edge-types"><span>→</span><strong>DecisionProfile TESTS FailurePattern</strong><small>Names the recurring failure shape that should be challenged before scale.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="#edge-types"><span>→</span><strong>DecisionProfile SUPPORTED_BY ScenarioOutcome</strong><small>Joins an assessment answer to strong, mixed, or failed public evidence.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="#edge-types"><span>→</span><strong>Metric SUPPORTED_BY EvidenceSource</strong><small>Lets a reader trace a number to its publisher.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="#edge-types"><span>→</span><strong>ScenarioOutcome SUPPORTED_BY EvidenceSource</strong><small>Keeps failures and mixed results source-tracked instead of turning them into anecdotes.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="#edge-types"><span>→</span><strong>BusinessAICase HAS_LIMITATION Limitation</strong><small>Keeps uncertainty in the graph instead of hiding it in prose.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
-      <a href="#edge-types"><span>→</span><strong>EnterprisePlatform SUPPORTED_BY EvidenceSource</strong><small>Keeps fast-moving platform statements source-tracked and dated.</small><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
+      <a href="#edge-types"><span>→</span><strong>EndToEndProcess CROSSES BusinessDomain</strong><small>A process may cross several ownership areas.</small></a>
+      <a href="#edge-types"><span>→</span><strong>EndToEndProcess HAS_STAGE ProcessStage</strong><small>Locates AI at a concrete place in the process.</small></a>
+      <a href="#edge-types"><span>→</span><strong>ProcessStage USES_PATTERN Pattern</strong><small>Connects a business problem to a reusable AI or automation shape.</small></a>
+      <a href="#edge-types"><span>→</span><strong>Pattern NEEDS TechnologyFamily</strong><small>Shows capability requirements without choosing a vendor yet.</small></a>
+      <a href="#edge-types"><span>→</span><strong>EnterprisePlatform PROVIDES TechnologyFamily</strong><small>Maps platform capabilities to the stable technology layer.</small></a>
+      <a href="#edge-types"><span>→</span><strong>ProcessStage HAS_CONTROL ControlPoint</strong><small>Keeps exact rules, approvals, identity, safety, and side effects visible.</small></a>
+      <a href="#edge-types"><span>→</span><strong>Company IMPLEMENTS BusinessAICase</strong><small>Who operates or publishes the implementation context.</small></a>
+      <a href="#edge-types"><span>→</span><strong>BusinessAICase IMPLEMENTS_PATTERN Pattern</strong><small>One primary pattern and optional secondary patterns classify the case.</small></a>
+      <a href="#edge-types"><span>→</span><strong>BusinessAICase APPLIES_TO EndToEndProcess or ProcessStage</strong><small>Links public evidence to the process map.</small></a>
+      <a href="#edge-types"><span>→</span><strong>BusinessAICase USES EnterprisePlatform</strong><small>Only platforms disclosed by a public source are attached.</small></a>
+      <a href="#edge-types"><span>→</span><strong>BusinessAICase OCCURS_IN Industry</strong><small>Keeps industry context explicit.</small></a>
+      <a href="#edge-types"><span>→</span><strong>BusinessAICase REPORTS Metric</strong><small>A business or operational result reported for the implementation.</small></a>
+      <a href="#edge-types"><span>→</span><strong>ScenarioOutcome ABOUT EndToEndProcess or ProcessStage</strong><small>Places a success, mixed result, or failure inside the business process.</small></a>
+      <a href="#edge-types"><span>→</span><strong>ScenarioOutcome USES_PATTERN Pattern</strong><small>Shows which reusable design shape was involved in the observed outcome.</small></a>
+      <a href="#edge-types"><span>→</span><strong>ScenarioOutcome EXHIBITS FailurePattern</strong><small>Turns one company incident into a reusable architecture warning.</small></a>
+      <a href="#edge-types"><span>→</span><strong>BestPractice MITIGATES FailurePattern</strong><small>Connects a failure lesson to a concrete design or operating control.</small></a>
+      <a href="#edge-types"><span>→</span><strong>BestPractice APPLIES_TO ProcessStage</strong><small>Lets a design review ask which controls belong at each step.</small></a>
+      <a href="#edge-types"><span>→</span><strong>DecisionProfile APPLIES_TO EndToEndProcess or ProcessStage</strong><small>Places the assessment decision inside a real business flow.</small></a>
+      <a href="#edge-types"><span>→</span><strong>DecisionProfile USES_PATTERN Pattern</strong><small>Connects the process decision to reusable AI behavior rather than a vendor name.</small></a>
+      <a href="#edge-types"><span>→</span><strong>DecisionProfile REQUIRES ControlPoint</strong><small>States the minimum control boundary for the recommended autonomy.</small></a>
+      <a href="#edge-types"><span>→</span><strong>DecisionProfile MEASURES Metric</strong><small>Separates model metrics from the business scorecard.</small></a>
+      <a href="#edge-types"><span>→</span><strong>DecisionProfile TESTS FailurePattern</strong><small>Names the recurring failure shape that should be challenged before scale.</small></a>
+      <a href="#edge-types"><span>→</span><strong>DecisionProfile SUPPORTED_BY ScenarioOutcome</strong><small>Joins an assessment answer to strong, mixed, or failed public evidence.</small></a>
+      <a href="#edge-types"><span>→</span><strong>Metric SUPPORTED_BY EvidenceSource</strong><small>Lets a reader trace a number to its publisher.</small></a>
+      <a href="#edge-types"><span>→</span><strong>ScenarioOutcome SUPPORTED_BY EvidenceSource</strong><small>Keeps failures and mixed results source-tracked instead of turning them into anecdotes.</small></a>
+      <a href="#edge-types"><span>→</span><strong>BusinessAICase HAS_LIMITATION Limitation</strong><small>Keeps uncertainty in the graph instead of hiding it in prose.</small></a>
+      <a href="#edge-types"><span>→</span><strong>EnterprisePlatform SUPPORTED_BY EvidenceSource</strong><small>Keeps fast-moving platform statements source-tracked and dated.</small></a>
     </div>
   </section>
 
   <section class="research-canvas__method" data-reveal>
     <div><p class="research-canvas__eyebrow">Example query path</p><h2>From failure to reusable control.</h2></div>
     <ol>
-      <li><span>01</span><strong>Customer policy guidance</strong><p>Process stage → conversational pattern → Air Canada outcome.</p></li>
-      <li><span>02</span><strong>Failure pattern</strong><p>Outcome → authoritative hallucination → missing source-of-truth and no-answer controls.</p></li>
-      <li><span>03</span><strong>Decision profile</strong><p>Customer-service profile → L3 maximum → CRM and policy store remain authoritative → bounded tools plus escalation.</p></li>
-      <li><span>04</span><strong>Reusable practice</strong><p>Best practice → retrieve governed policy + explicit escalation → apply to other service and legal processes.</p></li>
+      <li><strong>Customer policy guidance</strong><p>Process stage → conversational pattern → Air Canada outcome.</p></li>
+      <li><strong>Failure pattern</strong><p>Outcome → authoritative hallucination → missing source-of-truth and no-answer controls.</p></li>
+      <li><strong>Decision profile</strong><p>Customer-service profile → L3 maximum → CRM and policy store remain authoritative → bounded tools plus escalation.</p></li>
+      <li><strong>Reusable practice</strong><p>Best practice → retrieve governed policy + explicit escalation → apply to other service and legal processes.</p></li>
     </ol>
   </section>
 

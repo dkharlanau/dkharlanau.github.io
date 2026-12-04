@@ -28,23 +28,22 @@ tags:
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/interview-readiness/">Interview Readiness</a></li><li aria-current="page">Learning Science</li></ol></nav>
 
 <div class="research-canvas ir-shell">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Interview Readiness / Learning Science</p>
-      <h1>Do not optimise for study time.<br />Optimise for useful retrieval.</h1>
+
+      <h1>Do not optimise for study time. Optimise for useful retrieval.</h1>
       <p>The goal is not to create a smarter flashcard system. The goal is to build durable SAP Lead knowledge that can be recalled, connected, applied, corrected and defended when the scenario changes.</p>
       <a class="research-canvas__button" href="/labs/interview-readiness/today/">Open Mastery Today <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
       <nav class="ir-nav" aria-label="Learning system sections"><a href="/labs/interview-readiness/today/">Mastery Today</a><a href="/labs/interview-readiness/memory-atlas/">Memory Atlas</a><a href="/labs/assessment/practice-engine/">Assessment Practice</a><a href="/labs/interview-readiness/roadmap/">Career Roadmap</a></nav>
     </div>
-    <div class="research-canvas__signal" aria-label="Evidence learning loop">
-      <p>Evidence learning loop</p>
-      <div class="research-canvas__signal-line"><span>01</span><strong>Predict</strong><small>Commit a model before instruction</small></div>
-      <div class="research-canvas__signal-line"><span>02</span><strong>Retrieve</strong><small>Produce the answer without notes</small></div>
-      <div class="research-canvas__signal-line"><span>03</span><strong>Calibrate</strong><small>Commit confidence before feedback</small></div>
-      <div class="research-canvas__signal-line"><span>04</span><strong>Repair</strong><small>Explain what was wrong or missing</small></div>
-      <div class="research-canvas__signal-line"><span>05</span><strong>Transfer</strong><small>Use the model in a changed case</small></div>
+    <details class="research-canvas__signal lab-reference"><summary>Evidence learning loop</summary>
+      <div class="research-canvas__signal-line"><strong>Predict</strong><small>Commit a model before instruction</small></div>
+      <div class="research-canvas__signal-line"><strong>Retrieve</strong><small>Produce the answer without notes</small></div>
+      <div class="research-canvas__signal-line"><strong>Calibrate</strong><small>Commit confidence before feedback</small></div>
+      <div class="research-canvas__signal-line"><strong>Repair</strong><small>Explain what was wrong or missing</small></div>
+      <div class="research-canvas__signal-line"><strong>Transfer</strong><small>Use the model in a changed case</small></div>
       <em>Retention requires another successful retrieval after time.</em>
-    </div>
+    </details>
   </header>
 
   <section class="research-canvas__boundary" data-reveal>

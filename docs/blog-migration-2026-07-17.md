@@ -8,7 +8,7 @@ Migration date: 2026-07-17
 - Articles created: 49.
 - Merged as duplicates: 0.
 - Deferred: 0.
-- Every article is a public review candidate (`needs_verification`, `verified: false`, `noindex`, `sitemap: false`). Promotion requires human factual review.
+- At import, all 49 articles were public review candidates. On 2026-12-03 Dzmitryi Kharlanau confirmed his factual review of these articles and the later SEPA migration article, and approved them for indexing.
 - No reliable original publication date was supplied; every article uses the integration date. No modified date was asserted.
 
 ## Taxonomy

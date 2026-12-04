@@ -167,3 +167,44 @@ def test_generated_json_checks_both_source_and_rendered_output(tmp_path, monkeyp
     findings = []
     quality.audit_generated_artifacts(findings, [], build_root)
     assert any(f.rule_id == "PUBLICATION003_MALFORMED_JSON" and f.path == "ai/markdown-clusters.json" for f in findings)
+
+
+def test_policy_pages_require_a_subject_and_contact_route():
+    config = load_config()
+    notice = page("legal/privacy.md", content_model="policy", title="Visitor information",
+                  description="How we handle messages from visitors.", body="This privacy notice covers messages.")
+    findings, _ = check_source_pages([notice], [], config)
+    missing = {finding.rule_id for finding in findings if finding.rule_id.startswith("CONTENT_")}
+    assert missing == {"CONTENT_CONTACT"}
+    notice.body += " Contact the author about a correction."
+    findings, _ = check_source_pages([notice], [], config)
+    assert not any(finding.rule_id.startswith("CONTENT_") for finding in findings)
+
+def test_directory_navigation_can_be_expressed_by_a_destination():
+    def has_navigation_warning(body):
+        item = page(content_model="landing_page", title="SAP library",
+                    description="Research on SAP logistics, data and AI.", body=body)
+        findings, _ = check_source_pages([item], [], load_config())
+        return any(finding.rule_id == "CONTENT_NAVIGATION" for finding in findings)
+
+    assert not has_navigation_warning('<ul><li><a href="/research/">Research</a></li></ul>')
+    assert has_navigation_warning('<p>SAP research and field notes.</p>')
+
+
+def test_collection_links_use_article_references_and_emitted_directory_content(tmp_path):
+    from scripts.content_quality import extract_links
+
+    source = page(permalink="/blog/topics/", body='<a href="{{ post.url }}">Post</a>')
+    folder = tmp_path / "blog" / "topics"
+    folder.mkdir(parents=True)
+    (folder / "index.html").write_text(
+        '<main><nav><a href="/navigation/">Menu</a></nav>'
+        '<section><a href="/blog/article/#example">Article</a></section></main>'
+        '<footer><a href="/footer/">Footer</a></footer>'
+    )
+    found = {target for target, _ in extract_links(source, tmp_path) if target.startswith("/")}
+    assert found == {"/blog/article"}
+
+    article = page(body="", frontmatter={"layout": "blog", "related_articles": ["/blog/other/"],
+                                        "further_reading": [{"url": "/labs/example/#roles"}]})
+    assert extract_links(article) == [("/blog/other/", "related"), ("/labs/example/", "related")]

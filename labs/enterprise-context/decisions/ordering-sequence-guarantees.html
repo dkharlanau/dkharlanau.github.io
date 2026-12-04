@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "When Does SAP Integration Need Message Ordering? — Decision Card"
+title: "When does SAP integration need message ordering?"
 description: "A SAP Lead decision model for sequence guarantees, EOIO, queue scope, throughput, blocking, and recovery."
 permalink: /labs/enterprise-context/decisions/ordering-sequence-guarantees/
 status: reviewed
@@ -24,10 +24,10 @@ entity_mentions:
   - "sap-integration"
 semantic_links:
   - type: "parent_context"
-    title: "SAP Decision Cards — Enterprise Context Lab"
+    title: "SAP decision cards for logistics and integration"
     url: "/labs/enterprise-context/decisions/"
   - type: "integrates_with"
-    title: "When Is an SAP Integration Retry Safe? — Decision Card"
+    title: "When can an SAP integration message be retried?"
     url: "/labs/enterprise-context/decisions/retry-idempotency/"
   - type: "same_domain"
     title: "Who Owns a Warehouse Execution Mismatch? — SAP EWM Decision Card"
@@ -39,7 +39,7 @@ semantic_links:
     title: "Who Owns an IDoc Failure? — SAP Integration Decision Card"
     url: "/labs/enterprise-context/decisions/idoc-failure-ownership/"
   - type: "same_domain"
-    title: "Where Should Master-Data Validation Live? — SAP Decision Card"
+    title: "Where should SAP master data validation run?"
     url: "/labs/enterprise-context/decisions/master-data-validation/"
 source_links:
   - title: "Quality of Service Exactly Once In Order"
@@ -54,7 +54,7 @@ source_links:
 
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/enterprise-context/">Enterprise Context</a></li><li><a href="/labs/enterprise-context/decisions/">Decision Cards</a></li><li aria-current="page">Message ordering</li></ol></nav>
 <div class="research-canvas">
-<header class="research-canvas__hero" data-reveal><div class="research-canvas__hero-copy"><p class="research-canvas__eyebrow">Decision Card / Integration</p><h1>When does integration<br />need message ordering?</h1><p>Ordering is needed when a later business event becomes invalid if it overtakes its predecessor. Global serialization is usually too expensive.</p></div><div class="research-canvas__signal"><p>My default</p><div class="research-canvas__signal-line"><span>KEY</span><strong>Business stream</strong><small>What must stay ordered?</small></div><div class="research-canvas__signal-line"><span>RULE</span><strong>Predecessor</strong><small>What must finish first?</small></div><div class="research-canvas__signal-line"><span>COST</span><strong>Trade-off</strong><small>Blocking and throughput</small></div><em>Ordering is a business invariant, not a queue preference.</em></div></header>
+<header class="research-canvas__hero lab-intro" data-reveal><div class="research-canvas__hero-copy"><h1>When does SAP integration need message ordering?</h1><p>Ordering is needed when a later business event becomes invalid if it overtakes its predecessor. Global serialization is usually too expensive.</p></div><details class="research-canvas__signal lab-reference"><summary>Decision notes</summary><div class="research-canvas__signal-line"><span>KEY</span><strong>Business stream</strong><small>What must stay ordered?</small></div><div class="research-canvas__signal-line"><span>RULE</span><strong>Predecessor</strong><small>What must finish first?</small></div><div class="research-canvas__signal-line"><span>COST</span><strong>Trade-off</strong><small>Blocking and throughput</small></div><em>Ordering is a business invariant, not a queue preference.</em></details></header>
 <section class="research-canvas__boundary" data-reveal><span class="material-symbols-outlined" aria-hidden="true">rule</span><p><strong>Decision in one sentence:</strong> require ordered processing only where predecessor completion changes business meaning, keep the sequence scope narrow, and design retries and reconciliation inside the same ordering model.</p></section>
 <section class="research-canvas__inventory" data-reveal><header><p class="research-canvas__eyebrow">Decision test</p><h2>Ask whether overtaking changes the result.</h2></header><div class="decision-table"><table><thead><tr><th>Situation</th><th>Default</th></tr></thead><tbody><tr><td>Create before change or cancel for the same object</td><td><strong>Order that object stream.</strong></td></tr><tr><td>Independent orders or customers</td><td><strong>Keep parallel processing.</strong></td></tr><tr><td>Receiver is idempotent but messages arrive out of sequence</td><td><strong>Idempotency is not enough.</strong></td></tr><tr><td>One failed predecessor blocks successors</td><td><strong>Accept and operate the blocking</strong> if strict order is required.</td></tr><tr><td>Version checks can reject stale updates</td><td><strong>Prefer version-aware processing</strong> when it removes the need for broad serialization.</td></tr></tbody></table></div></section>
 <section class="research-canvas__inventory" data-reveal><header><p class="research-canvas__eyebrow">Lead checks</p><h2>Define the sequence before choosing the queue.</h2></header><div class="ecg-decision-columns"><div><h3>Business key</h3><p>Order one sales order, purchase order, material stream, or other real business unit. Do not serialize unrelated work.</p></div><div><h3>Predecessor rule</h3><p>State which event must complete before the next event is valid.</p></div><div><h3>Failure behavior</h3><p>Strict ordering creates head-of-line blocking. Define correction, parking, replay, and escalation ownership.</p></div><div><h3>Throughput</h3><p>Exclusive sequential processing reduces parallelism. Use it only where correctness needs it.</p></div><div><h3>End-to-end proof</h3><p>Queue order is not enough if sender, protocol, receiver, or downstream logic can reorder the same business events.</p></div></div></section>

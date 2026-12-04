@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Stakeholder Trust in AI-Assisted Engineering — A Discovery Playbook"
-description: "How to discuss engineering value, access concerns, human review, and adoption with different enterprise stakeholders without promising controls that have not been validated."
+description: "Plan a Codex pilot discussion with engineers, security teams and process owners. Explain access, human review and what the pilot can demonstrate."
 permalink: /labs/business-ai/software-delivery-discovery/stakeholder-trust/
 status: reviewed
 verified: false
@@ -13,10 +13,10 @@ tags: [business-ai, ai-governance, codex, stakeholder-management, presales, solu
 
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/business-ai/">Business AI</a></li><li><a href="/labs/business-ai/software-delivery-discovery/">Software Delivery Discovery</a></li><li aria-current="page">Stakeholder Trust</li></ol></nav>
 <div class="research-canvas">
-  <header class="research-canvas__hero" data-reveal>
+  <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-      <p class="research-canvas__eyebrow">Enterprise AI / Consulting playbook</p>
-      <h1>One AI initiative.<br>Different reasons to trust it.</h1>
+
+      <h1>One AI initiative. Different reasons to trust it.</h1>
       <p>Engineering leadership, product owners, platform teams, and governance stakeholders can agree that delivery needs to improve while disagreeing about what a safe improvement looks like. Learn to discover the concern behind each question before proposing a control or a product.</p>
       <a class="research-canvas__button" href="#stakeholder-outcomes">Map the stakeholders <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>

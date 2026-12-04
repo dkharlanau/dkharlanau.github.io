@@ -255,7 +255,7 @@
   line-height:1.2;
   text-transform:none;
 }
-.context-graph .ecg-diagnostic h4,
+.context-graph .ecg-diagnostic :is(h3, h4),
 .context-graph .ecg-heuristic-grid h4,
 .context-graph .ecg-case h3 {
   margin:0;
