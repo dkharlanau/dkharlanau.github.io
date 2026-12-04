@@ -2,7 +2,7 @@
 
 layout: default
 title: "SAP Sales Order Block Diagnosis"
-description: "Diagnose why a sales order cannot reach delivery or billing, with evidence checks and a read-only AI triage pilot." 
+description: "Diagnose why a sales order cannot reach delivery or billing, with evidence checks and a read-only AI triage pilot."
 search_intent: "Why a sales order does not reach delivery or billing in SAP S/4HANA"
 structured_data:
   type: TechArticle
