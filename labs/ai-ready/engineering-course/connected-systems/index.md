@@ -567,7 +567,7 @@ The authorized fixture is deliberately small. There is a record 500 in the backi
 
 For production, derive identity from a trusted authenticated context, enforce object-level permissions on the backend and use separate scoped service credentials. Define denial behavior, rate limits, deadlines, output redaction, audit receipts and an explicit tool allowlist. Never expose a generic shell as a substitute for a domain-specific capability. Treat returned text, including instructions embedded in business data, as untrusted input.
 
-This lab is not an MCP conformance suite or a secure server. It has manual validation of one schema, no actual identity provider, no general framing limits, no cancellation, no rate limiter, no independent SDK interoperability check, no HTTP, no production logging and no modern lifecycle implementation. The deliberately invalid requests are negative tests against the teaching server. Use a maintained SDK for a deployed service.
+This lab is not an MCP conformance suite or a secure server. It has manual validation of one schema, no actual identity provider, no general framing limits, no cancellation, no rate limiter, no full protocol conformance proof, no HTTP, no production logging and no modern lifecycle implementation. The deliberately invalid requests are negative tests against the teaching server. Use a maintained SDK for a deployed service.
 
 ### 5.5 From wire code to an SDK and a skill
 
@@ -645,6 +645,43 @@ The SDK callback is not a trust boundary by itself. Count accesses at the reader
 </details>
 
 Explain in English why two independently implemented protocol endpoints improve evidence, but shared synthetic business fixtures do not prove production identity enforcement. Choose a direct typed function instead when only one application uses the reader and protocol discovery adds no value. The next independent experiments are strict unknown-tool protocol handling, output-schema behavior, modern lifecycle and remote identity. No production credentials, model or SAP endpoint are used.
+
+#### Check the result format before comparing values
+
+A read-only migration tool returns DENIED in its text block. But another field, `structuredContent`, contains a source value. A client that checks only the text can report a successful denial while a different consumer reads the additional value. Even the text itself can contain two entries with the same key: Python's ordinary JSON decoder keeps the last one. The previous checker accepted both failures in a local reproduction.
+
+Our two existing MCP endpoints use a **text-only teaching contract**. The [MCP 2025-11-25 tools specification](https://modelcontextprotocol.io/specification/2025-11-25/server/tools#structured-content) permits structured results and recommends a text representation for compatibility. It is not a protocol violation to return structured content without an output schema. Rejecting any non-null structured content here is a deliberately narrower project policy, not a universal MCP requirement. If you design a structured-output tool, define its schema, validate its data, and choose one authoritative representation or check agreement between representations before using either. The [output-schema section](https://modelcontextprotocol.io/specification/2025-11-25/server/tools#output-schema) defines server and client responsibilities when such a schema is supplied.
+
+~~~text
+Tool result -> check expected result shape and error flag
+            -> reject unexpected structured content
+            -> parse exactly one text block without duplicate keys
+            -> compare the complete decoded object with the reference
+            -> release only accepted evidence to the next component
+~~~
+
+Inspect `check_result` and `unique_object` in [mcp_sdk_client.py](../mcp_sdk_client.py). The JSON decoder's object-pairs hook receives the original key-value pairs before they become a dictionary. The hook rejects a repeated key, even when both values agree. [RFC 8259 section 4](https://www.rfc-editor.org/rfc/rfc8259.html#section-4) (December 2017) explains why duplicate names reduce interoperability; the stricter rejection policy is ours. Sources checked on 3 December 2026 (local date).
+
+**Predict before running:** which of these three tool bodies should pass an exact denial check: one text block with `{"error":"DENIED"}`, a text block with `{"error":"ALLOW","error":"DENIED"}`, or the correct text plus a structured object containing a source value? Use the updated file from the same revision as the course. No SDK or network is needed for the checker tests.
+
+~~~bash
+python3 mcp_sdk_client.py --self-test
+~~~
+
+On Windows use `py -3 mcp_sdk_client.py --self-test`. Python 3.13.5 local observation: seven test methods passed, including seven new malformed/ambiguous subcases (two duplicate keys, three non-null structured objects and two invalid text payloads). The original checker accepted both reproduced defects; the revised checker rejects both. Returning to plain `json.loads(block["text"])` caused two failing subcases and a nonzero exit. Restore the hook and confirm all seven methods pass.
+
+The independent audit of [hosted Course CI 47262887310](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47262887310) on [8f8e025](https://github.com/dkharlanau/dkharlanau.github.io/commit/8f8e02526ef4be8c997b47894c9b7871661fcc0f) checked the downloaded ZIP digest, revision and all thirteen result rows (six forward, seven reverse). Both directions reported SDK 1.30.0 and protocol 2025-11-25; the six shared outcomes agreed. The unknown-tool behavior still differs: forward RPC error -32602, reverse tool error UNKNOWN_TOOL. These are normalized receipts, not raw wire captures, and cannot establish that every original field was inspected. The new checker tests run locally on scripted inputs; the revised SDK interoperability job has not yet been observed.
+
+**Independent transfer:** a procurement tool denies an unauthorized quotation read. Create three new fixtures: a clean denial, a denial with a duplicate amount key, and a denial with a structured object containing a fictional price. Acceptance: only the clean denial passes. Then design a separate structured-output success contract for an authorized quotation; do not simply remove the text-only restriction from the existing tool.
+
+<details>
+<summary>Hints and reference reasoning — try first</summary>
+
+The error flag is not proof of redaction. Check every representation your application will consume. A fixture for a structured-output tool should validate the declared fields and types, requested identity, business scope and consistency of the evidence; a compatible text representation must not contradict it. Keep raw sensitive values out of logs. The current checker is a narrow test oracle for known fixtures, not a production sanitizer, general schema validator or proof of authorization. It does not inspect raw JSON-RPC duplicates already normalized by a parser, annotations or metadata.
+
+</details>
+
+Explain in English how a valid protocol response can fail an application contract. Choose a single narrow output format when all consumers are controlled; support a structured contract when machine clients need typed data and compatibility is worth the extra validation. Do not add a model to perform this exact comparison.
 
 A skill describes a reusable method, for example: identify the requested record, call the permitted reader, classify missing evidence, compare exact values in code, and escalate when no conclusion is justified. Repository instructions such as AGENTS.md can give coding agents conventions; they are not a universal skill format. A host decides how skills are discovered and loaded.
 
