@@ -37025,7 +37025,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 24868,
+        "body_characters": 24879,
         "heading_count": 12,
         "headings": [
           "Two flows: what the administrator configures, and what the consumer calls.",
@@ -39481,7 +39481,10 @@
         "moving-average-price",
         "gr-ir",
         "invoice-verification",
-        "fi-integration"
+        "fi-integration",
+        "automatic-account-determination",
+        "valuation-class",
+        "split-valuation"
       ],
       "related_urls": [],
       "permalink": "/labs/enterprise-context/procurement/material-valuation/",
@@ -39494,8 +39497,8 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 14206,
-        "heading_count": 14,
+        "body_characters": 27836,
+        "heading_count": 16,
         "headings": [
           "Ask four questions in this order.",
           "Material document and accounting document answer different questions.",
@@ -39505,12 +39508,14 @@
           "Case B — Moving average price starts at 2.00",
           "Moving average price does not mean every invoice variance always goes to inventory.",
           "GR/IR separates receipt timing from invoice timing.",
-          "Do not memorize account numbers. Understand the posting purpose.",
-          "If the FI document looks wrong, trace the decision instead of changing the account first.",
-          "Explain the event, the price control, and the destination of the variance.",
-          "Five statements to avoid in an assessment.",
-          "Material valuation sits between Procurement, Inventory, and Finance.",
-          "Use SAP product documentation for release-sensitive behavior."
+          "The G/L account is the end of a determination chain.",
+          "Remember the posting purpose, not customer-specific account numbers.",
+          "A value string says what may post. It does not contain the final G/L accounts.",
+          "Chart of accounts, valuation area, and valuation class answer different questions.",
+          "Valuation class is the material-side account key",
+          "GBB needs a second question: why did inventory change?",
+          "Some postings use extra account-determination inputs outside the simple stock example.",
+          "One material number can have sub-stocks with different values and different account logic."
         ],
         "internal_link_count": 8,
         "decision": "ready",

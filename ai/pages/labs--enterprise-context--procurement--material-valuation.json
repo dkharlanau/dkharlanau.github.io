@@ -14,17 +14,17 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-10-02",
-    "last_modified_at": "2026-10-02",
+    "last_modified_at": "2026-10-04",
     "evidence_review_mode": null,
     "publication_wave": "logistics-search-wave-01",
     "date_published": null,
-    "content_updated_at": "2026-10-02",
+    "content_updated_at": "2026-10-04",
     "last_reviewed_at": "2026-10-02",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-10-02"
+    "significant_lastmod": "2026-10-04"
   },
   "search": {
-    "intent": "SAP MM material valuation standard price moving average price goods receipt invoice receipt GR IR FI postings",
+    "intent": "SAP MM material valuation automatic account determination valuation class transaction key GBB BSX WRX PRD split valuation GR IR FI postings",
     "canonical": "https://dkharlanau.github.io/labs/enterprise-context/procurement/material-valuation/",
     "robots": "index,follow"
   },
@@ -41,6 +41,7 @@
     "sap-inventory-management"
   ],
   "tags": [
+    "automatic-account-determination",
     "fi-integration",
     "gr-ir",
     "inventory-management",
@@ -50,7 +51,9 @@
     "procurement",
     "sap-mm",
     "sap-s4hana",
-    "standard-price"
+    "split-valuation",
+    "standard-price",
+    "valuation-class"
   ],
   "relationships": [
     {
