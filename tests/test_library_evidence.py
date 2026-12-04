@@ -9,7 +9,8 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from library_evidence import (Library, REGISTER, Source, accepted, open_work,
-                              passages, register_matches, verify_claim)
+                              passages, reader_eligible, register_matches, verify_claim)
+from lib.content_model import make_page
 
 
 def source(path, eligible, text):
@@ -26,6 +27,19 @@ class EvidenceContract(unittest.TestCase):
         self.assertIs(lib.search('documentation experiment', 'editor')[0][2], draft)
         self.assertTrue(accepted(lib.search('inbound queue SMQ2', 'reader')[0]))
         self.assertFalse(accepted(lib.search('bicycle torque queue repair', 'reader')[0]))
+
+    def test_demotion_overrides_stale_inventory(self):
+        path = ROOT / 'atlas/diagnostics/example.md'
+        fm = dict(permalink='/atlas/diagnostics/example/', status='reviewed', verified=True, sitemap=True)
+        page = make_page(ROOT, path, fm, '')
+        url = page.canonical_url
+        entry = {'canonical_url': url, 'readiness': {'reviewed_retrieval_eligible': True}}
+        self.assertTrue(reader_eligible(page, entry, {url}))
+        self.assertFalse(reader_eligible(page, entry, set()))
+        self.assertFalse(reader_eligible(page, {}, {url}))
+        for change in ({'verified': False}, {'status': 'draft'}, {'robots': 'noindex,follow'}, {'sitemap': False}):
+            stale = make_page(ROOT, path, fm | change, '')
+            self.assertFalse(reader_eligible(stale, entry, {url}))
 
     def test_line_locations_survive_hidden_code(self):
         p, = passages('<script>secret\nworker()</script>\n<p>Inspect the inbound queue.</p>', 4)

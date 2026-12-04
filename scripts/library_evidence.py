@@ -62,6 +62,13 @@ def passages(body, offset=0):
             yield Passage(str(number), line, terms(line))
 
 
+def reader_eligible(page, entry, verified_urls):
+    return (page.retrieval_eligible
+            and page.canonical_url == entry.get('canonical_url')
+            and page.canonical_url in verified_urls
+            and entry.get('readiness', {}).get('reviewed_retrieval_eligible') is True)
+
+
 def load_sources(root):
     clusters = read_json(root / 'ai/markdown-clusters.json')['entries']
     verified = {row['url'] for row in read_json(root / 'ai/verified-pages.json')['entries']}
@@ -79,8 +86,7 @@ def load_sources(root):
             continue
         page = make_page(root, file, fm, body)
         route = page.permalink or (derive_route(path, fm, config) if path.endswith('.html') else '')
-        eligible = page.retrieval_eligible and page.canonical_url == entry.get('canonical_url') and page.canonical_url in verified and bool(
-            entry.get('readiness', {}).get('reviewed_retrieval_eligible'))
+        eligible = reader_eligible(page, entry, verified)
         offset = file.read_text().count('\n') - body.count('\n')
         metadata = ' '.join([page.title, page.description, *page.tags]) or path
         sources.append(Source(path, route, page.status or 'undeclared', eligible,
@@ -185,7 +191,6 @@ def open_work(question, records):
         page += 1
 
 
-
 def verify_claim(root):
     article = root / 'research/executable-knowledge-architecture/index.md'
     tasks_path = root / 'datasets/documentation-contracts/tasks.json'
@@ -244,9 +249,9 @@ def main():
                 print('Related reading:', related['target_url'])
         print('Next: compare the passage with the whole question.' if source.eligible else
               'Next: inspect the source and request review before citing it as reader evidence.')
-    else:
+    elif not records:
         print('Insufficient evidence. Narrow the question or inspect an editorial source.')
-        if args.mode == 'editor' and row and row[4] >= 0.4 and not records:
+        if args.mode == 'editor' and row and row[4] >= 0.4:
             print('Unconfirmed search lead:', row[2].path, f'[{row[2].kind}, {row[2].status}]')
     for record in records:
         print('Recorded editorial work:', record['key'], record['owner'])
