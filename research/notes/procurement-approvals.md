@@ -12,6 +12,7 @@ hide_global_cta: true
 
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/enterprise-context/procurement/">Procurement</a></li><li aria-current="page">Approvals</li></ol></nav>
 <div class="research-canvas">
+  <header class="research-canvas__hero"><div class="research-canvas__hero-copy"><h1>Procurement approvals and Situation Handling</h1><p>A working guide to approval, exceptions and supplier communication in SAP purchasing.</p></div></header>
   <section class="research-canvas__inventory" id="approval-situation-handling">
     <header>
       <p class="research-canvas__eyebrow">Purchase-order control</p>
