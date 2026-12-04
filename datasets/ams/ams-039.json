@@ -113,7 +113,7 @@
     },
     "attribution": {
       "attribution_required": true,
-      "preferred_citation": "Dzmitryi Kharlanau. “Knowledge → Automation → Agent Loop: Make Fixes Compound” (dataset bytes). CC BY-NC 4.0. DOI: 10.5281/zenodo.18862098. https://dkharlanau.github.io/datasets/ams/ams-039.json"
+      "preferred_citation": "Dzmitryi Kharlanau. “Knowledge → Automation → Agent Loop: Make Fixes Compound” (dataset bytes). CC BY-NC 4.0. https://dkharlanau.github.io/datasets/ams/ams-039.json"
     },
     "license": {
       "name": "Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)",
@@ -140,8 +140,8 @@
     "entity_subtype": "",
     "summary": "If a fix lives only in a human’s head, AMS pays for it forever. Modern AMS turns fixes into reusable assets.",
     "doi": {
-      "concept": "10.5281/zenodo.18862098",
-      "version": "10.5281/zenodo.18862097",
+      "concept": "10.5281/zenodo.18862097",
+      "version": "10.5281/zenodo.18862098",
       "repository": "https://github.com/dkharlanau/dkharlanau-datasets"
     }
   }

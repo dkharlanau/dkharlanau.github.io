@@ -78,7 +78,7 @@
     },
     "attribution": {
       "attribution_required": true,
-      "preferred_citation": "Dzmitryi Kharlanau. “Standard Changes, Automated Execution” (dataset bytes). CC BY-NC 4.0. DOI: 10.5281/zenodo.18862098. https://dkharlanau.github.io/datasets/ams/ams-007.json"
+      "preferred_citation": "Dzmitryi Kharlanau. “Standard Changes, Automated Execution” (dataset bytes). CC BY-NC 4.0. https://dkharlanau.github.io/datasets/ams/ams-007.json"
     },
     "license": {
       "name": "Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)",
@@ -105,8 +105,8 @@
     "entity_subtype": "",
     "summary": "Speed in SAP AMS doesn’t come from shortcuts. It comes from removing choice where choice is unnecessary.",
     "doi": {
-      "concept": "10.5281/zenodo.18862098",
-      "version": "10.5281/zenodo.18862097",
+      "concept": "10.5281/zenodo.18862097",
+      "version": "10.5281/zenodo.18862098",
       "repository": "https://github.com/dkharlanau/dkharlanau-datasets"
     }
   }

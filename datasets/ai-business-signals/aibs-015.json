@@ -71,11 +71,11 @@
     "summary": "Support a build-versus-buy strategy centered on composability rather than proprietary platform dependence.",
     "attribution": {
       "attribution_required": true,
-      "preferred_citation": "Dzmitryi Kharlanau. “Open Enterprise AI Is Explicitly Being Framed as Multi-Provider and Composable” (dataset bytes). CC BY-NC 4.0. DOI: 10.5281/zenodo.18862098. https://dkharlanau.github.io/datasets/ai-business-signals/aibs-015.json"
+      "preferred_citation": "Dzmitryi Kharlanau. “Open Enterprise AI Is Explicitly Being Framed as Multi-Provider and Composable” (dataset bytes). CC BY-NC 4.0. https://dkharlanau.github.io/datasets/ai-business-signals/aibs-015.json"
     },
     "doi": {
-      "concept": "10.5281/zenodo.18862098",
-      "version": "10.5281/zenodo.18862097",
+      "concept": "10.5281/zenodo.18862097",
+      "version": "10.5281/zenodo.18862098",
       "repository": "https://github.com/dkharlanau/dkharlanau-datasets"
     },
     "license": {

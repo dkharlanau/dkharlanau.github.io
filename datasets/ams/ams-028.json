@@ -98,7 +98,7 @@
     },
     "attribution": {
       "attribution_required": true,
-      "preferred_citation": "Dzmitryi Kharlanau. “Backlog Hygiene: Keep SAP AMS Clean or It Will Rot” (dataset bytes). CC BY-NC 4.0. DOI: 10.5281/zenodo.18862098. https://dkharlanau.github.io/datasets/ams/ams-028.json"
+      "preferred_citation": "Dzmitryi Kharlanau. “Backlog Hygiene: Keep SAP AMS Clean or It Will Rot” (dataset bytes). CC BY-NC 4.0. https://dkharlanau.github.io/datasets/ams/ams-028.json"
     },
     "license": {
       "name": "Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)",
@@ -125,8 +125,8 @@
     "entity_subtype": "",
     "summary": "A dirty backlog is silent technical debt. It consumes attention, hides priorities, and creates fake urgency.",
     "doi": {
-      "concept": "10.5281/zenodo.18862098",
-      "version": "10.5281/zenodo.18862097",
+      "concept": "10.5281/zenodo.18862097",
+      "version": "10.5281/zenodo.18862098",
       "repository": "https://github.com/dkharlanau/dkharlanau-datasets"
     }
   }
