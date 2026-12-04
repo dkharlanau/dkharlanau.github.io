@@ -5,7 +5,7 @@
   "summary": {
     "enabled": 180,
     "excluded": 71,
-    "deferred": 711
+    "deferred": 717
   },
   "entries": [
     {
@@ -801,6 +801,18 @@
       "reason": "Not promoted until human verification and indexability requirements are met."
     },
     {
+      "source_file": "atlas/concepts/data-architecture-field-guide.md",
+      "content_type": "atlas",
+      "canonical_url": "https://dkharlanau.github.io/atlas/concepts/data-architecture-field-guide/",
+      "indexable": false,
+      "verified": false,
+      "status": "needs_verification",
+      "title": "Data Architecture Field Guide — Warehouse, Lakehouse, Fabric, or Mesh?",
+      "expert_domain": "",
+      "decision": "deferred",
+      "reason": "Not promoted until human verification and indexability requirements are met."
+    },
+    {
       "source_file": "atlas/concepts/data-contracts.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/concepts/data-contracts/",
@@ -1036,6 +1048,18 @@
       "verified": false,
       "status": "",
       "title": "Retry and Error Handling",
+      "expert_domain": "",
+      "decision": "deferred",
+      "reason": "Not promoted until human verification and indexability requirements are met."
+    },
+    {
+      "source_file": "atlas/concepts/s3-dbt-analytics-explained.md",
+      "content_type": "atlas",
+      "canonical_url": "https://dkharlanau.github.io/atlas/concepts/s3-dbt-analytics-explained/",
+      "indexable": false,
+      "verified": false,
+      "status": "needs_verification",
+      "title": "Amazon S3 and dbt, Explained: From Raw Files to Trusted Analytics",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -3775,6 +3799,18 @@
       "expert_domain": "ai-sap-operations",
       "decision": "enabled",
       "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
+    },
+    {
+      "source_file": "_blog/build-a-sap-aif-fiori-mass-validation-workbench.md",
+      "content_type": "_blog",
+      "canonical_url": "https://dkharlanau.github.io/blog/build-a-sap-aif-fiori-mass-validation-workbench/",
+      "indexable": false,
+      "verified": false,
+      "status": "needs_verification",
+      "title": "Build a SAP AIF Mass Validation Workbench: From Fiori File Upload to ABAP Actions",
+      "expert_domain": "",
+      "decision": "deferred",
+      "reason": "Not promoted until human verification and indexability requirements are met."
     },
     {
       "source_file": "_blog/centralized-or-federated-sap-integration-architecture-how-to-divide.md",
@@ -9249,6 +9285,18 @@
       "reason": "Not promoted until human verification and indexability requirements are met."
     },
     {
+      "source_file": "_radar/2026-11-03-self-improving-organizations-will-brown.md",
+      "content_type": "_radar",
+      "canonical_url": "https://dkharlanau.github.io/radar/self-improving-organizations-will-brown/",
+      "indexable": false,
+      "verified": false,
+      "status": "needs_verification",
+      "title": "Self-Improving Organizations: Learning Loops Before Model Training",
+      "expert_domain": "",
+      "decision": "deferred",
+      "reason": "Not promoted until human verification and indexability requirements are met."
+    },
+    {
       "source_file": "research/index.md",
       "content_type": "research",
       "canonical_url": "https://dkharlanau.github.io/research/",
@@ -9945,6 +9993,18 @@
       "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
+      "source_file": "skill-hub/architecture/data-architecture-selection-working-skill.md",
+      "content_type": "skill-hub",
+      "canonical_url": "https://dkharlanau.github.io/skill-hub/architecture/data-architecture-selection-working-skill/",
+      "indexable": false,
+      "verified": false,
+      "status": "needs_verification",
+      "title": "Data Architecture Selection — Working Skill",
+      "expert_domain": "",
+      "decision": "deferred",
+      "reason": "Not promoted until human verification and indexability requirements are met."
+    },
+    {
       "source_file": "skill-hub/architecture/non-functional-requirements-working-skill.md",
       "content_type": "skill-hub",
       "canonical_url": "https://dkharlanau.github.io/skill-hub/architecture/non-functional-requirements-working-skill/",
@@ -10219,6 +10279,18 @@
       "expert_domain": "enterprise-operations",
       "decision": "enabled",
       "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
+    },
+    {
+      "source_file": "skill-hub/dama-dmbok/s3-dbt-analytics-working-skill.md",
+      "content_type": "skill-hub",
+      "canonical_url": "https://dkharlanau.github.io/skill-hub/dama-dmbok/s3-dbt-analytics-working-skill/",
+      "indexable": false,
+      "verified": false,
+      "status": "needs_verification",
+      "title": "S3 + dbt Analytics Working Skill — Design, Test, Explain",
+      "expert_domain": "",
+      "decision": "deferred",
+      "reason": "Not promoted until human verification and indexability requirements are met."
     },
     {
       "source_file": "skill-hub/decision-validation/index.md",

@@ -6,14 +6,14 @@
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1002,
+    "markdown_pages": 1008,
     "indexable_pages": 465,
     "reviewed_retrieval_pages": 251,
     "routing_pages": 7,
     "ready_pages": 458,
     "needs_metadata": 1,
     "needs_depth": 6,
-    "deferred_pages": 537
+    "deferred_pages": 543
   },
   "clusters": [
     {
@@ -266,11 +266,12 @@
     {
       "id": "sap-integration",
       "label": "SAP integration and interoperability",
-      "page_count": 234,
+      "page_count": 235,
       "indexable_count": 88,
       "retrieval_count": 70,
       "ready_count": 84,
       "urls": [
+        "https://dkharlanau.github.io/blog/build-a-sap-aif-fiori-mass-validation-workbench/",
         "https://dkharlanau.github.io/blog/centralized-or-federated-sap-integration-architecture-how-to-divide/",
         "https://dkharlanau.github.io/blog/clean-core-does-not-mean-zero-complexity-in-sap-operations/",
         "https://dkharlanau.github.io/blog/how-to-automate-sap-interface-monitoring-and-recovery-without-creating/",
@@ -505,7 +506,7 @@
     {
       "id": "sap-master-data",
       "label": "SAP master data and governance",
-      "page_count": 128,
+      "page_count": 129,
       "indexable_count": 51,
       "retrieval_count": 35,
       "ready_count": 49,
@@ -560,6 +561,7 @@
         "https://dkharlanau.github.io/atlas/diagnostics/sap-retail-assortment-listing-diagnostics/",
         "https://dkharlanau.github.io/atlas/diagnostics/sap-supplier-master-diagnostics/",
         "https://dkharlanau.github.io/atlas/diagnostics/sap-vendor-master-replication-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-workflow-diagnostics/",
         "https://dkharlanau.github.io/atlas/maps/data-mesh-architecture-map/",
         "https://dkharlanau.github.io/atlas/maps/sap-data-products-map/",
         "https://dkharlanau.github.io/atlas/sap/sales-domain/",
@@ -793,7 +795,7 @@
     {
       "id": "ai-agents",
       "label": "AI agents, MCP, and agent workflows",
-      "page_count": 142,
+      "page_count": 141,
       "indexable_count": 55,
       "retrieval_count": 19,
       "ready_count": 54,
@@ -840,7 +842,6 @@
         "https://dkharlanau.github.io/atlas/ai-tools/mcp-for-development-workflows/",
         "https://dkharlanau.github.io/atlas/automation/agent-assisted-development-workflows/",
         "https://dkharlanau.github.io/atlas/automation/",
-        "https://dkharlanau.github.io/atlas/diagnostics/sap-workflow-diagnostics/",
         "https://dkharlanau.github.io/atlas/maps/ai-agentic-landscape-map/",
         "https://dkharlanau.github.io/atlas/sap/agent-workflows/",
         "https://dkharlanau.github.io/atlas/sap/ai-agents/",
@@ -940,7 +941,7 @@
     {
       "id": "atlas",
       "label": "Knowledge Atlas",
-      "page_count": 275,
+      "page_count": 277,
       "indexable_count": 54,
       "retrieval_count": 54,
       "ready_count": 54,
@@ -981,6 +982,7 @@
         "https://dkharlanau.github.io/atlas/concepts/cdc-change-data-capture/",
         "https://dkharlanau.github.io/atlas/concepts/composable-erp-for-sap-operations/",
         "https://dkharlanau.github.io/atlas/concepts/consulting-principles-for-sap/",
+        "https://dkharlanau.github.io/atlas/concepts/data-architecture-field-guide/",
         "https://dkharlanau.github.io/atlas/concepts/data-contracts/",
         "https://dkharlanau.github.io/atlas/concepts/data-federation/",
         "https://dkharlanau.github.io/atlas/concepts/data-file-formats/",
@@ -1002,6 +1004,7 @@
         "https://dkharlanau.github.io/atlas/concepts/point-to-point-vs-middleware-vs-event-bus/",
         "https://dkharlanau.github.io/atlas/concepts/rest-vs-odata-vs-soap-vs-idoc-vs-events/",
         "https://dkharlanau.github.io/atlas/concepts/retry-and-error-handling/",
+        "https://dkharlanau.github.io/atlas/concepts/s3-dbt-analytics-explained/",
         "https://dkharlanau.github.io/atlas/concepts/sap-ams-cost-reduction-framework/",
         "https://dkharlanau.github.io/atlas/concepts/sap-atp-is-not-inventory/",
         "https://dkharlanau.github.io/atlas/concepts/sap-clean-core-strategy/",
@@ -1225,7 +1228,7 @@
     {
       "id": "skill-hub",
       "label": "Skill Hub",
-      "page_count": 143,
+      "page_count": 145,
       "indexable_count": 101,
       "retrieval_count": 101,
       "ready_count": 101,
@@ -1252,6 +1255,7 @@
         "https://dkharlanau.github.io/skill-hub/ai-assisted-development/repository-context-packing-with-repomix/",
         "https://dkharlanau.github.io/skill-hub/architecture/architecture-decision-record-working-skill/",
         "https://dkharlanau.github.io/skill-hub/architecture/capability-mapping-working-skill/",
+        "https://dkharlanau.github.io/skill-hub/architecture/data-architecture-selection-working-skill/",
         "https://dkharlanau.github.io/skill-hub/architecture/",
         "https://dkharlanau.github.io/skill-hub/architecture/non-functional-requirements-working-skill/",
         "https://dkharlanau.github.io/skill-hub/architecture/solution-architecture-review-working-skill/",
@@ -1276,6 +1280,7 @@
         "https://dkharlanau.github.io/skill-hub/dama-dmbok/master-data-management-working-skill/",
         "https://dkharlanau.github.io/skill-hub/dama-dmbok/metadata-management-working-skill/",
         "https://dkharlanau.github.io/skill-hub/dama-dmbok/reference-data-management-working-skill/",
+        "https://dkharlanau.github.io/skill-hub/dama-dmbok/s3-dbt-analytics-working-skill/",
         "https://dkharlanau.github.io/skill-hub/decision-validation/evidence-based-recommendation-working-skill/",
         "https://dkharlanau.github.io/skill-hub/decision-validation/",
         "https://dkharlanau.github.io/skill-hub/decision-validation/option-comparison-matrix-working-skill/",
@@ -1619,12 +1624,13 @@
     {
       "id": "blog",
       "label": "Blog and Journal",
-      "page_count": 53,
+      "page_count": 54,
       "indexable_count": 53,
       "retrieval_count": 50,
       "ready_count": 52,
       "urls": [
         "https://dkharlanau.github.io/blog/15-sap-ams-tasks-that-should-be-automated-and-10-that-should-not/",
+        "https://dkharlanau.github.io/blog/build-a-sap-aif-fiori-mass-validation-workbench/",
         "https://dkharlanau.github.io/blog/centralized-or-federated-sap-integration-architecture-how-to-divide/",
         "https://dkharlanau.github.io/blog/clean-core-does-not-mean-zero-complexity-in-sap-operations/",
         "https://dkharlanau.github.io/blog/do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and/",
@@ -1714,7 +1720,7 @@
     {
       "id": "radar",
       "label": "Professional radar",
-      "page_count": 12,
+      "page_count": 13,
       "indexable_count": 0,
       "retrieval_count": 0,
       "ready_count": 0,
@@ -1730,6 +1736,7 @@
         "https://dkharlanau.github.io/radar/harness-engineering-maintainability-human-judgment/",
         "https://dkharlanau.github.io/radar/knowledge-agents-for-knowledge-work/",
         "https://dkharlanau.github.io/radar/harness-engineering-software-factory-dru-knox/",
+        "https://dkharlanau.github.io/radar/self-improving-organizations-will-brown/",
         "https://dkharlanau.github.io/radar/"
       ]
     },
@@ -1939,6 +1946,65 @@
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
         "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "_blog/build-a-sap-aif-fiori-mass-validation-workbench.md",
+      "canonical_url": "https://dkharlanau.github.io/blog/build-a-sap-aif-fiori-mass-validation-workbench/",
+      "title": "Build a SAP AIF Mass Validation Workbench: From Fiori File Upload to ABAP Actions",
+      "description": "A step-by-step S/4HANA implementation pattern for CSV uploads, AIF XML or structured persistence, validation actions, BAPI simulations, error monitoring, and safe retries.",
+      "content_type": "_blog",
+      "section": "build-a-sap-aif-fiori-mass-validation-workbench.md",
+      "clusters": [
+        "blog",
+        "sap-integration"
+      ],
+      "primary_cluster": "blog",
+      "tags": [
+        "sap-s4hana",
+        "sap-aif",
+        "sap-fiori",
+        "abap",
+        "data-migration",
+        "mass-validation"
+      ],
+      "related_urls": [],
+      "permalink": "/blog/build-a-sap-aif-fiori-mass-validation-workbench/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 21156,
+        "heading_count": 16,
+        "headings": [
+          "One model, three separate responsibilities",
+          "First, reverse-engineer the existing upload",
+          "The example we will build",
+          "Build it step by step",
+          "Step 1 — Decide the transaction boundary",
+          "Step 2 — Create the ABAP Dictionary structures",
+          "Step 3 — Define the AIF interface",
+          "Step 4 — Define mappings and checks",
+          "Step 5 — Create a validation Action FM",
+          "Step 6 — Submit messages from a feeder program",
+          "Step 7 — Configure execution and monitoring",
+          "Step 8 — Connect a small Fiori upload screen",
+          "Step 9 — Only then consider sales-order simulation",
+          "Test the failure path, not just the happy path",
+          "The questions to answer before go-live",
+          "Reference checklist: what you should have after the exercise"
+        ],
+        "internal_link_count": 1,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
         "routing_eligible": false
       }
     },
@@ -5913,6 +5979,53 @@
       }
     },
     {
+      "source_file": "_radar/2026-11-03-self-improving-organizations-will-brown.md",
+      "canonical_url": "https://dkharlanau.github.io/radar/self-improving-organizations-will-brown/",
+      "title": "Self-Improving Organizations: Learning Loops Before Model Training",
+      "description": "",
+      "content_type": "_radar",
+      "section": "2026-11-03-self-improving-organizations-will-brown.md",
+      "clusters": [
+        "radar"
+      ],
+      "primary_cluster": "radar",
+      "tags": [],
+      "related_urls": [],
+      "permalink": "/radar/self-improving-organizations-will-brown/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": false,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 16497,
+        "heading_count": 12,
+        "headings": [
+          "What changes when an organization learns",
+          "An improvement loop that can be inspected",
+          "Four different places where learning happens",
+          "1. Turn production traces into evals",
+          "2. Learn routing before training every model",
+          "3. Make human judgment a structured decision",
+          "4. Move from traces to safe environments",
+          "5. An adoption path with gates",
+          "A small pilot I would actually run",
+          "Where this thesis needs caution",
+          "Architecture judgment",
+          "Source and evidence boundary"
+        ],
+        "internal_link_count": 5,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
       "source_file": "about.md",
       "canonical_url": "https://dkharlanau.github.io/about/",
       "title": "About the author | Dzmitryi Kharlanau",
@@ -9006,6 +9119,62 @@
       }
     },
     {
+      "source_file": "atlas/concepts/data-architecture-field-guide.md",
+      "canonical_url": "https://dkharlanau.github.io/atlas/concepts/data-architecture-field-guide/",
+      "title": "Data Architecture Field Guide — Warehouse, Lakehouse, Fabric, or Mesh?",
+      "description": "A compact, decision-led guide to modern data architecture, from warehouse and lakehouse choices to governance, modeling, ingestion, and SAP examples.",
+      "content_type": "atlas",
+      "section": "concepts",
+      "clusters": [
+        "atlas"
+      ],
+      "primary_cluster": "atlas",
+      "tags": [
+        "data-architecture",
+        "data-warehouse",
+        "data-lakehouse",
+        "data-fabric",
+        "data-mesh",
+        "data-governance",
+        "sap"
+      ],
+      "related_urls": [
+        "/skill-hub/architecture/data-architecture-selection-working-skill/",
+        "/skill-hub/dama-dmbok/",
+        "/atlas/data-quality/sap-master-data-quality/",
+        "/skill-hub/architecture/"
+      ],
+      "permalink": "/atlas/concepts/data-architecture-field-guide/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 8352,
+        "heading_count": 8,
+        "headings": [
+          "The 60-second mental model",
+          "Choose the architecture by the job",
+          "Six decisions that matter more than the label",
+          "Modeling: choose the question, not the diagram",
+          "Worked example: customer analytics across SAP and other systems",
+          "Four traps to reject in an architecture review",
+          "Use it, do not memorize it",
+          "Sources and scope"
+        ],
+        "internal_link_count": 5,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
       "source_file": "atlas/concepts/data-contracts.md",
       "canonical_url": "https://dkharlanau.github.io/atlas/concepts/data-contracts/",
       "title": "Data Contracts",
@@ -9858,9 +10027,10 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 2736,
-        "heading_count": 14,
+        "body_characters": 3498,
+        "heading_count": 16,
         "headings": [
+          "Data architecture: a decision-led field guide",
           "Choose a data format for the work it needs to do.",
           "Data File Formats: What to Use, When and Why",
           "Reviewed pages and new decision frameworks",
@@ -9874,9 +10044,10 @@
           "SAP Extension Retain, Rebuild, or Retire Framework",
           "Enterprise AI Around SAP Decision Framework",
           "SAP Transformation Recovery Framework",
+          "From stored files to trustworthy analytics",
           "Related Atlas pages"
         ],
-        "internal_link_count": 17,
+        "internal_link_count": 21,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -10314,6 +10485,63 @@
           "Verification limitations"
         ],
         "internal_link_count": 4,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "atlas/concepts/s3-dbt-analytics-explained.md",
+      "canonical_url": "https://dkharlanau.github.io/atlas/concepts/s3-dbt-analytics-explained/",
+      "title": "Amazon S3 and dbt, Explained: From Raw Files to Trusted Analytics",
+      "description": "Learn what S3, Athena, Glue, and dbt each do. Follow a synthetic SAP-style order example, read a small dbt model, and learn how to test the numbers.",
+      "content_type": "atlas",
+      "section": "concepts",
+      "clusters": [
+        "atlas"
+      ],
+      "primary_cluster": "atlas",
+      "tags": [
+        "data-engineering",
+        "analytics",
+        "aws",
+        "amazon-s3",
+        "dbt",
+        "data-quality",
+        "sap"
+      ],
+      "related_urls": [
+        "/skill-hub/dama-dmbok/s3-dbt-analytics-working-skill/",
+        "/atlas/concepts/data-lineage/",
+        "/atlas/concepts/data-contracts/"
+      ],
+      "permalink": "/atlas/concepts/s3-dbt-analytics-explained/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 11747,
+        "heading_count": 10,
+        "headings": [
+          "1. The mental model: storage is not analytics",
+          "2. Follow one order through the pipeline",
+          "3. Where the work actually happens",
+          "4. See the SQL without getting lost in tooling",
+          "5. Three decisions that matter more than the commands",
+          "6. What usually breaks in production",
+          "7. When this stack is a good fit — and when it is not",
+          "8. Test your understanding",
+          "9. Related practice",
+          "Source references and version boundary"
+        ],
+        "internal_link_count": 3,
         "decision": "deferred",
         "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
         "indexable": false,
@@ -14211,7 +14439,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3624,
+        "body_characters": 3789,
         "heading_count": 9,
         "headings": [
           "Core idea",
@@ -14224,7 +14452,7 @@
           "Support takeaway",
           "Related diagnostics"
         ],
-        "internal_link_count": 5,
+        "internal_link_count": 6,
         "decision": "deferred",
         "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
         "indexable": false,
@@ -16945,13 +17173,13 @@
       "source_file": "atlas/diagnostics/sap-workflow-diagnostics.md",
       "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-workflow-diagnostics/",
       "title": "SAP Workflow Diagnostics",
-      "description": "A conservative diagnostic frame for stuck workflow items, missing agents, deadlines, and workflow administration in SAP.",
+      "description": "Troubleshoot SAP Business Workflow work items in ERROR, STARTED, or In Process: SWIA, SWPC, SWPR, runtime checks, and safe MDG change request recovery.",
       "content_type": "atlas",
       "section": "diagnostics",
       "clusters": [
         "atlas",
-        "ai-agents",
-        "sap-ams"
+        "sap-ams",
+        "sap-master-data"
       ],
       "primary_cluster": "atlas",
       "tags": [
@@ -16973,16 +17201,20 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 5466,
-        "heading_count": 10,
+        "body_characters": 16676,
+        "heading_count": 14,
         "headings": [
           "Core idea",
           "Common symptoms",
           "Likely causes",
           "Where to check in SAP",
+          "Workflow error handling: SWIA, SWPC, or SWPR?",
+          "What each recovery transaction actually does",
           "Key tables / transactions / objects",
-          "Diagnostic workflow",
-          "Typical fixes or next actions",
+          "Runbook: a work item remains In Process",
+          "Synthetic MDG example: approval completed, background step stuck",
+          "Safe actions and common traps",
+          "Official SAP references",
           "What to capture first",
           "Escalation signals",
           "Boundaries and non-goals"
@@ -44191,6 +44423,63 @@
       }
     },
     {
+      "source_file": "skill-hub/architecture/data-architecture-selection-working-skill.md",
+      "canonical_url": "https://dkharlanau.github.io/skill-hub/architecture/data-architecture-selection-working-skill/",
+      "title": "Data Architecture Selection — Working Skill",
+      "description": "A repeatable discovery, comparison, decision and validation method for warehouses, lakehouses, data fabric, data mesh, and SAP data landscapes.",
+      "content_type": "skill-hub",
+      "section": "architecture",
+      "clusters": [
+        "skill-hub"
+      ],
+      "primary_cluster": "skill-hub",
+      "tags": [
+        "solution-architecture",
+        "data-architecture",
+        "decision-making",
+        "data-governance",
+        "sap"
+      ],
+      "related_urls": [
+        "/atlas/concepts/data-architecture-field-guide/",
+        "/skill-hub/architecture/",
+        "/skill-hub/dama-dmbok/"
+      ],
+      "permalink": "/skill-hub/architecture/data-architecture-selection-working-skill/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 7252,
+        "heading_count": 12,
+        "headings": [
+          "1. What this skill is for",
+          "2. When to use this skill",
+          "3. Real work situations",
+          "4. Inputs required",
+          "5. Questions to ask in discovery",
+          "6. Working method",
+          "7. Decision rules",
+          "8. Deliverables",
+          "9. Copy-ready template",
+          "10. Quality checklist",
+          "11. AI-agent use and boundaries",
+          "Learn the concepts"
+        ],
+        "internal_link_count": 4,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
       "source_file": "skill-hub/architecture/index.md",
       "canonical_url": "https://dkharlanau.github.io/skill-hub/architecture/",
       "title": "Architecture Skills",
@@ -44213,9 +44502,10 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3587,
-        "heading_count": 10,
+        "body_characters": 3779,
+        "heading_count": 11,
         "headings": [
+          "Data Architecture Selection",
           "What this group covers",
           "Skills in this group",
           "Capability Mapping",
@@ -44227,7 +44517,7 @@
           "How the skills connect",
           "Status and limitations"
         ],
-        "internal_link_count": 10,
+        "internal_link_count": 11,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -45227,8 +45517,8 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 4115,
-        "heading_count": 15,
+        "body_characters": 5021,
+        "heading_count": 16,
         "headings": [
           "What this skill group covers",
           "When to use this group",
@@ -45240,13 +45530,14 @@
           "Data Lineage",
           "Reference Data Management",
           "Data Integration &amp; Interoperability",
+          "S3 + dbt Analytics Working Skill",
           "Recommended paths",
           "Data quality incident path",
           "Integration failure path",
-          "AI readiness path",
-          "Status and limitations"
+          "Data analytics learning path (under review)",
+          "Example: why five order events are not five orders"
         ],
-        "internal_link_count": 18,
+        "internal_link_count": 22,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -45406,6 +45697,62 @@
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
         "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "skill-hub/dama-dmbok/s3-dbt-analytics-working-skill.md",
+      "canonical_url": "https://dkharlanau.github.io/skill-hub/dama-dmbok/s3-dbt-analytics-working-skill/",
+      "title": "S3 + dbt Analytics Working Skill — Design, Test, Explain",
+      "description": "A practical 45-minute exercise for designing a small AWS analytics pipeline, defining data grain, writing dbt checks, and diagnosing wrong totals.",
+      "content_type": "skill-hub",
+      "section": "dama-dmbok",
+      "clusters": [
+        "skill-hub"
+      ],
+      "primary_cluster": "skill-hub",
+      "tags": [
+        "data-engineering",
+        "analytics",
+        "aws",
+        "dbt",
+        "data-quality"
+      ],
+      "related_urls": [
+        "/atlas/concepts/s3-dbt-analytics-explained/",
+        "/skill-hub/dama-dmbok/data-lineage-working-skill/",
+        "/skill-hub/dama-dmbok/data-quality-root-cause-working-skill/"
+      ],
+      "permalink": "/skill-hub/dama-dmbok/s3-dbt-analytics-working-skill/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 9006,
+        "heading_count": 11,
+        "headings": [
+          "When to use this skill",
+          "Inputs to prepare",
+          "Exercise: 45 minutes, five decisions",
+          "Deliverables: the four-line design card",
+          "The basic test set",
+          "Copy a safe five-row sample",
+          "How to make this a real AWS lab",
+          "Decision rules for an architect",
+          "Ask an AI agent for useful work, not a generic tutorial",
+          "Quality check: can you defend the result?",
+          "Sources and scope"
+        ],
+        "internal_link_count": 6,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
         "routing_eligible": false
       }
     },
