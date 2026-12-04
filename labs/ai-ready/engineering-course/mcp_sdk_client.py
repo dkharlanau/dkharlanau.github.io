@@ -24,13 +24,25 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def unique_object(pairs):
+    obj = {}
+    for key, value in pairs:
+        require(key not in obj, "Duplicate JSON key in tool text")
+        obj[key] = value
+    return obj
+
+
 def check_result(result, expected_error, expected_body):
+    require(isinstance(result, dict), "Expected tool result object")
+    # This pinned probe expects text only, not a structured-output tool.
+    require(result.get("structuredContent") is None, "Unexpected structured content")
     require(result.get("isError") is expected_error, "Unexpected tool error flag")
     blocks = result.get("content")
     require(isinstance(blocks, list) and len(blocks) == 1, "Unexpected content count")
     block = blocks[0]
     require(isinstance(block, dict) and block.get("type") == "text", "Expected text block")
-    body = json.loads(block["text"])
+    require(isinstance(block.get("text"), str), "Expected JSON text")
+    body = json.loads(block["text"], object_pairs_hook=unique_object)
     require(body == expected_body, "Unexpected record or error body")
     return body
 
@@ -89,6 +101,26 @@ class Tests(unittest.TestCase):
         block = {"type": "text", "text": '{"error":"DENIED"}'}
         with self.assertRaises(ValueError):
             check_result({"isError": True, "content": [block, block]}, True, {"error": "DENIED"})
+
+    def test_duplicate_key(self):
+        for text in ('{"error":"ALLOW","error":"DENIED"}',
+                     '{"error":"DENIED","error":"DENIED"}'):
+            with self.subTest(text=text), self.assertRaises(ValueError):
+                check_result({"isError": True, "content": [{"type": "text", "text": text}]},
+                             True, {"error": "DENIED"})
+
+    def test_unexpected_structured_content(self):
+        result = {"isError": True, "content": [{"type": "text", "text": '{"error":"DENIED"}'}]}
+        self.assertEqual(check_result({**result, "structuredContent": None}, True, {"error": "DENIED"}),
+                         {"error": "DENIED"})
+        for extra in ({}, {"error": "DENIED"}, {"source": "0"}):
+            with self.subTest(extra=extra), self.assertRaises(ValueError):
+                check_result({**result, "structuredContent": extra}, True, {"error": "DENIED"})
+
+    def test_nontext_payload(self):
+        for block in ({"type": "text"}, {"type": "text", "text": 100}):
+            with self.subTest(block=block), self.assertRaises(ValueError):
+                check_result({"isError": True, "content": [block]}, True, {"error": "DENIED"})
 
 
 if __name__ == "__main__":
