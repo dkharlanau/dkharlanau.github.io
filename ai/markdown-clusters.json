@@ -6,14 +6,14 @@
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1050,
+    "markdown_pages": 1053,
     "indexable_pages": 465,
     "reviewed_retrieval_pages": 251,
     "routing_pages": 7,
     "ready_pages": 458,
     "needs_metadata": 1,
     "needs_depth": 6,
-    "deferred_pages": 585
+    "deferred_pages": 588
   },
   "clusters": [
     {
@@ -814,7 +814,7 @@
     {
       "id": "ai-agents",
       "label": "AI agents, MCP, and agent workflows",
-      "page_count": 150,
+      "page_count": 153,
       "indexable_count": 54,
       "retrieval_count": 19,
       "ready_count": 54,
@@ -929,7 +929,10 @@
         "https://dkharlanau.github.io/labs/ai-ready/video-lessons/agent-identity-delegation/",
         "https://dkharlanau.github.io/labs/ai-ready/video-lessons/agent-platform-beyond-model-harness/",
         "https://dkharlanau.github.io/labs/ai-ready/video-lessons/agent-skills-supply-chain/",
+        "https://dkharlanau.github.io/labs/ai-ready/video-lessons/agentic-coding-in-legacy-sap/",
+        "https://dkharlanau.github.io/labs/ai-ready/video-lessons/agentic-sdlc-governance/",
         "https://dkharlanau.github.io/labs/ai-ready/video-lessons/ai-engineering-skills-refresh/",
+        "https://dkharlanau.github.io/labs/ai-ready/video-lessons/context-lifecycle-engineering/",
         "https://dkharlanau.github.io/labs/ai-ready/video-lessons/decision-models-before-llms/",
         "https://dkharlanau.github.io/labs/ai-ready/video-lessons/graph-engineering-execution-context/",
         "https://dkharlanau.github.io/labs/ai-ready/video-lessons/",
@@ -33627,6 +33630,102 @@
       }
     },
     {
+      "source_file": "labs/ai-ready/video-lessons/agentic-coding-in-legacy-sap.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/agentic-coding-in-legacy-sap/",
+      "title": "AI Coding in Legacy Systems: Small Changes, Strong Evidence",
+      "description": "A practical approach to agentic coding in mature SAP-adjacent repositories, inspired by AI Native DevCon's legacy-code and deterministic-agent sessions.",
+      "content_type": "labs",
+      "section": "ai-ready",
+      "clusters": [
+        "ai-agents"
+      ],
+      "primary_cluster": "ai-agents",
+      "tags": [
+        "ai",
+        "coding-agents",
+        "legacy-code",
+        "refactoring",
+        "sap",
+        "testing"
+      ],
+      "related_urls": [],
+      "permalink": "/labs/ai-ready/video-lessons/agentic-coding-in-legacy-sap/",
+      "status": "draft",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 5362,
+        "heading_count": 6,
+        "headings": [
+          "The wrong way to modernize a mature system",
+          "Start from a change envelope",
+          "Example: a migration validator",
+          "A good coding-agent loop",
+          "Three useful agent roles",
+          "A 60-minute practical exercise"
+        ],
+        "internal_link_count": 5,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/ai-ready/video-lessons/agentic-sdlc-governance.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/agentic-sdlc-governance/",
+      "title": "From AI Coding to an Agentic SDLC: Who Owns the Release?",
+      "description": "A practical architecture and leadership lesson on scaling coding agents through specifications, evidence, controls and delivery ownership.",
+      "content_type": "labs",
+      "section": "ai-ready",
+      "clusters": [
+        "ai-agents"
+      ],
+      "primary_cluster": "ai-agents",
+      "tags": [
+        "ai",
+        "sdlc",
+        "software-factory",
+        "governance",
+        "release",
+        "leadership"
+      ],
+      "related_urls": [],
+      "permalink": "/labs/ai-ready/video-lessons/agentic-sdlc-governance/",
+      "status": "draft",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 4958,
+        "heading_count": 6,
+        "headings": [
+          "The change in economics",
+          "The five ownership boundaries",
+          "A change contract worth versioning",
+          "The PR is not the outcome",
+          "Measure the whole delivery system",
+          "45-minute architect workshop"
+        ],
+        "internal_link_count": 5,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
       "source_file": "labs/ai-ready/video-lessons/ai-engineering-skills-refresh.md",
       "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/ai-engineering-skills-refresh/",
       "title": "AI Engineering Skills to Practise and Retest",
@@ -33712,6 +33811,55 @@
           "45-minute hands-on exercise"
         ],
         "internal_link_count": 3,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/ai-ready/video-lessons/context-lifecycle-engineering.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/context-lifecycle-engineering/",
+      "title": "Context Is Not Memory: Five Lifecycles an AI Agent Must Respect",
+      "description": "An applied lesson on context lifecycle engineering, evidence freshness and SAP process ownership, grounded in the AI Native DevCon November 2026 agenda.",
+      "content_type": "labs",
+      "section": "ai-ready",
+      "clusters": [
+        "ai-agents"
+      ],
+      "primary_cluster": "ai-agents",
+      "tags": [
+        "ai",
+        "context-engineering",
+        "memory",
+        "rag",
+        "sap",
+        "architecture"
+      ],
+      "related_urls": [],
+      "permalink": "/labs/ai-ready/video-lessons/context-lifecycle-engineering/",
+      "status": "draft",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 6682,
+        "heading_count": 7,
+        "headings": [
+          "Why this problem is harder than it looks",
+          "Five kinds of context",
+          "A minimal evidence contract",
+          "Context graph without a graph database",
+          "SAP exercise: find the stale claim",
+          "Run the evidence gate locally",
+          "A practical architecture decision"
+        ],
+        "internal_link_count": 5,
         "decision": "deferred",
         "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
         "indexable": false,
@@ -34077,16 +34225,17 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6460,
-        "heading_count": 5,
+        "body_characters": 7887,
+        "heading_count": 6,
         "headings": [
+          "5. Additional November research — verified agenda, not video transcripts",
           "A four-week practice path",
           "Practical lab: run the synthetic evaluator",
           "Capstone: a defensible SAP Solution Architect answer",
           "More practice",
           "Editorial and source checks"
         ],
-        "internal_link_count": 10,
+        "internal_link_count": 13,
         "decision": "deferred",
         "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
         "indexable": false,

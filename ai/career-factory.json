@@ -7,11 +7,11 @@
   "summary": {
     "skills": 43,
     "tracks": 6,
-    "lab_pages": 339,
-    "mapped": 147,
+    "lab_pages": 342,
+    "mapped": 150,
     "excluded": 3,
     "needs_decision": 189,
-    "decision_coverage_percent": 44.2
+    "decision_coverage_percent": 44.7
   },
   "track_stats": {
     "sales": {
@@ -1173,6 +1173,32 @@
       "reason": ""
     },
     {
+      "source_file": "labs/ai-ready/video-lessons/agentic-coding-in-legacy-sap.md",
+      "route": "/labs/ai-ready/video-lessons/agentic-coding-in-legacy-sap/",
+      "title": "AI Coding in Legacy Systems: Small Changes, Strong Evidence",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "delivery-cicd",
+        "delivery-testing",
+        "integration-development"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/ai-ready/video-lessons/agentic-sdlc-governance.md",
+      "route": "/labs/ai-ready/video-lessons/agentic-sdlc-governance/",
+      "title": "From AI Coding to an Agentic SDLC: Who Owns the Release?",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "delivery-cicd",
+        "lead-evidence",
+        "lead-team"
+      ],
+      "reason": ""
+    },
+    {
       "source_file": "labs/ai-ready/video-lessons/ai-engineering-skills-refresh.md",
       "route": "/labs/ai-ready/video-lessons/ai-engineering-skills-refresh/",
       "title": "AI Engineering Skills to Practise and Retest",
@@ -1195,6 +1221,19 @@
         "ai-business-value",
         "ai-security",
         "delivery-ams"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/ai-ready/video-lessons/context-lifecycle-engineering.md",
+      "route": "/labs/ai-ready/video-lessons/context-lifecycle-engineering/",
+      "title": "Context Is Not Memory: Five Lifecycles an AI Agent Must Respect",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "ai-agents-mcp",
+        "ai-data-governance",
+        "ai-retrieval"
       ],
       "reason": ""
     },
