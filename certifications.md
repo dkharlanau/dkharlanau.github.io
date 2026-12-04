@@ -52,7 +52,7 @@ featured:
     </ul>
     <button type="button" class="pro-more" hidden>Show more credentials</button>
   </section>
-  <p class="pro-sources">Public profiles: <a href="{{ site.data.identity.profiles.credly | escape }}">Credly</a> · <a href="{{ site.data.identity.profiles.accredible | escape }}">Accredible</a> · <a href="{{ site.data.identity.profiles.google_partner_skills | escape }}">Google Cloud Skills</a></p>
+  <p class="pro-sources"><span>Public profiles:</span><a href="{{ site.data.identity.profiles.credly | escape }}">Credly</a><a href="{{ site.data.identity.profiles.accredible | escape }}">Accredible</a><a href="{{ site.data.identity.profiles.google_partner_skills | escape }}">Google Cloud Skills</a></p>
   <nav class="pro-sources" aria-label="Profile links"><a href="/cv/">Experience &amp; CV</a><a href="/ai/certifications/">Credential dataset</a><a href="{{ site.data.identity.profiles.linkedin }}">Get in touch</a></nav>
 </div>
 <script defer src="{{ '/assets/credential-directory.js' | relative_url }}"></script>
