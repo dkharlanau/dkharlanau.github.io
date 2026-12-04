@@ -5,7 +5,7 @@
   "summary": {
     "enabled": 180,
     "excluded": 71,
-    "deferred": 767
+    "deferred": 769
   },
   "entries": [
     {
@@ -9897,6 +9897,18 @@
       "reason": "Not promoted until human verification and indexability requirements are met."
     },
     {
+      "source_file": "research/notes/aif-alerting-events.md",
+      "content_type": "research",
+      "canonical_url": "https://dkharlanau.github.io/research/notes/aif-alerting-events/",
+      "indexable": false,
+      "verified": false,
+      "status": "needs_verification",
+      "title": "AIF Alerts, Events and Destinations: Research Draft",
+      "expert_domain": "",
+      "decision": "deferred",
+      "reason": "Not promoted until human verification and indexability requirements are met."
+    },
+    {
       "source_file": "research/notes/mdg-replication-ai-pilot.md",
       "content_type": "research",
       "canonical_url": "https://dkharlanau.github.io/research/notes/mdg-replication-ai-pilot/",
@@ -9904,6 +9916,18 @@
       "verified": false,
       "status": "needs_verification",
       "title": "MDG Replication: A Read-only AI Pilot",
+      "expert_domain": "",
+      "decision": "deferred",
+      "reason": "Not promoted until human verification and indexability requirements are met."
+    },
+    {
+      "source_file": "research/notes/procurement-approvals.md",
+      "content_type": "research",
+      "canonical_url": "https://dkharlanau.github.io/research/notes/procurement-approvals/",
+      "indexable": false,
+      "verified": false,
+      "status": "needs_verification",
+      "title": "Procurement Approvals and Situation Handling",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."

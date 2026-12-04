@@ -6,14 +6,14 @@
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1058,
+    "markdown_pages": 1060,
     "indexable_pages": 465,
     "reviewed_retrieval_pages": 251,
     "routing_pages": 7,
     "ready_pages": 458,
     "needs_metadata": 1,
     "needs_depth": 6,
-    "deferred_pages": 593
+    "deferred_pages": 595
   },
   "clusters": [
     {
@@ -268,7 +268,7 @@
     {
       "id": "sap-integration",
       "label": "SAP integration and interoperability",
-      "page_count": 253,
+      "page_count": 254,
       "indexable_count": 88,
       "retrieval_count": 70,
       "ready_count": 84,
@@ -475,6 +475,7 @@
         "https://dkharlanau.github.io/news/",
         "https://dkharlanau.github.io/notes/",
         "https://dkharlanau.github.io/research/",
+        "https://dkharlanau.github.io/research/notes/aif-alerting-events/",
         "https://dkharlanau.github.io/scenarios/duplicate-master-data-support-cost/",
         "https://dkharlanau.github.io/scenarios/idoc-api-integration-failures-ownership/",
         "https://dkharlanau.github.io/scenarios/",
@@ -1675,7 +1676,7 @@
     {
       "id": "research",
       "label": "Research and comparisons",
-      "page_count": 50,
+      "page_count": 52,
       "indexable_count": 0,
       "retrieval_count": 0,
       "ready_count": 0,
@@ -1686,7 +1687,9 @@
         "https://dkharlanau.github.io/research/executable-knowledge-architecture/method/",
         "https://dkharlanau.github.io/research/",
         "https://dkharlanau.github.io/research/notes/ai-support-benchmark/",
+        "https://dkharlanau.github.io/research/notes/aif-alerting-events/",
         "https://dkharlanau.github.io/research/notes/mdg-replication-ai-pilot/",
+        "https://dkharlanau.github.io/research/notes/procurement-approvals/",
         "https://dkharlanau.github.io/research/notes/stock-transfer-diagnostics/",
         "https://dkharlanau.github.io/research/recommendations/crm-strategy-buy-build-augment/",
         "https://dkharlanau.github.io/research/recommendations/"
@@ -42776,6 +42779,56 @@
       }
     },
     {
+      "source_file": "research/notes/aif-alerting-events.md",
+      "canonical_url": "https://dkharlanau.github.io/research/notes/aif-alerting-events/",
+      "title": "AIF Alerts, Events and Destinations: Research Draft",
+      "description": "Working notes on SAP AIF alerting, event handling, destinations and DRF integration.",
+      "content_type": "research",
+      "section": "notes",
+      "clusters": [
+        "research",
+        "sap-integration"
+      ],
+      "primary_cluster": "research",
+      "tags": [],
+      "related_urls": [],
+      "permalink": "/research/notes/aif-alerting-events/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 25296,
+        "heading_count": 14,
+        "headings": [
+          "Configure an AIF alert that reaches the right person.",
+          "“Event-triggered AIF interface” can mean two different architectures.",
+          "Pattern A: trigger an outbound proxy from a Business Workflow event",
+          "Pattern B: monitor a consumed Enterprise Event",
+          "Choose the destination by transport, not by the AIF interface name.",
+          "Route AIF message alerts to SAP Alert Notification service.",
+          "How can DRFOUT hand outbound replication data to SAP AIF?",
+          "Step by step: custom DRF outbound → AIF XML Runtime",
+          "Minimal ABAP handoff — illustrative template",
+          "Transactional boundaries: design before enabling a retry",
+          "Concrete Business Partner example — why the call appears in custom DRF code",
+          "Verify the whole chain, not only the AIF entry",
+          "Prove each hop before changing the configuration.",
+          "Practice case: monitored sales-order mass upload"
+        ],
+        "internal_link_count": 2,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
       "source_file": "research/notes/mdg-replication-ai-pilot.md",
       "canonical_url": "https://dkharlanau.github.io/research/notes/mdg-replication-ai-pilot/",
       "title": "MDG Replication: A Read-only AI Pilot",
@@ -42805,6 +42858,49 @@
           "AI experiment: distinguish replication from an unusable business partner"
         ],
         "internal_link_count": 0,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "research/notes/procurement-approvals.md",
+      "canonical_url": "https://dkharlanau.github.io/research/notes/procurement-approvals/",
+      "title": "Procurement Approvals and Situation Handling",
+      "description": "A detailed guide to classic release, flexible workflow, Situation Handling and purchasing output.",
+      "content_type": "research",
+      "section": "notes",
+      "clusters": [
+        "research"
+      ],
+      "primary_cluster": "research",
+      "tags": [],
+      "related_urls": [],
+      "permalink": "/research/notes/procurement-approvals/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 10608,
+        "heading_count": 8,
+        "headings": [
+          "Approval, Situation Handling, and output solve different problems.",
+          "Approval",
+          "Situation Handling",
+          "Output",
+          "Classic release procedure: classification drives the approval strategy.",
+          "Flexible workflow: define conditions, steps, and approvers in Fiori.",
+          "Situation Handling: detect the exception, then route it to the right owner.",
+          "Approval diagnostic sequence."
+        ],
+        "internal_link_count": 1,
         "decision": "deferred",
         "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
         "indexable": false,
