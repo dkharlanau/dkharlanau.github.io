@@ -6,14 +6,14 @@
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1048,
+    "markdown_pages": 1052,
     "indexable_pages": 465,
     "reviewed_retrieval_pages": 251,
     "routing_pages": 7,
     "ready_pages": 458,
     "needs_metadata": 1,
     "needs_depth": 6,
-    "deferred_pages": 583
+    "deferred_pages": 587
   },
   "clusters": [
     {
@@ -815,12 +815,13 @@
     {
       "id": "ai-agents",
       "label": "AI agents, MCP, and agent workflows",
-      "page_count": 146,
+      "page_count": 150,
       "indexable_count": 54,
       "retrieval_count": 19,
       "ready_count": 54,
       "urls": [
         "https://dkharlanau.github.io/blog/enterprise-ai-deployment-decision-map/",
+        "https://dkharlanau.github.io/blog/documentation-should-explain-less-prove-more/",
         "https://dkharlanau.github.io/blog/how-to-automate-sap-incident-triage-without-building-an-unreliable-ai/",
         "https://dkharlanau.github.io/blog/how-to-build-ai-workflows-around-sap-without-creating-a-second/",
         "https://dkharlanau.github.io/radar/mulesoft-developer-hub-serves-humans-and-ai-agents/",
@@ -904,6 +905,7 @@
         "https://dkharlanau.github.io/datasets/view/ai-business-signals/aibs-017/",
         "https://dkharlanau.github.io/datasets/view/ams/ams-024/",
         "https://dkharlanau.github.io/datasets/view/ams/ams-039/",
+        "https://dkharlanau.github.io/frameworks/living-documentation/",
         "https://dkharlanau.github.io/labs/ai-ready/agent-architecture/",
         "https://dkharlanau.github.io/labs/ai-ready/coding-agents/",
         "https://dkharlanau.github.io/labs/ai-ready/deep-dives/",
@@ -951,6 +953,8 @@
         "https://dkharlanau.github.io/machine/",
         "https://dkharlanau.github.io/mcp/sap-assessment-mcp/",
         "https://dkharlanau.github.io/mcp/sap-diagnostics-mcp/",
+        "https://dkharlanau.github.io/research/recommendations/crm-strategy-buy-build-augment/",
+        "https://dkharlanau.github.io/research/recommendations/",
         "https://dkharlanau.github.io/services/enterprise-ai-pilot-design/",
         "https://dkharlanau.github.io/skill-hub/agent-usage-guide/",
         "https://dkharlanau.github.io/skill-hub/ai-assisted-analysis/ai-agent-authority-design-working-skill/",
@@ -1665,7 +1669,7 @@
     {
       "id": "research",
       "label": "Research and comparisons",
-      "page_count": 47,
+      "page_count": 49,
       "indexable_count": 0,
       "retrieval_count": 0,
       "ready_count": 0,
@@ -1676,13 +1680,15 @@
         "https://dkharlanau.github.io/research/executable-knowledge-architecture/method/",
         "https://dkharlanau.github.io/research/",
         "https://dkharlanau.github.io/research/notes/ai-support-benchmark/",
-        "https://dkharlanau.github.io/research/notes/mdg-replication-ai-pilot/"
+        "https://dkharlanau.github.io/research/notes/mdg-replication-ai-pilot/",
+        "https://dkharlanau.github.io/research/recommendations/crm-strategy-buy-build-augment/",
+        "https://dkharlanau.github.io/research/recommendations/"
       ]
     },
     {
       "id": "blog",
       "label": "Blog and Journal",
-      "page_count": 55,
+      "page_count": 56,
       "indexable_count": 53,
       "retrieval_count": 50,
       "ready_count": 52,
@@ -1693,6 +1699,7 @@
         "https://dkharlanau.github.io/blog/centralized-or-federated-sap-integration-architecture-how-to-divide/",
         "https://dkharlanau.github.io/blog/clean-core-does-not-mean-zero-complexity-in-sap-operations/",
         "https://dkharlanau.github.io/blog/do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and/",
+        "https://dkharlanau.github.io/blog/documentation-should-explain-less-prove-more/",
         "https://dkharlanau.github.io/blog/how-to-automate-sap-background-job-monitoring-and-restart-safely/",
         "https://dkharlanau.github.io/blog/how-to-automate-sap-incident-triage-without-building-an-unreliable-ai/",
         "https://dkharlanau.github.io/blog/how-to-automate-sap-interface-monitoring-and-recovery-without-creating/",
@@ -2287,6 +2294,57 @@
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
         "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "_blog/documentation-should-explain-less-prove-more.md",
+      "canonical_url": "https://dkharlanau.github.io/blog/documentation-should-explain-less-prove-more/",
+      "title": "Documentation Should Explain Less, Prove More",
+      "description": "A practical proposal for concise, human-first documentation that tools can describe, test, render, and keep aligned with their behavior.",
+      "content_type": "_blog",
+      "section": "documentation-should-explain-less-prove-more.md",
+      "clusters": [
+        "blog",
+        "ai-agents"
+      ],
+      "primary_cluster": "blog",
+      "tags": [
+        "documentation",
+        "developer-experience",
+        "architecture",
+        "ai-agents",
+        "docs-as-code"
+      ],
+      "related_urls": [],
+      "permalink": "/blog/documentation-should-explain-less-prove-more/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 13653,
+        "heading_count": 9,
+        "headings": [
+          "The documentation approaches we already have",
+          "What the recent evidence says",
+          "A compact page should answer an actual task",
+          "The contract: one core, multiple views",
+          "How a tool can describe itself",
+          "What should update automatically?",
+          "Token economy is a constraint, not the score",
+          "The risks are architectural",
+          "A focused pilot"
+        ],
+        "internal_link_count": 2,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
         "routing_eligible": false
       }
     },
@@ -24697,7 +24755,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 945,
+        "body_characters": 999,
         "heading_count": 1,
         "headings": [
           "Credential directory"
@@ -31240,12 +31298,61 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 790,
+        "body_characters": 904,
         "heading_count": 1,
         "headings": [
           "Methods and templates"
         ],
-        "internal_link_count": 5,
+        "internal_link_count": 6,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "frameworks/living-documentation.md",
+      "canonical_url": "https://dkharlanau.github.io/frameworks/living-documentation/",
+      "title": "Living Documentation Contract v0.1 — Human-first, verifiable docs",
+      "description": "An experimental documentation specification: concise task cards, self-describing tools, derived diagrams, evidence, and drift checks.",
+      "content_type": "frameworks",
+      "section": "living-documentation.md",
+      "clusters": [
+        "ai-agents"
+      ],
+      "primary_cluster": "ai-agents",
+      "tags": [
+        "documentation",
+        "architecture",
+        "developer-experience",
+        "docs-as-code",
+        "ai-agents"
+      ],
+      "related_urls": [],
+      "permalink": "/frameworks/living-documentation/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 9311,
+        "heading_count": 8,
+        "headings": [
+          "Problem and design target",
+          "Eight required meanings",
+          "Self-description is a capability, not a promise",
+          "Rules for automatic diagrams",
+          "Update and review protocol",
+          "Minimal quality gates",
+          "Adoption stages",
+          "References"
+        ],
+        "internal_link_count": 2,
         "decision": "deferred",
         "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
         "indexable": false,
@@ -42342,12 +42449,13 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 1639,
-        "heading_count": 1,
+        "body_characters": 1786,
+        "heading_count": 2,
         "headings": [
-          "Original engineering studies"
+          "Original engineering studies",
+          "Architecture decisions"
         ],
-        "internal_link_count": 7,
+        "internal_link_count": 8,
         "decision": "deferred",
         "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
         "indexable": false,
@@ -42421,6 +42529,106 @@
           "AI experiment: distinguish replication from an unusable business partner"
         ],
         "internal_link_count": 0,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "research/recommendations/crm-strategy-buy-build-augment.md",
+      "canonical_url": "https://dkharlanau.github.io/research/recommendations/crm-strategy-buy-build-augment/",
+      "title": "CRM Strategy in 2026: Buy, Build, or Augment?",
+      "description": "An independent SAP-centric CRM architecture recommendation comparing SAP Sales Cloud V2, major CRM alternatives, custom builds, and governed AI agents.",
+      "content_type": "research",
+      "section": "recommendations",
+      "clusters": [
+        "research",
+        "ai-agents"
+      ],
+      "primary_cluster": "research",
+      "tags": [],
+      "related_urls": [],
+      "permalink": "/research/recommendations/crm-strategy-buy-build-augment/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 23976,
+        "heading_count": 16,
+        "headings": [
+          "The decision I would make",
+          "Why I challenge the question",
+          "Buy: Which CRM belongs on the shortlist?",
+          "Is SAP C4C the right platform?",
+          "When another CRM may be better",
+          "Build: How much CRM can AI really replace?",
+          "A composable architecture I would consider",
+          "Example: A better quote process without replacing the CRM",
+          "The decision is not a vendor popularity contest",
+          "What the real cost comparison must include",
+          "How I would make the decision in eight weeks",
+          "What would change my recommendation?",
+          "The recommendation I would defend in an architecture board",
+          "Questions I would ask at the first workshop",
+          "Evidence and limitations",
+          "Related work"
+        ],
+        "internal_link_count": 5,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "research/recommendations/index.md",
+      "canonical_url": "https://dkharlanau.github.io/research/recommendations/",
+      "title": "Independent Recommendations — SAP, Enterprise Architecture, and AI",
+      "description": "Vendor-neutral architecture advice for SAP and enterprise AI: decision scope, evidence, findings, trade-offs, risks, and decision triggers.",
+      "content_type": "research",
+      "section": "recommendations",
+      "clusters": [
+        "research",
+        "ai-agents"
+      ],
+      "primary_cluster": "research",
+      "tags": [
+        "enterprise-architecture",
+        "sap",
+        "crm-strategy",
+        "ai-agents",
+        "technology-decisions"
+      ],
+      "related_urls": [],
+      "permalink": "/research/recommendations/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3020,
+        "heading_count": 6,
+        "headings": [
+          "What these recommendations are for",
+          "Scope and evidence",
+          "Decision papers",
+          "How to read the conclusions",
+          "Findings from the current decision paper",
+          "Related research"
+        ],
+        "internal_link_count": 5,
         "decision": "deferred",
         "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
         "indexable": false,
