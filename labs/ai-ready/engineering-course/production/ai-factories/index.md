@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "What makes an AI factory?"
-description: "Compare EPAM Hyperfactory, hyperscale infrastructure and agent workflows. Use a migration case to decide when MCP and skills become a repeatable delivery system."
+description: "Explore EPAM Hyperfactory, hyperscale computing and agent workflows. See when a project with MCP and skills becomes a repeatable delivery process."
 permalink: /labs/ai-ready/engineering-course/production/ai-factories/
 status: needs_verification
 verified: false
@@ -14,7 +14,7 @@ career_impact: mapped
 career_skills: [ai-agents-mcp, ai-business-value, ai-evaluation]
 ---
 
-[AI Engineering course](../../) / [Production and architecture](../)
+[AI Engineering course](/labs/ai-ready/engineering-course/) / [Production and architecture](/labs/ai-ready/engineering-course/production/)
 
 # What makes an AI factory?
 
@@ -42,14 +42,14 @@ EPAM describes Hyperfactory in a public delivery leadership role. Its AI/Run mat
 
 ## Where MCP and skills fit
 
-An **MCP server** can expose tools and resources to an AI application through a common protocol. For our case, a tool might read an approved pair of records. An **agent skill** packages instructions and can include scripts or reference material. Our skill might explain how to investigate a suspected mismatch and what evidence the reviewer needs. The application and the underlying systems still have to enforce access. [MCP introduction](https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro) · [Agent Skills](https://agentskills.io/home) · [Course module on connected systems](../../connected-systems/)
+An **MCP server** can expose tools and resources to an AI application through a common protocol. For our case, a tool might read an approved pair of records. An **agent skill** packages instructions and can include scripts or reference material. Our skill might explain how to investigate a suspected mismatch and what evidence the reviewer needs. The application and the underlying systems still have to enforce access. [MCP introduction](https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro) · [Agent Skills](https://agentskills.io/home) · [Course module on connected systems](/labs/ai-ready/engineering-course/connected-systems/)
 
 **Yes, one repository can contain a small factory.** For a delivery workflow, I would use that description once another operator can take the next case through to an accepted outcome or a named exception, using a process the team can inspect and improve. On Monday I would check four things.
 
 1. **A case with an owner.** A ticket, file or event starts work. The case keeps its identity and state when the chat ends. A second delivery of the same event returns to the existing case.
 2. **A trustworthy decision.** The runtime checks access and records the inputs and rule version. Code compares exact values. The model can explain a discrepancy. A reviewer can see the evidence and send the case back.
 3. **A way out when work stops.** A failed read has a retry limit and an owner. The case stays open if the team still owes the business an answer. Someone else can resume it without reconstructing a conversation.
-4. **Feedback from the outcome.** The team tracks accepted cases, review time, rework and failures. If the same mistake recurs, it becomes a test for the next change to the skill or model.
+4. **Feedback from the outcome.** The team tracks accepted cases, review time, rework and failures. If the same mistake recurs, it becomes a test for the next change to the skill or model. Use the [course evaluation exercises](/labs/ai-ready/engineering-course/foundations/) to design that test.
 
 That is a working test for this course. A queue, a database and an existing review screen may be enough. If a weekly batch already compares every record correctly and the reviewer needs only a list of differences, keep that baseline. Add a model where interpreting or explaining an exception saves measurable effort.
 
@@ -97,4 +97,4 @@ A second migration team could reuse the case tracker, evidence format and retry 
 
 **Thirty-second architecture exercise.** A sponsor says, “Both teams use the same MCP tools. Can we call this a Hyperfactory?” Answer in English. Name the output, one shared capability worth funding, and one decision the local process owner must retain. Then explain what evidence from a second team would change your recommendation.
 
-[Return to enterprise architecture and the capstone](../)
+[Return to enterprise architecture and the capstone](/labs/ai-ready/engineering-course/production/)
