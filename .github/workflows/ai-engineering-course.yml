@@ -38,6 +38,12 @@ jobs:
           git rev-parse HEAD > "$RUNNER_TEMP/course-evidence/revision.txt"
           test "$(cat "$RUNNER_TEMP/course-evidence/revision.txt")" = "$COURSE_HEAD"
 
+      - name: Check library evidence and register replay
+        working-directory: .
+        run: |
+          python -m pip install PyYAML
+          python -m unittest discover -s tests -p test_library_evidence.py
+
       - name: Test the regression checker
         run: python check_course.py --self-test 2>&1 | tee "$RUNNER_TEMP/course-evidence/checker.log"
 

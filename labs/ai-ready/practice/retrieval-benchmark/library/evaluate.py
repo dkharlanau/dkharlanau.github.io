@@ -32,6 +32,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('corpus', type=Path)
     parser.add_argument('--split', choices=['development', 'held-out', 'all'], default='all')
+    parser.add_argument('--brief', action='store_true', help='print one line per query and method')
     args = parser.parse_args()
     fixture = read_json(HERE / 'cases.json')
     revision = subprocess.check_output(['git', '-C', args.corpus, 'rev-parse', 'HEAD'], text=True).strip()
@@ -41,6 +42,12 @@ def main():
     library = Library(load_sources(args.corpus))
     cases = [c for c in fixture['cases'] if args.split in ('all', c['split'])]
     results = [grade(library, c, method) for c in cases for method in ('metadata', 'passage')]
+    if args.brief:
+        print('case method first-expected top3-expected accepted passage-supported first-source')
+        for r in results:
+            print(r['id'], r['method'], r['hit1'], r['hit3'], r['accepted'], r['supported'],
+                  next(iter(r['top3']), '-'))
+        return
     entries = read_json(args.corpus / 'ai/markdown-clusters.json')['entries']
     docs = [dict(id=e['source_file'], text=' '.join([e['title'], e['description'], *e['tags']])) for e in entries]
     concepts = read_json(args.corpus / HERE.parent.relative_to(HERE.parents[4]) / 'concepts.json')

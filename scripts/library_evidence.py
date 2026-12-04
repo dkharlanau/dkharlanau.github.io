@@ -79,7 +79,7 @@ def load_sources(root):
             continue
         page = make_page(root, file, fm, body)
         route = page.permalink or (derive_route(path, fm, config) if path.endswith('.html') else '')
-        eligible = page.retrieval_eligible and page.canonical_url in verified and bool(
+        eligible = page.retrieval_eligible and page.canonical_url == entry.get('canonical_url') and page.canonical_url in verified and bool(
             entry.get('readiness', {}).get('reviewed_retrieval_eligible'))
         offset = file.read_text().count('\n') - body.count('\n')
         metadata = ' '.join([page.title, page.description, *page.tags]) or path
@@ -185,27 +185,73 @@ def open_work(question, records):
         page += 1
 
 
+
+def verify_claim(root):
+    article = root / 'research/executable-knowledge-architecture/index.md'
+    tasks_path = root / 'datasets/documentation-contracts/tasks.json'
+    relative = article.relative_to(root)
+    for number, line in enumerate(article.read_text().splitlines(), 1):
+        match = re.search(r'The scorer checks (\d+) required evidence instances across those questions\.', line)
+        if match:
+            tasks = read_json(tasks_path)['tasks']
+            if not isinstance(tasks, list):
+                raise ValueError('expected a list of tasks')
+            lists = [task['required_fact_ids'] for task in tasks]
+            if any(not isinstance(ids, list) or any(not isinstance(i, str) for i in ids) for ids in lists):
+                raise ValueError('expected evidence ID lists')
+            count = sum(map(len, lists))
+            verdict = 'SUPPORTED' if int(match[1]) == count else 'DIVERGED'
+            return verdict, (f'{relative}:{number} — {match[0]}\n'
+                             f'{tasks_path.relative_to(root)} — {len(tasks)} tasks, '
+                             f'{count} evidence instances across task lists. {verdict}')
+    return 'UNKNOWN', f'{relative} — claim wording unavailable. UNKNOWN'
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('question')
+    choice = parser.add_mutually_exclusive_group(required=True)
+    choice.add_argument('question', nargs='?')
+    choice.add_argument('--verify-claim', action='store_true', help='recount the article claim from raw task labels')
     parser.add_argument('--mode', choices=['reader', 'editor'], default='editor')
     parser.add_argument('--live', action='store_true', help='also check open public GitHub issues and PRs')
     args = parser.parse_args()
-    rows = Library(load_sources(ROOT)).search(args.question, args.mode)
+    if args.verify_claim:
+        try:
+            verdict, message = verify_claim(ROOT)
+        except (OSError, KeyError, ValueError, TypeError) as error:
+            verdict, message = 'UNKNOWN', f'Raw evidence unavailable: {error}. UNKNOWN'
+        print(message)
+        return int(verdict != 'SUPPORTED')
+    library = Library(load_sources(ROOT))
+    rows = library.search(args.question, args.mode)
     row = rows[0] if rows else None
+    records = register_matches(ROOT, args.question)
     if accepted(row):
         _, _, source, p, _ = row
         print('Reviewed source candidate' if source.eligible else 'Editorial lead only',
               f'[{source.kind}, {source.status}]')
         print(f'{source.path}:{p.location}', source.route)
         print(p.text)
+        if not source.eligible:
+            reviewed = library.search(args.question, 'reader')
+            if not accepted(reviewed[0] if reviewed else None):
+                print('Only an editorial lead cleared the threshold for this question.')
+        else:
+            url = 'https://dkharlanau.github.io' + source.route
+            edges = read_json(ROOT / 'ai/rag/related.json')['edges']
+            related = next((e for e in edges if e['source_url'] == url and e['valid']), None)
+            if related:
+                print('Related reading:', related['target_url'])
         print('Next: compare the passage with the whole question.' if source.eligible else
               'Next: inspect the source and request review before citing it as reader evidence.')
     else:
         print('Insufficient evidence. Narrow the question or inspect an editorial source.')
-    records = register_matches(ROOT, args.question)
+        if args.mode == 'editor' and row and row[4] >= 0.4 and not records:
+            print('Unconfirmed search lead:', row[2].path, f'[{row[2].kind}, {row[2].status}]')
     for record in records:
-        print('Recorded work:', record['key'], record['owner'], record['evidence'], record['next'])
+        print('Recorded editorial work:', record['key'], record['owner'])
+        if args.mode == 'editor':
+            print(record['evidence'], record['next'])
     if not records:
         print('No matching signal in the course register.')
     if args.live:
@@ -222,4 +268,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit(main())

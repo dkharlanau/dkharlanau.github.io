@@ -20,6 +20,15 @@ career_reason: "Editorial development register; competencies and evidence belong
 
 This is the single editorial backlog for the course. It records what is ready to try, what is still missing, and what evidence is required before calling a lesson complete. It does **not** represent learner progress or a certification.
 
+## Library maintenance signals
+
+Look up the question before opening work. The key identifies the same finding across sessions. The owner column points to the work at the time of the decision. Run the lookup with `--live` for its open status.
+
+| Signal | Question | Evidence and decision | Owner or PR | Next action |
+|---|---|---|---|---|
+| LIB-COURSE-CANDIDATE | Which PR holds the current course candidate? | The course home at 50969f2 called #558 current. GitHub records its merge on 4 December. The correction pins the historical exercise to its tested revision. | [Library fix #570](https://github.com/dkharlanau/dkharlanau.github.io/pull/570), based on [course draft #569](https://github.com/dkharlanau/dkharlanau.github.io/pull/569) | Review the corrected pointer in #570. Check both PR states before extending either branch. |
+| LIB-PASSAGE | Can our knowledge library answer its own questions? | In the frozen run, metadata found six expected pages first. Three returned passages passed the label check. Keep metadata ranking and review passage selection. | [Module 04 exercise and evidence #570](https://github.com/dkharlanau/dkharlanau.github.io/pull/570) | Start at the [lesson](../connected-systems/library-evidence/) and reproduce the failure before adding a new method. |
+
 ## Current review gate — 4 December 2026
 
 PR #568 merged at 12:19:56 UTC on 4 December 2026; the inspected main ee8bf2f contains that merge. The next maintenance branch starts from that main. Main already declares the five course teaching routes reviewed/indexable; this maintenance change does not promote, demote or independently certify those routes. This register remains needs_verification/noindex.
