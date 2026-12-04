@@ -6,14 +6,14 @@
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1060,
+    "markdown_pages": 1061,
     "indexable_pages": 465,
     "reviewed_retrieval_pages": 251,
     "routing_pages": 7,
     "ready_pages": 458,
     "needs_metadata": 1,
     "needs_depth": 6,
-    "deferred_pages": 595
+    "deferred_pages": 596
   },
   "clusters": [
     {
@@ -268,7 +268,7 @@
     {
       "id": "sap-integration",
       "label": "SAP integration and interoperability",
-      "page_count": 254,
+      "page_count": 255,
       "indexable_count": 88,
       "retrieval_count": 70,
       "ready_count": 84,
@@ -476,6 +476,7 @@
         "https://dkharlanau.github.io/notes/",
         "https://dkharlanau.github.io/research/",
         "https://dkharlanau.github.io/research/notes/aif-alerting-events/",
+        "https://dkharlanau.github.io/research/notes/credit-management-architecture/",
         "https://dkharlanau.github.io/scenarios/duplicate-master-data-support-cost/",
         "https://dkharlanau.github.io/scenarios/idoc-api-integration-failures-ownership/",
         "https://dkharlanau.github.io/scenarios/",
@@ -1676,7 +1677,7 @@
     {
       "id": "research",
       "label": "Research and comparisons",
-      "page_count": 52,
+      "page_count": 53,
       "indexable_count": 0,
       "retrieval_count": 0,
       "ready_count": 0,
@@ -1688,6 +1689,7 @@
         "https://dkharlanau.github.io/research/",
         "https://dkharlanau.github.io/research/notes/ai-support-benchmark/",
         "https://dkharlanau.github.io/research/notes/aif-alerting-events/",
+        "https://dkharlanau.github.io/research/notes/credit-management-architecture/",
         "https://dkharlanau.github.io/research/notes/mdg-replication-ai-pilot/",
         "https://dkharlanau.github.io/research/notes/procurement-approvals/",
         "https://dkharlanau.github.io/research/notes/stock-transfer-diagnostics/",
@@ -42821,6 +42823,44 @@
           "Practice case: monitored sales-order mass upload"
         ],
         "internal_link_count": 2,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "research/notes/credit-management-architecture.md",
+      "canonical_url": "https://dkharlanau.github.io/research/notes/credit-management-architecture/",
+      "title": "Credit Management Architecture: Working Notes",
+      "description": "Working notes on credit risk, organizational design, integration and evaluation in SAP S/4HANA.",
+      "content_type": "research",
+      "section": "notes",
+      "clusters": [
+        "research",
+        "sap-integration"
+      ],
+      "primary_cluster": "research",
+      "tags": [],
+      "related_urls": [],
+      "permalink": "/research/notes/credit-management-architecture/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 8786,
+        "heading_count": 2,
+        "headings": [
+          "Architecture decision record",
+          "Minimum controls before go-live"
+        ],
+        "internal_link_count": 1,
         "decision": "deferred",
         "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
         "indexable": false,

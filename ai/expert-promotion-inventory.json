@@ -5,7 +5,7 @@
   "summary": {
     "enabled": 180,
     "excluded": 71,
-    "deferred": 769
+    "deferred": 770
   },
   "entries": [
     {
@@ -9904,6 +9904,18 @@
       "verified": false,
       "status": "needs_verification",
       "title": "AIF Alerts, Events and Destinations: Research Draft",
+      "expert_domain": "",
+      "decision": "deferred",
+      "reason": "Not promoted until human verification and indexability requirements are met."
+    },
+    {
+      "source_file": "research/notes/credit-management-architecture.md",
+      "content_type": "research",
+      "canonical_url": "https://dkharlanau.github.io/research/notes/credit-management-architecture/",
+      "indexable": false,
+      "verified": false,
+      "status": "needs_verification",
+      "title": "Credit Management Architecture: Working Notes",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
