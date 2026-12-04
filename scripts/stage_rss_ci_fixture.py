@@ -36,6 +36,7 @@ def main() -> None:
     for relative in (
         "_blog",
         "_data/changelog.yml",
+        "_includes/atom-updated.html",
         "_includes/seo/page-machine-links.html",
         "feed.xml",
         "rss.xml",
