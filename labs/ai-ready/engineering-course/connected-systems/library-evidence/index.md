@@ -20,7 +20,7 @@ career_skills: [ai-retrieval, ai-evaluation]
 
 We asked this library for “AI-ready process documentation.” The first result was the right article. The line it returned said **“AI-ready process documentation.”** Imagine handing that line to a colleague who needs to decide whether to follow an instruction. Can they tell who owns the instruction or which evidence supports it?
 
-Open [the article](/atlas/ai-operations/ai-ready-process-documentation/). Its paragraph beginning “Practical implication” names scope, authority, review status, evidence and an owner. The information was available. The failure happened when the tool chose a line to show.
+Open [the article](/atlas/ai-operations/ai-ready-process-documentation/). Its paragraph beginning “Practical implication” names scope, authority, review status, evidence and an owner. The information was available. The problem was how the tool chose a line to show.
 
 ## Predict what a change will do
 
@@ -34,7 +34,7 @@ git worktree add --detach "$corpus" 50969f2e011dfbc758fb2905ce56217146bb40ee
 python3 labs/ai-ready/practice/retrieval-benchmark/library/evaluate.py "$corpus" --brief
 ~~~
 
-Read the two `process` rows. Both show `True` for the expected first page and `False` for passage support. Of the seven questions with a named source, A found six first and B found five. Both returned three accepted lines that met the evidence rule. We kept A. On the held-out skill question, B did move the installable skill into its first three results. Neither method placed it first. The human guide and the installable package serve different jobs.
+Read the two `process` rows. Both show `True` for the expected first page and `False` for passage support. Of the seven questions with a named source, A found six first and B found five. Both returned three accepted lines that met the evidence rule. We kept A. On the held-out skill question, B did move the installable skill into its first three results. Neither method placed it first. The human guide and the installable package serve different jobs. One limitation matters here. A line can contain the words in a label and still leave out a condition the reader needs. Read the surrounding paragraph before using it.
 
 ## Decide what you can give a reader
 
@@ -54,4 +54,4 @@ For the bicycle question, the tool reports insufficient evidence. In the teachin
 
 A hiring manager asks where Dzmitryi worked on automotive logistics. Predict whether a Markdown-only inventory includes the [CV](/cv/). Run the question in editorial mode and inspect the dated career entry. Then run it in reader mode. Which parts of your answer come from that entry? What does the site's reader policy allow you to cite through this tool?
 
-For a handoff, run the same question twice with `python3 scripts/library_evidence.py --live 'Which PR holds the current course candidate?'`. Find the signal key and its next action in the [course register](/labs/ai-ready/engineering-course/progress/). Tell the next editor which record to continue and which observation would make it stale. [Experiment results and source owners](https://github.com/dkharlanau/dkharlanau.github.io/blob/61181759c170275f5bcac31beac6e3e1094ca0c0/docs/library-evidence.md)
+For a handoff, run the same question twice with `python3 scripts/library_evidence.py --live 'Which PR holds the current course candidate?'`. Find the signal key and its next action in the [course register](/labs/ai-ready/engineering-course/progress/). Tell the next editor which record to continue and which observation would make it stale. [Experiment results and source owners](https://github.com/dkharlanau/dkharlanau.github.io/blob/4035cb9ee43836d26c0be4f358e14f054ee9776d/docs/library-evidence.md)
