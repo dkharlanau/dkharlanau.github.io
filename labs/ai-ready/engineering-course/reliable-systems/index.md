@@ -3,10 +3,10 @@ layout: default
 title: "AI Engineering 07–09 — Reliable Systems"
 description: "Design recovery after uncertain tool outcomes, enforce authorization boundaries, and measure how serving choices affect inference latency."
 permalink: /labs/ai-ready/engineering-course/reliable-systems/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
 last_modified_at: 2026-12-01
 hide_global_cta: true
 tags: [ai, engineering, learning, agents, evals]

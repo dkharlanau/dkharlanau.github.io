@@ -7,13 +7,13 @@
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
     "markdown_pages": 1061,
-    "indexable_pages": 465,
-    "reviewed_retrieval_pages": 251,
+    "indexable_pages": 470,
+    "reviewed_retrieval_pages": 256,
     "routing_pages": 7,
-    "ready_pages": 458,
+    "ready_pages": 463,
     "needs_metadata": 1,
     "needs_depth": 6,
-    "deferred_pages": 596
+    "deferred_pages": 591
   },
   "clusters": [
     {
@@ -269,9 +269,9 @@
       "id": "sap-integration",
       "label": "SAP integration and interoperability",
       "page_count": 255,
-      "indexable_count": 88,
-      "retrieval_count": 70,
-      "ready_count": 84,
+      "indexable_count": 89,
+      "retrieval_count": 71,
+      "ready_count": 85,
       "urls": [
         "https://dkharlanau.github.io/blog/build-a-sap-aif-fiori-mass-validation-workbench/",
         "https://dkharlanau.github.io/blog/centralized-or-federated-sap-integration-architecture-how-to-divide/",
@@ -821,9 +821,9 @@
       "id": "ai-agents",
       "label": "AI agents, MCP, and agent workflows",
       "page_count": 153,
-      "indexable_count": 54,
-      "retrieval_count": 19,
-      "ready_count": 54,
+      "indexable_count": 59,
+      "retrieval_count": 24,
+      "ready_count": 59,
       "urls": [
         "https://dkharlanau.github.io/blog/enterprise-ai-deployment-decision-map/",
         "https://dkharlanau.github.io/blog/documentation-should-explain-less-prove-more/",
@@ -1822,9 +1822,9 @@
       "id": "agent-tools",
       "label": "Agent tools and public registries",
       "page_count": 42,
-      "indexable_count": 9,
-      "retrieval_count": 7,
-      "ready_count": 9,
+      "indexable_count": 11,
+      "retrieval_count": 9,
+      "ready_count": 11,
       "urls": [
         "https://dkharlanau.github.io/agent-tools/abap/",
         "https://dkharlanau.github.io/agent-tools/ams-diagnostics/",
@@ -31853,9 +31853,9 @@
       ],
       "related_urls": [],
       "permalink": "/labs/ai-ready/engineering-course/connected-systems/",
-      "status": "needs_verification",
-      "verified": false,
-      "sitemap": false,
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
       "readiness": {
         "title_present": true,
         "description_present": true,
@@ -31883,10 +31883,10 @@
           "5.2 See the messages on the wire"
         ],
         "internal_link_count": 7,
-        "decision": "deferred",
-        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
-        "indexable": false,
-        "reviewed_retrieval_eligible": false,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
         "routing_eligible": false
       }
     },
@@ -31910,9 +31910,9 @@
       ],
       "related_urls": [],
       "permalink": "/labs/ai-ready/engineering-course/foundations/",
-      "status": "needs_verification",
-      "verified": false,
-      "sitemap": false,
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
       "readiness": {
         "title_present": true,
         "description_present": true,
@@ -31940,10 +31940,10 @@
           "2.4.1 A complete-looking answer is not a completed stream"
         ],
         "internal_link_count": 4,
-        "decision": "deferred",
-        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
-        "indexable": false,
-        "reviewed_retrieval_eligible": false,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
         "routing_eligible": false
       }
     },
@@ -31968,9 +31968,9 @@
       ],
       "related_urls": [],
       "permalink": "/labs/ai-ready/engineering-course/",
-      "status": "needs_verification",
-      "verified": false,
-      "sitemap": false,
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
       "readiness": {
         "title_present": true,
         "description_present": true,
@@ -31987,10 +31987,10 @@
           "Where this course fits"
         ],
         "internal_link_count": 5,
-        "decision": "deferred",
-        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
-        "indexable": false,
-        "reviewed_retrieval_eligible": false,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
         "routing_eligible": false
       }
     },
@@ -32015,9 +32015,9 @@
       ],
       "related_urls": [],
       "permalink": "/labs/ai-ready/engineering-course/production/",
-      "status": "needs_verification",
-      "verified": false,
-      "sitemap": false,
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
       "readiness": {
         "title_present": true,
         "description_present": true,
@@ -32045,10 +32045,10 @@
           "12.1 Connect the boundaries"
         ],
         "internal_link_count": 4,
-        "decision": "deferred",
-        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
-        "indexable": false,
-        "reviewed_retrieval_eligible": false,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
         "routing_eligible": false
       }
     },
@@ -32072,9 +32072,9 @@
       ],
       "related_urls": [],
       "permalink": "/labs/ai-ready/engineering-course/reliable-systems/",
-      "status": "needs_verification",
-      "verified": false,
-      "sitemap": false,
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
       "readiness": {
         "title_present": true,
         "description_present": true,
@@ -32102,10 +32102,10 @@
           "9. Inference engineering — optimize useful work, not token speed"
         ],
         "internal_link_count": 3,
-        "decision": "deferred",
-        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
-        "indexable": false,
-        "reviewed_retrieval_eligible": false,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
         "routing_eligible": false
       }
     },

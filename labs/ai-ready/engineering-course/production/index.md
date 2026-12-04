@@ -3,10 +3,10 @@ layout: default
 title: "AI Engineering 10–12 — Production and Capstone"
 description: "Evaluate release readiness, design read-only enterprise integration, and defend a complete AI architecture with independent evidence."
 permalink: /labs/ai-ready/engineering-course/production/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
 last_modified_at: 2026-12-01
 hide_global_cta: true
 tags: [ai, engineering, learning, agents, evals]

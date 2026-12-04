@@ -3,10 +3,10 @@ layout: default
 title: "AI Engineering 01–03 — Foundations"
 description: "Build a small model application, inspect inference and evaluate it before adding complexity."
 permalink: /labs/ai-ready/engineering-course/foundations/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
 last_modified_at: 2026-12-02
 hide_global_cta: true
 tags: [ai, engineering, learning, agents, evals]

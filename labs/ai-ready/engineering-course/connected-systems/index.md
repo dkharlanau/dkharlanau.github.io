@@ -3,10 +3,10 @@ layout: default
 title: "AI Engineering 04–06 — Connected Systems"
 description: "Build retrieval with traceable evidence, expose narrow MCP tools, and decide when a bounded agent is better than a fixed workflow."
 permalink: /labs/ai-ready/engineering-course/connected-systems/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
 last_modified_at: 2026-12-01
 hide_global_cta: true
 tags: [ai, engineering, learning, agents, evals]

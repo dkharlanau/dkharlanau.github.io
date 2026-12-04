@@ -229,7 +229,7 @@ def check_built_html(site_dir: Path, repo_dir: Path) -> list[str]:
                 pass
             if target.is_dir():
                 target = target / "index.html"
-            elif target.suffix.lower() not in {".html"} | static_extensions:
+            elif not target.is_file() and target.suffix.lower() not in {".html"} | static_extensions:
                 target = target.with_suffix(".html")
             if not target.exists() and not is_noindex:
                 issues.append(f"{rel}: broken local link '{link}' on indexable page")

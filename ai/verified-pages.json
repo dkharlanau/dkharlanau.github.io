@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 251,
+  "count": 256,
   "collections": [
     "_blog",
     "atlas",
@@ -4442,6 +4442,101 @@
         "evals",
         "security",
         "automation"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/engineering-course/",
+      "title": "AI Engineering — From First Principles to Production",
+      "description": "A twelve-week practical course: model inference, application code, evaluation, retrieval, MCP, agents, harnesses and enterprise AI.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "",
+      "last_modified_at": "2026-12-01",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai",
+        "engineering",
+        "learning",
+        "agents",
+        "evals"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/engineering-course/connected-systems/",
+      "title": "AI Engineering 04–06 — Connected Systems",
+      "description": "Build retrieval with traceable evidence, expose narrow MCP tools, and decide when a bounded agent is better than a fixed workflow.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "",
+      "last_modified_at": "2026-12-01",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai",
+        "engineering",
+        "learning",
+        "agents",
+        "evals"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/engineering-course/foundations/",
+      "title": "AI Engineering 01–03 — Foundations",
+      "description": "Build a small model application, inspect inference and evaluate it before adding complexity.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "",
+      "last_modified_at": "2026-12-02",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai",
+        "engineering",
+        "learning",
+        "agents",
+        "evals"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/engineering-course/production/",
+      "title": "AI Engineering 10–12 — Production and Capstone",
+      "description": "Evaluate release readiness, design read-only enterprise integration, and defend a complete AI architecture with independent evidence.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "",
+      "last_modified_at": "2026-12-01",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai",
+        "engineering",
+        "learning",
+        "agents",
+        "evals"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/engineering-course/reliable-systems/",
+      "title": "AI Engineering 07–09 — Reliable Systems",
+      "description": "Design recovery after uncertain tool outcomes, enforce authorization boundaries, and measure how serving choices affect inference latency.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "",
+      "last_modified_at": "2026-12-01",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai",
+        "engineering",
+        "learning",
+        "agents",
+        "evals"
       ]
     },
     {
