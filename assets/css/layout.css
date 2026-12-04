@@ -115,6 +115,15 @@
   cursor: pointer;
 }
 
+.site-nav__toggle:not([aria-expanded="true"]) .site-nav__toggle-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
 .site-nav__toggle-mark {
   position: relative;
   width: 16px;

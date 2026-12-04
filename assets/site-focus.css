@@ -74,38 +74,35 @@
   text-align: center;
 }
 .home-profile__heading {
-  display: grid;
-  grid-template-areas: "portrait title" "portrait specialties";
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: end;
-  column-gap: clamp(.75rem, 2.5vw, 1.6rem);
-  width: fit-content;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: min(100%, 52rem);
   max-width: 100%;
   margin-inline: auto;
+  padding-bottom: var(--space-4);
   border-bottom: 1px solid var(--color-border);
 }
 .home-profile__portrait {
   display: block;
-  grid-area: portrait;
-  align-self: end;
   width: auto;
-  height: clamp(6rem, 12vw, 8.5rem);
+  height: clamp(7rem, 13vw, 9rem);
 }
 .focus-home h1 {
-  grid-area: title;
   min-width: 0;
   max-width: none;
   margin: 0;
-  text-align: start;
+  text-align: center;
   font: 600 clamp(1.5rem, 3.3vw, 2.35rem)/1.08 var(--font-serif);
   letter-spacing: -.035em;
   white-space: nowrap;
 }
 .home-profile__specialties {
-  grid-area: specialties;
-  margin: var(--space-2) 0 0;
-  text-align: start;
-  font: 550 clamp(1.05rem, 1.55vw, 1.25rem)/1.35 var(--font-sans);
+  margin: 0;
+  text-align: center;
+  color: var(--color-text-muted);
+  font: 550 clamp(1rem, 1.35vw, 1.125rem)/1.5 var(--font-sans);
   letter-spacing: -.015em;
 }
 .home-profile .home-profile__bio {
@@ -124,7 +121,7 @@
   font-size: var(--text-base);
   font-weight: 550;
 }
-.home-contact { margin-top: var(--space-5); }
+.home-contact { margin-top: var(--space-3); }
 .home-expertise {
   margin-top: clamp(1.5rem, 3vw, 2.5rem);
   padding-block: var(--space-4);
@@ -591,17 +588,11 @@ body[data-page="/learn/"] .page-content { width: min(calc(100% - 2 * var(--space
   .focus-search__row { flex-direction: column; }
   .focus-search__row button { align-self: flex-start; }
   .focus-home { padding-block: var(--space-5) var(--space-7); }
-  .home-profile__heading {
-    width: 100%;
-    grid-template-areas: "title title" "specialties portrait";
-    grid-template-columns: minmax(0, 1fr) auto;
-    row-gap: var(--space-2);
-  }
-  .home-profile__portrait { height: clamp(4rem, 19vw, 6rem); }
+  .home-profile__portrait { height: 7rem; }
   .focus-home h1 { font-size: clamp(1rem, 5vw, 1.7rem); }
-  .home-profile__specialties { margin-top: 0; font-size: clamp(1rem, 2.6vw, 1.15rem); }
+  .home-profile__specialties { font-size: 1rem; }
   .home-profile .home-profile__bio { text-align: start; text-wrap: pretty; }
-  .home-contact { margin-top: var(--space-4); }
+  .home-contact { margin-top: var(--space-3); }
   .home-expertise__group { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
   .home-expertise__group + .home-expertise__group { margin-top: var(--space-3); }
   .home-profile__tags a { min-height: 44px; padding-inline: .62rem; }
@@ -618,10 +609,6 @@ body[data-page="/learn/"] .page-content { width: min(calc(100% - 2 * var(--space
   .focus-actions { gap: var(--space-2) var(--space-5); margin-top: var(--space-5); }
   .focus-actions .btn--primary { font-size: var(--text-md); padding-inline: var(--space-5); }
   .focus-actions .btn--quiet { font-size: var(--text-md); }
-}
-
-@media (max-width: 22rem) {
-  .home-profile__portrait { height: 3.25rem; }
 }
 
 @media print {
