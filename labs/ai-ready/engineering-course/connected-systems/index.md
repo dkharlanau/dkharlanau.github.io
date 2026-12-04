@@ -715,7 +715,7 @@ Download mcp_structured.py, mcp_wire.py and mcp_sdk_client.py from the same revi
 
 On Windows use the same commands with the virtual environment's Scripts/python.exe. The first test command needs only jsonschema; the last command starts a real stdio child server and uses the SDK client. Its expected receipt contains the negotiated legacy revision, the discovered output schema, six known result rows and gate=true. No model or credentials are involved.
 
-Local observation on 4 December 2026 UTC, Python 3.13.5 with jsonschema 4.26.0: six unittest methods passed. Three valid results were accepted; eleven negative subcases were rejected, including five malformed schema instances, a disagreement, inconsistent error flag, duplicate text key, wrong record, contradictory status and absent compatibility block. Disabling the representation equality check caused one failing test and exit 1. Restoring it returned six passing methods. These are fixture results, not a completed SDK exchange. The new hosted SDK step is pending; the SDK is absent locally. The existing server remains a limited teaching implementation, not a conformance or security certification.
+Local observation on 4 December 2026 UTC, Python 3.13.5 with jsonschema 4.26.0: six unittest methods passed. Three valid results were accepted; eleven negative subcases were rejected, including five malformed schema instances, a disagreement, inconsistent error flag, duplicate text key, wrong record, contradictory status and absent compatibility block. Disabling the representation equality check caused one failing test and exit 1. Restoring it returned six passing methods. These are fixture results, not a completed SDK exchange. The subsequent [hosted SDK run 47277717015](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47277717015) on [8ef83b5](https://github.com/dkharlanau/dkharlanau.github.io/commit/8ef83b54913e4de8fde1296259ac8ab2000ad634) passed. The downloaded artifact digest and revision were checked; all six normalized structured result rows (three evidence results and three tool errors) independently matched a separate literal reference and validated against the retained schema. SDK 1.30.0, protocol 2025-11-25, jsonschema 4.26.0. The artifact retains the decoded body, not the two raw wire representations; it does not independently establish their agreement on the wire. The SDK is absent locally. The existing server remains a limited teaching implementation, not a conformance or security certification.
 
 **Break/fix:** change the compatibility text's target from 0 to 1 without changing the structured body. Confirm that both objects still pass the schema and the client rejects the disagreement. Remove the equality guard in a disposable copy, observe the failed test, then restore it. Acceptance: nonzero exit for the mutant and zero for the repaired checker.
 
@@ -728,7 +728,83 @@ Start with two disjoint schema branches and forbid extra fields on each. A denie
 
 </details>
 
-Explain in English why structural validity, representation agreement, business identity and authorization are four different properties. Prefer a single agreed representation in a controlled application when compatibility brings no benefit. A second representation adds parsing and validation cost and another place where confidential data could appear. The next step is verifying actual SDK behavior and the newer lifecycle; do not infer either from these local tests.
+Explain in English why structural validity, representation agreement, business identity and authorization are four different properties. Prefer a single agreed representation in a controlled application when compatibility brings no benefit. A second representation adds parsing and validation cost and another place where confidential data could appear. The hosted receipt confirms the bounded legacy SDK probe; the newer lifecycle is a separate contract.
+
+
+#### Modern MCP — version is a property of the request
+
+A gateway routes the next request to a fresh worker. The worker has never seen the client's initialization message. Should the request fail? In the legacy lab above, initialization belongs to the connection lifecycle. In MCP 2026-07-28, the client supplies the protocol version and capabilities with each request; discovery is available but is not a mandatory handshake for a modern client.
+
+Read the official [versioning contract](https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning), [base protocol](https://modelcontextprotocol.io/specification/2026-07-28/basic/index) and [discovery method](https://modelcontextprotocol.io/specification/2026-07-28/server/discover), checked 4 December 2026 UTC. Keep the existing SDK 1.30.0 experiment pinned to 2025-11-25; its success does not test the newer revision.
+
+~~~text
+Legacy:  connect -> initialize -> initialized -> list/call
+Modern:  request + version/capabilities -> worker A -> response
+         request + version/capabilities -> worker B -> response
+         application state, if needed -> explicit handle + trusted policy
+~~~
+
+A modern request lacking required metadata is invalid (-32602). A well-formed request with an unsupported version receives -32022 and the supported versions. A client may retry using a mutually supported revision; a legacy-only client needs its own initialization path. Do not fall back to another protocol on every business denial. In modern result envelopes, resultType identifies the kind of result; complete is not the same as business approval.
+
+**Predict before running:** after valid discovery, will a request missing capabilities be accepted because the server already saw them? Will an unsupported version be silently accepted? Save the example as modern_lifecycle.py and run `python3 modern_lifecycle.py` (Windows: `py -3 modern_lifecycle.py`). It uses only the standard library; tested with Python 3.13.5. This is a narrow discovery-handler fixture for already parsed, well-formed JSON-RPC request objects, not a complete server or an SDK integration.
+
+~~~python
+VERSION = '2026-07-28'
+V = 'io.modelcontextprotocol/protocolVersion'
+C = 'io.modelcontextprotocol/clientCapabilities'
+
+
+def discover(request):
+    reply = {'jsonrpc': '2.0', 'id': request['id']}
+    meta = request.get('params', {}).get('_meta', {})
+    if not isinstance(meta, dict) or not isinstance(meta.get(V), str) or not isinstance(meta.get(C), dict):
+        return dict(reply, error={'code': -32602, 'message': 'Invalid params'})
+    if meta[V] != VERSION:
+        return dict(reply, error={'code': -32022, 'message': 'Unsupported version',
+                                  'data': {'supported': [VERSION], 'requested': meta[V]}})
+    if request['method'] != 'server/discover':
+        return dict(reply, error={'code': -32601, 'message': 'Method not found'})
+    return dict(reply, result={'resultType': 'complete', 'supportedVersions': [VERSION],
+                               'capabilities': {}, '_meta': {
+                                   'io.modelcontextprotocol/serverInfo': {
+                                       'name': 'discovery-lab', 'version': '1.0'}}})
+
+
+def request(i, version=VERSION):
+    return {'jsonrpc': '2.0', 'id': i, 'method': 'server/discover',
+            'params': {'_meta': {V: version, C: {},
+                                'io.modelcontextprotocol/clientInfo': {
+                                    'name': 'learner', 'version': '1.0'}}}}
+
+
+first = discover(request(1))
+assert first['id'] == 1 and first['result']['resultType'] == 'complete'
+wrong = discover(request(2, '1900-01-01'))
+assert wrong['error']['code'] == -32022
+assert wrong['error']['data'] == {'supported': [VERSION], 'requested': '1900-01-01'}
+missing = request(3)
+del missing['params']['_meta'][C]
+assert discover(missing)['error']['code'] == -32602
+assert discover(request(4))['result'] == first['result']
+assert discover(dict(request(5), method='tools/list'))['error']['code'] == -32601
+print('6/6 checks passed')
+~~~
+
+Local observation: six assertions passed. Disabling the version comparison made the unsupported-version assertion fail with a KeyError and exit 1. Restore it and check exit 0. The function deliberately has no saved initialization or capability state. It does not validate arbitrary JSON-RPC frames, model a transport, implement tools or establish identity. Discovery advertises no tools in this example.
+
+**Break/fix:** store the first client's capabilities in a global variable and use that variable when the next request omits them. Predict the missing-capabilities test, run it, then restore per-request validation. Acceptance: missing metadata is rejected even after a successful request. For a stronger test, create separate worker processes and send the same independent requests to each; record actual responses and process identities.
+
+**Independent transfer:** a quotation service must keep a review draft between calls. Design an explicit draft identifier and an authorization check on every operation. Test a second user presenting another user's draft ID and a request carrying the correct clientInfo but no trusted credentials. Acceptance: neither receives the draft. A stateless protocol does not make a stateful business process stateless.
+
+<details>
+<summary>Hints and reference reasoning — try first</summary>
+
+A version mismatch is not a missing field. Check required metadata before selecting a version. An explicit handle identifies application state, but it is not proof of ownership. Self-reported clientInfo is for identification in diagnostics, not a trusted principal. A production service needs transport-appropriate authentication, authorization and recovery; stateless request dispatch alone does not establish any of these.
+
+</details>
+
+Explain in English why a new worker can process a modern request and why it still needs a trusted identity to read a quotation. Decide whether to keep a legacy adapter for existing clients or use a modern SDK when every client supports it. Do not rewrite a stable integration merely because the standard changed; first prove the required version and test the actual SDK/transport path.
+
 
 A skill describes a reusable method, for example: identify the requested record, call the permitted reader, classify missing evidence, compare exact values in code, and escalate when no conclusion is justified. Repository instructions such as AGENTS.md can give coding agents conventions; they are not a universal skill format. A host decides how skills are discovered and loaded.
 
