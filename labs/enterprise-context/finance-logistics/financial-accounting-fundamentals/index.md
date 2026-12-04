@@ -51,19 +51,19 @@ semantic_links:
 
 ## First, understand five everyday accounting words
 
-- ****Asset****
+- **Asset**
   - **Plain meaning:** Something the company owns or has a right to collect
   - **Example:** Stock, bank balance, customer receivable
-- ****Liability****
+- **Liability**
   - **Plain meaning:** Something the company must pay or deliver
   - **Example:** Supplier payable, tax payable
-- ****Revenue****
+- **Revenue**
   - **Plain meaning:** Income earned by selling goods or services
   - **Example:** Revenue from a customer invoice
-- ****Expense****
+- **Expense**
   - **Plain meaning:** Cost recognized in the income statement
   - **Example:** Cost of goods sold, rent
-- ****Equity****
+- **Equity**
   - **Plain meaning:** Residual interest after liabilities are subtracted from assets
   - **Example:** Owners' capital and retained earnings
 
@@ -215,16 +215,16 @@ When billing posts €180, a **customer open item** is created. It remains open 
 
 Example: Customer invoice is **€500**. Customer sends **€200**.
 
-- ****Partial payment****
+- **Partial payment**
   - **Open-item result:** Original €500 invoice and €200 incoming payment remain as open items linked for tracking
   - **Business consequence:** Net outstanding amount is €300, but the old invoice remains open
-- ****Residual item****
+- **Residual item**
   - **Open-item result:** Original invoice and payment are cleared; a new €300 residual item remains
   - **Business consequence:** Aging and follow-up now operate on the new open item and its reference
-- ****Payment on account****
+- **Payment on account**
   - **Open-item result:** Money is recorded for the customer without matching a specific invoice
   - **Business consequence:** Cash may be present while invoice clearing is unresolved
-- ****Authorized discount / write-off****
+- **Authorized discount / write-off**
   - **Open-item result:** Relevant difference posts to configured accounts
   - **Business consequence:** Financial result changes; requires policy, reason code and tolerances
 

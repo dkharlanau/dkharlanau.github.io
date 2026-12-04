@@ -75,31 +75,31 @@ FI and CO are not two independent sets of money. In S/4HANA, the **Universal Jou
 
 ## Seven objects you must not confuse
 
-- ****Company code****
+- **Company code**
   - **Plain meaning:** Legal accounting entity
   - **Everyday example:** A Polish subsidiary
   - **Important boundary:** Owns statutory books, local currency and reporting
-- ****Controlling area****
+- **Controlling area**
   - **Plain meaning:** Management-accounting organizational scope
   - **Everyday example:** A shared controlling structure
   - **Important boundary:** Can cover one or more company codes, subject to design rules
-- ****G/L account / cost element****
+- **G/L account / cost element**
   - **Plain meaning:** The kind of cost or revenue
   - **Everyday example:** Electricity expense, COGS, internal allocation
   - **Important boundary:** In S/4HANA, primary and secondary cost elements are G/L account types
-- ****Cost center****
+- **Cost center**
   - **Plain meaning:** Where costs are incurred
   - **Everyday example:** Assembly workshop, marketing team
   - **Important boundary:** Usually responsible for costs, not product sales revenue
-- ****Profit center****
+- **Profit center**
   - **Plain meaning:** Business unit responsible for financial results
   - **Everyday example:** Consumer Products division
   - **Important boundary:** Measures revenue and cost performance; not the same as a cost center
-- ****Order or WBS element****
+- **Order or WBS element**
   - **Plain meaning:** A specific job, manufacturing effort or project
   - **Everyday example:** Manufacturing order for 100 units
   - **Important boundary:** Collects costs and may need period-end handling or settlement
-- ****Profitability segment****
+- **Profitability segment**
   - **Plain meaning:** A market or commercial slice
   - **Everyday example:** Product A, customer group B, country C
   - **Important boundary:** Used for Margin Analysis; not the same as a profit center
