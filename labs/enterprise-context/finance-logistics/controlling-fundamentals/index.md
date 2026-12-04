@@ -57,26 +57,53 @@ Imagine that a factory spends €1,000 on electricity.
 
 FI and CO are not two independent sets of money. In S/4HANA, the **Universal Journal** integrates financial and management accounting line items. A G/L account tells us the nature of the amount; a cost object or related dimension tells us its business assignment. Not every journal line needs a CO object, and the relevant account assignments depend on the transaction.
 
-| Question | FI view | CO view |
-| --- | --- | --- |
-| What type of amount? | Inventory, expense, payable, revenue | Direct cost, overhead, internal activity, variance |
-| Where did it come from? | Invoice, goods movement, billing, journal | Cost center, production order, project, allocation |
-| What is success? | Correct books, balances and financial statements | Useful product cost, variance explanation, responsible decisions |
-| Who usually owns the design? | Financial Accounting | Controlling, Product Costing, business process owners |
+- **What type of amount?**
+  - **FI view:** Inventory, expense, payable, revenue
+  - **CO view:** Direct cost, overhead, internal activity, variance
+- **Where did it come from?**
+  - **FI view:** Invoice, goods movement, billing, journal
+  - **CO view:** Cost center, production order, project, allocation
+- **What is success?**
+  - **FI view:** Correct books, balances and financial statements
+  - **CO view:** Useful product cost, variance explanation, responsible decisions
+- **Who usually owns the design?**
+  - **FI view:** Financial Accounting
+  - **CO view:** Controlling, Product Costing, business process owners
+
 
 **Memory rule:** G/L account = **what kind of value?** Cost object = **where or why was it incurred?** Profitability dimension = **which part of the business earned or lost money?**
 
 ## Seven objects you must not confuse
 
-| Object | Plain meaning | Everyday example | Important boundary |
-| --- | --- | --- | --- |
-| **Company code** | Legal accounting entity | A Polish subsidiary | Owns statutory books, local currency and reporting |
-| **Controlling area** | Management-accounting organizational scope | A shared controlling structure | Can cover one or more company codes, subject to design rules |
-| **G/L account / cost element** | The kind of cost or revenue | Electricity expense, COGS, internal allocation | In S/4HANA, primary and secondary cost elements are G/L account types |
-| **Cost center** | Where costs are incurred | Assembly workshop, marketing team | Usually responsible for costs, not product sales revenue |
-| **Profit center** | Business unit responsible for financial results | Consumer Products division | Measures revenue and cost performance; not the same as a cost center |
-| **Order or WBS element** | A specific job, manufacturing effort or project | Manufacturing order for 100 units | Collects costs and may need period-end handling or settlement |
-| **Profitability segment** | A market or commercial slice | Product A, customer group B, country C | Used for Margin Analysis; not the same as a profit center |
+- ****Company code****
+  - **Plain meaning:** Legal accounting entity
+  - **Everyday example:** A Polish subsidiary
+  - **Important boundary:** Owns statutory books, local currency and reporting
+- ****Controlling area****
+  - **Plain meaning:** Management-accounting organizational scope
+  - **Everyday example:** A shared controlling structure
+  - **Important boundary:** Can cover one or more company codes, subject to design rules
+- ****G/L account / cost element****
+  - **Plain meaning:** The kind of cost or revenue
+  - **Everyday example:** Electricity expense, COGS, internal allocation
+  - **Important boundary:** In S/4HANA, primary and secondary cost elements are G/L account types
+- ****Cost center****
+  - **Plain meaning:** Where costs are incurred
+  - **Everyday example:** Assembly workshop, marketing team
+  - **Important boundary:** Usually responsible for costs, not product sales revenue
+- ****Profit center****
+  - **Plain meaning:** Business unit responsible for financial results
+  - **Everyday example:** Consumer Products division
+  - **Important boundary:** Measures revenue and cost performance; not the same as a cost center
+- ****Order or WBS element****
+  - **Plain meaning:** A specific job, manufacturing effort or project
+  - **Everyday example:** Manufacturing order for 100 units
+  - **Important boundary:** Collects costs and may need period-end handling or settlement
+- ****Profitability segment****
+  - **Plain meaning:** A market or commercial slice
+  - **Everyday example:** Product A, customer group B, country C
+  - **Important boundary:** Used for Margin Analysis; not the same as a profit center
+
 
 A supplier account is **not** a cost center. A production order is **not** simply a G/L account. A profit center is **not** a customer. These distinctions prevent many cross-module design mistakes.
 
@@ -115,18 +142,37 @@ For AP/AR, payment and reconciliation accounts, start with [Financial Accounting
 
 Take **one unit** of a manufactured product. We buy material for €100, consume €100 of it, allocate €20 of machine time and apply €10 of overhead. The production order has **€130 actual cost**. Its finished product is received at a configured **€125 standard value**. The difference is €5.
 
-| Event | Value movement | What it means |
-| --- | --- | --- |
-| Buy the raw material with a stock PO | Usually no standard FI journal at PO creation | An order is not yet a supplier invoice or stock receipt |
-| Goods receipt | Dr Raw inventory €100 / Cr GR/IR €100 | Stock asset increases; GR/IR waits for the invoice |
-| Supplier invoice | Dr GR/IR €100 / Cr Supplier payable €100 | Supplier liability exists; the goods have not been paid for |
-| Issue raw material to manufacturing | Cr Raw inventory €100; production cost object receives €100 | Material is consumed by the order |
-| Confirm machine time | Order receives €20; production cost center is credited €20 in CO | Internal activity allocation; **not** a second supplier payment |
-| Calculate overhead | Order receives €10 under the chosen costing rules | An allocation method, not a universal FI posting pair |
-| Finished-goods receipt | Finished stock is valued at €125; order receives corresponding credit | Standard valuation and actual cost can differ |
-| Analyze and settle | €130 debits minus €125 output credit = €5 difference | WIP/variance/settlement treatment depends on scenario |
-| Goods issue for sale | Dr COGS €125 / Cr Finished stock €125 | Cost normally moves from stock to sales expense |
-| Customer billing | Dr Customer receivable €200 / Cr Revenue €200 | Billed revenue is a different event from COGS |
+- **Buy the raw material with a stock PO**
+  - **Value movement:** Usually no standard FI journal at PO creation
+  - **What it means:** An order is not yet a supplier invoice or stock receipt
+- **Goods receipt**
+  - **Value movement:** Dr Raw inventory €100 / Cr GR/IR €100
+  - **What it means:** Stock asset increases; GR/IR waits for the invoice
+- **Supplier invoice**
+  - **Value movement:** Dr GR/IR €100 / Cr Supplier payable €100
+  - **What it means:** Supplier liability exists; the goods have not been paid for
+- **Issue raw material to manufacturing**
+  - **Value movement:** Cr Raw inventory €100; production cost object receives €100
+  - **What it means:** Material is consumed by the order
+- **Confirm machine time**
+  - **Value movement:** Order receives €20; production cost center is credited €20 in CO
+  - **What it means:** Internal activity allocation; **not** a second supplier payment
+- **Calculate overhead**
+  - **Value movement:** Order receives €10 under the chosen costing rules
+  - **What it means:** An allocation method, not a universal FI posting pair
+- **Finished-goods receipt**
+  - **Value movement:** Finished stock is valued at €125; order receives corresponding credit
+  - **What it means:** Standard valuation and actual cost can differ
+- **Analyze and settle**
+  - **Value movement:** €130 debits minus €125 output credit = €5 difference
+  - **What it means:** WIP/variance/settlement treatment depends on scenario
+- **Goods issue for sale**
+  - **Value movement:** Dr COGS €125 / Cr Finished stock €125
+  - **What it means:** Cost normally moves from stock to sales expense
+- **Customer billing**
+  - **Value movement:** Dr Customer receivable €200 / Cr Revenue €200
+  - **What it means:** Billed revenue is a different event from COGS
+
 
 **At PGI and billing, the simple gross margin is €200 − €125 = €75.** Do not say the final economic margin is automatically €75 or €70. The €5 production variance, purchase price differences, overhead allocations and actual-costing choices must first be traced to their intended financial or profitability destination. [Work the full story](/atlas/concepts/sap-finance-controlling-from-procurement-to-margin/).
 
@@ -181,14 +227,25 @@ A margin view needs its definition: revenue minus which discounts, standard COGS
 
 ## A practical design and diagnostic checklist
 
-| If the business says… | Check first | Who should join? |
-| --- | --- | --- |
-| “Production costs are too high” | Actual material issues, scrap, activity quantities/rates, overhead, standard estimate | PP, MM, Product Costing, plant controller |
-| “The expense is on the wrong team” | G/L, cost center, order/WBS, substitutions and source account assignment | FI, CO, business owner |
-| “Sales margin is wrong” | Billing revenue, PGI/COGS, stock valuation, variance/actual-cost logic, reporting definition | SD, MM, FI/CO |
-| “Profit center is missing” | Source master data, account assignment, derivation, document split and exception handling | Process owner, FI/CO |
-| “The production order is not zero” | Open WIP/variance, settlement receiver, close status, period-end execution | PP, Product Costing, Finance |
-| “The supplier invoice increased product cost” | Price control, invoice difference, stock coverage, actual costing and period | MM, FI-AP, CO-PC |
+- **“Production costs are too high”**
+  - **Check first:** Actual material issues, scrap, activity quantities/rates, overhead, standard estimate
+  - **Who should join?:** PP, MM, Product Costing, plant controller
+- **“The expense is on the wrong team”**
+  - **Check first:** G/L, cost center, order/WBS, substitutions and source account assignment
+  - **Who should join?:** FI, CO, business owner
+- **“Sales margin is wrong”**
+  - **Check first:** Billing revenue, PGI/COGS, stock valuation, variance/actual-cost logic, reporting definition
+  - **Who should join?:** SD, MM, FI/CO
+- **“Profit center is missing”**
+  - **Check first:** Source master data, account assignment, derivation, document split and exception handling
+  - **Who should join?:** Process owner, FI/CO
+- **“The production order is not zero”**
+  - **Check first:** Open WIP/variance, settlement receiver, close status, period-end execution
+  - **Who should join?:** PP, Product Costing, Finance
+- **“The supplier invoice increased product cost”**
+  - **Check first:** Price control, invoice difference, stock coverage, actual costing and period
+  - **Who should join?:** MM, FI-AP, CO-PC
+
 
 **Evidence path:** business document → material or accounting document → journal line and G/L → relevant cost object → valuation/derivation rule → close or allocation evidence → agreed financial report. Identify the **first incorrect state**. Changing account determination before finding the first wrong state can hide the symptom and damage other processes.
 

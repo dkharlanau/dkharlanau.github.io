@@ -51,13 +51,22 @@ semantic_links:
 
 ## First, understand five everyday accounting words
 
-| Word | Plain meaning | Example |
-| --- | --- | --- |
-| **Asset** | Something the company owns or has a right to collect | Stock, bank balance, customer receivable |
-| **Liability** | Something the company must pay or deliver | Supplier payable, tax payable |
-| **Revenue** | Income earned by selling goods or services | Revenue from a customer invoice |
-| **Expense** | Cost recognized in the income statement | Cost of goods sold, rent |
-| **Equity** | Residual interest after liabilities are subtracted from assets | Owners' capital and retained earnings |
+- ****Asset****
+  - **Plain meaning:** Something the company owns or has a right to collect
+  - **Example:** Stock, bank balance, customer receivable
+- ****Liability****
+  - **Plain meaning:** Something the company must pay or deliver
+  - **Example:** Supplier payable, tax payable
+- ****Revenue****
+  - **Plain meaning:** Income earned by selling goods or services
+  - **Example:** Revenue from a customer invoice
+- ****Expense****
+  - **Plain meaning:** Cost recognized in the income statement
+  - **Example:** Cost of goods sold, rent
+- ****Equity****
+  - **Plain meaning:** Residual interest after liabilities are subtracted from assets
+  - **Example:** Owners' capital and retained earnings
+
 
 **Accounting equation:** Assets = Liabilities + Equity. A transaction must keep this equation in balance.
 
@@ -67,13 +76,22 @@ semantic_links:
 
 A journal entry has a debit side (Dr) and a credit side (Cr). Total debit equals total credit. In a simple teaching model:
 
-| Account group | Increases on | Decreases on |
-| --- | --- | --- |
-| Asset: bank, inventory, receivable | Debit | Credit |
-| Expense: COGS, rent | Debit | Credit |
-| Liability: supplier payable, tax payable | Credit | Debit |
-| Revenue: sales | Credit | Debit |
-| Equity | Credit | Debit |
+- **Asset: bank, inventory, receivable**
+  - **Increases on:** Debit
+  - **Decreases on:** Credit
+- **Expense: COGS, rent**
+  - **Increases on:** Debit
+  - **Decreases on:** Credit
+- **Liability: supplier payable, tax payable**
+  - **Increases on:** Credit
+  - **Decreases on:** Debit
+- **Revenue: sales**
+  - **Increases on:** Credit
+  - **Decreases on:** Debit
+- **Equity**
+  - **Increases on:** Credit
+  - **Decreases on:** Debit
+
 
 **Example:** Receive an unpaid electricity invoice of €80 for a period expense: **Dr Electricity expense €80 / Cr Supplier payable €80**. Later pay it: **Dr Supplier payable €80 / Cr Bank €80**. The payment clears the debt; it does **not** recognize the expense a second time.
 
@@ -116,13 +134,27 @@ In S/4HANA, the Business Partner model combines the identity with role- and orga
 
 Consider a stock purchase worth **€100**, without tax.
 
-| Step | Business document and event | Simplified financial entry | Result |
-| --- | --- | --- | --- |
-| 1. Create purchase order | MM purchasing document | Usually no standard FI journal yet | A commercial commitment exists |
-| 2. Post valuated goods receipt | Material document / PO history | Dr Inventory €100 / Cr GR/IR €100 | Stock increases; temporary GR/IR credit |
-| 3. Post matched supplier invoice | Invoice verification + FI document | Dr GR/IR €100 / Cr Supplier payable €100 | Supplier debt exists; GR/IR is matched |
-| 4. Pay the supplier | Payment / bank process | Dr Supplier payable €100 / Cr Bank or bank clearing €100 | AP open item is cleared under the applicable process |
-| 5. Reconcile the bank | Bank statement and reconciliation | Clearing and bank accounts updated as designed | SAP posting matches actual bank activity |
+- **1. Create purchase order**
+  - **Business document and event:** MM purchasing document
+  - **Simplified financial entry:** Usually no standard FI journal yet
+  - **Result:** A commercial commitment exists
+- **2. Post valuated goods receipt**
+  - **Business document and event:** Material document / PO history
+  - **Simplified financial entry:** Dr Inventory €100 / Cr GR/IR €100
+  - **Result:** Stock increases; temporary GR/IR credit
+- **3. Post matched supplier invoice**
+  - **Business document and event:** Invoice verification + FI document
+  - **Simplified financial entry:** Dr GR/IR €100 / Cr Supplier payable €100
+  - **Result:** Supplier debt exists; GR/IR is matched
+- **4. Pay the supplier**
+  - **Business document and event:** Payment / bank process
+  - **Simplified financial entry:** Dr Supplier payable €100 / Cr Bank or bank clearing €100
+  - **Result:** AP open item is cleared under the applicable process
+- **5. Reconcile the bank**
+  - **Business document and event:** Bank statement and reconciliation
+  - **Simplified financial entry:** Clearing and bank accounts updated as designed
+  - **Result:** SAP posting matches actual bank activity
+
 
 The crucial middle account is **GR/IR (Goods Receipt / Invoice Receipt)**. At goods receipt, stock exists before a supplier invoice arrives. At invoice receipt, we match the invoice to received goods. Open GR/IR is not automatically wrong: it can represent a legitimate quantity or timing difference.
 
@@ -153,13 +185,27 @@ A successful proposal is not a successful bank transfer. A posted SAP payment is
 
 Now sell the finished product for **€180**, excluding tax. Assume the cost of the product in finished stock is **€100**.
 
-| Step | Business event | Simplified financial entry | Result |
-| --- | --- | --- | --- |
-| 1. Create sales order | SD order | Usually no standard FI journal yet | Price, schedule and delivery requirements are set |
-| 2. Post goods issue | Outbound delivery / material document | Dr COGS €100 / Cr Inventory €100 | Stock decreases; expense recognized in the baseline |
-| 3. Transfer billing to FI | Customer billing + FI journal | Dr Customer receivable €180 / Cr Revenue €180 | Company earned revenue and is owed €180 |
-| 4. Receive payment | Incoming payment / bank clearing | Dr Bank or bank clearing €180 / Cr Customer receivable €180 | Receivable clears when matched |
-| 5. Reconcile | Customer open items and bank statement | No duplicate revenue entry | Check that bank and AR states agree |
+- **1. Create sales order**
+  - **Business event:** SD order
+  - **Simplified financial entry:** Usually no standard FI journal yet
+  - **Result:** Price, schedule and delivery requirements are set
+- **2. Post goods issue**
+  - **Business event:** Outbound delivery / material document
+  - **Simplified financial entry:** Dr COGS €100 / Cr Inventory €100
+  - **Result:** Stock decreases; expense recognized in the baseline
+- **3. Transfer billing to FI**
+  - **Business event:** Customer billing + FI journal
+  - **Simplified financial entry:** Dr Customer receivable €180 / Cr Revenue €180
+  - **Result:** Company earned revenue and is owed €180
+- **4. Receive payment**
+  - **Business event:** Incoming payment / bank clearing
+  - **Simplified financial entry:** Dr Bank or bank clearing €180 / Cr Customer receivable €180
+  - **Result:** Receivable clears when matched
+- **5. Reconcile**
+  - **Business event:** Customer open items and bank statement
+  - **Simplified financial entry:** No duplicate revenue entry
+  - **Result:** Check that bank and AR states agree
+
 
 **Gross margin here is €80 (180 − 100)** before other costs. **Cash collected after the invoice is €180**, but that does not mean profit is €180. The company may also have paid suppliers, salaries, taxes and freight at different times.
 
@@ -169,12 +215,19 @@ When billing posts €180, a **customer open item** is created. It remains open 
 
 Example: Customer invoice is **€500**. Customer sends **€200**.
 
-| Treatment | Open-item result | Business consequence |
-| --- | --- | --- |
-| **Partial payment** | Original €500 invoice and €200 incoming payment remain as open items linked for tracking | Net outstanding amount is €300, but the old invoice remains open |
-| **Residual item** | Original invoice and payment are cleared; a new €300 residual item remains | Aging and follow-up now operate on the new open item and its reference |
-| **Payment on account** | Money is recorded for the customer without matching a specific invoice | Cash may be present while invoice clearing is unresolved |
-| **Authorized discount / write-off** | Relevant difference posts to configured accounts | Financial result changes; requires policy, reason code and tolerances |
+- ****Partial payment****
+  - **Open-item result:** Original €500 invoice and €200 incoming payment remain as open items linked for tracking
+  - **Business consequence:** Net outstanding amount is €300, but the old invoice remains open
+- ****Residual item****
+  - **Open-item result:** Original invoice and payment are cleared; a new €300 residual item remains
+  - **Business consequence:** Aging and follow-up now operate on the new open item and its reference
+- ****Payment on account****
+  - **Open-item result:** Money is recorded for the customer without matching a specific invoice
+  - **Business consequence:** Cash may be present while invoice clearing is unresolved
+- ****Authorized discount / write-off****
+  - **Open-item result:** Relevant difference posts to configured accounts
+  - **Business consequence:** Financial result changes; requires policy, reason code and tolerances
+
 
 The choice is an **accounting and collections policy**, not a cosmetic document-status change. Do not post a difference to an expense account simply because the payment does not match.
 
@@ -201,17 +254,34 @@ The customer owes €240, but **revenue is €200**, not €240. For a supplier 
 
 ## AP vs AR: the differences an architect must know
 
-| Topic | AP: supplier side | AR: customer side |
-| --- | --- | --- |
-| Main business trigger | Supplier invoice, often tied to a PO/receipt | Customer billing transferred into FI |
-| Open item | Amount we owe | Amount customer owes us |
-| Balance-sheet type | Liability | Asset |
-| Main settlement | Outgoing payment | Incoming payment, credit memo, offset |
-| Operational exception | Invoice block, GR/IR mismatch, failed payment | Unmatched receipt, underpayment, overdue invoice, dispute |
-| Master data focus | Supplier company-code/purchasing data, bank, payment terms | Customer company-code/sales-area data, payer, terms, credit data |
-| Closest process | Procure-to-Pay (MM → FI-AP) | Order-to-Cash (SD → FI-AR) |
-| Common management measure | Due payables, payment accuracy, DPO | Overdue AR, collection, DSO, bad debt |
-| Risk of a careless shortcut | Paying duplicate or disputed invoices | Closing an open item that still needs collection |
+- **Main business trigger**
+  - **AP: supplier side:** Supplier invoice, often tied to a PO/receipt
+  - **AR: customer side:** Customer billing transferred into FI
+- **Open item**
+  - **AP: supplier side:** Amount we owe
+  - **AR: customer side:** Amount customer owes us
+- **Balance-sheet type**
+  - **AP: supplier side:** Liability
+  - **AR: customer side:** Asset
+- **Main settlement**
+  - **AP: supplier side:** Outgoing payment
+  - **AR: customer side:** Incoming payment, credit memo, offset
+- **Operational exception**
+  - **AP: supplier side:** Invoice block, GR/IR mismatch, failed payment
+  - **AR: customer side:** Unmatched receipt, underpayment, overdue invoice, dispute
+- **Master data focus**
+  - **AP: supplier side:** Supplier company-code/purchasing data, bank, payment terms
+  - **AR: customer side:** Customer company-code/sales-area data, payer, terms, credit data
+- **Closest process**
+  - **AP: supplier side:** Procure-to-Pay (MM → FI-AP)
+  - **AR: customer side:** Order-to-Cash (SD → FI-AR)
+- **Common management measure**
+  - **AP: supplier side:** Due payables, payment accuracy, DPO
+  - **AR: customer side:** Overdue AR, collection, DSO, bad debt
+- **Risk of a careless shortcut**
+  - **AP: supplier side:** Paying duplicate or disputed invoices
+  - **AR: customer side:** Closing an open item that still needs collection
+
 
 **DSO (days sales outstanding)** is a rough measure of time to collect credit sales. **DPO (days payable outstanding)** estimates payment timing against credit purchases or a defined proxy. They are business indicators, not proof that individual invoices were cleared correctly. Define the denominator, time window, population and currency before comparing markets. Also watch **working capital**: inventory + receivables − payables (a simple operational approximation).
 
@@ -229,12 +299,23 @@ Continue with [Controlling Fundamentals](/labs/enterprise-context/finance-logist
 
 ## Four failure scenarios worth practicing
 
-| Symptom | Two plausible causes | Discriminating evidence | First owner |
-| --- | --- | --- | --- |
-| Supplier says invoice is unpaid | AP invoice has payment block; bank rejected a posted payment | AP open item, payment proposal/run, bank acknowledgement, statement | AP + Banking |
-| Received stock is correct, but GR/IR remains | Invoice not posted; quantity or price mismatch | PO history, GR/IR account, invoice, reversals | MM Invoice Verification + FI |
-| Customer paid, but invoice is overdue in SAP | Incoming cash not assigned; clearing failed / partial payment was used | Bank statement, incoming payment, customer line items, clearing document | AR + Cash Application |
-| Customer credit check blocks a new order | Exposure is genuinely high; stale/unreconciled exposure or open items | Credit check log, exposure categories, FI-AR open items, update timing | Credit Management + SD + FI-AR |
+- **Supplier says invoice is unpaid**
+  - **Two plausible causes:** AP invoice has payment block; bank rejected a posted payment
+  - **Discriminating evidence:** AP open item, payment proposal/run, bank acknowledgement, statement
+  - **First owner:** AP + Banking
+- **Received stock is correct, but GR/IR remains**
+  - **Two plausible causes:** Invoice not posted; quantity or price mismatch
+  - **Discriminating evidence:** PO history, GR/IR account, invoice, reversals
+  - **First owner:** MM Invoice Verification + FI
+- **Customer paid, but invoice is overdue in SAP**
+  - **Two plausible causes:** Incoming cash not assigned; clearing failed / partial payment was used
+  - **Discriminating evidence:** Bank statement, incoming payment, customer line items, clearing document
+  - **First owner:** AR + Cash Application
+- **Customer credit check blocks a new order**
+  - **Two plausible causes:** Exposure is genuinely high; stale/unreconciled exposure or open items
+  - **Discriminating evidence:** Credit check log, exposure categories, FI-AR open items, update timing
+  - **First owner:** Credit Management + SD + FI-AR
+
 
 **Diagnostic rule:** find the first state that differs between the business, subledger, G/L and bank. A bank balance, open-item status and customer credit exposure can be correct **at different moments**. Time and integration state matter.
 
