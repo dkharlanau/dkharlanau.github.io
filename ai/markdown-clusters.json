@@ -31812,9 +31812,10 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 164461,
-        "heading_count": 7,
+        "body_characters": 172027,
+        "heading_count": 8,
         "headings": [
+          "Current review gate — 4 December 2026",
           "Definition of done",
           "Initial audit — 1 December 2026",
           "Executable baseline, rerun on 1 December 2026",
@@ -31861,7 +31862,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 115117,
+        "body_characters": 116942,
         "heading_count": 16,
         "headings": [
           "4. Context engineering and RAG — the right document is not enough",
@@ -31918,7 +31919,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 134933,
+        "body_characters": 138580,
         "heading_count": 16,
         "headings": [
           "1. Inside a language model: a more certain mistake",
