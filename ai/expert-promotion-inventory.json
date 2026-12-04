@@ -5,7 +5,7 @@
   "summary": {
     "enabled": 180,
     "excluded": 71,
-    "deferred": 770
+    "deferred": 773
   },
   "entries": [
     {
@@ -9067,6 +9067,42 @@
       "expert_domain": "sap-integration",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "_drafts/signavio-2026/signavio.md",
+      "content_type": "_drafts",
+      "canonical_url": "https://dkharlanau.github.io/labs/enterprise-context/signavio/",
+      "indexable": false,
+      "verified": false,
+      "status": "draft",
+      "title": "SAP Signavio — Process Thinking, Mining and Transformation",
+      "expert_domain": "",
+      "decision": "deferred",
+      "reason": "Not promoted until human verification and indexability requirements are met."
+    },
+    {
+      "source_file": "_drafts/signavio-2026/collaboration-hub.md",
+      "content_type": "_drafts",
+      "canonical_url": "https://dkharlanau.github.io/labs/enterprise-context/signavio/collaboration-hub/",
+      "indexable": false,
+      "verified": false,
+      "status": "draft",
+      "title": "SAP Signavio Process Collaboration Hub — Process Knowledge and Navigation",
+      "expert_domain": "",
+      "decision": "deferred",
+      "reason": "Not promoted until human verification and indexability requirements are met."
+    },
+    {
+      "source_file": "_drafts/signavio-2026/embedded-ai.md",
+      "content_type": "_drafts",
+      "canonical_url": "https://dkharlanau.github.io/labs/enterprise-context/signavio/embedded-ai/",
+      "indexable": false,
+      "verified": false,
+      "status": "draft",
+      "title": "Embedded AI in SAP Signavio — Capabilities, Boundaries and Lead Decisions",
+      "expert_domain": "",
+      "decision": "deferred",
+      "reason": "Not promoted until human verification and indexability requirements are met."
     },
     {
       "source_file": "labs/enterprise-context/testing/index.md",
