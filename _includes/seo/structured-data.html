@@ -900,5 +900,35 @@ Rules:
 </script>
 {% endif %}
 
+{% if page.url == '/' and page.featured_credentials %}
+{% capture credential_items %}
+  {% assign credential_position = 0 %}
+  {% for choice in page.featured_credentials %}
+    {% assign credential = site.data.certifications.items | where: 'name', choice.name | first %}
+    {% if credential %}
+      {% assign credential_position = credential_position | plus: 1 %}
+      {
+        "@type": "ListItem",
+        "position": {{ credential_position }},
+        "item": {
+          "@type": "EducationalOccupationalCredential",
+          "name": {{ credential.name | jsonify }},
+          "recognizedBy": { "@type": "Organization", "name": {{ credential.authority | jsonify }} }{% if credential.url %},
+          "url": {{ credential.url | jsonify }}{% endif %}
+        }
+      },
+    {% endif %}
+  {% endfor %}
+{% endcapture %}
+{% assign credential_items_length = credential_items | strip | size | minus: 1 %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Selected credentials",
+  "itemListElement": [{{ credential_items | strip | slice: 0, credential_items_length }}]
+}
+</script>
+{% endif %}
 {% include seo/structured-data-sitewide-graph.html page_type=page_type %}
 {% endif %}

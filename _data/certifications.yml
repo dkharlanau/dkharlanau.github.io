@@ -121,8 +121,8 @@ items:
   - name: Claude Certified Architect - Foundations
     authority: Anthropic
     issued: 2026-04
-    expires: 2026-10
-    url: https://verify.skilljar.com/c/jmge56n6m5ga
+    expires: 2027-04
+    url: https://www.credly.com/badges/bcb4d42b-0a3c-48b2-882d-81e34985df2f
     category: AI and agentic systems
   - name: Agentic AI Design Patterns for GenAI and Predictive AI
     authority: LinkedIn

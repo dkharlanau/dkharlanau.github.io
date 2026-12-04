@@ -9,6 +9,12 @@ hide_global_cta: true
 hide_site_share: true
 last_modified_at: 2026-12-03
 sections: [home-focus]
+featured_credentials:
+  - {name: "SAP Certified - Solution Architect - SAP Business AI Platform", label: "Business AI Platform", logo: sap, badge_image: "sap-business-ai.png"}
+  - {name: "SAP Certified - Solution Architect - SAP BTP", label: "BTP Solution Architect", logo: sap, badge_image: "sap-btp.png"}
+  - {name: "Certified Partner Specialist Gemini Enterprise Agent Development", label: "Gemini Agent Development", logo: googlecloud, badge_image: "google-gemini.png"}
+  - {name: "OpenAI Technical Practitioner", label: "OpenAI Technical Practitioner", logo: openai}
+  - {name: "Claude Certified Architect - Foundations", label: "Claude Architect Foundations", logo: anthropic, badge_image: "claude-architect.png"}
 expertise_groups:
   - name: SAP logistics
     tags: [SAP S/4HANA, SAP SD, SAP MM, SAP PP, SAP LE, Procure-to-pay, Order-to-cash, Supply chain, Warehouse operations, Automotive JIT, Batch management]
