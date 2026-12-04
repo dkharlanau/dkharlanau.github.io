@@ -32,7 +32,7 @@ tags:
     <h1>Independent recommendations</h1>
     <p class="note-subtitle">Architecture decisions explained through evidence, trade-offs, failure modes, and an explicit recommendation. No sponsored rankings. No automatic preference for SAP, a cloud provider, or an AI vendor.</p>
   </header>
-  <div class="note-body" markdown="1">
+<div class="note-body" markdown="1">
 
 ## What these recommendations are for
 
@@ -75,7 +75,7 @@ These are architecture judgments to test against a real business case, not unive
 - [Joule / SAP Business AI vs General Enterprise Agents](/research/comparisons/joule-sap-business-ai-vs-general-enterprise-agents/)
 - [Research — working evidence](/research/)
 
-  </div>
+</div>
   {% include atlas/author-block.html %}
   {% include atlas/disclaimer.html %}
 </article>

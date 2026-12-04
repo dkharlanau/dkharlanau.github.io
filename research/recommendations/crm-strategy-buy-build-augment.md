@@ -37,7 +37,7 @@ topics:
     <h1>CRM strategy: Buy, build, or augment?</h1>
     <p class="note-subtitle">A vendor-neutral recommendation for SAP-centered companies considering a CRM replacement, a custom platform, or AI-enabled improvement.</p>
   </header>
-  <div class="note-body" markdown="1">
+<div class="note-body" markdown="1">
 
 ## The decision I would make
 
@@ -288,7 +288,7 @@ This point of view is an independent, public technical analysis based on publish
 - [Joule / SAP Business AI vs General Enterprise Agents](/research/comparisons/joule-sap-business-ai-vs-general-enterprise-agents/)
 - [Independent Recommendations](/research/recommendations/)
 
-  </div>
+</div>
   {% include atlas/author-block.html %}
   {% include atlas/disclaimer.html %}
 </article>
