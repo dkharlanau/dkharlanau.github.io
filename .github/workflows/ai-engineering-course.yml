@@ -129,6 +129,12 @@ jobs:
         run: |
           python mcp_sdk_server.py --self-test 2>&1 | tee "$RUNNER_TEMP/mcp-evidence/server-tests.log"
           timeout 60s python mcp_sdk_server.py > "$RUNNER_TEMP/mcp-evidence/reverse-report.json"
+      - name: Validate structured result contract and probe SDK
+        run: |
+          python -m pip install --only-binary=:all: jsonschema==4.26.0
+          python -m pip freeze > "$RUNNER_TEMP/mcp-evidence/dependencies.txt"
+          python mcp_structured.py --self-test 2>&1 | tee "$RUNNER_TEMP/mcp-evidence/structured-tests.log"
+          timeout 60s python mcp_structured.py > "$RUNNER_TEMP/mcp-evidence/structured-report.json"
       - name: Retain interoperability evidence
         if: always()
         uses: actions/upload-artifact@v4

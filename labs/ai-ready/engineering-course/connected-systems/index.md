@@ -683,6 +683,53 @@ The error flag is not proof of redaction. Check every representation your applic
 
 Explain in English how a valid protocol response can fail an application contract. Choose a single narrow output format when all consumers are controlled; support a structured contract when machine clients need typed data and compatibility is worth the extra validation. Do not add a model to perform this exact comparison.
 
+
+#### Structured results — validate both representations
+
+A migration record has source value 1 and target value 0 in structuredContent, but the compatibility text says both values are 1. Both objects satisfy the same structural schema. One consumer would report a mismatch and another would report equality. Which result should reach the application?
+
+Use [mcp_structured.py](../mcp_structured.py) as a separate optional extension of the existing wire server. Keep the original text-only contract unchanged. The [MCP 2025-11-25 tools specification](https://modelcontextprotocol.io/specification/2025-11-25/server/tools#output-schema) requires a server that declares an outputSchema to return conforming structured results; clients should validate them. The same revision recommends a serialized text representation for backwards compatibility. Requiring exactly one text block and agreement with structuredContent is our stricter compatibility policy, not a general MCP rule. MCP structured data is also distinct from schema-constrained model generation.
+
+Our schema uses two mutually exclusive branches: a record with its identity, two nullable values and evidence status, or a minimal error object. Both success and tool-error results in this lab carry both representations; an unknown tool remains an RPC error in the underlying wire server. The schema uses JSON Schema Draft 2020-12 ([validation vocabulary](https://json-schema.org/draft/2020-12/json-schema-validation), June 2022 draft). The server's existing scope check runs before the record read. The client cannot infer authorization merely from a valid schema.
+
+~~~text
+Discover the expected inputSchema and outputSchema
+  -> authorized read in the existing wire server
+  -> validate body, encode structuredContent and compatibility text
+  -> client validates both objects and checks exact agreement
+  -> check error branch, requested identity and evidence status
+  -> return accepted evidence to deterministic business logic
+~~~
+
+Inspect make_result and accept. The former validates the server-produced body before serialization. The latter validates both representations separately, rejects duplicate text keys, then checks agreement. A valid record with the wrong ID is rejected even if both representations agree. A missing value paired with AVAILABLE is also rejected. These last checks depend on the request and the meaning of the values, not only their types. A matching record can still be factually wrong; verify it against the authoritative source before accepting a business conclusion. Do not log raw rejected data or full schema-validation exceptions containing sensitive fields.
+
+**Predict before running:** would a numeric target, an error object containing a source value, two individually valid but different bodies, or a matching body for the wrong record pass? The only acceptable success is a complete or explicitly insufficient record for the requested identity, with agreeing representations and a consistent status.
+
+Download mcp_structured.py, mcp_wire.py and mcp_sdk_client.py from the same revision. In the Python 3.12 virtual environment from the preceding lab install the pinned versions: MCP 1.30.0 and [jsonschema 4.26.0](https://pypi.org/project/jsonschema/4.26.0/) (released 7 January 2026). Sources checked 4 December 2026 UTC. Python 3.11+ is needed for the async timeout in the optional SDK probe.
+
+~~~bash
+.venv/bin/python -m pip install mcp==1.30.0 jsonschema==4.26.0
+.venv/bin/python mcp_structured.py --self-test
+.venv/bin/python mcp_structured.py
+~~~
+
+On Windows use the same commands with the virtual environment's Scripts/python.exe. The first test command needs only jsonschema; the last command starts a real stdio child server and uses the SDK client. Its expected receipt contains the negotiated legacy revision, the discovered output schema, six known result rows and gate=true. No model or credentials are involved.
+
+Local observation on 4 December 2026 UTC, Python 3.13.5 with jsonschema 4.26.0: six unittest methods passed. Three valid results were accepted; eleven negative subcases were rejected, including five malformed schema instances, a disagreement, inconsistent error flag, duplicate text key, wrong record, contradictory status and absent compatibility block. Disabling the representation equality check caused one failing test and exit 1. Restoring it returned six passing methods. These are fixture results, not a completed SDK exchange. The new hosted SDK step is pending; the SDK is absent locally. The existing server remains a limited teaching implementation, not a conformance or security certification.
+
+**Break/fix:** change the compatibility text's target from 0 to 1 without changing the structured body. Confirm that both objects still pass the schema and the client rejects the disagreement. Remove the equality guard in a disposable copy, observe the failed test, then restore it. Acceptance: nonzero exit for the mutant and zero for the repaired checker.
+
+**Independent transfer:** design a quotation reader for a fictional procurement system. Return a currency and an integer amount in minor units, or a minimal denial. Write tests for two individually valid but conflicting amounts and a quotation belonging to another request. Acceptance: neither reaches the business calculation; a correct quotation does. Decide whether compatibility text is actually required for your clients.
+
+<details>
+<summary>Hints and reference reasoning — attempt the transfer first</summary>
+
+Start with two disjoint schema branches and forbid extra fields on each. A denied quotation must not contain an amount. Compare the parsed objects, not their whitespace or JSON key order. Keep the requested quotation ID outside the returned object and compare against it. A schema cannot establish that an amount is current or that the caller is entitled to see it. Re-check source authority at the server.
+
+</details>
+
+Explain in English why structural validity, representation agreement, business identity and authorization are four different properties. Prefer a single agreed representation in a controlled application when compatibility brings no benefit. A second representation adds parsing and validation cost and another place where confidential data could appear. The next step is verifying actual SDK behavior and the newer lifecycle; do not infer either from these local tests.
+
 A skill describes a reusable method, for example: identify the requested record, call the permitted reader, classify missing evidence, compare exact values in code, and escalate when no conclusion is justified. Repository instructions such as AGENTS.md can give coding agents conventions; they are not a universal skill format. A host decides how skills are discovered and loaded.
 
 Try a skill experiment with an approved host: use the same six cases with the skill disabled and enabled, log actual discovery and calls, and score evidence and denial behavior using module 3. A better explanation with the wrong record must still fail. If no host is available, write the procedure and evaluate a scripted planner, labeling it as such. Do not report a skill's effectiveness without running that comparison.
