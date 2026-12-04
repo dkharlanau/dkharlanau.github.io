@@ -51,9 +51,11 @@ def main():
     entries = read_json(args.corpus / 'ai/markdown-clusters.json')['entries']
     docs = [dict(id=e['source_file'], text=' '.join([e['title'], e['description'], *e['tags']])) for e in entries]
     concepts = read_json(args.corpus / HERE.parent.relative_to(HERE.parents[4]) / 'concepts.json')
-    smoke = {case['id']: {mode: rank(case['question'], docs, concepts, mode)[:3]
-                           for mode in ('lexical', 'vector', 'hybrid')}
-             for case in cases if case['id'] in ('idoc', 'compact', 'bike', 'process')}
+    probes = {c['id']: c['question'] for c in cases if c['id'] in ('idoc', 'compact', 'bike', 'process')}
+    if 'compact' in probes:
+        probes.update(compact_keywords='compact documentation', bike_keywords='bicycle repair')
+    smoke = {key: {mode: rank(question, docs, concepts, mode)[:3] for mode in ('lexical', 'vector', 'hybrid')}
+             for key, question in probes.items()}
     print(json.dumps(dict(revision=revision, inventory=Counter(s.kind for s in library.sources),
                           reader_sources=sum(s.eligible for s in library.sources), results=results,
                           teaching_smoke=smoke), indent=2))

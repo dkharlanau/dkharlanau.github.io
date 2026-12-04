@@ -31,7 +31,7 @@ At corpus revision `50969f2e`, the local index had 1,471 source entries. The 1,0
 
 ## Paired experiment
 
-We froze 11 English questions in [4d3f5189](https://github.com/dkharlanau/dkharlanau.github.io/commit/4d3f5189). The fixture names the mode, acceptable source paths and the words required in an accepted passage. Six development questions cover four supported requests and two negatives. Five held-out questions cover different families with three supported requests and two negatives. The split and labels are public and author-designed. We chose the default in [73ad499a](https://github.com/dkharlanau/dkharlanau.github.io/commit/73ad499a) before running the held-out families.
+We froze 11 English questions in [4d3f5189](https://github.com/dkharlanau/dkharlanau.github.io/commit/4d3f5189). The fixture names the mode, acceptable source paths and the words required in an accepted passage. Six development questions cover four supported requests and two negatives. Five held-out questions cover different families with three supported requests and two negatives. The split and labels are public and author-designed. Families represent tasks. The qRFC and installable-skill questions share queue vocabulary. We chose the default in [73ad499a](https://github.com/dkharlanau/dkharlanau.github.io/commit/73ad499a) before running the held-out families.
 
 A ranks by normalized token overlap with metadata. B adds the best body line's score, weighted by term rarity. Both select the same way among lines within a source. Both require a body match and at least 65% weighted query coverage across the chosen line and metadata to emit a candidate. Each mode ranks the same pool in both arms. A ranked result can fall below that threshold. The source metric checks the frozen path before abstention. Passage support additionally requires the top candidate to be accepted and its displayed line to match every frozen expression. These narrow checks measure source and excerpt availability. They do not grade a generated answer.
 
@@ -54,7 +54,7 @@ python3 labs/ai-ready/practice/retrieval-benchmark/library/evaluate.py "$corpus"
 
 ## Four smoke questions, two independent systems
 
-We ran the teaching ranker on all 1,062 Markdown titles, descriptions and tags. Its lexical and hybrid modes put the IDoc status diagnostics and AI-ready process documentation pages first. Both chose the Skill Hub research method for the compact study and an SAP supply-chain page for bicycle repair. For all four questions the toy vector's best score was zero. Its first item came from its path tie-break. The function always returns a ranking.
+We ran the teaching ranker on all 1,062 Markdown titles, descriptions and tags. Its lexical and hybrid modes put the IDoc status diagnostics and AI-ready process documentation pages first. Both chose the Skill Hub research method for the compact study and an SAP supply-chain page for bicycle repair. For all four questions the toy vector's best score was zero. Its first item came from its path tie-break. The function always returns a ranking. Two additional wording checks explain why a smoke result depends on the question. With just “compact documentation,” lexical and hybrid select the draft study first. With “bicycle repair,” they select SAP tax determination diagnostics. These keyword checks are outside the eleven scored questions.
 
 We separately built the parent revision with Jekyll and ran the same four questions in Chrome against the rendered search UI. The real visitor result counts and first destinations were:
 
