@@ -814,8 +814,8 @@
     {
       "id": "ai-agents",
       "label": "AI agents, MCP, and agent workflows",
-      "page_count": 147,
-      "indexable_count": 55,
+      "page_count": 146,
+      "indexable_count": 54,
       "retrieval_count": 19,
       "ready_count": 54,
       "urls": [
@@ -903,7 +903,6 @@
         "https://dkharlanau.github.io/datasets/view/ai-business-signals/aibs-017/",
         "https://dkharlanau.github.io/datasets/view/ams/ams-024/",
         "https://dkharlanau.github.io/datasets/view/ams/ams-039/",
-        "https://dkharlanau.github.io/",
         "https://dkharlanau.github.io/labs/ai-ready/agent-architecture/",
         "https://dkharlanau.github.io/labs/ai-ready/coding-agents/",
         "https://dkharlanau.github.io/labs/ai-ready/deep-dives/",
@@ -31306,16 +31305,15 @@
     {
       "source_file": "index.md",
       "canonical_url": "https://dkharlanau.github.io/",
-      "title": "Lead SAP Consultant | S/4HANA Logistics & Data | Dzmitryi Kharlanau",
-      "description": "SAP S/4HANA logistics, automotive JIT and data governance with Dzmitryi Kharlanau. Explore project work in ABAP, Python, integrations and AI agents.",
+      "title": "SAP Consultant & Systems Analyst | Applied AI | Dzmitryi Kharlanau",
+      "description": "SAP S/4HANA consulting and systems analysis across logistics, data and integration, with ABAP, Python and applied AI.",
       "content_type": "index.md",
       "section": "",
       "clusters": [
-        "ai-agents",
         "sap-integration",
         "sap-process-operations"
       ],
-      "primary_cluster": "ai-agents",
+      "primary_cluster": "sap-integration",
       "tags": [],
       "related_urls": [],
       "permalink": "/",
