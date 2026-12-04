@@ -1257,6 +1257,57 @@ Do not use this exact grader for open-ended explanations. A rubric, independent 
 
 Sources checked 3 December 2026 local time: [OpenAI evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) (living guidance) and [Python 3.13 JSON decoder](https://docs.python.org/3.13/library/json.html) (object_pairs_hook). The file schema, size limits and exit policy are course decisions.
 
+#### 3.8.5 When a holdout cannot be new
+
+A reviewer creates six new case IDs for the binary migration exercise, and the candidate passes all six. Is this evidence of generalization? Not necessarily. Each input field has just three valid values: missing, zero and one. There are only nine ordered input pairs. New IDs cannot create new input combinations.
+
+For this small, deterministic contract, review the business truth table separately from the implementation. Test every pair instead of sampling. Keep authorization and transport tests separate; nine pairs do not cover those layers.
+
+~~~python
+from itertools import product
+
+VALUES = (None, 0, 1)
+# Rows: source; columns: target. Order: missing, 0, 1.
+TABLE = (
+    ("INSUFFICIENT", "INSUFFICIENT", "INSUFFICIENT"),
+    ("INSUFFICIENT", "MATCH", "MISMATCH"),
+    ("INSUFFICIENT", "MISMATCH", "MATCH"),
+)
+
+
+def baseline(source, target):
+    if source is None or target is None:
+        return "INSUFFICIENT"
+    return "MATCH" if source == target else "MISMATCH"
+
+
+pairs = list(product(VALUES, repeat=2))
+failures = [
+    (s, t) for s, t in pairs
+    if baseline(s, t) != TABLE[VALUES.index(s)][VALUES.index(t)]
+]
+print(f"Covered {len(pairs)} pairs; disagreements: {failures}")
+raise SystemExit(1 if failures else 0)
+~~~
+
+Save this as label_audit.py in a scratch directory. Before running, predict the number of MATCH, MISMATCH and INSUFFICIENT cells. Run with Python 3.10+ (standard library only): `python3 label_audit.py` on macOS/Linux or `py -3 label_audit.py` on Windows.
+
+Observed on 4 December 2026 under Python 3.13.5: Covered 9 pairs; disagreements: [], exit 0. Changing the missing-value condition from or to and produced four disagreements, exit 1. This is an exhaustive check of a public toy rule, not a model run or an independent human review. The table is an explicit reference, but a shared misunderstanding of the business rule can still affect both implementations.
+
+**Break/fix:** make that mutation in a scratch copy. Identify which four input pairs fail and restore the original rule. Next, change one reference cell without changing the baseline. The audit should detect a disagreement, but it cannot tell you whether the implementation or the reference is wrong. Ask the rule owner to settle that question before release.
+
+**Independent transfer:** for an invoice quantity classifier, introduce a separate ambiguous free-text explanation task after the exact comparison. Enumerate the finite exact rules where practical, but keep reviewer-owned explanation examples outside the candidate directory. Freeze the prompt and rubric before collection; use genuinely different scenarios, not renamed IDs. Do not send the exact comparison to a model merely to create an AI evaluation.
+
+<details>
+<summary>Hints, solution and acceptance criteria — after attempting</summary>
+
+<p>The table contains two MATCH, two MISMATCH and five INSUFFICIENT cells. The mutation fails exactly when one value is missing. Acceptance: nine unique ordered pairs, no disagreement in the repaired run, nonzero exit for each mutation, and an English explanation of why exhaustive rule coverage does not establish language generalization. Tomorrow, repeat with three valid numeric values plus missing and predict the new number of pairs before running.</p>
+
+</details>
+
+Sources checked 4 December 2026: [Python 3.13 itertools.product](https://docs.python.org/3.13/library/itertools.html#itertools.product) (Cartesian product) and [OpenAI evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) (task-specific evaluation guidance). The finite input domain and reference table are course-specific decisions.
+
+
 ### Read more
 
 - [System boundaries](/labs/ai-ready/system-boundaries/)
