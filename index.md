@@ -11,13 +11,13 @@ last_modified_at: 2026-12-03
 sections: [home-focus]
 expertise_groups:
   - name: SAP logistics
-    tags: [SAP S/4HANA, SAP SD, SAP MM, SAP PP, SAP LE, Automotive JIT, Order-to-cash, Batch management]
+    tags: [SAP S/4HANA, SAP SD, SAP MM, SAP PP, SAP LE, Procure-to-pay, Order-to-cash, Supply chain, Warehouse operations, Automotive JIT, Batch management]
   - name: Data & integration
-    tags: [SAP MDG, Data governance, Data quality, Data migration, IDoc, OData, Event-driven architecture]
+    tags: [SAP MDG, Master data, Data governance, Data quality, Data migration, SAP integration, IDoc, OData, Event-driven architecture]
   - name: Development
     tags: [ABAP, Python, SAP BTP, Process automation]
   - name: AI & architecture
-    tags: [SAP solution architecture, SAP Joule, Joule Studio, Business AI, AI agent architecture, AI agents, OpenAI, OpenAI Codex]
+    tags: [SAP solution architecture, SAP Joule, Joule Studio, AI engineering, Business AI, AI agent architecture, AI agents, OpenAI, OpenAI Codex]
 # Additional search terms for the same experience.
 expertise:
   - SAP logistics
