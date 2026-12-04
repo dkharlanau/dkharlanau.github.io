@@ -5,7 +5,7 @@
   "summary": {
     "enabled": 180,
     "excluded": 71,
-    "deferred": 755
+    "deferred": 757
   },
   "entries": [
     {
@@ -9796,6 +9796,30 @@
       "verified": false,
       "status": "needs_verification",
       "title": "Documentation Contract Study: method and reproduction",
+      "expert_domain": "",
+      "decision": "deferred",
+      "reason": "Not promoted until human verification and indexability requirements are met."
+    },
+    {
+      "source_file": "research/recommendations/index.md",
+      "content_type": "research",
+      "canonical_url": "https://dkharlanau.github.io/research/recommendations/",
+      "indexable": false,
+      "verified": false,
+      "status": "needs_verification",
+      "title": "Independent Recommendations — SAP, Enterprise Architecture, and AI",
+      "expert_domain": "",
+      "decision": "deferred",
+      "reason": "Not promoted until human verification and indexability requirements are met."
+    },
+    {
+      "source_file": "research/recommendations/crm-strategy-buy-build-augment.md",
+      "content_type": "research",
+      "canonical_url": "https://dkharlanau.github.io/research/recommendations/crm-strategy-buy-build-augment/",
+      "indexable": false,
+      "verified": false,
+      "status": "needs_verification",
+      "title": "CRM Strategy in 2026: Buy, Build, or Augment?",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
