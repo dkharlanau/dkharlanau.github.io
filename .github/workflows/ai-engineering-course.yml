@@ -64,6 +64,11 @@ jobs:
           python evidence_coverage.py --self-test 2>&1 | tee "$RUNNER_TEMP/course-evidence/coverage-tests.log"
           python evidence_coverage.py > "$RUNNER_TEMP/course-evidence/coverage-report.json"
 
+      - name: Test native Responses envelope without a provider key
+        run: |
+          python responses_probe.py --self-test 2>&1 | tee "$RUNNER_TEMP/course-evidence/responses-tests.log"
+          python responses_probe.py --fixture > "$RUNNER_TEMP/course-evidence/responses-fixture.json"
+
       - name: Run the complete offline course
         run: python check_course.py --timeout 60 > "$RUNNER_TEMP/course-evidence/course-report.json"
 
