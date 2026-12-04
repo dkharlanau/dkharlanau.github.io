@@ -63,6 +63,32 @@ The separate [Knowledge Publication Contract job](https://github.com/dkharlanau/
 
 At inspection, main 2d703a4 was one commit ahead of the merge base, with no changed course source files but an overlapping generated markdown-clusters.json change. Do not replace that generated inventory with either branch's stale copy. Regenerate on a full integration checkout. Local git ls-remote still fails DNS. P0 remains the publication contract and current-base integration; P1 remains separate-custody language evaluation and authorized native inference. No new learner mastery evidence.
 
+## Weekly source check — MCP, 4 December 2026
+
+The [MCP maintainers' release guidance, 11 November 2026](https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/) targets 30 March 2027 for the next specification. This is a plan, not an available protocol revision. Keep the observed 2025-11-25 and 2026-07-28 lab paths and SDK pins. The [Skills extension beta](https://skills.extensions.modelcontextprotocol.io/specification/beta/skills) (base 2026-07-28 or later; October beta confirmed in the [24 November maintainer update](https://blog.modelcontextprotocol.io/posts/mcp-turns-two/)) is an optional transport for Agent Skills, not a new local AGENTS.md format. The [10 November file-transfer proposal](https://blog.modelcontextprotocol.io/posts/exploring-file-uploads-and-downloads-in-mcp/) is still experimental. Do not implement its draft messages in the core course.
+
+**Module 05/08 review candidate — a matching hash is not permission.** A remote skill supplies a migration-check workflow, including a supporting script. The host reads a resource, but the script has changed since approval. The beta defines discovery via skills/list or skills/get, content reads through resources/read, and a host-controlled activation step. The file manifest binds approval to the content set; verification checks the byte length and SHA-256 digest. Even matching hashes cannot establish publisher trust when the same server supplies both the bytes and the manifest. Keep authorization and execution policy in the host. A read is not activation, and activation is not unrestricted tool permission.
+
+Observed source audit at a4239c7: mcp_wire.py is a teaching subset with tools capability only; mcp_modern_probe.py uses SDK 2.3.0 for list_tools and allowed/denied call_tool cases. Neither contains the Skills extension identifier or its list/get/directory methods. Prior stdio receipts therefore do not prove skill discovery or activation interoperability.
+
+**Reproduce the byte check.** With Python 3.10+ (macOS: python3; Windows: py -3), save the two supporting files from the beta specification's Worked Example (PDF processing), using UTF-8 and the stated final LF. Run the following from their directory:
+
+~~~python
+from hashlib import sha256
+from pathlib import Path
+
+for name, size in [("invoice.md", 29), ("purchase-order.md", 35)]:
+    raw = Path(name).read_bytes()
+    print(name, len(raw), sha256(raw).hexdigest())
+    assert len(raw) == size
+~~~
+
+Compare each digest with the corresponding manifest entry in that same example, not a different listing earlier in the specification. Actual local Python 3.13.5 replay on 4 December: both lengths (29 and 35) and both SHA-256 digests match. First comparison against a digest from a different illustrative listing failed; pairing the correct example and manifest resolved it. Converting LF to CRLF produced 33 and 39 bytes and two mismatched hashes; both original entries rejected. Computing fresh digests for the changed bytes makes new entries, not evidence of original approval. This is a local byte-level check, not an MCP execution or an extension conformance test.
+
+Predict before running: does changing line endings preserve approval? Break/fix: compare the changed bytes against the original manifest, then restore the exact bytes. Transfer: a supplier-invoice skill gains a new executable helper after review. Decide whether to load it, retain the original manifest and explain in English why a fresh digest cannot substitute for trust or permission. Hint: distinguish identity, byte integrity and authority. Solution: reject the changed file set under the old approval; establish the trusted origin, review the new version and separately enforce the execution policy. Acceptance: both original comparisons match, both line-ending mutations fail and the learner identifies who owns each decision.
+
+Decision: include this as an optional review candidate in the existing noindex register only. Defer a real Skills extension client/server lab until an independently tested compatible implementation is available; do not infer extension support from the base SDK version. The next practical gate is a raw discovery/read trace, manifest drift and host refusal test with separately retained approval evidence. Local SDK unavailable; no provider key, live extension call or independent language labels. Full checkout remains DNS-blocked. No new route, generator, publication metadata, or learner status change.
+
 ## Module 02 review candidate — ambiguous HTTP framing, 4 December 2026
 
 A provider-shaped response says HTTP 200 and contains a complete-looking JSON object. Two Content-Length headers disagree. The old adapter accepted the response as CANDIDATE, because the HTTP library selected a length and the resulting JSON parsed. A schema check cannot recover the missing framing guarantee.
