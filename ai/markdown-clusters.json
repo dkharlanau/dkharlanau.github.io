@@ -6,14 +6,14 @@
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1050,
+    "markdown_pages": 1051,
     "indexable_pages": 465,
     "reviewed_retrieval_pages": 251,
     "routing_pages": 7,
     "ready_pages": 458,
     "needs_metadata": 1,
     "needs_depth": 6,
-    "deferred_pages": 585
+    "deferred_pages": 586
   },
   "clusters": [
     {
@@ -1668,7 +1668,7 @@
     {
       "id": "research",
       "label": "Research and comparisons",
-      "page_count": 47,
+      "page_count": 48,
       "indexable_count": 0,
       "retrieval_count": 0,
       "ready_count": 0,
@@ -1678,6 +1678,7 @@
         "https://dkharlanau.github.io/research/executable-knowledge-architecture/",
         "https://dkharlanau.github.io/research/executable-knowledge-architecture/method/",
         "https://dkharlanau.github.io/research/",
+        "https://dkharlanau.github.io/research/notes/procurement-approvals/",
         "https://dkharlanau.github.io/research/recommendations/crm-strategy-buy-build-augment/",
         "https://dkharlanau.github.io/research/recommendations/"
       ]
@@ -42453,6 +42454,49 @@
           "Architecture decisions"
         ],
         "internal_link_count": 8,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "research/notes/procurement-approvals.md",
+      "canonical_url": "https://dkharlanau.github.io/research/notes/procurement-approvals/",
+      "title": "Procurement Approvals and Situation Handling",
+      "description": "A detailed guide to classic release, flexible workflow, Situation Handling and purchasing output.",
+      "content_type": "research",
+      "section": "notes",
+      "clusters": [
+        "research"
+      ],
+      "primary_cluster": "research",
+      "tags": [],
+      "related_urls": [],
+      "permalink": "/research/notes/procurement-approvals/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": false,
+        "substantive": true,
+        "body_characters": 10334,
+        "heading_count": 8,
+        "headings": [
+          "Approval, Situation Handling, and output solve different problems.",
+          "Approval",
+          "Situation Handling",
+          "Output",
+          "Classic release procedure: classification drives the approval strategy.",
+          "Flexible workflow: define conditions, steps, and approvers in Fiori.",
+          "Situation Handling: detect the exception, then route it to the right owner.",
+          "Approval diagnostic sequence."
+        ],
+        "internal_link_count": 1,
         "decision": "deferred",
         "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
         "indexable": false,
