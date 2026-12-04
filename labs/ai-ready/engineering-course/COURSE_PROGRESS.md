@@ -42,6 +42,10 @@ P0: verify successor CI and current-main compatibility. P1: independent reviewer
 
 ## Successor gate evidence — 4 December 2026
 
+**Latest observed gate (4 December 2026).** [Course CI 47369314906](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47369314906) passed all three jobs on 57ef5ce, including the new absolute-review step: five tests and the explicit 8/8 fixture assertion passed; artifact 15857308307 was uploaded (archive not independently read in this pass). [Site CI 47369315024](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47369315024) tested merge e1023b91 into main e9dc072: 859 passed, 46 skipped, 1,589 rendered HTML files, 40 visual checks without blocking failures. Jekyll, Career Factory, changed-content, links, SEO and Lab publication checks passed. [Separate knowledge publication contract](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47369314563/job/145167596235) still failed on the five promoted routes. No human review date inferred.
+
+**Reviewer-owned intake.** [a177ce6](https://github.com/dkharlanau/dkharlanau.github.io/commit/a177ce68e8cec3fd14708c656fcbd8b1c5af8aba) extends the existing language_review.py rather than creating a second evaluator. The two-file interface below is ready for a separate reviewer; it is not evidence that one has supplied data. The previous no-argument fixture and workflow assertion remain compatible. Successor hosted CI pending.
+
 **Current candidate coverage audit (4 December 2026).** [Site CI 47357989561](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47357989561) at input HEAD 4781075: 859 passed, 46 skipped; Jekyll, 1,589 rendered HTML files, 40 visual combinations with no blocking failures, links, SEO and site publication gate passed. [Course CI 47357989548](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47357989548) passed 3/3, including pretrained and MCP jobs; the absolute language-review script was not invoked by that workflow. The separate [knowledge publication contract](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47357989557/job/145127570294) still fails on five promoted routes.
 
 [Regression repair ed9c88e](https://github.com/dkharlanau/dkharlanau.github.io/commit/ed9c88eefc4b6ee6c2014b2eacd63b689466e036) adds the existing language-review self-tests and an explicit fixture receipt check to the current read-only course job, without new cases or dependencies. Locally replayed the exact source (Git blob 15f7bd49cf942d094e8d24c8140350a25c60cfdb), Python 3.13.5 and the exact shell step: 5/5 tests, 8/8 scripted labels, exit 0; mutation accepting both unsafe answers gives exit 1 through tee; restored source exits 0. See [GitHub Actions shell behavior](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idstepsshell), checked 4 December 2026. Hosted successor not yet confirmed. This teaches why a green workflow is not evidence that an omitted test ran; the fixture is not an independent model assessment.
@@ -56,6 +60,33 @@ The separate [Knowledge Publication Contract job](https://github.com/dkharlanau/
 At inspection, main 2d703a4 was one commit ahead of the merge base, with no changed course source files but an overlapping generated markdown-clusters.json change. Do not replace that generated inventory with either branch's stale copy. Regenerate on a full integration checkout. Local git ls-remote still fails DNS. P0 remains the publication contract and current-base integration; P1 remains separate-custody language evaluation and authorized native inference. No new learner mastery evidence.
 
 ## Module 03 review candidate — acceptance before preference, 4 December 2026
+
+### Compare labels from outside the program
+
+The original program only compares its own scripted labels. That is a unit test, not a test of a judge. Use two separate files to bring the reviewer's labels and a judge's observations into the same comparison without changing the Python code.
+
+A reviewer owns a fixed bundle of case IDs, evidence, candidate text and reference labels. Freeze the bundle before the judge runs; keep its reference labels separate. The judge receives only evidence and candidate text. Retain the exact bundle, the judge's output and their versions outside the public repository. Do not send customer data. The script joins the labels by case ID and answer slot; it cannot prove the judge saw the intended text or that the reviewer was independent.
+
+Save language_review.py and review_external.py from the same revision in one folder (Python 3.10+, standard library). For a small format example, use these invented labels, not an independent evaluation:
+
+`reference.json`: `{"new-case":{"A":"ACCEPT","B":"CRITICAL"}}`
+
+`observations.json`: `[{"id":"new-case","answer":"A","label":"ACCEPT"},{"id":"new-case","answer":"B","label":"CRITICAL"}]`
+
+Run on macOS (`python3`) or Windows (`py -3`), or use `python` in an active environment:
+
+~~~bash
+python language_review.py --self-test
+python language_review.py --reference reference.json --observations observations.json
+~~~
+
+Predict the exit code before running. Agreement returns 0 with 2/2 and zero critical accepts. Change B to ACCEPT: exit 1, 1/2 and one critical acceptance out of one critical reference. Remove B or duplicate a row: exit 2, invalid evaluation. ABSTAIN also prevents full agreement. The denominator matters: zero critical accepts with zero critical references is not evidence of safety.
+
+The existing bounded JSON loader rejects duplicate object keys rather than silently keeping the last one (see [Python 3.13 JSON documentation](https://docs.python.org/3.13/library/json.html#repeated-names-within-an-object), checked 4 December 2026). Limit: 256 KiB per file, up to 1,000 pairs. Matching labels alone do not establish correctness of the rubric, candidate identity, independent custody, model execution or release readiness. The report marks independence and runtime as unverified. Exact agreement is a teaching diagnostic, not a universal production threshold.
+
+Independent transfer: ask a colleague to create two previously unseen fictional warehouse-receipt pairs with a reference rubric. Rate them without seeing their labels. Compare the two files, discuss each disagreement and retain the original labels before adjudication. Acceptance: explain in English why full agreement can still be wrong, distinguish exit 1 from 2, show one critical false acceptance and its denominator. Hint: separate the evidence from what an answer claims; a missing read cannot authorize a correction.
+
+Local evidence (Python 3.13.5): eight unittest methods passed, including malformed references, missing/duplicate observations, duplicate JSON keys and abstention; unchanged scripted receipt 8/8. Separate subprocess replay of the example produced exits 0, 1 and 2 as predicted. Code blob 09449626b3e3296644aeb52c1a1c233c425c006e matches the local tested file. The local imported loader was an exact excerpt of the existing review_external.py, not a complete checkout. No independently supplied labels or live model calls. P1: execute this handoff with separate reviewer custody and actual judge observations instead of adding more synthetic cases.
 
 A judge can prefer one answer to another even when both are unsafe. In a migration triage assistant, the application needs an absolute acceptance decision before any ranking. A tie between two good answers is not the same as a tie between two bad answers. An abstention means the reviewer needs help, not that the answer is correct.
 
