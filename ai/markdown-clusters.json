@@ -42482,9 +42482,9 @@
         "title_present": true,
         "description_present": true,
         "permalink_present": true,
-        "h1_present": false,
+        "h1_present": true,
         "substantive": true,
-        "body_characters": 10334,
+        "body_characters": 10466,
         "heading_count": 8,
         "headings": [
           "Approval, Situation Handling, and output solve different problems.",
