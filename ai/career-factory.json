@@ -7,11 +7,11 @@
   "summary": {
     "skills": 43,
     "tracks": 6,
-    "lab_pages": 342,
-    "mapped": 150,
+    "lab_pages": 344,
+    "mapped": 152,
     "excluded": 3,
     "needs_decision": 189,
-    "decision_coverage_percent": 44.7
+    "decision_coverage_percent": 45.1
   },
   "track_stats": {
     "sales": {
@@ -4396,6 +4396,32 @@
         "integration-ownership",
         "integration-patterns",
         "lead-decision"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/enterprise-context/finance-logistics/controlling-fundamentals/index.md",
+      "route": "/labs/enterprise-context/finance-logistics/controlling-fundamentals/",
+      "title": "SAP Controlling Fundamentals: Costs, Orders, Production and Margin",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "logistics-p2p",
+        "logistics-production-quality",
+        "sales-o2c"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/enterprise-context/finance-logistics/financial-accounting-fundamentals/index.md",
+      "route": "/labs/enterprise-context/finance-logistics/financial-accounting-fundamentals/",
+      "title": "SAP Financial Accounting Fundamentals: Accounts Payable and Receivable",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "logistics-p2p",
+        "sales-credit",
+        "sales-o2c"
       ],
       "reason": ""
     },

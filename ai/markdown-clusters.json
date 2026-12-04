@@ -6,14 +6,14 @@
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1056,
+    "markdown_pages": 1058,
     "indexable_pages": 465,
     "reviewed_retrieval_pages": 251,
     "routing_pages": 7,
     "ready_pages": 458,
     "needs_metadata": 1,
     "needs_depth": 6,
-    "deferred_pages": 591
+    "deferred_pages": 593
   },
   "clusters": [
     {
@@ -268,7 +268,7 @@
     {
       "id": "sap-integration",
       "label": "SAP integration and interoperability",
-      "page_count": 252,
+      "page_count": 253,
       "indexable_count": 88,
       "retrieval_count": 70,
       "ready_count": 84,
@@ -432,6 +432,7 @@
         "https://dkharlanau.github.io/labs/business-ai/routing/",
         "https://dkharlanau.github.io/labs/enterprise-context/experience-platforms/",
         "https://dkharlanau.github.io/labs/enterprise-context/experience-platforms/sap-build-work-zone/",
+        "https://dkharlanau.github.io/labs/enterprise-context/finance-logistics/financial-accounting-fundamentals/",
         "https://dkharlanau.github.io/labs/enterprise-context/frameworks/",
         "https://dkharlanau.github.io/labs/enterprise-context/",
         "https://dkharlanau.github.io/labs/enterprise-context/integrations/api-management/",
@@ -663,7 +664,7 @@
     {
       "id": "sap-process-operations",
       "label": "SAP process and logistics operations",
-      "page_count": 142,
+      "page_count": 144,
       "indexable_count": 45,
       "retrieval_count": 35,
       "ready_count": 41,
@@ -765,6 +766,8 @@
         "https://dkharlanau.github.io/labs/assessment/start-here/",
         "https://dkharlanau.github.io/labs/enterprise-context/data-governance/",
         "https://dkharlanau.github.io/labs/enterprise-context/development/toolbox/abap-runtime-ui/",
+        "https://dkharlanau.github.io/labs/enterprise-context/finance-logistics/controlling-fundamentals/",
+        "https://dkharlanau.github.io/labs/enterprise-context/finance-logistics/financial-accounting-fundamentals/",
         "https://dkharlanau.github.io/labs/enterprise-context/finance-logistics/payments-banks-rejections/",
         "https://dkharlanau.github.io/labs/enterprise-context/",
         "https://dkharlanau.github.io/labs/enterprise-context/industries/",
@@ -11101,6 +11104,8 @@
       ],
       "related_urls": [
         "/labs/enterprise-context/finance-logistics/",
+        "/labs/enterprise-context/finance-logistics/controlling-fundamentals/",
+        "/labs/enterprise-context/finance-logistics/financial-accounting-fundamentals/",
         "/labs/enterprise-context/production/",
         "/labs/enterprise-context/procurement/",
         "/labs/enterprise-context/billing/",
@@ -11116,7 +11121,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 40726,
+        "body_characters": 41134,
         "heading_count": 16,
         "headings": [
           "Learning route",
@@ -11136,7 +11141,7 @@
           "Margin Analysis and CO-PA",
           "Margin Analysis asks a different question from FI-GL"
         ],
-        "internal_link_count": 9,
+        "internal_link_count": 11,
         "decision": "deferred",
         "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
         "indexable": false,
@@ -37024,6 +37029,127 @@
       }
     },
     {
+      "source_file": "labs/enterprise-context/finance-logistics/controlling-fundamentals/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/enterprise-context/finance-logistics/controlling-fundamentals/",
+      "title": "SAP Controlling Fundamentals: Costs, Orders, Production and Margin",
+      "description": "Learn SAP S/4HANA Controlling: cost centers, production orders, activity allocation, product costing, variances, Margin Analysis and SD/MM/PP links.",
+      "content_type": "labs",
+      "section": "enterprise-context",
+      "clusters": [
+        "sap-process-operations"
+      ],
+      "primary_cluster": "sap-process-operations",
+      "tags": [
+        "sap-s4hana",
+        "controlling",
+        "sap-co",
+        "cost-center",
+        "profit-center",
+        "production-order",
+        "product-costing",
+        "margin-analysis"
+      ],
+      "related_urls": [],
+      "permalink": "/labs/enterprise-context/finance-logistics/controlling-fundamentals/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 18071,
+        "heading_count": 14,
+        "headings": [
+          "Start with the difference between FI and CO",
+          "Seven objects you must not confuse",
+          "What happens to a cost as a product is made and sold?",
+          "Where did the €20 of machine time come from?",
+          "Planned cost, actual cost, standard cost and variance",
+          "The three important overlaps",
+          "Procurement (MM): purchasing price is not always production cost",
+          "Production (PP): a physical receipt is not an accounting close",
+          "Sales (SD): commercial price, inventory cost and cash are three different things",
+          "CO-PA / Margin Analysis: whose profitability?",
+          "A practical design and diagnostic checklist",
+          "Check your understanding",
+          "45-second explanation (B2 English)",
+          "SAP sources and further learning"
+        ],
+        "internal_link_count": 13,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/enterprise-context/finance-logistics/financial-accounting-fundamentals/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/enterprise-context/finance-logistics/financial-accounting-fundamentals/",
+      "title": "SAP Financial Accounting Fundamentals: Accounts Payable and Receivable",
+      "description": "Learn SAP S/4HANA Financial Accounting: debit and credit, AP/AR, GR/IR, invoice clearing, payments, bank statements, and SD/MM integration.",
+      "content_type": "labs",
+      "section": "enterprise-context",
+      "clusters": [
+        "sap-integration",
+        "sap-process-operations"
+      ],
+      "primary_cluster": "sap-integration",
+      "tags": [
+        "sap-s4hana",
+        "financial-accounting",
+        "accounts-payable",
+        "accounts-receivable",
+        "fi-ap",
+        "fi-ar",
+        "gr-ir",
+        "cash-management",
+        "clearing",
+        "credit-management"
+      ],
+      "related_urls": [],
+      "permalink": "/labs/enterprise-context/finance-logistics/financial-accounting-fundamentals/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 21567,
+        "heading_count": 16,
+        "headings": [
+          "First, understand five everyday accounting words",
+          "Debit and credit without memorizing complicated rules",
+          "The two opposite sides: AP and AR",
+          "AP explained: we buy first, pay later",
+          "Why an approved purchase order is not a supplier payable",
+          "How an outgoing payment actually reaches a bank",
+          "AR explained: we sell first, collect later",
+          "Open items and clearing: the key AR concept",
+          "What if the customer does not pay?",
+          "Taxes: why the invoice amount is not always revenue or expense",
+          "AP vs AR: the differences an architect must know",
+          "A boundary that is easy to miss: FI-AR is not FI-CA",
+          "How Finance connects back to Controlling",
+          "Four failure scenarios worth practicing",
+          "A simple period-end review",
+          "Check your understanding"
+        ],
+        "internal_link_count": 12,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
       "source_file": "labs/enterprise-context/finance-logistics/payments-banks-rejections/index.md",
       "canonical_url": "https://dkharlanau.github.io/labs/enterprise-context/finance-logistics/payments-banks-rejections/",
       "title": "Payments, Banks and Rejections — SAP S/4HANA Lead Lab",
@@ -37058,7 +37184,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 12465,
+        "body_characters": 12658,
         "heading_count": 16,
         "headings": [
           "Start by naming the subledger model.",
@@ -37078,7 +37204,7 @@
           "Bank fee",
           "Payment initiation can deliberately happen before open-item clearing."
         ],
-        "internal_link_count": 4,
+        "internal_link_count": 5,
         "decision": "deferred",
         "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
         "indexable": false,
