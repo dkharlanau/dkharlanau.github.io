@@ -831,7 +831,7 @@ python3 -m venv .venv-modern
 
 On Windows, use py -3.12 -m venv .venv-modern, followed by .venv-modern\Scripts\python.exe for each subsequent command.
 
-Predict the following outcomes before execution. These are **acceptance criteria, not observed SDK results**. The local policy and receipt-grader tests passed on Python 3.13.5 (four test methods); the SDK itself could not be installed in the editorial environment. The candidate CI step uses the published wheel checksum and retains the dependency list and report.
+Predict the following outcomes before execution. The table is the acceptance contract; the observed result is recorded separately below. The local policy and receipt-grader tests passed on Python 3.13.5 (four test methods). The SDK was unavailable locally, so the isolated CI job installed the pinned wheel, checked its published checksum and retained its dependency list and report.
 
 | Server | Client mode | Expected version | Expected read 100 / 500 |
 | --- | --- | --- | --- |
@@ -840,6 +840,12 @@ Predict the following outcomes before execution. These are **acceptance criteria
 | Legacy teaching server | auto | 2025-11-25 | evidence / denied |
 
 The successful report must have three rows and gate=true. A missing row, wrong version, changed record, exposed structured data on denial or generic crash instead of the expected denial fails the grader. The exact error text is a local regression contract, not an MCP requirement; the SDK's [handling errors guide](https://py.sdk.modelcontextprotocol.io/servers/handling-errors/) explains the difference between a deliberate ToolError and an unexpected exception. The probe uses normalized SDK properties, not a raw frame capture. It does not certify the complete server, authenticate identities, or test HTTP.
+
+**Observed run (4 December 2026).** The [hosted CI job](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47292551666/job/144904180981) executed the three stdio paths at revision [5c692e1](https://github.com/dkharlanau/dkharlanau.github.io/commit/5c692e1a965148379e665b3a5f2b823482d00069) with SDK 2.3.0. All three reported the expected version, one read-only tool, the exact allowed record and an explicit denial with no structured data. An independent check of artifact 15820278109 verified the ZIP SHA-256, revision and each row against literal expectations, without using the probe's grader. All three rows passed; the report contains normalized SDK values, not the raw request sequence. It supports compatibility for these paths, not every MCP implementation.
+
+Notice that the allowed result is identical in every row. The observed protocol version is what distinguishes the fallback case. If a new feature requires modern MCP, a legacy result may be correct for this read yet unsuitable for the next operation. Check the required capability before proceeding. The observed denial establishes the fixture's fixed scope behavior, not authenticated authorization or the absence of all possible side channels. The dependency list is a record of this run, not a complete dependency lock.
+
+**Review exercise:** download the evidence from the run while the artifact is retained. Compare its revision and SHA-256 with the CI metadata, then write a separate three-row check using the table above. Do not trust gate=true alone. Acceptance: reject a missing row, an unexpected version and a successful forbidden read. If the artifact expires, run the pinned lab again and record the new revision and dependency list rather than claiming that a fresh run reproduces the old archive byte for byte.
 
 **Break/fix:** change the expected version for the legacy-auto row to modern in a disposable test result. The grader must reject it even when the returned business record is unchanged. Then remove the scope check in the modern server, predict which row will fail, and restore it. Do not claim the SDK experiment passed unless the actual three-row run passes.
 
