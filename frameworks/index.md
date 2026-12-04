@@ -32,6 +32,7 @@ tags:
       <li><a href="/ddd/" data-open-same-tab="true"><strong>Decision Design</strong><small>Record the options, constraints and trade-offs behind an architecture decision.</small></a></li>
       <li><a href="/reusable-data-procedures/" data-open-same-tab="true"><strong>Reusable Data Procedures</strong><small>Make a recurring mapping or validation job repeatable, from source files to checked output.</small></a></li>
       <li><a href="/frameworks/meddpicc/" data-open-same-tab="true"><strong>Opportunity Qualification</strong><small>Use MEDDPICC to check the business need, decision process and stakeholders behind an opportunity.</small></a></li>
+      <li><a href="/frameworks/living-documentation/" data-open-same-tab="true"><strong>Living Documentation Contract</strong><small>Connect practical documentation with examples, evidence and checks for change.</small></a></li>
       <li><a href="/labs/templates/" data-open-same-tab="true"><strong>Operational Protocols</strong><small>Templates for root-cause analysis, incident response, cutover and hypercare.</small></a></li>
     </ul>
   </section>
