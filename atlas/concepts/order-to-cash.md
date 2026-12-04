@@ -5,7 +5,9 @@ title: "SAP Order-to-Cash Process"
 description: "A source-backed explanation of the SAP order-to-cash process from sales order and ATP through delivery, billing, accounting, and clearing."
 permalink: /atlas/concepts/order-to-cash/
 last_modified_at: 2026-11-17
+schema_updated_at: 2026-12-04
 atlas_section: concepts
+primary_entity: sap-sales
 domain: Business operations
 subdomain: Sales fulfillment
 concept_type: business process

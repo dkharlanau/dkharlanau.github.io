@@ -1,6 +1,7 @@
 import html
 import json
 import re
+import xml.etree.ElementTree as ET
 from datetime import datetime
 from html.parser import HTMLParser
 from pathlib import Path
@@ -165,6 +166,7 @@ def test_public_author_metadata_and_evidence_agree_across_surfaces():
         article_id = f"{origin}{route}#article"
         article = next(node for node in nodes(route) if node.get("@id") == article_id)
         assert article["author"]["@id"] == identity["entity_id"], route
+        assert article["about"]["@id"] == origin + registry[key]["id"], route
         html = (site / route.strip("/") / "index.html").read_text(encoding="utf-8")
         robots = ROBOTS_RE.search(html)
         assert robots and "noindex" not in robots.group(1).lower(), route
@@ -191,6 +193,46 @@ def test_public_author_metadata_and_evidence_agree_across_surfaces():
     homepage_site = next(node for node in nodes("/") if node.get("@type") == "WebSite")
     for field in ("@id", "url", "name", "description", "publisher", "about", "hasPart"):
         assert exported_site[field] == homepage_site[field], field
+
+
+def test_publication_list_matches_the_public_register():
+    site = _require_site()
+    path = Path("publications/index.html")
+    nodes = _jsonld_blocks((site / path).read_text(encoding="utf-8"), path)
+    page = next(node for node in nodes if node.get("@type") == "WebPage")
+    publication_list = next(node for node in nodes if node.get("@type") == "ItemList")
+    records = yaml.safe_load((REPO_ROOT / "_data/publications.yml").read_text(encoding="utf-8"))["items"]
+    identity = yaml.safe_load((REPO_ROOT / "_data/identity.yml").read_text(encoding="utf-8"))
+
+    assert publication_list["mainEntityOfPage"]["@id"] == page["@id"]
+    assert publication_list["numberOfItems"] == len(records)
+    for position, (entry, record) in enumerate(zip(publication_list["itemListElement"], records, strict=True), 1):
+        work = entry["item"]
+        assert entry["@type"] == "ListItem" and entry["position"] == position
+        assert work["@type"] == "CreativeWork"
+        assert work["name"] == record["name"]
+        assert work["url"] == record["url"].split("?trackingId=", 1)[0]
+        assert work["author"]["@id"] == identity["entity_id"]
+        if record.get("published"):
+            assert work["datePublished"] == str(record["published"])
+        else:
+            assert "datePublished" not in work
+
+
+def test_profile_sitemap_date_includes_schema_updates():
+    site = _require_site()
+    path = Path("about/index.html")
+    nodes = _jsonld_blocks((site / path).read_text(encoding="utf-8"), path)
+    profile = next(node for node in nodes if node.get("@type") == "ProfilePage")
+    metadata = yaml.safe_load((REPO_ROOT / "about.md").read_text(encoding="utf-8").split("---", 2)[1])
+    modified = datetime.fromisoformat(profile["dateModified"]).date()
+    sitemap = ET.parse(site / "sitemap-pages.xml")
+    entries = sitemap.findall("{*}url")
+    entry = next(item for item in entries if item.findtext("{*}loc") == profile["url"])
+    sitemap_modified = datetime.fromisoformat(entry.findtext("{*}lastmod")).date()
+
+    assert modified >= metadata["schema_updated_at"]
+    assert sitemap_modified == modified
 
 
 def test_intent_starting_points_use_real_rendered_resources():

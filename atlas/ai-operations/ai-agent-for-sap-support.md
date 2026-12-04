@@ -5,6 +5,7 @@ title: "AI Agent for SAP Support"
 description: "A practical architecture for AI-assisted SAP support with retrieval, evidence, tools, approvals, and clear action boundaries."
 permalink: /atlas/ai-operations/ai-agent-for-sap-support/
 atlas_section: ai-operations
+primary_entity: ai-architecture
 domain: AI-assisted operations
 subdomain: SAP AMS support
 concept_type: operating pattern
@@ -27,6 +28,7 @@ expert_context:
     - /atlas/automation/operational-memory-for-sap-ams/
 last_reviewed: 2026-05-06
 last_modified_at: 2026-11-18
+schema_updated_at: 2026-12-04
 author: Dzmitryi Kharlanau
 source_links:
   - title: "SAP: Preparing Data Using the Vector API"

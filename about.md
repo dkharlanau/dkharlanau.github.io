@@ -7,6 +7,7 @@ permalink: /about/
 last_modified_at: 2026-12-03
 content_updated_at: 2026-12-03
 schema_updated_at: 2026-12-04
+significant_lastmod: 2026-12-04
 last_reviewed: 2026-10-05
 profile_page: true
 professional_record: true

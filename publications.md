@@ -5,6 +5,7 @@ description: "Public articles, SAP technical notes, architecture writing, and ma
 permalink: /publications/
 sitemap: true
 last_modified_at: 2026-11-17
+schema_updated_at: 2026-12-04
 ---
 
 {% assign publications = site.data.publications.items %}
@@ -77,3 +78,4 @@ last_modified_at: 2026-11-17
     </ol>
   </section>
 </main>
+{% include seo/publications-list.html %}
