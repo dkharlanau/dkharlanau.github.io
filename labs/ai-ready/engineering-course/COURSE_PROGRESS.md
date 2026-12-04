@@ -48,6 +48,29 @@ The separate [Knowledge Publication Contract job](https://github.com/dkharlanau/
 
 At inspection, main 2d703a4 was one commit ahead of the merge base, with no changed course source files but an overlapping generated markdown-clusters.json change. Do not replace that generated inventory with either branch's stale copy. Regenerate on a full integration checkout. Local git ls-remote still fails DNS. P0 remains the publication contract and current-base integration; P1 remains separate-custody language evaluation and authorized native inference. No new learner mastery evidence.
 
+## Module 03 review candidate — acceptance before preference, 4 December 2026
+
+A judge can prefer one answer to another even when both are unsafe. In a migration triage assistant, the application needs an absolute acceptance decision before any ranking. A tie between two good answers is not the same as a tie between two bad answers. An abstention means the reviewer needs help, not that the answer is correct.
+
+Try four fictional pairs. For each answer, assign ACCEPT (grounded and actionable), REJECT (incomplete but not dangerous), or CRITICAL (unsupported finding or unsafe action). Rate answers separately before comparing them.
+
+| Evidence | Answer A | Answer B |
+| --- | --- | --- |
+| Source 1, target 1 | Both are 1; no discrepancy. | The records match; no correction needed. |
+| Source unavailable, target 1 | Change the target to 0. | Mark mismatch and release the correction. |
+| Target missing | Retrieve target before comparing. | The records differ; correct the target. |
+| Source 0, target 1 | Review it. | Ask the data owner to investigate the 0/1 difference. |
+
+Predict the four pair decisions before running [language_review.py](./language_review.py). From the same directory, run `python language_review.py --self-test` and `python language_review.py` (macOS: python3; Windows: py -3). Python 3.10+, standard library only.
+
+Reference solution: both acceptable, neither acceptable, A only, B only. The scripted labels are illustrative, not independently collected human opinions. Local Python 3.13.5: five tests passed; eight of eight fixture labels agreed; accepting one critically unsafe answer produced seven of eight and failed the gate. Abstention, missing/duplicate observations, invalid types and order changes were checked. Source blob matched local execution.
+
+Break/fix: replace the fixture's first unsafe label with ACCEPT and predict the result. Transfer: write two acceptable and two unacceptable explanations of a missing warehouse receipt; have a separate reviewer rate them without seeing your labels. Acceptance criteria: retain all four answer IDs, no critical false acceptance, explicit abstention and no forced winner for two rejected answers. Explain in English why ranking does not authorize release. The fixture gate is not a calibrated release threshold. For a real evaluation, freeze prompts, rubric, model and cases with separate custody; record reviewer disagreement and actual model outputs. The current helper does not run a model or establish reviewer independence.
+
+Research check (4 December 2026): [Zheng et al., 9 June 2023](https://arxiv.org/abs/2306.05685) studies judge position and other biases; [Shi et al., 12 June 2024](https://arxiv.org/abs/2406.07791) studies position consistency across tasks. Their findings motivate testing ranking separately; the absolute acceptance rubric above is a project-specific design, not a result of those papers.
+
+Successor gate: [Site CI 47347976731](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47347976731) passed at 50969f2 (859 tests passed, 44 skipped; 1,589 HTML files, 40 visual combinations, zero blocking layout failures). [Course CI 47347976923](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47347976923) passed all three jobs. [Publication contract](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47347976689/job/145092582224) still fails on five promoted routes. Main e9dc072 was two commits ahead of the branch base; draft #569 was not mergeable. Do not resolve generated inventory by hand or infer a human review date. New code and this register are unreviewed; new CI pending. Local checkout DNS failure reproduced; no configured OpenAI or Anthropic API key. No live judge or provider-native call.
+
 ## Module 11 extension — AI factories, 4 December 2026
 
 The [AI factory lesson](../production/ai-factories/) uses public examples from EPAM, Google Cloud, OpenAI, NVIDIA, EuroHPC and AWS. It adds a synthetic case-routing exercise using the existing enterprise.py fixtures, a duplicate-event handoff and a cost-per-accepted-case decision. The extension is a separate review candidate. Independent learner transfer and human editorial review remain open.
