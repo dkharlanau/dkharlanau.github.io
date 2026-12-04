@@ -1,0 +1,223 @@
+name: AI Engineering Course Regression
+
+on:
+  pull_request:
+    paths:
+      - 'labs/ai-ready/engineering-course/**'
+      - '.github/workflows/ai-engineering-course.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  offline-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+      COURSE_HEAD: ${{ github.event.pull_request.head.sha }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: labs/ai-ready/engineering-course
+    steps:
+      - name: Checkout exact course candidate
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Record revision
+        run: |
+          mkdir -p "$RUNNER_TEMP/course-evidence"
+          git rev-parse HEAD > "$RUNNER_TEMP/course-evidence/revision.txt"
+          test "$(cat "$RUNNER_TEMP/course-evidence/revision.txt")" = "$COURSE_HEAD"
+
+      - name: Test the regression checker
+        run: python check_course.py --self-test 2>&1 | tee "$RUNNER_TEMP/course-evidence/checker.log"
+
+      - name: Check cancellation receipt replay and order
+        run: |
+          python cancellation_receipt.py -v 2>&1 | tee "$RUNNER_TEMP/course-evidence/cancellation-tests.log"
+          python cancellation_order_eval.py > "$RUNNER_TEMP/course-evidence/cancellation-order-report.json"
+
+      - name: Test independent pretrained receipt auditor
+        run: python audit_pretrained_eval.py --self-test 2>&1 | tee "$RUNNER_TEMP/course-evidence/eval-audit-tests.log"
+
+      - name: Audit public evaluation split overlap
+        run: |
+          python split_audit.py --self-test 2>&1 | tee "$RUNNER_TEMP/course-evidence/split-tests.log"
+          python split_audit.py --dataset eval_cases.json > "$RUNNER_TEMP/course-evidence/split-report.json"
+
+      - name: Test frozen evaluation receipt
+        run: |
+          python freeze_eval.py --self-test 2>&1 | tee "$RUNNER_TEMP/course-evidence/freeze-tests.log"
+          python freeze_eval.py > "$RUNNER_TEMP/course-evidence/freeze-report.json"
+
+      - name: Test reviewer-side external evaluation
+        run: python review_external.py --self-test 2>&1 | tee "$RUNNER_TEMP/course-evidence/external-review-tests.log"
+
+      - name: Measure multi-passage retrieval and packing
+        run: |
+          python evidence_coverage.py --self-test 2>&1 | tee "$RUNNER_TEMP/course-evidence/coverage-tests.log"
+          python evidence_coverage.py > "$RUNNER_TEMP/course-evidence/coverage-report.json"
+
+      - name: Test native Responses envelope without a provider key
+        run: |
+          python responses_probe.py --self-test 2>&1 | tee "$RUNNER_TEMP/course-evidence/responses-tests.log"
+          python responses_probe.py --fixture > "$RUNNER_TEMP/course-evidence/responses-fixture.json"
+
+      - name: Test the native receipt-to-business boundary
+        run: |
+          python responses_integration.py --self-test 2>&1 | tee "$RUNNER_TEMP/course-evidence/responses-integration-tests.log"
+          python responses_integration.py > "$RUNNER_TEMP/course-evidence/responses-integration-report.json"
+
+      - name: Run the complete offline course
+        run: python check_course.py --timeout 60 > "$RUNNER_TEMP/course-evidence/course-report.json"
+
+      - name: Retain evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: course-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/course-evidence/
+          if-no-files-found: error
+          retention-days: 7
+
+  legacy-mcp-interoperability:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+      COURSE_HEAD: ${{ github.event.pull_request.head.sha }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: labs/ai-ready/engineering-course
+    steps:
+      - name: Checkout exact course candidate
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Record revision and test independent result checks
+        run: |
+          mkdir -p "$RUNNER_TEMP/mcp-evidence"
+          git rev-parse HEAD > "$RUNNER_TEMP/mcp-evidence/revision.txt"
+          test "$(cat "$RUNNER_TEMP/mcp-evidence/revision.txt")" = "$COURSE_HEAD"
+          python mcp_sdk_client.py --self-test 2>&1 | tee "$RUNNER_TEMP/mcp-evidence/checker.log"
+      - name: Install pinned legacy SDK
+        run: |
+          mkdir -p "$RUNNER_TEMP/mcp-wheel"
+          python -m pip download --only-binary=:all: --no-deps --dest "$RUNNER_TEMP/mcp-wheel" 'mcp==1.30.0'
+          cd "$RUNNER_TEMP/mcp-wheel"
+          echo "666edb5009503e1047c9d60346a756f94b261f05cc2625f23d41c728ffc484d0  mcp-1.30.0-py3-none-any.whl" | sha256sum -c -
+          python -m pip install --only-binary=:all: ./mcp-1.30.0-py3-none-any.whl
+          python -m pip freeze > "$RUNNER_TEMP/mcp-evidence/dependencies.txt"
+      - name: Probe legacy stdio server with official SDK
+        run: timeout 60s python mcp_sdk_client.py > "$RUNNER_TEMP/mcp-evidence/sdk-report.json"
+      - name: Test SDK server policy and reverse stdio exchange
+        run: |
+          python mcp_sdk_server.py --self-test 2>&1 | tee "$RUNNER_TEMP/mcp-evidence/server-tests.log"
+          timeout 60s python mcp_sdk_server.py > "$RUNNER_TEMP/mcp-evidence/reverse-report.json"
+      - name: Validate structured result contract and probe SDK
+        run: |
+          python -m pip install --only-binary=:all: jsonschema==4.26.0
+          python -m pip freeze > "$RUNNER_TEMP/mcp-evidence/dependencies.txt"
+          python mcp_structured.py --self-test 2>&1 | tee "$RUNNER_TEMP/mcp-evidence/structured-tests.log"
+          timeout 60s python mcp_structured.py > "$RUNNER_TEMP/mcp-evidence/structured-report.json"
+      - name: Probe modern and legacy compatibility in isolated SDK v2 environment
+        run: |
+          python mcp_modern_probe.py --self-test 2>&1 | tee "$RUNNER_TEMP/mcp-evidence/modern-tests.log"
+          python -m venv "$RUNNER_TEMP/modern-mcp"
+          modern="$RUNNER_TEMP/modern-mcp/bin/python"
+          mkdir -p "$RUNNER_TEMP/modern-wheel"
+          "$modern" -m pip download --only-binary=:all: --no-deps --dest "$RUNNER_TEMP/modern-wheel" 'mcp==2.3.0'
+          (cd "$RUNNER_TEMP/modern-wheel" && echo "dd0c44c089d16453e8ae31a3877a0054d7a2314caaa81f5e0541b9b1734b2377  mcp-2.3.0-py3-none-any.whl" | sha256sum -c -)
+          "$modern" -m pip install --only-binary=:all: "$RUNNER_TEMP/modern-wheel/mcp-2.3.0-py3-none-any.whl"
+          "$modern" -m pip freeze > "$RUNNER_TEMP/mcp-evidence/modern-dependencies.txt"
+          timeout 60s "$modern" mcp_modern_probe.py > "$RUNNER_TEMP/mcp-evidence/modern-report.json"
+      - name: Retain interoperability evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mcp-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mcp-evidence/
+          if-no-files-found: error
+          retention-days: 7
+
+  pretrained-cpu-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+      COURSE_HEAD: ${{ github.event.pull_request.head.sha }}
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    defaults:
+      run:
+        shell: bash
+        working-directory: labs/ai-ready/engineering-course
+    steps:
+      - name: Checkout exact course candidate
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Record revision
+        run: |
+          mkdir -p "$RUNNER_TEMP/pretrained-evidence"
+          git rev-parse HEAD > "$RUNNER_TEMP/pretrained-evidence/revision.txt"
+          test "$(cat "$RUNNER_TEMP/pretrained-evidence/revision.txt")" = "$COURSE_HEAD"
+      - name: Install fixed top-level CPU dependencies
+        run: |
+          python -m pip install --only-binary=:all: torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --only-binary=:all: transformers==4.57.4
+          python -m pip freeze > "$RUNNER_TEMP/pretrained-evidence/dependencies.txt"
+      - name: Test the probe with local fixtures
+        run: python pretrained_probe.py --self-test 2>&1 | tee "$RUNNER_TEMP/pretrained-evidence/checker.log"
+      - name: Run bounded pretrained inference
+        run: timeout 300s python pretrained_probe.py > "$RUNNER_TEMP/pretrained-evidence/report.json"
+      - name: Test public diagnostic grader
+        run: python pretrained_eval.py --self-test 2>&1 | tee "$RUNNER_TEMP/pretrained-evidence/eval-tests.log"
+      - name: Run paired public diagnostic on the pretrained model
+        run: timeout 180s python pretrained_eval.py > "$RUNNER_TEMP/pretrained-evidence/eval-report.json"
+      - name: Audit paired diagnostic receipt independently
+        run: python audit_pretrained_eval.py --report "$RUNNER_TEMP/pretrained-evidence/eval-report.json" > "$RUNNER_TEMP/pretrained-evidence/eval-audit-report.json"
+      - name: Test loopback token-event contract
+        run: python pretrained_http.py --self-test 2>&1 | tee "$RUNNER_TEMP/pretrained-evidence/http-tests.log"
+      - name: Run bounded pretrained HTTP token-event probe
+        run: timeout 180s python pretrained_http.py > "$RUNNER_TEMP/pretrained-evidence/http-report.json"
+      - name: Test embedding pooling and ranking
+        run: python embedding_probe.py --self-test 2>&1 | tee "$RUNNER_TEMP/pretrained-evidence/embedding-tests.log"
+      - name: Run bounded learned embedding diagnostic
+        run: timeout 180s python embedding_probe.py > "$RUNNER_TEMP/pretrained-evidence/embedding-report.json"
+      - name: Test fixed-candidate reranking contract
+        run: python rerank_probe.py --self-test 2>&1 | tee "$RUNNER_TEMP/pretrained-evidence/rerank-tests.log"
+      - name: Run bounded cross-encoder reranking diagnostic
+        run: timeout 180s python rerank_probe.py --embedding-report "$RUNNER_TEMP/pretrained-evidence/embedding-report.json" > "$RUNNER_TEMP/pretrained-evidence/rerank-report.json"
+      - name: Test paired split-query retrieval contract
+        run: python split_query_probe.py --self-test 2>&1 | tee "$RUNNER_TEMP/pretrained-evidence/split-query-tests.log"
+      - name: Run bounded learned split-query diagnostic
+        run: timeout 180s python split_query_probe.py > "$RUNNER_TEMP/pretrained-evidence/split-query-report.json"
+      - name: Retain evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pretrained-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pretrained-evidence/
+          if-no-files-found: error
+          retention-days: 7

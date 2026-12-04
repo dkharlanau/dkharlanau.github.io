@@ -74,6 +74,12 @@ semantic_links:
     <a href="/labs/ai-ready/deep-dives/">Open architecture deep dives <span class="material-symbols-outlined" aria-hidden="true">menu_book</span></a>
   </section>
 
+  <section class="research-canvas__boundary" data-reveal>
+    <span class="material-symbols-outlined" aria-hidden="true">school</span>
+    <div><p><strong>Learn AI engineering from first principles:</strong> a twelve-week practical course with a single synthetic project, Python starter, evaluation exercises, MCP, agent loops, harness design and a capstone. Working course draft.</p>
+      <a href="/labs/ai-ready/engineering-course/">Start the AI Engineering course <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a></div>
+  </section>
+
   <section class="research-canvas__inventory" data-reveal>
     <header>
       <p class="research-canvas__eyebrow">Use it for real work</p>

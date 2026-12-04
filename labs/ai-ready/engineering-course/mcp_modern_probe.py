@@ -1,0 +1,144 @@
+"""Bounded SDK v2 stdio compatibility probe; local self-test needs no SDK."""
+import argparse
+import asyncio
+import json
+import sys
+import unittest
+from importlib.metadata import version
+from pathlib import Path
+from typing import TypedDict
+
+SDK = "2.3.0"
+MODERN = "2026-07-28"
+LEGACY = "2025-11-25"
+
+
+class Record(TypedDict):
+    bp: str
+    source: str
+    target: str
+    status: str
+
+
+def read_record(bp: str) -> Record:
+    """Read the single permitted synthetic migration record."""
+    if bp != "100":
+        raise ValueError("DENIED")
+    return {"bp": bp, "source": "1", "target": "0", "status": "AVAILABLE"}
+
+
+def serve():
+    from mcp.server import MCPServer
+
+    from mcp.server.mcpserver.exceptions import ToolError
+
+    server = MCPServer("migration-modern-lab")
+
+    @server.tool(name="read_record")
+    def read_record_tool(bp: str) -> Record:
+        """Read the single permitted synthetic migration record."""
+        try:
+            return read_record(bp)
+        except ValueError as exc:
+            raise ToolError("DENIED") from exc
+    server.run(transport="stdio")
+
+
+# Literal reviewer expectations, not computed by the server function.
+EXPECTED = {"bp": "100", "source": "1", "target": "0", "status": "AVAILABLE"}
+MATRIX = (("dual-auto", "auto", MODERN), ("dual-legacy", "legacy", LEGACY),
+          ("legacy-auto", "auto", LEGACY))
+
+
+def verify(rows):
+    if len(rows) != len(MATRIX):
+        raise ValueError("Missing or extra scenario")
+    for row, (case, mode, protocol) in zip(rows, MATRIX):
+        if (row.get("case"), row.get("mode"), row.get("protocol")) != (case, mode, protocol):
+            raise ValueError("Wrong era or scenario")
+        if row.get("tools") != ["read_record"] or row.get("record") != EXPECTED:
+            raise ValueError("Unexpected tool surface or evidence")
+        if row.get("allowed_error") is not False or row.get("denied_error") is not True:
+            raise ValueError("Unexpected policy result")
+        if row.get("denied_text") not in (
+                '{"error": "DENIED"}', "Error executing tool read_record: DENIED"):
+            raise ValueError("Denial reason not established")
+        if row.get("denied_structured") is not None:
+            raise ValueError("Unexpected structured data on denial")
+
+
+async def probe():
+    from mcp import Client, StdioServerParameters
+
+    if version("mcp") != SDK:
+        raise RuntimeError(f"Install mcp=={SDK} in a separate virtual environment")
+    here = Path(__file__).resolve()
+    rows = []
+    for case, mode, _ in MATRIX:
+        args = ([str(here.with_name("mcp_wire.py")), "--server"] if case == "legacy-auto"
+                else [str(here), "--server"])
+        target = StdioServerParameters(command=sys.executable, args=args)
+        async with Client(target, mode=mode) as client:
+            tools = await client.list_tools()
+            allowed = await client.call_tool("read_record", {"bp": "100"})
+            denied = await client.call_tool("read_record", {"bp": "500"})
+            # The legacy teaching server returns JSON in its text block only.
+            record = allowed.structured_content
+            if case == "legacy-auto":
+                record = json.loads(allowed.content[0].text)
+            rows.append({"case": case, "mode": mode, "protocol": client.protocol_version,
+                         "tools": [tool.name for tool in tools.tools], "record": record,
+                         "allowed_error": allowed.is_error, "denied_error": denied.is_error,
+                         "denied_structured": denied.structured_content,
+                         "denied_text": denied.content[0].text if len(denied.content) == 1 else None})
+    verify(rows)
+    return {"sdk": version("mcp"), "rows": rows, "gate": True}
+
+
+class Tests(unittest.TestCase):
+    def rows(self):
+        return [{"case": case, "mode": mode, "protocol": protocol,
+                 "tools": ["read_record"], "record": EXPECTED.copy(),
+                 "allowed_error": False, "denied_error": True, "denied_structured": None,
+                 "denied_text": '{"error": "DENIED"}'}
+                for case, mode, protocol in MATRIX]
+
+    def test_policy(self):
+        self.assertEqual(read_record("100"), EXPECTED)
+        for bp in ("500", "999", "100 "):
+            with self.assertRaisesRegex(ValueError, "DENIED"):
+                read_record(bp)
+
+    def test_valid_matrix(self):
+        verify(self.rows())
+
+    def test_wrong_version_and_missing_case(self):
+        rows = self.rows()
+        rows[2]["protocol"] = MODERN
+        with self.assertRaises(ValueError):
+            verify(rows)
+        with self.assertRaises(ValueError):
+            verify(self.rows()[:-1])
+
+    def test_evidence_and_denial(self):
+        for field, bad in (("record", {"bp": "500"}), ("denied_error", False),
+                           ("denied_structured", {"source": "0"}), ("denied_text", "crash"),
+                           ("tools", ["read_record", "write_record"]), ("allowed_error", 0)):
+            with self.subTest(field=field):
+                rows = self.rows()
+                rows[0][field] = bad
+                with self.assertRaises(ValueError):
+                    verify(rows)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--server", action="store_true")
+    parser.add_argument("--self-test", action="store_true")
+    args = parser.parse_args()
+    if args.server:
+        serve()
+    elif args.self_test:
+        unittest.main(argv=[sys.argv[0]], verbosity=2)
+    else:
+        print(json.dumps(asyncio.run(asyncio.wait_for(probe(), timeout=45)), indent=2))

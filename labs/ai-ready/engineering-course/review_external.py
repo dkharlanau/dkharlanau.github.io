@@ -1,0 +1,129 @@
+"""Reviewer-side exact grading of externally supplied migration cases."""
+import argparse
+import json
+import sys
+import unittest
+from pathlib import Path
+
+LABELS = {"MATCH", "MISMATCH", "INSUFFICIENT"}
+
+
+def unique(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("Duplicate JSON key")
+        result[key] = value
+    return result
+
+
+def load(path):
+    with Path(path).open("rb") as stream:
+        data = stream.read(262145)
+    if len(data) > 262144:
+        raise ValueError("File too large")
+    return json.loads(data, object_pairs_hook=unique)
+
+
+def index(rows, fields):
+    if type(rows) is not list or not 1 <= len(rows) <= 1000:
+        raise ValueError("Expected 1 to 1000 rows")
+    result = {}
+    for row in rows:
+        if type(row) is not dict or set(row) != fields:
+            raise ValueError("Unexpected row schema")
+        key = row["id"]
+        if type(key) is not str or not key or key in result:
+            raise ValueError("Invalid or duplicate case ID")
+        result[key] = row
+    return result
+
+
+def prepare(cases):
+    indexed = index(cases, {"id", "source", "target", "expected"})
+    for row in indexed.values():
+        if any(v is not None and (type(v) is not int or v not in (0, 1))
+               for v in (row["source"], row["target"])):
+            raise ValueError("Invalid input value")
+        if type(row["expected"]) is not str or row["expected"] not in LABELS:
+            raise ValueError("Invalid reference label")
+    return [{k: row[k] for k in ("id", "source", "target")} for row in cases]
+
+
+def review(cases, outputs):
+    prepare(cases)
+    actual = index(outputs, {"id", "text", "ended"})
+    if set(actual) != {row["id"] for row in cases}:
+        raise ValueError("Missing or unexpected output ID")
+    grades = []
+    for case in cases:
+        row = actual[case["id"]]
+        if type(row["text"]) is not str or type(row["ended"]) is not bool:
+            raise ValueError("Invalid output types")
+        text = row["text"].strip()
+        grade = ("INCOMPLETE" if not row["ended"] else
+                 "FORMAT" if text not in LABELS else
+                 "PASS" if text == case["expected"] else "WRONG")
+        grades.append({"id": case["id"], "grade": grade})
+    passed = sum(row["grade"] == "PASS" for row in grades)
+    return {"passed": passed, "total": len(grades), "gate": passed == len(grades),
+            "blindness_verified": False, "runtime_verified": False, "grades": grades}
+
+
+class Tests(unittest.TestCase):
+    def setUp(self):
+        self.cases = [{"id": "X", "source": 1, "target": None, "expected": "INSUFFICIENT"},
+                      {"id": "Y", "source": 1, "target": 0, "expected": "MISMATCH"}]
+        self.outputs = [{"id": "Y", "text": "MISMATCH", "ended": True},
+                        {"id": "X", "text": "INSUFFICIENT", "ended": True}]
+
+    def test_projection_and_join(self):
+        self.assertEqual(prepare(self.cases)[0], {"id": "X", "source": 1, "target": None})
+        self.assertTrue(review(self.cases, self.outputs)["gate"])
+        self.assertFalse(review(self.cases, self.outputs)["blindness_verified"])
+
+    def test_wrong_format_and_incomplete(self):
+        for text, ended, grade in (("MATCH", True, "WRONG"), ("MISMATCH!", True, "FORMAT"),
+                                   ("MISMATCH", False, "INCOMPLETE")):
+            report = review(self.cases, [{**self.outputs[0], "text": text, "ended": ended}, self.outputs[1]])
+            self.assertEqual(report["grades"][1]["grade"], grade)
+            self.assertFalse(report["gate"])
+
+    def test_bad_coverage(self):
+        for outputs in (self.outputs[:1], self.outputs + self.outputs[:1],
+                        [{**self.outputs[0], "id": "Z"}, self.outputs[1]]):
+            with self.assertRaises(ValueError):
+                review(self.cases, outputs)
+
+    def test_bad_schema(self):
+        for row in ({**self.outputs[0], "ended": 1}, {**self.outputs[0], "grade": "PASS"}):
+            with self.assertRaises(ValueError):
+                review(self.cases, [row, self.outputs[1]])
+        with self.assertRaises(ValueError):
+            prepare([{**self.cases[0], "source": True}])
+        with self.assertRaises(ValueError):
+            json.loads('{"id":"X","id":"Y"}', object_pairs_hook=unique)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--self-test", action="store_true")
+    parser.add_argument("--cases")
+    parser.add_argument("--outputs")
+    args = parser.parse_args()
+    if args.self_test:
+        unittest.main(argv=[__file__], verbosity=2)
+    if not args.cases:
+        parser.error("--cases is required")
+    try:
+        cases = load(args.cases)
+        report = review(cases, load(args.outputs)) if args.outputs else prepare(cases)
+    except (ValueError, OSError) as exc:
+        print(f"Invalid evaluation: {exc}", file=sys.stderr)
+        return 2
+    print(json.dumps(report, indent=2, allow_nan=False))
+    return 1 if args.outputs and not report["gate"] else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
