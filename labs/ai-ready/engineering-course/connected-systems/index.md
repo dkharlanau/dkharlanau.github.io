@@ -229,7 +229,7 @@ Use [embedding_probe.py](../embedding_probe.py), [retrieval.py](../retrieval.py)
 
 ~~~text
 Current scope -> eligible chunks -> encoder -> normalized document matrix
-                                       
+
 Question -> same encoder -> query vector -> dot products -> ordered IDs
                                                         -> coverage evaluator
 ~~~

@@ -5,7 +5,7 @@
   "summary": {
     "enabled": 180,
     "excluded": 71,
-    "deferred": 747
+    "deferred": 753
   },
   "entries": [
     {
@@ -6988,6 +6988,78 @@
       "verified": false,
       "status": "draft",
       "title": "AI Ready — Deep Dives",
+      "expert_domain": "",
+      "decision": "deferred",
+      "reason": "Not promoted until human verification and indexability requirements are met."
+    },
+    {
+      "source_file": "labs/ai-ready/engineering-course/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering-course/",
+      "indexable": false,
+      "verified": false,
+      "status": "needs_verification",
+      "title": "AI Engineering — From First Principles to Production",
+      "expert_domain": "",
+      "decision": "deferred",
+      "reason": "Not promoted until human verification and indexability requirements are met."
+    },
+    {
+      "source_file": "labs/ai-ready/engineering-course/connected-systems/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering-course/connected-systems/",
+      "indexable": false,
+      "verified": false,
+      "status": "needs_verification",
+      "title": "AI Engineering 04–06 — Connected Systems",
+      "expert_domain": "",
+      "decision": "deferred",
+      "reason": "Not promoted until human verification and indexability requirements are met."
+    },
+    {
+      "source_file": "labs/ai-ready/engineering-course/foundations/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering-course/foundations/",
+      "indexable": false,
+      "verified": false,
+      "status": "needs_verification",
+      "title": "AI Engineering 01–03 — Foundations",
+      "expert_domain": "",
+      "decision": "deferred",
+      "reason": "Not promoted until human verification and indexability requirements are met."
+    },
+    {
+      "source_file": "labs/ai-ready/engineering-course/production/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering-course/production/",
+      "indexable": false,
+      "verified": false,
+      "status": "needs_verification",
+      "title": "AI Engineering 10–12 — Production and Capstone",
+      "expert_domain": "",
+      "decision": "deferred",
+      "reason": "Not promoted until human verification and indexability requirements are met."
+    },
+    {
+      "source_file": "labs/ai-ready/engineering-course/COURSE_PROGRESS.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering-course/progress/",
+      "indexable": false,
+      "verified": false,
+      "status": "needs_verification",
+      "title": "AI Engineering Course — Development and Mastery Register",
+      "expert_domain": "",
+      "decision": "deferred",
+      "reason": "Not promoted until human verification and indexability requirements are met."
+    },
+    {
+      "source_file": "labs/ai-ready/engineering-course/reliable-systems/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering-course/reliable-systems/",
+      "indexable": false,
+      "verified": false,
+      "status": "needs_verification",
+      "title": "AI Engineering 07–09 — Reliable Systems",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
