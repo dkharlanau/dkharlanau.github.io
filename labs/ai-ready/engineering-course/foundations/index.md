@@ -1267,8 +1267,7 @@ For this small, deterministic contract, review the business truth table separate
 from itertools import product
 
 VALUES = (None, 0, 1)
-# Rows: source; columns: target. Order: missing, 0, 1.
-TABLE = (
+TABLE = (  # Rows: source; columns: target. Order: missing, 0, 1.
     ("INSUFFICIENT", "INSUFFICIENT", "INSUFFICIENT"),
     ("INSUFFICIENT", "MATCH", "MISMATCH"),
     ("INSUFFICIENT", "MISMATCH", "MATCH"),
