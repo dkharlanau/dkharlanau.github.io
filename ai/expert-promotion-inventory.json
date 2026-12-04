@@ -5,7 +5,7 @@
   "summary": {
     "enabled": 180,
     "excluded": 71,
-    "deferred": 757
+    "deferred": 758
   },
   "entries": [
     {
@@ -9820,6 +9820,18 @@
       "verified": false,
       "status": "needs_verification",
       "title": "Documentation Contract Study: method and reproduction",
+      "expert_domain": "",
+      "decision": "deferred",
+      "reason": "Not promoted until human verification and indexability requirements are met."
+    },
+    {
+      "source_file": "research/notes/stock-transfer-diagnostics.md",
+      "content_type": "research",
+      "canonical_url": "https://dkharlanau.github.io/research/notes/stock-transfer-diagnostics/",
+      "indexable": false,
+      "verified": false,
+      "status": "needs_verification",
+      "title": "SAP Stock Transfer Diagnostics: Revised Draft",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."

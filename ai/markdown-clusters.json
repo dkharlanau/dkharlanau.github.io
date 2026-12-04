@@ -6,14 +6,14 @@
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1048,
+    "markdown_pages": 1049,
     "indexable_pages": 465,
     "reviewed_retrieval_pages": 251,
     "routing_pages": 7,
     "ready_pages": 458,
     "needs_metadata": 1,
     "needs_depth": 6,
-    "deferred_pages": 583
+    "deferred_pages": 584
   },
   "clusters": [
     {
@@ -1666,7 +1666,7 @@
     {
       "id": "research",
       "label": "Research and comparisons",
-      "page_count": 45,
+      "page_count": 46,
       "indexable_count": 0,
       "retrieval_count": 0,
       "ready_count": 0,
@@ -1675,7 +1675,8 @@
         "https://dkharlanau.github.io/research/documentation-as-a-system/",
         "https://dkharlanau.github.io/research/executable-knowledge-architecture/",
         "https://dkharlanau.github.io/research/executable-knowledge-architecture/method/",
-        "https://dkharlanau.github.io/research/"
+        "https://dkharlanau.github.io/research/",
+        "https://dkharlanau.github.io/research/notes/stock-transfer-diagnostics/"
       ]
     },
     {
@@ -42448,6 +42449,50 @@
           "Original engineering studies"
         ],
         "internal_link_count": 7,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "research/notes/stock-transfer-diagnostics.md",
+      "canonical_url": "https://dkharlanau.github.io/research/notes/stock-transfer-diagnostics/",
+      "title": "SAP Stock Transfer Diagnostics: Revised Draft",
+      "description": "A draft guide to tracing goods issue, stock in transit and goods receipt in SAP S/4HANA.",
+      "content_type": "research",
+      "section": "notes",
+      "clusters": [
+        "research"
+      ],
+      "primary_cluster": "research",
+      "tags": [],
+      "related_urls": [],
+      "permalink": "/research/notes/stock-transfer-diagnostics/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 9626,
+        "heading_count": 9,
+        "headings": [
+          "The decision: where did the quantity stop?",
+          "Follow the business chain",
+          "Why the same symptom has different causes",
+          "Evidence-first diagnostic workflow",
+          "Three resolution paths",
+          "A small SAP + AI experiment: suggest the next check, never the posting",
+          "What a useful support ticket contains",
+          "Scope and sources",
+          "Related Atlas Pages"
+        ],
+        "internal_link_count": 6,
         "decision": "deferred",
         "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
         "indexable": false,
