@@ -27,19 +27,13 @@ That means:
 
 ## How to cite
 
-Minimum attribution should include:
-- Author: **Dzmitryi Kharlanau**
-- Source: a **clickable link** to the **canonical dataset URL** (preferred) or https://dkharlanau.github.io/datasets/
-- DOI: **10.5281/zenodo.18862098**
-- License: **CC BY-NC 4.0**
+**An individual dataset on this site:** Give the author, the title, a link to the specific dataset page or raw file you used, and the license. If you relied on particular bytes, include a version or commit when available. Do not use the collection or archive DOI as the identifier of a live item.
 
-Example:
-> Dzmitryi Kharlanau. “&lt;Title&gt;” (dataset bytes). CC BY-NC 4.0. DOI: 10.5281/zenodo.18862098. &lt;Canonical URL&gt;
+> Dzmitryi Kharlanau. “&lt;Dataset title&gt;”. CC BY-NC 4.0. &lt;Canonical dataset URL&gt;.
 
-Zenodo:
-- Concept DOI: **10.5281/zenodo.18862098**
-- Version DOI for `v1.0.0`: **10.5281/zenodo.18862097**
-- Dataset repository: https://github.com/dkharlanau/dkharlanau-datasets
+**The archived v1.0.0 release:** Cite the [Version DOI for v1.0.0](https://doi.org/10.5281/zenodo.18862098) when you used that version. If you cite a specific file from the archive, also give its path.
+
+**The archived dataset series:** Use the [Concept DOI](https://doi.org/10.5281/zenodo.18862097) to refer to the series across versions, not to identify exact bytes. To browse the current collection, use the [live dataset catalog](/datasets/) or the [dataset repository](https://github.com/dkharlanau/dkharlanau-datasets). The live catalog and archived release do not necessarily contain the same files.
 
 ## Commercial licensing
 

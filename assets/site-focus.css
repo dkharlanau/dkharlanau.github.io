@@ -75,31 +75,34 @@
 }
 .home-profile__heading {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: clamp(.75rem, 2.5vw, 1.6rem);
-  width: fit-content;
+  gap: var(--space-2);
+  width: min(100%, 52rem);
   max-width: 100%;
   margin-inline: auto;
+  padding-bottom: var(--space-4);
   border-bottom: 1px solid var(--color-border);
 }
 .home-profile__portrait {
   display: block;
-  flex: none;
-  align-self: end;
   width: auto;
-  height: clamp(6rem, 12vw, 8.5rem);
+  height: clamp(7rem, 13vw, 9rem);
 }
 .focus-home h1 {
+  min-width: 0;
   max-width: none;
   margin: 0;
-  text-align: start;
-  font: 600 clamp(2.15rem, 4vw, 3.1rem)/1.08 var(--font-serif);
+  text-align: center;
+  font: 600 clamp(1.5rem, 3.3vw, 2.35rem)/1.08 var(--font-serif);
   letter-spacing: -.035em;
+  white-space: nowrap;
 }
-.focus-home h1 span {
-  display: block;
-  margin-top: var(--space-2);
-  font: 550 clamp(1.05rem, 1.55vw, 1.25rem)/1.35 var(--font-sans);
+.home-profile__specialties {
+  margin: 0;
+  text-align: center;
+  color: var(--color-text-muted);
+  font: 550 clamp(1rem, 1.35vw, 1.125rem)/1.5 var(--font-sans);
   letter-spacing: -.015em;
 }
 .home-profile .home-profile__bio {
@@ -118,7 +121,59 @@
   font-size: var(--text-base);
   font-weight: 550;
 }
-.home-contact { margin-top: var(--space-5); }
+.home-contact { margin-top: var(--space-3); }
+.home-credentials {
+  margin-block: clamp(1.5rem, 3vw, 2.5rem);
+}
+.home-credentials__heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.home-credentials__heading h2 {
+  margin: 0;
+  font: 600 var(--text-xl)/1.25 var(--font-serif);
+}
+.home-credentials__heading a {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.home-credentials__list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.home-credentials__list a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  height: 100%;
+  min-height: 10rem;
+  padding: .75rem;
+  color: inherit;
+  text-decoration: none;
+  text-align: center;
+}
+.home-credentials__list a:hover strong { text-decoration: underline; }
+.home-credentials__mark {
+  display: grid;
+  place-items: center;
+  width: 6.5rem;
+  height: 6.5rem;
+}
+.home-credentials__mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.home-credentials__mark--logo img { width: 3rem; height: 3rem; }
+.home-credentials__list strong { display: block; }
+.home-credentials__list strong { font-size: var(--text-sm); line-height: 1.35; }
 .home-expertise {
   margin-top: clamp(1.5rem, 3vw, 2.5rem);
   padding-block: var(--space-4);
@@ -193,9 +248,9 @@
 .home-updates__list time { font-size: var(--text-sm); color: var(--color-text-muted); font-weight: 400; }
 .home-updates__archive { margin-top: var(--space-3); font-weight: 600; }
 .home-course { padding: var(--space-5); border-radius: var(--radius-md); background: var(--color-surface); }
-.home-course h2, .home-curriculum h2, .home-author h2 { font: 600 1.65rem/1.2 var(--font-serif); }
+.home-course h2, .home-curriculum h2 { font: 600 1.65rem/1.2 var(--font-serif); }
 .home-course h2 { margin-top: var(--space-2); }
-.home-course h2 + p, .home-curriculum h2 + p, .home-author p { color: var(--color-text-muted); font-size: var(--text-base); }
+.home-course h2 + p, .home-curriculum h2 + p { color: var(--color-text-muted); font-size: var(--text-base); }
 .home-course__actions { display: grid; justify-items: start; gap: var(--space-3); margin-top: var(--space-4); }
 .home-course .btn { gap: var(--space-2); min-height: 44px; padding-inline: var(--space-4); }
 .home-course__exercise { display: flex; width: fit-content; }
@@ -210,15 +265,6 @@
 }
 .home-curriculum > :first-child { flex: 1 1 28rem; }
 .home-curriculum .home-course__actions { margin: 0; }
-.home-author {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
-  gap: var(--space-5);
-  align-items: start;
-  padding-block: var(--space-5);
-  border-top: 1px solid var(--color-border);
-}
-.home-author h2 + .home-author__role { margin-top: var(--space-1); color: var(--color-text); font-weight: 550; }
 .home-record {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -585,17 +631,22 @@ body[data-page="/learn/"] .page-content { width: min(calc(100% - 2 * var(--space
   .focus-search__row { flex-direction: column; }
   .focus-search__row button { align-self: flex-start; }
   .focus-home { padding-block: var(--space-5) var(--space-7); }
-  .home-profile__portrait { height: clamp(4rem, 19vw, 6rem); }
-  .focus-home h1 { font-size: clamp(1.6rem, 7.3vw, 2.7rem); }
-  .focus-home h1 span { margin-top: var(--space-1); font-size: clamp(1rem, 2.6vw, 1.15rem); }
+  .home-profile__portrait { height: 7rem; }
+  .focus-home h1 { font-size: clamp(1rem, 5vw, 1.7rem); }
+  .home-profile__specialties { font-size: 1rem; }
   .home-profile .home-profile__bio { text-align: start; text-wrap: pretty; }
-  .home-contact { margin-top: var(--space-4); }
+  .home-contact { margin-top: var(--space-3); }
+  .home-credentials__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-credentials__list li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - var(--space-3)) / 2);
+  }
   .home-expertise__group { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
   .home-expertise__group + .home-expertise__group { margin-top: var(--space-3); }
   .home-profile__tags a { min-height: 44px; padding-inline: .62rem; }
   .home-reading { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
   .home-updates__list a { grid-template-columns: minmax(0, 1fr); gap: .15rem; }
-  .home-author { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
   .home-research { padding-top: var(--space-3); }
   .home-research__items, .home-record { grid-template-columns: minmax(0, 1fr); }
   .home-research__items { gap: var(--space-4); }
@@ -606,10 +657,6 @@ body[data-page="/learn/"] .page-content { width: min(calc(100% - 2 * var(--space
   .focus-actions { gap: var(--space-2) var(--space-5); margin-top: var(--space-5); }
   .focus-actions .btn--primary { font-size: var(--text-md); padding-inline: var(--space-5); }
   .focus-actions .btn--quiet { font-size: var(--text-md); }
-}
-
-@media (max-width: 22rem) {
-  .home-profile__portrait { height: 5.5rem; }
 }
 
 @media print {

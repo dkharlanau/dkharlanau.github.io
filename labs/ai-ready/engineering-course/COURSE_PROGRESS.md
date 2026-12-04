@@ -22,9 +22,13 @@ This is the single editorial backlog for the course. It records what is ready to
 
 ## Current review gate — 4 December 2026
 
-The active draft is [PR #568](https://github.com/dkharlanau/dkharlanau.github.io/pull/568). Its input revision 534e1f2 passed all three [course regression jobs](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47301244504), but the [site check](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47301244578) failed on the progress page in both viewports. The Jekyll build passed; subsequent content, link, SEO and publication checks were skipped. Do not interpret a successful build as a successful visual review.
+The active draft is [PR #568](https://github.com/dkharlanau/dkharlanau.github.io/pull/568). The readability repair at 6626a08 passed [Site CI 47310676225](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47310676225): Jekyll, 40 route/viewport checks with zero blocking failures, 848 Python tests passed (42 skipped), local links, content quality, SEO and the publication gate (338 routes). Four browser console warnings remain. [Course CI 47310675772](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47310675772) passed all three jobs; Career Factory and Knowledge Publication Contract also passed.
 
-P0: verify the readability repair and a test merge against current main. P1: independent reviewer-controlled evals and authorized provider-native inference. The twelve module rows below retain historical evidence and open gaps; the dated receipts are history, not claims about the current candidate. Human review and learner mastery remain unconfirmed.
+The site job checked test-merge 0c8563153d5318fba3bba496942781c20e4e19a5 with main parent 92593ae. This is evidence for that tree, not the latest main.
+
+On 4 December the branch was 164 commits behind main 6104905d5826. The two course files changed in the draft were byte-identical between its merge base and current main. The branch synchronization uses the current main tree plus only those two course files, without modifying main, rewriting history, or editing generated artifacts.
+
+P0: verify the synchronized candidate and its current-main site gate. P1: independent reviewer-controlled evals and authorized provider-native inference. Historical receipts below are not claims about the current candidate. Human review and learner mastery remain unconfirmed.
 
 ## Definition of done
 

@@ -117,7 +117,7 @@ source_links:
     <header>
       <p class="research-canvas__eyebrow">02 / Business value</p>
       <h2>When a managed entry point pays for itself.</h2>
-      <p>Imagine that several external distributors need access to order and delivery data in S/4HANA. Direct exposure gives each consumer its own technical dependency on the backend. A managed API layer can reduce that dependency.</p>
+      <p><strong>Problem:</strong> exposing S/4HANA services directly to several distributors couples consumers to backend endpoints and makes access, traffic limits and changes harder to govern consistently. A managed API layer can reduce these dependencies.</p>
     </header>
     <div class="ecg-decision-columns">
       <div><h3>Control access</h3><p>Apply consumer-facing policies, credential validation and approved access rules before requests reach ERP. Still enforce object and business authorization in the backend.</p></div>

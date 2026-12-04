@@ -5142,7 +5142,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-10-02",
-      "last_modified_at": "2026-10-02",
+      "last_modified_at": "2026-10-04",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "sap-s4hana",
@@ -5154,7 +5154,10 @@
         "moving-average-price",
         "gr-ir",
         "invoice-verification",
-        "fi-integration"
+        "fi-integration",
+        "automatic-account-determination",
+        "valuation-class",
+        "split-valuation"
       ]
     },
     {

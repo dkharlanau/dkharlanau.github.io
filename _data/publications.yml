@@ -3,10 +3,10 @@ updated: '2026-04-24'
 privacy_note: Public dataset is normalized from the LinkedIn publications export and keeps only publication metadata and public URLs.
 items:
   - name: Dataset Bytes by Dzmitryi Kharlanau
-    published: 2026-03-01
+    published: 2026-03-04
     description: Machine-readable dataset bytes covering agentic development, SAP AMS, DAMA/MDG, TRIZ, and LLM prompts. Canonical landing pages remain on https://dkharlanau.github.io/datasets/.
     publisher: Zenodo
-    url: https://doi.org/10.5281/zenodo.18862097
+    url: https://doi.org/10.5281/zenodo.18862098
     category: Datasets and knowledge surfaces
   - name: DAMA - Data Governance
     published: 2026-03-01

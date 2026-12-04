@@ -72,11 +72,11 @@
     "summary": "Show that modular AI architecture is emerging as an explicit enterprise design principle, not just an engineering preference.",
     "attribution": {
       "attribution_required": true,
-      "preferred_citation": "Dzmitryi Kharlanau. “Modular Enterprise AI Stacks Are Being Positioned Against Single-Stack Dependence” (dataset bytes). CC BY-NC 4.0. DOI: 10.5281/zenodo.18862098. https://dkharlanau.github.io/datasets/ai-business-signals/aibs-013.json"
+      "preferred_citation": "Dzmitryi Kharlanau. “Modular Enterprise AI Stacks Are Being Positioned Against Single-Stack Dependence” (dataset bytes). CC BY-NC 4.0. https://dkharlanau.github.io/datasets/ai-business-signals/aibs-013.json"
     },
     "doi": {
-      "concept": "10.5281/zenodo.18862098",
-      "version": "10.5281/zenodo.18862097",
+      "concept": "10.5281/zenodo.18862097",
+      "version": "10.5281/zenodo.18862098",
       "repository": "https://github.com/dkharlanau/dkharlanau-datasets"
     },
     "license": {
