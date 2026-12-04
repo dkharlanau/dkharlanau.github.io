@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "Lead SAP Consultant | S/4HANA Logistics & Data | Dzmitryi Kharlanau"
-description: "SAP S/4HANA logistics, automotive JIT and data governance with Dzmitryi Kharlanau. Explore project work in ABAP, Python, integrations and AI agents."
+title: "SAP Consultant & Systems Analyst | Applied AI | Dzmitryi Kharlanau"
+description: "SAP S/4HANA consulting and systems analysis across logistics, data and integration, with ABAP, Python and applied AI."
 permalink: /
 locale: en
 home_locale: true
