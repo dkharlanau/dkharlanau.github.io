@@ -72,6 +72,12 @@ jobs:
           python responses_probe.py --self-test 2>&1 | tee "$RUNNER_TEMP/course-evidence/responses-tests.log"
           python responses_probe.py --fixture > "$RUNNER_TEMP/course-evidence/responses-fixture.json"
 
+      - name: Test absolute language acceptance and retain fixture evidence
+        run: |
+          python language_review.py --self-test 2>&1 | tee "$RUNNER_TEMP/course-evidence/language-review-tests.log"
+          python language_review.py > "$RUNNER_TEMP/course-evidence/language-review-report.json"
+          python -c 'import json,sys; r=json.load(open(sys.argv[1], encoding="utf-8")); sys.exit(0 if r["kind"]=="scripted-review-fixture" and r["fixture_gate"] is True and r["correct"]==r["total"]==8 and r["critical_accepts"]==r["abstentions"]==0 else 1)' "$RUNNER_TEMP/course-evidence/language-review-report.json"
+
       - name: Test the native receipt-to-business boundary
         run: |
           python responses_integration.py --self-test 2>&1 | tee "$RUNNER_TEMP/course-evidence/responses-integration-tests.log"

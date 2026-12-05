@@ -39,6 +39,8 @@ The model is never the authority for exact values, permissions or production cha
 | [03 — Reliable systems](./reliable-systems/) | 7. Harness; 8. Security; 9. Inference engineering | Recovery test, negative authorization test, local measurement |
 | [04 — Production and architecture](./production/) | 10. LLMOps; 11. Enterprise architecture; 12. Capstone | Release gate, architecture decision and a reproducible demonstration |
 
+Explore [What makes an AI factory?](./production/ai-factories/) in module 11 for a worked example of MCP, skills and operational ownership.
+
 ## Start today
 
 Save [lab.py](./lab.py) into an empty folder. That is the only file you need for your first exercise. It uses Python 3.10+ and its standard library. The two built-in examples use scripted responses, not real models; you can try a local model later.

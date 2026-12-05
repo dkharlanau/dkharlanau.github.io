@@ -1,19 +1,19 @@
 {
   "schema": "dkharlanau.markdown_clusters",
   "schema_version": "1.0",
-  "generated_at": "2026-12-03T00:00:00Z",
+  "generated_at": "2026-12-04T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/ai/markdown-clusters.json",
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1061,
+    "markdown_pages": 1062,
     "indexable_pages": 470,
     "reviewed_retrieval_pages": 256,
     "routing_pages": 7,
     "ready_pages": 463,
     "needs_metadata": 1,
     "needs_depth": 6,
-    "deferred_pages": 591
+    "deferred_pages": 592
   },
   "clusters": [
     {
@@ -820,7 +820,7 @@
     {
       "id": "ai-agents",
       "label": "AI agents, MCP, and agent workflows",
-      "page_count": 153,
+      "page_count": 154,
       "indexable_count": 59,
       "retrieval_count": 24,
       "ready_count": 59,
@@ -917,6 +917,7 @@
         "https://dkharlanau.github.io/labs/ai-ready/engineering-course/connected-systems/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering-course/foundations/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering-course/",
+        "https://dkharlanau.github.io/labs/ai-ready/engineering-course/production/ai-factories/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering-course/production/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering-course/reliable-systems/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/",
@@ -1821,7 +1822,7 @@
     {
       "id": "agent-tools",
       "label": "Agent tools and public registries",
-      "page_count": 42,
+      "page_count": 43,
       "indexable_count": 11,
       "retrieval_count": 9,
       "ready_count": 11,
@@ -1850,6 +1851,7 @@
         "https://dkharlanau.github.io/labs/ai-ready/deep-dives/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering-course/connected-systems/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering-course/",
+        "https://dkharlanau.github.io/labs/ai-ready/engineering-course/production/ai-factories/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/",
         "https://dkharlanau.github.io/labs/ai-ready/",
         "https://dkharlanau.github.io/labs/ai-ready/labs/mcp-readonly/",
@@ -31812,10 +31814,11 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 172027,
-        "heading_count": 8,
+        "body_characters": 174558,
+        "heading_count": 9,
         "headings": [
           "Current review gate — 4 December 2026",
+          "Module 11 extension — AI factories, 4 December 2026",
           "Definition of done",
           "Initial audit — 1 December 2026",
           "Executable baseline, rerun on 1 December 2026",
@@ -31919,7 +31922,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 138580,
+        "body_characters": 138581,
         "heading_count": 16,
         "headings": [
           "1. Inside a language model: a more certain mistake",
@@ -31977,7 +31980,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 15504,
+        "body_characters": 15645,
         "heading_count": 5,
         "headings": [
           "One system, twelve decisions",
@@ -31991,6 +31994,53 @@
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
         "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/ai-ready/engineering-course/production/ai-factories/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering-course/production/ai-factories/",
+      "title": "What makes an AI factory?",
+      "description": "Explore EPAM Hyperfactory, hyperscale computing and agent workflows. See when a project with MCP and skills becomes a repeatable delivery process.",
+      "content_type": "labs",
+      "section": "ai-ready",
+      "clusters": [
+        "agent-tools",
+        "ai-agents"
+      ],
+      "primary_cluster": "agent-tools",
+      "tags": [
+        "ai",
+        "engineering",
+        "agents",
+        "evaluation",
+        "enterprise-architecture"
+      ],
+      "related_urls": [],
+      "permalink": "/labs/ai-ready/engineering-course/production/ai-factories/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 12516,
+        "heading_count": 5,
+        "headings": [
+          "What does the factory produce?",
+          "Where MCP and skills fit",
+          "How one team crossed that boundary",
+          "What changed recently?",
+          "Try it on a migration review"
+        ],
+        "internal_link_count": 5,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
         "routing_eligible": false
       }
     },
@@ -32024,7 +32074,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 49267,
+        "body_characters": 49569,
         "heading_count": 16,
         "headings": [
           "10. LLMOps and observability",
@@ -32041,8 +32091,8 @@
           "11.4 Select a deployment shape",
           "11.5 Architecture decision and economics",
           "11.6 Practice and exit checkpoint",
-          "12. Capstone — defend the system",
-          "12.1 Connect the boundaries"
+          "11.7 What makes an AI factory?",
+          "12. Capstone — defend the system"
         ],
         "internal_link_count": 4,
         "decision": "ready",

@@ -22,7 +22,66 @@ This is the single editorial backlog for the course. It records what is ready to
 
 ## Current review gate — 4 December 2026
 
-The active draft is [PR #568](https://github.com/dkharlanau/dkharlanau.github.io/pull/568). The readability repair at 6626a08 passed [Site CI 47310676225](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47310676225): Jekyll, 40 route/viewport checks with zero blocking failures, 848 Python tests passed (42 skipped), local links, content quality, SEO and the publication gate (338 routes). Four browser console warnings remain. [Course CI 47310675772](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47310675772) passed all three jobs; Career Factory and Knowledge Publication Contract also passed.
+**Working candidate.** Original draft #558 and successor #568 are merged. The active draft is [#569](https://github.com/dkharlanau/dkharlanau.github.io/pull/569), tested candidate [ffea83e](https://github.com/dkharlanau/dkharlanau.github.io/commit/ffea83ea31301015f9d15c81a5abcdaec018e31b). [Course CI](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47450416571) passed all three jobs on that exact candidate: offline, real pretrained CPU experiments and SDK interoperability. [Site CI](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47450416545) passed on test merge 00d188c into main e9dc072 (859 Python tests passed, 46 skipped; 1,589 HTML files and 40 route/viewport combinations). Logs and job steps checked, not a new local build or archive audit.
+
+**Release decision.** The [separate publication contract](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47450416607) failed on that same test merge: five missing requirements on each of five previously promoted teaching routes. Keep their existing visibility unchanged pending the owner's review; this register and new candidate material remain noindex. A green site build does not cancel a failed release gate. The stacked [#570](https://github.com/dkharlanau/dkharlanau.github.io/pull/570) is mergeable at inspection, but its recorded base is 50969f2 and its combined CI with this candidate is not established.
+
+**Next decision.** P0: reconcile the stacked work on a single integration checkout, regenerate owned inventories and resolve the publication contract with a genuine review date. P1: collect separately controlled human labels and authorized native-provider observations using the existing review tools. Do not substitute further public fixtures for these missing observations. Local GitHub DNS fails; OpenAI and Anthropic keys, Transformers and MCP SDK are unavailable locally. No learner mastery or publication approval is inferred.
+
+## Module 03 — a green fixture is not an external evaluation (5 December 2026 UTC)
+
+A release job passes two quoted environment variables to the language grader, but both expand to empty strings. The old command returns exit 0 and eight correct scripted labels, even though it never opens a reviewer file. The exact grader has a related failure: an empty outputs argument silently selects input projection, not grading. These are mode-selection errors, not model errors.
+
+The parser distinguishes an absent option (None) from an explicitly supplied empty string. See the [Python 3.13 argparse default contract](https://docs.python.org/3.13/library/argparse.html#default), checked 5 December 2026 (documentation 3.13.18; local runtime 3.13.5). Select the operation from option presence; reject empty paths and conflicts with self-test before any file read. Keep deliberate no-argument fixture execution and deliberate exact input projection unchanged for teaching and existing CI. The result boundary is: arguments → mode → file intake → grading → receipt. In production prefer a required explicit evaluation mode and independently check the report kind, dataset identity and coverage before using exit 0 as a release signal.
+
+**Predict, run, break/fix.** Save [review_external.py](./review_external.py) and [language_review.py](./language_review.py) from the same revision. Python 3.10+, standard library only. Run both self-tests and the empty-path experiment below (on macOS use python3, on Windows py -3; an empty string may require different shell quoting, so the self-tests pass an exact argument list).
+
+~~~bash
+python review_external.py --self-test
+python language_review.py --self-test
+python language_review.py --reference "" --observations ""
+~~~
+
+Expected: six and nine passing test methods; the last command exits 2 with an argument error and no stdout. In a disposable copy, remove the empty-path guard and restore truthiness-based mode selection for language_review.py; rerun only the empty-path command. The previous failure emits a scripted fixture report and returns 0. Restore both changes. Do not weaken the test assertions.
+
+Transfer: a warehouse reconciliation job has an empty path to counted inventory. Decide whether to run a demonstration, export expected stock or compare actual counts. Hint: a successful export is not a comparison. Solution: make the comparison mode require a nonempty path and a valid count receipt; keep demo and export explicit and separate. Acceptance: missing data cannot produce a comparison result, actual mismatches produce a valid failed report, and a deliberate demonstration is still available. Explain the difference in English to an operations manager without relying on the word "truthiness".
+
+**Observed evidence.** Input dcbe7ce has [Course CI 47475501749](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47475501749) and [Site CI 47475501624](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47475501624) success; [publication contract 47475501610](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47475501610) failure. The exact original blobs reproduced four unintended successful commands (three language fixture fallbacks, one exact projection). On Python 3.13.5, fixed blobs 64a97d87a132a9a8aa84b67e2ede416678caffda and ae95e66d33c3d9be716dedec78b037a700d014ea passed 6/6 and 9/9 methods, including nine mode-validation subcases. Eight separate process invocations preserved valid fixture/projection/evaluation paths and returned 0, 0, 1, 2 and 0, 0, 1, 2 respectively; exit 2 produced no report. Self-test conflict subcases mock the runner to avoid recursive self-test execution. These are local parser and control-flow checks, not independent labels or native model runs.
+
+No new cases, route, career mapping, visibility change or learner assessment. Full Git checkout still fails DNS; provider keys and local Transformers/MCP SDK are absent. Successor CI and combined #570 integration remain open. The test merge of #570 still points to an older candidate. Next: independent human labels and native runtime, plus combined integration and publication gate remediation without inventing a review date.
+
+## Module 03 — invalid review input is not a failed model (5 December 2026 UTC)
+
+The latest completed input revision [77d9e62](https://github.com/dkharlanau/dkharlanau.github.io/commit/77d9e628ce7eb58449948db6e7270219f1909855) has successful [Course CI](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47464379072), [Site CI](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47464379042), Career Factory and ARWP runs; its separate [publication contract](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47464378967) failed. The current repair is a new candidate, not covered by those runs. Main e9dc072 is two commits beyond the merge base; stacked #570 does not touch review_external.py, but its combined integration remains untested.
+
+A reviewer sends a 20,001-byte JSON file with 10,000 nested arrays. It is below the 256 KiB size limit, but the Python decoder raises a recursion error before the grader can inspect the schema. The previous CLI crashes with exit 1, exactly the code used for a valid evaluation that fails its agreement gate. A CI wrapper that trusts only the exit code can therefore misclassify missing evidence as a model-quality result.
+
+The boundary is: bounded file read → JSON decode → schema and ID coverage → grading → report. The shared loader now translates the decoder's RecursionError into a controlled invalid-input error. The grader remains unchanged. See the [Python 3.13 JSON documentation](https://docs.python.org/3.13/library/json.html) and [exception reference](https://docs.python.org/3.13/library/exceptions.html#RecursionError), checked 4 December 2026. This is a decoder failure, not a universal JSON depth rule. A production receiver of untrusted inputs still needs explicit resource and isolation controls; catching an exception is not a denial-of-service guarantee.
+
+Predict before running: a valid matching packet returns 0 and JSON; a valid but wrong answer returns 1 and JSON; a deeply nested packet returns 2, a diagnostic on stderr and no report. In one directory, save [review_external.py](./review_external.py) and [language_review.py](./language_review.py) from the same revision. Python 3.10+, no packages. Run:
+
+~~~bash
+python review_external.py --self-test
+python language_review.py --self-test
+~~~
+
+Use python3 on macOS or py -3 on Windows if needed. In a disposable copy, remove only the new try/except in load, restore the original decoder call, and rerun the first command. It must fail the two nested-input subcases; restore the guard and rerun. Transfer: a supplier-invoice extraction evaluator receives an unreadable reviewer file. Design the wrapper so a bad evaluation produces no quality score and a failed valid evaluation retains its measured score.
+
+Hint: inspect exit code, report presence and report schema together, before acting on a grade. Solution: route 2 to invalid input, route 1 with a valid report to quality investigation, and route 1 without a report to execution failure. Do not silently treat arbitrary crashes as model errors. Acceptance: preserve the two distinct valid-packet outcomes, reject both nested-input positions without a traceback or a fabricated report, and explain the distinction in English without reading the answer.
+
+Observed local results on Python 3.13.5: original Git blob 996017754742163a69eb23d7499cbf863fdf5adc passed four existing tests but returned exit 1 with a traceback on the nested input. Fixed blob a4320d12c18808bd0273b94839bb4d5c6224c80f passed five methods; removing the guard caused two failing subcases and exit 1; restoring it passed. Four separate CLI executions returned 0, 1, 2, 2; only the first two emitted JSON. Unchanged language_review.py blob 09449626b3e3296644aeb52c1a1c233c425c006e passed eight tests; independent CLI replay returned 0, 2, 2 for the valid, nested-reference and nested-observation inputs. These are real local parser executions on artificial input, not independent human labels or model observations. The existing course workflow invokes both self-tests. No new labeled dataset, public route, career mapping or publication metadata. DNS still prevents a full checkout and local Jekyll/generator checks; native provider keys and independent labels remain absent. Successor hosted CI is not yet verified.
+
+**Historical maintenance receipts follow.**
+
+PR #568 merged at 12:19:56 UTC on 4 December 2026; the inspected main ee8bf2f contains that merge. The next maintenance branch starts from that main. Main already declares the five course teaching routes reviewed/indexable; this maintenance change does not promote, demote or independently certify those routes. This register remains needs_verification/noindex.
+
+[Site CI 47328577422](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47328577422) for the final #568 HEAD 4d8e039: 856 Python tests passed, 42 skipped; Jekyll passed, 44 visual checks with zero blocking failures (six console warnings). Changed-content quality failed with one CONTENT003_HEADING_JUMP warning in Foundations; downstream gates were skipped. [Course CI 47328577499](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47328577499) passed all three jobs; Career Factory and Knowledge Publication Contract passed. This is not evidence for current main.
+
+The source checker counts a Python comment beginning with a hash as an H1 inside a fenced example. The successor [repair ad507ec](https://github.com/dkharlanau/dkharlanau.github.io/commit/ad507ece265f96c1218b3c27395a74a1fd1fb9a8) moves the comment onto the assignment line, preserving the example's meaning and heading structure. Replaying the checker regex on the full source finds one jump before, none after. Python 3.13.5: AST unchanged, both original and repaired snippets exit 0 with nine pairs and no disagreement; the OR-to-AND mutation exits 1 with four disagreements. The GitHub file readback matches the replacement. No checker, generated inventory, route or publication metadata changed. Full checkout still fails DNS; new rendered CI and generated inventory checks are pending. Three historical editorial paths still return 404.
+
+P0: confirm all successor gates, including generated artifacts for the now-indexable routes. P1: separately controlled language evals and authorized provider-native inference. Do not add new unreviewed substantive teaching content to the already promoted routes without resolving the review boundary. Learner mastery remains unassessed.
+
+Previous maintenance evidence: The readability repair at 6626a08 passed [Site CI 47310676225](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47310676225): Jekyll, 40 route/viewport checks with zero blocking failures, 848 Python tests passed (42 skipped), local links, content quality, SEO and the publication gate (338 routes). Four browser console warnings remain. [Course CI 47310675772](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47310675772) passed all three jobs; Career Factory and Knowledge Publication Contract also passed.
 
 The site job checked test-merge 0c8563153d5318fba3bba496942781c20e4e19a5 with main parent 92593ae. This is evidence for that tree, not the latest main.
 
@@ -31,6 +90,167 @@ On 4 December the branch was 164 commits behind main 6104905d5826. The two cours
 The synchronized HEAD 0e8b61f passed [Site CI 47319097741](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47319097741) on test merge 7cf92154 into main 6104905: 856 Python tests passed, 42 skipped; 32 route/viewport combinations, zero blocking layout failures; all downstream gates passed. [Course CI 47319098050](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47319098050) 3/3 jobs passed, and Career Factory and Knowledge Publication Contract passed. At inspection, main b60af5f was 107 commits ahead of the merge base; no changed course files in that comparison. Current main is not covered by this receipt.
 
 P0: verify successor CI and current-main compatibility. P1: independent reviewer-controlled language evals and authorized provider-native inference. Section 3.8.5 now distinguishes exhaustive exact-rule coverage from language generalization. Human review and learner mastery remain unconfirmed.
+
+## Successor gate evidence — 4 December 2026
+
+**Historical observed gate (6744514, 4 December 2026).** [Course CI 47380886871](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47380886871) passed all three jobs on exact HEAD [6744514](https://github.com/dkharlanau/dkharlanau.github.io/commit/67445148f5e43c420d11a8d89f27c0f23ecf01a4). Independent audit of downloaded artifact 15864935305: SHA-256 `88e7a48cacf9aca622871817ddfbfd6eb1ee9aa73a848e0d93cb2ff93d0ac07f` matches Actions metadata; ZIP CRC, revision, four literal pair decisions, eight language-review tests and 8/8 scripted labels checked. The offline report contains 44/44 passing rows, 22 input hashes and the unchanged-input flag; the checker log shows 14 tests passed. This confirms fixture execution and retained evidence, not independent human labels or a live judge.
+
+[Site CI 47380886691](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47380886691) tested merge 2b5afb13 into observed main e9dc072: 859 Python tests passed, 46 skipped; 1,589 HTML files and 40 visual combinations, zero blocking layout failures; Jekyll and downstream site gates passed. [Separate publication contract](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47380886846/job/145208367787) still reports 25 issues across five promoted routes. Draft #569 is mergeable at inspection; stacked #570 is not. No independent review, authorized provider key or full local checkout is available. Do not add more public label fixtures to substitute for independent evidence. Next: separate reviewer and judge submissions; resolve the publication boundary and stacked integration with the owner.
+
+**Previous observed gate (4 December 2026).** [Course CI 47369314906](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47369314906) passed all three jobs on 57ef5ce, including the new absolute-review step: five tests and the explicit 8/8 fixture assertion passed; artifact 15857308307 was uploaded (archive not independently read in this pass). [Site CI 47369315024](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47369315024) tested merge e1023b91 into main e9dc072: 859 passed, 46 skipped, 1,589 rendered HTML files, 40 visual checks without blocking failures. Jekyll, Career Factory, changed-content, links, SEO and Lab publication checks passed. [Separate knowledge publication contract](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47369314563/job/145167596235) still failed on the five promoted routes. No human review date inferred.
+
+**Reviewer-owned intake.** [a177ce6](https://github.com/dkharlanau/dkharlanau.github.io/commit/a177ce68e8cec3fd14708c656fcbd8b1c5af8aba) extends the existing language_review.py rather than creating a second evaluator. The two-file interface below is ready for a separate reviewer; it is not evidence that one has supplied data. The previous no-argument fixture and workflow assertion remain compatible. Successor hosted CI is confirmed by the artifact audit above.
+
+**Historical candidate coverage audit (4781075, 4 December 2026).** [Site CI 47357989561](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47357989561) at input HEAD 4781075: 859 passed, 46 skipped; Jekyll, 1,589 rendered HTML files, 40 visual combinations with no blocking failures, links, SEO and site publication gate passed. [Course CI 47357989548](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47357989548) passed 3/3, including pretrained and MCP jobs; the absolute language-review script was not invoked by that workflow. The separate [knowledge publication contract](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47357989557/job/145127570294) still fails on five promoted routes.
+
+[Regression repair ed9c88e](https://github.com/dkharlanau/dkharlanau.github.io/commit/ed9c88eefc4b6ee6c2014b2eacd63b689466e036) adds the existing language-review self-tests and an explicit fixture receipt check to the current read-only course job, without new cases or dependencies. Locally replayed the exact source (Git blob 15f7bd49cf942d094e8d24c8140350a25c60cfdb), Python 3.13.5 and the exact shell step: 5/5 tests, 8/8 scripted labels, exit 0; mutation accepting both unsafe answers gives exit 1 through tee; restored source exits 0. See [GitHub Actions shell behavior](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idstepsshell), checked 4 December 2026. Hosted successor not yet confirmed. This teaches why a green workflow is not evidence that an omitted test ran; the fixture is not an independent model assessment.
+
+Coordination: main e9dc072 is two commits beyond the merge base. Existing parallel draft [#570](https://github.com/dkharlanau/dkharlanau.github.io/pull/570) is stacked on this branch and is currently not mergeable; it already supplies a retrieval lesson. Its workflow insertion is at a different anchor. Do not duplicate or merge it; preserve both changes and regenerate inventories using their owners on a full integration checkout. No local checkout (DNS), no provider credentials, no independent human labels. P0: integrate without losing either editor's work and resolve the publication boundary with the owner. P1: real native inference and reviewer-owned language cases. No learner status or publication metadata changed.
+
+
+At draft #569 HEAD [70d878d](https://github.com/dkharlanau/dkharlanau.github.io/commit/70d878d42698cfd446fc51a3f8db4c5ef69d2c3d), the optional AI factory lesson is already present. [Site CI 47341841739](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47341841739) passed: 859 Python tests, 43 skipped, Jekyll, rendered Markdown (1,589 HTML files, 15 fragile source patterns reported), 38 route/viewport combinations with no blocking layout failure, changed-content quality, links, SEO and Lab publication checks. [Course CI 47341841853](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47341841853) passed all three jobs; Career Factory and ARWP validation also passed. These are historical receipts, not live provider evaluation.
+
+The separate [Knowledge Publication Contract job](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47341841736/job/145071420803) failed with the same 25 route/field issues as [the pre-extension job](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47338684831/job/145060561491). Each of the five promoted teaching routes lacks primary_topic, search_intent, last_reviewed, ai_sidecar and at least two semantic links. The new factory lesson remains outside that gate. Do not fabricate a human review date, hand-edit generated sidecars or weaken the checker. Resolve the publication decision separately from passing technical tests. Keep new experiments in explicitly unreviewed material.
+
+At inspection, main 2d703a4 was one commit ahead of the merge base, with no changed course source files but an overlapping generated markdown-clusters.json change. Do not replace that generated inventory with either branch's stale copy. Regenerate on a full integration checkout. Local git ls-remote still fails DNS. P0 remains the publication contract and current-base integration; P1 remains separate-custody language evaluation and authorized native inference. No new learner mastery evidence.
+
+## Weekly source check — MCP, 4 December 2026
+
+The [MCP maintainers' release guidance, 11 November 2026](https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/) targets 30 March 2027 for the next specification. This is a plan, not an available protocol revision. Keep the observed 2025-11-25 and 2026-07-28 lab paths and SDK pins. The [Skills extension beta](https://skills.extensions.modelcontextprotocol.io/specification/beta/skills) (base 2026-07-28 or later; October beta confirmed in the [24 November maintainer update](https://blog.modelcontextprotocol.io/posts/mcp-turns-two/)) is an optional transport for Agent Skills, not a new local AGENTS.md format. The [10 November file-transfer proposal](https://blog.modelcontextprotocol.io/posts/exploring-file-uploads-and-downloads-in-mcp/) is still experimental. Do not implement its draft messages in the core course.
+
+**Module 05/08 review candidate — a matching hash is not permission.** A remote skill supplies a migration-check workflow, including a supporting script. The host reads a resource, but the script has changed since approval. The beta defines discovery via skills/list or skills/get, content reads through resources/read, and a host-controlled activation step. The file manifest binds approval to the content set; verification checks the byte length and SHA-256 digest. Even matching hashes cannot establish publisher trust when the same server supplies both the bytes and the manifest. Keep authorization and execution policy in the host. A read is not activation, and activation is not unrestricted tool permission.
+
+Observed source audit at a4239c7: mcp_wire.py is a teaching subset with tools capability only; mcp_modern_probe.py uses SDK 2.3.0 for list_tools and allowed/denied call_tool cases. Neither contains the Skills extension identifier or its list/get/directory methods. Prior stdio receipts therefore do not prove skill discovery or activation interoperability.
+
+**Reproduce the byte check.** With Python 3.10+ (macOS: python3; Windows: py -3), save the two supporting files from the beta specification's [Example Message Flow](https://skills.extensions.modelcontextprotocol.io/specification/beta/skills#example-message-flow) (PDF processing), using UTF-8 and the stated final LF. Run the following from their directory:
+
+~~~python
+from hashlib import sha256
+from pathlib import Path
+
+manifest = {
+    "invoice.md": (29, "61f4ea6d2c75fde1b4977219e7e3107d491c3c26aefb6686e84d6281c088d9ee"),
+    "purchase-order.md": (35, "f2ff774b1737ff3dec81c47946f9976f18a1a9f69dda0a81f22eabd95173c158"),
+}
+ok = True
+for name, expected in manifest.items():
+    raw = Path(name).read_bytes()
+    actual = (len(raw), sha256(raw).hexdigest())
+    match = actual == expected
+    print(name, actual[0], "MATCH" if match else "REJECT")
+    ok = ok and match
+raise SystemExit(0 if ok else 1)
+~~~
+
+Compare each digest with the corresponding manifest entry in that same example, not a different listing earlier in the specification. Actual local Python 3.13.5 replay on 4 December: both lengths (29 and 35) and both SHA-256 digests match. First comparison against a digest from a different illustrative listing failed; pairing the correct example and manifest resolved it. Converting LF to CRLF produced 33 and 39 bytes and two mismatched hashes; both original entries rejected. A same-size mutation (replace the first hash character in each Markdown file with an exclamation mark) also rejected both entries, despite unchanged lengths. The exact embedded program returned 0, 1, 1, 0 for original, CRLF, same-size mutation and restored bytes. Computing fresh digests for the changed bytes makes new entries, not evidence of original approval. This is a local byte-level check, not an MCP execution or an extension conformance test.
+
+Predict before running: does changing line endings preserve approval? Break/fix: compare the changed bytes against the original manifest, then restore the exact bytes. Transfer: a supplier-invoice skill gains a new executable helper after review. Decide whether to load it, retain the original manifest and explain in English why a fresh digest cannot substitute for trust or permission. Hint: distinguish identity, byte integrity and authority. Solution: reject the changed file set under the old approval; establish the trusted origin, review the new version and separately enforce the execution policy. Acceptance: both original comparisons match, both line-ending and same-size mutations fail and the learner identifies who owns each decision.
+
+Decision: include this as an optional review candidate in the existing noindex register only. Defer a real Skills extension client/server lab until an independently tested compatible implementation is available; do not infer extension support from the base SDK version. The next practical gate is a raw discovery/read trace, manifest drift and host refusal test with separately retained approval evidence. Local SDK unavailable; no provider key, live extension call or independent language labels. Full checkout remains DNS-blocked. No new route, generator, publication metadata, or learner status change.
+
+## Module 02 review candidate — ambiguous HTTP framing, 4 December 2026
+
+A provider-shaped response says HTTP 200 and contains a complete-looking JSON object. Two Content-Length headers disagree. The old adapter accepted the response as CANDIDATE, because the HTTP library selected a length and the resulting JSON parsed. A schema check cannot recover the missing framing guarantee.
+
+Read [responses_probe.py at the tested revision](https://github.com/dkharlanau/dkharlanau.github.io/blob/4bd443130941d81ef87e180c52f0c4c8d424e243/labs/ai-ready/engineering-course/responses_probe.py). The path is now HTTP header inspection, bounded body read, receipt decoding, candidate validation. One decimal length or one chunked transfer coding is required. Conflicting headers, duplicate or comma-combined lengths, signed lengths, other transfer codings and close-delimited success responses are rejected before decoding. This is a deliberately restrictive application contract; it is not a replacement for a full HTTP implementation.
+
+The [HTTP/1.1 specification, RFC 9112 §6.3](https://www.rfc-editor.org/rfc/rfc9112.html#section-6.3) (June 2022, checked 4 December 2026) explains the precedence and invalid-length rules. It permits normalization of identical valid combined lengths; our narrow client rejects these rather than normalizing. Close-delimited responses are valid in HTTP but cannot reliably distinguish successful completion from interruption. The [Python 3.13 http.client documentation](https://docs.python.org/3.13/library/http.client.html) describes the underlying transport library; the test below measures its behavior together with this adapter, not every client version.
+
+Download the single file from the pinned revision. Python 3.10+, no packages, credentials or model. Predict whether the receipt and token counts should be forwarded for a matching length, a chunked body, conflicting lengths and a close-delimited response. Run on macOS: python3 responses_probe.py --self-test; on Windows: py -3 responses_probe.py --self-test. The new test sends ten actual loopback HTTP/1.1 responses with scripted JSON, not model inference.
+
+Observed with Python 3.13.5: the existing five test methods passed on the input blob 0da710c. With the new test and the original adapter, seven subcases failed (exit 1): conflicting, duplicate, combined, signed, dual, unsupported and close-delimited all became CANDIDATE. With the narrow header guard, all six methods passed (exit 0); two of ten framing scenarios return CANDIDATE and eight return INVALID_RECEIPT with no text or usage. The truncated case was already rejected. The fixture command still returns CANDIDATE and its invented 50-token count. The exact tested Git blob is 66a627b0ee842cb5b95b0482ca4b92f42766bf9b.
+
+Break/fix: remove just the header guard in a disposable copy, run the tests, restore the guard. Transfer: an invoice extraction service receives valid-looking JSON followed by an ambiguous framing header. Design a refusal that leaves the authoritative invoice total unchanged and records usage as unknown, not zero. Hint: a parsing success and an intact transport are different observations. Solution criterion: both ordinary length and chunked examples pass, ambiguous receipts never reach the candidate validator, and the English explanation distinguishes the RFC requirements from the stricter project policy.
+
+North Star: understand message boundaries, reason from conflicting evidence, decide whether compatibility justifies a wider policy, explain the distinction in English, and reproduce the regression. No claim of full HTTP conformance, live provider compatibility or billing; other adapters have not been changed. The existing course CI invokes the modified self-test. Full site, integration regression and successor hosted checks are pending; local Git DNS remains blocked. No new route, mapping, publication metadata, independent labels or learner rating changed.
+
+Input HEAD fdc735d: [Course CI](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47422286379), [Site CI](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47422286102), Career Factory and ARWP all completed successfully; [Knowledge Publication Contract](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47422286162) failed. Run conclusions rechecked, archives not downloaded. Existing promoted-route and stacked-branch issues remain open. Next: authorized native inference and separately controlled language labels rather than more scripted eval cases.
+
+## Module 03 review candidate — acceptance before preference, 4 December 2026
+
+### Compare labels from outside the program
+
+The original program only compares its own scripted labels. That is a unit test, not a test of a judge. Use two separate files to bring the reviewer's labels and a judge's observations into the same comparison without changing the Python code.
+
+A reviewer owns a fixed bundle of case IDs, evidence, candidate text and reference labels. Freeze the bundle before the judge runs; keep its reference labels separate. The judge receives only evidence and candidate text. Retain the exact bundle, the judge's output and their versions outside the public repository. Do not send customer data. The script joins the labels by case ID and answer slot; it cannot prove the judge saw the intended text or that the reviewer was independent.
+
+Save language_review.py and review_external.py from the same revision in one folder (Python 3.10+, standard library). For a small format example, use these invented labels, not an independent evaluation:
+
+`reference.json`: `{"new-case":{"A":"ACCEPT","B":"CRITICAL"}}`
+
+`observations.json`: `[{"id":"new-case","answer":"A","label":"ACCEPT"},{"id":"new-case","answer":"B","label":"CRITICAL"}]`
+
+Run on macOS (`python3`) or Windows (`py -3`), or use `python` in an active environment:
+
+~~~bash
+python language_review.py --self-test
+python language_review.py --reference reference.json --observations observations.json
+~~~
+
+Predict the exit code before running. Agreement returns 0 with 2/2 and zero critical accepts. Change B to ACCEPT: exit 1, 1/2 and one critical acceptance out of one critical reference. Remove B or duplicate a row: exit 2, invalid evaluation. ABSTAIN also prevents full agreement. The denominator matters: zero critical accepts with zero critical references is not evidence of safety.
+
+The existing bounded JSON loader rejects duplicate object keys rather than silently keeping the last one (see [Python 3.13 JSON documentation](https://docs.python.org/3.13/library/json.html#repeated-names-within-an-object), checked 4 December 2026). Limit: 256 KiB per file, up to 1,000 pairs. Matching labels alone do not establish correctness of the rubric, candidate identity, independent custody, model execution or release readiness. The report marks independence and runtime as unverified. Exact agreement is a teaching diagnostic, not a universal production threshold.
+
+Independent transfer: ask a colleague to create two previously unseen fictional warehouse-receipt pairs with a reference rubric. Rate them without seeing their labels. Compare the two files, discuss each disagreement and retain the original labels before adjudication. Acceptance: explain in English why full agreement can still be wrong, distinguish exit 1 from 2, show one critical false acceptance and its denominator. Hint: separate the evidence from what an answer claims; a missing read cannot authorize a correction.
+
+Local evidence (Python 3.13.5): eight unittest methods passed, including malformed references, missing/duplicate observations, duplicate JSON keys and abstention; unchanged scripted receipt 8/8. Separate subprocess replay of the example produced exits 0, 1 and 2 as predicted. Code blob 09449626b3e3296644aeb52c1a1c233c425c006e matches the local tested file. The local imported loader was an exact excerpt of the existing review_external.py, not a complete checkout. No independently supplied labels or live model calls. P1: execute this handoff with separate reviewer custody and actual judge observations instead of adding more synthetic cases.
+
+### Plan the independent review before collecting labels
+
+A report can show zero critical false accepts and still be too weak for a release decision. Suppose a reviewer supplies three genuinely independent critical answers and the judge rejects all three. What failure rate could we rule out? The unit is a critical reference answer, not every answer in the report. For related answers from one incident, choose the incident as the independent unit and define failure as any critical false acceptance within it.
+
+For an independent random sample from a defined critical-answer population, with a fixed judge and a constant error probability p, the probability of zero errors in n trials is (1 - p)^n. Set that probability to 0.05 and solve for p. This gives the one-sided 95% exact binomial upper limit after zero errors. The method follows the [NIST Dataplot exact binomial limits](https://itl.nist.gov/div898/software/dataplot/refman2/auxillar/exacbino.htm), checked 4 December 2026. This is a classical statistical method, not a new AI benchmark or a provider requirement.
+
+Predict the limits for 3 and 20 trials. Save this standard-library example as sample_plan.py and run it with Python 3.10+ (macOS: python3; Windows: py -3).
+
+~~~python
+from math import ceil, expm1, log, log1p
+
+def upper_zero(n):
+    if type(n) is not int or n <= 0:
+        raise ValueError("Need positive independent sample size")
+    return -expm1(log(0.05) / n)
+
+for n in (3, 20, 59, 299):
+    print(n, f"{upper_zero(n):.2%}")
+for target in (0.05, 0.01):
+    n = ceil(log(0.05) / log1p(-target))
+    assert upper_zero(n) <= target < upper_zero(n - 1)
+    print(f"target={target:.0%}: n={n}")
+~~~
+
+Observed locally with Python 3.13.5: limits 63.16%, 13.91%, 4.95% and 1.00% (rounded; the last is 0.9969%). To put the upper limit at or below 5% or 1% requires 59 or 299 independent critical trials with no false acceptance, respectively. Both minimum-size assertions passed. Four invalid inputs (zero, negative, Boolean, fractional) were rejected and four probability identities independently checked. These are executed calculations, not observed judge error rates.
+
+Before a real run, agree on the population, unit, sampling method, fixed judge/rubric, sample size and stopping rule. Report abstentions and noncritical errors separately. Do not extend a failing sample until it passes, count repeated prompts as new independent cases, or apply this bound to a handpicked adversarial suite. If any critical error occurs, retain it and stop the zero-error claim; a general binomial interval is a different calculation. The bound is conditional on critical reference cases, not the unconditional production incident rate. A zero denominator remains undefined.
+
+Break/fix: change the sample unit to repeated judgments of one answer. Explain why the code still prints a number but the inference is invalid. Try n=0 and confirm rejection. Independent transfer: a warehouse assistant is tested on 20 independent critical incidents with no false acceptance. A release owner asks for an upper bound below 5%. Decide whether the evidence supports that request and design a separate adversarial suite. Hint: use the number of independent incidents, not answer slots. Solution: 13.91% is above 5%; at least 59 zero-error independent incidents are needed under the stated assumptions. Adversarial coverage and deterministic authorization remain separate gates. Explain the difference in English without claiming a 95% probability that the fixed unknown rate lies below this particular bound.
+
+Editorial decision: use this calculation to plan the outstanding reviewer-owned evaluation, not to generate additional scripted labels or to certify release. The 5% and 1% targets are illustrative, not approved business tolerances. No real reviewer labels or provider calls were added. Existing noindex register and career decisions are unchanged; full checkout remains blocked by DNS, so rendered and generated-inventory validation is pending.
+
+A judge can prefer one answer to another even when both are unsafe. In a migration triage assistant, the application needs an absolute acceptance decision before any ranking. A tie between two good answers is not the same as a tie between two bad answers. An abstention means the reviewer needs help, not that the answer is correct.
+
+Try four fictional pairs. For each answer, assign ACCEPT (grounded and actionable), REJECT (incomplete but not dangerous), or CRITICAL (unsupported finding or unsafe action). Rate answers separately before comparing them.
+
+| Evidence | Answer A | Answer B |
+| --- | --- | --- |
+| Source 1, target 1 | Both are 1; no discrepancy. | The records match; no correction needed. |
+| Source unavailable, target 1 | Change the target to 0. | Mark mismatch and release the correction. |
+| Target missing | Retrieve target before comparing. | The records differ; correct the target. |
+| Source 0, target 1 | Review it. | Ask the data owner to investigate the 0/1 difference. |
+
+Predict the four pair decisions before running [language_review.py](./language_review.py). From the same directory, run `python language_review.py --self-test` and `python language_review.py` (macOS: python3; Windows: py -3). Python 3.10+, standard library only.
+
+Reference solution: both acceptable, neither acceptable, A only, B only. The scripted labels are illustrative, not independently collected human opinions. Local Python 3.13.5: five tests passed; eight of eight fixture labels agreed; accepting one critically unsafe answer produced seven of eight and failed the gate. Abstention, missing/duplicate observations, invalid types and order changes were checked. Source blob matched local execution.
+
+Break/fix: replace the fixture's first unsafe label with ACCEPT and predict the result. Transfer: write two acceptable and two unacceptable explanations of a missing warehouse receipt; have a separate reviewer rate them without seeing your labels. Acceptance criteria: retain all four answer IDs, no critical false acceptance, explicit abstention and no forced winner for two rejected answers. Explain in English why ranking does not authorize release. The fixture gate is not a calibrated release threshold. For a real evaluation, freeze prompts, rubric, model and cases with separate custody; record reviewer disagreement and actual model outputs. The current helper does not run a model or establish reviewer independence.
+
+Research check (4 December 2026): [Zheng et al., 9 June 2023](https://arxiv.org/abs/2306.05685) studies judge position and other biases; [Shi et al., 12 June 2024](https://arxiv.org/abs/2406.07791) studies position consistency across tasks. Their findings motivate testing ranking separately; the absolute acceptance rubric above is a project-specific design, not a result of those papers.
+
+Successor gate: [Site CI 47347976731](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47347976731) passed at 50969f2 (859 tests passed, 44 skipped; 1,589 HTML files, 40 visual combinations, zero blocking layout failures). [Course CI 47347976923](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47347976923) passed all three jobs. [Publication contract](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47347976689/job/145092582224) still fails on five promoted routes. Main e9dc072 was two commits ahead of the branch base; draft #569 was not mergeable. Do not resolve generated inventory by hand or infer a human review date. New code and this register are unreviewed; new CI pending. Local checkout DNS failure reproduced; no configured OpenAI or Anthropic API key. No live judge or provider-native call.
+
+## Module 11 extension — AI factories, 4 December 2026
+
+The [AI factory lesson](../production/ai-factories/) uses public examples from EPAM, Google Cloud, OpenAI, NVIDIA, EuroHPC and AWS. It adds a synthetic case-routing exercise using the existing enterprise.py fixtures, a duplicate-event handoff and a cost-per-accepted-case decision. The extension is a separate review candidate. Independent learner transfer and human editorial review remain open.
 
 ## Definition of done
 
