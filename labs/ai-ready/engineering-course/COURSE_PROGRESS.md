@@ -28,6 +28,27 @@ This is the single editorial backlog for the course. It records what is ready to
 
 **Next decision.** P0: reconcile the stacked work on a single integration checkout, regenerate owned inventories and resolve the publication contract with a genuine review date. P1: collect separately controlled human labels and authorized native-provider observations using the existing review tools. Do not substitute further public fixtures for these missing observations. Local GitHub DNS fails; OpenAI and Anthropic keys, Transformers and MCP SDK are unavailable locally. No learner mastery or publication approval is inferred.
 
+## Module 03 — invalid review input is not a failed model (5 December 2026 UTC)
+
+The latest completed input revision [77d9e62](https://github.com/dkharlanau/dkharlanau.github.io/commit/77d9e628ce7eb58449948db6e7270219f1909855) has successful [Course CI](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47464379072), [Site CI](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47464379042), Career Factory and ARWP runs; its separate [publication contract](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47464378967) failed. The current repair is a new candidate, not covered by those runs. Main e9dc072 is two commits beyond the merge base; stacked #570 does not touch review_external.py, but its combined integration remains untested.
+
+A reviewer sends a 20,001-byte JSON file with 10,000 nested arrays. It is below the 256 KiB size limit, but the Python decoder raises a recursion error before the grader can inspect the schema. The previous CLI crashes with exit 1, exactly the code used for a valid evaluation that fails its agreement gate. A CI wrapper that trusts only the exit code can therefore misclassify missing evidence as a model-quality result.
+
+The boundary is: bounded file read → JSON decode → schema and ID coverage → grading → report. The shared loader now translates the decoder's RecursionError into a controlled invalid-input error. The grader remains unchanged. See the [Python 3.13 JSON documentation](https://docs.python.org/3.13/library/json.html) and [exception reference](https://docs.python.org/3.13/library/exceptions.html#RecursionError), checked 4 December 2026. This is a decoder failure, not a universal JSON depth rule. A production receiver of untrusted inputs still needs explicit resource and isolation controls; catching an exception is not a denial-of-service guarantee.
+
+Predict before running: a valid matching packet returns 0 and JSON; a valid but wrong answer returns 1 and JSON; a deeply nested packet returns 2, a diagnostic on stderr and no report. In one directory, save [review_external.py](./review_external.py) and [language_review.py](./language_review.py) from the same revision. Python 3.10+, no packages. Run:
+
+~~~bash
+python review_external.py --self-test
+python language_review.py --self-test
+~~~
+
+Use python3 on macOS or py -3 on Windows if needed. In a disposable copy, remove only the new try/except in load, restore the original decoder call, and rerun the first command. It must fail the two nested-input subcases; restore the guard and rerun. Transfer: a supplier-invoice extraction evaluator receives an unreadable reviewer file. Design the wrapper so a bad evaluation produces no quality score and a failed valid evaluation retains its measured score.
+
+Hint: inspect exit code, report presence and report schema together, before acting on a grade. Solution: route 2 to invalid input, route 1 with a valid report to quality investigation, and route 1 without a report to execution failure. Do not silently treat arbitrary crashes as model errors. Acceptance: preserve the two distinct valid-packet outcomes, reject both nested-input positions without a traceback or a fabricated report, and explain the distinction in English without reading the answer.
+
+Observed local results on Python 3.13.5: original Git blob 996017754742163a69eb23d7499cbf863fdf5adc passed four existing tests but returned exit 1 with a traceback on the nested input. Fixed blob a4320d12c18808bd0273b94839bb4d5c6224c80f passed five methods; removing the guard caused two failing subcases and exit 1; restoring it passed. Four separate CLI executions returned 0, 1, 2, 2; only the first two emitted JSON. Unchanged language_review.py blob 09449626b3e3296644aeb52c1a1c233c425c006e passed eight tests; independent CLI replay returned 0, 2, 2 for the valid, nested-reference and nested-observation inputs. These are real local parser executions on artificial input, not independent human labels or model observations. The existing course workflow invokes both self-tests. No new labeled dataset, public route, career mapping or publication metadata. DNS still prevents a full checkout and local Jekyll/generator checks; native provider keys and independent labels remain absent. Successor hosted CI is not yet verified.
+
 **Historical maintenance receipts follow.**
 
 PR #568 merged at 12:19:56 UTC on 4 December 2026; the inspected main ee8bf2f contains that merge. The next maintenance branch starts from that main. Main already declares the five course teaching routes reviewed/indexable; this maintenance change does not promote, demote or independently certify those routes. This register remains needs_verification/noindex.

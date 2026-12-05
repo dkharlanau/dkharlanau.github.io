@@ -22,7 +22,10 @@ def load(path):
         data = stream.read(262145)
     if len(data) > 262144:
         raise ValueError("File too large")
-    return json.loads(data, object_pairs_hook=unique)
+    try:
+        return json.loads(data, object_pairs_hook=unique)
+    except RecursionError as exc:
+        raise ValueError("JSON nesting exceeds the decoder limit") from exc
 
 
 def index(rows, fields):
@@ -103,6 +106,25 @@ class Tests(unittest.TestCase):
             prepare([{**self.cases[0], "source": True}])
         with self.assertRaises(ValueError):
             json.loads('{"id":"X","id":"Y"}', object_pairs_hook=unique)
+
+
+    def test_deep_json_cli(self):
+        import subprocess
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as folder:
+            cases = Path(folder) / "cases.json"
+            deep = Path(folder) / "deep.json"
+            cases.write_text(json.dumps(self.cases), encoding="utf-8")
+            deep.write_text("[" * 10000 + "0" + "]" * 10000, encoding="utf-8")
+            for args in (("--cases", str(deep)),
+                         ("--cases", str(cases), "--outputs", str(deep))):
+                with self.subTest(args=args):
+                    result = subprocess.run([sys.executable, __file__, *args],
+                                            capture_output=True, text=True, timeout=10)
+                    self.assertEqual(result.returncode, 2)
+                    self.assertEqual(result.stdout, "")
+                    self.assertIn("Invalid evaluation: JSON nesting", result.stderr)
+                    self.assertNotIn("Traceback", result.stderr)
 
 
 def main():
