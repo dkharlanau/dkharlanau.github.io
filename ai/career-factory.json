@@ -7,11 +7,11 @@
   "summary": {
     "skills": 43,
     "tracks": 6,
-    "lab_pages": 344,
-    "mapped": 152,
+    "lab_pages": 348,
+    "mapped": 156,
     "excluded": 3,
     "needs_decision": 189,
-    "decision_coverage_percent": 45.1
+    "decision_coverage_percent": 45.7
   },
   "track_stats": {
     "sales": {
@@ -22,12 +22,12 @@
     "logistics": {
       "label": "Procurement & Logistics",
       "skills": 7,
-      "lab_routes": 30
+      "lab_routes": 32
     },
     "integration": {
       "label": "Integration & Architecture",
       "skills": 7,
-      "lab_routes": 11
+      "lab_routes": 12
     },
     "ai": {
       "label": "AI & Data",
@@ -37,7 +37,7 @@
     "delivery": {
       "label": "Delivery & Operations",
       "skills": 7,
-      "lab_routes": 4
+      "lab_routes": 5
     },
     "leadership": {
       "label": "Lead & Consulting",
@@ -6907,8 +6907,9 @@
         },
         {
           "skill_id": "logistics-production-quality",
-          "score": 2,
+          "score": 3,
           "matched_terms": [
+            "order",
             "procurement",
             "trace"
           ]
@@ -7507,6 +7508,57 @@
           ]
         }
       ]
+    },
+    {
+      "source_file": "labs/industrial-ai/index.md",
+      "route": "/labs/industrial-ai/",
+      "title": "From Sensor to Enterprise — Building Smart Factories with SAP, IoT and AI",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "ai-evaluation",
+        "integration-patterns",
+        "logistics-production-quality"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/industrial-ai/local-lab/index.md",
+      "route": "/labs/industrial-ai/local-lab/",
+      "title": "When a button lies — Your first virtual factory station",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "delivery-testing",
+        "integration-recovery",
+        "logistics-production-quality"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/industrial-ai/order-handover/index.md",
+      "route": "/labs/industrial-ai/order-handover/",
+      "title": "Which order owns the last part?",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "integration-patterns",
+        "logistics-production-quality"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/industrial-ai/production-truth/index.md",
+      "route": "/labs/industrial-ai/production-truth/",
+      "title": "Who owns the production truth? — From Sensor to Enterprise",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "integration-ownership",
+        "integration-recovery",
+        "logistics-production-quality"
+      ],
+      "reason": ""
     },
     {
       "source_file": "labs/interview-readiness/boss-battles/index.md",

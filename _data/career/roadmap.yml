@@ -207,6 +207,8 @@ skills:
     capabilities: [know, diagnose]
     sources:
       - {kind: lab, label: Production, href: /labs/enterprise-context/production/}
+      - {kind: lab, label: "From Sensor to Enterprise", href: /labs/industrial-ai/}
+      - {kind: lab, label: "Which order owns the last part?", href: /labs/industrial-ai/order-handover/}
       - {kind: lab, label: MRP 2 Procurement Controls, href: /labs/enterprise-context/procurement/mrp2-procurement-controls/}
       - {kind: lab, label: Variant Configuration, href: /labs/enterprise-context/master-data/variant-configuration/}
       - {kind: lab, label: Quality Management, href: /labs/enterprise-context/quality-management/}
@@ -247,6 +249,7 @@ skills:
     sources:
       - {kind: lab, label: ERP Diagnostic Practice, href: /labs/erp-diagnostic-practice/}
       - {kind: lab, label: Kafka Replay and Idempotency, href: /labs/enterprise-context/integrations/kafka/}
+      - {kind: lab, label: "Who owns the production truth?", href: /labs/industrial-ai/production-truth/}
       - {kind: lab, label: RabbitMQ ACK and DLQ Lab, href: /labs/enterprise-context/integrations/rabbitmq/}
       - {kind: lab, label: Broker Failure Decision Guide, href: /labs/enterprise-context/integrations/event-brokers/}
       - {kind: lab, label: Integration Operations, href: /labs/enterprise-context/integration-operations/}
@@ -393,6 +396,7 @@ skills:
     interview_signal: You can design risk-based testing with business outcomes and failure paths.
     capabilities: [diagnose, design, lead]
     sources:
+      - {kind: lab, label: When a button lies, href: /labs/industrial-ai/local-lab/}
       - {kind: lab, label: ERP Diagnostic Practice, href: /labs/erp-diagnostic-practice/}
       - {kind: assessment, label: Evidence Coverage, href: /labs/assessment/evidence-coverage/}
   - id: delivery-cicd
