@@ -28,6 +28,28 @@ This is the single editorial backlog for the course. It records what is ready to
 
 **Next decision.** P0: reconcile the stacked work on a single integration checkout, regenerate owned inventories and resolve the publication contract with a genuine review date. P1: collect separately controlled human labels and authorized native-provider observations using the existing review tools. Do not substitute further public fixtures for these missing observations. Local GitHub DNS fails; OpenAI and Anthropic keys, Transformers and MCP SDK are unavailable locally. No learner mastery or publication approval is inferred.
 
+## Module 03 — a green fixture is not an external evaluation (5 December 2026 UTC)
+
+A release job passes two quoted environment variables to the language grader, but both expand to empty strings. The old command returns exit 0 and eight correct scripted labels, even though it never opens a reviewer file. The exact grader has a related failure: an empty outputs argument silently selects input projection, not grading. These are mode-selection errors, not model errors.
+
+The parser distinguishes an absent option (None) from an explicitly supplied empty string. See the [Python 3.13 argparse default contract](https://docs.python.org/3.13/library/argparse.html#default), checked 5 December 2026 (documentation 3.13.18; local runtime 3.13.5). Select the operation from option presence; reject empty paths and conflicts with self-test before any file read. Keep deliberate no-argument fixture execution and deliberate exact input projection unchanged for teaching and existing CI. The result boundary is: arguments → mode → file intake → grading → receipt. In production prefer a required explicit evaluation mode and independently check the report kind, dataset identity and coverage before using exit 0 as a release signal.
+
+**Predict, run, break/fix.** Save [review_external.py](./review_external.py) and [language_review.py](./language_review.py) from the same revision. Python 3.10+, standard library only. Run both self-tests and the empty-path experiment below (on macOS use python3, on Windows py -3; an empty string may require different shell quoting, so the self-tests pass an exact argument list).
+
+~~~bash
+python review_external.py --self-test
+python language_review.py --self-test
+python language_review.py --reference "" --observations ""
+~~~
+
+Expected: six and nine passing test methods; the last command exits 2 with an argument error and no stdout. In a disposable copy, remove the empty-path guard and restore truthiness-based mode selection for language_review.py; rerun only the empty-path command. The previous failure emits a scripted fixture report and returns 0. Restore both changes. Do not weaken the test assertions.
+
+Transfer: a warehouse reconciliation job has an empty path to counted inventory. Decide whether to run a demonstration, export expected stock or compare actual counts. Hint: a successful export is not a comparison. Solution: make the comparison mode require a nonempty path and a valid count receipt; keep demo and export explicit and separate. Acceptance: missing data cannot produce a comparison result, actual mismatches produce a valid failed report, and a deliberate demonstration is still available. Explain the difference in English to an operations manager without relying on the word "truthiness".
+
+**Observed evidence.** Input dcbe7ce has [Course CI 47475501749](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47475501749) and [Site CI 47475501624](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47475501624) success; [publication contract 47475501610](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47475501610) failure. The exact original blobs reproduced four unintended successful commands (three language fixture fallbacks, one exact projection). On Python 3.13.5, fixed blobs 64a97d87a132a9a8aa84b67e2ede416678caffda and ae95e66d33c3d9be716dedec78b037a700d014ea passed 6/6 and 9/9 methods, including nine mode-validation subcases. Eight separate process invocations preserved valid fixture/projection/evaluation paths and returned 0, 0, 1, 2 and 0, 0, 1, 2 respectively; exit 2 produced no report. Self-test conflict subcases mock the runner to avoid recursive self-test execution. These are local parser and control-flow checks, not independent labels or native model runs.
+
+No new cases, route, career mapping, visibility change or learner assessment. Full Git checkout still fails DNS; provider keys and local Transformers/MCP SDK are absent. Successor CI and combined #570 integration remain open. The test merge of #570 still points to an older candidate. Next: independent human labels and native runtime, plus combined integration and publication gate remediation without inventing a review date.
+
 ## Module 03 — invalid review input is not a failed model (5 December 2026 UTC)
 
 The latest completed input revision [77d9e62](https://github.com/dkharlanau/dkharlanau.github.io/commit/77d9e628ce7eb58449948db6e7270219f1909855) has successful [Course CI](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47464379072), [Site CI](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47464379042), Career Factory and ARWP runs; its separate [publication contract](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/47464378967) failed. The current repair is a new candidate, not covered by those runs. Main e9dc072 is two commits beyond the merge base; stacked #570 does not touch review_external.py, but its combined integration remains untested.

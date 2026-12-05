@@ -127,6 +127,33 @@ class Tests(unittest.TestCase):
                     self.assertNotIn("Traceback", result.stderr)
 
 
+    def test_cli_mode_is_explicit(self):
+        import subprocess
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as folder:
+            cases = Path(folder) / "cases.json"
+            cases.write_text(json.dumps(self.cases), encoding="utf-8")
+            for args in (("--cases", str(cases), "--outputs", ""),
+                         ("--cases", "")):
+                with self.subTest(args=args):
+                    result = subprocess.run([sys.executable, __file__, *args],
+                                            capture_output=True, text=True, timeout=10)
+                    self.assertEqual(result.returncode, 2)
+                    self.assertEqual(result.stdout, "")
+                    self.assertIn("error:", result.stderr)
+            from contextlib import redirect_stderr
+            from io import StringIO
+            from unittest.mock import patch
+            for args in (("--self-test", "--cases", str(cases)),
+                         ("--self-test", "--outputs", "")):
+                with self.subTest(args=args), patch.object(sys, "argv", [__file__, *args]), \
+                        patch.object(unittest, "main") as runner, redirect_stderr(StringIO()):
+                    with self.assertRaises(SystemExit) as exc:
+                        main()
+                    self.assertEqual(exc.exception.code, 2)
+                    runner.assert_not_called()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--self-test", action="store_true")
@@ -134,17 +161,21 @@ def main():
     parser.add_argument("--outputs")
     args = parser.parse_args()
     if args.self_test:
+        if args.cases is not None or args.outputs is not None:
+            parser.error("Self-test does not accept external files")
         unittest.main(argv=[__file__], verbosity=2)
-    if not args.cases:
+    if args.cases == "" or args.outputs == "":
+        parser.error("File paths must not be empty")
+    if args.cases is None:
         parser.error("--cases is required")
     try:
         cases = load(args.cases)
-        report = review(cases, load(args.outputs)) if args.outputs else prepare(cases)
+        report = review(cases, load(args.outputs)) if args.outputs is not None else prepare(cases)
     except (ValueError, OSError) as exc:
         print(f"Invalid evaluation: {exc}", file=sys.stderr)
         return 2
     print(json.dumps(report, indent=2, allow_nan=False))
-    return 1 if args.outputs and not report["gate"] else 0
+    return 1 if args.outputs is not None and not report["gate"] else 0
 
 
 if __name__ == "__main__":

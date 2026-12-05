@@ -142,6 +142,29 @@ class Tests(unittest.TestCase):
                 self.assertEqual(main(args), 2)
 
 
+    def test_cli_mode_is_explicit(self):
+        import subprocess
+        for args in (("--reference", "", "--observations", ""),
+                     ("--reference", ""), ("--observations", "")):
+            with self.subTest(args=args):
+                result = subprocess.run([sys.executable, __file__, *args],
+                                        capture_output=True, text=True, timeout=10)
+                self.assertEqual(result.returncode, 2)
+                self.assertEqual(result.stdout, "")
+                self.assertIn("error:", result.stderr)
+        from contextlib import redirect_stderr
+        from io import StringIO
+        from unittest.mock import patch
+        for args in (("--self-test", "--reference", ""),
+                     ("--self-test", "--observations", "")):
+            with self.subTest(args=args), patch.object(unittest, "main") as runner, \
+                    redirect_stderr(StringIO()):
+                with self.assertRaises(SystemExit) as exc:
+                    main(args)
+                self.assertEqual(exc.exception.code, 2)
+                runner.assert_not_called()
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--self-test", action="store_true")
@@ -149,12 +172,14 @@ def main(argv=None):
     parser.add_argument("--observations")
     args = parser.parse_args(argv)
     if args.self_test:
-        if args.reference or args.observations:
+        if args.reference is not None or args.observations is not None:
             parser.error("Self-test does not accept external files")
         unittest.main(argv=[__file__], verbosity=2)
-    if bool(args.reference) != bool(args.observations):
+    if args.reference == "" or args.observations == "":
+        parser.error("File paths must not be empty")
+    if (args.reference is None) != (args.observations is None):
         parser.error("Supply both --reference and --observations")
-    if args.reference:
+    if args.reference is not None:
         from review_external import load
         try:
             result = external_report(load(args.reference), load(args.observations))
