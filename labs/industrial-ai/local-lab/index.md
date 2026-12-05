@@ -9,6 +9,7 @@ robots: noindex,follow
 sitemap: false
 last_modified_at: 2026-12-05
 hide_global_cta: true
+tags: [esp32, signal-processing, manufacturing]
 career_impact: mapped
 career_skills:
   - integration-recovery
@@ -95,7 +96,6 @@ def observations(samples, stable_ticks):
     return events
 
 
-# One sample per millisecond. The known ground truth is two presses.
 TRACE = [0]*5 + [1, 0, 1, 0] + [1]*8 + [0, 1, 0] + [0]*8 + [1]*8 + [0]*8
 
 

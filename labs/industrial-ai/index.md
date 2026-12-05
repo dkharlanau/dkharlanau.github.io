@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "From Sensor to Enterprise — Building Smart Factories with SAP, IoT and AI"
+title: "From Sensor to Enterprise — SAP, ESP32 and the Shop Floor"
 description: "An independent hands-on engineering course connecting physical sensors, manufacturing processes, SAP Digital Manufacturing and industrial AI."
 permalink: /labs/industrial-ai/
 status: draft

@@ -268,7 +268,7 @@
     {
       "id": "sap-integration",
       "label": "SAP integration and interoperability",
-      "page_count": 255,
+      "page_count": 256,
       "indexable_count": 89,
       "retrieval_count": 71,
       "ready_count": 85,
@@ -460,6 +460,7 @@
         "https://dkharlanau.github.io/labs/enterprise-context/testing/",
         "https://dkharlanau.github.io/labs/incident-diagnostics/",
         "https://dkharlanau.github.io/labs/",
+        "https://dkharlanau.github.io/labs/industrial-ai/production-truth/",
         "https://dkharlanau.github.io/labs/interview-readiness/boss-battles/",
         "https://dkharlanau.github.io/labs/interview-readiness/contrast/",
         "https://dkharlanau.github.io/labs/interview-readiness/decision-cards/",
@@ -1872,7 +1873,7 @@
     {
       "id": "pages",
       "label": "Public site pages",
-      "page_count": 97,
+      "page_count": 96,
       "indexable_count": 22,
       "retrieval_count": 7,
       "ready_count": 21,
@@ -1949,7 +1950,6 @@
         "https://dkharlanau.github.io/labs/industrial-ai/",
         "https://dkharlanau.github.io/labs/industrial-ai/local-lab/",
         "https://dkharlanau.github.io/labs/industrial-ai/order-handover/",
-        "https://dkharlanau.github.io/labs/industrial-ai/production-truth/",
         "https://dkharlanau.github.io/labs/interview-readiness/drills/",
         "https://dkharlanau.github.io/labs/interview-readiness/evidence-bank/",
         "https://dkharlanau.github.io/labs/interview-readiness/learning-science/",
@@ -40549,7 +40549,7 @@
     {
       "source_file": "labs/industrial-ai/index.md",
       "canonical_url": "https://dkharlanau.github.io/labs/industrial-ai/",
-      "title": "From Sensor to Enterprise — Building Smart Factories with SAP, IoT and AI",
+      "title": "From Sensor to Enterprise — SAP, ESP32 and the Shop Floor",
       "description": "An independent hands-on engineering course connecting physical sensors, manufacturing processes, SAP Digital Manufacturing and industrial AI.",
       "content_type": "labs",
       "section": "industrial-ai",
@@ -40605,7 +40605,11 @@
         "pages"
       ],
       "primary_cluster": "pages",
-      "tags": [],
+      "tags": [
+        "esp32",
+        "signal-processing",
+        "manufacturing"
+      ],
       "related_urls": [],
       "permalink": "/labs/industrial-ai/local-lab/",
       "status": "draft",
@@ -40617,7 +40621,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 12217,
+        "body_characters": 12148,
         "heading_count": 10,
         "headings": [
           "1. Prepare the laboratory",
@@ -40650,7 +40654,11 @@
         "pages"
       ],
       "primary_cluster": "pages",
-      "tags": [],
+      "tags": [
+        "production-orders",
+        "sap-digital-manufacturing",
+        "manufacturing"
+      ],
       "related_urls": [],
       "permalink": "/labs/industrial-ai/order-handover/",
       "status": "draft",
@@ -40662,7 +40670,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6902,
+        "body_characters": 6930,
         "heading_count": 5,
         "headings": [
           "Meet the two orders",
@@ -40687,10 +40695,14 @@
       "content_type": "labs",
       "section": "industrial-ai",
       "clusters": [
-        "pages"
+        "sap-integration"
       ],
-      "primary_cluster": "pages",
-      "tags": [],
+      "primary_cluster": "sap-integration",
+      "tags": [
+        "manufacturing",
+        "integration",
+        "reconciliation"
+      ],
       "related_urls": [],
       "permalink": "/labs/industrial-ai/production-truth/",
       "status": "draft",
