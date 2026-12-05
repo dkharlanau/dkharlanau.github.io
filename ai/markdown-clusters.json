@@ -1,19 +1,19 @@
 {
   "schema": "dkharlanau.markdown_clusters",
   "schema_version": "1.0",
-  "generated_at": "2026-12-03T00:00:00Z",
+  "generated_at": "2026-12-05T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/ai/markdown-clusters.json",
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1061,
+    "markdown_pages": 1065,
     "indexable_pages": 470,
     "reviewed_retrieval_pages": 256,
     "routing_pages": 7,
     "ready_pages": 463,
     "needs_metadata": 1,
     "needs_depth": 6,
-    "deferred_pages": 591
+    "deferred_pages": 595
   },
   "clusters": [
     {
@@ -1872,7 +1872,7 @@
     {
       "id": "pages",
       "label": "Public site pages",
-      "page_count": 93,
+      "page_count": 97,
       "indexable_count": 22,
       "retrieval_count": 7,
       "ready_count": 21,
@@ -1946,6 +1946,10 @@
         "https://dkharlanau.github.io/labs/enterprise-context/procurement/suppliers/automatic-payments/",
         "https://dkharlanau.github.io/labs/enterprise-context/procurement/suppliers/bank-clearing/",
         "https://dkharlanau.github.io/labs/enterprise-context/procurement/suppliers/rejections-recovery/",
+        "https://dkharlanau.github.io/labs/industrial-ai/",
+        "https://dkharlanau.github.io/labs/industrial-ai/local-lab/",
+        "https://dkharlanau.github.io/labs/industrial-ai/order-handover/",
+        "https://dkharlanau.github.io/labs/industrial-ai/production-truth/",
         "https://dkharlanau.github.io/labs/interview-readiness/drills/",
         "https://dkharlanau.github.io/labs/interview-readiness/evidence-bank/",
         "https://dkharlanau.github.io/labs/interview-readiness/learning-science/",
@@ -40527,18 +40531,192 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3750,
+        "body_characters": 3884,
         "heading_count": 3,
         "headings": [
           "Lab workspaces",
           "SAP process areas",
           "Related frameworks"
         ],
-        "internal_link_count": 25,
+        "internal_link_count": 26,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
         "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/industrial-ai/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/industrial-ai/",
+      "title": "From Sensor to Enterprise — Building Smart Factories with SAP, IoT and AI",
+      "description": "An independent hands-on engineering course connecting physical sensors, manufacturing processes, SAP Digital Manufacturing and industrial AI.",
+      "content_type": "labs",
+      "section": "industrial-ai",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [
+        "manufacturing",
+        "industrial-iot",
+        "industrial-ai",
+        "sap-digital-manufacturing"
+      ],
+      "related_urls": [],
+      "permalink": "/labs/industrial-ai/",
+      "status": "draft",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 10146,
+        "heading_count": 8,
+        "headings": [
+          "Start here",
+          "One workshop, many engineering questions",
+          "The skills behind the technology",
+          "Curriculum",
+          "Three practice tracks",
+          "Engineering challenges",
+          "Capstone: Personal Smart Factory",
+          "Sources and next steps"
+        ],
+        "internal_link_count": 5,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/industrial-ai/local-lab/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/industrial-ai/local-lab/",
+      "title": "When a button lies — Your first virtual factory station",
+      "description": "Set up a small Python laboratory, investigate signal bounce, compare detection rules and prepare a first ESP32 station.",
+      "content_type": "labs",
+      "section": "industrial-ai",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [],
+      "related_urls": [],
+      "permalink": "/labs/industrial-ai/local-lab/",
+      "status": "draft",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 12217,
+        "heading_count": 10,
+        "headings": [
+          "1. Prepare the laboratory",
+          "2. Understand the signal before writing the rule",
+          "3. Run the experiment",
+          "Observed reference result",
+          "What did we learn?",
+          "4. From a sample to an SAP process",
+          "5. Try the counter on an ESP32",
+          "6. Engineering challenge",
+          "Skill gate",
+          "Sources"
+        ],
+        "internal_link_count": 4,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/industrial-ai/order-handover/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/industrial-ai/order-handover/",
+      "title": "Which order owns the last part?",
+      "description": "Use an ESP32 observation, two production orders and a signed quality result to decide what a shift supervisor can report.",
+      "content_type": "labs",
+      "section": "industrial-ai",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [],
+      "related_urls": [],
+      "permalink": "/labs/industrial-ai/order-handover/",
+      "status": "draft",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 6902,
+        "heading_count": 5,
+        "headings": [
+          "Meet the two orders",
+          "Four pieces, two clocks",
+          "Check your decision",
+          "Where SAP fits",
+          "Defend the design"
+        ],
+        "internal_link_count": 2,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/industrial-ai/production-truth/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/industrial-ai/production-truth/",
+      "title": "Who owns the production truth? — From Sensor to Enterprise",
+      "description": "A worked manufacturing case about observations, business confirmations, duplicates and evidence, with a runnable Python exercise.",
+      "content_type": "labs",
+      "section": "industrial-ai",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [],
+      "related_urls": [],
+      "permalink": "/labs/industrial-ai/production-truth/",
+      "status": "draft",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 6702,
+        "heading_count": 6,
+        "headings": [
+          "Mental model",
+          "Experiment 01 — Duplicate delivery",
+          "Challenge — Change one assumption",
+          "Hardware extension: the same problem on an ESP32",
+          "How I will judge the result",
+          "Further study"
+        ],
+        "internal_link_count": 4,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
         "routing_eligible": false
       }
     },

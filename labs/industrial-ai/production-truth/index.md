@@ -123,7 +123,7 @@ Before choosing the implementation, ask whether polling is adequate, what timing
 - Explain: describe the incident in plain business language, then describe the technical trace.
 - Act: run the example, change a fixture, and show assertions that fail for the intended reason.
 
-The next step is to model the production order: material, BOM, routing, operation, resource, quantity and confirmation. We will later compare the local model with the actual SAP objects rather than treating the example as an SAP API contract.
+Continue with [When a button lies](/labs/industrial-ai/local-lab/) to see how two presses can produce five counts. For the order and operation behind those counts, try [Which order owns the last part?](/labs/industrial-ai/order-handover/).
 
 ## Further study
 

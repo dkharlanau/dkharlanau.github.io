@@ -160,11 +160,19 @@ If a device produces too many observations, do not fix the count by changing the
 
 For a real SAP DM implementation, confirm the documented integration contract and tenant capabilities before selecting an adapter. This Python model is not an SAP API or an SAP-certified device.
 
-## 5. Prepare the first ESP32 version
+## 5. Try the counter on an ESP32
 
-Start with a simulator or one USB-powered development board. Before adding a real button, identify the exact board, SoC, pinout, voltage limits and supported toolchain. A classic ESP32, ESP32-C3 and ESP32-S3 are not identical. Use the official Arduino-ESP32 Boards Manager installation instructions, select the correct board and record the Arduino core version. Compile and upload a basic example appropriate to that board before using external wiring.
+If I tell a shift lead that the station counted ten parts, they can ask a fair question. Did ten parts pass the station, or did the software accept ten changes on a wire? A button gives me a way to test that difference at my desk.
 
-Our next hardware milestone is a measured button trace and the same comparison of thresholds. Do not connect an ESP32 to industrial voltages, a PLC output or a moving machine. The physical prototype, simulator toolchain and SAP connectivity are still untested.
+Use a **classic ESP32-DevKitC V4**, a USB data cable, a normally open push-button and two jumper wires. With USB unplugged, connect one side of the switch to **IO27** and the other side to **GND**. Use contacts that close when you press the button. The sketch enables the internal pull-up. A released button reads HIGH and a pressed button reads LOW. The software converts LOW to “pressed”, so the results read the same way as the Python exercise. Use only the USB-powered bench circuit for this test. [DevKitC V4 pin table](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html) · [Arduino-ESP32 GPIO modes](https://docs.espressif.com/projects/arduino-esp32/en/latest/api/gpio.html)
+
+1. [Download station_counter.ino](/labs/industrial-ai/local-lab/station_counter.ino) and open it in the Arduino IDE. If the IDE offers to create a folder named `station_counter`, accept it. Connect USB, select your classic ESP32 board and port, and upload the sketch. Record the board and Arduino-ESP32 core version. [Arduino-ESP32 installation guide](https://docs.espressif.com/projects/arduino-esp32/en/latest/installing.html)
+2. Open Serial Monitor at **115200 baud**. Release the button and wait for `armed=1 raw=0 accepted=0`. Once armed, `raw` counts every sampled transition to pressed. `accepted` counts a new press after the input stays steady for 20 ms. It needs a stable release before it can accept another press.
+3. Predict the totals for ten slow presses. Mark each deliberate press on paper. Press and release ten times, with about half a second between changes. Compare your paper tally with the last serial line. Equal counts are a valid result. Bounce shorter than the polling interval can be invisible.
+4. Hold the button down and press the board’s reset button (EN). Wait for a report. Expect `armed=0 raw=0 accepted=0`. Release the button, wait for `armed=1`, then press once. This tests whether a restart can invent an observation.
+5. Change `DEBOUNCE_MS` from 20 to 100, upload again and try five quick taps. Write down which taps you saw the counter accept. A short press can disappear. A short release can also make two real presses look like one. What is the shortest time a real part blocks the sensor, and how much space is there between parts?
+
+The sketch samples when at least one millisecond has passed. Each serial line shows totals about once a second. These totals cannot tell you the exact length of a bounce. On a Linux host, the sketch logic passed five synthetic checks covering two presses with bounce, a button held at startup, a short pulse, a short release and a timer rollover. The ESP32 build, upload and physical measurements are still open bench work. In your experiment log, record the threshold, hand tally, raw count and accepted count together.
 
 ## 6. Engineering challenge
 
@@ -178,7 +186,7 @@ Write a short architecture decision with the assumptions, options, measured or e
 
 You can move on when you can explain the state transition and the timing trade-off without reading the code; reproduce all five tests; design one additional failure test; and explain to a business user why a more aggressive filter can reduce the count. Record your own results rather than treating the reference run as your completion.
 
-The next practical step is a manufacturing order model with BOM, routing, operation, resource, quantity and confirmation boundaries.
+Take the next case, [Which order owns the last part?](/labs/industrial-ai/order-handover/). You have four observations and two production orders. Decide what the supervisor can report before the shift ends.
 
 ## Sources
 

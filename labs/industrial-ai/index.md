@@ -25,15 +25,17 @@ tags:
 
 *Building Smart Factories with SAP, IoT and AI*
 
-I work with SAP, enterprise processes, data and solution architecture. I want to understand the world beyond the ERP screen: the machines, sensors, production decisions and physical constraints that create business data. What does a single sensor reading really tell us? When can we turn it into a business event? Where should automation stop, and where can AI help?
+A production order is one piece short. On the shop floor, the counter shows one piece too many. I usually see this problem from the SAP side. Here I want to follow a single part from the inspection bench to the order and find out where the numbers part company.
 
-This is my independent learning and research project. I will build small systems, test assumptions, compare alternatives and document what I learn. It is not official SAP training or evidence of completed industrial implementations.
+I am learning this by building a small workshop model. I use synthetic orders and readings, publish the experiments, and record which results come from software, a physical board or an SAP test system.
 
 ## Start here
 
 [Lesson 01 — Who owns the production truth?](/labs/industrial-ai/production-truth/) is a first worked case and executable exercise. No hardware or SAP account is required.
 
 [Lab 02 — When a button lies](/labs/industrial-ai/local-lab/) prepares a local Python environment and tests a virtual factory station. Compare five raw edges, two accepted observations and a filter that loses both intended events. No equipment is required.
+
+[Lab 03 — Which order owns the last part?](/labs/industrial-ai/order-handover/) puts you at the inspection bench during a change of orders. Decide which pieces the shift supervisor can report and what to do with one uncertain piece. Allow 25 minutes and try it on paper.
 
 The course is designed for an enterprise consultant or developer with little electronics experience. Allow roughly 16–24 weeks of part-time work. Progress depends on the evidence of skills, not the number of pages read.
 
