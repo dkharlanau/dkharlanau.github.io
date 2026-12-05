@@ -33,6 +33,8 @@ This is my independent learning and research project. I will build small systems
 
 [Lesson 01 — Who owns the production truth?](/labs/industrial-ai/production-truth/) is a first worked case and executable exercise. No hardware or SAP account is required.
 
+[Lab 02 — When a button lies](/labs/industrial-ai/local-lab/) prepares a local Python environment and tests a virtual factory station. Compare five raw edges, two accepted observations and a filter that loses both intended events. No equipment is required.
+
 The course is designed for an enterprise consultant or developer with little electronics experience. Allow roughly 16–24 weeks of part-time work. Progress depends on the evidence of skills, not the number of pages read.
 
 ## One workshop, many engineering questions
