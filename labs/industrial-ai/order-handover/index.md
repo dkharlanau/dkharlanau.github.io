@@ -9,6 +9,7 @@ robots: noindex,follow
 sitemap: false
 last_modified_at: 2026-12-05
 hide_global_cta: true
+tags: [production-orders, sap-digital-manufacturing, manufacturing]
 career_impact: mapped
 career_skills:
   - logistics-production-quality
@@ -19,7 +20,7 @@ career_skills:
 
 An operator changes orders at 10:00. Three seconds later, a message arrives from the small counter on the inspection bench. Which order gets the piece? I know which order is on the screen *now*. I want to know which order was on the bench when the piece passed.
 
-Allow 25 minutes for this lab. The four readings come from a synthetic ESP32 event log. You need a pencil or a spreadsheet. By the end you should be able to assign a late observation, hold an uncertain one and tell the shift supervisor exactly what evidence would release it.
+Allow 25 minutes for this lab. The four readings come from a synthetic ESP32 event log. You need a pencil or a spreadsheet. Your goal is to assign a late observation, hold an uncertain one and tell the shift supervisor exactly what evidence would release it.
 
 ## Meet the two orders
 
@@ -34,7 +35,7 @@ Our workshop makes sensor boxes. Both versions use the same housing. The mountin
 
 ## Four pieces, two clocks
 
-The bench log records an actual handover at **10:00:00**. A owns the bench up to that instant. B owns it from that instant onward. Only one order can run on this bench at a time. The bench log uses the reference clock. The ESP32 clock can be early or late by the amount shown in each row. The gateway records when it receives each message.
+The bench log records an actual handover at **10:00:00**. A owns the bench up to that instant. B owns it from that instant onward. One assumption makes this exercise possible. Only one order can run on this bench at a time. The bench log uses the reference clock. The ESP32 clock can be early or late by the amount shown in each row. The gateway records when it receives each message.
 
 For this exercise, a separate test recorder links each observation ID to the inspector’s signed result for that piece. **Fail** means the inspector approved scrap. In a workshop that allows rework, a failed check could require another decision. All four observations are separate pieces. The table covers only the end of one run and the start of another.
 
