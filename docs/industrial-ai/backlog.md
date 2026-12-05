@@ -15,7 +15,7 @@ Status: planned / drafted / tested-local / tested-sandbox / human-reviewed / blo
 | ID | Priority | Work | Deliverable / acceptance gate | State |
 |---|---|---|---|---|
 | FSE-001 | P0 | Establish course and capability map | 16 modules, clear prerequisites, skill gates, local-first tracks | drafted |
-| FSE-002 | P0 | Production truth | Worked synthetic reconciliation, duplicate and lost-response cases, transfer question | drafted |
+| FSE-002 | P0 | Production truth | Worked synthetic reconciliation, duplicate and lost-response cases, transfer question | tested-local (baseline only) |
 | FSE-003 | P0 | Local development baseline | macOS setup, Python and versioned dependencies, simulator feasibility; one reproducible run | planned |
 | FSE-004 | P0 | SAP access inventory | Public Edition vs DM vs BTP, release, roles, entitlements, learning access, allowed tenant scope; no credentials in repo | blocked until access confirmed |
 | FSE-005 | P0 | Manufacturing process model | Synthetic product/BOM/routing/work center/order/operation; material and confirmation ownership | planned |
@@ -65,4 +65,4 @@ A lesson has a specific observable capability, a motivating question, sufficient
 
 ## Initial handoff
 
-2026-12-05: course structure and first lesson drafted. SAP Learning/Help and ESP-IDF reference starting points checked. Hardware, SAP tenant and full website build are not yet validated. Next: run the first local fixture, establish the Mac-friendly practice environment, create the manufacturing object model, and verify sandbox access separately.
+2026-12-05: course structure and first lesson drafted. SAP Learning/Help and ESP-IDF reference starting points checked. Hardware, SAP tenant and full website build are not yet validated. The baseline Python fixture was executed in a local Python environment: 101 observations, 100 unique event IDs, 96 good units, four rejected, 95 ERP confirmations, one pending unit; all five assertions passed. Hardware and SAP paths remain untested. Next: establish the Mac-friendly practice environment, create the manufacturing object model, and verify sandbox access separately.
