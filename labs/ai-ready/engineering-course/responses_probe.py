@@ -31,7 +31,11 @@ def decode(raw):
                 raise ValueError("DUPLICATE_KEY")
             result[key] = value
         return result
-    return json.loads(raw, object_pairs_hook=unique)
+    def reject_constant(_value):
+        raise ValueError("NON_JSON_NUMBER")
+    if isinstance(raw, (bytes, bytearray)):
+        raw = raw.decode("utf-8")
+    return json.loads(raw, object_pairs_hook=unique, parse_constant=reject_constant)
 
 
 def inspect(response):
@@ -171,6 +175,19 @@ class Tests(unittest.TestCase):
             ("unsupported", [("Transfer-Encoding", "identity")], body, "INVALID_RECEIPT"),
             ("close-delimited", [], body, "INVALID_RECEIPT"),
             ("truncated", [("Content-Length", str(len(body) + 1))], body, "INVALID_RECEIPT"),
+        )
+        # Python accepts some non-JSON literals and auto-detects UTF-16/32.
+        # The network boundary has a narrower contract (RFC 8259 sections 6, 8.1).
+        cases += tuple(
+            (name, [("Content-Length", str(len(wire)))], wire, expected)
+            for name, wire, expected in (
+                ("nan", json.dumps(fixture(extra=float("nan"))).encode(), "INVALID_RECEIPT"),
+                ("infinity", json.dumps(fixture(extra=float("inf"))).encode(), "INVALID_RECEIPT"),
+                ("negative-infinity", json.dumps(fixture(extra=float("-inf"))).encode(), "INVALID_RECEIPT"),
+                ("utf16", body.decode().encode("utf-16"), "INVALID_RECEIPT"),
+                ("utf32", body.decode().encode("utf-32"), "INVALID_RECEIPT"),
+                ("utf8-string", json.dumps(fixture(extra="NaN café"), ensure_ascii=False).encode(), "CANDIDATE"),
+            )
         )
         for name, fields, wire, expected in cases:
             with self.subTest(name=name):
