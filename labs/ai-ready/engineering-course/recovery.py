@@ -7,9 +7,12 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from itertools import product
 from pathlib import Path
+from threading import Barrier
+from unittest.mock import patch
 
 OP = "triage-100-review-v1"
 PAYLOAD = "BP 100: review mismatch"
@@ -199,6 +202,54 @@ class Tests(unittest.TestCase):
                     submit(folder, OP, "different intent")
                 self.assertEqual(lookup(folder, OP), (PAYLOAD, first_receipt))
                 self.assertEqual(count(folder), 1)
+
+
+    def test_two_workers_same_intent(self):
+        # Force both workers to read an empty service before either can submit.
+        # A read-before-write check alone cannot prevent duplicate effects.
+        init(self.folder)
+        rendezvous = Barrier(2, timeout=5)
+        real_lookup = lookup
+
+        def synchronized_lookup(folder, key):
+            observed = real_lookup(folder, key)
+            if observed is None:
+                rendezvous.wait()
+            return observed
+
+        with patch.object(sys.modules[__name__], "lookup", synchronized_lookup):
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                futures = [pool.submit(run, self.folder) for _ in range(2)]
+                results = [future.result(timeout=10) for future in futures]
+        self.assertEqual([r["action"] for r in results], ["submitted", "submitted"])
+        self.assertEqual([r["status"] for r in results], ["DONE", "DONE"])
+        receipt = results[0]["receipt"]
+        self.assertEqual(results[1]["receipt"], receipt)
+        self.assertEqual(count(self.folder), 1)
+        self.assertEqual(lookup(self.folder, OP), (PAYLOAD, receipt))
+        self.assertEqual(run(self.folder), {"status": "DONE", "action": "verified", "receipt": receipt})
+
+    def test_two_workers_conflicting_intent(self):
+        init(self.folder)
+        rendezvous = Barrier(2, timeout=5)
+
+        def attempt(payload):
+            rendezvous.wait()
+            try:
+                return payload, submit(self.folder, OP, payload), None
+            except ValueError as error:
+                return payload, None, str(error)
+
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            futures = [pool.submit(attempt, payload) for payload in (PAYLOAD, "different intent")]
+            results = [future.result(timeout=10) for future in futures]
+        winners = [row for row in results if row[2] is None]
+        losers = [row for row in results if row[2] is not None]
+        self.assertEqual(len(winners), 1)
+        self.assertEqual(len(losers), 1)
+        self.assertEqual(losers[0][2], "same key, different intent")
+        self.assertEqual(count(self.folder), 1)
+        self.assertEqual(lookup(self.folder, OP), winners[0][:2])
 
 
 if __name__ == "__main__":
