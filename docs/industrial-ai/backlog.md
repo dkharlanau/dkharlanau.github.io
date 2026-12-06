@@ -21,8 +21,8 @@ Status: planned / drafted / tested-local / tested-sandbox / human-reviewed / blo
 | FSE-005 | P0 | Manufacturing process model | Synthetic product/BOM/routing/work center/order/operation; material and confirmation ownership | drafted (worked changeover, component demand and quantity reconciliation) |
 | FSE-006 | P0 | First ESP32 station | USB-powered board or simulator, input bounce, known counts, failure tests; wiring tied to actual board | drafted (Python model tested; Arduino bench sketch available for a classic DevKitC V4; physical trial pending) |
 | FSE-007 | P0 | Measurement fundamentals | Sampling, sensor error, calibration and uncertainty; reproducible signal fixture | planned |
-| FSE-008 | P0 | MQTT event path | Broker, publisher, subscriber, topic and versioned schema; duplicate and disconnect tests | planned |
-| FSE-009 | P0 | Event store and reconciliation | SQLite constraints, business identity vs transport ID, replay test and missing-event report | planned |
+| FSE-008 | P0 | MQTT event path | Broker, publisher, subscriber, topic and versioned schema; duplicate and disconnect tests | planned (local receiver replay fixture available for the broker trial) |
+| FSE-009 | P0 | Event store and reconciliation | SQLite constraints, business identity vs transport ID, replay test and missing-event report | tested-local (Lab 04, replay, conflict, concurrency and interrupted write) |
 | FSE-010 | P1 | SAP Public Edition manufacturing | Verified SAP Learning/Help references, scope/roles/configuration checklist, optional permitted sandbox scenario | planned |
 | FSE-011 | P1 | SAP DM execution | SFC, resource, POD, scrap/rework, data collection; distinguish synthetic model and actual UI | planned |
 | FSE-012 | P1 | Industrial protocols | MQTT vs OPC UA vs Modbus/RS485, security, latency and failure trade-offs; simulated endpoint | planned |
@@ -78,5 +78,11 @@ Lab 03 covers FSE-005. Four synthetic observations cross an order handover. The 
 | Next session | Item | Evidence to collect | Completion test |
 |---|---|---|---|
 | 1 | FSE-006 and FSE-007, measure the bench | Exact board and core version, manually counted presses, raw and accepted counts at two thresholds | Explain a mismatch or specify the pulse width the experiment could miss. Use a labelled synthetic trace if the board is unavailable. |
-| 2 | FSE-008 and FSE-009, lose a connection | Local message fixture with one repeat and one delayed event across an order change | Replaying the fixture preserves the reviewed quantities and the unresolved case. |
+| 2 | FSE-008 and FSE-009, lose a connection | Use the tested Lab 04 journal with a real local broker and capture reconnect evidence | Compare observed deliveries with the journal and committed counts after reconnect. |
 | 3 | FSE-004 and FSE-010, inspect a test order | Product, edition, available display role and synthetic order with component and operation references | Match each field to its owning record. Document access gaps separately for Public Edition and Digital Manufacturing. |
+
+## Iteration 04 — When a machine sends the same event twice (2026-12-06)
+
+[Lab 04](/labs/industrial-ai/event-replay/) reuses the four station observations from the handover case. In the local Python and SQLite run, three identities entered the ledger. One went to A, one to B and one to review. An altered E3 produced one conflict, and E4 was missing against the source journal. Eight regression tests include simultaneous deliveries on separate connections and a child process stopped before commit. The receiver test uses one SQLite database. The board sketch still prints aggregate counts; board-side persistence, MQTT delivery and a remote SAP confirmation are future experiments.
+
+Next, run the same journal through a local MQTT broker. Retain the producer key during reconnect and compare the broker log with the receiver ledger. In a separate hardware exercise, show that a real station keeps a queued event and its original key across a reboot. The SAP display-only check can proceed when suitable non-production access is known.

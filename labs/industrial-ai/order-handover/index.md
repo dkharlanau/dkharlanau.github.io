@@ -7,7 +7,7 @@ status: draft
 verified: false
 robots: noindex,follow
 sitemap: false
-last_modified_at: 2026-12-05
+last_modified_at: 2026-12-06
 hide_global_cta: true
 tags: [production-orders, sap-digital-manufacturing, manufacturing]
 career_impact: mapped
@@ -79,5 +79,7 @@ The clock rule, inspection log and review line are choices for this simulation. 
 A supervisor says, “Take the order currently on screen. I need the shift total before lunch.” Give a 30-second answer. Name one quantity you could report now, the one decision that needs evidence, and the person who can resolve it.
 
 Then change one condition. A second bench joins CHECK and runs A while BENCH-1 runs B. A new observation names only CHECK. Can a perfectly accurate clock now identify the order? Sketch the smallest change to the event or shop-floor process that would let you decide. You pass this exercise when a colleague can use your rule on both benches, reproduce all four original decisions and explain what to do with an unresolved piece.
+
+[Continue to Lab 04 — When a machine sends the same event twice](/labs/industrial-ai/event-replay/) to see what happens if the receiver saves E3 and the station never gets the reply.
 
 [Previous lab — When a button lies](/labs/industrial-ai/local-lab/) · [Course overview](/labs/industrial-ai/)

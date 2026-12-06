@@ -7,7 +7,7 @@ status: draft
 verified: false
 robots: noindex,follow
 sitemap: false
-last_modified_at: 2026-12-05
+last_modified_at: 2026-12-06
 hide_global_cta: true
 career_impact: mapped
 career_skills:
@@ -36,6 +36,8 @@ I am learning this by building a small workshop model. I use synthetic orders an
 [Lab 02 — When a button lies](/labs/industrial-ai/local-lab/) prepares a local Python environment and tests a virtual factory station. Compare five raw edges, two accepted observations and a filter that loses both intended events. No equipment is required.
 
 [Lab 03 — Which order owns the last part?](/labs/industrial-ai/order-handover/) puts you at the inspection bench during a change of orders. Decide which pieces the shift supervisor can report and what to do with one uncertain piece. Allow 25 minutes and try it on paper.
+
+[Lab 04 — When a machine sends the same event twice](/labs/industrial-ai/event-replay/) gives you a station log, a lost reply and an order change. Use Python and SQLite to recover the count after a restart, then explain which pieces still need evidence.
 
 The course is designed for an enterprise consultant or developer with little electronics experience. Allow roughly 16–24 weeks of part-time work. Progress depends on the evidence of skills, not the number of pages read.
 
