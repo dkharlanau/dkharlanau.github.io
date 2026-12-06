@@ -46,7 +46,8 @@ def run(folder, fault=None):
     with closing(open_db(folder / "checkpoint.db")) as db, db:
         db.execute("INSERT OR IGNORE INTO task VALUES (?,?,'PENDING',NULL)", (OP, PAYLOAD))
         payload, status, receipt = db.execute("SELECT payload,status,receipt FROM task WHERE id=?", (OP,)).fetchone()
-    if payload != PAYLOAD or (status == "PENDING" and receipt is not None):
+    # SQLite CHECK permits NULL; old or damaged checkpoints may contain invalid states.
+    if status not in ("PENDING", "DONE") or payload != PAYLOAD or (status == "PENDING" and receipt is not None):
         raise ValueError("invalid checkpoint")
     if fault == "before-submit":
         os._exit(73)
@@ -131,6 +132,28 @@ class Tests(unittest.TestCase):
             db.execute("UPDATE task SET payload='wrong'")
         with self.assertRaises(ValueError):
             run(self.folder)
+
+
+    def test_unknown_checkpoint_status(self):
+        # An invalid state must never authorize a service effect or be silently repaired.
+        for status in (None, "UNKNOWN"):
+            for existing in (False, True):
+                with self.subTest(status=status, existing=existing):
+                    folder = self.folder / f"{status}-{existing}"
+                    init(folder)
+                    if existing:
+                        submit(folder, OP, PAYLOAD)
+                    with closing(open_db(folder / "checkpoint.db")) as db, db:
+                        if status is not None:
+                            db.execute("PRAGMA ignore_check_constraints=ON")
+                        db.execute("INSERT INTO task VALUES (?,?,?,NULL)", (OP, PAYLOAD, status))
+                    before = lookup(folder, OP)
+                    with self.assertRaisesRegex(ValueError, "invalid checkpoint"):
+                        run(folder)
+                    self.assertEqual(count(folder), int(existing))
+                    self.assertEqual(lookup(folder, OP), before)
+                    with closing(open_db(folder / "checkpoint.db")) as db:
+                        self.assertEqual(db.execute("SELECT status,receipt FROM task").fetchone(), (status, None))
 
 
 if __name__ == "__main__":
