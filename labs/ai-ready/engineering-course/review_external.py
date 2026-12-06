@@ -50,6 +50,12 @@ def prepare(cases):
             raise ValueError("Invalid input value")
         if type(row["expected"]) is not str or row["expected"] not in LABELS:
             raise ValueError("Invalid reference label")
+        source, target = row["source"], row["target"]
+        # This lab has a closed, deterministic rule; do not repair labels silently.
+        truth = ("INSUFFICIENT" if source is None or target is None else
+                 "MATCH" if source == target else "MISMATCH")
+        if row["expected"] != truth:
+            raise ValueError("Reference contradicts the binary comparison rule")
     return [{k: row[k] for k in ("id", "source", "target")} for row in cases]
 
 
@@ -107,6 +113,47 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError):
             json.loads('{"id":"X","id":"Y"}', object_pairs_hook=unique)
 
+
+    def test_reference_truth_table(self):
+        from itertools import product
+        values = (None, 0, 1)
+        table = (("INSUFFICIENT", "INSUFFICIENT", "INSUFFICIENT"),
+                 ("INSUFFICIENT", "MATCH", "MISMATCH"),
+                 ("INSUFFICIENT", "MISMATCH", "MATCH"))
+        for i, j in product(range(3), repeat=2):
+            truth = table[i][j]
+            for label in sorted(LABELS):
+                case = {"id": "X", "source": values[i], "target": values[j],
+                        "expected": label}
+                output = {"id": "X", "text": label, "ended": True}
+                with self.subTest(source=values[i], target=values[j], label=label):
+                    if label == truth:
+                        self.assertEqual(prepare([case]), [{k: case[k] for k in
+                                                            ("id", "source", "target")}])
+                        self.assertTrue(review([case], [output])["gate"])
+                    else:
+                        with self.assertRaisesRegex(ValueError, "Reference contradicts"):
+                            prepare([case])
+                        with self.assertRaisesRegex(ValueError, "Reference contradicts"):
+                            review([case], [output])
+
+    def test_conflicting_reference_cli(self):
+        import subprocess
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as folder:
+            cases = Path(folder) / "cases.json"
+            outputs = Path(folder) / "outputs.json"
+            cases.write_text(json.dumps([{"id": "X", "source": 0, "target": 1,
+                                          "expected": "MATCH"}]), encoding="utf-8")
+            outputs.write_text(json.dumps([{"id": "X", "text": "MATCH",
+                                            "ended": True}]), encoding="utf-8")
+            for extra in ([], ["--outputs", str(outputs)]):
+                with self.subTest(extra=extra):
+                    result = subprocess.run([sys.executable, __file__, "--cases", str(cases), *extra],
+                                            capture_output=True, text=True, timeout=10)
+                    self.assertEqual(result.returncode, 2)
+                    self.assertEqual(result.stdout, "")
+                    self.assertIn("Reference contradicts", result.stderr)
 
     def test_deep_json_cli(self):
         import subprocess
