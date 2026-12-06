@@ -5,7 +5,7 @@
   "summary": {
     "enabled": 180,
     "excluded": 76,
-    "deferred": 769
+    "deferred": 770
   },
   "entries": [
     {
@@ -9100,6 +9100,18 @@
       "verified": false,
       "status": "draft",
       "title": "From Sensor to Enterprise — SAP, ESP32 and the Shop Floor",
+      "expert_domain": "",
+      "decision": "deferred",
+      "reason": "Not promoted until human verification and indexability requirements are met."
+    },
+    {
+      "source_file": "labs/industrial-ai/event-replay/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/industrial-ai/event-replay/",
+      "indexable": false,
+      "verified": false,
+      "status": "draft",
+      "title": "When a machine sends the same event twice",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."

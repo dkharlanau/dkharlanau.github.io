@@ -7,11 +7,11 @@
   "summary": {
     "skills": 43,
     "tracks": 6,
-    "lab_pages": 348,
-    "mapped": 156,
+    "lab_pages": 349,
+    "mapped": 157,
     "excluded": 3,
     "needs_decision": 189,
-    "decision_coverage_percent": 45.7
+    "decision_coverage_percent": 45.8
   },
   "track_stats": {
     "sales": {
@@ -27,7 +27,7 @@
     "integration": {
       "label": "Integration & Architecture",
       "skills": 7,
-      "lab_routes": 12
+      "lab_routes": 13
     },
     "ai": {
       "label": "AI & Data",
@@ -253,10 +253,11 @@
           ]
         },
         {
-          "skill_id": "agent-skill-evaluation",
-          "score": 1,
+          "skill_id": "integration-recovery",
+          "score": 2,
           "matched_terms": [
-            "engineering"
+            "guide",
+            "when"
           ]
         }
       ]
@@ -759,20 +760,20 @@
           ]
         },
         {
+          "skill_id": "integration-recovery",
+          "score": 3,
+          "matched_terms": [
+            "instead",
+            "practice",
+            "when"
+          ]
+        },
+        {
           "skill_id": "lead-answer",
           "score": 3,
           "matched_terms": [
             "changes",
             "evidence",
-            "when"
-          ]
-        },
-        {
-          "skill_id": "logistics-ewm",
-          "score": 3,
-          "matched_terms": [
-            "useful",
-            "what",
             "when"
           ]
         }
@@ -917,10 +918,11 @@
           ]
         },
         {
-          "skill_id": "agent-skill-evaluation",
-          "score": 1,
+          "skill_id": "integration-recovery",
+          "score": 2,
           "matched_terms": [
-            "compare"
+            "practice",
+            "same"
           ]
         }
       ]
@@ -7508,6 +7510,18 @@
           ]
         }
       ]
+    },
+    {
+      "source_file": "labs/industrial-ai/event-replay/index.md",
+      "route": "/labs/industrial-ai/event-replay/",
+      "title": "When a machine sends the same event twice",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "delivery-testing",
+        "integration-recovery"
+      ],
+      "reason": ""
     },
     {
       "source_file": "labs/industrial-ai/index.md",

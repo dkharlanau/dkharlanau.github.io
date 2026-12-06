@@ -1,19 +1,19 @@
 {
   "schema": "dkharlanau.markdown_clusters",
   "schema_version": "1.0",
-  "generated_at": "2026-12-05T00:00:00Z",
+  "generated_at": "2026-12-06T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/ai/markdown-clusters.json",
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1065,
+    "markdown_pages": 1066,
     "indexable_pages": 470,
     "reviewed_retrieval_pages": 256,
     "routing_pages": 7,
     "ready_pages": 463,
     "needs_metadata": 1,
     "needs_depth": 6,
-    "deferred_pages": 595
+    "deferred_pages": 596
   },
   "clusters": [
     {
@@ -268,7 +268,7 @@
     {
       "id": "sap-integration",
       "label": "SAP integration and interoperability",
-      "page_count": 256,
+      "page_count": 257,
       "indexable_count": 89,
       "retrieval_count": 71,
       "ready_count": 85,
@@ -460,6 +460,7 @@
         "https://dkharlanau.github.io/labs/enterprise-context/testing/",
         "https://dkharlanau.github.io/labs/incident-diagnostics/",
         "https://dkharlanau.github.io/labs/",
+        "https://dkharlanau.github.io/labs/industrial-ai/event-replay/",
         "https://dkharlanau.github.io/labs/industrial-ai/production-truth/",
         "https://dkharlanau.github.io/labs/interview-readiness/boss-battles/",
         "https://dkharlanau.github.io/labs/interview-readiness/contrast/",
@@ -40547,6 +40548,53 @@
       }
     },
     {
+      "source_file": "labs/industrial-ai/event-replay/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/industrial-ai/event-replay/",
+      "title": "When a machine sends the same event twice",
+      "description": "Replay a factory station log in Python and SQLite. Recover from a lost reply, reconcile late events and explain when an SAP confirmation needs review.",
+      "content_type": "labs",
+      "section": "industrial-ai",
+      "clusters": [
+        "sap-integration"
+      ],
+      "primary_cluster": "sap-integration",
+      "tags": [
+        "manufacturing",
+        "idempotency",
+        "integration",
+        "sqlite"
+      ],
+      "related_urls": [],
+      "permalink": "/labs/industrial-ai/event-replay/",
+      "status": "draft",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 8997,
+        "heading_count": 7,
+        "headings": [
+          "Five minutes to decide from the shift context",
+          "Replay the shift locally",
+          "Read the result with the shift lead",
+          "What survives a restart at the transaction boundary?",
+          "Try one change before opening SAP",
+          "Take the same question into SAP",
+          "Give a 30-second handover"
+        ],
+        "internal_link_count": 4,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
       "source_file": "labs/industrial-ai/index.md",
       "canonical_url": "https://dkharlanau.github.io/labs/industrial-ai/",
       "title": "From Sensor to Enterprise — SAP, ESP32 and the Shop Floor",
@@ -40574,7 +40622,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 10146,
+        "body_characters": 10401,
         "heading_count": 8,
         "headings": [
           "Start here",
@@ -40586,7 +40634,7 @@
           "Capstone: Personal Smart Factory",
           "Sources and next steps"
         ],
-        "internal_link_count": 5,
+        "internal_link_count": 6,
         "decision": "deferred",
         "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
         "indexable": false,
@@ -40670,7 +40718,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6930,
+        "body_characters": 7114,
         "heading_count": 5,
         "headings": [
           "Meet the two orders",
@@ -40679,7 +40727,7 @@
           "Where SAP fits",
           "Defend the design"
         ],
-        "internal_link_count": 2,
+        "internal_link_count": 3,
         "decision": "deferred",
         "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
         "indexable": false,
