@@ -85,6 +85,7 @@ docs/*.md
 !docs/editorial-image-strategy.md
 !docs/site-content-design-contract.md
 !docs/learn-north-star.md
+!docs/library-evidence.md
 # Existing public BTP architecture review records already tracked in Git.
 # Explicit exceptions preserve the audit trail; new ad-hoc docs remain ignored.
 !docs/btp-handbook-review-2026-10-08.md
