@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from contextlib import closing
+from itertools import product
 from pathlib import Path
 
 OP = "triage-100-review-v1"
@@ -154,6 +155,50 @@ class Tests(unittest.TestCase):
                     self.assertEqual(lookup(folder, OP), before)
                     with closing(open_db(folder / "checkpoint.db")) as db:
                         self.assertEqual(db.execute("SELECT status,receipt FROM task").fetchone(), (status, None))
+
+
+    def test_recovery_sequences(self):
+        # Independent finite-state oracle: (next state, expected child exit).
+        # A = no effect, B = committed effect / pending checkpoint, C = done.
+        transitions = {
+            "A": {"before-submit": ("A", 73), "after-commit": ("B", 73), "resume": ("C", 0)},
+            "B": {"before-submit": ("B", 73), "after-commit": ("B", 73), "resume": ("C", 0)},
+            "C": {"before-submit": ("C", 73), "after-commit": ("C", 0), "resume": ("C", 0)},
+        }
+        for number, sequence in enumerate(product(("before-submit", "after-commit", "resume"), repeat=3)):
+            with self.subTest(sequence=sequence):
+                folder = self.folder / str(number)
+                state, first_receipt = "A", None
+                for event in (*sequence, "resume"):
+                    previous = state
+                    state, expected_exit = transitions[state][event]
+                    if event == "resume":
+                        result = run(folder)
+                        self.assertEqual(result["action"], {"A": "submitted", "B": "reconciled", "C": "verified"}[previous])
+                        self.assertEqual(result["status"], "DONE")
+                    else:
+                        self.assertEqual(crash(folder, event), expected_exit)
+                    with closing(open_db(folder / "service.db")) as db:
+                        rows = db.execute("SELECT id,payload,receipt FROM ticket").fetchall()
+                    with closing(open_db(folder / "checkpoint.db")) as db:
+                        tasks = db.execute("SELECT id,payload,status,receipt FROM task").fetchall()
+                    if state == "A":
+                        self.assertEqual(rows, [])
+                    else:
+                        self.assertEqual(len(rows), 1)
+                        key, payload, receipt = rows[0]
+                        self.assertEqual((key, payload), (OP, PAYLOAD))
+                        if first_receipt is None:
+                            first_receipt = receipt
+                        self.assertEqual(receipt, first_receipt)
+                    self.assertEqual(tasks, [(OP, PAYLOAD, "DONE" if state == "C" else "PENDING",
+                                              first_receipt if state == "C" else None)])
+                    if event == "resume":
+                        self.assertEqual(result["receipt"], first_receipt)
+                with self.assertRaisesRegex(ValueError, "same key, different intent"):
+                    submit(folder, OP, "different intent")
+                self.assertEqual(lookup(folder, OP), (PAYLOAD, first_receipt))
+                self.assertEqual(count(folder), 1)
 
 
 if __name__ == "__main__":
