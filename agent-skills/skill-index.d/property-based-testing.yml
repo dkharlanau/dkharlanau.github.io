@@ -1,0 +1,15 @@
+skills:
+  - name: property-based-testing
+    title: Property-Based Testing
+    category: ai-engineering
+    source_page: labs/ai-ready/engineering-course/property-based-testing/index.md
+    path: agent-skills/skills/property-based-testing/SKILL.md
+    outputs:
+      - Property Test Record
+      - Counterexample Regression
+    tags:
+      - testing
+      - hypothesis
+      - ai-engineering
+      - data-reconciliation
+      - agent-harness
