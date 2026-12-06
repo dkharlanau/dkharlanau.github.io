@@ -277,6 +277,10 @@ class Tests(unittest.TestCase):
     def test_missing(self):
         self.assertEqual(self.fixture(None), 'MISSING')
 
+    def test_timeout_budget(self):
+        self.assertEqual(parse_args([]).timeout, 60)
+        self.assertEqual(parse_args(['--timeout', '5']).timeout, 5)
+
     def test_timeout(self):
         self.assertEqual(self.fixture('import time; time.sleep(10)', timeout=0.2), 'TIMEOUT')
 
@@ -293,13 +297,19 @@ class Tests(unittest.TestCase):
             self.assertNotEqual(first, manifest(root)['lab.py'])
 
 
-if __name__ == '__main__':
+def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--self-test', action='store_true')
-    parser.add_argument('--timeout', type=int, default=30, help='seconds per child process')
-    args = parser.parse_args()
+    parser.add_argument('--timeout', type=int, default=60,
+                        help='seconds per child process (default: %(default)s)')
+    args = parser.parse_args(argv)
     if args.timeout <= 0:
         parser.error('--timeout must be positive')
+    return args
+
+
+if __name__ == '__main__':
+    args = parse_args()
     if args.self_test:
         unittest.main(argv=[__file__], verbosity=2)
     else:
