@@ -76,6 +76,11 @@ verified: true
       <p>Define measurable quality attributes — performance, availability, security, maintainability — that constrain the solution.</p>
 
     </a>
+    <a class="facet-route-card" href="/skill-hub/architecture/receivables-architecture-working-skill/">
+      <span class="facet-route-card__index" aria-hidden="true">07</span>
+      <h3>Receivables Architecture</h3>
+      <p>Review candidate · Decide whether to implement SAP Collections Management and design a measurable, integrated invoice-to-cash operating model.</p>
+    </a>
   </div>
 </section>
 
