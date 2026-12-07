@@ -5,6 +5,7 @@ import re
 import queue
 import threading
 import subprocess
+import tempfile
 import sys
 import unittest
 from pathlib import Path
@@ -128,7 +129,10 @@ def exchange(messages, command=None):
                 if line is None:
                     raise ValueError("Server closed before responding")
                 r = json.loads(line)
-                if r.get("id") != msg["id"] or r.get("jsonrpc") != "2.0" or ("result" in r) == ("error" in r):
+                # The lab uses string/integer IDs, not Python's coercive equality.
+                if (not isinstance(r, dict) or type(r.get("id")) not in (str, int)
+                        or type(r["id"]) is not type(msg["id"]) or r["id"] != msg["id"]
+                        or r.get("jsonrpc") != "2.0" or ("result" in r) == ("error" in r)):
                     raise ValueError("Unexpected response envelope or correlation ID")
                 if msg["method"] == "initialize" and "result" in r and r["result"]["protocolVersion"] != VERSION:
                     raise ValueError("Unsupported server version")
@@ -156,6 +160,35 @@ def data(reply):
 
 
 class Tests(unittest.TestCase):
+    def test_response_correlation_before_next_request(self):
+        # A real child process emits synthetic frames, including Python equality traps.
+        peer = """import json, pathlib, sys
+json.loads(sys.stdin.readline())
+print(sys.argv[1], flush=True)
+for line in sys.stdin:
+    pathlib.Path(sys.argv[2]).touch()
+    req = json.loads(line)
+    print(json.dumps({"jsonrpc": "2.0", "id": req["id"], "result": {}}), flush=True)
+"""
+        for sent, received, valid in (
+                (1, 1, True), ("1", "1", True), (1, True, False),
+                (0, False, False), (1, 1.0, False), (1, "1", False),
+                (1, None, False), (1, 2, False), (1, [], False)):
+            with self.subTest(sent=sent, received=received), tempfile.TemporaryDirectory() as tmp:
+                marker = Path(tmp) / "next-request"
+                frame = {"jsonrpc": "2.0", "id": received, "result": {}}
+                if received == []:
+                    frame = []
+                command = [sys.executable, "-c", peer, json.dumps(frame), str(marker)]
+                messages = [request(sent, "ping"), request(9, "ping")]
+                if valid:
+                    self.assertEqual(len(exchange(messages, command)), 2)
+                    self.assertTrue(marker.exists())
+                else:
+                    with self.assertRaisesRegex(ValueError, "correlation ID"):
+                        exchange(messages, command)
+                    self.assertFalse(marker.exists())
+
     def test_discovery_and_notification(self):
         replies = exchange([initialize(), READY, request(2, "tools/list")])
         self.assertEqual(len(replies), 2)
