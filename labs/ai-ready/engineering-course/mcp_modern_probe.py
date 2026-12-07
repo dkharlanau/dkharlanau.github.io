@@ -8,6 +8,7 @@ from importlib.metadata import version
 from pathlib import Path
 from types import SimpleNamespace
 from typing import TypedDict
+from unittest.mock import patch
 
 SDK = "2.3.0"
 MODERN = "2026-07-28"
@@ -100,6 +101,10 @@ async def probe():
         target = StdioServerParameters(command=sys.executable, args=args)
         async with Client(target, mode=mode) as client:
             tools = await client.list_tools()
+            # This one-tool lab expects a complete, single-page catalog.
+            # A production paginated catalog needs bounded traversal instead.
+            if tools.next_cursor is not None or [tool.name for tool in tools.tools] != ["read_record"]:
+                raise ValueError("Incomplete or unexpected tool catalog")
             allowed = await client.call_tool("read_record", {"bp": "100"})
             denied = await client.call_tool("read_record", {"bp": "500"})
             # The legacy teaching server returns JSON in its text block only.
@@ -146,6 +151,52 @@ class Tests(unittest.TestCase):
                 (None, [SimpleNamespace(type="text", text=100)])):
             with self.subTest(structured=structured, blocks=blocks), self.assertRaises(ValueError):
                 decode_legacy_record(SimpleNamespace(structured_content=structured, content=blocks))
+
+    def test_discovery_before_calls(self):
+        # A fake SDK boundary: exercise the actual async probe, not just verify().
+        for names, cursor, valid in (
+                (["read_record"], None, True),
+                (["read_record"], "more", False),
+                (["read_record"], "", False),
+                (["read_record", "write_record"], None, False),
+                (["read_record", "read_record"], None, False)):
+            with self.subTest(names=names, cursor=cursor):
+                calls = []
+                cases = iter((MODERN, LEGACY, LEGACY))
+
+                class Client:
+                    def __init__(self, target, mode):
+                        self.protocol_version = next(cases)
+                        self.text_only = target.args[0].endswith("mcp_wire.py")
+
+                    async def __aenter__(self):
+                        return self
+
+                    async def __aexit__(self, *args):
+                        pass
+
+                    async def list_tools(self):
+                        return SimpleNamespace(tools=[SimpleNamespace(name=n) for n in names],
+                                               next_cursor=cursor)
+
+                    async def call_tool(self, name, args):
+                        calls.append((name, args["bp"]))
+                        denied = args["bp"] != "100"
+                        record = {"bp": "100", "source": "1", "target": "0", "status": "AVAILABLE"}
+                        payload = {"error": "DENIED"} if denied else record
+                        return SimpleNamespace(is_error=denied,
+                            structured_content=None if denied or self.text_only else record,
+                            content=[SimpleNamespace(type="text", text=json.dumps(payload))])
+
+                sdk = SimpleNamespace(Client=Client, StdioServerParameters=SimpleNamespace)
+                with patch.dict(sys.modules, {"mcp": sdk}), patch(f"{__name__}.version", return_value=SDK):
+                    if valid:
+                        self.assertTrue(asyncio.run(probe())["gate"])
+                        self.assertEqual(len(calls), 6)
+                    else:
+                        with self.assertRaises(ValueError):
+                            asyncio.run(probe())
+                        self.assertEqual(calls, [])
 
     def test_wrong_version_and_missing_case(self):
         rows = self.rows()
