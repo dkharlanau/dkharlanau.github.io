@@ -29,6 +29,7 @@ related:
   <p class="eyebrow">SAP Section</p>
   <h1>SAP concepts with enough context to diagnose, not enough false certainty to mislead.</h1>
   <p class="lead">This section is for practical SAP support and configuration explanations. It avoids release-specific certainty unless a claim has been verified against public vendor documentation.</p>
+  <p>Start with the business process and its integration points, not an isolated configuration setting. SAP Learning’s <a href="https://learning.sap.com/courses/exploring-end-to-end-business-processes-in-sap/mapping-sap-solutions-to-the-business-processes-of-the-bike-company_c0bb34e5-c78e-4629-a112-a4abfb252642">Mapping SAP Solutions to Business Processes</a> explains these cross-functional dependencies. Use that context to identify the affected process, master data and system boundary, then check the documentation for your installed edition and release.</p>
 </section>
 
 <section class="section">
