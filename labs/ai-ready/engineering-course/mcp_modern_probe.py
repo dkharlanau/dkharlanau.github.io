@@ -6,6 +6,7 @@ import sys
 import unittest
 from importlib.metadata import version
 from pathlib import Path
+from types import SimpleNamespace
 from typing import TypedDict
 
 SDK = "2.3.0"
@@ -67,6 +68,25 @@ def verify(rows):
             raise ValueError("Unexpected structured data on denial")
 
 
+def decode_legacy_record(result):
+    """Check this lab's single text-only result before discarding wire fields."""
+    if result.structured_content is not None or len(result.content) != 1:
+        raise ValueError("Unexpected legacy result representation")
+    block = result.content[0]
+    if block.type != "text" or not isinstance(block.text, str):
+        raise ValueError("Expected a legacy JSON text block")
+
+    def unique_object(pairs):
+        obj = {}
+        for key, value in pairs:
+            if key in obj:
+                raise ValueError("Duplicate JSON key in legacy tool text")
+            obj[key] = value
+        return obj
+
+    return json.loads(block.text, object_pairs_hook=unique_object)
+
+
 async def probe():
     from mcp import Client, StdioServerParameters
 
@@ -85,7 +105,7 @@ async def probe():
             # The legacy teaching server returns JSON in its text block only.
             record = allowed.structured_content
             if case == "legacy-auto":
-                record = json.loads(allowed.content[0].text)
+                record = decode_legacy_record(allowed)
             rows.append({"case": case, "mode": mode, "protocol": client.protocol_version,
                          "tools": [tool.name for tool in tools.tools], "record": record,
                          "allowed_error": allowed.is_error, "denied_error": denied.is_error,
@@ -111,6 +131,21 @@ class Tests(unittest.TestCase):
 
     def test_valid_matrix(self):
         verify(self.rows())
+
+    def test_legacy_result_before_projection(self):
+        good = json.dumps(EXPECTED)
+        block = SimpleNamespace(type="text", text=good)
+        self.assertEqual(decode_legacy_record(SimpleNamespace(
+            structured_content=None, content=[block])), EXPECTED)
+        for structured, blocks in (
+                (None, [SimpleNamespace(type="text", text='{"bp":"500",' + good[1:])]),
+                (None, [block, SimpleNamespace(type="text", text='{"bp":"500"}')]),
+                ({"bp": "500"}, [block]),
+                (None, [SimpleNamespace(type="resource", text=good)]),
+                (None, []),
+                (None, [SimpleNamespace(type="text", text=100)])):
+            with self.subTest(structured=structured, blocks=blocks), self.assertRaises(ValueError):
+                decode_legacy_record(SimpleNamespace(structured_content=structured, content=blocks))
 
     def test_wrong_version_and_missing_case(self):
         rows = self.rows()
