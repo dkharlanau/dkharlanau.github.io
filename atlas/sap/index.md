@@ -94,6 +94,11 @@ related:
       <p>How SAP assembles a sales price from conditions, and why the chain breaks more often than individual settings.</p>
       <span class="link-arrow">Read SAP page</span>
     </a>
+    <a class="atlas-card" href="/atlas/sap/sap-collections-management/">
+      <h2>SAP S/4HANA Collections Management</h2>
+      <p>Review candidate: follow receivables from billing to cash, compare dunning, disputes and credit, and design a collection operating model.</p>
+      <span class="link-arrow">Read architecture guide</span>
+    </a>
     <a class="atlas-card" href="/atlas/sap/sap-account-determination-diagnostics/">
       <h2>SAP Account Determination Diagnostics</h2>
       <p>A first-pass structure for finding why a sales transaction posts to the wrong revenue or clearing account.</p>
