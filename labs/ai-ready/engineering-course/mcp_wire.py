@@ -149,6 +149,10 @@ def exchange(messages, command=None):
                             or any(not isinstance(tool, dict) for tool in catalog["tools"])
                             or [tool.get("name") for tool in catalog["tools"]] != ["read_record"]):
                         raise ValueError("Incomplete or unexpected tool surface")
+                    # A familiar name does not prove that the input contract stayed the same.
+                    # Compare the pinned lab schema structurally, not general schema equivalence.
+                    if json.dumps(catalog["tools"][0].get("inputSchema"), sort_keys=True) != json.dumps(TOOL["inputSchema"], sort_keys=True):
+                        raise ValueError("Unexpected tool surface: input schema changed")
                     catalog_ready = True
                 replies.append(r)
             proc.stdin.close()
@@ -252,6 +256,14 @@ for line in sys.stdin:
 """
         for catalog, valid in (
                 ({"tools": [TOOL]}, True),
+                ({"tools": [{**TOOL, "description": "Updated description",
+                             "inputSchema": dict(reversed(list(TOOL["inputSchema"].items())))}]}, True),
+                ({"tools": [{"name": "read_record"}]}, False),
+                ({"tools": [{**TOOL, "inputSchema": None}]}, False),
+                ({"tools": [{**TOOL, "inputSchema": {**TOOL["inputSchema"], "required": []}}]}, False),
+                ({"tools": [{**TOOL, "inputSchema": {**TOOL["inputSchema"], "additionalProperties": 0}}]}, False),
+                ({"tools": [{**TOOL, "inputSchema": {**TOOL["inputSchema"],
+                                                    "properties": {"bp": {"type": "integer"}}}}]}, False),
                 ({"tools": [TOOL], "nextCursor": "more"}, False),
                 ({"tools": [TOOL], "nextCursor": ""}, False),
                 ({"tools": [TOOL], "nextCursor": None}, False),
