@@ -1,0 +1,11 @@
+skills:
+  - name: agentic-operation-reconciliation
+    title: Agentic Operation Reconciliation
+    category: ai-assisted-analysis
+    source_page: labs/ai-ready/engineering-course/agentic-operations/index.md
+    path: agent-skills/skills/agentic-operation-reconciliation/SKILL.md
+    outputs:
+      - Operation Reconciliation Record
+      - Evidence and Receipt Register
+      - Recovery Recommendation
+    tags: [agents, agentops, idempotency, reconciliation, incidents]

@@ -1,0 +1,11 @@
+skills:
+  - name: agentic-operations-runbook
+    title: Agentic Operations Runbook
+    category: ai-assisted-analysis
+    source_page: labs/ai-ready/engineering-course/agentic-operations/index.md
+    path: agent-skills/skills/agentic-operations-runbook/SKILL.md
+    outputs:
+      - Agentic Operations Runbook
+      - Action Contract
+      - Rollout and Stop Plan
+    tags: [agents, agenticops, runbooks, operations, recovery]
