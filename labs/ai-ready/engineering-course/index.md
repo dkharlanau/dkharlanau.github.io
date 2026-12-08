@@ -101,6 +101,10 @@ See [GitHub Actions pull request events](https://docs.github.com/en/actions/refe
 
 This is an offline regression runner, not a security sandbox or independent audit of the reported claims. Run only trusted source; it executes local Python processes. It does not enforce a process-tree deadline, limit output size, measure model quality or replace site CI. See the [Python subprocess reference](https://docs.python.org/3.13/library/subprocess.html) (checked 1 December 2026) for exit-code and timeout semantics.
 
+## Elective: operate the agent, not just the model
+
+After phase 4, try [Agentic Operations — When the Agent Owns a Task, Not the Truth](./agentic-operations/). Example: a fictional customer-message replay times out after the target has committed. Compare a deterministic runbook with a bounded agent, then verify the effect without trusting the agent's success claim. The elective is a separate review candidate and offline simulation, not a change to the core course regression receipt.
+
 ## How to learn
 
 Each module starts with a failure, explains the smallest useful mental model, then asks you to change one thing and observe the result. Keep a lab journal with the hypothesis, input and version, result, failure, decision and next experiment. Do not let a coding agent do every exercise for you: predict the result first, inspect what it changes, and explain the outcome without reading the code.

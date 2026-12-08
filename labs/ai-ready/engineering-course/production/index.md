@@ -120,6 +120,8 @@ Score each dimension 0–2: understand trace and manifest ownership; reason from
 
 **Optional deep dive:** instrument the same read-only workflow with a pinned OpenTelemetry SDK and exporter, map stable and version-dependent GenAI attributes after checking the applicable conventions, and test lost context and export failure. The local JSON format is deliberately not a vendor-specific tracing standard. No production SDK integration or CI deployment has been tested in this module.
 
+**Optional extension:** [Agentic Operations](../agentic-operations/) takes the next step from observing an agent to designing bounded action, receipt reconciliation and a safe stop/recovery loop. It is a separate working elective; the core course remains read-only.
+
 ## 11. Enterprise AI architecture — compare the right records
 
 **Core track: 60–90 minutes. Prerequisites:** modules 04–10. Download [enterprise.py](../enterprise.py).
