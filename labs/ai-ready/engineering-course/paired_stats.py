@@ -2,9 +2,24 @@
 import argparse
 import json
 import math
+import subprocess
+import sys
+import tempfile
 import unittest
 from collections import Counter
 from pathlib import Path
+
+
+def load_json(path):
+    """Reject ambiguous evidence before JSON objects become dictionaries."""
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("Duplicate JSON key")
+            result[key] = value
+        return result
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
 
 
 def summarize(expected_ids, baseline, candidate):
@@ -71,6 +86,35 @@ class Tests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     summarize(ids, a, b)
 
+    def test_cli_rejects_ambiguous_evidence(self):
+        cases = '[{"id":"D01","split":"dev"}]'
+        report = '{"rows":[{"id":"D01","baseline":["OUTCOME"],"candidate":["OUTCOME"]}]}'
+        variants = (
+            (cases, report, 0, 0),
+            (cases, report.replace('"candidate":["OUTCOME"]', '"candidate":[]'), 0, 1),
+            (cases, report.replace('"candidate":["OUTCOME"]',
+                                   '"candidate":["OUTCOME"],"candidate":[]'), 2, None),
+            (cases, report.replace('"candidate":["OUTCOME"]',
+                                   r'"candidate":["OUTCOME"],"candid\u0061te":[]'), 2, None),
+            (cases.replace('"split":"dev"', '"split":"holdout","split":"dev"'), report, 2, None),
+            (cases, '{"rows":[],' + report[1:], 2, None),
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            case_path, report_path = Path(tmp) / "cases.json", Path(tmp) / "report.json"
+            for case_text, report_text, code, gains in variants:
+                with self.subTest(case_text=case_text, report_text=report_text):
+                    case_path.write_text(case_text, encoding="utf-8")
+                    report_path.write_text(report_text, encoding="utf-8")
+                    proc = subprocess.run([sys.executable, str(Path(__file__).resolve()),
+                                           "--cases", str(case_path), "--report", str(report_path),
+                                           "--split", "dev"], capture_output=True, text=True, timeout=10)
+                    self.assertEqual(proc.returncode, code, proc.stderr)
+                    if code == 0:
+                        self.assertEqual(json.loads(proc.stdout)["gains"], gains)
+                    else:
+                        self.assertEqual(proc.stdout, "")
+                        self.assertIn("Duplicate JSON key", proc.stderr)
+
     def test_report_rows(self):
         row = {"id": "D01", "baseline": ["OUTCOME"], "candidate": []}
         report = {"rows": [row], "candidate_pass": 99}
@@ -91,9 +135,12 @@ if __name__ == "__main__":
     if args.self_test:
         unittest.main(argv=[__file__])
     elif args.report:
-        cases = json.loads(args.cases.read_text(encoding="utf-8"))
+        try:
+            cases = load_json(args.cases)
+            report = load_json(args.report)
+        except (OSError, ValueError) as exc:
+            parser.error(str(exc))
         ids = [c["id"] for c in cases if args.split == "all" or c["split"] == args.split]
-        report = json.loads(args.report.read_text(encoding="utf-8"))
         print(json.dumps({"interpretation": "descriptive teaching calculation; no release decision",
                           **from_report(report, ids)}, indent=2))
     else:
