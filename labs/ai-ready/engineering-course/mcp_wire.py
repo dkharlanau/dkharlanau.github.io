@@ -119,8 +119,13 @@ def exchange(messages, command=None):
             incoming.put(None)
         threading.Thread(target=reader, daemon=True).start()
         replies = []
+        catalog_ready = False
         try:
             for msg in messages:
+                if msg["method"] in ("initialize", "tools/list"):
+                    catalog_ready = False
+                if msg["method"] == "tools/call" and not catalog_ready:
+                    raise ValueError("Tool call requires successful tool discovery")
                 proc.stdin.write(json.dumps(msg) + "\n")
                 proc.stdin.flush()
                 if "id" not in msg:
@@ -144,6 +149,7 @@ def exchange(messages, command=None):
                             or any(not isinstance(tool, dict) for tool in catalog["tools"])
                             or [tool.get("name") for tool in catalog["tools"]] != ["read_record"]):
                         raise ValueError("Incomplete or unexpected tool surface")
+                    catalog_ready = True
                 replies.append(r)
             proc.stdin.close()
             if proc.wait(timeout=5) != 0 or incoming.get(timeout=5) is not None:
@@ -166,6 +172,38 @@ def data(reply):
 
 
 class Tests(unittest.TestCase):
+    def test_call_requires_successful_discovery(self):
+        peer = """import json, pathlib, sys
+catalogs = iter(json.loads(sys.argv[1]))
+for line in sys.stdin:
+    req = json.loads(line)
+    if "id" not in req:
+        continue
+    if req["method"] == "initialize":
+        payload = {"result": {"protocolVersion": "2025-11-25", "capabilities": {"tools": {}}, "serverInfo": {"name": "fixture", "version": "1"}}}
+    elif req["method"] == "tools/list":
+        payload = next(catalogs)
+    else:
+        pathlib.Path(sys.argv[2]).touch()
+        payload = {"result": {}}
+    print(json.dumps({"jsonrpc": "2.0", "id": req["id"], **payload}), flush=True)
+"""
+        success = {"result": {"tools": [TOOL]}}
+        error = {"error": {"code": -32000, "message": "Unavailable"}}
+        for catalogs, valid in (([success], True), ([], False), ([error], False),
+                                ([success, error], False), ([error, success], True)):
+            with self.subTest(catalogs=catalogs), tempfile.TemporaryDirectory() as tmp:
+                marker = Path(tmp) / "tool-call"
+                command = [sys.executable, "-c", peer, json.dumps(catalogs), str(marker)]
+                messages = [initialize(), READY] + [request(2+i, "tools/list") for i in range(len(catalogs))] + [call(9, "100")]
+                if valid:
+                    self.assertEqual(len(exchange(messages, command)), 2+len(catalogs))
+                    self.assertTrue(marker.exists())
+                else:
+                    with self.assertRaisesRegex(ValueError, "successful tool discovery"):
+                        exchange(messages, command)
+                    self.assertFalse(marker.exists())
+
     def test_response_correlation_before_next_request(self):
         # A real child process emits synthetic frames, including Python equality traps.
         peer = """import json, pathlib, sys
