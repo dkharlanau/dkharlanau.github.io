@@ -1,0 +1,142 @@
+{
+  "corpus_revision": "50969f2e011dfbc758fb2905ce56217146bb40ee",
+  "cases": [
+    {
+      "id": "idoc",
+      "split": "development",
+      "family": "idoc",
+      "mode": "reader",
+      "question": "IDoc status 51",
+      "sources": [
+        "atlas/diagnostics/sap-idoc-status-diagnostics.md",
+        "atlas/diagnostics/sap-idoc-diagnostics.md",
+        "atlas/diagnostics/idoc-aif-integration-diagnostics.md",
+        "atlas/diagnostics/sap-inbound-processing-diagnostics.md"
+      ],
+      "support": [
+        "51",
+        "application|posting"
+      ]
+    },
+    {
+      "id": "process",
+      "split": "development",
+      "family": "process",
+      "mode": "reader",
+      "question": "AI-ready process documentation",
+      "sources": [
+        "atlas/ai-operations/ai-ready-process-documentation.md"
+      ],
+      "support": [
+        "owner|review",
+        "evidence|scope|retrieval"
+      ]
+    },
+    {
+      "id": "compact",
+      "split": "development",
+      "family": "compact",
+      "mode": "editor",
+      "question": "What does the draft research on compact documentation measure?",
+      "sources": [
+        "research/executable-knowledge-architecture/index.md"
+      ],
+      "support": [
+        "evidence|context|tokens",
+        "tasks|questions|records|projection"
+      ]
+    },
+    {
+      "id": "compact-reader",
+      "split": "development",
+      "family": "compact",
+      "mode": "reader",
+      "question": "Which compact documentation study counted 141 required evidence instances?",
+      "sources": [],
+      "support": []
+    },
+    {
+      "id": "bike",
+      "split": "development",
+      "family": "bicycle",
+      "mode": "reader",
+      "question": "How do I repair a bicycle chain?",
+      "sources": [],
+      "support": []
+    },
+    {
+      "id": "queue",
+      "split": "development",
+      "family": "qrfc",
+      "mode": "reader",
+      "question": "Where do I check an inbound qRFC queue in SMQ2?",
+      "sources": [
+        "atlas/diagnostics/sap-qrfc-trfc-diagnostics.md"
+      ],
+      "support": [
+        "SMQ2",
+        "inbound"
+      ]
+    },
+    {
+      "id": "portfolio",
+      "split": "held-out",
+      "family": "career",
+      "mode": "editor",
+      "question": "Where does Dzmitryi describe his automotive logistics career at abat?",
+      "sources": [
+        "cv/index.html"
+      ],
+      "support": [
+        "abat",
+        "automotive"
+      ]
+    },
+    {
+      "id": "workbench",
+      "split": "held-out",
+      "family": "browser-tool",
+      "mode": "editor",
+      "question": "Which browser tool lets me edit a documentation contract and download the record?",
+      "sources": [
+        "lab/documentation-contracts/index.html"
+      ],
+      "support": [
+        "download",
+        "record"
+      ]
+    },
+    {
+      "id": "skill",
+      "split": "held-out",
+      "family": "queue-skill",
+      "mode": "editor",
+      "question": "Which troubleshooting skill helps when a scheduled job did not run?",
+      "sources": [
+        "agent-skills/skills/batch-queue-troubleshooting/SKILL.md"
+      ],
+      "support": [
+        "scheduled",
+        "job"
+      ]
+    },
+    {
+      "id": "moon",
+      "split": "held-out",
+      "family": "astronomy",
+      "mode": "editor",
+      "question": "Which lunar crater contains the coldest ice?",
+      "sources": [],
+      "support": []
+    },
+    {
+      "id": "unsupported",
+      "split": "held-out",
+      "family": "sap-unknown",
+      "mode": "reader",
+      "question": "What bicycle torque does SAP prescribe for IDoc status 51?",
+      "sources": [],
+      "support": []
+    }
+  ]
+}
