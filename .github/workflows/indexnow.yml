@@ -66,10 +66,12 @@ jobs:
 
       - name: Preview production delta
         if: github.event_name == 'workflow_dispatch' && inputs.dry_run
+        env:
+          INPUT_MAX_URLS: ${{ inputs.max_urls }}
         run: |
           python scripts/indexnow_submit.py \
             --pages-release "$RUNNER_TEMP/indexnow-pages" \
-            --verify-live \
+            --verify-live --max-urls "${INPUT_MAX_URLS:-100}" \
             --report "$RUNNER_TEMP/indexnow-report.json"
 
       - name: Real IndexNow submission
@@ -121,6 +123,12 @@ jobs:
               if report.exists():
                   data = json.loads(report.read_text())
                   print(f"IndexNow status: {data['status']}", file=summary)
+                  if "within_batch_limit" in data:
+                      count = len(data["candidates"])
+                      limit = data["batch_limit"]
+                      print(f"Release candidates: {count}; configured request limit: {limit}", file=summary)
+                      if not data["within_batch_limit"]:
+                          print("Batch limit: blocked. Review the full delta before any manual submission.", file=summary)
                   print(f"URLs accepted: {len(data['submitted'])}", file=summary)
                   print(f"Provider HTTP status: {data['http_status']}", file=summary)
               else:
