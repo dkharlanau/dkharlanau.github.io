@@ -67,13 +67,19 @@ def summarize(expected_ids, baseline, candidate):
 
 def from_report(report, expected_ids):
     """Use case-level grader failures, not self-reported aggregate pass counts."""
+    if not isinstance(report, dict) or not isinstance(report.get("rows"), list):
+        raise ValueError("Expected a report object with a rows array")
     baseline, candidate = {}, {}
     for row in report["rows"]:
-        k = row["id"]
+        if not isinstance(row, dict):
+            raise ValueError("Invalid report row")
+        k = row.get("id")
+        if not isinstance(k, str) or not k.strip():
+            raise ValueError("Expected a nonempty string case ID in report")
         if k in baseline:
             raise ValueError("Duplicate case observation")
         for name, target in (("baseline", baseline), ("candidate", candidate)):
-            failures = row[name]
+            failures = row.get(name)
             if not isinstance(failures, list) or any(not isinstance(f, str) or not f for f in failures):
                 raise ValueError("Invalid grader failure list")
             target[k] = not failures
@@ -169,6 +175,38 @@ class Tests(unittest.TestCase):
                         self.assertEqual(proc.stdout, "")
                         self.assertNotIn("Traceback", proc.stderr)
 
+    def test_cli_distinguishes_invalid_report_from_valid_loss(self):
+        row = {"id": "D01", "baseline": [], "candidate": ["OUTCOME"]}
+        variants = (
+            ({"rows": [row]}, 0, 1),
+            ({"rows": [{**row, "candidate": []}]}, 0, 0),
+            (None, 2, None),
+            ({}, 2, None),
+            ({"rows": {}}, 2, None),
+            ({"rows": [None]}, 2, None),
+            ({"rows": [{**row, "id": []}]}, 2, None),
+            ({"rows": [{"id": "D01", "baseline": []}]}, 2, None),
+            ({"rows": [{**row, "candidate": None}]}, 2, None),
+            ({"rows": [row, row]}, 2, None),
+            ({"rows": []}, 2, None),
+            ({"rows": [{**row, "id": "H01"}]}, 2, None),
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            case_path, report_path = Path(tmp) / "cases.json", Path(tmp) / "report.json"
+            case_path.write_text('[{"id":"D01","split":"dev"}]', encoding="utf-8")
+            for report, code, losses in variants:
+                with self.subTest(report=report):
+                    report_path.write_text(json.dumps(report), encoding="utf-8")
+                    proc = subprocess.run([sys.executable, str(Path(__file__).resolve()),
+                                           "--cases", str(case_path), "--report", str(report_path),
+                                           "--split", "dev"], capture_output=True, text=True, timeout=10)
+                    self.assertEqual(proc.returncode, code, proc.stderr)
+                    if code == 0:
+                        self.assertEqual(json.loads(proc.stdout)["losses"], losses)
+                    else:
+                        self.assertEqual(proc.stdout, "")
+                        self.assertNotIn("Traceback", proc.stderr)
+
     def test_report_rows(self):
         row = {"id": "D01", "baseline": ["OUTCOME"], "candidate": []}
         report = {"rows": [row], "candidate_pass": 99}
@@ -193,9 +231,10 @@ if __name__ == "__main__":
             cases = load_json(args.cases)
             report = load_json(args.report)
             ids = select_ids(cases, args.split)
+            summary = from_report(report, ids)
         except (OSError, ValueError) as exc:
             parser.error(str(exc))
         print(json.dumps({"interpretation": "descriptive teaching calculation; no release decision",
-                          **from_report(report, ids)}, indent=2))
+                          **summary}, indent=2))
     else:
         parser.error("Use --report or --self-test")
