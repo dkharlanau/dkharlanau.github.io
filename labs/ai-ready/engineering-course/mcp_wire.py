@@ -136,8 +136,14 @@ def exchange(messages, command=None):
                     raise ValueError("Unexpected response envelope or correlation ID")
                 if msg["method"] == "initialize" and "result" in r and r["result"]["protocolVersion"] != VERSION:
                     raise ValueError("Unsupported server version")
-                if msg["method"] == "tools/list" and "result" in r and [t["name"] for t in r["result"]["tools"]] != ["read_record"]:
-                    raise ValueError("Unexpected tool surface")
+                if msg["method"] == "tools/list" and "result" in r:
+                    # This fixed one-tool lab never traverses a paginated catalog.
+                    catalog = r["result"]
+                    if (not isinstance(catalog, dict) or "nextCursor" in catalog
+                            or not isinstance(catalog.get("tools"), list)
+                            or any(not isinstance(tool, dict) for tool in catalog["tools"])
+                            or [tool.get("name") for tool in catalog["tools"]] != ["read_record"]):
+                        raise ValueError("Incomplete or unexpected tool surface")
                 replies.append(r)
             proc.stdin.close()
             if proc.wait(timeout=5) != 0 or incoming.get(timeout=5) is not None:
@@ -186,6 +192,44 @@ for line in sys.stdin:
                     self.assertTrue(marker.exists())
                 else:
                     with self.assertRaisesRegex(ValueError, "correlation ID"):
+                        exchange(messages, command)
+                    self.assertFalse(marker.exists())
+
+    def test_complete_catalog_before_tool_call(self):
+        # The child supplies a synthetic discovery response, then records any call.
+        peer = """import json, pathlib, sys
+for line in sys.stdin:
+    req = json.loads(line)
+    if "id" not in req:
+        continue
+    if req["method"] == "initialize":
+        result = {"protocolVersion": "2025-11-25", "capabilities": {"tools": {}},
+                  "serverInfo": {"name": "fixture", "version": "1"}}
+    elif req["method"] == "tools/list":
+        result = json.loads(sys.argv[1])
+    else:
+        pathlib.Path(sys.argv[2]).touch()
+        result = {}
+    print(json.dumps({"jsonrpc": "2.0", "id": req["id"], "result": result}), flush=True)
+"""
+        for catalog, valid in (
+                ({"tools": [TOOL]}, True),
+                ({"tools": [TOOL], "nextCursor": "more"}, False),
+                ({"tools": [TOOL], "nextCursor": ""}, False),
+                ({"tools": [TOOL], "nextCursor": None}, False),
+                ({"tools": [TOOL, TOOL]}, False),
+                ({"tools": [TOOL, {"name": "write_record"}]}, False),
+                ({"tools": [None]}, False),
+                ({}, False)):
+            with self.subTest(catalog=catalog), tempfile.TemporaryDirectory() as tmp:
+                marker = Path(tmp) / "tool-call"
+                command = [sys.executable, "-c", peer, json.dumps(catalog), str(marker)]
+                messages = [initialize(), READY, request(2, "tools/list"), call(3, "100")]
+                if valid:
+                    self.assertEqual(len(exchange(messages, command)), 3)
+                    self.assertTrue(marker.exists())
+                else:
+                    with self.assertRaisesRegex(ValueError, "tool surface"):
                         exchange(messages, command)
                     self.assertFalse(marker.exists())
 
