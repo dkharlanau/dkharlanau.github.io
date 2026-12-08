@@ -22,6 +22,27 @@ def load_json(path):
     return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
 
 
+def select_ids(cases, split):
+    """Validate the complete case manifest before selecting a cohort."""
+    if not isinstance(cases, list) or not cases:
+        raise ValueError("Expected a nonempty case manifest")
+    seen, selected = set(), []
+    for case in cases:
+        if not isinstance(case, dict):
+            raise ValueError("Invalid case manifest row")
+        k, cohort = case.get("id"), case.get("split")
+        if not isinstance(k, str) or not k.strip() or k in seen:
+            raise ValueError("Expected unique nonempty string case IDs in manifest")
+        if cohort not in ("dev", "holdout"):
+            raise ValueError("Invalid case split in manifest")
+        seen.add(k)
+        if split == "all" or cohort == split:
+            selected.append(k)
+    if not selected:
+        raise ValueError("Selected cohort is empty")
+    return selected
+
+
 def summarize(expected_ids, baseline, candidate):
     """One Boolean outcome per expected case and version; reject missing pairs."""
     ids = set(expected_ids)
@@ -115,6 +136,39 @@ class Tests(unittest.TestCase):
                         self.assertEqual(proc.stdout, "")
                         self.assertIn("Duplicate JSON key", proc.stderr)
 
+    def test_cli_validates_manifest_before_filtering(self):
+        dev = {"id": "D01", "split": "dev"}
+        held = {"id": "H01", "split": "holdout"}
+        def row(k):
+            return {"id": k, "baseline": ["OUTCOME"], "candidate": []}
+        variants = (
+            ([dev, held], "dev", ["D01"], 0),
+            ([dev, held], "holdout", ["H01"], 0),
+            ([dev, held], "all", ["D01", "H01"], 0),
+            ([dev, {**held, "id": "D01"}], "dev", ["D01"], 2),
+            ([dev, {**held, "split": "holduot"}], "dev", ["D01"], 2),
+            ([dev, {"id": "H01"}], "all", ["D01", "H01"], 2),
+            ([dev, {**held, "id": ""}], "dev", ["D01"], 2),
+            ([dev, {**held, "id": True}], "dev", ["D01"], 2),
+            ([held], "dev", [], 2),
+            ([dev, None], "dev", ["D01"], 2),
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            case_path, report_path = Path(tmp) / "cases.json", Path(tmp) / "report.json"
+            for cases, split, ids, code in variants:
+                with self.subTest(cases=cases, split=split):
+                    case_path.write_text(json.dumps(cases), encoding="utf-8")
+                    report_path.write_text(json.dumps({"rows": [row(k) for k in ids]}), encoding="utf-8")
+                    proc = subprocess.run([sys.executable, str(Path(__file__).resolve()),
+                                           "--cases", str(case_path), "--report", str(report_path),
+                                           "--split", split], capture_output=True, text=True, timeout=10)
+                    self.assertEqual(proc.returncode, code, proc.stderr)
+                    if code == 0:
+                        self.assertEqual(json.loads(proc.stdout)["gains"], len(ids))
+                    else:
+                        self.assertEqual(proc.stdout, "")
+                        self.assertNotIn("Traceback", proc.stderr)
+
     def test_report_rows(self):
         row = {"id": "D01", "baseline": ["OUTCOME"], "candidate": []}
         report = {"rows": [row], "candidate_pass": 99}
@@ -138,9 +192,9 @@ if __name__ == "__main__":
         try:
             cases = load_json(args.cases)
             report = load_json(args.report)
+            ids = select_ids(cases, args.split)
         except (OSError, ValueError) as exc:
             parser.error(str(exc))
-        ids = [c["id"] for c in cases if args.split == "all" or c["split"] == args.split]
         print(json.dumps({"interpretation": "descriptive teaching calculation; no release decision",
                           **from_report(report, ids)}, indent=2))
     else:
