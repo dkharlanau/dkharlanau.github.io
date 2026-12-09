@@ -67,7 +67,8 @@
     "label": "insufficient",
     "check": "REVIEW_SCOPE",
     "requiredEvidence": [
-      "SCOPE"
+      "SCOPE",
+      "NOTE"
     ]
   },
   {
@@ -109,7 +110,8 @@
     "check": "NORMAL",
     "requiredEvidence": [
       "M1",
-      "PHYS"
+      "PHYS",
+      "NOTE"
     ]
   },
   {
@@ -128,7 +130,8 @@
     "check": "RECEIPT",
     "requiredEvidence": [
       "M2",
-      "PHYS"
+      "PHYS",
+      "NOTE"
     ]
   },
   {
@@ -148,7 +151,8 @@
     "check": "CONSUMPTION",
     "requiredEvidence": [
       "M3",
-      "PHYS"
+      "PHYS",
+      "NOTE"
     ]
   },
   {
@@ -180,7 +184,8 @@
     "requiredEvidence": [
       "M1",
       "M3",
-      "PHYS"
+      "PHYS",
+      "NOTE"
     ]
   },
   {
@@ -200,7 +205,8 @@
     "requiredEvidence": [
       "PHYS",
       "M1",
-      "M3"
+      "M3",
+      "NOTE"
     ]
   },
   {
@@ -219,7 +225,8 @@
     "check": "CONSUMPTION",
     "requiredEvidence": [
       "M3",
-      "PHYS"
+      "PHYS",
+      "NOTE"
     ]
   },
   {
@@ -338,7 +345,8 @@
     "requiredEvidence": [
       "M1",
       "M4",
-      "PHYS"
+      "PHYS",
+      "NOTE"
     ]
   },
   {
@@ -378,7 +386,8 @@
     "check": "PROVISION",
     "requiredEvidence": [
       "M1",
-      "PHYS"
+      "PHYS",
+      "NOTE"
     ]
   },
   {
