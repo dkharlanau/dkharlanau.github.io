@@ -1,0 +1,403 @@
+[
+  {
+    "caseId": "SC-001",
+    "scenario": "Repeated distinct consumption posting",
+    "label": "defect",
+    "check": "CONSUMPTION",
+    "requiredEvidence": [
+      "M3",
+      "M4",
+      "PHYS"
+    ]
+  },
+  {
+    "caseId": "SC-002",
+    "scenario": "Service invoice and reconciled assembly value differ by component value",
+    "label": "legitimate",
+    "check": "NORMAL",
+    "requiredEvidence": [
+      "INV",
+      "FIN"
+    ]
+  },
+  {
+    "caseId": "SC-003",
+    "scenario": "Component consumption recorded against another supplier",
+    "label": "defect",
+    "check": "STOCK_KEY",
+    "requiredEvidence": [
+      "PO",
+      "M3"
+    ]
+  },
+  {
+    "caseId": "SC-004",
+    "scenario": "Documented transfer reversal followed by replacement transfer",
+    "label": "legitimate",
+    "check": "NORMAL",
+    "requiredEvidence": [
+      "M4",
+      "M5",
+      "PHYS"
+    ]
+  },
+  {
+    "caseId": "SC-005",
+    "scenario": "Approved billing basis missing",
+    "label": "insufficient",
+    "check": "INVOICE",
+    "requiredEvidence": [
+      "INV"
+    ]
+  },
+  {
+    "caseId": "SC-006",
+    "scenario": "Assembly receipt reversal not reflected in confirmed receipt",
+    "label": "defect",
+    "check": "RECEIPT",
+    "requiredEvidence": [
+      "M2",
+      "M4",
+      "PHYS"
+    ]
+  },
+  {
+    "caseId": "SC-007",
+    "scenario": "Contradictory source statements",
+    "label": "insufficient",
+    "check": "REVIEW_SCOPE",
+    "requiredEvidence": [
+      "SCOPE"
+    ]
+  },
+  {
+    "caseId": "SC-008",
+    "scenario": "Receipt reversal of consumption without matching physical return",
+    "label": "defect",
+    "check": "CONSUMPTION",
+    "requiredEvidence": [
+      "M3",
+      "M4",
+      "PHYS"
+    ]
+  },
+  {
+    "caseId": "SC-009",
+    "scenario": "Full receipt and zero stock remaining",
+    "label": "legitimate",
+    "check": "NORMAL",
+    "requiredEvidence": [
+      "M2",
+      "M3",
+      "PHYS"
+    ]
+  },
+  {
+    "caseId": "SC-010",
+    "scenario": "Provision document for an unapproved batch",
+    "label": "defect",
+    "check": "STOCK_KEY",
+    "requiredEvidence": [
+      "PO",
+      "M1"
+    ]
+  },
+  {
+    "caseId": "SC-011",
+    "scenario": "Direct procurement into supplier stock",
+    "label": "legitimate",
+    "check": "NORMAL",
+    "requiredEvidence": [
+      "M1",
+      "PHYS"
+    ]
+  },
+  {
+    "caseId": "SC-012",
+    "scenario": "FI expectation absent from scoped reconciliation",
+    "label": "insufficient",
+    "check": "VALUATION",
+    "requiredEvidence": [
+      "FIN"
+    ]
+  },
+  {
+    "caseId": "SC-013",
+    "scenario": "Confirmed assembly receipt greater than material document",
+    "label": "defect",
+    "check": "RECEIPT",
+    "requiredEvidence": [
+      "M2",
+      "PHYS"
+    ]
+  },
+  {
+    "caseId": "SC-014",
+    "scenario": "Unknown component conversion",
+    "label": "insufficient",
+    "check": "UNIT",
+    "requiredEvidence": [
+      "PO",
+      "M1"
+    ]
+  },
+  {
+    "caseId": "SC-015",
+    "scenario": "Supplier confirms lower actual component usage",
+    "label": "defect",
+    "check": "CONSUMPTION",
+    "requiredEvidence": [
+      "M3",
+      "PHYS"
+    ]
+  },
+  {
+    "caseId": "SC-016",
+    "scenario": "Receipt and consumption partially reversed with physical confirmation",
+    "label": "legitimate",
+    "check": "NORMAL",
+    "requiredEvidence": [
+      "M4",
+      "M5",
+      "PHYS"
+    ]
+  },
+  {
+    "caseId": "SC-017",
+    "scenario": "Provision document for a different plant",
+    "label": "defect",
+    "check": "STOCK_KEY",
+    "requiredEvidence": [
+      "PO",
+      "M1"
+    ]
+  },
+  {
+    "caseId": "SC-018",
+    "scenario": "Partial receipt with stock remaining at subcontractor",
+    "label": "legitimate",
+    "check": "NORMAL",
+    "requiredEvidence": [
+      "M1",
+      "M3",
+      "PHYS"
+    ]
+  },
+  {
+    "caseId": "SC-019",
+    "scenario": "Supplier usage report missing",
+    "label": "insufficient",
+    "check": "CONSUMPTION",
+    "requiredEvidence": [
+      "PHYS"
+    ]
+  },
+  {
+    "caseId": "SC-020",
+    "scenario": "Independent confirmed physical count is below ledger",
+    "label": "defect",
+    "check": "STOCK_COUNT",
+    "requiredEvidence": [
+      "PHYS",
+      "M1",
+      "M3"
+    ]
+  },
+  {
+    "caseId": "SC-021",
+    "scenario": "Supplier physical confirmation missing",
+    "label": "insufficient",
+    "check": "REVIEW_SCOPE",
+    "requiredEvidence": [
+      "PHYS"
+    ]
+  },
+  {
+    "caseId": "SC-022",
+    "scenario": "Supplier confirms additional component usage",
+    "label": "defect",
+    "check": "CONSUMPTION",
+    "requiredEvidence": [
+      "M3",
+      "PHYS"
+    ]
+  },
+  {
+    "caseId": "SC-023",
+    "scenario": "Provision measured in boxes with approved conversion",
+    "label": "legitimate",
+    "check": "NORMAL",
+    "requiredEvidence": [
+      "M1",
+      "PO",
+      "PHYS"
+    ]
+  },
+  {
+    "caseId": "SC-024",
+    "scenario": "Provision document for a different supplier",
+    "label": "defect",
+    "check": "STOCK_KEY",
+    "requiredEvidence": [
+      "PO",
+      "M1"
+    ]
+  },
+  {
+    "caseId": "SC-025",
+    "scenario": "Explicit FI reconciliation expectation differs from actual amount",
+    "label": "defect",
+    "check": "VALUATION",
+    "requiredEvidence": [
+      "FIN"
+    ]
+  },
+  {
+    "caseId": "SC-026",
+    "scenario": "Physical count missing",
+    "label": "insufficient",
+    "check": "STOCK_COUNT",
+    "requiredEvidence": [
+      "PHYS"
+    ]
+  },
+  {
+    "caseId": "SC-027",
+    "scenario": "Transfer reversal despite confirmed net supplier receipt",
+    "label": "defect",
+    "check": "PROVISION",
+    "requiredEvidence": [
+      "M1",
+      "M4",
+      "PHYS"
+    ]
+  },
+  {
+    "caseId": "SC-028",
+    "scenario": "Movement extraction is incomplete",
+    "label": "insufficient",
+    "check": "REVIEW_SCOPE",
+    "requiredEvidence": [
+      "SCOPE"
+    ]
+  },
+  {
+    "caseId": "SC-029",
+    "scenario": "Order uses an outdated higher component requirement",
+    "label": "defect",
+    "check": "PO_COMPONENTS",
+    "requiredEvidence": [
+      "PO"
+    ]
+  },
+  {
+    "caseId": "SC-030",
+    "scenario": "Approved lower usage already reflected in an adjustment",
+    "label": "legitimate",
+    "check": "NORMAL",
+    "requiredEvidence": [
+      "M3",
+      "M4",
+      "PHYS"
+    ]
+  },
+  {
+    "caseId": "SC-031",
+    "scenario": "Two distinct provision documents for one confirmed shipment",
+    "label": "defect",
+    "check": "PROVISION",
+    "requiredEvidence": [
+      "M1",
+      "M4",
+      "PHYS"
+    ]
+  },
+  {
+    "caseId": "SC-032",
+    "scenario": "Invoice quantity exceeds approved billing basis",
+    "label": "defect",
+    "check": "INVOICE",
+    "requiredEvidence": [
+      "INV"
+    ]
+  },
+  {
+    "caseId": "SC-033",
+    "scenario": "Invoice history extraction incomplete",
+    "label": "insufficient",
+    "check": "REVIEW_SCOPE",
+    "requiredEvidence": [
+      "SCOPE"
+    ]
+  },
+  {
+    "caseId": "SC-034",
+    "scenario": "Direct-delivery receipt and duplicate warehouse provision",
+    "label": "defect",
+    "check": "PROVISION",
+    "requiredEvidence": [
+      "M1",
+      "M4",
+      "PHYS"
+    ]
+  },
+  {
+    "caseId": "SC-035",
+    "scenario": "Approved partial service billing",
+    "label": "legitimate",
+    "check": "NORMAL",
+    "requiredEvidence": [
+      "INV",
+      "PHYS"
+    ]
+  },
+  {
+    "caseId": "SC-036",
+    "scenario": "Approved requirement differs from order component list",
+    "label": "defect",
+    "check": "PO_COMPONENTS",
+    "requiredEvidence": [
+      "PO"
+    ]
+  },
+  {
+    "caseId": "SC-037",
+    "scenario": "Approved additional usage already reflected in an adjustment",
+    "label": "legitimate",
+    "check": "NORMAL",
+    "requiredEvidence": [
+      "M3",
+      "M4",
+      "PHYS"
+    ]
+  },
+  {
+    "caseId": "SC-038",
+    "scenario": "Supplier receipt confirmation versus posted transfer",
+    "label": "defect",
+    "check": "PROVISION",
+    "requiredEvidence": [
+      "M1",
+      "PHYS"
+    ]
+  },
+  {
+    "caseId": "SC-039",
+    "scenario": "Service price differs from approved order price",
+    "label": "defect",
+    "check": "INVOICE",
+    "requiredEvidence": [
+      "PO",
+      "INV"
+    ]
+  },
+  {
+    "caseId": "SC-040",
+    "scenario": "Approved component requirement unavailable",
+    "label": "insufficient",
+    "check": "PO_COMPONENTS",
+    "requiredEvidence": [
+      "PO"
+    ]
+  }
+]
