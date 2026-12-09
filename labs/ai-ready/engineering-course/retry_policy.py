@@ -31,7 +31,8 @@ def decide(status, headers, *, replay_allowed, attempts_used, reserved,
     All reservations are synthetic integer units, including the first call.
     Jitter is an injected sample in [0, 1], not a random sleep in this lab.
     """
-    if (type(attempts_used) is not int or not 1 <= attempts_used <= 3
+    if (type(replay_allowed) is not bool
+            or type(attempts_used) is not int or not 1 <= attempts_used <= 3
             or any(type(v) is not int or v < 0 for v in (reserved, budget, per_attempt))
             or per_attempt == 0 or reserved < attempts_used * per_attempt
             or not all(math.isfinite(v) for v in (remaining, wall_now, jitter))
@@ -90,6 +91,11 @@ class Tests(unittest.TestCase):
         self.assertEqual(example(status=401), ("NO_REPLAY", None))
         self.assertEqual(example(status="NO_DONE"), ("NO_REPLAY", None))
         self.assertEqual(example(status=429), ("RETRY", 0.25))
+
+    def test_replay_authority_type(self):
+        for value in ("false", "0", 1, 0, None, []):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                example(replay_allowed=value)
 
     def test_budget_and_attempt_cap(self):
         self.assertEqual(example(budget=7), ("BUDGET", None))

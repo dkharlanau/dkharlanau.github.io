@@ -42,7 +42,8 @@ def attempt(record, model, port, remaining):
 def run(bp, model, port=11434, *, seconds=5, attempts=1, retry_fixture=False,
         budget=12, per_attempt=4, jitter=0.5):
     """Reserve before each attempt; replay only under the explicit fixture contract."""
-    if (not math.isfinite(seconds) or seconds <= 0 or type(attempts) is not int
+    if (type(retry_fixture) is not bool
+            or not math.isfinite(seconds) or seconds <= 0 or type(attempts) is not int
             or not 1 <= attempts <= 3 or (attempts > 1 and not retry_fixture)
             or type(budget) is not int or budget < 0
             or type(per_attempt) is not int or per_attempt <= 0
@@ -214,6 +215,15 @@ class Tests(unittest.TestCase):
             result = run("100", "scripted", seconds=5)
         self.assertEqual(result["attempts"], ["DEADLINE"])
         self.assertNotIn("proposal", result)
+
+    def test_retry_authority_type_before_send(self):
+        for value in ("false", "0", 1, 0, None, []):
+            with self.subTest(value=value):
+                observed = []
+                with streaming.server(streaming.GOOD, observed=observed) as port:
+                    with self.assertRaises(ValueError):
+                        run("100", "scripted", port, attempts=1, retry_fixture=value)
+                self.assertEqual(observed, [])
 
     def test_budget(self):
         for options in ({"seconds": float("nan")}, {"seconds": 0}, {"attempts": 4},
