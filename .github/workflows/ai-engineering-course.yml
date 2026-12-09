@@ -62,6 +62,9 @@ jobs:
       - name: Test reviewer-side external evaluation
         run: python review_external.py --self-test 2>&1 | tee "$RUNNER_TEMP/course-evidence/external-review-tests.log"
 
+      - name: Test paired evaluation evidence before statistical comparison
+        run: python paired_stats.py --self-test 2>&1 | tee "$RUNNER_TEMP/course-evidence/paired-stats-tests.log"
+
       - name: Measure multi-passage retrieval and packing
         run: |
           python evidence_coverage.py --self-test 2>&1 | tee "$RUNNER_TEMP/course-evidence/coverage-tests.log"
