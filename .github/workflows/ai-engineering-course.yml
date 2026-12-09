@@ -196,6 +196,10 @@ jobs:
           python -m pip install --only-binary=:all: torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
           python -m pip install --only-binary=:all: transformers==4.57.4
           python -m pip freeze > "$RUNNER_TEMP/pretrained-evidence/dependencies.txt"
+      - name: Test the tiny decoder and independent evaluation contract
+        run: |
+          timeout 60s python tiny_decoder.py --self-test 2>&1 | tee "$RUNNER_TEMP/pretrained-evidence/tiny-decoder-tests.log"
+          timeout 60s python decoder_eval.py --self-test 2>&1 | tee "$RUNNER_TEMP/pretrained-evidence/decoder-eval-tests.log"
       - name: Test the probe with local fixtures
         run: python pretrained_probe.py --self-test 2>&1 | tee "$RUNNER_TEMP/pretrained-evidence/checker.log"
       - name: Run bounded pretrained inference
