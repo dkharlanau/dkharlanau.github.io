@@ -1,19 +1,19 @@
 {
   "schema": "dkharlanau.markdown_clusters",
   "schema_version": "1.0",
-  "generated_at": "2026-12-06T00:00:00Z",
+  "generated_at": "2026-12-09T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/ai/markdown-clusters.json",
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1066,
+    "markdown_pages": 1067,
     "indexable_pages": 470,
     "reviewed_retrieval_pages": 256,
     "routing_pages": 7,
     "ready_pages": 463,
     "needs_metadata": 1,
     "needs_depth": 6,
-    "deferred_pages": 596
+    "deferred_pages": 597
   },
   "clusters": [
     {
@@ -1702,7 +1702,7 @@
     {
       "id": "blog",
       "label": "Blog and Journal",
-      "page_count": 56,
+      "page_count": 57,
       "indexable_count": 53,
       "retrieval_count": 50,
       "ready_count": 52,
@@ -1739,6 +1739,7 @@
         "https://dkharlanau.github.io/blog/sap-quality-management-explained-from-inspection-planning-to-supplier/",
         "https://dkharlanau.github.io/blog/sepa-direct-debit-sap-s4hana-customer-mandate-migration/",
         "https://dkharlanau.github.io/blog/the-hidden-operational-cost-of-poor-master-data-in-sap/",
+        "https://dkharlanau.github.io/blog/the-missing-row-in-an-ai-comparison/",
         "https://dkharlanau.github.io/blog/the-safest-sap-support-tasks-to-automate-first/",
         "https://dkharlanau.github.io/blog/the-system-that-waits/",
         "https://dkharlanau.github.io/blog/what-managers-should-know-before-adding-ai-to-sap-support/",
@@ -3751,6 +3752,59 @@
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
         "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "_blog/the-missing-row-in-an-ai-comparison.md",
+      "canonical_url": "https://dkharlanau.github.io/blog/the-missing-row-in-an-ai-comparison/",
+      "title": "The missing row in an AI comparison",
+      "description": "A SAP Fiori comparison missed a required relationship view. A practical method for checking AI research against data, screens, user tasks and evidence.",
+      "content_type": "_blog",
+      "section": "the-missing-row-in-an-ai-comparison.md",
+      "clusters": [
+        "blog"
+      ],
+      "primary_cluster": "blog",
+      "tags": [
+        "ai-assisted-research",
+        "sap-fiori",
+        "business-partner",
+        "requirements-traceability"
+      ],
+      "related_urls": [],
+      "permalink": "/blog/the-missing-row-in-an-ai-comparison/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 21489,
+        "heading_count": 13,
+        "headings": [
+          "The feature the comparison missed",
+          "Use the data model as a second checklist",
+          "A complete list of tables is still the wrong finish line",
+          "Write the decision before the comparison",
+          "Check the mapping in both directions",
+          "First pass: from the requirement and data to the screen",
+          "Second pass: from the screen back to the requirement",
+          "Keep capability and evidence in different columns",
+          "A small test that challenges a broad claim",
+          "Decide when the research is sufficient",
+          "Give the second reviewer different work",
+          "A skill and a prompt to reuse",
+          "Sources and their limits"
+        ],
+        "internal_link_count": 2,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
         "routing_eligible": false
       }
     },
