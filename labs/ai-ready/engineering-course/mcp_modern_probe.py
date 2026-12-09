@@ -95,12 +95,15 @@ async def probe():
         raise RuntimeError(f"Install mcp=={SDK} in a separate virtual environment")
     here = Path(__file__).resolve()
     rows = []
-    for case, mode, _ in MATRIX:
+    for case, mode, expected_protocol in MATRIX:
         args = ([str(here.with_name("mcp_wire.py")), "--server"] if case == "legacy-auto"
                 else [str(here), "--server"])
         target = StdioServerParameters(command=sys.executable, args=args)
         async with Client(target, mode=mode) as client:
             tools = await client.list_tools()
+            # The fixture permits fallback only in its explicit legacy scenarios.
+            if client.protocol_version != expected_protocol:
+                raise ValueError("Unexpected protocol before tool calls")
             # This one-tool lab expects a complete, single-page catalog.
             # A production paginated catalog needs bounded traversal instead.
             if tools.next_cursor is not None or [tool.name for tool in tools.tools] != ["read_record"]:
@@ -154,15 +157,19 @@ class Tests(unittest.TestCase):
 
     def test_discovery_before_calls(self):
         # A fake SDK boundary: exercise the actual async probe, not just verify().
-        for names, cursor, valid in (
-                (["read_record"], None, True),
-                (["read_record"], "more", False),
-                (["read_record"], "", False),
-                (["read_record", "write_record"], None, False),
-                (["read_record", "read_record"], None, False)):
-            with self.subTest(names=names, cursor=cursor):
+        expected_versions = (MODERN, LEGACY, LEGACY)
+        for names, cursor, versions, expected_calls in (
+                (["read_record"], None, expected_versions, 6),
+                (["read_record"], "more", expected_versions, 0),
+                (["read_record"], "", expected_versions, 0),
+                (["read_record", "write_record"], None, expected_versions, 0),
+                (["read_record", "read_record"], None, expected_versions, 0),
+                (["read_record"], None, (LEGACY, LEGACY, LEGACY), 0),
+                (["read_record"], None, (MODERN, MODERN, LEGACY), 2),
+                (["read_record"], None, (MODERN, LEGACY, MODERN), 4)):
+            with self.subTest(names=names, cursor=cursor, versions=versions):
                 calls = []
-                cases = iter((MODERN, LEGACY, LEGACY))
+                cases = iter(versions)
 
                 class Client:
                     def __init__(self, target, mode):
@@ -190,13 +197,12 @@ class Tests(unittest.TestCase):
 
                 sdk = SimpleNamespace(Client=Client, StdioServerParameters=SimpleNamespace)
                 with patch.dict(sys.modules, {"mcp": sdk}), patch(f"{__name__}.version", return_value=SDK):
-                    if valid:
+                    if expected_calls == 6:
                         self.assertTrue(asyncio.run(probe())["gate"])
-                        self.assertEqual(len(calls), 6)
                     else:
                         with self.assertRaises(ValueError):
                             asyncio.run(probe())
-                        self.assertEqual(calls, [])
+                    self.assertEqual(len(calls), expected_calls)
 
     def test_wrong_version_and_missing_case(self):
         rows = self.rows()
