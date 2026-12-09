@@ -34,9 +34,9 @@ def baseline(source, target):
     return [8 if target == 5 else 6 if source == target else 7, 9]
 
 
-def evaluate(predict):
+def evaluate(predict, *, case_rows=None, group_names=GROUPS):
     rows = []
-    for source, target, group, label in cases():
+    for source, target, group, label in (cases() if case_rows is None else case_rows):
         tokens, probability = predict(source, target)
         if (type(probability) not in (int, float) or not math.isfinite(probability)
                 or not 0 <= probability <= 1):
@@ -48,7 +48,7 @@ def evaluate(predict):
     groups = {g: {"total": sum(r["group"] == g for r in rows),
                   "model_pass": sum(r["group"] == g and r["model_pass"] for r in rows),
                   "baseline_pass": sum(r["group"] == g and r["baseline_pass"] for r in rows)}
-              for g in GROUPS}
+              for g in group_names}
     return {"groups": groups, "gate": all(r["model_pass"] for r in rows),
             "wrong_high_probability": sum(not r["model_pass"] and r["probability"] >= .99 for r in rows),
             "rows": rows}
@@ -73,6 +73,42 @@ def experiment(*, compare_objectives=False):
             "torch": torch.__version__, "runs": runs}
 
 
+# The two added rows have the same source IDs in both arms. The control
+# repeats known examples; the intervention introduces missing-target examples.
+MISSING_ARMS = {"repeat-known": ((0, 0), (1, 1)),
+                "add-missing": ((0, 5), (1, 5))}
+MISSING_GROUPS = ("train", "withheld", "missing-intervention", "missing-unseen")
+
+
+def missing_design():
+    rows = tuple((s, t, ("missing-intervention" if s in (0, 1) else
+                         "missing-unseen") if g == "missing" else g, label)
+                 for s, t, g, label in cases())
+    known = {(s, t) for s, t, g, _ in rows if g == "train"}
+    unseen = {(s, t) for s, t, g, _ in rows if g in ("withheld", "missing-unseen")}
+    if len(decoder.TRAIN) != len(known) or set(decoder.TRAIN) != known:
+        raise ValueError("Training split changed; revise the evaluation contract")
+    arms = {name: decoder.TRAIN + extra for name, extra in MISSING_ARMS.items()}
+    if any(len(pairs) != 16 or set(pairs) & unseen for pairs in arms.values()):
+        raise ValueError("Unequal training size or unseen-case leakage")
+    return rows, arms
+
+
+def missing_experiment():
+    rows, arms = missing_design()
+    runs = []
+    for seed in SEEDS:
+        for name, pairs in arms.items():
+            torch.manual_seed(seed)
+            model = decoder.Decoder()
+            decoder.fit(model, training_pairs=pairs)
+            result = evaluate(lambda s, t: decoder.generate(model, s, t),
+                              case_rows=rows, group_names=MISSING_GROUPS)
+            runs.append({"seed": seed, "arm": name, "training_pairs": pairs, **result})
+    return {"kind": "trained-tiny-decoder-missing-evidence-intervention-public-cases",
+            "torch": torch.__version__, "runs": runs}
+
+
 class Tests(unittest.TestCase):
     def test_reference_coverage(self):
         rows = list(cases())
@@ -80,6 +116,25 @@ class Tests(unittest.TestCase):
         self.assertEqual(Counter(g for _, _, g, _ in rows),
                          {"train": 14, "withheld": 2, "missing": 4})
         self.assertTrue(all(grade(baseline(s, t), label) for s, t, _, label in rows))
+
+    def test_missing_design(self):
+        rows, arms = missing_design()
+        self.assertEqual(Counter(g for _, _, g, _ in rows),
+                         {"train": 14, "withheld": 2, "missing-intervention": 2,
+                          "missing-unseen": 2})
+        self.assertEqual(arms["repeat-known"][-2:], ((0, 0), (1, 1)))
+        self.assertEqual(arms["add-missing"][-2:], ((0, 5), (1, 5)))
+        for pairs in arms.values():
+            self.assertEqual(len(pairs), 16)
+            self.assertFalse(set(pairs) & {(2, 3), (3, 3), (2, 5), (3, 5)})
+        report = evaluate(lambda s, t: (baseline(s, t), 1.0),
+                          case_rows=rows, group_names=MISSING_GROUPS)
+        self.assertEqual(report["groups"]["missing-unseen"]["model_pass"], 2)
+        self.assertTrue(report["gate"])
+        from unittest.mock import patch
+        with patch.dict(MISSING_ARMS, {"add-missing": ((0, 5), (2, 5))}):
+            with self.assertRaisesRegex(ValueError, "leakage"):
+                missing_design()
 
     def test_exact_tokens(self):
         self.assertTrue(grade([6, 9], 6))
@@ -105,10 +160,15 @@ if __name__ == "__main__":
     torch.set_num_threads(1)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--self-test", action="store_true")
-    parser.add_argument("--compare-objectives", action="store_true",
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--compare-objectives", action="store_true",
                         help="Compare all-token and completion-only loss on the same seeds.")
+    modes.add_argument("--compare-missing", action="store_true",
+                       help="Compare equally sized training sets with and without missing evidence.")
     args = parser.parse_args()
     if args.self_test:
         unittest.main(argv=[__file__])
+    elif args.compare_missing:
+        print(json.dumps(missing_experiment(), indent=2, allow_nan=False))
     else:
         print(json.dumps(experiment(compare_objectives=args.compare_objectives), indent=2, allow_nan=False))

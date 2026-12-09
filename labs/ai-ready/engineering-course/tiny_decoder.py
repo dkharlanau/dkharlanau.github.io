@@ -49,9 +49,9 @@ def training_targets(rows, *, completion_only=False):
     return targets
 
 
-def fit(model, *, completion_only=False):
+def fit(model, *, completion_only=False, training_pairs=TRAIN):
     model.train()
-    rows = torch.tensor([[BOS, s, t, expected(s, t), EOS] for s, t in TRAIN])
+    rows = torch.tensor([[BOS, s, t, expected(s, t), EOS] for s, t in training_pairs])
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.01)
     loss_fn = nn.CrossEntropyLoss(ignore_index=-100)
     targets = training_targets(rows, completion_only=completion_only)
