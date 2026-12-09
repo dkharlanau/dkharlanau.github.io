@@ -34,9 +34,29 @@ def baseline(source, target):
     return [8 if target == 5 else 6 if source == target else 7, 9]
 
 
+def validate_manifest(case_rows, group_names):
+    # Coverage belongs to the reviewer, not to the prediction callback.
+    if group_names == GROUPS:
+        expected = tuple(cases())
+    elif group_names == MISSING_GROUPS:
+        expected = missing_cases()
+    else:
+        raise ValueError("Evaluation manifest: unknown group contract")
+    supplied = expected if case_rows is None else tuple(case_rows)
+    if any(type(row) not in (tuple, list) or len(row) != 4
+           or any(type(row[i]) is not int for i in (0, 1, 3))
+           or type(row[2]) is not str for row in supplied):
+        raise ValueError("Evaluation manifest: invalid row")
+    supplied = tuple(tuple(row) for row in supplied)
+    if Counter(supplied) != Counter(expected):
+        raise ValueError("Evaluation manifest: case identity, coverage or label changed")
+    return supplied
+
+
 def evaluate(predict, *, case_rows=None, group_names=GROUPS):
+    manifest = validate_manifest(case_rows, group_names)
     rows = []
-    for source, target, group, label in (cases() if case_rows is None else case_rows):
+    for source, target, group, label in manifest:
         tokens, probability = predict(source, target)
         if (type(probability) not in (int, float) or not math.isfinite(probability)
                 or not 0 <= probability <= 1):
@@ -80,10 +100,14 @@ MISSING_ARMS = {"repeat-known": ((0, 0), (1, 1)),
 MISSING_GROUPS = ("train", "withheld", "missing-intervention", "missing-unseen")
 
 
-def missing_design():
-    rows = tuple((s, t, ("missing-intervention" if s in (0, 1) else
+def missing_cases():
+    return tuple((s, t, ("missing-intervention" if s in (0, 1) else
                          "missing-unseen") if g == "missing" else g, label)
                  for s, t, g, label in cases())
+
+
+def missing_design():
+    rows = missing_cases()
     known = {(s, t) for s, t, g, _ in rows if g == "train"}
     unseen = {(s, t) for s, t, g, _ in rows if g in ("withheld", "missing-unseen")}
     if len(decoder.TRAIN) != len(known) or set(decoder.TRAIN) != known:
@@ -135,6 +159,34 @@ class Tests(unittest.TestCase):
         with patch.dict(MISSING_ARMS, {"add-missing": ((0, 5), (2, 5))}):
             with self.assertRaisesRegex(ValueError, "leakage"):
                 missing_design()
+
+    def test_evaluation_coverage(self):
+        from unittest.mock import Mock
+        rows = list(cases())
+        split_rows, _ = missing_design()
+        invalid = (
+            ([], GROUPS),
+            (rows[:-1], GROUPS),
+            (rows[:-1] + [rows[0]], GROUPS),
+            (rows + [rows[0]], GROUPS),
+            ([(0, 0, "missing", 6)] + rows[1:], GROUPS),
+            ([(0, 0, "train", 7)] + rows[1:], GROUPS),
+            ([(False, 0, "train", 6)] + rows[1:], GROUPS),
+            (rows, ("train", "withheld")),
+            (rows, MISSING_GROUPS),
+            (split_rows, GROUPS),
+        )
+        for index, (case_rows, group_names) in enumerate(invalid):
+            with self.subTest(index=index):
+                predict = Mock(side_effect=lambda s, t: (baseline(s, t), 1.0))
+                with self.assertRaisesRegex(ValueError, "Evaluation manifest"):
+                    evaluate(predict, case_rows=case_rows, group_names=group_names)
+                predict.assert_not_called()
+        for case_rows, group_names in ((rows, GROUPS), (split_rows, MISSING_GROUPS)):
+            report = evaluate(lambda s, t: (baseline(s, t), 1.0),
+                              case_rows=reversed(case_rows), group_names=group_names)
+            self.assertTrue(report["gate"])
+            self.assertEqual(sum(g["total"] for g in report["groups"].values()), 20)
 
     def test_exact_tokens(self):
         self.assertTrue(grade([6, 9], 6))
