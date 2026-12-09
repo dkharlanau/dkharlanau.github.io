@@ -656,6 +656,12 @@
         "reconciliationRequired": false,
         "expected": null,
         "actual": null
+      },
+      {
+        "id": "NOTE",
+        "kind": "supplier_note",
+        "source": "synthetic unresolved messages",
+        "text": "Receiving record says 120 EA. A later message says only 100 EA arrived. Neither message is marked as replacing the other."
       }
     ]
   },
@@ -998,7 +1004,7 @@
       {
         "id": "PHYS",
         "kind": "physical",
-        "provided": 120,
+        "provided": null,
         "used": 80,
         "remaining": 40,
         "assemblies": 40,
@@ -1019,6 +1025,12 @@
         "reconciliationRequired": false,
         "expected": null,
         "actual": null
+      },
+      {
+        "id": "NOTE",
+        "kind": "supplier_note",
+        "source": "synthetic confirmed document excerpt",
+        "text": "Signed supplier receiving record: 120 EA arrived directly from the component vendor; no additional warehouse shipment."
       }
     ]
   },
@@ -1177,7 +1189,7 @@
         "provided": 120,
         "used": 80,
         "remaining": 40,
-        "assemblies": 42,
+        "assemblies": null,
         "confirmed": true
       },
       {
@@ -1195,6 +1207,12 @@
         "reconciliationRequired": false,
         "expected": null,
         "actual": null
+      },
+      {
+        "id": "NOTE",
+        "kind": "supplier_note",
+        "source": "synthetic confirmed document excerpt",
+        "text": "Warehouse receipt confirmation: 42 assemblies were accepted at the receiving location."
       }
     ]
   },
@@ -1351,7 +1369,7 @@
         "id": "PHYS",
         "kind": "physical",
         "provided": 120,
-        "used": 76,
+        "used": null,
         "remaining": 44,
         "assemblies": 40,
         "confirmed": true
@@ -1371,6 +1389,12 @@
         "reconciliationRequired": false,
         "expected": null,
         "actual": null
+      },
+      {
+        "id": "NOTE",
+        "kind": "supplier_note",
+        "source": "synthetic confirmed document excerpt",
+        "text": "Production supervisor's final report: total actual usage for the 40 assemblies was 76 EA."
       }
     ]
   },
@@ -1637,7 +1661,7 @@
         "id": "PHYS",
         "kind": "physical",
         "provided": 120,
-        "used": 80,
+        "used": null,
         "remaining": 40,
         "assemblies": 40,
         "confirmed": true
@@ -1657,6 +1681,12 @@
         "reconciliationRequired": false,
         "expected": null,
         "actual": null
+      },
+      {
+        "id": "NOTE",
+        "kind": "supplier_note",
+        "source": "synthetic confirmed document excerpt",
+        "text": "Subcontractor's signed production note: actual component usage was 80 EA for the first 40 assemblies."
       }
     ]
   },
@@ -1814,7 +1844,7 @@
         "kind": "physical",
         "provided": 120,
         "used": 80,
-        "remaining": 35,
+        "remaining": null,
         "assemblies": 40,
         "confirmed": true
       },
@@ -1833,6 +1863,12 @@
         "reconciliationRequired": false,
         "expected": null,
         "actual": null
+      },
+      {
+        "id": "NOTE",
+        "kind": "supplier_note",
+        "source": "synthetic confirmed document excerpt",
+        "text": "Independent cycle count confirmed 35 EA at the designated supplier/plant/batch location."
       }
     ]
   },
@@ -1989,7 +2025,7 @@
         "id": "PHYS",
         "kind": "physical",
         "provided": 120,
-        "used": 84,
+        "used": null,
         "remaining": 36,
         "assemblies": 40,
         "confirmed": true
@@ -2009,6 +2045,12 @@
         "reconciliationRequired": false,
         "expected": null,
         "actual": null
+      },
+      {
+        "id": "NOTE",
+        "kind": "supplier_note",
+        "source": "synthetic confirmed document excerpt",
+        "text": "Signed production report: 84 EA were consumed during the 40-assembly production run."
       }
     ]
   },
@@ -3078,7 +3120,7 @@
       {
         "id": "PHYS",
         "kind": "physical",
-        "provided": 120,
+        "provided": null,
         "used": 80,
         "remaining": 40,
         "assemblies": 40,
@@ -3110,6 +3152,12 @@
         "plant": "P-100",
         "component": "C-100",
         "batch": "B-01"
+      },
+      {
+        "id": "NOTE",
+        "kind": "supplier_note",
+        "source": "synthetic confirmed document excerpt",
+        "text": "Supplier receiving confirmation: 120 EA arrived in total against this order; there was no second shipment."
       }
     ]
   },
@@ -3453,7 +3501,7 @@
       {
         "id": "PHYS",
         "kind": "physical",
-        "provided": 120,
+        "provided": null,
         "used": 80,
         "remaining": 40,
         "assemblies": 40,
@@ -3474,6 +3522,12 @@
         "reconciliationRequired": false,
         "expected": null,
         "actual": null
+      },
+      {
+        "id": "NOTE",
+        "kind": "supplier_note",
+        "source": "synthetic confirmed document excerpt",
+        "text": "Supplier receiving clerk: counted 120 EA from this shipment in the approved stock location. Signed receiving note is available."
       }
     ]
   },
