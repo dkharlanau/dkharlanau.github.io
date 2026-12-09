@@ -5,7 +5,7 @@
   "summary": {
     "enabled": 180,
     "excluded": 76,
-    "deferred": 770
+    "deferred": 771
   },
   "entries": [
     {
@@ -4531,6 +4531,18 @@
       "expert_domain": "sap-master-data",
       "decision": "enabled",
       "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
+    },
+    {
+      "source_file": "_blog/the-missing-row-in-an-ai-comparison.md",
+      "content_type": "_blog",
+      "canonical_url": "https://dkharlanau.github.io/blog/the-missing-row-in-an-ai-comparison/",
+      "indexable": false,
+      "verified": false,
+      "status": "needs_verification",
+      "title": "The missing row in an AI comparison",
+      "expert_domain": "",
+      "decision": "deferred",
+      "reason": "Not promoted until human verification and indexability requirements are met."
     },
     {
       "source_file": "_blog/the-safest-sap-support-tasks-to-automate-first.md",

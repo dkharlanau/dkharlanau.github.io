@@ -1,0 +1,13 @@
+skills:
+  - name: research-with-coverage
+    title: Research with Coverage
+    category: ai-assisted-analysis
+    source_page: _blog/the-missing-row-in-an-ai-comparison.md
+    path: agent-skills/skills/research-with-coverage/SKILL.md
+    outputs:
+      - Scoped Research Decision
+      - Capability Coverage Matrix
+      - Evidence Ledger
+      - Bidirectional Reconciliation
+      - Remaining Acceptance Checks
+    tags: [research, ai, evidence, requirements, fit-gap, sap, architecture]

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research with Coverage"
+  short_description: "Trace capabilities, evidence, and missing checks"
+  default_prompt: "Use $research-with-coverage to compare these options against a scoped inventory and show the evidence, gaps, and tests needed before a decision."
