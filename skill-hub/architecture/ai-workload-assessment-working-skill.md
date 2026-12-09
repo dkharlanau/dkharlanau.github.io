@@ -4,7 +4,7 @@ title: "AI Workload Assessment"
 description: "Assess AI workload feasibility, resource constraints, performance and deployment options before committing to infrastructure."
 permalink: /skill-hub/architecture/ai-workload-assessment-working-skill/
 author: "Dzmitryi Kharlanau"
-last_modified_at: 2026-12-08
+last_modified_at: 2026-12-09
 status: needs_verification
 verified: false
 robots: noindex,follow
@@ -31,9 +31,9 @@ Use this method before a private model deployment, an AI service procurement, an
 
 Describe the business task, acceptable output quality, request volume, peak concurrency, input and output sizes, response-time target, confidentiality restrictions and failure behavior. Separate interactive requests from batch workloads. Record unknowns and their owners instead of filling gaps with guesses.
 
-Map the processing stages: source access, preparation, retrieval, model execution, tool calls, validation and response. Identify which team owns each stage. For every viable model and runtime, check supported hardware, operating system, driver, framework version and data types. The [AMD ROCm certification curriculum](https://developer.amd.com/rocm-certified/) offers a starting point for understanding the accelerator software layer; actual compatibility must be checked for the target deployment.
+Map the processing stages: source access, preparation, retrieval, model execution, tool calls, validation and response. Identify which team owns each stage. For every viable model and runtime, check supported hardware, operating system, driver, framework version and data types. The [AMD ROCm certification curriculum](https://developer.amd.com/rocm-certified/) offers a starting point for understanding the accelerator software layer. For a ROCm deployment, record the relevant [compatibility matrix](https://rocm.docs.amd.com/en/latest/compatibility/compatibility-matrix.html) and check the exact device, release and framework. Do not infer support from the GPU brand alone.
 
-Estimate model weight memory from parameter count and precision, then add measured or documented runtime, cache and buffer requirements. Keep host RAM and accelerator memory distinct unless the platform actually shares them. Treat the calculation as a feasibility screen, not a final sizing result.
+Estimate raw weight memory as parameter count multiplied by bits per weight, divided by eight (bytes). For mixed precision, estimate each weight group separately. Add documented or measured allowances for quantization metadata, KV cache, runtime buffers and other allocations. Record context lengths, active sequences and cache precision; these affect cache size. Keep host RAM and accelerator memory distinct unless the platform actually shares them. On a shared-memory platform, account for other consumers of the same memory. Leave headroom and measure peak use under representative load. Treat the calculation as a feasibility screen, not a final sizing result.
 
 ## Compare the options
 
@@ -47,9 +47,9 @@ Reject options that fail mandatory security or quality requirements before ranki
 
 ## Design a small experiment
 
-Use representative synthetic or approved inputs. Keep the model, prompt, output limit and evaluation set fixed when comparing hardware. Record runtime versions, warm-up behavior and concurrency. Measure end-to-end p50 and p95 latency, time to first token, output tokens per second, completed requests per minute, peak memory, error rate and output quality. Record infrastructure and operating costs over a stated period; compare cost per accepted result, not only cost per token.
+Use representative synthetic or approved inputs. Keep the model version, weight format, prompt, output limit, decoding settings and evaluation set fixed when comparing hardware. Record runtime versions, warm-up behavior, request arrival rate, concurrency and test duration. Measure end-to-end p50 and p95 latency, time to first token (TTFT), generation speed per request, aggregate token throughput, completed requests per minute, peak memory, error rate and output quality. Define a quality threshold before testing: for a support assistant, check factual correctness, agreement with authorized evidence and whether it recommends a safe next step. AMD's [serving benchmark guide](https://rocm.docs.amd.com/projects/atom/en/latest/serving_benchmarking_guide.html) explains the inference metrics; measure the complete business workflow separately. Record infrastructure and operating costs over a stated period; compare cost per accepted result, not only cost per token.
 
-If a test misses its target, break latency down by stage and distinguish memory pressure, compute saturation, queueing, external service delays and unnecessary application work. Change one relevant variable at a time and repeat the test.
+If a test misses its target, break latency down by stage and distinguish memory pressure, compute saturation, queueing, external service delays and unnecessary application work. For example, compare short and long prompts at the same concurrency to investigate input processing, then vary concurrency at a fixed input and output profile to test queueing and memory pressure. Use runtime telemetry and, if needed, GPU profiling (such as [ROCm Compute Profiler](https://rocm.docs.amd.com/projects/rocprofiler-compute/en/latest/quick-reference/rocprofiler-compute-at-a-glance.html)) to confirm a suspected compute or bandwidth bottleneck. Change one relevant variable at a time and repeat the test.
 
 ## Practice case
 
@@ -67,7 +67,7 @@ Produce a one-page feasibility record:
 | Workload profile | Input/output distribution, concurrency, peak and batch windows |
 | Mandatory constraints | Data boundary, compatibility, budget, availability |
 | Candidate options | Model, runtime, platform, owner |
-| Evidence | Test configuration, measurements, quality results |
+| Evidence | Test configuration, measurements, quality results, sources and clearly labeled estimates |
 | Decision | Preferred option, rejected alternatives and rationale |
 | Open risks | Unknowns, specialist input and next verification step |
 
