@@ -5,7 +5,7 @@ content_model: landing_page
 title: "Architecture Skills"
 description: "Practical working skills for solution architects: capability mapping, design review, decision records, non-functional requirements, and system context mapping."
 permalink: /skill-hub/architecture/
-last_modified_at: 2026-09-26
+last_modified_at: 2026-12-08
 status: reviewed
 verified: true
 ---
@@ -75,6 +75,11 @@ verified: true
       <h3>Non-Functional Requirements</h3>
       <p>Define measurable quality attributes — performance, availability, security, maintainability — that constrain the solution.</p>
 
+    </a>
+    <a class="facet-route-card" href="/skill-hub/architecture/ai-workload-assessment-working-skill/">
+      <span class="facet-route-card__index" aria-hidden="true">07</span>
+      <h3>AI Workload Assessment</h3>
+      <p>Review candidate · Describe AI workloads, identify resource constraints, and test deployment feasibility before committing to infrastructure.</p>
     </a>
   </div>
 </section>
