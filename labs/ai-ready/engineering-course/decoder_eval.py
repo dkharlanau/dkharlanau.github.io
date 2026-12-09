@@ -54,16 +54,21 @@ def evaluate(predict):
             "rows": rows}
 
 
-def experiment():
+def experiment(*, compare_objectives=False):
     # Check the advertised training split against the reviewer's fixed case list.
     if set(decoder.TRAIN) != {(s, t) for s, t, g, _ in cases() if g == "train"}:
         raise ValueError("Training split changed; revise the evaluation contract")
     runs = []
     for seed in SEEDS:
-        torch.manual_seed(seed)
-        model = decoder.Decoder()
-        decoder.fit(model)
-        runs.append({"seed": seed, **evaluate(lambda s, t: decoder.generate(model, s, t))})
+        for completion_only in ((False, True) if compare_objectives else (False,)):
+            # Reset the seed for each arm: same initial weights, examples and steps.
+            torch.manual_seed(seed)
+            model = decoder.Decoder()
+            decoder.fit(model, completion_only=completion_only)
+            result = evaluate(lambda s, t: decoder.generate(model, s, t))
+            if compare_objectives:
+                result["objective"] = "completion-only" if completion_only else "all-tokens"
+            runs.append({"seed": seed, **result})
     return {"kind": "trained-tiny-decoder-public-cases-not-blind-holdout",
             "torch": torch.__version__, "runs": runs}
 
@@ -100,8 +105,10 @@ if __name__ == "__main__":
     torch.set_num_threads(1)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--self-test", action="store_true")
+    parser.add_argument("--compare-objectives", action="store_true",
+                        help="Compare all-token and completion-only loss on the same seeds.")
     args = parser.parse_args()
     if args.self_test:
         unittest.main(argv=[__file__])
     else:
-        print(json.dumps(experiment(), indent=2, allow_nan=False))
+        print(json.dumps(experiment(compare_objectives=args.compare_objectives), indent=2, allow_nan=False))

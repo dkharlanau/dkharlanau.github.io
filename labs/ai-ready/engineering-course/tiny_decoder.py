@@ -41,15 +41,24 @@ def new_model():
     return Decoder()
 
 
-def fit(model):
+def training_targets(rows, *, completion_only=False):
+    """Shift targets; optionally exclude the two evidence tokens from direct loss."""
+    targets = rows[:, 1:].clone()
+    if completion_only:
+        targets[:, :2] = -100
+    return targets
+
+
+def fit(model, *, completion_only=False):
     model.train()
     rows = torch.tensor([[BOS, s, t, expected(s, t), EOS] for s, t in TRAIN])
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.01)
-    loss_fn = nn.CrossEntropyLoss()
+    loss_fn = nn.CrossEntropyLoss(ignore_index=-100)
+    targets = training_targets(rows, completion_only=completion_only)
     losses = []
     for _ in range(160):
         logits = model(rows[:, :-1])
-        loss = loss_fn(logits.reshape(-1, len(VOCAB)), rows[:, 1:].reshape(-1))
+        loss = loss_fn(logits.reshape(-1, len(VOCAB)), targets.reshape(-1))
         optimizer.zero_grad()
         loss.backward()
         optimizer.step()
@@ -113,6 +122,19 @@ class Tests(unittest.TestCase):
         initial, final = fit(model)
         self.assertLess(final, initial)
         self.assertEqual(sum(r["accepted"] for r in inspect(model, TRAIN)), 14)
+
+    def test_completion_targets_and_gradient(self):
+        rows = torch.tensor([[BOS, 0, 1, MISMATCH, EOS]])
+        full = training_targets(rows)
+        masked = training_targets(rows, completion_only=True)
+        self.assertEqual(full.tolist(), [[0, 1, MISMATCH, EOS]])
+        self.assertEqual(masked.tolist(), [[-100, -100, MISMATCH, EOS]])
+        self.assertEqual(rows.tolist(), [[BOS, 0, 1, MISMATCH, EOS]])
+        logits = torch.zeros(4, len(VOCAB), requires_grad=True)
+        loss = nn.CrossEntropyLoss(ignore_index=-100)(logits, masked.flatten())
+        loss.backward()
+        self.assertEqual(torch.count_nonzero(logits.grad[:2]).item(), 0)
+        self.assertEqual(torch.count_nonzero(logits.grad[2:]).item(), 2 * len(VOCAB))
 
     def test_gate(self):
         self.assertTrue(accepted([INSUFFICIENT, EOS], 0, UNKNOWN))
