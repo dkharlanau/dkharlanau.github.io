@@ -41,6 +41,28 @@ The model is never the authority for exact values, permissions or production cha
 
 Explore [What makes an AI factory?](./production/ai-factories/) in module 11 for a worked example of MCP, skills and operational ownership.
 
+## How to learn
+
+There is a lot of code in this course, and I would not try to run all of it in week one. Start with the numbered core sections of one module. The optional experiments are there when you have a question that the core example cannot answer yet.
+
+For the first session, use only the starter below. Predict its result on paper, run it, then find the line of code that turns the business verdict into an exit code. Keep the full regression run for when you want to reproduce or modify the whole course.
+
+In each later session, keep a small lab journal: your hypothesis, input and version, observation, decision and next experiment. Close the solution before trying the transfer exercise. If you cannot explain a failure, do not add a new library or move to the next optional lab to avoid it.
+
+At the end of a module, use these five questions rather than the number of pages you have read:
+
+| Capability | Evidence I would accept from myself |
+| --- | --- |
+| Understand | Draw the data and control flow and name the component that owns the decision. |
+| Reason | Predict one normal and one failing result, then compare them with the run. |
+| Decide | Choose a design and name a condition that would make me change it. |
+| Explain | Give a short English explanation without reading the lesson or the code. |
+| Act | Change the example, reproduce a failure, repair it and transfer the rule to a new case. |
+
+Keep your own status: **Not started → Can explain → Can implement → Can test → Can defend.** For example, an evidence-aware starter scoring 8/8 is not enough to say you can defend it. Can you make a new missing-source case, predict the gate decision and show that your change rejects it for the right reason?
+
+Two days later, repeat the prediction and explanation without opening the lesson. At the start of the next module, repeat one earlier failure or transfer task. Keep the previous evidence; a later successful attempt does not erase the original mistake. This is a suggested practice routine, not a measured learning outcome or an assessment by the author.
+
 ## Start today
 
 Save [lab.py](./lab.py) into an empty folder. That is the only file you need for your first exercise. It uses Python 3.10+ and its standard library. The two built-in examples use scripted responses, not real models; you can try a local model later.
@@ -65,6 +87,8 @@ python lab.py --ollama YOUR_INSTALLED_MODEL --gate
 The adapter calls localhost. Use a trusted local model, not a cloud model or a client dataset. The Ollama localhost adapter has not yet been exercised with a real model. A separate [custom loopback HTTP experiment](./foundations/#244-optional-experiment-a-closed-stream-is-not-a-cancelled-model) did run the pinned pretrained model: the client closed after one ID while the server generated three; terminal usage was unknown to the client. This does not prove provider cancellation or billing. Separately, [module 1.6.2](./foundations/#162-optional-deep-dive-watch-a-pretrained-model-reuse-its-kv-cache) reports one actual pretrained CPU inference experiment with a pinned checkpoint; it does not establish HTTP streaming or provider usage. [Module 3.8](./foundations/#38-optional-experiment-valid-output-wrong-business-decision) reports a real paired diagnostic: clearer instructions fixed output format but left four of six business decisions wrong. Module 5 includes real legacy stdio interoperability with the official Python MCP SDK in both directions, but not production identity, remote transport or full protocol conformance. SAP integration remains untested.
 
 ## Reproduce the course before changing it
+
+This is the integration path, not a prerequisite for your first session. Return here when you are ready to check the whole system or change its code.
 
 Start with the [tested source folder at 5dec634](https://github.com/dkharlanau/dkharlanau.github.io/tree/5dec634990bf01535076874ba883cec24aa5d7ee/labs/ai-ready/engineering-course). Use the 22 inputs declared in that revision's `check_course.py`: 21 Python files and `eval_cases.json`. Keep all of them in one directory from the same revision. The core runner needs Python 3.10+ and no API key or third-party packages. On macOS use `python3` if needed; on Windows PowerShell use `py -3` if `python` is unavailable.
 
@@ -104,12 +128,6 @@ Predict: if the checker fails, should the course suite still run? If the suite r
 See [GitHub Actions pull request events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request), [workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) and [workflow artifacts](https://docs.github.com/en/actions/tutorials/store-and-share-data) (checked 2 December 2026).
 
 This is an offline regression runner, not a security sandbox or independent audit of the reported claims. Run only trusted source; it executes local Python processes. It does not enforce a process-tree deadline, limit output size, measure model quality or replace site CI. See the [Python subprocess reference](https://docs.python.org/3.13/library/subprocess.html) (checked 1 December 2026) for exit-code and timeout semantics.
-
-## How to learn
-
-Each module starts with a failure, explains the smallest useful mental model, then asks you to change one thing and observe the result. Keep a lab journal with the hypothesis, input and version, result, failure, decision and next experiment. Do not let a coding agent do every exercise for you: predict the result first, inspect what it changes, and explain the outcome without reading the code.
-
-Use these self-assessment levels: **Not started → Can explain → Can implement → Can test → Can defend.** A lesson is complete only when you can transfer the idea to a changed scenario. Keep your progress in your own journal; the static website does not yet store course progress.
 
 ## Where this course fits
 
