@@ -7,9 +7,11 @@ import platform
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from dataclasses import dataclass
 from pathlib import Path
+from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parent
 LABS = ('lab', 'inference', 'application', 'evaluation', 'retrieval', 'mcp_wire',
@@ -173,15 +175,29 @@ def manifest(root):
             if (root / name).is_file() else None for name in INPUTS}
 
 
-def suite(root, timeout):
+def suite(root, timeout, suite_timeout=None):
     before = manifest(root)
-    rows = [run_check(root, check, timeout) for check in CHECKS]
+    deadline = None if suite_timeout is None else time.monotonic() + suite_timeout
+    rows = []
+    for check in CHECKS:
+        remaining = timeout if deadline is None else deadline - time.monotonic()
+        if remaining <= 0:
+            file, args, expected, _ = check
+            rows.append({'command': [file, *args], 'expected_exit': expected,
+                         'actual_exit': None, 'status': 'BUDGET_EXHAUSTED'})
+        else:
+            rows.append(run_check(root, check, min(timeout, remaining)))
+    budget_exhausted = deadline is not None and time.monotonic() >= deadline
     after = manifest(root)
     complete = all(value is not None for value in before.values()) and before == after
-    return {'kind': 'offline-regression', 'python': platform.python_version(),
-            'platform': platform.system(), 'sha256': before, 'inputs_complete_unchanged': complete,
-            'passed': sum(r['status'] == 'PASS' for r in rows), 'total': len(rows),
-            'gate': complete and all(r['status'] == 'PASS' for r in rows), 'rows': rows}
+    report = {'kind': 'offline-regression', 'python': platform.python_version(),
+              'platform': platform.system(), 'sha256': before, 'inputs_complete_unchanged': complete,
+              'passed': sum(r['status'] == 'PASS' for r in rows), 'total': len(rows),
+              'gate': complete and not budget_exhausted and all(r['status'] == 'PASS' for r in rows),
+              'rows': rows}
+    if suite_timeout is not None:
+        report.update(suite_timeout_seconds=suite_timeout, suite_budget_exhausted=budget_exhausted)
+    return report
 
 
 class Tests(unittest.TestCase):
@@ -280,6 +296,48 @@ class Tests(unittest.TestCase):
     def test_timeout_budget(self):
         self.assertEqual(parse_args([]).timeout, 60)
         self.assertEqual(parse_args(['--timeout', '5']).timeout, 5)
+        self.assertIsNone(parse_args([]).suite_timeout)
+        self.assertEqual(parse_args(['--suite-timeout', '30']).suite_timeout, 30)
+        with self.assertRaises(SystemExit) as cm:
+            parse_args(['--suite-timeout', '0'])
+        self.assertEqual(cm.exception.code, 2)
+
+    def test_suite_budget(self):
+        checks = [('fixture.py', (str(i),), 0, ()) for i in range(3)]
+        runner = Mock(side_effect=[{'status': 'PASS'}, {'status': 'TIMEOUT'}])
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / 'fixture.py').touch()
+            with patch.dict(globals(), {'CHECKS': checks, 'INPUTS': ('fixture.py',), 'run_check': runner}), \
+                    patch('time.monotonic', side_effect=[100, 100, 101, 104, 104]):
+                report = suite(root, 2.5, 3)
+        self.assertEqual([c.args[2] for c in runner.call_args_list], [2.5, 2])
+        self.assertEqual([r['status'] for r in report['rows']], ['PASS', 'TIMEOUT', 'BUDGET_EXHAUSTED'])
+        self.assertEqual(report['rows'][2], {'command': ['fixture.py', '2'], 'expected_exit': 0,
+                                            'actual_exit': None, 'status': 'BUDGET_EXHAUSTED'})
+        self.assertEqual((report['passed'], report['total'], report['gate']), (1, 3, False))
+        self.assertTrue(report['suite_budget_exhausted'])
+        self.assertTrue(report['inputs_complete_unchanged'])
+
+    def test_suite_budget_complete_or_late(self):
+        checks = [('fixture.py', (), 0, ())]
+        for budget, clock, expected in ((None, [], True), (5, [100, 100, 101], True),
+                                         (5, [100, 100, 105], False)):
+            with self.subTest(budget=budget, clock=clock), tempfile.TemporaryDirectory() as folder:
+                root = Path(folder)
+                (root / 'fixture.py').touch()
+                runner = Mock(return_value={'status': 'PASS'})
+                with patch.dict(globals(), {'CHECKS': checks, 'INPUTS': ('fixture.py',), 'run_check': runner}), \
+                        patch('time.monotonic', side_effect=clock):
+                    report = suite(root, 60, budget)
+                self.assertEqual((report['passed'], report['total'], report['gate']), (1, 1, expected))
+                self.assertEqual(runner.call_args.args[2], 60 if budget is None else 5)
+                if budget is None:
+                    self.assertNotIn('suite_timeout_seconds', report)
+                    self.assertNotIn('suite_budget_exhausted', report)
+                else:
+                    self.assertEqual(report['suite_timeout_seconds'], budget)
+                    self.assertEqual(report['suite_budget_exhausted'], not expected)
 
     def test_timeout(self):
         self.assertEqual(self.fixture('import time; time.sleep(10)', timeout=0.2), 'TIMEOUT')
@@ -302,9 +360,13 @@ def parse_args(argv=None):
     parser.add_argument('--self-test', action='store_true')
     parser.add_argument('--timeout', type=int, default=60,
                         help='seconds per child process (default: %(default)s)')
+    parser.add_argument('--suite-timeout', type=int,
+                        help='optional shared seconds budget for checks (excludes manifest I/O)')
     args = parser.parse_args(argv)
     if args.timeout <= 0:
         parser.error('--timeout must be positive')
+    if args.suite_timeout is not None and args.suite_timeout <= 0:
+        parser.error('--suite-timeout must be positive')
     return args
 
 
@@ -313,6 +375,6 @@ if __name__ == '__main__':
     if args.self_test:
         unittest.main(argv=[__file__], verbosity=2)
     else:
-        report = suite(ROOT, args.timeout)
+        report = suite(ROOT, args.timeout, args.suite_timeout)
         print(json.dumps(report, indent=2))
         raise SystemExit(0 if report['gate'] else 1)
