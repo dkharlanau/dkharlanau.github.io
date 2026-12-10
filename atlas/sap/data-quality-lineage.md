@@ -47,7 +47,7 @@ sitemap: false
 
   <div class="note-body">
     <h2>What it is</h2>
-    <p>Data Quality and Lineage covers the frameworks for enforcing data quality rules, validation, profiling, and tracking data origin and transformations in SAP. It spans Data Quality Management in MDG, Datasphere data quality features, custom validation rules, and lineage graphs that show where data originated, what transformations were applied, and who changed it.</p>
+    <p>Data Quality and Lineage covers the frameworks for enforcing data quality rules, validation, profiling, and tracking data origin and transformations in SAP. It spans Data Quality Management in MDG, Datasphere data quality features, custom validation rules, and lineage graphs that can show source objects, transformations, and downstream dependencies. A lineage graph is not necessarily an audit record of who changed a value; verify the relevant change logs separately.</p>
 
     <h2>Business purpose</h2>
     <p>Ensure data is accurate, complete, consistent, and traceable. Critical for regulatory compliance, auditing, operational trust, and reliable analytics.</p>
@@ -127,6 +127,8 @@ sitemap: false
     <ul>
       <li>SAP Master Data Governance Data Quality — <a href="https://help.sap.com/docs/SAP_MASTER_DATA_GOVERNANCE/data-quality.html">SAP Help Portal</a> (public-safe topic discovery only).</li>
     </ul>
+
+    <p>For the distinction between source lineage and downstream impact in one SAP catalog scenario, see <a href="https://help.sap.com/docs/SAP_DATASPHERE/c8a54ee704e94e15926551293243fd1d/71f4d1599dba4aa59e6682a314650cf7.html">SAP Datasphere impact and lineage analysis</a>.</p>
 
     <h2>Verification limitations</h2>
     <p>This page is a skeleton based on public SAP documentation. Data quality features, lineage depth, and integration behavior vary by release and must be verified against the customer's system.</p>

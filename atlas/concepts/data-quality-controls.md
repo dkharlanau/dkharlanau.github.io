@@ -1,36 +1,54 @@
 ---
 layout: default
-title: "Data Quality Controls"
-description: "Data quality controls prevent, detect, measure, and correct data that is not fit for its intended business use."
+title: 'Data Quality Controls: Prevent, Detect and Correct'
+description: Design preventive, detective and corrective data quality controls, assign
+  an owner and measure whether exceptions are resolved.
 tags:
-  - concept
-  - sap-master-data
-  - sap-s4hana
-  - sap-datasphere
-  - data-quality
-  - ai-operations
-  - automation
+- concept
+- sap-master-data
+- sap-s4hana
+- sap-datasphere
+- data-quality
+- ai-operations
+- automation
 permalink: /atlas/concepts/data-quality-controls/
 parent: Concepts
-robots: noindex, follow
-sitemap: false
-verified: false
-last_reviewed: 2026-09-23
+robots: index,follow
+sitemap: true
+verified: true
+last_reviewed: '2026-12-10'
 related:
-  - /atlas/maps/data-mesh-architecture-map/
-  - /atlas/maps/sap-data-products-map/
-  - /atlas/concepts/data-mesh-for-sap-landscapes/
-  - /atlas/concepts/data-lineage/
-  - /atlas/concepts/data-product/
-  - /atlas/sap/sap-mdg/
-  - /atlas/sap/sap-datasphere/
-  - /atlas/sap/sap-s4hana/
+- /atlas/data-quality/sap-master-data-quality/
+- /atlas/data-quality/master-data-governance-failure-modes/
+- /atlas/diagnostics/sap-cvi-synchronization-diagnostics/
+status: reviewed
+last_modified_at: '2026-12-10'
+content_updated_at: '2026-12-10'
+search_intent: How do preventive, detective and corrective data quality controls work
+  in SAP?
+atlas_section: concepts
+domain: Data quality
+subdomain: Master data governance
+concept_type: control guide
+sap_area: MDG / master data
+business_process: Master data governance
+level: 2
+review_method: agent_source_review
+expert_context:
+  enabled: false
+source_links:
+- title: MDG Data Quality Management
+  url: https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d52de87aa0d4fb6a90924720a5b0549/03f3f2e3d99a47b39fc106e52304e665.html
+- title: Configure Validation
+  url: https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d52de87aa0d4fb6a90924720a5b0549/8141ae36176c4eb8a0289122de31891e.html
+- title: MDG Duplicate Check
+  url: https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d52de87aa0d4fb6a90924720a5b0549/4d523f354bf74b049cfd5f59aa56aac4.html
+- title: Procure-to-pay and three-step verification
+  url: https://learning.sap.com/courses/explaining-payables-invoice-processing/exploring-the-procure-to-pay-process_d7a4061e-3d6a-44ff-bab5-e548bc258dfc
 ---
 
-# Data Quality Controls
+# Data quality controls: prevent, detect and correct
 
-> **Status**: Under review.  
-> **Scope**: Preventive, detective, and corrective controls for important SAP data.
 
 A data quality control is not simply a mandatory field. It is any control that helps keep data fit for a defined business use. Some controls stop bad data before it is saved, some detect problems after the fact, and some support correction once a problem is known.
 
@@ -40,7 +58,7 @@ That distinction matters in SAP because data quality problems appear at differen
 
 Terms such as completeness, validity, consistency, timeliness, uniqueness, and accuracy are useful, but they are not controls by themselves. The useful question is: **what must be true for this data to support the process safely?**
 
-For a business partner, that might mean required address fields, valid tax information, and no probable duplicate above an agreed threshold. For an analytical data product, the concern may be freshness, reconciliation to a source total, and stable semantics. The same field can therefore have different quality expectations in different processes.
+For a business partner, that might mean required address fields, valid tax information, and a review of potential duplicates using the configured matching process. For an analytical data product, the concern may be freshness, reconciliation to a source total, and stable semantics. The same field can therefore have different quality expectations in different processes.
 
 We usually separate controls into three layers:
 
@@ -52,9 +70,9 @@ A strong design uses all three where the business risk justifies them. Trying to
 
 ## Where SAP MDG fits
 
-SAP Master Data Governance provides several mechanisms that belong to different parts of this control model. In MDG processes, validation can check whether a record meets defined quality requirements before it is accepted. SAP's current documentation uses the simple example that data can be saved only when Street and House Number are maintained.
+SAP Master Data Governance provides several mechanisms that belong to different parts of this control model. In MDG processes, validation can check whether a record meets defined quality requirements before it is accepted. For a cloud-ready MDG validation step, SAP illustrates a rule requiring address fields before saving; the actual rule depends on the process and configuration.
 
-MDG also supports duplicate checking for master data. For example, when a new business partner is created, configured matching logic can compare entered attributes with existing records and warn about potential duplicates. The result is not the same as a hard uniqueness constraint: duplicate detection is often probabilistic and depends on the configured search and thresholds.
+MDG also supports duplicate checking for master data. For example, when a new business partner is created, configured matching logic can compare entered attributes with existing records and warn about potential duplicates. A match score is a signal for review, not proof that two records represent the same entity; the behavior depends on the configured search and thresholds.
 
 For ongoing quality management, SAP MDG Data Quality Management supports validation rules, derivation scenarios, data quality KPIs, evaluation results, and trend monitoring for supported master-data domains. This is important because a rule that protects one change request does not tell us whether thousands of existing records are already inconsistent.
 
@@ -75,25 +93,33 @@ Suppose supplier bank data is business-critical. A sensible control chain might 
 - route exceptions to an accountable data owner;
 - measure whether the exception population is actually shrinking.
 
-The last step is often missed. A dashboard that counts errors but does not connect them to ownership and correction is monitoring, not control.
+The last step is often missed. A monitoring rule can be a detective control, but a count alone does not establish that anyone will investigate or correct the exceptions. Assign a threshold, owner and response.
+
+## A small measurement example
+
+In a hypothetical review of 100 supplier records in an agreed scope, 8 fail a required-data rule. The exception rate is 8 / 100 = 8%. After correction, rerun the same rule on the same population: if 3 still fail, the rate is 3%. Record the rule version, scope and date; a changed population or rule can make the two rates incomparable. The rate measures that rule, not every aspect of supplier quality.
 
 ## What we would check when quality drops
 
 When a quality KPI worsens, the first question is not “which tool failed?” We check whether the business rule changed, whether a new source or migration introduced data, whether a validation stopped running, whether users found a workaround, and whether the metric itself still represents the intended business rule. Good quality management treats the rule, the process, and the measurement as one system.
 
-## Related Atlas pages
+## Related guides
 
-- [Data Lineage](/atlas/concepts/data-lineage/)
-- [Data Mesh for SAP Landscapes](/atlas/concepts/data-mesh-for-sap-landscapes/)
-- [SAP MDG](/atlas/sap/sap-mdg/)
-- [SAP Datasphere](/atlas/sap/sap-datasphere/)
+- [SAP master data quality diagnostics](/atlas/data-quality/sap-master-data-quality/) — trace data defects to their business effects.
+- [Master data governance failure modes](/atlas/data-quality/master-data-governance-failure-modes/) — investigate ownership and governance gaps.
+- [CVI synchronization diagnostics](/atlas/diagnostics/sap-cvi-synchronization-diagnostics/) — distinguish a local synchronization problem from missing business data.
 
 ## Source references
 
 - SAP Help Portal — [Working with MDG, Data Quality Management](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d52de87aa0d4fb6a90924720a5b0549/03f3f2e3d99a47b39fc106e52304e665.html)
-- SAP Help Portal — [Configure Validation](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d52de87aa0d4fb6a90924720a5b0549/d2207d5496ac104ee10000000a423f68.html)
+- SAP Help Portal — [Configure Validation](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d52de87aa0d4fb6a90924720a5b0549/8141ae36176c4eb8a0289122de31891e.html)
 - SAP Help Portal — [Duplicate Check](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d52de87aa0d4fb6a90924720a5b0549/4d523f354bf74b049cfd5f59aa56aac4.html)
+
+- SAP Learning — [Procure-to-pay and three-step verification](https://learning.sap.com/courses/explaining-payables-invoice-processing/exploring-the-procure-to-pay-process_d7a4061e-3d6a-44ff-bab5-e548bc258dfc)
 
 ## Verification limitations
 
-Exact validation, matching, and monitoring options depend on the master-data domain, deployment model, and enabled SAP components. This page describes the control model and verified MDG capabilities without assuming that the same rule engine or quality metric exists for every data object.
+Exact validation, matching, and monitoring options depend on the master-data domain, deployment model, and enabled SAP components. An AI agent reviewed the claims against the linked sources on 10 December 2026. The measurement example is hypothetical; no live SAP system or actual quality improvement was tested. The same rule engine or quality metric should not be assumed for every data object.
+
+{% include atlas/author-block.html %}
+{% include atlas/disclaimer.html %}

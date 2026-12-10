@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/rag/related.json",
   "description": "Static related-content graph for reviewed, verified, indexable Atlas pages. Generated from frontmatter 'related' fields for agent navigation and controlled RAG ingestion.",
   "eligibility_policy": "source and target are verified, reviewed, indexable, and sitemap-enabled",
-  "count": 198,
+  "count": 201,
   "broken_link_count": 0,
   "edges": [
     {
@@ -406,6 +406,69 @@
       "target_url": "https://dkharlanau.github.io/atlas/ai-operations/authorization-aware-ai-for-sap/",
       "target_title": "Authorization-Aware AI for SAP",
       "target_file": "atlas/ai-operations/authorization-aware-ai-for-sap.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/data-quality-controls/",
+      "source_title": "Data Quality Controls: Prevent, Detect and Correct",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-master-data",
+        "sap-s4hana",
+        "sap-datasphere",
+        "data-quality",
+        "ai-operations",
+        "automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/data-quality/sap-master-data-quality/",
+      "target_title": "SAP Master Data Quality",
+      "target_file": "atlas/data-quality/sap-master-data-quality.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/data-quality-controls/",
+      "source_title": "Data Quality Controls: Prevent, Detect and Correct",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-master-data",
+        "sap-s4hana",
+        "sap-datasphere",
+        "data-quality",
+        "ai-operations",
+        "automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/data-quality/master-data-governance-failure-modes/",
+      "target_title": "Master Data Governance Failure Modes",
+      "target_file": "atlas/data-quality/master-data-governance-failure-modes.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/data-quality-controls/",
+      "source_title": "Data Quality Controls: Prevent, Detect and Correct",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-master-data",
+        "sap-s4hana",
+        "sap-datasphere",
+        "data-quality",
+        "ai-operations",
+        "automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-cvi-synchronization-diagnostics/",
+      "target_title": "SAP CVI Synchronization Diagnostics",
+      "target_file": "atlas/diagnostics/sap-cvi-synchronization-diagnostics.md",
       "relation_source": "frontmatter",
       "valid": true
     },

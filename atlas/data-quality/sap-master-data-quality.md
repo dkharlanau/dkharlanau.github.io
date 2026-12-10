@@ -72,6 +72,8 @@ author: Dzmitryi Kharlanau
   <p>Support teams are good at repairing individual records because the business needs to move. The trap is stopping there. If the same defect returns every week, the organization is paying people to act as a manual validation rule.</p>
   <p>A stronger result links the incident to its creation path. Was the field optional when it should have been required? Did a migration create incomplete extensions? Did an interface accept an invalid code? Is ownership split between teams? Did a local workaround bypass governance? Those questions turn a data correction into process improvement.</p>
 
+  <p>For preventive, detective and corrective controls, see <a href="/atlas/concepts/data-quality-controls/">data quality controls</a>.</p>
+
   <h2>Useful quality signals</h2>
   <p>“Data quality percentage” is rarely enough on its own. Better operational signals connect data defects to business use. Examples include orders blocked by missing master data, materials without required organizational extensions, failed BP replication, duplicate supplier candidates, manual corrections after interface loads, and repeated incidents caused by the same field or rule.</p>
   <p>The aim is not to create a perfect database. The aim is to know which data is critical, who owns it, where it is validated, and what happens when it is wrong.</p>

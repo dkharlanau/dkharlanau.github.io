@@ -7,13 +7,13 @@
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
     "markdown_pages": 1067,
-    "indexable_pages": 494,
-    "reviewed_retrieval_pages": 280,
+    "indexable_pages": 495,
+    "reviewed_retrieval_pages": 281,
     "routing_pages": 7,
-    "ready_pages": 487,
+    "ready_pages": 488,
     "needs_metadata": 1,
     "needs_depth": 6,
-    "deferred_pages": 573
+    "deferred_pages": 572
   },
   "clusters": [
     {
@@ -531,9 +531,9 @@
       "id": "sap-master-data",
       "label": "SAP master data and governance",
       "page_count": 130,
-      "indexable_count": 54,
-      "retrieval_count": 38,
-      "ready_count": 52,
+      "indexable_count": 55,
+      "retrieval_count": 39,
+      "ready_count": 53,
       "urls": [
         "https://dkharlanau.github.io/blog/how-to-automate-sap-master-data-exception-handling-without-automating/",
         "https://dkharlanau.github.io/blog/how-to-build-ai-workflows-around-sap-without-creating-a-second/",
@@ -981,9 +981,9 @@
       "id": "atlas",
       "label": "Knowledge Atlas",
       "page_count": 307,
-      "indexable_count": 74,
-      "retrieval_count": 74,
-      "ready_count": 74,
+      "indexable_count": 75,
+      "retrieval_count": 75,
+      "ready_count": 75,
       "urls": [
         "https://dkharlanau.github.io/atlas/ai-operations/ai-agent-for-sap-support/",
         "https://dkharlanau.github.io/atlas/ai-operations/ai-ml-sidecars-for-sap/",
@@ -5413,7 +5413,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 787,
+        "body_characters": 1057,
         "heading_count": 0,
         "headings": [],
         "internal_link_count": 0,
@@ -5847,9 +5847,13 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 784,
-        "heading_count": 0,
-        "headings": [],
+        "body_characters": 990,
+        "heading_count": 3,
+        "headings": [
+          "Question and scope",
+          "Evidence",
+          "Limitations and conclusion"
+        ],
         "internal_link_count": 0,
         "decision": "deferred",
         "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
@@ -9814,8 +9818,8 @@
     {
       "source_file": "atlas/concepts/data-quality-controls.md",
       "canonical_url": "https://dkharlanau.github.io/atlas/concepts/data-quality-controls/",
-      "title": "Data Quality Controls",
-      "description": "Data quality controls prevent, detect, measure, and correct data that is not fit for its intended business use.",
+      "title": "Data Quality Controls: Prevent, Detect and Correct",
+      "description": "Design preventive, detective and corrective data quality controls, assign an owner and measure whether exceptions are resolved.",
       "content_type": "atlas",
       "section": "concepts",
       "clusters": [
@@ -9833,42 +9837,38 @@
         "automation"
       ],
       "related_urls": [
-        "/atlas/maps/data-mesh-architecture-map/",
-        "/atlas/maps/sap-data-products-map/",
-        "/atlas/concepts/data-mesh-for-sap-landscapes/",
-        "/atlas/concepts/data-lineage/",
-        "/atlas/concepts/data-product/",
-        "/atlas/sap/sap-mdg/",
-        "/atlas/sap/sap-datasphere/",
-        "/atlas/sap/sap-s4hana/"
+        "/atlas/data-quality/sap-master-data-quality/",
+        "/atlas/data-quality/master-data-governance-failure-modes/",
+        "/atlas/diagnostics/sap-cvi-synchronization-diagnostics/"
       ],
       "permalink": "/atlas/concepts/data-quality-controls/",
-      "status": "",
-      "verified": false,
-      "sitemap": false,
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
       "readiness": {
         "title_present": true,
         "description_present": true,
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 5989,
-        "heading_count": 8,
+        "body_characters": 7011,
+        "heading_count": 9,
         "headings": [
           "Start with the business use, not the dimension list",
           "Where SAP MDG fits",
           "Operational controls are related, but not the same thing",
           "A practical control chain",
+          "A small measurement example",
           "What we would check when quality drops",
-          "Related Atlas pages",
+          "Related guides",
           "Source references",
           "Verification limitations"
         ],
-        "internal_link_count": 4,
-        "decision": "deferred",
-        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
-        "indexable": false,
-        "reviewed_retrieval_eligible": false,
+        "internal_link_count": 3,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
         "routing_eligible": false
       }
     },
@@ -11675,7 +11675,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6909,
+        "body_characters": 6990,
         "heading_count": 8,
         "headings": [
           "Bad data rarely stays inside the master record",
@@ -11687,7 +11687,7 @@
           "A practical rule",
           "Official references and scope"
         ],
-        "internal_link_count": 8,
+        "internal_link_count": 9,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -19321,7 +19321,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3917,
+        "body_characters": 4171,
         "heading_count": 14,
         "headings": [
           "What it is",

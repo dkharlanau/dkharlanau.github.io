@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 280,
+  "count": 281,
   "collections": [
     "_blog",
     "agent-tools",
@@ -2495,6 +2495,27 @@
         "sap-ams",
         "business-process",
         "concepts"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/concepts/data-quality-controls/",
+      "title": "Data Quality Controls: Prevent, Detect and Correct",
+      "description": "Design preventive, detective and corrective data quality controls, assign an owner and measure whether exceptions are resolved.",
+      "type": "atlas",
+      "section": "concepts",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "last_modified_at": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "concept",
+        "sap-master-data",
+        "sap-s4hana",
+        "sap-datasphere",
+        "data-quality",
+        "ai-operations",
+        "automation"
       ]
     },
     {

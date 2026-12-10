@@ -679,6 +679,91 @@ Related evidence:
 
 ==================================================
 
+PAGE: Data Quality Controls: Prevent, Detect and Correct
+URL: https://dkharlanau.github.io/atlas/concepts/data-quality-controls/
+SECTION: concepts
+DOMAIN: Data quality
+TYPE: control guide
+SAP AREA: MDG / master data
+BUSINESS PROCESS: Master data governance
+TAGS: concept, sap-master-data, sap-s4hana, sap-datasphere, data-quality, ai-operations, automation
+REVIEWED: 2026-12-10
+----------------------------------------
+# Data quality controls: prevent, detect and correct
+
+A data quality control is not simply a mandatory field. It is any control that helps keep data fit for a defined business use. Some controls stop bad data before it is saved, some detect problems after the fact, and some support correction once a problem is known.
+
+That distinction matters in SAP because data quality problems appear at different layers. A missing tax classification may block an order. A duplicate business partner may not fail immediately but can fragment reporting and credit exposure. A stale analytical extract may be technically valid and still be unsuitable for a daily decision.
+
+## Start with the business use, not the dimension list
+
+Terms such as completeness, validity, consistency, timeliness, uniqueness, and accuracy are useful, but they are not controls by themselves. The useful question is: **what must be true for this data to support the process safely?**
+
+For a business partner, that might mean required address fields, valid tax information, and a review of potential duplicates using the configured matching process. For an analytical data product, the concern may be freshness, reconciliation to a source total, and stable semantics. The same field can therefore have different quality expectations in different processes.
+
+We usually separate controls into three layers:
+
+1. **Preventive controls** reject or constrain data before it enters the productive process.
+2. **Detective controls** measure existing data and surface exceptions, duplicates, or rule violations.
+3. **Corrective controls** route bad data to an owner or governed process for repair.
+
+A strong design uses all three where the business risk justifies them. Trying to prevent every possible error at entry time often creates unusable forms and brittle rules; detecting everything downstream leaves operations cleaning up avoidable problems.
+
+## Where SAP MDG fits
+
+SAP Master Data Governance provides several mechanisms that belong to different parts of this control model. In MDG processes, validation can check whether a record meets defined quality requirements before it is accepted. For a cloud-ready MDG validation step, SAP illustrates a rule requiring address fields before saving; the actual rule depends on the process and configuration.
+
+MDG also supports duplicate checking for master data. For example, when a new business partner is created, configured matching logic can compare entered attributes with existing records and warn about potential duplicates. A match score is a signal for review, not proof that two records represent the same entity; the behavior depends on the configured search and thresholds.
+
+For ongoing quality management, SAP MDG Data Quality Management supports validation rules, derivation scenarios, data quality KPIs, evaluation results, and trend monitoring for supported master-data domains. This is important because a rule that protects one change request does not tell us whether thousands of existing records are already inconsistent.
+
+## Operational controls are related, but not the same thing
+
+S/4HANA process configuration can also protect data and transactions: required fields, incompletion checks, status controls, tolerances, and business validations all reduce the chance that unusable information moves forward. These controls are valuable, but we should not label every process check as “data quality governance.”
+
+A three-way match, for example, is primarily a transactional control over purchasing and invoice processing. It may reveal a data problem, but its main purpose is not to maintain master-data quality. Keeping that distinction clear makes ownership easier: master-data governance, application configuration, and process control are related disciplines, not interchangeable labels.
+
+## A practical control chain
+
+Suppose supplier bank data is business-critical. A sensible control chain might look like this:
+
+- validate required structure when the record is created or changed;
+- apply approval for sensitive changes;
+- run duplicate or consistency checks where they are meaningful;
+- monitor existing records for rule violations;
+- route exceptions to an accountable data owner;
+- measure whether the exception population is actually shrinking.
+
+The last step is often missed. A monitoring rule can be a detective control, but a count alone does not establish that anyone will investigate or correct the exceptions. Assign a threshold, owner and response.
+
+## A small measurement example
+
+In a hypothetical review of 100 supplier records in an agreed scope, 8 fail a required-data rule. The exception rate is 8 / 100 = 8%. After correction, rerun the same rule on the same population: if 3 still fail, the rate is 3%. Record the rule version, scope and date; a changed population or rule can make the two rates incomparable. The rate measures that rule, not every aspect of supplier quality.
+
+## What we would check when quality drops
+
+When a quality KPI worsens, the first question is not “which tool failed?” We check whether the business rule changed, whether a new source or migration introduced data, whether a validation stopped running, whether users found a workaround, and whether the metric itself still represents the intended business rule. Good quality management treats the rule, the process, and the measurement as one system.
+
+## Related guides
+
+- [SAP master data quality diagnostics](/atlas/data-quality/sap-master-data-quality/) — trace data defects to their business effects.
+- [Master data governance failure modes](/atlas/data-quality/master-data-governance-failure-modes/) — investigate ownership and governance gaps.
+- [CVI synchronization diagnostics](/atlas/diagnostics/sap-cvi-synchronization-diagnostics/) — distinguish a local synchronization problem from missing business data.
+
+## Source references
+
+- SAP Help Portal — [Working with MDG, Data Quality Management](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d52de87aa0d4fb6a90924720a5b0549/03f3f2e3d99a47b39fc106e52304e665.html)
+- SAP Help Portal — [Configure Validation](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d52de87aa0d4fb6a90924720a5b0549/8141ae36176c4eb8a0289122de31891e.html)
+- SAP Help Portal — [Duplicate Check](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d52de87aa0d4fb6a90924720a5b0549/4d523f354bf74b049cfd5f59aa56aac4.html)
+
+- SAP Learning — [Procure-to-pay and three-step verification](https://learning.sap.com/courses/explaining-payables-invoice-processing/exploring-the-procure-to-pay-process_d7a4061e-3d6a-44ff-bab5-e548bc258dfc)
+
+## Verification limitations
+
+Exact validation, matching, and monitoring options depend on the master-data domain, deployment model, and enabled SAP components. An AI agent reviewed the claims against the linked sources on 10 December 2026. The measurement example is hypothetical; no live SAP system or actual quality improvement was tested. The same rule engine or quality metric should not be assumed for every data object.
+
+==================================================
+
 PAGE: AI in Business Decision Framework for SAP Operations
 URL: https://dkharlanau.github.io/atlas/concepts/enterprise-ai-around-sap-decision-framework/
 SECTION: concepts
@@ -1972,6 +2057,8 @@ HomeKnowledge AtlasData QualitySAP Master Data Quality
   Correction is not the same as data quality
   Support teams are good at repairing individual records because the business needs to move. The trap is stopping there. If the same defect returns every week, the organization is paying people to act as a manual validation rule.
   A stronger result links the incident to its creation path. Was the field optional when it should have been required? Did a migration create incomplete extensions? Did an interface accept an invalid code? Is ownership split between teams? Did a local workaround bypass governance? Those questions turn a data correction into process improvement.
+
+  For preventive, detective and corrective controls, see data quality controls.
 
   Useful quality signals
   “Data quality percentage” is rarely enough on its own. Better operational signals connect data defects to business use. Examples include orders blocked by missing master data, materials without required organizational extensions, failed BP replication, duplicate supplier candidates, manual corrections after interface loads, and repeated incidents caused by the same field or rule.
@@ -7193,4 +7280,4 @@ Home
 
 ==================================================
 
-END OF MANIFEST — 64 verified pages included
+END OF MANIFEST — 65 verified pages included
