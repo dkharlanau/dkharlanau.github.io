@@ -30,12 +30,12 @@ tags:
     <div class="research-canvas__hero-copy">
 
       <h1>Business Partner Address / Address Usage</h1>
-      <p>A Business Partner can have several physical addresses. The important question is therefore not only which BP is used, but which address is valid for a specific role, date and business context. Address usage gives SAP a controlled way to select the correct address instead of treating every address as interchangeable.</p>
+      <p>A Business Partner can have several physical addresses. The important question is therefore not only which BP is used, but which address is valid for a specific role, date and business context. Where multiple-address handling is supported and active, address usage can help determine which addresses are eligible; check the product, release and document configuration.</p>
       <a class="research-canvas__button" href="#runtime">Follow the runtime path <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
     <details class="research-canvas__signal lab-reference"><summary>Object reference</summary>
       <div class="research-canvas__signal-line"><strong>MD.SD.ADDRESS</strong><small>Catalogue ID</small></div>
-      <div class="research-canvas__signal-line"><strong>relationship record</strong><small>Data class</small></div>
+      <div class="research-canvas__signal-line"><strong>BP master data</strong><small>Data context</small></div>
       <em>Business Partner, address UUID, address usage, validity and partner/document context.</em>
     </details>
   </header>
@@ -56,7 +56,7 @@ tags:
       </div>
       <div>
         <h3>Configuration boundary</h3>
-        <p>Address determination is not the same as partner determination. Partner determination selects the business partner for a role; address logic selects which physical address of that partner is relevant.</p>
+        <p>In SAP's documented S/4HANA Cloud Public Edition scenario, address determination is part of partner determination when a partner is added or changed. The partner identity and selected address remain separate facts to check.</p>
       </div>
     </div>
   </section>
@@ -65,11 +65,11 @@ tags:
     <header>
       <p class="research-canvas__eyebrow">Runtime use</p>
       <h2>One Business Partner can be correct while the document address is still wrong.</h2>
-      <p>Partner determination resolves the Business Partner for a role. Address logic then resolves which valid physical address of that partner belongs to the document context. The selected address can be copied into Sales, delivery, billing, output, or integration payloads and can matter for execution and location-dependent processing.</p>
+      <p>Partner determination identifies a Business Partner for a role. Where the documented multiple-address capability is active, address determination can also select an eligible address for the document context; check the actual product and configuration. The selected address can be copied into Sales, delivery, billing, output, or integration payloads and can matter for execution and location-dependent processing.</p>
     </header>
     <ol class="ecg-compact-sequence">
       <li><h3>Name the partner role</h3><p>Start with the actual ship-to, bill-to, payer, or other partner in the document. Do not diagnose an address before confirming the correct Business Partner was selected.</p></li>
-      <li><h3>Read address usage and validity</h3><p>Check which address UUID is valid for the relevant usage and document date. Multiple addresses are expected; the question is which one qualifies.</p></li>
+      <li><h3>Read address usage and validity</h3><p>Where multiple-address handling is active, check the document's applicable date, eligible addresses and configured usage. A BP can have one or several addresses.</p></li>
       <li><h3>Compare the document snapshot</h3><p>Verify the address that was copied into the Sales document. A later master-data change does not automatically prove what the document originally contained.</p></li>
       <li><h3>Follow downstream consumers</h3><p>Check whether delivery, billing, tax context, output, or an interface consumed the document address or performed its own determination.</p></li>
     </ol>
@@ -93,8 +93,9 @@ tags:
     </header>
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">record_voice_over</span>
-      <p><strong>60-second answer:</strong> I treat partner identity and physical address as two separate decisions. Partner determination tells me which Business Partner fills a role; address usage and validity tell me which physical address of that partner is relevant. I compare the valid BP address with the address snapshot stored in the document, then follow that value into delivery, billing, output, tax context, or integrations. This avoids changing the partner relationship when only the address is wrong.</p>
+      <p><strong>60-second answer:</strong> I treat partner identity and physical address as two separate decisions. Partner determination identifies which Business Partner fills a role; where the supported feature is active, address usage and validity help identify eligible addresses. I compare the valid BP address with the address snapshot stored in the document, then follow that value into delivery, billing, output, tax context, or integrations. This avoids changing the partner relationship when only the address is wrong.</p>
     </div>
+    <p>Initial source check: <a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/3ca897ae1c384861ab8df820af8859e4.html">SAP address determination in SD documents</a> and <a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/589d635467744384b6d9800bd023e43f.html">multiple-address feature overview</a>. This draft has not been fully reviewed; behavior depends on edition, release and activation.</p>
     <nav class="ecg-context-links" aria-label="Related master-data pages">
       <span>Continue</span>
       <a href="/labs/enterprise-context/master-data/">Master-data catalogue</a>
