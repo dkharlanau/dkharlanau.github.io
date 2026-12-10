@@ -23,6 +23,8 @@ def freeze(artifacts, cases, nonce):
 
 def verify(retained, artifacts, cases, nonce):
     """Reject drift relative to a separately retained receipt, not a fresh one."""
+    if type(retained) is not dict or type(retained.get("version")) is not int:
+        raise ValueError("Invalid evaluation receipt version type")
     if freeze(artifacts, cases, nonce) != retained:
         raise ValueError("Frozen evaluation changed")
 
@@ -46,6 +48,14 @@ class Tests(unittest.TestCase):
     def test_unchanged(self):
         a, c, n = fixture()
         verify(freeze(a, c, n), dict(reversed(list(a.items()))), c, n)
+
+    def test_receipt_version_type(self):
+        a, c, n = fixture()
+        retained = freeze(a, c, n)
+        verify(json.loads(json.dumps(retained)), a, c, n)
+        for version in (True, 1.0, "1", 2, None):
+            with self.subTest(version=version), self.assertRaises(ValueError):
+                verify(json.loads(json.dumps({**retained, "version": version})), a, c, n)
 
     def test_artifact_drift(self):
         a, c, n = fixture()
