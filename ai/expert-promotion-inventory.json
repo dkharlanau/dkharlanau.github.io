@@ -4,8 +4,8 @@
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
     "enabled": 190,
-    "excluded": 89,
-    "deferred": 748
+    "excluded": 90,
+    "deferred": 747
   },
   "entries": [
     {
@@ -1260,13 +1260,13 @@
       "source_file": "atlas/data-quality/sap-master-data-replication-patterns.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/data-quality/sap-master-data-replication-patterns/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
-      "title": "SAP Master Data Replication Patterns",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "SAP Master Data Replication: DRF, ALE, SLT and CVI",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },
     {
       "source_file": "atlas/data-quality/sap-mdg-governance-patterns.md",

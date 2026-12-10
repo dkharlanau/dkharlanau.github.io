@@ -47,13 +47,13 @@ sitemap: false
 
   <div class="note-body">
     <h2>Core idea</h2>
-    <p>Supplier master data is the foundation of procurement and accounts payable. A missing company-code view, wrong payment terms, or an incomplete Business Partner role can block PO creation, goods receipt, invoice posting, or payment. The diagnostic goal is to identify which view or role is missing and whether the issue is local to one org unit or part of a broader replication problem.</p>
+    <p>Supplier master data supports procurement and accounts payable. A missing purchasing-organization view can prevent purchasing for that organization; payment eligibility depends on company-code data and payment controls. Use the exact error and affected process to identify the relevant view, role and system boundary.</p>
 
     <h2>Common symptoms</h2>
     <ul>
       <li>Purchase order cannot be created because the supplier is not found or not extended.</li>
       <li>Invoice posts but payment run excludes the supplier.</li>
-      <li>Goods receipt fails because the supplier is blocked for the plant or company code.</li>
+      <li>A goods receipt cannot be posted; inspect the exact message and purchase-order history before assigning the cause to supplier master data.</li>
       <li>Supplier appears twice with different account groups or numbers.</li>
       <li>Replicated supplier from MDG or another system is missing payment or tax data.</li>
     </ul>
@@ -64,17 +64,17 @@ sitemap: false
       <li><strong>Missing purchasing organization view:</strong> supplier is not extended to the purchasing org.</li>
       <li><strong>Posting block:</strong> supplier is centrally or locally blocked.</li>
       <li><strong>Account group mismatch:</strong> wrong account group prevents the required partner function.</li>
-      <li><strong>Replication gap:</strong> BP-to-vendor replication did not create or update the supplier role.</li>
-      <li><strong>Duplicate number range:</strong> internal and external numbering overlap.</li>
+      <li><strong>Synchronization or distribution gap:</strong> identify whether local Business Partner-to-supplier synchronization or a cross-system replication path failed.</li>
+      <li><strong>Identity mapping gap:</strong> a source record may be associated with an unexpected target key.</li>
     </ul>
 
     <h2>Where to check in SAP</h2>
     <ul>
-      <li>MK03 / XK03 — display supplier by general, company code, and purchasing views.</li>
+      <li>MK03 / XK03 — classic supplier display transactions where available; confirm the product and release before using them.</li>
       <li>BP — Business Partner master with supplier role.</li>
       <li>SE16 / LFA1, LFB1, LFM1 — supplier general, company-code, and purchasing-org data.</li>
-      <li>FLBPD1 / FLBPD2 — BP relationship and role data.</li>
-      <li>MDS_PPO2 / MDS_LOAD — MDG replication monitor and error log.</li>
+      <li>For local BP-to-customer or supplier synchronization, use the supported processing and postprocessing tools for the configured direction and release.</li>
+      <li>MDS_PPO2 — master-data synchronization postprocessing where configured; DRFLOG — DRF replication log where DRF is the actual distribution path.</li>
     </ul>
 
     <h2>Key tables / transactions / objects</h2>
@@ -82,31 +82,32 @@ sitemap: false
       <li><strong>LFA1</strong> — supplier general data.</li>
       <li><strong>LFB1</strong> — supplier company-code data.</li>
       <li><strong>LFM1</strong> — supplier purchasing organization data.</li>
-      <li><strong>But000 / But020</strong> — Business Partner general and address data.</li>
-      <li><strong>TSAD3T / TBZ9</strong> — role and account group descriptions.</li>
+      <li><strong>BUT000 / BUT020</strong> — Business Partner general data and address assignments, respectively.</li>
     </ul>
 
     <h2>Diagnostic workflow</h2>
     <ol>
       <li>Record the supplier number and the failing process: PO, GR, invoice, or payment.</li>
-      <li>Check whether the supplier exists in LFA1 and whether the relevant LFB1/LFM1 views exist.</li>
+      <li>Check whether the supplier and the required company-code or purchasing-organization data exist using supported, authorized tools for the release.</li>
       <li>Verify the supplier is not blocked at general, company-code, or purchasing level.</li>
       <li>If BP is used, check that the supplier role exists and is valid.</li>
       <li>For replicated suppliers, review MDG replication logs for errors or stuck messages.</li>
-      <li>Check for duplicates using matchcode or vendor merge tools.</li>
+      <li>Investigate possible duplicates with the data steward; verify business identity and downstream references before choosing an approved remediation.</li>
     </ol>
 
     <h2>Typical fixes or next actions</h2>
     <ul>
       <li>Extend the supplier to the missing company code or purchasing organization.</li>
       <li>Remove the posting block after confirming the business reason.</li>
-      <li>Correct account group or role assignment if the supplier was created incorrectly.</li>
-      <li>Trigger BP-to-vendor synchronization or reprocess MDG replication.</li>
-      <li>Initiate vendor merge if duplicates are confirmed.</li>
+      <li>Investigate the role and account-group configuration with the master-data owner before making an approved correction.</li>
+      <li>For a confirmed synchronization or replication failure, choose the supported recovery for that specific path and check for existing target records before replay.</li>
+      <li>For a confirmed duplicate, involve the data owner and use the supported, approved remediation for the actual landscape.</li>
     </ul>
 
     <h2>Support takeaway</h2>
-    <p>Supplier master failures are usually view-level or role-level gaps, not wholesale corruption. The fastest path is to confirm which organizational view is missing and whether replication is keeping it current.</p>
+    <p>Identify the failing business step, organizational scope and last confirmed handoff before selecting a master-data or integration recovery.</p>
+
+    <p><strong>Scope:</strong> MDS_PPO2 concerns master-data synchronization, while DRFLOG records DRF distribution. See <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/e52c8ee6197147ec97dfc2eb8c46a3ad/8a53674ab91f4f929d265d9b1de6f469.html">SAP postprocessing documentation</a> and <a href="https://help.sap.com/docs/SUPPORT_CONTENT/carab/3362176074.html">SAP DRF overview</a>. Other claims on this working page remain under review.</p>
 
     <h2>Related diagnostics</h2>
     <ul>
@@ -122,7 +123,6 @@ sitemap: false
     <dl>
       <div><dt>Process</dt><dd>Procure to pay</dd></div>
       <div><dt>SAP area</dt><dd>MM master data</dd></div>
-      <div><dt>Reviewed</dt><dd>13 Jun 2026</dd></div>
     </dl>
     </details>
   </aside>

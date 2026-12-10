@@ -4,8 +4,8 @@
   "generated_at": "2026-12-10T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/atlas/manifest.json",
   "description": "Canonical manifest of reviewed, verified, indexable Atlas articles and their eligible public relationships.",
-  "count": 63,
-  "verified_count": 63,
+  "count": 64,
+  "verified_count": 64,
   "unverified_count": 0,
   "eligibility_policy": "verified=true; status=reviewed; indexable; sitemap-enabled",
   "sections": [
@@ -895,6 +895,32 @@
         "cta_copy": "Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.",
         "placement": "layout"
       }
+    },
+    {
+      "title": "SAP Master Data Replication: DRF, ALE, SLT and CVI",
+      "description": "Compare SAP master data distribution, IDoc transport, SLT table replication and CVI synchronization, then trace the first failed boundary.",
+      "url": "https://dkharlanau.github.io/atlas/data-quality/sap-master-data-replication-patterns/",
+      "atlas_section": "data-quality",
+      "domain": "Data operations",
+      "subdomain": "Master data distribution",
+      "concept_type": "data quality",
+      "sap_area": "MDG / DRF / ALE / IDoc / replication",
+      "business_process": "Cross-process operations",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "master-data",
+        "data-quality",
+        "replication",
+        "integration",
+        "idoc"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+        "https://dkharlanau.github.io/atlas/data-quality/sap-master-data-quality/"
+      ]
     },
     {
       "title": "Why an IDoc appears in WE02 but is missing from SAP AIF",

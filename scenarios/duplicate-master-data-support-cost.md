@@ -66,8 +66,6 @@ sitemap: false
       <li><strong>BP / XD01 / XD02</strong> — Business Partner and customer master maintenance.</li>
       <li><strong>BP / XK01 / XK02</strong> — Business Partner and vendor master maintenance.</li>
       <li><strong>MM01 / MM02</strong> — Material master creation and change.</li>
-      <li><strong>BUPA_PRE_DA</strong> — Duplicate check for business partners.</li>
-      <li><strong>ICM_RULESET</strong> — Information Consistency Management rules for duplicate detection.</li>
       <li><strong>BUT000 / BUT001</strong> — Business Partner general data tables.</li>
       <li><strong>KNA1 / LFA1 / MARA</strong> — Customer, vendor, and material master tables.</li>
       <li><strong>MDG key mapping</strong> — Mapping between MDG and operational system keys.</li>
@@ -75,7 +73,7 @@ sitemap: false
 
     <h2>Master data / configuration / integration touchpoints</h2>
     <ul>
-      <li>Duplicate check rules and activation (ICM_RULESET, BUPA_PRE_DA, SA17/SA24).</li>
+      <li>Duplicate-check method, threshold and activation for the relevant object and release.</li>
       <li>Number range configuration and overlap between systems or organizational units.</li>
       <li>Key mapping integrity for objects replicated from MDG or legacy systems.</li>
       <li>Search matchcode settings and search help behavior.</li>
@@ -108,14 +106,14 @@ sitemap: false
     <h2>Diagnostic workflow</h2>
     <p>A practical approach to quantify and prioritize duplicate issues:</p>
     <ol>
-      <li>Identify duplicate clusters: same name, tax ID, address, phone, or external reference ID.</li>
+      <li>Identify possible matches using permitted identity fields; similar values are candidates, not proof that records represent the same entity.</li>
       <li>Check BP, customer, vendor, or material tables for matching fields and creation sources.</li>
       <li>Review number range assignment and check for overlap across company codes or systems.</li>
-      <li>Verify duplicate check configuration (ICM_RULESET, BUPA_PRE_DA) and activation status.</li>
+      <li>Verify the configured duplicate-check method, threshold and activation for the relevant object and release.</li>
       <li>Inspect interface logic for the create-versus-update decision path.</li>
       <li>Assess key mapping integrity for replicated objects.</li>
       <li>Quantify transaction split: how many orders, invoices, or movements sit on each duplicate.</li>
-      <li>Prioritize merge or archival candidates based on transaction volume and business impact.</li>
+      <li>Have the data owner confirm the business identity and review dependencies before selecting any approved remediation.</li>
     </ol>
 
     <h2>Solution patterns</h2>
@@ -129,7 +127,7 @@ sitemap: false
     </ul>
 
     <h2>AI / automation / workflow opportunity</h2>
-    <p>Fuzzy duplicate detection across name, address, and tax ID fields can surface clusters that exact-match rules miss. Automated duplicate scoring and merge recommendations reduce the manual effort of data stewardship. A search-before-create interface pre-check can block new records when a high-confidence match exists. Support ticket classification can automatically link "wrong record" tickets to duplicate root cause, helping AMS teams track duplicate-driven volume. Predictive reporting reconciliation alerts can flag when duplicate records are causing variance before month-end close.</p>
+    <p>Fuzzy matching can suggest candidates for a data steward to investigate. Test false matches and missed matches on an approved dataset before relying on a rule or model; do not merge or block records automatically from a similarity score. Time savings and error reduction require measured evidence.</p>
 
     <h2>Related Atlas pages</h2>
     <ul>
@@ -141,7 +139,7 @@ sitemap: false
     </ul>
 
     <h2>Public references</h2>
-    <p>No verified public references included. Validate specific duplicate check behavior and SAP Note applicability in your SAP landscape and official SAP documentation.</p>
+    <p>SAP documents <a href="https://help.sap.com/docs/SAP_ERP/7d5024f8c0484a7da98a786c55c87f8a/4d523f354bf74b049cfd5f59aa56aac4.html">one configured MDG duplicate-check process</a> and the separate <a href="https://help.sap.com/docs/SAP_NETWEAVER_701/4d3bf2e571af41f39c6a85bdecf988a0/30f79d5254a43258e10000000a423f68.html">Business Partner archiving process</a>. Transaction availability and behavior depend on release and configuration. The other claims on this working page remain under review.</p>
 
     <h2>Verification status and limitations</h2>
     <p>This scenario is a structured working hypothesis based on operational patterns observed in SAP AMS support. Specific cost figures, transaction behavior, and configuration details vary by SAP release, industry solution, and custom enhancement. Validate in your own landscape and official SAP documentation before acting on diagnostic recommendations.</p>

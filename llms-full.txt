@@ -2021,6 +2021,122 @@ Related evidence:
 
 ==================================================
 
+PAGE: SAP Master Data Replication: DRF, ALE, SLT and CVI
+URL: https://dkharlanau.github.io/atlas/data-quality/sap-master-data-replication-patterns/
+SECTION: data-quality
+DOMAIN: Data operations
+TYPE: data quality
+SAP AREA: MDG / DRF / ALE / IDoc / replication
+BUSINESS PROCESS: Cross-process operations
+TAGS: master-data, data-quality, replication, integration, idoc
+REVIEWED: 2026-12-10
+----------------------------------------
+Home
+    Knowledge Atlas
+    Data Quality
+    SAP Master Data Replication Patterns
+
+
+
+    Atlas Data Quality Note
+    SAP master data replication: DRF, ALE, SLT and CVI
+    Replication incidents become easier when we separate the governed business object, the distribution rule, the transport mechanism, and the target business state.
+
+
+
+
+    Replication is not one technical step
+    When someone says that a customer, supplier, material, or business partner "did not replicate", the first task is to identify what kind of replication they mean. SAP landscapes can distribute business objects through the Data Replication Framework (DRF), send ALE/IDoc messages, call service interfaces, replicate database tables with SAP Landscape Transformation Replication Server (SLT), and synchronize related master-data representations through Customer/Vendor Integration (CVI). These mechanisms solve different problems and leave different evidence.
+
+    These labels are not mutually exclusive choices. DRF can orchestrate distribution using supported technologies, including ALE or services; an IDoc is a message artifact, whereas SLT replicates tables and CVI synchronizes related master-data representations.
+
+    A useful model is:
+
+    source business state → selection and distribution rule → outbound artifact → transport → target processing → target business state
+
+    The record is not "replicated" simply because one middle step succeeded. A message can leave the source and still be rejected by the target. A target table can contain data while the business object is not usable in the required role or organizational context. Conversely, a record can be intentionally excluded by a filter, so the absence of an outbound message may be correct behavior rather than a failure.
+
+    DRF distributes business objects, not arbitrary table changes
+    In SAP Master Data Governance and other SAP scenarios, DRF provides the distribution layer around a business object. A replication model combines outbound implementations with target systems; filters can determine which business objects are in scope. The outbound implementation also defines how the selected object is transferred for that scenario.
+
+    This matters because a DRF incident has several separate questions. Was the active object eligible for replication? Did the configured filter include it? Was the intended target assigned to the replication model and outbound implementation? Was an outbound request produced, and what did the target return? Jumping directly to middleware logs skips the decisions that may have prevented a message from being created at all.
+
+    For Business Partner in current SAP MDG documentation, DRF is the controlled outbound mechanism. SAP explicitly warns against leaving parallel automatic BP distribution paths active in that setup because they can compete with the governed replication flow.
+
+    ALE and IDoc add a message-processing chain
+    ALE distribution uses a distribution model to define which data is sent between logical systems. Depending on the master-data scenario, message types, filters, partner profiles, ports, and process codes then shape the IDoc path. The IDoc type and any extensions define the permitted segment structure; distribution settings can also filter what is sent. Check both structure and filtering when a receiver is missing data.
+
+    If no outbound IDoc exists, inspect the source-side selection and distribution conditions before assuming a transport problem. If an IDoc exists, its control record, data records, status history, partner profile, and receiving application become the relevant evidence. An IDoc that reached the receiver is still only a technical checkpoint: the target application may reject the data or create an object that is incomplete for the intended business process.
+
+    The exact message types are object-specific. For example, SAP's MDG material documentation describes ALE-based replication with material-related message types such as MATMAS and classification messages. Supplier and Business Partner scenarios use different outbound implementations and interfaces. There is no universal "master-data IDoc" that covers every object.
+
+    SLT is table replication, not business-object distribution
+    SAP LT Replication Server works at table level. In trigger-based replication, SLT creates logging tables and database triggers in the source so that table changes can be captured and transferred to a target. Current SAP documentation describes the trigger-based approach explicitly as a table-based concept.
+
+    That makes SLT useful for data movement, analytics, sidecar databases, and other replication scenarios, but it gives a different guarantee from DRF or an application interface. SLT can show that rows were loaded or replicated. By itself, that does not prove that a target application accepted a business object through its normal application logic, nor does it express the same object-level scope as a Business Partner or material replication contract.
+
+    When SLT is the actual path, investigate the replication configuration, source and target tables, initial-load state, delta processing, transformation rules, and table-structure changes. Do not diagnose it with IDoc assumptions merely because the data happens to be master data.
+
+    CVI is synchronization inside the business-partner model
+    Customer/Vendor Integration is often mentioned in the same incidents as replication, but it is a different boundary. CVI synchronizes Business Partner with the customer and supplier representations used by SAP applications. In SAP S/4HANA, Business Partner is the leading object and the single entry point for maintaining Business Partner, Customer, and Supplier master data.
+
+    CVI therefore should not be treated as the cross-system transport itself. A landscape can first receive Business Partner data through DRF, ALE, or a service and then depend on CVI-related configuration and mappings inside the target system. A failure after technical delivery may therefore be a local synchronization or master-data-model problem rather than a network or middleware problem.
+
+    The same incident can cross several boundaries
+
+      Source record exists, but no outbound request: check selection and distribution. Inspect the replication model, outbound implementation, target assignment, filters and trigger.
+      Outbound request exists, but the target runtime has no message: investigate transport using the actual IDoc or service identifier, destination and middleware evidence where applicable.
+      Target receives the message but rejects it: investigate application acceptance, including the exact error, mapping, identifiers, roles, organizational data and application log.
+      Target record exists but differs from the source: check mapping, target-side derivation, relevant CVI synchronization, field ownership and later local changes.
+      Replicated database rows exist but the business object is unusable: establish whether the path replicates tables or invokes an application interface, and what the target application expects.
+
+
+    A Business Partner example
+    In this hypothetical example, a Business Partner is approved and activated in an MDG hub but missing from one SAP S/4HANA target. The useful trace is not "check DRF" as one large step. First confirm that the active BP is in scope for the configured replication model and target. Then confirm that the expected outbound implementation produced the message or service request. Follow that artifact through the configured communication channel. Finally, verify that the target accepted the Business Partner and created the required roles and customer or supplier state for the business process.
+
+    The communication technology matters. Current SAP MDG documentation still documents ALE-based Business Partner replication, but for replication to SAP S/4HANA SAP recommends SOA-based replication because its ALE option omits some Business Partner attributes. Confirm the supported method and required fields for the receiving system.
+
+    For the target-side investigation, use Business Partner replication diagnostics to separate technical delivery from application acceptance.
+
+    What to capture before recovery
+    A useful replication incident record names the source and target systems, business object and key, expected organizational scope, source state, replication method, target business state, and the first boundary that is not proven. Add the concrete technical identifier only after the path is known: IDoc number, DRF log or replication run, service message, or SLT configuration and table.
+
+    Do not mass-reprocess because "the customer is missing". First establish whether the object was never selected, was already delivered under another key, failed in the target, or was partially created. Recovery is safest when the original outcome and duplicate risk are known.
+
+    Source references
+
+      SAP Help Portal — ALE and IDoc structure.
+      SAP Help Portal — ALE distribution and segment filtering.
+      SAP Help Portal — Event Control — current MDG guidance that Business Partner distribution uses DRF and that parallel automatic BP replication paths must be controlled.
+      SAP Help Portal — Data Replication Framework Configuration — replication models, outbound implementations, target systems, and business-object filters.
+      SAP Help Portal — Set Up Data Replication — ALE and DRF setup for material master data, including distribution models and object-specific message types.
+      SAP Help Portal — Considerations for Software Maintenance Events — SLT logging tables, database triggers, and table-structure effects during trigger-based replication.
+      SAP Help Portal — SAP S/4HANA 2025 FPS01 Simplification List — Business Partner as the leading object and single entry point for Business Partner, Customer, and Supplier master data in SAP S/4HANA.
+      SAP Help Portal — Data Replication of Business Partner Master Data Using ALE — ALE support and SAP's SOA recommendation for replication to SAP S/4HANA.
+
+
+    Verification limitations
+    An AI agent reviewed the claims against the linked SAP documentation on 10 December 2026. The Business Partner example is hypothetical; no live SAP system was tested. This page explains diagnostic boundaries rather than configuration steps. It does not assume that every landscape uses MDG, DRF, ALE, SLT, CVI, middleware, or the same communication channel. Confirm the governed object, source-of-truth design, product release, and configured replication path before changing filters, mappings, partner profiles, or target data.
+
+
+
+    Article details
+
+      ProcessCross-process operations
+      SAP areaMDG / DRF / ALE / IDoc / replication
+
+
+
+
+
+    Related Atlas Pages
+
+      SAP MDG Governance Patterns
+      IDoc and AIF Integration Diagnostics
+      SAP Master Data Quality
+
+==================================================
+
 PAGE: Why an IDoc appears in WE02 but is missing from SAP AIF
 URL: https://dkharlanau.github.io/atlas/diagnostics/idoc-aif-integration-diagnostics/
 SECTION: diagnostics
@@ -2694,6 +2810,7 @@ Home
 
     Replication is a chain, not one status
     A Business Partner can be correct in the source system and still be absent, incomplete, or duplicated in the target. The useful question is not simply whether “replication worked.” We need to know which decision in the chain was last proven.
+    For the difference between DRF, ALE/IDoc, SLT and local CVI synchronization, see SAP master data replication patterns.
     For a DRF-based landscape, a practical model is:
     source BP → replication model and filters → outbound implementation → SOAP or IDoc delivery → target inbound processing → target identity and confirmation
     Each boundary has different evidence. A successful source-side replication run does not by itself prove that the receiving system created or updated the intended BP.
@@ -7076,4 +7193,4 @@ Home
 
 ==================================================
 
-END OF MANIFEST — 63 verified pages included
+END OF MANIFEST — 64 verified pages included

@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 279,
+  "count": 280,
   "collections": [
     "_blog",
     "agent-tools",
@@ -3120,6 +3120,25 @@
         "cta_copy": "Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.",
         "placement": "layout"
       }
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/data-quality/sap-master-data-replication-patterns/",
+      "title": "SAP Master Data Replication: DRF, ALE, SLT and CVI",
+      "description": "Compare SAP master data distribution, IDoc transport, SLT table replication and CVI synchronization, then trace the first failed boundary.",
+      "type": "atlas",
+      "section": "data-quality",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "last_modified_at": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "master-data",
+        "data-quality",
+        "replication",
+        "integration",
+        "idoc"
+      ]
     },
     {
       "url": "https://dkharlanau.github.io/atlas/diagnostics/",

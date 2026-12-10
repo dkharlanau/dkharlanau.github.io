@@ -71,6 +71,7 @@ sitemap: true
     {% include article-visual.html %}
     <h2>Replication is a chain, not one status</h2>
     <p>A Business Partner can be correct in the source system and still be absent, incomplete, or duplicated in the target. The useful question is not simply whether “replication worked.” We need to know which decision in the chain was last proven.</p>
+    <p>For the difference between DRF, ALE/IDoc, SLT and local CVI synchronization, see <a href="/atlas/data-quality/sap-master-data-replication-patterns/">SAP master data replication patterns</a>.</p>
     <p>For a DRF-based landscape, a practical model is:</p>
     <p><strong>source BP → replication model and filters → outbound implementation → SOAP or IDoc delivery → target inbound processing → target identity and confirmation</strong></p>
     <p>Each boundary has different evidence. A successful source-side replication run does not by itself prove that the receiving system created or updated the intended BP.</p>

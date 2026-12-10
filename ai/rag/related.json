@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/rag/related.json",
   "description": "Static related-content graph for reviewed, verified, indexable Atlas pages. Generated from frontmatter 'related' fields for agent navigation and controlled RAG ingestion.",
   "eligibility_policy": "source and target are verified, reviewed, indexable, and sitemap-enabled",
-  "count": 196,
+  "count": 198,
   "broken_link_count": 0,
   "edges": [
     {
@@ -846,6 +846,44 @@
       "target_url": "https://dkharlanau.github.io/atlas/ai-operations/authorization-aware-ai-for-sap/",
       "target_title": "Authorization-Aware AI for SAP",
       "target_file": "atlas/ai-operations/authorization-aware-ai-for-sap.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/data-quality/sap-master-data-replication-patterns/",
+      "source_title": "SAP Master Data Replication: DRF, ALE, SLT and CVI",
+      "source_section": "data-quality",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "master-data",
+        "data-quality",
+        "replication",
+        "integration",
+        "idoc"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+      "target_title": "Why an IDoc appears in WE02 but is missing from SAP AIF",
+      "target_file": "atlas/diagnostics/idoc-aif-integration-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/data-quality/sap-master-data-replication-patterns/",
+      "source_title": "SAP Master Data Replication: DRF, ALE, SLT and CVI",
+      "source_section": "data-quality",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "master-data",
+        "data-quality",
+        "replication",
+        "integration",
+        "idoc"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/data-quality/sap-master-data-quality/",
+      "target_title": "SAP Master Data Quality",
+      "target_file": "atlas/data-quality/sap-master-data-quality.md",
       "relation_source": "frontmatter",
       "valid": true
     },

@@ -73,17 +73,7 @@ sitemap: false
       <li>MDG FIORI app "Manage Change Requests" — status, step, and error details.</li>
       <li>SWIA / SWI1 — workflow work items and agents.</li>
       <li>SLG1 — MDG application logs for validation and activation.</li>
-      <li>USMD_EDITS_MONITOR — entity edit monitoring.</li>
-      <li>MDGIMG — business rule and validation configuration.</li>
       <li>SM12 — lock entries during activation failures.</li>
-    </ul>
-
-    <h2>Key tables / transactions / objects</h2>
-    <ul>
-      <li><strong>USMD120C / USMD1202</strong> — change request header and status.</li>
-      <li><strong>USMD_EDITS</strong> — entity edits and attributes.</li>
-      <li><strong>SWWUSERWI / SWW_WI_1</strong> — workflow work items.</li>
-      <li><strong>USMD_RULE</strong> — business rule framework assignments.</li>
     </ul>
 
     <h2>Diagnostic workflow</h2>
@@ -99,11 +89,13 @@ sitemap: false
     <h2>Typical fixes or next actions</h2>
     <ul>
       <li>Complete missing attributes or correct failing validation values.</li>
-      <li>Reassign the work item to a valid approver.</li>
+      <li>Investigate agent determination and follow the authorized process for correcting a confirmed assignment problem.</li>
       <li>Adjust workflow routing if the condition is misconfigured.</li>
-      <li>Release locks and retry activation.</li>
-      <li>Fix downstream replication configuration if activation succeeds but target system rejects.</li>
+      <li>Investigate the lock owner and any active session or update with the responsible administrator. Delete a lock only after confirming that it is invalid and that no active process will be impaired; then follow the approved recovery procedure.</li>
+      <li>If activation succeeds but the target rejects the data, identify the failing interface or target validation before selecting an approved correction.</li>
     </ul>
+
+    <p><strong>Lock boundary:</strong> SAP documents checks for active sessions and pending updates before deletion of an invalid lock. See <a href="https://help.sap.com/docs/SAP_NETWEAVER_702/fe1db4ed6c5510148f66fbccd85f175f/47ea5db1e97f486ee10000000a42189d.html">SAP lock-entry guidance</a>. Other claims on this working page remain under review.</p>
 
     <h2>Support takeaway</h2>
     <p>MDG workflow incidents usually require reading the change request status, the workflow log, and the application log together. The first question is always: is the failure in data quality, approval assignment, workflow routing, activation, or replication?</p>
@@ -122,7 +114,6 @@ sitemap: false
     <dl>
       <div><dt>Process</dt><dd>Master data governance</dd></div>
       <div><dt>SAP area</dt><dd>MDG workflow</dd></div>
-      <div><dt>Reviewed</dt><dd>13 Jun 2026</dd></div>
     </dl>
     </details>
   </aside>
