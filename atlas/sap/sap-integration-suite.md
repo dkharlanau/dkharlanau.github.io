@@ -96,6 +96,8 @@ source_links:
 
     <p>This does not move the business operation into the gateway. A proxy can authenticate a caller and control traffic before forwarding the request, while the provider still owns the business semantics and the authorization required to execute the operation. Keeping that boundary clear makes it much easier to understand whether a failure belongs to the consumer, API policy, connectivity, integration logic, or backend application.</p>
 
+    <p>When an AI client needs to use an SAP API, see <a href="/agent-tools/integration/">MCP for SAP Integration and OData</a> for the authorization and operation boundaries.</p>
+
     <p><strong>API Composition</strong> is a capability of API Management. It exposes a semantically connected business data graph that clients can query using OData V4 or GraphQL. That data-access model has a different purpose from placing policies around an existing provider API.</p>
 
     <h2>Events change the interaction model</h2>

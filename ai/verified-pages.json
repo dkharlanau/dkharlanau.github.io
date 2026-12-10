@@ -5,9 +5,10 @@
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 278,
+  "count": 279,
   "collections": [
     "_blog",
+    "agent-tools",
     "atlas",
     "datasets",
     "entities",
@@ -2147,6 +2148,19 @@
         "cta_copy": "Related personal-lab material covers architecture boundaries, decision trade-offs, clean-core choices, and transformation practice.",
         "placement": "layout"
       }
+    },
+    {
+      "url": "https://dkharlanau.github.io/agent-tools/integration/",
+      "title": "MCP for SAP Integration and OData",
+      "description": "How to expose a bounded SAP OData capability as an MCP tool, with API ownership, authorization and write controls.",
+      "type": "agent-tools",
+      "section": "integration.md",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "last_modified_at": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": []
     },
     {
       "url": "https://dkharlanau.github.io/atlas/ai-operations/",

@@ -4,8 +4,8 @@
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
     "enabled": 190,
-    "excluded": 88,
-    "deferred": 749
+    "excluded": 89,
+    "deferred": 748
   },
   "entries": [
     {
@@ -156,13 +156,13 @@
       "source_file": "agent-tools/integration.md",
       "content_type": "agent-tools",
       "canonical_url": "https://dkharlanau.github.io/agent-tools/integration/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
       "title": "MCP for SAP Integration and OData",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },
     {
       "source_file": "agent-tools/mcp-for-sap-work.md",
