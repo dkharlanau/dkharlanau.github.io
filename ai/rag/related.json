@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/rag/related.json",
   "description": "Static related-content graph for reviewed, verified, indexable Atlas pages. Generated from frontmatter 'related' fields for agent navigation and controlled RAG ingestion.",
   "eligibility_policy": "source and target are verified, reviewed, indexable, and sitemap-enabled",
-  "count": 205,
+  "count": 208,
   "broken_link_count": 0,
   "edges": [
     {
@@ -3610,6 +3610,57 @@
       "target_url": "https://dkharlanau.github.io/atlas/automation/operational-memory-for-sap-ams/",
       "target_title": "Operational Memory for SAP AMS",
       "target_file": "atlas/automation/operational-memory-for-sap-ams.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/sap/cloud-connector/",
+      "source_title": "SAP Cloud Connector: Routing, Access and High Availability",
+      "source_section": "sap",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "cloud-connector",
+        "hybrid-cloud",
+        "btp"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/sap/sap-integration-suite/",
+      "target_title": "SAP Integration Suite: Cloud Integration, APIs and Events",
+      "target_file": "atlas/sap/sap-integration-suite.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/sap/cloud-connector/",
+      "source_title": "SAP Cloud Connector: Routing, Access and High Availability",
+      "source_section": "sap",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "cloud-connector",
+        "hybrid-cloud",
+        "btp"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/sap/integration-monitoring/",
+      "target_title": "SAP Cloud Integration Monitoring and Correlation",
+      "target_file": "atlas/sap/integration-monitoring.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/sap/cloud-connector/",
+      "source_title": "SAP Cloud Connector: Routing, Access and High Availability",
+      "source_section": "sap",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "cloud-connector",
+        "hybrid-cloud",
+        "btp"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-integration-error-handling-diagnostics/",
+      "target_title": "SAP Integration Error Handling Diagnostics",
+      "target_file": "atlas/diagnostics/sap-integration-error-handling-diagnostics.md",
       "relation_source": "frontmatter",
       "valid": true
     },

@@ -4,8 +4,8 @@
   "generated_at": "2026-12-10T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/atlas/manifest.json",
   "description": "Canonical manifest of reviewed, verified, indexable Atlas articles and their eligible public relationships.",
-  "count": 66,
-  "verified_count": 66,
+  "count": 67,
+  "verified_count": 67,
   "unverified_count": 0,
   "eligibility_policy": "verified=true; status=reviewed; indexable; sitemap-enabled",
   "sections": [
@@ -3038,6 +3038,31 @@
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
+    },
+    {
+      "title": "SAP Cloud Connector: Routing, Access and High Availability",
+      "description": "SAP Cloud Connector explained through BTP destinations, virtual-to-internal mappings, access control, identity propagation, and high availability.",
+      "url": "https://dkharlanau.github.io/atlas/sap/cloud-connector/",
+      "atlas_section": "sap",
+      "domain": "SAP operations",
+      "subdomain": "Integration",
+      "concept_type": "integration",
+      "sap_area": "Cloud Connector",
+      "business_process": "System integration",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "cloud-connector",
+        "hybrid-cloud",
+        "btp"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/sap/sap-integration-suite/",
+        "https://dkharlanau.github.io/atlas/sap/integration-monitoring/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-integration-error-handling-diagnostics/"
+      ]
     },
     {
       "title": "SAP Cloud Integration Monitoring and Correlation",

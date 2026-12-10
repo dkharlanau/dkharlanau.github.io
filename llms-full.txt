@@ -6838,6 +6838,98 @@ Related evidence:
 
 ==================================================
 
+PAGE: SAP Cloud Connector: Routing, Access and High Availability
+URL: https://dkharlanau.github.io/atlas/sap/cloud-connector/
+SECTION: sap
+DOMAIN: SAP operations
+TYPE: integration
+SAP AREA: Cloud Connector
+BUSINESS PROCESS: System integration
+TAGS: cloud-connector, hybrid-cloud, btp
+REVIEWED: 2026-12-10
+----------------------------------------
+Home
+    Knowledge Atlas
+    SAP
+    Cloud Connector
+
+
+
+    Atlas Integration
+    SAP Cloud Connector: routing, access and high availability
+    A controlled bridge from SAP BTP to selected services inside a private network.
+
+
+
+
+    SAP Cloud Connector is the on-premise component of SAP BTP Connectivity used in hybrid scenarios. It initiates a secure connection from the private network to SAP BTP and routes approved requests to internal systems. That is why it is often described as a reverse-invoke proxy: the company does not need to make an internal SAP system generally reachable from the public internet just because a BTP application needs to call it.
+
+    It is not a VPN for the whole network, an API gateway, or an integration runtime. Its job is narrower: connect a BTP subaccount to selected private resources and enforce the mappings and access rules configured for that route.
+
+    A request crosses several boundaries
+    A useful way to understand Cloud Connector is to follow one request. A BTP application usually works with a destination or another BTP connectivity mechanism that identifies the target and authentication approach. For an on-premise target, the BTP connectivity layer routes the request through the secure tunnel established by Cloud Connector. Cloud Connector then checks its access-control configuration, translates the virtual target to the internal host and port, and forwards the request to the backend.
+
+    The backend remains a separate security and application boundary. Reaching an ABAP system through Cloud Connector does not bypass its authentication, authorization, service activation, or business validation. A request can therefore pass the BTP connectivity layer and still be rejected correctly by the target system.
+
+    Virtual hosts separate the cloud contract from the internal address
+    Cloud Connector maps a virtual host and port used on the cloud side to a real internal host and port. The virtual name does not have to exist in internal DNS. It gives the cloud-facing configuration a stable identifier that does not expose the physical backend address and can remain unchanged when the internal route is adjusted.
+
+    The host mapping is only the first permission. Administrators also define which resources are exposed. For HTTP scenarios, access can be restricted to selected URL paths. For classic RFC, Cloud Connector requires allowed function modules and supports exact names or controlled prefixes. This is an important distinction: a system can be reachable from Cloud Connector while the requested service is still deliberately blocked.
+
+    Protocol choice affects how much control Cloud Connector can apply. HTTP and RFC let it understand application-level resources. Generic TCP is broader; SAP explicitly warns that Cloud Connector cannot inspect TCP requests in the same way and recommends tighter trust and application controls. Treating every protocol as the same kind of “tunnel” loses an important part of the security model.
+
+    Destination, route, and backend identity are different things
+    Three configurations are easy to mix together. A BTP destination describes how a consumer addresses and authenticates toward a remote service. Cloud Connector defines whether that virtual target and resource may cross into the private network. The backend then decides whether the technical user or business user is allowed to perform the requested operation.
+
+    This separation becomes especially visible with principal propagation. Cloud Connector can participate in forwarding the logged-on user's identity to an internal system, but it does not make identity propagation automatic. Trust must be established for the identity source, Cloud Connector needs the required system trust material, and the backend must trust the connector and map the propagated identity to a valid user. Network reachability and user identity are therefore separate chains.
+
+    Location IDs choose among multiple connector routes
+    A subaccount can use more than one Cloud Connector route. SAP provides a location ID so supported consumers can select the intended connector when several connectors are attached to the same subaccount. This is useful when different network locations, subsidiaries, or private landscapes must stay separate even though they are reached from one BTP subaccount.
+
+    A location ID is routing metadata, not high availability by itself. Two independent connectors with different locations do not automatically fail over to each other. Redundancy for one Cloud Connector setup uses the product's master-and-shadow high-availability model.
+
+    High availability protects the connector, not the backend
+    In the supported high-availability setup, a master Cloud Connector synchronizes its configuration to a separately installed shadow instance. The shadow monitors the master and can take over the connection to SAP BTP when the master becomes unavailable.
+
+    That protects the connector layer, but it does not make the internal target highly available. The backend system, DNS, network route, certificates, and authentication path still need their own availability design. SAP also warns that unstable communication between master and shadow can cause a temporary double-master situation, so the HA pair itself needs a reliable network relationship.
+
+    A concrete hybrid call
+    In this hypothetical example, a BTP application reads an OData service from a private SAP S/4HANA system. The cloud-side configuration addresses a virtual host rather than the internal S/4HANA host. BTP connectivity sends the request through the tunnel for the correct subaccount and, where relevant, location. Cloud Connector maps that virtual address to the internal system and checks whether the required HTTP path is exposed. The S/4HANA system then performs its own authentication, authorization, and OData processing.
+
+    If the call fails, these layers give us a better diagnostic order than simply checking whether “Cloud Connector is green.” First confirm that the consumer is using the intended destination and route. Then check the subaccount and location connection, the virtual-to-internal mapping, and the exposed resource. Use the observed error and logs to prioritize the next layer: backend TLS, authentication, authorization, service activation, or business validation can each explain a failure. A green connector alone proves none of them.
+
+    Source references
+
+      SAP Help Portal — Cloud Connector FAQ
+      SAP Help Portal — Configure Access Control (RFC)
+      SAP Help Portal — Configure Access Control (TCP)
+      SAP Help Portal — Set Up Trust for Principal Propagation
+      SAP Help Portal — High Availability Setup
+      SAP Knowledge Base — Cloud Connector location ID
+
+
+    Verification limitations
+    An AI agent reviewed this page against the linked sources on 10 December 2026. The example is hypothetical and no live SAP landscape was tested. Supported protocols, authentication options, connectivity components, version-specific features, and operational recommendations change over time. Verify the current SAP BTP Connectivity documentation and the exact consumer, protocol, and backend used in the target landscape before turning this overview into a production design.
+
+
+
+    Article details
+
+      ProcessSystem integration
+      SAP areaCloud Connector
+
+
+
+
+
+    Related pages
+
+      SAP Integration Suite — compare cloud connectivity with the Edge runtime.
+      Cloud Integration monitoring — find runtime evidence for a failing integration.
+      Integration error handling — assess recovery and retry safety.
+
+==================================================
+
 PAGE: SAP Cloud Integration Monitoring and Correlation
 URL: https://dkharlanau.github.io/atlas/sap/integration-monitoring/
 SECTION: sap
@@ -7344,4 +7436,4 @@ Home
 
 ==================================================
 
-END OF MANIFEST — 66 verified pages included
+END OF MANIFEST — 67 verified pages included
