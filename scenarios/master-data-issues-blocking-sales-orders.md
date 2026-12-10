@@ -64,7 +64,7 @@ last_modified_at: 2026-12-03
     <ul>
       <li><strong>XD03 / VD03</strong> — display customer master; check general data, sales area data, company code data.</li>
       <li><strong>VA01 / VA02 / VA05</strong> — sales order creation, change, and list.</li>
-      <li><strong>V.26</strong> — incompletion log for sales documents.</li>
+      <li><strong>V.02</strong> — list of incomplete sales orders, where available; inspect the affected order's own incompletion details.</li>
       <li><strong>OVA2</strong> — incompletion procedure configuration.</li>
       <li><strong>VL01N / VF01</strong> — delivery and billing creation.</li>
     </ul>
@@ -76,7 +76,7 @@ last_modified_at: 2026-12-03
       <li><strong>Missing Incoterms or payment terms</strong> — check the incompletion log and the status group for the affected field.</li>
       <li><strong>Tax classification missing</strong> — prevents automatic tax determination in pricing.</li>
       <li><strong>Replication lag</strong> — an approved source change has reached the target BP but the required sales-area segment is still missing.</li>
-      <li><strong>Incompletion procedure mismatch</strong> — the procedure assigned to the sales document type requires fields that are not maintained for this customer.</li>
+      <li><strong>Incompletion procedure mismatch</strong> — the assigned incompletion procedure requires document fields that have not been populated; their origin and effect depend on configuration.</li>
     </ul>
 
     <h2>Cost drivers</h2>
@@ -91,25 +91,25 @@ last_modified_at: 2026-12-03
     <ul>
       <li><strong>Customer not extended to sales area</strong> — common after MDG replication or company code rollout.</li>
       <li><strong>Incompletion procedure too strict</strong> — configuration requires fields that are not business-critical for the order type.</li>
-      <li><strong>Replication timing gap</strong> — BP/customer master replicates general data before sales area data; orders created in the gap fail.</li>
+      <li><strong>Replication timing gap</strong> — General and sales-area data may arrive or be processed separately in a particular integration; verify the actual messages and target state before concluding that a timing gap occurred.</li>
       <li><strong>Data quality rules not enforced at entry</strong> — missing fields are allowed during customer creation and only caught at order time.</li>
     </ul>
 
     <h2>Diagnostic workflow</h2>
     <p>A first-pass diagnostic structure for a blocked sales order:</p>
     <ol>
-      <li>Check the incompletion log (V.26) for the specific missing fields.</li>
+      <li>Inspect the affected order's incompletion details for the specific missing fields; V.02 can list incomplete sales orders where available.</li>
       <li>Display the customer master (XD03) and verify sales area, shipping, billing, and tax data.</li>
       <li>Check if the customer was recently created or changed; review MDG change request status if applicable.</li>
       <li>Verify incompletion procedure (OVA2) for the sales document type — are the required fields reasonable?</li>
       <li>If replication is involved, check IDoc status or MDG replication monitor for failed or pending messages.</li>
-      <li>Document the gap and decide: fix the customer master, relax the incompletion procedure, or improve data quality rules at entry.</li>
+      <li>Document the gap and identify whether the issue is master data, document data, replication, or configuration, and have the responsible business owner approve any change.</li>
     </ol>
 
     <h2>Solution patterns</h2>
     <ul>
       <li><strong>Enforce completeness at customer creation</strong> — use MDG data quality rules or user exits to prevent saving without critical sales area fields.</li>
-      <li><strong>Align incompletion procedure with business reality</strong> — remove non-critical fields from mandatory incompletion checks for high-volume order types.</li>
+      <li><strong>Align incompletion procedure with business reality</strong> — review the business purpose and downstream risk of each required field before an authorized configuration change.</li>
       <li><strong>Monitor replication lag</strong> — alert when a BP replicates general data but sales area data is pending beyond a threshold.</li>
       <li><strong>Proactive master data health checks</strong> — periodic reports on customers missing shipping point, payment terms, or tax classification.</li>
     </ul>
@@ -128,12 +128,13 @@ last_modified_at: 2026-12-03
 
     <h2>Public references</h2>
     <ul>
-      <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/4fe295638ca24e96a7bb7f6a7387c9a7/4e7ff764b5d910bbe10000000a42189b.html">SAP Help — Customer Master</a> — official documentation on customer master data structure.</li>
-      <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/4fe295638ca24e96a7bb7f6a7387c9a7/4e7ff764b5d910bbe10000000a42189b.html">SAP Help — Incompletion Procedures</a> — configuration of incompletion logs for sales documents.</li>
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/25a41481f62e469ba0e61015a0d39d20/776fbd534f22b44ce10000000a174cb4.html">SAP Help — Business Partner Master Data Structure</a>.</li>
+      <li><a href="https://help.sap.com/docs/BPI/ac0c8ce412284734b40a43e432b47172/92a0e8e39a3140348aaad0b4234a0737.html">SAP Help — Missing Fields in Incomplete Sales Document Items</a>.</li>
+      <li><a href="https://help.sap.com/docs/SAP_ERP_SPV/3d9b4e6529de433bac82328613bca800/e466b65334e6b54ce10000000a174cb4.html">SAP Help — Displaying Incompletion Status</a>.</li>
     </ul>
 
     <h2>Verification status and limitations</h2>
-    <p>This scenario is a structured working hypothesis based on operational patterns observed in SAP AMS support. Specific cost figures, transaction behavior, and configuration details vary by SAP release, industry solution, and custom enhancement. Validate in your own landscape and official SAP documentation before acting on diagnostic recommendations.</p>
+    <p>This scenario is a working hypothesis; the example is hypothetical and has not been validated in a live SAP system. Specific cost figures, transaction behavior, and configuration details vary by SAP release, industry solution, and custom enhancement. Validate in your own landscape and official SAP documentation before acting on diagnostic recommendations.</p>
   </div>
 
   <aside class="atlas-meta-panel atlas-record">

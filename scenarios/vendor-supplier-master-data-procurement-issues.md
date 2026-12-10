@@ -53,7 +53,7 @@ sitemap: false
     <h2>Typical symptoms</h2>
     <ul>
       <li>Purchase order creation fails with "Vendor <number> not created in purchasing organization."</li>
-      <li>Goods receipt posting fails because the vendor is not assigned to the plant or storage location.</li>
+      <li>Goods receipt posting fails; inspect the actual message, purchase order, plant, storage location and material settings rather than assuming a supplier assignment caused it.</li>
       <li>Invoice verification blocks with "Tax code cannot be determined" or "Payment terms missing."</li>
       <li>Payment run excludes the vendor because bank details or payment method are not maintained.</li>
       <li>Source determination (ME01 / ME11) cannot find a valid vendor for the material and plant.</li>
@@ -72,9 +72,9 @@ sitemap: false
 
     <h2>Master data / configuration / integration touchpoints</h2>
     <ul>
-      <li><strong>Missing purchasing organization data</strong> — vendor not extended to the purchasing organization or plant required by the PO.</li>
+      <li><strong>Missing purchasing organization data</strong> — supplier purchasing data is not maintained for the purchasing organization used by the purchase order.</li>
       <li><strong>Missing company code data</strong> — payment terms, tax codes, or reconciliation account not maintained.</li>
-      <li><strong>Missing bank details</strong> — prevents automatic payment processing in the payment run.</li>
+      <li><strong>Missing bank details</strong> — can prevent a payment method from being used, depending on the configured payment method and required data.</li>
       <li><strong>Missing tax classification</strong> — blocks automatic tax determination in invoice verification.</li>
       <li><strong>Source determination gaps</strong> — no info record, contract, or source list links the material and vendor to the plant.</li>
       <li><strong>Replication lag</strong> — vendor created in MDG or an external system has not yet replicated to the S/4 purchasing organization.</li>
@@ -134,12 +134,12 @@ sitemap: false
 
     <h2>Public references</h2>
     <ul>
-      <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/4fe295638ca24e96a7bb7f6a7387c9a7/4e7ff764b5d910bbe10000000a42189b.html">SAP Help — Vendor Master</a> — official documentation on vendor master data structure.</li>
-      <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/4fe295638ca24e96a7bb7f6a7387c9a7/4e7ff764b5d910bbe10000000a42189b.html">SAP Help — Purchasing</a> — procurement process and PO creation documentation.</li>
+      <li><a href="https://help.sap.com/docs/s4hana-best-practices/create-supplier-master-bne-56ccaf9fbaf5bc19a4cd462421191488/required-organizational-units">SAP Help — Required Organizational Units for Supplier Master Data</a>.</li>
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/25a41481f62e469ba0e61015a0d39d20/776fbd534f22b44ce10000000a174cb4.html">SAP Help — Business Partner Master Data Structure</a>.</li>
     </ul>
 
     <h2>Verification status and limitations</h2>
-    <p>This scenario is a structured working hypothesis based on operational patterns observed in SAP AMS support. Specific cost figures, transaction behavior, and configuration details vary by SAP release, industry solution, and custom enhancement. Validate in your own landscape and official SAP documentation before acting on diagnostic recommendations.</p>
+    <p>This scenario is a working hypothesis; no live SAP procurement system was tested. Specific cost figures, transaction behavior, and configuration details vary by SAP release, industry solution, and custom enhancement. Validate in your own landscape and official SAP documentation before acting on diagnostic recommendations.</p>
   </div>
 
   <aside class="atlas-meta-panel atlas-record">
