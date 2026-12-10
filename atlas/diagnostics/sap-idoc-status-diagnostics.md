@@ -1,13 +1,18 @@
 ---
 layout: default
-title: "SAP IDoc Status Codes: 03, 51, 53, 56 and 64"
+search_intent: "What does each inbound or outbound IDoc status mean and what should I check next?"
+title: "SAP IDoc status codes 02, 03, 30, 51, 53, 56, 64, 68 and 75"
 breadcrumb_label: SAP IDoc Status Diagnostics
 source_links:
+  - title: IDoc records and status codes
+    url: https://help.sap.com/docs/SUPPORT_CONTENT/abap/3353524012.html
+  - title: Scheduling collected IDocs
+    url: https://help.sap.com/docs/ABAP_PLATFORM_NEW/8f3819b0c24149b5959ab31070b64058/4ab8e65abe183199e10000000a421937.html
   - title: SAP inbound IDoc status records
     url: https://help.sap.com/docs/SUPPORT_CONTENT/abapconn/3354079745.html
   - title: SAP IDocs that remain in status 64
     url: https://help.sap.com/docs/SUPPORT_CONTENT/techtsg/3362709543.html
-description: A source-backed SAP IDoc guide for statuses 51, 53, 56, 64, 75, 02, and 03, with safe checks before reprocessing.
+description: "Check inbound and outbound IDoc status in WE02 or WE05. See when to look at dispatch, background processing, the receiver or BD87."
 permalink: /atlas/diagnostics/sap-idoc-status-diagnostics/
 last_modified_at: 2026-11-17
 content_updated_at: 2026-12-10
@@ -69,17 +74,17 @@ level: 2
   <header class="note-header">
     <p class="eyebrow">Atlas Diagnostic</p>
     <h1>SAP IDoc status codes</h1>
-    <p class="note-subtitle">A status-led workflow for locating an IDoc failure without confusing transport success with application success.</p>
+    <p class="note-subtitle">Check the direction first. A sender can show status 03 while its receiver still has an application error.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
   <div class="note-body">
     {% include article-visual.html %}
-    <h2>Core idea</h2>
-    <p>An IDoc status is a checkpoint in either the inbound or outbound flow. It does not, by itself, prove that the intended business document exists in the receiving application. Start with direction and full status history, use the current status to select the next monitor, and reprocess only after the underlying cause is understood.</p>
+    <h2>How to check an IDoc status in SAP</h2>
+    <p>In <code>WE02</code> or <code>WE05</code>, enter the IDoc number or narrow the selection by partner, message type and time. Open the control record and check the direction. <strong>1 is outbound and 2 is inbound.</strong> Expand the status records and read the full message for the first error as well as the latest status.</p>
+    <p>For a sender and receiver pair, match the business reference, partners and timestamps. The systems can assign different IDoc numbers. Try the <a href="#status-handover">handover exercise</a> if the two teams report different results.</p>
 
-    <h2>What the common IDoc statuses mean</h2>
-    <p>For example, outbound status 03 records a port handoff. Inbound status 53 records application posting. They describe different directions. Neither status alone establishes that two messages refer to the same business event. Use the <a href="#status-handover">handover exercise</a> to test the distinction.</p>
+    <h2>Inbound and outbound IDoc status codes</h2>
     <table>
       <thead>
         <tr><th>Status</th><th>Direction and meaning</th><th>First evidence to check</th></tr>
@@ -89,35 +94,26 @@ level: 2
         <tr><td>53</td><td>Inbound: application document was posted.</td><td>Open the referenced business object and review status history if the expected result still appears missing.</td></tr>
         <tr><td>56</td><td>Inbound: IDoc was added with errors, often during partner or profile checks.</td><td>Read the exact status message, then check the partner profile and control-record values.</td></tr>
         <tr><td>64</td><td>Inbound: IDoc is ready to be passed to the application.</td><td>Check the WE20 processing mode and, for background processing, the RBDAPP01 job, variant, and authorization in SM37.</td></tr>
+        <tr><td>68</td><td>Inbound processing ended with an error and no further processing is planned.</td><td>Read the earlier error and find out why processing stopped. Check for a replacement document before considering recovery.</td></tr>
         <tr><td>75</td><td>Inbound: IDoc is in an inbound qRFC queue.</td><td>Inspect the related inbound queue in SMQ2 before treating it as an IDoc control-record problem.</td></tr>
+        <tr><td>30</td><td>Outbound IDoc ready for dispatch.</td><td>For collected IDocs, <a href="/atlas/diagnostics/sap-outbound-processing-diagnostics/">check the WE20 output mode and RSEOUT00 selection</a> against the dispatch window.</td></tr>
         <tr><td>02</td><td>Outbound: error while passing data to the port.</td><td>Check the port, RFC destination, connection, and status message.</td></tr>
         <tr><td>03</td><td>Outbound: data was passed to the port successfully.</td><td>If the receiver has no message, use the TID and SM58 or the relevant downstream monitor; status 03 is not receiver-side posting confirmation.</td></tr>
       </tbody>
     </table>
 
-    <h2>Common symptoms</h2>
-    <ul>
-      <li>IDoc stuck in status 64 and not processed.</li>
-      <li>IDoc in status 51 with application error text that is not immediately clear.</li>
-      <li>IDoc in status 56 after a partner or profile check fails.</li>
-      <li>Inbound IDoc in status 53 while a user cannot find the expected business result; inspect the referenced object before concluding that posting failed.</li>
-      <li>Outbound IDoc in status 03 but the partner reports it never arrived.</li>
-    </ul>
+    <h2>Why 30 and 64 can both look stuck</h2>
+    <p>Both can be ordinary waiting states. For 30 the sender still needs to dispatch the IDoc. For 64 the receiver already has it and application processing is pending. If background processing is configured, compare the relevant <a href="/atlas/diagnostics/sap-background-job-diagnostics/">SM37 run, step and selection</a> with the IDoc creation time. A completed job that selected another partner tells you little about this record.</p>
 
-    <h2>Likely causes</h2>
-    <ul>
-      <li><strong>Application or data failure:</strong> status 51 points to inbound application posting, so the detailed status message is more useful than the numeric code alone.</li>
-      <li><strong>Partner or profile mismatch:</strong> status 56 can result when the inbound partner, message type, or process code cannot be resolved as configured.</li>
-      <li><strong>Processing backlog:</strong> status 64 can remain when background collection is configured but RBDAPP01 is missing, delayed, incorrectly filtered, or unauthorized.</li>
-      <li><strong>Queued inbound processing:</strong> status 75 means the IDoc is waiting in an inbound qRFC path; the blocking evidence is normally in SMQ2.</li>
-      <li><strong>Outbound transport failure:</strong> status 02 points to the port or its underlying technical connection. Status 03 means the port handoff succeeded, not that the receiver posted the business object.</li>
-    </ul>
+    <h2>Can I reprocess a status 51 IDoc in BD87?</h2>
+    <p>First read the application error and check for an existing business document. For example, if the message reports a missing customer sales area, confirm which sales area the order requires and whether that extension now exists. For an eligible IDoc, the responsible operator can then use BD87 under the local recovery procedure. Verify the new status and the document reference before processing more records.</p>
+    <p>If WE02 shows the failed IDoc and the AIF search is empty, <a href="/atlas/diagnostics/idoc-aif-integration-diagnostics/">check the AIF assignment and processing role</a>. A second copy from the sender can make the original error harder to trace.</p>
 
     <h2>Where to check in SAP</h2>
     <ul>
       <li>WE02 / WE05 — IDoc list and detailed display with status history.</li>
       <li>BD87 — status monitoring and controlled reprocessing where applicable.</li>
-      <li>SM58 — tRFC error log if the IDoc uses RFC.</li>
+      <li>SM58 — check the sending system when the route uses tRFC.</li>
       <li>SMQ1 / SMQ2 — qRFC queues if queued RFC is involved.</li>
       <li>SLG1 — application log for detailed error messages.</li>
     </ul>
@@ -142,15 +138,6 @@ level: 2
       <li>Confirm the business result before closing the incident: document number, application log, receiver acknowledgement, or another system-specific proof.</li>
     </ol>
 
-    <h2>Typical fixes or next actions</h2>
-    <ul>
-      <li>Reprocess the IDoc with BD87 after correcting the underlying master data or configuration issue.</li>
-      <li>Correct the RBDAPP01 schedule, variant, or authorization when background processing is configured and status 64 accumulates.</li>
-      <li>Correct the partner profile or port configuration if the IDoc fails at the profile layer.</li>
-      <li>Resolve the first failed qRFC unit before retrying an IDoc that remains in status 75.</li>
-      <li>If a resend is required, agree the replacement scope, correlation keys, original outcome and duplicate handling with the source and application owners first.</li>
-    </ul>
-
     <h2>What to capture first</h2>
     <p>Before routing the issue, capture the IDoc number, direction, message type, sender and receiver partner, timestamps, current status, full status history, and exact error text. Record whether the failure is isolated or part of a backlog. For status 03, include the transaction ID when available; for status 53, include the referenced application document.</p>
 
@@ -172,6 +159,10 @@ level: 2
 
     <h2>Official references</h2>
     <ul>
+      <li><a href="https://help.sap.com/docs/SUPPORT_CONTENT/sapclass/3363506673.html">IDoc direction and status ranges</a></li>
+      <li><a href="https://help.sap.com/docs/SUPPORT_CONTENT/abap/3353524012.html">IDoc records and status codes</a></li>
+      <li><a href="https://help.sap.com/docs/ABAP_PLATFORM_NEW/8f3819b0c24149b5959ab31070b64058/4ab8e65abe183199e10000000a421937.html">Scheduling IDoc transfer to the communication layer</a></li>
+      <li><a href="https://help.sap.com/docs/SUPPORT_CONTENT/abap/3353526603.html">IDoc reprocessing in BD87</a></li>
       <li><a href="https://help.sap.com/docs/SUPPORT_CONTENT/abapconn/3354079745.html">SAP: inbound data flow in ALE and inbound IDoc status records</a></li>
       <li><a href="https://support.sap.com/en/alm/solution-manager/expert-portal/monitoring-of-integration-scenarios/idoc-channel.html">SAP: IDoc Channel monitoring guidance</a></li>
       <li><a href="https://help.sap.com/docs/SUPPORT_CONTENT/techtsg/3362710617.html">SAP: ALE troubleshooting guide</a></li>
@@ -193,18 +184,18 @@ level: 2
     <p><strong>Sources.</strong> <a href="https://help.sap.com/docs/SUPPORT_CONTENT/abapconn/3354079745.html">SAP inbound IDoc status records</a>, <a href="https://support.sap.com/en/alm/solution-manager/expert-portal/monitoring-of-integration-scenarios/idoc-channel.html">SAP IDoc Channel monitoring guidance</a>, and the <a href="https://help.sap.com/docs/SUPPORT_CONTENT/techtsg/3362710617.html">SAP ALE troubleshooting guide</a>.</p>
     <p><strong>Date checked.</strong> 2026-08-11</p>
     <p><strong>Confidence.</strong> high for standard status meanings; medium for landscape-specific routing and custom status handling.</p>
-    <p><strong>Related reading.</strong> <a href="/atlas/diagnostics/idoc-aif-integration-diagnostics/">idoc aif integration diagnostics</a></p>
+    <p><strong>Related reading.</strong> <a href="/atlas/diagnostics/idoc-aif-integration-diagnostics/">IDoc monitoring in AIF</a></p>
     <p><strong>Practical implication.</strong> Treat the latest status as a processing checkpoint, then confirm the direction, full status history, and business outcome before retrying the IDoc.</p>
     </details>
   </aside>
 
   <section class="atlas-related">
     <h2>Practise with an incident</h2>
-    <p>Use the <a href="/datasets/incident-lab/#idoc-status-51">synthetic Incident Lab cases</a> to practise identifying missing evidence, ownership and approval boundaries. Open the <a href="/agent-tools/incident-lab/#idoc-status-51-vendor-master">matching browser exercise</a> to compare your reasoning with the case notes. The exercise is a review candidate.</p>
+    <p>In the <a href="/datasets/incident-lab/#idoc-status-51">synthetic case</a>, a vendor change is missing after status 51. Decide which application details you need before using BD87. Compare your answer with the <a href="/agent-tools/incident-lab/#idoc-status-51-vendor-master">draft browser exercise</a>.</p>
 
     <h2>Related Atlas Pages</h2>
     <ul>
-      <li><a href="/atlas/diagnostics/idoc-aif-integration-diagnostics/">Idoc Aif Integration Diagnostics</a></li>
+      <li><a href="/atlas/diagnostics/idoc-aif-integration-diagnostics/">Why WE02 and AIF can show different results</a></li>
       <li><a href="/atlas/diagnostics/sap-inbound-processing-diagnostics/">SAP Inbound Processing Diagnostics</a></li>
       <li><a href="/atlas/diagnostics/sap-outbound-processing-diagnostics/">SAP Outbound Processing Diagnostics</a></li>
     </ul>

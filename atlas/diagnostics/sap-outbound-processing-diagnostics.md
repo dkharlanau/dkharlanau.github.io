@@ -1,9 +1,20 @@
 ---
 layout: default
-title: SAP Outbound Processing Diagnostics
-description: A conservative diagnostic frame for outbound IDoc and ALE processing
-  issues in SAP.
+review_method: agent_editorial_review
+content_updated_at: 2026-12-10
+search_intent: "How do I check why SAP did not dispatch a collected outbound IDoc in status 30?"
+title: "Outbound IDoc stuck in status 30 or missing after 03?"
+description: "Check WE20 and the RSEOUT00 job for collected outbound IDocs. After status 03, trace the port handoff to the actual receiver before resending."
 permalink: /atlas/diagnostics/sap-outbound-processing-diagnostics/
+source_links:
+  - title: "IDoc direction and status ranges"
+    url: https://help.sap.com/docs/SUPPORT_CONTENT/sapclass/3363506673.html
+  - title: "Scheduling IDoc transfer to the communication layer"
+    url: https://help.sap.com/docs/ABAP_PLATFORM_NEW/8f3819b0c24149b5959ab31070b64058/4ab8e65abe183199e10000000a421937.html
+  - title: "IDoc records and status codes"
+    url: https://help.sap.com/docs/SUPPORT_CONTENT/abap/3353524012.html
+  - title: "Checking an IDoc transfer by tRFC"
+    url: https://help.sap.com/docs/ABAP_PLATFORM_NEW/8f3819b0c24149b5959ab31070b64058/4ab7bfd56dbe6d8be10000000a42189c.html
 atlas_section: diagnostics
 domain: SAP AMS
 subdomain: Integration and interfaces
@@ -12,7 +23,7 @@ sap_area: IDoc / ALE / outbound
 business_process: Integration
 status: reviewed
 verified: true
-last_reviewed: '2026-06-13'
+last_reviewed: 2026-12-10
 author: Dzmitryi Kharlanau
 tags:
 - integration
@@ -20,13 +31,15 @@ tags:
 - diagnostics
 - outbound
 related:
-- /atlas/diagnostics/idoc-aif-integration-diagnostics/
-- /atlas/diagnostics/sap-idoc-status-diagnostics/
-- /atlas/diagnostics/sap-output-message-control-diagnostics/
+  - /atlas/diagnostics/sap-idoc-status-diagnostics/
+  - /atlas/diagnostics/sap-background-job-diagnostics/
+  - /atlas/diagnostics/sap-qrfc-trfc-diagnostics/
+  - /atlas/diagnostics/sap-btp-cloud-integration-diagnostics/
+  - /atlas/diagnostics/sap-inbound-processing-diagnostics/
 robots: index,follow
 sitemap: true
 level: 2
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-10
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -40,95 +53,30 @@ last_modified_at: 2026-12-03
 <article class="section note-detail atlas-page">
   <header class="note-header">
     <p class="eyebrow">Atlas Diagnostic</p>
-    <h1>SAP outbound processing diagnostics</h1>
-    <p class="note-subtitle">A first-pass structure for finding why an outbound message was not created, not sent, or arrived corrupted at the partner.</p>
+    <h1>Outbound IDoc stuck in status 30 or missing after 03?</h1>
+    <p class="note-subtitle">Your next check depends on whether the sender created the IDoc, collected it for dispatch or already handed it to the port.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
   <div class="note-body">
-    <h2>Core idea</h2>
-    <p>Outbound processing is the path from a SAP business document to an external system. When an expected outbound message is missing, stuck in the system, or arrives corrupted at the partner, the support goal is to trace the path from document creation through output determination, IDoc generation, and transmission to identify where it failed.</p>
-    <p>Suppose a delivery was saved and the warehouse sees no picking request. Take its outbound reference through dispatch, receipt and the expected warehouse document. Record the first missing handover. <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/9832125c23154a179bfa1784cdc9577a/4faf5b22635e42f5e10000000a421937.html">Generation of Warehouse Request of Outbound Delivery Order Type</a>.</p>
+    <p>In the sending SAP system, search <code>WE02</code> or <code>WE05</code> with direction 1 (outbound), receiver, message type and the relevant date range. Direction 2 selects inbound messages. Read the status history of the matching record. In this flow, <strong>30</strong> means ready for dispatch and <strong>03</strong> records the handoff to the port.</p>
+    <h2>Why was no outbound IDoc created?</h2>
+    <p>Check the source document and the event expected to create the message. For classic Message Control, inspect the output record and processing log. Other applications may use change pointers, a scheduled extract or a different output framework. Use the <a href="/atlas/diagnostics/sap-ale-distribution-model-diagnostics/">ALE distribution model</a> when it determines the receivers. When the problem occurs before IDoc creation, a dispatch job has nothing to send.</p>
+    <h2>Status 30 and the collection window</h2>
+    <p>Open the outbound parameters in <code>WE20</code> for this receiver and message type. When the partner profile collects IDocs, <code>RSEOUT00</code> normally dispatches the selected records later. Compare the creation time with the next eligible <a href="/atlas/diagnostics/sap-background-job-diagnostics/">SM37 job run and variant</a>. Check whether that run actually selected the partner and message type.</p>
+    <p><strong>Synthetic example.</strong> A collection runs at 14:00 and 14:15. An IDoc created at 14:02 is still at 30 at 14:07. That fits the schedule. At 14:20 the same observation deserves a closer look. Did the 14:15 run start, and did its selection include this partner? If the profile specifies immediate transfer, investigate that processing path instead of assuming a scheduled delay.</p>
+    <h2>Status 03 and an empty receiver search</h2>
+    <p>Check which port and route the sender used. For tRFC, take the transaction ID from the status details where available and check <a href="/atlas/diagnostics/sap-qrfc-trfc-diagnostics/">SM58 in the sending system</a>. For a middleware route, follow the <a href="/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/">receiver step in the processing log</a>. A successful port handoff alone cannot confirm the order was posted.</p>
+    <p>Ask the receiver to <a href="/atlas/diagnostics/sap-inbound-processing-diagnostics/">search inbound records</a> using the partner pair, business reference and time window. The receiver can assign its own IDoc number. If it already has the message, follow its <a href="/atlas/diagnostics/sap-idoc-status-diagnostics/">inbound status</a> and application result. Reduce the risk of a duplicate by reconciling previous attempts and agreeing how the receiver will recognize a resend.</p>
 
-    <h2>Common symptoms</h2>
+    <h2>SAP documentation</h2>
     <ul>
-      <li>Business document was created but no outbound IDoc was generated.</li>
-      <li>Outbound IDoc exists but is stuck in status 30 or 03.</li>
-      <li>Partner reports receiving the message but the data is wrong or incomplete.</li>
-      <li>Multiple outbound IDocs were generated for the same business document.</li>
-      <li>Outbound processing is slow and messages accumulate.</li>
+      <li><a href="https://help.sap.com/docs/SUPPORT_CONTENT/sapclass/3363506673.html">IDoc direction and status ranges</a></li>
+      <li><a href="https://help.sap.com/docs/ABAP_PLATFORM_NEW/8f3819b0c24149b5959ab31070b64058/4ab8e65abe183199e10000000a421937.html">Scheduling IDoc transfer to the communication layer</a></li>
+      <li><a href="https://help.sap.com/docs/SUPPORT_CONTENT/abap/3353524012.html">IDoc records and status codes</a></li>
+      <li><a href="https://help.sap.com/docs/ABAP_PLATFORM_NEW/8f3819b0c24149b5959ab31070b64058/4ab7bfd56dbe6d8be10000000a42189c.html">Checking an IDoc transfer by tRFC</a></li>
     </ul>
-
-    <h2>Likely causes</h2>
-    <ul>
-      <li><strong>Output not determined:</strong> the output condition technique did not trigger the outbound message for this document.</li>
-      <li><strong>Partner profile missing:</strong> the receiver partner or message type is not configured in the outbound partner profile.</li>
-      <li><strong>IDoc generation error:</strong> the IDoc was created but failed during segment population due to missing master data.</li>
-      <li><strong>Transmission failure:</strong> the IDoc was generated but the RFC destination or port is unreachable.</li>
-      <li><strong>Duplicate trigger:</strong> the output was triggered multiple times due to document changes or custom logic.</li>
-    </ul>
-
-    <h2>Where to check in SAP</h2>
-    <ul>
-      <li>WE02 / WE05 — IDoc list filtered by direction 2 (outbound) and partner.</li>
-      <li>NAST — output messages for the business document.</li>
-      <li>WE20 — partner profile outbound parameters.</li>
-      <li>SM59 — RFC destination test.</li>
-      <li>SMQ1 — outbound qRFC queue status.</li>
-    </ul>
-
-    <h2>Key tables / transactions / objects</h2>
-    <ul>
-      <li><strong>EDIDC / EDIDS</strong> — IDoc control and status.</li>
-      <li><strong>NAST</strong> — output messages.</li>
-      <li><strong>TRFCQOUT</strong> — outbound qRFC queue.</li>
-    </ul>
-
-    <h2>Diagnostic workflow</h2>
-    <ol>
-      <li>Identify the business document and the expected outbound message type and partner.</li>
-      <li>Check NAST or the document output screen to see if the output was determined.</li>
-      <li>If output was determined, check WE02 for the generated IDoc and its status.</li>
-      <li>For status 30, check the partner profile (WE20) and RFC destination (SM59).</li>
-      <li>For status 03, confirm with the partner whether the message was received.</li>
-      <li>If the IDoc data is wrong, check the IDoc segments against the business document data.</li>
-    </ol>
-
-    <h2>Typical fixes or next actions</h2>
-    <ul>
-      <li>Create or update the output condition record if the output was not determined.</li>
-      <li>Update the outbound partner profile to include the message type and receiver.</li>
-      <li>Fix master data gaps that cause segment population errors.</li>
-      <li>Fix the RFC destination or port configuration if transmission fails.</li>
-      <li>Investigate duplicate triggers and adjust the change relevance or custom logic.</li>
-    </ul>
-
-    <h2>Support takeaway</h2>
-    <p>Outbound issues are usually output determination, partner profile, or transmission problems. A useful ticket should include: business document number, message type, partner, IDoc number if it exists, expected versus actual status, and any error text from NAST, WE02, or SM59.</p>
-
-    <h2>Boundaries and non-goals</h2>
-    <p>This page is a diagnostic frame, not an outbound processing configuration guide. It does not cover output determination design, IDoc segment mapping, or port configuration. It does not replace SAP's IDoc documentation.</p>
-
-    <p class="disclaimer">This is not official SAP documentation and not a replacement for system-specific analysis.</p>
   </div>
-
-  <aside class="atlas-meta-panel atlas-record">
-    <details class="atlas-record-info"><summary>Article details</summary>
-    <dl>
-      <div><dt>Process</dt><dd>Integration</dd></div>
-      <div><dt>SAP area</dt><dd>IDoc / ALE / outbound</dd></div>
-    </dl>
-    </details>
-  </aside>
-
-  <section class="atlas-related">
-    <h2>Related Atlas Pages</h2>
-    <ul>
-      <li><a href="/atlas/diagnostics/idoc-aif-integration-diagnostics/">Idoc Aif Integration Diagnostics</a></li>
-      <li><a href="/atlas/diagnostics/sap-idoc-status-diagnostics/">SAP Idoc Status Diagnostics</a></li>
-      <li><a href="/atlas/diagnostics/sap-output-message-control-diagnostics/">SAP Output Message Control Diagnostics</a></li>
-    </ul>
-  </section>
 
   {% include atlas/author-block.html %}
   {% include atlas/disclaimer.html %}

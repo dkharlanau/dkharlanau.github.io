@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 256,
+  "count": 266,
   "collections": [
     "_blog",
     "atlas",
@@ -93,8 +93,8 @@
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
           "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/diagnostics/sap-idoc-diagnostics/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -135,8 +135,8 @@
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
           "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/diagnostics/sap-idoc-diagnostics/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -219,8 +219,8 @@
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
           "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/diagnostics/sap-idoc-diagnostics/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -306,8 +306,8 @@
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
           "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/diagnostics/sap-idoc-diagnostics/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -475,8 +475,8 @@
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
           "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/diagnostics/sap-idoc-diagnostics/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -518,8 +518,8 @@
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
           "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/diagnostics/sap-idoc-diagnostics/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -560,8 +560,8 @@
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
           "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/diagnostics/sap-idoc-diagnostics/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -603,8 +603,8 @@
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
           "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/diagnostics/sap-idoc-diagnostics/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -645,8 +645,8 @@
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
           "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/diagnostics/sap-idoc-diagnostics/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -687,8 +687,8 @@
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
           "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/diagnostics/sap-idoc-diagnostics/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -730,8 +730,8 @@
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
           "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/diagnostics/sap-idoc-diagnostics/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -898,8 +898,8 @@
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
           "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/diagnostics/sap-idoc-diagnostics/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -940,8 +940,8 @@
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/diagnostics/sap-application-log-diagnostics/",
           "/atlas/diagnostics/sap-authorization-diagnostics/",
-          "/atlas/diagnostics/sap-incident-triage-diagnostics/",
-          "/atlas/diagnostics/sap-transport-governance-diagnostics/"
+          "/atlas/diagnostics/sap-background-job-diagnostics/",
+          "/atlas/diagnostics/sap-incident-triage-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
         "cta_heading": "Related SAP operations material",
@@ -1027,8 +1027,8 @@
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
           "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/diagnostics/sap-idoc-diagnostics/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -1072,8 +1072,8 @@
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
           "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/diagnostics/sap-idoc-diagnostics/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -1115,8 +1115,8 @@
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
           "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/diagnostics/sap-idoc-diagnostics/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -1459,8 +1459,8 @@
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
           "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/diagnostics/sap-idoc-diagnostics/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -1501,8 +1501,8 @@
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
           "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/diagnostics/sap-idoc-diagnostics/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -1543,8 +1543,8 @@
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
           "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/diagnostics/sap-idoc-diagnostics/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -1586,8 +1586,8 @@
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
           "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/diagnostics/sap-idoc-diagnostics/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -1672,8 +1672,8 @@
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
           "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/diagnostics/sap-idoc-diagnostics/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -1713,8 +1713,8 @@
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
           "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/diagnostics/sap-idoc-diagnostics/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -1800,8 +1800,8 @@
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
           "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/diagnostics/sap-idoc-diagnostics/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -1842,8 +1842,8 @@
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/diagnostics/sap-application-log-diagnostics/",
           "/atlas/diagnostics/sap-authorization-diagnostics/",
-          "/atlas/diagnostics/sap-incident-triage-diagnostics/",
-          "/atlas/diagnostics/sap-transport-governance-diagnostics/"
+          "/atlas/diagnostics/sap-background-job-diagnostics/",
+          "/atlas/diagnostics/sap-incident-triage-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
         "cta_heading": "Related SAP operations material",
@@ -1885,8 +1885,8 @@
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
           "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/diagnostics/sap-idoc-diagnostics/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -1927,8 +1927,8 @@
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
           "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/diagnostics/sap-idoc-diagnostics/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -1969,8 +1969,8 @@
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
           "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/diagnostics/sap-idoc-diagnostics/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -2055,8 +2055,8 @@
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
           "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/diagnostics/sap-idoc-diagnostics/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -2097,8 +2097,8 @@
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/diagnostics/sap-application-log-diagnostics/",
           "/atlas/diagnostics/sap-authorization-diagnostics/",
-          "/atlas/diagnostics/sap-incident-triage-diagnostics/",
-          "/atlas/diagnostics/sap-transport-governance-diagnostics/"
+          "/atlas/diagnostics/sap-background-job-diagnostics/",
+          "/atlas/diagnostics/sap-incident-triage-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
         "cta_heading": "Related SAP operations material",
@@ -2649,8 +2649,8 @@
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-stock-exists-not-promisable/",
           "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/diagnostics/sap-idoc-diagnostics/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -2910,8 +2910,8 @@
           "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/diagnostics/sap-idoc-diagnostics/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -3083,6 +3083,51 @@
       ]
     },
     {
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+      "title": "Why an IDoc appears in WE02 but is missing from SAP AIF",
+      "description": "Check the AIF interface assignment, selection and runtime for an IDoc visible in WE02. Separate a missing monitor entry from a failed posting.",
+      "type": "atlas",
+      "section": "diagnostics",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "last_modified_at": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "diagnostics",
+        "integration",
+        "idoc",
+        "aif",
+        "sap-ams"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-integration",
+        "expertise": [
+          "SAP integration diagnostics",
+          "AIF and IDoc monitoring",
+          "interface ownership"
+        ],
+        "problems": [
+          "recurring interface failures",
+          "unclear incident ownership",
+          "insufficient operational visibility"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/diagnostics/sap-idoc-status-diagnostics/",
+          "/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/",
+          "/atlas/diagnostics/sap-inbound-processing-diagnostics/",
+          "/atlas/diagnostics/sap-interface-monitoring-diagnostics/",
+          "/atlas/concepts/order-to-cash/"
+        ],
+        "cta_variant": "integration-monitoring",
+        "cta_heading": "Related SAP integration material",
+        "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
+        "placement": "layout"
+      }
+    },
+    {
       "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
       "title": "SAP ALE Distribution Model Diagnostics",
       "description": "Diagnose ALE master-data distribution by separating distribution scope, change detection, IDoc creation, partner routing, and target processing.",
@@ -3114,11 +3159,11 @@
         ],
         "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
           "/atlas/diagnostics/sap-idoc-status-diagnostics/",
           "/atlas/diagnostics/sap-key-mapping-diagnostics/",
           "/atlas/concepts/order-to-cash/",
-          "/atlas/concepts/sap-atp-is-not-inventory/",
-          "/atlas/concepts/sap-transformation-recovery-framework/"
+          "/atlas/concepts/sap-atp-is-not-inventory/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -3160,10 +3205,10 @@
         "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/diagnostics/sap-interface-monitoring-diagnostics/",
+          "/atlas/diagnostics/sap-background-job-diagnostics/",
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/diagnostics/sap-authorization-diagnostics/",
-          "/atlas/diagnostics/sap-incident-triage-diagnostics/",
-          "/atlas/diagnostics/sap-transport-governance-diagnostics/"
+          "/atlas/diagnostics/sap-incident-triage-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
         "cta_heading": "Related SAP operations material",
@@ -3208,11 +3253,101 @@
           "/atlas/diagnostics/sap-customer-master-replication-diagnostics/",
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/diagnostics/sap-application-log-diagnostics/",
-          "/atlas/diagnostics/sap-incident-triage-diagnostics/"
+          "/atlas/diagnostics/sap-background-job-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
         "cta_heading": "Related SAP operations material",
         "cta_copy": "Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-background-job-diagnostics/",
+      "title": "SAP SM37 job status — Ready, Canceled or Finished?",
+      "description": "Read an SAP background job log in SM37. Identify a start delay, trace the failing step or explain why a finished job produced no documents.",
+      "type": "atlas",
+      "section": "diagnostics",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "last_modified_at": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "basis",
+        "background-jobs",
+        "sap-operations",
+        "diagnostics",
+        "system-monitoring"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-ams",
+        "expertise": [
+          "SAP AMS operations",
+          "incident diagnostics",
+          "operational knowledge"
+        ],
+        "problems": [
+          "recurring incidents",
+          "weak support ownership",
+          "knowledge loss during handover"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/diagnostics/sap-application-log-diagnostics/",
+          "/atlas/diagnostics/sap-short-dump-diagnostics/",
+          "/atlas/diagnostics/sap-lock-enqueue-diagnostics/",
+          "/atlas/diagnostics/sap-idoc-status-diagnostics/",
+          "/atlas/concepts/sap-ams-cost-reduction-framework/"
+        ],
+        "cta_variant": "ams-improvement",
+        "cta_heading": "Related SAP operations material",
+        "cta_copy": "Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/",
+      "title": "SAP Cloud Integration shows Completed. Where is the document?",
+      "description": "Use the message processing log in SAP Cloud Integration to follow one iFlow execution, match the receiver request and check for a missing or duplicate posting.",
+      "type": "atlas",
+      "section": "diagnostics",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "last_modified_at": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap-ams",
+        "btp",
+        "cloud-integration",
+        "cpi",
+        "integration"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-integration",
+        "expertise": [
+          "SAP integration diagnostics",
+          "AIF and IDoc monitoring",
+          "interface ownership"
+        ],
+        "problems": [
+          "recurring interface failures",
+          "unclear incident ownership",
+          "insufficient operational visibility"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-soap-diagnostics/",
+          "/atlas/diagnostics/sap-odata-service-diagnostics/",
+          "/atlas/diagnostics/sap-idoc-status-diagnostics/",
+          "/atlas/concepts/order-to-cash/"
+        ],
+        "cta_variant": "integration-monitoring",
+        "cta_heading": "Related SAP integration material",
+        "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
     },
@@ -3440,8 +3575,8 @@
     },
     {
       "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-idoc-status-diagnostics/",
-      "title": "SAP IDoc Status Codes: 03, 51, 53, 56 and 64",
-      "description": "A source-backed SAP IDoc guide for statuses 51, 53, 56, 64, 75, 02, and 03, with safe checks before reprocessing.",
+      "title": "SAP IDoc status codes 02, 03, 30, 51, 53, 56, 64, 68 and 75",
+      "description": "Check inbound and outbound IDoc status in WE02 or WE05. See when to look at dispatch, background processing, the receiver or BD87.",
       "type": "atlas",
       "section": "diagnostics",
       "status": "reviewed",
@@ -3470,11 +3605,11 @@
         ],
         "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
           "/atlas/diagnostics/sap-inbound-processing-diagnostics/",
           "/atlas/diagnostics/sap-outbound-processing-diagnostics/",
           "/atlas/diagnostics/sap-idoc-diagnostics/",
-          "/atlas/diagnostics/sap-qrfc-trfc-diagnostics/",
-          "/atlas/concepts/order-to-cash/"
+          "/atlas/diagnostics/sap-qrfc-trfc-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -3514,11 +3649,11 @@
         ],
         "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
           "/atlas/diagnostics/sap-idoc-status-diagnostics/",
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
-          "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
+          "/atlas/concepts/sap-transformation-recovery-framework/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -3560,14 +3695,58 @@
         "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/diagnostics/sap-application-log-diagnostics/",
+          "/atlas/diagnostics/sap-background-job-diagnostics/",
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/diagnostics/sap-authorization-diagnostics/",
-          "/atlas/diagnostics/sap-transport-governance-diagnostics/",
-          "/blog/sap-ams-is-not-a-ticket-factory-what-a-better-operating-model-looks-like/"
+          "/atlas/diagnostics/sap-short-dump-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
         "cta_heading": "Related SAP operations material",
         "cta_copy": "Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-integration-diagnostics-hub/",
+      "title": "Which SAP monitor should I open for a missing message?",
+      "description": "Choose a first check for an IDoc, queued RFC, SOAP request, OData call or SAP Cloud Integration flow. Trace the missing handoff with one business reference.",
+      "type": "atlas",
+      "section": "diagnostics",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "last_modified_at": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap-ams",
+        "integration",
+        "idoc",
+        "qrfc"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-integration",
+        "expertise": [
+          "SAP integration diagnostics",
+          "AIF and IDoc monitoring",
+          "interface ownership"
+        ],
+        "problems": [
+          "recurring interface failures",
+          "unclear incident ownership",
+          "insufficient operational visibility"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/diagnostics/sap-idoc-status-diagnostics/",
+          "/atlas/diagnostics/sap-qrfc-trfc-diagnostics/",
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/",
+          "/atlas/diagnostics/sap-soap-diagnostics/"
+        ],
+        "cta_variant": "integration-monitoring",
+        "cta_heading": "Related SAP integration material",
+        "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
     },
@@ -3606,8 +3785,8 @@
           "/atlas/diagnostics/sap-idoc-diagnostics/",
           "/atlas/diagnostics/sap-idoc-status-diagnostics/",
           "/atlas/diagnostics/sap-qrfc-trfc-diagnostics/",
-          "/atlas/concepts/order-to-cash/",
-          "/atlas/concepts/sap-atp-is-not-inventory/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/concepts/order-to-cash/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -3692,8 +3871,53 @@
         "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/diagnostics/sap-business-partner-replication-diagnostics/",
+          "/atlas/diagnostics/sap-mdg-to-s4-replication-diagnostics/",
           "/atlas/diagnostics/sap-vendor-master-replication-diagnostics/",
           "/atlas/diagnostics/sap-customer-master-replication-diagnostics/",
+          "/atlas/concepts/order-to-cash/"
+        ],
+        "cta_variant": "integration-monitoring",
+        "cta_heading": "Related SAP integration material",
+        "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-lock-enqueue-diagnostics/",
+      "title": "SAP SM12 lock entries — who still owns the lock?",
+      "description": "Match a locked SAP document to an SM12 entry, check active work and pending updates, and decide when an administrator should investigate a stale lock.",
+      "type": "atlas",
+      "section": "diagnostics",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "last_modified_at": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap-ams",
+        "enqueue",
+        "sm12",
+        "lock",
+        "diagnostics"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-integration",
+        "expertise": [
+          "SAP integration diagnostics",
+          "AIF and IDoc monitoring",
+          "interface ownership"
+        ],
+        "problems": [
+          "recurring interface failures",
+          "unclear incident ownership",
+          "insufficient operational visibility"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/diagnostics/sap-update-termination-diagnostics/",
+          "/atlas/diagnostics/sap-background-job-diagnostics/",
+          "/atlas/diagnostics/sap-application-log-diagnostics/",
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/"
         ],
@@ -3748,6 +3972,50 @@
       }
     },
     {
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-mdg-to-s4-replication-diagnostics/",
+      "title": "SAP MDG to S/4HANA — why did DRF skip one receiver?",
+      "description": "Compare DRFOUT selection, replication filters and DRFLOG entries for two receivers when an activated master-data change reaches only one S/4HANA system.",
+      "type": "atlas",
+      "section": "diagnostics",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "last_modified_at": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "master-data",
+        "sap-mdg",
+        "diagnostics",
+        "replication"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-master-data",
+        "expertise": [
+          "SAP master data",
+          "Business Partner and MDG",
+          "customer and supplier replication"
+        ],
+        "problems": [
+          "replication failures",
+          "data-quality drift",
+          "unclear ownership of master-data defects"
+        ],
+        "service_url": "/labs/enterprise-context/mdg/",
+        "evidence_urls": [
+          "/atlas/diagnostics/sap-business-partner-replication-diagnostics/",
+          "/atlas/diagnostics/sap-key-mapping-diagnostics/",
+          "/atlas/diagnostics/sap-soap-diagnostics/",
+          "/atlas/diagnostics/sap-cvi-synchronization-diagnostics/",
+          "/atlas/data-quality/master-data-governance-failure-modes/"
+        ],
+        "cta_variant": "master-data-replication",
+        "cta_heading": "Related SAP master-data material",
+        "cta_copy": "Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.",
+        "placement": "layout"
+      }
+    },
+    {
       "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-movement-types-diagnostics/",
       "title": "SAP Movement Types Diagnostics",
       "description": "A practical guide to diagnosing SAP movement-type issues by starting from the business event, reference document, stock effect, and accounting result.",
@@ -3792,15 +4060,58 @@
       }
     },
     {
-      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-outbound-processing-diagnostics/",
-      "title": "SAP Outbound Processing Diagnostics",
-      "description": "A conservative diagnostic frame for outbound IDoc and ALE processing issues in SAP.",
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-odata-service-diagnostics/",
+      "title": "SAP Gateway OData errors — which log should you open?",
+      "description": "Trace a failed OData operation from the HTTP response to /IWFND/ERROR_LOG and /IWBEP/ERROR_LOG, including an error inside a batch response.",
       "type": "atlas",
       "section": "diagnostics",
       "status": "reviewed",
       "verified": true,
-      "last_reviewed": "2026-06-13",
-      "last_modified_at": "2026-12-03",
+      "last_reviewed": "2026-12-10",
+      "last_modified_at": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "diagnostics",
+        "sap-ams",
+        "odata"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-integration",
+        "expertise": [
+          "SAP integration diagnostics",
+          "AIF and IDoc monitoring",
+          "interface ownership"
+        ],
+        "problems": [
+          "recurring interface failures",
+          "unclear incident ownership",
+          "insufficient operational visibility"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/diagnostics/sap-short-dump-diagnostics/",
+          "/atlas/diagnostics/sap-authorization-diagnostics/",
+          "/atlas/diagnostics/sap-application-log-diagnostics/",
+          "/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/",
+          "/atlas/concepts/order-to-cash/"
+        ],
+        "cta_variant": "integration-monitoring",
+        "cta_heading": "Related SAP integration material",
+        "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-outbound-processing-diagnostics/",
+      "title": "Outbound IDoc stuck in status 30 or missing after 03?",
+      "description": "Check WE20 and the RSEOUT00 job for collected outbound IDocs. After status 03, trace the port handoff to the actual receiver before resending.",
+      "type": "atlas",
+      "section": "diagnostics",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "last_modified_at": "2026-12-10",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "integration",
@@ -3824,10 +4135,10 @@
         "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/diagnostics/sap-idoc-status-diagnostics/",
-          "/atlas/concepts/order-to-cash/",
-          "/atlas/concepts/sap-atp-is-not-inventory/",
-          "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
+          "/atlas/diagnostics/sap-background-job-diagnostics/",
+          "/atlas/diagnostics/sap-qrfc-trfc-diagnostics/",
+          "/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/",
+          "/atlas/diagnostics/sap-inbound-processing-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -3926,7 +4237,7 @@
     {
       "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-qrfc-trfc-diagnostics/",
       "title": "SAP qRFC and tRFC Troubleshooting: SMQ1, SMQ2 and SM58",
-      "description": "A source-backed SAP qRFC and tRFC guide for blocked SMQ1, SMQ2, and SM58 entries, with safe recovery boundaries.",
+      "description": "Choose SMQ1, SMQ2 or SM58 for an SAP RFC delay. Check the first blocked unit, WAITUPDA, SYSFAIL and CPICERR before replaying work.",
       "type": "atlas",
       "section": "diagnostics",
       "status": "reviewed",
@@ -3955,11 +4266,11 @@
         ],
         "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
           "/atlas/diagnostics/sap-idoc-status-diagnostics/",
           "/atlas/diagnostics/sap-interface-monitoring-diagnostics/",
           "/atlas/concepts/order-to-cash/",
-          "/atlas/concepts/sap-atp-is-not-inventory/",
-          "/atlas/concepts/sap-transformation-recovery-framework/"
+          "/atlas/concepts/sap-atp-is-not-inventory/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -4049,6 +4360,96 @@
           "/atlas/diagnostics/sap-interface-monitoring-diagnostics/",
           "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
           "/atlas/concepts/order-to-cash/"
+        ],
+        "cta_variant": "integration-monitoring",
+        "cta_heading": "Related SAP integration material",
+        "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-short-dump-diagnostics/",
+      "title": "How to read an ABAP short dump in ST22",
+      "description": "Find the dump for a failed SAP transaction or job, read the termination point and call stack, and decide what to reproduce before assigning a fix.",
+      "type": "atlas",
+      "section": "diagnostics",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "last_modified_at": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap-ams",
+        "abap",
+        "st22",
+        "runtime-error",
+        "diagnostics"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-ams",
+        "expertise": [
+          "SAP AMS operations",
+          "incident diagnostics",
+          "operational knowledge"
+        ],
+        "problems": [
+          "recurring incidents",
+          "weak support ownership",
+          "knowledge loss during handover"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/diagnostics/sap-background-job-diagnostics/",
+          "/atlas/diagnostics/sap-update-termination-diagnostics/",
+          "/atlas/diagnostics/sap-application-log-diagnostics/",
+          "/atlas/concepts/sap-ams-cost-reduction-framework/",
+          "/atlas/diagnostics/sap-authorization-diagnostics/"
+        ],
+        "cta_variant": "ams-improvement",
+        "cta_heading": "Related SAP operations material",
+        "cta_copy": "Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-soap-diagnostics/",
+      "title": "SRT_MONI or SRT_ELOG? Finding an SAP SOAP failure",
+      "description": "Choose the ABAP web service monitor for a synchronous fault or an asynchronous message. Trace a timeout before asking the sender to retry.",
+      "type": "atlas",
+      "section": "diagnostics",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "last_modified_at": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap-ams",
+        "soap",
+        "web-services",
+        "proxy",
+        "integration"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-integration",
+        "expertise": [
+          "SAP integration diagnostics",
+          "AIF and IDoc monitoring",
+          "interface ownership"
+        ],
+        "problems": [
+          "recurring interface failures",
+          "unclear incident ownership",
+          "insufficient operational visibility"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/",
+          "/atlas/diagnostics/sap-business-partner-replication-diagnostics/",
+          "/atlas/diagnostics/sap-application-log-diagnostics/",
+          "/atlas/concepts/order-to-cash/",
+          "/atlas/concepts/sap-atp-is-not-inventory/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -4224,8 +4625,52 @@
           "/atlas/diagnostics/sap-authorization-diagnostics/",
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/diagnostics/sap-application-log-diagnostics/",
-          "/atlas/diagnostics/sap-incident-triage-diagnostics/",
-          "/blog/sap-ams-is-not-a-ticket-factory-what-a-better-operating-model-looks-like/"
+          "/atlas/diagnostics/sap-background-job-diagnostics/",
+          "/atlas/diagnostics/sap-incident-triage-diagnostics/"
+        ],
+        "cta_variant": "ams-improvement",
+        "cta_heading": "Related SAP operations material",
+        "cta_copy": "Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-update-termination-diagnostics/",
+      "title": "SAP update terminated in SM13 — can the request be repeated?",
+      "description": "Trace an SAP update termination to the failed module, check which changes reached the database, and decide whether a repeat would duplicate work.",
+      "type": "atlas",
+      "section": "diagnostics",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "last_modified_at": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap-ams",
+        "update-termination",
+        "sm13",
+        "diagnostics"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-ams",
+        "expertise": [
+          "SAP AMS operations",
+          "incident diagnostics",
+          "operational knowledge"
+        ],
+        "problems": [
+          "recurring incidents",
+          "weak support ownership",
+          "knowledge loss during handover"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/diagnostics/sap-short-dump-diagnostics/",
+          "/atlas/diagnostics/sap-lock-enqueue-diagnostics/",
+          "/atlas/diagnostics/sap-qrfc-trfc-diagnostics/",
+          "/atlas/concepts/sap-ams-cost-reduction-framework/",
+          "/atlas/diagnostics/sap-application-log-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
         "cta_heading": "Related SAP operations material",
@@ -5506,7 +5951,7 @@
           "/atlas/automation/operational-memory-for-sap-ams/",
           "/atlas/diagnostics/sap-application-log-diagnostics/",
           "/atlas/diagnostics/sap-authorization-diagnostics/",
-          "/atlas/diagnostics/sap-incident-triage-diagnostics/"
+          "/atlas/diagnostics/sap-background-job-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
         "cta_heading": "Related SAP operations material",
@@ -6337,8 +6782,8 @@
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
           "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/diagnostics/sap-idoc-diagnostics/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -6844,8 +7289,8 @@
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
           "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/diagnostics/sap-idoc-diagnostics/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -7000,8 +7445,8 @@
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
           "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/diagnostics/sap-idoc-diagnostics/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -7403,8 +7848,8 @@
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
           "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/diagnostics/sap-idoc-diagnostics/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -7442,8 +7887,8 @@
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
           "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/diagnostics/sap-idoc-diagnostics/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -7481,8 +7926,8 @@
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
           "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/diagnostics/sap-idoc-diagnostics/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -7520,8 +7965,8 @@
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
           "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/diagnostics/sap-idoc-diagnostics/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -7559,8 +8004,8 @@
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
           "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/diagnostics/sap-idoc-diagnostics/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -7598,8 +8043,8 @@
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
           "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/diagnostics/sap-idoc-diagnostics/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -7637,8 +8082,8 @@
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
           "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/diagnostics/sap-idoc-diagnostics/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -7767,8 +8212,8 @@
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/diagnostics/sap-application-log-diagnostics/",
           "/atlas/diagnostics/sap-authorization-diagnostics/",
-          "/atlas/diagnostics/sap-incident-triage-diagnostics/",
-          "/atlas/diagnostics/sap-transport-governance-diagnostics/"
+          "/atlas/diagnostics/sap-background-job-diagnostics/",
+          "/atlas/diagnostics/sap-incident-triage-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
         "cta_heading": "Related SAP operations material",
@@ -8027,8 +8472,8 @@
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
           "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/diagnostics/sap-idoc-diagnostics/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -8066,8 +8511,8 @@
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/diagnostics/sap-application-log-diagnostics/",
           "/atlas/diagnostics/sap-authorization-diagnostics/",
-          "/atlas/diagnostics/sap-incident-triage-diagnostics/",
-          "/atlas/diagnostics/sap-transport-governance-diagnostics/"
+          "/atlas/diagnostics/sap-background-job-diagnostics/",
+          "/atlas/diagnostics/sap-incident-triage-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
         "cta_heading": "Related SAP operations material",
@@ -8105,8 +8550,8 @@
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/diagnostics/sap-application-log-diagnostics/",
           "/atlas/diagnostics/sap-authorization-diagnostics/",
-          "/atlas/diagnostics/sap-incident-triage-diagnostics/",
-          "/atlas/diagnostics/sap-transport-governance-diagnostics/"
+          "/atlas/diagnostics/sap-background-job-diagnostics/",
+          "/atlas/diagnostics/sap-incident-triage-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
         "cta_heading": "Related SAP operations material",
@@ -8144,8 +8589,8 @@
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/diagnostics/sap-application-log-diagnostics/",
           "/atlas/diagnostics/sap-authorization-diagnostics/",
-          "/atlas/diagnostics/sap-incident-triage-diagnostics/",
-          "/atlas/diagnostics/sap-transport-governance-diagnostics/"
+          "/atlas/diagnostics/sap-background-job-diagnostics/",
+          "/atlas/diagnostics/sap-incident-triage-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
         "cta_heading": "Related SAP operations material",
@@ -8183,8 +8628,8 @@
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/diagnostics/sap-application-log-diagnostics/",
           "/atlas/diagnostics/sap-authorization-diagnostics/",
-          "/atlas/diagnostics/sap-incident-triage-diagnostics/",
-          "/atlas/diagnostics/sap-transport-governance-diagnostics/"
+          "/atlas/diagnostics/sap-background-job-diagnostics/",
+          "/atlas/diagnostics/sap-incident-triage-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
         "cta_heading": "Related SAP operations material",
@@ -8248,8 +8693,8 @@
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
           "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/diagnostics/sap-idoc-diagnostics/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -8703,8 +9148,8 @@
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/diagnostics/sap-application-log-diagnostics/",
           "/atlas/diagnostics/sap-authorization-diagnostics/",
-          "/atlas/diagnostics/sap-incident-triage-diagnostics/",
-          "/atlas/diagnostics/sap-transport-governance-diagnostics/"
+          "/atlas/diagnostics/sap-background-job-diagnostics/",
+          "/atlas/diagnostics/sap-incident-triage-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
         "cta_heading": "Related SAP operations material",
@@ -8742,8 +9187,8 @@
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/diagnostics/sap-application-log-diagnostics/",
           "/atlas/diagnostics/sap-authorization-diagnostics/",
-          "/atlas/diagnostics/sap-incident-triage-diagnostics/",
-          "/atlas/diagnostics/sap-transport-governance-diagnostics/"
+          "/atlas/diagnostics/sap-background-job-diagnostics/",
+          "/atlas/diagnostics/sap-incident-triage-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
         "cta_heading": "Related SAP operations material",
@@ -8781,8 +9226,8 @@
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/diagnostics/sap-application-log-diagnostics/",
           "/atlas/diagnostics/sap-authorization-diagnostics/",
-          "/atlas/diagnostics/sap-incident-triage-diagnostics/",
-          "/atlas/diagnostics/sap-transport-governance-diagnostics/"
+          "/atlas/diagnostics/sap-background-job-diagnostics/",
+          "/atlas/diagnostics/sap-incident-triage-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
         "cta_heading": "Related SAP operations material",
@@ -8820,8 +9265,8 @@
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/diagnostics/sap-application-log-diagnostics/",
           "/atlas/diagnostics/sap-authorization-diagnostics/",
-          "/atlas/diagnostics/sap-incident-triage-diagnostics/",
-          "/atlas/diagnostics/sap-transport-governance-diagnostics/"
+          "/atlas/diagnostics/sap-background-job-diagnostics/",
+          "/atlas/diagnostics/sap-incident-triage-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
         "cta_heading": "Related SAP operations material",
@@ -8859,8 +9304,8 @@
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/diagnostics/sap-application-log-diagnostics/",
           "/atlas/diagnostics/sap-authorization-diagnostics/",
-          "/atlas/diagnostics/sap-incident-triage-diagnostics/",
-          "/atlas/diagnostics/sap-transport-governance-diagnostics/"
+          "/atlas/diagnostics/sap-background-job-diagnostics/",
+          "/atlas/diagnostics/sap-incident-triage-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
         "cta_heading": "Related SAP operations material",
@@ -8898,8 +9343,8 @@
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/diagnostics/sap-application-log-diagnostics/",
           "/atlas/diagnostics/sap-authorization-diagnostics/",
-          "/atlas/diagnostics/sap-incident-triage-diagnostics/",
-          "/atlas/diagnostics/sap-transport-governance-diagnostics/"
+          "/atlas/diagnostics/sap-background-job-diagnostics/",
+          "/atlas/diagnostics/sap-incident-triage-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
         "cta_heading": "Related SAP operations material",
@@ -8937,8 +9382,8 @@
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/diagnostics/sap-application-log-diagnostics/",
           "/atlas/diagnostics/sap-authorization-diagnostics/",
-          "/atlas/diagnostics/sap-incident-triage-diagnostics/",
-          "/atlas/diagnostics/sap-transport-governance-diagnostics/"
+          "/atlas/diagnostics/sap-background-job-diagnostics/",
+          "/atlas/diagnostics/sap-incident-triage-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
         "cta_heading": "Related SAP operations material",
@@ -8976,8 +9421,8 @@
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/diagnostics/sap-application-log-diagnostics/",
           "/atlas/diagnostics/sap-authorization-diagnostics/",
-          "/atlas/diagnostics/sap-incident-triage-diagnostics/",
-          "/atlas/diagnostics/sap-transport-governance-diagnostics/"
+          "/atlas/diagnostics/sap-background-job-diagnostics/",
+          "/atlas/diagnostics/sap-incident-triage-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
         "cta_heading": "Related SAP operations material",

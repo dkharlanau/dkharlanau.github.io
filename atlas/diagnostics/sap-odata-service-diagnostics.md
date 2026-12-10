@@ -1,27 +1,39 @@
 ---
 layout: default
-title: "SAP OData Service Diagnostics"
-description: "A conservative diagnostic frame for OData metadata, service activation, and Gateway error logs in SAP."
+review_method: agent_editorial_review
+last_reviewed: 2026-12-10
+content_updated_at: 2026-12-10
+last_modified_at: 2026-12-10
+search_intent: "When do I use /IWFND/ERROR_LOG or /IWBEP/ERROR_LOG for an OData request?"
+title: "SAP Gateway OData errors — which log should you open?"
+description: "Trace a failed OData operation from the HTTP response to /IWFND/ERROR_LOG and /IWBEP/ERROR_LOG, including an error inside a batch response."
 permalink: /atlas/diagnostics/sap-odata-service-diagnostics/
+source_links:
+  - title: "SAP Gateway troubleshooting tools"
+    url: https://help.sap.com/docs/ABAP_PLATFORM_NEW/68bf513362174d54b58cddec28794093/052ffe50645c741ae10000000a423f68.html
+  - title: "SAP Gateway batch requests and responses"
+    url: https://help.sap.com/docs/SAP_NETWEAVER_AS_ABAP_751_IP/68bf513362174d54b58cddec28794093/94a126519eff236ee10000000a445394.html
 atlas_section: diagnostics
 domain: SAP AMS
 subdomain: Integration and interfaces
 concept_type: diagnostic guide
 sap_area: "SAP Gateway"
 business_process: API and integration
-status: needs_verification
-verified: false
-level: 1
+status: reviewed
+verified: true
+level: 2
 author: Dzmitryi Kharlanau
 tags:
   - diagnostics
   - sap-ams
   - odata
 related:
-  - /atlas/diagnostics/sap-rest-api-diagnostics/
-  - /atlas/diagnostics/sap-fiori-launchpad-diagnostics/
-robots: noindex,follow
-sitemap: false
+  - /atlas/diagnostics/sap-short-dump-diagnostics/
+  - /atlas/diagnostics/sap-authorization-diagnostics/
+  - /atlas/diagnostics/sap-application-log-diagnostics/
+  - /atlas/diagnostics/sap-btp-cloud-integration-diagnostics/
+robots: index,follow
+sitemap: true
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -35,101 +47,33 @@ sitemap: false
 <article class="section note-detail atlas-page">
   <header class="note-header">
     <p class="eyebrow">Atlas Diagnostic</p>
-    <h1>SAP OData service diagnostics</h1>
-    <p class="note-subtitle">A first-pass structure for finding why an OData service returns errors, missing metadata, or unexpected data.</p>
+    <h1>SAP Gateway OData errors — which log should you open?</h1>
+    <p class="note-subtitle">Find the request behind the screen error. A working service document tells you little about a failed write.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
   <div class="note-body">
-    <h2>Core idea</h2>
-    <p>OData services expose SAP business data to Fiori apps, external systems, and integration platforms. A service failure can appear as a missing app, a Gateway error, or incorrect payload. The diagnostic task is to check whether the service is active, the metadata is current, the request is authorized, and the backend returns the expected data.</p>
-    <p>This guide focuses on runtime service diagnosis, not OData service development or Gateway deployment architecture.</p>
-
-    <h2>Common symptoms</h2>
+    <p>In an SAP Gateway hub deployment, check <code>/IWFND/ERROR_LOG</code> on the Gateway front end. If the request reached the SAP back end, check <code>/IWBEP/ERROR_LOG</code> there. With embedded Gateway both roles may be in the same system. Confirm the system and client behind the service before searching for the error.</p>
+    <h2>Capture the failed operation</h2>
+    <p>From the client response, record the HTTP method, service, resource path without sensitive parameters, status, timestamp and any transaction ID. Keep the error code and the smallest useful piece of the message. Remove session cookies, tokens and personal data.</p>
+    <p>A successful read of <code>$metadata</code> establishes that this caller could retrieve the model. Creating an entity exercises a different operation. Compare the failing request with a successful one using the same service version, method and user context.</p>
+    <h2>Why a batch response can hide a problem with Save</h2>
+    <p><strong>Example for a multipart OData batch.</strong> The screen sends a read and a change set in one <code>$batch</code> request. The read returns a list of items. The change set returns an application error about a missing unit. The outer response alone cannot tell the user whether the change was accepted.</p>
+    <p>Locate the failed part in the response, retain the change-set error and correlate it with the Gateway log. In this example, check the submitted unit and the target validation rule. Replaying the whole batch carries a risk of repeating unrelated writes. Check each operation’s result first.</p>
+    <h2>Where does the evidence stop?</h2>
     <ul>
-      <li>App or consumer receives HTTP 404 or 500 when calling an OData service.</li>
-      <li>Metadata document ($metadata) is missing or returns parsing errors.</li>
-      <li>Service call returns empty results even though data exists in SAP.</li>
-      <li>Gateway error log shows authorization or mapping errors.</li>
-      <li>External system reports "service not found" or "method not allowed."</li>
-      <li>Performance is slow for entity sets with many records.</li>
+    <li><strong>No matching Gateway entry.</strong> Check client selection, time window, endpoint and upstream routing. An HTTP response can come from a proxy before Gateway sees the call.</li>
+    <li><strong>Front-end error only.</strong> Read the error context for service resolution and routing. For an access denial, trace the <a href="/atlas/diagnostics/sap-authorization-diagnostics/">authorization check for the actual caller</a> before requesting a role change.</li>
+    <li><strong>Matching back-end error.</strong> Follow the provider message to its <a href="/atlas/diagnostics/sap-application-log-diagnostics/">application log</a> or a correlated <a href="/atlas/diagnostics/sap-short-dump-diagnostics/">ST22 dump</a>. Identify the affected entity and the rule that failed.</li>
     </ul>
+    <p>For a write, read back the business object with the expected key. Confirm its new value and version before closing the incident. If the response was lost, establish the original outcome before sending another write.</p>
 
-    <h2>Likely causes</h2>
+    <h2>SAP documentation</h2>
     <ul>
-      <li><strong>Inactive service:</strong> the OData service is not activated in /IWFND/MAINT_SERVICE.</li>
-      <li><strong>Missing system alias:</strong> the service is active but points to an RFC destination that is unreachable.</li>
-      <li><strong>Authorization failure:</strong> the calling user lacks the required authorization object or start authorization.</li>
-      <li><strong>Stale metadata cache:</strong> the Gateway cache holds outdated metadata after a service change.</li>
-      <li><strong>Invalid request:</strong> the consumer sends unsupported query options, filters, or entity names.</li>
-      <li><strong>Backend error:</strong> the data provider class or BAPI called by the service raises an exception.</li>
+      <li><a href="https://help.sap.com/docs/ABAP_PLATFORM_NEW/68bf513362174d54b58cddec28794093/052ffe50645c741ae10000000a423f68.html">SAP Gateway troubleshooting tools</a></li>
+      <li><a href="https://help.sap.com/docs/SAP_NETWEAVER_AS_ABAP_751_IP/68bf513362174d54b58cddec28794093/94a126519eff236ee10000000a445394.html">SAP Gateway batch requests and responses</a></li>
     </ul>
-
-    <h2>Where to check in SAP</h2>
-    <ul>
-      <li><strong>/IWFND/MAINT_SERVICE</strong> — activate, maintain, and test OData services and system aliases.</li>
-      <li><strong>/IWFND/ERROR_LOG</strong> — Gateway error log for service calls, including payload and error details.</li>
-      <li><strong>/IWFND/GW_CLIENT</strong> — test Gateway service calls with authentication and headers.</li>
-      <li><strong>/IWFND/CACHE_CLEANUP</strong> — clean metadata and model caches.</li>
-      <li><strong>SU53</strong> — display last failed authorization check.</li>
-      <li><strong>SM59</strong> — test RFC destination used by the backend system alias.</li>
-      <li><strong>SLG1</strong> — application log for OData provider classes.</li>
-    </ul>
-
-    <h2>Key tables / transactions / objects</h2>
-    <ul>
-      <li><strong>/IWFND/I_MED_SIN</strong> — active service implementations on the Gateway hub.</li>
-      <li><strong>/IWFND/I_MED_SRH</strong> — service repository metadata.</li>
-      <li><strong>/IWFND/I_MED_OLI</strong> — OData service assignment to system alias.</li>
-      <li><strong>/IWBEP/I_SBO_IN</strong> — service builder project information.</li>
-      <li><strong>/IWFND/CL_MGW_RUN_TIMEBOM</strong> — runtime class handling requests.</li>
-    </ul>
-
-    <h2>Diagnostic workflow</h2>
-    <ol>
-      <li>Identify the service name, entity set, and the exact error from the consumer.</li>
-      <li>Check /IWFND/MAINT_SERVICE to confirm the service is active and assigned to a valid system alias.</li>
-      <li>Reproduce the call in /IWFND/GW_CLIENT and inspect the HTTP response and body.</li>
-      <li>Read /IWFND/ERROR_LOG for the same timestamp; look for authorization, mapping, or backend exceptions.</li>
-      <li>Run SU53 if authorization is suspected, then verify PFCG roles.</li>
-      <li>Test the RFC destination in SM59 if the error points to the backend connection.</li>
-      <li>Clean the Gateway cache in /IWFND/CACHE_CLEANUP if metadata appears stale.</li>
-      <li>Check SLG1 for provider class logs if the service reaches the backend but fails there.</li>
-    </ol>
-
-    <h2>Typical fixes or next actions</h2>
-    <ul>
-      <li>Activate the OData service and add the correct system alias.</li>
-      <li>Repair or recreate the RFC destination in SM59 if it fails the connection test.</li>
-      <li>Grant missing authorizations to the service user or dialog user.</li>
-      <li>Clear Gateway metadata and model caches after service changes.</li>
-      <li>Correct the consumer request URL, filters, or expand statements.</li>
-      <li>Escalate to the development team for errors inside the data provider class.</li>
-    </ul>
-
-    <h2>What to capture first</h2>
-    <p>Capture the service name, service version, entity set, exact HTTP status and error text, request URL, calling user, timestamp, and whether the issue is reproducible in /IWFND/GW_CLIENT. Include request and response payloads if available.</p>
-
-    <h2>Escalation signals</h2>
-    <ul>
-      <li>Multiple OData services fail after a Gateway patch or transport.</li>
-      <li>The Gateway hub cannot reach the backend system alias.</li>
-      <li>Authorization failures affect an entire user group or role.</li>
-      <li>Data provider classes raise short dumps visible in ST22.</li>
-    </ul>
-
-    <h2>Boundaries and non-goals</h2>
-    <p>This page is a runtime diagnostic frame, not a guide to building OData services or SAP Gateway deployment. It does not cover SAP Integration Suite, API Management, or non-Gateway REST interfaces.</p>
   </div>
-
-  <aside class="atlas-meta-panel atlas-record">
-    <details class="atlas-record-info"><summary>Article details</summary>
-    <dl>
-      <div><dt>Process</dt><dd>API and integration</dd></div>
-      <div><dt>SAP area</dt><dd>SAP Gateway</dd></div>
-    </dl>
-    </details>
-  </aside>
 
   {% include atlas/author-block.html %}
   {% include atlas/disclaimer.html %}

@@ -277,9 +277,11 @@ async function auditPage(page, viewport) {
         prose.push(node.textContent);
       }
     }
-    const bodyText = prose.join('\n');
-    if (/^\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)+\|?\s*$/m.test(bodyText)) rawMarkdownSignals.push('table delimiter row visible');
-    if (/^\s*(?:```+|~~~+)/m.test(bodyText)) rawMarkdownSignals.push('fenced-code marker visible');
+    // Liquid directories can emit thousands of blank lines. Check one trimmed line at a time
+    // so whitespace in a marker cannot backtrack through the entire directory.
+    const lines = prose.join('\n').split('\n').map((line) => line.trim());
+    if (lines.some((line) => /^\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)+\|?$/.test(line))) rawMarkdownSignals.push('table delimiter row visible');
+    if (lines.some((line) => /^(?:```+|~~~+)/.test(line))) rawMarkdownSignals.push('fenced-code marker visible');
 
     const interactive = [...document.querySelectorAll('a[href], button, input:not([type="hidden"]), select, textarea, summary')]
       .filter(isVisible)

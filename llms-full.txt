@@ -1271,8 +1271,8 @@ Related evidence:
 - https://dkharlanau.github.io/atlas/concepts/order-to-cash/
 - https://dkharlanau.github.io/atlas/concepts/sap-stock-exists-not-promisable/
 - https://dkharlanau.github.io/atlas/concepts/sap-transformation-recovery-framework/
+- https://dkharlanau.github.io/atlas/diagnostics/idoc-aif-integration-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-- https://dkharlanau.github.io/atlas/diagnostics/sap-idoc-diagnostics/
 
 ==================================================
 
@@ -1638,8 +1638,8 @@ Related evidence:
 - https://dkharlanau.github.io/atlas/concepts/sap-extension-retain-rebuild-retire-framework/
 - https://dkharlanau.github.io/atlas/concepts/order-to-cash/
 - https://dkharlanau.github.io/atlas/concepts/sap-atp-is-not-inventory/
+- https://dkharlanau.github.io/atlas/diagnostics/idoc-aif-integration-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-- https://dkharlanau.github.io/atlas/diagnostics/sap-idoc-diagnostics/
 
 ==================================================
 
@@ -1857,6 +1857,10 @@ HomeKnowledge AtlasData QualitySAP Master Data Quality
   “Data quality percentage” is rarely enough on its own. Better operational signals connect data defects to business use. Examples include orders blocked by missing master data, materials without required organizational extensions, failed BP replication, duplicate supplier candidates, manual corrections after interface loads, and repeated incidents caused by the same field or rule.
   The aim is not to create a perfect database. The aim is to know which data is critical, who owns it, where it is validated, and what happens when it is wrong.
 
+  How to measure a missing supplier extension
+  Synthetic example. A buying team needs 80 supplier and purchasing organization pairs this month. Five pairs lack the required extension. The gap is 5 out of 80, or 6.25%. Counting every supplier in the system would hide how often the missing data affects this team. Count each required pair once, even if several purchase orders failed for it.
+  Split those five cases by where the data went missing. For an absent local role or segment, check FLVN01 and purchasing organization data. If the approved extension exists centrally, trace selection for the affected receiver. After the correction, repeat the check on the same 80 pairs and verify that the previously blocked orders can proceed.
+
   A practical rule
   When a master-data incident repeats, stop asking only “which value should we enter?” Ask “why was this invalid state possible, and where should it have been caught?” That is the point where AMS, process design, and data governance meet.
 
@@ -1894,6 +1898,142 @@ Related evidence:
 - https://dkharlanau.github.io/atlas/ai-operations/authorization-aware-ai-for-sap/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-business-partner-replication-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-customer-master-replication-diagnostics/
+
+==================================================
+
+PAGE: Why an IDoc appears in WE02 but is missing from SAP AIF
+URL: https://dkharlanau.github.io/atlas/diagnostics/idoc-aif-integration-diagnostics/
+SECTION: diagnostics
+DOMAIN: SAP operations
+TYPE: diagnostic guide
+SAP AREA: IDoc / AIF / integration
+BUSINESS PROCESS: Cross-process operations
+TAGS: diagnostics, integration, idoc, aif, sap-ams
+REVIEWED: 2026-12-10
+----------------------------------------
+Home
+    Knowledge Atlas
+    Diagnostics
+    IDoc and AIF Integration Diagnostics
+
+
+
+    Atlas Diagnostics
+    Why an IDoc appears in WE02 but is missing from SAP AIF
+    An empty AIF search and an inbound posting error can both be correct. Investigate them separately.
+
+
+
+
+    Find the IDoc in WE02 or WE05 in the receiving client. Read the direction, message type and latest status. Then check whether this interface uses SAP Application Interface Framework (AIF) for monitoring, processing or neither. AIF can display a message that the standard ALE runtime processed.
+    Compare a successful IDoc for the same sender, message type and interface version. If both are absent in AIF, check the interface assignment and your access first. If only the failed one is absent, compare the selection dates, status filters and control records.
+
+
+    Draw the execution path before opening more monitors
+
+    Do not draw AIF as a mandatory layer between an IDoc and the application. SAP supports several AIF IDoc scenarios. In one common scenario, the standard ALE runtime processes an existing IDoc while AIF provides Monitoring and Error Handling on top of it. In other scenarios, the IDoc is passed into the AIF runtime, where mappings, checks, value mappings, and actions can participate in processing. The same product name therefore represents two very different diagnostic roles.
+
+    That distinction changes the next step. If ALE processed the IDoc and AIF only monitors it, the IDoc status history remains the primary runtime evidence. If AIF processed the message, its interface configuration and runtime log can be part of the failing execution itself.
+
+    Give each evidence source one job
+
+
+        EvidenceWhat it can establishWhat it does not establish alone
+
+
+        WE02 / WE05An IDoc exists in this SAP system, with a direction, control record, payload, status history, and timestamps.That a middleware hop completed or that the final business result is correct.
+        AIF Monitoring and Error HandlingThe configured AIF interface can select and display the message, with the keys, logs, and actions supported by that interface technology and engine setup.That AIF necessarily processed the message. AIF can monitor IDocs processed by the standard IDoc runtime.
+        Cloud Integration message monitorA particular integration-flow execution reached the status shown by that runtime, with its message-processing details and identifiers.That the receiving SAP application posted the intended business object.
+        Receiver application evidenceThe actual business outcome: for example, the created document, application status, or application log entry.How an earlier transport or monitoring layer behaved unless the records are correlated.
+
+
+
+    Legacy PI/PO or another integration platform follows the same principle: use its monitor only if that runtime is actually on the route. A landscape diagram and one successful reference message are often more useful than opening every available monitor.
+
+    AIF visibility depends on the AIF scenario
+    SAP's current AIF documentation explicitly supports monitoring interfaces that are not processed by the AIF runtime. For existing IDocs, AIF can use IDoc-specific engines to read control records, data records, and status information from the standard IDoc runtime. The interface still needs the relevant AIF definition and technology setup so that AIF knows which IDocs belong to it.
+
+    This makes an empty AIF result ambiguous. It can mean that no matching message is available, but it can also mean that the wrong namespace, interface, version, status, date range, or IDoc assignment was selected, or that this IDoc route was never configured for AIF monitoring. “Not found in AIF” is therefore not equivalent to “not created in SAP.” Check the IDoc runtime directly when the route uses IDocs.
+
+    Correlate the message before comparing statuses
+    One business transaction can have several technical identifiers as it crosses systems. Do not assume that an outbound IDoc number in one SAP system will equal an inbound IDoc number in another system, or that a middleware message ID will equal either of them.
+
+    Build the correlation from several pieces of evidence: sender and receiver, direction, message type and basic type, business key, timestamps with time zone, and any middleware message, correlation, or application identifier. SAP Cloud Integration can expose Message ID, Correlation ID, and Application ID in its message-processing logs, and custom header properties can be used for additional business-oriented search keys when the integration flow is designed to write them.
+
+    The goal is not to collect every identifier. It is to prove that the records belong to the same business message. Only then does a sequence such as “middleware completed → inbound IDoc created → application posting failed” become an evidence chain rather than a guess.
+
+    Read success at the boundary where it occurred
+    A successful status is local to the component that reports it. If Cloud Integration shows a message as Completed, that establishes the result of that integration-flow execution. It does not prove that the receiver created the expected sales order, supplier invoice, delivery, or master-data object.
+
+    The same rule applies inside the IDoc runtime. Standard inbound processing uses status records to describe its own progress. For example, SAP documents status 51 as an application document that was not posted and status 53 as an application document that was posted. Those statuses are much stronger receiver-side evidence than a successful upstream transport status, but even a posted IDoc should be followed to the referenced business object when a user reports the wrong business outcome.
+
+    This boundary is the reason to stop reading from left to right once the first failed or unproven step is found. If an inbound IDoc already exists and has an application error, another sender-side resend usually adds noise. The useful evidence is now in the receiver's IDoc status and application context.
+
+    A completed flow and a missing AIF entry
+    Synthetic case. The Cloud Integration processing log shows Completed, the receiving SAP system contains an inbound IDoc in status 51, and an AIF search returns no result.
+
+    The three observations do not conflict. The middleware execution completed at its boundary. The correlated inbound IDoc reached the receiver but the application document was not posted. The empty AIF search says only that the current AIF selection did not return the message; it does not overturn the IDoc evidence.
+
+    At this point, read the full IDoc status text and the application evidence behind it. Determine whether the cause is business data, master data, configuration, or application logic. In parallel, establish how AIF is configured for this interface. If AIF is only meant to monitor existing IDocs, fix the AIF selection or interface definition separately from the posting error. If AIF is the runtime for this route, its own processing log becomes part of the root-cause analysis.
+
+    After the correction, verify the posted object and repeat the original AIF selection. Finding the order settles the posting question. Finding the correlated IDoc under the intended interface settles the monitoring question.
+
+    Which team can recover this message?
+    Before any retry, establish what already exists. Check whether the receiver has an IDoc, whether an application object was partly or fully created, whether ordering matters, and whether a retry can create a duplicate. Then use the recovery function supported by that interface technology and status.
+
+    AIF restart and cancel functions depend on the interface technology and configured engines; they are not universal controls for every message shown in AIF. IDoc recovery is likewise status- and scenario-specific. The IDoc Status Diagnostics page covers the standard status boundary in more detail.
+
+    If no receiver-side record exists, move one hop upstream and prove the hand-off from middleware or the sending IDoc runtime. If the receiver already contains the failed message, prefer correcting the failing receiver-side condition over creating another copy from the source unless the process design explicitly requires a resend.
+
+    Source references
+
+      SAP Application Interface Framework — Technology Support.
+      SAP Application Interface Framework — Monitor Existing IDocs in Monitoring and Error Handling.
+      SAP Application Interface Framework — IDoc Structure Generation and Interface Definition.
+      SAP IDoc Interface/ALE — Testing Inbound Processing.
+      SAP Cloud Integration — Monitor Message Processing.
+      SAP Integration Suite — Use Custom Header Properties to Search for Message Processing Logs.
+
+    Check the interface engines and permitted recovery actions in your release. The examples assume access to both the IDoc display and the relevant AIF interface.
+
+    Boundaries and non-goals
+    This page explains how to separate runtime and monitoring evidence across an IDoc/AIF integration path. It is not a partner-profile configuration guide, an AIF implementation guide, or a catalogue of IDoc status codes. For a broad monitoring design, use Interface Monitoring Diagnostics; for status-specific IDoc analysis, use IDoc Status Diagnostics.
+
+    This is not official SAP documentation and not a replacement for system-specific analysis.
+
+
+
+    Article details
+
+      ProcessCross-process operations
+      SAP areaIDoc / AIF / integration
+
+
+
+
+
+    Related Atlas Pages
+
+      SAP IDoc Status Diagnostics
+      SAP Interface Monitoring Diagnostics
+      SAP qRFC and tRFC Diagnostics
+      SAP Inbound Processing Diagnostics
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP INTEGRATION MATERIAL
+Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.
+Related practice: https://dkharlanau.github.io/atlas/diagnostics/
+Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-idoc-status-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-inbound-processing-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-interface-monitoring-diagnostics/
+- https://dkharlanau.github.io/atlas/concepts/order-to-cash/
 
 ==================================================
 
@@ -1995,11 +2135,11 @@ RELATED SAP INTEGRATION MATERIAL
 Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.
 Related practice: https://dkharlanau.github.io/atlas/diagnostics/
 Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/idoc-aif-integration-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-idoc-status-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-key-mapping-diagnostics/
 - https://dkharlanau.github.io/atlas/concepts/order-to-cash/
 - https://dkharlanau.github.io/atlas/concepts/sap-atp-is-not-inventory/
-- https://dkharlanau.github.io/atlas/concepts/sap-transformation-recovery-framework/
 
 ==================================================
 
@@ -2105,10 +2245,10 @@ Related personal-lab material covers recurring incidents, ownership, diagnostics
 Related practice: https://dkharlanau.github.io/atlas/diagnostics/
 Related evidence:
 - https://dkharlanau.github.io/atlas/diagnostics/sap-interface-monitoring-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-background-job-diagnostics/
 - https://dkharlanau.github.io/atlas/concepts/sap-ams-cost-reduction-framework/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-authorization-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-incident-triage-diagnostics/
-- https://dkharlanau.github.io/atlas/diagnostics/sap-transport-governance-diagnostics/
 
 ==================================================
 
@@ -2223,7 +2363,187 @@ Related evidence:
 - https://dkharlanau.github.io/atlas/diagnostics/sap-customer-master-replication-diagnostics/
 - https://dkharlanau.github.io/atlas/concepts/sap-ams-cost-reduction-framework/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-application-log-diagnostics/
-- https://dkharlanau.github.io/atlas/diagnostics/sap-incident-triage-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-background-job-diagnostics/
+
+==================================================
+
+PAGE: SAP SM37 job status — Ready, Canceled or Finished?
+URL: https://dkharlanau.github.io/atlas/diagnostics/sap-background-job-diagnostics/
+SECTION: diagnostics
+DOMAIN: SAP AMS
+TYPE: diagnostic guide
+SAP AREA: Background processing / system operations
+BUSINESS PROCESS: System operations
+TAGS: basis, background-jobs, sap-operations, diagnostics, system-monitoring
+REVIEWED: 2026-12-10
+----------------------------------------
+Home
+    Knowledge Atlas
+    Diagnostics
+    SAP Background Job Failure Diagnostics
+
+
+
+    Atlas Diagnostic
+    SAP SM37 job status — Ready, Canceled or Finished?
+    Check the exact run, its first failing step and the records selected by its variant.
+
+
+
+
+    In SM37, open the run for the affected time and client. A Ready job is waiting for execution. A Canceled job needs its step log. When the run is Finished but the output is missing, check what the program selected and which documents it created.
+    These states apply to classic ABAP background jobs. Check the relevant scheduler when a cloud application or an external orchestrator controls the run.
+
+    Status narrows the investigation
+    SAP's classic background-processing model distinguishes states such as Planned, Released, Ready, Active, Finished, and Canceled. The state is useful because it tells us which part of the chain has already happened.
+
+    Status or symptomWhat it establishesWhere to look next
+      Planned / ReleasedThe job has not started. A Released job has a start condition but that condition has not yet moved it into execution.Release state, date/time, predecessor, event, operation-mode condition, periodic schedule, and any explicit target-server choice.
+      ReadyThe start condition has been met and the job is waiting to be taken by a background work process.Execution capacity, scheduler/server context, and whether the job remains Ready longer than comparable runs.
+      ActiveA background work process is executing the job.Current step, runtime, progress, waits, locks, remote dependencies, and comparison with a normal run.
+      CanceledProcessing terminated abnormally.The first failing step and its job log; then follow the failure into the owning application, runtime, interface, or external program.
+      Finished, result missingThe background-processing framework completed the job steps successfully.Variant and selection, application messages, spool or result output, created business objects, and downstream processing.
+
+
+    Which run did the user mean?
+    Recurring jobs reuse names, so the name alone is weak evidence. Identify the exact execution by job name plus its run identifier, planned and actual timing, execution user, step/program, and variant or key parameters. Then compare it with a nearby successful run if one exists.
+
+    The comparison often removes whole classes of hypotheses. If yesterday's run used a different variant, user, start condition, input volume, or predecessor state, that difference is more informative than a long list of generic Basis checks.
+
+    For a canceled job, follow the first failing step
+    SM37 is the starting point because the Job Overview exposes job details, steps, logs, and generated spool requests where applicable. Read the job log from the first abnormal message rather than from the final “job canceled” line. A cancellation is an outcome; the useful evidence is the step that could not continue.
+
+    Then move into the evidence owned by that step. For a runtime error, match the step to its ST22 dump. A business application may write a structured application log that can be inspected through SLG1. An interface-processing step may fail later in qRFC, tRFC, IDoc, or another application-specific monitor. External-program steps can fail with their own return codes. The background job is the execution container; it is not necessarily the system where the root cause lives.
+
+    This is also why an authorization hypothesis needs evidence. A background step runs in its configured execution context, which can differ from the user who tests the same action interactively. Compare the job user and the failing operation before concluding that “it works manually, so authorization cannot be the cause.”
+
+    For a job that did not start, stay in scheduling first
+    SAP supports several start conditions for classic jobs, including immediate execution, date/time, completion of another job, an event, and an operation-mode change. A job cannot start until it is released. If a job is still Planned or Released, first prove whether the intended start condition was actually satisfied.
+
+    A Ready job is different: its start condition has already been met. At that point, application selection or business data has not yet caused the delay because the program has not started. The investigation moves toward background-processing capacity and the relevant server/scheduler context. That distinction prevents a common mistake: changing a variant or business configuration for a job that has not executed a single application statement.
+
+    Finished does not mean the business process is complete
+    SAP defines Finished as successful completion of the job steps. That is narrower than “the business outcome is correct.” A program may legitimately finish after selecting zero records, skipping records with application warnings, producing only a spool, or handing work to a later process.
+
+    Synthetic example. An outbound IDoc reaches status 30 at 09:02. The 09:05 run of RSEOUT00 finishes successfully. Its variant selects partner A, while the waiting IDoc belongs to partner B. Check the next run for B. If the 09:05 variant actually covers both partners, compare its other selection criteria and job log with the IDoc history. Rerunning the first variant unchanged would explain neither outcome.
+
+    Is an active job making progress?
+    An Active job that takes longer than normal may be processing more data, waiting on a document lock or a remote dependency, following an inefficient selection path, or consuming constrained system resources. “Increase memory” and “delete the lock” are not diagnoses. Compare elapsed time, processed volume, current step, and a healthy run first. Administrative actions that affect shared resources or business locks need evidence and the appropriate Basis or application owner.
+
+    Recovery begins with what already committed
+    Restarting or repeating a job is safe only when the program's restart behavior and the state of its partial work are understood. Before a rerun, establish which records or documents were already created, whether a successor job has moved on, and whether the application prevents or tolerates duplicate processing. There is no universal “rerun canceled job” rule across SAP applications.
+
+    A useful incident record therefore keeps the scheduler evidence and the business evidence together: the exact run, first meaningful error, program and variant, execution user, relevant predecessor or event, application evidence, expected result, actual result, and what changed from the last successful execution.
+
+    SAP documentation
+
+      Collected IDocs and RSEOUT00
+      SAP Help Portal — Possible Status of Background Jobs.
+      SAP Help Portal — Specifying Job Start Conditions.
+      SAP Help Portal — Managing Jobs from the Job Overview.
+      SAP Help Portal — Roles and Authorizations for Background Processing.
+
+
+    Limitations and boundaries
+    This is an incident-diagnostic model for classic ABAP background processing, not a Basis tuning guide and not a universal scheduler procedure. Job-control options, authorization models, server configuration, restart behavior, and application logs vary by SAP product and release. Do not change production schedules, system resources, or business locks from this generic guide alone.
+
+    This is not official SAP documentation and not a replacement for system-specific analysis.
+
+
+
+    Article details
+
+      ProcessSystem operations
+      SAP areaClassic ABAP background processing
+
+
+
+
+
+    Related Atlas Pages
+
+      SAP Application Log Diagnostics
+      SAP Interface Monitoring Diagnostics
+      SAP qRFC and tRFC Diagnostics
+      SAP Job Monitoring
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with recurring incidents, operational ownership, support improvement, and reusable support knowledge. This guide frames AMS decisions around the operating conditions that create repeated effort.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP OPERATIONS MATERIAL
+Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.
+Related practice: https://dkharlanau.github.io/atlas/diagnostics/
+Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-application-log-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-short-dump-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-lock-enqueue-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-idoc-status-diagnostics/
+- https://dkharlanau.github.io/atlas/concepts/sap-ams-cost-reduction-framework/
+
+==================================================
+
+PAGE: SAP Cloud Integration shows Completed. Where is the document?
+URL: https://dkharlanau.github.io/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/
+SECTION: diagnostics
+DOMAIN: SAP AMS
+TYPE: diagnostic guide
+SAP AREA: SAP BTP Cloud Integration
+BUSINESS PROCESS: Integration operations
+TAGS: sap-ams, btp, cloud-integration, cpi, integration
+REVIEWED: 2026-12-10
+----------------------------------------
+Home
+    Knowledge Atlas
+    Diagnostics
+    SAP BTP Cloud Integration Diagnostics
+
+
+
+    Atlas Diagnostic
+    SAP Cloud Integration shows Completed. Where is the document?
+    The integration flow finished. The receiving team still needs a way to find the order, invoice or master-data change.
+
+
+
+
+    Open Monitor Message Processing in the correct tenant. Filter by the integration flow and a narrow time range. Select the execution that corresponds to the missing business event and inspect its message processing log (MPL). Completed describes that execution. What it proves about delivery depends on the steps in the flow and the receiver’s response contract.
+    Which identifier should you send to the receiver?
+
+    The Message ID locates an individual processing log. Two attempts for the same order can have different IDs.
+    A Correlation ID helps find related messages where the scenario carries that correlation across processing steps. Inspect the receiver on each entry. One group can cover multiple destinations.
+    An Application ID, when the flow supplies one, can help locate a business reference. Check its meaning with the flow owner before treating it as a unique order key.
+
+    Give the receiving team a reference they can actually search for. Pair the outbound business key with the receiver, operation, time zone and any identifier returned by the adapter. Keep payloads and credentials out of shared tickets.
+    Why one order can have two delivery outcomes
+    Synthetic example. A flow distributes order 4701 to a warehouse and an archive. The archive team finds a completed message at 10:03. The symptom reported by operations concerns the other destination. The warehouse has no picking request. Match 4701 to the warehouse branch and inspect the endpoint and response for that branch. Evidence from the archive cannot settle the warehouse question.
+    If the warehouse call returned an acceptance reference, use it to find the receiving message. An inbound IDoc with status 51 moves the investigation to application posting. An asynchronous SOAP request needs its own message history. For an OData batch, read the result of the operation that should have created the request.
+    What to do when the log says Failed
+    Find the failing step and determine whether any receiver call already ran. A mapping error before the first send and a timeout after the receiver accepted work have different recovery risks. Check each destination that may already have acted. Reconcile the number of warehouse requests against the expected order lines before authorizing a replay, especially when the same flow also writes to the archive.
+
+    SAP documentation
+
+      Monitor message processing
+      Using IDs to filter messages
+      Reading the message processing log
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP INTEGRATION MATERIAL
+Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.
+Related practice: https://dkharlanau.github.io/atlas/diagnostics/
+Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/idoc-aif-integration-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-soap-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-odata-service-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-idoc-status-diagnostics/
+- https://dkharlanau.github.io/atlas/concepts/order-to-cash/
 
 ==================================================
 
@@ -2275,7 +2595,8 @@ Home
     This matters during support. If the configured outbound implementation uses SOAP, an empty IDoc monitor tells us nothing. If it uses ALE, a SOAP monitor is the wrong place to start. First identify the replication model, outbound implementation, target business system, and communication channel. Then follow the evidence produced by that path.
     For replication to SAP S/4HANA, SAP currently recommends SOA-based BP replication when possible because ALE does not cover all Business Partner-related attributes. Existing ALE landscapes are still valid scenarios, but a missing attribute can be a channel-scope issue rather than a failed resend.
 
-    DRF selection is not target success
+    Did DRF select this partner for the intended target?
+    If one system received the change and another did not, compare the two receiver selections in DRFLOG. Once you have a message for the missing target, take its reference to the ABAP SOAP monitor or outbound IDoc history, depending on the channel.
     The replication model answers who should receive which business object under which filters. The outbound implementation determines how that object is prepared and sent. Object Replication Status and its replication log can then show the progress and result of a replication run for a business object and business system.
     Once an outbound message exists, switch from configuration to runtime evidence. For SOAP-based BP replication, SAP documents the BusinessPartnerSUITEBulkReplicateRequest service and message monitoring in SRT_MONI. For ALE, follow the actual IDoc control record and status history. Do not keep changing DRF filters after the correct object and target have already produced a message.
 
@@ -2339,7 +2660,7 @@ Home
     For example, source partner BP-100 maps to target partner BP-900. The target record exists, but the company-code segment expected by the replication contract is missing. Record the partial result and ask the owner of that segment to investigate before replaying the whole partner message.
 
     Practise with an incident
-    Use the synthetic Incident Lab cases to practise identifying missing evidence, ownership and approval boundaries. Open the matching browser exercise to compare your reasoning with the case notes. The exercise is a review candidate.
+    A new address was approved, yet the receiver still displays the old one. Use the synthetic case to locate the earliest missing step. The draft browser exercise asks what would justify another transfer.
 
     Related Atlas Pages
 
@@ -2543,6 +2864,10 @@ Home
 
     A general customer or supplier link can exist while the organizational segment needed by the business process is absent. Select the expected role from the process requirement; do not add every role as a generic synchronization fix.
 
+    FLVN01 is present. Why can’t purchasing use the supplier?
+    Example. A buyer can order for purchasing organization A but gets an error for B. Check the supplier extension for B and the actual order message. The presence of FLVN01 alone does not establish that both organizations are maintained. FLVN00 covers the accounting side, so adding a company code will not supply missing purchasing data.
+    If B is present in the source but absent in the receiver, compare the MDG replication scope and logs. If both segments arrived, check local synchronization and the specific application error before requesting a resend.
+
     Common symptoms
 
       Business partner created but no corresponding customer or vendor was generated.
@@ -2663,7 +2988,7 @@ Home
     When the same CVI error recurs, start with a read-only check for the affected Business Partner role, account group mapping and required fields. Send the failing record and rule to the data owner. Run the check alongside manual work first and record how often it finds a real problem or needs manual review. Then compare the time saved with the effort to maintain the rules. Choose between rules and AI for this check.
 
     Practise with an incident
-    Use the synthetic Incident Lab cases to practise identifying missing evidence, ownership and approval boundaries. Open the matching browser exercise to compare your reasoning with the case notes. The exercise is a review candidate.
+    In the synthetic case, a target address is out of date. What evidence would distinguish a missing transfer from a local synchronization error? Try the draft browser exercise before changing a role or mapping.
 
     Related Atlas Pages
 
@@ -2831,7 +3156,9 @@ Home
       The same business message appears more than onceDo not assume “duplicate IDoc” is the cause. Find whether the source sent twice, middleware retried, or the target processed twice.Message identifiers, timestamps, source trigger, middleware/retry history, target document references.
 
 
-    A useful diagnostic path
+    When the sender has an IDoc but the receiver finds nothing, distinguish a collected IDoc from a port handoff. If a middleware team supplies a successful message ID, identify the destination of that execution before assuming the receiver is at fault.
+
+    How to trace a single IDoc
 
       Capture the business context. Source and target systems, direction, message type, business object, expected result, time window, and one concrete example.
       Find the IDoc and read its status history. Use the sequence and timestamps, not only the latest status. The first meaningful error often explains more than later reprocessing statuses.
@@ -2894,7 +3221,7 @@ Home
     Source check: 5 September 2026. Confidence is high for the documentation topics mapped above. This guide concerns classic IDoc/ALE landscapes; check your release, integration design, permissions, and restart behavior before applying a step. A source check is not a new review of the entire article or a live SAP test.
 
     Practise with an incident
-    Use the synthetic Incident Lab cases to practise identifying missing evidence, ownership and approval boundaries. Open the matching browser exercise to compare your reasoning with the case notes. The exercise is a review candidate.
+    Trace the vendor update in this synthetic case from the sender to the receiving application. Use the draft browser exercise to decide which team can confirm the missing handoff.
 
     Related diagnostics
 
@@ -2927,7 +3254,7 @@ Related evidence:
 
 ==================================================
 
-PAGE: SAP IDoc Status Codes: 03, 51, 53, 56 and 64
+PAGE: SAP IDoc status codes 02, 03, 30, 51, 53, 56, 64, 68 and 75
 URL: https://dkharlanau.github.io/atlas/diagnostics/sap-idoc-status-diagnostics/
 SECTION: diagnostics
 DOMAIN: SAP AMS
@@ -2946,17 +3273,17 @@ Home
 
     Atlas Diagnostic
     SAP IDoc status codes
-    A status-led workflow for locating an IDoc failure without confusing transport success with application success.
+    Check the direction first. A sender can show status 03 while its receiver still has an application error.
 
 
 
 
 
-    Core idea
-    An IDoc status is a checkpoint in either the inbound or outbound flow. It does not, by itself, prove that the intended business document exists in the receiving application. Start with direction and full status history, use the current status to select the next monitor, and reprocess only after the underlying cause is understood.
+    How to check an IDoc status in SAP
+    In WE02 or WE05, enter the IDoc number or narrow the selection by partner, message type and time. Open the control record and check the direction. 1 is outbound and 2 is inbound. Expand the status records and read the full message for the first error as well as the latest status.
+    For a sender and receiver pair, match the business reference, partners and timestamps. The systems can assign different IDoc numbers. Try the handover exercise if the two teams report different results.
 
-    What the common IDoc statuses mean
-    For example, outbound status 03 records a port handoff. Inbound status 53 records application posting. They describe different directions. Neither status alone establishes that two messages refer to the same business event. Use the handover exercise to test the distinction.
+    Inbound and outbound IDoc status codes
 
 
         StatusDirection and meaningFirst evidence to check
@@ -2966,35 +3293,26 @@ Home
         53Inbound: application document was posted.Open the referenced business object and review status history if the expected result still appears missing.
         56Inbound: IDoc was added with errors, often during partner or profile checks.Read the exact status message, then check the partner profile and control-record values.
         64Inbound: IDoc is ready to be passed to the application.Check the WE20 processing mode and, for background processing, the RBDAPP01 job, variant, and authorization in SM37.
+        68Inbound processing ended with an error and no further processing is planned.Read the earlier error and find out why processing stopped. Check for a replacement document before considering recovery.
         75Inbound: IDoc is in an inbound qRFC queue.Inspect the related inbound queue in SMQ2 before treating it as an IDoc control-record problem.
+        30Outbound IDoc ready for dispatch.For collected IDocs, check the WE20 output mode and RSEOUT00 selection against the dispatch window.
         02Outbound: error while passing data to the port.Check the port, RFC destination, connection, and status message.
         03Outbound: data was passed to the port successfully.If the receiver has no message, use the TID and SM58 or the relevant downstream monitor; status 03 is not receiver-side posting confirmation.
 
 
 
-    Common symptoms
+    Why 30 and 64 can both look stuck
+    Both can be ordinary waiting states. For 30 the sender still needs to dispatch the IDoc. For 64 the receiver already has it and application processing is pending. If background processing is configured, compare the relevant SM37 run, step and selection with the IDoc creation time. A completed job that selected another partner tells you little about this record.
 
-      IDoc stuck in status 64 and not processed.
-      IDoc in status 51 with application error text that is not immediately clear.
-      IDoc in status 56 after a partner or profile check fails.
-      Inbound IDoc in status 53 while a user cannot find the expected business result; inspect the referenced object before concluding that posting failed.
-      Outbound IDoc in status 03 but the partner reports it never arrived.
-
-
-    Likely causes
-
-      Application or data failure: status 51 points to inbound application posting, so the detailed status message is more useful than the numeric code alone.
-      Partner or profile mismatch: status 56 can result when the inbound partner, message type, or process code cannot be resolved as configured.
-      Processing backlog: status 64 can remain when background collection is configured but RBDAPP01 is missing, delayed, incorrectly filtered, or unauthorized.
-      Queued inbound processing: status 75 means the IDoc is waiting in an inbound qRFC path; the blocking evidence is normally in SMQ2.
-      Outbound transport failure: status 02 points to the port or its underlying technical connection. Status 03 means the port handoff succeeded, not that the receiver posted the business object.
-
+    Can I reprocess a status 51 IDoc in BD87?
+    First read the application error and check for an existing business document. For example, if the message reports a missing customer sales area, confirm which sales area the order requires and whether that extension now exists. For an eligible IDoc, the responsible operator can then use BD87 under the local recovery procedure. Verify the new status and the document reference before processing more records.
+    If WE02 shows the failed IDoc and the AIF search is empty, check the AIF assignment and processing role. A second copy from the sender can make the original error harder to trace.
 
     Where to check in SAP
 
       WE02 / WE05 — IDoc list and detailed display with status history.
       BD87 — status monitoring and controlled reprocessing where applicable.
-      SM58 — tRFC error log if the IDoc uses RFC.
+      SM58 — check the sending system when the route uses tRFC.
       SMQ1 / SMQ2 — qRFC queues if queued RFC is involved.
       SLG1 — application log for detailed error messages.
 
@@ -3019,15 +3337,6 @@ Home
       Confirm the business result before closing the incident: document number, application log, receiver acknowledgement, or another system-specific proof.
 
 
-    Typical fixes or next actions
-
-      Reprocess the IDoc with BD87 after correcting the underlying master data or configuration issue.
-      Correct the RBDAPP01 schedule, variant, or authorization when background processing is configured and status 64 accumulates.
-      Correct the partner profile or port configuration if the IDoc fails at the profile layer.
-      Resolve the first failed qRFC unit before retrying an IDoc that remains in status 75.
-      If a resend is required, agree the replacement scope, correlation keys, original outcome and duplicate handling with the source and application owners first.
-
-
     What to capture first
     Before routing the issue, capture the IDoc number, direction, message type, sender and receiver partner, timestamps, current status, full status history, and exact error text. Record whether the failure is isolated or part of a backlog. For status 03, include the transaction ID when available; for status 53, include the referenced application document.
 
@@ -3049,6 +3358,10 @@ Home
 
     Official references
 
+      IDoc direction and status ranges
+      IDoc records and status codes
+      Scheduling IDoc transfer to the communication layer
+      IDoc reprocessing in BD87
       SAP: inbound data flow in ALE and inbound IDoc status records
       SAP: IDoc Channel monitoring guidance
       SAP: ALE troubleshooting guide
@@ -3070,18 +3383,18 @@ Home
     Sources. SAP inbound IDoc status records, SAP IDoc Channel monitoring guidance, and the SAP ALE troubleshooting guide.
     Date checked. 2026-08-11
     Confidence. high for standard status meanings; medium for landscape-specific routing and custom status handling.
-    Related reading. idoc aif integration diagnostics
+    Related reading. IDoc monitoring in AIF
     Practical implication. Treat the latest status as a processing checkpoint, then confirm the direction, full status history, and business outcome before retrying the IDoc.
 
 
 
 
     Practise with an incident
-    Use the synthetic Incident Lab cases to practise identifying missing evidence, ownership and approval boundaries. Open the matching browser exercise to compare your reasoning with the case notes. The exercise is a review candidate.
+    In the synthetic case, a vendor change is missing after status 51. Decide which application details you need before using BD87. Compare your answer with the draft browser exercise.
 
     Related Atlas Pages
 
-      Idoc Aif Integration Diagnostics
+      Why WE02 and AIF can show different results
       SAP Inbound Processing Diagnostics
       SAP Outbound Processing Diagnostics
 
@@ -3097,11 +3410,11 @@ RELATED SAP INTEGRATION MATERIAL
 Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.
 Related practice: https://dkharlanau.github.io/atlas/diagnostics/
 Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/idoc-aif-integration-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-inbound-processing-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-outbound-processing-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-idoc-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-qrfc-trfc-diagnostics/
-- https://dkharlanau.github.io/atlas/concepts/order-to-cash/
 
 ==================================================
 
@@ -3241,11 +3554,11 @@ RELATED SAP INTEGRATION MATERIAL
 Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.
 Related practice: https://dkharlanau.github.io/atlas/diagnostics/
 Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/idoc-aif-integration-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-idoc-status-diagnostics/
 - https://dkharlanau.github.io/atlas/concepts/order-to-cash/
 - https://dkharlanau.github.io/atlas/concepts/sap-atp-is-not-inventory/
 - https://dkharlanau.github.io/atlas/concepts/sap-transformation-recovery-framework/
-- https://dkharlanau.github.io/atlas/diagnostics/sap-ale-distribution-model-diagnostics/
 
 ==================================================
 
@@ -3347,10 +3660,74 @@ Related personal-lab material covers recurring incidents, ownership, diagnostics
 Related practice: https://dkharlanau.github.io/atlas/diagnostics/
 Related evidence:
 - https://dkharlanau.github.io/atlas/diagnostics/sap-application-log-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-background-job-diagnostics/
 - https://dkharlanau.github.io/atlas/concepts/sap-ams-cost-reduction-framework/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-authorization-diagnostics/
-- https://dkharlanau.github.io/atlas/diagnostics/sap-transport-governance-diagnostics/
-- https://dkharlanau.github.io/blog/sap-ams-is-not-a-ticket-factory-what-a-better-operating-model-looks-like/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-short-dump-diagnostics/
+
+==================================================
+
+PAGE: Which SAP monitor should I open for a missing message?
+URL: https://dkharlanau.github.io/atlas/diagnostics/sap-integration-diagnostics-hub/
+SECTION: diagnostics
+DOMAIN: SAP AMS
+TYPE: diagnostic guide
+SAP AREA: IDoc / AIF / RFC / ALE
+BUSINESS PROCESS: Integration operations
+TAGS: sap-ams, integration, idoc, qrfc
+REVIEWED: 2026-12-10
+----------------------------------------
+Home
+    Knowledge Atlas
+    Diagnostics
+    SAP Integration Diagnostics Hub
+
+
+
+    Atlas Diagnostic Hub
+    Which SAP monitor should I open for a missing message?
+    Start from the last record you can identify. Use its key to find the next record on the actual route.
+
+
+
+
+    Ask the sender for one example, the intended receiver and the time including the time zone. Then ask what “sent” means in this case. A saved order, an outbound message number and a reply from the receiver give you three different places to start.
+    Choose by the record in front of you
+    What you haveFirst checkWhat to take to the next team
+    A document with no outgoing IDocTrace the output trigger and outbound selection. For ALE distribution, check the receiver model.Expected recipient, message type and trigger result
+    An IDoc numberRead the direction and status history in WE02. If the same IDoc is missing in AIF, check how AIF is configured.Partner pair, business key and first unexplained status
+    An RFC transaction or queueUse SM58 for tRFC, SMQ1 or SMQ2 for qRFC. For a failed connection check the RFC destination.Destination, transaction ID or first waiting unit and error text
+    An integration flow runFind the receiver step in the Cloud Integration message processing log.Receiver, application reference and response
+    An ABAP SOAP fault or message IDChoose SRT_ELOG or SRT_MONI from the service interaction.Operation, caller, time and message reference
+    A failed OData operationRead the response and match the Gateway and back-end logs.Method, resource, failing operation and transaction ID if available
+
+    The same symptom can have two starting points
+    Synthetic example. A warehouse cannot find a delivery. The sender shows an outbound IDoc with status 30. Look for its dispatch run. Now suppose the receiver can instead show the matching inbound IDoc with an application error. Read that error with the receiving team. Requesting another delivery message would add a second attempt before anyone understands the first.
+    The table assumes you know which technology carried the message. A business reference alone is not a unique message ID. If the team cannot identify the channel, compare a successful transfer for the same partner and document type. If failures repeatedly escape detection, use the interface monitoring guide to decide which missing event or delay should raise an alert.
+
+    SAP documentation
+
+      IDoc direction and status ranges
+      Queue status in SMQ1 and table ARFCRSTATE
+      Monitoring ABAP web service messages
+      SAP Gateway troubleshooting tools
+      Monitor message processing
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP INTEGRATION MATERIAL
+Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.
+Related practice: https://dkharlanau.github.io/atlas/diagnostics/
+Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-idoc-status-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-qrfc-trfc-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/idoc-aif-integration-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-soap-diagnostics/
 
 ==================================================
 
@@ -3378,7 +3755,8 @@ Home
 
 
 
-    Core idea
+    Which failure could this monitor miss?
+    For a single missing transaction, choose a monitor from the message or document you have. For a recurring gap, compare the event that should have raised an alert with the events the monitor actually collects.
     Interface monitoring must detect more than explicit error states. Messages can remain in technically valid intermediate statuses, queues can grow without a hard failure, and one healthy component can hide a broken end-to-end business path. The diagnostic task is to compare the failed flow with the monitor's actual scope, status selection, age and volume thresholds, collection health, business context, and alert ownership.
     Suppose a message was processed twice and only one sales order should exist. Use the external order reference and target document count alongside the two technical message IDs.
 
@@ -3517,7 +3895,7 @@ Home
 
     Related Atlas Pages
 
-      Idoc Aif Integration Diagnostics
+      IDoc processing and AIF visibility
       SAP Idoc Status Diagnostics
       SAP Qrfc Trfc Diagnostics
 
@@ -3534,8 +3912,8 @@ Related evidence:
 - https://dkharlanau.github.io/atlas/diagnostics/sap-idoc-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-idoc-status-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-qrfc-trfc-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/idoc-aif-integration-diagnostics/
 - https://dkharlanau.github.io/atlas/concepts/order-to-cash/
-- https://dkharlanau.github.io/atlas/concepts/sap-atp-is-not-inventory/
 
 ==================================================
 
@@ -3742,8 +4120,67 @@ Related personal-lab material covers integration ownership, incident diagnostics
 Related practice: https://dkharlanau.github.io/atlas/diagnostics/
 Related evidence:
 - https://dkharlanau.github.io/atlas/diagnostics/sap-business-partner-replication-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-mdg-to-s4-replication-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-vendor-master-replication-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-customer-master-replication-diagnostics/
+- https://dkharlanau.github.io/atlas/concepts/order-to-cash/
+
+==================================================
+
+PAGE: SAP SM12 lock entries — who still owns the lock?
+URL: https://dkharlanau.github.io/atlas/diagnostics/sap-lock-enqueue-diagnostics/
+SECTION: diagnostics
+DOMAIN: SAP AMS
+TYPE: diagnostic guide
+SAP AREA: Enqueue / SM12
+BUSINESS PROCESS: SAP AMS support
+TAGS: sap-ams, enqueue, sm12, lock, diagnostics
+REVIEWED: 2026-12-10
+----------------------------------------
+Home
+    Knowledge Atlas
+    Diagnostics
+    SAP Lock / Enqueue Diagnostics
+
+
+
+    Atlas Diagnostic
+    SAP SM12 lock entries — who still owns the lock?
+    A lock that survives logout can still belong to an update. Check the object and its owner before asking anyone to remove it.
+
+
+
+
+    When SAP reports that another user is editing a document, start with the object in the message. In SM12, compare the client, lock entry, owner and lock argument with the key the user tried to change. Searching only by user can return unrelated locks from other sessions or background work.
+    Is the lock really causing the problem?
+    Read the argument in the context of the lock object. Check which parts identify the document and whether the application protects the whole document or a narrower item. Two users editing different items may still need the same header lock. A technical key can also contain leading zeros or several fields.
+    If there is no matching entry, capture the next occurrence with its exact time and message. A brief collision can disappear before support opens the monitor. A database wait or an application status that prevents editing requires different evidence from a live SAP enqueue conflict.
+    The editor has already logged off
+    Ask whether the user saved, canceled or lost the connection. Check whether a background job is still processing this object and whether SM13 shows a pending or failed update. Losing the interactive session does not prove that the update finished.
+    Synthetic example. A planner closes an order after saving. A second planner immediately receives a lock message. The lock argument matches the order and an update is still running. Wait for that request to complete, reread the order and check whether the lock clears. Deleting it while the first save is in progress risks conflicting changes.
+    If the same key remains blocked after the update completed, the owner has no active work and the application still rejects a fresh attempt, send the observed times and lock details to the administrator. Age alone is a poor reason to remove a lock.
+    What to do when two jobs collide every morning
+    Compare the collision window with the batch schedule and the set of keys each job selects. If two jobs repeatedly work on overlapping ranges, ask their owners to test disjoint selections or a different sequence. Verify that both jobs finish, every expected key is processed once and interactive users can save during the agreed window.
+
+    SAP documentation
+
+      SAP lock management and its connection to the update system
+      Risks of deleting an active lock entry
+      Update management in SM13
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP INTEGRATION MATERIAL
+Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.
+Related practice: https://dkharlanau.github.io/atlas/diagnostics/
+Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-update-termination-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-background-job-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-application-log-diagnostics/
 - https://dkharlanau.github.io/atlas/concepts/order-to-cash/
 - https://dkharlanau.github.io/atlas/concepts/sap-atp-is-not-inventory/
 
@@ -3854,6 +4291,68 @@ Related evidence:
 - https://dkharlanau.github.io/atlas/diagnostics/sap-stock-transfer-diagnostics/
 - https://dkharlanau.github.io/atlas/concepts/sap-stock-exists-not-promisable/
 - https://dkharlanau.github.io/atlas/concepts/store-receiving-sap-retail/
+
+==================================================
+
+PAGE: SAP MDG to S/4HANA — why did DRF skip one receiver?
+URL: https://dkharlanau.github.io/atlas/diagnostics/sap-mdg-to-s4-replication-diagnostics/
+SECTION: diagnostics
+DOMAIN: SAP AMS
+TYPE: diagnostic guide
+SAP AREA: MDG / S/4HANA replication
+BUSINESS PROCESS: Master data governance
+TAGS: master-data, sap-mdg, diagnostics, replication
+REVIEWED: 2026-12-10
+----------------------------------------
+Home
+    Knowledge Atlas
+    Diagnostics
+    SAP MDG to S/4 Replication Diagnostics
+
+
+
+    Atlas Diagnostic
+    SAP MDG to S/4HANA — why did DRF skip one receiver?
+    One target has the change and another still shows the old value. Compare what the source selected for each receiver before sending the data again.
+
+
+
+
+    Start with the active value in SAP Master Data Governance (MDG) and the time it became effective. Then find the Data Replication Framework (DRF) run that should have included that change. In a classic SAP GUI setup, use DRFLOG for the replication history. Keep DRFOUT for examining the replication options and any separately approved run.
+    Which step differs between the two receivers?
+    For the same object and change, record the replication model, outbound implementation, target system, run time and selection criteria. Confirm whether the route uses scheduled changes, direct replication or a manual selection. Available filters and log detail depend on the implementation. A successful manual test may have used different criteria from the scheduled run.
+
+    No run for the intended target. Verify receiver assignment and the schedule. A job that finished before activation could not have selected the later value. Check the actual background run.
+    The run exists, but the object is absent. Compare filter values and the run’s scope with the active object. Verify that the available log actually lists individual keys before concluding that the object was excluded.
+    The object was sent. Follow the outbound reference through the configured channel. For ABAP web services, match the request and any confirmation. For ALE, follow the outbound IDoc. Check the target object under its mapped key.
+
+    Is the missing update a selection problem?
+    Synthetic example. Two receivers use different plant filters. A material is extended to plant A. The first receiver accepts plant A, while the second accepts only plant B. Replicating the material again under the same criteria will leave the second receiver unchanged.
+    Now change one fact. The material also has a valid plant B extension that predates both runs. Inspect the second implementation’s actual selection and outbound content. If the message contains the expected segment, switch to the receiver’s validation and application logs. Expanding the source filter would miss the cause and risk distributing unrelated records.
+    Agree on the expected result
+    Have the data owner confirm which target should receive which fields. For a Business Partner, separate delivery from local customer or supplier synchronization. Reconcile one approved object, its target key and the exact changed value before considering a wider replication run.
+
+    SAP documentation
+
+      Data Replication Framework transactions, filters and logs
+      Manual replication and filter criteria in an S/4HANA example
+      Display of object replication status
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with Business Partner, customer and supplier data, replication diagnostics, and master-data governance. This guide focuses on the evidence needed to separate data, mapping, and ownership problems.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP MASTER-DATA MATERIAL
+Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.
+Related practice: https://dkharlanau.github.io/labs/enterprise-context/mdg/
+Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-business-partner-replication-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-key-mapping-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-soap-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-cvi-synchronization-diagnostics/
+- https://dkharlanau.github.io/atlas/data-quality/master-data-governance-failure-modes/
 
 ==================================================
 
@@ -3971,7 +4470,69 @@ Related evidence:
 
 ==================================================
 
-PAGE: SAP Outbound Processing Diagnostics
+PAGE: SAP Gateway OData errors — which log should you open?
+URL: https://dkharlanau.github.io/atlas/diagnostics/sap-odata-service-diagnostics/
+SECTION: diagnostics
+DOMAIN: SAP AMS
+TYPE: diagnostic guide
+SAP AREA: SAP Gateway
+BUSINESS PROCESS: API and integration
+TAGS: diagnostics, sap-ams, odata
+REVIEWED: 2026-12-10
+----------------------------------------
+Home
+    Knowledge Atlas
+    Diagnostics
+    SAP OData Service Diagnostics
+
+
+
+    Atlas Diagnostic
+    SAP Gateway OData errors — which log should you open?
+    Find the request behind the screen error. A working service document tells you little about a failed write.
+
+
+
+
+    In an SAP Gateway hub deployment, check /IWFND/ERROR_LOG on the Gateway front end. If the request reached the SAP back end, check /IWBEP/ERROR_LOG there. With embedded Gateway both roles may be in the same system. Confirm the system and client behind the service before searching for the error.
+    Capture the failed operation
+    From the client response, record the HTTP method, service, resource path without sensitive parameters, status, timestamp and any transaction ID. Keep the error code and the smallest useful piece of the message. Remove session cookies, tokens and personal data.
+    A successful read of $metadata establishes that this caller could retrieve the model. Creating an entity exercises a different operation. Compare the failing request with a successful one using the same service version, method and user context.
+    Why a batch response can hide a problem with Save
+    Example for a multipart OData batch. The screen sends a read and a change set in one $batch request. The read returns a list of items. The change set returns an application error about a missing unit. The outer response alone cannot tell the user whether the change was accepted.
+    Locate the failed part in the response, retain the change-set error and correlate it with the Gateway log. In this example, check the submitted unit and the target validation rule. Replaying the whole batch carries a risk of repeating unrelated writes. Check each operation’s result first.
+    Where does the evidence stop?
+
+    No matching Gateway entry. Check client selection, time window, endpoint and upstream routing. An HTTP response can come from a proxy before Gateway sees the call.
+    Front-end error only. Read the error context for service resolution and routing. For an access denial, trace the authorization check for the actual caller before requesting a role change.
+    Matching back-end error. Follow the provider message to its application log or a correlated ST22 dump. Identify the affected entity and the rule that failed.
+
+    For a write, read back the business object with the expected key. Confirm its new value and version before closing the incident. If the response was lost, establish the original outcome before sending another write.
+
+    SAP documentation
+
+      SAP Gateway troubleshooting tools
+      SAP Gateway batch requests and responses
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP INTEGRATION MATERIAL
+Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.
+Related practice: https://dkharlanau.github.io/atlas/diagnostics/
+Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-short-dump-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-authorization-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-application-log-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/
+- https://dkharlanau.github.io/atlas/concepts/order-to-cash/
+
+==================================================
+
+PAGE: Outbound IDoc stuck in status 30 or missing after 03?
 URL: https://dkharlanau.github.io/atlas/diagnostics/sap-outbound-processing-diagnostics/
 SECTION: diagnostics
 DOMAIN: SAP AMS
@@ -3979,7 +4540,7 @@ TYPE: diagnostic guide
 SAP AREA: IDoc / ALE / outbound
 BUSINESS PROCESS: Integration
 TAGS: integration, sap-ale, diagnostics, outbound
-REVIEWED: 2026-06-13
+REVIEWED: 2026-12-10
 ----------------------------------------
 Home
     Knowledge Atlas
@@ -3989,93 +4550,28 @@ Home
 
 
     Atlas Diagnostic
-    SAP outbound processing diagnostics
-    A first-pass structure for finding why an outbound message was not created, not sent, or arrived corrupted at the partner.
+    Outbound IDoc stuck in status 30 or missing after 03?
+    Your next check depends on whether the sender created the IDoc, collected it for dispatch or already handed it to the port.
 
 
 
 
-    Core idea
-    Outbound processing is the path from a SAP business document to an external system. When an expected outbound message is missing, stuck in the system, or arrives corrupted at the partner, the support goal is to trace the path from document creation through output determination, IDoc generation, and transmission to identify where it failed.
-    Suppose a delivery was saved and the warehouse sees no picking request. Take its outbound reference through dispatch, receipt and the expected warehouse document. Record the first missing handover. Generation of Warehouse Request of Outbound Delivery Order Type.
+    In the sending SAP system, search WE02 or WE05 with direction 1 (outbound), receiver, message type and the relevant date range. Direction 2 selects inbound messages. Read the status history of the matching record. In this flow, 30 means ready for dispatch and 03 records the handoff to the port.
+    Why was no outbound IDoc created?
+    Check the source document and the event expected to create the message. For classic Message Control, inspect the output record and processing log. Other applications may use change pointers, a scheduled extract or a different output framework. Use the ALE distribution model when it determines the receivers. When the problem occurs before IDoc creation, a dispatch job has nothing to send.
+    Status 30 and the collection window
+    Open the outbound parameters in WE20 for this receiver and message type. When the partner profile collects IDocs, RSEOUT00 normally dispatches the selected records later. Compare the creation time with the next eligible SM37 job run and variant. Check whether that run actually selected the partner and message type.
+    Synthetic example. A collection runs at 14:00 and 14:15. An IDoc created at 14:02 is still at 30 at 14:07. That fits the schedule. At 14:20 the same observation deserves a closer look. Did the 14:15 run start, and did its selection include this partner? If the profile specifies immediate transfer, investigate that processing path instead of assuming a scheduled delay.
+    Status 03 and an empty receiver search
+    Check which port and route the sender used. For tRFC, take the transaction ID from the status details where available and check SM58 in the sending system. For a middleware route, follow the receiver step in the processing log. A successful port handoff alone cannot confirm the order was posted.
+    Ask the receiver to search inbound records using the partner pair, business reference and time window. The receiver can assign its own IDoc number. If it already has the message, follow its inbound status and application result. Reduce the risk of a duplicate by reconciling previous attempts and agreeing how the receiver will recognize a resend.
 
-    Common symptoms
+    SAP documentation
 
-      Business document was created but no outbound IDoc was generated.
-      Outbound IDoc exists but is stuck in status 30 or 03.
-      Partner reports receiving the message but the data is wrong or incomplete.
-      Multiple outbound IDocs were generated for the same business document.
-      Outbound processing is slow and messages accumulate.
-
-
-    Likely causes
-
-      Output not determined: the output condition technique did not trigger the outbound message for this document.
-      Partner profile missing: the receiver partner or message type is not configured in the outbound partner profile.
-      IDoc generation error: the IDoc was created but failed during segment population due to missing master data.
-      Transmission failure: the IDoc was generated but the RFC destination or port is unreachable.
-      Duplicate trigger: the output was triggered multiple times due to document changes or custom logic.
-
-
-    Where to check in SAP
-
-      WE02 / WE05 — IDoc list filtered by direction 2 (outbound) and partner.
-      NAST — output messages for the business document.
-      WE20 — partner profile outbound parameters.
-      SM59 — RFC destination test.
-      SMQ1 — outbound qRFC queue status.
-
-
-    Key tables / transactions / objects
-
-      EDIDC / EDIDS — IDoc control and status.
-      NAST — output messages.
-      TRFCQOUT — outbound qRFC queue.
-
-
-    Diagnostic workflow
-
-      Identify the business document and the expected outbound message type and partner.
-      Check NAST or the document output screen to see if the output was determined.
-      If output was determined, check WE02 for the generated IDoc and its status.
-      For status 30, check the partner profile (WE20) and RFC destination (SM59).
-      For status 03, confirm with the partner whether the message was received.
-      If the IDoc data is wrong, check the IDoc segments against the business document data.
-
-
-    Typical fixes or next actions
-
-      Create or update the output condition record if the output was not determined.
-      Update the outbound partner profile to include the message type and receiver.
-      Fix master data gaps that cause segment population errors.
-      Fix the RFC destination or port configuration if transmission fails.
-      Investigate duplicate triggers and adjust the change relevance or custom logic.
-
-
-    Support takeaway
-    Outbound issues are usually output determination, partner profile, or transmission problems. A useful ticket should include: business document number, message type, partner, IDoc number if it exists, expected versus actual status, and any error text from NAST, WE02, or SM59.
-
-    Boundaries and non-goals
-    This page is a diagnostic frame, not an outbound processing configuration guide. It does not cover output determination design, IDoc segment mapping, or port configuration. It does not replace SAP's IDoc documentation.
-
-    This is not official SAP documentation and not a replacement for system-specific analysis.
-
-
-
-    Article details
-
-      ProcessIntegration
-      SAP areaIDoc / ALE / outbound
-
-
-
-
-
-    Related Atlas Pages
-
-      Idoc Aif Integration Diagnostics
-      SAP Idoc Status Diagnostics
-      SAP Output Message Control Diagnostics
+      IDoc direction and status ranges
+      Scheduling IDoc transfer to the communication layer
+      IDoc records and status codes
+      Checking an IDoc transfer by tRFC
 
 EXPERT CONTEXT:
 This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
@@ -4088,10 +4584,10 @@ Related personal-lab material covers integration ownership, incident diagnostics
 Related practice: https://dkharlanau.github.io/atlas/diagnostics/
 Related evidence:
 - https://dkharlanau.github.io/atlas/diagnostics/sap-idoc-status-diagnostics/
-- https://dkharlanau.github.io/atlas/concepts/order-to-cash/
-- https://dkharlanau.github.io/atlas/concepts/sap-atp-is-not-inventory/
-- https://dkharlanau.github.io/atlas/concepts/sap-transformation-recovery-framework/
-- https://dkharlanau.github.io/atlas/diagnostics/sap-ale-distribution-model-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-background-job-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-qrfc-trfc-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-inbound-processing-diagnostics/
 
 ==================================================
 
@@ -4376,13 +4872,13 @@ Home
 
     Atlas Diagnostic
     SAP qRFC and tRFC troubleshooting
-    A direction-first workflow for blocked transactional and queued RFC calls in SM58, SMQ1, and SMQ2.
+    Use SM58 for transactional RFC, SMQ1 for outbound queues and SMQ2 for inbound queues. Read the oldest blocked unit before you retry.
 
 
 
 
 
-    Core idea
+    What does qRFC add to tRFC?
     Transactional RFC (tRFC) and queued RFC (qRFC) carry many ALE, IDoc, and custom integration calls. qRFC adds queue-based serialization, so an earlier failed unit can hold later work in the same queue. The diagnostic task is to identify the direction, the first blocking unit, and whether the failure belongs to connectivity, authorization, scheduling, serialization, or the target application.
     Use SM59 when an outbound destination or connection is involved, but do not treat a successful destination test as proof that the queued function will execute successfully. Application data, authorization, locks, and queue state can still block the call.
 
@@ -4400,23 +4896,9 @@ Home
 
 
 
-    Common symptoms
-
-      SM58 shows multiple tRFC entries in error status.
-      SMQ1 or SMQ2 shows a persistent error, waiting, or manually stopped state.
-      IDoc status 03 but partner reports the document never arrived.
-      RFC destination test (SM59) fails with connection or authorization error.
-      Queue scheduler is not running or queues are not being processed.
-
-
-    Likely causes
-
-      RFC destination unreachable: the target system is down, network path is broken, or the gateway is not responding.
-      Authorization failure: the RFC user lacks the required authorization in the target system.
-      Queue blocked: an earlier failed unit is holding later calls in the same serialized queue.
-      Function module error: the called function module fails in the target system due to data or application errors.
-      Queue scheduler not running: the qRFC scheduler (QOUT scheduler or QIN scheduler) is not active.
-
+    What if a process is awaiting an RFC response?
+    Record which screen shows the wait, the caller, the destination and when the call started. The wording alone cannot tell you whether the caller made a synchronous request, sent a transactional unit or used a queue. A synchronous call can be waiting while SM58 and both queue monitors are empty.
+    For a synchronous request, ask the receiving team to match the function, user and time to the executing work and check for a lock on the requested object or a runtime error. For a transactional call, trace the transaction ID. For qRFC, identify the queue and its first unfinished unit. If the destination itself fails, collect the SM59 test details.
 
     Where to check in SAP
 
@@ -4462,7 +4944,8 @@ Home
     A long queue is a consequence to explain. Read the state and the first relevant unit before treating every delay as a failed connection. SAP's queue-status documentation distinguishes application failures, dependencies and communication-related states; the exact recovery action depends on direction and release.
 
       WAITING: inspect dependencies on other queues. Waiting does not by itself identify a defective payload or failed scheduler.
-      SYSFAIL: read the error associated with the failed unit and involve the application owner. Use a matching dump when one exists; a queue error does not guarantee that a dump was written.
+      WAITUPDA in SMQ1. The outbound unit depends on an update in the originating transaction. Check that update in SM13 before treating the wait as a connection failure. See SAP’s queue status definitions.
+      SYSFAIL: read the error associated with the failed unit and involve the application owner. If a dump exists, match it to the failed unit by time and execution context.
       CPICERR: read the long text. SAP also documents application-triggered retries that use this state, so the label alone does not prove a network fault.
 
     These distinctions follow SAP's inbound queue-status documentation. This is legacy documentation; confirm the behavior in the active release. This targeted source check on 12 September 2026 does not replace the page's recorded human review.
@@ -4549,7 +5032,7 @@ Home
 
 
     Practise with an incident
-    Use the synthetic Incident Lab cases to practise identifying missing evidence, ownership and approval boundaries. Open the matching browser exercise to compare your reasoning with the case notes. The exercise is a review candidate.
+    A team wants a blocked queue cleared immediately. Read the synthetic case, identify the first failed unit and explain which later changes could be affected. Check your reasoning in the draft browser exercise.
 
     Related Atlas Pages
 
@@ -4569,11 +5052,11 @@ RELATED SAP INTEGRATION MATERIAL
 Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.
 Related practice: https://dkharlanau.github.io/atlas/diagnostics/
 Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/idoc-aif-integration-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-idoc-status-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-interface-monitoring-diagnostics/
 - https://dkharlanau.github.io/atlas/concepts/order-to-cash/
 - https://dkharlanau.github.io/atlas/concepts/sap-atp-is-not-inventory/
-- https://dkharlanau.github.io/atlas/concepts/sap-transformation-recovery-framework/
 
 ==================================================
 
@@ -4825,6 +5308,129 @@ Related evidence:
 - https://dkharlanau.github.io/atlas/diagnostics/sap-interface-monitoring-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-ale-distribution-model-diagnostics/
 - https://dkharlanau.github.io/atlas/concepts/order-to-cash/
+
+==================================================
+
+PAGE: How to read an ABAP short dump in ST22
+URL: https://dkharlanau.github.io/atlas/diagnostics/sap-short-dump-diagnostics/
+SECTION: diagnostics
+DOMAIN: SAP AMS
+TYPE: diagnostic guide
+SAP AREA: ABAP runtime errors / ST22
+BUSINESS PROCESS: SAP AMS support
+TAGS: sap-ams, abap, st22, runtime-error, diagnostics
+REVIEWED: 2026-12-10
+----------------------------------------
+Home
+    Knowledge Atlas
+    Diagnostics
+    SAP Short Dump Diagnostics
+
+
+
+    Atlas Diagnostic
+    How to read an ABAP short dump in ST22
+    When several dumps have the same error name, the execution context tells you which one explains the failed step.
+
+
+
+
+    Open ST22 in the ABAP system where the code ran. Narrow the search to the failure time, client and execution user. Match the program and call path before using a dump to explain a failed transaction. A shared batch user can own several unrelated failures in the same minute.
+    Which dump belongs to the reported problem?
+    For a canceled job, take the actual step time, program and user from the SM37 job log. For an RFC call, check where the failing function ran. Searching only the calling system can miss a dump in the receiver. For a save that failed during update processing, start from the update request in SM13.
+    If you find no match, check the time zone, client, access and retention window. An application can also reject a document without a runtime error. In that case, follow the application log or the message returned to the caller.
+    Read the dump in three passes
+
+    What failed? Read the runtime error, exception if present and error analysis. Record the condition that stopped execution. Keep the exact error name so another developer can find comparable runs.
+    Where did it fail? Inspect the terminating statement in its surrounding source. Identify the operation and what it expected from its input. The highlighted line may be the first place invalid data became visible. Trace the value back to its caller before assigning a cause.
+    How did it get there? Follow Active Calls/Events back to the caller that supplied the value or selected the records. Look for the first difference from a successful execution of the same business operation.
+
+    Two jobs, one conversion error
+    Synthetic example. Two imports terminate in the same conversion routine. One reads prices from a file. The other reads quantities from an interface. The failed job step names the file import. Its call stack reaches the price parser, and a sanitized test row reproduces the error only when the decimal separator changes.
+    That result gives the interface owner a precise test. Compare the agreed file format with the parser setting. If the same row also fails in the expected format, investigate the conversion logic with development. Changing a system-wide number format would affect unrelated work.
+    What to send to development
+    Include the dump reference, release, first relevant caller, minimal sanitized input, expected result and actual failure. A dump can expose business data in variable values. Reduce that disclosure risk by sharing a sanitized reproduction and keeping the full export in the approved support channel. After correction, test both the failing row and a previously valid row, then reconcile the resulting documents before repeating the original job.
+
+    SAP documentation
+
+      Analyzing ABAP runtime errors in ST22
+      Runtime error details, source extract and active calls
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with recurring incidents, operational ownership, support improvement, and reusable support knowledge. This guide frames AMS decisions around the operating conditions that create repeated effort.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP OPERATIONS MATERIAL
+Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.
+Related practice: https://dkharlanau.github.io/atlas/diagnostics/
+Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-background-job-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-update-termination-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-application-log-diagnostics/
+- https://dkharlanau.github.io/atlas/concepts/sap-ams-cost-reduction-framework/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-authorization-diagnostics/
+
+==================================================
+
+PAGE: SRT_MONI or SRT_ELOG? Finding an SAP SOAP failure
+URL: https://dkharlanau.github.io/atlas/diagnostics/sap-soap-diagnostics/
+SECTION: diagnostics
+DOMAIN: SAP AMS
+TYPE: diagnostic guide
+SAP AREA: SOAP / Web services / proxies
+BUSINESS PROCESS: Integration operations
+TAGS: sap-ams, soap, web-services, proxy, integration
+REVIEWED: 2026-12-10
+----------------------------------------
+Home
+    Knowledge Atlas
+    Diagnostics
+    SAP SOAP Diagnostics
+
+
+
+    Atlas Diagnostic
+    SRT_MONI or SRT_ELOG? Finding an SAP SOAP failure
+    Start with how the service replies. A caller waiting for an immediate answer leaves a different trail from a message queued for later processing.
+
+
+
+
+    For an ABAP web service, use SRT_MONI to look for persisted asynchronous messages. For a synchronous failure, start with the caller’s response and SRT_ELOG. The error log can also contain asynchronous errors. An empty message monitor is quite possible after a synchronous fault.
+    Did the problem reach the provider?
+    Identify the operation, consumer, provider, client and time including the time zone. Check where the endpoint actually points. A reverse proxy may have returned an HTTP error before the request reached the ABAP runtime. If the route includes SAP Cloud Integration, compare the receiver call in the integration flow with the provider log.
+    For a synchronous call, keep the fault code, sanitized fault text and any request identifier. Match them to the service and timestamp in the provider’s error log. Check the log retention period and your selection before ruling out an earlier error.
+    An asynchronous request has two questions
+
+    Can you find the persisted message for this operation and receiver? Inspect its processing state and any related errors. If an ordered sequence is involved, check whether an earlier message is still outstanding.
+    What did the application do with it? Follow the business reference to the expected object. Where the service contract defines a separate confirmation, trace that message independently. Business Partner replication is one example.
+
+    A timeout with a document on the other side
+    Illustrative case. A caller times out after submitting a creation request. There is no entry in SRT_MONI. The provider finds a document with the same external reference and creation time. Before requesting a retry, compare the sender, operation, item values and any earlier attempts. A reference reused by another sender can produce a convincing false match.
+    If the document matches, investigate why the reply failed to reach the caller. If a provider fault instead shows the request was rejected before posting, resolve that fault and agree how to retry. If neither can be established, keep the outcome open and involve the application owner. The next step is to reconcile the original request against the receiver’s records. Until then, a retry carries a risk of creating a second document.
+
+    SAP documentation
+
+      Monitoring ABAP web service messages
+      Displaying the web service error log
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP INTEGRATION MATERIAL
+Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.
+Related practice: https://dkharlanau.github.io/atlas/diagnostics/
+Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-business-partner-replication-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-application-log-diagnostics/
+- https://dkharlanau.github.io/atlas/concepts/order-to-cash/
+- https://dkharlanau.github.io/atlas/concepts/sap-atp-is-not-inventory/
 
 ==================================================
 
@@ -5346,8 +5952,71 @@ Related evidence:
 - https://dkharlanau.github.io/atlas/diagnostics/sap-authorization-diagnostics/
 - https://dkharlanau.github.io/atlas/concepts/sap-ams-cost-reduction-framework/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-application-log-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-background-job-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-incident-triage-diagnostics/
-- https://dkharlanau.github.io/blog/sap-ams-is-not-a-ticket-factory-what-a-better-operating-model-looks-like/
+
+==================================================
+
+PAGE: SAP update terminated in SM13 — can the request be repeated?
+URL: https://dkharlanau.github.io/atlas/diagnostics/sap-update-termination-diagnostics/
+SECTION: diagnostics
+DOMAIN: SAP AMS
+TYPE: diagnostic guide
+SAP AREA: Update requests / SM13
+BUSINESS PROCESS: SAP AMS support
+TAGS: sap-ams, update-termination, sm13, diagnostics
+REVIEWED: 2026-12-10
+----------------------------------------
+Home
+    Knowledge Atlas
+    Diagnostics
+    SAP Update Termination Diagnostics
+
+
+
+    Atlas Diagnostic
+    SAP update terminated in SM13 — can the request be repeated?
+    The user saw a save fail. Before anyone enters the document again, find out which changes survived.
+
+
+
+
+    In classic ABAP update management, use SM13 to find the request for the affected client, user and time. Open its details and read the failed update module and error. A message about an update termination tells you that processing stopped. You still need to establish which business change is missing.
+    Match the request to the save
+    A common problem in reconstructing a failed save is that the user may already have tried again. List the attempts in order, including any successful follow-up. Compare the affected business key and the saved values with the intended change. A document number alone leaves open whether the document exists in the expected state.
+    In the classic two-stage model, V2 modules run in a separate database transaction after V1 completes. For a V2 failure, verify the main document separately from the dependent result. With a V1 failure, verify what actually persisted before discussing re-entry. The application design determines which changes belong together.
+    What caused the update to stop?
+
+    If a runtime error accompanied the failure, match the module, user and time to the ABAP short dump. A dump in a different step needs its own explanation.
+    If the error names a locked object, compare its exact key with the SM12 owner and lock argument. An existing lock may still protect work in progress.
+    If a queue reports WAITUPDA, record the dependent outbound qRFC unit. Restarting the queue cannot establish whether its prerequisite update succeeded.
+
+    How a second save changes the risk of a repeat
+    Synthetic example. At 09:14 a buyer saves a quantity change from 8 to 12. An update terminates. At 09:18 a colleague saves the same item with a revised quantity of 10. The current item shows 10. Repeating the earlier request could conflict with a later business decision.
+    Ask the buyer which quantity is now intended and compare the change history and follow-on documents. If the second save never occurred, the current value is still 8 and the first request is eligible for repeat, the application owner can assess a controlled recovery after the error is corrected.
+    Choose one recovery path
+    Some update requests cannot be repeated through SM13. Check the request status and the application procedure with the responsible administrator. Agree who will repeat the request or re-enter the change and keep other attempts on hold. Confirm the final quantity, dependent postings and queue progress. Clearing the error list alone leaves the business question unanswered.
+
+    SAP documentation
+
+      Update management in SM13
+      Repeating canceled updates and restrictions in classic SAP systems
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with recurring incidents, operational ownership, support improvement, and reusable support knowledge. This guide frames AMS decisions around the operating conditions that create repeated effort.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP OPERATIONS MATERIAL
+Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.
+Related practice: https://dkharlanau.github.io/atlas/diagnostics/
+Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-short-dump-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-lock-enqueue-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-qrfc-trfc-diagnostics/
+- https://dkharlanau.github.io/atlas/concepts/sap-ams-cost-reduction-framework/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-application-log-diagnostics/
 
 ==================================================
 
@@ -5594,4 +6263,4 @@ Related evidence:
 
 ==================================================
 
-END OF MANIFEST — 44 verified pages included
+END OF MANIFEST — 54 verified pages included

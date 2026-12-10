@@ -1285,6 +1285,11 @@ def _normalize_timestamp_in_json(text):
     )
 
 
+def _llms_page_urls(text):
+    """Identify exported records by their URL header, excluding links in article copy."""
+    return set(re.findall(r"^PAGE: [^\n]+\nURL: ([^\n]+)$", text, flags=re.MULTILINE))
+
+
 def _normalize_timestamp_in_llms(text):
     """Replace Generated: timestamp with CHECK_MODE placeholder for comparison."""
     return re.sub(
@@ -1362,17 +1367,16 @@ def run_check(all_pages, atlas_files):
 
     # Semantic checks on committed file
     if llms_path.exists():
-        # Verify only reviewed+verified pages included
+        # A title may be shared or be a prefix of another page's title.
+        published_urls = _llms_page_urls(llms_committed)
         for rel_path in atlas_files:
-            abs_path = REPO_DIR / rel_path
-            fm, _ = parse_frontmatter(abs_path)
-            title = fm.get("title", "")
+            fm, _ = parse_frontmatter(REPO_DIR / rel_path)
+            url = canonical_url(fm.get("permalink", ""))
             if _is_retrieval_eligible(fm):
-                if f"PAGE: {title}" not in llms_committed:
-                    issues.append(f"llms-full.txt: missing verified page '{title}'")
-            else:
-                if f"PAGE: {title}" in llms_committed:
-                    issues.append(f"llms-full.txt: unverified page '{title}' should not be included")
+                if url not in published_urls:
+                    issues.append(f"llms-full.txt: missing verified page '{url}'")
+            elif url in published_urls:
+                issues.append(f"llms-full.txt: unverified page '{url}' should not be included")
 
         # Private path leak check
         leak_patterns = ["source_files", "private-source", "kb-drafts", "/Users/", ".env"]

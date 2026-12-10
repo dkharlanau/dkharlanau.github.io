@@ -593,3 +593,31 @@ def test_faq_page_schema_matches_visible_questions():
 
     assert len(visible_questions) == 10, f"Expected 10 visible FAQ questions, found {len(visible_questions)}"
     assert schema_questions == visible_questions
+
+
+def test_agent_reviewed_diagnostics_show_review_method_and_linked_evidence():
+    site = _require_site()
+    origin = "https://dkharlanau.github.io"
+    sitemap = ET.parse(site / "sitemap-atlas.xml")
+    locations = [loc.text for loc in sitemap.findall(".//{*}loc")]
+    directory = (site / "atlas/diagnostics/index.html").read_text(encoding="utf-8")
+    checked = []
+    for source in sorted((REPO_ROOT / "atlas/diagnostics").glob("*.md")):
+        metadata = yaml.safe_load(source.read_text(encoding="utf-8").split("---", 2)[1])
+        if metadata.get("review_method") != "agent_editorial_review" or not metadata.get("verified"):
+            continue
+        route = metadata["permalink"]
+        content = (site / route.strip("/") / "index.html").read_text(encoding="utf-8")
+        assert metadata["status"] == "reviewed" and metadata["sitemap"] is True, route
+        assert locations.count(origin + route) == 1, route
+        assert f'href="{route}"' in directory, route
+        assert "An AI agent checked" in content, route
+        assert "A recorded human review" not in content, route
+        assert "noindex" not in ROBOTS_RE.search(content).group(1).lower(), route
+        assert CANONICAL_RE.search(content).group(1) == origin + route, route
+        article = next(node for node in _jsonld_blocks(content, route) if "TechArticle" in _node_types(node))
+        sources = {item["url"] for item in metadata["source_links"]}
+        assert sources and sources == {item["url"] for item in article["citation"]}, route
+        assert sources <= set(re.findall(r'<a\b[^>]*\bhref="([^"]+)"', html.unescape(content))), route
+        checked.append(route)
+    assert checked, "No verified agent-reviewed diagnostic was checked"

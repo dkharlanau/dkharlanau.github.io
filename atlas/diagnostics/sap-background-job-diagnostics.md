@@ -1,22 +1,28 @@
 ---
 layout: default
-title: "SAP Background Job Failure Diagnostics"
-description: "Diagnose classic SAP ABAP background job incidents by separating schedule eligibility, execution state, application result, and safe recovery."
+review_method: agent_editorial_review
+content_updated_at: 2026-12-10
+search_intent: "Why is a job Ready in SM37, or Finished without the expected result?"
+title: "SAP SM37 job status — Ready, Canceled or Finished?"
+description: "Read an SAP background job log in SM37. Identify a start delay, trace the failing step or explain why a finished job produced no documents."
 permalink: /atlas/diagnostics/sap-background-job-diagnostics/
+source_links:
+  - title: "Possible status of background jobs"
+    url: https://help.sap.com/docs/ABAP_PLATFORM_NEW/b07e7195f03f438b8e7ed273099d74f3/4b308aa91dd90a93e10000000a421937.html
 atlas_section: diagnostics
 domain: SAP AMS
 subdomain: Basis and system operations
 concept_type: diagnostic guide
 sap_area: "Background processing / system operations"
 business_process: System operations
-status: needs_verification
-verified: false
-last_modified_at: 2026-09-24
-last_reviewed: 2026-09-24
+status: reviewed
+verified: true
+last_modified_at: 2026-12-10
+last_reviewed: 2026-12-10
 author: Dzmitryi Kharlanau
-level: 1
-robots: noindex,follow
-sitemap: false
+level: 2
+robots: index,follow
+sitemap: true
 tags:
   - basis
   - background-jobs
@@ -24,10 +30,10 @@ tags:
   - diagnostics
   - system-monitoring
 related:
-  - /atlas/diagnostics/sap-interface-monitoring-diagnostics/
-  - /atlas/diagnostics/sap-qrfc-trfc-diagnostics/
+  - /atlas/diagnostics/sap-application-log-diagnostics/
+  - /atlas/diagnostics/sap-short-dump-diagnostics/
+  - /atlas/diagnostics/sap-lock-enqueue-diagnostics/
   - /atlas/diagnostics/sap-idoc-status-diagnostics/
-  - /atlas/sap/job-monitoring/
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -41,17 +47,14 @@ related:
 <article class="section note-detail atlas-page">
   <header class="note-header">
     <p class="eyebrow">Atlas Diagnostic</p>
-    <h1>SAP background job failure diagnostics</h1>
-    <p class="note-subtitle">A job status tells us where background processing stopped. It does not, by itself, explain why the expected business result is missing.</p>
+    <h1>SAP SM37 job status — Ready, Canceled or Finished?</h1>
+    <p class="note-subtitle">Check the exact run, its first failing step and the records selected by its variant.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
   <div class="note-body">
-    <p>This page is about classic ABAP background jobs: the jobs typically inspected through <code>SM37</code>. SAP also has application jobs, cloud schedulers, and central monitoring services with different operating models. Those belong on the broader <a href="/atlas/sap/job-monitoring/">Job Monitoring</a> page.</p>
-
-    <p>For an incident, the useful chain is:</p>
-    <p><strong>job definition and start condition → eligibility to run → execution of the job step → application result → business outcome.</strong></p>
-    <p>Most wasted effort comes from jumping over one of these boundaries. A job that never became eligible should not be debugged like an ABAP program. A job that finished technically should not be treated as proof that invoices, interfaces, or postings were created correctly.</p>
+    <p>In <code>SM37</code>, open the run for the affected time and client. A <strong>Ready</strong> job is waiting for execution. A <strong>Canceled</strong> job needs its step log. When the run is <strong>Finished</strong> but the output is missing, check what the program selected and which documents it created.</p>
+    <p>These states apply to classic ABAP background jobs. Check the relevant scheduler when a cloud application or an external orchestrator controls the run.</p>
 
     <h2>Status narrows the investigation</h2>
     <p>SAP's classic background-processing model distinguishes states such as Planned, Released, Ready, Active, Finished, and Canceled. The state is useful because it tells us which part of the chain has already happened.</p>
@@ -64,7 +67,7 @@ related:
       <tr><td>Finished, result missing</td><td>The background-processing framework completed the job steps successfully.</td><td>Variant and selection, application messages, spool or result output, created business objects, and downstream processing.</td></tr>
     </tbody></table></div>
 
-    <h2>Start with the exact run, not the job name</h2>
+    <h2>Which run did the user mean?</h2>
     <p>Recurring jobs reuse names, so the name alone is weak evidence. Identify the exact execution by job name plus its run identifier, planned and actual timing, execution user, step/program, and variant or key parameters. Then compare it with a nearby successful run if one exists.</p>
 
     <p>The comparison often removes whole classes of hypotheses. If yesterday's run used a different variant, user, start condition, input volume, or predecessor state, that difference is more informative than a long list of generic Basis checks.</p>
@@ -72,7 +75,7 @@ related:
     <h2>For a canceled job, follow the first failing step</h2>
     <p><code>SM37</code> is the starting point because the Job Overview exposes job details, steps, logs, and generated spool requests where applicable. Read the job log from the first abnormal message rather than from the final “job canceled” line. A cancellation is an outcome; the useful evidence is the step that could not continue.</p>
 
-    <p>Then move into the evidence owned by that step. An ABAP runtime error belongs in <code>ST22</code>. A business application may write a structured application log that can be inspected through <code>SLG1</code>. An interface-processing step may fail later in qRFC, tRFC, IDoc, or another application-specific monitor. External-program steps can fail with their own return codes. The background job is the execution container; it is not necessarily the system where the root cause lives.</p>
+    <p>Then move into the evidence owned by that step. For a runtime error, <a href="/atlas/diagnostics/sap-short-dump-diagnostics/">match the step to its ST22 dump</a>. A business application may write a structured application log that can be inspected through <code>SLG1</code>. An interface-processing step may fail later in qRFC, tRFC, IDoc, or another application-specific monitor. External-program steps can fail with their own return codes. The background job is the execution container; it is not necessarily the system where the root cause lives.</p>
 
     <p>This is also why an authorization hypothesis needs evidence. A background step runs in its configured execution context, which can differ from the user who tests the same action interactively. Compare the job user and the failing operation before concluding that “it works manually, so authorization cannot be the cause.”</p>
 
@@ -84,18 +87,19 @@ related:
     <h2>Finished does not mean the business process is complete</h2>
     <p>SAP defines Finished as successful completion of the job steps. That is narrower than “the business outcome is correct.” A program may legitimately finish after selecting zero records, skipping records with application warnings, producing only a spool, or handing work to a later process.</p>
 
-    <p>Consider a nightly billing job that normally creates invoices. If the job is Finished but no invoices appear, the scheduler is no longer the main suspect. Check the variant and selection period, the application's own log or result, the business-document count, and any downstream step. Repeating the job before understanding that state can turn a selection problem into duplicate or conflicting processing.</p>
+    <p><strong>Synthetic example.</strong> An outbound IDoc reaches <a href="/atlas/diagnostics/sap-outbound-processing-diagnostics/">status 30</a> at 09:02. The 09:05 run of <code>RSEOUT00</code> finishes successfully. Its variant selects partner A, while the waiting IDoc belongs to partner B. Check the next run for B. If the 09:05 variant actually covers both partners, compare its other selection criteria and job log with the IDoc history. Rerunning the first variant unchanged would explain neither outcome.</p>
 
-    <h2>Long runtime means “prove progress or waiting”</h2>
-    <p>An Active job that takes longer than normal may be processing more data, waiting on a lock or remote dependency, following an inefficient selection path, or consuming constrained system resources. “Increase memory” and “delete the lock” are not diagnoses. Compare elapsed time, processed volume, current step, and a healthy run first. Administrative actions that affect shared resources or business locks need evidence and the appropriate Basis or application owner.</p>
+    <h2>Is an active job making progress?</h2>
+    <p>An Active job that takes longer than normal may be processing more data, waiting on <a href="/atlas/diagnostics/sap-lock-enqueue-diagnostics/">a document lock</a> or a remote dependency, following an inefficient selection path, or consuming constrained system resources. “Increase memory” and “delete the lock” are not diagnoses. Compare elapsed time, processed volume, current step, and a healthy run first. Administrative actions that affect shared resources or business locks need evidence and the appropriate Basis or application owner.</p>
 
     <h2>Recovery begins with what already committed</h2>
     <p>Restarting or repeating a job is safe only when the program's restart behavior and the state of its partial work are understood. Before a rerun, establish which records or documents were already created, whether a successor job has moved on, and whether the application prevents or tolerates duplicate processing. There is no universal “rerun canceled job” rule across SAP applications.</p>
 
     <p>A useful incident record therefore keeps the scheduler evidence and the business evidence together: the exact run, first meaningful error, program and variant, execution user, relevant predecessor or event, application evidence, expected result, actual result, and what changed from the last successful execution.</p>
 
-    <h2>Source references</h2>
+    <h2>SAP documentation</h2>
     <ul>
+      <li><a href="https://help.sap.com/docs/ABAP_PLATFORM_NEW/8f3819b0c24149b5959ab31070b64058/4ab8e65abe183199e10000000a421937.html">Collected IDocs and RSEOUT00</a></li>
       <li>SAP Help Portal — <a href="https://help.sap.com/docs/ABAP_PLATFORM_NEW/b07e7195f03f438b8e7ed273099d74f3/4b308aa91dd90a93e10000000a421937.html">Possible Status of Background Jobs</a>.</li>
       <li>SAP Help Portal — <a href="https://help.sap.com/docs/ABAP_PLATFORM_NEW/b07e7195f03f438b8e7ed273099d74f3/4b2b2b4a365474fee10000000a421937.html">Specifying Job Start Conditions</a>.</li>
       <li>SAP Help Portal — <a href="https://help.sap.com/docs/ABAP_PLATFORM_NEW/b07e7195f03f438b8e7ed273099d74f3/4b2bc2224c594ba2e10000000a42189c.html">Managing Jobs from the Job Overview</a>.</li>

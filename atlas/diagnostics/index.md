@@ -44,7 +44,7 @@ related:
 </section>
 
 <section class="diagnostic-desk__start" data-reveal>
-  <header><p class="diagnostic-desk__eyebrow">First pass</p><h2>Classify before opening transactions.</h2><p>Use the process symptom to narrow the search. The hub pages and most linked diagnostics are review candidates: useful for triage, but not yet promoted to verified status.</p></header>
+  <header><p class="diagnostic-desk__eyebrow">First pass</p><h2>Classify before opening transactions.</h2><p>Use the process symptom to narrow the search. The reviewed directory lists the guides that passed editorial review. The wider catalog also includes working drafts.</p></header>
   <ol>
     <li><span>01</span><strong>Classify the symptom</strong><small>Blocked document, missing record, integration failure, or posted-data mismatch.</small></li>
     <li><span>02</span><strong>Choose a process path</strong><small>Order-to-cash, procure-to-pay, integration, or master data.</small></li>
@@ -58,6 +58,8 @@ related:
   <h2 id="first-evidence-title">Start with what you can see</h2>
   <p>A status tells you where to look. It rarely tells you the whole cause. Choose the closest observation and check the missing evidence before deciding what to do.</p>
   <ul>
+    <li><strong>You have a message reference but no document.</strong> <a href="/atlas/diagnostics/sap-integration-diagnostics-hub/">Find the right SAP monitor for the channel</a> and check where the handoff stopped.</li>
+    <li><strong>A scheduled run produced no output.</strong> <a href="/atlas/diagnostics/sap-background-job-diagnostics/">Check the SM37 status, job step and variant</a> before running it again.</li>
     <li><strong>An IDoc has a status or error.</strong> Start with its direction and full status history. <a href="/atlas/diagnostics/sap-idoc-status-diagnostics/">Interpret IDoc status codes</a>.</li>
     <li><strong>A message left the sender but the business result is missing.</strong> Correlate sender and receiver records and trace each boundary. <a href="/atlas/diagnostics/sap-idoc-diagnostics/">Trace the IDoc</a>.</li>
     <li><strong>A queue or RFC call is waiting or has failed.</strong> Find the direction, first blocked unit and error before any replay. <a href="/atlas/diagnostics/sap-qrfc-trfc-diagnostics/">Choose between SM58, SMQ1 and SMQ2</a>.</li>
@@ -104,7 +106,7 @@ related:
     <p class="eyebrow">Selected diagnostics</p>
     <h2>Reviewed and review-candidate pages</h2>
   </header>
-  <p>The reviewed page is identified below. The remaining pages are useful working diagnostics that still require human review before they can be indexed or treated as verified evidence.</p>
+  <p>Each label shows whether the diagnostic has completed editorial review. Check the scope of the guide against your own system.</p>
   <div class="atlas-card-grid">
     <a class="atlas-card" href="/atlas/diagnostics/sap-goods-receipt-diagnostics/">
       <p class="eyebrow">Reviewed</p>
@@ -131,9 +133,9 @@ related:
       <span class="link-arrow">Read diagnostic</span>
     </a>
     <a class="atlas-card" href="/atlas/diagnostics/idoc-aif-integration-diagnostics/">
-      <p class="eyebrow">Review candidate</p>
-      <h2>IDoc and AIF Integration Diagnostics</h2>
-      <p>Trace interface failures to partner profiles, segments, master data, or timing issues.</p>
+      <p class="eyebrow">Reviewed</p>
+      <h2>Why an IDoc appears in WE02 but is missing from SAP AIF</h2>
+      <p>Check whether AIF monitors the IDoc or processes it, then trace the missing entry.</p>
       <span class="link-arrow">Read diagnostic</span>
     </a>
     <a class="atlas-card" href="/atlas/diagnostics/sap-credit-management-diagnostics/">
@@ -392,17 +394,17 @@ related:
       <span class="link-arrow">Read diagnostic</span>
     </a>
     <a class="atlas-card" href="/atlas/diagnostics/sap-short-dump-diagnostics/">
-      <h2>SAP Short Dump Diagnostics</h2>
+      <h2>Reading ABAP short dumps in ST22</h2>
       <p>Find why an ABAP program terminates with a runtime error.</p>
       <span class="link-arrow">Read diagnostic</span>
     </a>
     <a class="atlas-card" href="/atlas/diagnostics/sap-update-termination-diagnostics/">
-      <h2>SAP Update Termination Diagnostics</h2>
+      <h2>Failed update requests in SM13</h2>
       <p>Find why a V1 or V2 update request terminated and left follow-on posting incomplete.</p>
       <span class="link-arrow">Read diagnostic</span>
     </a>
     <a class="atlas-card" href="/atlas/diagnostics/sap-lock-enqueue-diagnostics/">
-      <h2>SAP Lock / Enqueue Diagnostics</h2>
+      <h2>Identifying the lock owner in SM12</h2>
       <p>Find why a transaction, update, or background job is blocked by an enqueue lock.</p>
       <span class="link-arrow">Read diagnostic</span>
     </a>
@@ -452,7 +454,7 @@ related:
     </a>
     <a class="atlas-card" href="/atlas/diagnostics/sap-outbound-processing-diagnostics/">
       <h2>SAP Outbound Processing Diagnostics</h2>
-      <p>Find why an outbound message was not created, not sent, or arrived corrupted at the partner.</p>
+      <p>Check IDoc collection in status 30 and trace the port handoff after status 03.</p>
       <span class="link-arrow">Read diagnostic</span>
     </a>
     <a class="atlas-card" href="/atlas/diagnostics/sap-rfc-destination-diagnostics/">
@@ -466,8 +468,8 @@ related:
       <span class="link-arrow">Read diagnostic</span>
     </a>
     <a class="atlas-card" href="/atlas/diagnostics/sap-soap-diagnostics/">
-      <h2>SAP SOAP Diagnostics</h2>
-      <p>Find SOAP web-service failures, proxy errors, and WSDL mismatches.</p>
+      <h2>SOAP errors in SRT_MONI and SRT_ELOG</h2>
+      <p>Choose the error log for a synchronous fault or trace a persisted asynchronous message.</p>
       <span class="link-arrow">Read diagnostic</span>
     </a>
     <a class="atlas-card" href="/atlas/diagnostics/sap-cloud-connector-diagnostics/">
@@ -482,7 +484,7 @@ related:
     </a>
     <a class="atlas-card" href="/atlas/diagnostics/sap-odata-service-diagnostics/">
       <h2>SAP OData Service Diagnostics</h2>
-      <p>Find why an OData service fails metadata, activation, or runtime calls.</p>
+      <p>Trace an OData error from the response to the Gateway and back-end logs.</p>
       <span class="link-arrow">Read diagnostic</span>
     </a>
     <a class="atlas-card" href="/atlas/diagnostics/sap-fiori-launchpad-diagnostics/">
@@ -492,7 +494,7 @@ related:
     </a>
     <a class="atlas-card" href="/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/">
       <h2>SAP BTP Cloud Integration Diagnostics</h2>
-      <p>Find why a CPI integration flow fails or does not deliver a message.</p>
+      <p>Follow a completed integration flow to its receiver and reconcile the expected document.</p>
       <span class="link-arrow">Read diagnostic</span>
     </a>
   </div>
@@ -521,7 +523,7 @@ related:
     </a>
     <a class="atlas-card" href="/atlas/diagnostics/sap-mdg-to-s4-replication-diagnostics/">
       <h2>SAP MDG to S/4 Replication Diagnostics</h2>
-      <p>Find why master data approved in MDG does not appear correctly in S/4HANA target systems.</p>
+      <p>Compare DRF selections and logs when only one target received a change.</p>
       <span class="link-arrow">Read diagnostic</span>
     </a>
     <a class="atlas-card" href="/atlas/diagnostics/sap-key-mapping-diagnostics/">

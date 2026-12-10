@@ -40,11 +40,25 @@
           "url_path": "/atlas/concepts/sap-transformation-recovery-framework/"
         },
         {
+          "title": "Why an IDoc appears in WE02 but is missing from SAP AIF",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/idoc-aif-integration-diagnostics/"
+        },
+        {
           "title": "SAP ALE Distribution Model Diagnostics",
           "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
           "content_type": "atlas",
           "verification_status": "reviewed",
           "url_path": "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
+        },
+        {
+          "title": "SAP Cloud Integration shows Completed. Where is the document?",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/"
         },
         {
           "title": "SAP IDoc Diagnostics",
@@ -54,7 +68,7 @@
           "url_path": "/atlas/diagnostics/sap-idoc-diagnostics/"
         },
         {
-          "title": "SAP IDoc Status Codes: 03, 51, 53, 56 and 64",
+          "title": "SAP IDoc status codes 02, 03, 30, 51, 53, 56, 64, 68 and 75",
           "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-idoc-status-diagnostics/",
           "content_type": "atlas",
           "verification_status": "reviewed",
@@ -66,6 +80,13 @@
           "content_type": "atlas",
           "verification_status": "reviewed",
           "url_path": "/atlas/diagnostics/sap-inbound-processing-diagnostics/"
+        },
+        {
+          "title": "Which SAP monitor should I open for a missing message?",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-integration-diagnostics-hub/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-integration-diagnostics-hub/"
         },
         {
           "title": "SAP Interface Monitoring Diagnostics",
@@ -82,7 +103,21 @@
           "url_path": "/atlas/diagnostics/sap-key-mapping-diagnostics/"
         },
         {
-          "title": "SAP Outbound Processing Diagnostics",
+          "title": "SAP SM12 lock entries — who still owns the lock?",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-lock-enqueue-diagnostics/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-lock-enqueue-diagnostics/"
+        },
+        {
+          "title": "SAP Gateway OData errors — which log should you open?",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-odata-service-diagnostics/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-odata-service-diagnostics/"
+        },
+        {
+          "title": "Outbound IDoc stuck in status 30 or missing after 03?",
           "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-outbound-processing-diagnostics/",
           "content_type": "atlas",
           "verification_status": "reviewed",
@@ -101,6 +136,13 @@
           "content_type": "atlas",
           "verification_status": "reviewed",
           "url_path": "/atlas/diagnostics/sap-rfc-destination-diagnostics/"
+        },
+        {
+          "title": "SRT_MONI or SRT_ELOG? Finding an SAP SOAP failure",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-soap-diagnostics/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-soap-diagnostics/"
         },
         {
           "title": "SAP Procure-to-Pay Process Map",
@@ -425,6 +467,13 @@
           "url_path": "/atlas/diagnostics/sap-cvi-synchronization-diagnostics/"
         },
         {
+          "title": "SAP MDG to S/4HANA — why did DRF skip one receiver?",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-mdg-to-s4-replication-diagnostics/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-mdg-to-s4-replication-diagnostics/"
+        },
+        {
           "title": "SAP Purchase Order Creation Diagnostics",
           "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-purchase-order-creation-diagnostics/",
           "content_type": "atlas",
@@ -516,6 +565,13 @@
           "url_path": "/atlas/diagnostics/sap-authorization-diagnostics/"
         },
         {
+          "title": "SAP SM37 job status — Ready, Canceled or Finished?",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-background-job-diagnostics/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-background-job-diagnostics/"
+        },
+        {
           "title": "SAP Incident Triage Diagnostics",
           "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-incident-triage-diagnostics/",
           "content_type": "atlas",
@@ -523,11 +579,25 @@
           "url_path": "/atlas/diagnostics/sap-incident-triage-diagnostics/"
         },
         {
+          "title": "How to read an ABAP short dump in ST22",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-short-dump-diagnostics/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-short-dump-diagnostics/"
+        },
+        {
           "title": "SAP Transport Governance Diagnostics",
           "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-transport-governance-diagnostics/",
           "content_type": "atlas",
           "verification_status": "reviewed",
           "url_path": "/atlas/diagnostics/sap-transport-governance-diagnostics/"
+        },
+        {
+          "title": "SAP update terminated in SM13 — can the request be repeated?",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-update-termination-diagnostics/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-update-termination-diagnostics/"
         },
         {
           "title": "Organising SAP support around recurring problems",

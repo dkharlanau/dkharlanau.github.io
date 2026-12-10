@@ -73,6 +73,10 @@ level: 2
     </table>
     <p>A general customer or supplier link can exist while the organizational segment needed by the business process is absent. Select the expected role from the process requirement; do not add every role as a generic synchronization fix.</p>
 
+    <h2>FLVN01 is present. Why can’t purchasing use the supplier?</h2>
+    <p><strong>Example.</strong> A buyer can order for purchasing organization A but gets an error for B. Check the supplier extension for B and the actual order message. The presence of FLVN01 alone does not establish that both organizations are maintained. FLVN00 covers the accounting side, so adding a company code will not supply missing purchasing data.</p>
+    <p>If B is present in the source but absent in the receiver, <a href="/atlas/diagnostics/sap-mdg-to-s4-replication-diagnostics/">compare the MDG replication scope and logs</a>. If both segments arrived, check local synchronization and the specific application error before requesting a resend.</p>
+
     <h2>Common symptoms</h2>
     <ul>
       <li>Business partner created but no corresponding customer or vendor was generated.</li>
@@ -193,7 +197,7 @@ level: 2
     <p>When the same CVI error recurs, start with a read-only check for the affected Business Partner role, account group mapping and required fields. Send the failing record and rule to the data owner. Run the check alongside manual work first and record how often it finds a real problem or needs manual review. Then compare the time saved with the effort to maintain the rules. <a href="/atlas/automation/rule-based-automation-vs-ai/">Choose between rules and AI for this check</a>.</p>
 
     <h2>Practise with an incident</h2>
-    <p>Use the <a href="/datasets/incident-lab/#bp-replication">synthetic Incident Lab cases</a> to practise identifying missing evidence, ownership and approval boundaries. Open the <a href="/agent-tools/incident-lab/#business-partner-replication-gap">matching browser exercise</a> to compare your reasoning with the case notes. The exercise is a review candidate.</p>
+    <p>In the <a href="/datasets/incident-lab/#bp-replication">synthetic case</a>, a target address is out of date. What evidence would distinguish a missing transfer from a local synchronization error? Try the <a href="/agent-tools/incident-lab/#business-partner-replication-gap">draft browser exercise</a> before changing a role or mapping.</p>
 
     <h2>Related Atlas Pages</h2>
     <ul>

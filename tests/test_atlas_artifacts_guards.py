@@ -302,3 +302,13 @@ def test_atlas_verification_consistency_across_artifacts():
                 )
 
     assert not mismatches, "Atlas verification inconsistent across artifacts:\n" + "\n".join(mismatches)
+
+
+def test_llms_records_do_not_confuse_a_title_prefix_with_an_excluded_page():
+    guide = BASE_URL + "/atlas/diagnostics/sap-mdg-to-s4-replication-diagnostics/"
+    draft = BASE_URL + "/atlas/sap/sap-mdg/"
+    text = f"PAGE: SAP MDG to S/4HANA\nURL: {guide}\nSee also {draft}\n"
+    assert gen._llms_page_urls(text) == {guide}
+    # Even identical titles must leave the second URL detectable as a leak.
+    text += f"PAGE: SAP MDG to S/4HANA\nURL: {draft}\n"
+    assert gen._llms_page_urls(text) == {guide, draft}

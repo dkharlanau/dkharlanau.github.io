@@ -1,5 +1,6 @@
 ---
 layout: default
+content_updated_at: 2026-12-10
 title: SAP Interface Monitoring Diagnostics
 description: "A source-backed SAP interface monitoring guide for IDoc and RFC errors, backlog thresholds, blind spots, alert quality, and safe triage."
 permalink: /atlas/diagnostics/sap-interface-monitoring-diagnostics/
@@ -62,7 +63,8 @@ expert_context:
   </header>
 
   <div class="note-body">
-    <h2>Core idea</h2>
+    <h2>Which failure could this monitor miss?</h2>
+    <p>For a single missing transaction, <a href="/atlas/diagnostics/sap-integration-diagnostics-hub/">choose a monitor from the message or document you have</a>. For a recurring gap, compare the event that should have raised an alert with the events the monitor actually collects.</p>
     <p>Interface monitoring must detect more than explicit error states. Messages can remain in technically valid intermediate statuses, queues can grow without a hard failure, and one healthy component can hide a broken end-to-end business path. The diagnostic task is to compare the failed flow with the monitor's actual scope, status selection, age and volume thresholds, collection health, business context, and alert ownership.</p>
     <p>Suppose a message was processed twice and only one sales order should exist. Use the external order reference and target document count alongside the two technical message IDs.</p>
 
@@ -201,7 +203,7 @@ expert_context:
   <section class="atlas-related">
     <h2>Related Atlas Pages</h2>
     <ul>
-      <li><a href="/atlas/diagnostics/idoc-aif-integration-diagnostics/">Idoc Aif Integration Diagnostics</a></li>
+      <li><a href="/atlas/diagnostics/idoc-aif-integration-diagnostics/">IDoc processing and AIF visibility</a></li>
       <li><a href="/atlas/diagnostics/sap-idoc-status-diagnostics/">SAP Idoc Status Diagnostics</a></li>
       <li><a href="/atlas/diagnostics/sap-qrfc-trfc-diagnostics/">SAP Qrfc Trfc Diagnostics</a></li>
     </ul>

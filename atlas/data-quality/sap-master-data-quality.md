@@ -2,6 +2,7 @@
 
 title: SAP Master Data Quality
 layout: default
+content_updated_at: 2026-12-10
 description: A practical view of how master data defects become SAP process failures, repeat incidents, and governance work.
 permalink: /atlas/data-quality/sap-master-data-quality/
 atlas_section: data-quality
@@ -73,6 +74,10 @@ author: Dzmitryi Kharlanau
   <h2>Useful quality signals</h2>
   <p>“Data quality percentage” is rarely enough on its own. Better operational signals connect data defects to business use. Examples include orders blocked by missing master data, materials without required organizational extensions, failed BP replication, duplicate supplier candidates, manual corrections after interface loads, and repeated incidents caused by the same field or rule.</p>
   <p>The aim is not to create a perfect database. The aim is to know which data is critical, who owns it, where it is validated, and what happens when it is wrong.</p>
+
+  <h2>How to measure a missing supplier extension</h2>
+  <p><strong>Synthetic example.</strong> A buying team needs 80 supplier and purchasing organization pairs this month. Five pairs lack the required extension. The gap is 5 out of 80, or 6.25%. Counting every supplier in the system would hide how often the missing data affects this team. Count each required pair once, even if several purchase orders failed for it.</p>
+  <p>Split those five cases by where the data went missing. For an absent local role or segment, <a href="/atlas/diagnostics/sap-cvi-synchronization-diagnostics/">check FLVN01 and purchasing organization data</a>. If the approved extension exists centrally, <a href="/atlas/diagnostics/sap-mdg-to-s4-replication-diagnostics/">trace selection for the affected receiver</a>. After the correction, repeat the check on the same 80 pairs and verify that the previously blocked orders can proceed.</p>
 
   <h2>A practical rule</h2>
   <p>When a master-data incident repeats, stop asking only “which value should we enter?” Ask “why was this invalid state possible, and where should it have been caught?” That is the point where AMS, process design, and data governance meet.</p>

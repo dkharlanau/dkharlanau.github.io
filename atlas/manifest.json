@@ -4,8 +4,8 @@
   "generated_at": "2026-12-10T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/atlas/manifest.json",
   "description": "Canonical manifest of reviewed, verified, indexable Atlas articles and their eligible public relationships.",
-  "count": 44,
-  "verified_count": 44,
+  "count": 54,
+  "verified_count": 54,
   "unverified_count": 0,
   "eligibility_policy": "verified=true; status=reviewed; indexable; sitemap-enabled",
   "sections": [
@@ -532,8 +532,8 @@
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-stock-exists-not-promisable/",
           "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/diagnostics/sap-idoc-diagnostics/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -684,8 +684,8 @@
           "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/diagnostics/sap-idoc-diagnostics/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -846,6 +846,60 @@
       }
     },
     {
+      "title": "Why an IDoc appears in WE02 but is missing from SAP AIF",
+      "description": "Check the AIF interface assignment, selection and runtime for an IDoc visible in WE02. Separate a missing monitor entry from a failed posting.",
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+      "atlas_section": "diagnostics",
+      "domain": "SAP operations",
+      "subdomain": "Integration diagnostics",
+      "concept_type": "diagnostic guide",
+      "sap_area": "IDoc / AIF / integration",
+      "business_process": "Cross-process operations",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "diagnostics",
+        "integration",
+        "idoc",
+        "aif",
+        "sap-ams"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-idoc-status-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-inbound-processing-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-interface-monitoring-diagnostics/"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-integration",
+        "expertise": [
+          "SAP integration diagnostics",
+          "AIF and IDoc monitoring",
+          "interface ownership"
+        ],
+        "problems": [
+          "recurring interface failures",
+          "unclear incident ownership",
+          "insufficient operational visibility"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/diagnostics/sap-idoc-status-diagnostics/",
+          "/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/",
+          "/atlas/diagnostics/sap-inbound-processing-diagnostics/",
+          "/atlas/diagnostics/sap-interface-monitoring-diagnostics/",
+          "/atlas/concepts/order-to-cash/"
+        ],
+        "cta_variant": "integration-monitoring",
+        "cta_heading": "Related SAP integration material",
+        "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
+        "placement": "layout"
+      }
+    },
+    {
       "title": "SAP ALE Distribution Model Diagnostics",
       "description": "Diagnose ALE master-data distribution by separating distribution scope, change detection, IDoc creation, partner routing, and target processing.",
       "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
@@ -866,6 +920,7 @@
         "master-data"
       ],
       "related": [
+        "https://dkharlanau.github.io/atlas/diagnostics/idoc-aif-integration-diagnostics/",
         "https://dkharlanau.github.io/atlas/diagnostics/sap-idoc-status-diagnostics/",
         "https://dkharlanau.github.io/atlas/diagnostics/sap-key-mapping-diagnostics/"
       ],
@@ -884,11 +939,11 @@
         ],
         "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
           "/atlas/diagnostics/sap-idoc-status-diagnostics/",
           "/atlas/diagnostics/sap-key-mapping-diagnostics/",
           "/atlas/concepts/order-to-cash/",
-          "/atlas/concepts/sap-atp-is-not-inventory/",
-          "/atlas/concepts/sap-transformation-recovery-framework/"
+          "/atlas/concepts/sap-atp-is-not-inventory/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -918,7 +973,8 @@
         "diagnostics"
       ],
       "related": [
-        "https://dkharlanau.github.io/atlas/diagnostics/sap-interface-monitoring-diagnostics/"
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-interface-monitoring-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-background-job-diagnostics/"
       ],
       "expert_context": {
         "enabled": true,
@@ -936,10 +992,10 @@
         "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/diagnostics/sap-interface-monitoring-diagnostics/",
+          "/atlas/diagnostics/sap-background-job-diagnostics/",
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/diagnostics/sap-authorization-diagnostics/",
-          "/atlas/diagnostics/sap-incident-triage-diagnostics/",
-          "/atlas/diagnostics/sap-transport-governance-diagnostics/"
+          "/atlas/diagnostics/sap-incident-triage-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
         "cta_heading": "Related SAP operations material",
@@ -991,11 +1047,119 @@
           "/atlas/diagnostics/sap-customer-master-replication-diagnostics/",
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/diagnostics/sap-application-log-diagnostics/",
-          "/atlas/diagnostics/sap-incident-triage-diagnostics/"
+          "/atlas/diagnostics/sap-background-job-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
         "cta_heading": "Related SAP operations material",
         "cta_copy": "Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.",
+        "placement": "layout"
+      }
+    },
+    {
+      "title": "SAP SM37 job status — Ready, Canceled or Finished?",
+      "description": "Read an SAP background job log in SM37. Identify a start delay, trace the failing step or explain why a finished job produced no documents.",
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-background-job-diagnostics/",
+      "atlas_section": "diagnostics",
+      "domain": "SAP AMS",
+      "subdomain": "Basis and system operations",
+      "concept_type": "diagnostic guide",
+      "sap_area": "Background processing / system operations",
+      "business_process": "System operations",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "basis",
+        "background-jobs",
+        "sap-operations",
+        "diagnostics",
+        "system-monitoring"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-application-log-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-short-dump-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-lock-enqueue-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-idoc-status-diagnostics/"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-ams",
+        "expertise": [
+          "SAP AMS operations",
+          "incident diagnostics",
+          "operational knowledge"
+        ],
+        "problems": [
+          "recurring incidents",
+          "weak support ownership",
+          "knowledge loss during handover"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/diagnostics/sap-application-log-diagnostics/",
+          "/atlas/diagnostics/sap-short-dump-diagnostics/",
+          "/atlas/diagnostics/sap-lock-enqueue-diagnostics/",
+          "/atlas/diagnostics/sap-idoc-status-diagnostics/",
+          "/atlas/concepts/sap-ams-cost-reduction-framework/"
+        ],
+        "cta_variant": "ams-improvement",
+        "cta_heading": "Related SAP operations material",
+        "cta_copy": "Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.",
+        "placement": "layout"
+      }
+    },
+    {
+      "title": "SAP Cloud Integration shows Completed. Where is the document?",
+      "description": "Use the message processing log in SAP Cloud Integration to follow one iFlow execution, match the receiver request and check for a missing or duplicate posting.",
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/",
+      "atlas_section": "diagnostics",
+      "domain": "SAP AMS",
+      "subdomain": "Integration",
+      "concept_type": "diagnostic guide",
+      "sap_area": "SAP BTP Cloud Integration",
+      "business_process": "Integration operations",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap-ams",
+        "btp",
+        "cloud-integration",
+        "cpi",
+        "integration"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-soap-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-odata-service-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-idoc-status-diagnostics/"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-integration",
+        "expertise": [
+          "SAP integration diagnostics",
+          "AIF and IDoc monitoring",
+          "interface ownership"
+        ],
+        "problems": [
+          "recurring interface failures",
+          "unclear incident ownership",
+          "insufficient operational visibility"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-soap-diagnostics/",
+          "/atlas/diagnostics/sap-odata-service-diagnostics/",
+          "/atlas/diagnostics/sap-idoc-status-diagnostics/",
+          "/atlas/concepts/order-to-cash/"
+        ],
+        "cta_variant": "integration-monitoring",
+        "cta_heading": "Related SAP integration material",
+        "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
     },
@@ -1272,8 +1436,8 @@
       }
     },
     {
-      "title": "SAP IDoc Status Codes: 03, 51, 53, 56 and 64",
-      "description": "A source-backed SAP IDoc guide for statuses 51, 53, 56, 64, 75, 02, and 03, with safe checks before reprocessing.",
+      "title": "SAP IDoc status codes 02, 03, 30, 51, 53, 56, 64, 68 and 75",
+      "description": "Check inbound and outbound IDoc status in WE02 or WE05. See when to look at dispatch, background processing, the receiver or BD87.",
       "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-idoc-status-diagnostics/",
       "atlas_section": "diagnostics",
       "domain": "SAP AMS",
@@ -1292,6 +1456,7 @@
         "idoc"
       ],
       "related": [
+        "https://dkharlanau.github.io/atlas/diagnostics/idoc-aif-integration-diagnostics/",
         "https://dkharlanau.github.io/atlas/diagnostics/sap-inbound-processing-diagnostics/",
         "https://dkharlanau.github.io/atlas/diagnostics/sap-outbound-processing-diagnostics/",
         "https://dkharlanau.github.io/atlas/diagnostics/sap-idoc-diagnostics/",
@@ -1312,11 +1477,11 @@
         ],
         "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
           "/atlas/diagnostics/sap-inbound-processing-diagnostics/",
           "/atlas/diagnostics/sap-outbound-processing-diagnostics/",
           "/atlas/diagnostics/sap-idoc-diagnostics/",
-          "/atlas/diagnostics/sap-qrfc-trfc-diagnostics/",
-          "/atlas/concepts/order-to-cash/"
+          "/atlas/diagnostics/sap-qrfc-trfc-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -1345,6 +1510,7 @@
         "inbound"
       ],
       "related": [
+        "https://dkharlanau.github.io/atlas/diagnostics/idoc-aif-integration-diagnostics/",
         "https://dkharlanau.github.io/atlas/diagnostics/sap-idoc-status-diagnostics/"
       ],
       "expert_context": {
@@ -1362,11 +1528,11 @@
         ],
         "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
           "/atlas/diagnostics/sap-idoc-status-diagnostics/",
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
-          "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
+          "/atlas/concepts/sap-transformation-recovery-framework/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -1396,7 +1562,8 @@
         "diagnostics"
       ],
       "related": [
-        "https://dkharlanau.github.io/atlas/diagnostics/sap-application-log-diagnostics/"
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-application-log-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-background-job-diagnostics/"
       ],
       "expert_context": {
         "enabled": true,
@@ -1414,14 +1581,70 @@
         "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/diagnostics/sap-application-log-diagnostics/",
+          "/atlas/diagnostics/sap-background-job-diagnostics/",
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/diagnostics/sap-authorization-diagnostics/",
-          "/atlas/diagnostics/sap-transport-governance-diagnostics/",
-          "/blog/sap-ams-is-not-a-ticket-factory-what-a-better-operating-model-looks-like/"
+          "/atlas/diagnostics/sap-short-dump-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
         "cta_heading": "Related SAP operations material",
         "cta_copy": "Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.",
+        "placement": "layout"
+      }
+    },
+    {
+      "title": "Which SAP monitor should I open for a missing message?",
+      "description": "Choose a first check for an IDoc, queued RFC, SOAP request, OData call or SAP Cloud Integration flow. Trace the missing handoff with one business reference.",
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-integration-diagnostics-hub/",
+      "atlas_section": "diagnostics",
+      "domain": "SAP AMS",
+      "subdomain": "Integration",
+      "concept_type": "diagnostic guide",
+      "sap_area": "IDoc / AIF / RFC / ALE",
+      "business_process": "Integration operations",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap-ams",
+        "integration",
+        "idoc",
+        "qrfc"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-idoc-status-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-qrfc-trfc-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-soap-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-odata-service-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-interface-monitoring-diagnostics/"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-integration",
+        "expertise": [
+          "SAP integration diagnostics",
+          "AIF and IDoc monitoring",
+          "interface ownership"
+        ],
+        "problems": [
+          "recurring interface failures",
+          "unclear incident ownership",
+          "insufficient operational visibility"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/diagnostics/sap-idoc-status-diagnostics/",
+          "/atlas/diagnostics/sap-qrfc-trfc-diagnostics/",
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/",
+          "/atlas/diagnostics/sap-soap-diagnostics/"
+        ],
+        "cta_variant": "integration-monitoring",
+        "cta_heading": "Related SAP integration material",
+        "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
     },
@@ -1446,6 +1669,7 @@
         "monitoring"
       ],
       "related": [
+        "https://dkharlanau.github.io/atlas/diagnostics/idoc-aif-integration-diagnostics/",
         "https://dkharlanau.github.io/atlas/diagnostics/sap-idoc-status-diagnostics/",
         "https://dkharlanau.github.io/atlas/diagnostics/sap-qrfc-trfc-diagnostics/"
       ],
@@ -1467,8 +1691,8 @@
           "/atlas/diagnostics/sap-idoc-diagnostics/",
           "/atlas/diagnostics/sap-idoc-status-diagnostics/",
           "/atlas/diagnostics/sap-qrfc-trfc-diagnostics/",
-          "/atlas/concepts/order-to-cash/",
-          "/atlas/concepts/sap-atp-is-not-inventory/"
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+          "/atlas/concepts/order-to-cash/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -1551,6 +1775,7 @@
       ],
       "related": [
         "https://dkharlanau.github.io/atlas/diagnostics/sap-business-partner-replication-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-mdg-to-s4-replication-diagnostics/",
         "https://dkharlanau.github.io/atlas/diagnostics/sap-vendor-master-replication-diagnostics/",
         "https://dkharlanau.github.io/atlas/diagnostics/sap-customer-master-replication-diagnostics/"
       ],
@@ -1570,8 +1795,61 @@
         "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/diagnostics/sap-business-partner-replication-diagnostics/",
+          "/atlas/diagnostics/sap-mdg-to-s4-replication-diagnostics/",
           "/atlas/diagnostics/sap-vendor-master-replication-diagnostics/",
           "/atlas/diagnostics/sap-customer-master-replication-diagnostics/",
+          "/atlas/concepts/order-to-cash/"
+        ],
+        "cta_variant": "integration-monitoring",
+        "cta_heading": "Related SAP integration material",
+        "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
+        "placement": "layout"
+      }
+    },
+    {
+      "title": "SAP SM12 lock entries — who still owns the lock?",
+      "description": "Match a locked SAP document to an SM12 entry, check active work and pending updates, and decide when an administrator should investigate a stale lock.",
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-lock-enqueue-diagnostics/",
+      "atlas_section": "diagnostics",
+      "domain": "SAP AMS",
+      "subdomain": "SAP AMS operations",
+      "concept_type": "diagnostic guide",
+      "sap_area": "Enqueue / SM12",
+      "business_process": "SAP AMS support",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap-ams",
+        "enqueue",
+        "sm12",
+        "lock",
+        "diagnostics"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-update-termination-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-background-job-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-application-log-diagnostics/"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-integration",
+        "expertise": [
+          "SAP integration diagnostics",
+          "AIF and IDoc monitoring",
+          "interface ownership"
+        ],
+        "problems": [
+          "recurring interface failures",
+          "unclear incident ownership",
+          "insufficient operational visibility"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/diagnostics/sap-update-termination-diagnostics/",
+          "/atlas/diagnostics/sap-background-job-diagnostics/",
+          "/atlas/diagnostics/sap-application-log-diagnostics/",
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/"
         ],
@@ -1634,6 +1912,59 @@
       }
     },
     {
+      "title": "SAP MDG to S/4HANA — why did DRF skip one receiver?",
+      "description": "Compare DRFOUT selection, replication filters and DRFLOG entries for two receivers when an activated master-data change reaches only one S/4HANA system.",
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-mdg-to-s4-replication-diagnostics/",
+      "atlas_section": "diagnostics",
+      "domain": "SAP AMS",
+      "subdomain": "Master data and MDG",
+      "concept_type": "diagnostic guide",
+      "sap_area": "MDG / S/4HANA replication",
+      "business_process": "Master data governance",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "master-data",
+        "sap-mdg",
+        "diagnostics",
+        "replication"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-business-partner-replication-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-key-mapping-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-soap-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-cvi-synchronization-diagnostics/"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-master-data",
+        "expertise": [
+          "SAP master data",
+          "Business Partner and MDG",
+          "customer and supplier replication"
+        ],
+        "problems": [
+          "replication failures",
+          "data-quality drift",
+          "unclear ownership of master-data defects"
+        ],
+        "service_url": "/labs/enterprise-context/mdg/",
+        "evidence_urls": [
+          "/atlas/diagnostics/sap-business-partner-replication-diagnostics/",
+          "/atlas/diagnostics/sap-key-mapping-diagnostics/",
+          "/atlas/diagnostics/sap-soap-diagnostics/",
+          "/atlas/diagnostics/sap-cvi-synchronization-diagnostics/",
+          "/atlas/data-quality/master-data-governance-failure-modes/"
+        ],
+        "cta_variant": "master-data-replication",
+        "cta_heading": "Related SAP master-data material",
+        "cta_copy": "Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.",
+        "placement": "layout"
+      }
+    },
+    {
       "title": "SAP Movement Types Diagnostics",
       "description": "A practical guide to diagnosing SAP movement-type issues by starting from the business event, reference document, stock effect, and accounting result.",
       "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-movement-types-diagnostics/",
@@ -1686,8 +2017,60 @@
       }
     },
     {
-      "title": "SAP Outbound Processing Diagnostics",
-      "description": "A conservative diagnostic frame for outbound IDoc and ALE processing issues in SAP.",
+      "title": "SAP Gateway OData errors — which log should you open?",
+      "description": "Trace a failed OData operation from the HTTP response to /IWFND/ERROR_LOG and /IWBEP/ERROR_LOG, including an error inside a batch response.",
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-odata-service-diagnostics/",
+      "atlas_section": "diagnostics",
+      "domain": "SAP AMS",
+      "subdomain": "Integration and interfaces",
+      "concept_type": "diagnostic guide",
+      "sap_area": "SAP Gateway",
+      "business_process": "API and integration",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "diagnostics",
+        "sap-ams",
+        "odata"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-short-dump-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-authorization-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-application-log-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-integration",
+        "expertise": [
+          "SAP integration diagnostics",
+          "AIF and IDoc monitoring",
+          "interface ownership"
+        ],
+        "problems": [
+          "recurring interface failures",
+          "unclear incident ownership",
+          "insufficient operational visibility"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/diagnostics/sap-short-dump-diagnostics/",
+          "/atlas/diagnostics/sap-authorization-diagnostics/",
+          "/atlas/diagnostics/sap-application-log-diagnostics/",
+          "/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/",
+          "/atlas/concepts/order-to-cash/"
+        ],
+        "cta_variant": "integration-monitoring",
+        "cta_heading": "Related SAP integration material",
+        "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
+        "placement": "layout"
+      }
+    },
+    {
+      "title": "Outbound IDoc stuck in status 30 or missing after 03?",
+      "description": "Check WE20 and the RSEOUT00 job for collected outbound IDocs. After status 03, trace the port handoff to the actual receiver before resending.",
       "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-outbound-processing-diagnostics/",
       "atlas_section": "diagnostics",
       "domain": "SAP AMS",
@@ -1697,7 +2080,7 @@
       "business_process": "Integration",
       "status": "reviewed",
       "verified": true,
-      "last_reviewed": "2026-06-13",
+      "last_reviewed": "2026-12-10",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "integration",
@@ -1706,7 +2089,11 @@
         "outbound"
       ],
       "related": [
-        "https://dkharlanau.github.io/atlas/diagnostics/sap-idoc-status-diagnostics/"
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-idoc-status-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-background-job-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-qrfc-trfc-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-inbound-processing-diagnostics/"
       ],
       "expert_context": {
         "enabled": true,
@@ -1724,10 +2111,10 @@
         "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/diagnostics/sap-idoc-status-diagnostics/",
-          "/atlas/concepts/order-to-cash/",
-          "/atlas/concepts/sap-atp-is-not-inventory/",
-          "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
+          "/atlas/diagnostics/sap-background-job-diagnostics/",
+          "/atlas/diagnostics/sap-qrfc-trfc-diagnostics/",
+          "/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/",
+          "/atlas/diagnostics/sap-inbound-processing-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -1843,7 +2230,7 @@
     },
     {
       "title": "SAP qRFC and tRFC Troubleshooting: SMQ1, SMQ2 and SM58",
-      "description": "A source-backed SAP qRFC and tRFC guide for blocked SMQ1, SMQ2, and SM58 entries, with safe recovery boundaries.",
+      "description": "Choose SMQ1, SMQ2 or SM58 for an SAP RFC delay. Check the first blocked unit, WAITUPDA, SYSFAIL and CPICERR before replaying work.",
       "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-qrfc-trfc-diagnostics/",
       "atlas_section": "diagnostics",
       "domain": "SAP AMS",
@@ -1862,6 +2249,7 @@
         "rfc"
       ],
       "related": [
+        "https://dkharlanau.github.io/atlas/diagnostics/idoc-aif-integration-diagnostics/",
         "https://dkharlanau.github.io/atlas/diagnostics/sap-idoc-status-diagnostics/",
         "https://dkharlanau.github.io/atlas/diagnostics/sap-interface-monitoring-diagnostics/"
       ],
@@ -1880,11 +2268,11 @@
         ],
         "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
+          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
           "/atlas/diagnostics/sap-idoc-status-diagnostics/",
           "/atlas/diagnostics/sap-interface-monitoring-diagnostics/",
           "/atlas/concepts/order-to-cash/",
-          "/atlas/concepts/sap-atp-is-not-inventory/",
-          "/atlas/concepts/sap-transformation-recovery-framework/"
+          "/atlas/concepts/sap-atp-is-not-inventory/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -1990,6 +2378,112 @@
           "/atlas/diagnostics/sap-interface-monitoring-diagnostics/",
           "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
           "/atlas/concepts/order-to-cash/"
+        ],
+        "cta_variant": "integration-monitoring",
+        "cta_heading": "Related SAP integration material",
+        "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
+        "placement": "layout"
+      }
+    },
+    {
+      "title": "How to read an ABAP short dump in ST22",
+      "description": "Find the dump for a failed SAP transaction or job, read the termination point and call stack, and decide what to reproduce before assigning a fix.",
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-short-dump-diagnostics/",
+      "atlas_section": "diagnostics",
+      "domain": "SAP AMS",
+      "subdomain": "SAP AMS operations",
+      "concept_type": "diagnostic guide",
+      "sap_area": "ABAP runtime errors / ST22",
+      "business_process": "SAP AMS support",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap-ams",
+        "abap",
+        "st22",
+        "runtime-error",
+        "diagnostics"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-background-job-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-update-termination-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-application-log-diagnostics/"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-ams",
+        "expertise": [
+          "SAP AMS operations",
+          "incident diagnostics",
+          "operational knowledge"
+        ],
+        "problems": [
+          "recurring incidents",
+          "weak support ownership",
+          "knowledge loss during handover"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/diagnostics/sap-background-job-diagnostics/",
+          "/atlas/diagnostics/sap-update-termination-diagnostics/",
+          "/atlas/diagnostics/sap-application-log-diagnostics/",
+          "/atlas/concepts/sap-ams-cost-reduction-framework/",
+          "/atlas/diagnostics/sap-authorization-diagnostics/"
+        ],
+        "cta_variant": "ams-improvement",
+        "cta_heading": "Related SAP operations material",
+        "cta_copy": "Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.",
+        "placement": "layout"
+      }
+    },
+    {
+      "title": "SRT_MONI or SRT_ELOG? Finding an SAP SOAP failure",
+      "description": "Choose the ABAP web service monitor for a synchronous fault or an asynchronous message. Trace a timeout before asking the sender to retry.",
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-soap-diagnostics/",
+      "atlas_section": "diagnostics",
+      "domain": "SAP AMS",
+      "subdomain": "Integration",
+      "concept_type": "diagnostic guide",
+      "sap_area": "SOAP / Web services / proxies",
+      "business_process": "Integration operations",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap-ams",
+        "soap",
+        "web-services",
+        "proxy",
+        "integration"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-business-partner-replication-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-application-log-diagnostics/"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-integration",
+        "expertise": [
+          "SAP integration diagnostics",
+          "AIF and IDoc monitoring",
+          "interface ownership"
+        ],
+        "problems": [
+          "recurring interface failures",
+          "unclear incident ownership",
+          "insufficient operational visibility"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/",
+          "/atlas/diagnostics/sap-business-partner-replication-diagnostics/",
+          "/atlas/diagnostics/sap-application-log-diagnostics/",
+          "/atlas/concepts/order-to-cash/",
+          "/atlas/concepts/sap-atp-is-not-inventory/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -2196,8 +2690,60 @@
           "/atlas/diagnostics/sap-authorization-diagnostics/",
           "/atlas/concepts/sap-ams-cost-reduction-framework/",
           "/atlas/diagnostics/sap-application-log-diagnostics/",
-          "/atlas/diagnostics/sap-incident-triage-diagnostics/",
-          "/blog/sap-ams-is-not-a-ticket-factory-what-a-better-operating-model-looks-like/"
+          "/atlas/diagnostics/sap-background-job-diagnostics/",
+          "/atlas/diagnostics/sap-incident-triage-diagnostics/"
+        ],
+        "cta_variant": "ams-improvement",
+        "cta_heading": "Related SAP operations material",
+        "cta_copy": "Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.",
+        "placement": "layout"
+      }
+    },
+    {
+      "title": "SAP update terminated in SM13 — can the request be repeated?",
+      "description": "Trace an SAP update termination to the failed module, check which changes reached the database, and decide whether a repeat would duplicate work.",
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-update-termination-diagnostics/",
+      "atlas_section": "diagnostics",
+      "domain": "SAP AMS",
+      "subdomain": "SAP AMS operations",
+      "concept_type": "diagnostic guide",
+      "sap_area": "Update requests / SM13",
+      "business_process": "SAP AMS support",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap-ams",
+        "update-termination",
+        "sm13",
+        "diagnostics"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-short-dump-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-lock-enqueue-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-qrfc-trfc-diagnostics/"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-ams",
+        "expertise": [
+          "SAP AMS operations",
+          "incident diagnostics",
+          "operational knowledge"
+        ],
+        "problems": [
+          "recurring incidents",
+          "weak support ownership",
+          "knowledge loss during handover"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/diagnostics/sap-short-dump-diagnostics/",
+          "/atlas/diagnostics/sap-lock-enqueue-diagnostics/",
+          "/atlas/diagnostics/sap-qrfc-trfc-diagnostics/",
+          "/atlas/concepts/sap-ams-cost-reduction-framework/",
+          "/atlas/diagnostics/sap-application-log-diagnostics/"
         ],
         "cta_variant": "ams-improvement",
         "cta_heading": "Related SAP operations material",

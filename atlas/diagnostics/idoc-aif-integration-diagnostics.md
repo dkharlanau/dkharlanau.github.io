@@ -1,18 +1,27 @@
 ---
 layout: default
-title: "IDoc and AIF Integration Diagnostics"
-description: "Diagnose IDoc and SAP AIF integration failures by separating IDoc runtime, AIF monitoring, middleware evidence, and the receiver's business outcome."
+review_method: agent_editorial_review
+content_updated_at: 2026-12-10
+level: 2
+search_intent: "Why does WE02 show an inbound IDoc that SAP AIF cannot find?"
+title: "Why an IDoc appears in WE02 but is missing from SAP AIF"
+description: "Check the AIF interface assignment, selection and runtime for an IDoc visible in WE02. Separate a missing monitor entry from a failed posting."
 permalink: /atlas/diagnostics/idoc-aif-integration-diagnostics/
-last_modified_at: 2026-09-24
+last_modified_at: 2026-12-10
+source_links:
+  - title: "Monitoring an existing IDoc in AIF"
+    url: https://help.sap.com/docs/ABAP_PLATFORM_NEW/4db1676c3f114f119b500bd80ccd944d/25ab6783bdd04abd912d5cf398a8b4ac.html
+  - title: "Monitor message processing"
+    url: https://help.sap.com/docs/integration-suite/sap-integration-suite/monitor-message-processing
 atlas_section: diagnostics
 domain: SAP operations
 subdomain: Integration diagnostics
 concept_type: diagnostic guide
 sap_area: IDoc / AIF / integration
 business_process: Cross-process operations
-status: needs_verification
-verified: false
-last_reviewed: 2026-09-24
+status: reviewed
+verified: true
+last_reviewed: 2026-12-10
 author: Dzmitryi Kharlanau
 article_visual: integration-monitor-boundaries
 og_image: /assets/img/articles/integration-monitor-boundaries.webp
@@ -27,11 +36,11 @@ tags:
   - sap-ams
 related:
   - /atlas/diagnostics/sap-idoc-status-diagnostics/
-  - /atlas/diagnostics/sap-interface-monitoring-diagnostics/
-  - /atlas/diagnostics/sap-qrfc-trfc-diagnostics/
+  - /atlas/diagnostics/sap-btp-cloud-integration-diagnostics/
   - /atlas/diagnostics/sap-inbound-processing-diagnostics/
-robots: noindex,follow
-sitemap: false
+  - /atlas/diagnostics/sap-interface-monitoring-diagnostics/
+robots: index,follow,max-image-preview:large
+sitemap: true
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -45,20 +54,17 @@ sitemap: false
 <article class="section note-detail atlas-page">
   <header class="note-header">
     <p class="eyebrow">Atlas Diagnostics</p>
-    <h1>IDoc and AIF integration diagnostics</h1>
-    <p class="note-subtitle">First determine who processed the message, who only monitored it, and where the business outcome stopped.</p>
+    <h1>Why an IDoc appears in WE02 but is missing from SAP AIF</h1>
+    <p class="note-subtitle">An empty AIF search and an inbound posting error can both be correct. Investigate them separately.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
   <div class="note-body">
-    <p>An integration incident becomes confusing when every monitor is treated as another copy of the same truth. An IDoc record, an SAP Application Interface Framework (AIF) message, a middleware execution, and the final business object describe different parts of the route. A green middleware message can coexist with an inbound IDoc error. An IDoc can also be visible in AIF even when AIF did not process it.</p>
-
-    <p>The first question is therefore not “Which monitor is red?” It is <strong>which component actually owned this step of execution?</strong> Once that is clear, each monitor has a precise job.</p>
-
+    <p>Find the IDoc in <code>WE02</code> or <code>WE05</code> in the receiving client. Read the direction, message type and latest status. Then check whether this interface uses SAP Application Interface Framework (AIF) for monitoring, processing or neither. AIF can display a message that the standard ALE runtime processed.</p>
+    <p>Compare a successful IDoc for the same sender, message type and interface version. If both are absent in AIF, check the interface assignment and your access first. If only the failed one is absent, compare the selection dates, status filters and control records.</p>
     {% include article-visual.html %}
 
     <h2>Draw the execution path before opening more monitors</h2>
-    <p>A useful trace starts with the configured route, not with a standard list of SAP transactions. Depending on the landscape, a business message may move directly through the IDoc runtime, pass through SAP Integration Suite or another middleware product, be monitored by AIF, be processed by AIF, or use several of those components.</p>
 
     <p>Do not draw AIF as a mandatory layer between an IDoc and the application. SAP supports several AIF IDoc scenarios. In one common scenario, the standard ALE runtime processes an existing IDoc while AIF provides Monitoring and Error Handling on top of it. In other scenarios, the IDoc is passed into the AIF runtime, where mappings, checks, value mappings, and actions can participate in processing. The same product name therefore represents two very different diagnostic roles.</p>
 
@@ -84,7 +90,6 @@ sitemap: false
 
     <p>This makes an empty AIF result ambiguous. It can mean that no matching message is available, but it can also mean that the wrong namespace, interface, version, status, date range, or IDoc assignment was selected, or that this IDoc route was never configured for AIF monitoring. “Not found in AIF” is therefore not equivalent to “not created in SAP.” Check the IDoc runtime directly when the route uses IDocs.</p>
 
-    <p>The reverse is also important. When the design deliberately processes an IDoc through AIF, AIF is no longer just a viewing layer. A failure may come from interface determination, mapping, checks, value mapping, or an action before the final application result is produced. The diagnostic path must follow that configured runtime instead of assuming standard ALE processing.</p>
 
     <h2>Correlate the message before comparing statuses</h2>
     <p>One business transaction can have several technical identifiers as it crosses systems. Do not assume that an outbound IDoc number in one SAP system will equal an inbound IDoc number in another system, or that a middleware message ID will equal either of them.</p>
@@ -100,16 +105,16 @@ sitemap: false
 
     <p>This boundary is the reason to stop reading from left to right once the first failed or unproven step is found. If an inbound IDoc already exists and has an application error, another sender-side resend usually adds noise. The useful evidence is now in the receiver's IDoc status and application context.</p>
 
-    <h2>A concrete trace: middleware completed, IDoc failed, AIF is empty</h2>
-    <p>Consider a message for which Cloud Integration shows <strong>Completed</strong>, the receiving SAP system contains an inbound IDoc in status <strong>51</strong>, and an AIF search returns no result.</p>
+    <h2>A completed flow and a missing AIF entry</h2>
+    <p><strong>Synthetic case.</strong> The <a href="/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/">Cloud Integration processing log</a> shows <strong>Completed</strong>, the receiving SAP system contains an inbound IDoc in status <strong>51</strong>, and an AIF search returns no result.</p>
 
     <p>The three observations do not conflict. The middleware execution completed at its boundary. The correlated inbound IDoc reached the receiver but the application document was not posted. The empty AIF search says only that the current AIF selection did not return the message; it does not overturn the IDoc evidence.</p>
 
     <p>At this point, read the full IDoc status text and the application evidence behind it. Determine whether the cause is business data, master data, configuration, or application logic. In parallel, establish how AIF is configured for this interface. If AIF is only meant to monitor existing IDocs, fix the AIF selection or interface definition separately from the posting error. If AIF is the runtime for this route, its own processing log becomes part of the root-cause analysis.</p>
 
-    <p>This is a better diagnostic result than “AIF is broken” or “Cloud Integration says success.” It identifies two different questions: why the business posting failed, and why the monitoring view did not show the same technical message.</p>
+    <p>After the correction, verify the posted object and repeat the original AIF selection. Finding the order settles the posting question. Finding the correlated IDoc under the intended interface settles the monitoring question.</p>
 
-    <h2>Recover from the first failed boundary, not from the source by default</h2>
+    <h2>Which team can recover this message?</h2>
     <p>Before any retry, establish what already exists. Check whether the receiver has an IDoc, whether an application object was partly or fully created, whether ordering matters, and whether a retry can create a duplicate. Then use the recovery function supported by that interface technology and status.</p>
 
     <p>AIF restart and cancel functions depend on the interface technology and configured engines; they are not universal controls for every message shown in AIF. IDoc recovery is likewise status- and scenario-specific. The <a href="/atlas/diagnostics/sap-idoc-status-diagnostics/">IDoc Status Diagnostics</a> page covers the standard status boundary in more detail.</p>
@@ -118,14 +123,14 @@ sitemap: false
 
     <h2>Source references</h2>
     <ul>
-      <li>SAP Application Interface Framework 2025 FPS01 — <a href="https://help.sap.com/docs/ABAP_PLATFORM_NEW/4db1676c3f114f119b500bd80ccd944d/34a0e9694fce4beaa5a20765b93a1a52.html">Technology Support</a>.</li>
-      <li>SAP Application Interface Framework 2025 FPS01 — <a href="https://help.sap.com/docs/ABAP_PLATFORM_NEW/4db1676c3f114f119b500bd80ccd944d/25ab6783bdd04abd912d5cf398a8b4ac.html">Monitor Existing IDocs in Monitoring and Error Handling</a>.</li>
-      <li>SAP Application Interface Framework 2025 FPS01 — <a href="https://help.sap.com/docs/ABAP_PLATFORM_NEW/4db1676c3f114f119b500bd80ccd944d/95ac643f35a149b285a6c4117cc61401.html">IDoc Structure Generation and Interface Definition</a>.</li>
-      <li>SAP IDoc Interface/ALE 2025 FPS01 — <a href="https://help.sap.com/docs/ABAP_PLATFORM_NEW/8f3819b0c24149b5959ab31070b64058/4b4c3bba3b71265ce10000000a421937.html">Testing Inbound Processing</a>.</li>
-      <li>SAP Cloud Integration — <a href="https://help.sap.com/docs/cloud-integration/sap-cloud-integration/monitor-message-processing">Monitor Message Processing</a>.</li>
+      <li>SAP Application Interface Framework — <a href="https://help.sap.com/docs/ABAP_PLATFORM_NEW/4db1676c3f114f119b500bd80ccd944d/34a0e9694fce4beaa5a20765b93a1a52.html">Technology Support</a>.</li>
+      <li>SAP Application Interface Framework — <a href="https://help.sap.com/docs/ABAP_PLATFORM_NEW/4db1676c3f114f119b500bd80ccd944d/25ab6783bdd04abd912d5cf398a8b4ac.html">Monitor Existing IDocs in Monitoring and Error Handling</a>.</li>
+      <li>SAP Application Interface Framework — <a href="https://help.sap.com/docs/ABAP_PLATFORM_NEW/4db1676c3f114f119b500bd80ccd944d/95ac643f35a149b285a6c4117cc61401.html">IDoc Structure Generation and Interface Definition</a>.</li>
+      <li>SAP IDoc Interface/ALE — <a href="https://help.sap.com/docs/ABAP_PLATFORM_NEW/8f3819b0c24149b5959ab31070b64058/4b4c3bba3b71265ce10000000a421937.html">Testing Inbound Processing</a>.</li>
+      <li>SAP Cloud Integration — <a href="https://help.sap.com/docs/integration-suite/sap-integration-suite/monitor-message-processing">Monitor Message Processing</a>.</li>
       <li>SAP Integration Suite — <a href="https://help.sap.com/docs/integration-suite/sap-integration-suite/use-custom-header-properties-to-search-for-message-processing-logs">Use Custom Header Properties to Search for Message Processing Logs</a>.</li>
     </ul>
-    <p>Sources were checked on 24 September 2026. Exact AIF engines, recovery actions, middleware monitors, and IDoc processing modes remain release- and landscape-dependent. The page remains noindex until human verification.</p>
+    <p>Check the interface engines and permitted recovery actions in your release. The examples assume access to both the IDoc display and the relevant AIF interface.</p>
 
     <h2>Boundaries and non-goals</h2>
     <p>This page explains how to separate runtime and monitoring evidence across an IDoc/AIF integration path. It is not a partner-profile configuration guide, an AIF implementation guide, or a catalogue of IDoc status codes. For a broad monitoring design, use <a href="/atlas/diagnostics/sap-interface-monitoring-diagnostics/">Interface Monitoring Diagnostics</a>; for status-specific IDoc analysis, use <a href="/atlas/diagnostics/sap-idoc-status-diagnostics/">IDoc Status Diagnostics</a>.</p>

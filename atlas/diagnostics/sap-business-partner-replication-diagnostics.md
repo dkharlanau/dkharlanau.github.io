@@ -92,7 +92,8 @@ sitemap: true
     <p>This matters during support. If the configured outbound implementation uses SOAP, an empty IDoc monitor tells us nothing. If it uses ALE, a SOAP monitor is the wrong place to start. First identify the replication model, outbound implementation, target business system, and communication channel. Then follow the evidence produced by that path.</p>
     <p>For replication to SAP S/4HANA, SAP currently recommends SOA-based BP replication when possible because ALE does not cover all Business Partner-related attributes. Existing ALE landscapes are still valid scenarios, but a missing attribute can be a channel-scope issue rather than a failed resend.</p>
 
-    <h2>DRF selection is not target success</h2>
+    <h2>Did DRF select this partner for the intended target?</h2>
+    <p>If one system received the change and another did not, <a href="/atlas/diagnostics/sap-mdg-to-s4-replication-diagnostics/">compare the two receiver selections in DRFLOG</a>. Once you have a message for the missing target, take its reference to the <a href="/atlas/diagnostics/sap-soap-diagnostics/">ABAP SOAP monitor</a> or <a href="/atlas/diagnostics/sap-outbound-processing-diagnostics/">outbound IDoc history</a>, depending on the channel.</p>
     <p>The replication model answers who should receive which business object under which filters. The outbound implementation determines how that object is prepared and sent. Object Replication Status and its replication log can then show the progress and result of a replication run for a business object and business system.</p>
     <p>Once an outbound message exists, switch from configuration to runtime evidence. For SOAP-based BP replication, SAP documents the <code>BusinessPartnerSUITEBulkReplicateRequest</code> service and message monitoring in <code>SRT_MONI</code>. For ALE, follow the actual IDoc control record and status history. Do not keep changing DRF filters after the correct object and target have already produced a message.</p>
 
@@ -156,7 +157,7 @@ sitemap: true
     <p>For example, source partner BP-100 maps to target partner BP-900. The target record exists, but the company-code segment expected by the replication contract is missing. Record the partial result and ask the owner of that segment to investigate before replaying the whole partner message.</p>
 
     <h2>Practise with an incident</h2>
-    <p>Use the <a href="/datasets/incident-lab/#bp-replication">synthetic Incident Lab cases</a> to practise identifying missing evidence, ownership and approval boundaries. Open the <a href="/agent-tools/incident-lab/#business-partner-replication-gap">matching browser exercise</a> to compare your reasoning with the case notes. The exercise is a review candidate.</p>
+    <p>A new address was approved, yet the receiver still displays the old one. Use the <a href="/datasets/incident-lab/#bp-replication">synthetic case</a> to locate the earliest missing step. The <a href="/agent-tools/incident-lab/#business-partner-replication-gap">draft browser exercise</a> asks what would justify another transfer.</p>
 
     <h2>Related Atlas Pages</h2>
     <ul>

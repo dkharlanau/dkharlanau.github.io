@@ -225,8 +225,8 @@ entries:
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-stock-exists-not-promisable/
     - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-    - /atlas/diagnostics/sap-idoc-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -294,8 +294,8 @@ entries:
     - /atlas/concepts/sap-extension-retain-rebuild-retire-framework/
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-    - /atlas/diagnostics/sap-idoc-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -370,7 +370,7 @@ entries:
     cta_copy: Related personal-lab material covers master-data replication, governance,
       ownership, controls, and diagnostic practice.
     placement: layout
-  /atlas/diagnostics/sap-ale-distribution-model-diagnostics/:
+  /atlas/diagnostics/idoc-aif-integration-diagnostics/:
     enabled: true
     domain: sap-integration
     expertise:
@@ -384,10 +384,33 @@ entries:
     service_url: /atlas/diagnostics/
     evidence_urls:
     - /atlas/diagnostics/sap-idoc-status-diagnostics/
+    - /atlas/diagnostics/sap-btp-cloud-integration-diagnostics/
+    - /atlas/diagnostics/sap-inbound-processing-diagnostics/
+    - /atlas/diagnostics/sap-interface-monitoring-diagnostics/
+    - /atlas/concepts/order-to-cash/
+    cta_variant: integration-monitoring
+    cta_heading: Related SAP integration material
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
+  /atlas/diagnostics/sap-ale-distribution-model-diagnostics/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /atlas/diagnostics/
+    evidence_urls:
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
+    - /atlas/diagnostics/sap-idoc-status-diagnostics/
     - /atlas/diagnostics/sap-key-mapping-diagnostics/
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -407,10 +430,10 @@ entries:
     service_url: /atlas/diagnostics/
     evidence_urls:
     - /atlas/diagnostics/sap-interface-monitoring-diagnostics/
+    - /atlas/diagnostics/sap-background-job-diagnostics/
     - /atlas/concepts/sap-ams-cost-reduction-framework/
     - /atlas/diagnostics/sap-authorization-diagnostics/
     - /atlas/diagnostics/sap-incident-triage-diagnostics/
-    - /atlas/diagnostics/sap-transport-governance-diagnostics/
     cta_variant: ams-improvement
     cta_heading: Related SAP operations material
     cta_copy: Related personal-lab material covers recurring incidents, ownership,
@@ -433,11 +456,57 @@ entries:
     - /atlas/diagnostics/sap-customer-master-replication-diagnostics/
     - /atlas/concepts/sap-ams-cost-reduction-framework/
     - /atlas/diagnostics/sap-application-log-diagnostics/
-    - /atlas/diagnostics/sap-incident-triage-diagnostics/
+    - /atlas/diagnostics/sap-background-job-diagnostics/
     cta_variant: ams-improvement
     cta_heading: Related SAP operations material
     cta_copy: Related personal-lab material covers recurring incidents, ownership,
       diagnostics, operational knowledge, and improvement hypotheses.
+    placement: layout
+  /atlas/diagnostics/sap-background-job-diagnostics/:
+    enabled: true
+    domain: sap-ams
+    expertise:
+    - SAP AMS operations
+    - incident diagnostics
+    - operational knowledge
+    problems:
+    - recurring incidents
+    - weak support ownership
+    - knowledge loss during handover
+    service_url: /atlas/diagnostics/
+    evidence_urls:
+    - /atlas/diagnostics/sap-application-log-diagnostics/
+    - /atlas/diagnostics/sap-short-dump-diagnostics/
+    - /atlas/diagnostics/sap-lock-enqueue-diagnostics/
+    - /atlas/diagnostics/sap-idoc-status-diagnostics/
+    - /atlas/concepts/sap-ams-cost-reduction-framework/
+    cta_variant: ams-improvement
+    cta_heading: Related SAP operations material
+    cta_copy: Related personal-lab material covers recurring incidents, ownership,
+      diagnostics, operational knowledge, and improvement hypotheses.
+    placement: layout
+  /atlas/diagnostics/sap-btp-cloud-integration-diagnostics/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /atlas/diagnostics/
+    evidence_urls:
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
+    - /atlas/diagnostics/sap-soap-diagnostics/
+    - /atlas/diagnostics/sap-odata-service-diagnostics/
+    - /atlas/diagnostics/sap-idoc-status-diagnostics/
+    - /atlas/concepts/order-to-cash/
+    cta_variant: integration-monitoring
+    cta_heading: Related SAP integration material
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
     placement: layout
   /atlas/diagnostics/sap-business-partner-replication-diagnostics/:
     enabled: true
@@ -567,11 +636,11 @@ entries:
     - insufficient operational visibility
     service_url: /atlas/diagnostics/
     evidence_urls:
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-inbound-processing-diagnostics/
     - /atlas/diagnostics/sap-outbound-processing-diagnostics/
     - /atlas/diagnostics/sap-idoc-diagnostics/
     - /atlas/diagnostics/sap-qrfc-trfc-diagnostics/
-    - /atlas/concepts/order-to-cash/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -590,11 +659,11 @@ entries:
     - insufficient operational visibility
     service_url: /atlas/diagnostics/
     evidence_urls:
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-idoc-status-diagnostics/
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/concepts/sap-transformation-recovery-framework/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -614,14 +683,37 @@ entries:
     service_url: /atlas/diagnostics/
     evidence_urls:
     - /atlas/diagnostics/sap-application-log-diagnostics/
+    - /atlas/diagnostics/sap-background-job-diagnostics/
     - /atlas/concepts/sap-ams-cost-reduction-framework/
     - /atlas/diagnostics/sap-authorization-diagnostics/
-    - /atlas/diagnostics/sap-transport-governance-diagnostics/
-    - /blog/sap-ams-is-not-a-ticket-factory-what-a-better-operating-model-looks-like/
+    - /atlas/diagnostics/sap-short-dump-diagnostics/
     cta_variant: ams-improvement
     cta_heading: Related SAP operations material
     cta_copy: Related personal-lab material covers recurring incidents, ownership,
       diagnostics, operational knowledge, and improvement hypotheses.
+    placement: layout
+  /atlas/diagnostics/sap-integration-diagnostics-hub/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /atlas/diagnostics/
+    evidence_urls:
+    - /atlas/diagnostics/sap-idoc-status-diagnostics/
+    - /atlas/diagnostics/sap-qrfc-trfc-diagnostics/
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
+    - /atlas/diagnostics/sap-btp-cloud-integration-diagnostics/
+    - /atlas/diagnostics/sap-soap-diagnostics/
+    cta_variant: integration-monitoring
+    cta_heading: Related SAP integration material
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
     placement: layout
   /atlas/diagnostics/sap-interface-monitoring-diagnostics/:
     enabled: true
@@ -639,8 +731,8 @@ entries:
     - /atlas/diagnostics/sap-idoc-diagnostics/
     - /atlas/diagnostics/sap-idoc-status-diagnostics/
     - /atlas/diagnostics/sap-qrfc-trfc-diagnostics/
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -683,8 +775,31 @@ entries:
     service_url: /atlas/diagnostics/
     evidence_urls:
     - /atlas/diagnostics/sap-business-partner-replication-diagnostics/
+    - /atlas/diagnostics/sap-mdg-to-s4-replication-diagnostics/
     - /atlas/diagnostics/sap-vendor-master-replication-diagnostics/
     - /atlas/diagnostics/sap-customer-master-replication-diagnostics/
+    - /atlas/concepts/order-to-cash/
+    cta_variant: integration-monitoring
+    cta_heading: Related SAP integration material
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
+  /atlas/diagnostics/sap-lock-enqueue-diagnostics/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /atlas/diagnostics/
+    evidence_urls:
+    - /atlas/diagnostics/sap-update-termination-diagnostics/
+    - /atlas/diagnostics/sap-background-job-diagnostics/
+    - /atlas/diagnostics/sap-application-log-diagnostics/
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
     cta_variant: integration-monitoring
@@ -715,6 +830,29 @@ entries:
     cta_copy: Related personal-lab material covers SAP SD/MM diagnostics, document
       flow, logistics decisions, and practice scenarios.
     placement: layout
+  /atlas/diagnostics/sap-mdg-to-s4-replication-diagnostics/:
+    enabled: true
+    domain: sap-master-data
+    expertise:
+    - SAP master data
+    - Business Partner and MDG
+    - customer and supplier replication
+    problems:
+    - replication failures
+    - data-quality drift
+    - unclear ownership of master-data defects
+    service_url: /labs/enterprise-context/mdg/
+    evidence_urls:
+    - /atlas/diagnostics/sap-business-partner-replication-diagnostics/
+    - /atlas/diagnostics/sap-key-mapping-diagnostics/
+    - /atlas/diagnostics/sap-soap-diagnostics/
+    - /atlas/diagnostics/sap-cvi-synchronization-diagnostics/
+    - /atlas/data-quality/master-data-governance-failure-modes/
+    cta_variant: master-data-replication
+    cta_heading: Related SAP master-data material
+    cta_copy: Related personal-lab material covers master-data replication, governance,
+      ownership, controls, and diagnostic practice.
+    placement: layout
   /atlas/diagnostics/sap-movement-types-diagnostics/:
     enabled: true
     domain: sap-process-operations
@@ -738,6 +876,29 @@ entries:
     cta_copy: Related personal-lab material covers SAP SD/MM diagnostics, document
       flow, logistics decisions, and practice scenarios.
     placement: layout
+  /atlas/diagnostics/sap-odata-service-diagnostics/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /atlas/diagnostics/
+    evidence_urls:
+    - /atlas/diagnostics/sap-short-dump-diagnostics/
+    - /atlas/diagnostics/sap-authorization-diagnostics/
+    - /atlas/diagnostics/sap-application-log-diagnostics/
+    - /atlas/diagnostics/sap-btp-cloud-integration-diagnostics/
+    - /atlas/concepts/order-to-cash/
+    cta_variant: integration-monitoring
+    cta_heading: Related SAP integration material
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
   /atlas/diagnostics/sap-outbound-processing-diagnostics/:
     enabled: true
     domain: sap-integration
@@ -752,10 +913,10 @@ entries:
     service_url: /atlas/diagnostics/
     evidence_urls:
     - /atlas/diagnostics/sap-idoc-status-diagnostics/
-    - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
+    - /atlas/diagnostics/sap-background-job-diagnostics/
+    - /atlas/diagnostics/sap-qrfc-trfc-diagnostics/
+    - /atlas/diagnostics/sap-btp-cloud-integration-diagnostics/
+    - /atlas/diagnostics/sap-inbound-processing-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -820,11 +981,11 @@ entries:
     - insufficient operational visibility
     service_url: /atlas/diagnostics/
     evidence_urls:
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-idoc-status-diagnostics/
     - /atlas/diagnostics/sap-interface-monitoring-diagnostics/
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -871,6 +1032,52 @@ entries:
     - /atlas/diagnostics/sap-interface-monitoring-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
     - /atlas/concepts/order-to-cash/
+    cta_variant: integration-monitoring
+    cta_heading: Related SAP integration material
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
+  /atlas/diagnostics/sap-short-dump-diagnostics/:
+    enabled: true
+    domain: sap-ams
+    expertise:
+    - SAP AMS operations
+    - incident diagnostics
+    - operational knowledge
+    problems:
+    - recurring incidents
+    - weak support ownership
+    - knowledge loss during handover
+    service_url: /atlas/diagnostics/
+    evidence_urls:
+    - /atlas/diagnostics/sap-background-job-diagnostics/
+    - /atlas/diagnostics/sap-update-termination-diagnostics/
+    - /atlas/diagnostics/sap-application-log-diagnostics/
+    - /atlas/concepts/sap-ams-cost-reduction-framework/
+    - /atlas/diagnostics/sap-authorization-diagnostics/
+    cta_variant: ams-improvement
+    cta_heading: Related SAP operations material
+    cta_copy: Related personal-lab material covers recurring incidents, ownership,
+      diagnostics, operational knowledge, and improvement hypotheses.
+    placement: layout
+  /atlas/diagnostics/sap-soap-diagnostics/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /atlas/diagnostics/
+    evidence_urls:
+    - /atlas/diagnostics/sap-btp-cloud-integration-diagnostics/
+    - /atlas/diagnostics/sap-business-partner-replication-diagnostics/
+    - /atlas/diagnostics/sap-application-log-diagnostics/
+    - /atlas/concepts/order-to-cash/
+    - /atlas/concepts/sap-atp-is-not-inventory/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -961,8 +1168,31 @@ entries:
     - /atlas/diagnostics/sap-authorization-diagnostics/
     - /atlas/concepts/sap-ams-cost-reduction-framework/
     - /atlas/diagnostics/sap-application-log-diagnostics/
+    - /atlas/diagnostics/sap-background-job-diagnostics/
     - /atlas/diagnostics/sap-incident-triage-diagnostics/
-    - /blog/sap-ams-is-not-a-ticket-factory-what-a-better-operating-model-looks-like/
+    cta_variant: ams-improvement
+    cta_heading: Related SAP operations material
+    cta_copy: Related personal-lab material covers recurring incidents, ownership,
+      diagnostics, operational knowledge, and improvement hypotheses.
+    placement: layout
+  /atlas/diagnostics/sap-update-termination-diagnostics/:
+    enabled: true
+    domain: sap-ams
+    expertise:
+    - SAP AMS operations
+    - incident diagnostics
+    - operational knowledge
+    problems:
+    - recurring incidents
+    - weak support ownership
+    - knowledge loss during handover
+    service_url: /atlas/diagnostics/
+    evidence_urls:
+    - /atlas/diagnostics/sap-short-dump-diagnostics/
+    - /atlas/diagnostics/sap-lock-enqueue-diagnostics/
+    - /atlas/diagnostics/sap-qrfc-trfc-diagnostics/
+    - /atlas/concepts/sap-ams-cost-reduction-framework/
+    - /atlas/diagnostics/sap-application-log-diagnostics/
     cta_variant: ams-improvement
     cta_heading: Related SAP operations material
     cta_copy: Related personal-lab material covers recurring incidents, ownership,
@@ -1053,8 +1283,8 @@ entries:
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-    - /atlas/diagnostics/sap-idoc-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -1076,8 +1306,8 @@ entries:
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-    - /atlas/diagnostics/sap-idoc-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -1122,8 +1352,8 @@ entries:
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-    - /atlas/diagnostics/sap-idoc-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -1168,8 +1398,8 @@ entries:
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-    - /atlas/diagnostics/sap-idoc-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -1260,8 +1490,8 @@ entries:
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-    - /atlas/diagnostics/sap-idoc-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -1283,8 +1513,8 @@ entries:
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-    - /atlas/diagnostics/sap-idoc-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -1306,8 +1536,8 @@ entries:
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-    - /atlas/diagnostics/sap-idoc-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -1329,8 +1559,8 @@ entries:
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-    - /atlas/diagnostics/sap-idoc-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -1352,8 +1582,8 @@ entries:
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-    - /atlas/diagnostics/sap-idoc-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -1375,8 +1605,8 @@ entries:
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-    - /atlas/diagnostics/sap-idoc-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -1398,8 +1628,8 @@ entries:
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-    - /atlas/diagnostics/sap-idoc-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -1490,8 +1720,8 @@ entries:
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-    - /atlas/diagnostics/sap-idoc-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -1513,8 +1743,8 @@ entries:
     - /atlas/concepts/sap-ams-cost-reduction-framework/
     - /atlas/diagnostics/sap-application-log-diagnostics/
     - /atlas/diagnostics/sap-authorization-diagnostics/
+    - /atlas/diagnostics/sap-background-job-diagnostics/
     - /atlas/diagnostics/sap-incident-triage-diagnostics/
-    - /atlas/diagnostics/sap-transport-governance-diagnostics/
     cta_variant: ams-improvement
     cta_heading: Related SAP operations material
     cta_copy: Related personal-lab material covers recurring incidents, ownership,
@@ -1559,8 +1789,8 @@ entries:
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-    - /atlas/diagnostics/sap-idoc-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -1582,8 +1812,8 @@ entries:
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-    - /atlas/diagnostics/sap-idoc-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -1605,8 +1835,8 @@ entries:
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-    - /atlas/diagnostics/sap-idoc-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -1789,8 +2019,8 @@ entries:
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-    - /atlas/diagnostics/sap-idoc-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -1812,8 +2042,8 @@ entries:
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-    - /atlas/diagnostics/sap-idoc-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -1835,8 +2065,8 @@ entries:
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-    - /atlas/diagnostics/sap-idoc-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -1858,8 +2088,8 @@ entries:
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-    - /atlas/diagnostics/sap-idoc-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -1904,8 +2134,8 @@ entries:
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-    - /atlas/diagnostics/sap-idoc-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -1927,8 +2157,8 @@ entries:
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-    - /atlas/diagnostics/sap-idoc-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -1973,8 +2203,8 @@ entries:
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-    - /atlas/diagnostics/sap-idoc-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -1996,8 +2226,8 @@ entries:
     - /atlas/concepts/sap-ams-cost-reduction-framework/
     - /atlas/diagnostics/sap-application-log-diagnostics/
     - /atlas/diagnostics/sap-authorization-diagnostics/
+    - /atlas/diagnostics/sap-background-job-diagnostics/
     - /atlas/diagnostics/sap-incident-triage-diagnostics/
-    - /atlas/diagnostics/sap-transport-governance-diagnostics/
     cta_variant: ams-improvement
     cta_heading: Related SAP operations material
     cta_copy: Related personal-lab material covers recurring incidents, ownership,
@@ -2019,8 +2249,8 @@ entries:
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-    - /atlas/diagnostics/sap-idoc-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -2042,8 +2272,8 @@ entries:
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-    - /atlas/diagnostics/sap-idoc-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -2065,8 +2295,8 @@ entries:
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-    - /atlas/diagnostics/sap-idoc-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -2111,8 +2341,8 @@ entries:
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-    - /atlas/diagnostics/sap-idoc-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -2134,8 +2364,8 @@ entries:
     - /atlas/concepts/sap-ams-cost-reduction-framework/
     - /atlas/diagnostics/sap-application-log-diagnostics/
     - /atlas/diagnostics/sap-authorization-diagnostics/
+    - /atlas/diagnostics/sap-background-job-diagnostics/
     - /atlas/diagnostics/sap-incident-triage-diagnostics/
-    - /atlas/diagnostics/sap-transport-governance-diagnostics/
     cta_variant: ams-improvement
     cta_heading: Related SAP operations material
     cta_copy: Related personal-lab material covers recurring incidents, ownership,
@@ -2227,7 +2457,7 @@ entries:
     - /atlas/automation/operational-memory-for-sap-ams/
     - /atlas/diagnostics/sap-application-log-diagnostics/
     - /atlas/diagnostics/sap-authorization-diagnostics/
-    - /atlas/diagnostics/sap-incident-triage-diagnostics/
+    - /atlas/diagnostics/sap-background-job-diagnostics/
     cta_variant: ams-improvement
     cta_heading: Related SAP operations material
     cta_copy: Related personal-lab material covers recurring incidents, ownership,
@@ -2686,8 +2916,8 @@ entries:
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-    - /atlas/diagnostics/sap-idoc-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -2962,8 +3192,8 @@ entries:
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-    - /atlas/diagnostics/sap-idoc-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -3054,8 +3284,8 @@ entries:
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-    - /atlas/diagnostics/sap-idoc-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -3261,8 +3491,8 @@ entries:
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-    - /atlas/diagnostics/sap-idoc-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -3284,8 +3514,8 @@ entries:
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-    - /atlas/diagnostics/sap-idoc-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -3307,8 +3537,8 @@ entries:
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-    - /atlas/diagnostics/sap-idoc-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -3330,8 +3560,8 @@ entries:
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-    - /atlas/diagnostics/sap-idoc-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -3353,8 +3583,8 @@ entries:
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-    - /atlas/diagnostics/sap-idoc-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -3376,8 +3606,8 @@ entries:
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-    - /atlas/diagnostics/sap-idoc-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -3399,8 +3629,8 @@ entries:
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-    - /atlas/diagnostics/sap-idoc-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -3468,8 +3698,8 @@ entries:
     - /atlas/concepts/sap-ams-cost-reduction-framework/
     - /atlas/diagnostics/sap-application-log-diagnostics/
     - /atlas/diagnostics/sap-authorization-diagnostics/
+    - /atlas/diagnostics/sap-background-job-diagnostics/
     - /atlas/diagnostics/sap-incident-triage-diagnostics/
-    - /atlas/diagnostics/sap-transport-governance-diagnostics/
     cta_variant: ams-improvement
     cta_heading: Related SAP operations material
     cta_copy: Related personal-lab material covers recurring incidents, ownership,
@@ -3606,8 +3836,8 @@ entries:
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-    - /atlas/diagnostics/sap-idoc-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -3629,8 +3859,8 @@ entries:
     - /atlas/concepts/sap-ams-cost-reduction-framework/
     - /atlas/diagnostics/sap-application-log-diagnostics/
     - /atlas/diagnostics/sap-authorization-diagnostics/
+    - /atlas/diagnostics/sap-background-job-diagnostics/
     - /atlas/diagnostics/sap-incident-triage-diagnostics/
-    - /atlas/diagnostics/sap-transport-governance-diagnostics/
     cta_variant: ams-improvement
     cta_heading: Related SAP operations material
     cta_copy: Related personal-lab material covers recurring incidents, ownership,
@@ -3652,8 +3882,8 @@ entries:
     - /atlas/concepts/sap-ams-cost-reduction-framework/
     - /atlas/diagnostics/sap-application-log-diagnostics/
     - /atlas/diagnostics/sap-authorization-diagnostics/
+    - /atlas/diagnostics/sap-background-job-diagnostics/
     - /atlas/diagnostics/sap-incident-triage-diagnostics/
-    - /atlas/diagnostics/sap-transport-governance-diagnostics/
     cta_variant: ams-improvement
     cta_heading: Related SAP operations material
     cta_copy: Related personal-lab material covers recurring incidents, ownership,
@@ -3675,8 +3905,8 @@ entries:
     - /atlas/concepts/sap-ams-cost-reduction-framework/
     - /atlas/diagnostics/sap-application-log-diagnostics/
     - /atlas/diagnostics/sap-authorization-diagnostics/
+    - /atlas/diagnostics/sap-background-job-diagnostics/
     - /atlas/diagnostics/sap-incident-triage-diagnostics/
-    - /atlas/diagnostics/sap-transport-governance-diagnostics/
     cta_variant: ams-improvement
     cta_heading: Related SAP operations material
     cta_copy: Related personal-lab material covers recurring incidents, ownership,
@@ -3698,8 +3928,8 @@ entries:
     - /atlas/concepts/sap-ams-cost-reduction-framework/
     - /atlas/diagnostics/sap-application-log-diagnostics/
     - /atlas/diagnostics/sap-authorization-diagnostics/
+    - /atlas/diagnostics/sap-background-job-diagnostics/
     - /atlas/diagnostics/sap-incident-triage-diagnostics/
-    - /atlas/diagnostics/sap-transport-governance-diagnostics/
     cta_variant: ams-improvement
     cta_heading: Related SAP operations material
     cta_copy: Related personal-lab material covers recurring incidents, ownership,
@@ -3721,8 +3951,8 @@ entries:
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-    - /atlas/diagnostics/sap-idoc-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -3974,8 +4204,8 @@ entries:
     - /atlas/concepts/sap-ams-cost-reduction-framework/
     - /atlas/diagnostics/sap-application-log-diagnostics/
     - /atlas/diagnostics/sap-authorization-diagnostics/
+    - /atlas/diagnostics/sap-background-job-diagnostics/
     - /atlas/diagnostics/sap-incident-triage-diagnostics/
-    - /atlas/diagnostics/sap-transport-governance-diagnostics/
     cta_variant: ams-improvement
     cta_heading: Related SAP operations material
     cta_copy: Related personal-lab material covers recurring incidents, ownership,
@@ -3997,8 +4227,8 @@ entries:
     - /atlas/concepts/sap-ams-cost-reduction-framework/
     - /atlas/diagnostics/sap-application-log-diagnostics/
     - /atlas/diagnostics/sap-authorization-diagnostics/
+    - /atlas/diagnostics/sap-background-job-diagnostics/
     - /atlas/diagnostics/sap-incident-triage-diagnostics/
-    - /atlas/diagnostics/sap-transport-governance-diagnostics/
     cta_variant: ams-improvement
     cta_heading: Related SAP operations material
     cta_copy: Related personal-lab material covers recurring incidents, ownership,
@@ -4020,8 +4250,8 @@ entries:
     - /atlas/concepts/sap-ams-cost-reduction-framework/
     - /atlas/diagnostics/sap-application-log-diagnostics/
     - /atlas/diagnostics/sap-authorization-diagnostics/
+    - /atlas/diagnostics/sap-background-job-diagnostics/
     - /atlas/diagnostics/sap-incident-triage-diagnostics/
-    - /atlas/diagnostics/sap-transport-governance-diagnostics/
     cta_variant: ams-improvement
     cta_heading: Related SAP operations material
     cta_copy: Related personal-lab material covers recurring incidents, ownership,
@@ -4043,8 +4273,8 @@ entries:
     - /atlas/concepts/sap-ams-cost-reduction-framework/
     - /atlas/diagnostics/sap-application-log-diagnostics/
     - /atlas/diagnostics/sap-authorization-diagnostics/
+    - /atlas/diagnostics/sap-background-job-diagnostics/
     - /atlas/diagnostics/sap-incident-triage-diagnostics/
-    - /atlas/diagnostics/sap-transport-governance-diagnostics/
     cta_variant: ams-improvement
     cta_heading: Related SAP operations material
     cta_copy: Related personal-lab material covers recurring incidents, ownership,
@@ -4066,8 +4296,8 @@ entries:
     - /atlas/concepts/sap-ams-cost-reduction-framework/
     - /atlas/diagnostics/sap-application-log-diagnostics/
     - /atlas/diagnostics/sap-authorization-diagnostics/
+    - /atlas/diagnostics/sap-background-job-diagnostics/
     - /atlas/diagnostics/sap-incident-triage-diagnostics/
-    - /atlas/diagnostics/sap-transport-governance-diagnostics/
     cta_variant: ams-improvement
     cta_heading: Related SAP operations material
     cta_copy: Related personal-lab material covers recurring incidents, ownership,
@@ -4089,8 +4319,8 @@ entries:
     - /atlas/concepts/sap-ams-cost-reduction-framework/
     - /atlas/diagnostics/sap-application-log-diagnostics/
     - /atlas/diagnostics/sap-authorization-diagnostics/
+    - /atlas/diagnostics/sap-background-job-diagnostics/
     - /atlas/diagnostics/sap-incident-triage-diagnostics/
-    - /atlas/diagnostics/sap-transport-governance-diagnostics/
     cta_variant: ams-improvement
     cta_heading: Related SAP operations material
     cta_copy: Related personal-lab material covers recurring incidents, ownership,
@@ -4112,8 +4342,8 @@ entries:
     - /atlas/concepts/sap-ams-cost-reduction-framework/
     - /atlas/diagnostics/sap-application-log-diagnostics/
     - /atlas/diagnostics/sap-authorization-diagnostics/
+    - /atlas/diagnostics/sap-background-job-diagnostics/
     - /atlas/diagnostics/sap-incident-triage-diagnostics/
-    - /atlas/diagnostics/sap-transport-governance-diagnostics/
     cta_variant: ams-improvement
     cta_heading: Related SAP operations material
     cta_copy: Related personal-lab material covers recurring incidents, ownership,
@@ -4135,8 +4365,8 @@ entries:
     - /atlas/concepts/sap-ams-cost-reduction-framework/
     - /atlas/diagnostics/sap-application-log-diagnostics/
     - /atlas/diagnostics/sap-authorization-diagnostics/
+    - /atlas/diagnostics/sap-background-job-diagnostics/
     - /atlas/diagnostics/sap-incident-triage-diagnostics/
-    - /atlas/diagnostics/sap-transport-governance-diagnostics/
     cta_variant: ams-improvement
     cta_heading: Related SAP operations material
     cta_copy: Related personal-lab material covers recurring incidents, ownership,

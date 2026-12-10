@@ -1,18 +1,27 @@
 ---
 layout: default
-title: "SAP SOAP Diagnostics"
-description: "Conservative diagnostic frame for SAP SOAP web-service failures, proxy errors, and WSDL mismatches."
+review_method: agent_editorial_review
+content_updated_at: 2026-12-10
+last_modified_at: 2026-12-10
+search_intent: "Why is a failed SAP SOAP request missing from SRT_MONI?"
+title: "SRT_MONI or SRT_ELOG? Finding an SAP SOAP failure"
+description: "Choose the ABAP web service monitor for a synchronous fault or an asynchronous message. Trace a timeout before asking the sender to retry."
 permalink: /atlas/diagnostics/sap-soap-diagnostics/
+source_links:
+  - title: "Monitoring ABAP web service messages"
+    url: https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b5bc94d359f4d74843a659b5d35bb36/b389c0c71e1444c0a075996cdf94df6a.html
+  - title: "Displaying the web service error log"
+    url: https://help.sap.com/docs/SAP_NETWEAVER_AS_ABAP_752/684cffda9cbc4187ad7dad790b03b983/c154dae3daa84deda5ba3de46425832f.html
 atlas_section: diagnostics
 domain: SAP AMS
 subdomain: Integration
 concept_type: diagnostic guide
 sap_area: "SOAP / Web services / proxies"
 business_process: "Integration operations"
-status: needs_verification
-verified: false
-level: 1
-last_reviewed: 2026-06-13
+status: reviewed
+verified: true
+level: 2
+last_reviewed: 2026-12-10
 author: Dzmitryi Kharlanau
 tags:
   - sap-ams
@@ -21,11 +30,11 @@ tags:
   - proxy
   - integration
 related:
-  - /atlas/sap/soap/
-  - /atlas/diagnostics/sap-rest-api-diagnostics/
-  - /atlas/diagnostics/sap-api-gateway-diagnostics/
-robots: noindex,follow
-sitemap: false
+  - /atlas/diagnostics/sap-btp-cloud-integration-diagnostics/
+  - /atlas/diagnostics/sap-business-partner-replication-diagnostics/
+  - /atlas/diagnostics/sap-application-log-diagnostics/
+robots: index,follow
+sitemap: true
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -39,83 +48,32 @@ sitemap: false
 <article class="section note-detail atlas-page">
   <header class="note-header">
     <p class="eyebrow">Atlas Diagnostic</p>
-    <h1>SAP SOAP diagnostics</h1>
-    <p class="note-subtitle">A first-pass structure for SOAP web-service failures in SAP landscapes.</p>
+    <h1>SRT_MONI or SRT_ELOG? Finding an SAP SOAP failure</h1>
+    <p class="note-subtitle">Start with how the service replies. A caller waiting for an immediate answer leaves a different trail from a message queued for later processing.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
   <div class="note-body">
-    <h2>Core idea</h2>
-    <p>SOAP failures usually present as XML parsing errors, SOAP faults, or proxy generation issues. The diagnostic goal is to compare the WSDL contract, the generated proxy, the outbound/inbound configuration, and the actual XML payload.</p>
-
-    <h2>Common symptoms</h2>
-    <ul>
-      <li>SOAP call returns a SOAP fault instead of the expected response.</li>
-      <li>Proxy generation fails or shows missing methods after a WSDL change.</li>
-      <li>Inbound SOAP message is rejected before reaching the handler.</li>
-      <li>XML namespace or field mismatch causes deserialization errors.</li>
-      <li>Performance is slow for large SOAP payloads.</li>
-    </ul>
-
-    <h2>Likely causes</h2>
-    <ul>
-      <li><strong>WSDL mismatch:</strong> consumer or provider was changed without refreshing the proxy or contract.</li>
-      <li><strong>XML namespace issue:</strong> the payload uses a different namespace than the service expects.</li>
-      <li><strong>SOAMANAGER configuration gap:</strong> endpoint, binding, or security profile is incorrect.</li>
-      <li><strong>Proxy inconsistency:</strong> generated proxy does not match the current service definition.</li>
-      <li><strong>Message-size limit:</strong> payload exceeds configured ICM or gateway limits.</li>
-    </ul>
-
-    <h2>Where to check in SAP</h2>
-    <ul>
-      <li>SOAMANAGER — service/binding configuration and endpoint settings.</li>
-      <li>SPROXY / SE80 — consumer/provider proxy definition and regeneration.</li>
-      <li>SRT_MONI / SRT_UTIL — SOAP runtime monitoring and error logs.</li>
-      <li>SMICM — ICM connection and HTTPS issues.</li>
-      <li>XML trace — capture actual SOAP envelope for namespace/field comparison.</li>
-    </ul>
-
-    <h2>Key tables / transactions / objects</h2>
-    <ul>
-      <li><strong>SRT_LOGS / SRT_MONI</strong> — SOAP runtime monitoring data.</li>
-      <li><strong>ICF_NODES</strong> — ICF node activation for web services.</li>
-      <li><strong>SWF_*</strong> — web service framework tables.</li>
-    </ul>
-
-    <h2>Diagnostic workflow</h2>
+    <p>For an ABAP web service, use <code>SRT_MONI</code> to look for persisted asynchronous messages. For a synchronous failure, start with the caller’s response and <code>SRT_ELOG</code>. The error log can also contain asynchronous errors. An empty message monitor is quite possible after a synchronous fault.</p>
+    <h2>Did the problem reach the provider?</h2>
+    <p>Identify the operation, consumer, provider, client and time including the time zone. Check where the endpoint actually points. A reverse proxy may have returned an HTTP error before the request reached the ABAP runtime. If the route includes <a href="/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/">SAP Cloud Integration</a>, compare the receiver call in the integration flow with the provider log.</p>
+    <p>For a synchronous call, keep the fault code, sanitized fault text and any request identifier. Match them to the service and timestamp in the provider’s error log. Check the log retention period and your selection before ruling out an earlier error.</p>
+    <h2>An asynchronous request has two questions</h2>
     <ol>
-      <li>Capture the complete SOAP request and response, including the fault code and text.</li>
-      <li>Compare the WSDL at provider and consumer sides for differences.</li>
-      <li>Regenerate or refresh the proxy if the contract changed.</li>
-      <li>Check SOAMANAGER endpoint, binding, and security settings.</li>
-      <li>Review SRT_MONI or SRT_UTIL for runtime errors and payload traces.</li>
-      <li>Verify XML namespaces and required fields against the service definition.</li>
+    <li>Can you find the persisted message for this operation and receiver? Inspect its processing state and any related errors. If an ordered sequence is involved, check whether an earlier message is still outstanding.</li>
+    <li>What did the application do with it? Follow the business reference to the expected object. Where the service contract defines a separate confirmation, trace that message independently. <a href="/atlas/diagnostics/sap-business-partner-replication-diagnostics/">Business Partner replication</a> is one example.</li>
     </ol>
+    <h2>A timeout with a document on the other side</h2>
+    <p><strong>Illustrative case.</strong> A caller times out after submitting a creation request. There is no entry in SRT_MONI. The provider finds a document with the same external reference and creation time. Before requesting a retry, compare the sender, operation, item values and any earlier attempts. A reference reused by another sender can produce a convincing false match.</p>
+    <p>If the document matches, investigate why the reply failed to reach the caller. If a provider fault instead shows the request was rejected before posting, resolve that fault and agree how to retry. If neither can be established, keep the outcome open and involve the application owner. The next step is to reconcile the original request against the receiver’s records. Until then, a retry carries a risk of creating a second document.</p>
 
-    <h2>Typical fixes or next actions</h2>
+    <h2>SAP documentation</h2>
     <ul>
-      <li>Refresh the WSDL and regenerate the proxy on the consumer side.</li>
-      <li>Correct endpoint, binding, or security profile in SOAMANAGER.</li>
-      <li>Align XML namespaces and field names with the service contract.</li>
-      <li>Increase message-size limits if the payload is legitimately large.</li>
-      <li>Update deployment checklists to include WSDL refresh after provider changes.</li>
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b5bc94d359f4d74843a659b5d35bb36/b389c0c71e1444c0a075996cdf94df6a.html">Monitoring ABAP web service messages</a></li>
+      <li><a href="https://help.sap.com/docs/SAP_NETWEAVER_AS_ABAP_752/684cffda9cbc4187ad7dad790b03b983/c154dae3daa84deda5ba3de46425832f.html">Displaying the web service error log</a></li>
     </ul>
-
-    <h2>Support takeaway</h2>
-    <p>SOAP tickets are useful when they include the SOAP fault, service name, consumer/provider proxy names, WSDL version, and the business operation that failed.</p>
-
-    <h2>Boundaries and non-goals</h2>
-    <p>This page is a diagnostic frame, not a SOAP service design or SOAMANAGER configuration guide. It does not cover WS-Security in depth.</p>
-
-    <p class="disclaimer">This is not official SAP documentation and not a replacement for system-specific analysis.</p>
   </div>
 
-  <aside class="atlas-meta-panel atlas-record">
-    <details class="atlas-record-info"><summary>Article details</summary>
-    <dl>
-      <div><dt>Process</dt><dd>Integration operations</dd></div>
-      <div><dt>SAP area</dt><dd>SOAP / Web services / proxies</dd></div>
-    </dl>
-    </details>
-  </aside>
+  {% include atlas/author-block.html %}
+  {% include atlas/disclaimer.html %}
 </article>

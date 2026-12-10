@@ -3,9 +3,9 @@
   "schema_version": "1.0",
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
-    "enabled": 180,
+    "enabled": 190,
     "excluded": 76,
-    "deferred": 771
+    "deferred": 761
   },
   "entries": [
     {
@@ -1296,13 +1296,13 @@
       "source_file": "atlas/diagnostics/idoc-aif-integration-diagnostics.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/idoc-aif-integration-diagnostics/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
-      "title": "IDoc and AIF Integration Diagnostics",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Why an IDoc appears in WE02 but is missing from SAP AIF",
+      "expert_domain": "sap-integration",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/diagnostics/openui5-odata-batch-false-abort.md",
@@ -1416,13 +1416,13 @@
       "source_file": "atlas/diagnostics/sap-background-job-diagnostics.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-background-job-diagnostics/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
-      "title": "SAP Background Job Failure Diagnostics",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "SAP SM37 job status — Ready, Canceled or Finished?",
+      "expert_domain": "sap-ams",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/diagnostics/sap-bank-account-determination-diagnostics.md",
@@ -1488,13 +1488,13 @@
       "source_file": "atlas/diagnostics/sap-btp-cloud-integration-diagnostics.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
-      "title": "SAP BTP Cloud Integration Diagnostics",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "SAP Cloud Integration shows Completed. Where is the document?",
+      "expert_domain": "sap-integration",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/diagnostics/sap-business-partner-replication-diagnostics.md",
@@ -1719,7 +1719,7 @@
       "indexable": true,
       "verified": true,
       "status": "reviewed",
-      "title": "SAP IDoc Status Codes: 03, 51, 53, 56 and 64",
+      "title": "SAP IDoc status codes 02, 03, 30, 51, 53, 56, 64, 68 and 75",
       "expert_domain": "sap-integration",
       "decision": "enabled",
       "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
@@ -1764,13 +1764,13 @@
       "source_file": "atlas/diagnostics/sap-integration-diagnostics-hub.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-integration-diagnostics-hub/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
-      "title": "SAP Integration Diagnostics Hub",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Which SAP monitor should I open for a missing message?",
+      "expert_domain": "sap-integration",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/diagnostics/sap-integration-error-handling-diagnostics.md",
@@ -1848,13 +1848,13 @@
       "source_file": "atlas/diagnostics/sap-lock-enqueue-diagnostics.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-lock-enqueue-diagnostics/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
-      "title": "SAP Lock / Enqueue Diagnostics",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "SAP SM12 lock entries — who still owns the lock?",
+      "expert_domain": "sap-integration",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/diagnostics/sap-master-data-activation-diagnostics.md",
@@ -1932,13 +1932,13 @@
       "source_file": "atlas/diagnostics/sap-mdg-to-s4-replication-diagnostics.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-mdg-to-s4-replication-diagnostics/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
-      "title": "SAP MDG to S/4 Replication Diagnostics",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "SAP MDG to S/4HANA — why did DRF skip one receiver?",
+      "expert_domain": "sap-master-data",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/diagnostics/sap-middleware-ownership-diagnostics.md",
@@ -1992,13 +1992,13 @@
       "source_file": "atlas/diagnostics/sap-odata-service-diagnostics.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-odata-service-diagnostics/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
-      "title": "SAP OData Service Diagnostics",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "SAP Gateway OData errors — which log should you open?",
+      "expert_domain": "sap-integration",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/diagnostics/sap-organizational-data-diagnostics.md",
@@ -2019,7 +2019,7 @@
       "indexable": true,
       "verified": true,
       "status": "reviewed",
-      "title": "SAP Outbound Processing Diagnostics",
+      "title": "Outbound IDoc stuck in status 30 or missing after 03?",
       "expert_domain": "sap-integration",
       "decision": "enabled",
       "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
@@ -2328,25 +2328,25 @@
       "source_file": "atlas/diagnostics/sap-short-dump-diagnostics.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-short-dump-diagnostics/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
-      "title": "SAP Short Dump Diagnostics",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "How to read an ABAP short dump in ST22",
+      "expert_domain": "sap-ams",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/diagnostics/sap-soap-diagnostics.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-soap-diagnostics/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
-      "title": "SAP SOAP Diagnostics",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "SRT_MONI or SRT_ELOG? Finding an SAP SOAP failure",
+      "expert_domain": "sap-integration",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/diagnostics/sap-source-determination-diagnostics.md",
@@ -2448,13 +2448,13 @@
       "source_file": "atlas/diagnostics/sap-update-termination-diagnostics.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-update-termination-diagnostics/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
-      "title": "SAP Update Termination Diagnostics",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "SAP update terminated in SM13 — can the request be repeated?",
+      "expert_domain": "sap-ams",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/diagnostics/sap-vendor-confirmation-diagnostics.md",

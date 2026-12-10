@@ -1,18 +1,33 @@
 ---
 layout: default
-title: "SAP Integration Diagnostics Hub"
-description: "A review-candidate hub mapping IDoc, AIF, qRFC, tRFC, RFC destination, and interface monitoring symptoms to SAP checks."
+review_method: agent_editorial_review
+content_updated_at: 2026-12-10
+level: 2
+search_intent: "Which SAP transaction or monitor can locate a missing interface message?"
+title: "Which SAP monitor should I open for a missing message?"
+description: "Choose a first check for an IDoc, queued RFC, SOAP request, OData call or SAP Cloud Integration flow. Trace the missing handoff with one business reference."
 permalink: /atlas/diagnostics/sap-integration-diagnostics-hub/
-last_modified_at: 2026-06-13
+last_modified_at: 2026-12-10
+source_links:
+  - title: "IDoc direction and status ranges"
+    url: https://help.sap.com/docs/SUPPORT_CONTENT/sapclass/3363506673.html
+  - title: "Queue status in SMQ1 and table ARFCRSTATE"
+    url: https://help.sap.com/docs/SAP_NETWEAVER_700/109c9fd96c53101484f0ceb38844e91e/48c1642f425831ebe10000000a42189b.html
+  - title: "Monitoring ABAP web service messages"
+    url: https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b5bc94d359f4d74843a659b5d35bb36/b389c0c71e1444c0a075996cdf94df6a.html
+  - title: "SAP Gateway troubleshooting tools"
+    url: https://help.sap.com/docs/ABAP_PLATFORM_NEW/68bf513362174d54b58cddec28794093/052ffe50645c741ae10000000a423f68.html
+  - title: "Monitor message processing"
+    url: https://help.sap.com/docs/integration-suite/sap-integration-suite/monitor-message-processing
 atlas_section: diagnostics
 domain: SAP AMS
 subdomain: Integration
 concept_type: diagnostic guide
 sap_area: "IDoc / AIF / RFC / ALE"
 business_process: "Integration operations"
-status: needs_verification
-verified: false
-last_reviewed: 2026-06-13
+status: reviewed
+verified: true
+last_reviewed: 2026-12-10
 author: Dzmitryi Kharlanau
 tags:
   - sap-ams
@@ -20,15 +35,15 @@ tags:
   - idoc
   - qrfc
 related:
-  - /atlas/maps/integration-monitoring-reliability-map/
-  - /atlas/diagnostics/idoc-aif-integration-diagnostics/
+  - /atlas/diagnostics/sap-idoc-status-diagnostics/
   - /atlas/diagnostics/sap-qrfc-trfc-diagnostics/
-  - /atlas/diagnostics/sap-rfc-destination-diagnostics/
-  - /atlas/diagnostics/sap-interface-monitoring-diagnostics/
-  - /atlas/diagnostics/sap-odata-service-diagnostics/
+  - /atlas/diagnostics/idoc-aif-integration-diagnostics/
   - /atlas/diagnostics/sap-btp-cloud-integration-diagnostics/
-robots: noindex,follow
-sitemap: false
+  - /atlas/diagnostics/sap-soap-diagnostics/
+  - /atlas/diagnostics/sap-odata-service-diagnostics/
+  - /atlas/diagnostics/sap-interface-monitoring-diagnostics/
+robots: index,follow
+sitemap: true
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -42,123 +57,35 @@ sitemap: false
 <article class="section note-detail atlas-page">
   <header class="note-header">
     <p class="eyebrow">Atlas Diagnostic Hub</p>
-    <h1>SAP Integration Diagnostics Hub</h1>
-    <p class="note-subtitle">A first-pass workflow for IDoc, AIF, qRFC/tRFC, RFC destination, ALE, and interface monitoring failures.</p>
+    <h1>Which SAP monitor should I open for a missing message?</h1>
+    <p class="note-subtitle">Start from the last record you can identify. Use its key to find the next record on the actual route.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
   <div class="note-body">
-    <h2>Core idea</h2>
-    <p>Integration failures in SAP-heavy landscapes usually present as one of a few patterns: an IDoc stops with a status code, a qRFC queue is stuck, an RFC destination returns an error, an ALE distribution model misses a target, or monitoring does not alert on a real failure. This hub maps each symptom to the first transaction or monitor to open.</p>
+    <p>Ask the sender for one example, the intended receiver and the time including the time zone. Then ask what “sent” means in this case. A saved order, an outbound message number and a reply from the receiver give you three different places to start.</p>
+    <h2>Choose by the record in front of you</h2>
+    <div class="decision-table"><table><thead><tr><th>What you have</th><th>First check</th><th>What to take to the next team</th></tr></thead><tbody>
+    <tr><td>A document with no outgoing IDoc</td><td>Trace the <a href="/atlas/diagnostics/sap-outbound-processing-diagnostics/">output trigger and outbound selection</a>. For ALE distribution, check the <a href="/atlas/diagnostics/sap-ale-distribution-model-diagnostics/">receiver model</a>.</td><td>Expected recipient, message type and trigger result</td></tr>
+    <tr><td>An IDoc number</td><td>Read the <a href="/atlas/diagnostics/sap-idoc-status-diagnostics/">direction and status history in WE02</a>. If the same IDoc is missing in AIF, check <a href="/atlas/diagnostics/idoc-aif-integration-diagnostics/">how AIF is configured</a>.</td><td>Partner pair, business key and first unexplained status</td></tr>
+    <tr><td>An RFC transaction or queue</td><td>Use <a href="/atlas/diagnostics/sap-qrfc-trfc-diagnostics/">SM58 for tRFC, SMQ1 or SMQ2 for qRFC</a>. For a failed connection check the <a href="/atlas/diagnostics/sap-rfc-destination-diagnostics/">RFC destination</a>.</td><td>Destination, transaction ID or first waiting unit and error text</td></tr>
+    <tr><td>An integration flow run</td><td>Find the receiver step in the <a href="/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/">Cloud Integration message processing log</a>.</td><td>Receiver, application reference and response</td></tr>
+    <tr><td>An ABAP SOAP fault or message ID</td><td>Choose <a href="/atlas/diagnostics/sap-soap-diagnostics/">SRT_ELOG or SRT_MONI</a> from the service interaction.</td><td>Operation, caller, time and message reference</td></tr>
+    <tr><td>A failed OData operation</td><td>Read the response and <a href="/atlas/diagnostics/sap-odata-service-diagnostics/">match the Gateway and back-end logs</a>.</td><td>Method, resource, failing operation and transaction ID if available</td></tr>
+    </tbody></table></div>
+    <h2>The same symptom can have two starting points</h2>
+    <p><strong>Synthetic example.</strong> A warehouse cannot find a delivery. The sender shows an outbound IDoc with status 30. Look for its dispatch run. Now suppose the receiver can instead show the matching inbound IDoc with an application error. Read that error with the receiving team. Requesting another delivery message would add a second attempt before anyone understands the first.</p>
+    <p>The table assumes you know which technology carried the message. A business reference alone is not a unique message ID. If the team cannot identify the channel, compare a successful transfer for the same partner and document type. If failures repeatedly escape detection, use the <a href="/atlas/diagnostics/sap-interface-monitoring-diagnostics/">interface monitoring guide</a> to decide which missing event or delay should raise an alert.</p>
 
-    <h2>Symptom-to-check matrix</h2>
-    <table>
-      <thead>
-        <tr><th>Symptom</th><th>First check</th><th>Typical SAP touchpoints</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>IDoc failed or stuck in error status</td><td>IDoc status and error text</td><td>WE02, WE05, BD87, IDoc status records</td></tr>
-        <tr><td>Outbound IDoc never reached partner</td><td>Partner profile and port</td><td>WE20, WE21, tRFC/BGRFC queue</td></tr>
-        <tr><td>Inbound IDoc posted wrong data</td><td>Segment processing and mapping</td><td>WE19, BD87, target application log</td></tr>
-        <tr><td>qRFC/tRFC queue is stuck</td><td>Queue status and locked entries</td><td>SM58, SMQ1, SMQ2, QRFC monitor</td></tr>
-        <tr><td>Cross-system call fails</td><td>RFC destination and authorization</td><td>SM59, connection test, authorization log</td></tr>
-        <tr><td>Master data not distributed to target</td><td>ALE distribution model and filter</td><td>BD64, BD50, WE02 on target side</td></tr>
-        <tr><td>Monitoring misses failures or over-alerts</td><td>Alert configuration and coverage</td><td>SXMB_MONI, AIF monitoring, custom monitors</td></tr>
-        <tr><td>Document output never reached recipient</td><td>Message determination and spool</td><td>NACE, SOST, spool request, condition records</td></tr>
-      </tbody>
-    </table>
-
-    <h2>Evidence to collect</h2>
+    <h2>SAP documentation</h2>
     <ul>
-      <li>IDoc number, message type, partner, and status history.</li>
-      <li>Queue name and LUW count for qRFC/tRFC issues.</li>
-      <li>RFC destination name and connection-test result.</li>
-      <li>ALE distribution model and message type for master-data distribution.</li>
-      <li>Target application document number or error log reference.</li>
-      <li>Timestamp of failure and any related batch job or middleware log (without system IDs).</li>
+      <li><a href="https://help.sap.com/docs/SUPPORT_CONTENT/sapclass/3363506673.html">IDoc direction and status ranges</a></li>
+      <li><a href="https://help.sap.com/docs/SAP_NETWEAVER_700/109c9fd96c53101484f0ceb38844e91e/48c1642f425831ebe10000000a42189b.html">Queue status in SMQ1 and table ARFCRSTATE</a></li>
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b5bc94d359f4d74843a659b5d35bb36/b389c0c71e1444c0a075996cdf94df6a.html">Monitoring ABAP web service messages</a></li>
+      <li><a href="https://help.sap.com/docs/ABAP_PLATFORM_NEW/68bf513362174d54b58cddec28794093/052ffe50645c741ae10000000a423f68.html">SAP Gateway troubleshooting tools</a></li>
+      <li><a href="https://help.sap.com/docs/integration-suite/sap-integration-suite/monitor-message-processing">Monitor message processing</a></li>
     </ul>
-
-    <h2>Related diagnostics</h2>
-    <div class="atlas-card-grid">
-      <a class="atlas-card" href="/atlas/diagnostics/idoc-aif-integration-diagnostics/">
-        <h2>IDoc and AIF Integration</h2>
-        <p>Partner profiles, segments, master data, and timing failures.</p>
-        <span class="link-arrow">Read diagnostic</span>
-      </a>
-      <a class="atlas-card" href="/atlas/diagnostics/sap-qrfc-trfc-diagnostics/">
-        <h2>qRFC and tRFC</h2>
-        <p>Queues stuck or executing out of order.</p>
-        <span class="link-arrow">Read diagnostic</span>
-      </a>
-      <a class="atlas-card" href="/atlas/diagnostics/sap-idoc-status-diagnostics/">
-        <h2>IDoc Status Codes</h2>
-        <p>Interpret status codes and decide next action.</p>
-        <span class="link-arrow">Read diagnostic</span>
-      </a>
-      <a class="atlas-card" href="/atlas/diagnostics/sap-rfc-destination-diagnostics/">
-        <h2>RFC Destination</h2>
-        <p>Cross-system call failures and queue issues.</p>
-        <span class="link-arrow">Read diagnostic</span>
-      </a>
-      <a class="atlas-card" href="/atlas/diagnostics/sap-ale-distribution-model-diagnostics/">
-        <h2>ALE Distribution Model</h2>
-        <p>Master data not distributed or duplicated.</p>
-        <span class="link-arrow">Read diagnostic</span>
-      </a>
-      <a class="atlas-card" href="/atlas/diagnostics/sap-interface-monitoring-diagnostics/">
-        <h2>Interface Monitoring</h2>
-        <p>Missed failures and false alerts.</p>
-        <span class="link-arrow">Read diagnostic</span>
-      </a>
-      <a class="atlas-card" href="/atlas/diagnostics/sap-inbound-processing-diagnostics/">
-        <h2>Inbound Processing</h2>
-        <p>Message not received or posted incorrectly.</p>
-        <span class="link-arrow">Read diagnostic</span>
-      </a>
-      <a class="atlas-card" href="/atlas/diagnostics/sap-outbound-processing-diagnostics/">
-        <h2>Outbound Processing</h2>
-        <p>Message not created, not sent, or corrupted.</p>
-        <span class="link-arrow">Read diagnostic</span>
-      </a>
-      <a class="atlas-card" href="/atlas/diagnostics/sap-odata-service-diagnostics/">
-        <h2>OData Service</h2>
-        <p>S/4HANA and Fiori OData service failures.</p>
-        <span class="link-arrow">Read diagnostic</span>
-      </a>
-      <a class="atlas-card" href="/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/">
-        <h2>BTP Cloud Integration</h2>
-        <p>CPI integration flow and message processing failures.</p>
-        <span class="link-arrow">Read diagnostic</span>
-      </a>
-    </div>
-
-    <h2>Related maps and concepts</h2>
-    <ul>
-      <li><a href="/atlas/maps/integration-monitoring-reliability-map/">Integration Monitoring and Reliability Map</a> — review candidate.</li>
-      <li><a href="/atlas/maps/sap-integration-landscape-map/">SAP Integration Landscape Map</a> — review candidate.</li>
-    </ul>
-
-    <h2>Boundaries and escalation</h2>
-    <p>This hub covers diagnostic triage only. Structural IDoc changes, partner profile reconfiguration, ALE model changes, and retry of mass failed documents require change control, functional review, and careful testing. Escalate when a retry could create duplicate follow-on documents or when the failure affects period-end processes.</p>
-
-    <h2>Safe automation opportunity</h2>
-    <p>A support agent can classify IDoc status codes, summarize queue depth, and cross-reference partner profiles to reduce initial triage time. It should not retry documents or change configuration.</p>
   </div>
-
-  <aside class="atlas-meta-panel atlas-record">
-    <details class="atlas-record-info"><summary>Sources and article details</summary>
-    <dl>
-      <div><dt>Process</dt><dd>Integration operations</dd></div>
-      <div><dt>SAP area</dt><dd>IDoc / AIF / RFC / ALE</dd></div>
-      <div><dt>Reviewed</dt><dd>13 Jun 2026</dd></div>
-    </dl>
-    <p><strong>Source.</strong> Practical pattern derived from SAP support experience. Not yet verified against public SAP documentation.</p>
-    <p><strong>Date checked.</strong> 2026-06-13</p>
-    <p><strong>Confidence.</strong> medium</p>
-    <p><strong>Related reading.</strong> <a href="/atlas/maps/integration-monitoring-reliability-map/">integration monitoring reliability map</a></p>
-    <p><strong>Practical implication.</strong> Use status codes and queue states first; most integration failures separate cleanly into partner-profile, master-data, timing, or RFC-destination categories.</p>
-    </details>
-  </aside>
 
   {% include atlas/author-block.html %}
   {% include atlas/disclaimer.html %}

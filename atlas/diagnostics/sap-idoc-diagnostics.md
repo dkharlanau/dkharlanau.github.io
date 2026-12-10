@@ -98,7 +98,9 @@ sitemap: true
       <tr><td>The same business message appears more than once</td><td>Do not assume “duplicate IDoc” is the cause. Find whether the source sent twice, middleware retried, or the target processed twice.</td><td>Message identifiers, timestamps, source trigger, middleware/retry history, target document references.</td></tr>
     </tbody></table></div>
 
-    <h2>A useful diagnostic path</h2>
+    <p>When the sender has an IDoc but the receiver finds nothing, <a href="/atlas/diagnostics/sap-outbound-processing-diagnostics/">distinguish a collected IDoc from a port handoff</a>. If a middleware team supplies a successful message ID, <a href="/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/">identify the destination of that execution</a> before assuming the receiver is at fault.</p>
+
+    <h2>How to trace a single IDoc</h2>
     <ol>
       <li><strong>Capture the business context.</strong> Source and target systems, direction, message type, business object, expected result, time window, and one concrete example.</li>
       <li><strong>Find the IDoc and read its status history.</strong> Use the sequence and timestamps, not only the latest status. The first meaningful error often explains more than later reprocessing statuses.</li>
@@ -161,7 +163,7 @@ sitemap: true
     <p><strong>Source check:</strong> 5 September 2026. Confidence is high for the documentation topics mapped above. This guide concerns classic IDoc/ALE landscapes; check your release, integration design, permissions, and restart behavior before applying a step. A source check is not a new review of the entire article or a live SAP test.</p>
 
     <h2>Practise with an incident</h2>
-    <p>Use the <a href="/datasets/incident-lab/#idoc-status-51">synthetic Incident Lab cases</a> to practise identifying missing evidence, ownership and approval boundaries. Open the <a href="/agent-tools/incident-lab/#idoc-status-51-vendor-master">matching browser exercise</a> to compare your reasoning with the case notes. The exercise is a review candidate.</p>
+    <p>Trace the vendor update in this <a href="/datasets/incident-lab/#idoc-status-51">synthetic case</a> from the sender to the receiving application. Use the <a href="/agent-tools/incident-lab/#idoc-status-51-vendor-master">draft browser exercise</a> to decide which team can confirm the missing handoff.</p>
 
     <h2>Related diagnostics</h2>
     <ul>

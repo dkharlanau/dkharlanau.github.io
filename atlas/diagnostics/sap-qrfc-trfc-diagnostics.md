@@ -7,7 +7,7 @@ source_links:
     url: https://help.sap.com/saphelp_snc70/helpdata/EN/76/e12041c877f623e10000000a155106/content.htm?no_cache=true
   - title: SAP ALE troubleshooting
     url: https://help.sap.com/docs/SUPPORT_CONTENT/techtsg/3362710617.html
-description: A source-backed SAP qRFC and tRFC guide for blocked SMQ1, SMQ2, and SM58 entries, with safe recovery boundaries.
+description: "Choose SMQ1, SMQ2 or SM58 for an SAP RFC delay. Check the first blocked unit, WAITUPDA, SYSFAIL and CPICERR before replaying work."
 permalink: /atlas/diagnostics/sap-qrfc-trfc-diagnostics/
 last_modified_at: 2026-09-12
 content_updated_at: 2026-12-10
@@ -64,13 +64,13 @@ level: 2
   <header class="note-header">
     <p class="eyebrow">Atlas Diagnostic</p>
     <h1>SAP qRFC and tRFC troubleshooting</h1>
-    <p class="note-subtitle">A direction-first workflow for blocked transactional and queued RFC calls in SM58, SMQ1, and SMQ2.</p>
+    <p class="note-subtitle">Use SM58 for transactional RFC, SMQ1 for outbound queues and SMQ2 for inbound queues. Read the oldest blocked unit before you retry.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
   <div class="note-body">
     {% include article-visual.html %}
-    <h2>Core idea</h2>
+    <h2>What does qRFC add to tRFC?</h2>
     <p>Transactional RFC (tRFC) and queued RFC (qRFC) carry many ALE, IDoc, and custom integration calls. qRFC adds queue-based serialization, so an earlier failed unit can hold later work in the same queue. The diagnostic task is to identify the direction, the first blocking unit, and whether the failure belongs to connectivity, authorization, scheduling, serialization, or the target application.</p>
     <p>Use SM59 when an outbound destination or connection is involved, but do not treat a successful destination test as proof that the queued function will execute successfully. Application data, authorization, locks, and queue state can still block the call.</p>
 
@@ -88,23 +88,9 @@ level: 2
       </tbody>
     </table>
 
-    <h2>Common symptoms</h2>
-    <ul>
-      <li>SM58 shows multiple tRFC entries in error status.</li>
-      <li>SMQ1 or SMQ2 shows a persistent error, waiting, or manually stopped state.</li>
-      <li>IDoc status 03 but partner reports the document never arrived.</li>
-      <li>RFC destination test (SM59) fails with connection or authorization error.</li>
-      <li>Queue scheduler is not running or queues are not being processed.</li>
-    </ul>
-
-    <h2>Likely causes</h2>
-    <ul>
-      <li><strong>RFC destination unreachable:</strong> the target system is down, network path is broken, or the gateway is not responding.</li>
-      <li><strong>Authorization failure:</strong> the RFC user lacks the required authorization in the target system.</li>
-      <li><strong>Queue blocked:</strong> an earlier failed unit is holding later calls in the same serialized queue.</li>
-      <li><strong>Function module error:</strong> the called function module fails in the target system due to data or application errors.</li>
-      <li><strong>Queue scheduler not running:</strong> the qRFC scheduler (QOUT scheduler or QIN scheduler) is not active.</li>
-    </ul>
+    <h2>What if a process is awaiting an RFC response?</h2>
+    <p>Record which screen shows the wait, the caller, the destination and when the call started. The wording alone cannot tell you whether the caller made a synchronous request, sent a transactional unit or used a queue. A synchronous call can be waiting while SM58 and both queue monitors are empty.</p>
+    <p>For a synchronous request, ask the receiving team to match the function, user and time to the executing work and check for a <a href="/atlas/diagnostics/sap-lock-enqueue-diagnostics/">lock on the requested object</a> or a <a href="/atlas/diagnostics/sap-short-dump-diagnostics/">runtime error</a>. For a transactional call, trace the transaction ID. For qRFC, identify the queue and its first unfinished unit. If the destination itself fails, collect the <a href="/atlas/diagnostics/sap-rfc-destination-diagnostics/">SM59 test details</a>.</p>
 
     <h2>Where to check in SAP</h2>
     <ul>
@@ -150,7 +136,8 @@ level: 2
     <p>A long queue is a consequence to explain. Read the state and the first relevant unit before treating every delay as a failed connection. SAP's queue-status documentation distinguishes application failures, dependencies and communication-related states; the exact recovery action depends on direction and release.</p>
     <ul>
       <li><strong>WAITING:</strong> inspect dependencies on other queues. Waiting does not by itself identify a defective payload or failed scheduler.</li>
-      <li><strong>SYSFAIL:</strong> read the error associated with the failed unit and involve the application owner. Use a matching dump when one exists; a queue error does not guarantee that a dump was written.</li>
+      <li><strong>WAITUPDA in SMQ1.</strong> The outbound unit depends on an update in the originating transaction. <a href="/atlas/diagnostics/sap-update-termination-diagnostics/">Check that update in SM13</a> before treating the wait as a connection failure. See <a href="https://help.sap.com/docs/SAP_NETWEAVER_700/109c9fd96c53101484f0ceb38844e91e/48c1642f425831ebe10000000a42189b.html">SAP’s queue status definitions</a>.</li>
+      <li><strong>SYSFAIL:</strong> read the error associated with the failed unit and involve the application owner. If a dump exists, match it to the failed unit by time and execution context.</li>
       <li><strong>CPICERR:</strong> read the long text. SAP also documents application-triggered retries that use this state, so the label alone does not prove a network fault.</li>
     </ul>
     <p>These distinctions follow <a href="https://help.sap.com/saphelp_autoid2007/helpdata/EN/d9/b9f2407b937e7fe10000000a1550b0/content.htm?no_cache=true">SAP's inbound queue-status documentation</a>. This is legacy documentation; confirm the behavior in the active release. This targeted source check on 12 September 2026 does not replace the page's recorded human review.</p>
@@ -237,7 +224,7 @@ level: 2
 
   <section class="atlas-related">
     <h2>Practise with an incident</h2>
-    <p>Use the <a href="/datasets/incident-lab/#qrfc-queue">synthetic Incident Lab cases</a> to practise identifying missing evidence, ownership and approval boundaries. Open the <a href="/agent-tools/incident-lab/#qrfc-queue-blocked">matching browser exercise</a> to compare your reasoning with the case notes. The exercise is a review candidate.</p>
+    <p>A team wants a blocked queue cleared immediately. Read the <a href="/datasets/incident-lab/#qrfc-queue">synthetic case</a>, identify the first failed unit and explain which later changes could be affected. Check your reasoning in the <a href="/agent-tools/incident-lab/#qrfc-queue-blocked">draft browser exercise</a>.</p>
 
     <h2>Related Atlas Pages</h2>
     <ul>
