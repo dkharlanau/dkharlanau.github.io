@@ -80,6 +80,7 @@ author: Dzmitryi Kharlanau
 
   <h2>How to measure a missing supplier extension</h2>
   <p><strong>Synthetic example.</strong> A buying team needs 80 supplier and purchasing organization pairs this month. Five pairs lack the required extension. The gap is 5 out of 80, or 6.25%. Counting every supplier in the system would hide how often the missing data affects this team. Count each required pair once, even if several purchase orders failed for it.</p>
+  <p>When a supplier is present but cannot be used for an order, see <a href="/scenarios/vendor-supplier-master-data-procurement-issues/">supplier data and purchasing organization checks</a>.</p>
   <p>Split those five cases by where the data went missing. For an absent local role or segment, <a href="/atlas/diagnostics/sap-cvi-synchronization-diagnostics/">check FLVN01 and purchasing organization data</a>. If the approved extension exists centrally, <a href="/atlas/diagnostics/sap-mdg-to-s4-replication-diagnostics/">trace selection for the affected receiver</a>. After the correction, repeat the check on the same 80 pairs and verify that the previously blocked orders can proceed.</p>
 
   <h2>A practical rule</h2>

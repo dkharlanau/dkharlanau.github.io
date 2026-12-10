@@ -4,8 +4,8 @@
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
     "enabled": 190,
-    "excluded": 97,
-    "deferred": 740
+    "excluded": 98,
+    "deferred": 739
   },
   "entries": [
     {
@@ -10236,13 +10236,13 @@
       "source_file": "scenarios/vendor-supplier-master-data-procurement-issues.md",
       "content_type": "scenarios",
       "canonical_url": "https://dkharlanau.github.io/scenarios/vendor-supplier-master-data-procurement-issues/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
-      "title": "Why vendor master data issues disrupt procurement",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "SAP Supplier Exists but Cannot Be Used for a Purchase Order",
+      "expert_domain": "sap-master-data",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },
     {
       "source_file": "search/index.md",

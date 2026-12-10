@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 287,
+  "count": 288,
   "collections": [
     "_blog",
     "_glossary",
@@ -6337,6 +6337,24 @@
         "cta_copy": "Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.",
         "placement": "layout"
       }
+    },
+    {
+      "url": "https://dkharlanau.github.io/scenarios/vendor-supplier-master-data-procurement-issues/",
+      "title": "SAP Supplier Exists but Cannot Be Used for a Purchase Order",
+      "description": "Investigate a supplier that exists in SAP but cannot be used by the purchasing organization on a purchase order.",
+      "type": "scenarios",
+      "section": "vendor-supplier-master-data-procurement-issues.md",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "last_modified_at": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "master-data",
+        "procure-to-pay",
+        "sap-mm",
+        "diagnostics"
+      ]
     },
     {
       "url": "https://dkharlanau.github.io/skill-hub/agent-usage-guide/",

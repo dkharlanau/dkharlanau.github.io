@@ -7,13 +7,13 @@
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
     "markdown_pages": 1067,
-    "indexable_pages": 501,
-    "reviewed_retrieval_pages": 287,
+    "indexable_pages": 502,
+    "reviewed_retrieval_pages": 288,
     "routing_pages": 7,
-    "ready_pages": 494,
+    "ready_pages": 495,
     "needs_metadata": 1,
     "needs_depth": 6,
-    "deferred_pages": 566
+    "deferred_pages": 565
   },
   "clusters": [
     {
@@ -57,9 +57,9 @@
       "id": "sap-ams",
       "label": "SAP AMS and operations",
       "page_count": 203,
-      "indexable_count": 124,
-      "retrieval_count": 68,
-      "ready_count": 124,
+      "indexable_count": 125,
+      "retrieval_count": 69,
+      "ready_count": 125,
       "urls": [
         "https://dkharlanau.github.io/blog/15-sap-ams-tasks-that-should-be-automated-and-10-that-should-not/",
         "https://dkharlanau.github.io/blog/clean-core-does-not-mean-zero-complexity-in-sap-operations/",
@@ -531,9 +531,9 @@
       "id": "sap-master-data",
       "label": "SAP master data and governance",
       "page_count": 129,
-      "indexable_count": 56,
-      "retrieval_count": 40,
-      "ready_count": 54,
+      "indexable_count": 57,
+      "retrieval_count": 41,
+      "ready_count": 55,
       "urls": [
         "https://dkharlanau.github.io/blog/how-to-automate-sap-master-data-exception-handling-without-automating/",
         "https://dkharlanau.github.io/blog/how-to-build-ai-workflows-around-sap-without-creating-a-second/",
@@ -668,9 +668,9 @@
       "id": "sap-process-operations",
       "label": "SAP process and logistics operations",
       "page_count": 143,
-      "indexable_count": 49,
-      "retrieval_count": 39,
-      "ready_count": 45,
+      "indexable_count": 50,
+      "retrieval_count": 40,
+      "ready_count": 46,
       "urls": [
         "https://dkharlanau.github.io/blog/how-to-reduce-logistics-costs-in-sap-without-moving-the-problem/",
         "https://dkharlanau.github.io/blog/how-to-reduce-transportation-costs-without-destroying-delivery/",
@@ -1652,9 +1652,9 @@
       "id": "scenarios",
       "label": "Business scenarios",
       "page_count": 16,
-      "indexable_count": 6,
-      "retrieval_count": 6,
-      "ready_count": 6,
+      "indexable_count": 7,
+      "retrieval_count": 7,
+      "ready_count": 7,
       "urls": [
         "https://dkharlanau.github.io/scenarios/ai-pilots-for-sap-support-fail-before-value/",
         "https://dkharlanau.github.io/scenarios/ai-ready-support-knowledge-layer-sap-ams/",
@@ -11643,7 +11643,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7084,
+        "body_characters": 7200,
         "heading_count": 8,
         "headings": [
           "Bad data rarely stays inside the master record",
@@ -11655,7 +11655,7 @@
           "A practical rule",
           "Official references and scope"
         ],
-        "internal_link_count": 10,
+        "internal_link_count": 11,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -45485,8 +45485,8 @@
     {
       "source_file": "scenarios/vendor-supplier-master-data-procurement-issues.md",
       "canonical_url": "https://dkharlanau.github.io/scenarios/vendor-supplier-master-data-procurement-issues/",
-      "title": "Why vendor master data issues disrupt procurement",
-      "description": "Incomplete or inconsistent vendor master data often blocks purchase order creation, goods receipt posting, and invoice verification — causing procurement delays and payment bottlenecks.",
+      "title": "SAP Supplier Exists but Cannot Be Used for a Purchase Order",
+      "description": "Investigate a supplier that exists in SAP but cannot be used by the purchasing organization on a purchase order.",
       "content_type": "scenarios",
       "section": "vendor-supplier-master-data-procurement-issues.md",
       "clusters": [
@@ -45503,44 +45503,35 @@
         "diagnostics"
       ],
       "related_urls": [
-        "/atlas/diagnostics/sap-vendor-master-replication-diagnostics/",
-        "/atlas/diagnostics/sap-purchase-order-creation-diagnostics/",
-        "/atlas/diagnostics/sap-source-determination-diagnostics/",
         "/atlas/data-quality/sap-master-data-quality/",
-        "/atlas/sap/sap-mm-procurement-overview/"
+        "/atlas/diagnostics/sap-cvi-synchronization-diagnostics/",
+        "/atlas/diagnostics/sap-business-partner-replication-diagnostics/"
       ],
       "permalink": "/scenarios/vendor-supplier-master-data-procurement-issues/",
-      "status": "needs_verification",
-      "verified": false,
-      "sitemap": false,
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
       "readiness": {
         "title_present": true,
         "description_present": true,
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7713,
-        "heading_count": 13,
+        "body_characters": 4109,
+        "heading_count": 6,
         "headings": [
-          "Business pain",
-          "Process context",
-          "Typical symptoms",
-          "SAP touchpoints",
-          "Master data / configuration / integration touchpoints",
-          "Cost drivers",
-          "Root cause patterns",
-          "Diagnostic workflow",
-          "Solution patterns",
-          "AI / automation / workflow opportunity",
-          "Related Atlas pages",
-          "Public references",
-          "Verification status and limitations"
+          "Why purchasing can be blocked",
+          "A hypothetical case",
+          "Procurement process context: which data belongs where?",
+          "Check the message before changing data",
+          "Prevent a repeat",
+          "Sources and limitations"
         ],
-        "internal_link_count": 6,
-        "decision": "deferred",
-        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
-        "indexable": false,
-        "reviewed_retrieval_eligible": false,
+        "internal_link_count": 5,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
         "routing_eligible": false
       }
     },
