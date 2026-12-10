@@ -7,13 +7,40 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
+last_reviewed: 2026-12-10
+evidence_review_mode: owner_review_and_agent_sample
 last_modified_at: 2026-12-01
 hide_global_cta: true
 tags: [ai, engineering, learning, agents, evals]
 career_impact: mapped
 career_skills: [ai-agents-mcp, ai-security, delivery-observability]
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "ai-architecture"
+ai_sidecar: "/ai/pages/labs--ai-ready--engineering-course--reliable-systems.json"
+search_intent: "design recovery authorization and inference-serving boundaries for AI systems"
+semantic_links:
+  - type: "parent_context"
+    title: "AI engineering and architecture"
+    url: "/labs/ai-ready/"
+  - type: "related_topic"
+    title: "Authorization-Aware AI for SAP"
+    url: "/atlas/ai-operations/authorization-aware-ai-for-sap/"
+  - type: "parent_context"
+    title: "AI Engineering — From First Principles to Production"
+    url: "/labs/ai-ready/engineering-course/"
+  - type: "same_domain"
+    title: "AI Engineering 04–06 — Connected Systems"
+    url: "/labs/ai-ready/engineering-course/connected-systems/"
+  - type: "same_domain"
+    title: "AI Engineering 01–03 — Foundations"
+    url: "/labs/ai-ready/engineering-course/foundations/"
+  - type: "same_domain"
+    title: "AI Engineering 10–12 — Production and Capstone"
+    url: "/labs/ai-ready/engineering-course/production/"
+# ai-discovery-managed:end
 ---
-
 [AI Ready](/labs/ai-ready/) / [AI Engineering Course](/labs/ai-ready/engineering-course/)
 
 # Phase 3 — Reliable systems

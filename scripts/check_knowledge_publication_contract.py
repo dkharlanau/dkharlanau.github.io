@@ -13,12 +13,31 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 FRONT_RE = re.compile(r"\A---\s*\n(.*?)\n---\s*\n", re.S)
 H1_RE = re.compile(r"<h1\b|^#\s+", re.I | re.M)
+FENCE_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
 META_KEYWORDS_RE = re.compile(r"<meta\s+[^>]*name=[\"']keywords[\"']", re.I)
 AUTHOR_ID = "https://dkharlanau.github.io/#dkharlanau"
 ALLOWED_RELATION_TYPES = {
     "prerequisite", "used_by", "integrates_with", "determined_by", "diagnose_with",
     "compare_with", "deep_dive", "parent_context", "same_domain", "related_topic",
 }
+
+def count_page_headings(body: str) -> int:
+    """Count headings outside fenced examples, including longer closing fences."""
+    fence_char = None
+    fence_length = 0
+    visible = []
+    for line in body.splitlines():
+        match = FENCE_RE.match(line)
+        if match:
+            marker = match.group(1)
+            if fence_char is None:
+                fence_char, fence_length = marker[0], len(marker)
+            elif marker[0] == fence_char and len(marker) >= fence_length:
+                fence_char, fence_length = None, 0
+            continue
+        if fence_char is None:
+            visible.append(line)
+    return len(H1_RE.findall("\n".join(visible)))
 
 
 def load_yaml(path: Path):
@@ -130,7 +149,7 @@ def main() -> int:
         ):
             if not value:
                 errors.append(f"{route}: missing {field}")
-        if len(H1_RE.findall(body)) != 1:
+        if count_page_headings(body) != 1:
             errors.append(f"{route}: expected exactly one H1")
         if len(links) < 2:
             errors.append(f"{route}: fewer than two semantic links")

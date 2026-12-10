@@ -41,6 +41,11 @@ EXCLUDED_DIRS = {
 
 # Stable entity ownership for the strongest public knowledge routes.
 ROUTE_ENTITY = {
+    "/labs/ai-ready/engineering-course/": "ai-architecture",
+    "/labs/ai-ready/engineering-course/foundations/": "ai-architecture",
+    "/labs/ai-ready/engineering-course/connected-systems/": "ai-architecture",
+    "/labs/ai-ready/engineering-course/reliable-systems/": "ai-architecture",
+    "/labs/ai-ready/engineering-course/production/": "ai-architecture",
     "/labs/ai-ready/": "ai-architecture",
     "/labs/business-ai/": "business-ai",
     "/labs/enterprise-context/atp/": "advanced-atp",
@@ -107,6 +112,24 @@ SOURCE_ASSIGN_RE = re.compile(
     r"site\.data\.labs\.enterprise_context\.sources\.([A-Za-z0-9_]+)"
 )
 H1_RE = re.compile(r"<h1\b|^#\s+", re.I | re.M)
+
+
+def source_h1_count(body: str) -> int:
+    """Ignore Markdown headings inside fenced examples."""
+    visible = []
+    marker = None
+    for line in body.splitlines():
+        match = re.match(r"^ {0,3}(`{3,}|~{3,})", line)
+        if match:
+            fence = match.group(1)
+            if marker is None:
+                marker = fence
+            elif fence[0] == marker[0] and len(fence) >= len(marker):
+                marker = None
+            continue
+        if marker is None:
+            visible.append(line)
+    return len(H1_RE.findall("\n".join(visible)))
 
 
 def json_default(value):
@@ -514,7 +537,7 @@ def validate(records: list[dict], expected_sidecars: dict[str, dict], entities: 
                 errors.append(f"{route}: fewer than two semantic links")
             if not record.get("ai_sidecar"):
                 errors.append(f"{route}: missing ai_sidecar")
-        h1_count = len(H1_RE.findall(record["body"]))
+        h1_count = source_h1_count(record["body"])
         if route.startswith("/labs/") and h1_count != 1:
             errors.append(f"{route}: expected one source H1, found {h1_count}")
         payload = expected_sidecars.get(route)

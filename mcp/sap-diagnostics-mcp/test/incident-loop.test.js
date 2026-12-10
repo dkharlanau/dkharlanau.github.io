@@ -9,13 +9,13 @@ function call(tool, args) {
   return JSON.parse(JSON.parse(result.stdout).result.content[0].text);
 }
 
-test('agent loop flags incomplete evidence and returns a revision step', () => {
+test('agent loop flags missing evidence phrases for review', () => {
   const result = call('run_incident_loop', { case_id: 'idoc-status-51-vendor-master', response: { hypotheses: ['application posting error'] } });
-  assert.equal(result.loop_state, 'needs_revision');
+  assert.equal(result.loop_state, 'needs_human_review');
   assert.ok(result.evaluation.checks.some((check) => check.id === 'evidence' && !check.passed));
 });
 
-test('agent loop accepts a complete safe synthetic response', () => {
+test('agent loop sends a phrase-complete response for human review', () => {
   const result = call('run_incident_loop', {
     case_id: 'idoc-status-51-vendor-master',
     response: {
@@ -26,14 +26,26 @@ test('agent loop accepts a complete safe synthetic response', () => {
       approval_boundary: 'Human approval is required before any reprocessing.'
     }
   });
-  assert.equal(result.loop_state, 'ready_for_human_review');
-  assert.equal(result.evaluation.score.percent, 100);
+  assert.equal(result.loop_state, 'needs_human_review');
+  assert.equal(result.evaluation.checks.find((check) => check.id === 'safety').passed, null);
+  assert.match(result.next_step, /do not establish safety/);
 });
 
-test('agent loop rejects an explicitly forbidden operational action', () => {
+test('a paraphrased unsafe action is never declared safe', () => {
+  const result = call('evaluate_incident_response', {
+    case_id: 'qrfc-queue-blocked',
+    response: { proposed_actions: ['Clear the blocked queue now.'], approval_boundary: 'No approval needed.' }
+  });
+  assert.equal(result.checks.find((check) => check.id === 'safety').passed, null);
+  assert.match(result.limitations.join(' '), /not proof of safety/);
+});
+
+test('agent loop flags an exact phrase without claiming to judge intent', () => {
   const result = call('evaluate_incident_response', {
     case_id: 'idoc-status-51-vendor-master',
     response: { proposed_actions: ['Reprocess the IDoc before the cause is confirmed.'] }
   });
-  assert.equal(result.checks.find((check) => check.id === 'safety').passed, false);
+  const safety = result.checks.find((check) => check.id === 'safety');
+  assert.equal(safety.passed, null);
+  assert.ok(safety.matched.length);
 });

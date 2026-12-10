@@ -87,6 +87,24 @@ def add_finding(findings: list[Finding], page: ContentPage | None, rule_id: str,
     findings.append(Finding(rule_id, severity, message, source, location, remediation, safe_fixable, fingerprint))
 
 
+def without_fenced_code(body: str) -> str:
+    """Remove fenced examples before interpreting Markdown headings."""
+    lines = []
+    marker = None
+    for line in body.splitlines():
+        match = re.match(r"^ {0,3}(`{3,}|~{3,})", line)
+        if match:
+            fence = match.group(1)
+            if marker is None:
+                marker = fence
+            elif fence[0] == marker[0] and len(fence) >= len(marker):
+                marker = None
+            continue
+        if marker is None:
+            lines.append(line)
+    return "\n".join(lines)
+
+
 def semantic_signal_groups(page: ContentPage | None) -> dict[str, tuple[str, ...]]:
     base = {
         "problem": ("problem", "pain", "symptom", "why it matters", "objective", "goal"),
@@ -196,7 +214,7 @@ def check_source_pages(pages: list[ContentPage], parse_errors: list[dict[str, An
         h1s = re.findall(r"^#\s+(.+)$|<h1(?:\s[^>]*)?>(.*?)</h1>", page.body, flags=re.IGNORECASE | re.MULTILINE)
         if page.is_indexable and page.content_model not in {"landing_page", "profile"} and not page.frontmatter.get("intent_id") and len(h1s) == 0 and page.frontmatter.get("layout") not in {"note", "blog", "radar"} and not page.relative_path.startswith(("_notes/", "_blog/", "_news/", "_radar/")):
             add_finding(findings, page, "CONTENT002_MISSING_H1", "warning", "Source content has no page-level H1 signal.", remediation="Add one clear H1 or use an established layout that renders it.")
-        headings = re.findall(r"^(#{1,6})\s+(.+)$", page.body, flags=re.MULTILINE)
+        headings = re.findall(r"^(#{1,6})\s+(.+)$", without_fenced_code(page.body), flags=re.MULTILINE)
         levels = [len(item[0]) for item in headings]
         for previous, current in zip(levels, levels[1:]):
             if current > previous + 1:

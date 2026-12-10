@@ -1,6 +1,8 @@
 ---
 layout: default
+content_updated_at: 2026-12-10
 title: SAP IDoc Diagnostics
+breadcrumb_label: SAP IDoc Diagnostics
 description: Diagnose SAP IDoc failures by tracing the message from business trigger through IDoc status, transport, and application posting.
 permalink: /atlas/diagnostics/sap-idoc-diagnostics/
 atlas_section: diagnostics
@@ -158,6 +160,9 @@ sitemap: true
     </ul>
     <p><strong>Source check:</strong> 5 September 2026. Confidence is high for the documentation topics mapped above. This guide concerns classic IDoc/ALE landscapes; check your release, integration design, permissions, and restart behavior before applying a step. A source check is not a new review of the entire article or a live SAP test.</p>
 
+    <h2>Practise with an incident</h2>
+    <p>Use the <a href="/datasets/incident-lab/#idoc-status-51">synthetic Incident Lab cases</a> to practise identifying missing evidence, ownership and approval boundaries. Open the <a href="/agent-tools/incident-lab/#idoc-status-51-vendor-master">matching browser exercise</a> to compare your reasoning with the case notes. The exercise is a review candidate.</p>
+
     <h2>Related diagnostics</h2>
     <ul>
       <li><a href="/atlas/diagnostics/sap-ale-distribution-model-diagnostics/">SAP ALE Distribution Model Diagnostics</a></li>
@@ -178,3 +183,5 @@ sitemap: true
 {% include atlas/expert-cta.html %}
 {% include atlas/author-block.html %}
 {% include atlas/disclaimer.html %}
+
+{% include resource-measurement.html %}

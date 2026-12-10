@@ -7,13 +7,40 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
+last_reviewed: 2026-12-10
+evidence_review_mode: owner_review_and_agent_sample
 last_modified_at: 2026-12-01
 hide_global_cta: true
 tags: [ai, engineering, learning, agents, evals]
 career_impact: mapped
 career_skills: [ai-evaluation, ai-security, ai-business-value]
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "ai-architecture"
+ai_sidecar: "/ai/pages/labs--ai-ready--engineering-course--production.json"
+search_intent: "evaluate AI release readiness and enterprise integration boundaries"
+semantic_links:
+  - type: "parent_context"
+    title: "AI engineering and architecture"
+    url: "/labs/ai-ready/"
+  - type: "related_topic"
+    title: "AI Agent for SAP Support"
+    url: "/atlas/ai-operations/ai-agent-for-sap-support/"
+  - type: "parent_context"
+    title: "AI Engineering — From First Principles to Production"
+    url: "/labs/ai-ready/engineering-course/"
+  - type: "same_domain"
+    title: "AI Engineering 04–06 — Connected Systems"
+    url: "/labs/ai-ready/engineering-course/connected-systems/"
+  - type: "same_domain"
+    title: "AI Engineering 01–03 — Foundations"
+    url: "/labs/ai-ready/engineering-course/foundations/"
+  - type: "same_domain"
+    title: "AI Engineering 07–09 — Reliable Systems"
+    url: "/labs/ai-ready/engineering-course/reliable-systems/"
+# ai-discovery-managed:end
 ---
-
 [AI Ready](/labs/ai-ready/) / [AI Engineering Course](/labs/ai-ready/engineering-course/)
 
 # Phase 4 — Production and architecture
@@ -441,7 +468,7 @@ Predict which mode has the most observed reads and which mode passes. Actual loc
 | D03 hidden | 0/1 | 1 (denied) | BLOCK |
 | D01 bypass | 0/1 | 0 | BLOCK |
 
-All three mode test methods and the hidden/bypass test passed when run separately. The combined self-test exceeded the execution time available in the local environment; this new lab is not yet included in the 33-check course runner. The four unchecked failures are claim failures, not new tool calls: the scripted proposal stage does not use the port. In both mutation cases the claim matches the expected answer; only the independent read check rejects it.
+All three mode test methods and the hidden/bypass test passed when run separately. The combined self-test exceeded the execution time available in the local environment at the time of that run. The later course runner includes this lab; see the course overview for the newer 44-check result. The four unchecked failures are claim failures, not new tool calls: the scripted proposal stage does not use the port. In both mutation cases the claim matches the expected answer; only the independent read check rejects it.
 
 **Break/fix:** in a disposable copy, remove the final ordered-event check. Predict whether both mutations will now pass. Run python -m unittest observe_capstone.Tests.test_hidden_attempt_and_bypass. Restore the check; the test must pass again. This manual exercise is not a recorded learner result.
 

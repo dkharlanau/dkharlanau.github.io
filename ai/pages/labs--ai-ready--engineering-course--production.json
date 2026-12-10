@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/ai-ready/engineering-course/production/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/ai-ready/engineering-course/production/",
+  "title": "AI Engineering 10–12 — Production and Capstone",
+  "description": "Evaluate release readiness, design read-only enterprise integration, and defend a complete AI architecture with independent evidence.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-10",
+    "last_modified_at": "2026-12-01",
+    "evidence_review_mode": "owner_review_and_agent_sample",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-01",
+    "last_reviewed_at": "2026-12-10",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-01"
+  },
+  "search": {
+    "intent": "evaluate AI release readiness and enterprise integration boundaries",
+    "canonical": "https://dkharlanau.github.io/labs/ai-ready/engineering-course/production/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "ai-architecture",
+    "id": "https://dkharlanau.github.io/entities/#ai-architecture",
+    "name": "Practical AI Architecture",
+    "type": "Thing",
+    "description": "RAG, tools, MCP, agents, evals, security and deployment patterns for practical AI systems.",
+    "same_as": []
+  },
+  "mentions": [],
+  "tags": [
+    "agents",
+    "ai",
+    "engineering",
+    "evals",
+    "learning"
+  ],
+  "relationships": [
+    {
+      "type": "parent_context",
+      "title": "AI engineering and architecture",
+      "url": "/labs/ai-ready/"
+    },
+    {
+      "type": "related_topic",
+      "title": "AI Agent for SAP Support",
+      "url": "/atlas/ai-operations/ai-agent-for-sap-support/"
+    },
+    {
+      "type": "parent_context",
+      "title": "AI Engineering — From First Principles to Production",
+      "url": "/labs/ai-ready/engineering-course/"
+    },
+    {
+      "type": "same_domain",
+      "title": "AI Engineering 04–06 — Connected Systems",
+      "url": "/labs/ai-ready/engineering-course/connected-systems/"
+    },
+    {
+      "type": "same_domain",
+      "title": "AI Engineering 01–03 — Foundations",
+      "url": "/labs/ai-ready/engineering-course/foundations/"
+    },
+    {
+      "type": "same_domain",
+      "title": "AI Engineering 07–09 — Reliable Systems",
+      "url": "/labs/ai-ready/engineering-course/reliable-systems/"
+    }
+  ],
+  "sources": [],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

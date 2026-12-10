@@ -125,7 +125,7 @@ For SAP product behavior that can vary by deployment or release:
 - distinguish S/4HANA Cloud Public Edition, S/4HANA Cloud Private Edition, and S/4HANA on-premise when the behavior differs;
 - do not project classic GUI transactions or on-premise customizing into Public Cloud without evidence;
 - state the product/release boundary when it changes configuration, extensibility, integration, or operations;
-- preserve `verified: false` and noindex status unless the repository's human-review process explicitly promotes the page.
+- preserve `verified: false` and noindex status until the page has an evidence-based editorial review and is promoted through the publication process. Human review is optional unless a specific task or policy requires it; describe the actual reviewer and limitations accurately.
 
 ### What should reach the Assessment page
 

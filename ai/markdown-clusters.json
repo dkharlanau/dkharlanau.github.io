@@ -1,7 +1,7 @@
 {
   "schema": "dkharlanau.markdown_clusters",
   "schema_version": "1.0",
-  "generated_at": "2026-12-09T00:00:00Z",
+  "generated_at": "2026-12-10T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/ai/markdown-clusters.json",
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
@@ -6616,7 +6616,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 1045,
+        "body_characters": 1198,
         "heading_count": 1,
         "headings": [
           "Agent response"
@@ -6800,7 +6800,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 1358,
+        "body_characters": 1480,
         "heading_count": 0,
         "headings": [],
         "internal_link_count": 1,
@@ -10826,7 +10826,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7627,
+        "body_characters": 7779,
         "heading_count": 11,
         "headings": [
           "Core idea",
@@ -11918,9 +11918,10 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 16398,
+        "body_characters": 17493,
         "heading_count": 16,
         "headings": [
+          "Start with what you can see",
           "Choose the first diagnostic hub.",
           "Order-to-Cash",
           "Procure-to-Pay",
@@ -11935,10 +11936,9 @@
           "SAP Credit Management Diagnostics",
           "SAP Delivery Block Analysis",
           "SAP Billing Block Analysis",
-          "SAP Incompletion Procedure Diagnostics",
-          "MM diagnostics and P2P blockers"
+          "SAP Incompletion Procedure Diagnostics"
         ],
-        "internal_link_count": 86,
+        "internal_link_count": 92,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -12859,8 +12859,8 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 10495,
-        "heading_count": 12,
+        "body_characters": 10767,
+        "heading_count": 13,
         "headings": [
           "Replication is a chain, not one status",
           "Find the first unproven handoff",
@@ -12873,9 +12873,10 @@
           "Official references",
           "Boundary",
           "Verify the target before replaying replication",
+          "Practise with an incident",
           "Related Atlas Pages"
         ],
-        "internal_link_count": 9,
+        "internal_link_count": 11,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -13431,7 +13432,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 10070,
+        "body_characters": 10342,
         "heading_count": 16,
         "headings": [
           "Core idea",
@@ -13449,9 +13450,9 @@
           "Customer-vendor integration boundary",
           "Practical checklist",
           "Automate the CVI readiness check",
-          "Related Atlas Pages"
+          "Practise with an incident"
         ],
-        "internal_link_count": 15,
+        "internal_link_count": 17,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -13836,8 +13837,8 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8411,
-        "heading_count": 10,
+        "body_characters": 8678,
+        "heading_count": 11,
         "headings": [
           "Do not start with the status code alone",
           "Split the problem by the last confirmed step",
@@ -13848,9 +13849,10 @@
           "Interview exercise: receipt without the expected result",
           "The end of the diagnosis",
           "Official references and scope",
+          "Practise with an incident",
           "Related diagnostics"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 5,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -13894,8 +13896,8 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 9676,
-        "heading_count": 15,
+        "body_characters": 10222,
+        "heading_count": 16,
         "headings": [
           "Core idea",
           "What the common IDoc statuses mean",
@@ -13911,9 +13913,10 @@
           "Practise a status handover",
           "Official references",
           "Boundaries and non-goals",
+          "Practise with an incident",
           "Related Atlas Pages"
         ],
-        "internal_link_count": 10,
+        "internal_link_count": 12,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -16005,7 +16008,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 13166,
+        "body_characters": 13440,
         "heading_count": 16,
         "headings": [
           "Core idea",
@@ -16025,7 +16028,7 @@
           "Official references",
           "Boundaries and non-goals"
         ],
-        "internal_link_count": 11,
+        "internal_link_count": 13,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -25236,15 +25239,17 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 2196,
-        "heading_count": 4,
+        "body_characters": 3583,
+        "heading_count": 6,
         "headings": [
           "What is inside",
           "Usage",
+          "Try a case",
+          "Help improve a case",
           "Update policy",
           "Trust boundary"
         ],
-        "internal_link_count": 5,
+        "internal_link_count": 11,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -32036,7 +32041,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 15504,
+        "body_characters": 15887,
         "heading_count": 5,
         "headings": [
           "One system, twelve decisions",
@@ -32045,7 +32050,7 @@
           "How to learn",
           "Where this course fits"
         ],
-        "internal_link_count": 5,
+        "internal_link_count": 8,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -32083,7 +32088,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 49267,
+        "body_characters": 49325,
         "heading_count": 16,
         "headings": [
           "10. LLMOps and observability",
@@ -41861,13 +41866,14 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 2116,
-        "heading_count": 4,
+        "body_characters": 2570,
+        "heading_count": 5,
         "headings": [
           "When you visit",
           "Progress saved on your device",
           "When you get in touch",
-          "Questions and corrections"
+          "Questions and corrections",
+          "Optional resource actions"
         ],
         "internal_link_count": 3,
         "decision": "ready",

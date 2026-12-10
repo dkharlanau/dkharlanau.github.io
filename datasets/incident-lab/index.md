@@ -1,5 +1,6 @@
 ---
 layout: default
+content_updated_at: 2026-12-10
 title: "SAP Incident Lab — Synthetic Cases for Diagnosis Practice"
 description: "A small, transparent dataset of synthetic SAP support incidents for practising diagnosis, evidence collection, ownership, recovery decisions, and verification."
 permalink: /datasets/incident-lab/
@@ -30,7 +31,7 @@ structured_data:
 
 # SAP Incident Lab
 
-Incident Lab is a small practice dataset for SAP support and operations work. It is designed around a simple question: **what evidence would you need before making a technical or business decision?**
+Use this dataset to practise evidence collection and review decisions. Incident Lab is a small practice dataset for SAP support and operations work. It is designed around a simple question: **what evidence would you need before making a technical or business decision?**
 
 The cases are synthetic. They do not contain production data, customer names, system identifiers, tickets, or copied project material. This makes the dataset safe to inspect and useful for repeatable exercises.
 
@@ -49,6 +50,21 @@ A useful incident review should not start with a transaction code. Start with bu
 
 The dataset supports this flow without pretending that a short case can reproduce a real SAP landscape. The point is decision quality, not theatre.
 
+## Try a case
+
+Start with the case that matches the problem you want to practise. The cases are synthetic and do not prescribe a production action.
+
+- <span id="idoc-status-51"></span>[An inbound IDoc has status 51](/atlas/diagnostics/sap-idoc-status-diagnostics/) — separate the status from the application error.
+- <span id="qrfc-queue"></span>[A qRFC queue is blocked](/atlas/diagnostics/sap-qrfc-trfc-diagnostics/) — identify the first failed unit and preserve ordering.
+- <span id="bp-replication"></span>[A Business Partner change has not reached the target](/atlas/diagnostics/sap-business-partner-replication-diagnostics/) — trace activation, transport and target validation.
+- <span id="purchase-order-output"></span>[A purchase order output is missing](/atlas/diagnostics/sap-purchase-order-creation-diagnostics/) — start with the purchase order and collect output-specific evidence.
+
+The [browser exercise](/agent-tools/incident-lab/) lets you write a response and compare it with the case notes. The exercise is a review candidate and requires human judgment.
+
+## Help improve a case
+
+Try a case with a colleague and compare the evidence you would request and the decisions you would defer. If a case skips a plausible explanation, links to the wrong source, or suggests an unsafe shortcut, [send a correction or source](/research/collaborate/#corrections). Please keep customer information and production identifiers out of the example.
+
 ## Update policy
 
 The dataset is updated only when a case, field, or validation rule changes. Each update should keep the JSON Schema and examples aligned, and the page review date records when the public contract was checked.
@@ -60,3 +76,5 @@ The dataset is updated only when a case, field, or validation rule changes. Each
 **What it cannot show:** production experience, customer outcomes, benchmark results, or proof that one recovery action is correct for every SAP system. Real incidents depend on configuration, releases, integrations, data and operational constraints.
 
 For the wider operating model, see [AMS Next Gen](/notes/ams/). For technical investigation patterns, use [Atlas Diagnostics](/atlas/diagnostics/). For business process and integration context, continue to [Enterprise Context Lab](/labs/enterprise-context/).
+
+{% include resource-measurement.html %}

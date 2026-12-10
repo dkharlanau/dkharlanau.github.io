@@ -18,9 +18,10 @@ This workflow turns mature Lab material into search-ready pages without publishi
    - checks intent ownership and possible cannibalization.
 5. `python3 scripts/lab_link_gap_loop.py`
    - finds weak inbound/outbound Lab relationships and suggests contextual targets.
-6. Human page review
-   - confirm the page as a whole, including authored heuristics and scope boundaries;
-   - only then set `status: reviewed` and `verified: true`.
+6. Evidence-based editorial review
+   - a person or an agent checks the page as a whole, including consequential claims, sources, authored heuristics and scope boundaries;
+   - record what was checked, when, by whom or what, and the remaining limitations; never describe an agent review as human review;
+   - set `status: reviewed` and `verified: true` only when the evidence supports those states. Human review is optional unless required for a specific task or policy.
 7. `python3 scripts/lab_search_promotion_loop.py --apply`
    - changes only reviewed+verified READY_TO_PROMOTE pages to `robots: index,follow` and `sitemap: true`.
 8. Build and CI
@@ -33,8 +34,8 @@ A Lab page must never become indexable while it is draft or unverified.
 ```text
 draft + verified:false
         ↓ factual/source review
-human review candidate
-        ↓ page-level human verification
+editorial review candidate
+        ↓ evidence-based page review
 reviewed + verified:true
         ↓ search promotion
 index,follow + sitemap:true

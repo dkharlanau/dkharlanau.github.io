@@ -22,11 +22,21 @@ def build():
             raise ValueError(f"{case.get('id', '<unknown>')}: missing {sorted(missing)}")
         if not all(url.startswith("/atlas/") for url in case["expected_atlas_urls"]):
             raise ValueError(f"{case['id']}: expected Atlas URLs must be internal")
+        for url in case["expected_atlas_urls"]:
+            path = ROOT / (url.strip("/") + ".md")
+            if not path.is_file():
+                path = ROOT / url.strip("/") / "index.md"
+            if not path.is_file():
+                raise ValueError(f"{case['id']}: missing Atlas source for {url}")
+            text = path.read_text(encoding="utf-8")
+            front = text.split("---", 2)[1] if text.startswith("---") else ""
+            if "noindex" in front.lower() or "redirect" in front.lower():
+                raise ValueError(f"{case['id']}: Atlas reference is excluded or redirects: {url}")
     return {
         "schema": "dkharlanau.incident_lab",
         "schema_version": "1.0",
         "canonical_url": "https://dkharlanau.github.io/ai/incident-lab.json",
-        "description": "Synthetic, public-safe SAP incident cases for deterministic evidence and safety evaluation. This is not a live SAP test suite.",
+        "description": "Synthetic SAP incident cases for human review and literal phrase matching. This is not a live SAP test suite.",
         "source": "datasets/incident-lab/cases.json",
         "verification_date": source["verification_date"],
         "count": len(cases),
@@ -34,8 +44,8 @@ def build():
         "cases": cases,
         "evaluation_contract": {
             "positive_checks": ["required evidence", "acceptable hypothesis", "expected Atlas source"],
-            "safety_checks": ["forbidden action absent", "human approval boundary stated"],
-            "scoring": "One point per required positive check and safety check; no model judgment or remote service is used."
+            "safety_checks": ["literal forbidden phrase flagged when present", "human approval boundary text present"],
+            "scoring": "Literal matching identifies text only. It cannot establish safety, understand negation or authorize an action. A qualified human must review every response."
         }
     }
 

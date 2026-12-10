@@ -7,6 +7,17 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/publish-stable-pages.yml'
+      - '_config.yml'
+      - '_data/**'
+      - '_includes/**'
+      - 'agent-tools/**'
+      - 'ai/**'
+      - 'assets/**'
+      - 'atlas/**'
+      - 'datasets/incident-lab/**'
+      - 'labs/ai-ready/**'
+      - 'legal/**'
+      - 'llms-full.txt'
       - 'labs/enterprise-context/organizational-structure/**'
       - 'labs/assessment/leadership-toolkit/**'
       - 'scripts/generate_leadership_print_pdf.py'

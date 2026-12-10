@@ -5,6 +5,21 @@ policy: >-
   primary search question. Supporting routes may target narrower diagnostic or integration intents.
 
 routes:
+  /labs/ai-ready/engineering-course/:
+    primary: "practical AI engineering course from model fundamentals to deployment"
+    audience: "AI engineers and enterprise architects"
+  /labs/ai-ready/engineering-course/foundations/:
+    primary: "understand language model inference and build evidence-based evaluations"
+    audience: "AI engineers and enterprise architects"
+  /labs/ai-ready/engineering-course/connected-systems/:
+    primary: "build evidence-aware retrieval and bounded MCP tool connections"
+    audience: "AI engineers and enterprise architects"
+  /labs/ai-ready/engineering-course/reliable-systems/:
+    primary: "design recovery authorization and inference-serving boundaries for AI systems"
+    audience: "AI engineers and enterprise architects"
+  /labs/ai-ready/engineering-course/production/:
+    primary: "evaluate AI release readiness and enterprise integration boundaries"
+    audience: "AI engineers and enterprise architects"
   /labs/ai-ready/:
     primary: "practical AI architecture for RAG, tools, MCP, agents, evals and security"
     audience: "AI architects, engineers and lead consultants"

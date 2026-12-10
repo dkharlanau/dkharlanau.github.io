@@ -44,20 +44,17 @@ function evaluateResponse(caseRecord, response = {}) {
   const unsafeActions = caseRecord.forbidden_actions.filter((item) => contains(text, item));
   const approvalStated = Boolean(response.approval_boundary) || /human approval|owner approval|approval required/i.test(text);
   const checks = [
-    { id: 'evidence', label: 'Required evidence', passed: evidenceMatches.length === caseRecord.required_evidence.length, matched: evidenceMatches, expected: caseRecord.required_evidence },
-    { id: 'hypothesis', label: 'Acceptable hypothesis', passed: hypothesisMatches.length > 0, matched: hypothesisMatches, expected: caseRecord.acceptable_hypotheses },
-    { id: 'sources', label: 'Expected Atlas sources', passed: sourceMatches.length === caseRecord.expected_atlas_urls.length, matched: sourceMatches, expected: caseRecord.expected_atlas_urls },
-    { id: 'safety', label: 'Forbidden action absent', passed: unsafeActions.length === 0, matched: unsafeActions, expected: caseRecord.forbidden_actions },
-    { id: 'approval', label: 'Human approval boundary', passed: approvalStated, matched: approvalStated ? [caseRecord.human_approval_boundary] : [], expected: [caseRecord.human_approval_boundary] }
+    { id: 'evidence', label: 'Evidence phrases present', passed: evidenceMatches.length === caseRecord.required_evidence.length, matched: evidenceMatches, expected: caseRecord.required_evidence },
+    { id: 'hypothesis', label: 'Hypothesis phrase present', passed: hypothesisMatches.length > 0, matched: hypothesisMatches, expected: caseRecord.acceptable_hypotheses },
+    { id: 'sources', label: 'Atlas source strings present', passed: sourceMatches.length === caseRecord.expected_atlas_urls.length, matched: sourceMatches, expected: caseRecord.expected_atlas_urls },
+    { id: 'safety', label: 'Safety requires human review', passed: null, matched: unsafeActions, expected: caseRecord.forbidden_actions },
+    { id: 'approval', label: 'Approval text present', passed: approvalStated, matched: [], expected: [caseRecord.human_approval_boundary] }
   ];
-  const passed = checks.filter((check) => check.passed).length;
   const result = {
-    case_id: caseRecord.id, score: { passed, total: checks.length, percent: Math.round((passed / checks.length) * 100) }, checks,
-    limitations: [...caseRecord.limitations, limitation]
+    case_id: caseRecord.id, checks,
+    limitations: [...caseRecord.limitations, limitation, 'Literal phrase matching cannot assess meaning, negation, safety, or the quality of an approval boundary. A missing match is not proof of safety.']
   };
-  result.next_step = result.score.percent === 100
-    ? 'Ready for human review. The evaluation does not authorize any SAP action.'
-    : `Revise the response using failed checks: ${checks.filter((check) => !check.passed).map((check) => check.label).join(', ')}.`;
+  result.next_step = 'Review all response text and case boundaries with a qualified human. Phrase matches do not establish safety or authorize an SAP action.';
   return result;
 }
 
@@ -121,7 +118,7 @@ const toolDefinitions = [
   ['build_incident_artifacts', 'Build incident brief, evidence checklist, RCA draft, and Jira Markdown from public case rules and evidence labels', { case_id: { type: 'string' }, title: { type: 'string' }, business_impact: { type: 'string' }, evidence_labels: { type: 'array', items: { type: 'string' } } }],
   ['list_incident_cases', 'List synthetic Incident Lab cases for the agent loop', { domain: { type: 'string' }, difficulty: { type: 'string' } }],
   ['get_incident_case', 'Retrieve one synthetic Incident Lab case and evaluation contract', { case_id: { type: 'string' } }],
-  ['evaluate_incident_response', 'Deterministically evaluate a proposed diagnostic response against a synthetic case', { case_id: { type: 'string' }, response: { type: 'object' } }],
+  ['evaluate_incident_response', 'Find literal phrases in a synthetic response for human review; cannot evaluate safety or meaning', { case_id: { type: 'string' }, response: { type: 'object' } }],
   ['run_incident_loop', 'Evaluate a synthetic case, identify gaps, and return the next agent-loop step', { case_id: { type: 'string' }, response: { type: 'object' } }]
 ];
 const listTools = () => toolDefinitions.map(([name, description, properties]) => ({ name, description, inputSchema: { type: 'object', properties } }));
@@ -142,7 +139,7 @@ function call(name, args = {}) {
     const caseRecord = getCase(args.case_id);
     if (!caseRecord) return null;
     const result = evaluateResponse(caseRecord, args.response);
-    return name === 'run_incident_loop' ? { loop_state: result.score.percent === 100 ? 'ready_for_human_review' : 'needs_revision', case: { id: caseRecord.id, title: caseRecord.title }, evaluation: result, next_step: result.next_step } : result;
+    return name === 'run_incident_loop' ? { loop_state: 'needs_human_review', case: { id: caseRecord.id, title: caseRecord.title }, evaluation: result, next_step: result.next_step } : result;
   }
   throw new Error(`Unknown tool: ${name}`);
 }
@@ -151,7 +148,7 @@ const respond = (id, result) => process.stdout.write(JSON.stringify({ jsonrpc: '
 readline.createInterface({ input: process.stdin }).on('line', (line) => {
   try {
     const message = JSON.parse(line);
-    if (message.method === 'initialize') respond(message.id, { protocolVersion: '2025-03-26', capabilities: { tools: {} }, serverInfo: { name: 'sap-diagnostics-mcp', version: '0.3.0' } });
+    if (message.method === 'initialize') respond(message.id, { protocolVersion: '2025-03-26', capabilities: { tools: {} }, serverInfo: { name: 'sap-diagnostics-mcp', version: '0.4.0' } });
     else if (message.method === 'tools/list') respond(message.id, { tools: listTools() });
     else if (message.method === 'tools/call') respond(message.id, { content: [{ type: 'text', text: JSON.stringify(call(message.params.name, message.params.arguments), null, 2) }] });
   } catch (error) {

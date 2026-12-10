@@ -7,13 +7,40 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
+last_reviewed: 2026-12-10
+evidence_review_mode: owner_review_and_agent_sample
 last_modified_at: 2026-12-02
 hide_global_cta: true
 tags: [ai, engineering, learning, agents, evals]
 career_impact: mapped
 career_skills: [ai-readiness, ai-evaluation]
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "ai-architecture"
+ai_sidecar: "/ai/pages/labs--ai-ready--engineering-course--foundations.json"
+search_intent: "understand language model inference and build evidence-based evaluations"
+semantic_links:
+  - type: "parent_context"
+    title: "AI engineering and architecture"
+    url: "/labs/ai-ready/"
+  - type: "related_topic"
+    title: "AI Agent for SAP Support"
+    url: "/atlas/ai-operations/ai-agent-for-sap-support/"
+  - type: "parent_context"
+    title: "AI Engineering — From First Principles to Production"
+    url: "/labs/ai-ready/engineering-course/"
+  - type: "same_domain"
+    title: "AI Engineering 04–06 — Connected Systems"
+    url: "/labs/ai-ready/engineering-course/connected-systems/"
+  - type: "same_domain"
+    title: "AI Engineering 10–12 — Production and Capstone"
+    url: "/labs/ai-ready/engineering-course/production/"
+  - type: "same_domain"
+    title: "AI Engineering 07–09 — Reliable Systems"
+    url: "/labs/ai-ready/engineering-course/reliable-systems/"
+# ai-discovery-managed:end
 ---
-
 [AI Ready](/labs/ai-ready/) / [AI Engineering Course](/labs/ai-ready/engineering-course/)
 
 # Phase 1 — Foundations

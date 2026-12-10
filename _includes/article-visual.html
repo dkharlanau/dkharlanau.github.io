@@ -8,6 +8,6 @@
       <img itemprop="contentUrl" src="{{ visual.src | relative_url }}" alt="{{ visual.alt | escape }}" width="{{ visual.width }}" height="{{ visual.height }}" loading="lazy" decoding="async" />
     </picture>
   </a>
-  <figcaption itemprop="caption">{{ visual.caption }}</figcaption>
+  <figcaption><span itemprop="caption">{{ visual.caption }}</span>{% if visual.provenance %} <small>{{ visual.provenance | escape }}</small>{% endif %}</figcaption>
 </figure>
 {% endif %}

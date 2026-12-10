@@ -1,6 +1,13 @@
 ---
 layout: default
+content_updated_at: 2026-12-10
 title: "SAP Business Partner Replication Diagnostics"
+breadcrumb_label: SAP Business Partner Replication Diagnostics
+article_visual: bp-replication-evidence
+og_image: /assets/img/articles/bp-replication-evidence.webp
+og_image_width: 1200
+og_image_height: 630
+og_image_alt: "Trace source and selection, outbound message, transport, and target processing. A message handoff does not establish the target business result."
 description: "A source-backed SAP Business Partner replication guide for DRF selection, SOAP or ALE delivery, confirmations, key mapping, and duplicates."
 permalink: /atlas/diagnostics/sap-business-partner-replication-diagnostics/
 last_modified_at: 2026-09-24
@@ -61,6 +68,7 @@ sitemap: true
   </header>
 
   <div class="note-body">
+    {% include article-visual.html %}
     <h2>Replication is a chain, not one status</h2>
     <p>A Business Partner can be correct in the source system and still be absent, incomplete, or duplicated in the target. The useful question is not simply whether “replication worked.” We need to know which decision in the chain was last proven.</p>
     <p>For a DRF-based landscape, a practical model is:</p>
@@ -147,6 +155,9 @@ sitemap: true
 
     <p>For example, source partner BP-100 maps to target partner BP-900. The target record exists, but the company-code segment expected by the replication contract is missing. Record the partial result and ask the owner of that segment to investigate before replaying the whole partner message.</p>
 
+    <h2>Practise with an incident</h2>
+    <p>Use the <a href="/datasets/incident-lab/#bp-replication">synthetic Incident Lab cases</a> to practise identifying missing evidence, ownership and approval boundaries. Open the <a href="/agent-tools/incident-lab/#business-partner-replication-gap">matching browser exercise</a> to compare your reasoning with the case notes. The exercise is a review candidate.</p>
+
     <h2>Related Atlas Pages</h2>
     <ul>
       <li><a href="/atlas/diagnostics/sap-vendor-master-replication-diagnostics/">SAP Vendor Master Replication Diagnostics</a></li>
@@ -160,3 +171,5 @@ sitemap: true
   {% include atlas/author-block.html %}
   {% include atlas/disclaimer.html %}
 </article>
+
+{% include resource-measurement.html %}

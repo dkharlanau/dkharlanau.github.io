@@ -1,10 +1,16 @@
 ---
 layout: default
 title: "SAP IDoc Status Codes: 03, 51, 53, 56 and 64"
+breadcrumb_label: SAP IDoc Status Diagnostics
+source_links:
+  - title: SAP inbound IDoc status records
+    url: https://help.sap.com/docs/SUPPORT_CONTENT/abapconn/3354079745.html
+  - title: SAP IDocs that remain in status 64
+    url: https://help.sap.com/docs/SUPPORT_CONTENT/techtsg/3362709543.html
 description: A source-backed SAP IDoc guide for statuses 51, 53, 56, 64, 75, 02, and 03, with safe checks before reprocessing.
 permalink: /atlas/diagnostics/sap-idoc-status-diagnostics/
 last_modified_at: 2026-11-17
-content_updated_at: 2026-11-21
+content_updated_at: 2026-12-10
 schema_updated_at: 2026-11-21
 primary_entity: sap-idoc-status
 entity_mentions:
@@ -73,6 +79,7 @@ level: 2
     <p>An IDoc status is a checkpoint in either the inbound or outbound flow. It does not, by itself, prove that the intended business document exists in the receiving application. Start with direction and full status history, use the current status to select the next monitor, and reprocess only after the underlying cause is understood.</p>
 
     <h2>What the common IDoc statuses mean</h2>
+    <p>For example, outbound status 03 records a port handoff. Inbound status 53 records application posting. They describe different directions. Neither status alone establishes that two messages refer to the same business event. Use the <a href="#status-handover">handover exercise</a> to test the distinction.</p>
     <table>
       <thead>
         <tr><th>Status</th><th>Direction and meaning</th><th>First evidence to check</th></tr>
@@ -153,7 +160,7 @@ level: 2
     <h2>Safe reprocessing boundary</h2>
     <p>Do not use BD87, restart an RFC entry, or request a resend merely to see whether the error clears. First establish whether the original message already produced a business object, whether sequencing matters, and which team owns the failing layer. This avoids duplicate documents and hides fewer intermittent failures.</p>
 
-    <h2>Practise a status handover</h2>
+    <h2 id="status-handover">Practise a status handover</h2>
     <p><strong>Synthetic interview case:</strong> one team reports an outbound IDoc in status 03. Another reports an inbound IDoc in status 53. A user says the order is missing. You have not established that the two IDocs refer to the same business message.</p>
     <p>Explain what you can conclude now, the evidence needed to correlate the records, and the next check if they do belong to the same message.</p>
     <details class="study-review">
@@ -192,6 +199,9 @@ level: 2
   </aside>
 
   <section class="atlas-related">
+    <h2>Practise with an incident</h2>
+    <p>Use the <a href="/datasets/incident-lab/#idoc-status-51">synthetic Incident Lab cases</a> to practise identifying missing evidence, ownership and approval boundaries. Open the <a href="/agent-tools/incident-lab/#idoc-status-51-vendor-master">matching browser exercise</a> to compare your reasoning with the case notes. The exercise is a review candidate.</p>
+
     <h2>Related Atlas Pages</h2>
     <ul>
       <li><a href="/atlas/diagnostics/idoc-aif-integration-diagnostics/">Idoc Aif Integration Diagnostics</a></li>
@@ -204,3 +214,5 @@ level: 2
   {% include atlas/author-block.html %}
   {% include atlas/disclaimer.html %}
 </article>
+
+{% include resource-measurement.html %}

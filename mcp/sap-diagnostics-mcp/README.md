@@ -14,7 +14,9 @@ From this directory, run `npm install .` (there are no runtime dependencies), th
 
 `build_incident_artifacts` turns a synthetic case plus evidence labels into four bounded Markdown drafts: Incident Brief, Evidence Checklist, RCA Draft, and Jira-ready Markdown. It accepts evidence labels rather than raw production payloads, keeps hypotheses explicitly unconfirmed, and preserves the human approval boundary from the Incident Lab case.
 
-The synthetic Incident Lab adds `list_incident_cases`, `get_incident_case`, `evaluate_incident_response`, and `run_incident_loop`. The loop checks a proposed response against a public-safe fixture for evidence coverage, Atlas source use, unsafe actions, and a stated human approval boundary. It does not generate an answer, call an LLM, or authorize a SAP action.
+The synthetic Incident Lab adds `list_incident_cases`, `get_incident_case`, `evaluate_incident_response`, and `run_incident_loop`. The tools find literal phrases and source strings in a response. They cannot establish evidence coverage, identify all unsafe actions, interpret negation, or assess the meaning of an approval boundary. A qualified human must review the complete response. No SAP action is authorized.
+
+Version 0.4 removes the response score and the automatic ready/revise decision. Consumers should read the individual phrase matches and treat `needs_human_review` as the only loop state.
 
 ## Test
 

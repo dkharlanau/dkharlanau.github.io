@@ -1,10 +1,16 @@
 ---
 layout: default
 title: "SAP qRFC and tRFC Troubleshooting: SMQ1, SMQ2 and SM58"
+breadcrumb_label: SAP qRFC and tRFC Diagnostics
+source_links:
+  - title: SAP SMQ1 and SMQ2
+    url: https://help.sap.com/saphelp_snc70/helpdata/EN/76/e12041c877f623e10000000a155106/content.htm?no_cache=true
+  - title: SAP ALE troubleshooting
+    url: https://help.sap.com/docs/SUPPORT_CONTENT/techtsg/3362710617.html
 description: A source-backed SAP qRFC and tRFC guide for blocked SMQ1, SMQ2, and SM58 entries, with safe recovery boundaries.
 permalink: /atlas/diagnostics/sap-qrfc-trfc-diagnostics/
 last_modified_at: 2026-09-12
-content_updated_at: 2026-11-26
+content_updated_at: 2026-12-10
 schema_updated_at: 2026-11-21
 primary_entity: sap-rfc-monitoring
 entity_mentions:
@@ -173,7 +179,7 @@ level: 2
       </tbody>
     </table>
     <p>The modeled first-year saving is <strong>$2,700</strong>. Each check frees $3.75 of capacity after usage and average triage ($6 − $0.25 − $2). Covering $6,300 in first-year fixed costs takes <strong>1,680 checks a year</strong>. At 200 checks every month, the recurring benefit after running costs is $600 per month. That recovers the $4,500 setup cost in <strong>7.5 months</strong>, assuming steady volume from launch. Realizing a cash saving also depends on how the team uses the released time.</p>
-    <p><strong>What changes the decision?</strong> If half the checks need eight minutes of triage, year-one automation costs $16,500, which is $2,100 more than the manual process. Before buying tooling, sample actual check time and the share needing review. Enter both in the <a href="/atlas/concepts/sap-ams-cost-reduction-framework/#first-year-cost">SAP support automation cost calculator</a> to find your threshold.</p>
+    <p><strong>What changes the decision?</strong> If half the checks need eight minutes of triage, year-one automation costs $16,500, which is $2,100 more than the manual process. Before buying tooling, sample actual check time and the share needing review. Load this example in the <a href="/atlas/concepts/sap-ams-cost-reduction-framework/#queue-example">SAP support automation cost calculator</a> to find your threshold.</p>
 
     <h2>Safe recovery boundary</h2>
     <p>A restart is justified only when the failure cause is corrected, the original execution outcome is known, and the relevant application owner agrees with the replay path. Deletion requires an explicit recovery and reconciliation decision; it is not a diagnostic shortcut.</p>
@@ -230,6 +236,9 @@ level: 2
   </aside>
 
   <section class="atlas-related">
+    <h2>Practise with an incident</h2>
+    <p>Use the <a href="/datasets/incident-lab/#qrfc-queue">synthetic Incident Lab cases</a> to practise identifying missing evidence, ownership and approval boundaries. Open the <a href="/agent-tools/incident-lab/#qrfc-queue-blocked">matching browser exercise</a> to compare your reasoning with the case notes. The exercise is a review candidate.</p>
+
     <h2>Related Atlas Pages</h2>
     <ul>
       <li><a href="/atlas/diagnostics/idoc-aif-integration-diagnostics/">Idoc Aif Integration Diagnostics</a></li>
@@ -242,3 +251,5 @@ level: 2
   {% include atlas/author-block.html %}
   {% include atlas/disclaimer.html %}
 </article>
+
+{% include resource-measurement.html %}

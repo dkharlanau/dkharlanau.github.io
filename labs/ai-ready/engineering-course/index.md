@@ -7,13 +7,40 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
+last_reviewed: 2026-12-10
+evidence_review_mode: owner_review_and_agent_sample
 last_modified_at: 2026-12-01
 hide_global_cta: true
 tags: [ai, engineering, learning, agents, evals]
 career_impact: mapped
 career_skills: [ai-readiness, ai-agents-mcp, ai-evaluation]
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "ai-architecture"
+ai_sidecar: "/ai/pages/labs--ai-ready--engineering-course.json"
+search_intent: "practical AI engineering course from model fundamentals to deployment"
+semantic_links:
+  - type: "parent_context"
+    title: "AI engineering and architecture"
+    url: "/labs/ai-ready/"
+  - type: "related_topic"
+    title: "AI Agent for SAP Support"
+    url: "/atlas/ai-operations/ai-agent-for-sap-support/"
+  - type: "deep_dive"
+    title: "AI Engineering 04–06 — Connected Systems"
+    url: "/labs/ai-ready/engineering-course/connected-systems/"
+  - type: "deep_dive"
+    title: "AI Engineering 01–03 — Foundations"
+    url: "/labs/ai-ready/engineering-course/foundations/"
+  - type: "deep_dive"
+    title: "AI Engineering 10–12 — Production and Capstone"
+    url: "/labs/ai-ready/engineering-course/production/"
+  - type: "deep_dive"
+    title: "AI Engineering 07–09 — Reliable Systems"
+    url: "/labs/ai-ready/engineering-course/reliable-systems/"
+# ai-discovery-managed:end
 ---
-
 [AI Ready](/labs/ai-ready/) / [AI Engineering Course](/labs/ai-ready/engineering-course/)
 
 # AI Engineering: From First Principles to Production
@@ -31,6 +58,8 @@ This course is for software practitioners and enterprise consultants who want to
 We build a read-only migration triage assistant for fictional business partners. It receives a request, looks up evidence, identifies whether data match, differ or cannot be checked, and prepares a decision for a reviewer. The source records, policies and errors are invented. No SAP connection or customer data is needed.
 
 The model is never the authority for exact values, permissions or production changes. We first use a deterministic baseline and then decide where a real model adds value.
+
+For example, a missing target record must lead to insufficient evidence, not a confirmed mismatch. Start with [model inference and evaluation](/labs/ai-ready/engineering-course/foundations/), then examine [recovery and authorization](/labs/ai-ready/engineering-course/reliable-systems/) before applying the boundaries in the [production capstone](/labs/ai-ready/engineering-course/production/).
 
 | Phase | Study and build | Evidence of learning |
 | --- | --- | --- |
@@ -113,4 +142,4 @@ Use the existing [architecture map](/labs/ai-ready/#architecture-map) as the ref
 
 [Start module 1 →](./foundations/)
 
-**Status:** working course draft. Public indexing and claims of human review remain disabled. The course is independent educational material, not SAP or vendor certification.
+**Status:** a working educational course. Its examples and limitations are described in each module. It is independent material, not SAP or vendor certification.

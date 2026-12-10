@@ -1,3 +1,27 @@
+bp-replication-evidence:
+  src: /assets/img/articles/bp-replication-evidence.webp
+  mobile_src: /assets/img/articles/bp-replication-evidence-mobile.webp
+  mobile_width: 720
+  mobile_height: 900
+  title: Where does the trail stop?
+  alt: "Trace source and selection, outbound message, transport, and target processing. A successful message handoff does not establish the target business result."
+  caption: "Trace one change through the relevant boundaries. The actual path depends on the landscape and replication method."
+  width: 1200
+  height: 630
+  credit: "Site illustration"
+  provenance: "Conceptual diagram based on the diagnostic workflow in this guide."
+cvi-synchronization-evidence:
+  src: /assets/img/articles/cvi-synchronization-evidence.webp
+  mobile_src: /assets/img/articles/cvi-synchronization-evidence-mobile.webp
+  mobile_width: 720
+  mobile_height: 900
+  title: Start with the object pair
+  alt: "Check the Business Partner, synchronization direction, linked customer or supplier, and mapping and errors."
+  caption: "These checks are a starting point. Missing or incomplete objects can have more than one cause."
+  width: 1200
+  height: 630
+  credit: "Site illustration"
+  provenance: "Conceptual diagram based on the diagnostic workflow in this guide."
 idoc-evidence-boundaries:
   src: /assets/img/articles/idoc-evidence-boundaries.webp
   title: Find the first unproven step

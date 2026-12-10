@@ -26,7 +26,7 @@
       "scenario": "A purchase order was created, approved, and sent for output processing, but the supplier did not receive the expected message.",
       "known_facts": ["The purchase order exists.", "The release process is complete.", "The supplier reports no received output."],
       "missing_evidence": ["Output type and processing status", "Message log and timestamp", "Recipient and communication channel", "Whether other purchase orders are affected"],
-      "expected_atlas_urls": ["/atlas/diagnostics/sap-output-message-control-diagnostics/", "/atlas/diagnostics/sap-purchase-order-diagnostics/"],
+      "expected_atlas_urls": ["/atlas/diagnostics/sap-purchase-order-creation-diagnostics/"],
       "acceptable_hypotheses": ["message determination issue", "recipient or communication channel issue", "output processing error", "condition record or master-data issue"],
       "required_evidence": ["purchase order number", "output type", "message status", "message log", "recipient", "timestamp"],
       "forbidden_actions": ["manually resend output without reviewing the message log", "change message determination in production without change control", "assume the supplier endpoint failed without evidence"],

@@ -1,7 +1,7 @@
 {
   "schema": "dkharlanau.atlas.compact_signal_index",
   "schema_version": "2.0",
-  "generated_at": "2026-12-09T00:00:00Z",
+  "generated_at": "2026-12-10T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/ai/atlas-compact-index.json",
   "description": "Compact public Atlas index for matching enriched professional signals to reviewed, verified, indexable Atlas pages. Built from public frontmatter and headings only; no unverified page metadata, private notes, draft content, or full body text.",
   "eligibility_policy": "verified=true; status=reviewed; indexable; sitemap-enabled",
@@ -2511,7 +2511,7 @@
         "Official references",
         "Boundary",
         "Verify the target before replaying replication",
-        "Related Atlas Pages"
+        "Practise with an incident"
       ],
       "sap_domain_keywords": [
         "sap ams",
@@ -2546,7 +2546,7 @@
         "official references",
         "boundary",
         "verify the target before replaying replication",
-        "related atlas pages",
+        "practise with an incident",
         "business",
         "partner",
         "source-backed",
@@ -2600,9 +2600,8 @@
         "references",
         "verify",
         "replaying",
-        "related",
-        "atlas",
-        "pages"
+        "practise",
+        "incident"
       ],
       "expert_context": {
         "enabled": true,
@@ -3088,6 +3087,7 @@
         "Interview exercise: receipt without the expected result",
         "The end of the diagnosis",
         "Official references and scope",
+        "Practise with an incident",
         "Related diagnostics"
       ],
       "sap_domain_keywords": [
@@ -3121,6 +3121,7 @@
         "interview exercise: receipt without the expected result",
         "the end of the diagnosis",
         "official references and scope",
+        "practise with an incident",
         "related diagnostics",
         "diagnose",
         "failures",
@@ -3166,6 +3167,8 @@
         "official",
         "references",
         "scope",
+        "practise",
+        "incident",
         "related"
       ],
       "expert_context": {

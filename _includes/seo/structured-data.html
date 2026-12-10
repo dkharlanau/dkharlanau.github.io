@@ -672,11 +672,18 @@ Rules:
   "@type": "BreadcrumbList",
   "@id": "{{ canonical_url }}#breadcrumb",
   "itemListElement": [
+{% if page.url contains '/atlas/diagnostics/' %}
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site_home }}"},
+    {"@type": "ListItem", "position": 2, "name": "Knowledge Atlas", "item": "{{ '/atlas/' | absolute_url }}"},
+    {"@type": "ListItem", "position": 3, "name": {% if atlas_is_section_hub %}{{ page.breadcrumb_label | default: page_title | jsonify }}{% else %}{{ atlas_section_page.breadcrumb_label | default: atlas_section_name | jsonify }}{% endif %}, "item": "{% if atlas_is_section_hub %}{{ canonical_url }}{% else %}{{ atlas_section_url }}{% endif %}"}{% unless atlas_is_section_hub %},
+    {"@type": "ListItem", "position": 4, "name": {{ page.breadcrumb_label | default: page_title | jsonify }}, "item": "{{ canonical_url }}"}{% endunless %}
+{% else %}
     {"@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site_home }}"},
     {"@type": "ListItem", "position": 2, "name": "Knowledge", "item": "{{ '/knowledge/' | absolute_url }}"},
     {"@type": "ListItem", "position": 3, "name": "Knowledge Atlas", "item": "{{ '/atlas/' | absolute_url }}"},
     {"@type": "ListItem", "position": 4, "name": {% if atlas_is_section_hub %}{{ page_title | jsonify }}{% else %}{{ atlas_section_name | jsonify }}{% endif %}, "item": "{% if atlas_is_section_hub %}{{ canonical_url }}{% else %}{{ atlas_section_url }}{% endif %}"}{% unless atlas_is_section_hub %},
     {"@type": "ListItem", "position": 5, "name": {{ page_title | jsonify }}, "item": "{{ canonical_url }}"}{% endunless %}
+{% endif %}
   ]
 }
 </script>

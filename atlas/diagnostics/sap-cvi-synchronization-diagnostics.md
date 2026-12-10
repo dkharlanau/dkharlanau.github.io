@@ -1,6 +1,13 @@
 ---
 layout: default
+content_updated_at: 2026-12-10
 title: SAP CVI Synchronization Diagnostics
+breadcrumb_label: SAP CVI Synchronization Diagnostics
+article_visual: cvi-synchronization-evidence
+og_image: /assets/img/articles/cvi-synchronization-evidence.webp
+og_image_width: 1200
+og_image_height: 630
+og_image_alt: "Check the Business Partner, synchronization direction, linked customer or supplier, and mapping and errors."
 description: A source-backed SAP CVI guide for missing Business Partner, customer, or supplier links, roles, number assignment, and postprocessing errors.
 permalink: /atlas/diagnostics/sap-cvi-synchronization-diagnostics/
 last_modified_at: 2026-08-11
@@ -48,6 +55,7 @@ level: 2
   </header>
 
   <div class="note-body">
+    {% include article-visual.html %}
     <h2>Core idea</h2>
     <p>Customer/Vendor Integration (CVI), also described in current SAP documentation as Customer/Supplier Integration, synchronizes linked Business Partner and customer or supplier objects. In SAP S/4HANA the Business Partner is the leading object for creating customer and supplier master data. Diagnose the intended object pair, active synchronization direction, existing link, grouping-to-account-group mapping, number assignment, and required role-specific data before treating the symptom as damaged master data.</p>
 
@@ -184,6 +192,9 @@ level: 2
     <h2>Automate the CVI readiness check</h2>
     <p>When the same CVI error recurs, start with a read-only check for the affected Business Partner role, account group mapping and required fields. Send the failing record and rule to the data owner. Run the check alongside manual work first and record how often it finds a real problem or needs manual review. Then compare the time saved with the effort to maintain the rules. <a href="/atlas/automation/rule-based-automation-vs-ai/">Choose between rules and AI for this check</a>.</p>
 
+    <h2>Practise with an incident</h2>
+    <p>Use the <a href="/datasets/incident-lab/#bp-replication">synthetic Incident Lab cases</a> to practise identifying missing evidence, ownership and approval boundaries. Open the <a href="/agent-tools/incident-lab/#business-partner-replication-gap">matching browser exercise</a> to compare your reasoning with the case notes. The exercise is a review candidate.</p>
+
     <h2>Related Atlas Pages</h2>
     <ul>
       <li><a href="/atlas/diagnostics/sap-business-partner-replication-diagnostics/">SAP Business Partner Replication Diagnostics</a></li>
@@ -198,3 +209,5 @@ level: 2
   {% include atlas/author-block.html %}
   {% include atlas/disclaimer.html %}
 </article>
+
+{% include resource-measurement.html %}

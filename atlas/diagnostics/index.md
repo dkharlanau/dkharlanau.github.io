@@ -1,8 +1,10 @@
 ---
 author: "Dzmitryi Kharlanau"
+content_updated_at: 2026-12-10
 layout: default
 content_model: landing_page
 title: "Atlas Diagnostics — SAP Support and AMS Diagnostics"
+breadcrumb_label: Diagnostics
 description: "Curated diagnostic patterns for SAP AMS, support tickets, operational blockers, and repeat incidents."
 permalink: /atlas/diagnostics/
 last_modified_at: 2026-07-10
@@ -50,6 +52,19 @@ related:
     <li><span>04</span><strong>Escalate with evidence</strong><small>Configuration, cross-module, or mass-data changes need functional review.</small></li>
   </ol>
   <details><summary>Evidence and escalation boundaries <span class="material-symbols-outlined" aria-hidden="true">add</span></summary><div><p><strong>Collect:</strong> document and item or object key; current status and history; organisational data; generalized master-data keys; error text, log reference, or IDoc/queue number; and business impact.</p><p>These pages help locate the failure condition. They do not replace functional consultation, change control, or official SAP documentation. Escalate when a fix changes configuration, affects financial reporting, crosses legal entities, or could create duplicate data.</p></div></details>
+</section>
+
+<section class="section" aria-labelledby="first-evidence-title">
+  <h2 id="first-evidence-title">Start with what you can see</h2>
+  <p>A status tells you where to look. It rarely tells you the whole cause. Choose the closest observation and check the missing evidence before deciding what to do.</p>
+  <ul>
+    <li><strong>An IDoc has a status or error.</strong> Start with its direction and full status history. <a href="/atlas/diagnostics/sap-idoc-status-diagnostics/">Interpret IDoc status codes</a>.</li>
+    <li><strong>A message left the sender but the business result is missing.</strong> Correlate sender and receiver records and trace each boundary. <a href="/atlas/diagnostics/sap-idoc-diagnostics/">Trace the IDoc</a>.</li>
+    <li><strong>A queue or RFC call is waiting or has failed.</strong> Find the direction, first blocked unit and error before any replay. <a href="/atlas/diagnostics/sap-qrfc-trfc-diagnostics/">Choose between SM58, SMQ1 and SMQ2</a>.</li>
+    <li><strong>A Business Partner change is missing in another system.</strong> Separate activation, transport and target validation. <a href="/atlas/diagnostics/sap-business-partner-replication-diagnostics/">Trace Business Partner replication</a>.</li>
+    <li><strong>A Business Partner and customer or supplier do not agree.</strong> Check the applicable roles, mapping and synchronization evidence. <a href="/atlas/diagnostics/sap-cvi-synchronization-diagnostics/">Investigate CVI synchronization</a>.</li>
+  </ul>
+  <p>If the observation fits more than one path, keep both open until the evidence rules one out. You can <a href="/datasets/incident-lab/">practise with synthetic incidents</a> before using a production system.</p>
 </section>
 
 {% include atlas/reviewed-directory.html prefix="/atlas/diagnostics/" title="Reviewed SAP troubleshooting guides" description="Choose the failed object or processing step. Linked guides have reviewed status; check their scope and limits before changing a system." %}
@@ -562,3 +577,5 @@ related:
 {% include atlas/author-block.html %}
 {% include atlas/disclaimer.html %}
 </div>
+
+{% include resource-measurement.html %}

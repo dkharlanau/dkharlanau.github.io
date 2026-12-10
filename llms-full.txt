@@ -1,6 +1,6 @@
 Atlas Full-Text Manifest
 ==================================================
-Generated: 2026-12-09T00:00:00Z
+Generated: 2026-12-10T00:00:00Z
 Canonical: https://dkharlanau.github.io/llms-full.txt
 Source: https://dkharlanau.github.io/atlas/manifest.json
 
@@ -980,6 +980,7 @@ Home
 
 
 
+
     Cost of SAP support automation over one or three years
     Compare the cost per completed request for one workflow. Separate what you pay once to build and roll it out from what you pay each year for the platform and support. Include usage charges and the exceptions people still handle.
     For a worked example of what can be handled automatically and what needs review, practise deciding when to retry a failed order.
@@ -990,6 +991,7 @@ Home
 
 
         Compare workflow costs in USD
+        Load the qRFC queue example
 
           Comparison period
 
@@ -1023,6 +1025,7 @@ Home
 
 
         Calculate cost
+        Download assumptions and result
 
 
 
@@ -1037,6 +1040,8 @@ Home
       $12,000.00 lower with automation
       Break-even annual volume
       5,143 requests per year
+      Exception review threshold
+      Calculate to see the threshold.
 
     Over three years, the same example costs $72,000 with manual handling and $24,000 with automation. At the same annual volume, setup is spread across more requests. If every request still needs a five-minute review, automation costs $105,000 over three years and there is no break-even volume.
     Use the same completion standard for both options. The figures are illustrative and assume the same volume, rates and exception share each year, with no discounting. Include retries in the average usage cost per request. Check your actual SAP entitlements, usage rates and support costs before choosing a design. FinOps Unit Economics · SAP BTP pricing
@@ -2246,6 +2251,7 @@ Home
 
 
 
+
     Replication is a chain, not one status
     A Business Partner can be correct in the source system and still be absent, incomplete, or duplicated in the target. The useful question is not simply whether “replication worked.” We need to know which decision in the chain was last proven.
     For a DRF-based landscape, a practical model is:
@@ -2331,6 +2337,9 @@ Home
     If outbound Business Partner replication times out, use the source reference and key mapping to look up the partner in the target. If the target partner is present, compare roles and required organizational data and reconcile the result. If the target state is unknown, send the comparison to the replication owner before allowing another write. Track how often this read-only check resolves the incident and how often it needs review. Check when an integration replay is safe.
 
     For example, source partner BP-100 maps to target partner BP-900. The target record exists, but the company-code segment expected by the replication contract is missing. Record the partial result and ask the owner of that segment to investigate before replaying the whole partner message.
+
+    Practise with an incident
+    Use the synthetic Incident Lab cases to practise identifying missing evidence, ownership and approval boundaries. Open the matching browser exercise to compare your reasoning with the case notes. The exercise is a review candidate.
 
     Related Atlas Pages
 
@@ -2516,6 +2525,7 @@ Home
 
 
 
+
     Core idea
     Customer/Vendor Integration (CVI), also described in current SAP documentation as Customer/Supplier Integration, synchronizes linked Business Partner and customer or supplier objects. In SAP S/4HANA the Business Partner is the leading object for creating customer and supplier master data. Diagnose the intended object pair, active synchronization direction, existing link, grouping-to-account-group mapping, number assignment, and required role-specific data before treating the symptom as damaged master data.
 
@@ -2651,6 +2661,9 @@ Home
 
     Automate the CVI readiness check
     When the same CVI error recurs, start with a read-only check for the affected Business Partner role, account group mapping and required fields. Send the failing record and rule to the data owner. Run the check alongside manual work first and record how often it finds a real problem or needs manual review. Then compare the time saved with the effort to maintain the rules. Choose between rules and AI for this check.
+
+    Practise with an incident
+    Use the synthetic Incident Lab cases to practise identifying missing evidence, ownership and approval boundaries. Open the matching browser exercise to compare your reasoning with the case notes. The exercise is a review candidate.
 
     Related Atlas Pages
 
@@ -2880,6 +2893,9 @@ Home
 
     Source check: 5 September 2026. Confidence is high for the documentation topics mapped above. This guide concerns classic IDoc/ALE landscapes; check your release, integration design, permissions, and restart behavior before applying a step. A source check is not a new review of the entire article or a live SAP test.
 
+    Practise with an incident
+    Use the synthetic Incident Lab cases to practise identifying missing evidence, ownership and approval boundaries. Open the matching browser exercise to compare your reasoning with the case notes. The exercise is a review candidate.
+
     Related diagnostics
 
       SAP ALE Distribution Model Diagnostics
@@ -2940,6 +2956,7 @@ Home
     An IDoc status is a checkpoint in either the inbound or outbound flow. It does not, by itself, prove that the intended business document exists in the receiving application. Start with direction and full status history, use the current status to select the next monitor, and reprocess only after the underlying cause is understood.
 
     What the common IDoc statuses mean
+    For example, outbound status 03 records a port handoff. Inbound status 53 records application posting. They describe different directions. Neither status alone establishes that two messages refer to the same business event. Use the handover exercise to test the distinction.
 
 
         StatusDirection and meaningFirst evidence to check
@@ -3058,6 +3075,9 @@ Home
 
 
 
+
+    Practise with an incident
+    Use the synthetic Incident Lab cases to practise identifying missing evidence, ownership and approval boundaries. Open the matching browser exercise to compare your reasoning with the case notes. The exercise is a review candidate.
 
     Related Atlas Pages
 
@@ -4471,7 +4491,7 @@ Home
 
 
     The modeled first-year saving is $2,700. Each check frees $3.75 of capacity after usage and average triage ($6 − $0.25 − $2). Covering $6,300 in first-year fixed costs takes 1,680 checks a year. At 200 checks every month, the recurring benefit after running costs is $600 per month. That recovers the $4,500 setup cost in 7.5 months, assuming steady volume from launch. Realizing a cash saving also depends on how the team uses the released time.
-    What changes the decision? If half the checks need eight minutes of triage, year-one automation costs $16,500, which is $2,100 more than the manual process. Before buying tooling, sample actual check time and the share needing review. Enter both in the SAP support automation cost calculator to find your threshold.
+    What changes the decision? If half the checks need eight minutes of triage, year-one automation costs $16,500, which is $2,100 more than the manual process. Before buying tooling, sample actual check time and the share needing review. Load this example in the SAP support automation cost calculator to find your threshold.
 
     Safe recovery boundary
     A restart is justified only when the failure cause is corrected, the original execution outcome is known, and the relevant application owner agrees with the replay path. Deletion requires an explicit recovery and reconciliation decision; it is not a diagnostic shortcut.
@@ -4527,6 +4547,9 @@ Home
 
 
 
+
+    Practise with an incident
+    Use the synthetic Incident Lab cases to practise identifying missing evidence, ownership and approval boundaries. Open the matching browser exercise to compare your reasoning with the case notes. The exercise is a review candidate.
 
     Related Atlas Pages
 

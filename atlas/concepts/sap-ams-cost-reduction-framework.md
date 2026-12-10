@@ -1,5 +1,6 @@
 ---
 layout: default
+content_updated_at: 2026-12-10
 title: "SAP AMS Cost Reduction Framework"
 description: "Compare one- and three-year SAP support automation costs, including setup, support and exception handling. Estimate cost per request and break-even volume."
 permalink: /atlas/concepts/sap-ams-cost-reduction-framework/
@@ -61,6 +62,7 @@ sitemap: true
 
     {% include atlas/expert-context.html %}
 
+    <span id="queue-example"></span>
     <h2 id="first-year-cost">Cost of SAP support automation over one or three years</h2>
     <p>Compare the cost per completed request for one workflow. Separate what you pay once to build and roll it out from what you pay each year for the platform and support. Include usage charges and the exceptions people still handle.</p>
     <p>For a worked example of what can be handled automatically and what needs review, <a href="/skill-hub/integration-architecture/integration-error-handling-working-skill/#order-retry-practice">practise deciding when to retry a failed order</a>.</p>
@@ -71,6 +73,7 @@ sitemap: true
     <form id="ams-cost-inputs" class="ams-cost-inputs" aria-describedby="ams-cost-assumption" hidden>
       <fieldset>
         <legend>Compare workflow costs in USD</legend>
+        <p><button type="button" data-load-queue-example>Load the qRFC queue example</button></p>
         <div class="ams-cost-fields">
           <label>Comparison period
             <select name="years">
@@ -104,6 +107,7 @@ sitemap: true
           </label>
         </div>
         <button type="submit" class="btn btn--primary">Calculate cost</button>
+        <button type="button" data-download-estimate>Download assumptions and result</button>
       </fieldset>
     </form>
 
@@ -118,6 +122,8 @@ sitemap: true
       <dd data-cost-result="difference">$12,000.00 lower with automation</dd>
       <dt>Break-even annual volume</dt>
       <dd data-cost-result="breakEven">5,143 requests per year</dd>
+      <dt>Exception review threshold</dt>
+      <dd data-cost-result="exceptionThreshold">Calculate to see the threshold.</dd>
     </dl>
     <p>Over three years, the same example costs $72,000 with manual handling and $24,000 with automation. At the same annual volume, setup is spread across more requests. If every request still needs a five-minute review, automation costs $105,000 over three years and there is no break-even volume.</p>
     <p id="ams-cost-assumption">Use the same completion standard for both options. The figures are illustrative and assume the same volume, rates and exception share each year, with no discounting. Include retries in the average usage cost per request. Check your actual SAP entitlements, usage rates and support costs before choosing a design. <a href="https://www.finops.org/framework/capabilities/unit-economics/">FinOps Unit Economics</a> · <a href="https://www.sap.com/products/technology-platform/pricing.html">SAP BTP pricing</a></p>
@@ -210,3 +216,5 @@ sitemap: true
   {% include atlas/author-block.html %}
   {% include atlas/disclaimer.html %}
 </article>
+
+{% include resource-measurement.html %}

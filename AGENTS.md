@@ -201,11 +201,11 @@ The repository uses a three-level content verification system:
 
 - Only Level 2+ pages appear in `llms-full.txt`.
 - Only Level 2+ pages appear in section sitemaps.
-- The `scenarios/index.md` is currently **Level 1** (`needs_verification`, `noindex`). Scenario pages default to Level 1 and are promoted to Level 2 individually after human review (e.g., the executive decision-cluster scenarios are Level 2).
-- Do not mark any page verified without human review.
+- The `scenarios/index.md` is currently **Level 1** (`needs_verification`, `noindex`). Promote pages individually after an evidence-based editorial review.
+- A person or an agent may perform the editorial review. Record what was actually checked and its limitations; do not imply that an agent review was human review.
 - Do not add unverified pages to sitemap or `llms-full.txt`.
 
-Read `docs/search-discoverability.md` and `docs/search-promotion-loop.md` for current verification and index-promotion rules. Neither permits agent-only verification.
+Read `docs/search-discoverability.md` and `docs/search-promotion-loop.md` for current verification and index-promotion rules.
 
 ## UI Component Maintenance
 
@@ -303,7 +303,7 @@ bundle exec jekyll serve
 - `sitemap-*.xml` — generated; never edit directly
 - `robots.txt` — unless explicitly instructed
 - Any file containing private corpus, client data, or unverified draft material
-- Any verified page's `verified: true` status — agents may not promote content
+- Verification states — promote only with evidence-based editorial review and accurate provenance; an agent may perform the review.
 
 ## Validation Commands
 
@@ -342,7 +342,7 @@ Run the smallest relevant set first, then the full sequence before publishing.
 
 ## No-Invented-Validation-Success Rule
 
-- Agents must not claim a page is verified, reviewed, or source-backed unless the frontmatter and human review history confirm it.
+- Agents must not claim a page is verified, reviewed, or source-backed unless its frontmatter and actual review evidence support the claim. Do not invent a reviewer, review date, source check, or human approval.
 - Agents must not invent external links, citations, or validation results.
 - Agents must not claim SEO or AI discoverability improvements without running the actual validation commands.
 

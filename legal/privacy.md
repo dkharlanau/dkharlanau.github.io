@@ -32,3 +32,7 @@ Contact me to request access, a correction or deletion of information you have s
 The terms of use explain how to cite articles and use the public professional profile and downloadable files. [Terms of use](/legal/terms-of-engagement/)
 
 For questions about a technical claim, you can share a public source or contact me privately. I publish independently of my employer and the vendors I cover. Release-specific guidance can change between reviews. [Editorial independence and accuracy](/legal/professional-disclosure/) · [Research corrections](/research/collaborate/#corrections)
+
+## Optional resource actions
+
+On selected diagnostic and practice pages, you can choose whether to share resource-action events with Google Analytics. The choice is stored in your browser. These events contain a page path and a fixed action label. They exclude incident text, identifiers and calculator inputs. Clear or uncheck the choice to stop these optional events. The existing Analytics page-visit measurement described above operates separately.
