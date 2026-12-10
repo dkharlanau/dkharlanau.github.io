@@ -193,7 +193,7 @@ sitemap: false
       <div><dt>Reviewed</dt><dd>13 Jun 2026</dd></div>
     </dl>
     <p><strong>Source review.</strong> SAP Help, SAP Learning and public KBA previews checked for the revised bulk-change control on 10 December 2026. The reconciliation checkpoints and pilot are proposed operational controls, not SAP product guarantees.</p>
-    <p><strong>Previous review date.</strong> 2026-08-30; new human editorial review pending.</p>
+    <p><strong>Previous source check.</strong> 2026-08-30; new human editorial review pending.</p>
     <p><strong>Confidence.</strong> medium</p>
     <p><strong>Related reading.</strong> <a href="/atlas/data-quality/sap-master-data-quality/">sap master data quality</a></p>
     <p><strong>Practical implication.</strong> Separate governance (MDG), synchronization (CVI), replication (distribution), and lock ownership before collecting evidence; each layer has different owners and tools.</p>
