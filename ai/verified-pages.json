@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 284,
+  "count": 285,
   "collections": [
     "_blog",
     "agent-tools",
@@ -5002,6 +5002,23 @@
         "sap",
         "sap-ams",
         "configuration"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/sap/business-events/",
+      "title": "SAP Business Events: From Object Change to Consumer",
+      "description": "Follow an SAP business event from an object change to the subscriber. See what Event Mesh delivery can confirm and what the receiver must check.",
+      "type": "atlas",
+      "section": "sap",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "last_modified_at": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "business-events",
+        "event-driven",
+        "integration"
       ]
     },
     {

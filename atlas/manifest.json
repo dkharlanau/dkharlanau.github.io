@@ -4,8 +4,8 @@
   "generated_at": "2026-12-10T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/atlas/manifest.json",
   "description": "Canonical manifest of reviewed, verified, indexable Atlas articles and their eligible public relationships.",
-  "count": 68,
-  "verified_count": 68,
+  "count": 69,
+  "verified_count": 69,
   "unverified_count": 0,
   "eligibility_policy": "verified=true; status=reviewed; indexable; sitemap-enabled",
   "sections": [
@@ -3066,6 +3066,31 @@
       }
     },
     {
+      "title": "SAP Business Events: From Object Change to Consumer",
+      "description": "Follow an SAP business event from an object change to the subscriber. See what Event Mesh delivery can confirm and what the receiver must check.",
+      "url": "https://dkharlanau.github.io/atlas/sap/business-events/",
+      "atlas_section": "sap",
+      "domain": "SAP operations",
+      "subdomain": "Event integration",
+      "concept_type": "integration",
+      "sap_area": "Business Events",
+      "business_process": "System integration",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "business-events",
+        "event-driven",
+        "integration"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/sap/sap-integration-suite/",
+        "https://dkharlanau.github.io/atlas/concepts/event-contracts/",
+        "https://dkharlanau.github.io/atlas/concepts/idempotency/"
+      ]
+    },
+    {
       "title": "SAP Cloud Connector: Routing, Access and High Availability",
       "description": "SAP Cloud Connector explained through BTP destinations, virtual-to-internal mappings, access control, identity propagation, and high availability.",
       "url": "https://dkharlanau.github.io/atlas/sap/cloud-connector/",
@@ -3110,7 +3135,8 @@
         "observability"
       ],
       "related": [
-        "https://dkharlanau.github.io/atlas/sap/sap-integration-suite/"
+        "https://dkharlanau.github.io/atlas/sap/sap-integration-suite/",
+        "https://dkharlanau.github.io/atlas/sap/business-events/"
       ]
     },
     {
@@ -3210,6 +3236,7 @@
         "integration"
       ],
       "related": [
+        "https://dkharlanau.github.io/atlas/sap/business-events/",
         "https://dkharlanau.github.io/atlas/concepts/event-contracts/",
         "https://dkharlanau.github.io/atlas/concepts/idempotency/"
       ]
