@@ -162,6 +162,8 @@ source_links:
     </ul>
   </section>
 
+  <p>For event payload, ownership and compatibility decisions, see <a href="/atlas/concepts/event-contracts/">event contracts for SAP integrations</a>.</p>
+
   {% include atlas/author-block.html %}
   {% include atlas/disclaimer.html %}
 </article>

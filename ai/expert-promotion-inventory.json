@@ -4,8 +4,8 @@
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
     "enabled": 190,
-    "excluded": 93,
-    "deferred": 744
+    "excluded": 94,
+    "deferred": 743
   },
   "entries": [
     {
@@ -936,13 +936,13 @@
       "source_file": "atlas/concepts/event-contracts.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/concepts/event-contracts/",
-      "indexable": false,
-      "verified": false,
-      "status": "",
-      "title": "Event Contracts",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Event Contracts for SAP Integrations: Payloads, Versions and Consumers",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },
     {
       "source_file": "atlas/concepts/event-driven-architecture.md",

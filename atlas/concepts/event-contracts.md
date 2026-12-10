@@ -1,122 +1,91 @@
 ---
 layout: default
-title: "Event Contracts"
-description: "An event contract defines the schema, semantics, and versioning rules for every event that crosses a service boundary."
-tags:
-  - concept
-  - sap-wm
-  - sap-s4hana
-  - sap-integration
-  - data-quality
-  - ai-operations
-  - integration
+title: "Event Contracts for SAP Integrations: Payloads, Versions and Consumers"
+description: "Define an event contract for SAP integrations: event meaning, payload, delivery assumptions, version changes and consumer recovery."
+tags: [concept, sap-integration, event-driven, contracts]
 permalink: /atlas/concepts/event-contracts/
 parent: Concepts
-robots: noindex, follow
-sitemap: false
-verified: false
+robots: index,follow
+sitemap: true
+status: reviewed
+verified: true
+review_method: agent_source_review
+last_reviewed: 2026-12-10
+last_modified_at: 2026-12-10
+content_updated_at: 2026-12-10
+search_intent: "What should an event contract define for an SAP integration?"
+atlas_section: concepts
+domain: Integration
+subdomain: Event-driven integration
+concept_type: design guide
+sap_area: Business events
+business_process: Cross-system integration
+level: 2
+expert_context:
+  enabled: false
 related:
-  - /atlas/maps/event-driven-architecture-map/
-  - /atlas/concepts/api-contracts/
-  - /atlas/concepts/data-contracts/
-  - /atlas/concepts/event-catalog/
-  - /atlas/concepts/event-driven-architecture/
-  - /atlas/concepts/sap-event-driven-architecture/
-  - /atlas/sap/business-events/
   - /atlas/sap/sap-integration-suite/
+  - /atlas/concepts/synchronous-vs-asynchronous-integration/
+  - /atlas/concepts/idempotency/
+source_links:
+  - title: "SAP Business Events on SAP Business Accelerator Hub"
+    url: https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/8308e6d301d54584a33cd04a9861bc52/8cbf952e55364254be2da77aa1342aa5.html
+  - title: "CloudEvents specification 1.0.2"
+    url: https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md
+  - title: "AsyncAPI specification 3.0"
+    url: https://github.com/asyncapi/spec/blob/v3.0.0/spec/asyncapi.md
+  - title: "Confluent Schema Registry: Schema Evolution"
+    url: https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html
 ---
 
+# Event contracts for SAP integrations: payloads, versions and consumers
 
-# Event Contracts
+An event contract is the agreement that lets a consumer interpret a notification and decide what it can safely do next. A schema is part of the agreement, but a valid payload alone does not explain the business occurrence, delivery behavior or recovery process.
 
-> **Status**: Skeleton — under review.  
-> **Scope**: Schema, versioning, and governance for event-driven integrations in SAP landscapes.
+For example, a notification that a delivery changed does not necessarily contain the complete delivery, guarantee that notifications arrive in order, or prove that a warehouse has processed the change. The producer and consumers need to agree on those boundaries before implementation.
 
-## What it is
+## What to record in the contract
 
-An event contract defines the schema, semantics, and versioning rules for every event that crosses a service boundary. It specifies the event envelope (CloudEvents attributes), payload schema, required/optional fields, and compatibility guarantees.
+1. **Business meaning.** Name the occurrence and the conditions under which it is emitted. Is it a fact that a delivery was created, a signal that some data changed, or a request for another system to perform work? Define the source of truth.
+2. **Identity and scope.** Define the event identity, source, business-object reference and tenant or organizational scope. State whether an identity remains stable on redelivery and how a consumer distinguishes a retry from a distinct occurrence.
+3. **Payload and access.** Describe required and optional fields, types, units and sensitive-data restrictions. State whether the event includes the data needed for action or whether the consumer must call a separately authorized API.
+4. **Delivery and recovery.** Document the actual transport and subscription, duplicate and ordering assumptions, retention, consumer acknowledgement and recovery responsibilities. A message accepted by a broker is not evidence that a target business operation succeeded.
+5. **Change and ownership.** Name the owner, versioning policy, compatibility expectations, notification channel and retirement process. Record how consumers learn about a breaking change and who approves exceptions.
 
-## When to use it
+These are design questions, not features automatically supplied by an event broker. A single producer and consumer still benefit from a written agreement; the level of formality should fit the risk.
 
-- Publishing Business Events from S/4HANA to multiple consumers
-- Defining AsyncAPI specifications for SAP Event Mesh topics
-- Enforcing schema validation at the broker or consumer level
-- Migrating from custom event formats to CloudEvents standard
+## CloudEvents, AsyncAPI and the broker have different roles
 
-## When not to use it
+[CloudEvents 1.0.2](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md) defines a common way to describe event data and context. [AsyncAPI](https://github.com/asyncapi/spec/blob/v3.0.0/spec/asyncapi.md) can describe message-driven application operations and channels in a machine-readable document. Neither specification provides a broker or enforces business correctness by itself.
 
-- Single-producer, single-consumer, tightly coupled event flows where informal agreement suffices
-- Legacy IDoc scenarios where the format is fixed by industry standard
-- Rapid prototyping phases where schema stability is not yet achievable
+SAP's [S/4HANA on-premise business-event documentation](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/8308e6d301d54584a33cd04a9861bc52/8cbf952e55364254be2da77aa1342aa5.html) describes CloudEvents 1.0 in the documented scenario and says catalog events have payload schemas. Check the actual event catalog, SAP product, edition and release before assuming a particular event, field or format exists. Other integration events can use different contracts.
 
-## SAP landscape fit
+## Example: a changed delivery
 
-- **S/4HANA Business Events**: Emit CloudEvents 1.0-compliant events via Enterprise Event Enablement
-- **SAP Event Mesh / Advanced Event Mesh**: Supports CloudEvents envelope and custom payload schemas
-- **CAP**: `messaging.format: "cloudevents"` auto-populates mandatory headers
-- **Kyma Eventing**: Converts legacy events to CloudEvents automatically
+Suppose a producer sends a hypothetical `delivery.changed` notification to a tracking consumer. The contract says which source and delivery reference identify the object, which fields are present, whether the message is a change notification or a full snapshot, and which authorized API supplies further details. The tracking team records how it detects a duplicate and how it reconciles state after an outage.
 
-## Design decisions
+If a new optional field appears, the payload may remain readable for a tolerant consumer, but that does not prove the consumer's business logic is correct. Test the actual writer and reader versions, validation rules and behavior. Conversely, a changed meaning or a new required field can break a consumer even if a format checker accepts part of the payload.
 
-| Decision | Recommendation |
-|----------|---------------|
-| Envelope standard | CloudEvents 1.0 for cross-platform interoperability |
-| Schema format | AsyncAPI for documentation; JSON Schema for validation |
-| Naming convention | `domain.subdomain.eventName` (e.g., `sales.order.created`) |
-| Versioning | Semantic versioning for schema; major version in event type |
-| Compatibility | Tolerant reader pattern: ignore unknown fields, supply defaults |
+## Plan changes and recovery together
 
-## Operational failure modes
+Before publishing a new version, inventory active consumers, check compatibility against the supported history, run contract tests and agree a migration window. [Confluent's Schema Registry documentation](https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html) distinguishes backward, forward and full compatibility; the result depends on the schema format and configured policy. A registry is useful for structural checks, but it cannot establish that a field still has the same business meaning.
 
-- Schema evolution breaks consumer deserialization → consumer lag or DLQ accumulation
-- Missing mandatory CloudEvents attribute → broker rejection or routing failure
-- Event type typo → subscription mismatch, silent message loss
-- Payload too large (>30MB for AEM) → broker rejection
+For a failed consumer, identify the event, source and version; check the consumer error and whether a side effect already occurred; then use the documented replay or recovery path. Keep payloads and logs within the data-access rules for the landscape. For request identity and duplicate effects, see [idempotency in SAP integrations](/atlas/concepts/idempotency/).
 
-## Monitoring/support model
+## Related guides
 
-- Schema registry validation logs (Confluent, Apicurio)
-- Event Mesh queue depth and consumer lag metrics
-- AsyncAPI linting in CI/CD pipeline
-- Event catalog for discoverability and ownership tracking
+- [SAP Integration Suite](/atlas/sap/sap-integration-suite/) — understand the available integration capabilities.
+- [Synchronous and asynchronous integration](/atlas/concepts/synchronous-vs-asynchronous-integration/) — distinguish a response from an eventual outcome.
+- [Integration error handling diagnostics](/atlas/diagnostics/sap-integration-error-handling-diagnostics/) — collect evidence before a retry.
 
-## Ownership model
+## Sources and review limitations
 
-- **Event producer domain**: owns schema, versioning, and lifecycle
-- **Event broker/platform team**: owns infrastructure, retention, and access control
-- **Consumer domains**: own subscription management, idempotency, and retry logic
+- [SAP Business Events on SAP Business Accelerator Hub](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/8308e6d301d54584a33cd04a9861bc52/8cbf952e55364254be2da77aa1342aa5.html)
+- [CloudEvents specification 1.0.2](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md)
+- [AsyncAPI specification 3.0](https://github.com/asyncapi/spec/blob/v3.0.0/spec/asyncapi.md)
+- [Confluent: Schema Evolution](https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html)
 
-## AMS incident patterns
+An AI agent reviewed the guide against the linked sources on 10 December 2026. The delivery example is hypothetical; no SAP event channel, consumer or schema registry was tested. Verify release-specific contracts and delivery behavior in the actual landscape.
 
-- Consumer stops processing → check schema registry compatibility, consumer version, and DLQ depth
-- Event loss → verify producer daemon user authorization and event binding configuration
-- Duplicate processing → validate idempotency key implementation and deduplication table
-- Lag spike → review consumer throughput, batch size, and downstream latency
-
-## AI/agent opportunity
-
-- Auto-generate AsyncAPI specs from S/4HANA Business Event metadata
-- Detect schema drift between producer and consumer repositories
-- Suggest event naming conventions from domain taxonomy
-- Generate consumer boilerplate with built-in idempotency and retry
-
-## Related Atlas pages
-
-- [API Contracts](/atlas/concepts/api-contracts/)
-- [Data Contracts](/atlas/concepts/data-contracts/)
-- [Event Catalog](/atlas/concepts/event-catalog/)
-- [Event-Driven Architecture](/atlas/concepts/event-driven-architecture/)
-- [SAP Event-Driven Architecture](/atlas/concepts/sap-event-driven-architecture/)
-- [Business Events](/atlas/sap/business-events/)
-
-## Source references
-
-- [CloudEvents Specification](https://cloudevents.io)
-- [AsyncAPI Specification](https://www.asyncapi.com)
-- [SAP Event Mesh documentation](https://help.sap.com/docs/event-mesh)
-
-## Verification limitations
-
-- CloudEvents adoption in SAP landscapes is growing but not universal.
-- AsyncAPI tooling maturity lags behind OpenAPI.
-- Content is synthesized from public standards and SAP documentation.
+{% include atlas/author-block.html %}
+{% include atlas/disclaimer.html %}

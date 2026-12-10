@@ -4,8 +4,8 @@
   "generated_at": "2026-12-10T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/atlas/manifest.json",
   "description": "Canonical manifest of reviewed, verified, indexable Atlas articles and their eligible public relationships.",
-  "count": 67,
-  "verified_count": 67,
+  "count": 68,
+  "verified_count": 68,
   "unverified_count": 0,
   "eligibility_policy": "verified=true; status=reviewed; indexable; sitemap-enabled",
   "sections": [
@@ -418,6 +418,32 @@
         "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
         "placement": "layout"
       }
+    },
+    {
+      "title": "Event Contracts for SAP Integrations: Payloads, Versions and Consumers",
+      "description": "Define an event contract for SAP integrations: event meaning, payload, delivery assumptions, version changes and consumer recovery.",
+      "url": "https://dkharlanau.github.io/atlas/concepts/event-contracts/",
+      "atlas_section": "concepts",
+      "domain": "Integration",
+      "subdomain": "Event-driven integration",
+      "concept_type": "design guide",
+      "sap_area": "Business events",
+      "business_process": "Cross-system integration",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "concept",
+        "sap-integration",
+        "event-driven",
+        "contracts"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/sap/sap-integration-suite/",
+        "https://dkharlanau.github.io/atlas/concepts/synchronous-vs-asynchronous-integration/",
+        "https://dkharlanau.github.io/atlas/concepts/idempotency/"
+      ]
     },
     {
       "title": "Idempotency in SAP Integrations: Safe Retries and Duplicate Effects",
@@ -3184,6 +3210,7 @@
         "integration"
       ],
       "related": [
+        "https://dkharlanau.github.io/atlas/concepts/event-contracts/",
         "https://dkharlanau.github.io/atlas/concepts/idempotency/"
       ]
     }

@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/rag/related.json",
   "description": "Static related-content graph for reviewed, verified, indexable Atlas pages. Generated from frontmatter 'related' fields for agent navigation and controlled RAG ingestion.",
   "eligibility_policy": "source and target are verified, reviewed, indexable, and sitemap-enabled",
-  "count": 208,
+  "count": 212,
   "broken_link_count": 0,
   "edges": [
     {
@@ -549,6 +549,60 @@
       "target_url": "https://dkharlanau.github.io/atlas/ai-operations/ai-agent-for-sap-support/",
       "target_title": "AI Agent for SAP Support",
       "target_file": "atlas/ai-operations/ai-agent-for-sap-support.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/event-contracts/",
+      "source_title": "Event Contracts for SAP Integrations: Payloads, Versions and Consumers",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-integration",
+        "event-driven",
+        "contracts"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/sap/sap-integration-suite/",
+      "target_title": "SAP Integration Suite: Cloud Integration, APIs and Events",
+      "target_file": "atlas/sap/sap-integration-suite.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/event-contracts/",
+      "source_title": "Event Contracts for SAP Integrations: Payloads, Versions and Consumers",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-integration",
+        "event-driven",
+        "contracts"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/synchronous-vs-asynchronous-integration/",
+      "target_title": "Synchronous vs asynchronous integration",
+      "target_file": "atlas/concepts/synchronous-vs-asynchronous-integration.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/event-contracts/",
+      "source_title": "Event Contracts for SAP Integrations: Payloads, Versions and Consumers",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-integration",
+        "event-driven",
+        "contracts"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/idempotency/",
+      "target_title": "Idempotency in SAP Integrations: Safe Retries and Duplicate Effects",
+      "target_file": "atlas/concepts/idempotency.md",
       "relation_source": "frontmatter",
       "valid": true
     },
@@ -3773,6 +3827,23 @@
       "target_url": "https://dkharlanau.github.io/atlas/data-quality/sap-master-data-quality/",
       "target_title": "SAP Master Data Quality",
       "target_file": "atlas/data-quality/sap-master-data-quality.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/sap/sap-integration-suite/",
+      "source_title": "SAP Integration Suite: Cloud Integration, APIs and Events",
+      "source_section": "sap",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "sap-integration-suite",
+        "middleware",
+        "integration"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/event-contracts/",
+      "target_title": "Event Contracts for SAP Integrations: Payloads, Versions and Consumers",
+      "target_file": "atlas/concepts/event-contracts.md",
       "relation_source": "frontmatter",
       "valid": true
     },
