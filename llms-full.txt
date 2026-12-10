@@ -1778,7 +1778,7 @@ BUSINESS PROCESS: Cross-system integration
 TAGS: concept, sap-sd, sap-mm, sap-master-data, sap-wm, sap-s4hana, sap-integration
 REVIEWED: 2026-12-10
 ----------------------------------------
-# Synchronous or asynchronous integration?
+# Synchronous vs asynchronous integration
 
 Choose based on the decision the caller needs and how the systems will handle uncertainty. A synchronous call keeps the request open for a response. An asynchronous design can accept work and report its business result later. Neither choice alone guarantees delivery, ordering, speed or a safe retry.
 
@@ -6569,6 +6569,101 @@ Related evidence:
 
 ==================================================
 
+PAGE: SAP Ariba Integration Context
+URL: https://dkharlanau.github.io/atlas/sap/sap-ariba-integration-context/
+SECTION: sap
+DOMAIN: SAP operations
+TYPE: SAP concept
+SAP AREA: MM / Ariba / cloud integration
+BUSINESS PROCESS: Procure to pay
+TAGS: procure-to-pay, sap-mm, integration, ariba, cloud
+REVIEWED: 2026-12-10
+----------------------------------------
+Home
+    Knowledge Atlas
+    SAP
+    SAP Ariba Integration Context
+
+
+
+    Atlas SAP Note
+    SAP Ariba integration context
+    A procurement integration is a chain of business documents and owners, not one generic “Ariba interface.”
+
+
+
+
+    Start with the business scenario
+    “S/4HANA to Ariba” can describe very different integrations. A guided-buying request, a sourcing event, a purchase order sent to a supplier, and an inbound supplier invoice do not follow one universal path. Before looking at logs, identify the business scenario, the document, its direction, and which system owns the next step.
+
+    This prevents a common support mistake. The same landscape can contain SAP Ariba applications for buyer-side procurement and SAP Business Network for trading-partner collaboration. Both can integrate with S/4HANA, but they solve different parts of the process.
+
+    There are two important boundaries
+    The first boundary is between SAP S/4HANA and SAP Ariba applications. SAP currently documents scenarios for guided buying, SAP Ariba Buying and Invoicing, SAP Ariba Sourcing, and central procurement. Depending on the scenario, purchasing demand or sourcing data moves to the cloud, procurement work happens there, and follow-on data returns to S/4HANA.
+
+    The second boundary is between SAP S/4HANA and SAP Business Network. Here the purpose is supplier collaboration. SAP documents source-to-pay exchanges that can include purchase orders, order confirmations, advanced shipping notifications, receipts, and supplier invoices. The network connects the buyer to trading partners; it is not simply another name for the Ariba buying application.
+
+    Where the managed gateway fits
+    For many current SAP S/4HANA and SAP Ariba scenarios, SAP uses SAP Integration Suite, managed gateway for spend management and SAP Business Network. The managed gateway provides packaged connectivity, mappings, and integration content between supported SAP back ends, Ariba solutions, and SAP Business Network.
+
+    That layer can transform and route a message, but it does not decide whether a requisition is approved, whether a supplier is valid for a purchasing organization, or whether an invoice can post. Those are application decisions. In diagnostics, this distinction tells us whether we are investigating transport and mapping or business validation.
+
+    Where cXML fits
+    SAP Business Network uses commerce eXtensible Markup Language (cXML) for many buyer-supplier transaction documents. Purchase orders and invoices are familiar examples. The managed integration layer can translate between SAP-side structures and the network message contract.
+
+    It is therefore reasonable to trace cXML when the failing handoff is on the Business Network boundary. It is not reasonable to assume that every Ariba integration is “a cXML interface.” Some integrations are between S/4HANA and an Ariba application, some use other APIs or replication services, and even a cXML document can fail only after it reaches the ERP application.
+
+    Master data defines whether a document has enough context
+    A procurement document carries references to business context such as supplier, company code, purchasing organization, plant, accounting objects, units, currencies, and material or commodity classifications. The exact replicated master and reference data depends on the integration scenario.
+
+    For example, SAP documents Master Data Integration for supplier synchronization in supported SAP S/4HANA Cloud Public Edition and Ariba scenarios. Other deployments can use different replication mechanisms. The durable point is that a technically delivered message can still fail when the two systems do not agree on the referenced business object or organizational context.
+
+    Trace one document across the handoffs
+    A useful investigation follows the document rather than jumping between products. First confirm what the source application created and whether it released the document for integration. Then identify the corresponding integration message and its correlation identifiers. Check whether the managed gateway transformed and delivered it. If SAP Business Network participates, confirm whether the network accepted and routed the document. Finally, verify whether the target application created, rejected, or parked the corresponding business document.
+
+    The location of the first failure changes the owner. A message that never left Ariba is not an S/4HANA posting problem. A message accepted by S/4HANA but rejected by invoice verification is no longer a network-delivery problem. A purchase order created successfully in S/4HANA but rejected during mapping belongs at the integration boundary. This evidence is far more useful than a generic “Ariba sync failed” incident description.
+
+    A synthetic invoice example
+    A supplier reports that an invoice was sent, while accounts payable cannot find it in S/4HANA. First identify the supplier invoice number and the expected network and buyer. In the documented legacy EDI process, a translation rejection points to that boundary. If the network and gateway records show the invoice reached S/4HANA, inspect the received document and invoice-verification status. The same symptom requires different owners depending on the last confirmed handoff. Before a resend, search for an existing invoice and agree duplicate controls.
+
+    Check the release and scenario
+    SAP continues to move Ariba and Business Network integrations toward current managed-gateway content. In SAP S/4HANA 2025 documentation, the source-to-pay Business Network scenario using the managed gateway is the recommended successor to older Ariba Commerce Automation scope items for new implementations, while existing predecessor implementations can continue until further notice. SAP also notes that the successor and predecessor functional scopes differ, so compare the required business documents and features before a migration. A landscape can contain older and newer patterns at the same time.
+
+    That is why transaction codes, add-on components, message types, and monitoring tools should be documented only after the implementation is identified. A support guide that assumes one historical Ariba integration stack can send an investigation in the wrong direction.
+
+    Source references
+
+      Legacy EDI invoice troubleshooting
+      Integration with SAP Ariba applications
+      Integration with SAP Business Network
+      Managed gateway certification for S/4HANA 2025
+      Supplier data integration using SAP Master Data Integration
+      Business Network on BTP EDI document flow
+
+
+    Verification limitations
+    An AI agent reviewed the claims against the linked SAP documentation on 10 December 2026. The invoice example is synthetic and no live SAP system was tested. Supported business documents, mappings, add-on levels, APIs, message formats, and monitoring tools depend on the Ariba product, SAP Business Network scope, S/4HANA release, deployment model, and managed-gateway release. Verify the actual scenario before applying implementation-specific diagnostics.
+
+
+
+    Article details
+
+      ProcessProcure to pay
+      SAP areaMM / Ariba / cloud integration
+
+
+
+
+
+    Related pages
+
+      SAP Ariba
+      SAP Business Network
+      SAP MM Procurement Overview
+      IDoc and AIF Integration Diagnostics
+
+==================================================
+
 PAGE: SAP EWM Integration Overview
 URL: https://dkharlanau.github.io/atlas/sap/sap-ewm-integration-overview/
 SECTION: sap
@@ -6763,4 +6858,4 @@ Home
 
 ==================================================
 
-END OF MANIFEST — 60 verified pages included
+END OF MANIFEST — 61 verified pages included

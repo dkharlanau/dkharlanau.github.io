@@ -43,7 +43,7 @@ source_links:
   url: https://help.sap.com/docs/cloud-integration/sap-cloud-integration/apply-retry-pattern
 ---
 
-# Synchronous or asynchronous integration?
+# Synchronous vs asynchronous integration
 
 Choose based on the decision the caller needs and how the systems will handle uncertainty. A synchronous call keeps the request open for a response. An asynchronous design can accept work and report its business result later. Neither choice alone guarantees delivery, ordering, speed or a safe retry.
 

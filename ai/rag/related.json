@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/rag/related.json",
   "description": "Static related-content graph for reviewed, verified, indexable Atlas pages. Generated from frontmatter 'related' fields for agent navigation and controlled RAG ingestion.",
   "eligibility_policy": "source and target are verified, reviewed, indexable, and sitemap-enabled",
-  "count": 193,
+  "count": 194,
   "broken_link_count": 0,
   "edges": [
     {
@@ -3455,6 +3455,25 @@
       "target_url": "https://dkharlanau.github.io/atlas/automation/operational-memory-for-sap-ams/",
       "target_title": "Operational Memory for SAP AMS",
       "target_file": "atlas/automation/operational-memory-for-sap-ams.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/sap/sap-ariba-integration-context/",
+      "source_title": "SAP Ariba Integration Context",
+      "source_section": "sap",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "procure-to-pay",
+        "sap-mm",
+        "integration",
+        "ariba",
+        "cloud"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+      "target_title": "Why an IDoc appears in WE02 but is missing from SAP AIF",
+      "target_file": "atlas/diagnostics/idoc-aif-integration-diagnostics.md",
       "relation_source": "frontmatter",
       "valid": true
     },

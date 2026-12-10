@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 275,
+  "count": 276,
   "collections": [
     "_blog",
     "atlas",
@@ -4912,6 +4912,25 @@
         "sap",
         "sap-ams",
         "configuration"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/sap/sap-ariba-integration-context/",
+      "title": "SAP Ariba Integration Context",
+      "description": "Trace procurement documents between SAP S/4HANA, SAP Ariba applications and SAP Business Network through the configured handoffs.",
+      "type": "atlas",
+      "section": "sap",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "last_modified_at": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "procure-to-pay",
+        "sap-mm",
+        "integration",
+        "ariba",
+        "cloud"
       ]
     },
     {
