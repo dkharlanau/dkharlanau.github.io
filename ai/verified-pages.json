@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 281,
+  "count": 282,
   "collections": [
     "_blog",
     "agent-tools",
@@ -2563,6 +2563,24 @@
         "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
         "placement": "layout"
       }
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/concepts/idempotency/",
+      "title": "Idempotency in SAP Integrations: Safe Retries and Duplicate Effects",
+      "description": "Design and test idempotency for SAP integration retries, including request keys, receiver commits and uncertain timeouts.",
+      "type": "atlas",
+      "section": "concepts",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "last_modified_at": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "concept",
+        "sap-integration",
+        "reliability",
+        "idempotency"
+      ]
     },
     {
       "url": "https://dkharlanau.github.io/atlas/concepts/order-to-cash/",

@@ -893,6 +893,66 @@ Related evidence:
 
 ==================================================
 
+PAGE: Idempotency in SAP Integrations: Safe Retries and Duplicate Effects
+URL: https://dkharlanau.github.io/atlas/concepts/idempotency/
+SECTION: concepts
+DOMAIN: Integration
+TYPE: design guide
+SAP AREA: Integration Suite
+BUSINESS PROCESS: Cross-system integration
+TAGS: concept, sap-integration, reliability, idempotency
+REVIEWED: 2026-12-10
+----------------------------------------
+# Idempotency in SAP integrations: safe retries and duplicate effects
+
+An idempotent operation can be repeated without adding another intended effect after the first successful application. That matters when an integration does not know whether a receiver completed a request: a timeout may mean the response was lost after an order was created. Sending the request again with a new identity can create a second order.
+
+Idempotency is a property of a defined operation and its implementation. A broker delivery guarantee, a message ID, or a retry setting alone does not prove that an entire business process has exactly one effect.
+
+## A timeout after an order request
+
+In this hypothetical example, a purchasing application asks a receiver to create an order using request key `req-042`. The receiver creates the order, but its response is lost. The sender retries with the **same** key and the same intended operation. An endpoint that implements the agreed idempotency contract can recognize the retry and return the existing result rather than create another order.
+
+Before retrying an actual incident, search the receiver by a supported business reference or request key, consider whether the original request may still finish, and follow the owner's recovery procedure. A missing response alone does not establish that no order exists.
+
+## Design the contract, not just the key
+
+1. **Identity and scope.** Agree which caller creates the key, how it remains stable across retries, and whether the tenant, operation or caller forms part of its scope. Two deliberately separate orders must not accidentally share one key.
+2. **Same key, changed request.** Define what happens if the same key arrives with different parameters. For example, the service may reject a mismatch; silently treating different intent as the same request can lose a legitimate action.
+3. **Commit boundary.** In a receiver you control, coordinate recording the key with the business update so a crash cannot mark an unperformed action complete or apply an action without recording it. An external side effect may require its own idempotent contract and reconciliation; a local database transaction cannot make a remote system atomic.
+4. **Response and retention.** Specify the response to a duplicate, how long the key is recognized, and what happens to a late retry after that window. Retention must cover the relevant recovery period, subject to privacy and storage constraints.
+5. **Verification.** Test concurrent duplicates, a lost response after receiver commit, changed parameters with the same key, failure before commit and retries beyond the retention window. Reconcile actual business objects, not only middleware logs.
+
+## What Cloud Integration can and cannot establish
+
+SAP's [Idempotent Process Call documentation](https://help.sap.com/docs/cloud-integration/sap-cloud-integration/define-idempotent-process-call) describes checking a supplied message ID against successful processing in an integration flow. Its scope is the particular step instance: replacing that step resets its history, and SAP documents a default 90-day retention for stored IDs. Confirm current settings and documentation for the actual tenant.
+
+This check can reduce duplicate processing inside the flow, but SAP warns that a receiver may commit before its acknowledgement is lost. In that case middleware cannot infer success from the timeout, and a retry can still cause a duplicate. Where possible, implement duplicate handling together with the business update at the receiver; otherwise define reconciliation and an explicit recovery path.
+
+A transport or monitoring message ID is useful for tracing only if its documented semantics fit the purpose. Verify whether it stays stable across the retries being considered before using it as a deduplication key. Similarly, an IDoc status tells you about that IDoc's processing; it is not proof that a separate duplicate message cannot create another business effect.
+
+## ETags and HTTP methods answer different questions
+
+An OData `ETag` with `If-Match` provides a conditional update based on the current resource version when supported. It helps prevent overwriting an unexpected version; it does not by itself give a create request a duplicate-suppression contract. Likewise, HTTP defines some methods as idempotent by their intended semantics, but application-specific side effects and a particular API's behavior still need verification. Do not assume a `POST` accepts an idempotency key unless its API contract says so.
+
+## Related guides
+
+- [Integration error handling diagnostics](/atlas/diagnostics/sap-integration-error-handling-diagnostics/) — decide whether a specific failed request is safe to retry.
+- [Synchronous and asynchronous integration](/atlas/concepts/synchronous-vs-asynchronous-integration/) — distinguish a response from the eventual business outcome.
+- [Cloud Integration monitoring](/atlas/sap/integration-monitoring/) — find and correlate runtime evidence.
+
+## Sources and review limitations
+
+- [SAP: Define Idempotent Process Call](https://help.sap.com/docs/cloud-integration/sap-cloud-integration/define-idempotent-process-call)
+- [SAP: Receiver Isn't Idempotent](https://help.sap.com/docs/cloud-integration/sap-cloud-integration/receiver-isn-t-idempotent)
+- [AWS: Making retries safe with idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
+- [OData 4.02 protocol: conditional requests](https://docs.oasis-open.org/odata/odata/v4.02/odata-v4.02-part1-protocol.html)
+- [RFC 9110: idempotent methods](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2)
+
+An AI agent reviewed this guide against the linked sources on 10 December 2026. The scenario is hypothetical; no live SAP system or API implementation was tested. Product settings, endpoint contracts and recovery windows must be checked in the actual landscape.
+
+==================================================
+
 PAGE: SAP Order-to-Cash Process
 URL: https://dkharlanau.github.io/atlas/concepts/order-to-cash/
 SECTION: concepts
@@ -4211,6 +4271,10 @@ Home
       SAP Idoc Status Diagnostics
       SAP Interface Monitoring Diagnostics
 
+
+
+  For stable request keys and receiver-side duplicate protection, see idempotency in SAP integrations.
+
 ==================================================
 
 PAGE: SAP Interface Monitoring Diagnostics
@@ -7280,4 +7344,4 @@ Home
 
 ==================================================
 
-END OF MANIFEST — 65 verified pages included
+END OF MANIFEST — 66 verified pages included

@@ -1,117 +1,92 @@
 ---
 layout: default
-title: "Idempotency"
-description: "Idempotency means processing the same event or request multiple times produces the same outcome as processing it once."
-tags:
-  - concept
-  - sap-sd
-  - sap-master-data
-  - sap-wm
-  - sap-retail
-  - sap-s4hana
-  - sap-integration
+title: "Idempotency in SAP Integrations: Safe Retries and Duplicate Effects"
+description: "Design and test idempotency for SAP integration retries, including request keys, receiver commits and uncertain timeouts."
+tags: [concept, sap-integration, reliability, idempotency]
 permalink: /atlas/concepts/idempotency/
 parent: Concepts
-robots: noindex, follow
-sitemap: false
-verified: false
+robots: index,follow
+sitemap: true
+status: reviewed
+verified: true
+review_method: agent_source_review
+last_reviewed: 2026-12-10
+last_modified_at: 2026-12-10
+content_updated_at: 2026-12-10
+search_intent: "How can SAP integrations retry safely without duplicate business effects?"
+atlas_section: concepts
+domain: Integration
+subdomain: Integration reliability
+concept_type: design guide
+sap_area: Integration Suite
+business_process: Cross-system integration
+level: 2
+expert_context:
+  enabled: false
 related:
-  - /atlas/maps/integration-monitoring-reliability-map/
-  - /atlas/maps/event-driven-architecture-map/
-  - /atlas/concepts/retry-and-error-handling/
-  - /atlas/concepts/dead-letter-queue/
-  - /atlas/concepts/event-driven-architecture/
-  - /atlas/concepts/sap-event-driven-architecture/
-  - /atlas/sap/business-events/
-  - /atlas/sap/sap-integration-suite/
+  - /atlas/diagnostics/sap-integration-error-handling-diagnostics/
+  - /atlas/concepts/synchronous-vs-asynchronous-integration/
+  - /atlas/sap/integration-monitoring/
+source_links:
+  - title: "SAP Cloud Integration: Define Idempotent Process Call"
+    url: https://help.sap.com/docs/cloud-integration/sap-cloud-integration/define-idempotent-process-call
+  - title: "SAP Cloud Integration: Receiver Isn't Idempotent"
+    url: https://help.sap.com/docs/cloud-integration/sap-cloud-integration/receiver-isn-t-idempotent
+  - title: "AWS: Making retries safe with idempotent APIs"
+    url: https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/
+  - title: "OData 4.02 Protocol: Conditional Requests"
+    url: https://docs.oasis-open.org/odata/odata/v4.02/odata-v4.02-part1-protocol.html
+  - title: "RFC 9110: Idempotent Methods"
+    url: https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2
 ---
 
+# Idempotency in SAP integrations: safe retries and duplicate effects
 
-# Idempotency
+An idempotent operation can be repeated without adding another intended effect after the first successful application. That matters when an integration does not know whether a receiver completed a request: a timeout may mean the response was lost after an order was created. Sending the request again with a new identity can create a second order.
 
-> **Status**: Skeleton — under review.  
-> **Scope**: Idempotency patterns for SAP integration reliability.
+Idempotency is a property of a defined operation and its implementation. A broker delivery guarantee, a message ID, or a retry setting alone does not prove that an entire business process has exactly one effect.
 
-## What it is
+## A timeout after an order request
 
-Idempotency means processing the same event or request multiple times produces the same outcome as processing it once. It is the pragmatic foundation for "exactly-once" semantics in at-least-once delivery systems.
+In this hypothetical example, a purchasing application asks a receiver to create an order using request key `req-042`. The receiver creates the order, but its response is lost. The sender retries with the **same** key and the same intended operation. An endpoint that implements the agreed idempotency contract can recognize the retry and return the existing result rather than create another order.
 
-## When to use it
+Before retrying an actual incident, search the receiver by a supported business reference or request key, consider whether the original request may still finish, and follow the owner's recovery procedure. A missing response alone does not establish that no order exists.
 
-- Event consumers in Event Mesh, Kafka, or S/4HANA Business Events
-- REST API endpoints that may be retried (POST, PATCH)
-- IDoc reprocessing scenarios (WE02/BD87)
-- Financial postings, inventory updates, or master data replication
+## Design the contract, not just the key
 
-## When not to use it
+1. **Identity and scope.** Agree which caller creates the key, how it remains stable across retries, and whether the tenant, operation or caller forms part of its scope. Two deliberately separate orders must not accidentally share one key.
+2. **Same key, changed request.** Define what happens if the same key arrives with different parameters. For example, the service may reject a mismatch; silently treating different intent as the same request can lose a legitimate action.
+3. **Commit boundary.** In a receiver you control, coordinate recording the key with the business update so a crash cannot mark an unperformed action complete or apply an action without recording it. An external side effect may require its own idempotent contract and reconciliation; a local database transaction cannot make a remote system atomic.
+4. **Response and retention.** Specify the response to a duplicate, how long the key is recognized, and what happens to a late retry after that window. Retention must cover the relevant recovery period, subject to privacy and storage constraints.
+5. **Verification.** Test concurrent duplicates, a lost response after receiver commit, changed parameters with the same key, failure before commit and retries beyond the retention window. Reconcile actual business objects, not only middleware logs.
 
-- Read-only queries (GET) are naturally idempotent
-- Append-only audit logs where duplicates are acceptable
-- Scenarios where the cost of deduplication exceeds the cost of occasional duplicates
+## What Cloud Integration can and cannot establish
 
-## SAP landscape fit
+SAP's [Idempotent Process Call documentation](https://help.sap.com/docs/cloud-integration/sap-cloud-integration/define-idempotent-process-call) describes checking a supplied message ID against successful processing in an integration flow. Its scope is the particular step instance: replacing that step resets its history, and SAP documents a default 90-day retention for stored IDs. Confirm current settings and documentation for the actual tenant.
 
-- **S/4HANA Business Events**: Consumers must implement idempotency; events include unique `eventId`
-- **IDoc**: Status 53 (application document posted) prevents reprocessing; manual reprocess requires care
-- **OData**: Use `If-Match` ETags for conditional updates; implement idempotency keys for POST
-- **Cloud Integration**: Message ID can serve as idempotency key; configure duplicate check in iFlow
+This check can reduce duplicate processing inside the flow, but SAP warns that a receiver may commit before its acknowledgement is lost. In that case middleware cannot infer success from the timeout, and a retry can still cause a duplicate. Where possible, implement duplicate handling together with the business update at the receiver; otherwise define reconciliation and an explicit recovery path.
 
-## Design decisions
+A transport or monitoring message ID is useful for tracing only if its documented semantics fit the purpose. Verify whether it stays stable across the retries being considered before using it as a deduplication key. Similarly, an IDoc status tells you about that IDoc's processing; it is not proof that a separate duplicate message cannot create another business effect.
 
-| Pattern | Implementation | SAP Fit |
-|---------|---------------|---------|
-| Deduplication table | Atomic check-and-insert of event ID in consumer DB | Universal; works with any consumer |
-| State-based | Only apply transition if current state allows it | S/4HANA document status workflows |
-| ETag/If-Match | OData optimistic concurrency control | Fiori apps, REST APIs |
-| Idempotency key | Client-generated key; server stores processed keys | Custom REST APIs, BTP CAP |
+## ETags and HTTP methods answer different questions
 
-## Operational failure modes
+An OData `ETag` with `If-Match` provides a conditional update based on the current resource version when supported. It helps prevent overwriting an unexpected version; it does not by itself give a create request a duplicate-suppression contract. Likewise, HTTP defines some methods as idempotent by their intended semantics, but application-specific side effects and a particular API's behavior still need verification. Do not assume a `POST` accepts an idempotency key unless its API contract says so.
 
-- Missing idempotency key → duplicate records during retry storms
-- Deduplication table grows unbounded → performance degradation, storage cost
-- Out-of-order delivery → state-based idempotency rejects valid transitions
-- Cross-tenant key collision → composite key (tenant + idempotencyKey) required
+## Related guides
 
-## Monitoring/support model
+- [Integration error handling diagnostics](/atlas/diagnostics/sap-integration-error-handling-diagnostics/) — decide whether a specific failed request is safe to retry.
+- [Synchronous and asynchronous integration](/atlas/concepts/synchronous-vs-asynchronous-integration/) — distinguish a response from the eventual business outcome.
+- [Cloud Integration monitoring](/atlas/sap/integration-monitoring/) — find and correlate runtime evidence.
 
-- Track duplicate detection rate and deduplication table size
-- Monitor retry storms via API Gateway or Event Mesh metrics
-- Alert on idempotency key collisions or deduplication failures
+## Sources and review limitations
 
-## Ownership model
+- [SAP: Define Idempotent Process Call](https://help.sap.com/docs/cloud-integration/sap-cloud-integration/define-idempotent-process-call)
+- [SAP: Receiver Isn't Idempotent](https://help.sap.com/docs/cloud-integration/sap-cloud-integration/receiver-isn-t-idempotent)
+- [AWS: Making retries safe with idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
+- [OData 4.02 protocol: conditional requests](https://docs.oasis-open.org/odata/odata/v4.02/odata-v4.02-part1-protocol.html)
+- [RFC 9110: idempotent methods](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2)
 
-- **Consumer domain**: owns idempotency implementation and deduplication storage
-- **Producer domain**: owns stable unique key generation and propagation
-- **Platform team**: owns monitoring and retry policy configuration
+An AI agent reviewed this guide against the linked sources on 10 December 2026. The scenario is hypothetical; no live SAP system or API implementation was tested. Product settings, endpoint contracts and recovery windows must be checked in the actual landscape.
 
-## AMS incident patterns
-
-- Duplicate sales orders after event reprocessing → verify deduplication table and event ID stability
-- Duplicate financial postings → check IDoc status 53 vs manual reprocess
-- API consumer reports duplicates → validate idempotency key header and server-side storage
-
-## AI/agent opportunity
-
-- Detect missing idempotency patterns in consumer code during review
-- Predict deduplication table growth and recommend TTL policies
-- Generate idempotency key handling boilerplate for SAP event consumers
-- Correlate duplicate incidents with retry storms and root cause
-
-## Related Atlas pages
-
-- [Retry and Error Handling](/atlas/concepts/retry-and-error-handling/)
-- [Dead Letter Queue](/atlas/concepts/dead-letter-queue/)
-- [Event-Driven Architecture](/atlas/concepts/event-driven-architecture/)
-- [SAP Event-Driven Architecture](/atlas/concepts/sap-event-driven-architecture/)
-- [Business Events](/atlas/sap/business-events/)
-
-## Source references
-
-- [Microservices.io — Idempotent Consumer Pattern](https://microservices.io/patterns/communication/idempotent-consumer.html)
-- [SAP Event Mesh documentation](https://help.sap.com/docs/event-mesh)
-
-## Verification limitations
-
-- Content is synthesized from public pattern literature and SAP documentation.
-- Implementation details vary by programming language and database.
-- No private implementation details are included.
+{% include atlas/author-block.html %}
+{% include atlas/disclaimer.html %}

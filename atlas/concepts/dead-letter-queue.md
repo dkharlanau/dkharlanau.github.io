@@ -29,7 +29,7 @@ related:
 > **Status**: Under review.  
 > **Scope**: Dead-letter and dead-message queue patterns for SAP messaging integrations.
 
-A dead-letter queue is a holding area for messages that the normal consumer path cannot process safely. The exact name and trigger vary by broker. SAP Event Mesh documentation uses the term **dead message queue**; other platforms commonly use **dead-letter queue (DLQ)**.
+A dead-letter queue is a holding area for messages that the normal consumer path cannot process safely. The exact name and trigger vary by broker. The SAP Event Mesh queue documentation cited below uses the term **dead message queue**; other platforms commonly use **dead-letter queue (DLQ)**. Availability and behavior depend on the selected service and configuration.
 
 The important idea is not the label. A failed message should stop cycling through the normal path when further automatic redelivery is unlikely to help, while healthy messages continue to move.
 
@@ -43,7 +43,7 @@ There is no useful universal rule such as “retry three times.” The right pol
 
 ## SAP Event Mesh
 
-In SAP Event Mesh, a queue can be configured with a **Max Redelivery Count** and a **Dead Message Queue**. When a message reaches the configured redelivery limit, Event Mesh can move the undelivered message to that dead message queue instead of purging it. A message can also move there when it reaches the queue's maximum time-to-live, if a dead message queue is configured.
+In the documented Event Mesh queue configuration, a queue can be configured with a **Max Redelivery Count** and a **Dead Message Queue**. When a message reaches the configured redelivery limit, Event Mesh can move the undelivered message to that dead message queue instead of purging it. A message can also move there when it reaches the queue's maximum time-to-live, if a dead message queue is configured.
 
 This is a broker-level mechanism. It does not repair the message and it does not tell us why processing failed. Operations still need the original message, delivery information, correlation identifiers where available, and the consumer-side error that caused the rejection or missing acknowledgement.
 
@@ -59,7 +59,7 @@ The idempotency check in step four is critical. A message can look “failed” 
 
 ## Cloud Integration JMS is a different case
 
-SAP Cloud Integration also has a setting named **Dead-Letter Queue** in the JMS sender adapter, but it should not be treated as a general-purpose business-error DLQ. Current SAP documentation states that this option is used to take a message out of processing when repeated processing causes worker-node crashes; related adapter documentation describes scenarios such as repeated out-of-memory failures. SAP explicitly notes that this mechanism does not handle normal integration errors in the same way.
+SAP Cloud Integration also has a setting named **Dead-Letter Queue** in the JMS sender adapter, but it should not be treated as a general-purpose business-error DLQ. SAP documents that, for a non-exclusive JMS sender, this option marks a message as blocked after an out-of-memory failure and two further failed retries. It is a worker-node protection mechanism, not a general business-error queue. SAP explicitly notes that this mechanism does not handle normal integration errors in the same way.
 
 For ordinary temporary processing failures, the JMS retry pattern keeps the message in queue storage and retries it according to the configured interval, exponential backoff, and maximum retry interval. This is why we need to distinguish the Event Mesh dead-message-queue pattern from Cloud Integration's special JMS dead-letter setting even though the names sound similar.
 
@@ -83,7 +83,7 @@ A growing DLQ is a symptom, not a KPI to optimize in isolation. We check what ch
 - SAP Help Portal — [Create a Queue in SAP Event Mesh](https://help.sap.com/docs/integration-suite/sap-integration-suite/create-queue)
 - SAP Help Portal — [Queues and Queue Subscriptions](https://help.sap.com/docs/integration-suite/sap-integration-suite/queues-and-queue-subscriptions)
 - SAP Help Portal — [Apply the Retry Pattern with JMS Queue](https://help.sap.com/docs/integration-suite/sap-integration-suite/apply-retry-pattern-with-jms-queue)
-- SAP Help Portal — [Configure the XI Receiver Adapter](https://help.sap.com/docs/SAP_INTEGRATION_SUITE/51ab953548be4459bfe8539ecaeee98d/configure-xi-receiver-adapter)
+- SAP Help Portal — [Configure the JMS Sender Adapter](https://help.sap.com/docs/integration-suite/sap-integration-suite/configure-jms-sender-adapter)
 
 ## Verification limitations
 

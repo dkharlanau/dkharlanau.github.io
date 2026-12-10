@@ -8,7 +8,7 @@ date: 2026-06-07
 updated: 2026-06-07
 robots: noindex,follow
 sitemap: false
-evidence_level: high
+evidence_level: preliminary
 topics:
   - sap-integration-suite
   - event-driven-architecture
@@ -24,125 +24,60 @@ related_research:
   - /research/briefs/event-driven-integration-for-sap-landscapes/
 next_actions:
   - Build decision matrix for specific integration scenarios
-  - Test Kafka Connect for SAP CDC vs Event Mesh performance
-  - Evaluate cost model for high-volume event streaming
+  - Define and test the actual delivery and recovery requirements
+  - Compare costs using measured workloads and service plans
 ---
 
-<nav class="breadcrumbs" aria-label="Breadcrumb">
-  <ol>
-    <li><a href="/">Home</a></li>
-    <li><a href="/research/">Research</a></li>
-    <li aria-current="page">SAP Integration Suite vs Event-Driven Architecture</li>
-  </ol>
-</nav>
-
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/research/">Research</a></li><li aria-current="page">Integration Suite and event-driven architecture</li></ol></nav>
 <article class="section note-detail atlas-page">
-  <header class="note-header">
-    <p class="eyebrow">Research Comparison</p>
-    <h1>SAP Integration Suite vs Event-Driven Architecture</h1>
-    <p class="note-subtitle">Managed iPaaS versus native event mesh and streaming.</p>
-  </header>
-
-  <div class="note-body" markdown="1">
+<header class="note-header"><p class="eyebrow">Research comparison · working draft</p><h1>SAP Integration Suite and event-driven architecture: what is the choice?</h1><p class="note-subtitle">Separate the architecture, broker, integration runtime and event contract before comparing products.</p></header>
+<div class="note-body" markdown="1">
 
 ## Research question
 
-When should SAP teams use SAP Integration Suite versus building custom event-driven architecture with Kafka, CloudEvents, or other streaming platforms?
+How should an SAP team choose between Integration Suite capabilities and other technologies for an event-driven integration?
 
 ## Short answer
 
-Use SAP Integration Suite when you need prebuilt SAP-to-SAP content, managed API governance, and cloud-to-on-premise connectivity with minimal infrastructure overhead. Use custom event-driven architecture (Kafka, CloudEvents, AsyncAPI) when you need high-throughput streaming, cross-vendor portability, or complex event processing that exceeds Integration Suite's volume and latency constraints. Most mature SAP landscapes will use both: Integration Suite for standard SAP integrations and EDA for high-volume, real-time, or non-SAP scenarios.
+Event-driven architecture (EDA) is a way to organize communication around events; SAP Integration Suite is a collection of integration capabilities. They are not mutually exclusive. SAP describes both Event Mesh and Advanced Event Mesh as options for event-driven architectures, while Cloud Integration can mediate between applications. A design may combine these with another broker, but the choice depends on the workload, supported connections, operations and subscription.
 
-## What changed
+## Compare the roles first
 
-- **Integration Suite maturity.** SAP Integration Suite now includes Cloud Integration (CPI), API Management, Integration Advisor, Event Mesh, and Open Connectors, with a unified Discover → Design → Run → Monitor lifecycle. [SAP-Press: Complete Guide to SAP Integration Suite](https://blog.sap-press.com/complete-guide-to-sap-integration-suite)
-- **Event Mesh consolidation.** Event Mesh is now embedded in Integration Suite (EMIS), reducing the need for a standalone Event Mesh subscription for S/4HANA event publishing. [SAP Community: SAP S/4HANA direct connectivity with Event Mesh in Integration Suite](https://community.sap.com/t5/technology-blog-posts-by-sap/sap-s-4hana-direct-connectivity-with-event-mesh-in-integration-suite/ba-p/13752534)
-- **CloudEvents industry adoption.** CloudEvents is a graduated CNCF project supported by Azure Event Grid, AWS EventBridge, Google Cloud Eventarc, and Knative—making it the default event envelope standard. [The New Stack: CNCF CloudEvents](https://thenewstack.io/cncf-cloudevents-a-lil-message-envelope-that-travels-far/)
-- **AsyncAPI for contracts.** AsyncAPI 3.0 provides machine-readable contracts for event-driven APIs, filling the gap that OpenAPI leaves for pub/sub systems. [AsyncAPI Initiative](https://www.asyncapi.com/en)
-- **Kafka ecosystem maturity.** Apache Kafka, Confluent Platform, and Kafka Connect are production-ready for SAP CDC (Change Data Capture) and event streaming scenarios, with connectors available for SAP HANA and S/4HANA. [Confluent: Kafka Documentation](https://docs.confluent.io/)
+| Design decision | What to decide | Examples |
+| --- | --- | --- |
+| Architecture | Which business occurrence should other applications react to? | A delivery status change triggers tracking updates. |
+| Event broker | How are messages routed, stored and delivered to consumers? | SAP Event Mesh capability, Advanced Event Mesh, Apache Kafka. |
+| Mediation | Is mapping, protocol conversion or enrichment needed? | An integration flow can transform a message before a consumer receives it. |
+| Event format | How are event context and data represented? | CloudEvents defines a common event data format. |
+| API description | How will send and receive operations be documented? | An AsyncAPI document can describe message-driven interfaces. |
 
-## Evidence
+The last two are specifications, not broker services. Adopting them alone does not establish delivery guarantees, operational portability or compatibility with every SAP event.
 
-| Dimension | SAP Integration Suite | Custom EDA (Kafka/CloudEvents) |
-|-----------|----------------------|--------------------------------|
-| Prebuilt SAP content | Extensive (400+ packages) | Limited; requires custom development |
-| Protocol support | REST, OData, SOAP, IDoc, RFC, AMQP, MQTT | Any protocol via Kafka connectors |
-| Event volume | Moderate (message-based pricing) | High (throughput-scaled infrastructure) |
-| Latency | Seconds to minutes | Milliseconds to seconds |
-| Cloud-to-on-premise | Cloud Connector (managed) | Self-managed VPN or proxy |
-| API governance | Built-in (API Management) | Requires Kong, Apigee, or custom layer |
-| Schema registry | Limited | Confluent, AWS Glue, Azure Schema Registry |
-| Vendor lock-in | SAP BTP | Portable across clouds |
-| Operational overhead | Low (managed service) | High (self-managed or Confluent Cloud) |
-| Cost model | Per-message / tiered subscription | Infrastructure + throughput |
+## A practical decision sequence
 
-Sources: [SAP Integration Suite documentation](https://github.com/SAP-docs/btp-integration-suite), [CloudEvents specification](https://cloudevents.io/), [AsyncAPI specification](https://www.asyncapi.com/en), [Confluent Kafka documentation](https://docs.confluent.io/)
+1. **Confirm the source.** Identify the actual released SAP event or API, the deployment and version, the business object and when the source publishes. Do not assume that an event exists for every field change.
+2. **Define consumers and recovery.** Record how each consumer detects duplicates, what ordering matters, how it recovers from an outage, and how the business owner reconciles the result.
+3. **Choose the messaging capability.** SAP positions the Event Mesh capability for lower-volume scenarios and Advanced Event Mesh for distributed, higher-volume needs. This is product positioning, not a latency or cost benchmark. Kafka's retained log and consumer groups may be useful where independent consumers need history; retention and replay depend on configuration.
+4. **Add mediation only where needed.** Mapping and protocol requirements may justify Cloud Integration. Check the supported adapters and actual connectivity path, rather than assuming every event route needs Cloud Connector.
+5. **Measure a representative scenario.** Compare end-to-end delay, failure recovery, security, workload and total cost using the actual service plans and tenant limits. A broker's successful delivery does not prove that the target business transaction succeeded.
 
-## Why it matters
+## Example: delivery updates
 
-Integration architecture decisions last 5–10 years. Choosing Integration Suite for everything may limit throughput and increase cost for high-volume scenarios. Choosing custom Kafka for everything may create integration debt when SAP releases new prebuilt content or when the team lacks streaming expertise. The right answer is usually a hybrid: Integration Suite for standard SAP scenarios, custom EDA for high-volume or non-SAP scenarios.
+In this hypothetical design, a released delivery event is routed to tracking and analytics consumers. Tracking needs timely current status; analytics needs a history. The team tests separate consumer recovery and reconciliation, and verifies whether the source event contains enough information or whether an authorized follow-up API call is needed. A duplicate event must not produce a duplicate downstream business action. No benchmark or deployed customer system is implied.
 
-## Practical implications
+## Evidence, limitations and conclusion
 
-- **Standard SAP integrations.** Use Integration Suite for S/4HANA → Ariba, S/4HANA → SuccessFactors, S/4HANA → EWM, and other SAP-to-SAP scenarios where prebuilt content exists. This reduces development time and ensures SAP maintains the integration logic.
-- **High-volume streaming.** If you need to stream thousands of events per second (e.g., IoT sensor data, real-time inventory movements, high-frequency trading interfaces), Kafka or a managed streaming service will outperform Integration Suite economically.
-- **Cross-vendor portability.** If your architecture spans AWS, Azure, and GCP, CloudEvents + Kafka provides portability that Integration Suite (BTP-only) cannot match.
-- **Event-driven extensions.** For S/4HANA clean-core extensions that react to business events, Integration Suite Event Mesh is the simplest path. For complex event processing (event correlation, windowing, CEP), add Kafka Streams or Flink.
+- [SAP: Event Mesh bridge and the two event offerings](https://help.sap.com/docs/integration-suite/sap-integration-suite/event-mesh-bridge)
+- [SAP: Integration Suite capabilities](https://help.sap.com/docs/integration-suite/sap-integration-suite/integration-flow-extension-d3741720e29842e4bf547dcd66139f7f-774)
+- [Apache Kafka: introduction](https://kafka.apache.org/intro)
+- [CloudEvents specification](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md)
+- [AsyncAPI specification](https://www.asyncapi.com/docs/reference/specification/v3.0.0)
 
-## Risks and unknowns
+This working draft was corrected against the linked documentation by an AI agent on 10 December 2026. It has not been tested on a live SAP landscape or independently reviewed. Product capabilities and licensing vary; verify them for the actual release, region and plan.
 
-- **Integration Suite pricing opacity.** Message volume and complexity affect pricing in ways that are not always predictable during design. Model costs with realistic event volumes before committing.
-- **Kafka operational complexity.** Self-managed Kafka requires expertise in partitioning, replication, consumer group rebalancing, and schema evolution. Managed options (Confluent Cloud, AWS MSK, Azure Event Hubs for Kafka) reduce but do not eliminate this complexity.
-- **Skill gaps.** SAP integration teams are skilled in IDoc, RFC, and PI/PO. Event-driven architecture requires new skills: event modeling, schema design, consumer idempotency, and dead-letter handling.
-- **Hybrid monitoring.** Running both Integration Suite and Kafka means two monitoring surfaces. Plan for unified observability (OpenTelemetry, Dynatrace, Datadog) early.
+## Related reading
 
-## Related Atlas links
+- [SAP Integration Suite guide](/atlas/sap/sap-integration-suite/)
+- [Synchronous and asynchronous integration](/atlas/concepts/synchronous-vs-asynchronous-integration/)
 
-- [SAP Integration Suite](/atlas/sap/sap-integration-suite/)
-- [SAP BTP](/atlas/sap/sap-btp/)
-- [Business Events](/atlas/sap/business-events/)
-
-## Next actions
-
-- [ ] Build a decision matrix for your top 10 integration scenarios: Integration Suite vs custom EDA.
-- [ ] Test Kafka Connect for SAP HANA CDC in a non-production environment and compare latency/cost to Event Mesh.
-- [ ] Evaluate Confluent Cloud or AWS MSK pricing against Integration Suite for your highest-volume interface.
-- [ ] Define schema registry and compatibility rules before scaling event producers.
-
-## Sources
-
-1. [SAP-docs/btp-integration-suite — GitHub](https://github.com/SAP-docs/btp-integration-suite)
-   - type: repository
-   - accessed: 2026-06-07
-   - confidence: high
-   - used for: Integration Suite capabilities, API Management, Cloud Integration
-
-2. [SAP S/4HANA direct connectivity with Event Mesh in Integration Suite](https://community.sap.com/t5/technology-blog-posts-by-sap/sap-s-4hana-direct-connectivity-with-event-mesh-in-integration-suite/ba-p/13752534)
-   - type: official
-   - accessed: 2026-06-07
-   - confidence: high
-   - used for: EMIS configuration, S/4HANA event publishing
-
-3. [CNCF CloudEvents: A Li'l Message Envelope That Travels Far](https://thenewstack.io/cncf-cloudevents-a-lil-message-envelope-that-travels-far/)
-   - type: article
-   - accessed: 2026-06-07
-   - confidence: high
-   - used for: CloudEvents graduated status, cross-cloud portability
-
-4. [AsyncAPI Initiative for event-driven APIs](https://www.asyncapi.com/en)
-   - type: official
-   - accessed: 2026-06-07
-   - confidence: high
-   - used for: AsyncAPI 3.0 specification, event API contracts
-
-5. [Confluent Documentation](https://docs.confluent.io/)
-   - type: documentation
-   - accessed: 2026-06-07
-   - confidence: high
-   - used for: Kafka ecosystem maturity, managed streaming options
-
-  </div>
-
-  {% include atlas/author-block.html %}
-  {% include atlas/disclaimer.html %}
-</article>
+</div>{% include atlas/author-block.html %}{% include atlas/disclaimer.html %}</article>

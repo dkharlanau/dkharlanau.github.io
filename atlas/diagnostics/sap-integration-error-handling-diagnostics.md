@@ -198,6 +198,8 @@ source_links:
     </ul>
   </section>
 
+  <p>For stable request keys and receiver-side duplicate protection, see <a href="/atlas/concepts/idempotency/">idempotency in SAP integrations</a>.</p>
+
   {% include atlas/author-block.html %}
   {% include atlas/disclaimer.html %}
 </article>

@@ -4,8 +4,8 @@
   "generated_at": "2026-12-10T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/atlas/manifest.json",
   "description": "Canonical manifest of reviewed, verified, indexable Atlas articles and their eligible public relationships.",
-  "count": 65,
-  "verified_count": 65,
+  "count": 66,
+  "verified_count": 66,
   "unverified_count": 0,
   "eligibility_policy": "verified=true; status=reviewed; indexable; sitemap-enabled",
   "sections": [
@@ -418,6 +418,32 @@
         "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
         "placement": "layout"
       }
+    },
+    {
+      "title": "Idempotency in SAP Integrations: Safe Retries and Duplicate Effects",
+      "description": "Design and test idempotency for SAP integration retries, including request keys, receiver commits and uncertain timeouts.",
+      "url": "https://dkharlanau.github.io/atlas/concepts/idempotency/",
+      "atlas_section": "concepts",
+      "domain": "Integration",
+      "subdomain": "Integration reliability",
+      "concept_type": "design guide",
+      "sap_area": "Integration Suite",
+      "business_process": "Cross-system integration",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "concept",
+        "sap-integration",
+        "reliability",
+        "idempotency"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-integration-error-handling-diagnostics/",
+        "https://dkharlanau.github.io/atlas/concepts/synchronous-vs-asynchronous-integration/",
+        "https://dkharlanau.github.io/atlas/sap/integration-monitoring/"
+      ]
     },
     {
       "title": "SAP Order-to-Cash Process",
@@ -3132,7 +3158,9 @@
         "middleware",
         "integration"
       ],
-      "related": []
+      "related": [
+        "https://dkharlanau.github.io/atlas/concepts/idempotency/"
+      ]
     }
   ]
 }
