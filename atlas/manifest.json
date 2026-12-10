@@ -4,8 +4,8 @@
   "generated_at": "2026-12-10T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/atlas/manifest.json",
   "description": "Canonical manifest of reviewed, verified, indexable Atlas articles and their eligible public relationships.",
-  "count": 56,
-  "verified_count": 56,
+  "count": 58,
+  "verified_count": 58,
   "unverified_count": 0,
   "eligibility_policy": "verified=true; status=reviewed; indexable; sitemap-enabled",
   "sections": [
@@ -441,6 +441,31 @@
       }
     },
     {
+      "title": "REST, OData, SOAP, IDoc and events in SAP integrations",
+      "description": "Compare SAP integration options by contract, outcome, monitoring and recovery. Learn how APIs, IDocs and events can work together.",
+      "url": "https://dkharlanau.github.io/atlas/concepts/rest-vs-odata-vs-soap-vs-idoc-vs-events/",
+      "atlas_section": "concepts",
+      "domain": "SAP integration",
+      "subdomain": "Integration architecture",
+      "concept_type": "decision guide",
+      "sap_area": "Integration",
+      "business_process": "Cross-system integration",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "concept",
+        "sap-wm",
+        "sap-s4hana",
+        "sap-integration",
+        "ai-operations",
+        "integration",
+        "data-architecture"
+      ],
+      "related": []
+    },
+    {
       "title": "SAP AMS Cost Reduction Framework",
       "description": "Compare one- and three-year SAP support automation costs, including setup, support and exception handling. Estimate cost per request and break-even volume.",
       "url": "https://dkharlanau.github.io/atlas/concepts/sap-ams-cost-reduction-framework/",
@@ -742,6 +767,31 @@
         "cta_copy": "Related personal-lab material covers SAP SD/MM diagnostics, document flow, logistics decisions, and practice scenarios.",
         "placement": "layout"
       }
+    },
+    {
+      "title": "Synchronous vs asynchronous integration",
+      "description": "Choose synchronous or asynchronous integration using the needed response, delivery guarantees, duplicate handling and recovery requirements.",
+      "url": "https://dkharlanau.github.io/atlas/concepts/synchronous-vs-asynchronous-integration/",
+      "atlas_section": "concepts",
+      "domain": "SAP integration",
+      "subdomain": "Integration architecture",
+      "concept_type": "decision guide",
+      "sap_area": "Integration",
+      "business_process": "Cross-system integration",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "concept",
+        "sap-sd",
+        "sap-mm",
+        "sap-master-data",
+        "sap-wm",
+        "sap-s4hana",
+        "sap-integration"
+      ],
+      "related": []
     },
     {
       "title": "Master Data Governance Failure Modes",

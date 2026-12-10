@@ -57,6 +57,7 @@ sitemap: true
     <h2>Capture the failed operation</h2>
     <p>From the client response, record the HTTP method, service, resource path without sensitive parameters, status, timestamp and any transaction ID. Keep the error code and the smallest useful piece of the message. Remove session cookies, tokens and personal data.</p>
     <p>A successful read of <code>$metadata</code> establishes that this caller could retrieve the model. Creating an entity exercises a different operation. Compare the failing request with a successful one using the same service version, method and user context.</p>
+    <p>Batching groups operations, while response timing is a separate design decision. See <a href="/atlas/concepts/synchronous-vs-asynchronous-integration/">synchronous and asynchronous integration</a>.</p>
     <h2>Why a batch response can hide a problem with Save</h2>
     <p><strong>Example for a multipart OData batch.</strong> The screen sends a read and a change set in one <code>$batch</code> request. The read returns a list of items. The change set returns an application error about a missing unit. The outer response alone cannot tell the user whether the change was accepted.</p>
     <p>Locate the failed part in the response, retain the change-set error and correlate it with the Gateway log. In this example, check the submitted unit and the target validation rule. Replaying the whole batch carries a risk of repeating unrelated writes. Check each operation’s result first.</p>

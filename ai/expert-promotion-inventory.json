@@ -4,8 +4,8 @@
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
     "enabled": 190,
-    "excluded": 81,
-    "deferred": 756
+    "excluded": 83,
+    "deferred": 754
   },
   "entries": [
     {
@@ -1032,13 +1032,13 @@
       "source_file": "atlas/concepts/rest-vs-odata-vs-soap-vs-idoc-vs-events.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/concepts/rest-vs-odata-vs-soap-vs-idoc-vs-events/",
-      "indexable": false,
-      "verified": false,
-      "status": "",
-      "title": "REST vs OData vs SOAP vs IDoc vs Events",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "REST, OData, SOAP, IDoc and events in SAP integrations",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },
     {
       "source_file": "atlas/concepts/retry-and-error-handling.md",
@@ -1212,13 +1212,13 @@
       "source_file": "atlas/concepts/synchronous-vs-asynchronous-integration.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/concepts/synchronous-vs-asynchronous-integration/",
-      "indexable": false,
-      "verified": false,
-      "status": "",
-      "title": "Synchronous vs Asynchronous Integration",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Synchronous vs asynchronous integration",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },
     {
       "source_file": "atlas/data-quality/index.md",

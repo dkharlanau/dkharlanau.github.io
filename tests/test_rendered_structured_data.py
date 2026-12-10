@@ -621,3 +621,27 @@ def test_agent_reviewed_diagnostics_show_review_method_and_linked_evidence():
         assert sources <= set(re.findall(r'<a\b[^>]*\bhref="([^"]+)"', html.unescape(content))), route
         checked.append(route)
     assert checked, "No verified agent-reviewed diagnostic was checked"
+
+
+def test_agent_source_reviewed_concepts_disclose_review_and_sources():
+    site = _require_site()
+    base = 'https://dkharlanau.github.io'
+    sitemap = ET.parse(site / 'sitemap-atlas.xml')
+    locations = [item.text for item in sitemap.findall('.//{*}loc')]
+    names = (
+        'synchronous-vs-asynchronous-integration',
+        'rest-vs-odata-vs-soap-vs-idoc-vs-events',
+    )
+    for name in names:
+        source = REPO_ROOT / 'atlas/concepts' / f'{name}.md'
+        metadata = yaml.safe_load(source.read_text(encoding='utf-8').split('---', 2)[1])
+        route = metadata['permalink']
+        content = (site / route.strip('/') / 'index.html').read_text(encoding='utf-8')
+        assert metadata['review_method'] == 'agent_source_review'
+        assert metadata['verified'] is True and locations.count(base + route) == 1
+        assert 'An AI agent checked this page against the linked sources' in content
+        assert 'A recorded human review' not in content
+        assert 'noindex' not in ROBOTS_RE.search(content).group(1).lower()
+        assert CANONICAL_RE.search(content).group(1) == base + route
+        linked = set(re.findall(r'<a\b[^>]*\bhref="([^"]+)"', html.unescape(content)))
+        assert {item['url'] for item in metadata['source_links']} <= linked

@@ -1,115 +1,99 @@
 ---
 layout: default
-title: "Synchronous vs Asynchronous Integration"
-description: "Synchronous integration blocks the caller until the receiver responds. Asynchronous integration decouples producer and consumer through queues, topics, or."
+title: Synchronous vs asynchronous integration
+description: Choose synchronous or asynchronous integration using the needed response, delivery guarantees, duplicate
+  handling and recovery requirements.
 tags:
-  - concept
-  - sap-sd
-  - sap-mm
-  - sap-master-data
-  - sap-wm
-  - sap-s4hana
-  - sap-integration
+- concept
+- sap-sd
+- sap-mm
+- sap-master-data
+- sap-wm
+- sap-s4hana
+- sap-integration
 permalink: /atlas/concepts/synchronous-vs-asynchronous-integration/
 parent: Concepts
-robots: noindex, follow
-sitemap: false
-verified: false
-related:
-  - /atlas/maps/integration-architecture-map/
-  - /atlas/maps/event-driven-architecture-map/
-  - /atlas/concepts/sap-integration-architecture/
-  - /atlas/concepts/integration-pattern-decision-matrix/
-  - /atlas/concepts/point-to-point-vs-middleware-vs-event-bus/
-  - /atlas/concepts/event-driven-architecture/
-  - /atlas/concepts/sap-event-driven-architecture/
-  - /atlas/concepts/retry-and-error-handling/
+robots: index,follow
+sitemap: true
+verified: true
+search_intent: When should I use synchronous or asynchronous integration, and what does a response or queue acknowledgement
+  prove?
+atlas_section: concepts
+domain: SAP integration
+subdomain: Integration architecture
+concept_type: decision guide
+sap_area: Integration
+business_process: Cross-system integration
+status: reviewed
+level: 2
+review_method: agent_source_review
+expert_context:
+  enabled: false
+last_reviewed: '2026-12-10'
+last_modified_at: '2026-12-10'
+content_updated_at: '2026-12-10'
+source_links:
+- title: HTTP 202 Accepted
+  url: https://datatracker.ietf.org/doc/html/rfc9110#section-15.3.3
+- title: OData 4.01 protocol
+  url: https://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html
+- title: Amazon SQS standard queues
+  url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html
+- title: SAP Cloud Integration retry pattern
+  url: https://help.sap.com/docs/cloud-integration/sap-cloud-integration/apply-retry-pattern
 ---
 
+# Synchronous or asynchronous integration?
 
-# Synchronous vs Asynchronous Integration
+Choose based on the decision the caller needs and how the systems will handle uncertainty. A synchronous call keeps the request open for a response. An asynchronous design can accept work and report its business result later. Neither choice alone guarantees delivery, ordering, speed or a safe retry.
 
-> **Status**: Skeleton — under review.  
-> **Scope**: Coupling and latency trade-offs in SAP integration design.
+## Start with the required answer
 
-## What it is
+If a user needs to know whether a reservation was actually made before continuing, the interface must provide a result the user can act on. A synchronous request may be appropriate when the receiver can respond within the agreed time. The design must still handle a timeout after the receiver has committed the reservation. A lost response does not undo the transaction.
 
-Synchronous integration blocks the caller until the receiver responds. Asynchronous integration decouples producer and consumer through queues, topics, or batch files. Event-driven integration is a specialized form of async using pub/sub brokers.
+If the user can submit an import and return later for the outcome, the service can acknowledge receipt and process the work separately. The application then needs a way to find the final state, show failures and notify or allow the user to check again. Acceptance is not completion. HTTP 202 explicitly indicates that processing has not completed and may ultimately not be performed.
 
-## Comparison
+## What changes operationally
 
-| Dimension | Synchronous | Asynchronous | Event-Driven |
-|-----------|-------------|--------------|--------------|
-| **Response time** | Immediate (blocking) | Deferred (queued) | Near-realtime (pub/sub) |
-| **Coupling** | Tight (caller waits) | Loose (queue buffers) | Very loose (topic broadcast) |
-| **Scalability** | Limited by backend throughput | High (queue absorbs spikes) | High (consumer groups scale) |
-| **Failure impact** | Immediate user-visible error | Queue backlog, eventual retry | Consumer lag, DLQ accumulation |
-| **SAP examples** | OData read, SOAP call, RFC | IDoc, qRFC, batch jobs | Business Events, Event Mesh |
-| **Best for** | User queries, real-time validation | Reliable delivery, high volume | Multi-consumer real-time updates |
-| **Risk** | Cascading failure, timeout chains | Queue overflow, retry storms | Silent consumer failure, schema drift |
+- **What does the caller see?** A synchronous caller receives a response, an error or a timeout while waiting. With deferred processing, the caller receives an acceptance or submission response, then needs a later status or result.
+- **What if the receiver is slow?** A synchronous caller may wait or time out, leaving the outcome uncertain. Deferred work may accumulate, so age and throughput matter as well as the number of waiting messages.
+- **What must be checked before repeating?** For a synchronous call, check whether the receiver already applied the operation and whether it is safe to repeat. For deferred work, check whether a worker is still processing, how duplicates are recognized and whether dependent messages must stay in order.
+- **What does success mean?** Interpret a synchronous response using its interface contract. With deferred work, verify the submission and the eventual business outcome separately.
 
-## When to use synchronous
+A queue can absorb a temporary difference between arrival and processing rates, but it has limits. Consumers, retention, dead-letter handling and recovery need an owner. Duplicate delivery and out-of-order processing are possible in some queue implementations. For example, Amazon SQS standard queues document at-least-once delivery and possible reordering. Another broker or configuration can have different guarantees. Test the actual route and consumer behavior.
 
-- Fiori app fetching master data or transactional records
-- Real-time credit check during sales order creation
-- OAuth token validation and user authorization checks
+## A synthetic order example
 
-## When to use asynchronous
+A sales application sends a request to create an order. The receiver creates it, but the response is delayed until after the caller times out. A blind retry can create a second order if the interface does not recognize the same business operation. Search by the agreed external reference and check the receiver's duplicate handling before taking action.
 
-- High-volume material master replication across systems
-- End-of-day financial posting consolidation
-- B2B EDI invoice exchange with acknowledgment requirements
+Now change the requirement. The user may submit an overnight order file and wait for an import report. An asynchronous workflow can record acceptance, process each item and provide item-level outcomes. The design still needs to state what happens if the worker stops midway, which items can be repeated, and how a corrected result is reconciled. A green file-transfer status does not answer those questions.
 
-## When to use event-driven
+## Keep batching and events separate
 
-- Inventory update broadcast to WMS, e-commerce, and planning
-- Business partner change notification to CRM and analytics
-- Transport status update to multiple logistics consumers
+An OData batch groups multiple requests in one HTTP request. Grouping alone does not make processing asynchronous. OData 4.01 permits a client to request asynchronous processing when the service supports and applies that preference. Check the actual SAP service, version and response contract rather than assuming that every batch has a status endpoint.
 
-## SAP landscape fit
+An event describes something that happened and can be consumed by more than one interested system. Publishing an event does not by itself establish that every consumer received or acted on it. The event contract, retention, delivery semantics, consumer ownership and reconciliation method remain part of the design.
 
-- **S/4HANA OData**: Synchronous reads; async via batch changesets or events
-- **IDoc/ALE**: Inherently async with status tracking and retry
-- **Event Mesh**: Async pub/sub with AMQP 1.0 and REST APIs
-- **Cloud Integration**: Supports both sync (HTTP) and async (JMS, AMQP) patterns
+## Before choosing
 
-## Design decisions
+1. Name the business outcome and the latest time the caller needs it.
+2. Define what each acknowledgement proves, how the final result is exposed and how a missing result is detected.
+3. Test a lost response, a duplicate request, a delayed receiver and an out-of-order dependent update.
+4. Decide who can investigate or recover a failed item and how the business result will be verified.
 
-| Scenario | Pattern | Rationale |
-|----------|---------|-----------|
-| User clicks "Save" and needs confirmation | Synchronous | Immediate feedback required |
-| Nightly pricing update to 10 subsidiaries | Asynchronous (batch) | High volume, no immediate need |
-| Stock change triggers WMS + e-commerce + analytics | Event-driven | Multiple consumers, real-time need |
-| Payment authorization from external gateway | Synchronous with timeout | Financial risk, need immediate answer |
+## Related guides
 
-## Operational failure modes
+For an operational timeout, use the [integration retry decision guide](/atlas/diagnostics/sap-integration-error-handling-diagnostics/) and search the receiver before repeating a create operation. For interface selection, compare [REST, OData, SOAP, IDocs and events](/atlas/concepts/rest-vs-odata-vs-soap-vs-idoc-vs-events/). The recommendation depends on the actual service contract, deployment and release.
 
-- **Synchronous**: Timeout cascades, thread pool exhaustion, backend overload
-- **Asynchronous**: Queue depth explosion, poison messages blocking processing, disk full
-- **Event-driven**: Consumer group rebalance storms, partition skew, offset lag
 
-## AI/agent opportunity
+## Sources
 
-- Predict queue depth spikes from historical patterns
-- Auto-tune consumer concurrency based on lag metrics
-- Classify poison messages and route to DLQ with enrichment
-- Recommend sync-to-async migration candidates from call frequency analysis
+- [HTTP 202 Accepted](https://datatracker.ietf.org/doc/html/rfc9110#section-15.3.3)
+- [OData 4.01 protocol](https://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html)
+- [Amazon SQS standard queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html)
+- [SAP Cloud Integration retry pattern](https://help.sap.com/docs/cloud-integration/sap-cloud-integration/apply-retry-pattern)
 
-## Related Atlas pages
+An AI agent reviewed the claims against the linked sources on 10 December 2026. The examples are synthetic and no live SAP system was tested. Supported interfaces and recovery behavior vary by product, release and configuration.
 
-- [Integration Pattern Decision Matrix](/atlas/concepts/integration-pattern-decision-matrix/)
-- [Point-to-Point vs Middleware vs Event Bus](/atlas/concepts/point-to-point-vs-middleware-vs-event-bus/)
-- [Event-Driven Architecture](/atlas/concepts/event-driven-architecture/)
-- [SAP Event-Driven Architecture](/atlas/concepts/sap-event-driven-architecture/)
-- [Retry and Error Handling](/atlas/concepts/retry-and-error-handling/)
-
-## Source references
-
-- [SAP Integration Suite documentation](https://help.sap.com/docs/integration-suite)
-- [SAP Event Mesh documentation](https://help.sap.com/docs/event-mesh)
-
-## Verification limitations
-
-- Content is synthesized from public SAP documentation and architecture practice.
-- Actual latency depends on network, payload, and system load.
-- No private implementation details are included.
+{% include atlas/author-block.html %}
+{% include atlas/disclaimer.html %}

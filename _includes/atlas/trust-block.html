@@ -4,6 +4,8 @@
   <details><summary>{% if reviewed_date %}<time datetime="{{ reviewed_date | date: '%Y-%m-%d' }}">Reviewed {{ reviewed_date | date: "%d %b %Y" }}</time>{% else %}Review information{% endif %}</summary>
     {% if page.review_method == 'agent_editorial_review' %}
     <p>An AI agent checked the diagnostic steps against the linked SAP documentation. The examples are illustrative. No live SAP system was tested. Confirm the procedure for your release and configuration.</p>
+    {% elsif page.review_method == 'agent_source_review' %}
+    <p>An AI agent checked this page against the linked sources. The examples are illustrative. No live SAP system was tested. Confirm behavior for your release and configuration.</p>
     {% else %}
     <p>A recorded human review does not automatically cover later updates. Confirm product behaviour in the linked documentation for your release.</p>
     {% endif %}

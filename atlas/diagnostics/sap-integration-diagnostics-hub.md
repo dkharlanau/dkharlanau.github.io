@@ -63,6 +63,7 @@ sitemap: true
   </header>
 
   <div class="note-body">
+    <p>For a design decision, compare <a href="/atlas/concepts/rest-vs-odata-vs-soap-vs-idoc-vs-events/">SAP integration interfaces</a> and <a href="/atlas/concepts/synchronous-vs-asynchronous-integration/">synchronous and asynchronous processing</a>.</p>
     <p>When the last confirmed handoff is unclear, <a href="/atlas/diagnostics/sap-middleware-ownership-diagnostics/">trace the sender, runtime and receiver evidence</a>. Before a resend, use the <a href="/atlas/diagnostics/sap-integration-error-handling-diagnostics/">retry decision guide</a>.</p>
     <p>Ask the sender for one example, the intended receiver and the time including the time zone. Then ask what “sent” means in this case. A saved order, an outbound message number and a reply from the receiver give you three different places to start.</p>
     <h2>Choose by the record in front of you</h2>

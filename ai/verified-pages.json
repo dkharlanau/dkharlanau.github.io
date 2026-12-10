@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 271,
+  "count": 273,
   "collections": [
     "_blog",
     "atlas",
@@ -2572,6 +2572,27 @@
       }
     },
     {
+      "url": "https://dkharlanau.github.io/atlas/concepts/rest-vs-odata-vs-soap-vs-idoc-vs-events/",
+      "title": "REST, OData, SOAP, IDoc and events in SAP integrations",
+      "description": "Compare SAP integration options by contract, outcome, monitoring and recovery. Learn how APIs, IDocs and events can work together.",
+      "type": "atlas",
+      "section": "concepts",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "last_modified_at": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "concept",
+        "sap-wm",
+        "sap-s4hana",
+        "sap-integration",
+        "ai-operations",
+        "integration",
+        "data-architecture"
+      ]
+    },
+    {
       "url": "https://dkharlanau.github.io/atlas/concepts/sap-ams-cost-reduction-framework/",
       "title": "SAP AMS Cost Reduction Framework",
       "description": "Compare one- and three-year SAP support automation costs, including setup, support and exception handling. Estimate cost per request and break-even volume.",
@@ -2961,6 +2982,27 @@
         "cta_copy": "Related personal-lab material covers SAP SD/MM diagnostics, document flow, logistics decisions, and practice scenarios.",
         "placement": "layout"
       }
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/concepts/synchronous-vs-asynchronous-integration/",
+      "title": "Synchronous vs asynchronous integration",
+      "description": "Choose synchronous or asynchronous integration using the needed response, delivery guarantees, duplicate handling and recovery requirements.",
+      "type": "atlas",
+      "section": "concepts",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "last_modified_at": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "concept",
+        "sap-sd",
+        "sap-mm",
+        "sap-master-data",
+        "sap-wm",
+        "sap-s4hana",
+        "sap-integration"
+      ]
     },
     {
       "url": "https://dkharlanau.github.io/atlas/data-quality/",

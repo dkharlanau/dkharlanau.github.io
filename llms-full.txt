@@ -951,6 +951,62 @@ Related evidence:
 
 ==================================================
 
+PAGE: REST, OData, SOAP, IDoc and events in SAP integrations
+URL: https://dkharlanau.github.io/atlas/concepts/rest-vs-odata-vs-soap-vs-idoc-vs-events/
+SECTION: concepts
+DOMAIN: SAP integration
+TYPE: decision guide
+SAP AREA: Integration
+BUSINESS PROCESS: Cross-system integration
+TAGS: concept, sap-wm, sap-s4hana, sap-integration, ai-operations, integration, data-architecture
+REVIEWED: 2026-12-10
+----------------------------------------
+# REST, OData, SOAP, IDoc and events in SAP integrations
+
+These terms describe different aspects of an interface. REST is an architectural style. OData specifies conventions for data services. SOAP defines a messaging framework. IDoc is a structured SAP business message. An event describes an occurrence that interested consumers may use. Choose using the business operation, existing contracts, supported interfaces and operational requirements.
+
+## Compare the contract first
+
+- **REST-style HTTP API.** The parties agree on resource identifiers, methods, representations and error behavior defined by the API. Ask which operation is exposed and what a successful response proves.
+- **OData.** A standardized data-service protocol defines metadata and conventions for query and update operations. Check which OData version and capabilities the particular SAP service supports.
+- **SOAP service.** The parties exchange SOAP messages using the service's defined operations and related contracts. Check the operation, binding, security requirements and fault details.
+- **SAP IDoc.** The parties agree on a message type, basic type and segment structure, plus the configured partner and processing path. Check which types are supported and what evidence shows receiver processing.
+- **Event-based exchange.** The contract identifies the event, producer, delivery path and consumer behavior. Ask what happened, which consumers need it and how they recover a missed or repeated event.
+
+These categories can overlap. An OData service commonly uses HTTP. An IDoc can travel through middleware. An event can notify a consumer that then calls an API. A SOAP message can use different underlying protocol bindings. Calling all of them competing protocols hides those relationships.
+
+## A synthetic order example
+
+A sales portal needs an immediate view of the current order. A supported query API may fit if the service contract and availability meet the user experience. For an established ERP-to-ERP order exchange, an existing IDoc interface may be a better fit if both systems support its message type and operations can monitor the handoff. If several applications need to learn that an order changed, an event can signal the change. Each consumer still needs a contract and a way to verify or recover its own processing.
+
+Change one condition. If the portal must also create the order and show an authoritative result before the customer continues, the design needs a clear request and response contract. A timeout leaves uncertainty about whether the order was created. Agree an external reference and duplicate handling before offering a repeat action. If the portal can accept the request and report the result later, an asynchronous workflow may be suitable.
+
+## Where diagnosis begins
+
+- For an HTTP or OData call, retain the operation, request reference, response and relevant application error. A successful transport response should be interpreted using that service's contract.
+- For a SOAP service, inspect the applicable message and service fault information, then trace the receiver-side operation.
+- For an IDoc, use the direction, control record and status history. An outbound status 03 proves handoff to the port, not the creation of the receiver's business document.
+- For events, trace the producer record, destination or subscription where available, consumer processing and the expected business state. Broker or consumer guarantees depend on the chosen product and configuration.
+
+## Decide using the actual landscape
+
+First inspect the supported and released interface for the SAP product, edition and version in use. Then compare the business response time, security, message contract, volume, ordering, duplicate handling and recovery ownership. A familiar technology is not automatically the right choice, and the presence of an interface does not establish that it is released for a particular use.
+
+For help deciding whether the caller needs an immediate response, use the [synchronous and asynchronous integration guide](/atlas/concepts/synchronous-vs-asynchronous-integration/). For a failed message, follow the [SAP integration diagnostics hub](/atlas/diagnostics/sap-integration-diagnostics-hub/) and [retry decision guide](/atlas/diagnostics/sap-integration-error-handling-diagnostics/).
+
+## Sources
+
+- [OASIS OData documentation](https://www.odata.org/documentation/)
+- [W3C SOAP 1.2 messaging framework](https://www.w3.org/TR/soap12/)
+- [SAP IDoc records and message types](https://help.sap.com/docs/SUPPORT_CONTENT/abap/3353524012.html)
+- [SAP outbound IDoc status records](https://help.sap.com/docs/SUPPORT_CONTENT/abapconn/3354079753.html)
+- [RFC 9110 HTTP semantics](https://datatracker.ietf.org/doc/html/rfc9110)
+- [Fielding REST architecture](https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm)
+
+An AI agent reviewed the claims against the linked sources on 10 December 2026. The examples are synthetic and no live SAP system was tested. Supported interfaces and recovery behavior vary by product, release and configuration.
+
+==================================================
+
 PAGE: SAP AMS Cost Reduction Framework
 URL: https://dkharlanau.github.io/atlas/concepts/sap-ams-cost-reduction-framework/
 SECTION: concepts
@@ -1709,6 +1765,69 @@ Related evidence:
 - https://dkharlanau.github.io/atlas/diagnostics/sap-goods-receipt-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-invoice-verification-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-material-document-diagnostics/
+
+==================================================
+
+PAGE: Synchronous vs asynchronous integration
+URL: https://dkharlanau.github.io/atlas/concepts/synchronous-vs-asynchronous-integration/
+SECTION: concepts
+DOMAIN: SAP integration
+TYPE: decision guide
+SAP AREA: Integration
+BUSINESS PROCESS: Cross-system integration
+TAGS: concept, sap-sd, sap-mm, sap-master-data, sap-wm, sap-s4hana, sap-integration
+REVIEWED: 2026-12-10
+----------------------------------------
+# Synchronous or asynchronous integration?
+
+Choose based on the decision the caller needs and how the systems will handle uncertainty. A synchronous call keeps the request open for a response. An asynchronous design can accept work and report its business result later. Neither choice alone guarantees delivery, ordering, speed or a safe retry.
+
+## Start with the required answer
+
+If a user needs to know whether a reservation was actually made before continuing, the interface must provide a result the user can act on. A synchronous request may be appropriate when the receiver can respond within the agreed time. The design must still handle a timeout after the receiver has committed the reservation. A lost response does not undo the transaction.
+
+If the user can submit an import and return later for the outcome, the service can acknowledge receipt and process the work separately. The application then needs a way to find the final state, show failures and notify or allow the user to check again. Acceptance is not completion. HTTP 202 explicitly indicates that processing has not completed and may ultimately not be performed.
+
+## What changes operationally
+
+- **What does the caller see?** A synchronous caller receives a response, an error or a timeout while waiting. With deferred processing, the caller receives an acceptance or submission response, then needs a later status or result.
+- **What if the receiver is slow?** A synchronous caller may wait or time out, leaving the outcome uncertain. Deferred work may accumulate, so age and throughput matter as well as the number of waiting messages.
+- **What must be checked before repeating?** For a synchronous call, check whether the receiver already applied the operation and whether it is safe to repeat. For deferred work, check whether a worker is still processing, how duplicates are recognized and whether dependent messages must stay in order.
+- **What does success mean?** Interpret a synchronous response using its interface contract. With deferred work, verify the submission and the eventual business outcome separately.
+
+A queue can absorb a temporary difference between arrival and processing rates, but it has limits. Consumers, retention, dead-letter handling and recovery need an owner. Duplicate delivery and out-of-order processing are possible in some queue implementations. For example, Amazon SQS standard queues document at-least-once delivery and possible reordering. Another broker or configuration can have different guarantees. Test the actual route and consumer behavior.
+
+## A synthetic order example
+
+A sales application sends a request to create an order. The receiver creates it, but the response is delayed until after the caller times out. A blind retry can create a second order if the interface does not recognize the same business operation. Search by the agreed external reference and check the receiver's duplicate handling before taking action.
+
+Now change the requirement. The user may submit an overnight order file and wait for an import report. An asynchronous workflow can record acceptance, process each item and provide item-level outcomes. The design still needs to state what happens if the worker stops midway, which items can be repeated, and how a corrected result is reconciled. A green file-transfer status does not answer those questions.
+
+## Keep batching and events separate
+
+An OData batch groups multiple requests in one HTTP request. Grouping alone does not make processing asynchronous. OData 4.01 permits a client to request asynchronous processing when the service supports and applies that preference. Check the actual SAP service, version and response contract rather than assuming that every batch has a status endpoint.
+
+An event describes something that happened and can be consumed by more than one interested system. Publishing an event does not by itself establish that every consumer received or acted on it. The event contract, retention, delivery semantics, consumer ownership and reconciliation method remain part of the design.
+
+## Before choosing
+
+1. Name the business outcome and the latest time the caller needs it.
+2. Define what each acknowledgement proves, how the final result is exposed and how a missing result is detected.
+3. Test a lost response, a duplicate request, a delayed receiver and an out-of-order dependent update.
+4. Decide who can investigate or recover a failed item and how the business result will be verified.
+
+## Related guides
+
+For an operational timeout, use the [integration retry decision guide](/atlas/diagnostics/sap-integration-error-handling-diagnostics/) and search the receiver before repeating a create operation. For interface selection, compare [REST, OData, SOAP, IDocs and events](/atlas/concepts/rest-vs-odata-vs-soap-vs-idoc-vs-events/). The recommendation depends on the actual service contract, deployment and release.
+
+## Sources
+
+- [HTTP 202 Accepted](https://datatracker.ietf.org/doc/html/rfc9110#section-15.3.3)
+- [OData 4.01 protocol](https://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html)
+- [Amazon SQS standard queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html)
+- [SAP Cloud Integration retry pattern](https://help.sap.com/docs/cloud-integration/sap-cloud-integration/apply-retry-pattern)
+
+An AI agent reviewed the claims against the linked sources on 10 December 2026. The examples are synthetic and no live SAP system was tested. Supported interfaces and recovery behavior vary by product, release and configuration.
 
 ==================================================
 
@@ -3692,6 +3811,7 @@ Home
 
 
 
+    For a design decision, compare SAP integration interfaces and synchronous and asynchronous processing.
     When the last confirmed handoff is unclear, trace the sender, runtime and receiver evidence. Before a resend, use the retry decision guide.
     Ask the sender for one example, the intended receiver and the time including the time zone. Then ask what “sent” means in this case. A saved order, an outbound message number and a reply from the receiver give you three different places to start.
     Choose by the record in front of you
@@ -4680,6 +4800,7 @@ Home
     Capture the failed operation
     From the client response, record the HTTP method, service, resource path without sensitive parameters, status, timestamp and any transaction ID. Keep the error code and the smallest useful piece of the message. Remove session cookies, tokens and personal data.
     A successful read of $metadata establishes that this caller could retrieve the model. Creating an entity exercises a different operation. Compare the failing request with a successful one using the same service version, method and user context.
+    Batching groups operations, while response timing is a separate design decision. See synchronous and asynchronous integration.
     Why a batch response can hide a problem with Save
     Example for a multipart OData batch. The screen sends a read and a change set in one $batch request. The read returns a list of items. The change set returns an application error about a missing unit. The outer response alone cannot tell the user whether the change was accepted.
     Locate the failed part in the response, retain the change-set error and correlate it with the Gateway log. In this example, check the submitted unit and the target validation rule. Replaying the whole batch carries a risk of repeating unrelated writes. Check each operation’s result first.
@@ -6446,4 +6567,4 @@ Related evidence:
 
 ==================================================
 
-END OF MANIFEST — 56 verified pages included
+END OF MANIFEST — 58 verified pages included
