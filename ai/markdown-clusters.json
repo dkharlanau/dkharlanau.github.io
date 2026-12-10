@@ -7,13 +7,13 @@
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
     "markdown_pages": 1067,
-    "indexable_pages": 500,
-    "reviewed_retrieval_pages": 286,
+    "indexable_pages": 501,
+    "reviewed_retrieval_pages": 287,
     "routing_pages": 7,
-    "ready_pages": 493,
+    "ready_pages": 494,
     "needs_metadata": 1,
     "needs_depth": 6,
-    "deferred_pages": 567
+    "deferred_pages": 566
   },
   "clusters": [
     {
@@ -531,9 +531,9 @@
       "id": "sap-master-data",
       "label": "SAP master data and governance",
       "page_count": 129,
-      "indexable_count": 55,
-      "retrieval_count": 39,
-      "ready_count": 53,
+      "indexable_count": 56,
+      "retrieval_count": 40,
+      "ready_count": 54,
       "urls": [
         "https://dkharlanau.github.io/blog/how-to-automate-sap-master-data-exception-handling-without-automating/",
         "https://dkharlanau.github.io/blog/how-to-build-ai-workflows-around-sap-without-creating-a-second/",
@@ -5098,8 +5098,8 @@
     {
       "source_file": "_glossary/business-partner.md",
       "canonical_url": "https://dkharlanau.github.io/atlas/glossary/business-partner/",
-      "title": "Business Partner (BP)",
-      "description": "Definition of Business Partner (BP) in SAP S/4HANA master data.",
+      "title": "SAP Business Partner: Category, Role and Relationship",
+      "description": "Understand SAP Business Partner categories, roles, relationships and customer/supplier synchronization, with a practical example.",
       "content_type": "_glossary",
       "section": "business-partner.md",
       "clusters": [
@@ -5109,26 +5109,28 @@
       "tags": [],
       "related_urls": [],
       "permalink": "/atlas/glossary/business-partner/",
-      "status": "needs_verification",
-      "verified": false,
-      "sitemap": false,
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
       "readiness": {
         "title_present": true,
         "description_present": true,
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 610,
-        "heading_count": 2,
+        "body_characters": 2947,
+        "heading_count": 4,
         "headings": [
-          "Why it matters",
-          "Related terms"
+          "Category, role and relationship",
+          "Why it matters for customer and supplier data",
+          "Where to investigate",
+          "Sources and scope"
         ],
-        "internal_link_count": 4,
-        "decision": "deferred",
-        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
-        "indexable": false,
-        "reviewed_retrieval_eligible": false,
+        "internal_link_count": 5,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
         "routing_eligible": false
       }
     },
@@ -11641,7 +11643,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6990,
+        "body_characters": 7084,
         "heading_count": 8,
         "headings": [
           "Bad data rarely stays inside the master record",
@@ -11653,7 +11655,7 @@
           "A practical rule",
           "Official references and scope"
         ],
-        "internal_link_count": 9,
+        "internal_link_count": 10,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,

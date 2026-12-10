@@ -5,9 +5,10 @@
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 286,
+  "count": 287,
   "collections": [
     "_blog",
+    "_glossary",
     "agent-tools",
     "atlas",
     "datasets",
@@ -2148,6 +2149,19 @@
         "cta_copy": "Related personal-lab material covers architecture boundaries, decision trade-offs, clean-core choices, and transformation practice.",
         "placement": "layout"
       }
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/glossary/business-partner/",
+      "title": "SAP Business Partner: Category, Role and Relationship",
+      "description": "Understand SAP Business Partner categories, roles, relationships and customer/supplier synchronization, with a practical example.",
+      "type": "_glossary",
+      "section": "business-partner.md",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "last_modified_at": "2026-12-10",
+      "author": "",
+      "tags": []
     },
     {
       "url": "https://dkharlanau.github.io/agent-tools/integration/",

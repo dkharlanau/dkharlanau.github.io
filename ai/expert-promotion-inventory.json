@@ -4,8 +4,8 @@
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
     "enabled": 190,
-    "excluded": 96,
-    "deferred": 741
+    "excluded": 97,
+    "deferred": 740
   },
   "entries": [
     {
@@ -2532,13 +2532,13 @@
       "source_file": "_glossary/business-partner.md",
       "content_type": "_glossary",
       "canonical_url": "https://dkharlanau.github.io/atlas/glossary/business-partner/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
-      "title": "Business Partner (BP)",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "SAP Business Partner: Category, Role and Relationship",
+      "expert_domain": "sap-master-data",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },
     {
       "source_file": "_glossary/clean-core.md",

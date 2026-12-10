@@ -2179,7 +2179,7 @@ HomeKnowledge AtlasData QualitySAP Master Data Quality
   Support teams are good at repairing individual records because the business needs to move. The trap is stopping there. If the same defect returns every week, the organization is paying people to act as a manual validation rule.
   A stronger result links the incident to its creation path. Was the field optional when it should have been required? Did a migration create incomplete extensions? Did an interface accept an invalid code? Is ownership split between teams? Did a local workaround bypass governance? Those questions turn a data correction into process improvement.
 
-  For preventive, detective and corrective controls, see data quality controls.
+  For the distinction between BP categories, roles and relationships, see SAP Business Partner. For preventive, detective and corrective controls, see data quality controls.
 
   Useful quality signals
   “Data quality percentage” is rarely enough on its own. Better operational signals connect data defects to business use. Examples include orders blocked by missing master data, materials without required organizational extensions, failed BP replication, duplicate supplier candidates, manual corrections after interface loads, and repeated incidents caused by the same field or rule.
