@@ -1944,6 +1944,7 @@ HomeKnowledge AtlasData QualitySAP Master Data Quality
   Master data quality becomes visible when a business process asks the data to make a decision.
 
 
+  For planning data, see how IBP integration depends on the planning area and object.
   Bad data rarely stays inside the master record
   A material can exist and still be unusable for a plant. A business partner can exist and still miss the role or organizational data needed for sales or procurement. A unit of measure can look harmless until an order, delivery, invoice, or interface tries to use it.
     Suppose the same delivery address appears on two records. Whether to merge them depends on the legal entity and sales relationship. Compare identifiers and partner functions before you mark a record as a duplicate.
@@ -3153,6 +3154,7 @@ HomeKnowledge AtlasDiagnosticsGoods Receipt Diagnostics
   A goods receipt connects a physical event to purchasing, stock, accounting, quality, and later invoice matching.
 
 
+  When warehouse execution uses EWM, trace the delivery and warehouse confirmation.
   Begin with three versions of reality
   For a goods-receipt incident, compare three things: what physically arrived, what the purchase order expects, and what SAP already posted. Most confusion starts when one of these is treated as the truth without checking the other two.
     For a PO with two partial receipts, compare the expected open quantity with its material documents and any cancellations before deciding whether another receipt is due. Entering a Goods Receipt for a Purchase Order.
@@ -6567,4 +6569,198 @@ Related evidence:
 
 ==================================================
 
-END OF MANIFEST — 58 verified pages included
+PAGE: SAP EWM Integration Overview
+URL: https://dkharlanau.github.io/atlas/sap/sap-ewm-integration-overview/
+SECTION: sap
+DOMAIN: SAP operations
+TYPE: SAP concept
+SAP AREA: MM / EWM / logistics
+BUSINESS PROCESS: Inventory management
+TAGS: sap-mm, integration, ewm, logistics, warehouse
+REVIEWED: 2026-12-10
+----------------------------------------
+Home
+    Knowledge Atlas
+    SAP
+    SAP EWM Integration Overview
+
+
+
+    Atlas SAP Note
+    SAP EWM integration overview
+    Follow the delivery handoff into EWM, the warehouse execution inside it, and the confirmation back.
+
+
+
+
+    An SAP EWM integration problem is easier to diagnose when we separate three states: the enterprise document, the EWM warehouse document, and the physical execution result. A delivery can be correct in SAP S/4HANA and still fail before EWM creates executable warehouse work. Conversely, warehouse work can finish while a follow-on confirmation has not yet updated the enterprise document.
+
+    The delivery is the main business handoff
+    For inbound and outbound delivery processes, current SAP documentation describes the S/4HANA–EWM interface around deliveries. On the EWM side, inbound processing uses inbound deliveries; outbound processing uses outbound delivery orders and outbound deliveries. EWM reports relevant changes and confirmations back so that SAP S/4HANA can continue with goods receipt, goods issue, billing, or other follow-on steps.
+
+    This is more precise than saying that EWM simply receives purchase orders or sales orders. Those documents can initiate the business process, but the warehouse execution boundary is normally expressed through the appropriate delivery or warehouse request.
+
+    One outbound example
+    Synthetic example. Suppose a sales process produces an outbound delivery for an EWM-managed location. The delivery-relevant data reaches EWM, where an outbound delivery order is generated as a warehouse request. EWM enriches that request with warehouse-processing data, such as warehouse process type and, where configured, wave assignment.
+
+    Warehouse tasks then describe the concrete work. Warehouse orders group suitable tasks into work packages for execution. After picking, packing, staging, loading, and goods issue steps occur as required by the process, EWM sends the relevant delivery confirmations back to SAP S/4HANA.
+
+    The important diagnostic question is therefore not just “Did the delivery reach EWM?” It is “How far did this document chain progress?” A matching delivery visible in EWM supports the handoff for that document; it does not prove that task creation or warehouse execution succeeded.
+
+    Embedded and decentralized integration are not the same boundary
+    With embedded EWM, EWM and the enterprise processes run in the same SAP S/4HANA system. With decentralized EWM based on SAP S/4HANA, the warehouse system is separate and integrates with a remote enterprise-management system.
+
+    For the decentralized system boundary, SAP documents asynchronous delivery communication using queued Remote Function Call (qRFC). Serialization matters because later messages can depend on earlier document state. This is why a queue problem can leave a perfectly valid business document waiting outside the warehouse process.
+
+    That technical point should not be copied mechanically into an embedded scenario. Embedded EWM removes the remote-system handoff, although the logical separation between delivery processing and warehouse execution remains.
+    In supported decentralized scenarios, SAP also permits direct creation of delivery documents while skipping request documents. Some processes still require those requests. Check the configured document flow before deciding that a missing request is an error.
+
+    Stock differences need a document history, not a slogan
+    It is tempting to say that one system “owns” stock and the other does not. That is too crude, especially when embedded and decentralized deployments are considered together. EWM represents stock with warehouse-level detail such as bins, handling units, stock attributes, and process status, while enterprise inventory processes maintain their own relevant inventory and accounting state.
+
+    When quantities appear inconsistent, first identify the business event that should have aligned the states. Was goods receipt confirmed? Was goods issue posted? Was a reversal sent? Is the discrepancy in total quantity, warehouse location, stock type, or document status? The answer determines whether the problem is warehouse execution, goods-movement follow-up, or communication.
+
+    A practical fault-isolation sequence
+    Start with the business document and move forward, rather than opening every technical monitor at once.
+
+      Confirm the relevant inbound or outbound delivery and the EWM-managed warehouse context.
+      Check whether the corresponding EWM delivery or warehouse request exists.
+      Check whether warehouse tasks were created. If not, inspect warehouse-process and stock-determination evidence around that request.
+      If tasks exist, determine whether execution stopped before confirmation, at a handling-unit or resource step, or at the goods-movement boundary.
+      For decentralized EWM, inspect the relevant outbound and inbound qRFC state when the document or confirmation is missing across systems.
+      Compare document status and quantities after the final successful step; do not infer the failing layer from the final stock number alone.
+
+
+    This sequence also prevents a common support mistake: repeatedly reprocessing an integration message before understanding whether the target document already exists or whether a later step is the real blocker.
+
+    Where TM changes the picture
+    Transportation Management can integrate with EWM through several patterns. Current SAP documentation includes freight-order-based integration and delivery/EWM-transportation-unit-based integration. In these scenarios, warehouse readiness, loading, and transport execution can influence each other. The exact document chain must therefore be identified before assuming that a warehouse delivery alone controls the process.
+
+    Source references
+
+      EWM communication with SAP S/4HANA
+      Generating an outbound delivery order
+      Decentralized EWM deployment scope
+      TM integration with EWM
+      Skipping request documents in decentralized EWM
+
+
+    Boundaries and non-goals
+    An AI agent reviewed the integration claims against the linked SAP documentation on 10 December 2026. The example is synthetic and no live SAP system was tested. This page explains the integration boundary and a diagnostic model. It does not prescribe warehouse configuration, queue repair steps, or transaction codes for every deployment. Those details must be verified for the actual SAP S/4HANA and EWM release and architecture.
+
+    This is not official SAP documentation and not a replacement for system-specific analysis.
+
+
+
+    Article details
+
+      ProcessInventory management
+      SAP areaMM / EWM / logistics
+
+
+
+
+
+    Related Atlas Pages
+
+      SAP EWM
+      SAP Goods Receipt Diagnostics
+      SAP MM Procurement Overview
+      SAP Stock Exists but Is Not Promisable
+
+==================================================
+
+PAGE: SAP IBP Integration Overview
+URL: https://dkharlanau.github.io/atlas/sap/sap-ibp-integration-overview/
+SECTION: sap
+DOMAIN: SAP operations
+TYPE: SAP concept
+SAP AREA: MM / IBP / supply chain planning
+BUSINESS PROCESS: Planning to procurement
+TAGS: sap-mm, integration, ibp, planning, supply-chain
+REVIEWED: 2026-12-10
+----------------------------------------
+Home
+    Knowledge Atlas
+    SAP
+    SAP IBP Integration Overview
+
+
+
+    Atlas SAP Note
+    SAP IBP integration overview
+    Choose the integration path from the planning area, data object, direction and configured technology.
+
+
+
+
+    The first question in an SAP IBP integration design is not “CPI or CIF?” It is what kind of planning data are we exchanging? SAP IBP supports several integration scenarios, and the right technical path depends on the planning model, source system, direction of transfer, and objects involved.
+
+    Time-series planning and order-based planning describe different planning needs and data structures. They do not map one-to-one to a single integration tool. SAP documents that an I_SAPIBP2-based planning area can support both time-series and order-based processes, with real-time integration (RTI), SAP Cloud Integration or a combination used for supported objects. For an I_SAPIBP2-based area whose business scope excludes the order-based planning application model, SAP says RTI for master and order integration is not enabled by default. Identify the actual planning area, scope and integration path before choosing a monitor.
+
+    Time-series integration moves planning data by period and level
+    Time-series planning works mainly with master data and key-figure values at configured planning levels and time buckets. Typical inbound data can include products, locations, historical demand, stock or other planning inputs. Outbound integration can return supported planning results for downstream use, but it should not be described as a universal conversion of every IBP result into a purchase requisition or another S/4HANA document.
+
+    For current SAP S/4HANA and SAP S/4HANA Cloud Private Edition integration, SAP documents the supply chain integration add-on together with SAP Cloud Integration for time-series-based planning areas. The integration uses Cloud Connector and SAP-delivered or reusable integration flows. SAP Cloud Integration for data services (CI-DS, historically also called CPI-DS) remains relevant for existing customers, but there is now an important licensing boundary: it is not available with SAP IBP licenses obtained after April 20, 2026. For licenses obtained after that date, SAP recommends SAP Cloud Integration, which is part of SAP Integration Suite and requires a separate license.
+
+    Order-based planning works with transactional objects
+    Order-based planning needs a more detailed picture. Individual sales orders, purchase orders, purchase requisitions, planned orders, production orders, deliveries, stocks, and related master data can participate in supported scenarios. SAP IBP real-time integration (RTI) uses Core Interface (CIF) functions to transfer supported master and transactional data from SAP ECC or SAP S/4HANA. SAP documents RTI for supported SAP7F and I_SAPIBP2 planning areas, including order-based and time-series-based processes.
+
+    This is why it is inaccurate to describe CIF only as an old APO integration mechanism. In current IBP RTI, the external system can use integration models to select data for initial transfer, and CIF is part of the documented transfer and reconciliation model. SAP also documents an OpenAPI path for order-based planning through the supply-chain integration add-on. Availability depends on the planning-area model, supported data objects and release, so verify the configured path instead of assigning one technology to every planning process.
+
+    Planning results and execution documents are not the same thing
+    An IBP plan describes what the business intends to supply, move, or confirm. SAP S/4HANA remains the execution system for the transactional documents that purchasing, production, sales, and logistics process. Some supported outbound scenarios can create or update executable objects, but the exact object behavior is scenario-specific.
+
+    For example, SAP documents a supported flow that transfers demand-forecasting results as planned independent requirements through the supply-chain integration add-on. For an actual incident, identify the planning object, the supported direction of transfer and the next execution step before concluding that an S/4HANA document should exist.
+
+    Master data is part of the integration contract
+    A planning result is meaningful only if both systems agree on the objects behind it. Product, location, product-location combinations, sources of supply, resources, calendars, and other master data may be required depending on the planning scenario. Order-based RTI, for example, transfers supported master and transactional objects through explicitly configured integration models and mappings.
+
+    This makes sequencing important. If transactional data reaches IBP without the master data needed to interpret it, the message may fail or the planning model may be incomplete. A support investigation should therefore verify both the business object and the master-data context rather than looking only at the last failed message.
+
+    Monitoring follows the integration path
+    There is no single IBP integration monitor that explains every failure. For SAP Cloud Integration flows, the message-processing and integration-flow logs are part of the technical path. For RTI, queue state and the IBP reconciliation tools matter because CIF-based transfer can leave objects missing or inconsistent between systems.
+
+    SAP provides the Data Comparison and Reconciliation for RTI app and related application jobs to compare supported objects between IBP and SAP ECC or SAP S/4HANA and correct inconsistencies. That is a stronger diagnostic model than treating a successful interface run as proof that the two systems contain the same planning state.
+
+    A practical way to trace an issue
+    Start with the planning area and the missing or incorrect object. Is the process time-series based or order based? Which system is the source of truth for this object? Which integration technology is configured for this planning area? Then trace one concrete product, location, order, or key-figure value across that path.
+
+    Synthetic example. If a forecast value is missing, the relevant evidence may be a time-series integration job and key-figure mapping. If a purchase requisition or planned order is inconsistent in order-based planning, the useful evidence may instead be the RTI integration model, queue state, object comparison, and reconciliation result. The symptom may be “planning is wrong” in both cases, but the technical investigation is different.
+
+    Source references
+
+      S/4HANA supply chain integration add-on
+      Data integration scenarios
+      Time-series integration configuration
+      Initial data transfer for RTI
+      Data comparison and reconciliation
+      Real-time integration with SAP ECC or SAP S/4HANA
+      I_SAPIBP2 planning area
+      Data services integration and license boundary
+
+
+    Verification limitations
+    Supported objects, integration technologies, planning-area models, and licensing conditions change over time. An AI agent reviewed the cited SAP documentation on 10 December 2026. The example is synthetic and no live SAP system was tested. Verify implementation details and contractual entitlements for the exact IBP release, S/4HANA release, planning area and license.
+
+
+
+    Article details
+
+      ProcessPlanning to procurement
+      SAP areaMM / IBP / supply chain planning
+
+
+
+
+
+    Related Atlas Pages
+
+      SAP IBP
+      SAP MM Procurement Overview
+      Supply Chain Domain
+      SAP Master Data Quality
+
+==================================================
+
+END OF MANIFEST — 60 verified pages included

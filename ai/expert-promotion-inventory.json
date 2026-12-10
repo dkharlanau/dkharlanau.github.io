@@ -4,8 +4,8 @@
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
     "enabled": 190,
-    "excluded": 83,
-    "deferred": 754
+    "excluded": 85,
+    "deferred": 752
   },
   "entries": [
     {
@@ -3756,13 +3756,13 @@
       "source_file": "atlas/sap/sap-ewm-integration-overview.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/sap/sap-ewm-integration-overview/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
       "title": "SAP EWM Integration Overview",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },
     {
       "source_file": "atlas/sap/sap-ewm.md",
@@ -3804,13 +3804,13 @@
       "source_file": "atlas/sap/sap-ibp-integration-overview.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/sap/sap-ibp-integration-overview/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
       "title": "SAP IBP Integration Overview",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },
     {
       "source_file": "atlas/sap/sap-ibp.md",

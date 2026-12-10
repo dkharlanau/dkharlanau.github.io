@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 273,
+  "count": 275,
   "collections": [
     "_blog",
     "atlas",
@@ -4912,6 +4912,44 @@
         "sap",
         "sap-ams",
         "configuration"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/sap/sap-ewm-integration-overview/",
+      "title": "SAP EWM Integration Overview",
+      "description": "Trace an SAP delivery into EWM, warehouse work and confirmation, and distinguish embedded from decentralized integration.",
+      "type": "atlas",
+      "section": "sap",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "last_modified_at": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap-mm",
+        "integration",
+        "ewm",
+        "logistics",
+        "warehouse"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/sap/sap-ibp-integration-overview/",
+      "title": "SAP IBP Integration Overview",
+      "description": "Trace SAP IBP integration by planning area, business object and configured path. Compare RTI, Cloud Integration and data services.",
+      "type": "atlas",
+      "section": "sap",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "last_modified_at": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap-mm",
+        "integration",
+        "ibp",
+        "planning",
+        "supply-chain"
       ]
     },
     {

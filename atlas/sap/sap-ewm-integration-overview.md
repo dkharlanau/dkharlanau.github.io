@@ -1,7 +1,8 @@
 ---
 layout: default
-title: "SAP EWM Integration Overview"
-description: "How SAP Extended Warehouse Management exchanges delivery and execution data with SAP S/4HANA, and how to reason about broken handoffs."
+title: SAP EWM Integration Overview
+description: Trace an SAP delivery into EWM, warehouse work and confirmation, and distinguish embedded from decentralized
+  integration.
 permalink: /atlas/sap/sap-ewm-integration-overview/
 atlas_section: sap
 domain: SAP operations
@@ -9,22 +10,40 @@ subdomain: Warehouse integration
 concept_type: SAP concept
 sap_area: MM / EWM / logistics
 business_process: Inventory management
-status: needs_verification
-verified: false
-last_reviewed: 2026-09-23
+status: reviewed
+verified: true
+last_reviewed: '2026-12-10'
 author: Dzmitryi Kharlanau
 tags:
-  - sap-mm
-  - integration
-  - ewm
-  - logistics
-  - warehouse
+- sap-mm
+- integration
+- ewm
+- logistics
+- warehouse
 related:
-  - /atlas/diagnostics/sap-goods-receipt-diagnostics/
-  - /atlas/sap/sap-mm-procurement-overview/
-  - /atlas/concepts/sap-stock-exists-not-promisable/
-robots: noindex,follow
-sitemap: false
+- /atlas/diagnostics/sap-goods-receipt-diagnostics/
+- /atlas/sap/sap-mm-procurement-overview/
+- /atlas/concepts/sap-stock-exists-not-promisable/
+robots: index,follow
+sitemap: true
+search_intent: How do I trace an SAP S/4HANA delivery into EWM and identify the failing integration boundary?
+level: 2
+last_modified_at: '2026-12-10'
+content_updated_at: '2026-12-10'
+review_method: agent_editorial_review
+expert_context:
+  enabled: false
+source_links:
+- title: EWM communication with SAP S/4HANA
+  url: https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/9832125c23154a179bfa1784cdc9577a/65cecb53ad377114e10000000a174cb4.html
+- title: Generating an outbound delivery order
+  url: https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/9832125c23154a179bfa1784cdc9577a/4faf5b22635e42f5e10000000a421937.html
+- title: Decentralized EWM deployment scope
+  url: https://help.sap.com/docs/s4hana-best-practices/administration-guide-to-implementation-of-sap-s-4hana-cloud-private-edition-2023-with-sap-best-practices/defining-scope-of-business-scenario-for-integrating-sap-s-4hana-with-decentralized-extended-warehouse-management-ewm-based-on-sap-s-4hana
+- title: TM integration with EWM
+  url: https://help.sap.com/docs/sap_s4hana_on-premise/e3dc5400c1cc41d1bc0ae0e7fd9aa5a2/bd1fbe54f20dc40ae10000000a441470.html
+- title: Skipping request documents in decentralized EWM
+  url: https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/9832125c23154a179bfa1784cdc9577a/51e2343f2e624dae9af82dfcc9ea34aa.html
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -52,11 +71,11 @@ sitemap: false
     <p>This is more precise than saying that EWM simply receives purchase orders or sales orders. Those documents can initiate the business process, but the warehouse execution boundary is normally expressed through the appropriate delivery or warehouse request.</p>
 
     <h2>One outbound example</h2>
-    <p>Suppose a sales process produces an outbound delivery for an EWM-managed location. The delivery-relevant data reaches EWM, where an <strong>outbound delivery order</strong> is generated as a warehouse request. EWM enriches that request with warehouse-processing data, such as warehouse process type and, where configured, wave assignment.</p>
+    <p><strong>Synthetic example.</strong> Suppose a sales process produces an outbound delivery for an EWM-managed location. The delivery-relevant data reaches EWM, where an <strong>outbound delivery order</strong> is generated as a warehouse request. EWM enriches that request with warehouse-processing data, such as warehouse process type and, where configured, wave assignment.</p>
 
     <p>Warehouse tasks then describe the concrete work. Warehouse orders group suitable tasks into work packages for execution. After picking, packing, staging, loading, and goods issue steps occur as required by the process, EWM sends the relevant delivery confirmations back to SAP S/4HANA.</p>
 
-    <p>The important diagnostic question is therefore not just “Did the delivery reach EWM?” It is “How far did this document chain progress?” A delivery visible in EWM proves the handoff happened; it does not prove that task creation or warehouse execution succeeded.</p>
+    <p>The important diagnostic question is therefore not just “Did the delivery reach EWM?” It is “How far did this document chain progress?” A matching delivery visible in EWM supports the handoff for that document; it does not prove that task creation or warehouse execution succeeded.</p>
 
     <h2>Embedded and decentralized integration are not the same boundary</h2>
     <p>With <strong>embedded EWM</strong>, EWM and the enterprise processes run in the same SAP S/4HANA system. With <strong>decentralized EWM based on SAP S/4HANA</strong>, the warehouse system is separate and integrates with a remote enterprise-management system.</p>
@@ -64,6 +83,7 @@ sitemap: false
     <p>For the decentralized system boundary, SAP documents asynchronous delivery communication using queued Remote Function Call (qRFC). Serialization matters because later messages can depend on earlier document state. This is why a queue problem can leave a perfectly valid business document waiting outside the warehouse process.</p>
 
     <p>That technical point should not be copied mechanically into an embedded scenario. Embedded EWM removes the remote-system handoff, although the logical separation between delivery processing and warehouse execution remains.</p>
+    <p>In supported decentralized scenarios, SAP also permits direct creation of delivery documents while skipping request documents. Some processes still require those requests. Check the configured document flow before deciding that a missing request is an error.</p>
 
     <h2>Stock differences need a document history, not a slogan</h2>
     <p>It is tempting to say that one system “owns” stock and the other does not. That is too crude, especially when embedded and decentralized deployments are considered together. EWM represents stock with warehouse-level detail such as bins, handling units, stock attributes, and process status, while enterprise inventory processes maintain their own relevant inventory and accounting state.</p>
@@ -88,14 +108,15 @@ sitemap: false
 
     <h2>Source references</h2>
     <ul>
-      <li>SAP Help Portal, <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/9832125c23154a179bfa1784cdc9577a/65cecb53ad377114e10000000a174cb4.html">Communication from EWM to SAP S/4HANA</a>, SAP S/4HANA 2025 FPS01.</li>
-      <li>SAP Help Portal, <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/9832125c23154a179bfa1784cdc9577a/4faf5b22635e42f5e10000000a421937.html">Generation of Warehouse Request of Outbound Delivery Order Type</a>, SAP S/4HANA 2025 FPS01.</li>
-      <li>SAP Help Portal, <a href="https://help.sap.com/docs/s4hana-best-practices/administration-guide-to-implementation-of-sap-s-4hana-cloud-private-edition-2023-with-sap-best-practices/defining-scope-of-business-scenario-for-integrating-sap-s-4hana-with-decentralized-extended-warehouse-management-ewm-based-on-sap-s-4hana">Decentralized EWM deployment scope</a>, SAP Best Practices administration guidance.</li>
-      <li>SAP Help Portal, <a href="https://help.sap.com/docs/sap_s4hana_on-premise/e3dc5400c1cc41d1bc0ae0e7fd9aa5a2/bd1fbe54f20dc40ae10000000a441470.html">Integration with Extended Warehouse Management</a>, Transportation Management, SAP S/4HANA 2025 FPS01.</li>
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/9832125c23154a179bfa1784cdc9577a/65cecb53ad377114e10000000a174cb4.html">EWM communication with SAP S/4HANA</a></li>
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/9832125c23154a179bfa1784cdc9577a/4faf5b22635e42f5e10000000a421937.html">Generating an outbound delivery order</a></li>
+      <li><a href="https://help.sap.com/docs/s4hana-best-practices/administration-guide-to-implementation-of-sap-s-4hana-cloud-private-edition-2023-with-sap-best-practices/defining-scope-of-business-scenario-for-integrating-sap-s-4hana-with-decentralized-extended-warehouse-management-ewm-based-on-sap-s-4hana">Decentralized EWM deployment scope</a></li>
+      <li><a href="https://help.sap.com/docs/sap_s4hana_on-premise/e3dc5400c1cc41d1bc0ae0e7fd9aa5a2/bd1fbe54f20dc40ae10000000a441470.html">TM integration with EWM</a></li>
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/9832125c23154a179bfa1784cdc9577a/51e2343f2e624dae9af82dfcc9ea34aa.html">Skipping request documents in decentralized EWM</a></li>
     </ul>
 
     <h2>Boundaries and non-goals</h2>
-    <p>This page explains the integration boundary and a durable diagnostic model. It does not prescribe warehouse configuration, queue repair steps, or transaction codes for every deployment. Those details must be verified for the actual SAP S/4HANA and EWM release and architecture.</p>
+    <p>An AI agent reviewed the integration claims against the linked SAP documentation on 10 December 2026. The example is synthetic and no live SAP system was tested. This page explains the integration boundary and a diagnostic model. It does not prescribe warehouse configuration, queue repair steps, or transaction codes for every deployment. Those details must be verified for the actual SAP S/4HANA and EWM release and architecture.</p>
 
     <p><em>This is not official SAP documentation and not a replacement for system-specific analysis.</em></p>
   </div>

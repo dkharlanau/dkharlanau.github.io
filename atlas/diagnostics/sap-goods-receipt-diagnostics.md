@@ -46,6 +46,7 @@ last_modified_at: 2026-12-03
 </header>
 
 <div class="note-body">
+  <p>When warehouse execution uses EWM, <a href="/atlas/sap/sap-ewm-integration-overview/">trace the delivery and warehouse confirmation</a>.</p>
   <h2>Begin with three versions of reality</h2>
   <p>For a goods-receipt incident, compare three things: what physically arrived, what the purchase order expects, and what SAP already posted. Most confusion starts when one of these is treated as the truth without checking the other two.</p>
     <p>For a PO with two partial receipts, compare the expected open quantity with its material documents and any cancellations before deciding whether another receipt is due. <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/9905622a5c1f49ba84e9076fc83a9c2c/a663bd534f22b44ce10000000a174cb4.html">Entering a Goods Receipt for a Purchase Order</a>.</p>

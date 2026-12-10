@@ -43,6 +43,7 @@ author: Dzmitryi Kharlanau
 </header>
 
 <div class="note-body">
+  <p>For planning data, see how <a href="/atlas/sap/sap-ibp-integration-overview/">IBP integration depends on the planning area and object</a>.</p>
   <h2>Bad data rarely stays inside the master record</h2>
   <p>A material can exist and still be unusable for a plant. A business partner can exist and still miss the role or organizational data needed for sales or procurement. A unit of measure can look harmless until an order, delivery, invoice, or interface tries to use it.</p>
     <p>Suppose the same delivery address appears on two records. Whether to merge them depends on the legal entity and sales relationship. Compare identifiers and partner functions before you mark a record as a duplicate.</p>
