@@ -306,6 +306,7 @@ source_links:
       <p class="research-canvas__eyebrow">SAP Integration Suite</p>
       <h2>Capabilities solve different parts of the integration problem.</h2>
       <p>We do not select “Integration Suite” as one large box. We select the capabilities that match the interaction, contract, and operating model.</p>
+      <p>For a product-level overview of runtime, API, event and migration choices, see <a href="/atlas/sap/sap-integration-suite/">SAP Integration Suite: Cloud Integration, APIs and events</a>.</p>
     </header>
     <div class="research-route-list">
       {% for item in topic.sap_integration_suite_capabilities %}

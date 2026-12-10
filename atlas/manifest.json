@@ -4,8 +4,8 @@
   "generated_at": "2026-12-10T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/atlas/manifest.json",
   "description": "Canonical manifest of reviewed, verified, indexable Atlas articles and their eligible public relationships.",
-  "count": 62,
-  "verified_count": 62,
+  "count": 63,
+  "verified_count": 63,
   "unverified_count": 0,
   "eligibility_policy": "verified=true; status=reviewed; indexable; sitemap-enabled",
   "sections": [
@@ -2977,7 +2977,9 @@
         "integration-health",
         "observability"
       ],
-      "related": []
+      "related": [
+        "https://dkharlanau.github.io/atlas/sap/sap-integration-suite/"
+      ]
     },
     {
       "title": "SAP Ariba Integration Context",
@@ -3001,6 +3003,7 @@
         "cloud"
       ],
       "related": [
+        "https://dkharlanau.github.io/atlas/sap/sap-integration-suite/",
         "https://dkharlanau.github.io/atlas/diagnostics/idoc-aif-integration-diagnostics/"
       ]
     },
@@ -3054,6 +3057,27 @@
       "related": [
         "https://dkharlanau.github.io/atlas/data-quality/sap-master-data-quality/"
       ]
+    },
+    {
+      "title": "SAP Integration Suite: Cloud Integration, APIs and Events",
+      "description": "Choose between Cloud Integration, API Management, event capabilities and B2B tooling, and understand the runtime and migration boundaries.",
+      "url": "https://dkharlanau.github.io/atlas/sap/sap-integration-suite/",
+      "atlas_section": "sap",
+      "domain": "SAP operations",
+      "subdomain": "Integration middleware",
+      "concept_type": "product",
+      "sap_area": "Integration Suite",
+      "business_process": "System integration",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap-integration-suite",
+        "middleware",
+        "integration"
+      ],
+      "related": []
     }
   ]
 }

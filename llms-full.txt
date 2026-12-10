@@ -6967,4 +6967,111 @@ Home
 
 ==================================================
 
-END OF MANIFEST — 62 verified pages included
+PAGE: SAP Integration Suite: Cloud Integration, APIs and Events
+URL: https://dkharlanau.github.io/atlas/sap/sap-integration-suite/
+SECTION: sap
+DOMAIN: SAP operations
+TYPE: product
+SAP AREA: Integration Suite
+BUSINESS PROCESS: System integration
+TAGS: sap-integration-suite, middleware, integration
+REVIEWED: 2026-12-10
+----------------------------------------
+Home
+    Knowledge Atlas
+    SAP
+    SAP Integration Suite
+
+
+
+    Atlas Product
+    SAP Integration Suite: Cloud Integration, APIs and events
+    SAP BTP integration capabilities for process integration, APIs, events, B2B exchange, and hybrid runtime needs.
+
+
+
+
+    SAP Integration Suite is SAP's modular integration platform on SAP BTP. The important point is that it is not one middleware runtime with several names. Its capabilities solve different integration problems: Cloud Integration processes messages, API Management governs APIs, event capabilities broker asynchronous communication, Integration Advisor and Trading Partner Management support B2B work, and other capabilities cover areas such as non-SAP connectivity, data spaces, migration assessment, and private runtime requirements.
+
+    A useful design starts with the interaction we need rather than with the product menu. Are we moving a message between two applications, exposing a stable API to many consumers, distributing an event without waiting for a response, or managing partner-specific B2B agreements? Those choices lead to different artifacts, runtime behavior, and operational evidence.
+
+    Which capability fits the task?
+    In a hypothetical customer-data integration, a CRM update needs a field mapping before S/4HANA receives it. Cloud Integration can run that message flow. If a partner application also needs a governed endpoint, API Management can apply access and traffic policies to an API; it does not replace the message mapping or the target system’s business validation. The two capabilities can be used together when the requirements call for both.
+
+    Cloud Integration processes message flows
+    Cloud Integration is the message-processing capability. An integration flow receives a message through a sender adapter, applies steps such as routing, mapping, transformation, or calls to other systems, and sends the result through one or more receiver adapters. SAP provides adapters for SAP and non-SAP protocols and applications, while message monitoring records how deployed flows behave at runtime.
+
+    For runtime investigation, see Cloud Integration monitoring and correlation.
+
+    The integration flow can decouple systems technically, but it does not remove the business contract between them. We still need to know which system owns each field, which identifier makes a message unique, whether the exchange is synchronous or asynchronous, what a retry is allowed to repeat, and how a failed message is reconciled with the business object.
+
+    API Management governs a consumer-facing API
+    API Management addresses a different boundary. It can place a managed API in front of an existing backend service or integration endpoint and apply policies for concerns such as authentication, authorization, traffic control, monitoring, and selected transformations. API products, subscriptions, analytics, and Developer Hub capabilities support the producer-consumer lifecycle around that endpoint.
+
+    This does not move the business operation into the gateway. A proxy can authenticate a caller and control traffic before forwarding the request, while the provider still owns the business semantics and the authorization required to execute the operation. Keeping that boundary clear makes it much easier to understand whether a failure belongs to the consumer, API policy, connectivity, integration logic, or backend application.
+
+    API Composition is a capability of API Management. It exposes a semantically connected business data graph that clients can query using OData V4 or GraphQL. That data-access model has a different purpose from placing policies around an existing provider API.
+
+    Events change the interaction model
+    For event-driven integration, SAP offers the Event Mesh capability and SAP Integration Suite, advanced event mesh. The latter requires its own subscription; availability depends on the service plan. Here a producer publishes an event and consumers react through brokered subscriptions instead of holding a synchronous request open for a response. This is useful when several consumers should react independently or when the producer should not know every downstream process.
+
+    The broker does not define the business meaning of the event for us. Event name, payload, versioning, delivery expectations, duplicate handling, ordering requirements, and consumer recovery still need explicit design. Those details matter more than whether the initial event left the source system successfully.
+
+    B2B integration has partner-specific design objects
+    B2B integration adds another layer of variability because the same business transaction can use different message standards, mappings, identifiers, certificates, and communication agreements for different partners. Integration Advisor supports interface and mapping design with artifacts such as Message Implementation Guidelines and Mapping Guidelines. Trading Partner Management keeps partner profiles and agreements that describe how a company exchanges B2B messages with each partner.
+
+    These capabilities complement Cloud Integration rather than replace it. The design-time artifacts and partner agreements help define the exchange; runtime integration content still has to receive, transform, route, send, and monitor the actual messages. This separation is important when troubleshooting: a mapping defect, an expired partner certificate, and a failed runtime delivery are three different problems even if they affect the same purchase order or invoice.
+
+    Specialized capabilities should stay specialized
+    Open Connectors provides prebuilt connectivity to supported non-SAP cloud applications. Data Space Integration is for offering, consuming, and maintaining assets in a data space. Prepackaged integration content can accelerate common scenarios. These capabilities can reduce implementation effort, but they do not remove the need to understand data ownership, security, retries, monitoring, or release dependencies in the target landscape.
+
+    The same rule applies to prebuilt integration packages: they are implementation assets, not proof that the local architecture is correct. Before adopting one, we still need to understand its message contract, dependencies, extension points, operational model, and what happens when either endpoint changes.
+
+    Cloud and edge are runtime choices
+    In the standard deployment model, integration content runs in SAP-managed cloud runtimes on SAP BTP. SAP also provides Edge Integration Cell as a hybrid runtime for supported integration flows and API artifacts in a customer-managed private landscape. SAP documents the model as cloud-based design and monitoring with execution in the customer's Kubernetes environment.
+
+    That is different from SAP Cloud Connector. Cloud Connector provides controlled connectivity from SAP BTP services to resources in a private network; it is not a private Integration Suite runtime. A standard cloud integration may use Cloud Connector for supported on-premise communication, while an Edge Integration Cell actually executes supported integration content inside the private landscape. The runtime choice therefore changes the operational boundary, not just the network route.
+
+    PI/PO migration is an assessment and redesign exercise
+    SAP provides Migration Assessment to analyze supported SAP Process Integration and SAP Process Orchestration scenarios, and Migration Tooling can convert supported objects through pattern-based migration into Integration Suite artifacts. Neither capability means that an entire PI/PO estate can be renamed and moved unchanged.
+
+    SAP documents assessment limits: custom adapter code and settings are not analyzed in detail, and BPM process internals and cross-interface dependencies require additional analysis. A sensible modernization therefore separates interfaces that can be migrated with limited change from interfaces that should be redesigned around APIs, events, B2B capabilities, or a different runtime model.
+
+    Source references
+
+      SAP Help Portal — Event Mesh Bridge Prerequisites.
+      SAP Help Portal — Integration Suite Feature Scope.
+      SAP Help Portal — What Is API Composition? and Connectivity Options.
+      SAP Help Portal — Known Limitations of Migration Assessment and What Is Migration Tooling?.
+      SAP Help Portal — SAP BTP Connectivity.
+      SAP Help Portal — SAP Integration Suite documentation and current capability scope.
+      SAP Help Portal — Deployment Options and Runtimes.
+      SAP Help Portal — API Composition OData V4 API.
+      SAP Help Portal — Migration Tooling.
+      SAP Help Portal — SAP BTP Connectivity documentation.
+
+
+    Verification limitations
+    An AI agent reviewed the claims against the linked SAP documentation on 10 December 2026. The customer-data example is hypothetical and no live SAP system was tested. SAP changes Integration Suite capabilities, service plans, regional availability, quotas, runtime profiles, and feature scope over time. Verify the exact service plan and runtime used in the target landscape before turning these architectural boundaries into a detailed solution design.
+
+
+
+    Article details
+
+      ProcessSystem integration
+      SAP areaIntegration Suite
+
+
+
+
+
+    Related pages
+
+      SAP Integration Landscape Map
+      SAP BTP
+      Business Events
+      IDoc
+
+==================================================
+
+END OF MANIFEST — 63 verified pages included
