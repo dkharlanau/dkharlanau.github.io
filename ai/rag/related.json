@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/rag/related.json",
   "description": "Static related-content graph for reviewed, verified, indexable Atlas pages. Generated from frontmatter 'related' fields for agent navigation and controlled RAG ingestion.",
   "eligibility_policy": "source and target are verified, reviewed, indexable, and sitemap-enabled",
-  "count": 217,
+  "count": 222,
   "broken_link_count": 0,
   "edges": [
     {
@@ -3770,6 +3770,57 @@
       "valid": true
     },
     {
+      "source_url": "https://dkharlanau.github.io/atlas/sap/idoc/",
+      "source_title": "SAP IDoc Explained: Structure, Message Types and Processing",
+      "source_section": "sap",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "idoc",
+        "edi",
+        "integration"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-idoc-status-diagnostics/",
+      "target_title": "SAP IDoc status codes 02, 03, 30, 51, 53, 56, 64, 68 and 75",
+      "target_file": "atlas/diagnostics/sap-idoc-status-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/sap/idoc/",
+      "source_title": "SAP IDoc Explained: Structure, Message Types and Processing",
+      "source_section": "sap",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "idoc",
+        "edi",
+        "integration"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-idoc-diagnostics/",
+      "target_title": "SAP IDoc Diagnostics",
+      "target_file": "atlas/diagnostics/sap-idoc-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/sap/idoc/",
+      "source_title": "SAP IDoc Explained: Structure, Message Types and Processing",
+      "source_section": "sap",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "idoc",
+        "edi",
+        "integration"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/rest-vs-odata-vs-soap-vs-idoc-vs-events/",
+      "target_title": "REST, OData, SOAP, IDoc and events in SAP integrations",
+      "target_file": "atlas/concepts/rest-vs-odata-vs-soap-vs-idoc-vs-events.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
       "source_url": "https://dkharlanau.github.io/atlas/sap/integration-monitoring/",
       "source_title": "SAP Cloud Integration Monitoring and Correlation",
       "source_section": "sap",
@@ -3783,6 +3834,23 @@
       "target_url": "https://dkharlanau.github.io/atlas/sap/sap-integration-suite/",
       "target_title": "SAP Integration Suite: Cloud Integration, APIs and Events",
       "target_file": "atlas/sap/sap-integration-suite.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/sap/integration-monitoring/",
+      "source_title": "SAP Cloud Integration Monitoring and Correlation",
+      "source_section": "sap",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "monitoring",
+        "integration-health",
+        "observability"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/sap/idoc/",
+      "target_title": "SAP IDoc Explained: Structure, Message Types and Processing",
+      "target_file": "atlas/sap/idoc.md",
       "relation_source": "frontmatter",
       "valid": true
     },
@@ -3912,6 +3980,23 @@
       "target_url": "https://dkharlanau.github.io/atlas/sap/business-events/",
       "target_title": "SAP Business Events: From Object Change to Consumer",
       "target_file": "atlas/sap/business-events.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/sap/sap-integration-suite/",
+      "source_title": "SAP Integration Suite: Cloud Integration, APIs and Events",
+      "source_section": "sap",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "sap-integration-suite",
+        "middleware",
+        "integration"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/sap/idoc/",
+      "target_title": "SAP IDoc Explained: Structure, Message Types and Processing",
+      "target_file": "atlas/sap/idoc.md",
       "relation_source": "frontmatter",
       "valid": true
     },

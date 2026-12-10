@@ -3847,6 +3847,9 @@ Home
 
     If the same status 51 error keeps returning, group it by message type and affected process before automating any recovery. A read-only check can collect this evidence while the recovery owner decides whether to reprocess the IDoc. Use the SAP support automation cost calculator to compare time saved on triage with setup, maintenance and exception review.
 
+
+  For message types, basic types and the role of status records, see SAP IDoc structure and processing.
+
 EXPERT CONTEXT:
 This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
 Professional website: https://dkharlanau.github.io/
@@ -7079,6 +7082,86 @@ Home
 
 ==================================================
 
+PAGE: SAP IDoc Explained: Structure, Message Types and Processing
+URL: https://dkharlanau.github.io/atlas/sap/idoc/
+SECTION: sap
+DOMAIN: SAP operations
+TYPE: integration
+SAP AREA: IDoc
+BUSINESS PROCESS: System integration
+TAGS: idoc, edi, integration
+REVIEWED: 2026-12-10
+----------------------------------------
+Home
+    Knowledge Atlas
+    SAP
+    IDoc
+
+
+
+    Atlas Integration
+    SAP IDoc explained: structure, message types and processing
+    A durable SAP message container for asynchronous application-to-application data exchange.
+
+
+
+
+    An IDoc, or Intermediate Document, is a structured SAP message used to move business data between application processes. The format is deliberately separate from the way the application stores the same data internally. That makes an IDoc useful as an interface contract: the sender prepares a message in a known structure, the receiver processes that structure, and both sides can track what happened to the message.
+    For an investigation, start with one message and the expected business result. Record the sender-side IDoc number, business reference and receiver; the receiver may use a different IDoc number.
+
+    Business meaning and technical structure are separate
+    Two terms are easy to mix up. The message type describes the business meaning of the exchange. The basic type describes the technical IDoc structure used to carry it. A basic type is built from segments, and each segment contains fields for part of the business data.
+
+    An individual IDoc is an instance of that structure. Its control record carries technical and routing information, its data records carry segment data, and SAP stores status information about processing. Status history belongs to the system recording it; SAP documents that status information is not forwarded as part of the IDoc data itself. Separate status processing may be used.
+
+    Outbound and inbound processing form two halves of the exchange
+    In outbound processing, an SAP application prepares the data, creates an IDoc, and dispatches it according to the configured distribution and partner settings. In inbound processing, the receiving SAP system stores the IDoc and then invokes application processing to turn the message into the corresponding business result.
+
+    This is normally an asynchronous model. The sending business process does not need to behave like a synchronous API call that waits for the remote application to complete all of its work. ALE uses this model for distribution between logical systems, while EDI scenarios use the IDoc interface as a boundary between SAP application data and messages exchanged with external partners or subsystems.
+
+    Configuration tells SAP where a message belongs
+    The structure alone is not enough. Partner profiles describe how a particular sender or receiver participates in the exchange. Ports describe the communication endpoint or medium. Distribution settings and, in ALE scenarios, message types and filters determine which data should be sent to which logical system.
+
+    That is why an apparently simple question such as “Why was no IDoc created?” can belong to several layers. The application may not have triggered the interface, the distribution rule may not select the receiver, or the outbound configuration may be incomplete. Once the IDoc exists, a different set of questions starts: was it dispatched, received, and posted successfully?
+
+    Status history is part of the interface, not an afterthought
+    IDoc processing records technical and application progress as statuses. A status should therefore be read in context rather than memorized as a universal error code list. Some statuses describe outbound processing, others inbound processing, and the useful next step depends on where the message currently is in the flow.
+
+    For support work, connect evidence from each system rather than assuming the sender sees every downstream step. In SAP's documented example, outbound status 03 means the data was passed to the port; an IDoc may still be absent from the receiving system. Receiver evidence is needed to establish whether application processing occurred. Reprocessing should follow that diagnosis; repeatedly restarting a failed IDoc without understanding the failed layer can reproduce the same error.
+
+    IDoc still has a clear place beside APIs and events
+    IDoc is not a lower layer underneath OData, SOAP, or business events, and those technologies do not automatically replace it. They are different interface styles. IDocs remain relevant where an established SAP business interface, asynchronous distribution, EDI exchange, or durable message-level processing fits the process. A new integration should choose its interface deliberately rather than treating age alone as an architectural decision.
+
+    Source references
+
+      SAP Help Portal — IDoc Structure.
+      SAP Help Portal — Structure of the Control Record.
+      SAP Support — Outbound data flow in ALE.
+      SAP Help Portal — Troubleshooting PEO-ERP integration.
+
+
+    Scope and verification limitations
+    An AI agent reviewed this page against the linked sources on 10 December 2026; no live SAP system was tested. Exact message types, basic types, ports, triggering mechanisms, middleware paths, and reprocessing procedures depend on the business interface and SAP release. This page explains the durable IDoc model rather than a configuration recipe for one scenario.
+
+
+
+    Article details
+
+      ProcessSystem integration
+      SAP areaIDoc
+
+
+
+
+
+    Related pages
+
+      IDoc status diagnostics — interpret statuses and choose a next check.
+      IDoc diagnostics — trace a specific message through processing.
+      REST, OData, SOAP, IDocs and events — compare interface roles.
+
+==================================================
+
 PAGE: SAP Cloud Integration Monitoring and Correlation
 URL: https://dkharlanau.github.io/atlas/sap/integration-monitoring/
 SECTION: sap
@@ -7589,4 +7672,4 @@ Home
 
 ==================================================
 
-END OF MANIFEST — 69 verified pages included
+END OF MANIFEST — 70 verified pages included

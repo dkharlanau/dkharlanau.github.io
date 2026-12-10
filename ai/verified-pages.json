@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 285,
+  "count": 286,
   "collections": [
     "_blog",
     "agent-tools",
@@ -5036,6 +5036,23 @@
         "cloud-connector",
         "hybrid-cloud",
         "btp"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/sap/idoc/",
+      "title": "SAP IDoc Explained: Structure, Message Types and Processing",
+      "description": "SAP IDoc explained: message types, basic types, segments, inbound and outbound processing, status history, and ALE/EDI use.",
+      "type": "atlas",
+      "section": "sap",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "last_modified_at": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "idoc",
+        "edi",
+        "integration"
       ]
     },
     {

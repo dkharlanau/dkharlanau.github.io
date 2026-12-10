@@ -4,8 +4,8 @@
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
     "enabled": 190,
-    "excluded": 95,
-    "deferred": 742
+    "excluded": 96,
+    "deferred": 741
   },
   "entries": [
     {
@@ -3456,13 +3456,13 @@
       "source_file": "atlas/sap/idoc.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/sap/idoc/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
-      "title": "IDoc",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "SAP IDoc Explained: Structure, Message Types and Processing",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },
     {
       "source_file": "atlas/sap/incident-triage.md",

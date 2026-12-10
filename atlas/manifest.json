@@ -4,8 +4,8 @@
   "generated_at": "2026-12-10T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/atlas/manifest.json",
   "description": "Canonical manifest of reviewed, verified, indexable Atlas articles and their eligible public relationships.",
-  "count": 69,
-  "verified_count": 69,
+  "count": 70,
+  "verified_count": 70,
   "unverified_count": 0,
   "eligibility_policy": "verified=true; status=reviewed; indexable; sitemap-enabled",
   "sections": [
@@ -3116,6 +3116,31 @@
       ]
     },
     {
+      "title": "SAP IDoc Explained: Structure, Message Types and Processing",
+      "description": "SAP IDoc explained: message types, basic types, segments, inbound and outbound processing, status history, and ALE/EDI use.",
+      "url": "https://dkharlanau.github.io/atlas/sap/idoc/",
+      "atlas_section": "sap",
+      "domain": "SAP operations",
+      "subdomain": "Document integration",
+      "concept_type": "integration",
+      "sap_area": "IDoc",
+      "business_process": "System integration",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "idoc",
+        "edi",
+        "integration"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-idoc-status-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-idoc-diagnostics/",
+        "https://dkharlanau.github.io/atlas/concepts/rest-vs-odata-vs-soap-vs-idoc-vs-events/"
+      ]
+    },
+    {
       "title": "SAP Cloud Integration Monitoring and Correlation",
       "description": "Find the right message processing log, correlate supported handoffs and interpret Cloud Integration and Cloud ALM monitoring evidence.",
       "url": "https://dkharlanau.github.io/atlas/sap/integration-monitoring/",
@@ -3136,6 +3161,7 @@
       ],
       "related": [
         "https://dkharlanau.github.io/atlas/sap/sap-integration-suite/",
+        "https://dkharlanau.github.io/atlas/sap/idoc/",
         "https://dkharlanau.github.io/atlas/sap/business-events/"
       ]
     },
@@ -3237,6 +3263,7 @@
       ],
       "related": [
         "https://dkharlanau.github.io/atlas/sap/business-events/",
+        "https://dkharlanau.github.io/atlas/sap/idoc/",
         "https://dkharlanau.github.io/atlas/concepts/event-contracts/",
         "https://dkharlanau.github.io/atlas/concepts/idempotency/"
       ]
