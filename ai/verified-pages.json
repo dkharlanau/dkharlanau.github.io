@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 266,
+  "count": 268,
   "collections": [
     "_blog",
     "atlas",
@@ -5914,6 +5914,42 @@
         "cta_copy": "Related personal-lab material covers architecture boundaries, decision trade-offs, clean-core choices, and transformation practice.",
         "placement": "layout"
       }
+    },
+    {
+      "url": "https://dkharlanau.github.io/scenarios/invoice-verification-three-way-match-delays/",
+      "title": "SAP invoice blocked for payment: PO, receipt and invoice checks",
+      "description": "Trace a blocked supplier invoice through its purchase order, goods receipts, variance and payment block before deciding on release.",
+      "type": "scenarios",
+      "section": "invoice-verification-three-way-match-delays.md",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "last_modified_at": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "procure-to-pay",
+        "sap-mm",
+        "invoice-verification",
+        "diagnostics"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/scenarios/pricing-account-determination-billing-failures/",
+      "title": "SAP billing error: pricing or account determination?",
+      "description": "Separate a missing pricing condition from a billing document that cannot transfer to accounting. Follow the evidence before changing configuration.",
+      "type": "scenarios",
+      "section": "pricing-account-determination-billing-failures.md",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "last_modified_at": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "order-to-cash",
+        "sap-sd",
+        "pricing",
+        "billing"
+      ]
     },
     {
       "url": "https://dkharlanau.github.io/scenarios/sap-support-costs-growing-without-ticket-growth/",

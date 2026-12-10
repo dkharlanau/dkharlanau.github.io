@@ -312,3 +312,10 @@ def test_llms_records_do_not_confuse_a_title_prefix_with_an_excluded_page():
     # Even identical titles must leave the second URL detectable as a leak.
     text += f"PAGE: SAP MDG to S/4HANA\nURL: {draft}\n"
     assert gen._llms_page_urls(text) == {guide, draft}
+
+
+def test_reviewed_page_can_disable_automatic_expert_context():
+    fm = {"status": "reviewed", "verified": True, "robots": "index,follow", "sitemap": True, "expert_context": {"enabled": False}}
+    assert gen.build_expert_context("scenarios/example.md", fm, {}) is None
+    fm.pop("expert_context")
+    assert gen.build_expert_context("scenarios/example.md", fm, {}) is not None

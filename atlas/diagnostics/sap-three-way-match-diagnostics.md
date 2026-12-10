@@ -49,6 +49,7 @@ last_modified_at: 2026-12-03
   </header>
 
   <div class="note-body">
+    <p>For a worked ownership handoff, see the <a href="/scenarios/invoice-verification-three-way-match-delays/">blocked invoice scenario</a>.</p>
     <h2>Core idea</h2>
     <p>Three-way match in SAP compares purchase order (PO) quantities and prices against goods receipt (GR) and supplier invoice. When any leg differs, the invoice blocks or posts with a variance. The goal is to find which leg is wrong, not just clear the block.</p>
     <p>Suppose the PO is for ten cases, the receipt is for eighty pieces and the invoice is for ten cases. Establish the order-unit conversion before comparing quantities and prices across the three records. <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/af9ef57f504840d2b81be8667206d485/a97eb65334e6b54ce10000000a174cb4.html">Goods-Receipt-Based Invoice Verification</a>.</p>

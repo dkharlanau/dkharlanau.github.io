@@ -4,8 +4,8 @@
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
     "enabled": 190,
-    "excluded": 76,
-    "deferred": 761
+    "excluded": 78,
+    "deferred": 759
   },
   "entries": [
     {
@@ -10164,13 +10164,13 @@
       "source_file": "scenarios/invoice-verification-three-way-match-delays.md",
       "content_type": "scenarios",
       "canonical_url": "https://dkharlanau.github.io/scenarios/invoice-verification-three-way-match-delays/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
-      "title": "Why invoice verification delays increase procurement support cost",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "SAP invoice blocked for payment: PO, receipt and invoice checks",
+      "expert_domain": "sap-master-data",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },
     {
       "source_file": "scenarios/master-data-issues-blocking-sales-orders.md",
@@ -10200,13 +10200,13 @@
       "source_file": "scenarios/pricing-account-determination-billing-failures.md",
       "content_type": "scenarios",
       "canonical_url": "https://dkharlanau.github.io/scenarios/pricing-account-determination-billing-failures/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
-      "title": "Why pricing and account determination errors cause billing failures",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "SAP billing error: pricing or account determination?",
+      "expert_domain": "sap-process-operations",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },
     {
       "source_file": "scenarios/repeated-sap-ams-incidents-knowledge-loss.md",

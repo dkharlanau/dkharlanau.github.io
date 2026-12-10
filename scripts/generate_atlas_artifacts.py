@@ -791,6 +791,8 @@ def _expert_candidate(rel_path, fm):
     """Return whether a reviewed page is substantial enough for contextual promotion."""
     if not _is_retrieval_eligible(fm):
         return False
+    if (fm.get("expert_context") or {}).get("enabled") is False:
+        return False
     if rel_path.startswith("atlas/"):
         return not rel_path.endswith("/index.md")
     if rel_path.startswith("skill-hub/"):
