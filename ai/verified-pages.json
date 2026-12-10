@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 288,
+  "count": 289,
   "collections": [
     "_blog",
     "_glossary",
@@ -6273,6 +6273,24 @@
         "procure-to-pay",
         "sap-mm",
         "invoice-verification",
+        "diagnostics"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/scenarios/master-data-issues-blocking-sales-orders/",
+      "title": "SAP Customer Exists but Sales Order Fails in One Sales Area",
+      "description": "Investigate a customer that works in one sales area but cannot be used in another, using document messages and master data.",
+      "type": "scenarios",
+      "section": "master-data-issues-blocking-sales-orders.md",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "last_modified_at": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "master-data",
+        "order-to-cash",
+        "sap-sd",
         "diagnostics"
       ]
     },

@@ -7,13 +7,13 @@
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
     "markdown_pages": 1067,
-    "indexable_pages": 502,
-    "reviewed_retrieval_pages": 288,
+    "indexable_pages": 503,
+    "reviewed_retrieval_pages": 289,
     "routing_pages": 7,
-    "ready_pages": 495,
+    "ready_pages": 496,
     "needs_metadata": 1,
     "needs_depth": 6,
-    "deferred_pages": 565
+    "deferred_pages": 564
   },
   "clusters": [
     {
@@ -57,9 +57,9 @@
       "id": "sap-ams",
       "label": "SAP AMS and operations",
       "page_count": 203,
-      "indexable_count": 125,
-      "retrieval_count": 69,
-      "ready_count": 125,
+      "indexable_count": 126,
+      "retrieval_count": 70,
+      "ready_count": 126,
       "urls": [
         "https://dkharlanau.github.io/blog/15-sap-ams-tasks-that-should-be-automated-and-10-that-should-not/",
         "https://dkharlanau.github.io/blog/clean-core-does-not-mean-zero-complexity-in-sap-operations/",
@@ -531,9 +531,9 @@
       "id": "sap-master-data",
       "label": "SAP master data and governance",
       "page_count": 129,
-      "indexable_count": 57,
-      "retrieval_count": 41,
-      "ready_count": 55,
+      "indexable_count": 58,
+      "retrieval_count": 42,
+      "ready_count": 56,
       "urls": [
         "https://dkharlanau.github.io/blog/how-to-automate-sap-master-data-exception-handling-without-automating/",
         "https://dkharlanau.github.io/blog/how-to-build-ai-workflows-around-sap-without-creating-a-second/",
@@ -668,9 +668,9 @@
       "id": "sap-process-operations",
       "label": "SAP process and logistics operations",
       "page_count": 143,
-      "indexable_count": 50,
-      "retrieval_count": 40,
-      "ready_count": 46,
+      "indexable_count": 51,
+      "retrieval_count": 41,
+      "ready_count": 47,
       "urls": [
         "https://dkharlanau.github.io/blog/how-to-reduce-logistics-costs-in-sap-without-moving-the-problem/",
         "https://dkharlanau.github.io/blog/how-to-reduce-transportation-costs-without-destroying-delivery/",
@@ -1652,9 +1652,9 @@
       "id": "scenarios",
       "label": "Business scenarios",
       "page_count": 16,
-      "indexable_count": 7,
-      "retrieval_count": 7,
-      "ready_count": 7,
+      "indexable_count": 8,
+      "retrieval_count": 8,
+      "ready_count": 8,
       "urls": [
         "https://dkharlanau.github.io/scenarios/ai-pilots-for-sap-support-fail-before-value/",
         "https://dkharlanau.github.io/scenarios/ai-ready-support-knowledge-layer-sap-ams/",
@@ -13251,7 +13251,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 5131,
+        "body_characters": 5235,
         "heading_count": 11,
         "headings": [
           "Core idea",
@@ -13266,7 +13266,7 @@
           "Boundaries and non-goals",
           "Related Atlas Pages"
         ],
-        "internal_link_count": 6,
+        "internal_link_count": 7,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -45198,8 +45198,8 @@
     {
       "source_file": "scenarios/master-data-issues-blocking-sales-orders.md",
       "canonical_url": "https://dkharlanau.github.io/scenarios/master-data-issues-blocking-sales-orders/",
-      "title": "Why customer master data issues block sales orders",
-      "description": "A customer can order in one sales area and fail in another. Use the document message and partner data to find which sales-area record is missing or incomplete.",
+      "title": "SAP Customer Exists but Sales Order Fails in One Sales Area",
+      "description": "Investigate a customer that works in one sales area but cannot be used in another, using document messages and master data.",
       "content_type": "scenarios",
       "section": "master-data-issues-blocking-sales-orders.md",
       "clusters": [
@@ -45216,44 +45216,34 @@
         "diagnostics"
       ],
       "related_urls": [
-        "/atlas/diagnostics/sap-sales-order-block-diagnosis/",
-        "/atlas/diagnostics/sap-customer-master-replication-diagnostics/",
-        "/atlas/diagnostics/sap-incompletion-procedure-diagnostics/",
         "/atlas/data-quality/sap-master-data-quality/",
-        "/atlas/concepts/order-to-cash/"
+        "/atlas/diagnostics/sap-customer-master-replication-diagnostics/",
+        "/atlas/glossary/business-partner/"
       ],
       "permalink": "/scenarios/master-data-issues-blocking-sales-orders/",
-      "status": "needs_verification",
-      "verified": false,
-      "sitemap": false,
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
       "readiness": {
         "title_present": true,
         "description_present": true,
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6881,
-        "heading_count": 13,
+        "body_characters": 3592,
+        "heading_count": 5,
         "headings": [
-          "Start with the failing order",
-          "Process context",
-          "Typical symptoms",
-          "SAP touchpoints",
-          "Master data / configuration / integration touchpoints",
-          "Cost drivers",
-          "Root cause patterns",
-          "Diagnostic workflow",
-          "Solution patterns",
-          "AI / automation / workflow opportunity",
-          "Related Atlas pages",
-          "Public references",
-          "Verification status and limitations"
+          "Why an order can be blocked",
+          "A hypothetical comparison",
+          "Order-to-cash process and integration context",
+          "Correction approach: check before changing data",
+          "Sources and limitations"
         ],
-        "internal_link_count": 6,
-        "decision": "deferred",
-        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
-        "indexable": false,
-        "reviewed_retrieval_eligible": false,
+        "internal_link_count": 4,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
         "routing_eligible": false
       }
     },

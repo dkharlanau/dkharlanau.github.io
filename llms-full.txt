@@ -3250,6 +3250,10 @@ Home
       SAP Key Mapping Diagnostics
       SAP Master Data Quality
 
+
+
+  For a customer that works in one sales area but not another, see customer sales-area checks.
+
 EXPERT CONTEXT:
 This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with Business Partner, customer and supplier data, replication diagnostics, and master-data governance. This guide focuses on the evidence needed to separate data, mapping, and ownership problems.
 Professional website: https://dkharlanau.github.io/
