@@ -442,6 +442,11 @@ related:
       <p>Find why a document output was not created, not sent, or sent to the wrong recipient.</p>
       <span class="link-arrow">Read diagnostic</span>
     </a>
+    <a class="atlas-card" href="/atlas/diagnostics/sap-middleware-ownership-diagnostics/">
+      <h2>Find the failed integration handoff</h2>
+      <p>Trace one message across the sender, middleware and SAP receiver before routing the investigation.</p>
+      <span class="link-arrow">Read diagnostic</span>
+    </a>
     <a class="atlas-card" href="/atlas/diagnostics/sap-integration-error-handling-diagnostics/">
       <h2>SAP Integration Error Handling Diagnostics</h2>
       <p>Classify integration errors, decide retry versus escalation, and prevent recurrence.</p>

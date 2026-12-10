@@ -3278,6 +3278,7 @@ Home
 
 
 
+    For cross-team coordination after an IDoc failure, see who owns an SAP integration incident.
 
     How to check an IDoc status in SAP
     In WE02 or WE05, enter the IDoc number or narrow the selection by partner, message type and time. Open the control record and check the direction. 1 is outbound and 2 is inbound. Expand the status records and read the full message for the first error as well as the latest status.
@@ -3691,6 +3692,7 @@ Home
 
 
 
+    When the last confirmed handoff is unclear, trace the sender, runtime and receiver evidence. Before a resend, use the retry decision guide.
     Ask the sender for one example, the intended receiver and the time including the time zone. Then ask what “sent” means in this case. A saved order, an outbound message number and a reply from the receiver give you three different places to start.
     Choose by the record in front of you
     What you haveFirst checkWhat to take to the next team
@@ -3728,6 +3730,160 @@ Related evidence:
 - https://dkharlanau.github.io/atlas/diagnostics/idoc-aif-integration-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-soap-diagnostics/
+
+==================================================
+
+PAGE: SAP Integration Error Handling Diagnostics
+URL: https://dkharlanau.github.io/atlas/diagnostics/sap-integration-error-handling-diagnostics/
+SECTION: diagnostics
+DOMAIN: SAP AMS
+TYPE: diagnostic guide
+SAP AREA: Integration / error management
+BUSINESS PROCESS: Integration
+TAGS: integration, sap-ale, diagnostics, error-handling
+REVIEWED: 2026-12-10
+----------------------------------------
+Home
+    Knowledge Atlas
+    Diagnostics
+    SAP Integration Error Handling Diagnostics
+
+
+
+    Atlas Diagnostic
+    SAP integration error handling diagnostics
+    Find the uncertain checkpoint, test the recovery gates, and verify one intended business outcome.
+
+
+
+
+    Core idea
+    An error status proves that one checkpoint did not complete as expected. It does not always prove whether the receiver changed business data. A timeout can occur before delivery, during processing, or after the receiver committed a result but before the acknowledgement returned. Therefore, the support decision is not simply “transient or permanent?” It is: what happened, what remains uncertain, and which action preserves the business outcome?
+    Classify the observation, locate the first failed or unproven checkpoint, determine the current receiver-side outcome, and test the recovery gates. Retry only when the cause is removed or bounded, duplicate effects are controlled, ordering is preserved, and an owner can verify the result.
+
+
+
+    Five gates before retry
+
+
+        GateEvidence questionUnsafe assumption
+
+
+        OutcomeDid the receiver create, update, reject, or partially apply the business object?“Failed” means nothing happened downstream.
+        CauseIs the failing condition removed, or is the next attempt deliberately testing a bounded transient condition?A later retry will behave differently without any changed evidence.
+        Duplicate controlCan the receiver or integration design recognize the same business operation or message?The same payload is automatically safe to execute twice.
+        OrderingAre earlier, later, or dependent messages waiting, and must their sequence be preserved?One message can be replayed independently.
+        Ownership and verificationWho is allowed to recover it, and which technical and business checks close the action?A successful retry status completes the incident.
+
+
+
+    Error observations are hypotheses
+
+
+        ObservationPossible interpretationEvidence needed next
+
+
+        Connection error or timeoutThe target was unavailable, the response was lost, or processing exceeded a limit.Destination and runtime evidence plus a receiver-side search by business or idempotency key.
+        Application validation errorPayload, master data, process state, or a business rule rejected the operation.Full error detail, affected field or object, successful comparison, and the responsible data owner.
+        Mapping or configuration errorThe deployed route, partner, destination, credential, schema, or transformation does not match the contract.Active configuration, deployment history, runtime trace, and a known-good message through the same path.
+        Blocked queue or aged intermediate stateOne failing unit, deliberate stop, dependency, scheduler condition, or capacity constraint is delaying progress.First blocker, queue history, sequence, scheduler state, oldest age, depth, and throughput trend.
+        Repeated volume-related failureCapacity, throttling, payload size, batch design, or downstream service limits may be involved.Time-series volume, latency, failure rate, payload profile, resource evidence, and documented limits.
+
+
+
+    Where to check in SAP
+
+      SM58 — tRFC units and recorded error context; inspect the destination and receiver outcome before manual execution.
+      SMQ1 / SMQ2 — qRFC outbound and inbound queues, including the first blocking unit and the sequence behind it.
+      WE02 / WE05 — IDoc control data, direction, status history, timestamps, and application messages.
+      Middleware runtime monitor — the actual PI/PO, SAP Integration Suite, or other configured runtime record and correlation identifiers.
+      Receiver application — business object, application status, duplicate key, and expected-versus-actual result.
+      SM37 — relevant scheduled job status and job log where background processing is part of the path.
+      SLG1 — a relevant application log only where the process writes one; select the correct object, subobject, time window, and business reference.
+
+
+    Key tables / transactions / objects
+
+      EDIDC / EDIDS — IDoc control and status.
+      ARFCSDATA / ARFCSSTATE — tRFC data and status.
+      TRFCQOUT / TRFCQIN — qRFC queue tables.
+
+
+    Diagnostic workflow
+
+      Record the source and receiver system and client, interface path, direction, message or correlation ID, business key, timestamps with time zone, complete error text, and first observed impact.
+      Map the actual checkpoints from source trigger through transport and middleware to receiver processing and the expected business object.
+      Find the first failed or unproven checkpoint. Keep a technical error, a missing acknowledgement, and a missing business result as separate observations.
+      Search the receiver using the documented business key, external reference, or idempotency key. Determine whether the operation was not applied, fully applied, rejected, or left in an uncertain or partial state.
+      Compare affected and successful messages from the same path. Test scope by partner, payload, destination, deployment, time window, queue, and volume.
+      Identify the cause and the evidence that it has changed. Availability now is useful evidence, but it does not resolve duplicate or ordering risk.
+      Evaluate the five retry gates. If any gate is unproven, choose investigation, reconciliation, correction, or escalation before replay.
+      Execute the authorized recovery on a bounded scope, retain the original identifiers, and verify both the technical checkpoint and the intended business outcome.
+
+
+    Choose the intervention from the evidence
+
+
+        Evidence stateNext actionClosure evidence
+
+
+        Receiver outcome is uncertainReconcile by business key and timestamp before any resend.Existing object found, confirmed absent, or explicitly classified as partial.
+        Data or business rule rejected the operationCorrect the owned data or process state, then reprocess the bounded message if the gates pass.Correction reference, successful processing, and expected object state.
+        Route or configuration is wrongUse the governed configuration-change path; test with controlled evidence.Approved change, deployed version, trace through each checkpoint, and business result.
+        Temporary connectivity failed before a proven receiver commitUse the designed retry mechanism when duplicate control, ordering, and ownership are established.Original message correlated to one intended receiver outcome.
+        Queue sequence is blockedResolve the first blocker and preserve the required order; avoid selecting a convenient later unit in isolation.Queue progression, no unintended duplicate, and dependent outcomes verified.
+
+
+
+    Interview exercise: failed after the call
+    Synthetic example. An integration flow sends a create-order request. The runtime reports a timeout after 30 seconds and offers a retry. The receiver has not yet been searched by the external order reference. A dependent update message is waiting behind the create request.
+
+      State what the timeout proves and what it leaves uncertain.
+      Name the evidence required before retrying the create request.
+      Explain how duplicate handling and ordering change the decision.
+      Define the technical and business evidence that would close the incident.
+
+
+      Review the retry decision
+      The timeout proves that the caller did not receive the expected response within the limit. It does not prove that the receiver failed to create the order. First search the receiver with the stable external reference or documented idempotency key and correlate timestamps and message identifiers. If an order exists, reconcile its state and do not create it again. If it is absent, establish whether the receiver or integration design can suppress a duplicate and whether the original request could still complete.
+      The waiting update makes sequence part of the recovery decision: it may depend on the created order and must not overtake it. Close the incident only when one intended order exists in the required state, the dependent update is correctly applied or deliberately held, and the original and recovered technical records are linked in the support evidence.
+
+
+    When several teams disagree about the last confirmed checkpoint, use the handoff guide to build a shared timeline before choosing a recovery action.
+    Support takeaway
+    A useful handover states the failed or uncertain checkpoint, the receiver-side outcome, the suspected cause and supporting evidence, duplicate and ordering controls, affected scope, business impact, recovery owner, and verification plan. “Network error — please retry” is an observation and an action request, not yet a safe diagnosis.
+
+    Source checks
+
+      SAP Cloud Integration: Quality of Service — end-to-end delivery depends on the protocols and capabilities of sender and receiver; duplicate effects require receiver-side idempotency.
+      SAP Cloud Integration: Define Idempotent Process Call — duplicate detection has explicit scope and limitations, especially when acknowledgement is uncertain.
+      SAP Cloud Integration: Apply the Retry Pattern — retry mechanisms are designed for anticipated temporary failures and depend on the integration pattern.
+      SAP NetWeaver: Set Up Monitoring of qRFC Calls — qRFC monitoring reflects application-specific queues and chronological processing.
+      SAP: IDoc and RFC connection troubleshooting — inspect the affected RFC destination before manually reprocessing a failed tRFC unit.
+
+    An AI agent reviewed the cited SAP documentation and the recovery guidance on 10 December 2026. The case is synthetic; no live SAP system was tested. Exact monitors, transaction availability, quality-of-service behavior, and recovery functions depend on the configured products, protocols, release, and interface design.
+
+    Boundaries and non-goals
+    This page is a diagnostic and interview-practice frame, not a configuration recipe. It does not claim that every interface uses the same retry mechanism, duplicate store, queue, monitor, or transaction. Confirm the actual message contract, quality of service, receiver behavior, authorizations, and release-specific documentation before changing configuration or replaying production data.
+
+    This is not official SAP documentation and not a replacement for system-specific analysis.
+
+
+
+    Article details
+
+      ProcessIntegration
+      SAP areaIntegration / error management
+
+
+
+
+
+    Related Atlas Pages
+
+      Idoc Aif Integration Diagnostics
+      SAP Idoc Status Diagnostics
+      SAP Interface Monitoring Diagnostics
 
 ==================================================
 
@@ -4353,6 +4509,32 @@ Related evidence:
 - https://dkharlanau.github.io/atlas/diagnostics/sap-soap-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-cvi-synchronization-diagnostics/
 - https://dkharlanau.github.io/atlas/data-quality/master-data-governance-failure-modes/
+
+==================================================
+
+PAGE: SAP middleware incident: find the failed handoff
+URL: https://dkharlanau.github.io/atlas/diagnostics/sap-middleware-ownership-diagnostics/
+SECTION: diagnostics
+DOMAIN: SAP AMS
+TYPE: diagnostic guide
+SAP AREA: SAP integration
+BUSINESS PROCESS: Cross-system integration
+TAGS: sap-ams, integration, middleware, ownership, diagnostics
+REVIEWED: 2026-12-10
+----------------------------------------
+HomeKnowledge AtlasDiagnosticsSAP middleware incident: find the failed handoff
+SAP integration operationsSAP middleware incident: find the failed handoffTrace a missing SAP business document across sender, middleware and receiver. Match the evidence and assign the next check to the right owner.
+Start with the last handoff you can prove for one business transaction. A sender's success message, a middleware processing record, and a posted SAP document describe different checkpoints. Each team can report a correct local result while the overall transaction remains incomplete.
+Build a shared timeline
+Record the business reference, sender and receiver systems, message direction, timestamp and time zone. Add the identifiers used at each hop. In SAP Cloud Integration, a message processing log ID identifies a particular log, while a correlation ID can connect related logs. The propagation and availability of those IDs depend on the actual flow. An IDoc number can differ between sender and receiver, so agree on the mapping instead of assuming identical numbers.
+Sender. Did the source create the intended message for the intended receiver? Capture the original identifier, destination and recorded response.Integration runtime. Find the same business transaction using the identifiers available for that flow. Check which receiver branch was called and what the recorded status covers. A completed archive branch does not prove that another branch reached the business receiver.Receiver transport. Search the receiver's appropriate monitor using the actual interface type and selection window. An empty search is evidence about that search, so verify the system, client, filters and retention before concluding that nothing arrived.Receiver application. Check the business object and its state. A transport record or acknowledgement can precede business validation and posting.
+Two different interpretations of status 03
+For example, in a synthetic SAP-to-SAP IDoc flow, the sending system reports status 03 and the order is missing at the receiver. SAP describes 03 as data passed to the outbound port. It does not establish that the target created the order. If the route uses transactional RFC and the receiving IDoc is absent, inspect the sender's SM58 record and destination before assigning a technical investigation. SAP documents logon problems as one possible cause, not the only cause.
+If the receiving system instead contains the matching IDoc in status 64, the boundary has moved. The IDoc is present and ready for application processing. Compare its processing mode and relevant background selection with the actual record. Use the IDoc status guide for status-specific checks.
+Make the handoff actionable
+Send the next team a small evidence pack: business reference, time window, system and client, each known message ID, last confirmed checkpoint, missing evidence, and the next check requested. Name an incident coordinator separately from the team investigating the suspected layer. A receiver-side validation error may need the data owner and the application team together.
+If a timeout leaves the receiver outcome uncertain, check for an existing business object before resending. Use the retry decision guide to assess duplicate and ordering risks. For monitor selection across interface types, start with the integration diagnostics hub.SourcesSAP sender and receiver IDoc numbersSAP message processing log identifiersSAP outbound IDoc status recordsSAP IDoc integration troubleshooting
+An AI agent reviewed the technical claims against the linked SAP documentation on 10 December 2026. The examples are synthetic and no live SAP system was tested. Monitor selection and recovery behavior depend on the configured interface and release.
 
 ==================================================
 
@@ -6264,4 +6446,4 @@ Related evidence:
 
 ==================================================
 
-END OF MANIFEST — 54 verified pages included
+END OF MANIFEST — 56 verified pages included

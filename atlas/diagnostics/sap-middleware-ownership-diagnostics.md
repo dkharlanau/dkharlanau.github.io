@@ -1,129 +1,56 @@
 ---
 layout: default
-title: "SAP Middleware Ownership Diagnostics"
-description: "A diagnostic frame for integration failures that span SAP, middleware, and external systems without clear ownership."
+title: 'SAP middleware incident: find the failed handoff'
+description: Trace a missing SAP business document across sender, middleware and receiver. Match the evidence and
+  assign the next check to the right owner.
 permalink: /atlas/diagnostics/sap-middleware-ownership-diagnostics/
 atlas_section: diagnostics
 domain: SAP AMS
 subdomain: Integration ownership
 concept_type: diagnostic guide
-sap_area: "SAP integration"
+sap_area: SAP integration
 business_process: Cross-system integration
-status: needs_verification
-verified: false
-level: 1
-last_reviewed: 2026-06-13
+status: reviewed
+verified: true
+last_reviewed: '2026-12-10'
 author: Dzmitryi Kharlanau
 tags:
-  - sap-ams
-  - integration
-  - middleware
-  - ownership
-  - diagnostics
-related:
-  - /atlas/diagnostics/sap-integration-diagnostics-hub/
-  - /atlas/diagnostics/sap-interface-monitoring-diagnostics/
-  - /atlas/diagnostics/sap-integration-error-handling-diagnostics/
-  - /atlas/concepts/integration-ownership-model/
-robots: noindex,follow
-sitemap: false
+- sap-ams
+- integration
+- middleware
+- ownership
+- diagnostics
+robots: index,follow
+sitemap: true
+search_intent: How can I find which system or handoff failed when an SAP integration message is missing?
+review_method: agent_editorial_review
+expert_context:
+  enabled: false
+last_modified_at: '2026-12-10'
+content_updated_at: '2026-12-10'
+source_links:
+- title: SAP sender and receiver IDoc numbers
+  url: https://help.sap.com/docs/SUPPORT_CONTENT/sewm/3900061692.html
+- title: SAP message processing log identifiers
+  url: https://help.sap.com/docs/integration-suite/sap-integration-suite/using-ids-to-filter-messages
+- title: SAP outbound IDoc status records
+  url: https://help.sap.com/docs/SUPPORT_CONTENT/abapconn/3354079753.html
+- title: SAP IDoc integration troubleshooting
+  url: https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/9c4986bda35f4840ae438960ffbef64d/a3efc4219e234f38a98ce23064bdbdf9.html
+level: 2
 ---
-<nav class="breadcrumbs" aria-label="Breadcrumb">
-  <ol>
-    <li><a href="/">Home</a></li>
-    <li><a href="/atlas/">Knowledge Atlas</a></li>
-    <li><a href="/atlas/diagnostics/">Diagnostics</a></li>
-    <li aria-current="page">SAP Middleware Ownership Diagnostics</li>
-  </ol>
-</nav>
-
-<article class="section note-detail atlas-page">
-  <header class="note-header">
-    <p class="eyebrow">Atlas Diagnostic</p>
-    <h1>SAP middleware ownership diagnostics</h1>
-    <p class="note-subtitle">Decide whether a cross-system failure belongs to SAP, the middleware team, or the external application owner.</p>
-    <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
-  </header>
-
-  <div class="note-body">
-    <h2>Core idea</h2>
-    <p>Many SAP integration incidents are not technically complex but stall because ownership is unclear. SAP expects a message, the middleware team sees no error, and the external system owner claims the payload was sent. The diagnostic goal is to locate the failure boundary with evidence so the right team can act.</p>
-
-    <h2>Common symptoms</h2>
-    <ul>
-      <li>Business document is missing in SAP but the external system reports success.</li>
-      <li>Middleware logs show successful transfer while SAP shows no IDoc or message.</li>
-      <li>Error appears in middleware but the root cause is SAP validation.</li>
-      <li>Performance degradation crosses SAP and middleware; no single owner investigates.</li>
-      <li>Certificates, credentials, or endpoints change and integrations fail across multiple interfaces.</li>
-    </ul>
-
-    <h2>Likely causes</h2>
-    <ul>
-      <li><strong>Handoff boundary unclear:</strong> teams use different timestamps or identifiers for the same message.</li>
-      <li><strong>Middleware queue stalled:</strong> message is held in middleware and not delivered to SAP.</li>
-      <strong>SAP validation rejects payload:</strong> middleware delivered correctly, but SAP business rules fail.</strong>
-      <li><strong>External system resends:</strong> duplicate messages from the sender cause confusion about which team owns cleanup.</li>
-      <li><strong>Shared infrastructure change:</strong> network, certificate, or endpoint change affects multiple interfaces.</li>
-    </ul>
-
-    <h2>Where to check in SAP</h2>
-    <ul>
-      <li>SM58 / SM59 — RFC destination errors and asynchronous calls.</li>
-      <li>WE02 / WE05 — IDoc status and timestamps.</li>
-      <li>SXI_MONITOR / PIMON — PI/PO or Integration Suite message monitoring.</li>
-      <li>SLG1 — application logs for interface-related object classes.</li>
-      <li>SMQ1 / SMQ2 — qRFC inbound and outbound queues.</li>
-    </ul>
-
-    <h2>Key boundary checks</h2>
-    <ul>
-      <li>Does SAP have a record of receiving the message? If yes, ownership is likely SAP application support.</li>
-      <li>Does middleware show the message left its queue? If no, ownership is likely middleware operations.</li>
-      <li>Did the external system receive an acknowledgment? If not, start with sender-side verification.</li>
-      <li>Did the failure start after a change in network, certificate, or endpoint? If yes, ownership is infrastructure or integration platform.</li>
-    </ul>
-
-    <h2>Diagnostic workflow</h2>
-    <ol>
-      <li>Capture the business document number, message ID, and timestamps from all three layers.</li>
-      <li>Check whether SAP received a payload, IDoc, or RFC call.</li>
-      <li>Check middleware logs for the same message ID and compare timestamps.</li>
-      <li>Determine whether the failure is before, at, or after the SAP boundary.</li>
-      <li>Route the incident to the owning team with the evidence boundary.</li>
-      <li>Document the handoff decision and the expected next check.</li>
-    </ol>
-
-    <h2>Typical fixes or next actions</h2>
-    <ul>
-      <li>Clarify ownership in the integration runbook for each interface.</li>
-      <li>Restart or clear a stuck middleware queue after validating no duplicates will be created.</li>
-      <li>Fix SAP validation or master data if the payload arrives but fails posting.</li>
-      <li>Coordinate certificate or endpoint updates through a single change owner.</li>
-      <li>Add monitoring at the handoff points so the next incident is triaged faster.</li>
-    </ul>
-
-    <h2>Support takeaway</h2>
-    <p>Never assume an integration failure belongs to SAP just because the business impact is visible there. Establish the message receipt boundary first, then assign ownership. The most expensive integrations are the ones where three teams investigate the same message in parallel.</p>
-
-    <h2>Related diagnostics</h2>
-    <ul>
-      <li><a href="/atlas/diagnostics/sap-integration-diagnostics-hub/">SAP Integration Diagnostics Hub</a></li>
-      <li><a href="/atlas/diagnostics/sap-interface-monitoring-diagnostics/">SAP Interface Monitoring Diagnostics</a></li>
-      <li><a href="/atlas/concepts/integration-ownership-model/">Integration Ownership Model</a></li>
-    </ul>
-  </div>
-
-  <aside class="atlas-meta-panel atlas-record">
-    <details class="atlas-record-info"><summary>Article details</summary>
-    <dl>
-      <div><dt>Process</dt><dd>Cross-system integration</dd></div>
-      <div><dt>SAP area</dt><dd>SAP integration</dd></div>
-      <div><dt>Reviewed</dt><dd>13 Jun 2026</dd></div>
-    </dl>
-    </details>
-  </aside>
-</article>
-
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/atlas/">Knowledge Atlas</a></li><li><a href="/atlas/diagnostics/">Diagnostics</a></li><li aria-current="page">SAP middleware incident: find the failed handoff</li></ol></nav>
+<article class="section note-detail atlas-page"><header class="note-header"><p class="eyebrow">SAP integration operations</p><h1>SAP middleware incident: find the failed handoff</h1><p class="note-subtitle">Trace a missing SAP business document across sender, middleware and receiver. Match the evidence and assign the next check to the right owner.</p><div class="atlas-pill-row">{% include atlas/status-badge.html %}</div></header>
+<div class="note-body"><p>Start with the last handoff you can prove for one business transaction. A sender's success message, a middleware processing record, and a posted SAP document describe different checkpoints. Each team can report a correct local result while the overall transaction remains incomplete.</p>
+<h2>Build a shared timeline</h2>
+<p>Record the business reference, sender and receiver systems, message direction, timestamp and time zone. Add the identifiers used at each hop. In SAP Cloud Integration, a message processing log ID identifies a particular log, while a correlation ID can connect related logs. The propagation and availability of those IDs depend on the actual flow. An IDoc number can differ between sender and receiver, so agree on the mapping instead of assuming identical numbers.</p>
+<ol><li><strong>Sender.</strong> Did the source create the intended message for the intended receiver? Capture the original identifier, destination and recorded response.</li><li><strong>Integration runtime.</strong> Find the same business transaction using the identifiers available for that flow. Check which receiver branch was called and what the recorded status covers. A completed archive branch does not prove that another branch reached the business receiver.</li><li><strong>Receiver transport.</strong> Search the receiver's appropriate monitor using the actual interface type and selection window. An empty search is evidence about that search, so verify the system, client, filters and retention before concluding that nothing arrived.</li><li><strong>Receiver application.</strong> Check the business object and its state. A transport record or acknowledgement can precede business validation and posting.</li></ol>
+<h2>Two different interpretations of status 03</h2>
+<p>For example, in a synthetic SAP-to-SAP IDoc flow, the sending system reports status 03 and the order is missing at the receiver. SAP describes 03 as data passed to the outbound port. It does not establish that the target created the order. If the route uses transactional RFC and the receiving IDoc is absent, inspect the sender's SM58 record and destination before assigning a technical investigation. SAP documents logon problems as one possible cause, not the only cause.</p>
+<p>If the receiving system instead contains the matching IDoc in status 64, the boundary has moved. The IDoc is present and ready for application processing. Compare its processing mode and relevant background selection with the actual record. Use the <a href="/atlas/diagnostics/sap-idoc-status-diagnostics/">IDoc status guide</a> for status-specific checks.</p>
+<h2>Make the handoff actionable</h2>
+<p>Send the next team a small evidence pack: business reference, time window, system and client, each known message ID, last confirmed checkpoint, missing evidence, and the next check requested. Name an incident coordinator separately from the team investigating the suspected layer. A receiver-side validation error may need the data owner and the application team together.</p>
+<p>If a timeout leaves the receiver outcome uncertain, check for an existing business object before resending. Use the <a href="/atlas/diagnostics/sap-integration-error-handling-diagnostics/">retry decision guide</a> to assess duplicate and ordering risks. For monitor selection across interface types, start with the <a href="/atlas/diagnostics/sap-integration-diagnostics-hub/">integration diagnostics hub</a>.</p><h2>Sources</h2><ul><li><a href="https://help.sap.com/docs/SUPPORT_CONTENT/sewm/3900061692.html">SAP sender and receiver IDoc numbers</a></li><li><a href="https://help.sap.com/docs/integration-suite/sap-integration-suite/using-ids-to-filter-messages">SAP message processing log identifiers</a></li><li><a href="https://help.sap.com/docs/SUPPORT_CONTENT/abapconn/3354079753.html">SAP outbound IDoc status records</a></li><li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/9c4986bda35f4840ae438960ffbef64d/a3efc4219e234f38a98ce23064bdbdf9.html">SAP IDoc integration troubleshooting</a></li></ul>
+<p>An AI agent reviewed the technical claims against the linked SAP documentation on 10 December 2026. The examples are synthetic and no live SAP system was tested. Monitor selection and recovery behavior depend on the configured interface and release.</p></div></article>
 {% include atlas/author-block.html %}
 {% include atlas/disclaimer.html %}

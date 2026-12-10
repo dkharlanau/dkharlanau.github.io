@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 268,
+  "count": 271,
   "collections": [
     "_blog",
     "atlas",
@@ -3751,6 +3751,24 @@
       }
     },
     {
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-integration-error-handling-diagnostics/",
+      "title": "SAP Integration Error Handling Diagnostics",
+      "description": "An evidence-first SAP integration guide for locating the failed checkpoint, deciding whether retry is safe, and verifying the business outcome.",
+      "type": "atlas",
+      "section": "diagnostics",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "last_modified_at": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "integration",
+        "sap-ale",
+        "diagnostics",
+        "error-handling"
+      ]
+    },
+    {
       "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-interface-monitoring-diagnostics/",
       "title": "SAP Interface Monitoring Diagnostics",
       "description": "A source-backed SAP interface monitoring guide for IDoc and RFC errors, backlog thresholds, blind spots, alert quality, and safe triage.",
@@ -4014,6 +4032,25 @@
         "cta_copy": "Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.",
         "placement": "layout"
       }
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-middleware-ownership-diagnostics/",
+      "title": "SAP middleware incident: find the failed handoff",
+      "description": "Trace a missing SAP business document across sender, middleware and receiver. Match the evidence and assign the next check to the right owner.",
+      "type": "atlas",
+      "section": "diagnostics",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "last_modified_at": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap-ams",
+        "integration",
+        "middleware",
+        "ownership",
+        "diagnostics"
+      ]
     },
     {
       "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-movement-types-diagnostics/",
@@ -5914,6 +5951,24 @@
         "cta_copy": "Related personal-lab material covers architecture boundaries, decision trade-offs, clean-core choices, and transformation practice.",
         "placement": "layout"
       }
+    },
+    {
+      "url": "https://dkharlanau.github.io/scenarios/idoc-api-integration-failures-ownership/",
+      "title": "Who owns an SAP integration incident?",
+      "description": "Assign an incident coordinator and technical owners when an IDoc or API crosses SAP, middleware and an external system.",
+      "type": "scenarios",
+      "section": "idoc-api-integration-failures-ownership.md",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "last_modified_at": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "integration",
+        "idoc",
+        "middleware",
+        "diagnostics"
+      ]
     },
     {
       "url": "https://dkharlanau.github.io/scenarios/invoice-verification-three-way-match-delays/",

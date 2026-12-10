@@ -79,6 +79,7 @@ level: 2
   </header>
 
   <div class="note-body">
+    <p>For cross-team coordination after an IDoc failure, see <a href="/scenarios/idoc-api-integration-failures-ownership/">who owns an SAP integration incident</a>.</p>
     {% include article-visual.html %}
     <h2>How to check an IDoc status in SAP</h2>
     <p>In <code>WE02</code> or <code>WE05</code>, enter the IDoc number or narrow the selection by partner, message type and time. Open the control record and check the direction. <strong>1 is outbound and 2 is inbound.</strong> Expand the status records and read the full message for the first error as well as the latest status.</p>

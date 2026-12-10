@@ -4,8 +4,8 @@
   "generated_at": "2026-12-10T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/atlas/manifest.json",
   "description": "Canonical manifest of reviewed, verified, indexable Atlas articles and their eligible public relationships.",
-  "count": 54,
-  "verified_count": 54,
+  "count": 56,
+  "verified_count": 56,
   "unverified_count": 0,
   "eligibility_policy": "verified=true; status=reviewed; indexable; sitemap-enabled",
   "sections": [
@@ -1511,7 +1511,8 @@
       ],
       "related": [
         "https://dkharlanau.github.io/atlas/diagnostics/idoc-aif-integration-diagnostics/",
-        "https://dkharlanau.github.io/atlas/diagnostics/sap-idoc-status-diagnostics/"
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-idoc-status-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-integration-error-handling-diagnostics/"
       ],
       "expert_context": {
         "enabled": true,
@@ -1647,6 +1648,32 @@
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
+    },
+    {
+      "title": "SAP Integration Error Handling Diagnostics",
+      "description": "An evidence-first SAP integration guide for locating the failed checkpoint, deciding whether retry is safe, and verifying the business outcome.",
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-integration-error-handling-diagnostics/",
+      "atlas_section": "diagnostics",
+      "domain": "SAP AMS",
+      "subdomain": "Integration and interfaces",
+      "concept_type": "diagnostic guide",
+      "sap_area": "Integration / error management",
+      "business_process": "Integration",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "integration",
+        "sap-ale",
+        "diagnostics",
+        "error-handling"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-idoc-status-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-interface-monitoring-diagnostics/"
+      ]
     },
     {
       "title": "SAP Interface Monitoring Diagnostics",
@@ -1963,6 +1990,29 @@
         "cta_copy": "Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.",
         "placement": "layout"
       }
+    },
+    {
+      "title": "SAP middleware incident: find the failed handoff",
+      "description": "Trace a missing SAP business document across sender, middleware and receiver. Match the evidence and assign the next check to the right owner.",
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-middleware-ownership-diagnostics/",
+      "atlas_section": "diagnostics",
+      "domain": "SAP AMS",
+      "subdomain": "Integration ownership",
+      "concept_type": "diagnostic guide",
+      "sap_area": "SAP integration",
+      "business_process": "Cross-system integration",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap-ams",
+        "integration",
+        "middleware",
+        "ownership",
+        "diagnostics"
+      ],
+      "related": []
     },
     {
       "title": "SAP Movement Types Diagnostics",

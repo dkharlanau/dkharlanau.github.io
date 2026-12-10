@@ -4,8 +4,8 @@
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
     "enabled": 190,
-    "excluded": 78,
-    "deferred": 759
+    "excluded": 81,
+    "deferred": 756
   },
   "entries": [
     {
@@ -1776,13 +1776,13 @@
       "source_file": "atlas/diagnostics/sap-integration-error-handling-diagnostics.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-integration-error-handling-diagnostics/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
       "title": "SAP Integration Error Handling Diagnostics",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },
     {
       "source_file": "atlas/diagnostics/sap-interface-monitoring-diagnostics.md",
@@ -1944,13 +1944,13 @@
       "source_file": "atlas/diagnostics/sap-middleware-ownership-diagnostics.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-middleware-ownership-diagnostics/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
-      "title": "SAP Middleware Ownership Diagnostics",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "SAP middleware incident: find the failed handoff",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },
     {
       "source_file": "atlas/diagnostics/sap-movement-types-diagnostics.md",
@@ -10140,13 +10140,13 @@
       "source_file": "scenarios/idoc-api-integration-failures-ownership.md",
       "content_type": "scenarios",
       "canonical_url": "https://dkharlanau.github.io/scenarios/idoc-api-integration-failures-ownership/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
-      "title": "How IDoc and API integration failures create unclear ownership",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Who owns an SAP integration incident?",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },
     {
       "source_file": "scenarios/integration-monitoring-gaps-sap-middleware.md",

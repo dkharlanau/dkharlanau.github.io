@@ -1,36 +1,54 @@
 ---
 layout: default
-title: "SAP Integration Error Handling Diagnostics"
-description: "An evidence-first SAP integration guide for locating the failed checkpoint, deciding whether retry is safe, and verifying the business outcome."
+title: SAP Integration Error Handling Diagnostics
+description: An evidence-first SAP integration guide for locating the failed checkpoint, deciding whether retry
+  is safe, and verifying the business outcome.
 permalink: /atlas/diagnostics/sap-integration-error-handling-diagnostics/
-last_modified_at: 2026-09-12
+last_modified_at: '2026-12-10'
 atlas_section: diagnostics
 domain: SAP AMS
 subdomain: Integration and interfaces
 concept_type: diagnostic guide
-sap_area: "Integration / error management"
+sap_area: Integration / error management
 business_process: Integration
-status: needs_verification
-verified: false
-last_reviewed: 2026-06-05
+status: reviewed
+verified: true
+last_reviewed: '2026-12-10'
 author: Dzmitryi Kharlanau
 article_visual: integration-retry-gates
 og_image: /assets/img/articles/integration-retry-gates.webp
 og_image_width: 1536
 og_image_height: 1024
-og_image_alt: "A failed integration message passes through outcome, cause, duplicate, ordering, and ownership evidence gates before a retry decision."
-
+og_image_alt: A failed integration message passes through outcome, cause, duplicate, ordering, and ownership evidence
+  gates before a retry decision.
 tags:
-  - integration
-  - sap-ale
-  - diagnostics
-  - error-handling
+- integration
+- sap-ale
+- diagnostics
+- error-handling
 related:
-  - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-  - /atlas/diagnostics/sap-idoc-status-diagnostics/
-  - /atlas/diagnostics/sap-interface-monitoring-diagnostics/
-robots: noindex,follow
-sitemap: false
+- /atlas/diagnostics/idoc-aif-integration-diagnostics/
+- /atlas/diagnostics/sap-idoc-status-diagnostics/
+- /atlas/diagnostics/sap-interface-monitoring-diagnostics/
+robots: index,follow
+sitemap: true
+search_intent: How do I decide whether it is safe to retry a failed SAP integration message?
+level: 2
+content_updated_at: '2026-12-10'
+review_method: agent_editorial_review
+expert_context:
+  enabled: false
+source_links:
+- title: SAP Cloud Integration quality of service
+  url: https://help.sap.com/docs/cloud-integration/sap-cloud-integration/quality-of-service
+- title: SAP idempotent process call
+  url: https://help.sap.com/docs/cloud-integration/sap-cloud-integration/define-idempotent-process-call
+- title: SAP retry pattern
+  url: https://help.sap.com/docs/cloud-integration/sap-cloud-integration/apply-retry-pattern
+- title: SAP qRFC monitoring
+  url: https://help.sap.com/docs/SAP_NETWEAVER_AS_ABAP_752/984899fe989d4efab0409b818433f892/5212f73b7803b009e10000000a114084.html
+- title: SAP SM58 connection errors
+  url: https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/9c4986bda35f4840ae438960ffbef64d/a3efc4219e234f38a98ce23064bdbdf9.html
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -129,7 +147,7 @@ sitemap: false
     </table>
 
     <h2>Interview exercise: failed after the call</h2>
-    <p><strong>Synthetic case.</strong> An integration flow sends a create-order request. The runtime reports a timeout after 30 seconds and offers a retry. The receiver has not yet been searched by the external order reference. A dependent update message is waiting behind the create request.</p>
+    <p><strong>Synthetic example.</strong> An integration flow sends a create-order request. The runtime reports a timeout after 30 seconds and offers a retry. The receiver has not yet been searched by the external order reference. A dependent update message is waiting behind the create request.</p>
     <ol>
       <li>State what the timeout proves and what it leaves uncertain.</li>
       <li>Name the evidence required before retrying the create request.</li>
@@ -142,6 +160,7 @@ sitemap: false
       <p>The waiting update makes sequence part of the recovery decision: it may depend on the created order and must not overtake it. Close the incident only when one intended order exists in the required state, the dependent update is correctly applied or deliberately held, and the original and recovered technical records are linked in the support evidence.</p>
     </details>
 
+    <p>When several teams disagree about the last confirmed checkpoint, use the <a href="/atlas/diagnostics/sap-middleware-ownership-diagnostics/">handoff guide</a> to build a shared timeline before choosing a recovery action.</p>
     <h2>Support takeaway</h2>
     <p>A useful handover states the failed or uncertain checkpoint, the receiver-side outcome, the suspected cause and supporting evidence, duplicate and ordering controls, affected scope, business impact, recovery owner, and verification plan. “Network error — please retry” is an observation and an action request, not yet a safe diagnosis.</p>
 
@@ -151,9 +170,9 @@ sitemap: false
       <li><a href="https://help.sap.com/docs/cloud-integration/sap-cloud-integration/define-idempotent-process-call">SAP Cloud Integration: Define Idempotent Process Call</a> — duplicate detection has explicit scope and limitations, especially when acknowledgement is uncertain.</li>
       <li><a href="https://help.sap.com/docs/cloud-integration/sap-cloud-integration/apply-retry-pattern">SAP Cloud Integration: Apply the Retry Pattern</a> — retry mechanisms are designed for anticipated temporary failures and depend on the integration pattern.</li>
       <li><a href="https://help.sap.com/docs/SAP_NETWEAVER_AS_ABAP_752/984899fe989d4efab0409b818433f892/5212f73b7803b009e10000000a114084.html">SAP NetWeaver: Set Up Monitoring of qRFC Calls</a> — qRFC monitoring reflects application-specific queues and chronological processing.</li>
-      <li><a href="https://help.sap.com/docs/SUPPORT_CONTENT/abapconn/3354079694.html">SAP: SM58 connection-error guidance</a> — inspect the affected RFC destination before manually reprocessing a failed tRFC unit.</li>
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/9c4986bda35f4840ae438960ffbef64d/a3efc4219e234f38a98ce23064bdbdf9.html">SAP: IDoc and RFC connection troubleshooting</a> — inspect the affected RFC destination before manually reprocessing a failed tRFC unit.</li>
     </ul>
-    <p>Sources checked on 12 September 2026. Exact monitors, transaction availability, quality-of-service behavior, and recovery functions depend on the configured products, protocols, release, and interface design. This page remains noindex until human verification.</p>
+    <p>An AI agent reviewed the cited SAP documentation and the recovery guidance on 10 December 2026. The case is synthetic; no live SAP system was tested. Exact monitors, transaction availability, quality-of-service behavior, and recovery functions depend on the configured products, protocols, release, and interface design.</p>
 
     <h2>Boundaries and non-goals</h2>
     <p>This page is a diagnostic and interview-practice frame, not a configuration recipe. It does not claim that every interface uses the same retry mechanism, duplicate store, queue, monitor, or transaction. Confirm the actual message contract, quality of service, receiver behavior, authorizations, and release-specific documentation before changing configuration or replaying production data.</p>

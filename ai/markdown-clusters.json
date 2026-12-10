@@ -7,13 +7,13 @@
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
     "markdown_pages": 1067,
-    "indexable_pages": 482,
-    "reviewed_retrieval_pages": 268,
+    "indexable_pages": 485,
+    "reviewed_retrieval_pages": 271,
     "routing_pages": 7,
-    "ready_pages": 475,
+    "ready_pages": 478,
     "needs_metadata": 1,
     "needs_depth": 6,
-    "deferred_pages": 585
+    "deferred_pages": 582
   },
   "clusters": [
     {
@@ -57,9 +57,9 @@
       "id": "sap-ams",
       "label": "SAP AMS and operations",
       "page_count": 203,
-      "indexable_count": 121,
-      "retrieval_count": 65,
-      "ready_count": 121,
+      "indexable_count": 124,
+      "retrieval_count": 68,
+      "ready_count": 124,
       "urls": [
         "https://dkharlanau.github.io/blog/15-sap-ams-tasks-that-should-be-automated-and-10-that-should-not/",
         "https://dkharlanau.github.io/blog/clean-core-does-not-mean-zero-complexity-in-sap-operations/",
@@ -269,9 +269,9 @@
       "id": "sap-integration",
       "label": "SAP integration and interoperability",
       "page_count": 257,
-      "indexable_count": 94,
-      "retrieval_count": 76,
-      "ready_count": 90,
+      "indexable_count": 97,
+      "retrieval_count": 79,
+      "ready_count": 93,
       "urls": [
         "https://dkharlanau.github.io/blog/build-a-sap-aif-fiori-mass-validation-workbench/",
         "https://dkharlanau.github.io/blog/centralized-or-federated-sap-integration-architecture-how-to-divide/",
@@ -981,9 +981,9 @@
       "id": "atlas",
       "label": "Knowledge Atlas",
       "page_count": 307,
-      "indexable_count": 64,
-      "retrieval_count": 64,
-      "ready_count": 64,
+      "indexable_count": 66,
+      "retrieval_count": 66,
+      "ready_count": 66,
       "urls": [
         "https://dkharlanau.github.io/atlas/ai-operations/ai-agent-for-sap-support/",
         "https://dkharlanau.github.io/atlas/ai-operations/ai-ml-sidecars-for-sap/",
@@ -1654,9 +1654,9 @@
       "id": "scenarios",
       "label": "Business scenarios",
       "page_count": 16,
-      "indexable_count": 5,
-      "retrieval_count": 5,
-      "ready_count": 5,
+      "indexable_count": 6,
+      "retrieval_count": 6,
+      "ready_count": 6,
       "urls": [
         "https://dkharlanau.github.io/scenarios/ai-pilots-for-sap-support-fail-before-value/",
         "https://dkharlanau.github.io/scenarios/ai-ready-support-knowledge-layer-sap-ams/",
@@ -11919,7 +11919,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 17708,
+        "body_characters": 17887,
         "heading_count": 16,
         "headings": [
           "Start with what you can see",
@@ -11939,7 +11939,7 @@
           "SAP Billing Block Analysis",
           "SAP Incompletion Procedure Diagnostics"
         ],
-        "internal_link_count": 94,
+        "internal_link_count": 95,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -13889,7 +13889,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 9735,
+        "body_characters": 9832,
         "heading_count": 15,
         "headings": [
           "How to check an IDoc status in SAP",
@@ -13908,7 +13908,7 @@
           "Practise with an incident",
           "Related Atlas Pages"
         ],
-        "internal_link_count": 15,
+        "internal_link_count": 16,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -14132,14 +14132,14 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 2659,
+        "body_characters": 2803,
         "heading_count": 3,
         "headings": [
           "Choose by the record in front of you",
           "The same symptom can have two starting points",
           "SAP documentation"
         ],
-        "internal_link_count": 12,
+        "internal_link_count": 14,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -14172,16 +14172,16 @@
         "/atlas/diagnostics/sap-interface-monitoring-diagnostics/"
       ],
       "permalink": "/atlas/diagnostics/sap-integration-error-handling-diagnostics/",
-      "status": "needs_verification",
-      "verified": false,
-      "sitemap": false,
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
       "readiness": {
         "title_present": true,
         "description_present": true,
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 10670,
+        "body_characters": 10895,
         "heading_count": 12,
         "headings": [
           "Core idea",
@@ -14197,11 +14197,11 @@
           "Boundaries and non-goals",
           "Related Atlas Pages"
         ],
-        "internal_link_count": 5,
-        "decision": "deferred",
-        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
-        "indexable": false,
-        "reviewed_retrieval_eligible": false,
+        "internal_link_count": 6,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
         "routing_eligible": false
       }
     },
@@ -14939,8 +14939,8 @@
     {
       "source_file": "atlas/diagnostics/sap-middleware-ownership-diagnostics.md",
       "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-middleware-ownership-diagnostics/",
-      "title": "SAP Middleware Ownership Diagnostics",
-      "description": "A diagnostic frame for integration failures that span SAP, middleware, and external systems without clear ownership.",
+      "title": "SAP middleware incident: find the failed handoff",
+      "description": "Trace a missing SAP business document across sender, middleware and receiver. Match the evidence and assign the next check to the right owner.",
       "content_type": "atlas",
       "section": "diagnostics",
       "clusters": [
@@ -14956,40 +14956,29 @@
         "ownership",
         "diagnostics"
       ],
-      "related_urls": [
-        "/atlas/diagnostics/sap-integration-diagnostics-hub/",
-        "/atlas/diagnostics/sap-interface-monitoring-diagnostics/",
-        "/atlas/diagnostics/sap-integration-error-handling-diagnostics/",
-        "/atlas/concepts/integration-ownership-model/"
-      ],
+      "related_urls": [],
       "permalink": "/atlas/diagnostics/sap-middleware-ownership-diagnostics/",
-      "status": "needs_verification",
-      "verified": false,
-      "sitemap": false,
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
       "readiness": {
         "title_present": true,
         "description_present": true,
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3959,
-        "heading_count": 9,
+        "body_characters": 3764,
+        "heading_count": 3,
         "headings": [
-          "Core idea",
-          "Common symptoms",
-          "Likely causes",
-          "Where to check in SAP",
-          "Key boundary checks",
-          "Diagnostic workflow",
-          "Typical fixes or next actions",
-          "Support takeaway",
-          "Related diagnostics"
+          "Build a shared timeline",
+          "Two different interpretations of status 03",
+          "Make the handoff actionable"
         ],
         "internal_link_count": 5,
-        "decision": "deferred",
-        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
-        "indexable": false,
-        "reviewed_retrieval_eligible": false,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
         "routing_eligible": false
       }
     },
@@ -45082,8 +45071,8 @@
     {
       "source_file": "scenarios/idoc-api-integration-failures-ownership.md",
       "canonical_url": "https://dkharlanau.github.io/scenarios/idoc-api-integration-failures-ownership/",
-      "title": "How IDoc and API integration failures create unclear ownership",
-      "description": "IDoc errors, API timeouts, and middleware queue failures create incidents where no single team owns resolution, escalating cost and delaying business transactions.",
+      "title": "Who owns an SAP integration incident?",
+      "description": "Assign an incident coordinator and technical owners when an IDoc or API crosses SAP, middleware and an external system.",
       "content_type": "scenarios",
       "section": "idoc-api-integration-failures-ownership.md",
       "clusters": [
@@ -45098,46 +45087,30 @@
         "middleware",
         "diagnostics"
       ],
-      "related_urls": [
-        "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
-        "/atlas/diagnostics/sap-idoc-status-diagnostics/",
-        "/atlas/diagnostics/sap-inbound-processing-diagnostics/",
-        "/atlas/diagnostics/sap-outbound-processing-diagnostics/",
-        "/atlas/diagnostics/sap-qrfc-trfc-diagnostics/",
-        "/atlas/concepts/integration-ownership-model/"
-      ],
+      "related_urls": [],
       "permalink": "/scenarios/idoc-api-integration-failures-ownership/",
-      "status": "needs_verification",
-      "verified": false,
-      "sitemap": false,
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
       "readiness": {
         "title_present": true,
         "description_present": true,
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7336,
-        "heading_count": 13,
+        "body_characters": 3491,
+        "heading_count": 4,
         "headings": [
-          "Business pain",
-          "Process context",
-          "Typical symptoms",
-          "SAP touchpoints",
-          "Master data / configuration / integration touchpoints",
-          "Cost drivers",
-          "Root cause patterns",
-          "Diagnostic workflow",
-          "Solution patterns",
-          "AI / automation / workflow opportunity",
-          "Related Atlas pages",
-          "Public references",
-          "Verification status and limitations"
+          "An ownership approach to the evidence",
+          "A synthetic handoff",
+          "Define the incident handoff",
+          "Close on the business outcome"
         ],
-        "internal_link_count": 7,
-        "decision": "deferred",
-        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
-        "indexable": false,
-        "reviewed_retrieval_eligible": false,
+        "internal_link_count": 3,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
         "routing_eligible": false
       }
     },

@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/rag/related.json",
   "description": "Static related-content graph for reviewed, verified, indexable Atlas pages. Generated from frontmatter 'related' fields for agent navigation and controlled RAG ingestion.",
   "eligibility_policy": "source and target are verified, reviewed, indexable, and sitemap-enabled",
-  "count": 186,
+  "count": 190,
   "broken_link_count": 0,
   "edges": [
     {
@@ -1795,6 +1795,24 @@
       "valid": true
     },
     {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-inbound-processing-diagnostics/",
+      "source_title": "SAP Inbound Processing Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "integration",
+        "sap-ale",
+        "diagnostics",
+        "inbound"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-integration-error-handling-diagnostics/",
+      "target_title": "SAP Integration Error Handling Diagnostics",
+      "target_file": "atlas/diagnostics/sap-integration-error-handling-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
       "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-incident-triage-diagnostics/",
       "source_title": "SAP Incident Triage Diagnostics",
       "source_section": "diagnostics",
@@ -1951,6 +1969,60 @@
         "integration",
         "idoc",
         "qrfc"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-interface-monitoring-diagnostics/",
+      "target_title": "SAP Interface Monitoring Diagnostics",
+      "target_file": "atlas/diagnostics/sap-interface-monitoring-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-integration-error-handling-diagnostics/",
+      "source_title": "SAP Integration Error Handling Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "integration",
+        "sap-ale",
+        "diagnostics",
+        "error-handling"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+      "target_title": "Why an IDoc appears in WE02 but is missing from SAP AIF",
+      "target_file": "atlas/diagnostics/idoc-aif-integration-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-integration-error-handling-diagnostics/",
+      "source_title": "SAP Integration Error Handling Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "integration",
+        "sap-ale",
+        "diagnostics",
+        "error-handling"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-idoc-status-diagnostics/",
+      "target_title": "SAP IDoc status codes 02, 03, 30, 51, 53, 56, 64, 68 and 75",
+      "target_file": "atlas/diagnostics/sap-idoc-status-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-integration-error-handling-diagnostics/",
+      "source_title": "SAP Integration Error Handling Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "integration",
+        "sap-ale",
+        "diagnostics",
+        "error-handling"
       ],
       "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-interface-monitoring-diagnostics/",
       "target_title": "SAP Interface Monitoring Diagnostics",

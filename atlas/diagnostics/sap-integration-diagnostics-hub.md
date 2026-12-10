@@ -63,6 +63,7 @@ sitemap: true
   </header>
 
   <div class="note-body">
+    <p>When the last confirmed handoff is unclear, <a href="/atlas/diagnostics/sap-middleware-ownership-diagnostics/">trace the sender, runtime and receiver evidence</a>. Before a resend, use the <a href="/atlas/diagnostics/sap-integration-error-handling-diagnostics/">retry decision guide</a>.</p>
     <p>Ask the sender for one example, the intended receiver and the time including the time zone. Then ask what “sent” means in this case. A saved order, an outbound message number and a reply from the receiver give you three different places to start.</p>
     <h2>Choose by the record in front of you</h2>
     <div class="decision-table"><table><thead><tr><th>What you have</th><th>First check</th><th>What to take to the next team</th></tr></thead><tbody>
