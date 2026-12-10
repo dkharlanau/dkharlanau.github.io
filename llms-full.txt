@@ -4036,6 +4036,7 @@ Home
     Which failure could this monitor miss?
     For a single missing transaction, choose a monitor from the message or document you have. For a recurring gap, compare the event that should have raised an alert with the events the monitor actually collects.
     Interface monitoring must detect more than explicit error states. Messages can remain in technically valid intermediate statuses, queues can grow without a hard failure, and one healthy component can hide a broken end-to-end business path. The diagnostic task is to compare the failed flow with the monitor's actual scope, status selection, age and volume thresholds, collection health, business context, and alert ownership.
+    For Cloud Integration log levels, message identifiers and Cloud ALM correlation, see the Cloud Integration monitoring guide.
     Suppose a message was processed twice and only one sales order should exist. Use the external order reference and target document count alongside the two technical message IDs.
 
 
@@ -6569,6 +6570,114 @@ Related evidence:
 
 ==================================================
 
+PAGE: SAP Cloud Integration Monitoring and Correlation
+URL: https://dkharlanau.github.io/atlas/sap/integration-monitoring/
+SECTION: sap
+DOMAIN: SAP operations
+TYPE: integration
+SAP AREA: Integration Monitoring
+BUSINESS PROCESS: System integration
+TAGS: monitoring, integration-health, observability
+REVIEWED: 2026-12-10
+----------------------------------------
+Home
+    Knowledge Atlas
+    SAP
+    Cloud Integration monitoring
+
+
+
+    Atlas Integration
+    SAP Cloud Integration monitoring and correlation
+    Following one business exchange through source application, transport, receiver, and business posting.
+
+
+
+
+    To investigate a missing business update, find its source reference, the Cloud Integration message processing log (MPL), the receiver response and the target business record. A successful middleware run proves only what happened within that runtime; the target application may still reject or delay the update.
+
+    This guide focuses on Cloud Integration log levels, correlation identifiers and SAP Cloud ALM. The actual handoffs and available evidence depend on the interface and its configuration.
+
+    Follow the exchange through ownership boundaries
+    For most incidents, the fastest question is not “Which monitoring tool should we open?” but “What is the last handoff we can prove?” A typical path may look like this:
+
+
+      The source application creates or changes a business object and triggers an outbound exchange.
+      A protocol, queue, adapter, or middleware runtime accepts the message.
+      Integration logic may map, route, enrich, split, or call another endpoint.
+      The receiving technical interface accepts or rejects the request.
+      The target application turns that request into a business result.
+
+
+    Each step leaves different evidence. An IDoc has its own status history. An OData call has an HTTP response and backend application behavior. SAP Integration Suite has message processing logs for Cloud Integration. The target application may have a business document, application log, workflow state, or another processing queue. These records complement each other; none of them automatically proves every other step.
+
+    Cloud Integration records what its runtime did
+    For Cloud Integration, the message processing log (MPL) is the main runtime record. SAP documents MPL data for messages processed on a tenant together with information about individual processing steps. The detailed log can show the integration flow, processing status, duration, run steps, properties, and error information.
+
+    The amount of evidence depends on the log level and the flow. Trace captures message content at processing steps for a limited time; a script can also write selected content as an MPL attachment when the configuration permits it. Neither means that a payload snapshot exists for every failed message. SAP says that at Error level, MPL attachments are not recorded and a final successful retry may not be reflected in the recorded status. Check the receiver before treating an old failure as proof that delivery never happened.
+
+    Detailed logs have operational and privacy costs. SAP advises removing secrets before logging or forwarding content. Agree on access, retention and a reason to collect sensitive fields before enabling deeper logging. Debug and Trace are temporary diagnostic settings, not a substitute for a monitoring design.
+
+    An MPL also describes the middleware boundary, not the whole business process. If the flow sends a request to another system, we still need to establish what the receiver accepted and what the target application did with it. A completed middleware run is evidence that the runtime completed its work; it is not, by itself, proof that the downstream business outcome is correct.
+
+    Correlation works only when identifiers survive the path
+    One of the hardest parts of integration support is finding the same business exchange in several systems. Cloud Integration provides several identifiers for different purposes. A Message ID identifies a message processing log. A Correlation ID can connect messages that are processed together in an integration scenario. An Application Message ID can be supplied through the SAP_ApplicationID header, and a Predecessor ID can link supported chains of integration-flow calls.
+
+    These identifiers do not create universal end-to-end tracing automatically. SAP explicitly documents, for example, that HTTP inbound and outbound processing logs need the correlation ID to be passed through the flow when we want to correlate them. Predecessor links also have adapter and flow-pattern restrictions. For many business interfaces, the most useful operational key is therefore a deliberately preserved business identifier such as an order number, IDoc number, application message ID, or another stable reference.
+
+    The identifier should be chosen before an incident occurs. If every component invents a new unrelated technical ID, support teams are forced to correlate by time, payload, and guesswork. If the same business key can be searched safely at important boundaries, the investigation becomes much faster without requiring the full business payload to be copied into every log.
+
+    SAP Cloud ALM can add a cross-system view
+    SAP Cloud ALM provides Integration &amp; Exception Monitoring for supported systems, services, and integration scenarios. SAP describes it as a way to collect integration artifacts, monitor messages and exceptions, correlate supported end-to-end message flows, and combine monitoring with alerting and analysis.
+
+    The word supported is important. Coverage is not automatic for every interface in a landscape. SAP Cloud ALM requires managed components and data collection to be configured, and the available message categories and monitoring detail depend on the product and scenario. A central view therefore complements the local monitor; it does not make component-level evidence unnecessary.
+
+    For an alert that stays green while work is stuck, use the interface monitoring diagnostic to test coverage, backlog age and collection freshness.
+
+    Use the central monitor to locate a problem within its configured scope, then inspect the local runtime or application record for the detail behind it.
+
+    Example: an update missing from the receiver
+    In this hypothetical example, a customer update with reference CUST-1042 should pass through Cloud Integration into SAP S/4HANA. Begin with the source timestamp and business reference, then use a configured application message ID or other available key to find the MPL. Compare the receiver response with the target customer record; do not assume that the business reference is automatically searchable in every system. If the source confirms that the outbound message was created but there is no matching MPL, investigate the handoff into the integration runtime. If the MPL exists and fails during mapping or the receiver call, the middleware record gives the next technical boundary. If the MPL completes but SAP S/4HANA has no expected business change, move the investigation to the receiver response, inbound processing, and target business state rather than repeatedly restarting the integration flow.
+
+    This order keeps diagnosis evidence-based. We first prove that an object or message existed, then prove each handoff, and only then analyze the failing component. It also reduces unsafe reprocessing. Retrying an exchange before we know whether the receiver already committed the business change can create duplicates or conflicting state in interfaces that are not designed for replay.
+
+    Monitoring data needs its own operating rules
+    Operational evidence has a lifecycle. Log level, retention, access permissions, data collection, and storage settings affect what will still be available when an incident is investigated. Payloads and business identifiers may also contain sensitive information, so more logging is not automatically better monitoring.
+
+    Retain the identifiers and status evidence needed to follow the path, collect detailed payloads only when justified, and identify the authoritative component for each step.
+
+    Source references
+
+      SAP Help Portal — Cloud Integration: Message Processing Logs.
+      SAP Help Portal — Setting Log Levels and Adding Information to the Message Processing Log.
+      SAP Help Portal — Removing Sensitive Content Before Logging.
+      SAP Help Portal — Cloud Integration: Using IDs to Filter Messages.
+      SAP Help Portal — SAP Cloud ALM: Configuring Integration &amp; Exception Monitoring.
+      SAP Help Portal — Integration Architecture Guide: End-to-End Integration Monitoring.
+
+
+    Verification limitations
+    An AI agent reviewed the claims against the linked SAP documentation on 10 December 2026. The customer example is synthetic; no live SAP system was tested. Supported monitoring objects, correlation behavior, collected fields, retention, alerting, and setup steps vary by SAP product, runtime, tenant configuration, and release. Verify the actual managed component and interface scenario before treating a central monitor as complete end-to-end coverage.
+
+
+
+    Article details
+
+      ProcessSystem integration
+      SAP areaIntegration Monitoring
+
+
+
+
+
+    Related pages
+
+      SAP Integration Landscape Map
+      SAP Integration Suite
+      SAP BTP
+
+==================================================
+
 PAGE: SAP Ariba Integration Context
 URL: https://dkharlanau.github.io/atlas/sap/sap-ariba-integration-context/
 SECTION: sap
@@ -6858,4 +6967,4 @@ Home
 
 ==================================================
 
-END OF MANIFEST — 61 verified pages included
+END OF MANIFEST — 62 verified pages included

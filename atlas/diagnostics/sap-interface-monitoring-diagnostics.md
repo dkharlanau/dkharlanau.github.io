@@ -66,6 +66,7 @@ expert_context:
     <h2>Which failure could this monitor miss?</h2>
     <p>For a single missing transaction, <a href="/atlas/diagnostics/sap-integration-diagnostics-hub/">choose a monitor from the message or document you have</a>. For a recurring gap, compare the event that should have raised an alert with the events the monitor actually collects.</p>
     <p>Interface monitoring must detect more than explicit error states. Messages can remain in technically valid intermediate statuses, queues can grow without a hard failure, and one healthy component can hide a broken end-to-end business path. The diagnostic task is to compare the failed flow with the monitor's actual scope, status selection, age and volume thresholds, collection health, business context, and alert ownership.</p>
+    <p>For Cloud Integration log levels, message identifiers and Cloud ALM correlation, see the <a href="/atlas/sap/integration-monitoring/">Cloud Integration monitoring guide</a>.</p>
     <p>Suppose a message was processed twice and only one sales order should exist. Use the external order reference and target document count alongside the two technical message IDs.</p>
 
     {% include article-visual.html %}

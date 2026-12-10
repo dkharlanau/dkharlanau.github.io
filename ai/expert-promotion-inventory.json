@@ -4,8 +4,8 @@
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
     "enabled": 190,
-    "excluded": 86,
-    "deferred": 751
+    "excluded": 87,
+    "deferred": 750
   },
   "entries": [
     {
@@ -3480,13 +3480,13 @@
       "source_file": "atlas/sap/integration-monitoring.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/sap/integration-monitoring/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
-      "title": "Integration Monitoring",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "SAP Cloud Integration Monitoring and Correlation",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },
     {
       "source_file": "atlas/sap/job-monitoring.md",
