@@ -62,6 +62,11 @@
       "url": "/labs/enterprise-context/sales-processes/integrations/"
     },
     {
+      "type": "same_domain",
+      "title": "Migration reconciliation: prove the load before cutover",
+      "url": "/labs/solution-architecture-bytes/migration-reconciliation/"
+    },
+    {
       "type": "parent_context",
       "title": "SAP and AI learning labs",
       "url": "/labs/"
@@ -70,11 +75,6 @@
       "type": "same_domain",
       "title": "Experience platforms in an SAP landscape",
       "url": "/labs/enterprise-context/experience-platforms/"
-    },
-    {
-      "type": "same_domain",
-      "title": "SAP Build Work Zone for enterprise applications",
-      "url": "/labs/enterprise-context/experience-platforms/sap-build-work-zone/"
     }
   ],
   "sources": [

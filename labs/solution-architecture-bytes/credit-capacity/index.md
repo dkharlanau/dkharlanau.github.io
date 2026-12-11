@@ -124,7 +124,7 @@ Several published Public Edition KBAs describe different reasons for similar sym
 
 Changing the credit segment to remove a block can weaken the very risk policy Finance asked us to enforce. Correct the identified cause and retest the original control, including a case that must remain blocked.
 
-## Which architecture would I choose?
+## Which option would I recommend?
 
 {% capture credit_options %}
 | Design | Suitable when | Main trade-off |

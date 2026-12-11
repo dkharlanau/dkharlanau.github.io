@@ -77,9 +77,9 @@ semantic_links:
   - type: "integrates_with"
     title: "Integrating SAP sales with IDocs, APIs and events"
     url: "/labs/enterprise-context/sales-processes/integrations/"
-  - type: "integrates_with"
-    title: "SAP decision cards for logistics and integration"
-    url: "/labs/enterprise-context/decisions/"
+  - type: "same_domain"
+    title: "Selective BP replication: send only the customer block change"
+    url: "/labs/solution-architecture-bytes/selective-bp-replication/"
 # ai-discovery-managed:end
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">

@@ -46,8 +46,8 @@ semantic_links:
     title: "Testing an SAP S/4HANA change"
     url: "/labs/enterprise-context/testing/"
   - type: "deep_dive"
-    title: "SAP Business AI architecture"
-    url: "/labs/enterprise-context/business-ai/"
+    title: "Business Request Radar — enterprise architecture problems and options"
+    url: "/labs/solution-architecture-bytes/business-requests/"
 # ai-discovery-managed:end
 ---
 <div class="library-directory">

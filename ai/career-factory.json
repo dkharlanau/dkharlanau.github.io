@@ -7,11 +7,11 @@
   "summary": {
     "skills": 43,
     "tracks": 6,
-    "lab_pages": 349,
-    "mapped": 157,
-    "excluded": 3,
+    "lab_pages": 362,
+    "mapped": 169,
+    "excluded": 4,
     "needs_decision": 189,
-    "decision_coverage_percent": 45.8
+    "decision_coverage_percent": 47.8
   },
   "track_stats": {
     "sales": {
@@ -7950,6 +7950,171 @@
           ]
         }
       ]
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/approval-routing-and-identity/index.md",
+      "route": "/labs/solution-architecture-bytes/approval-routing-and-identity/",
+      "title": "SAP invoice approval: routing, identity and four-eyes control",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "ai-security",
+        "integration-development",
+        "lead-decision"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/business-requests/index.md",
+      "route": "/labs/solution-architecture-bytes/business-requests/",
+      "title": "Business Request Radar — enterprise architecture problems and options",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "integration-cleancore",
+        "integration-patterns",
+        "lead-decision"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/credit-capacity/index.md",
+      "route": "/labs/solution-architecture-bytes/credit-capacity/",
+      "title": "SAP credit management: who owns the available credit?",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "integration-patterns",
+        "integration-recovery",
+        "lead-decision"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/enterprise-document-management/index.md",
+      "route": "/labs/solution-architecture-bytes/enterprise-document-management/",
+      "title": "Document management for 65,000 users: architecture and sizing",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "delivery-testing",
+        "integration-development",
+        "lead-decision"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/index.md",
+      "route": "/labs/solution-architecture-bytes/",
+      "title": "Solution Architecture Bytes — SAP S/4HANA design studies",
+      "state": "excluded",
+      "career_impact": "none",
+      "skills": [],
+      "reason": "Navigation and study method; individual architecture cases map to career skills."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/market-demand/index.md",
+      "route": "/labs/solution-architecture-bytes/market-demand/",
+      "title": "Enterprise architecture market demand — public RFPs and real projects",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "integration-patterns",
+        "lead-decision",
+        "logistics-production-quality"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/migration-reconciliation/index.md",
+      "route": "/labs/solution-architecture-bytes/migration-reconciliation/",
+      "title": "Migration reconciliation: prove the load before cutover",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "integration-recovery",
+        "lead-decision",
+        "logistics-mdg"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/offline-goods-receipt/index.md",
+      "route": "/labs/solution-architecture-bytes/offline-goods-receipt/",
+      "title": "Offline warehouse goods receipt with SAP S/4HANA: MDK, CAP or RAP?",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "integration-development",
+        "integration-recovery",
+        "logistics-inventory"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/patterns/index.md",
+      "route": "/labs/solution-architecture-bytes/patterns/",
+      "title": "20 enterprise solution architecture patterns for SAP projects",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "integration-patterns",
+        "integration-recovery",
+        "lead-decision"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/selective-bp-replication/index.md",
+      "route": "/labs/solution-architecture-bytes/selective-bp-replication/",
+      "title": "Selective BP replication: send only the customer block change",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "integration-patterns",
+        "integration-recovery",
+        "logistics-mdg"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/solution-navigator/index.md",
+      "route": "/labs/solution-architecture-bytes/solution-navigator/",
+      "title": "SAP solution design navigator — choose an implementation approach",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "integration-cleancore",
+        "integration-patterns",
+        "lead-decision"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/tasks/index.md",
+      "route": "/labs/solution-architecture-bytes/tasks/",
+      "title": "SAP and enterprise architecture: practical task catalog",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "integration-cleancore",
+        "integration-patterns",
+        "lead-decision"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/transport-demand-integration/index.md",
+      "route": "/labs/solution-architecture-bytes/transport-demand-integration/",
+      "title": "Transport demand integration: SAP S/4HANA and external TMS",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "integration-patterns",
+        "integration-recovery",
+        "logistics-tm"
+      ],
+      "reason": ""
     },
     {
       "source_file": "labs/templates/index.md",

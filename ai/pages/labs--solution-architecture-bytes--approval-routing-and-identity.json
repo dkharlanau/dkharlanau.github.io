@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/solution-architecture-bytes/approval-routing-and-identity/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/approval-routing-and-identity/",
+  "title": "SAP invoice approval: routing, identity and four-eyes control",
+  "description": "Design scalable WBS-based invoice approval and preserve the true initiator across ERP integrations; compare standard workflow and extensions.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-11",
+    "last_modified_at": "2026-12-11",
+    "evidence_review_mode": null,
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-11",
+    "last_reviewed_at": "2026-12-11",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-11"
+  },
+  "search": {
+    "intent": "SAP S/4HANA supplier invoice approval WBS workflow dynamic approver original initiator four eyes",
+    "canonical": "https://dkharlanau.github.io/labs/solution-architecture-bytes/approval-routing-and-identity/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "sap-s4hana",
+    "id": "https://dkharlanau.github.io/entities/#sap-s4hana",
+    "name": "SAP S/4HANA",
+    "type": "SoftwareApplication",
+    "description": "Enterprise ERP platform used as the primary SAP application context in this knowledge base.",
+    "same_as": [
+      "https://www.sap.com/products/erp/s4hana.html"
+    ]
+  },
+  "mentions": [],
+  "tags": [
+    "flexible-workflow",
+    "identity",
+    "sap-s4hana",
+    "segregation-of-duties",
+    "supplier-invoice"
+  ],
+  "relationships": [
+    {
+      "type": "parent_context",
+      "title": "Solution Architecture Bytes — SAP S/4HANA design studies",
+      "url": "/labs/solution-architecture-bytes/"
+    },
+    {
+      "type": "parent_context",
+      "title": "SAP and AI learning labs",
+      "url": "/labs/"
+    },
+    {
+      "type": "same_domain",
+      "title": "From a goods movement to an FI posting",
+      "url": "/labs/enterprise-context/finance-logistics/"
+    },
+    {
+      "type": "same_domain",
+      "title": "SAP logistics capabilities across the supply chain",
+      "url": "/labs/enterprise-context/logistics-capabilities/"
+    },
+    {
+      "type": "same_domain",
+      "title": "Batch master data in SAP S/4HANA",
+      "url": "/labs/enterprise-context/master-data/batch-master/"
+    },
+    {
+      "type": "same_domain",
+      "title": "Business Request Radar — enterprise architecture problems and options",
+      "url": "/labs/solution-architecture-bytes/business-requests/"
+    }
+  ],
+  "sources": [],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

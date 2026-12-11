@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/solution-architecture-bytes/tasks/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/tasks/",
+  "title": "SAP and enterprise architecture: practical task catalog",
+  "description": "Find recurring SAP and enterprise requirements, standard-first implementation options, reusable patterns and decision questions with practical tests.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-11",
+    "last_modified_at": "2026-12-11",
+    "evidence_review_mode": null,
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-11",
+    "last_reviewed_at": "2026-12-11",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-11"
+  },
+  "search": {
+    "intent": "Typical SAP S/4HANA solution architecture tasks and implementation options",
+    "canonical": "https://dkharlanau.github.io/labs/solution-architecture-bytes/tasks/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "sap-s4hana",
+    "id": "https://dkharlanau.github.io/entities/#sap-s4hana",
+    "name": "SAP S/4HANA",
+    "type": "SoftwareApplication",
+    "description": "Enterprise ERP platform used as the primary SAP application context in this knowledge base.",
+    "same_as": [
+      "https://www.sap.com/products/erp/s4hana.html"
+    ]
+  },
+  "mentions": [],
+  "tags": [
+    "clean-core",
+    "design-patterns",
+    "enterprise-integration",
+    "sap-s4hana",
+    "solution-architecture"
+  ],
+  "relationships": [
+    {
+      "type": "parent_context",
+      "title": "Solution Architecture Bytes — SAP S/4HANA design studies",
+      "url": "/labs/solution-architecture-bytes/"
+    },
+    {
+      "type": "same_domain",
+      "title": "20 enterprise solution architecture patterns for SAP projects",
+      "url": "/labs/solution-architecture-bytes/patterns/"
+    },
+    {
+      "type": "integrates_with",
+      "title": "Transport demand integration: SAP S/4HANA and external TMS",
+      "url": "/labs/solution-architecture-bytes/transport-demand-integration/"
+    },
+    {
+      "type": "parent_context",
+      "title": "SAP and AI learning labs",
+      "url": "/labs/"
+    },
+    {
+      "type": "same_domain",
+      "title": "SAP Development Architecture — RAP, CAP, ABAP Cloud and Clean Core",
+      "url": "/labs/enterprise-context/development/"
+    },
+    {
+      "type": "same_domain",
+      "title": "From a goods movement to an FI posting",
+      "url": "/labs/enterprise-context/finance-logistics/"
+    }
+  ],
+  "sources": [],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

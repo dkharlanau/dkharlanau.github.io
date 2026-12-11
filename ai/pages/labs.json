@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-10-01",
-    "last_modified_at": "2026-12-05",
+    "last_modified_at": "2026-12-11",
     "evidence_review_mode": null,
     "publication_wave": "public-framework-search-wave-04",
     "date_published": null,
-    "content_updated_at": "2026-12-05",
+    "content_updated_at": "2026-12-11",
     "last_reviewed_at": "2026-10-01",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-05"
+    "significant_lastmod": "2026-12-11"
   },
   "search": {
     "intent": "SAP enterprise labs for logistics integration AI interview and assessment preparation",
@@ -77,8 +77,8 @@
     },
     {
       "type": "deep_dive",
-      "title": "SAP Business AI architecture",
-      "url": "/labs/enterprise-context/business-ai/"
+      "title": "Business Request Radar — enterprise architecture problems and options",
+      "url": "/labs/solution-architecture-bytes/business-requests/"
     }
   ],
   "sources": [],
