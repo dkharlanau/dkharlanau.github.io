@@ -4,6 +4,7 @@ import hashlib
 import json
 import math
 import unittest
+from fractions import Fraction
 from pathlib import Path
 from time import perf_counter_ns
 from uuid import uuid4
@@ -75,7 +76,12 @@ def gate(r, max_units=4):
             (type(max_units) is float and not math.isfinite(max_units))):
         return "BLOCK_COST_POLICY"
     # Reconcile complete, unique case coverage; never treat missing cost as free.
-    ids = [row["case_id"] for row in r["rows"]]
+    rows = r.get("rows") if type(r) is dict else None
+    if (type(rows) is not list or
+            any(type(row) is not dict or type(row.get("case_id")) is not str
+                for row in rows)):
+        return "BLOCK_COVERAGE"
+    ids = [row["case_id"] for row in rows]
     if sorted(ids) != sorted(c[0] for c in CASES):
         return "BLOCK_COVERAGE"
     # The fixture owns the expected verdict; a truthy flag is not proof.
@@ -83,17 +89,18 @@ def gate(r, max_units=4):
     if any(row.get("accepted") is not True or
            row.get("result") != expected[row["case_id"]] for row in r["rows"]):
         return "BLOCK_QUALITY"
-    charges = [row["charge_units"] for row in r["rows"]]
+    charges = [row.get("charge_units") for row in rows]
     if any(type(c) is not int or c < 0 for c in charges):
         return "BLOCK_COST_UNKNOWN"
-    if sum(charges) / len(ids) > max_units:
+    # Compare the exact ratio; rounding is for display, not release authority.
+    if Fraction(sum(charges), len(ids)) > max_units:
         return "BLOCK_COST"
     return "PASS"
 
 
 def rollout(active, candidate, *, expected_release):
     # The controller selects the target, not the report being evaluated.
-    if (expected_release not in RELEASES or
+    if (type(candidate) is not dict or expected_release not in RELEASES or
             candidate.get("manifest") != manifest(expected_release)):
         return {"decision": "BLOCK_MANIFEST", "active": active}
     decision = gate(candidate)
@@ -119,6 +126,21 @@ class Tests(unittest.TestCase):
                                 (2.5, "PASS"), (4, "PASS"), (4.0, "PASS")):
             with self.subTest(limit=limit):
                 self.assertEqual(gate(cheap, limit), expected)
+
+    def test_cost_arithmetic(self):
+        # A rounded average can hide an over-budget integer total.
+        limit = 2 ** 53
+        for total, expected in ((4 * limit - 1, "PASS"),
+                                (4 * limit, "PASS"),
+                                (4 * limit + 1, "BLOCK_COST"),
+                                (10 ** 400, "BLOCK_COST")):
+            with self.subTest(total=total):
+                r = report("cheap")
+                for row in r["rows"]:
+                    row["charge_units"] = 0
+                r["rows"][0]["charge_units"] = total
+                self.assertEqual(gate(r, limit), expected)
+        self.assertEqual(gate(report("cheap"), 10 ** 400), "PASS")
 
     def test_grade_evidence(self):
         # JSON round-trip: a nonempty string is truthy, not a Boolean verdict.
@@ -163,6 +185,37 @@ class Tests(unittest.TestCase):
         self.assertEqual(gate(r), "BLOCK_COVERAGE")
         r["rows"].append(r["rows"][0])
         self.assertEqual(gate(r), "BLOCK_COVERAGE")
+
+    def test_report_shape(self):
+        for invalid in (None, [], "report", 1):
+            with self.subTest(envelope=invalid):
+                self.assertEqual(gate(invalid), "BLOCK_COVERAGE")
+                self.assertEqual(rollout("stable", invalid, expected_release="cheap"),
+                                 {"decision": "BLOCK_MANIFEST", "active": "stable"})
+        for rows in (None, {}, "rows", [None], ["C1"], [{"case_id": "C1"}]):
+            with self.subTest(rows=rows):
+                r = report("cheap")
+                r["rows"] = rows
+                self.assertEqual(rollout("stable", r, expected_release="cheap"),
+                                 {"decision": "BLOCK_COVERAGE", "active": "stable"})
+        r = report("cheap")
+        del r["rows"]
+        self.assertEqual(gate(r), "BLOCK_COVERAGE")
+        for case_id in (None, 1, True, [], {}, "unknown"):
+            with self.subTest(case_id=case_id):
+                r = report("cheap")
+                r["rows"][0]["case_id"] = case_id
+                self.assertEqual(gate(r), "BLOCK_COVERAGE")
+        r = report("cheap")
+        del r["rows"][0]["case_id"]
+        self.assertEqual(gate(r), "BLOCK_COVERAGE")
+        r = report("cheap")
+        del r["rows"][0]["charge_units"]
+        self.assertEqual(rollout("stable", r, expected_release="cheap"),
+                         {"decision": "BLOCK_COST_UNKNOWN", "active": "stable"})
+        r = json.loads(json.dumps(report("cheap")))
+        r["rows"].reverse()
+        self.assertEqual(gate(r), "PASS")
 
     def test_rollback(self):
         self.assertEqual(rollout("stable", report("cheap"), expected_release="cheap")["active"], "cheap")
