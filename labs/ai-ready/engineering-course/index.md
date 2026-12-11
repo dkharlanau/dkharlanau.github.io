@@ -68,6 +68,8 @@ For example, a missing target record must lead to insufficient evidence, not a c
 | [03 — Reliable systems](./reliable-systems/) | 7. Harness; 8. Security; 9. Inference engineering | Recovery test, negative authorization test, local measurement |
 | [04 — Production and architecture](./production/) | 10. LLMOps; 11. Enterprise architecture; 12. Capstone | Release gate, architecture decision and a reproducible demonstration |
 
+**Optional architecture lab:** [Decision Engineering — When AI Has to Choose](./production/decision-engineering/). Explore decision theory, two provider APIs and a synthetic enterprise routing experiment (review candidate; offline tests available).
+
 ## Start today
 
 Save [lab.py](./lab.py) into an empty folder. That is the only file you need for your first exercise. It uses Python 3.10+ and its standard library. The two built-in examples use scripted responses, not real models; you can try a local model later.
