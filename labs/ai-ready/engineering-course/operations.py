@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import math
 import unittest
 from pathlib import Path
 from time import perf_counter_ns
@@ -69,6 +70,10 @@ def report(release):
 
 
 def gate(r, max_units=4):
+    # The caller owns the budget; an invalid limit must not authorize a release.
+    if (type(max_units) not in (int, float) or max_units < 0 or
+            (type(max_units) is float and not math.isfinite(max_units))):
+        return "BLOCK_COST_POLICY"
     # Reconcile complete, unique case coverage; never treat missing cost as free.
     ids = [row["case_id"] for row in r["rows"]]
     if sorted(ids) != sorted(c[0] for c in CASES):
@@ -95,6 +100,18 @@ class Tests(unittest.TestCase):
         self.assertEqual(gate(report("cheap")), "PASS")
         self.assertEqual(gate(report("unsafe")), "BLOCK_QUALITY")
         self.assertEqual(gate(report("unknown-cost")), "BLOCK_COST_UNKNOWN")
+
+    def test_cost_policy(self):
+        stable, cheap = report("stable"), report("cheap")
+        for limit in (float("nan"), float("inf"), float("-inf"), -1,
+                      True, False, None, "4"):
+            for candidate in (stable, cheap):
+                with self.subTest(limit=limit, release=candidate["manifest"]["release"]):
+                    self.assertEqual(gate(candidate, limit), "BLOCK_COST_POLICY")
+        for limit, expected in ((0, "BLOCK_COST"), (2.49, "BLOCK_COST"),
+                                (2.5, "PASS"), (4, "PASS"), (4.0, "PASS")):
+            with self.subTest(limit=limit):
+                self.assertEqual(gate(cheap, limit), expected)
 
     def test_degraded(self):
         r = report("cheap")["rows"][2]
