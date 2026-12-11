@@ -118,8 +118,8 @@ skills:
     title: Credit and order risk
     tier: cross_boundary
     why: Credit connects business risk, order checks, blocks, release decisions, and execution.
-    interview_signal: You can explain who owns the risk decision and what evidence supports release or rejection.
-    capabilities: [know, diagnose, lead]
+    interview_signal: You can connect credit policy to configuration, distinguish roles from permissions, reconcile exposure and defend a release or rejection with evidence.
+    capabilities: [know, diagnose, design, lead]
     sources:
       - {kind: lab, label: Credit Management, href: /labs/enterprise-context/credit/}
   - id: sales-diagnostics

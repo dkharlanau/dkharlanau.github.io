@@ -10,7 +10,7 @@ process_family: "Order-to-Cash"
 process_step: "Evaluate Credit Risk"
 status: researching
 created_at: "2026-08-14"
-updated_at: "2026-10-30"
+updated_at: "2026-12-11"
 verified_at: null
 
 thesis: >-
@@ -325,8 +325,7 @@ credit_master_data:
       - "Risk Class"
       - "Check Rule"
       - "Score / scoring rule where used"
-      - "Analyst / analyst group where used"
-      - "Special attention / negative events where used"
+      - "Negative credit events where used"
     remember: "Risk class and check rule are maintained on the BP credit profile, not per credit segment."
     source_refs:
       - SRC-SAP-CREDIT-BP
@@ -340,10 +339,21 @@ credit_master_data:
       - "Credit Limit Validity"
       - "Exposure"
       - "segment-level parameters"
+      - "Blocked in Credit Management and block reason"
+      - "Special Attention monitoring indicator"
     remember: "The same BP can have different limits and exposure by segment."
     source_refs:
       - SRC-SAP-CREDIT-LIMIT
       - SRC-SAP-CREDIT-BP
+  - id: CRD-MD-RELATIONSHIPS
+    title: "Credit responsibility and account relationships"
+    scope: "business partner relationship, with segment-specific or all-segment scope"
+    fields:
+      - "Assigned credit analyst or analyst group"
+      - "Higher and lower credit accounts"
+    remember: "An analyst relationship defines responsibility; an account relationship defines which related accounts participate. Neither is an employee authorization."
+    source_refs:
+      - SRC-SAP-CREDIT-CONFIG-2023
 
 standard_check_steps:
   - code: "010"
@@ -356,8 +366,8 @@ standard_check_steps:
     first_check: "Do not confuse a per-document threshold with free credit limit."
   - code: "030"
     title: "Dynamic Limit Check with Credit Horizon"
-    business_question: "Does exposure inside the configured horizon exceed the limit?"
-    first_check: "Check horizon and shipping dates before comparing against all open orders."
+    business_question: "Does static exposure plus the relevant open-order exposure within the horizon exceed the limit?"
+    first_check: "Check the horizon, material availability dates and billing relevance; order-related billing and deliveries have documented inclusion boundaries."
   - code: "100"
     title: "Maximum Dunning Level"
     business_question: "Has the partner reached a dunning level above policy?"
@@ -372,8 +382,8 @@ standard_check_steps:
     first_check: "Check the payment-behavior data feeding the step."
   - code: "130"
     title: "Overdue Open Items"
-    business_question: "Are overdue receivables present when policy does not allow them?"
-    first_check: "Identify which open item triggers the check."
+    business_question: "Does overdue exposure exceed the configured percentage and days thresholds?"
+    first_check: "Inspect the overdue amount, the comparison total, and the configured percentage and minimum days; test the equality boundary."
   - code: "140"
     title: "Validity Date of Credit Limit"
     business_question: "Is the credit limit still valid?"
@@ -393,7 +403,7 @@ exposure_lifecycle:
       practical_note: "Billing exposure bridges the process until the accounting receivable is updated."
     - stage: "FI-AR Open Item"
       category: "200 Open Invoices"
-      practical_note: "The receivable remains exposure until it is cleared."
+      practical_note: "Reconcile relevant open-item exposure with FI posting and clearing; establish online reading versus replication for the deployment."
   design_rule: >-
     I troubleshoot exposure as a lifecycle, not as one total. A duplicate or missing amount is
     easier to explain when I know which document should reduce one category and increase the next.
@@ -638,12 +648,12 @@ impact_traces:
     direction: forward
     path:
       - "Payment / Clearing"
-      - "Exposure Update"
+      - "Reconcile Relevant FI Items and Overdue Data"
       - "Recheck"
       - "New Credit Result"
-      - "Block Removed"
-      - "Delivery Continues"
-    lesson: "Operational design must include recheck timing, not only payment posting."
+      - "Credit Block Removed If Required Checks Pass"
+      - "Delivery Continues If Other Controls Permit"
+    lesson: "Reconcile the financial state, run the applicable recheck, and verify every remaining execution control."
 
 integration_boundary:
   - id: CRD-INT-SD
@@ -661,7 +671,8 @@ integration_boundary:
     direction: "open_items_and_clearing_to_exposure"
     details:
       - "open receivables contribute to credit exposure"
-      - "clearing reduces the receivable exposure"
+      - "reconcile signed credit-relevant items before and after payment and clearing; net exposure need not change when the payment was already included"
+      - "inspect overdue-item status separately from the exposure total"
       - "the order-to-delivery-to-billing transition is designed to avoid temporary understatement of exposure"
     source_refs:
       - SRC-SAP-CREDIT-EXPOSURE-EVENTS
@@ -703,11 +714,12 @@ synthetic_cases:
       - "credit analyst expects automatic release"
     reasoning_path:
       - "Verify the open item was actually cleared."
-      - "Verify exposure category 200 changed."
+      - "Reconcile the relevant FI items and category 200 amount; do not require an amount change if the payment was already included."
+      - "Inspect overdue-item data and any other failed check steps separately."
       - "Check whether the blocked order has been rechecked."
       - "Run or schedule the approved recheck process."
       - "Confirm the new credit status before touching master data."
-    lesson: "Payment changes exposure; recheck changes the document decision."
+    lesson: "Payment posting, clearing, credit exposure, overdue-item data and document status are separate observations. A recheck may still fail another rule."
 
   - id: CASE-CRD-DELIVERY-BLOCK
     title: "Order released, delivery blocked"
@@ -946,3 +958,188 @@ source_refs:
   - SRC-SAP-CREDIT-PUBLIC-API
   - SRC-SAP-CREDIT-FPS02-MASTER-DATA-API
   - SRC-SAP-CREDIT-FPS02-APPROVAL
+
+implementation_workbook:
+  reviewed_at: '2026-12-11'
+  evidence_type: reasoned_interpretation
+  scope: S/4HANA 2023 configuration baseline, 2025 FPS01 Sales references, and explicitly separated Public Cloud
+    2608 apps.
+  validation_boundary: Documentation review only. Acceptance scenarios are proposed; no SAP system execution.
+  source_refs:
+  - SRC-SAP-CREDIT-CONFIG-2023
+  - SRC-SAP-CREDIT-LEARNING-INTEGRATION
+  - SRC-SAP-CREDIT-AREA-DETERMINATION
+  - SRC-SAP-CREDIT-EXPOSURE-SETTINGS
+  - SRC-SAP-CREDIT-LOCAL-INTEGRATION-2023
+  - SRC-SAP-CREDIT-CHECK-EXPOSURE-INDEPENDENCE
+  - SRC-SAP-CREDIT-UPDATE-EXISTING-2023
+  - SRC-SAP-CREDIT-MASTER-DATA-LEARNING
+  - SRC-SAP-CREDIT-ADVANCED-2608
+  - SRC-SAP-CREDIT-EDIT-AUTHORIZATION-KBA
+  - SRC-SAP-CREDIT-DCD-MIGRATION-CURRENT
+  - SRC-SAP-CREDIT-BASIC-2608
+  - SRC-SAP-CREDIT-FEATURE-AVAILABILITY
+  - SRC-SAP-CREDIT-EXPOSURE-FLOW-KBA
+  - SRC-SAP-CREDIT-HORIZON-KBA
+  - SRC-SAP-CREDIT-RELEASE-DAY-KBA
+  - SRC-SAP-CREDIT-RECHECK-OVERLAP-KBA
+  - SRC-SAP-CREDIT-OVERDUE-130
+  configuration_objects:
+  - object: Credit Control Area
+    decision: The credit organization determined in the SD document.
+    distinction: It maps to a Credit Segment; several areas can share one segment.
+  - object: Credit Segment
+    decision: The scope for a BP credit limit and exposure.
+    distinction: One area maps to one segment. A segment need not equal a company code.
+  - object: Risk Class / SD Risk Category
+    decision: The BP risk classification and its matching SD identifier.
+    distinction: Risk Class is maintained at BP profile level. The corresponding SD category uses the same ID.
+  - object: SD Credit Group
+    decision: The processing stage used in automatic credit control.
+    distinction: Standard groups are 01 for orders, 02 for deliveries, and 03 for goods issue.
+  - object: Check Rule
+    decision: The checks and thresholds applied to the credit account.
+    distinction: The rule belongs to the BP profile. Some check parameters can differ by segment.
+  roles:
+  - object: BP role UKM000
+    purpose: Credit-management extension of the customer’s Business Partner.
+    verify: Relevant BP, role validity, credit profile and required segments.
+  - object: Employee business role
+    purpose: Access to applications. SAP provides the Credit Controller template, SAP_BR_CREDIT_CONTROLLER.
+    verify: Assigned role content, catalogs and restrictions for the installed edition.
+  - object: Authorization
+    purpose: Allowed activity and data scope.
+    verify: Display, change and approval permissions; permitted credit segments.
+  - object: Analyst or approver assignment
+    purpose: Responsibility for an account or decision.
+    verify: Correct person or group, segment scope and approval responsibility.
+  data_scopes:
+  - scope: Credit profile
+    meaning: 'Shared BP policy: risk class, check rule and calculation rule.'
+    design_check: Who may change a rule that affects several segments?
+  - scope: BP + credit segment
+    meaning: Limit, validity and account control for that segment.
+    design_check: Which segment owns the exposure and the decision?
+  - scope: Main and subsegments
+    meaning: A combined limit and local limits for the same BP, where configured.
+    design_check: Which subsegment exposure contributes to the main segment, and which checks run?
+  - scope: Credit-account hierarchy
+    meaning: Higher and lower credit accounts across related BPs.
+    design_check: Which accounts participate, for which segments and validity periods?
+  public_cloud_apps:
+  - task: Maintain credit data
+    application: Manage Credit Accounts — F4596
+  - task: Inspect commitments
+    application: Display Credit Exposure — F4826
+  - task: Request or approve a limit
+    application: Manage Credit Limit Requests — F5602
+  - task: Review a blocked document
+    application: Manage Documented Credit Decision – New Version — F5587A
+  - task: Schedule recurring processing
+    application: Schedule Credit Management Jobs — F3748
+  exposure_example_assumptions:
+    synthetic: true
+    currency: EUR
+    initial_credit_value: 20000
+    delivered_and_billed_value: 12000
+    valuation: Constant credit valuation; no tax or exchange-rate differences.
+    scope: One credit-relevant stock-sale flow with no other documents or prior on-account payment.
+    update_behavior: Assumes order-level exposure and transfer of the processed portion through delivery, billing and FI stages.
+    settlement: The depicted final step represents full settlement of the relevant receivable; it is not a universal clearing delta.
+    runtime_validation: Not executed in an SAP system.
+  exposure_example:
+  - stage: Order saved
+    order: 20,000
+    delivery: '0'
+    billing: '0'
+    receivable: '0'
+    total: 20,000
+  - stage: Partial delivery
+    order: 8,000
+    delivery: 12,000
+    billing: '0'
+    receivable: '0'
+    total: 20,000
+  - stage: Delivered part billed; FI transfer pending
+    order: 8,000
+    delivery: '0'
+    billing: 12,000
+    receivable: '0'
+    total: 20,000
+  - stage: Billing posted to FI
+    order: 8,000
+    delivery: '0'
+    billing: '0'
+    receivable: 12,000
+    total: 20,000
+  - stage: Receivable fully settled
+    order: 8,000
+    delivery: '0'
+    billing: '0'
+    receivable: '0'
+    total: 8,000
+  acceptance_tests:
+  - case: 01 · Normal sale
+    condition: Create a relevant order with enough limit and no other failing condition.
+    evidence: The expected rule runs, its steps pass, and the commitment is reconciled.
+    owner: SD / Credit
+  - case: 02 · Limit exceeded
+    condition: Increase the credit value beyond the agreed threshold.
+    evidence: The limit step fails and the configured warning or block appears.
+    owner: Credit / SD
+  - case: 03 · Old debt
+    condition: Keep enough limit, but exceed the configured oldest-item threshold.
+    evidence: The age check explains the failure; raising the limit would leave that cause unchanged.
+    owner: FI-AR / Credit
+  - case: 04 · Document relevance
+    condition: Compare a relevant document/item with an intentionally excluded variant.
+    evidence: The trigger and exposure behavior match the design. An absent check is explained.
+    owner: SD
+  - case: 05 · Wrong account or segment
+    condition: Use a different payer or organizational assignment.
+    evidence: The check resolves to the intended account and segment; their limit is inspected.
+    owner: SD / Master Data
+  - case: 06 · Dynamic horizon
+    condition: Move eligible stock-order quantities into the horizon; compare order-related billing.
+    evidence: The included amounts follow the actual billing scenario, not a date assumption.
+    owner: SD / Credit
+  - case: 07 · Partial delivery
+    condition: Deliver part of an order.
+    evidence: Remaining order and delivery amounts reconcile without duplication.
+    owner: SD
+  - case: 08 · Billing transfer pending
+    condition: Keep a test billing document awaiting FI posting.
+    evidence: Its commitment remains traceable; successful FI posting causes no unexplained gap or duplicate.
+    owner: SD / FI
+  - case: 09 · Reversal or rejection
+    condition: Reverse billing, then separately reject an undelivered remainder.
+    evidence: Each final exposure agrees with the surviving document flow and statuses.
+    owner: SD / FI
+  - case: 10 · Payment received
+    condition: Compare an unapplied payment with settlement of the overdue invoice.
+    evidence: Exposure and oldest-item data are inspected separately; document recheck is demonstrated.
+    owner: FI-AR / Credit
+  - case: 11 · Released order changes
+    condition: Change the amount and create a delivery after release; test validity boundaries.
+    evidence: The log proves whether a new check ran and why the resulting status is valid.
+    owner: Credit / SD
+  - case: 12 · Expired protection
+    condition: Repeat a check before and after collateral or insurance validity ends.
+    evidence: The calculation uses the intended relevance flags, validity and check settings.
+    owner: Credit
+  - case: 13 · Technical failure
+    condition: Simulate an integration failure in a suitable test environment, then restore it.
+    evidence: Technical failure is distinguishable from business rejection; recovery is evidenced.
+    owner: Integration / SD
+  - case: 14 · Separate delivery block
+    condition: Resolve the credit issue while retaining an independent delivery block.
+    evidence: The next process step remains controlled by its own block and owner.
+    owner: SD
+  - case: 15 · Responsibility and permission
+    condition: Assign an analyst with display-only access; compare an authorized user and an out-of-scope segment.
+    evidence: Analyst assignment alone grants no change or approval right; permitted and denied operations match the agreed authorization design.
+    owner: Credit / Security
+  - case: 16 · Local and group limit
+    condition: Keep a local limit available while the configured shared ceiling is exhausted; test main-segment and multi-BP hierarchy designs separately.
+    evidence: The log identifies the applicable account and segment scopes; aggregation and rejection follow the selected design without double counting.
+    owner: Credit / Architecture
