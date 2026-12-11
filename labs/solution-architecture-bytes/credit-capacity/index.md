@@ -63,7 +63,7 @@ The following configuration sequence is based on SAP's on-premise / Private Edit
 |---|---|---|
 | Organizational mapping | Credit control area, credit segment and their assignment; determine the actual credit account from the payer. [S1](#s1) | A valid limit on the wrong account or segment does not protect the transaction. |
 | BP credit master | UKM000; credit profile (risk class, check rule); segment data (credit limit and validity). UKM_BP or supported app. [S2](#s2) | A role alone does not establish the intended policy. Defaults may populate data in configured environments. |
-| SD trigger | OVAK/OVAD document settings and credit group; OVA8 combination of credit control area, risk class and credit group. [S3](#s3) | Decide when checking occurs: order, delivery or goods issue. Error and warning/status behavior must fit the business control. |
+| SD trigger | OVAK/OVAD document settings and credit group; OVA8 combination of credit control area, risk category mapped from the BP risk class, and credit group. [S3](#s3) | Decide when checking occurs: order, delivery or goods issue. Error and warning/status behavior must fit the business control. |
 | Exposure calculation | Billing relevance (VOV7), credit-active item category (OVA7), pricing subtotal A (V/08), credit update group (OB45). [S4](#s4) | The checked value and committed exposure can be wrong even when the credit check runs. |
 | Check policy | Define Checking Rules in FSCM; select relevant check steps, parameters, horizon and permitted exceptions. [S3](#s3) | Creditworthiness may depend on overdue items, document value or payment history, not only the limit. |
 | Manual decision | Configure documented credit decisions and authorization by segment; assign analysts and approval responsibility. [S5](#s5) [S6](#s6) | A credit block is a controlled business state, not an error to bypass. |
@@ -73,6 +73,8 @@ The following configuration sequence is based on SAP's on-premise / Private Edit
 </div>
 
 A useful distinction: **risk class** and **check rule** are maintained on the BP credit profile, while credit limits can differ by segment. Some check-step parameters can be segment-specific. A request for a different risk policy in each country therefore needs a closer fit analysis; creating more segments alone does not change the profile-level assignment.
+
+In SD, configure a risk category with the same ID as the BP risk class and assign it to the relevant credit control area. OVA8 uses that category together with the credit control area and credit group [S3](#s3).
 
 The credit account is not automatically the sold-to party. In the documented SD design, the payer is the starting point for credit-account determination. Test alternative payers and any higher-level credit account relationships before approving the model.
 
