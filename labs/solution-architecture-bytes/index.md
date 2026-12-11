@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Solution Architecture Bytes — SAP S/4HANA design studies"
-description: "Independent SAP solution architecture case studies with implementation alternatives, effort estimates, integration contracts, security, failure scenarios and hands-on experiments."
+description: "Explore recurring SAP enterprise tasks, solution patterns, implementation options, trade-offs and practical architecture case studies."
 permalink: /labs/solution-architecture-bytes/
 author: "Dzmitryi Kharlanau"
 content_model: landing_page
@@ -17,6 +17,20 @@ career_impact: none
 career_reason: "Navigation and study method; individual architecture cases map to career skills."
 tags: [sap-s4hana, solution-architecture, sap-btp, integration, clean-core]
 hide_global_cta: true
+structured_data:
+  type: TechArticle
+primary_topic: "sap-s4hana"
+ai_sidecar: "/ai/pages/labs--solution-architecture-bytes.json"
+semantic_links:
+  - type: deep_dive
+    title: "40 recurring enterprise architecture tasks"
+    url: "/labs/solution-architecture-bytes/tasks/"
+  - type: related_topic
+    title: "20 enterprise solution architecture patterns"
+    url: "/labs/solution-architecture-bytes/patterns/"
+  - type: deep_dive
+    title: "Offline warehouse goods receipt"
+    url: "/labs/solution-architecture-bytes/offline-goods-receipt/"
 ---
 
 # Solution Architecture Bytes
@@ -29,11 +43,19 @@ My starting point is SAP S/4HANA and logistics. I also want to investigate what 
 
 These are independent, synthetic design studies, not client references. I separate published product behavior, design assumptions, local experiments and SAP sandbox tests. An estimate is not a quotation and a local mock is not a successful SAP deployment.
 
+## Find a solution by business problem
+
+[**Task catalog — 40 recurring requirements**](/labs/solution-architecture-bytes/tasks/) — start with what a customer asks for: mobile work, partner portals, data changes, integration, finance, manufacturing, AI or platform operations. Each task has a standard-first shortlist, linked patterns and a deciding question with a first proof.
+
+[**Pattern catalog — 20 reusable architecture approaches**](/labs/solution-architecture-bytes/patterns/) — understand when a pattern fits, how to implement it, its benefits, its limitations and a concrete enterprise example. A task can combine several patterns; a pattern can solve many different tasks.
+
+The catalog is the main entry point. A worked case goes deeper into implementation and evidence when the decision requires it. Skills develop from solving the tasks rather than from collecting technology names.
+
 ## Start with a case
 
 [**01 — Offline warehouse goods receipt with SAP S/4HANA**](/labs/solution-architecture-bytes/offline-goods-receipt/) — compare standard warehouse functionality, online Fiori/RAP, SAP Mobile Services with MDK and CAP, and a non-SAP mobile stack. Follow the scan through to the material document, estimate the work and test duplicate submissions and a lost response.
 
-## Architecture backlog
+## Selected deeper studies — editorial backlog
 
 The following are proposed studies, not completed projects. Each will have a focused question and its own evidence.
 
