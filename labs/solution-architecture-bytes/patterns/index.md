@@ -150,7 +150,7 @@ SAP's published extensibility model distinguishes key-user, developer and side-b
 
 **Cost or limitation:** Stale or incomplete projections; extra storage and authorization enforcement; not suitable as authoritative ATP or pricing when freshness is critical.
 
-**SAP-connected example:** Customer-facing order tracking with a last-updated timestamp.
+**SAP-connected example:** Customer-facing order tracking with a last-updated timestamp. A credit dashboard can be equally fresh without being authorized to accept a new commitment. A projection should never acquire authority merely because its latency is low.
 
 <h3 id="p07">P07 — Idempotent intake and reconciliation</h3>
 
@@ -188,6 +188,8 @@ SAP's published extensibility model distinguishes key-user, developer and side-b
 
 **SAP-connected example:** Two operators update the same inventory-count task after reconnect.
 
+A harder case occurs when two different documents compete for one resource. An ETag on each sales order cannot protect a shared credit limit. The version check or coordinated decision must cover the shared resource itself. See [the credit capacity experiment](/labs/solution-architecture-bytes/credit-capacity/).
+
 <h3 id="p10">P10 — API facade and semantic adapter</h3>
 
 **Use when:** External clients need stable contracts or two systems use different models.
@@ -210,7 +212,7 @@ SAP's published extensibility model distinguishes key-user, developer and side-b
 
 **Cost or limitation:** Remote availability becomes part of the user journey; timeout does not establish rollback.
 
-**SAP-connected example:** Request a current order price before accepting an order.
+**SAP-connected example:** Request a current order price before accepting an order. Distinguish a read, a simulation, an accepted request and a committed business action. A synchronous response is not automatically a durable business decision; the documented contract must say what was committed.
 
 <h3 id="p12">P12 — Stage, validate, execute</h3>
 
