@@ -1,11 +1,11 @@
 {
   "schema": "dkharlanau.site.verified_pages",
   "schema_version": "2.0",
-  "generated_at": "2026-12-10T00:00:00Z",
+  "generated_at": "2026-12-11T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 287,
+  "count": 289,
   "collections": [
     "_blog",
     "_glossary",
@@ -2159,7 +2159,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-10",
-      "last_modified_at": "2026-12-10",
+      "last_modified_at": "2026-12-11T07:23:18+00:00",
       "author": "",
       "tags": []
     },
@@ -6277,6 +6277,24 @@
       ]
     },
     {
+      "url": "https://dkharlanau.github.io/scenarios/master-data-issues-blocking-sales-orders/",
+      "title": "SAP Customer Exists but Sales Order Fails in One Sales Area",
+      "description": "Investigate a customer that works in one sales area but cannot be used in another, using document messages and master data.",
+      "type": "scenarios",
+      "section": "master-data-issues-blocking-sales-orders.md",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "last_modified_at": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "master-data",
+        "order-to-cash",
+        "sap-sd",
+        "diagnostics"
+      ]
+    },
+    {
       "url": "https://dkharlanau.github.io/scenarios/pricing-account-determination-billing-failures/",
       "title": "SAP billing error: pricing or account determination?",
       "description": "Separate a missing pricing condition from a billing document that cannot transfer to accounting. Follow the evidence before changing configuration.",
@@ -6337,6 +6355,24 @@
         "cta_copy": "Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.",
         "placement": "layout"
       }
+    },
+    {
+      "url": "https://dkharlanau.github.io/scenarios/vendor-supplier-master-data-procurement-issues/",
+      "title": "SAP Supplier Exists but Cannot Be Used for a Purchase Order",
+      "description": "Investigate a supplier that exists in SAP but cannot be used by the purchasing organization on a purchase order.",
+      "type": "scenarios",
+      "section": "vendor-supplier-master-data-procurement-issues.md",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-10",
+      "last_modified_at": "2026-12-10",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "master-data",
+        "procure-to-pay",
+        "sap-mm",
+        "diagnostics"
+      ]
     },
     {
       "url": "https://dkharlanau.github.io/skill-hub/agent-usage-guide/",

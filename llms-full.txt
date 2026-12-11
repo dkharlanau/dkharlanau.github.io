@@ -1,6 +1,6 @@
 Atlas Full-Text Manifest
 ==================================================
-Generated: 2026-12-10T00:00:00Z
+Generated: 2026-12-11T00:00:00Z
 Canonical: https://dkharlanau.github.io/llms-full.txt
 Source: https://dkharlanau.github.io/atlas/manifest.json
 
@@ -2187,6 +2187,7 @@ HomeKnowledge AtlasData QualitySAP Master Data Quality
 
   How to measure a missing supplier extension
   Synthetic example. A buying team needs 80 supplier and purchasing organization pairs this month. Five pairs lack the required extension. The gap is 5 out of 80, or 6.25%. Counting every supplier in the system would hide how often the missing data affects this team. Count each required pair once, even if several purchase orders failed for it.
+  When a supplier is present but cannot be used for an order, see supplier data and purchasing organization checks.
   Split those five cases by where the data went missing. For an absent local role or segment, check FLVN01 and purchasing organization data. If the approved extension exists centrally, trace selection for the affected receiver. After the correction, repeat the check on the same 80 pairs and verify that the previously blocked orders can proceed.
 
   A practical rule
@@ -3248,6 +3249,10 @@ Home
       SAP Cvi Synchronization Diagnostics
       SAP Key Mapping Diagnostics
       SAP Master Data Quality
+
+
+
+  For a customer that works in one sales area but not another, see customer sales-area checks.
 
 EXPERT CONTEXT:
 This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with Business Partner, customer and supplier data, replication diagnostics, and master-data governance. This guide focuses on the evidence needed to separate data, mapping, and ownership problems.

@@ -331,6 +331,17 @@ def test_sitemap_policy_allows_verified_atlas_manifest_endpoint():
     assert metadata == {"static": True}
 
 
+def test_sitemap_policy_resolves_verified_atlas_collection_permalink():
+    from scripts.check_sitemap_policy import discover_verified_atlas_urls, source_for_url
+
+    url = "https://dkharlanau.github.io/atlas/glossary/business-partner/"
+    source, metadata = source_for_url(url, REPO_ROOT)
+    assert source == REPO_ROOT / "_glossary" / "business-partner.md"
+    assert metadata.get("verified") is True
+    assert metadata.get("status") == "reviewed"
+    assert url in discover_verified_atlas_urls(REPO_ROOT)
+
+
 # ---------------------------------------------------------------------------
 # llms-full.txt tests
 # ---------------------------------------------------------------------------

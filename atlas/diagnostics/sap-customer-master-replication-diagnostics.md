@@ -144,6 +144,8 @@ last_modified_at: 2026-12-03
     </ul>
   </section>
 
+  <p>For a customer that works in one sales area but not another, see <a href="/scenarios/master-data-issues-blocking-sales-orders/">customer sales-area checks</a>.</p>
+
   {% include atlas/author-block.html %}
   {% include atlas/disclaimer.html %}
 </article>

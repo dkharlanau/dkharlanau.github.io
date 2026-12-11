@@ -17,6 +17,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+from functools import lru_cache
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -59,6 +60,23 @@ def parse_frontmatter(path: Path) -> dict:
         return yaml.safe_load(match.group(1)) or {}
     except Exception:
         return {}
+
+
+@lru_cache(maxsize=2)
+def explicit_permalink_sources(repo_root: str) -> dict[str, list[Path]]:
+    """Index collection and other Markdown sources that declare a permalink."""
+    root = Path(repo_root)
+    by_permalink: dict[str, list[Path]] = {}
+    excluded = {".git", "_site", "vendor", "node_modules", ".venv"}
+    for source in root.rglob("*.md"):
+        if any(part in excluded for part in source.relative_to(root).parts):
+            continue
+        permalink = parse_frontmatter(source).get("permalink")
+        if not isinstance(permalink, str) or not permalink.startswith("/"):
+            continue
+        route = permalink if permalink.endswith("/") or "." in permalink.rsplit("/", 1)[-1] else permalink + "/"
+        by_permalink.setdefault(route, []).append(source)
+    return by_permalink
 
 
 def load_sitemap_urls(site_dir: Path) -> set[str]:
@@ -160,6 +178,15 @@ def source_for_url(url: str, repo_dir: Path) -> tuple[Path | None, dict]:
         if source.exists():
             return source, parse_frontmatter(source)
 
+    # Collections such as `_glossary/` can publish under an Atlas permalink while
+    # keeping the Markdown outside the `atlas/` directory tree.
+    permalink_matches = explicit_permalink_sources(str(repo_dir.resolve())).get(path, [])
+    if len(permalink_matches) == 1:
+        source = permalink_matches[0]
+        return source, parse_frontmatter(source)
+    if len(permalink_matches) > 1:
+        return None, {"ambiguous_sources": [p.relative_to(repo_dir).as_posix() for p in permalink_matches]}
+
     return None, {}
 
 
@@ -168,15 +195,13 @@ def discover_verified_atlas_urls(repo_dir: Path) -> set[str]:
     verified: set[str] = set()
     for md_path in sorted(repo_dir.rglob("*.md")):
         rel = md_path.relative_to(repo_dir).as_posix()
-        if not rel.startswith("atlas/"):
-            continue
-        if rel.endswith("/index.md"):
-            continue
         fm = parse_frontmatter(md_path)
-        if fm.get("verified") is True and fm.get("status") == "reviewed":
-            permalink = fm.get("permalink", "")
-            if permalink:
-                verified.add(f"{BASE_URL}{permalink}")
+        permalink = fm.get("permalink", "")
+        is_atlas_source = rel.startswith("atlas/") or (isinstance(permalink, str) and permalink.startswith("/atlas/"))
+        if not is_atlas_source or (rel.endswith("/index.md") and not permalink):
+            continue
+        if fm.get("verified") is True and fm.get("status") == "reviewed" and permalink:
+            verified.add(f"{BASE_URL}{permalink}")
     return verified
 
 
@@ -191,6 +216,10 @@ def check_url(url: str, repo_dir: Path, site_dir: Path) -> list[str]:
 
     # Static allowlisted files need no further checks.
     if fm.get("static"):
+        return issues
+    if fm.get("ambiguous_sources"):
+        sources = ", ".join(fm["ambiguous_sources"])
+        issues.append(f"{url}: multiple Markdown sources declare this permalink: {sources}")
         return issues
 
     if source is not None:

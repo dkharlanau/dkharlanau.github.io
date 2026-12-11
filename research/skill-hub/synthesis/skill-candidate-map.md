@@ -33,12 +33,12 @@ sitemap: false
 | incident-commander-basics | incident-management | Strong | src-401, src-403, src-404 | Yes (incident-triage-working-skill) | Yes (incident-triage) | strengthen_existing_skill |
 | blameless-postmortem-writing | root-cause-analysis | Strong | src-402, src-405, src-406 | Yes (root-cause-analysis-working-skill) | Yes (root-cause-analysis) | strengthen_existing_skill |
 | change-impact-assessment | change-impact-analysis | Moderate | src-405, src-406, src-418 | Yes (change-impact-analysis-working-skill) | Yes (change-impact-analysis) | strengthen_existing_skill |
-| problem-statement-crafting | professional-operating-skills | Strong | src-501, src-502 | Partial | No | create_new_public_skill |
-| evidence-assessment-checklist | professional-operating-skills | Moderate | src-509 | No | No | create_new_public_skill |
-| assumption-log-maintenance | professional-operating-skills | Moderate | src-506 | No | No | create_new_agent_skill |
-| escalation-brief-writing | professional-operating-skills | Strong | src-507, src-508, src-510 | Partial | No | create_new_public_skill |
-| risk-triage-and-register-management | professional-operating-skills | Strong | src-504, src-505 | Partial | No | create_new_public_skill |
-| psychological-safety-facilitation | professional-operating-skills | Strong | src-503 | No | No | create_new_public_skill |
+| problem-statement-crafting | professional-operating-skills | Moderate | src-611, src-612 | Partial | No | defer_until_search_fit_is_established |
+| evidence-assessment-checklist | professional-operating-skills | Limited | src-616 | No | No | defer_until_other_domains_are_reviewed |
+| assumption-log-maintenance | professional-operating-skills | Insufficient | — | No | No | defer_until_source_is_verified |
+| escalation-brief-writing | professional-operating-skills | Limited | src-615 | Partial | No | defer_until_independent_sources_are_reviewed |
+| risk-triage-and-register-management | professional-operating-skills | Limited | src-614 | Partial | No | defer_until_general_risk_guidance_is_reviewed |
+| psychological-safety-facilitation | professional-operating-skills | Limited | src-613 | No | No | defer_until_independent_research_is_reviewed |
 | structured-output-designer | ai-agent-skills | Strong | src-601 | No | No | create_new_agent_skill |
 | tool-use-orchestrator | ai-agent-skills | Strong | src-602, src-604, src-606 | No | No | create_new_agent_skill |
 | agent-memory-curator | ai-agent-skills | Moderate | src-610 | No | No | create_new_agent_skill |

@@ -1,99 +1,53 @@
 ---
-title: "Domain Research: Professional Operating Skills"
+title: "Professional Operating Skills: Research Note"
 robots: noindex
 sitemap: false
+last_reviewed_at: "2026-12-10"
+review_method: agent_source_review
 ---
 
-# Professional Operating Skills
+# Professional Operating Skills: Research Note
 
-## Research question
+> Internal Skill Hub source review, compiled with AI assistance. This is not a public operating guide. Source claims below are limited to the contexts the sources describe; proposed skills remain hypotheses.
 
-What professional skills, artifacts, rules, and quality gates should Skill Hub extract from problem framing, evidence-based reasoning, assumption management, decision quality, escalation, and risk triage?
+## Editorial decision
 
-## Best sources
+Keep this note excluded from search. It combines discovery, team research, cybersecurity risk, public-sector evidence assessment, and customer-support escalation into one broad topic. The reviewed Search Console report for November 11 to December 8, 2026 contains no query for this subject or route. The source set is too heterogeneous to support one coherent public guide, and several proposed rules lacked evidence.
 
-| Source | Tier | Why it matters | Useful for |
-|---|---:|---|---|
-| [USDS Discovery Sprint Guide](https://sprint.usds.gov/) (src-501) | 1 | Federal playbook for problem framing and discovery | Problem statements, north stars, sprint structure |
-| [GOV.UK — Deciding not to build](https://hodigital.blog.gov.uk/2025/08/20/deciding-not-to-build-a-new-service-why-stopping-can-be-the-right-outcome/) (src-502) | 1 | Evidence-based decision to stop projects | Stop decisions, proportionate investment, user-centered evidence |
-| [Google re:Work — Project Aristotle](https://rework.withgoogle.com/print/guides/5721312655835136/) (src-503) | 1 | Largest team effectiveness study (180 teams, 2 years) | Psychological safety, team norms, decision quality |
-| [NIST RMF (SP 800-37)](https://csrc.nist.gov/publications/detail/sp/800-37/final) (src-504) | 1 | Federal risk management framework | Risk categorization, control selection, ATO |
-| [ISO 31000:2018](https://www.iso.org/standard/65694.html) (src-505) | 1 | International risk management guidelines | Enterprise risk principles, 5-step process |
-| [PMBOK Assumption Analysis](https://tensix.com/project-management-assumptions-tips-best-practices/) (src-506) | 2 | Assumption-to-risk conversion methodology | Assumption logs, RAID, IF-THEN analysis |
-| [CX Foundation Escalation Management](https://cxfoundation.com/blog/escalation-management) (src-507) | 2 | Five-lever escalation framework | Escalation matrix, warm transfers, tier definitions |
-| [Front Escalation Framework](https://front.com/blog/escalation-management) (src-508) | 2 | 5-step practical escalation model | Context preservation, cross-team escalation |
-| [VHA Evidence-Based Decision Making](https://ibtekr.org/wp-content/uploads/2026/02/How-to-develop-evidence-based-decision-making-in-Gov.-EN.pdf) (src-509) | 2 | Government case study on evidence checklists | Evidence assessment, proposal review, strength grading |
-| [ISO 27035 Escalation Procedures](https://www.neumetric.com/journal/iso-27035-escalation-procedures-2959/) (src-510) | 1 | International standard for incident escalation | Escalation triggers, roles, 24/7 communication |
+## Sources reviewed
 
-## Key practical patterns
+| ID and source | What the source supports | Limit |
+|---|---|---|
+| [USDS Discovery Sprint Guide](https://sprint.usds.gov/) (src-611) | The guide asks teams to describe the people affected, what they need to accomplish, and the consequences of the problem. It says the problem statement should describe the issue rather than propose a solution. | Guidance for a discovery sprint; not a universal project-management standard. |
+| [Home Office Digital: deciding not to build](https://hodigital.blog.gov.uk/2025/08/20/deciding-not-to-build-a-new-service-why-stopping-can-be-the-right-outcome/) (src-612) | A Home Office example of stopping after discovery or alpha when evidence does not establish a viable, valuable, feasible service. | A government service-design case, not a general rule that every project should stop under the same conditions. |
+| [Google re:Work: understand team effectiveness](https://rework.withgoogle.com/intl/en/guides/understand-team-effectiveness) (src-613) | Google reports five team dynamics from its Project Aristotle research and lists psychological safety first. | Google's editorial page describes historical research of Google's own teams. Do not present its ordering as a universal ranking. |
+| [NIST SP 800-37 Rev. 2](https://csrc.nist.gov/pubs/sp/800/37/r2/final) (src-614) | A system-life-cycle Risk Management Framework for information systems and organizations, focused on security and privacy risk. | A security and privacy framework; it does not by itself prescribe a generic project risk-register template. |
+| [Front: escalation management for B2B teams](https://front.com/blog/escalation-management) (src-615) | A commercial provider describes a five-step customer-support handoff model covering routing, updates, context, ownership, and review. | Vendor advice about B2B customer support, not an independent standard or a validated escalation-brief template. |
+| [Garrido et al., VHA evidence checklist](https://pubmed.ncbi.nlm.nih.gov/36332893/) (src-616) | A peer-reviewed description of a checklist used to review evidence in Veterans Health Administration legislative and budget proposals. | One VHA process. The article does not establish that the checklist transfers unchanged to enterprise technology decisions. |
 
-- Problem statements should center on describing the issue, not proposed solutions.
-- Evidence-based stopping can be the right, user-centered outcome.
-- Psychological safety is the #1 predictor of team effectiveness; team norms matter more than composition.
-- Assumptions should be documented with IF-THEN statements and converted to risks when probability/impact is high.
-- Escalation frameworks should preserve context, assign clear ownership, and build trust.
-- Risk management should be integrated into governance, not treated as a separate activity.
+## Synthesis status
 
-## Artifacts found
+The sources support several distinct, context-bound practices; they do not establish a single profession-wide framework. A future public article would need a narrower question, an audience-specific example, and independent evidence suited to that question.
 
-- Problem statement document (describing issue, not solution)
-- Discovery sprint report with actionable next steps
-- Evidence assessment checklist
-- Assumption log with owner, impact if invalid, target resolution date
-- Escalation matrix with tier definitions and routing rules
-- Risk register with treatment plans
-- Decision journal / decision log
-- Meeting action plan with owners and due dates
+| Candidate topic | Current evidence | Decision |
+|---|---|---|
+| Problem-statement writing | USDS discovery guidance and a Home Office discovery example (src-611, src-612). | Possible focused guide; no demonstrated search demand in the reviewed report. |
+| Evidence assessment | One VHA policy and budget review process (src-616). | Keep as a case study; gather other domains before proposing a general checklist. |
+| Team effectiveness | One historical Google research summary (src-613). | Do not turn the Google findings into universal facilitation rules. |
+| Risk management | One NIST security and privacy framework (src-614). | NIST is limited to security and privacy; additional project-risk sources are needed before making general recommendations. |
+| Escalation | One vendor-authored B2B support framework (src-615). | Not enough independent evidence for a general escalation skill or brief template. |
+| Assumption logs and decision journals | No suitable source was verified for the former IF-THEN rule or a decision-journal template. | Remove from the supported-skill list until primary or strong practitioner sources are reviewed. |
 
-## Decision rules found
+## Claims removed during review
 
-- If a problem statement includes a proposed solution, then rewrite it to describe the issue only.
-- If a team cannot demonstrate how research findings influenced design decisions, then the research is insufficient.
-- If an assumption has high probability of being false and high impact, then convert it to a risk and add to the risk register.
-- If a stakeholder has high power and high interest, then they must be managed closely and continuously.
-- If an escalation loses context between handoffs, then redesign the process to preserve full history.
-- If a risk exceeds organizational risk appetite, then escalate to senior leadership before proceeding.
+- The Ten Six article inspected did not contain the claimed IF-THEN method and was not a PMBOK source; the assertion was removed.
+- The reported numbered risk principles and process steps were not verified from an eligible source and were removed.
+- A commercial escalation page's promotional outcome statistics were not used as evidence.
+- Generic risk-register review cadences, stakeholder-power rules, and decision-journal recommendations were not supported by the sources reviewed and were removed.
 
-## Quality gates found
+## Further research needed
 
-- Problem statements must be validated by the people experiencing the problem.
-- Research findings must be traceable to specific design or business decisions.
-- Assumptions must be reviewed and validated at regular intervals.
-- Escalation briefs must include: concise problem statement, severity indicator, action-oriented language, contextual background, status updates.
-- Risk register must be reviewed at project milestones and when assumptions change.
-
-## Common failure modes
-
-- Jumping to solutions before understanding the problem.
-- Treating all stakeholders as a single "user" group.
-- Assumptions documented but never validated or monitored.
-- Escalations that lose context, forcing recipients to start from scratch.
-- Risk registers created at project start and never updated.
-- Decisions made without evidence or with selective evidence.
-
-## Candidate skills
-
-- `problem-statement-crafting`
-- `discovery-sprint-facilitation`
-- `evidence-assessment-checklist`
-- `assumption-log-maintenance`
-- `escalation-brief-writing`
-- `risk-triage-and-register-management`
-- `psychological-safety-facilitation`
-- `decision-journal-keeping`
-
-## Source-backed notes
-
-- USDS discovery sprints require a problem statement that centers on describing the issue, not solutions (src-501).
-- GDS blog post shows that stopping can be the right outcome when evidence shows the problem is not worth solving (src-502).
-- Google Project Aristotle found psychological safety is the #1 predictor of team effectiveness, followed by dependability, structure/clarity, meaning, and impact (src-503).
-- NIST RMF uses a 7-step process: Prepare, Categorize, Select, Implement, Assess, Authorize, Monitor (src-504).
-- ISO 31000 defines 8 principles and a 5-step risk process: identify, analyze, evaluate, treat, monitor/review (src-505).
-- PMBOK Assumption Analysis uses IF-THEN statements to convert assumptions to risks (src-506).
-- Front's escalation framework uses 5 steps: Resolve or escalate → Pick the right path → Keep customer in loop → Preserve context and ownership → Track and reflect (src-508).
-
-## Gaps / further research needed
-
-- Kahneman-style decision quality frameworks and decision journals are well-known conceptually but thin in public operational guides.
-- High-performing teams operational practices beyond Google re:Work are scattered across academic papers.
-- Evidence-based management public material is often health-care or policy focused; enterprise technology application is less documented.
+- Independent studies or standards on team effectiveness beyond Google's historical account.
+- Non-vendor operational guidance for cross-team incident and service escalation.
+- Current, accessible primary guidance on assumption tracking and decision logs.
+- Additional evidence-assessment cases outside public healthcare and policy.
