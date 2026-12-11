@@ -9,10 +9,15 @@ subdomain: Life sciences and regulated supply chains
 concept_type: SAP concept
 sap_area: QM / MM / SD / PP-PI / BTP
 business_process: Batch release and distribution
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+level: 2
+last_reviewed: '2026-12-11'
+review_method: agent_editorial_review
+expert_context:
+  enabled: false
 author: Dzmitryi Kharlanau
 last_modified_at: '2026-12-11'
 content_updated_at: '2026-12-11'
@@ -40,6 +45,12 @@ source_links:
   url: https://learning.sap.com/courses/exploring-processes-and-deployment-in-sap-batch-release-hub-for-life-sciences/performing-market-release-finished-product
 - title: "SAP Learning: Assessing Apps Used by Authorized Person and by Inspectors"
   url: https://learning.sap.com/courses/exploring-processes-and-deployment-in-sap-batch-release-hub-for-life-sciences/assessing-apps-used-by-authorized-person-and-by-inspectors
+- title: "SAP Help: Configuring Release Decisions"
+  url: https://help.sap.com/docs/brh/configuration/configuring-release-decisions
+- title: "SAP Help: Release Decision and Follow-On Confirmation"
+  url: https://help.sap.com/docs/brh/user/release-decision
+- title: "SAP Help: Monitoring Inbound and Outbound Release Data"
+  url: https://help.sap.com/docs/BATCH_RELEASE_HUB_LS_CLOUD/5a6fd89b06e54ea5b82bd8da0e38c9a7/b9071be3defc4f3d94ac8195f9b2f6ed.html?locale=en-US&state=PRODUCTION&version=SHIP
 - title: "SAP Help: Changes to Batch Status (S/4HANA 2025 FPS01)"
   url: https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/4eb099dbc8a6435c9b36a854a7e05522/07feb753128eb44ce10000000a174cb4.html
 - title: "European Commission: EudraLex Volume 4"
@@ -135,7 +146,9 @@ A useful logical architecture has three layers.
 
 The interfaces are part of the control design. Document which system owns each status, how material and batch identifiers are matched, how evidence revisions are handled, and what happens when an update fails. Verify supported APIs and integration scope for the selected product editions rather than assume every source has an automatic connector.
 
-A design question I would raise in a workshop: if a previously accepted laboratory result is invalidated, what stops an already approved but not yet shipped batch? The solution needs an agreed change-handling and hold process across all affected systems. A new green status in a cockpit is not enough if the warehouse still acts on an older decision.
+SAP documents an important distinction between **Completed** and **Confirmed** in BRH. A release decision freezes the item's evidence and triggers an outbound message. The item reaches Confirmed after the source system completes the required follow-on processing and returns its confirmation. The outbound payload can contain mapped usage decisions, batch statuses and country suitability. This does not, by itself, guarantee enforcement in every downstream warehouse or sales process.
+
+A design question I would raise in a workshop: if a previously accepted laboratory result is invalidated, what stops an already approved but not yet shipped batch? SAP documents reprocessing through a new release decision item when permitted by configuration; the original decision item is not simply edited. The solution still needs an agreed change-handling and hold process across all affected systems. A new green status in a cockpit is not enough if the warehouse still acts on an older decision.
 
 ## A release decision is not a Boolean
 
@@ -206,12 +219,15 @@ These are proposed acceptance criteria, not claims of standard SAP behavior.
 - [SAP Learning: BRH configuration](https://learning.sap.com/courses/configuring-and-implementing-sap-batch-release-hub-for-life-sciences/configuring-sap-batch-release-hub-for-life-sciences-1)
 - [SAP Learning: Market release](https://learning.sap.com/courses/exploring-processes-and-deployment-in-sap-batch-release-hub-for-life-sciences/performing-market-release-finished-product)
 - [SAP Learning: Authorized person and inspector apps](https://learning.sap.com/courses/exploring-processes-and-deployment-in-sap-batch-release-hub-for-life-sciences/assessing-apps-used-by-authorized-person-and-by-inspectors)
+- [SAP Help: Configuring Release Decisions](https://help.sap.com/docs/brh/configuration/configuring-release-decisions)
+- [SAP Help: Release Decision and Follow-On Confirmation](https://help.sap.com/docs/brh/user/release-decision)
+- [SAP Help: Monitoring Inbound and Outbound Release Data](https://help.sap.com/docs/BATCH_RELEASE_HUB_LS_CLOUD/5a6fd89b06e54ea5b82bd8da0e38c9a7/b9071be3defc4f3d94ac8195f9b2f6ed.html?locale=en-US&state=PRODUCTION&version=SHIP)
 - [SAP Help: Changes to Batch Status, S/4HANA 2025 FPS01](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/4eb099dbc8a6435c9b36a854a7e05522/07feb753128eb44ce10000000a174cb4.html)
 - [European Commission: EudraLex Volume 4](https://health.ec.europa.eu/medicinal-products/eudralex/eudralex-volume-4_en)
 - [FDA: Data Integrity and Compliance With Drug CGMP](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/data-integrity-and-compliance-drug-cgmp-questions-and-answers)
 - [FDA: Part 11 scope and application](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/part-11-electronic-records-electronic-signatures-scope-and-application)
 
-Source-based draft prepared on 11 December 2026. The scenario and control design are synthetic. No live SAP environment or contractual availability was verified. Regulatory applicability requires review by qualified quality and regulatory specialists. This is independent learning material, not official SAP documentation.
+An AI agent reviewed the published SAP announcement, BRH configuration and decision lifecycle, the S/4HANA batch-status example, the public course credential and the linked FDA and EU regulatory references on 11 December 2026. The scenario and control design are synthetic. No live SAP environment or contractual availability was verified. Regulatory applicability requires review by qualified quality and regulatory specialists. This is independent learning material, not official SAP documentation.
 
   </div>
   <section class="atlas-related">
