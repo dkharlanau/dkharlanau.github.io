@@ -34,10 +34,8 @@ sitemap: false
 | If the 5 Whys chain ends at "human error," then continue asking why the system allowed that human action to cause harm. | root-cause-analysis | src-402, src-418 | 5-whys-facilitation | Systems thinking rule |
 | If a deployment window coincides with incident onset, then treat the deployment as the primary suspect until ruled out. | change-impact-analysis | src-405, src-406 | deployment-correlation | AWS/GitHub postmortem pattern |
 | If a change touches DNS or global-edge configuration, then require multi-party approval and a documented rollback. | change-impact-analysis | src-418 | config-change-control | Defensive Cloud rule |
-| If a problem statement includes a proposed solution, then rewrite it to describe the issue only. | professional-skills | src-501 | problem-statement-crafting | USDS discovery sprint rule |
-| If an assumption has high probability of being false and high impact, then convert it to a risk and add to the risk register. | professional-skills | src-506 | assumption-log-maintenance | PMBOK/RAID principle |
-| If an escalation loses context between handoffs, then redesign the process to preserve full history. | professional-skills | src-508 | escalation-brief-writing | Front escalation framework |
-| If a risk exceeds organizational risk appetite, then escalate to senior leadership before proceeding. | professional-skills | src-504, src-505 | risk-triage-and-register-management | NIST/ISO 31000 principle |
+| In a USDS-style discovery sprint, describe affected people, their goal, and the consequences of the issue before proposing a solution. | professional-skills | src-611 | problem-statement-crafting | Scope this rule to the discovery guide; it is not a universal project gate. |
+
 | If the model must decide between multiple external actions, use function calling; if it only needs to format data, use structured outputs. | ai-agent-skills | src-602 | tool-use-orchestrator | OpenAI canonical rule |
 | If you have >20 functions, use namespaces or deferred loading. | ai-agent-skills | src-602 | tool-use-orchestrator | Context management rule |
 | If deploying a general-purpose model, add extra output filters because non-reasoning models are more susceptible to misuse. | ai-agent-skills | src-605 | safety-gatekeeper | Cross-lab safety evaluation |

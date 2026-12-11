@@ -4,7 +4,7 @@ title: 'SAP Business Partner: Category, Role and Relationship'
 description: Understand SAP Business Partner categories, roles, relationships and customer/supplier synchronization,
   with a practical example.
 permalink: /atlas/glossary/business-partner/
-last_modified_at: '2026-12-10'
+last_modified_at: '2026-12-11T07:23:18+00:00'
 defined_term: Business Partner
 term_code: BP
 related_terms:

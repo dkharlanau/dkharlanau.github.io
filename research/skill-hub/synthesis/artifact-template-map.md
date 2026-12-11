@@ -36,12 +36,12 @@ sitemap: false
 | Incident declaration record | incident-commander-basics | src-401, src-404 | Partial (in incident-triage skill) | Needs severity-classification decision tree template |
 | Blameless postmortem template | blameless-postmortem-writing | src-402, src-405 | Yes (in root-cause-analysis skill) | Needs multi-provider outage variant template |
 | Change request with impact assessment | change-impact-assessment | src-405, src-418 | Partial (in change-impact-analysis skill) | Needs dependency-map + blast-radius estimation template |
-| Problem statement document | problem-statement-crafting | src-501, src-502 | No | Needs USDS-style problem statement template |
-| Assumption log | assumption-log-maintenance | src-506 | No | Needs IF-THEN assumption-to-risk conversion template |
-| Escalation brief | escalation-brief-writing | src-507, src-508 | No | Needs concise-problem-statement + severity + action-oriented template |
-| Risk register | risk-triage-and-register-management | src-504, src-505 | Partial | Needs ISO 31000-aligned risk treatment template |
-| Evidence assessment checklist | evidence-assessment-checklist | src-509 | No | Needs VHA-style strength-of-evidence grading template |
-| Decision journal | decision-journal-keeping | src-503 | No | Needs decision-quality template with pre-mortem section |
+| Problem statement document | problem-statement-crafting | src-611, src-612 | Partial | USDS guidance supplies useful fields; adapt and validate them for the intended audience before publication |
+| Assumption log | assumption-log-maintenance | — | Deferred | The reviewed article did not support the claimed IF-THEN method; find and verify a primary or strong practitioner source before designing a template |
+| Escalation handoff | escalation-brief-writing | src-615 | No | Front gives vendor guidance for B2B support handoffs, not a validated brief format; review independent service-operations sources |
+| Risk register | risk-triage-and-register-management | src-614 | No | NIST is scoped to security and privacy; additional project-risk sources are needed before prescribing fields or cadence |
+| Evidence assessment checklist | evidence-assessment-checklist | src-616 | No | The cited checklist serves VHA legislative and budget reviews; do not generalize its scoring to enterprise technology proposals without further evidence |
+| Decision journal | decision-journal-keeping | — | Deferred | No reviewed source supports this template; remove it from proposed public work until the evidence is assessed |
 | `SKILL.md` with YAML frontmatter | structured-output-designer, tool-use-orchestrator | src-601, src-602 | Yes (in agent-skills repo) | Needs cross-platform compatibility checklist |
 | Function JSON schema (strict mode) | tool-use-orchestrator | src-602 | Partial | Needs namespace + deferral pattern template |
 | Safety evaluation rubric | safety-gatekeeper | src-605 | No | Needs jailbreak/misuse/sycophancy test case template |

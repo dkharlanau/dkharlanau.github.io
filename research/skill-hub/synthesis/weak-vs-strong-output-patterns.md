@@ -1,259 +1,123 @@
 ---
-title: "Synthesis: Weak vs Strong Output Patterns"
+title: "Weak vs. Strong Output Patterns: Synthetic Templates"
 robots: noindex
 sitemap: false
+last_reviewed_at: "2026-12-10"
+review_method: agent_source_review
 ---
 
 # Weak vs. Strong Output Patterns
 
-## Pattern: Data Governance Recommendation
+> Internal examples, not a public guide. Every stronger example below is a synthetic template. Bracketed fields must be filled with verified project evidence and approved local policy. No example describes a real person, incident, system, decision, metric, or threshold.
 
-### Weak output
+## Data governance recommendation
 
-> "You should implement data governance. Make sure you have policies and assign owners."
+### Weak
 
-### Why it is weak
+> Implement data governance. Create policies and assign owners.
 
-- No actionable structure (what policies? which owners?)
-- No decision rules or quality gates
-- No artifact references
-- No source backing
-- Could apply to any organization without specificity
+### Stronger template
 
-### Strong output
+> - **Decision requested:** [specific governance decision]
+> - **Scope:** [data domains, systems, and business processes]
+> - **Current evidence:** [observed gap, source, date, and affected process]
+> - **Options considered:** [options, including the status quo]
+> - **Proposed ownership:** [roles named by the approved governance model]
+> - **Pilot boundary:** [scope and duration chosen for this case]
+> **Expansion check:** [measures, owners, and acceptance criteria]
 
-> "Governance operating model recommendation:
-> 
-> 1. **Scope**: Start with tier-1 financial and customer data (classification coverage audit gate).
-> 2. **Ownership**: Assign domain stewards per business unit using DAMA's three-role model (owner, steward, custodian). Reference: DAMA-DMBOK (src-001).
-> 3. **Policy-as-code**: Implement classification tags at ingestion and propagate through lineage. Reference: AWS Data Analytics Lens (src-002).
-> 4. **Pilot**: Run a 4-week pilot in one domain before tenant-wide rollout. Decision rule: If a governance change is proposed, then pilot in one domain first.
-> 5. **Quality gate**: Verify stewardship accountability, metadata completeness, and access recertification cycle before expanding."
+The template asks for evidence and a bounded decision without prescribing a universal pilot length, role model, or control.
 
-### Skills that should use this pattern
+## Acceptance criteria
 
-- `federated-governance-operating-model`
-- `data-stewardship-ownership-mapping`
-- `classification-taxonomy-architecture`
+### Weak
 
----
+> The user should be able to log in. The system should be fast and secure.
 
-## Pattern: Acceptance Criteria
+### Stronger template
 
-### Weak output
+> - **Story:** As [user], I need [capability] so that [outcome].
+> - **Given** [starting condition], **when** [action], **then** [observable result].
+> - **Given** [error or boundary condition], **when** [action], **then** [safe and observable response].
+> **Performance target:** [measurable target from the applicable service requirement].
+> **Security and accessibility checks:** [requirements and versions approved for this service].
 
-> "The user should be able to log in. The system should be fast and secure."
+Do not invent authentication lockout rules, latency targets, or notification behavior. Obtain them from the service requirements, threat assessment, and applicable policy.
 
-### Why it is weak
+## Architecture decision record
 
-- "Fast" and "secure" are vague adjectives, not measurable criteria
-- No edge cases or error conditions
-- No Given-When-Then structure
-- No testability
+### Weak
 
-### Strong output
+> We chose [technology] because it is scalable.
 
-> "**User Story**: As a registered user, I want to log in with my email and password so that I can access my dashboard.
-> 
-> **Acceptance Criteria**:
-> - Given a valid email and password, when the user submits the login form, then the user is redirected to the dashboard within 2 seconds.
-> - Given an invalid password, when the user submits the login form, then an error message 'Invalid credentials' is displayed and the login attempt is logged.
-> - Given 5 consecutive failed attempts, when the user tries again, then the account is locked for 15 minutes and an email notification is sent.
-> - Given a locked account, when the user clicks 'Forgot password', then a reset link is sent to the registered email within 30 seconds.
-> 
-> **Definition of Done**: All criteria pass automated tests; accessibility audit (WCAG 2.1 AA) complete; security review for OWASP Top 10 risks complete."
+### Stronger template
 
-### Skills that should use this pattern
+> - **Decision:** [one specific choice]
+> - **Status, date, owner:** [current values]
+> - **Context:** [verified problem, constraints, and evidence]
+> - **Options:** [credible alternatives and the status quo]
+> - **Decision drivers:** [measurable or otherwise reviewable needs]
+> - **Consequences:** [benefits, costs, risks, and operational work]
+> - **Validation:** [tests or evidence that would confirm the decision is working]
 
-- `given-when-then-authoring`
-- `edge-case-identification`
-- `definition-of-done-crafting`
+A technology choice does not by itself establish scalability, compliance, resilience, or an audit trail. State those outcomes only when the design and evidence support them.
 
----
+## Incident triage brief
 
-## Pattern: Architecture Decision Record
+### Weak
 
-### Weak output
+> There is an outage. We are looking into it. We will update soon.
 
-> "We decided to use microservices because they are scalable."
+### Stronger template
 
-### Why it is weak
+> - **Service and scope:** [verified affected service, users, and region]
+> - **Severity:** [classification under the organization's incident policy]
+> - **Impact and evidence:** [measured effect, source, and observation time]
+> - **Known / unknown:** [confirmed facts and open questions]
+> - **Incident roles:** [assigned roles, not assumed names]
+> - **Current action and owner:** [specific mitigation or investigation step]
+> - **Next update:** [time and time zone, or the event that will trigger an update]
+> **Decision or help needed:** [request, owner, and deadline, if any]
 
-- No context about the problem being solved
-- No alternatives considered
-- "Scalable" is vague; no measurable quality attribute scenario
-- No consequences or risks documented
-- No link to code or review process
+Keep suspected causes separate from confirmed findings. Never fabricate impact numbers, a severity, a root cause, an owner, or a status-page update.
 
-### Strong output
+## Agent tool-use instruction
 
-> "# ADR-042: Adopt event-driven architecture for order processing
-> 
-> **Status**: Accepted
-> **Date**: 2024-03-15
-> **Decision-makers**: Jane Doe (Architect), John Smith (Engineering Lead)
-> **Consulted**: Platform Team, Security Team
-> **Informed**: Product Team
-> 
-> ## Context
-> 
-> The monolithic order service handles 10,000 orders/day with synchronous REST calls. Peak load (Black Friday) causes cascading timeouts when the payment gateway degrades.
-> 
-> ## Decision Drivers
-> 
-> - Decouple order creation from payment processing to prevent cascading failures
-> - Support 50,000 orders/day within 18 months
-> - Maintain audit trail for compliance (SOX)
-> 
-> ## Considered Options
-> 
-> 1. **Keep synchronous REST, add circuit breakers** — simpler, but still tightly coupled; does not solve audit trail requirement.
-> 2. **Adopt event-driven architecture (Kafka)** — decouples services, supports audit trail via event log, adds operational complexity.
-> 3. **Hybrid: async for payment, sync for inventory** — partial decoupling, increases architectural inconsistency.
-> 
-> ## Decision
-> 
-> Choose Option 2: Adopt event-driven architecture with Kafka for order lifecycle events.
-> 
-> ## Consequences
-> 
-> - **Positive**: Decouples order and payment services; event log provides audit trail; supports future scaling.
-> - **Negative**: Team must learn Kafka operations; need new runbooks for event replay and dead-letter queue handling.
-> - **Risk**: Eventual consistency may confuse downstream consumers; requires explicit consumer education.
-> 
-> ## Confirmation
-> 
-> - Kafka topic `orders.v1` created with retention policy 7 days.
-> - Consumer contract tests added to CI.
-> - Runbook for event replay drafted and reviewed."
+### Weak
 
-### Skills that should use this pattern
+> Use search to find information and calculate if needed.
 
-- `adr-authoring-madr`
-- `adr-trade-off-analysis`
-- `event-driven-pattern-selection`
+### Stronger template
 
----
+> - **Tool:** [name and contract]
+> - **Use when:** [conditions that require this tool]
+> - **Inputs:** [required and optional fields, types, constraints, and examples]
+> - **Do not use when:** [known exclusions]
+> - **Failure handling:** [empty, ambiguous, partial, or unavailable results]
+> - **Validation:** [how to confirm the result is relevant and complete]
+> **User-facing behavior:** [what to disclose or ask when the tool cannot answer]
 
-## Pattern: Incident Triage Brief
+Do not add arbitrary query-length or result-count limits unless the actual tool contract or measured system behavior requires them.
 
-### Weak output
+## Risk triage
 
-> "There is an outage. We are looking into it. Will update soon."
+### Weak
 
-### Why it is weak
+> This project has some risks. We should monitor them.
 
-- No severity classification
-- No roles assigned
-- No timeline or impact quantification
-- No action-oriented language
-- No expected next update time
+### Stronger template
 
-### Strong output
+> | Field | Entry |
+> |---|---|
+> | Risk statement | Because [cause], [uncertain event] may occur, affecting [objective]. |
+> | Evidence and assumptions | [source, observation date, and unresolved assumption] |
+> | Likelihood and impact | [rating using the organization's defined scales] |
+> | Treatment and owner | [action, accountable role, and due date] |
+> | Review trigger | [date or event that should cause reassessment] |
+> | Escalation threshold | [approved risk-appetite or policy threshold] |
 
-> "**Incident Declaration**: SEV-2 — Customer checkout degraded
-> 
-> **Impact**: ~15% of checkout attempts failing with 504 Gateway Timeout (confirmed via payment gateway dashboard). Affected region: US-East.
-> 
-> **Roles**:
-> - Incident Commander: Alex Chen
-> - Operations Lead: Maria Garcia
-> - Communications Lead: Sam Patel
-> 
-> **Current Status**: Mitigation in progress. We have identified the payment gateway connection pool exhaustion as the trigger. Operations Lead is scaling connection pools and enabling circuit breaker fallback.
-> 
-> **Next Update**: 15 minutes (14:30 UTC) or upon significant change.
-> 
-> **Action Needed from Stakeholders**: None at this time. Customer-facing status page updated."
+Do not invent numeric scores, risk-appetite limits, treatment deadlines, or named owners. A scoring scale and escalation rule must come from the organization's approved framework.
 
-### Skills that should use this pattern
+## Review rule
 
-- `incident-commander-basics`
-- `severity-classification`
-- `escalation-brief-writing`
-
----
-
-## Pattern: Agent Tool Use Instruction
-
-### Weak output
-
-> "Use the search tool to find information. Then use the calculator if needed."
-
-### Why it is weak
-
-- Vague tool descriptions ("find information" — what information?)
-- No parameter schemas
-- No error handling guidance
-- No decision rules for when to use which tool
-- No output validation requirements
-
-### Strong output
-
-> "## Tool Use Instructions
-> 
-> ### `search_knowledge_base(query: string, filters: object)`
-> 
-> **When to use**: When the user asks a question that requires factual information not present in the current context. Do NOT use for opinions, creative writing, or calculations.
-> 
-> **Parameters**:
-> - `query`: A concise, keyword-rich search string. Must be ≤200 characters.
-> - `filters`: Optional. Use `{"domain": "data-governance"}` to narrow scope when the question is domain-specific.
-> 
-> **Error handling**:
-> - If search returns zero results, inform the user and ask for clarification. Do NOT hallucinate an answer.
-> - If search returns >10 results, apply the top-3 relevance filter and summarize.
-> 
-> **Output validation**: After receiving search results, verify that the answer directly addresses the user's question before responding. If not, perform a follow-up search with refined query.
-> 
-> ### `calculate(expression: string, precision: number)`
-> 
-> **When to use**: Only for mathematical expressions that cannot be solved mentally. Always prefer mental math for simple arithmetic.
-> 
-> **Parameters**:
-> - `expression`: Valid mathematical expression in infix notation.
-> - `precision`: Number of decimal places (default 2, max 10).
-> 
-> **Validation**: After calculation, perform a sanity check (order of magnitude, sign) and report if the result seems unexpected."
-
-### Skills that should use this pattern
-
-- `tool-use-orchestrator`
-- `schema-contract-designer`
-- `safety-gatekeeper`
-
----
-
-## Pattern: Risk Triage Assessment
-
-### Weak output
-
-> "This project has some risks. We should monitor them."
-
-### Why it is weak
-
-- No specific risks identified
-- No probability or impact assessment
-- No treatment plan
-- No owner or review cadence
-- No decision rules for escalation
-
-### Strong output
-
-> "**Risk Triage Assessment — Project Alpha**
-> 
-> | Risk ID | Description | Probability | Impact | Risk Score | Treatment | Owner | Review Date |
-> |---|---|---|---|---|---|---|---|
-> | R-01 | SAP MDG workflow approval bottleneck delays go-live | Medium | High | 12 | Mitigate: Parallel workflow testing in Q2; backup approver pool | D. Kharlanau | 2024-04-15 |
-> | R-02 | Data quality rules from legacy system incompatible with BRFplus | High | Medium | 10 | Mitigate: Rule mapping workshop in March; prototype 5 critical rules | A. Seifried | 2024-03-30 |
-> | R-03 | Key data steward leaves before knowledge transfer | Low | High | 6 | Transfer: Document stewardship decisions in ADR-037; shadowing program | HR + Team Lead | 2024-03-20 |
-> 
-> **Escalation trigger**: If any risk score exceeds 15, or if treatment plan slips by >2 weeks, escalate to program director.
-> 
-> **Decision rule**: If a risk exceeds organizational risk appetite (score >12), then escalate to senior leadership before proceeding."
-
-### Skills that should use this pattern
-
-- `risk-triage-and-register-management`
-- `assumption-log-maintenance`
-- `escalation-brief-writing`
+These templates improve structure only. They do not establish that the underlying facts are true, that a proposed control is safe, or that a decision is appropriate. Review claims against their sources and local policy before using an example as guidance or publishing it.

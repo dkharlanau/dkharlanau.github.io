@@ -90,9 +90,9 @@ research/skill-hub/
 
 ## Research Status
 
-**Current state**: 19 of 19 planned domain notes are committed across 7 tracks.
+**Current state**: 18 domain notes are committed across 7 tracks.
 
-**Source registry**: 84 sources fully registered (Tracks A–G). All source IDs referenced in domain notes and synthesis files are consolidated in `source-registry.yml`.
+**Source registry**: 80 records are registered across Tracks A–G. The validator checks unique IDs and reference resolution; it does not verify every claim against its source.
 
 | Track | Domains | Sources | Status |
 |---|---|---:|---|
@@ -101,7 +101,7 @@ research/skill-hub/
 | C — Architecture | architecture-decisions, non-functional-requirements | 10 | Complete |
 | D — Integration | integration-architecture, api-design, event-driven-architecture | 11 | Complete |
 | E — Operations | observability-and-sre, incident-management, root-cause-analysis, change-impact-analysis | 12 | Complete |
-| F — Professional Skills | professional-operating-skills | 20 | Complete |
+| F — Professional Skills | professional-operating-skills | 16 | Preliminary; six sources rechecked |
 | G — AI Agent Skills | ai-agent-skills | 10 | Complete |
 
 See `RESEARCH_REPORT.md` for the latest research summary and recommended next steps.

@@ -6,6 +6,10 @@ sitemap: false
 
 # Quality Gate Map
 
+## Scope and limitations
+
+This working map only received a targeted source correction in the professional-skills section. Its other domains, source-to-claim mappings, and proposed gate thresholds have not been individually revalidated; do not treat them as universal controls without checking the original sources and local policy.
+
 | Quality gate | Domain | Applies to | Source support | Notes |
 |---|---|---|---|---|
 | Classification coverage audit for all tier-1 data assets | data-governance | Data governance program | src-002, src-003 | AWS and Microsoft guidance |
@@ -43,10 +47,8 @@ sitemap: false
 | Every production change must have a tested rollback plan | change-impact-analysis | Change approval | src-405, src-418 | AWS and Defensive Cloud |
 | Canary releases must have explicit success criteria and automatic abort thresholds | change-impact-analysis | Deployment safety | src-418 | Defensive Cloud gate |
 | Change failure rate must be tracked and reviewed monthly | change-impact-analysis | Continuous improvement | src-308 | DORA metric gate |
-| Problem statements must be validated by the people experiencing the problem | professional-skills | Problem framing | src-501 | USDS discovery sprint gate |
-| Assumptions must be reviewed and validated at regular intervals | professional-skills | Project management | src-506 | PMBOK/RAID gate |
-| Escalation briefs must include: concise problem statement, severity, action-oriented language, context, status updates | professional-skills | Escalation quality | src-507, src-508 | CX Foundation and Front gates |
-| Risk register must be reviewed at project milestones and when assumptions change | professional-skills | Risk management | src-504, src-505 | NIST/ISO 31000 gate |
+| In a USDS discovery sprint, the problem statement describes affected people, their goal, and the consequences of the issue rather than a proposed solution | professional-skills | Problem framing | src-611 | USDS guide advice; scope to that discovery method |
+
 | Run `validate_agent_skills.py` before committing changes | ai-agent-skills | Skill quality | src-601 | Repository validation gate |
 | Pass the "intern test": a human given only the function description should know how to call it | ai-agent-skills | Tool design | src-602 | OpenAI guidance |
 | Run adversarial suites (StrongREJECT) before every major model update | ai-agent-skills | Safety validation | src-605 | Cross-lab evaluation gate |

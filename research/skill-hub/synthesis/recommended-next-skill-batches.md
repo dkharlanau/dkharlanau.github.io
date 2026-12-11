@@ -6,7 +6,11 @@ sitemap: false
 
 # Recommended Next Skill Batches
 
-## Batch 1: High-Value, Strong Evidence, Low Effort (Immediate)
+## Scope and limitations
+
+These are provisional work groups, not an approved publication plan. This pass only rechecked the professional-skills references; source strength, effort estimates, and search fit for the other candidates remain unverified.
+
+## Batch 1: Candidate Work (Provisional)
 
 | Skill | Type | Why now | Source support | Effort |
 |---|---|---|---|---|
@@ -15,7 +19,6 @@ sitemap: false
 | `openapi-design-first` | Public skill | Google AIPs are stable and authoritative; high demand for API governance | src-301, src-312 | Low |
 | `asyncapi-contract-design` | Public skill | AsyncAPI 3.x is maturing; event-driven architecture is common | src-302, src-306 | Low |
 | `blameless-postmortem-writing` | Agent skill | Strong Google SRE source; complements existing root-cause-analysis skill | src-402, src-405 | Low |
-| `escalation-brief-writing` | Public skill | Strong practitioner frameworks (Front, CX Foundation); universal need | src-507, src-508 | Low |
 
 ## Batch 2: High-Value, Strong Evidence, Medium Effort (Next Sprint)
 
@@ -26,8 +29,7 @@ sitemap: false
 | `slo-and-error-budget-design` | Agent skill | Google SRE sources are strong; complements observability skill | src-401, src-403 | Medium |
 | `opentelemetry-instrumentation` | Agent skill | CNCF standard is production-ready; high demand for distributed tracing | src-303 | Medium |
 | `idempotency-key-design` | Agent skill | Stripe reference is industry standard; critical for integration reliability | src-305 | Medium |
-| `problem-statement-crafting` | Public skill | USDS and GDS sources are strong; foundational for all discovery work | src-501, src-502 | Medium |
-| `risk-triage-and-register-management` | Public skill | NIST and ISO 31000 are authoritative; universal for project governance | src-504, src-505 | Medium |
+| `problem-statement-crafting` | Public skill | A narrow discovery guide is source-backed; site demand and fit are not established | src-611, src-612 | Medium |
 
 ## Batch 3: Strategic, Emerging, or Complex (Future)
 
@@ -38,8 +40,8 @@ sitemap: false
 | `context-compressor` | Agent skill | Three-tier compression is cutting-edge; needs more real-world validation | src-610 | High |
 | `safety-gatekeeper` | Agent skill | Cross-lab evaluation is new; safety standards are still evolving | src-605 | High |
 | `human-approval-gate` | Agent skill | UX patterns are under-documented; needs concrete interface research | src-603, src-604 | High |
-| `evidence-assessment-checklist` | Public skill | VHA case study is strong but domain-specific; needs broader enterprise adaptation | src-509 | Medium |
-| `psychological-safety-facilitation` | Public skill | Google re:Work is strong but soft-skill delivery is harder to templatize | src-503 | High |
+| `evidence-assessment-checklist` | Public skill | One VHA process is documented; no evidence yet for a general enterprise checklist | src-616 | Medium |
+| `psychological-safety-facilitation` | Public skill | One historical Google account is context-specific; seek independent studies before a public skill | src-613 | High |
 
 ## Batch 4: Strengthen Existing Skills (Ongoing)
 
