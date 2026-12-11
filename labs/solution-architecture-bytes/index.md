@@ -34,6 +34,15 @@ semantic_links:
   - type: deep_dive
     title: "Enterprise document management for 65,000 users"
     url: "/labs/solution-architecture-bytes/enterprise-document-management/"
+  - type: deep_dive
+    title: "Market demand and current projects"
+    url: "/labs/solution-architecture-bytes/market-demand/"
+  - type: deep_dive
+    title: "Solution design navigator"
+    url: "/labs/solution-architecture-bytes/solution-navigator/"
+  - type: deep_dive
+    title: "External transport demand integration"
+    url: "/labs/solution-architecture-bytes/transport-demand-integration/"
 ---
 
 # Solution Architecture Bytes
@@ -48,6 +57,10 @@ These are independent design studies, not client references. Some use synthetic 
 
 ## Find a solution by business problem
 
+[**Solution Navigator — choose a viable implementation route**](/labs/solution-architecture-bytes/solution-navigator/) — use business constraints, ownership, released contracts, latency and failure behavior to select standard, on-stack, side-by-side or external approaches.
+
+[**Market Demand — current enterprise projects and RFPs**](/labs/solution-architecture-bytes/market-demand/) — follow real procurement requirements and published implementations; see what is known, what remains open, and how each signal informs the architecture catalog.
+
 [**Task catalog — recurring business requirements**](/labs/solution-architecture-bytes/tasks/) — start with what a customer asks for: mobile work, partner portals, data changes, integration, finance, manufacturing, AI or platform operations. Each task has a standard-first shortlist, linked patterns and a deciding question with a first proof.
 
 [**Pattern catalog — 20 reusable architecture approaches**](/labs/solution-architecture-bytes/patterns/) — understand when a pattern fits, how to implement it, its benefits, its limitations and a concrete enterprise example. A task can combine several patterns; a pattern can solve many different tasks.
@@ -60,7 +73,7 @@ The catalog is the main entry point. A worked case goes deeper into implementati
 
 ## Business Request Radar
 
-[**Explore the source-backed business request library**](/labs/solution-architecture-bytes/business-requests/) — nine new decision problems from public SAP Community questions and an ERP procurement document. Compare implementation options, standard fit, risks and the first meaningful test. The source register keeps reported needs separate from proposed solutions.
+[**Explore the source-backed business request library**](/labs/solution-architecture-bytes/business-requests/) — 15 sourced decision problems from public SAP Community questions and an ERP procurement document. Compare implementation options, standard fit, risks and the first meaningful test. The source register keeps reported needs separate from proposed solutions.
 
 [**Selective Business Partner replication**](/labs/solution-architecture-bytes/selective-bp-replication/) — field-level change selection, latest-state vs transition history, DRF, Event Mesh, durable delivery and reconciliation.
 
@@ -71,6 +84,8 @@ I collect business questions that appear in professional discussions, public pro
 [**Enterprise document management for 65,000 users**](/labs/solution-architecture-bytes/enterprise-document-management/) — the first request-inspired study. Translate the number of users into concurrency, transaction demand and storage, compare seven platform routes, and design the smallest meaningful proof before committing to a platform. The original question was supplied as a screenshot; the customer details remain unknown.
 
 New requests extend the [task catalog](/labs/solution-architecture-bytes/tasks/) and reuse the [solution pattern library](/labs/solution-architecture-bytes/patterns/). I aim to build practical judgment from unfamiliar problems, not to claim experience I do not have.
+
+[**Transport demand integration: SAP S/4HANA and external TMS**](/labs/solution-architecture-bytes/transport-demand-integration/) — use a current project story to compare standard external planning contracts, BTP and a non-SAP integration platform, with grouping, correction and reconciliation.
 
 ## Selected deeper studies — editorial backlog
 
