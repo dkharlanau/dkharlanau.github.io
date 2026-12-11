@@ -167,7 +167,28 @@ These are proposed practice tasks. The linked cases state which experiments have
 - **[Invoice approval and identity](/labs/solution-architecture-bytes/approval-routing-and-identity/):** create a small responsibility matrix with a missing owner, delegation and self-approval. The proof goal is a decision table with an explicit exception route. Challenge it with a direct API call that avoids the visible workflow.
 - **[Migration reconciliation](/labs/solution-architecture-bytes/migration-reconciliation/):** compare two synthetic extracts with equal row counts but different business content. The proof goal is a reproducible exception report and a decision on whether the scoped comparison can proceed to business review. Then remove the organizational level from a key and explain why the comparison becomes unsafe.
 
+- **[Credit capacity](/labs/solution-architecture-bytes/credit-capacity/):** let two sales channels independently see EUR 30,000 available and each request EUR 20,000. Run the local counterexample. The proof goal is one shared capacity invariant, not merely two successful responses. Then change the policy to permit a documented override.
+
 For a larger follow-up, the [transport demand case](/labs/solution-architecture-bytes/transport-demand-integration/) adds grouping, corrections and an external planning owner. Choose it after you can explain the smaller recovery experiment.
+
+## Change one assumption before defending the design
+
+I find counterexamples more useful than long lists of technologies. A recommendation that works under one condition may become the wrong design under another. Use these short exercises to identify the boundary that changed, not just a different product.
+
+{% capture decision_drills %}
+| Starting recommendation | New business condition | What you must reconsider |
+|---|---|---|
+| Offline receipt capture | The warehouse must update unrestricted stock immediately | Whether an offline request can count as a confirmed posting; identify the safe operational fallback. |
+| Selective BP replication | A compliance system needs every intermediate block and unblock | Current-state reconciliation versus ordered, durable transitions; determine what the source can actually publish. |
+| Enterprise document platform | External suppliers upload records that internal users must not see by default | Tenant/object isolation, ownership, retention and permission revocation; prove denied access across search and download. |
+| Shared credit authority | A second ERP must issue binding confirmations during an outage | Whether a hard shared limit is still achievable; investigate provisional acceptance, allocated local capacity or a proven reservation contract. |
+| Migration reconciliation | Source and target values match, but open orders cannot be processed | The acceptance boundary: master-data correctness versus end-to-end business execution. |
+{% endcapture %}
+<div class="table-scroll study-table" tabindex="0" role="region" aria-label="Architecture counterfactual exercises">
+{{ decision_drills | markdownify | replace: '<table>', '<table class="study-table__table">' }}
+</div>
+
+For each change, give a 60-second answer with three elements: the original assumption that no longer holds, the smallest viable design adjustment, and the evidence that would justify accepting it. Avoid redesigning the entire landscape when one responsibility or contract can change.
 
 ## Explain the recommendation in 30 seconds
 
