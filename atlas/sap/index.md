@@ -4,7 +4,7 @@ layout: default
 title: "Atlas SAP Section — Configuration and Support Concepts"
 description: "Curated SAP support and configuration explanations with conservative boundaries."
 permalink: /atlas/sap/
-last_modified_at: 2026-11-17
+last_modified_at: 2026-12-11
 status: reviewed
 verified: true
 tags:
@@ -64,6 +64,11 @@ related:
     <h2>Reviewed SAP topic</h2>
   </header>
   <div class="atlas-card-grid">
+    <a class="atlas-card" href="/atlas/sap/sap-gxp-batch-release/">
+      <h2>SAP GxP and Batch Release</h2>
+      <p>Distinguish quality inspection, batch disposition, market eligibility and regulated shipment controls in life sciences.</p>
+      <span class="link-arrow">Read architecture guide</span>
+    </a>
     <a class="atlas-card" href="/atlas/sap/sap-pricing-procedure-debugging/">
       <h2>SAP Pricing Procedure Debugging</h2>
       <p>A support-oriented frame for checking where pricing went wrong without assuming every landscape follows the same configuration.</p>
