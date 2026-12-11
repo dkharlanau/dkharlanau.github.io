@@ -78,7 +78,10 @@ def gate(r, max_units=4):
     ids = [row["case_id"] for row in r["rows"]]
     if sorted(ids) != sorted(c[0] for c in CASES):
         return "BLOCK_COVERAGE"
-    if any(not row["accepted"] for row in r["rows"]):
+    # The fixture owns the expected verdict; a truthy flag is not proof.
+    expected = {case_id: verdict for case_id, _, verdict in CASES}
+    if any(row.get("accepted") is not True or
+           row.get("result") != expected[row["case_id"]] for row in r["rows"]):
         return "BLOCK_QUALITY"
     charges = [row["charge_units"] for row in r["rows"]]
     if any(type(c) is not int or c < 0 for c in charges):
@@ -112,6 +115,27 @@ class Tests(unittest.TestCase):
                                 (2.5, "PASS"), (4, "PASS"), (4.0, "PASS")):
             with self.subTest(limit=limit):
                 self.assertEqual(gate(cheap, limit), expected)
+
+    def test_grade_evidence(self):
+        # JSON round-trip: a nonempty string is truthy, not a Boolean verdict.
+        for value in ("false", "true", 1, 1.0, [False], {"ok": False}, False, None, 0, ""):
+            with self.subTest(value=value):
+                r = report("cheap")
+                r["rows"][0]["accepted"] = value
+                r = json.loads(json.dumps(r))
+                self.assertEqual(gate(r), "BLOCK_QUALITY")
+        r = report("cheap")
+        del r["rows"][0]["accepted"]
+        self.assertEqual(gate(r), "BLOCK_QUALITY")
+        for wrong in ("MISMATCH", None):
+            with self.subTest(result=wrong):
+                r = report("cheap")
+                r["rows"][0]["result"] = wrong
+                self.assertEqual(gate(r), "BLOCK_QUALITY")
+        r = report("unsafe")
+        r["rows"][2]["accepted"] = True
+        self.assertEqual(rollout("cheap", r), {"decision": "BLOCK_QUALITY", "active": "cheap"})
+        self.assertEqual(gate(json.loads(json.dumps(report("cheap")))), "PASS")
 
     def test_degraded(self):
         r = report("cheap")["rows"][2]
