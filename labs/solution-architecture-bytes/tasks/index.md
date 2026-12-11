@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "40 SAP S/4HANA architecture tasks — a practical solution catalog"
-description: "Find recurring SAP enterprise requirements, standard-first options, reusable architecture patterns and the first test that separates good designs from risky ones."
+description: "Find 40 recurring SAP enterprise requirements, standard-first implementation options, reusable patterns and decision questions with practical tests."
 permalink: /labs/solution-architecture-bytes/tasks/
 author: "Dzmitryi Kharlanau"
 content_model: reference
