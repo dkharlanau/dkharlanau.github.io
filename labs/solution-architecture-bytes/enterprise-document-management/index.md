@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Enterprise document management for 65,000 users — architecture and sizing"
+title: "Document management for 65,000 users: architecture and sizing"
 description: "Compare ECM and workflow platforms for 65,000 users, estimate concurrent load and storage, and design secure integration with SAP S/4HANA."
 permalink: /labs/solution-architecture-bytes/enterprise-document-management/
 author: "Dzmitryi Kharlanau"
@@ -34,8 +34,30 @@ semantic_links:
   - type: integrates_with
     title: "SAP enterprise integration patterns"
     url: "/labs/enterprise-context/integrations/"
+# ai-discovery-managed:start
+primary_topic: "sap-s4hana"
+ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--enterprise-document-management.json"
+semantic_links:
+  - type: "parent_context"
+    title: "SAP and AI learning labs"
+    url: "/labs/"
+  - type: "parent_context"
+    title: "Solution Architecture Bytes — SAP S/4HANA design studies"
+    url: "/labs/solution-architecture-bytes/"
+  - type: "same_domain"
+    title: "Business Request Radar — enterprise architecture problems and options"
+    url: "/labs/solution-architecture-bytes/business-requests/"
+  - type: "same_domain"
+    title: "Enterprise architecture market demand — public RFPs and real projects"
+    url: "/labs/solution-architecture-bytes/market-demand/"
+  - type: "same_domain"
+    title: "SAP solution design navigator — choose an implementation approach"
+    url: "/labs/solution-architecture-bytes/solution-navigator/"
+  - type: "same_domain"
+    title: "From a goods movement to an FI posting"
+    url: "/labs/enterprise-context/finance-logistics/"
+# ai-discovery-managed:end
 ---
-
 # Can a document management system support 65,000 users?
 
 I came across a question about introducing corporate document management for 65,000 users. It is an interesting number, but I would not use it to select a platform yet. A company with 65,000 employees who occasionally sign a document and a company with 65,000 people editing, uploading and searching at the same time have very different workloads.

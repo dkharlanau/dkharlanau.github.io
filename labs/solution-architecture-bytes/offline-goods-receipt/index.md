@@ -34,8 +34,30 @@ semantic_links:
   - type: integrates_with
     title: "SAP enterprise integration patterns"
     url: "/labs/enterprise-context/integrations/"
+# ai-discovery-managed:start
+primary_topic: "sap-s4hana"
+ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--offline-goods-receipt.json"
+semantic_links:
+  - type: "parent_context"
+    title: "Solution Architecture Bytes — SAP S/4HANA design studies"
+    url: "/labs/solution-architecture-bytes/"
+  - type: "integrates_with"
+    title: "Transport demand integration: SAP S/4HANA and external TMS"
+    url: "/labs/solution-architecture-bytes/transport-demand-integration/"
+  - type: "parent_context"
+    title: "SAP and AI learning labs"
+    url: "/labs/"
+  - type: "same_domain"
+    title: "From a goods movement to an FI posting"
+    url: "/labs/enterprise-context/finance-logistics/"
+  - type: "same_domain"
+    title: "SAP logistics capabilities across the supply chain"
+    url: "/labs/enterprise-context/logistics-capabilities/"
+  - type: "same_domain"
+    title: "Batch master data in SAP S/4HANA"
+    url: "/labs/enterprise-context/master-data/batch-master/"
+# ai-discovery-managed:end
 ---
-
 # Offline warehouse goods receipt with SAP S/4HANA
 
 A warehouse operator scans a pallet. The phone says the receipt was saved. But the warehouse has no network at that moment. Has the company received the goods?

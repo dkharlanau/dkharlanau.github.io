@@ -31,8 +31,30 @@ semantic_links:
   - type: related_topic
     title: "Enterprise solution patterns"
     url: "/labs/solution-architecture-bytes/patterns/"
+# ai-discovery-managed:start
+primary_topic: "sap-s4hana"
+ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--business-requests.json"
+semantic_links:
+  - type: "same_domain"
+    title: "Enterprise architecture market demand — public RFPs and real projects"
+    url: "/labs/solution-architecture-bytes/market-demand/"
+  - type: "same_domain"
+    title: "SAP solution design navigator — choose an implementation approach"
+    url: "/labs/solution-architecture-bytes/solution-navigator/"
+  - type: "parent_context"
+    title: "SAP and AI learning labs"
+    url: "/labs/"
+  - type: "parent_context"
+    title: "Solution Architecture Bytes — SAP S/4HANA design studies"
+    url: "/labs/solution-architecture-bytes/"
+  - type: "same_domain"
+    title: "Document management for 65,000 users: architecture and sizing"
+    url: "/labs/solution-architecture-bytes/enterprise-document-management/"
+  - type: "same_domain"
+    title: "From a goods movement to an FI posting"
+    url: "/labs/enterprise-context/finance-logistics/"
+# ai-discovery-managed:end
 ---
-
 # Business Request Radar
 
 I find practical architecture questions in places where people are trying to make a process work, not just where vendors describe their products. A request may be small enough for a standard setting, or it may uncover a problem of data ownership, transactional consistency or security. Both are worth studying.

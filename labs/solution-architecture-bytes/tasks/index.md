@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "SAP S/4HANA and enterprise architecture tasks — a practical solution catalog"
+title: "SAP and enterprise architecture: practical task catalog"
 description: "Find recurring SAP and enterprise requirements, standard-first implementation options, reusable patterns and decision questions with practical tests."
 permalink: /labs/solution-architecture-bytes/tasks/
 author: "Dzmitryi Kharlanau"
@@ -31,8 +31,30 @@ semantic_links:
   - type: related_topic
     title: "SAP enterprise integration patterns"
     url: "/labs/enterprise-context/integrations/"
+# ai-discovery-managed:start
+primary_topic: "sap-s4hana"
+ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--tasks.json"
+semantic_links:
+  - type: "parent_context"
+    title: "Solution Architecture Bytes — SAP S/4HANA design studies"
+    url: "/labs/solution-architecture-bytes/"
+  - type: "same_domain"
+    title: "20 enterprise solution architecture patterns for SAP projects"
+    url: "/labs/solution-architecture-bytes/patterns/"
+  - type: "integrates_with"
+    title: "Transport demand integration: SAP S/4HANA and external TMS"
+    url: "/labs/solution-architecture-bytes/transport-demand-integration/"
+  - type: "parent_context"
+    title: "SAP and AI learning labs"
+    url: "/labs/"
+  - type: "same_domain"
+    title: "SAP Development Architecture — RAP, CAP, ABAP Cloud and Clean Core"
+    url: "/labs/enterprise-context/development/"
+  - type: "same_domain"
+    title: "From a goods movement to an FI posting"
+    url: "/labs/enterprise-context/finance-logistics/"
+# ai-discovery-managed:end
 ---
-
 # Enterprise architecture tasks
 
 Most design conversations begin with a sentence that does not mention a programming model: “We need a faster way to receive goods,” or “Our suppliers keep sending the same message.” I want a reference that helps me move from that sentence to two or three defensible options, even when I have not implemented that exact scenario before.
@@ -41,7 +63,7 @@ This is a catalog of recurring requirement types and investigations inspired by 
 
 ## How to use the catalog
 
-Find the closest business problem. Read the candidate approaches, ask the deciding question and follow the linked patterns. Each pattern explains what to do, what it buys and what it costs. Before estimating a real implementation, write down the transaction owner, acceptance criteria, security boundary and failure behavior. Use [the offline goods receipt case](/labs/solution-architecture-bytes/offline-goods-receipt/) for a worked example of that next step.
+Find the closest business problem. Read the candidate approaches, ask the deciding question and follow the linked patterns. Each pattern explains what to do, what it buys and what it costs. Use the [solution navigator's decision brief](/labs/solution-architecture-bytes/solution-navigator/#copy-a-decision-brief) to record the outcome, owner, mandatory constraints, viable alternatives and first proof. Try [offline goods receipt](/labs/solution-architecture-bytes/offline-goods-receipt/) for recovery reasoning or [migration reconciliation](/labs/solution-architecture-bytes/migration-reconciliation/) for an executable acceptance-evidence exercise.
 
 ## Mobile and warehouse
 
@@ -79,7 +101,7 @@ Find the closest business problem. Read the candidate approaches, ask the decidi
 |---|---|---|---|
 | 16. Mass-update customer or material fields | Standard mass maintenance or approved bulk APIs; staged jobs only if necessary | [P01](/labs/solution-architecture-bytes/patterns/#p01), [P08](/labs/solution-architecture-bytes/patterns/#p08), [P12](/labs/solution-architecture-bytes/patterns/#p12), [P14](/labs/solution-architecture-bytes/patterns/#p14) | Can failed rows restart safely? Test locks, validation, rollback limits and throughput. |
 | 17. Synchronize BP records between ERP and CRM | MDG/DRF or supported replication; API/event adapter where necessary | [P05](/labs/solution-architecture-bytes/patterns/#p05), [P10](/labs/solution-architecture-bytes/patterns/#p10), [P14](/labs/solution-architecture-bytes/patterns/#p14), [P15](/labs/solution-architecture-bytes/patterns/#p15) | Which system owns each attribute? Test conflicting updates and deletion flags. |
-| 18. Load legacy customers during cutover | Migration Cockpit or approved API load; stage, map, validate and reconcile | [P08](/labs/solution-architecture-bytes/patterns/#p08), [P12](/labs/solution-architecture-bytes/patterns/#p12), [P14](/labs/solution-architecture-bytes/patterns/#p14), [P17](/labs/solution-architecture-bytes/patterns/#p17) | What freezes source data? Prove completeness and restart without duplicating records. |
+| 18. [Load legacy customers and prove the result](/labs/solution-architecture-bytes/migration-reconciliation/) | Migration Cockpit or an approved loader; controlled reports or a repeatable comparison with an exception worklist | [P08](/labs/solution-architecture-bytes/patterns/#p08), [P12](/labs/solution-architecture-bytes/patterns/#p12), [P14](/labs/solution-architecture-bytes/patterns/#p14), [P17](/labs/solution-architecture-bytes/patterns/#p17) | Do scope, keys, cutoff and mapping agree? Equal row counts must still expose wrong records; require business acceptance after comparison. |
 | 19. Prevent duplicate material or BP creation | Standard matching/governance; rule-based or assisted matching with review | [P13](/labs/solution-architecture-bytes/patterns/#p13), [P14](/labs/solution-architecture-bytes/patterns/#p14), [P20](/labs/solution-architecture-bytes/patterns/#p20) | What is the business identity? Measure false matches and missed duplicates. |
 | 20. Extend a standard SAP field across interfaces | Key-user or ABAP Cloud extensibility where supported; side-by-side for independent data | [P01](/labs/solution-architecture-bytes/patterns/#p01), [P03](/labs/solution-architecture-bytes/patterns/#p03), [P10](/labs/solution-architecture-bytes/patterns/#p10) | Does every required released API expose the field? Test downstream contract compatibility. |
 

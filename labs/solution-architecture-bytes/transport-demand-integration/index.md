@@ -34,8 +34,32 @@ semantic_links:
   - type: integrates_with
     title: "SAP enterprise integration patterns"
     url: "/labs/enterprise-context/integrations/"
+# ai-discovery-managed:start
+primary_topic: "sap-s4hana"
+ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--transport-demand-integration.json"
+entity_mentions:
+  - "sap-tm"
+semantic_links:
+  - type: "parent_context"
+    title: "Solution Architecture Bytes — SAP S/4HANA design studies"
+    url: "/labs/solution-architecture-bytes/"
+  - type: "same_domain"
+    title: "Offline warehouse goods receipt with SAP S/4HANA: MDK, CAP or RAP?"
+    url: "/labs/solution-architecture-bytes/offline-goods-receipt/"
+  - type: "same_domain"
+    title: "20 enterprise solution architecture patterns for SAP projects"
+    url: "/labs/solution-architecture-bytes/patterns/"
+  - type: "same_domain"
+    title: "SAP and enterprise architecture: practical task catalog"
+    url: "/labs/solution-architecture-bytes/tasks/"
+  - type: "parent_context"
+    title: "SAP and AI learning labs"
+    url: "/labs/"
+  - type: "same_domain"
+    title: "SAP Development Architecture — RAP, CAP, ABAP Cloud and Clean Core"
+    url: "/labs/enterprise-context/development/"
+# ai-discovery-managed:end
 ---
-
 # From sales orders to transport demand: where should consolidation live?
 
 A plant may know what it intends to ship, but the transportation planner needs something different: how much space and weight that freight requires, when it will be ready, where it is going, and which restrictions apply. Sending a list of sales orders to a transport management system does not solve that problem.

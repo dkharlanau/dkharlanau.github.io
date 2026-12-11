@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Selective Business Partner replication: send only the customer block change"
+title: "Selective BP replication: send only the customer block change"
 description: "Compare DRF, event-driven delta detection and polling for selective SAP BP replication, with recovery semantics, effort and verification."
 permalink: /labs/solution-architecture-bytes/selective-bp-replication/
 author: "Dzmitryi Kharlanau"
@@ -34,8 +34,32 @@ semantic_links:
   - type: integrates_with
     title: "SAP enterprise integration patterns"
     url: "/labs/enterprise-context/integrations/"
+# ai-discovery-managed:start
+primary_topic: "sap-integration"
+ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--selective-bp-replication.json"
+entity_mentions:
+  - "sap-s4hana"
+semantic_links:
+  - type: "integrates_with"
+    title: "Replicating SAP master data with DRF"
+    url: "/labs/enterprise-context/integrations/drf/"
+  - type: "integrates_with"
+    title: "SAP Integration Troubleshooting: IDocs and RFC Queues"
+    url: "/labs/enterprise-context/integration-operations/"
+  - type: "same_domain"
+    title: "Migration reconciliation: prove the load before cutover"
+    url: "/labs/solution-architecture-bytes/migration-reconciliation/"
+  - type: "parent_context"
+    title: "Solution Architecture Bytes — SAP S/4HANA design studies"
+    url: "/labs/solution-architecture-bytes/"
+  - type: "related_topic"
+    title: "Business Partner in SAP S/4HANA"
+    url: "/labs/enterprise-context/business-partner/"
+  - type: "related_topic"
+    title: "Credit checks in SAP S/4HANA"
+    url: "/labs/enterprise-context/credit/"
+# ai-discovery-managed:end
 ---
-
 # Selective Business Partner replication: when only one field matters
 
 Imagine that an external order-entry system needs to know whether a customer is blocked for sales orders. It does not need a new message each time a phone number or address changes. Would changing a DRF filter solve the problem? Not necessarily.
@@ -109,6 +133,10 @@ Use Cloud Integration as the integration layer if already approved. SAP document
 ## Do not confuse the last value seen with the last value delivered
 
 For each scoped source and receiver key, keep the current desired value, last acknowledged value, a monotonic delivery revision, pending delivery state and relevant evidence. A missing baseline is a separate state, not an empty string.
+
+### Ownership during recovery
+
+The master-data owner decides what the block means and which system may change it. The integration owner operates the comparison state, delivery queue and reconciliation job. The receiving application's owner confirms how an update is applied and how its outcome can be queried. Agree who investigates a rejected update and who may replay it before the first production run. A successful middleware step cannot substitute for the receiver's business acknowledgement.
 
 In one local database transaction, update the desired state and persist the delivery work. Do not commit the observed value as the delivered value before the partner acknowledges it. Use one effective writer per key or appropriate transactional concurrency control; an old in-flight delivery must not overwrite a newer desired value. If no verified source version is available, serialize reads per key and reconcile periodically rather than ordering by notification arrival time.
 

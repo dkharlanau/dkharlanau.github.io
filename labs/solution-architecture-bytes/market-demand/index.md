@@ -31,13 +31,37 @@ semantic_links:
   - type: related_topic
     title: "Enterprise solution patterns"
     url: "/labs/solution-architecture-bytes/patterns/"
+# ai-discovery-managed:start
+primary_topic: "sap-s4hana"
+ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--market-demand.json"
+entity_mentions:
+  - "sap-integration"
+semantic_links:
+  - type: "same_domain"
+    title: "SAP solution design navigator — choose an implementation approach"
+    url: "/labs/solution-architecture-bytes/solution-navigator/"
+  - type: "parent_context"
+    title: "Solution Architecture Bytes — SAP S/4HANA design studies"
+    url: "/labs/solution-architecture-bytes/"
+  - type: "same_domain"
+    title: "Business Request Radar — enterprise architecture problems and options"
+    url: "/labs/solution-architecture-bytes/business-requests/"
+  - type: "parent_context"
+    title: "SAP and AI learning labs"
+    url: "/labs/"
+  - type: "same_domain"
+    title: "Document management for 65,000 users: architecture and sizing"
+    url: "/labs/solution-architecture-bytes/enterprise-document-management/"
+  - type: "same_domain"
+    title: "From a goods movement to an FI posting"
+    url: "/labs/enterprise-context/finance-logistics/"
+# ai-discovery-managed:end
 ---
-
 # Market demand: what companies are trying to solve
 
 I want this library to follow actual enterprise work, not just technology announcements. A tender can tell me what a buyer requires. A customer story can show that someone chose an implementation route. A community question can reveal a gap, but not necessarily a funded project.
 
-The seven signals below were reviewed on 11 December 2026. They are a small selected sample, not a statistically representative market survey. I distinguish the source's claims from my proposed architectures. Project reports by vendors and partners are not independent audits.
+The nine signals below were reviewed on 11 December 2026. They are a small selected sample, not a statistically representative market survey. I distinguish the source's claims from my proposed architectures. Project reports by vendors and partners are not independent audits.
 
 ## What to cover first
 
@@ -50,6 +74,8 @@ The seven signals below were reviewed on 11 December 2026. They are a small sele
 | MD-005 · DACHSER | SAP report, 14 October 2026 | Phased ERP transformation and coexistence |
 | MD-006 · Schneider Electric India | SAP report, 16 June 2026 | Transport demand consolidation across plants |
 | MD-007 · Schnellecke | Implementation partner report; go-live 1 February 2026 | Country-specific e-invoicing as a reusable template |
+| MD-008 · DRJTBC | Buyer RFP, 16 October 2026 | Repeatable migration, historical imports and acceptance evidence |
+| MD-009 · TCAT | Buyer addendum, 16 November 2026 | Reconciliation, approved archives and historical financial reporting |
 
 <h3 id="md-001">MD-001 · Replace legacy ERP without replacing every connected system</h3>
 
@@ -106,6 +132,18 @@ The seven signals below were reviewed on 11 December 2026. They are a small sele
 **Candidate routes:** supported SAP DRC country process; certified or otherwise eligible provider integrated with ERP after regulatory due diligence; a custom adapter only where legally and operationally justified. Validate current country rules with qualified tax specialists and the authority; these project stories are not legal advice or proof that every scenario is supported.
 
 **Decision:** separate accounting document, statutory submission, acknowledgement and correction. Prove rejection, delayed response, duplicate send, inbound match and outage procedures. Keep legal requirements and country-specific changes separate from reusable integration controls. Task 62.
+
+<h3 id="md-008">MD-008 · Prove the migration and make historical loads repeatable</h3>
+
+**Evidence:** [DRJTBC ERP RFP, Section 20.3](https://www.drjtbc.org/wp-content/uploads/DRJTBC_C-798A_ERP_RFP.pdf#page=175), issued 16 October 2026. It requires tested historical import procedures, reconciliation evidence and eventual residence of all history in the new system. The buyer retains final acceptance. This is a procurement requirement, not a selected SAP implementation.
+
+**Decision:** establish the accepted historical representation, then compare existing control reports, a versioned reconciliation job and governed remediation. Reuse task 18. The [worked reconciliation case](/labs/solution-architecture-bytes/migration-reconciliation/) includes a local equal-count failure experiment; it does not prove this buyer's acceptance criteria.
+
+<h3 id="md-009">MD-009 · Reconcile the data without losing historical access</h3>
+
+**Evidence:** [TCAT Addendum No. 2](https://tcatbus.com/wp-content/uploads/TCAT_RFP_2026-08_Addendum_No_2.pdf#page=55), issued 16 November 2026. An approved archive may hold suitable historical records. Historical financial statements must nevertheless be available in the new ERP, and migration needs written acceptance. Read both conditions together.
+
+**Decision:** separate operational data, archived detail and reporting. Test access and traceability as well as reconciliation. This strengthens tasks 18 and 30; it does not justify another duplicate task. [Compare the constraints and run the exercise](/labs/solution-architecture-bytes/migration-reconciliation/).
 
 ## Research discipline
 

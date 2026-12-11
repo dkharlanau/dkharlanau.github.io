@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "SAP invoice approval architecture: dynamic routing and four-eyes controls"
+title: "SAP invoice approval: routing, identity and four-eyes control"
 description: "Design scalable WBS-based invoice approval and preserve the true initiator across ERP integrations; compare standard workflow and extensions."
 permalink: /labs/solution-architecture-bytes/approval-routing-and-identity/
 author: "Dzmitryi Kharlanau"
@@ -34,8 +34,30 @@ semantic_links:
   - type: integrates_with
     title: "SAP enterprise integration patterns"
     url: "/labs/enterprise-context/integrations/"
+# ai-discovery-managed:start
+primary_topic: "sap-s4hana"
+ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--approval-routing-and-identity.json"
+semantic_links:
+  - type: "parent_context"
+    title: "Solution Architecture Bytes — SAP S/4HANA design studies"
+    url: "/labs/solution-architecture-bytes/"
+  - type: "parent_context"
+    title: "SAP and AI learning labs"
+    url: "/labs/"
+  - type: "same_domain"
+    title: "From a goods movement to an FI posting"
+    url: "/labs/enterprise-context/finance-logistics/"
+  - type: "same_domain"
+    title: "SAP logistics capabilities across the supply chain"
+    url: "/labs/enterprise-context/logistics-capabilities/"
+  - type: "same_domain"
+    title: "Batch master data in SAP S/4HANA"
+    url: "/labs/enterprise-context/master-data/batch-master/"
+  - type: "same_domain"
+    title: "Business Request Radar — enterprise architecture problems and options"
+    url: "/labs/solution-architecture-bytes/business-requests/"
+# ai-discovery-managed:end
 ---
-
 # Who should approve an invoice when the creator is a technical user?
 
 A supplier invoice reaches S/4HANA. Its creator is the communication account. The approval rule says that the cost-center owner must not approve an invoice they submitted. The integration works, but a key piece of business context has disappeared.

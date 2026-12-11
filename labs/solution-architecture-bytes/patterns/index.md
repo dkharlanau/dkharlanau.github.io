@@ -31,8 +31,30 @@ semantic_links:
   - type: related_topic
     title: "SAP enterprise integration patterns"
     url: "/labs/enterprise-context/integrations/"
+# ai-discovery-managed:start
+primary_topic: "sap-s4hana"
+ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--patterns.json"
+semantic_links:
+  - type: "parent_context"
+    title: "Solution Architecture Bytes — SAP S/4HANA design studies"
+    url: "/labs/solution-architecture-bytes/"
+  - type: "same_domain"
+    title: "SAP and enterprise architecture: practical task catalog"
+    url: "/labs/solution-architecture-bytes/tasks/"
+  - type: "integrates_with"
+    title: "Transport demand integration: SAP S/4HANA and external TMS"
+    url: "/labs/solution-architecture-bytes/transport-demand-integration/"
+  - type: "parent_context"
+    title: "SAP and AI learning labs"
+    url: "/labs/"
+  - type: "same_domain"
+    title: "SAP Development Architecture — RAP, CAP, ABAP Cloud and Clean Core"
+    url: "/labs/enterprise-context/development/"
+  - type: "same_domain"
+    title: "From a goods movement to an FI posting"
+    url: "/labs/enterprise-context/finance-logistics/"
+# ai-discovery-managed:end
 ---
-
 # 20 architecture patterns worth having at hand
 
 A pattern is a reusable response to a recurring problem. A product is one way to implement it. This distinction matters: CAP is not a solution to unreliable delivery by itself, and an event broker does not tell us which system owns an order.
@@ -261,6 +283,8 @@ SAP's published extensibility model distinguishes key-user, developer and side-b
 **Cost or limitation:** Reconciliation is not automatic correction; define tolerances and ownership.
 
 **SAP-connected example:** Verify each accepted receipt against material documents, stock and PO history.
+
+**Try it:** [Migration reconciliation and the equal-count trap](/labs/solution-architecture-bytes/migration-reconciliation/) reuses the existing Reconciliation as Code runtime. Compare correct and incorrect synthetic extracts, then see why a different declared cutoff blocks an otherwise passing comparison. A scoped data check remains separate from business acceptance.
 
 <h3 id="p18">P18 — Identity and business authorization</h3>
 
