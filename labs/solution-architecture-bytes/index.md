@@ -110,7 +110,7 @@ These are independent studies with explicit assumptions. They do not represent m
 
 Choose one decision and write your answer before reading its recommendation. Explain the business outcome, viable options, preferred route, key dependencies and largest unresolved risk. Then change one condition: an online device becomes offline, five-minute delay becomes unacceptable, or a customer requires every historical transaction in the new system.
 
-Can you explain which part of the design changes and why? That is the useful skill. The navigator includes [four bounded practice tasks](/labs/solution-architecture-bytes/solution-navigator/#build-one-small-thing-and-defend-the-result) and a reusable brief. A prototype should answer one difficult question before it grows into a larger project.
+Can you explain which part of the design changes and why? That is the useful skill. The navigator includes [five bounded practice tasks](/labs/solution-architecture-bytes/solution-navigator/#build-one-small-thing-and-defend-the-result) and a reusable brief. A prototype should answer one difficult question before it grows into a larger project.
 
 ## What the evidence means
 
@@ -131,7 +131,7 @@ A case can contain several kinds of evidence. A local test does not upgrade ever
 
 ## What I would build next
 
-The immediate practice sequence is reconciliation, safe receipt recovery, selective replication and approval responsibility. It builds from a controlled data comparison to integrations and human decisions. The exercise outputs are an exception report, a recovery trace, a delivery contract and a responsibility matrix.
+The immediate practice sequence is reconciliation, safe receipt recovery, selective replication, approval responsibility and shared credit capacity. It moves from data comparison to integrations, human decisions and a resource shared by competing transactions. The exercise outputs are an exception report, a recovery trace, a delivery contract, a responsibility matrix and an explicit capacity invariant. [Challenge a recommendation by changing one assumption](/labs/solution-architecture-bytes/solution-navigator/#change-one-assumption-before-defending-the-design).
 
 The wider backlog stays available below. These are **proposed studies**, with candidate approaches and a proof goal. A useful new request may change their order.
 
