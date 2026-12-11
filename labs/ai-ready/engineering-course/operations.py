@@ -91,9 +91,13 @@ def gate(r, max_units=4):
     return "PASS"
 
 
-def rollout(active, candidate):
+def rollout(active, candidate, *, expected_release):
+    # The controller selects the target, not the report being evaluated.
+    if (expected_release not in RELEASES or
+            candidate.get("manifest") != manifest(expected_release)):
+        return {"decision": "BLOCK_MANIFEST", "active": active}
     decision = gate(candidate)
-    return {"decision": decision, "active": candidate["manifest"]["release"]
+    return {"decision": decision, "active": expected_release
             if decision == "PASS" else active}
 
 
@@ -134,7 +138,7 @@ class Tests(unittest.TestCase):
                 self.assertEqual(gate(r), "BLOCK_QUALITY")
         r = report("unsafe")
         r["rows"][2]["accepted"] = True
-        self.assertEqual(rollout("cheap", r), {"decision": "BLOCK_QUALITY", "active": "cheap"})
+        self.assertEqual(rollout("cheap", r, expected_release="unsafe"), {"decision": "BLOCK_QUALITY", "active": "cheap"})
         self.assertEqual(gate(json.loads(json.dumps(report("cheap")))), "PASS")
 
     def test_degraded(self):
@@ -161,9 +165,35 @@ class Tests(unittest.TestCase):
         self.assertEqual(gate(r), "BLOCK_COVERAGE")
 
     def test_rollback(self):
-        self.assertEqual(rollout("stable", report("cheap"))["active"], "cheap")
-        self.assertEqual(rollout("cheap", report("unsafe"))["active"], "cheap")
-        self.assertEqual(rollout("cheap", report("unknown-cost"))["active"], "cheap")
+        self.assertEqual(rollout("stable", report("cheap"), expected_release="cheap")["active"], "cheap")
+        self.assertEqual(rollout("cheap", report("unsafe"), expected_release="unsafe")["active"], "cheap")
+        self.assertEqual(rollout("cheap", report("unknown-cost"), expected_release="unknown-cost")["active"], "cheap")
+
+    def test_rollout_manifest(self):
+        # An internally consistent report can still describe the wrong release.
+        for field in manifest("cheap"):
+            with self.subTest(field=field):
+                r = report("cheap")
+                r["manifest"][field] = "unsafe" if field == "release" else "changed"
+                self.assertEqual(rollout("stable", r, expected_release="cheap"),
+                                 {"decision": "BLOCK_MANIFEST", "active": "stable"})
+        for supplied in (None, {}, manifest("unsafe"), {**manifest("cheap"), "extra": 1}):
+            with self.subTest(supplied=supplied):
+                r = report("cheap")
+                r["manifest"] = supplied
+                self.assertEqual(rollout("stable", r, expected_release="cheap"),
+                                 {"decision": "BLOCK_MANIFEST", "active": "stable"})
+        r = report("cheap")
+        del r["manifest"]
+        self.assertEqual(rollout("stable", r, expected_release="cheap"),
+                         {"decision": "BLOCK_MANIFEST", "active": "stable"})
+        for target in ("unsafe", "unknown", None):
+            with self.subTest(target=target):
+                self.assertEqual(rollout("stable", report("cheap"), expected_release=target),
+                                 {"decision": "BLOCK_MANIFEST", "active": "stable"})
+        r = json.loads(json.dumps(report("cheap")))
+        self.assertEqual(rollout("stable", r, expected_release="cheap"),
+                         {"decision": "PASS", "active": "cheap"})
 
     def test_manifest_and_cost(self):
         self.assertEqual(manifest("cheap"), manifest("cheap"))
@@ -182,7 +212,7 @@ if __name__ == "__main__":
         unittest.main(argv=[__file__])
     else:
         result = report(args.release)
-        result["decision"] = rollout("stable", result)
+        result["decision"] = rollout("stable", result, expected_release=args.release)
         print(json.dumps(result, indent=2))
         if args.gate and result["decision"]["decision"] != "PASS":
             raise SystemExit(1)
