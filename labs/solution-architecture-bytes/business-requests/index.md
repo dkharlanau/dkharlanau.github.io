@@ -135,6 +135,71 @@ Task 50; patterns P04, P17, P18.
 
 The same RFP, p. 160, makes repeatable post-go-live historical imports (DM-03) and references to externally stored documents (DOC-02) explicit requirements. These strengthen existing tasks 18 and 37. The first calls for a governed import route with validation and reconciliation; the second requires evidence that a document reference, not its binary, is stored in ERP. Test authorization, broken references, versions, retention and restoration. Treat the document store and business record as separate owners. The source specifies the required outcome, not a chosen SAP or non-SAP product.
 
+
+## Additional process-design requirements — 11 December 2026
+
+The following reported needs come from indexed SAP Community discussions. They are not verified customer designs. The linked product references establish candidate standard capabilities where available; exact combinations, process scope and posting behavior need a target-system test.
+
+<h3 id="br-011">BR-011 · Preserve heat-number traceability across subcontracting and stock transfer</h3>
+
+**Source:** [SAP Community, 14 July 2026](https://community.sap.com/t5/enterprise-resource-planning-q-a/batch-characteristic-to-be-transferred-from-outbound-delivery-to-batch-in/qaa-p/14440031). A reported requirement transfers a raw-material batch characteristic into a new finished-product batch during subcontracting or stock transfer.
+
+**Options:** Check standard batch derivation and batch where-used evidence; retain the original batch identity when the process permits; if a new batch and supported derivation event cannot cover the flow, investigate a released extension or controlled classification step. Derivation follows actual batch usage, not merely a matching delivery reference.
+
+**Decision and first proof:** If multiple component heats are consumed, what value can legitimately be assigned to the finished batch? Test multiple source batches, missing characteristic, partial receipt, reversal and the specific STO path. [SAP batch derivation](https://help.sap.com/docs/SAP_S4HANA_CLOUD/32da8359c8ee4e8b8e8c5e15cacba5aa/8efeb753128eb44ce10000000a174cb4.html?locale=en-US).
+
+Task 51; patterns P01, P03, P14, P17.
+
+<h3 id="br-012">BR-012 · Exclude opened production consumables from replenishment planning</h3>
+
+**Source:** [SAP Community, 10 September 2026](https://community.sap.com/t5/enterprise-resource-planning-q-a/excluding-a-storage-location-from-reorder-point-planning-vb-while/qaa-p/14485512). Opened batch-managed materials remain usable for production but should not suppress replenishment of the main warehouse; blocked stock creates manual transfers.
+
+**Options:** Assess a separate storage-location MRP area and material-specific planning policy; examine Kanban or a separately controlled replenishment flow; use stock-status changes only if they represent real quality or usability status. A separate MRP area does not automatically exclude all demand or supply.
+
+**Decision and first proof:** With 5 unopened units and 20 opened units, should reorder-point planning see 5 or 25? Test plant and area stock/requirements, direct batch-managed issue, expiry, stock transfer and procurement proposals. [SAP MRP area planning](https://help.sap.com/docs/sap_s4hana_cloud/2bba750d1e124e1ea2a039bb1cd9b6c5/697ac053f89eb64ce10000000a174cb4.html?locale=en-US).
+
+Task 52; patterns P01, P14, P17.
+
+<h3 id="br-013">BR-013 · Procure specifically for a customer but invoice at consumption</h3>
+
+**Source:** [SAP Community, 25 February 2026](https://community.sap.com/t5/enterprise-resource-planning-q-a/consignment-process-and-sales-of-non-stock-item-with-order-specific/qaq-p/14336065). The reported Public Edition process combines customer-specific external procurement (BDN) with customer consignment and delayed billing.
+
+**Options:** Investigate stock procurement followed by standard customer consignment; use separate linked procurement and consignment documents when standard scope permits; consider changing the commercial model if actual title transfer or inventory ownership does not match consignment. Do not assume a BDN sales item can become consignment by changing one category.
+
+**Decision and first proof:** Identify whose stock it is and when revenue, cost and tax arise. Test supplier receipt, fill-up, partial consumption, billing, pickup, return and reconciliation with FI. [SAP scope-item examples](https://help.sap.com/docs/s4hana-cloud-best-practices/warehouse-outbound-processing-3bs-se/succeeding-processes?locale=en-US&state=PRODUCTION&version=2608).
+
+Task 53; patterns P01, P10, P14, P17.
+
+<h3 id="br-014">BR-014 · Transfer stock between companies without an intercompany billing document</h3>
+
+**Source:** [SAP Community, March 2026](https://community.sap.com/t5/enterprise-resource-planning-q-a/sto-process-intercompany-after-outbound-delivery-directly-goods-receipt-and/qaa-p/14348175/highlight/true). A reported request wants outbound delivery, transport charges, receipt and invoice verification but no billing document in intercompany STO.
+
+**Options:** First distinguish a transfer inside one legal entity from a sale between entities. Assess standard intercompany transfer with billing; a different approved legal/accounting process if applicable; or separate freight documentation if the real issue is printing transport costs. Do not suppress a required financial step using a custom workaround.
+
+**Decision and first proof:** Finance and tax owners must approve title transfer, valuation, tax and intercompany clearing. Test two company codes, goods movement, invoice matching, freight and reversal. The forum reply reports that skipping billing is not supported in the normal advanced intercompany flow; verify in target scope.
+
+Task 54; patterns P01, P14, P17.
+
+<h3 id="br-015">BR-015 · Retrieve attachments from many ERP business objects</h3>
+
+**Source:** [SAP Community, 9 March 2026](https://community.sap.com/t5/enterprise-resource-planning-q-a/need-cds-view-for-attachments-in-s4hana-cloud-public/qaa-p/14344981). A reported request needs attachments linked to purchasing, sales, BP and accounting objects.
+
+**Options:** Investigate released DMS CDS views for metadata; object-specific calls using the supported Attachment Service API; an approved content/index service for cross-object search with authorization. Check each business object and framework; a generic API name does not guarantee universal coverage.
+
+**Decision and first proof:** Build an object/key/operation/authorization matrix. Test a PO header versus item, an unsupported object, a revoked user, deletion and external URL. [SAP Attachment Service operations](https://help.sap.com/docs/SAP_S4HANA_CLOUD/7489fa08cede494cbdf08fa3651598af/5f3ffd5a02cc46349e5257e2baac5898.html).
+
+Task 55; patterns P01, P04, P10, P18, P19.
+
+<h3 id="br-016">BR-016 · Create a supplier down-payment request with an actual PO reference</h3>
+
+**Source:** [SAP Community, May 2026](https://community.sap.com/t5/enterprise-resource-planning-q-a/clarification-on-po-reference-handling-in/qaa-p/14393292/highlight/true). A reported integration posts a down payment but cannot retain the purchase-order link in the chosen Journal Entry API.
+
+**Options:** Check native PO-related down-payment functionality; evaluate the Supplier Invoice OData V2 route suggested by a SAP Community product expert and confirm its actual supported request semantics; if no released write contract meets the requirement, use a controlled standard processing worklist. Do not substitute a free-text PO number for an actual reference.
+
+**Decision and first proof:** Verify the request versus posted payment, PO item linkage, payment/clearing, approval, reversal and invoice history. [SAP supplier invoice applications](https://help.sap.com/docs/SAP_S4HANA_CLOUD/0e602d466b99490187fcbb30d1dc897c/61dbea8a65014f779f97e5da07284ad0.html).
+
+Task 56; patterns P01, P10, P13, P17.
+
 ## Product references for the first checks
 
 - [SAP: Business Partner integration](https://help.sap.com/docs/SAP_S4HANA_CLOUD/f86dc2eb1f8b48c880a7607213104b27/377bfe5702c80f70e10000000a44147b.html)
