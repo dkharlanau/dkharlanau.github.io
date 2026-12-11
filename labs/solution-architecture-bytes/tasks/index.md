@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "40 SAP S/4HANA architecture tasks — a practical solution catalog"
-description: "Find 40 recurring SAP enterprise requirements, standard-first implementation options, reusable patterns and decision questions with practical tests."
+title: "SAP S/4HANA and enterprise architecture tasks — a practical solution catalog"
+description: "Find recurring SAP and enterprise requirements, standard-first implementation options, reusable patterns and decision questions with practical tests."
 permalink: /labs/solution-architecture-bytes/tasks/
 author: "Dzmitryi Kharlanau"
 content_model: reference
@@ -33,11 +33,11 @@ semantic_links:
     url: "/labs/enterprise-context/integrations/"
 ---
 
-# 40 recurring enterprise architecture tasks
+# Enterprise architecture tasks
 
 Most design conversations begin with a sentence that does not mention a programming model: “We need a faster way to receive goods,” or “Our suppliers keep sending the same message.” I want a reference that helps me move from that sentence to two or three defensible options, even when I have not implemented that exact scenario before.
 
-This is a catalog of synthetic requirement types, not a ranking of market frequency or a list of completed projects. Product names below are candidates for investigation, not a promise of feature availability. For each task, confirm the S/4HANA edition, release, business scope, entitlements, released interfaces and existing platform before making a recommendation.
+This is a catalog of recurring requirement types and investigations inspired by real business requests. The initial 40 tasks are synthetic. Individually sourced requests identify what is known and what is assumed. This is not a ranking of market frequency or a list of completed projects. Product names below are candidates for investigation, not a promise of feature availability. For each task, confirm the S/4HANA edition, release, business scope, entitlements, released interfaces and existing platform before making a recommendation.
 
 ## How to use the catalog
 
@@ -122,6 +122,14 @@ Find the closest business problem. Read the candidate approaches, ask the decidi
 | 38. Build one application for multiple countries | Configurable process policies with local legal/authorization boundaries | [P03](/labs/solution-architecture-bytes/patterns/#p03), [P04](/labs/solution-architecture-bytes/patterns/#p04), [P10](/labs/solution-architecture-bytes/patterns/#p10), [P18](/labs/solution-architecture-bytes/patterns/#p18) | Which differences are truly local? Test country-specific configuration and isolation. |
 | 39. Release an extension without disrupting SAP | Versioned API contract, automated regression tests and staged rollout | [P03](/labs/solution-architecture-bytes/patterns/#p03), [P16](/labs/solution-architecture-bytes/patterns/#p16), [P17](/labs/solution-architecture-bytes/patterns/#p17) | Are changes backward compatible? Demonstrate rollback and existing client compatibility. |
 | 40. Estimate the cost of a new enterprise application | Standard-first fit, scoped prototype, work breakdown and ongoing cost model | [P01](/labs/solution-architecture-bytes/patterns/#p01), [P04](/labs/solution-architecture-bytes/patterns/#p04), [P17](/labs/solution-architecture-bytes/patterns/#p17) | Which dependency is unknown? Estimate ranges, prove assumptions and separate run costs. |
+
+## Business Request Radar
+
+| Task | First options to assess | Patterns | Decision question and first proof |
+|---|---|---|---|
+| 41. [Select enterprise document management for 65,000 users](/labs/solution-architecture-bytes/enterprise-document-management/) | Reuse approved ECM or collaboration platform; compare SharePoint, OpenText, FileNet, Alfresco, Directum, SAP DMS components and workflow options | [P01](/labs/solution-architecture-bytes/patterns/#p01), [P04](/labs/solution-architecture-bytes/patterns/#p04), [P08](/labs/solution-architecture-bytes/patterns/#p08), [P10](/labs/solution-architecture-bytes/patterns/#p10), [P13](/labs/solution-architecture-bytes/patterns/#p13), [P17](/labs/solution-architecture-bytes/patterns/#p17), [P18](/labs/solution-architecture-bytes/patterns/#p18) | How many users are active and which operations dominate? Prove a shared workload profile, document-level authorization, recovery and business fit. |
+
+Source boundary for task 41: a professional discussion supplied as a screenshot on 11 December 2026; original post was not independently retrieved. Vendor capabilities are assessed in the linked study. The actual customer landscape and workload are unknown.
 
 ## How a task becomes a recommendation
 
