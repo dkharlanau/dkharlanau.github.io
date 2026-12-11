@@ -222,6 +222,16 @@ Task 55; patterns P01, P04, P10, P18, P19.
 
 Task 56; patterns P01, P10, P13, P17.
 
+<h3 id="br-017">BR-017 · Preserve a shared customer-group credit limit during ECC migration</h3>
+
+**Source:** [SAP Community, 30 September 2026](https://community.sap.com/t5/enterprise-resource-planning-q-a/credit-management-superordinate-credit-account-not-checked-unless-assigned/qaq-p/14494505). The requester reports that several ECC customers share one credit account. After migrating to S/4HANA, the superordinate/subordinate BP relationship exists, but the parent limit is reportedly checked only when the parent is the payer.
+
+**Options:** Establish the intended liability and account determination, then validate standard BP credit hierarchies and segment aggregation. Preserve the payer if it represents the actual commercial party. Consider a supported extension only if the standard model cannot represent the approved policy. Do not assume a relationship alone establishes the check behavior.
+
+**Decision and first proof:** Test two child customers with distinct payers against the same parent limit. Capture the credit account, credit segment, risk class, check log and exposure before and after both orders. Test a local limit as well as the common limit. The public question does not establish a root cause. [Credit Limit and account hierarchies](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/a3237928c70b49b9ac35e41a3a4743b2.html) documents the standard design.
+
+[Working credit architecture study](/labs/solution-architecture-bytes/credit-capacity/). Task 63; patterns P01, P09, P14, P17.
+
 ## Product references for the first checks
 
 - [SAP: Business Partner integration](https://help.sap.com/docs/SAP_S4HANA_CLOUD/f86dc2eb1f8b48c880a7607213104b27/377bfe5702c80f70e10000000a44147b.html)
