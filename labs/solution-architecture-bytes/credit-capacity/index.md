@@ -102,6 +102,26 @@ Suppose Germany and France sell to the same customer group. A limit of EUR 100,0
 
 SAP documents a main credit segment and subordinate segment contributions, with configurable main/subsegment checking. It also supports higher-level credit account relationships [S8](#s8). These are two different design dimensions: organizational segmentation and relationships between BPs. I would assess standard aggregation before building an external limit engine. Finance must decide who bears the credit risk, whether liabilities aggregate, which currencies apply and how exceptions are approved.
 
+A [public migration question from 30 September 2026](https://community.sap.com/t5/enterprise-resource-planning-q-a/credit-management-superordinate-credit-account-not-checked-unless-assigned/qaq-p/14494505) illustrates the distinction. The author reported that a subordinate/superordinate BP relationship was maintained, yet the parent limit was checked only when the parent was the payer. This is a reported symptom, not a verified cause. Replacing the payer merely to obtain a credit result could alter the commercial and financial process. I would first compare the determined credit account, hierarchy settings, check log and exposure contributions. The target is a shared risk policy, not a particular partner-function workaround.
+
+## The limit looks right, but the order is still blocked
+
+Several published Public Edition KBAs describe different reasons for similar symptoms. They are useful diagnostic hypotheses, not universal instructions to change configuration.
+
+{% capture credit_diagnostics %}
+| Symptom | First distinction to investigate |
+|---|---|
+| A sales order is not blocked | Was the check triggered, and is its check rule and item category relevant? [KBA 3617102](https://userapps.support.sap.com/sap/support/knowledge/en/3617102) |
+| Local segment limit is sufficient, but the order is blocked | Does the policy also check the main segment, whose limit might be missing? [KBA 3484173](https://userapps.support.sap.com/sap/support/knowledge/en/3484173) |
+| A payment does not reduce exposure | Was the FI company code assigned to the expected segment? [KBA 3042870](https://userapps.support.sap.com/sap/support/knowledge/en/3042870) |
+| Credit master was corrected, but the order remains blocked | Is an existing DCD still controlling the decision under the new framework? [KBA 3743394](https://userapps.support.sap.com/sap/support/knowledge/en/3743394) |
+{% endcapture %}
+<div class="table-scroll study-table" tabindex="0" role="region" aria-label="Credit control diagnostic hypotheses">
+{{ credit_diagnostics | markdownify | replace: '<table>', '<table class="study-table__table">' }}
+</div>
+
+Changing the credit segment to remove a block can weaken the very risk policy Finance asked us to enforce. Correct the identified cause and retest the original control, including a case that must remain blocked.
+
 ## Which architecture would I choose?
 
 {% capture credit_options %}
