@@ -41,7 +41,7 @@ The entries below distinguish the reported need from my proposed options. SAP Co
 
 ## Research cycle — 11 December 2026
 
-### BR-002 · Tell a partner only when the customer block changes
+<h3 id="br-002">BR-002 · Tell a partner only when the customer block changes</h3>
 
 **Source:** [SAP Community, 18 November 2026](https://community.sap.com/t5/enterprise-resource-planning-q-a/sap-s-4hana-public-cloud-trigger-integration-flow-only-when-a-specific/qaq-p/14525676). A Public Edition customer reports excessive BP-change messages when a receiver only needs the general sales order block.
 
@@ -51,7 +51,7 @@ The entries below distinguish the reported need from my proposed options. SAP Co
 
 [Detailed design and recovery strategy](/labs/solution-architecture-bytes/selective-bp-replication/). Task 42; patterns P05, P07, P14, P15, P17.
 
-### BR-003 · The original invoice submitter disappears at the system boundary
+<h3 id="br-003">BR-003 · The original invoice submitter disappears at the system boundary</h3>
 
 **Source:** [SAP Community, 27 November 2026](https://community.sap.com/t5/enterprise-resource-planning-q-a/ariba-invoicing-real-submitter-lost-in-s-4hana-comm-user-4-eyes-approval/qaq-p/14530818). A reported Ariba Invoicing integration creates non-PO invoices in S/4HANA with a communication user. The business needs the cost-center owner to approve unless that person submitted the invoice, in which case the line manager should approve.
 
@@ -61,7 +61,7 @@ The entries below distinguish the reported need from my proposed options. SAP Co
 
 [Detailed approval design](/labs/solution-architecture-bytes/approval-routing-and-identity/). Task 43; patterns P10, P13, P18.
 
-### BR-004 · Route invoice approval by project without a thousand workflows
+<h3 id="br-004">BR-004 · Route invoice approval by project without a thousand workflows</h3>
 
 **Source:** [SAP Community, 7 October 2026](https://community.sap.com/t5/enterprise-resource-planning-q-a/supplier-invoices-approval-wf-matrix/qaq-p/14498379). The reported scope is about 100 projects and 1,000 WBS elements, with a two-level blocked-invoice approval matrix.
 
@@ -71,7 +71,7 @@ The entries below distinguish the reported need from my proposed options. SAP Co
 
 [Detailed approval design](/labs/solution-architecture-bytes/approval-routing-and-identity/). Task 44; patterns P01, P13, P18.
 
-### BR-005 · Keep deliveries separate, or combine them when justified
+<h3 id="br-005">BR-005 · Keep deliveries separate, or combine them when justified</h3>
 
 **Sources:** [SAP Community, 31 August 2026](https://community.sap.com/t5/enterprise-resource-planning-q-a/question-about-delivery-creation-behavior-in-quot-schedule-delivery/qaq-p/14476768) and [8 April 2026](https://community.sap.com/t5/enterprise-resource-planning-q-a/clarification-on-sto-and-obd-creation/qaq-p/14369230). One reported requirement is separate deliveries for multiple sales orders processed together. Another seeks one delivery from STO items with different dates.
 
@@ -81,7 +81,7 @@ The entries below distinguish the reported need from my proposed options. SAP Co
 
 Task 45; patterns P01, P03, P17.
 
-### BR-006 · Future demand consumes availability needed by nearer orders
+<h3 id="br-006">BR-006 · Future demand consumes availability needed by nearer orders</h3>
 
 **Source:** [SAP Community, 25 April 2026](https://community.sap.com/t5/enterprise-resource-planning-q-a/requirements-class-configuration-ovzh-equivalent-in-cbc/qaq-p/14383203). In a reported Public Edition 2602 scenario, phased deliveries for large sales orders affect confirmations for other orders. The author considers keeping availability checking but switching off requirements transfer.
 
@@ -91,7 +91,7 @@ Task 45; patterns P01, P03, P17.
 
 Task 46; patterns P01, P14, P17.
 
-### BR-007 · Print one receipt label per item, not per unit
+<h3 id="br-007">BR-007 · Print one receipt label per item, not per unit</h3>
 
 **Source:** [SAP Community, 21 July 2026](https://community.sap.com/t5/supply-chain-management-q-a/sap-s-4hana-public-cloud-ewm-how-to-print-only-one-gr-label-regardless-of/qaa-p/14448226). The reported need is an automatic single label for each inbound delivery item, independent of receipt quantity.
 
@@ -101,7 +101,7 @@ Task 46; patterns P01, P14, P17.
 
 Task 47; patterns P01, P03, P07, P19.
 
-### BR-008 · Print approved purchase orders in bulk
+<h3 id="br-008">BR-008 · Print approved purchase orders in bulk</h3>
 
 **Source:** [SAP Community, 27 July 2025](https://community.sap.com/t5/enterprise-resource-planning-q-a/requirement-for-mass-po-printing-after-release-in-s-4hana-public-cloud/qaq-p/14163806). The business needs bulk output after PO approval rather than individual printing.
 
@@ -111,7 +111,7 @@ Task 47; patterns P01, P03, P07, P19.
 
 Task 48; patterns P01, P08, P15, P17.
 
-### BR-009 · Protect locally managed sales-area partner functions
+<h3 id="br-009">BR-009 · Protect locally managed sales-area partner functions</h3>
 
 **Source:** [SAP Community, 26 June 2026](https://community.sap.com/t5/crm-and-cx-q-a/partner-function-replication-issue-in-c4c-v2-sales-area-dependent-account/qaq-p/14428140). The reported S/4HANA-to-Sales Cloud V2 scenario excludes the partner-function node from middleware mapping because CRM should own it, yet local team members are reported as overwritten.
 
@@ -121,7 +121,7 @@ Task 48; patterns P01, P08, P15, P17.
 
 Task 49; patterns P09, P10, P14, P17.
 
-### BR-010 · Keep all ERP-related data inside an allowed region
+<h3 id="br-010">BR-010 · Keep all ERP-related data inside an allowed region</h3>
 
 **Source:** [DRJTBC ERP RFP, 16 October 2026, p. 165, SEC-001 and SEC-002](https://www.drjtbc.org/wp-content/uploads/DRJTBC_C-798A_ERP_RFP.pdf#page=166). The buyer requires SaaS and continental-US data residency across all relevant components, including backups and subcontracted services.
 
