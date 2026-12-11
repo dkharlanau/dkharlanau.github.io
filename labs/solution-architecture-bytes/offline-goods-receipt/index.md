@@ -223,7 +223,7 @@ Run from the repository root:
 python3 labs/solution-architecture-bytes/experiments/offline_receipt.py
 ```
 
-The expected test cases cover successful receipt, lost response followed by lookup, duplicate submission, ID reuse with different payload, stale remaining quantity and unauthorized plant. The code is a local simulation, not an MDK app, a CAP deployment, or an SAP integration. Its evidence is limited to the modeled behavior.
+Observed local result on 11 December 2026: all eight unittest cases passed in Python using temporary SQLite databases. The tests cover successful receipt, lost response and client restart, duplicate submission, ID reuse with different payload, stale remaining quantity, revoked plant access, an unknown outcome without evidence, and revoked access during reconciliation. The repository file's Git blob hash matches the locally tested source. The mock uses a simplified caller-supplied plant permission set, not real authorization or PO-to-plant enforcement; it does not test concurrent workers, device scanning, OData or network transport. The code is a local simulation, not an MDK app, a CAP deployment, or an SAP integration. Its evidence is limited to the modeled behavior.
 
 For the next practical stage, use a permitted SAP test system to inspect the Material Document service metadata, perform a read-only request, verify authorization and test a single approved synthetic receipt with a reversal plan. Only then create the CAP service, add the MDK client, configure Mobile Services, and test on a device in airplane mode. Access to BTP, Mobile Services, a supported client and the relevant SAP environment is a prerequisite, not assumed.
 
