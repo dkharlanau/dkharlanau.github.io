@@ -23,7 +23,7 @@ primary_topic: "sap-s4hana"
 ai_sidecar: "/ai/pages/labs--solution-architecture-bytes.json"
 semantic_links:
   - type: deep_dive
-    title: "40 recurring enterprise architecture tasks"
+    title: "Enterprise architecture tasks"
     url: "/labs/solution-architecture-bytes/tasks/"
   - type: related_topic
     title: "20 enterprise solution architecture patterns"
@@ -31,6 +31,9 @@ semantic_links:
   - type: deep_dive
     title: "Offline warehouse goods receipt"
     url: "/labs/solution-architecture-bytes/offline-goods-receipt/"
+  - type: deep_dive
+    title: "Enterprise document management for 65,000 users"
+    url: "/labs/solution-architecture-bytes/enterprise-document-management/"
 ---
 
 # Solution Architecture Bytes
@@ -41,11 +44,11 @@ I want to approach enterprise architecture through specific problems. A warehous
 
 My starting point is SAP S/4HANA and logistics. I also want to investigate what can be done outside SAP: mobile frameworks, messaging platforms, open-source software and cloud services. The aim is to develop a practical engineering understanding of the whole solution, including the parts that a functional consultant might normally hand over to another team.
 
-These are independent, synthetic design studies, not client references. I separate published product behavior, design assumptions, local experiments and SAP sandbox tests. An estimate is not a quotation and a local mock is not a successful SAP deployment.
+These are independent design studies, not client references. Some use synthetic requirements; others investigate publicly discussed business problems. I separate published product behavior, design assumptions, local experiments and SAP sandbox tests. An estimate is not a quotation and a local mock is not a successful SAP deployment.
 
 ## Find a solution by business problem
 
-[**Task catalog — 40 recurring requirements**](/labs/solution-architecture-bytes/tasks/) — start with what a customer asks for: mobile work, partner portals, data changes, integration, finance, manufacturing, AI or platform operations. Each task has a standard-first shortlist, linked patterns and a deciding question with a first proof.
+[**Task catalog — recurring business requirements**](/labs/solution-architecture-bytes/tasks/) — start with what a customer asks for: mobile work, partner portals, data changes, integration, finance, manufacturing, AI or platform operations. Each task has a standard-first shortlist, linked patterns and a deciding question with a first proof.
 
 [**Pattern catalog — 20 reusable architecture approaches**](/labs/solution-architecture-bytes/patterns/) — understand when a pattern fits, how to implement it, its benefits, its limitations and a concrete enterprise example. A task can combine several patterns; a pattern can solve many different tasks.
 
@@ -54,6 +57,14 @@ The catalog is the main entry point. A worked case goes deeper into implementati
 ## Start with a case
 
 [**01 — Offline warehouse goods receipt with SAP S/4HANA**](/labs/solution-architecture-bytes/offline-goods-receipt/) — compare standard warehouse functionality, online Fiori/RAP, SAP Mobile Services with MDK and CAP, and a non-SAP mobile stack. Follow the scan through to the material document, estimate the work and test duplicate submissions and a lost response.
+
+## Business Request Radar
+
+I collect business questions that appear in professional discussions, public procurement requests and published case studies. Instead of copying a post or jumping to a product recommendation, I record what is known, identify missing constraints and investigate competing solutions. Source evidence and design assumptions stay separate. A vendor benchmark is not a guarantee, and a proposed architecture is not an implementation reference.
+
+[**Enterprise document management for 65,000 users**](/labs/solution-architecture-bytes/enterprise-document-management/) — the first request-inspired study. Translate the number of users into concurrency, transaction demand and storage, compare seven platform routes, and design the smallest meaningful proof before committing to a platform. The original question was supplied as a screenshot; the customer details remain unknown.
+
+New requests extend the [task catalog](/labs/solution-architecture-bytes/tasks/) and reuse the [solution pattern library](/labs/solution-architecture-bytes/patterns/). I aim to build practical judgment from unfamiliar problems, not to claim experience I do not have.
 
 ## Selected deeper studies — editorial backlog
 
