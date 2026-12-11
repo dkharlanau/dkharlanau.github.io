@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Offline warehouse goods receipt with SAP S/4HANA: MDK, CAP or RAP?"
-description: "Design an offline barcode-scanning goods receipt app for SAP S/4HANA. Compare standard EWM, Fiori/RAP, SAP Mobile Services/MDK, CAP and a PWA; assess APIs, security, retries, conflicts and implementation effort."
+description: "Design offline goods receipt for SAP S/4HANA: compare MDK, CAP, RAP and standard IM/EWM, with recovery risks, security and effort estimates."
 permalink: /labs/solution-architecture-bytes/offline-goods-receipt/
 author: "Dzmitryi Kharlanau"
 content_model: architecture
@@ -17,6 +17,23 @@ career_impact: mapped
 career_skills: [logistics-inventory, integration-development, integration-recovery]
 tags: [sap-s4hana, sap-btp, offline-mobile, warehouse, goods-receipt, barcode, sap-mdk, sap-cap, sap-rap]
 hide_global_cta: true
+structured_data:
+  type: TechArticle
+primary_topic: "sap-s4hana"
+ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--offline-goods-receipt.json"
+semantic_links:
+  - type: parent_context
+    title: "Solution Architecture Bytes"
+    url: "/labs/solution-architecture-bytes/"
+  - type: related_topic
+    title: "40 recurring enterprise architecture tasks"
+    url: "/labs/solution-architecture-bytes/tasks/"
+  - type: related_topic
+    title: "Enterprise solution patterns"
+    url: "/labs/solution-architecture-bytes/patterns/"
+  - type: integrates_with
+    title: "SAP enterprise integration patterns"
+    url: "/labs/enterprise-context/integrations/"
 ---
 
 # Offline warehouse goods receipt with SAP S/4HANA
@@ -255,6 +272,9 @@ Primary references checked on 2026-12-11. Product, release and configuration dif
 - [Microsoft Learn: PWA local data storage](https://learn.microsoft.com/en-us/microsoft-edge/progressive-web-apps/how-to/offline)
 
 ## Continue learning
+
+- [Find similar business requirements](/labs/solution-architecture-bytes/tasks/)
+- [Compare offline-first, idempotency and recovery patterns](/labs/solution-architecture-bytes/patterns/)
 
 - [Solution Architecture Bytes](/labs/solution-architecture-bytes/)
 - [SAP inventory management](/labs/enterprise-context/inventory-management/)
