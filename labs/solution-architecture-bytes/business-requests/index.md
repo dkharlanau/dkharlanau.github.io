@@ -1,0 +1,255 @@
+---
+layout: default
+title: "Business Request Radar — enterprise architecture problems and options"
+description: "Explore real public enterprise requirements, practical implementation alternatives, trade-offs and first tests for SAP and non-SAP solutions."
+permalink: /labs/solution-architecture-bytes/business-requests/
+author: "Dzmitryi Kharlanau"
+content_model: reference
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_modified_at: 2026-12-11
+last_reviewed: 2026-12-11
+review_method: "Agent review of dated public search-indexed SAP Community question excerpts, SAP primary documentation and original RFP pages; no implementation verification."
+search_intent: "Real enterprise architecture business requirements and SAP implementation solution options"
+career_impact: mapped
+career_skills: [lead-decision, integration-patterns, integration-cleancore]
+tags: [enterprise-architecture, business-requirements, sap-s4hana, solution-design]
+hide_global_cta: true
+structured_data:
+  type: TechArticle
+primary_topic: "sap-s4hana"
+ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--business-requests.json"
+semantic_links:
+  - type: parent_context
+    title: "Solution Architecture Bytes"
+    url: "/labs/solution-architecture-bytes/"
+  - type: related_topic
+    title: "Enterprise architecture tasks"
+    url: "/labs/solution-architecture-bytes/tasks/"
+  - type: related_topic
+    title: "Enterprise solution patterns"
+    url: "/labs/solution-architecture-bytes/patterns/"
+# ai-discovery-managed:start
+primary_topic: "sap-s4hana"
+ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--business-requests.json"
+semantic_links:
+  - type: "same_domain"
+    title: "Enterprise architecture market demand — public RFPs and real projects"
+    url: "/labs/solution-architecture-bytes/market-demand/"
+  - type: "same_domain"
+    title: "SAP solution design navigator — choose an implementation approach"
+    url: "/labs/solution-architecture-bytes/solution-navigator/"
+  - type: "parent_context"
+    title: "SAP and AI learning labs"
+    url: "/labs/"
+  - type: "parent_context"
+    title: "Solution Architecture Bytes — SAP S/4HANA design studies"
+    url: "/labs/solution-architecture-bytes/"
+  - type: "same_domain"
+    title: "Document management for 65,000 users: architecture and sizing"
+    url: "/labs/solution-architecture-bytes/enterprise-document-management/"
+  - type: "same_domain"
+    title: "From a goods movement to an FI posting"
+    url: "/labs/enterprise-context/finance-logistics/"
+# ai-discovery-managed:end
+---
+# Business Request Radar
+
+I find practical architecture questions in places where people are trying to make a process work, not just where vendors describe their products. A request may be small enough for a standard setting, or it may uncover a problem of data ownership, transactional consistency or security. Both are worth studying.
+
+The entries below distinguish the reported need from my proposed options. SAP Community questions are public accounts of a problem, not independently verified implementations. For this research cycle I could retrieve the indexed question text and some indexed replies; direct page opening was unavailable. Official product documentation and public KBA pages support the relevant standard-first checks. The public procurement document was inspected directly. None of these entries implies that I worked on the source project.
+
+## Research cycle — 11 December 2026
+
+<h3 id="br-002">BR-002 · Tell a partner only when the customer block changes</h3>
+
+**Source:** [SAP Community, 18 November 2026](https://community.sap.com/t5/enterprise-resource-planning-q-a/sap-s-4hana-public-cloud-trigger-integration-flow-only-when-a-specific/qaq-p/14525676). A Public Edition customer reports excessive BP-change messages when a receiver only needs the general sales order block.
+
+**Options:** (1) verify whether the available replication or event contract can select the relevant change at source; this reduces unnecessary source traffic but depends on released capabilities. (2) use an existing DRF flow or BP event and a stateful delta comparison in middleware; compatible with broad notifications but still receives them. (3) poll a supported delta feed if latency permits; easier to control but may miss intermediate transitions.
+
+**Decision:** determine whether the partner needs every block/unblock transition or just the latest state. Check the exact field mapping, baseline and event contract. Prove what happens when an unrelated change occurs, an unblock arrives, or the receiver is unavailable.
+
+[Detailed design and recovery strategy](/labs/solution-architecture-bytes/selective-bp-replication/). Task 42; patterns P05, P07, P14, P15, P17.
+
+<h3 id="br-003">BR-003 · The original invoice submitter disappears at the system boundary</h3>
+
+**Source:** [SAP Community, 27 November 2026](https://community.sap.com/t5/enterprise-resource-planning-q-a/ariba-invoicing-real-submitter-lost-in-s-4hana-comm-user-4-eyes-approval/qaq-p/14530818). A reported Ariba Invoicing integration creates non-PO invoices in S/4HANA with a communication user. The business needs the cost-center owner to approve unless that person submitted the invoice, in which case the line manager should approve.
+
+**Options:** (1) enforce the control in the originating workflow if its supported capabilities permit; avoid a second policy engine. (2) preserve trusted business-originator identity in a supported integration contract and use standard ERP workflow with released agent determination; requires verified field propagation and reliable workforce mapping. (3) approved cross-system workflow with an ERP execution gate; flexible but introduces another control boundary.
+
+**Decision:** do not mistake the integration account for the business requester. Missing identity must lead to a controlled exception, not silent self-approval. Test the API-originated invoice and authorization paths, not only manual creation.
+
+[Detailed approval design](/labs/solution-architecture-bytes/approval-routing-and-identity/). Task 43; patterns P10, P13, P18.
+
+<h3 id="br-004">BR-004 · Route invoice approval by project without a thousand workflows</h3>
+
+**Source:** [SAP Community, 7 October 2026](https://community.sap.com/t5/enterprise-resource-planning-q-a/supplier-invoices-approval-wf-matrix/qaq-p/14498379). The reported scope is about 100 projects and 1,000 WBS elements, with a two-level blocked-invoice approval matrix.
+
+**Options:** (1) check standard accounting-object recipients and maintain project responsibilities; less code, but the desired escalation or multi-account assignment may not fit. (2) released workflow-agent extension and governed responsibility rules; scalable policy maintenance, but additional tests and fallback logic. (3) separate workflow platform only if cross-system needs justify it.
+
+**Decision:** a thousand master-data assignments do not require a thousand workflow definitions. Ask who owns the responsibility matrix and what happens if an invoice has multiple WBS elements. SAP documents accounting-object recipients including WBS and custom agent determination for invoice workflow; the report still needs a test in the applicable scenario and release.
+
+[Detailed approval design](/labs/solution-architecture-bytes/approval-routing-and-identity/). Task 44; patterns P01, P13, P18.
+
+<h3 id="br-005">BR-005 · Keep deliveries separate, or combine them when justified</h3>
+
+**Sources:** [SAP Community, 31 August 2026](https://community.sap.com/t5/enterprise-resource-planning-q-a/question-about-delivery-creation-behavior-in-quot-schedule-delivery/qaq-p/14476768) and [8 April 2026](https://community.sap.com/t5/enterprise-resource-planning-q-a/clarification-on-sto-and-obd-creation/qaq-p/14369230). One reported requirement is separate deliveries for multiple sales orders processed together. Another seeks one delivery from STO items with different dates.
+
+**Options:** (1) use the standard order-combination control and valid split criteria for the sales-order case; confirm propagation from master data to documents. (2) where operationally suitable, change the scheduling/grouping policy before delivery creation. (3) if physical consolidation is the real goal, use a warehouse or transportation planning layer instead of forcing ERP document headers to be identical.
+
+**Decision:** document grouping is not the same as a shared truck or shipment. SAP KBA 3476442 explains that F2228 attempts combination when allowed. KBA 3701562 is a public preview of delivery split guidance, not the full rule set. The April support reply reports a Public Edition STO split on differing dates; verify that in the target system and do not generalize the sales-order controls to STOs. Test common and different dates, shipping points and other relevant split fields; never alter meaningful dates simply to suppress a split.
+
+Task 45; patterns P01, P03, P17.
+
+<h3 id="br-006">BR-006 · Future demand consumes availability needed by nearer orders</h3>
+
+**Source:** [SAP Community, 25 April 2026](https://community.sap.com/t5/enterprise-resource-planning-q-a/requirements-class-configuration-ovzh-equivalent-in-cbc/qaq-p/14383203). In a reported Public Edition 2602 scenario, phased deliveries for large sales orders affect confirmations for other orders. The author considers keeping availability checking but switching off requirements transfer.
+
+**Options:** (1) check schedule lines, requirement dates, checking scope and supply timing; preserve valid planning demand. (2) assess aATP product allocation, supply protection and backorder processing against the actual business priority and enabled scope; these are different controls, not interchangeable switches. (3) consider a framework agreement or controlled release/call-off process if the business actually needs non-binding future demand until release.
+
+**Decision:** clarify whether the business promises a future quantity or only forecasts it. Suppressing requirements transfer can change MRP and fulfillment behavior and does not establish the required allocation policy. SAP documents BOP as a way to reassess confirmations when supply or demand changes. Test two competing orders, dated replenishment and the impact on planning, not just one available quantity.
+
+Task 46; patterns P01, P14, P17.
+
+<h3 id="br-007">BR-007 · Print one receipt label per item, not per unit</h3>
+
+**Source:** [SAP Community, 21 July 2026](https://community.sap.com/t5/supply-chain-management-q-a/sap-s-4hana-public-cloud-ewm-how-to-print-only-one-gr-label-regardless-of/qaa-p/14448226). The reported need is an automatic single label for each inbound delivery item, independent of receipt quantity.
+
+**Options:** (1) identify the output owner, IM versus EWM, then inspect standard determination, label-count and copy settings. (2) if the relevant scope has a released output extension, calculate the required count from the business item rather than quantity. (3) use a managed label service only for genuine external device or format requirements, with durable print request identity.
+
+**Decision:** a delivery item, material document item and physical handling unit are different labeling objects. SAP KBA 3610695 describes an IM label-count/manual-entry approach and copy settings; it is not proof of automatic one-per-item EWM behavior. Test large quantities, partial receipt, two items, printer failure and an intentional reprint.
+
+Task 47; patterns P01, P03, P07, P19.
+
+<h3 id="br-008">BR-008 · Print approved purchase orders in bulk</h3>
+
+**Source:** [SAP Community, 27 July 2025](https://community.sap.com/t5/enterprise-resource-planning-q-a/requirement-for-mass-po-printing-after-release-in-s-4hana-public-cloud/qaq-p/14163806). The business needs bulk output after PO approval rather than individual printing.
+
+**Options:** (1) standard scheduled output processing and eligible PDF print bundling; likely first fit, with configuration and queue constraints. (2) controlled print service if special hardware or distribution rules justify it; adds integration and duplicate-print risks. (3) a custom operator worklist for exceptional manual selection if standard selection cannot meet the process.
+
+**Decision:** check approval status, channel, dispatch time, output eligibility, print queue and job capacity first. SAP KBA 3040874 documents background scheduling for PO output to avoid foreground rendering timeouts. Test approved and unapproved POs, changes after approval, large PDFs and failed-job recovery. Do not introduce RPA to click through each PO without evaluating the native job.
+
+Task 48; patterns P01, P08, P15, P17.
+
+<h3 id="br-009">BR-009 · Protect locally managed sales-area partner functions</h3>
+
+**Source:** [SAP Community, 26 June 2026](https://community.sap.com/t5/crm-and-cx-q-a/partner-function-replication-issue-in-c4c-v2-sales-area-dependent-account/qaq-p/14428140). The reported S/4HANA-to-Sales Cloud V2 scenario excludes the partner-function node from middleware mapping because CRM should own it, yet local team members are reported as overwritten.
+
+**Options:** (1) verify the standard integration contract and target merge/replace behavior; use supported segment or ownership settings if available. (2) design a semantic adapter that preserves target-owned fields with explicit version/conflict controls; only if supported read/write APIs exist. (3) centralize ownership or separate the local relationship from replicated data if the target contract cannot protect independent writers.
+
+**Decision:** omitting a field in a payload does not prove the target will preserve it. An empty collection may also mean something different from an absent collection. Test create, update, removal and replay with one target-owned relationship; inspect exact inbound payload and target before/after state. Do not perform unguarded read-modify-write where concurrent CRM changes can be lost.
+
+Task 49; patterns P09, P10, P14, P17.
+
+<h3 id="br-010">BR-010 · Keep all ERP-related data inside an allowed region</h3>
+
+**Source:** [DRJTBC ERP RFP, 16 October 2026, p. 165, SEC-001 and SEC-002](https://www.drjtbc.org/wp-content/uploads/DRJTBC_C-798A_ERP_RFP.pdf#page=166). The buyer requires SaaS and continental-US data residency across all relevant components, including backups and subcontracted services.
+
+**Options:** (1) integrated SaaS suite with verified regional commitments; fewer boundaries, but only if every mandatory function fits. (2) SaaS ERP plus separately contracted regional ECM/workflow/analytics services; better functional fit but more obligations to prove. (3) reject non-compliant hosting even if technically attractive; the RFP explicitly excludes on-premise and vendor-hosted IaaS ERP.
+
+**Decision:** eliminate any candidate that cannot establish residency and deployment-model compliance before comparing features or costs. Map actual data flows and processors for production, testing, backup, disaster recovery, logging, support and OCR/AI. Require contractual evidence and a regional failover test; encryption is not proof of residency.
+
+Task 50; patterns P04, P17, P18.
+
+### Two additional evidence-backed variants, not duplicate tasks
+
+The same RFP, p. 160, makes repeatable post-go-live historical imports (DM-03) and references to externally stored documents (DOC-02) explicit requirements. These strengthen existing tasks 18 and 37. The first calls for a governed import route with validation and reconciliation; the second requires evidence that a document reference, not its binary, is stored in ERP. Test authorization, broken references, versions, retention and restoration. Treat the document store and business record as separate owners. The source specifies the required outcome, not a chosen SAP or non-SAP product.
+
+
+## Additional process-design requirements — 11 December 2026
+
+The following reported needs come from indexed SAP Community discussions. They are not verified customer designs. The linked product references establish candidate standard capabilities where available; exact combinations, process scope and posting behavior need a target-system test.
+
+<h3 id="br-011">BR-011 · Preserve heat-number traceability across subcontracting and stock transfer</h3>
+
+**Source:** [SAP Community, 14 July 2026](https://community.sap.com/t5/enterprise-resource-planning-q-a/batch-characteristic-to-be-transferred-from-outbound-delivery-to-batch-in/qaa-p/14440031). A reported requirement transfers a raw-material batch characteristic into a new finished-product batch during subcontracting or stock transfer.
+
+**Options:** Check standard batch derivation and batch where-used evidence; retain the original batch identity when the process permits; if a new batch and supported derivation event cannot cover the flow, investigate a released extension or controlled classification step. Derivation follows actual batch usage, not merely a matching delivery reference.
+
+**Decision and first proof:** If multiple component heats are consumed, what value can legitimately be assigned to the finished batch? Test multiple source batches, missing characteristic, partial receipt, reversal and the specific STO path. [SAP batch derivation](https://help.sap.com/docs/SAP_S4HANA_CLOUD/32da8359c8ee4e8b8e8c5e15cacba5aa/8efeb753128eb44ce10000000a174cb4.html?locale=en-US).
+
+Task 51; patterns P01, P03, P14, P17.
+
+<h3 id="br-012">BR-012 · Exclude opened production consumables from replenishment planning</h3>
+
+**Source:** [SAP Community, 10 September 2026](https://community.sap.com/t5/enterprise-resource-planning-q-a/excluding-a-storage-location-from-reorder-point-planning-vb-while/qaa-p/14485512). Opened batch-managed materials remain usable for production but should not suppress replenishment of the main warehouse; blocked stock creates manual transfers.
+
+**Options:** Assess a separate storage-location MRP area and material-specific planning policy; examine Kanban or a separately controlled replenishment flow; use stock-status changes only if they represent real quality or usability status. A separate MRP area does not automatically exclude all demand or supply.
+
+**Decision and first proof:** With 5 unopened units and 20 opened units, should reorder-point planning see 5 or 25? Test plant and area stock/requirements, direct batch-managed issue, expiry, stock transfer and procurement proposals. [SAP MRP area planning](https://help.sap.com/docs/sap_s4hana_cloud/2bba750d1e124e1ea2a039bb1cd9b6c5/697ac053f89eb64ce10000000a174cb4.html?locale=en-US).
+
+Task 52; patterns P01, P14, P17.
+
+<h3 id="br-013">BR-013 · Procure specifically for a customer but invoice at consumption</h3>
+
+**Source:** [SAP Community, 25 February 2026](https://community.sap.com/t5/enterprise-resource-planning-q-a/consignment-process-and-sales-of-non-stock-item-with-order-specific/qaq-p/14336065). The reported Public Edition process combines customer-specific external procurement (BDN) with customer consignment and delayed billing.
+
+**Options:** Investigate stock procurement followed by standard customer consignment; use separate linked procurement and consignment documents when standard scope permits; consider changing the commercial model if actual title transfer or inventory ownership does not match consignment. Do not assume a BDN sales item can become consignment by changing one category.
+
+**Decision and first proof:** Identify whose stock it is and when revenue, cost and tax arise. Test supplier receipt, fill-up, partial consumption, billing, pickup, return and reconciliation with FI. [SAP scope-item examples](https://help.sap.com/docs/s4hana-cloud-best-practices/warehouse-outbound-processing-3bs-se/succeeding-processes?locale=en-US&state=PRODUCTION&version=2608).
+
+Task 53; patterns P01, P10, P14, P17.
+
+<h3 id="br-014">BR-014 · Transfer stock between companies without an intercompany billing document</h3>
+
+**Source:** [SAP Community, March 2026](https://community.sap.com/t5/enterprise-resource-planning-q-a/sto-process-intercompany-after-outbound-delivery-directly-goods-receipt-and/qaa-p/14348175/highlight/true). A reported request wants outbound delivery, transport charges, receipt and invoice verification but no billing document in intercompany STO.
+
+**Options:** First distinguish a transfer inside one legal entity from a sale between entities. Assess standard intercompany transfer with billing; a different approved legal/accounting process if applicable; or separate freight documentation if the real issue is printing transport costs. Do not suppress a required financial step using a custom workaround.
+
+**Decision and first proof:** Finance and tax owners must approve title transfer, valuation, tax and intercompany clearing. Test two company codes, goods movement, invoice matching, freight and reversal. The forum reply reports that skipping billing is not supported in the normal advanced intercompany flow; verify in target scope.
+
+Task 54; patterns P01, P14, P17.
+
+<h3 id="br-015">BR-015 · Retrieve attachments from many ERP business objects</h3>
+
+**Source:** [SAP Community, 9 March 2026](https://community.sap.com/t5/enterprise-resource-planning-q-a/need-cds-view-for-attachments-in-s4hana-cloud-public/qaa-p/14344981). A reported request needs attachments linked to purchasing, sales, BP and accounting objects.
+
+**Options:** Investigate released DMS CDS views for metadata; object-specific calls using the supported Attachment Service API; an approved content/index service for cross-object search with authorization. Check each business object and framework; a generic API name does not guarantee universal coverage.
+
+**Decision and first proof:** Build an object/key/operation/authorization matrix. Test a PO header versus item, an unsupported object, a revoked user, deletion and external URL. [SAP Attachment Service operations](https://help.sap.com/docs/SAP_S4HANA_CLOUD/7489fa08cede494cbdf08fa3651598af/5f3ffd5a02cc46349e5257e2baac5898.html).
+
+Task 55; patterns P01, P04, P10, P18, P19.
+
+<h3 id="br-016">BR-016 · Create a supplier down-payment request with an actual PO reference</h3>
+
+**Source:** [SAP Community, May 2026](https://community.sap.com/t5/enterprise-resource-planning-q-a/clarification-on-po-reference-handling-in/qaa-p/14393292/highlight/true). A reported integration posts a down payment but cannot retain the purchase-order link in the chosen Journal Entry API.
+
+**Options:** Check native PO-related down-payment functionality; evaluate the Supplier Invoice OData V2 route suggested by a SAP Community product expert and confirm its actual supported request semantics; if no released write contract meets the requirement, use a controlled standard processing worklist. Do not substitute a free-text PO number for an actual reference.
+
+**Decision and first proof:** Verify the request versus posted payment, PO item linkage, payment/clearing, approval, reversal and invoice history. [SAP supplier invoice applications](https://help.sap.com/docs/SAP_S4HANA_CLOUD/0e602d466b99490187fcbb30d1dc897c/61dbea8a65014f779f97e5da07284ad0.html).
+
+Task 56; patterns P01, P10, P13, P17.
+
+<h3 id="br-017">BR-017 · Preserve a shared customer-group credit limit during ECC migration</h3>
+
+**Source:** [SAP Community, 30 September 2026](https://community.sap.com/t5/enterprise-resource-planning-q-a/credit-management-superordinate-credit-account-not-checked-unless-assigned/qaq-p/14494505). The requester reports that several ECC customers share one credit account. After migrating to S/4HANA, the superordinate/subordinate BP relationship exists, but the parent limit is reportedly checked only when the parent is the payer.
+
+**Options:** Establish the intended liability and account determination, then validate standard BP credit hierarchies and segment aggregation. Preserve the payer if it represents the actual commercial party. Consider a supported extension only if the standard model cannot represent the approved policy. Do not assume a relationship alone establishes the check behavior.
+
+**Decision and first proof:** Test two child customers with distinct payers against the same parent limit. Capture the credit account, credit segment, risk class, check log and exposure before and after both orders. Test a local limit as well as the common limit. The public question does not establish a root cause. [Credit Limit and account hierarchies](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/a3237928c70b49b9ac35e41a3a4743b2.html) documents the standard design.
+
+[Working credit architecture study](/labs/solution-architecture-bytes/credit-capacity/). Task 63; patterns P01, P09, P14, P17.
+
+## Product references for the first checks
+
+- [SAP: Business Partner integration](https://help.sap.com/docs/SAP_S4HANA_CLOUD/f86dc2eb1f8b48c880a7607213104b27/377bfe5702c80f70e10000000a44147b.html)
+- [SAP: Define Filter Criteria](https://help.sap.com/docs/SAP_S4HANA_CLOUD/a630d57fc5004c6383e7a81efee7a8bb/e7903a4370f04a138d1eb7a7d5142acf.html)
+- [SAP: Configure Flexible Workflow for Supplier Invoices](https://help.sap.com/docs/PRODUCT_ID/0e602d466b99490187fcbb30d1dc897c/ff92035b3da94a14a3d2d0faffad564c.html)
+- [SAP KBA 3476442: scheduled delivery creation](https://userapps.support.sap.com/sap/support/knowledge/en/3476442)
+- [SAP KBA 3701562: delivery split FAQ preview](https://userapps.support.sap.com/sap/support/knowledge/en/3701562)
+- [SAP: Backorder Processing](https://help.sap.com/docs/SAP_S4HANA_CLOUD/32da8359c8ee4e8b8e8c5e15cacba5aa/2a7db74efff042beae7185a6ddf8f9d7.html)
+- [SAP KBA 3610695: GR label count](https://userapps.support.sap.com/sap/support/knowledge/en/3610695)
+- [SAP KBA 3040874: PO output scheduling](https://userapps.support.sap.com/sap/support/knowledge/en/3040874)
+- [SAP: Print and mass printing](https://help.sap.com/docs/SAP_S4HANA_CLOUD/a630d57fc5004c6383e7a81efee7a8bb/ba75827e83f64903bba4a30172dfe10e.html)
+
+Source review: 11 December 2026. These are candidate solution routes; product-specific availability, licensing, security and performance still need target-system proof.
+
+## Earlier study
+
+[BR-001: Enterprise document management for 65,000 users](/labs/solution-architecture-bytes/enterprise-document-management/) — a request supplied as a screenshot; the original post was not independently retrieved.
+
+## Continue
+
+[All architecture tasks](/labs/solution-architecture-bytes/tasks/) · [Pattern catalog](/labs/solution-architecture-bytes/patterns/) · [Solution Architecture Bytes](/labs/solution-architecture-bytes/)

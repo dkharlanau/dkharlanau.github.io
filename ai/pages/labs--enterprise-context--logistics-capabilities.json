@@ -76,9 +76,9 @@
       "url": "/labs/enterprise-context/testing/"
     },
     {
-      "type": "related_topic",
-      "title": "SAP Automotive JIT and JIS delivery",
-      "url": "/labs/enterprise-context/automotive-jit/"
+      "type": "same_domain",
+      "title": "Solution Architecture Bytes — SAP S/4HANA design studies",
+      "url": "/labs/solution-architecture-bytes/"
     }
   ],
   "sources": [

@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/solution-architecture-bytes/migration-reconciliation/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/migration-reconciliation/",
+  "title": "Migration reconciliation: prove the load before cutover",
+  "description": "Design migration reconciliation from real ERP requirements, compare control approaches, and run a synthetic evidence gate before business acceptance.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-11",
+    "last_modified_at": "2026-12-11",
+    "evidence_review_mode": null,
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-11",
+    "last_reviewed_at": "2026-12-11",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-11"
+  },
+  "search": {
+    "intent": "How to prove SAP migration completeness and business correctness before cutover",
+    "canonical": "https://dkharlanau.github.io/labs/solution-architecture-bytes/migration-reconciliation/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "sap-integration",
+    "id": "https://dkharlanau.github.io/entities/#sap-integration",
+    "name": "SAP Integration Architecture",
+    "type": "Thing",
+    "description": "APIs, IDocs, events, middleware and operational integration patterns around SAP landscapes.",
+    "same_as": []
+  },
+  "mentions": [
+    "sap-s4hana"
+  ],
+  "tags": [
+    "cutover",
+    "data-quality",
+    "migration",
+    "reconciliation",
+    "sap-s4hana"
+  ],
+  "relationships": [
+    {
+      "type": "integrates_with",
+      "title": "SAP Data Migration and Controlled Bulk Loading",
+      "url": "/labs/enterprise-context/integrations/data-migration/"
+    },
+    {
+      "type": "integrates_with",
+      "title": "Replicating SAP master data with DRF",
+      "url": "/labs/enterprise-context/integrations/drf/"
+    },
+    {
+      "type": "same_domain",
+      "title": "Selective BP replication: send only the customer block change",
+      "url": "/labs/solution-architecture-bytes/selective-bp-replication/"
+    },
+    {
+      "type": "parent_context",
+      "title": "Solution Architecture Bytes — SAP S/4HANA design studies",
+      "url": "/labs/solution-architecture-bytes/"
+    },
+    {
+      "type": "same_domain",
+      "title": "Experience platforms in an SAP landscape",
+      "url": "/labs/enterprise-context/experience-platforms/"
+    },
+    {
+      "type": "same_domain",
+      "title": "SAP Build Work Zone for enterprise applications",
+      "url": "/labs/enterprise-context/experience-platforms/sap-build-work-zone/"
+    }
+  ],
+  "sources": [],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

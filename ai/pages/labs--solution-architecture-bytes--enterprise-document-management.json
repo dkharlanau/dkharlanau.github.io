@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/solution-architecture-bytes/enterprise-document-management/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/enterprise-document-management/",
+  "title": "Document management for 65,000 users: architecture and sizing",
+  "description": "Compare ECM and workflow platforms for 65,000 users, estimate concurrent load and storage, and design secure integration with SAP S/4HANA.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-11",
+    "last_modified_at": "2026-12-11",
+    "evidence_review_mode": null,
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-11",
+    "last_reviewed_at": "2026-12-11",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-11"
+  },
+  "search": {
+    "intent": "Enterprise document management system for 65000 users architecture sizing SAP ECM vendor selection",
+    "canonical": "https://dkharlanau.github.io/labs/solution-architecture-bytes/enterprise-document-management/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "sap-s4hana",
+    "id": "https://dkharlanau.github.io/entities/#sap-s4hana",
+    "name": "SAP S/4HANA",
+    "type": "SoftwareApplication",
+    "description": "Enterprise ERP platform used as the primary SAP application context in this knowledge base.",
+    "same_as": [
+      "https://www.sap.com/products/erp/s4hana.html"
+    ]
+  },
+  "mentions": [],
+  "tags": [
+    "capacity-planning",
+    "document-management",
+    "ecm",
+    "enterprise-architecture",
+    "sap-s4hana",
+    "workflow"
+  ],
+  "relationships": [
+    {
+      "type": "parent_context",
+      "title": "SAP and AI learning labs",
+      "url": "/labs/"
+    },
+    {
+      "type": "parent_context",
+      "title": "Solution Architecture Bytes — SAP S/4HANA design studies",
+      "url": "/labs/solution-architecture-bytes/"
+    },
+    {
+      "type": "same_domain",
+      "title": "Business Request Radar — enterprise architecture problems and options",
+      "url": "/labs/solution-architecture-bytes/business-requests/"
+    },
+    {
+      "type": "same_domain",
+      "title": "Enterprise architecture market demand — public RFPs and real projects",
+      "url": "/labs/solution-architecture-bytes/market-demand/"
+    },
+    {
+      "type": "same_domain",
+      "title": "SAP solution design navigator — choose an implementation approach",
+      "url": "/labs/solution-architecture-bytes/solution-navigator/"
+    },
+    {
+      "type": "same_domain",
+      "title": "From a goods movement to an FI posting",
+      "url": "/labs/enterprise-context/finance-logistics/"
+    }
+  ],
+  "sources": [],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

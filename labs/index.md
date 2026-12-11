@@ -9,7 +9,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-05
+last_modified_at: 2026-12-11
 hide_global_cta: true
 tags:
   - sap
@@ -46,8 +46,8 @@ semantic_links:
     title: "Testing an SAP S/4HANA change"
     url: "/labs/enterprise-context/testing/"
   - type: "deep_dive"
-    title: "SAP Business AI architecture"
-    url: "/labs/enterprise-context/business-ai/"
+    title: "Business Request Radar — enterprise architecture problems and options"
+    url: "/labs/solution-architecture-bytes/business-requests/"
 # ai-discovery-managed:end
 ---
 <div class="library-directory">
@@ -61,6 +61,7 @@ semantic_links:
     <ul class="research-route-list research-route-list--directory" role="list">
       <li><a href="/lab/" data-open-same-tab="true"><strong>Enterprise Engineering Toolkit</strong><small>Map a process, compare interface designs or check that SAP migration totals reconcile.</small></a></li>
       <li><a href="/labs/enterprise-context/" data-open-same-tab="true"><strong>SAP Enterprise</strong><small>Follow a sales order, purchase order or material through the systems and teams that handle it.</small></a></li>
+      <li><a href="/labs/solution-architecture-bytes/" data-open-same-tab="true"><strong>Solution Architecture Bytes</strong><small>Compare SAP and non-SAP implementation options, estimate effort, and test architecture failure modes with synthetic data.</small></a></li>
       <li><a href="/labs/industrial-ai/" data-open-same-tab="true"><strong>From Sensor to Enterprise</strong><small>Count parts with an ESP32, investigate a shift handover and decide what belongs on a production order.</small></a></li>
       <li><a href="/labs/ai-ready/" data-open-same-tab="true"><strong>AI Ready Architecture</strong><small>Data, retrieval, MCP, tools, agents, evaluations, security, deployment, and production boundaries.</small></a></li>
       <li><a href="/labs/business-ai/" data-open-same-tab="true"><strong>Business AI</strong><small>Study where AI helped in a business process, where it failed and how to check the outcome.</small></a></li>

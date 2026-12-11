@@ -79,9 +79,9 @@
       "url": "/labs/enterprise-context/shipping/"
     },
     {
-      "type": "related_topic",
-      "title": "Availability checks in SAP S/4HANA",
-      "url": "/labs/enterprise-context/atp/"
+      "type": "same_domain",
+      "title": "Solution Architecture Bytes — SAP S/4HANA design studies",
+      "url": "/labs/solution-architecture-bytes/"
     }
   ],
   "sources": [],

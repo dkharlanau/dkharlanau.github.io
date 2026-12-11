@@ -4,8 +4,8 @@
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
     "enabled": 190,
-    "excluded": 99,
-    "deferred": 738
+    "excluded": 111,
+    "deferred": 739
   },
   "entries": [
     {
@@ -9343,6 +9343,162 @@
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Solution Architecture Bytes — SAP S/4HANA design studies",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/approval-routing-and-identity/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/approval-routing-and-identity/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "SAP invoice approval: routing, identity and four-eyes control",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/business-requests/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/business-requests/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Business Request Radar — enterprise architecture problems and options",
+      "expert_domain": "sap-architecture",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/credit-capacity/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/credit-capacity/",
+      "indexable": false,
+      "verified": false,
+      "status": "needs_verification",
+      "title": "SAP credit management: who owns the available credit?",
+      "expert_domain": "",
+      "decision": "deferred",
+      "reason": "Not promoted until human verification and indexability requirements are met."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/enterprise-document-management/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/enterprise-document-management/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Document management for 65,000 users: architecture and sizing",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/market-demand/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/market-demand/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Enterprise architecture market demand — public RFPs and real projects",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/migration-reconciliation/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/migration-reconciliation/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Migration reconciliation: prove the load before cutover",
+      "expert_domain": "sap-architecture",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/offline-goods-receipt/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/offline-goods-receipt/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Offline warehouse goods receipt with SAP S/4HANA: MDK, CAP or RAP?",
+      "expert_domain": "sap-architecture",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/patterns/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/patterns/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "20 enterprise solution architecture patterns for SAP projects",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/selective-bp-replication/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/selective-bp-replication/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Selective BP replication: send only the customer block change",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/solution-navigator/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/solution-navigator/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "SAP solution design navigator — choose an implementation approach",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/tasks/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/tasks/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "SAP and enterprise architecture: practical task catalog",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/transport-demand-integration/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/transport-demand-integration/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Transport demand integration: SAP S/4HANA and external TMS",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },
     {
       "source_file": "labs/templates/index.md",

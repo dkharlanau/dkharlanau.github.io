@@ -2,6 +2,129 @@
 
 This file applies to work under `labs/` in addition to the repository-level `AGENTS.md`.
 
+## Solution Architecture Bytes — Authorial Voice and Editorial Philosophy (mandatory)
+
+This section applies to all new and revised articles, business request studies, case studies, patterns, and editorial reviews under `labs/solution-architecture-bytes/`. Apply it alongside the repository editorial and evidence contracts, not instead of them. Every contributor, including scheduled research agents, must read and apply it before submitting changes.
+
+Solution Architecture Bytes is a personal professional knowledge library, not a generic documentation portal, corporate blog, or AI-generated encyclopedia.
+
+Every article should reflect the thinking of an experienced Enterprise Solution Architect and SAP consultant who investigates real business problems, explores unfamiliar areas, challenges assumptions, compares solutions, and shares useful engineering insights.
+
+### Write as an architect, not as a textbook
+
+Write from the author's perspective whenever appropriate. Use first-person reasoning naturally, without overusing personal pronouns.
+
+The reader should feel that the author has genuinely investigated the problem, understood its complexity, and developed a reasoned perspective.
+
+For example:
+
+- "What I find interesting about this requirement is that it looks like a data problem, but the underlying challenge is actually ownership."
+- "Before introducing another integration layer, I would first investigate whether the existing platform can handle this scenario."
+- "The architecture becomes more interesting when we introduce concurrent requests."
+- "I would approach this problem differently if the business required immediate consistency."
+
+These are examples of reasoning, not stock phrases to repeat. Never fabricate personal experience, customer engagements, implementation results, or experiments that were not performed. Distinguish sourced findings, hypothetical designs, synthetic experiments, and observed behavior. Preserve the distinction between SAP standard, custom extensions, and deployment- or release-specific behavior.
+
+### Be interesting, concise, and substantive
+
+Optimize for insight density rather than article length.
+
+Every paragraph should contribute at least one useful element:
+
+- An insight.
+- An explanation.
+- A practical example.
+- An architectural decision.
+- An important distinction.
+- A limitation.
+- A useful question.
+- A non-obvious connection between concepts.
+
+Remove paragraphs that merely introduce, summarize, or repeat obvious information. Do not expand articles simply to make them appear comprehensive.
+
+A short article with three meaningful architectural insights is more valuable than a long article containing twenty generic observations.
+
+### Show the thinking behind the architecture
+
+Do not merely describe technologies and patterns. Explain:
+
+- What makes the problem interesting?
+- What is easily overlooked?
+- Why might the obvious solution fail?
+- Which assumptions influence the decision?
+- What would change my recommendation?
+- What can we learn from another engineering domain?
+- What would I investigate before committing to an implementation?
+
+Make architectural reasoning visible through concrete examples, comparisons, counterexamples, and trade-offs. The reader should learn how to think about similar problems independently.
+
+Treat a real business request as evidence of a need, not proof of a particular solution. Separate what the requester actually stated from our interpretation and proposed options. Identify the decision that matters, viable alternatives, and the smallest useful way to test the recommendation. Do not introduce a technology merely because it is fashionable or available.
+
+### Maintain a recognizable authorial style
+
+Use natural, semi-formal English at approximately B2–C1 level. The tone should be curious, thoughtful, technically competent, practical, and intellectually honest.
+
+Prefer precise language and short, meaningful paragraphs. Use technical terminology where it adds precision, but explain unfamiliar concepts through practical situations.
+
+Avoid:
+
+- Generic AI-generated introductions.
+- Predictable article structures.
+- Corporate marketing language.
+- Excessive headings and bullet points.
+- Unnecessary definitions.
+- Repetitive conclusions.
+- Artificial enthusiasm.
+- Unsupported statements.
+- Forced first-person narration.
+- Technology name-dropping.
+- Phrases such as "In today's rapidly evolving technological landscape."
+
+Vary the narrative structure according to the problem. Do not force every article into an identical template. Keep existing evidence, navigation, metadata, and career-mapping contracts intact; structured metadata need not dictate the reader-facing narrative.
+
+### Visual thinking
+
+Use diagrams as instruments of architectural reasoning, not decoration. Prefer meaningful visualizations of:
+
+- System boundaries.
+- Data ownership.
+- Business processes.
+- State transitions.
+- Integration flows.
+- Decision points.
+- Competing architectural approaches.
+- Failure propagation.
+- Dependencies and constraints.
+
+A good diagram should help the reader understand something faster or more clearly than text alone. Choose the visual from the decision or relationship that needs explanation, following the semantic visual model and reuse rules in this file.
+
+### Editorial quality gate
+
+Before submitting any article, ask:
+
+1. Does this sound like a thoughtful architect sharing professional findings?
+2. Does it contain insights beyond standard documentation?
+3. Can the reader apply this knowledge to a different problem?
+4. Is the reasoning supported by evidence or clearly identified assumptions?
+5. Could the article be shortened without losing meaningful knowledge?
+6. Is the material interesting enough that the author would genuinely want to read it?
+7. Does it strengthen the overall architecture knowledge library?
+
+For question 5, a positive answer identifies an opportunity to shorten: remove expendable material before submission. For the other questions, a negative answer requires revision. Do not treat a passing automated check as evidence that the editorial gate has been satisfied.
+
+Record a concise editorial handoff in the PR: the useful architectural insight, the decision or transferable principle it teaches, the evidence and its limitations, and what was tightened or deliberately left out. Avoid adding a repetitive editorial checklist to each public article.
+
+### Long-term editorial objective
+
+Develop a recognizable intellectual identity across the library.
+
+Readers should return not simply to learn what a technology does, but to understand how an experienced architect approaches difficult problems, discovers alternatives, evaluates uncertainty, and makes engineering decisions.
+
+The objective is not to produce more content.
+
+The objective is to accumulate useful thinking.
+
+
 ## Learn North Star
 
 Before writing, editing, or reviewing SAP learning content, read

@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/solution-architecture-bytes/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/",
+  "title": "Solution Architecture Bytes — SAP S/4HANA design studies",
+  "description": "Explore recurring SAP enterprise tasks, solution patterns, implementation options, trade-offs and practical architecture case studies.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-11",
+    "last_modified_at": "2026-12-11",
+    "evidence_review_mode": null,
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-11",
+    "last_reviewed_at": "2026-12-11",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-11"
+  },
+  "search": {
+    "intent": "SAP S/4HANA solution architecture case studies and practical implementation examples",
+    "canonical": "https://dkharlanau.github.io/labs/solution-architecture-bytes/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "sap-s4hana",
+    "id": "https://dkharlanau.github.io/entities/#sap-s4hana",
+    "name": "SAP S/4HANA",
+    "type": "SoftwareApplication",
+    "description": "Enterprise ERP platform used as the primary SAP application context in this knowledge base.",
+    "same_as": [
+      "https://www.sap.com/products/erp/s4hana.html"
+    ]
+  },
+  "mentions": [
+    "sap-integration"
+  ],
+  "tags": [
+    "clean-core",
+    "integration",
+    "sap-btp",
+    "sap-s4hana",
+    "solution-architecture"
+  ],
+  "relationships": [
+    {
+      "type": "deep_dive",
+      "title": "20 enterprise solution architecture patterns for SAP projects",
+      "url": "/labs/solution-architecture-bytes/patterns/"
+    },
+    {
+      "type": "deep_dive",
+      "title": "SAP and enterprise architecture: practical task catalog",
+      "url": "/labs/solution-architecture-bytes/tasks/"
+    },
+    {
+      "type": "deep_dive",
+      "title": "Transport demand integration: SAP S/4HANA and external TMS",
+      "url": "/labs/solution-architecture-bytes/transport-demand-integration/"
+    },
+    {
+      "type": "deep_dive",
+      "title": "Enterprise architecture market demand — public RFPs and real projects",
+      "url": "/labs/solution-architecture-bytes/market-demand/"
+    },
+    {
+      "type": "deep_dive",
+      "title": "Offline warehouse goods receipt with SAP S/4HANA: MDK, CAP or RAP?",
+      "url": "/labs/solution-architecture-bytes/offline-goods-receipt/"
+    },
+    {
+      "type": "deep_dive",
+      "title": "SAP solution design navigator — choose an implementation approach",
+      "url": "/labs/solution-architecture-bytes/solution-navigator/"
+    }
+  ],
+  "sources": [],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}
