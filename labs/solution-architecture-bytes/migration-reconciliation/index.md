@@ -183,7 +183,7 @@ The wrapper requires a clean engine checkout at the pinned revision and refuses 
 {{ observed_runs | markdownify | replace: '<table>', '<table class="study-table__table">' }}
 </div>
 
-These three runs were executed locally on 11 December 2026. **The wrapper exits successfully when all three expected outcomes are observed.** That exit does not mean every input was accepted; inspect each run's `gate.json`. The [20 focused wrapper tests](https://github.com/dkharlanau/dkharlanau.github.io/blob/learning/solution-architecture-bytes-20261211/tests/test_solution_reconciliation.py) also passed, including changed fingerprints, weakened or missing controls, absent fields, incompatible context and overwrite protection. These are wrapper tests, separate from the three runtime observations.
+These three runs were executed locally on 11 December 2026. **The wrapper exits successfully when all three expected outcomes are observed.** That exit does not mean every input was accepted; inspect each run's `gate.json`. The [20 focused wrapper tests](https://github.com/dkharlanau/dkharlanau.github.io/blob/1b7f9ef80217057943e3fe8afac044b45e8eb076/tests/test_solution_reconciliation.py) also passed, including changed fingerprints, weakened or missing controls, absent fields, incompatible context and overwrite protection. These are wrapper tests, separate from the three runtime observations.
 
 The gate checks declared scope, cutoff, mapping version, completeness, row inventory, mandatory control outcomes and input fingerprints. Missing and explicit blank values remain separate while constructing the fixture. It consumes evidence produced by this trusted local run; it is not a validator for arbitrary externally supplied JSON or a policy approval service.
 
