@@ -77,5 +77,5 @@ source_links:
     <li><a href="https://help.sap.com/docs/SAP_ERP/967e1c2a6a8c4183b7e07d28e7574445/7c7eb65334e6b54ce10000000a174cb4.html">SAP ERP: sources for selecting vendors</a>.</li>
     <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/25b46c8241fd4852bf7876d87bed8fd0.html">SAP: Business Partner approach</a>.</li>
   </ul>
-  <p>An AI agent reviewed this scenario against the linked sources on 10 December 2026. The example is hypothetical; no live SAP system was tested. The ERP sources illustrate concepts and do not establish identical behavior in every S/4HANA release, deployment or configuration.</p>
+  <p>Source check completed against the linked SAP documentation on 10 December 2026. The example is hypothetical; no live SAP system was tested. The ERP sources illustrate concepts and do not establish identical behavior in every S/4HANA release, deployment or configuration.</p>
 </div></article>{% include atlas/author-block.html %}{% include atlas/disclaimer.html %}

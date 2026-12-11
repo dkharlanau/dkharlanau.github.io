@@ -75,5 +75,5 @@ source_links:
     <li><a href="https://help.sap.com/docs/BPI/ac0c8ce412284734b40a43e432b47172/92a0e8e39a3140348aaad0b4234a0737.html">SAP: incomplete sales document items</a> and <a href="https://help.sap.com/docs/SAP_ERP_SPV/3d9b4e6529de433bac82328613bca800/e466b65334e6b54ce10000000a174cb4.html">displaying incompletion status</a>.</li>
     <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/c7894a248ca14f74aca67f97528e5ad7/5d1bbf53d25ab64ce10000000a174cb4.html">SAP: shipping points</a>.</li>
   </ul>
-  <p>An AI agent reviewed this scenario against the linked sources on 10 December 2026. The example is hypothetical; no live SAP system was tested. Incompletion, partner determination and available tools depend on the product, release and configuration; the ERP reference is explicitly scoped to that documentation.</p>
+  <p>Source check completed against the linked SAP documentation on 10 December 2026. The example is hypothetical; no live SAP system was tested. Incompletion, partner determination and available tools depend on the product, release and configuration; the ERP reference is explicitly scoped to that documentation.</p>
 </div></article>{% include atlas/author-block.html %}{% include atlas/disclaimer.html %}
