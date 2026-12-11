@@ -121,7 +121,7 @@ If Finance explicitly permits overruns with authorized exceptions, encode that p
 
 ## Try to break it
 
-The local experiment [credit_capacity.py](https://github.com/dkharlanau/dkharlanau.github.io/blob/learning/solution-architecture-bytes-20261211/labs/solution-architecture-bytes/experiments/credit_capacity.py) uses Python's standard library. Run it from the repository root:
+The local experiment [credit_capacity.py](https://github.com/dkharlanau/dkharlanau.github.io/blob/main/labs/solution-architecture-bytes/experiments/credit_capacity.py) uses Python's standard library. Run it from the repository root:
 
 `python3 labs/solution-architecture-bytes/experiments/credit_capacity.py`
 
