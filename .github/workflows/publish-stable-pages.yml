@@ -16,6 +16,7 @@ on:
       - 'atlas/**'
       - 'datasets/incident-lab/**'
       - 'labs/ai-ready/**'
+      - 'labs/solution-architecture-bytes/**'
       - 'legal/**'
       - 'llms-full.txt'
       - 'labs/enterprise-context/organizational-structure/**'
