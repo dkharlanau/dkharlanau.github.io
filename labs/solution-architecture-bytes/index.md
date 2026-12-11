@@ -95,6 +95,7 @@ For an unfamiliar request, start with one close task, then use the navigator to 
 ## Choose a case by the decision it teaches
 
 <ul class="research-route-list research-route-list--directory" role="list">
+<li><a href="/labs/solution-architecture-bytes/credit-capacity/"><strong>Two sales channels see the same available credit</strong><small>Working study: trace the FSCM controls, compare provisional and binding orders, and run a seven-test synthetic experiment on a shared limit.</small></a></li>
 <li><a href="/labs/solution-architecture-bytes/migration-reconciliation/"><strong>The load finished. Can we trust the data?</strong><small>Compare reconciliation approaches, exception ownership and release evidence. Public procurement requirements inform the design; synthetic practice separates equal row counts from correct business content.</small></a></li>
 <li><a href="/labs/solution-architecture-bytes/offline-goods-receipt/"><strong>A receipt was posted, but the device lost the response</strong><small>Compare warehouse standards, Fiori/RAP, MDK/CAP and an external mobile stack. A local Python/SQLite experiment accompanies the design; SAP and device behavior remain untested.</small></a></li>
 <li><a href="/labs/solution-architecture-bytes/selective-bp-replication/"><strong>The partner wants one BP field, not every change</strong><small>Distinguish current state from complete transition history. Compare DRF reuse, events and polling, with acknowledgement and recovery. Evidence: public question and documentation-based design.</small></a></li>
