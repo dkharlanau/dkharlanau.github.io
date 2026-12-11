@@ -60,6 +60,12 @@ The catalog is the main entry point. A worked case goes deeper into implementati
 
 ## Business Request Radar
 
+[**Explore the source-backed business request library**](/labs/solution-architecture-bytes/business-requests/) — nine new decision problems from public SAP Community questions and an ERP procurement document. Compare implementation options, standard fit, risks and the first meaningful test. The source register keeps reported needs separate from proposed solutions.
+
+[**Selective Business Partner replication**](/labs/solution-architecture-bytes/selective-bp-replication/) — field-level change selection, latest-state vs transition history, DRF, Event Mesh, durable delivery and reconciliation.
+
+[**Dynamic invoice approval and the original submitter**](/labs/solution-architecture-bytes/approval-routing-and-identity/) — WBS responsibility rules, trusted human identity across a technical-user integration, four-eyes control and workflow alternatives.
+
 I collect business questions that appear in professional discussions, public procurement requests and published case studies. Instead of copying a post or jumping to a product recommendation, I record what is known, identify missing constraints and investigate competing solutions. Source evidence and design assumptions stay separate. A vendor benchmark is not a guarantee, and a proposed architecture is not an implementation reference.
 
 [**Enterprise document management for 65,000 users**](/labs/solution-architecture-bytes/enterprise-document-management/) — the first request-inspired study. Translate the number of users into concurrency, transaction demand and storage, compare seven platform routes, and design the smallest meaningful proof before committing to a platform. The original question was supplied as a screenshot; the customer details remain unknown.
