@@ -1,0 +1,92 @@
+---
+layout: default
+title: "Solution Architecture Bytes — SAP S/4HANA design studies"
+description: "Independent SAP solution architecture case studies with implementation alternatives, effort estimates, integration contracts, security, failure scenarios and hands-on experiments."
+permalink: /labs/solution-architecture-bytes/
+author: "Dzmitryi Kharlanau"
+content_model: landing_page
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_modified_at: 2026-12-11
+last_reviewed: 2026-12-11
+review_method: "Agent editorial review of scope, navigation, and evidence labels; no production experience claimed."
+search_intent: "SAP S/4HANA solution architecture case studies and practical implementation examples"
+career_impact: none
+career_reason: "Navigation and study method; individual architecture cases map to career skills."
+tags: [sap-s4hana, solution-architecture, sap-btp, integration, clean-core]
+hide_global_cta: true
+---
+
+# Solution Architecture Bytes
+
+*From a business requirement to a solution we can defend, build and test.*
+
+I want to approach enterprise architecture through specific problems. A warehouse needs to work without Wi-Fi. A supplier sends the same ASN twice. A customer portal needs reliable order status. In each case, the interesting question is not which technology is fashionable, but which design can survive the realities of the process.
+
+My starting point is SAP S/4HANA and logistics. I also want to investigate what can be done outside SAP: mobile frameworks, messaging platforms, open-source software and cloud services. The aim is to develop a practical engineering understanding of the whole solution, including the parts that a functional consultant might normally hand over to another team.
+
+These are independent, synthetic design studies, not client references. I separate published product behavior, design assumptions, local experiments and SAP sandbox tests. An estimate is not a quotation and a local mock is not a successful SAP deployment.
+
+## Start with a case
+
+[**01 — Offline warehouse goods receipt with SAP S/4HANA**](/labs/solution-architecture-bytes/offline-goods-receipt/) — compare standard warehouse functionality, online Fiori/RAP, SAP Mobile Services with MDK and CAP, and a non-SAP mobile stack. Follow the scan through to the material document, estimate the work and test duplicate submissions and a lost response.
+
+## Architecture backlog
+
+The following are proposed studies, not completed projects. Each will have a focused question and its own evidence.
+
+| Study | Business problem | Candidate designs to investigate |
+|---|---|---|
+| 02. Supplier ASN portal | Receive and reconcile advance shipping notices | Standard network/EDI, API or IDoc, CAP portal; duplicate and correction handling |
+| 03. External sales-order portal | Give a customer prices and availability without exposing the ERP | Standard commerce capability, CAP facade, released sales and availability APIs |
+| 04. Offline proof of delivery | Capture signature, delivery evidence and discrepancies | Standard TM/partner mobile capability, MDK, native mobile app; attachment retention |
+| 05. Mobile physical inventory | Count in a disconnected warehouse without overwriting another count | Standard IM/EWM, online Fiori, offline task model; recount and approval |
+| 06. Supplier and BP change requests | Govern onboarding and data changes across systems | SAP MDG, workflow, CAP intake, validation and human approval |
+| 07. Pricing and quotation workbench | Compare a requested price with authorized conditions | Standard SD pricing, released APIs, RAP or CAP UI; approval and explainability |
+| 08. Logistics event hub | Track delivery changes across several consumers | SAP Integration Suite, Event Mesh, Kafka or managed messaging; replay and ordering |
+| 09. Exception cockpit | Diagnose failed integration and operational backlogs | Fiori elements/RAP, CAP or external dashboard; read-only AI triage |
+| 10. Shop-floor confirmations | Connect a station or sensor to a production process | SAP Digital Manufacturing, edge gateway, MQTT; deduplication and reconciliation |
+| 11. Intelligent order intake | Extract order data from a document and validate it | Rules, document extraction, LLM, SAP or external workflow; human release |
+| 12. Cross-system access | Enforce different roles for operator, supervisor and integration worker | Identity federation, OAuth/OIDC, scoped roles, business authorization, audit |
+
+## How I study a solution
+
+I start with the transaction and the business consequence. Then I check whether a standard capability already solves it. Only after that do I compare extensions and external applications.
+
+For each substantial case I aim to produce the following:
+
+- A business scenario, assumptions, exclusions, and measurable acceptance criteria.
+- A standard-first comparison and an architecture decision record (ADR), with reasons to change the decision.
+- Context and sequence diagrams, service and data ownership, API contracts, authorization and operational recovery.
+- An implementation work breakdown in person-days, with a range and assumptions; recurring service costs and unknowns remain separate.
+- A runnable experiment with synthetic data, test cases, observed output and an explicit limit on what the experiment proves.
+- A production checklist: test environments, observability, security, cutover, rollback and ownership after go-live.
+
+A solution can pass a local demonstration and still be a poor production design. I want the evidence to make that distinction visible.
+
+## Evidence levels
+
+| Level | Meaning |
+|---|---|
+| Design | A documented proposal with assumptions and primary sources |
+| Local experiment | A repeatable test outside SAP with published input and output |
+| SAP sandbox | A test performed in an identified non-production release and scope |
+| Operational evidence | Measured results from a real permitted environment; not inferred from a demo |
+
+The case pages record their actual evidence. No private client data, credentials or proprietary system details are needed.
+
+## Related learning
+
+- [SAP development architecture: RAP, CAP and Clean Core](/labs/enterprise-context/development/)
+- [SAP integration and technology](/labs/enterprise-context/integrations/)
+- [Decision Design](/ddd/)
+- [From Sensor to Enterprise](/labs/industrial-ai/)
+- [All learning labs](/labs/)
+
+## Source starting points
+
+- [SAP RAP documentation](https://help.sap.com/docs/abap-cloud/abap-rap/abap-restful-application-programming-model?source=redirect)
+- [CAP documentation](https://cap.cloud.sap/docs/)
+- [SAP Mobile Services offline OData overview](https://help.sap.com/doc/f53c64b93e5140918d676b927a3cd65b/Cloud/en-US/docs-en/guides/features/offline/overview.html)
