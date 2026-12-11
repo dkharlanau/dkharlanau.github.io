@@ -26,7 +26,7 @@ semantic_links:
     title: "Solution Architecture Bytes"
     url: "/labs/solution-architecture-bytes/"
   - type: related_topic
-    title: "40 recurring enterprise architecture tasks"
+    title: "Enterprise architecture tasks"
     url: "/labs/solution-architecture-bytes/tasks/"
   - type: related_topic
     title: "SAP enterprise integration patterns"
