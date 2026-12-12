@@ -6,6 +6,9 @@ permalink: /labs/ai-ready/agent-architecture/
 status: reviewed
 verified: true
 review_method: agent_source_review
+last_reviewed: 2026-12-12
+evidence_review_mode: selective_or_heuristic
+primary_topic: ai-architecture
 robots: index,follow
 sitemap: true
 last_modified_at: 2026-12-12
@@ -14,8 +17,32 @@ career_impact: mapped
 career_skills: [ai-agents-mcp, ai-evaluation, ai-security]
 hide_global_cta: true
 tags: [ai, agents, workflow, orchestration, tools, approval]
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "ai-architecture"
+ai_sidecar: "/ai/pages/labs--ai-ready--agent-architecture.json"
+semantic_links:
+  - type: "related_topic"
+    title: "AI Ready — Prompt and Context"
+    url: "/labs/ai-ready/engineering/prompt-context/"
+  - type: "diagnose_with"
+    title: "AI Ready — Evals and Reliability"
+    url: "/labs/ai-ready/evals-reliability/"
+  - type: "parent_context"
+    title: "AI engineering and architecture"
+    url: "/labs/ai-ready/"
+  - type: "same_domain"
+    title: "AI Engineering video lessons for SAP teams"
+    url: "/labs/ai-ready/video-lessons/"
+  - type: "same_domain"
+    title: "AI Engineering — From First Principles to Production"
+    url: "/labs/ai-ready/engineering-course/"
+  - type: "same_domain"
+    title: "AI Engineering 04–06 — Connected Systems"
+    url: "/labs/ai-ready/engineering-course/connected-systems/"
+# ai-discovery-managed:end
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol><li><a href="/labs/ai-ready/">AI Ready</a></li><li><a href="/labs/ai-ready/deep-dives/">Deep Dives</a></li><li aria-current="page">Agent Architecture</li></ol>
 </nav>

@@ -6,6 +6,9 @@ permalink: /labs/ai-ready/evals-reliability/
 status: reviewed
 verified: true
 review_method: agent_source_review
+last_reviewed: 2026-12-12
+evidence_review_mode: selective_or_heuristic
+primary_topic: ai-architecture
 robots: index,follow
 sitemap: true
 last_modified_at: 2026-12-12
@@ -14,8 +17,32 @@ career_impact: mapped
 career_skills: [ai-evaluation, ai-readiness]
 hide_global_cta: true
 tags: [ai, evals, testing, reliability, observability]
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "ai-architecture"
+ai_sidecar: "/ai/pages/labs--ai-ready--evals-reliability.json"
+semantic_links:
+  - type: "diagnose_with"
+    title: "AI Ready — Agent Architecture"
+    url: "/labs/ai-ready/agent-architecture/"
+  - type: "related_topic"
+    title: "AI Ready — Prompt and Context"
+    url: "/labs/ai-ready/engineering/prompt-context/"
+  - type: "parent_context"
+    title: "AI engineering and architecture"
+    url: "/labs/ai-ready/"
+  - type: "same_domain"
+    title: "AI Engineering — From First Principles to Production"
+    url: "/labs/ai-ready/engineering-course/"
+  - type: "same_domain"
+    title: "AI Engineering 04–06 — Connected Systems"
+    url: "/labs/ai-ready/engineering-course/connected-systems/"
+  - type: "same_domain"
+    title: "AI Engineering 01–03 — Foundations"
+    url: "/labs/ai-ready/engineering-course/foundations/"
+# ai-discovery-managed:end
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol><li><a href="/labs/ai-ready/">AI Ready</a></li><li><a href="/labs/ai-ready/deep-dives/">Deep Dives</a></li><li aria-current="page">Evals and Reliability</li></ol>
 </nav>

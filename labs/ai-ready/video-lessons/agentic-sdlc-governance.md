@@ -29,6 +29,9 @@ semantic_links:
     title: "AI Engineering video lessons for SAP teams"
     url: "/labs/ai-ready/video-lessons/"
   - type: "same_domain"
+    title: "AI Ready — Agent Architecture"
+    url: "/labs/ai-ready/agent-architecture/"
+  - type: "same_domain"
     title: "AI Engineering — From First Principles to Production"
     url: "/labs/ai-ready/engineering-course/"
   - type: "same_domain"
@@ -37,9 +40,6 @@ semantic_links:
   - type: "same_domain"
     title: "AI Engineering 01–03 — Foundations"
     url: "/labs/ai-ready/engineering-course/foundations/"
-  - type: "same_domain"
-    title: "AI Engineering 10–12 — Production and Capstone"
-    url: "/labs/ai-ready/engineering-course/production/"
 # ai-discovery-managed:end
 ---
 [AI Ready](/labs/ai-ready/) / [Video Lessons](/labs/ai-ready/video-lessons/)
