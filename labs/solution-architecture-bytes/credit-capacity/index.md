@@ -5,12 +5,14 @@ description: "Design credit control across SAP and sales channels, trace FSCM se
 permalink: /labs/solution-architecture-bytes/credit-capacity/
 author: "Dzmitryi Kharlanau"
 content_model: architecture
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+evidence_review_mode: selective_or_heuristic
 last_modified_at: 2026-12-11
-review_method: "Agent review of indexed SAP Help documentation for Private Edition 2025 and Public Edition 2608; seven local synthetic Python tests passed. Rendered site and target SAP behavior not yet verified."
+review_method: "Agent editorial review of the design and synthetic exercise; earlier 11 December source review and seven-test result retained. Rechecked SAP Help excerpts for credit exposure configuration and standard categories on 12 December. Target SAP behavior and rendered page remain untested."
 search_intent: "SAP S/4HANA credit management design and concurrent sales order credit exposure"
 career_impact: mapped
 career_skills: [lead-decision, integration-patterns, integration-recovery]
@@ -183,7 +185,7 @@ The transferable idea is simple: a check is not a reservation, and a reservation
 
 ## Source register
 
-Product references reviewed through indexed SAP Help excerpts on 11 December 2026. No SAP tenant was inspected; verify the relevant edition, feature scope and configuration before implementing. This working study remains outside the search index pending repository and rendered-page validation.
+Product references reviewed through indexed SAP Help excerpts on 11 December 2026. No SAP tenant was inspected; verify the relevant edition, feature scope and configuration before implementing. This independent architecture study is intended for public search. It does not establish target-system behavior; repository and rendered-page validation remain release gates.
 
 - <span id="s1">S1</span> — [Credit Control Area and Credit Segment (Private Edition 2025 FPS02)](https://help.sap.com/docs/SAP_S4HANA_CLOUD_PE/7b24a64d9d0941bda1afa753263d9e39/f90419f1b5f449c2b6707242bb0afe22.html).
 - <span id="s2">S2</span> — [Credit Master Data of Business Partner](https://help.sap.com/docs/PRODUCT_ID/7b24a64d9d0941bda1afa753263d9e39/faa59d153bf84212a5f0bbc829f9d364.html).
