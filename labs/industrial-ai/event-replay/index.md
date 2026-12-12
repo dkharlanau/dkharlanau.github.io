@@ -3,10 +3,13 @@ layout: default
 title: "When a machine sends the same event twice"
 description: "Replay a factory station log in Python and SQLite. Recover from a lost reply, reconcile late events and explain when an SAP confirmation needs review."
 permalink: /labs/industrial-ai/event-replay/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+review_method: "Agent editorial review of the local receiver and test source; reconstructed SQLite replay fixture passed eight assertions. Full repository tests and SAP posting were not run."
+search_intent: "idempotent factory event replay with SQLite and SAP confirmation recovery"
 last_modified_at: 2026-12-06
 hide_global_cta: true
 tags: [manufacturing, idempotency, integration, sqlite]
