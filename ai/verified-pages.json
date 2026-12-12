@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 346,
+  "count": 347,
   "collections": [
     "_blog",
     "_glossary",
@@ -3728,7 +3728,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-06-13",
-      "last_modified_at": "2026-11-17",
+      "last_modified_at": "2026-12-12",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "integration",
@@ -4426,7 +4426,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-06-13",
-      "last_modified_at": "2026-09-12",
+      "last_modified_at": "2026-12-12",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "integration",
@@ -5519,7 +5519,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-12",
-      "last_modified_at": "2026-11-17",
+      "last_modified_at": "2026-12-12",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "ai",
@@ -6893,6 +6893,25 @@
         "capacity-planning",
         "sap-s4hana",
         "workflow"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/idoc-reprocessing/",
+      "title": "SAP IDoc status 51 after a resend. Is it safe to reprocess?",
+      "description": "Should you use BD87 after a replacement IDoc posts? Trace three deliveries and test how a duplicate check can lose a valid correction.",
+      "type": "labs",
+      "section": "solution-architecture-bytes",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "idoc",
+        "sap-integration",
+        "bd87",
+        "idempotency",
+        "solution-architecture"
       ]
     },
     {

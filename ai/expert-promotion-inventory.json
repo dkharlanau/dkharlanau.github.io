@@ -4,7 +4,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
     "enabled": 199,
-    "excluded": 147,
+    "excluded": 148,
     "deferred": 694
   },
   "entries": [
@@ -9400,6 +9400,18 @@
       "verified": true,
       "status": "reviewed",
       "title": "Document management for 65,000 users: architecture and sizing",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/idoc-reprocessing/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/idoc-reprocessing/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "SAP IDoc status 51 after a resend. Is it safe to reprocess?",
       "expert_domain": "sap-integration",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."

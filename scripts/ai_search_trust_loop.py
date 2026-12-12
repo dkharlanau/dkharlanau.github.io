@@ -48,6 +48,7 @@ ROUTE_ENTITY = {
     "/skill-hub/sap-architecture-course/extensions-and-automation/": "sap-architecture-decisions",
     "/skill-hub/sap-architecture-course/operations-security-resilience/": "sap-integration",
     "/skill-hub/sap-architecture-course/architecture-room/": "sap-architecture-decisions",
+    "/labs/solution-architecture-bytes/idoc-reprocessing/": "sap-integration",
     "/labs/solution-architecture-bytes/credit-capacity/": "sap-credit-management",
     "/labs/ai-ready/engineering-course/": "ai-architecture",
     "/labs/ai-ready/engineering-course/foundations/": "ai-architecture",

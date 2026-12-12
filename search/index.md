@@ -109,18 +109,30 @@ hide_site_share: true
     if (!terms.length) return 0;
     const title = (item.title || '').toLowerCase();
     // Keep partial labels such as S/4 searchable, but prefer architect over architecture.
-    const titleWords = new Set(title.split(/[^\p{L}\p{N}]+/u));
+    const tokens = title.split(/[^\p{L}\p{N}]+/u);
+    const titleWords = new Set(tokens);
+    const normalizedTitle = ' ' + tokens.join(' ') + ' ';
     const intent = (item.intent || '').toLowerCase();
     const description = (item.description || '').toLowerCase();
     const tags = (item.expertise || []).map(tag => tag.toLowerCase());
     const exactTag = tags.includes(terms.join(' '));
-    return terms.reduce((total, term) => {
-      if (titleWords.has(term)) return total + 5;
+    // A complete query in the evidence should beat a title matching one word.
+    const words = new Set([title, intent, description].join(' ').split(/[^\p{L}\p{N}]+/u));
+    const complete = terms.length > 1 && terms.every(term => words.has(term));
+    const bonus = exactTag ? 4 * terms.length : complete ? 3 * terms.length : 0;
+    return terms.reduce((total, term, index) => {
+      if (titleWords.has(term)) {
+        // Keep adjacent title terms together when two pages match the same codes.
+        const adjacent = index > 0 && normalizedTitle.includes(' ' + terms[index - 1] + ' ' + term + ' ');
+        return total + (adjacent ? 6 : 5);
+      }
+      // Short codes such as AI, MM and 03 must stand alone.
+      if (/^[\p{L}\p{N}]{1,2}$/u.test(term)) return total + (words.has(term) ? 1 : 0);
       if (title.includes(term)) return total + 3;
       if (intent.includes(term)) return total + 1;
       if (description.includes(term)) return total + 1;
       return total;
-    }, exactTag ? 4 * terms.length : 0);
+    }, bonus);
   }
 
   function sectionFor(url) {

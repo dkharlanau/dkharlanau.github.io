@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-12-12",
-    "last_modified_at": "2026-11-17",
+    "last_modified_at": "2026-12-12",
     "evidence_review_mode": "selective_or_heuristic",
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-11-17",
+    "content_updated_at": "2026-12-12",
     "last_reviewed_at": "2026-12-12",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-11-17"
+    "significant_lastmod": "2026-12-12"
   },
   "search": {
     "intent": "design a read-only SAP AMS on-call AI assistant",

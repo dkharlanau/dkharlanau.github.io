@@ -7,11 +7,11 @@
   "summary": {
     "skills": 43,
     "tracks": 6,
-    "lab_pages": 362,
-    "mapped": 169,
+    "lab_pages": 363,
+    "mapped": 170,
     "excluded": 4,
     "needs_decision": 189,
-    "decision_coverage_percent": 47.8
+    "decision_coverage_percent": 47.9
   },
   "track_stats": {
     "sales": {
@@ -8000,6 +8000,19 @@
         "delivery-testing",
         "integration-development",
         "lead-decision"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/idoc-reprocessing/index.md",
+      "route": "/labs/solution-architecture-bytes/idoc-reprocessing/",
+      "title": "SAP IDoc status 51 after a resend. Is it safe to reprocess?",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "integration-ownership",
+        "integration-patterns",
+        "integration-recovery"
       ],
       "reason": ""
     },

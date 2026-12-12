@@ -279,6 +279,7 @@
     "/labs/solution-architecture-bytes/business-requests/": true,
     "/labs/solution-architecture-bytes/credit-capacity/": true,
     "/labs/solution-architecture-bytes/enterprise-document-management/": true,
+    "/labs/solution-architecture-bytes/idoc-reprocessing/": true,
     "/labs/solution-architecture-bytes/market-demand/": true,
     "/labs/solution-architecture-bytes/migration-reconciliation/": true,
     "/labs/solution-architecture-bytes/offline-goods-receipt/": true,

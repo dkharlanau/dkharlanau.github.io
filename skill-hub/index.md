@@ -258,6 +258,8 @@ verified: true
     <li><a href="/skill-hub/architecture/non-functional-requirements-working-skill/">Non-Functional Requirements</a></li>
   </ol>
 
+  <p>For a shop floor exercise, start with <a href="/labs/industrial-ai/">From Sensor to Enterprise</a>. The counter sees a good part just as the order changes. Work out who can report it, then use the <a href="/labs/ai-ready/video-lessons/">AI Engineering video lessons</a> to design a test for an assistant that writes the shift handover.</p>
+
   <p>Choose a case in <a href="/labs/solution-architecture-bytes/">Solution Architecture Bytes</a> and write the decision before opening the recommendation. I would start with <a href="/labs/solution-architecture-bytes/offline-goods-receipt/">two scanners and one pallet</a>. Change the story to two identical pallets. Does your duplicate rule still work?</p>
 
   <h3>Integration Architect path</h3>

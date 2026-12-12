@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/solution-architecture-bytes/idoc-reprocessing/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/idoc-reprocessing/",
+  "title": "SAP IDoc status 51 after a resend. Is it safe to reprocess?",
+  "description": "Should you use BD87 after a replacement IDoc posts? Trace three deliveries and test how a duplicate check can lose a valid correction.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-12",
+    "last_modified_at": "2026-12-12",
+    "evidence_review_mode": "Agent review of SAP IDoc Channel monitoring guidance and a local three-delivery Interface as Code experiment. No SAP execution or customer records.",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-12",
+    "last_reviewed_at": "2026-12-12",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-12"
+  },
+  "search": {
+    "intent": "Should I reprocess a status 51 IDoc in BD87 if a replacement already posted?",
+    "canonical": "https://dkharlanau.github.io/labs/solution-architecture-bytes/idoc-reprocessing/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "sap-integration",
+    "id": "https://dkharlanau.github.io/entities/#sap-integration",
+    "name": "SAP Integration Architecture",
+    "type": "Thing",
+    "description": "APIs, IDocs, events, middleware and operational integration patterns around SAP landscapes.",
+    "same_as": []
+  },
+  "mentions": [],
+  "tags": [
+    "bd87",
+    "idempotency",
+    "idoc",
+    "sap-integration",
+    "solution-architecture"
+  ],
+  "relationships": [
+    {
+      "type": "related_topic",
+      "title": "SAP IDoc status codes 02, 03, 30, 51, 53, 56, 64, 68 and 75",
+      "url": "/atlas/diagnostics/sap-idoc-status-diagnostics/"
+    },
+    {
+      "type": "related_topic",
+      "title": "SAP qRFC and tRFC Troubleshooting: SMQ1, SMQ2 and SM58",
+      "url": "/atlas/diagnostics/sap-qrfc-trfc-diagnostics/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Selective BP replication: send only the customer block change",
+      "url": "/labs/solution-architecture-bytes/selective-bp-replication/"
+    },
+    {
+      "type": "related_topic",
+      "title": "When a machine sends the same event twice",
+      "url": "/labs/industrial-ai/event-replay/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SAP Solution Manager — IDoc Channel monitoring and status history",
+      "url": "https://support.sap.com/en/alm/solution-manager/expert-portal/monitoring-of-integration-scenarios/idoc-channel.html"
+    },
+    {
+      "title": "Synthetic customer interface contract",
+      "url": "https://github.com/dkharlanau/interface-as-code/blob/2531b5d370460e76dc1587caf2759e541336dbb0/examples/sap-mdg-to-s4-customer/interface.yaml"
+    },
+    {
+      "title": "Three labelled deliveries",
+      "url": "https://github.com/dkharlanau/interface-as-code/blob/2531b5d370460e76dc1587caf2759e541336dbb0/examples/sap-mdg-to-s4-customer/fixtures/replay.json"
+    },
+    {
+      "title": "Offline key check and counterexamples",
+      "url": "https://github.com/dkharlanau/interface-as-code/blob/2531b5d370460e76dc1587caf2759e541336dbb0/tests/test_key_check.py"
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

@@ -102,6 +102,15 @@ Reconciliation: [how missing or wrong records are found]</code></pre>
   </section>
 
   <section>
+    <h2>Try to break your duplicate rule</h2>
+    <p>Put three rows on the contract card. A customer submits an order, retries it and places a second order for the same amount. Give each delivery a fresh message number. Which two rows should share an operation reference?</p>
+    <details class="study-review">
+      <summary>Check the grouping before counting orders</summary>
+      <p>The first two belong together. Now label the rows A, B, B by mistake. You still get two references and can still be missing the second order. Check the membership of each group. The <a href="/labs/solution-architecture-bytes/idoc-reprocessing/">IDoc reprocessing study</a> includes a runnable version of that test for two address approvals.</p>
+    </details>
+  </section>
+
+  <section>
     <h2>Sources and limits</h2>
     <p class="course-source">The decisions here belong to a fictional company. Check the configuration, logs and authorizations in your own SAP release before applying them.</p>
     <ul>

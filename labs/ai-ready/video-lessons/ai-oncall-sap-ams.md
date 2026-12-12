@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review autonomy tiers, authorization, evidence ownership and synthetic BP incident; no production performance claim. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "design a read-only SAP AMS on-call AI assistant"
-last_modified_at: 2026-11-17
+last_modified_at: 2026-12-12
 hide_global_cta: true
 tags: [ai, operations, sap, ams, incident, autonomy, evaluation, video-learning]
 career_impact: mapped
@@ -79,6 +79,12 @@ A useful on-call assistant would:
 5. Propose a narrow follow-up check. **Do not resend** until the change path is authorized and duplicate behavior is understood.
 
 This is also a lesson in ownership: a successful interface log is a technical signal. It is **not** the final business outcome.
+
+### Change just one fact in the incident
+
+Suppose a replacement message reached the target. The assistant sees a successful status and recommends closure. Hide the receiving change history, then repeat the test. I would expect a request for an authorized read of the relevant field and revision. A status alone cannot establish that the value the user needs is in force.
+
+Use the [two address approvals](/labs/solution-architecture-bytes/idoc-reprocessing/) as a test case. Ask the assistant what the support team can conclude about the old failed message. Score its suggested next action separately from its explanation of the error.
 
 ## What should the agent remember?
 
