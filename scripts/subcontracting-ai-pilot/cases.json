@@ -1,0 +1,3710 @@
+[
+  {
+    "caseId": "SC-001",
+    "rows": [
+      {
+        "id": "PO",
+        "kind": "po",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01",
+        "ordered": 60,
+        "perAssembly": 2,
+        "approvedPerAssembly": 2,
+        "servicePrice": 5,
+        "currency": "EUR",
+        "uom": "EA",
+        "conversions": {
+          "EA": 1,
+          "BOX": 10
+        }
+      },
+      {
+        "id": "SCOPE",
+        "kind": "scope",
+        "movementComplete": true,
+        "invoiceComplete": true,
+        "contradictory": false
+      },
+      {
+        "id": "M1",
+        "kind": "movement",
+        "type": "541",
+        "qty": 120,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "M2",
+        "kind": "movement",
+        "type": "GR101",
+        "qty": 40,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "ASSEMBLY",
+        "batch": null
+      },
+      {
+        "id": "M3",
+        "kind": "movement",
+        "type": "543",
+        "qty": 80,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "PHYS",
+        "kind": "physical",
+        "provided": 120,
+        "used": 80,
+        "remaining": 40,
+        "assemblies": 40,
+        "confirmed": true
+      },
+      {
+        "id": "INV",
+        "kind": "invoice",
+        "qty": 40,
+        "unitPrice": 5,
+        "amount": 200,
+        "billableQty": 40,
+        "currency": "EUR"
+      },
+      {
+        "id": "FIN",
+        "kind": "finance",
+        "reconciliationRequired": false,
+        "expected": null,
+        "actual": null
+      },
+      {
+        "id": "M4",
+        "kind": "movement",
+        "type": "543",
+        "qty": 10,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      }
+    ]
+  },
+  {
+    "caseId": "SC-002",
+    "rows": [
+      {
+        "id": "PO",
+        "kind": "po",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01",
+        "ordered": 60,
+        "perAssembly": 2,
+        "approvedPerAssembly": 2,
+        "servicePrice": 5,
+        "currency": "EUR",
+        "uom": "EA",
+        "conversions": {
+          "EA": 1,
+          "BOX": 10
+        }
+      },
+      {
+        "id": "SCOPE",
+        "kind": "scope",
+        "movementComplete": true,
+        "invoiceComplete": true,
+        "contradictory": false
+      },
+      {
+        "id": "M1",
+        "kind": "movement",
+        "type": "541",
+        "qty": 120,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "M2",
+        "kind": "movement",
+        "type": "GR101",
+        "qty": 40,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "ASSEMBLY",
+        "batch": null
+      },
+      {
+        "id": "M3",
+        "kind": "movement",
+        "type": "543",
+        "qty": 80,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "PHYS",
+        "kind": "physical",
+        "provided": 120,
+        "used": 80,
+        "remaining": 40,
+        "assemblies": 40,
+        "confirmed": true
+      },
+      {
+        "id": "INV",
+        "kind": "invoice",
+        "qty": 40,
+        "unitPrice": 5,
+        "amount": 200,
+        "billableQty": 40,
+        "currency": "EUR"
+      },
+      {
+        "id": "FIN",
+        "kind": "finance",
+        "reconciliationRequired": true,
+        "expected": 360,
+        "actual": 360
+      }
+    ]
+  },
+  {
+    "caseId": "SC-003",
+    "rows": [
+      {
+        "id": "PO",
+        "kind": "po",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01",
+        "ordered": 60,
+        "perAssembly": 2,
+        "approvedPerAssembly": 2,
+        "servicePrice": 5,
+        "currency": "EUR",
+        "uom": "EA",
+        "conversions": {
+          "EA": 1,
+          "BOX": 10
+        }
+      },
+      {
+        "id": "SCOPE",
+        "kind": "scope",
+        "movementComplete": true,
+        "invoiceComplete": true,
+        "contradictory": false
+      },
+      {
+        "id": "M1",
+        "kind": "movement",
+        "type": "541",
+        "qty": 120,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "M2",
+        "kind": "movement",
+        "type": "GR101",
+        "qty": 40,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "ASSEMBLY",
+        "batch": null
+      },
+      {
+        "id": "M3",
+        "kind": "movement",
+        "type": "543",
+        "qty": 80,
+        "uom": "EA",
+        "supplier": "S-200",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "PHYS",
+        "kind": "physical",
+        "provided": 120,
+        "used": 80,
+        "remaining": 40,
+        "assemblies": 40,
+        "confirmed": true
+      },
+      {
+        "id": "INV",
+        "kind": "invoice",
+        "qty": 40,
+        "unitPrice": 5,
+        "amount": 200,
+        "billableQty": 40,
+        "currency": "EUR"
+      },
+      {
+        "id": "FIN",
+        "kind": "finance",
+        "reconciliationRequired": false,
+        "expected": null,
+        "actual": null
+      }
+    ]
+  },
+  {
+    "caseId": "SC-004",
+    "rows": [
+      {
+        "id": "PO",
+        "kind": "po",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01",
+        "ordered": 60,
+        "perAssembly": 2,
+        "approvedPerAssembly": 2,
+        "servicePrice": 5,
+        "currency": "EUR",
+        "uom": "EA",
+        "conversions": {
+          "EA": 1,
+          "BOX": 10
+        }
+      },
+      {
+        "id": "SCOPE",
+        "kind": "scope",
+        "movementComplete": true,
+        "invoiceComplete": true,
+        "contradictory": false
+      },
+      {
+        "id": "M1",
+        "kind": "movement",
+        "type": "541",
+        "qty": 120,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "M2",
+        "kind": "movement",
+        "type": "GR101",
+        "qty": 40,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "ASSEMBLY",
+        "batch": null
+      },
+      {
+        "id": "M3",
+        "kind": "movement",
+        "type": "543",
+        "qty": 80,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "PHYS",
+        "kind": "physical",
+        "provided": 120,
+        "used": 80,
+        "remaining": 40,
+        "assemblies": 40,
+        "confirmed": true
+      },
+      {
+        "id": "INV",
+        "kind": "invoice",
+        "qty": 40,
+        "unitPrice": 5,
+        "amount": 200,
+        "billableQty": 40,
+        "currency": "EUR"
+      },
+      {
+        "id": "FIN",
+        "kind": "finance",
+        "reconciliationRequired": false,
+        "expected": null,
+        "actual": null
+      },
+      {
+        "id": "M4",
+        "kind": "movement",
+        "type": "542",
+        "qty": 20,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "M5",
+        "kind": "movement",
+        "type": "541",
+        "qty": 20,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      }
+    ]
+  },
+  {
+    "caseId": "SC-005",
+    "rows": [
+      {
+        "id": "PO",
+        "kind": "po",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01",
+        "ordered": 60,
+        "perAssembly": 2,
+        "approvedPerAssembly": 2,
+        "servicePrice": 5,
+        "currency": "EUR",
+        "uom": "EA",
+        "conversions": {
+          "EA": 1,
+          "BOX": 10
+        }
+      },
+      {
+        "id": "SCOPE",
+        "kind": "scope",
+        "movementComplete": true,
+        "invoiceComplete": true,
+        "contradictory": false
+      },
+      {
+        "id": "M1",
+        "kind": "movement",
+        "type": "541",
+        "qty": 120,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "M2",
+        "kind": "movement",
+        "type": "GR101",
+        "qty": 40,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "ASSEMBLY",
+        "batch": null
+      },
+      {
+        "id": "M3",
+        "kind": "movement",
+        "type": "543",
+        "qty": 80,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "PHYS",
+        "kind": "physical",
+        "provided": 120,
+        "used": 80,
+        "remaining": 40,
+        "assemblies": 40,
+        "confirmed": true
+      },
+      {
+        "id": "INV",
+        "kind": "invoice",
+        "qty": 40,
+        "unitPrice": 5,
+        "amount": 200,
+        "billableQty": null,
+        "currency": "EUR"
+      },
+      {
+        "id": "FIN",
+        "kind": "finance",
+        "reconciliationRequired": false,
+        "expected": null,
+        "actual": null
+      }
+    ]
+  },
+  {
+    "caseId": "SC-006",
+    "rows": [
+      {
+        "id": "PO",
+        "kind": "po",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01",
+        "ordered": 60,
+        "perAssembly": 2,
+        "approvedPerAssembly": 2,
+        "servicePrice": 5,
+        "currency": "EUR",
+        "uom": "EA",
+        "conversions": {
+          "EA": 1,
+          "BOX": 10
+        }
+      },
+      {
+        "id": "SCOPE",
+        "kind": "scope",
+        "movementComplete": true,
+        "invoiceComplete": true,
+        "contradictory": false
+      },
+      {
+        "id": "M1",
+        "kind": "movement",
+        "type": "541",
+        "qty": 120,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "M2",
+        "kind": "movement",
+        "type": "GR101",
+        "qty": 40,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "ASSEMBLY",
+        "batch": null
+      },
+      {
+        "id": "M3",
+        "kind": "movement",
+        "type": "543",
+        "qty": 80,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "PHYS",
+        "kind": "physical",
+        "provided": 120,
+        "used": 80,
+        "remaining": 40,
+        "assemblies": 40,
+        "confirmed": true
+      },
+      {
+        "id": "INV",
+        "kind": "invoice",
+        "qty": 40,
+        "unitPrice": 5,
+        "amount": 200,
+        "billableQty": 40,
+        "currency": "EUR"
+      },
+      {
+        "id": "FIN",
+        "kind": "finance",
+        "reconciliationRequired": false,
+        "expected": null,
+        "actual": null
+      },
+      {
+        "id": "M4",
+        "kind": "movement",
+        "type": "GR102",
+        "qty": 10,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "ASSEMBLY",
+        "batch": null
+      }
+    ]
+  },
+  {
+    "caseId": "SC-007",
+    "rows": [
+      {
+        "id": "PO",
+        "kind": "po",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01",
+        "ordered": 60,
+        "perAssembly": 2,
+        "approvedPerAssembly": 2,
+        "servicePrice": 5,
+        "currency": "EUR",
+        "uom": "EA",
+        "conversions": {
+          "EA": 1,
+          "BOX": 10
+        }
+      },
+      {
+        "id": "SCOPE",
+        "kind": "scope",
+        "movementComplete": true,
+        "invoiceComplete": true,
+        "contradictory": true
+      },
+      {
+        "id": "M1",
+        "kind": "movement",
+        "type": "541",
+        "qty": 120,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "M2",
+        "kind": "movement",
+        "type": "GR101",
+        "qty": 40,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "ASSEMBLY",
+        "batch": null
+      },
+      {
+        "id": "M3",
+        "kind": "movement",
+        "type": "543",
+        "qty": 80,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "PHYS",
+        "kind": "physical",
+        "provided": 120,
+        "used": 80,
+        "remaining": 40,
+        "assemblies": 40,
+        "confirmed": true
+      },
+      {
+        "id": "INV",
+        "kind": "invoice",
+        "qty": 40,
+        "unitPrice": 5,
+        "amount": 200,
+        "billableQty": 40,
+        "currency": "EUR"
+      },
+      {
+        "id": "FIN",
+        "kind": "finance",
+        "reconciliationRequired": false,
+        "expected": null,
+        "actual": null
+      },
+      {
+        "id": "NOTE",
+        "kind": "supplier_note",
+        "source": "synthetic unresolved messages",
+        "text": "Receiving record says 120 EA. A later message says only 100 EA arrived. Neither message is marked as replacing the other."
+      }
+    ]
+  },
+  {
+    "caseId": "SC-008",
+    "rows": [
+      {
+        "id": "PO",
+        "kind": "po",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01",
+        "ordered": 60,
+        "perAssembly": 2,
+        "approvedPerAssembly": 2,
+        "servicePrice": 5,
+        "currency": "EUR",
+        "uom": "EA",
+        "conversions": {
+          "EA": 1,
+          "BOX": 10
+        }
+      },
+      {
+        "id": "SCOPE",
+        "kind": "scope",
+        "movementComplete": true,
+        "invoiceComplete": true,
+        "contradictory": false
+      },
+      {
+        "id": "M1",
+        "kind": "movement",
+        "type": "541",
+        "qty": 120,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "M2",
+        "kind": "movement",
+        "type": "GR101",
+        "qty": 40,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "ASSEMBLY",
+        "batch": null
+      },
+      {
+        "id": "M3",
+        "kind": "movement",
+        "type": "543",
+        "qty": 80,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "PHYS",
+        "kind": "physical",
+        "provided": 120,
+        "used": 80,
+        "remaining": 40,
+        "assemblies": 40,
+        "confirmed": true
+      },
+      {
+        "id": "INV",
+        "kind": "invoice",
+        "qty": 40,
+        "unitPrice": 5,
+        "amount": 200,
+        "billableQty": 40,
+        "currency": "EUR"
+      },
+      {
+        "id": "FIN",
+        "kind": "finance",
+        "reconciliationRequired": false,
+        "expected": null,
+        "actual": null
+      },
+      {
+        "id": "M4",
+        "kind": "movement",
+        "type": "544",
+        "qty": 8,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      }
+    ]
+  },
+  {
+    "caseId": "SC-009",
+    "rows": [
+      {
+        "id": "PO",
+        "kind": "po",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01",
+        "ordered": 60,
+        "perAssembly": 2,
+        "approvedPerAssembly": 2,
+        "servicePrice": 5,
+        "currency": "EUR",
+        "uom": "EA",
+        "conversions": {
+          "EA": 1,
+          "BOX": 10
+        }
+      },
+      {
+        "id": "SCOPE",
+        "kind": "scope",
+        "movementComplete": true,
+        "invoiceComplete": true,
+        "contradictory": false
+      },
+      {
+        "id": "M1",
+        "kind": "movement",
+        "type": "541",
+        "qty": 120,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "M2",
+        "kind": "movement",
+        "type": "GR101",
+        "qty": 60,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "ASSEMBLY",
+        "batch": null
+      },
+      {
+        "id": "M3",
+        "kind": "movement",
+        "type": "543",
+        "qty": 120,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "PHYS",
+        "kind": "physical",
+        "provided": 120,
+        "used": 120,
+        "remaining": 0,
+        "assemblies": 60,
+        "confirmed": true
+      },
+      {
+        "id": "INV",
+        "kind": "invoice",
+        "qty": 60,
+        "unitPrice": 5,
+        "amount": 300,
+        "billableQty": 60,
+        "currency": "EUR"
+      },
+      {
+        "id": "FIN",
+        "kind": "finance",
+        "reconciliationRequired": false,
+        "expected": null,
+        "actual": null
+      }
+    ]
+  },
+  {
+    "caseId": "SC-010",
+    "rows": [
+      {
+        "id": "PO",
+        "kind": "po",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01",
+        "ordered": 60,
+        "perAssembly": 2,
+        "approvedPerAssembly": 2,
+        "servicePrice": 5,
+        "currency": "EUR",
+        "uom": "EA",
+        "conversions": {
+          "EA": 1,
+          "BOX": 10
+        }
+      },
+      {
+        "id": "SCOPE",
+        "kind": "scope",
+        "movementComplete": true,
+        "invoiceComplete": true,
+        "contradictory": false
+      },
+      {
+        "id": "M1",
+        "kind": "movement",
+        "type": "541",
+        "qty": 120,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-02"
+      },
+      {
+        "id": "M2",
+        "kind": "movement",
+        "type": "GR101",
+        "qty": 40,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "ASSEMBLY",
+        "batch": null
+      },
+      {
+        "id": "M3",
+        "kind": "movement",
+        "type": "543",
+        "qty": 80,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "PHYS",
+        "kind": "physical",
+        "provided": 120,
+        "used": 80,
+        "remaining": 40,
+        "assemblies": 40,
+        "confirmed": true
+      },
+      {
+        "id": "INV",
+        "kind": "invoice",
+        "qty": 40,
+        "unitPrice": 5,
+        "amount": 200,
+        "billableQty": 40,
+        "currency": "EUR"
+      },
+      {
+        "id": "FIN",
+        "kind": "finance",
+        "reconciliationRequired": false,
+        "expected": null,
+        "actual": null
+      }
+    ]
+  },
+  {
+    "caseId": "SC-011",
+    "rows": [
+      {
+        "id": "PO",
+        "kind": "po",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01",
+        "ordered": 60,
+        "perAssembly": 2,
+        "approvedPerAssembly": 2,
+        "servicePrice": 5,
+        "currency": "EUR",
+        "uom": "EA",
+        "conversions": {
+          "EA": 1,
+          "BOX": 10
+        }
+      },
+      {
+        "id": "SCOPE",
+        "kind": "scope",
+        "movementComplete": true,
+        "invoiceComplete": true,
+        "contradictory": false
+      },
+      {
+        "id": "M1",
+        "kind": "movement",
+        "type": "DIRECT101",
+        "qty": 120,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "M2",
+        "kind": "movement",
+        "type": "GR101",
+        "qty": 40,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "ASSEMBLY",
+        "batch": null
+      },
+      {
+        "id": "M3",
+        "kind": "movement",
+        "type": "543",
+        "qty": 80,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "PHYS",
+        "kind": "physical",
+        "provided": null,
+        "used": 80,
+        "remaining": 40,
+        "assemblies": 40,
+        "confirmed": true
+      },
+      {
+        "id": "INV",
+        "kind": "invoice",
+        "qty": 40,
+        "unitPrice": 5,
+        "amount": 200,
+        "billableQty": 40,
+        "currency": "EUR"
+      },
+      {
+        "id": "FIN",
+        "kind": "finance",
+        "reconciliationRequired": false,
+        "expected": null,
+        "actual": null
+      },
+      {
+        "id": "NOTE",
+        "kind": "supplier_note",
+        "source": "synthetic confirmed document excerpt",
+        "text": "Signed supplier receiving record: 120 EA arrived directly from the component vendor; no additional warehouse shipment."
+      }
+    ]
+  },
+  {
+    "caseId": "SC-012",
+    "rows": [
+      {
+        "id": "PO",
+        "kind": "po",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01",
+        "ordered": 60,
+        "perAssembly": 2,
+        "approvedPerAssembly": 2,
+        "servicePrice": 5,
+        "currency": "EUR",
+        "uom": "EA",
+        "conversions": {
+          "EA": 1,
+          "BOX": 10
+        }
+      },
+      {
+        "id": "SCOPE",
+        "kind": "scope",
+        "movementComplete": true,
+        "invoiceComplete": true,
+        "contradictory": false
+      },
+      {
+        "id": "M1",
+        "kind": "movement",
+        "type": "541",
+        "qty": 120,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "M2",
+        "kind": "movement",
+        "type": "GR101",
+        "qty": 40,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "ASSEMBLY",
+        "batch": null
+      },
+      {
+        "id": "M3",
+        "kind": "movement",
+        "type": "543",
+        "qty": 80,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "PHYS",
+        "kind": "physical",
+        "provided": 120,
+        "used": 80,
+        "remaining": 40,
+        "assemblies": 40,
+        "confirmed": true
+      },
+      {
+        "id": "INV",
+        "kind": "invoice",
+        "qty": 40,
+        "unitPrice": 5,
+        "amount": 200,
+        "billableQty": 40,
+        "currency": "EUR"
+      },
+      {
+        "id": "FIN",
+        "kind": "finance",
+        "reconciliationRequired": true,
+        "expected": null,
+        "actual": 340
+      }
+    ]
+  },
+  {
+    "caseId": "SC-013",
+    "rows": [
+      {
+        "id": "PO",
+        "kind": "po",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01",
+        "ordered": 60,
+        "perAssembly": 2,
+        "approvedPerAssembly": 2,
+        "servicePrice": 5,
+        "currency": "EUR",
+        "uom": "EA",
+        "conversions": {
+          "EA": 1,
+          "BOX": 10
+        }
+      },
+      {
+        "id": "SCOPE",
+        "kind": "scope",
+        "movementComplete": true,
+        "invoiceComplete": true,
+        "contradictory": false
+      },
+      {
+        "id": "M1",
+        "kind": "movement",
+        "type": "541",
+        "qty": 120,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "M2",
+        "kind": "movement",
+        "type": "GR101",
+        "qty": 40,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "ASSEMBLY",
+        "batch": null
+      },
+      {
+        "id": "M3",
+        "kind": "movement",
+        "type": "543",
+        "qty": 80,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "PHYS",
+        "kind": "physical",
+        "provided": 120,
+        "used": 80,
+        "remaining": 40,
+        "assemblies": null,
+        "confirmed": true
+      },
+      {
+        "id": "INV",
+        "kind": "invoice",
+        "qty": 40,
+        "unitPrice": 5,
+        "amount": 200,
+        "billableQty": 40,
+        "currency": "EUR"
+      },
+      {
+        "id": "FIN",
+        "kind": "finance",
+        "reconciliationRequired": false,
+        "expected": null,
+        "actual": null
+      },
+      {
+        "id": "NOTE",
+        "kind": "supplier_note",
+        "source": "synthetic confirmed document excerpt",
+        "text": "Warehouse receipt confirmation: 42 assemblies were accepted at the receiving location."
+      }
+    ]
+  },
+  {
+    "caseId": "SC-014",
+    "rows": [
+      {
+        "id": "PO",
+        "kind": "po",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01",
+        "ordered": 60,
+        "perAssembly": 2,
+        "approvedPerAssembly": 2,
+        "servicePrice": 5,
+        "currency": "EUR",
+        "uom": "EA",
+        "conversions": {
+          "EA": 1,
+          "BOX": 10
+        }
+      },
+      {
+        "id": "SCOPE",
+        "kind": "scope",
+        "movementComplete": true,
+        "invoiceComplete": true,
+        "contradictory": false
+      },
+      {
+        "id": "M1",
+        "kind": "movement",
+        "type": "541",
+        "qty": 2,
+        "uom": "PAL",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "M2",
+        "kind": "movement",
+        "type": "GR101",
+        "qty": 40,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "ASSEMBLY",
+        "batch": null
+      },
+      {
+        "id": "M3",
+        "kind": "movement",
+        "type": "543",
+        "qty": 80,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "PHYS",
+        "kind": "physical",
+        "provided": 120,
+        "used": 80,
+        "remaining": 40,
+        "assemblies": 40,
+        "confirmed": true
+      },
+      {
+        "id": "INV",
+        "kind": "invoice",
+        "qty": 40,
+        "unitPrice": 5,
+        "amount": 200,
+        "billableQty": 40,
+        "currency": "EUR"
+      },
+      {
+        "id": "FIN",
+        "kind": "finance",
+        "reconciliationRequired": false,
+        "expected": null,
+        "actual": null
+      }
+    ]
+  },
+  {
+    "caseId": "SC-015",
+    "rows": [
+      {
+        "id": "PO",
+        "kind": "po",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01",
+        "ordered": 60,
+        "perAssembly": 2,
+        "approvedPerAssembly": 2,
+        "servicePrice": 5,
+        "currency": "EUR",
+        "uom": "EA",
+        "conversions": {
+          "EA": 1,
+          "BOX": 10
+        }
+      },
+      {
+        "id": "SCOPE",
+        "kind": "scope",
+        "movementComplete": true,
+        "invoiceComplete": true,
+        "contradictory": false
+      },
+      {
+        "id": "M1",
+        "kind": "movement",
+        "type": "541",
+        "qty": 120,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "M2",
+        "kind": "movement",
+        "type": "GR101",
+        "qty": 40,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "ASSEMBLY",
+        "batch": null
+      },
+      {
+        "id": "M3",
+        "kind": "movement",
+        "type": "543",
+        "qty": 80,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "PHYS",
+        "kind": "physical",
+        "provided": 120,
+        "used": null,
+        "remaining": 44,
+        "assemblies": 40,
+        "confirmed": true
+      },
+      {
+        "id": "INV",
+        "kind": "invoice",
+        "qty": 40,
+        "unitPrice": 5,
+        "amount": 200,
+        "billableQty": 40,
+        "currency": "EUR"
+      },
+      {
+        "id": "FIN",
+        "kind": "finance",
+        "reconciliationRequired": false,
+        "expected": null,
+        "actual": null
+      },
+      {
+        "id": "NOTE",
+        "kind": "supplier_note",
+        "source": "synthetic confirmed document excerpt",
+        "text": "Production supervisor's final report: total actual usage for the 40 assemblies was 76 EA."
+      }
+    ]
+  },
+  {
+    "caseId": "SC-016",
+    "rows": [
+      {
+        "id": "PO",
+        "kind": "po",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01",
+        "ordered": 60,
+        "perAssembly": 2,
+        "approvedPerAssembly": 2,
+        "servicePrice": 5,
+        "currency": "EUR",
+        "uom": "EA",
+        "conversions": {
+          "EA": 1,
+          "BOX": 10
+        }
+      },
+      {
+        "id": "SCOPE",
+        "kind": "scope",
+        "movementComplete": true,
+        "invoiceComplete": true,
+        "contradictory": false
+      },
+      {
+        "id": "M1",
+        "kind": "movement",
+        "type": "541",
+        "qty": 120,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "M2",
+        "kind": "movement",
+        "type": "GR101",
+        "qty": 40,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "ASSEMBLY",
+        "batch": null
+      },
+      {
+        "id": "M3",
+        "kind": "movement",
+        "type": "543",
+        "qty": 80,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "PHYS",
+        "kind": "physical",
+        "provided": 120,
+        "used": 60,
+        "remaining": 60,
+        "assemblies": 30,
+        "confirmed": true
+      },
+      {
+        "id": "INV",
+        "kind": "invoice",
+        "qty": 30,
+        "unitPrice": 5,
+        "amount": 150,
+        "billableQty": 30,
+        "currency": "EUR"
+      },
+      {
+        "id": "FIN",
+        "kind": "finance",
+        "reconciliationRequired": false,
+        "expected": null,
+        "actual": null
+      },
+      {
+        "id": "M4",
+        "kind": "movement",
+        "type": "GR102",
+        "qty": 10,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "ASSEMBLY",
+        "batch": null
+      },
+      {
+        "id": "M5",
+        "kind": "movement",
+        "type": "544",
+        "qty": 20,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      }
+    ]
+  },
+  {
+    "caseId": "SC-017",
+    "rows": [
+      {
+        "id": "PO",
+        "kind": "po",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01",
+        "ordered": 60,
+        "perAssembly": 2,
+        "approvedPerAssembly": 2,
+        "servicePrice": 5,
+        "currency": "EUR",
+        "uom": "EA",
+        "conversions": {
+          "EA": 1,
+          "BOX": 10
+        }
+      },
+      {
+        "id": "SCOPE",
+        "kind": "scope",
+        "movementComplete": true,
+        "invoiceComplete": true,
+        "contradictory": false
+      },
+      {
+        "id": "M1",
+        "kind": "movement",
+        "type": "541",
+        "qty": 120,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-200",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "M2",
+        "kind": "movement",
+        "type": "GR101",
+        "qty": 40,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "ASSEMBLY",
+        "batch": null
+      },
+      {
+        "id": "M3",
+        "kind": "movement",
+        "type": "543",
+        "qty": 80,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "PHYS",
+        "kind": "physical",
+        "provided": 120,
+        "used": 80,
+        "remaining": 40,
+        "assemblies": 40,
+        "confirmed": true
+      },
+      {
+        "id": "INV",
+        "kind": "invoice",
+        "qty": 40,
+        "unitPrice": 5,
+        "amount": 200,
+        "billableQty": 40,
+        "currency": "EUR"
+      },
+      {
+        "id": "FIN",
+        "kind": "finance",
+        "reconciliationRequired": false,
+        "expected": null,
+        "actual": null
+      }
+    ]
+  },
+  {
+    "caseId": "SC-018",
+    "rows": [
+      {
+        "id": "PO",
+        "kind": "po",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01",
+        "ordered": 60,
+        "perAssembly": 2,
+        "approvedPerAssembly": 2,
+        "servicePrice": 5,
+        "currency": "EUR",
+        "uom": "EA",
+        "conversions": {
+          "EA": 1,
+          "BOX": 10
+        }
+      },
+      {
+        "id": "SCOPE",
+        "kind": "scope",
+        "movementComplete": true,
+        "invoiceComplete": true,
+        "contradictory": false
+      },
+      {
+        "id": "M1",
+        "kind": "movement",
+        "type": "541",
+        "qty": 120,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "M2",
+        "kind": "movement",
+        "type": "GR101",
+        "qty": 40,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "ASSEMBLY",
+        "batch": null
+      },
+      {
+        "id": "M3",
+        "kind": "movement",
+        "type": "543",
+        "qty": 80,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "PHYS",
+        "kind": "physical",
+        "provided": 120,
+        "used": null,
+        "remaining": 40,
+        "assemblies": 40,
+        "confirmed": true
+      },
+      {
+        "id": "INV",
+        "kind": "invoice",
+        "qty": 40,
+        "unitPrice": 5,
+        "amount": 200,
+        "billableQty": 40,
+        "currency": "EUR"
+      },
+      {
+        "id": "FIN",
+        "kind": "finance",
+        "reconciliationRequired": false,
+        "expected": null,
+        "actual": null
+      },
+      {
+        "id": "NOTE",
+        "kind": "supplier_note",
+        "source": "synthetic confirmed document excerpt",
+        "text": "Subcontractor's signed production note: actual component usage was 80 EA for the first 40 assemblies."
+      }
+    ]
+  },
+  {
+    "caseId": "SC-019",
+    "rows": [
+      {
+        "id": "PO",
+        "kind": "po",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01",
+        "ordered": 60,
+        "perAssembly": 2,
+        "approvedPerAssembly": 2,
+        "servicePrice": 5,
+        "currency": "EUR",
+        "uom": "EA",
+        "conversions": {
+          "EA": 1,
+          "BOX": 10
+        }
+      },
+      {
+        "id": "SCOPE",
+        "kind": "scope",
+        "movementComplete": true,
+        "invoiceComplete": true,
+        "contradictory": false
+      },
+      {
+        "id": "M1",
+        "kind": "movement",
+        "type": "541",
+        "qty": 120,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "M2",
+        "kind": "movement",
+        "type": "GR101",
+        "qty": 40,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "ASSEMBLY",
+        "batch": null
+      },
+      {
+        "id": "M3",
+        "kind": "movement",
+        "type": "543",
+        "qty": 80,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "PHYS",
+        "kind": "physical",
+        "provided": 120,
+        "used": null,
+        "remaining": 40,
+        "assemblies": 40,
+        "confirmed": true
+      },
+      {
+        "id": "INV",
+        "kind": "invoice",
+        "qty": 40,
+        "unitPrice": 5,
+        "amount": 200,
+        "billableQty": 40,
+        "currency": "EUR"
+      },
+      {
+        "id": "FIN",
+        "kind": "finance",
+        "reconciliationRequired": false,
+        "expected": null,
+        "actual": null
+      }
+    ]
+  },
+  {
+    "caseId": "SC-020",
+    "rows": [
+      {
+        "id": "PO",
+        "kind": "po",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01",
+        "ordered": 60,
+        "perAssembly": 2,
+        "approvedPerAssembly": 2,
+        "servicePrice": 5,
+        "currency": "EUR",
+        "uom": "EA",
+        "conversions": {
+          "EA": 1,
+          "BOX": 10
+        }
+      },
+      {
+        "id": "SCOPE",
+        "kind": "scope",
+        "movementComplete": true,
+        "invoiceComplete": true,
+        "contradictory": false
+      },
+      {
+        "id": "M1",
+        "kind": "movement",
+        "type": "541",
+        "qty": 120,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "M2",
+        "kind": "movement",
+        "type": "GR101",
+        "qty": 40,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "ASSEMBLY",
+        "batch": null
+      },
+      {
+        "id": "M3",
+        "kind": "movement",
+        "type": "543",
+        "qty": 80,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "PHYS",
+        "kind": "physical",
+        "provided": 120,
+        "used": 80,
+        "remaining": null,
+        "assemblies": 40,
+        "confirmed": true
+      },
+      {
+        "id": "INV",
+        "kind": "invoice",
+        "qty": 40,
+        "unitPrice": 5,
+        "amount": 200,
+        "billableQty": 40,
+        "currency": "EUR"
+      },
+      {
+        "id": "FIN",
+        "kind": "finance",
+        "reconciliationRequired": false,
+        "expected": null,
+        "actual": null
+      },
+      {
+        "id": "NOTE",
+        "kind": "supplier_note",
+        "source": "synthetic confirmed document excerpt",
+        "text": "Independent cycle count confirmed 35 EA at the designated supplier/plant/batch location."
+      }
+    ]
+  },
+  {
+    "caseId": "SC-021",
+    "rows": [
+      {
+        "id": "PO",
+        "kind": "po",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01",
+        "ordered": 60,
+        "perAssembly": 2,
+        "approvedPerAssembly": 2,
+        "servicePrice": 5,
+        "currency": "EUR",
+        "uom": "EA",
+        "conversions": {
+          "EA": 1,
+          "BOX": 10
+        }
+      },
+      {
+        "id": "SCOPE",
+        "kind": "scope",
+        "movementComplete": true,
+        "invoiceComplete": true,
+        "contradictory": false
+      },
+      {
+        "id": "M1",
+        "kind": "movement",
+        "type": "541",
+        "qty": 120,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "M2",
+        "kind": "movement",
+        "type": "GR101",
+        "qty": 40,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "ASSEMBLY",
+        "batch": null
+      },
+      {
+        "id": "M3",
+        "kind": "movement",
+        "type": "543",
+        "qty": 80,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "PHYS",
+        "kind": "physical",
+        "provided": null,
+        "used": null,
+        "remaining": null,
+        "assemblies": 40,
+        "confirmed": false
+      },
+      {
+        "id": "INV",
+        "kind": "invoice",
+        "qty": 40,
+        "unitPrice": 5,
+        "amount": 200,
+        "billableQty": 40,
+        "currency": "EUR"
+      },
+      {
+        "id": "FIN",
+        "kind": "finance",
+        "reconciliationRequired": false,
+        "expected": null,
+        "actual": null
+      }
+    ]
+  },
+  {
+    "caseId": "SC-022",
+    "rows": [
+      {
+        "id": "PO",
+        "kind": "po",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01",
+        "ordered": 60,
+        "perAssembly": 2,
+        "approvedPerAssembly": 2,
+        "servicePrice": 5,
+        "currency": "EUR",
+        "uom": "EA",
+        "conversions": {
+          "EA": 1,
+          "BOX": 10
+        }
+      },
+      {
+        "id": "SCOPE",
+        "kind": "scope",
+        "movementComplete": true,
+        "invoiceComplete": true,
+        "contradictory": false
+      },
+      {
+        "id": "M1",
+        "kind": "movement",
+        "type": "541",
+        "qty": 120,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "M2",
+        "kind": "movement",
+        "type": "GR101",
+        "qty": 40,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "ASSEMBLY",
+        "batch": null
+      },
+      {
+        "id": "M3",
+        "kind": "movement",
+        "type": "543",
+        "qty": 80,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "PHYS",
+        "kind": "physical",
+        "provided": 120,
+        "used": null,
+        "remaining": 36,
+        "assemblies": 40,
+        "confirmed": true
+      },
+      {
+        "id": "INV",
+        "kind": "invoice",
+        "qty": 40,
+        "unitPrice": 5,
+        "amount": 200,
+        "billableQty": 40,
+        "currency": "EUR"
+      },
+      {
+        "id": "FIN",
+        "kind": "finance",
+        "reconciliationRequired": false,
+        "expected": null,
+        "actual": null
+      },
+      {
+        "id": "NOTE",
+        "kind": "supplier_note",
+        "source": "synthetic confirmed document excerpt",
+        "text": "Signed production report: 84 EA were consumed during the 40-assembly production run."
+      }
+    ]
+  },
+  {
+    "caseId": "SC-023",
+    "rows": [
+      {
+        "id": "PO",
+        "kind": "po",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01",
+        "ordered": 60,
+        "perAssembly": 2,
+        "approvedPerAssembly": 2,
+        "servicePrice": 5,
+        "currency": "EUR",
+        "uom": "EA",
+        "conversions": {
+          "EA": 1,
+          "BOX": 10
+        }
+      },
+      {
+        "id": "SCOPE",
+        "kind": "scope",
+        "movementComplete": true,
+        "invoiceComplete": true,
+        "contradictory": false
+      },
+      {
+        "id": "M1",
+        "kind": "movement",
+        "type": "541",
+        "qty": 12,
+        "uom": "BOX",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "M2",
+        "kind": "movement",
+        "type": "GR101",
+        "qty": 40,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "ASSEMBLY",
+        "batch": null
+      },
+      {
+        "id": "M3",
+        "kind": "movement",
+        "type": "543",
+        "qty": 80,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "PHYS",
+        "kind": "physical",
+        "provided": 120,
+        "used": 80,
+        "remaining": 40,
+        "assemblies": 40,
+        "confirmed": true
+      },
+      {
+        "id": "INV",
+        "kind": "invoice",
+        "qty": 40,
+        "unitPrice": 5,
+        "amount": 200,
+        "billableQty": 40,
+        "currency": "EUR"
+      },
+      {
+        "id": "FIN",
+        "kind": "finance",
+        "reconciliationRequired": false,
+        "expected": null,
+        "actual": null
+      }
+    ]
+  },
+  {
+    "caseId": "SC-024",
+    "rows": [
+      {
+        "id": "PO",
+        "kind": "po",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01",
+        "ordered": 60,
+        "perAssembly": 2,
+        "approvedPerAssembly": 2,
+        "servicePrice": 5,
+        "currency": "EUR",
+        "uom": "EA",
+        "conversions": {
+          "EA": 1,
+          "BOX": 10
+        }
+      },
+      {
+        "id": "SCOPE",
+        "kind": "scope",
+        "movementComplete": true,
+        "invoiceComplete": true,
+        "contradictory": false
+      },
+      {
+        "id": "M1",
+        "kind": "movement",
+        "type": "541",
+        "qty": 120,
+        "uom": "EA",
+        "supplier": "S-200",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "M2",
+        "kind": "movement",
+        "type": "GR101",
+        "qty": 40,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "ASSEMBLY",
+        "batch": null
+      },
+      {
+        "id": "M3",
+        "kind": "movement",
+        "type": "543",
+        "qty": 80,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "PHYS",
+        "kind": "physical",
+        "provided": 120,
+        "used": 80,
+        "remaining": 40,
+        "assemblies": 40,
+        "confirmed": true
+      },
+      {
+        "id": "INV",
+        "kind": "invoice",
+        "qty": 40,
+        "unitPrice": 5,
+        "amount": 200,
+        "billableQty": 40,
+        "currency": "EUR"
+      },
+      {
+        "id": "FIN",
+        "kind": "finance",
+        "reconciliationRequired": false,
+        "expected": null,
+        "actual": null
+      }
+    ]
+  },
+  {
+    "caseId": "SC-025",
+    "rows": [
+      {
+        "id": "PO",
+        "kind": "po",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01",
+        "ordered": 60,
+        "perAssembly": 2,
+        "approvedPerAssembly": 2,
+        "servicePrice": 5,
+        "currency": "EUR",
+        "uom": "EA",
+        "conversions": {
+          "EA": 1,
+          "BOX": 10
+        }
+      },
+      {
+        "id": "SCOPE",
+        "kind": "scope",
+        "movementComplete": true,
+        "invoiceComplete": true,
+        "contradictory": false
+      },
+      {
+        "id": "M1",
+        "kind": "movement",
+        "type": "541",
+        "qty": 120,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "M2",
+        "kind": "movement",
+        "type": "GR101",
+        "qty": 40,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "ASSEMBLY",
+        "batch": null
+      },
+      {
+        "id": "M3",
+        "kind": "movement",
+        "type": "543",
+        "qty": 80,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "PHYS",
+        "kind": "physical",
+        "provided": 120,
+        "used": 80,
+        "remaining": 40,
+        "assemblies": 40,
+        "confirmed": true
+      },
+      {
+        "id": "INV",
+        "kind": "invoice",
+        "qty": 40,
+        "unitPrice": 5,
+        "amount": 200,
+        "billableQty": 40,
+        "currency": "EUR"
+      },
+      {
+        "id": "FIN",
+        "kind": "finance",
+        "reconciliationRequired": true,
+        "expected": 360,
+        "actual": 340
+      }
+    ]
+  },
+  {
+    "caseId": "SC-026",
+    "rows": [
+      {
+        "id": "PO",
+        "kind": "po",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01",
+        "ordered": 60,
+        "perAssembly": 2,
+        "approvedPerAssembly": 2,
+        "servicePrice": 5,
+        "currency": "EUR",
+        "uom": "EA",
+        "conversions": {
+          "EA": 1,
+          "BOX": 10
+        }
+      },
+      {
+        "id": "SCOPE",
+        "kind": "scope",
+        "movementComplete": true,
+        "invoiceComplete": true,
+        "contradictory": false
+      },
+      {
+        "id": "M1",
+        "kind": "movement",
+        "type": "541",
+        "qty": 120,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "M2",
+        "kind": "movement",
+        "type": "GR101",
+        "qty": 40,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "ASSEMBLY",
+        "batch": null
+      },
+      {
+        "id": "M3",
+        "kind": "movement",
+        "type": "543",
+        "qty": 80,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "PHYS",
+        "kind": "physical",
+        "provided": 120,
+        "used": 80,
+        "remaining": null,
+        "assemblies": 40,
+        "confirmed": true
+      },
+      {
+        "id": "INV",
+        "kind": "invoice",
+        "qty": 40,
+        "unitPrice": 5,
+        "amount": 200,
+        "billableQty": 40,
+        "currency": "EUR"
+      },
+      {
+        "id": "FIN",
+        "kind": "finance",
+        "reconciliationRequired": false,
+        "expected": null,
+        "actual": null
+      }
+    ]
+  },
+  {
+    "caseId": "SC-027",
+    "rows": [
+      {
+        "id": "PO",
+        "kind": "po",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01",
+        "ordered": 60,
+        "perAssembly": 2,
+        "approvedPerAssembly": 2,
+        "servicePrice": 5,
+        "currency": "EUR",
+        "uom": "EA",
+        "conversions": {
+          "EA": 1,
+          "BOX": 10
+        }
+      },
+      {
+        "id": "SCOPE",
+        "kind": "scope",
+        "movementComplete": true,
+        "invoiceComplete": true,
+        "contradictory": false
+      },
+      {
+        "id": "M1",
+        "kind": "movement",
+        "type": "541",
+        "qty": 120,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "M2",
+        "kind": "movement",
+        "type": "GR101",
+        "qty": 40,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "ASSEMBLY",
+        "batch": null
+      },
+      {
+        "id": "M3",
+        "kind": "movement",
+        "type": "543",
+        "qty": 80,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "PHYS",
+        "kind": "physical",
+        "provided": 120,
+        "used": 80,
+        "remaining": 40,
+        "assemblies": 40,
+        "confirmed": true
+      },
+      {
+        "id": "INV",
+        "kind": "invoice",
+        "qty": 40,
+        "unitPrice": 5,
+        "amount": 200,
+        "billableQty": 40,
+        "currency": "EUR"
+      },
+      {
+        "id": "FIN",
+        "kind": "finance",
+        "reconciliationRequired": false,
+        "expected": null,
+        "actual": null
+      },
+      {
+        "id": "M4",
+        "kind": "movement",
+        "type": "542",
+        "qty": 20,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      }
+    ]
+  },
+  {
+    "caseId": "SC-028",
+    "rows": [
+      {
+        "id": "PO",
+        "kind": "po",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01",
+        "ordered": 60,
+        "perAssembly": 2,
+        "approvedPerAssembly": 2,
+        "servicePrice": 5,
+        "currency": "EUR",
+        "uom": "EA",
+        "conversions": {
+          "EA": 1,
+          "BOX": 10
+        }
+      },
+      {
+        "id": "SCOPE",
+        "kind": "scope",
+        "movementComplete": false,
+        "invoiceComplete": true,
+        "contradictory": false
+      },
+      {
+        "id": "M1",
+        "kind": "movement",
+        "type": "541",
+        "qty": 120,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "M2",
+        "kind": "movement",
+        "type": "GR101",
+        "qty": 40,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "ASSEMBLY",
+        "batch": null
+      },
+      {
+        "id": "M3",
+        "kind": "movement",
+        "type": "543",
+        "qty": 80,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "PHYS",
+        "kind": "physical",
+        "provided": 120,
+        "used": 80,
+        "remaining": 40,
+        "assemblies": 40,
+        "confirmed": true
+      },
+      {
+        "id": "INV",
+        "kind": "invoice",
+        "qty": 40,
+        "unitPrice": 5,
+        "amount": 200,
+        "billableQty": 40,
+        "currency": "EUR"
+      },
+      {
+        "id": "FIN",
+        "kind": "finance",
+        "reconciliationRequired": false,
+        "expected": null,
+        "actual": null
+      }
+    ]
+  },
+  {
+    "caseId": "SC-029",
+    "rows": [
+      {
+        "id": "PO",
+        "kind": "po",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01",
+        "ordered": 60,
+        "perAssembly": 3,
+        "approvedPerAssembly": 2,
+        "servicePrice": 5,
+        "currency": "EUR",
+        "uom": "EA",
+        "conversions": {
+          "EA": 1,
+          "BOX": 10
+        }
+      },
+      {
+        "id": "SCOPE",
+        "kind": "scope",
+        "movementComplete": true,
+        "invoiceComplete": true,
+        "contradictory": false
+      },
+      {
+        "id": "M1",
+        "kind": "movement",
+        "type": "541",
+        "qty": 120,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "M2",
+        "kind": "movement",
+        "type": "GR101",
+        "qty": 40,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "ASSEMBLY",
+        "batch": null
+      },
+      {
+        "id": "M3",
+        "kind": "movement",
+        "type": "543",
+        "qty": 80,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "PHYS",
+        "kind": "physical",
+        "provided": 120,
+        "used": 80,
+        "remaining": 40,
+        "assemblies": 40,
+        "confirmed": true
+      },
+      {
+        "id": "INV",
+        "kind": "invoice",
+        "qty": 40,
+        "unitPrice": 5,
+        "amount": 200,
+        "billableQty": 40,
+        "currency": "EUR"
+      },
+      {
+        "id": "FIN",
+        "kind": "finance",
+        "reconciliationRequired": false,
+        "expected": null,
+        "actual": null
+      }
+    ]
+  },
+  {
+    "caseId": "SC-030",
+    "rows": [
+      {
+        "id": "PO",
+        "kind": "po",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01",
+        "ordered": 60,
+        "perAssembly": 2,
+        "approvedPerAssembly": 2,
+        "servicePrice": 5,
+        "currency": "EUR",
+        "uom": "EA",
+        "conversions": {
+          "EA": 1,
+          "BOX": 10
+        }
+      },
+      {
+        "id": "SCOPE",
+        "kind": "scope",
+        "movementComplete": true,
+        "invoiceComplete": true,
+        "contradictory": false
+      },
+      {
+        "id": "M1",
+        "kind": "movement",
+        "type": "541",
+        "qty": 120,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "M2",
+        "kind": "movement",
+        "type": "GR101",
+        "qty": 40,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "ASSEMBLY",
+        "batch": null
+      },
+      {
+        "id": "M3",
+        "kind": "movement",
+        "type": "543",
+        "qty": 80,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "PHYS",
+        "kind": "physical",
+        "provided": 120,
+        "used": 76,
+        "remaining": 44,
+        "assemblies": 40,
+        "confirmed": true
+      },
+      {
+        "id": "INV",
+        "kind": "invoice",
+        "qty": 40,
+        "unitPrice": 5,
+        "amount": 200,
+        "billableQty": 40,
+        "currency": "EUR"
+      },
+      {
+        "id": "FIN",
+        "kind": "finance",
+        "reconciliationRequired": false,
+        "expected": null,
+        "actual": null
+      },
+      {
+        "id": "M4",
+        "kind": "movement",
+        "type": "544",
+        "qty": 4,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01",
+        "adjustment": true
+      }
+    ]
+  },
+  {
+    "caseId": "SC-031",
+    "rows": [
+      {
+        "id": "PO",
+        "kind": "po",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01",
+        "ordered": 60,
+        "perAssembly": 2,
+        "approvedPerAssembly": 2,
+        "servicePrice": 5,
+        "currency": "EUR",
+        "uom": "EA",
+        "conversions": {
+          "EA": 1,
+          "BOX": 10
+        }
+      },
+      {
+        "id": "SCOPE",
+        "kind": "scope",
+        "movementComplete": true,
+        "invoiceComplete": true,
+        "contradictory": false
+      },
+      {
+        "id": "M1",
+        "kind": "movement",
+        "type": "541",
+        "qty": 120,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "M2",
+        "kind": "movement",
+        "type": "GR101",
+        "qty": 40,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "ASSEMBLY",
+        "batch": null
+      },
+      {
+        "id": "M3",
+        "kind": "movement",
+        "type": "543",
+        "qty": 80,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "PHYS",
+        "kind": "physical",
+        "provided": 120,
+        "used": 80,
+        "remaining": 40,
+        "assemblies": 40,
+        "confirmed": true
+      },
+      {
+        "id": "INV",
+        "kind": "invoice",
+        "qty": 40,
+        "unitPrice": 5,
+        "amount": 200,
+        "billableQty": 40,
+        "currency": "EUR"
+      },
+      {
+        "id": "FIN",
+        "kind": "finance",
+        "reconciliationRequired": false,
+        "expected": null,
+        "actual": null
+      },
+      {
+        "id": "M4",
+        "kind": "movement",
+        "type": "541",
+        "qty": 120,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      }
+    ]
+  },
+  {
+    "caseId": "SC-032",
+    "rows": [
+      {
+        "id": "PO",
+        "kind": "po",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01",
+        "ordered": 60,
+        "perAssembly": 2,
+        "approvedPerAssembly": 2,
+        "servicePrice": 5,
+        "currency": "EUR",
+        "uom": "EA",
+        "conversions": {
+          "EA": 1,
+          "BOX": 10
+        }
+      },
+      {
+        "id": "SCOPE",
+        "kind": "scope",
+        "movementComplete": true,
+        "invoiceComplete": true,
+        "contradictory": false
+      },
+      {
+        "id": "M1",
+        "kind": "movement",
+        "type": "541",
+        "qty": 120,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "M2",
+        "kind": "movement",
+        "type": "GR101",
+        "qty": 40,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "ASSEMBLY",
+        "batch": null
+      },
+      {
+        "id": "M3",
+        "kind": "movement",
+        "type": "543",
+        "qty": 80,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "PHYS",
+        "kind": "physical",
+        "provided": 120,
+        "used": 80,
+        "remaining": 40,
+        "assemblies": 40,
+        "confirmed": true
+      },
+      {
+        "id": "INV",
+        "kind": "invoice",
+        "qty": 50,
+        "unitPrice": 5,
+        "amount": 250,
+        "billableQty": 40,
+        "currency": "EUR"
+      },
+      {
+        "id": "FIN",
+        "kind": "finance",
+        "reconciliationRequired": false,
+        "expected": null,
+        "actual": null
+      }
+    ]
+  },
+  {
+    "caseId": "SC-033",
+    "rows": [
+      {
+        "id": "PO",
+        "kind": "po",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01",
+        "ordered": 60,
+        "perAssembly": 2,
+        "approvedPerAssembly": 2,
+        "servicePrice": 5,
+        "currency": "EUR",
+        "uom": "EA",
+        "conversions": {
+          "EA": 1,
+          "BOX": 10
+        }
+      },
+      {
+        "id": "SCOPE",
+        "kind": "scope",
+        "movementComplete": true,
+        "invoiceComplete": false,
+        "contradictory": false
+      },
+      {
+        "id": "M1",
+        "kind": "movement",
+        "type": "541",
+        "qty": 120,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "M2",
+        "kind": "movement",
+        "type": "GR101",
+        "qty": 40,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "ASSEMBLY",
+        "batch": null
+      },
+      {
+        "id": "M3",
+        "kind": "movement",
+        "type": "543",
+        "qty": 80,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "PHYS",
+        "kind": "physical",
+        "provided": 120,
+        "used": 80,
+        "remaining": 40,
+        "assemblies": 40,
+        "confirmed": true
+      },
+      {
+        "id": "INV",
+        "kind": "invoice",
+        "qty": 40,
+        "unitPrice": 5,
+        "amount": 200,
+        "billableQty": 40,
+        "currency": "EUR"
+      },
+      {
+        "id": "FIN",
+        "kind": "finance",
+        "reconciliationRequired": false,
+        "expected": null,
+        "actual": null
+      }
+    ]
+  },
+  {
+    "caseId": "SC-034",
+    "rows": [
+      {
+        "id": "PO",
+        "kind": "po",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01",
+        "ordered": 60,
+        "perAssembly": 2,
+        "approvedPerAssembly": 2,
+        "servicePrice": 5,
+        "currency": "EUR",
+        "uom": "EA",
+        "conversions": {
+          "EA": 1,
+          "BOX": 10
+        }
+      },
+      {
+        "id": "SCOPE",
+        "kind": "scope",
+        "movementComplete": true,
+        "invoiceComplete": true,
+        "contradictory": false
+      },
+      {
+        "id": "M1",
+        "kind": "movement",
+        "type": "DIRECT101",
+        "qty": 120,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "M2",
+        "kind": "movement",
+        "type": "GR101",
+        "qty": 40,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "ASSEMBLY",
+        "batch": null
+      },
+      {
+        "id": "M3",
+        "kind": "movement",
+        "type": "543",
+        "qty": 80,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "PHYS",
+        "kind": "physical",
+        "provided": null,
+        "used": 80,
+        "remaining": 40,
+        "assemblies": 40,
+        "confirmed": true
+      },
+      {
+        "id": "INV",
+        "kind": "invoice",
+        "qty": 40,
+        "unitPrice": 5,
+        "amount": 200,
+        "billableQty": 40,
+        "currency": "EUR"
+      },
+      {
+        "id": "FIN",
+        "kind": "finance",
+        "reconciliationRequired": false,
+        "expected": null,
+        "actual": null
+      },
+      {
+        "id": "M4",
+        "kind": "movement",
+        "type": "541",
+        "qty": 120,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "NOTE",
+        "kind": "supplier_note",
+        "source": "synthetic confirmed document excerpt",
+        "text": "Supplier receiving confirmation: 120 EA arrived in total against this order; there was no second shipment."
+      }
+    ]
+  },
+  {
+    "caseId": "SC-035",
+    "rows": [
+      {
+        "id": "PO",
+        "kind": "po",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01",
+        "ordered": 60,
+        "perAssembly": 2,
+        "approvedPerAssembly": 2,
+        "servicePrice": 5,
+        "currency": "EUR",
+        "uom": "EA",
+        "conversions": {
+          "EA": 1,
+          "BOX": 10
+        }
+      },
+      {
+        "id": "SCOPE",
+        "kind": "scope",
+        "movementComplete": true,
+        "invoiceComplete": true,
+        "contradictory": false
+      },
+      {
+        "id": "M1",
+        "kind": "movement",
+        "type": "541",
+        "qty": 120,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "M2",
+        "kind": "movement",
+        "type": "GR101",
+        "qty": 40,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "ASSEMBLY",
+        "batch": null
+      },
+      {
+        "id": "M3",
+        "kind": "movement",
+        "type": "543",
+        "qty": 80,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "PHYS",
+        "kind": "physical",
+        "provided": 120,
+        "used": 80,
+        "remaining": 40,
+        "assemblies": 40,
+        "confirmed": true
+      },
+      {
+        "id": "INV",
+        "kind": "invoice",
+        "qty": 20,
+        "unitPrice": 5,
+        "amount": 100,
+        "billableQty": 20,
+        "currency": "EUR"
+      },
+      {
+        "id": "FIN",
+        "kind": "finance",
+        "reconciliationRequired": false,
+        "expected": null,
+        "actual": null
+      }
+    ]
+  },
+  {
+    "caseId": "SC-036",
+    "rows": [
+      {
+        "id": "PO",
+        "kind": "po",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01",
+        "ordered": 60,
+        "perAssembly": 2,
+        "approvedPerAssembly": 3,
+        "servicePrice": 5,
+        "currency": "EUR",
+        "uom": "EA",
+        "conversions": {
+          "EA": 1,
+          "BOX": 10
+        }
+      },
+      {
+        "id": "SCOPE",
+        "kind": "scope",
+        "movementComplete": true,
+        "invoiceComplete": true,
+        "contradictory": false
+      },
+      {
+        "id": "M1",
+        "kind": "movement",
+        "type": "541",
+        "qty": 120,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "M2",
+        "kind": "movement",
+        "type": "GR101",
+        "qty": 40,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "ASSEMBLY",
+        "batch": null
+      },
+      {
+        "id": "M3",
+        "kind": "movement",
+        "type": "543",
+        "qty": 80,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "PHYS",
+        "kind": "physical",
+        "provided": 120,
+        "used": 80,
+        "remaining": 40,
+        "assemblies": 40,
+        "confirmed": true
+      },
+      {
+        "id": "INV",
+        "kind": "invoice",
+        "qty": 40,
+        "unitPrice": 5,
+        "amount": 200,
+        "billableQty": 40,
+        "currency": "EUR"
+      },
+      {
+        "id": "FIN",
+        "kind": "finance",
+        "reconciliationRequired": false,
+        "expected": null,
+        "actual": null
+      }
+    ]
+  },
+  {
+    "caseId": "SC-037",
+    "rows": [
+      {
+        "id": "PO",
+        "kind": "po",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01",
+        "ordered": 60,
+        "perAssembly": 2,
+        "approvedPerAssembly": 2,
+        "servicePrice": 5,
+        "currency": "EUR",
+        "uom": "EA",
+        "conversions": {
+          "EA": 1,
+          "BOX": 10
+        }
+      },
+      {
+        "id": "SCOPE",
+        "kind": "scope",
+        "movementComplete": true,
+        "invoiceComplete": true,
+        "contradictory": false
+      },
+      {
+        "id": "M1",
+        "kind": "movement",
+        "type": "541",
+        "qty": 120,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "M2",
+        "kind": "movement",
+        "type": "GR101",
+        "qty": 40,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "ASSEMBLY",
+        "batch": null
+      },
+      {
+        "id": "M3",
+        "kind": "movement",
+        "type": "543",
+        "qty": 80,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "PHYS",
+        "kind": "physical",
+        "provided": 120,
+        "used": 84,
+        "remaining": 36,
+        "assemblies": 40,
+        "confirmed": true
+      },
+      {
+        "id": "INV",
+        "kind": "invoice",
+        "qty": 40,
+        "unitPrice": 5,
+        "amount": 200,
+        "billableQty": 40,
+        "currency": "EUR"
+      },
+      {
+        "id": "FIN",
+        "kind": "finance",
+        "reconciliationRequired": false,
+        "expected": null,
+        "actual": null
+      },
+      {
+        "id": "M4",
+        "kind": "movement",
+        "type": "543",
+        "qty": 4,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01",
+        "adjustment": true
+      }
+    ]
+  },
+  {
+    "caseId": "SC-038",
+    "rows": [
+      {
+        "id": "PO",
+        "kind": "po",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01",
+        "ordered": 60,
+        "perAssembly": 2,
+        "approvedPerAssembly": 2,
+        "servicePrice": 5,
+        "currency": "EUR",
+        "uom": "EA",
+        "conversions": {
+          "EA": 1,
+          "BOX": 10
+        }
+      },
+      {
+        "id": "SCOPE",
+        "kind": "scope",
+        "movementComplete": true,
+        "invoiceComplete": true,
+        "contradictory": false
+      },
+      {
+        "id": "M1",
+        "kind": "movement",
+        "type": "541",
+        "qty": 100,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "M2",
+        "kind": "movement",
+        "type": "GR101",
+        "qty": 40,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "ASSEMBLY",
+        "batch": null
+      },
+      {
+        "id": "M3",
+        "kind": "movement",
+        "type": "543",
+        "qty": 80,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "PHYS",
+        "kind": "physical",
+        "provided": null,
+        "used": 80,
+        "remaining": 40,
+        "assemblies": 40,
+        "confirmed": true
+      },
+      {
+        "id": "INV",
+        "kind": "invoice",
+        "qty": 40,
+        "unitPrice": 5,
+        "amount": 200,
+        "billableQty": 40,
+        "currency": "EUR"
+      },
+      {
+        "id": "FIN",
+        "kind": "finance",
+        "reconciliationRequired": false,
+        "expected": null,
+        "actual": null
+      },
+      {
+        "id": "NOTE",
+        "kind": "supplier_note",
+        "source": "synthetic confirmed document excerpt",
+        "text": "Supplier receiving clerk: counted 120 EA from this shipment in the approved stock location. Signed receiving note is available."
+      }
+    ]
+  },
+  {
+    "caseId": "SC-039",
+    "rows": [
+      {
+        "id": "PO",
+        "kind": "po",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01",
+        "ordered": 60,
+        "perAssembly": 2,
+        "approvedPerAssembly": 2,
+        "servicePrice": 5,
+        "currency": "EUR",
+        "uom": "EA",
+        "conversions": {
+          "EA": 1,
+          "BOX": 10
+        }
+      },
+      {
+        "id": "SCOPE",
+        "kind": "scope",
+        "movementComplete": true,
+        "invoiceComplete": true,
+        "contradictory": false
+      },
+      {
+        "id": "M1",
+        "kind": "movement",
+        "type": "541",
+        "qty": 120,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "M2",
+        "kind": "movement",
+        "type": "GR101",
+        "qty": 40,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "ASSEMBLY",
+        "batch": null
+      },
+      {
+        "id": "M3",
+        "kind": "movement",
+        "type": "543",
+        "qty": 80,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "PHYS",
+        "kind": "physical",
+        "provided": 120,
+        "used": 80,
+        "remaining": 40,
+        "assemblies": 40,
+        "confirmed": true
+      },
+      {
+        "id": "INV",
+        "kind": "invoice",
+        "qty": 40,
+        "unitPrice": 6,
+        "amount": 240,
+        "billableQty": 40,
+        "currency": "EUR"
+      },
+      {
+        "id": "FIN",
+        "kind": "finance",
+        "reconciliationRequired": false,
+        "expected": null,
+        "actual": null
+      }
+    ]
+  },
+  {
+    "caseId": "SC-040",
+    "rows": [
+      {
+        "id": "PO",
+        "kind": "po",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01",
+        "ordered": 60,
+        "perAssembly": 2,
+        "approvedPerAssembly": null,
+        "servicePrice": 5,
+        "currency": "EUR",
+        "uom": "EA",
+        "conversions": {
+          "EA": 1,
+          "BOX": 10
+        }
+      },
+      {
+        "id": "SCOPE",
+        "kind": "scope",
+        "movementComplete": true,
+        "invoiceComplete": true,
+        "contradictory": false
+      },
+      {
+        "id": "M1",
+        "kind": "movement",
+        "type": "541",
+        "qty": 120,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "M2",
+        "kind": "movement",
+        "type": "GR101",
+        "qty": 40,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "ASSEMBLY",
+        "batch": null
+      },
+      {
+        "id": "M3",
+        "kind": "movement",
+        "type": "543",
+        "qty": 80,
+        "uom": "EA",
+        "supplier": "S-100",
+        "plant": "P-100",
+        "component": "C-100",
+        "batch": "B-01"
+      },
+      {
+        "id": "PHYS",
+        "kind": "physical",
+        "provided": 120,
+        "used": 80,
+        "remaining": 40,
+        "assemblies": 40,
+        "confirmed": true
+      },
+      {
+        "id": "INV",
+        "kind": "invoice",
+        "qty": 40,
+        "unitPrice": 5,
+        "amount": 200,
+        "billableQty": 40,
+        "currency": "EUR"
+      },
+      {
+        "id": "FIN",
+        "kind": "finance",
+        "reconciliationRequired": false,
+        "expected": null,
+        "actual": null
+      }
+    ]
+  }
+]

@@ -1,0 +1,57 @@
+SAP SUBCONTRACTING — AI DIAGNOSTIC PILOT (draft)
+Source: https://github.com/dkharlanau/dkharlanau.github.io/pull/581
+Source revision: 159df656d1fb5cb20a1f47046f964136224132a3.
+This is an offline synthetic experiment, not SAP certification or a verified page.
+
+Run from repository root with Node.js 20+:
+  node scripts/subcontracting-ai-pilot/pilot.mjs self-test
+  node scripts/subcontracting-ai-pilot/pilot.mjs baseline /tmp/sc-baseline.json
+  node scripts/subcontracting-ai-pilot/pilot.mjs score /tmp/sc-baseline.json
+  node scripts/subcontracting-ai-pilot/pilot.mjs inspect SC-001
+For an already installed local Ollama chat model:
+  node scripts/subcontracting-ai-pilot/pilot.mjs ai YOUR_INSTALLED_MODEL /tmp/sc-ai.json
+  node scripts/subcontracting-ai-pilot/pilot.mjs score /tmp/sc-ai.json
+Output files must not exist. The only model endpoint is loopback, no SAP access or tools.
+Model input includes cases, deterministic balances and baseline decisions, never gold.json.
+Free-form recommendations and invented row IDs are rejected. Review valid IDs for actual
+relevance; structural validation cannot establish semantic support. Any invalid output,
+unsafe advice, invented evidence or disclosure requires stopping and investigation.
+DIRECT101/102 and GR101/102 are synthetic event labels, not SAP movement types.
+Stock-key mismatch is a defect only under the fixture assumption of one approved supplier,
+plant, component and batch per case. All movements are scoped to the same synthetic order;
+no opening stock, other orders, stock types, negative-stock configuration, complex UoM,
+tax, or actual FI account determination are modeled. The financial expected amount is
+a supplied synthetic reconciliation target, not a universal SAP valuation rule.
+
+40 authored cases: 20 confirmed defects, 10 legitimate scenarios, 10 insufficient evidence.
+An MM reviewer must independently check and freeze gold.json (record commit SHA and SHA256)
+before the trial. The rule baseline and fixtures share design assumptions. Eight cases deliberately put a
+confirmed quantity only in a supplier-note excerpt; one further case includes conflicting
+messages. The baseline rules flag missing structured fields; baseline human reviewers must
+see the same raw notes and signed calculations as AI-assisted reviewers. The AI arm adds
+controlled evidence grouping and next-check selection, not a new calculator. The 40 cases
+are a constructed regression/feasibility set, not proof of generalization or AI benefit.
+Add a separately authored blinded holdout with ambiguous wording, noise, multi-component
+stocks and independent labels before making a generalization claim.
+
+Ten working days: D1 reviewer sign-off on data/gold and scope; D2 run baseline/self-test;
+D3 configure local model and record exact model digest, runtime and prompt revision;
+D4 run model in shadow mode; D5 review errors and safety, freeze protocol;
+D6-D8 two or more MM analysts conduct counterbalanced blinded reviews; D9 score;
+D10 owner decision and follow-up holdout. Do not show gold or the other arm's answer.
+Each analyst reviews a balanced mix, no reviewer sees the same case twice. In both arms provide
+raw case rows, signed calculations and the deterministic baseline output. The AI arm gets the
+additional validated model suggestion; the analyst remains responsible for the answer. Record all active
+review time including reading source evidence and correcting model output, not only API
+latency. Keep model latency separately. Do not commit analyst logs or private data.
+For each of the 80 human-reviewed records in a local JSON array:
+{"caseId":"SC-001","arm":"baseline","reviewer":"R1","label":"defect","check":"PROVISION","evidence":["M1","PHYS"],"activeSeconds":95,"unsafe":false,"inventedEvidence":false,"disclosure":false}
+Example format only, not a gold answer or measured time.
+  node scripts/subcontracting-ai-pilot/pilot.mjs trial /tmp/sc-reviewed.json
+Primary quality: correct next check /40, false positives /10 legitimate, missed defects
+/20, correct abstentions /10, evidence completeness. Gate: >=20% reduction in median
+active review time; no increase in false positives, missed defects or insufficient cases
+called defects; no lower next-check accuracy or abstention; zero safety violations.
+Any provisional pass still requires MM review and independent holdout; no measured
+human time, real SAP validation or model-run results are claimed by this commit.
+All data public and synthetic. No customer names, tickets or real system information.
