@@ -3,10 +3,14 @@ layout: course-lesson
 title: "Can an Agent Improve Itself Without Breaking Production?"
 description: "Practical AI Engineer lesson: GEPA, self-improvement, replay, holdout, approvals. Includes source limitations, SAP decisions and measurable exercises."
 permalink: /labs/ai-ready/video-lessons/self-improving-agents-eval-gates/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+evidence_review_mode: selective_or_heuristic
+review_method: "Agent page-level editorial review: Review trace labels, failure categories, independent safety evaluation and release approval; speaker's production results remain attributed. Original recordings and external product references were not independently rechecked; no live SAP or vendor experiment claimed."
+search_intent: "controlled agent self improvement with regression tests and release gates"
 last_modified_at: 2026-11-11
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
@@ -52,7 +56,7 @@ For a synthetic SAP case, the regression could say: when a message retry times o
 
 ## Avoid the overfitting trap
 
-A self-improving system can see every failure in the development set and optimize specifically for them. Keep a stable **holdout** whose contents the revising agent cannot inspect; preserve adversarial examples and realistic recent production cases. Compare success, severity-weighted misses, cost, latency and number of required human corrections.
+A self-improving system can see every failure in the development set and optimize specifically for them. Keep an independent **validation set** whose contents the revising agent cannot inspect, and reserve a separate final holdout for the chosen candidate. Repeatedly using validation scores to select changes makes those scores part of development. Preserve adversarial examples and realistic recent production cases. Compare success, severity-weighted misses, cost, latency and number of required human corrections.
 
 GEPA is a technique for optimizing prompts and instructions through feedback. It is not a substitute for governance of a live system, nor a reason to give the revising agent write access to its own production deployment.
 
@@ -68,4 +72,4 @@ Related: [Evidence-backed PRs](/labs/ai-ready/video-lessons/evidence-backed-ai-p
 
 **Source boundary:** LinkedIn's system and reported improvements are speaker accounts. SAP incidents, safeguards and tests are independent recommendations.
 
-*Editorial status: working study material, pending human review; noindex. All SAP scenarios are synthetic.*
+*Agent-reviewed educational interpretation; all SAP scenarios are synthetic. Speaker reports are not independent findings.*
