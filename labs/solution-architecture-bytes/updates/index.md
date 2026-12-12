@@ -5,6 +5,7 @@ description: "Follow case revisions, inspect product and evidence boundaries, re
 permalink: /labs/solution-architecture-bytes/updates/
 author: "Dzmitryi Kharlanau"
 content_model: landing_page
+primary_topic: documentation-engineering
 status: reviewed
 verified: true
 robots: index,follow
@@ -19,6 +20,34 @@ tags: [solution-architecture, evidence, knowledge-maintenance]
 hide_global_cta: true
 structured_data:
   type: TechArticle
+# ai-discovery-managed:start
+primary_topic: "documentation-engineering"
+ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--updates.json"
+semantic_links:
+  - type: "parent_context"
+    title: "Solution Architecture Bytes — SAP S/4HANA design studies"
+    url: "/labs/solution-architecture-bytes/"
+  - type: "related_topic"
+    title: "SAP solution design navigator — choose an implementation approach"
+    url: "/labs/solution-architecture-bytes/solution-navigator/"
+  - type: "parent_context"
+    title: "SAP and AI learning labs"
+    url: "/labs/"
+  - type: "related_topic"
+    title: "Business AI glossary"
+    url: "/labs/business-ai/glossary/"
+  - type: "related_topic"
+    title: "20 enterprise solution architecture patterns for SAP projects"
+    url: "/labs/solution-architecture-bytes/patterns/"
+  - type: "related_topic"
+    title: "SAP and enterprise architecture: practical task catalog"
+    url: "/labs/solution-architecture-bytes/tasks/"
+source_links:
+  - title: "Solution Architecture Bytes Source Baseline"
+    url: "https://github.com/dkharlanau/dkharlanau.github.io/tree/a716bb5e5cebf7967a4293ea4fbc58ae6a7bf183/labs/solution-architecture-bytes"
+  - title: "Syntax for GitHub's Form Schema"
+    url: "https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-githubs-form-schema"
+# ai-discovery-managed:end
 ---
 # A useful case needs a traceable history
 

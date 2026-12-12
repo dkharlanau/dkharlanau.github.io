@@ -3,6 +3,12 @@ updated_at: "2026-12-12"
 policy: "Explicit relations are curated business/architecture links. Generated similarity links are only fallback navigation."
 
 routes:
+  /labs/solution-architecture-bytes/updates/:
+    - type: parent_context
+      to: /labs/solution-architecture-bytes/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/solution-navigator/
+
   /labs/solution-architecture-bytes/maintenance-parts-receipt/:
     - type: parent_context
       to: /labs/solution-architecture-bytes/
