@@ -3,10 +3,14 @@ layout: course-lesson
 title: "Your PR Says Tests Passed. Show the Evidence."
 description: "How to keep AI-generated pull requests reviewable: source provenance, exact commit tested, trace evidence and falsifiable claims."
 permalink: /labs/ai-ready/video-lessons/evidence-backed-ai-prs/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+evidence_review_mode: selective_or_heuristic
+review_method: "Agent page-level editorial review: Review exact-SHA evidence, stale tests and deterministic migration checks; vendor tools not benchmarked. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
+search_intent: "verify AI generated pull request claims with exact commit evidence"
 last_modified_at: 2026-11-17
 hide_global_cta: true
 tags: [ai, pull-requests, github, testing, evidence, provenance, video-learning]
@@ -97,4 +101,4 @@ Classify each claim **supported**, **contradicted**, **not tested**, or **unknow
 
 **Related:** [Evals and Reliability](/labs/ai-ready/evals-reliability/) · [Build and Operate](/labs/ai-ready/build-operate/) · [Coding Agents Playbook](/labs/ai-ready/coding-agents/).
 
-*Evidence boundary: Tracetoon and Relate features are described by the presenters and public project summaries; they are not independently benchmarked here. The evidence ledger and SAP file example are original, synthetic exercises. Human review is pending.*
+*Evidence boundary: Tracetoon and Relate features are described by the presenters and public project summaries; they are not independently benchmarked here. The evidence ledger and SAP file example are original, synthetic exercises. The educational design was agent-reviewed; the recording was not independently rechecked.*
