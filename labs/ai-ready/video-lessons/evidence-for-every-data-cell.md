@@ -3,10 +3,14 @@ layout: course-lesson
 title: "One Changed Cell, One Defensible Decision"
 description: "Practical AI Engineer lesson on data quality, evidence per change, audit, human approval. Source-based insights, SAP decisions and an exercise."
 permalink: /labs/ai-ready/video-lessons/evidence-for-every-data-cell/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+evidence_review_mode: selective_or_heuristic
+review_method: "Agent page-level editorial review: Review distinction between detection, recommendation and execution and synthetic review ledger; reported productivity is not a general result. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
+search_intent: "audit evidence for individual SAP master data changes"
 last_modified_at: 2026-11-11
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
@@ -86,4 +90,4 @@ Related: [Data Quality Atlas](/atlas/data-quality/) · [Reusable Data Procedures
 
 **Source boundary:** Nori Agentic's production description and time savings are speaker-reported. The SAP workbook design is synthetic.
 
-*Editorial status: working study material, pending human review; noindex. All SAP scenarios are synthetic.*
+*Agent-reviewed educational interpretation; all SAP scenarios are synthetic. Speaker reports are not independent findings.*
