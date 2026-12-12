@@ -3,10 +3,14 @@ layout: course-lesson
 title: "Your Subagents Are a Distributed System. Act Like It."
 description: "A practical introduction to partial failures, unknown outcomes, stale evidence and SAFE handoffs for multi-agent SAP operations."
 permalink: /labs/ai-ready/video-lessons/safe-multi-agent-handoffs/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+evidence_review_mode: selective_or_heuristic
+review_method: "Agent page-level editorial review: Review unknown write outcomes, reconciliation, typed handoff and shared fanout budget; not a consistency guarantee. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
+search_intent: "safe multi agent handoffs idempotency and SAP replication recovery"
 last_modified_at: 2026-11-11
 hide_global_cta: true
 tags: [ai, agents, distributed-systems, consistency, idempotency, sap, video-learning]
@@ -102,4 +106,4 @@ Now run four fixtures: normal processing, missing source data, lost reply, and d
 
 **Related:** [Agent Architecture](/labs/ai-ready/agent-architecture/) · [Standard Agents](/labs/ai-ready/standard-agents/) · [ERP Agent Gateway](/labs/business-ai/erp-agent-gateway/).
 
-*Evidence boundary: SAFE is the speaker's proposal. SAP examples are synthetic and must not be interpreted as release-independent transaction semantics. Human review is pending.*
+*Evidence boundary: SAFE is the speaker's proposal. SAP examples are synthetic and must not be interpreted as release-independent transaction semantics. The educational design was agent-reviewed; the original recording was not independently rechecked.*
