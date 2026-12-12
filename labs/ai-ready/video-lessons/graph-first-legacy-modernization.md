@@ -3,10 +3,14 @@ layout: course-lesson
 title: "AI Can Translate Code. Can It Preserve the Whole Business Process?"
 description: "Practical AI Engineer lesson about legacy modernization, graph lineage, parity testing, applied to synthetic SAP decisions and reproducible evaluation."
 permalink: /labs/ai-ready/video-lessons/graph-first-legacy-modernization/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+evidence_review_mode: selective_or_heuristic
+review_method: "Agent page-level editorial review: Review business parity and dependency evidence beyond code symbols; vendor scale and duration remain reported claims. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
+search_intent: "legacy modernization business parity testing and dependency graphs"
 last_modified_at: 2026-11-11
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
@@ -93,4 +97,4 @@ Related: [SAP Enterprise](/labs/enterprise-context/) · [Graph Engineering](/lab
 
 **Source boundary:** Mapping scale, duration and vendor workflow are reported by the presenters. The SAP migration example is synthetic and not a certification of process parity.
 
-*Editorial status: working study material, pending human review; noindex. All SAP scenarios are synthetic.*
+*Agent-reviewed educational interpretation; all SAP scenarios are synthetic. Speaker reports are not independent findings.*
