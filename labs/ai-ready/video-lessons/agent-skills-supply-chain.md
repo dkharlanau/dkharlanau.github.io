@@ -3,10 +3,14 @@ layout: course-lesson
 title: "A Skill File Is Not a Security Review"
 description: "How to assess agent skills as software dependencies: transitive code, network behavior, sandboxes and runtime evidence."
 permalink: /labs/ai-ready/video-lessons/agent-skills-supply-chain/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+evidence_review_mode: selective_or_heuristic
+review_method: "Agent page-level editorial review: Review dependency closure, isolation, mock-data test and egress controls; reported investigations remain speaker-attributed. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
+search_intent: "assess AI agent skills as software supply chain dependencies"
 last_modified_at: 2026-11-11
 hide_global_cta: true
 tags: [ai, skills, supply-chain, security, prompt-injection, sandbox, video-learning]
@@ -87,4 +91,4 @@ Then build a short review record: intended purpose, expected commands, observed 
 
 **Related:** [Security and Governance](/labs/ai-ready/security-governance/) · [Coding Agents Playbook](/labs/ai-ready/coding-agents/) · [Standard Agents](/labs/ai-ready/standard-agents/).
 
-*Evidence boundary: the reported investigations belong to the speaker. This page does not independently validate his sample counts or individual malicious packages. The SAP skill and policy are synthetic. Human review is pending.*
+*Evidence boundary: the reported investigations belong to the speaker. This page does not independently validate his sample counts or individual malicious packages. The SAP skill and policy are synthetic. The educational design was agent-reviewed; the recording was not independently rechecked.*
