@@ -3,10 +3,14 @@ layout: course-lesson
 title: "Fix Retrieval Before Buying a Smarter Model"
 description: "Improve retrieval before upgrading models: evidence quality, multimodal search, source freshness and SAP RAG evaluation."
 permalink: /labs/ai-ready/video-lessons/retrieval-before-model-upgrade/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+evidence_review_mode: selective_or_heuristic
+review_method: "Agent page-level editorial review: Review retrieval routing, freshness and evidence versus reasoning failure; vendor accuracy claim is not a general result. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
+search_intent: "diagnose retrieval failures before upgrading enterprise language models"
 last_modified_at: 2026-11-17
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
@@ -20,7 +24,7 @@ career_skills: [ai-retrieval, ai-evaluation, ai-data-governance]
 
 An AI agent answers a question about a supplier contract. It produces a reasonable answer, but quotes conditions from **last year's version**. A larger model may make the answer sound better without finding the right document.
 
-In [Better Search Took This AI Agent From 36% to 98% Accuracy](https://www.youtube.com/watch?v=3Ad73Onx3Aw), Aamir Shakir (Mixedbread) argues that retrieval is often the bottleneck. He reports a customer's improvement from 36% to 98% after a change to its retrieval stack. This is a **speaker-reported vendor/customer result**, not a benchmark you should expect on SAP content.
+In [Better Search Took This AI Agent From 36% to 98% Accuracy](https://www.youtube.com/watch?v=3Ad73Onx3Aw), Aamir Shakir (Mixedbread) argues that retrieval is often the bottleneck. He attributes a reported customer improvement to a change in its retrieval stack. This is a **speaker-reported vendor/customer result**, not a benchmark you should expect on SAP content.
 
 ## A retrieval pipeline loses information at each boundary
 
@@ -84,4 +88,4 @@ Related: [Data and RAG](/labs/ai-ready/data-rag/) · [Retrieval Benchmark](/labs
 
 **Source boundary:** The headline improvement and retrieval architecture are speaker claims; all SAP examples and test targets are illustrative.
 
-*Editorial status: working study material, pending human review; noindex. All SAP scenarios are synthetic.*
+*Agent-reviewed educational interpretation; all SAP scenarios are synthetic. Speaker reports are not independent findings.*
