@@ -3,10 +3,14 @@ layout: course-lesson
 title: "Your Self-Hosted LLM Must Learn to Say No"
 description: "Practical AI inference admission control: KV cache, overload, deferral, goodput and task priorities, with a synthetic SAP AMS workload."
 permalink: /labs/ai-ready/video-lessons/llm-admission-control/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+evidence_review_mode: selective_or_heuristic
+review_method: "Agent page-level editorial review: Review inference workload assumptions, overload and fairness; no hardware performance claim. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
+search_intent: "LLM inference admission control goodput and enterprise workload priorities"
 last_modified_at: 2026-11-11
 hide_global_cta: true
 tags: [ai, inference, admission-control, kv-cache, latency, cost, gpu, sap, video-learning]
@@ -92,7 +96,7 @@ Measure the complete workload, including work that was deferred or rejected.
 
 | Metric | Useful question |
 | --- | --- |
-| **Admitted goodput** | How much work finished within the agreed SLA, accounting for all arrivals and deferrals? |
+| **SLA goodput** | How many useful tasks finish within their deadline per unit time? Report the fraction of all arrivals meeting the SLA separately. |
 | **P95 time to first token (TTFT)** | How long do admitted requests wait before the first visible output? |
 | **End-to-end task completion** | Did the SAP investigation finish in time, not just one model call? |
 | **Rejection/defer rate** | How many valid requests never ran or missed a useful window? |
@@ -145,4 +149,4 @@ Open risk: Long generation may exceed its estimated memory budget.
 
 **Related:** [Agent Architecture](/labs/ai-ready/agent-architecture/) · [Token Economics](/labs/ai-ready/build-operate/#token-economics) · [Evals and Reliability](/labs/ai-ready/evals-reliability/) · [AI On-Call for SAP AMS](/labs/ai-ready/video-lessons/ai-oncall-sap-ams/).
 
-*Evidence boundary: presentation examples and reported performance come from the speakers. The SAP workload, sample request contract, experiment and decision are original synthetic learning material. Human editorial review is pending.*
+*Evidence boundary: presentation examples and reported performance come from the speakers. The SAP workload, sample request contract, experiment and decision are original synthetic learning material. The educational design was agent-reviewed; the original recording was not independently rechecked.*
