@@ -3,10 +3,14 @@ layout: course-lesson
 title: "Give Your On-Call an AI Teammate, Not a Production Password"
 description: "A practical SAP AMS autonomy ladder inspired by Meta's on-call AI design: investigate, propose and execute only narrow low-risk tasks."
 permalink: /labs/ai-ready/video-lessons/ai-oncall-sap-ams/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+evidence_review_mode: selective_or_heuristic
+review_method: "Agent page-level editorial review: Review autonomy tiers, authorization, evidence ownership and synthetic BP incident; no production performance claim. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
+search_intent: "design a read-only SAP AMS on-call AI assistant"
 last_modified_at: 2026-11-17
 hide_global_cta: true
 tags: [ai, operations, sap, ams, incident, autonomy, evaluation, video-learning]
@@ -81,4 +85,4 @@ Test a read-only assistant against a fixed manual checklist. Require the agent t
 
 **Related:** [SAP Agent Architecture](/labs/ai-ready/agent-architecture/) · [Agent with Approval](/labs/ai-ready/labs/agent-approval/) · [Safe Multi-Agent Handoffs](/labs/ai-ready/video-lessons/safe-multi-agent-handoffs/).
 
-*Evidence boundary: the Meta speakers describe design principles and a ladder of autonomy. SAP cases and proposed evaluation are synthetic. This page is unreviewed study material.*
+*Evidence boundary: the Meta speakers describe design principles and a ladder of autonomy. SAP cases and proposed evaluation are synthetic. The educational design was agent-reviewed; the original recording was not independently rechecked.*
