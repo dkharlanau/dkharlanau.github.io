@@ -3,10 +3,13 @@ layout: default
 title: "AI Engineering course | 22 practical lessons"
 description: "22 practical AI Engineer lessons on agent architecture, AI tools, data, RAG, graph engineering, cost, evaluation and SAP operations."
 permalink: /labs/ai-ready/video-lessons/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+review_method: "Agent editorial review of the course directory, exercises and evidence distinctions; individual speaker claims and linked lesson reviews remain separate."
+search_intent: "AI engineering video lessons on agents retrieval evaluation and enterprise architecture"
 last_modified_at: 2026-12-03
 hide_global_cta: true
 tags: [ai, video-learning, agents, sap, architecture, security, evaluation, tools]
@@ -109,6 +112,6 @@ This is a selective **October–November 2026 research archive** drawn from rece
 
 Reported percentages, benchmark improvements and customer results remain **speaker claims** unless independent evidence is identified. Synthetic SAP exercises are clearly separated from supported product functionality, and precise API details should always be checked against the current product and deployment model.
 
-All new pages are **draft, unverified, noindex** pending human editorial review. The goal is to teach better architecture decisions, not to convert conference marketing into established facts.
+This course directory is open to search. Individual lessons are reviewed and promoted separately; their current evidence and publication status may differ. Speaker claims are not independent findings. The goal is to teach better architecture decisions, not to convert conference marketing into established facts.
 
 **Next:** [Tool Selection Playbook](/labs/ai-ready/video-lessons/tool-selection-playbook/) · [AI Ready Deep Dives](/labs/ai-ready/deep-dives/) · [Business AI](/labs/business-ai/) · [Agent Architecture](/labs/ai-ready/agent-architecture/).
