@@ -78,6 +78,14 @@ ROUTE_ENTITY = {
     "/labs/enterprise-context/transportation-management/integrations/": "sap-tm",
 }
 
+# Stable fallback for reviewed course lessons, including newly added lessons.
+COURSE_ROUTE_ENTITY = {
+    "/labs/ai-ready/engineering-course/": "ai-architecture",
+    "/labs/ai-ready/video-lessons/": "ai-architecture",
+    "/labs/industrial-ai/": "sap-production",
+    "/labs/solution-architecture-bytes/": "sap-architecture-decisions",
+}
+
 TAG_ENTITY = {
     "sap-s4hana": "sap-s4hana",
     "s4hana": "sap-s4hana",
@@ -574,7 +582,10 @@ def main() -> int:
         source_lookup[route] = (path, text, fm, raw, body)
         if route == "/" or not is_public_reviewed(fm) or not is_knowledge_route(route):
             continue
+        # Course ownership applies only after the reviewed/verified/indexable gate.
         primary = fm.get("primary_topic") or ROUTE_ENTITY.get(route)
+        if not primary:
+            primary = next((entity for prefix, entity in COURSE_ROUTE_ENTITY.items() if route.startswith(prefix)), None)
         # Only enforce entity metadata on public Lab pages and pages that already opt in.
         if not primary:
             continue
