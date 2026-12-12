@@ -29,6 +29,7 @@ related:
   <p class="eyebrow">SAP Section</p>
   <h1>SAP concepts with enough context to diagnose, not enough false certainty to mislead.</h1>
   <p class="lead">This section is for practical SAP support and configuration explanations. It avoids release-specific certainty unless a claim has been verified against public vendor documentation.</p>
+  <p>Start with the business process and its integration points, not an isolated configuration setting. SAP Learning’s <a href="https://learning.sap.com/courses/exploring-end-to-end-business-processes-in-sap/mapping-sap-solutions-to-the-business-processes-of-the-bike-company_c0bb34e5-c78e-4629-a112-a4abfb252642">Mapping SAP Solutions to Business Processes</a> explains these cross-functional dependencies. Use that context to identify the affected process, master data and system boundary, then check the documentation for your installed edition and release.</p>
 </section>
 
 <section class="section">
@@ -93,6 +94,11 @@ related:
       <h2>SAP Pricing Condition Technique</h2>
       <p>How SAP assembles a sales price from conditions, and why the chain breaks more often than individual settings.</p>
       <span class="link-arrow">Read SAP page</span>
+    </a>
+    <a class="atlas-card" href="/atlas/sap/sap-collections-management/">
+      <h2>SAP S/4HANA Collections Management</h2>
+      <p>Review candidate: follow receivables from billing to cash, compare dunning, disputes and credit, and design a collection operating model.</p>
+      <span class="link-arrow">Read architecture guide</span>
     </a>
     <a class="atlas-card" href="/atlas/sap/sap-account-determination-diagnostics/">
       <h2>SAP Account Determination Diagnostics</h2>
