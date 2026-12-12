@@ -16,7 +16,6 @@ canonical_url: https://dkharlanau.github.io/blog/why-green-interfaces-still-prod
 status: reviewed
 verified: true
 last_modified_at: 2026-12-12
-primary_topic: sap-integration
 search_intent: "Why is an SAP order missing when the interface reports success?"
 last_reviewed: 2026-12-03
 robots: index,follow
@@ -33,8 +32,28 @@ reading_sections:
   - {label: "Example: observability for order to cash", id: "example-observability-for-order-to-cash"}
   - {label: "Example: observability for supplier distribution", id: "example-observability-for-supplier-distribution"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+related:
+  - /skill-hub/problem-solving-operations/delta-cutoff-control-working-skill/
+  - /skill-hub/problem-solving-operations/data-reconciliation-working-skill/
+source_links:
+  - title: "End-to-end integration monitoring"
+    url: https://help.sap.com/docs/sap-btp-guidance-framework/integration-architecture-guide/end-to-end-integration-monitoring
+  - title: "Business process monitoring in SAP Cloud ALM"
+    url: https://help.sap.com/docs/cloud-alm/applicationhelp/business-process-monitoring
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "sap-integration"
+ai_sidecar: "/ai/pages/blog--why-green-interfaces-still-produce-broken-business-processes.json"
+semantic_links:
+  - type: "related_topic"
+    title: "Why a delta load can miss a late commit"
+    url: "/skill-hub/problem-solving-operations/delta-cutoff-control-working-skill/"
+  - type: "related_topic"
+    title: "SAP migration reconciliation when row counts match"
+    url: "/skill-hub/problem-solving-operations/data-reconciliation-working-skill/"
+# ai-discovery-managed:end
 ---
-
 In this example, three days after a customer placed an order, the warehouse still had no picking request. The commerce platform had received an HTTP 200, SAP had created the sales order, and the delivery event had reached the broker. The warehouse rejected the unit of measure. Its error queue was outside the sales team’s monitoring.
 
 To find where this order stopped, take its external reference and trace it to the SAP document, the event and the warehouse acknowledgement. Decide which warehouse record should exist by which time. That gives the team a reconciliation check it can run on tomorrow’s orders.

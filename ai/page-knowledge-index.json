@@ -8,7 +8,7 @@ sitemap: false
   "type": "KnowledgePageCatalog",
   "updated_at": {{ site.time | date_to_xmlschema | jsonify }},
   "items": [
-    {% assign knowledge_pages = site.pages | where_exp: "item", "item.ai_sidecar" | sort: "url" %}
+    {% assign knowledge_pages = site.pages | concat: site.blog | where_exp: "item", "item.ai_sidecar" | sort: "url" %}
     {% for item in knowledge_pages %}
     {
       "url": {{ item.url | absolute_url | jsonify }},

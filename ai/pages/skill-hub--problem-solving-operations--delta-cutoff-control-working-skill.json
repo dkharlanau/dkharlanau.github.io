@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/delta-cutoff-control-working-skill/#knowledge",
+  "url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/delta-cutoff-control-working-skill/",
+  "title": "Why a delta load can miss a late commit",
+  "description": "Trace a row that falls between two successful delta loads. Test a timestamp watermark, handle a late commit and decide when a replay is safe.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-12",
+    "last_modified_at": "2026-12-12",
+    "evidence_review_mode": "agent_source_review",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-12",
+    "last_reviewed_at": "2026-12-12",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-12"
+  },
+  "search": {
+    "intent": "Why can an incremental load miss a committed row even with adjacent timestamp windows?",
+    "canonical": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/delta-cutoff-control-working-skill/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "sap-integration",
+    "id": "https://dkharlanau.github.io/entities/#sap-integration",
+    "name": "SAP Integration Architecture",
+    "type": "Thing",
+    "description": "APIs, IDocs, events, middleware and operational integration patterns around SAP landscapes.",
+    "same_as": []
+  },
+  "mentions": [],
+  "tags": [],
+  "relationships": [
+    {
+      "type": "related_topic",
+      "title": "SAP migration reconciliation when row counts match",
+      "url": "/skill-hub/problem-solving-operations/data-reconciliation-working-skill/"
+    },
+    {
+      "type": "related_topic",
+      "title": "SAP cutover checks before reopening an interface",
+      "url": "/skill-hub/problem-solving-operations/cutover-hypercare-control-working-skill/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "PostgreSQL transaction isolation and Read Committed visibility",
+      "url": "https://www.postgresql.org/docs/current/transaction-iso.html"
+    },
+    {
+      "title": "PostgreSQL date and time functions, including CURRENT_TIMESTAMP",
+      "url": "https://www.postgresql.org/docs/current/functions-datetime.html"
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

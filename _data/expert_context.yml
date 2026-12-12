@@ -2085,11 +2085,11 @@ entries:
     - insufficient operational visibility
     service_url: /atlas/diagnostics/
     evidence_urls:
+    - /skill-hub/problem-solving-operations/delta-cutoff-control-working-skill/
+    - /skill-hub/problem-solving-operations/data-reconciliation-working-skill/
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/concepts/sap-transformation-recovery-framework/
-    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident

@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/cutover-hypercare-control-working-skill/#knowledge",
+  "url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/cutover-hypercare-control-working-skill/",
+  "title": "SAP cutover checks before reopening an interface",
+  "description": "Decide when to reopen an SAP interface after a customer load. Compare a missing run with a passing one, then check the first order through hypercare.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-12",
+    "last_modified_at": "2026-12-12",
+    "evidence_review_mode": "agent_source_review",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-12",
+    "last_reviewed_at": "2026-12-12",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-12"
+  },
+  "search": {
+    "intent": "When can an SAP interface reopen after a migration cutover?",
+    "canonical": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/cutover-hypercare-control-working-skill/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "sap-data-migration",
+    "id": "https://dkharlanau.github.io/entities/#sap-data-migration",
+    "name": "SAP Data Migration",
+    "type": "Thing",
+    "description": "Migration planning, data quality, bulk loading and reconciliation across SAP systems.",
+    "same_as": []
+  },
+  "mentions": [],
+  "tags": [],
+  "relationships": [
+    {
+      "type": "related_topic",
+      "title": "Why a delta load can miss a late commit",
+      "url": "/skill-hub/problem-solving-operations/delta-cutoff-control-working-skill/"
+    },
+    {
+      "type": "related_topic",
+      "title": "SAP migration reconciliation when row counts match",
+      "url": "/skill-hub/problem-solving-operations/data-reconciliation-working-skill/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Customer checkpoint, dependencies and approvals",
+      "url": "https://github.com/dkharlanau/cutover-graph/blob/10d5036f9b5d5f6ab41224ba82506741ece81fb5/examples/checkpoint-cutover.json"
+    },
+    {
+      "title": "Synthetic reconciliation run and observation time",
+      "url": "https://github.com/dkharlanau/cutover-graph/blob/10d5036f9b5d5f6ab41224ba82506741ece81fb5/examples/external-evidence/passed-reconciliation.json"
+    },
+    {
+      "title": "Cutover Graph rehearsal and expected results",
+      "url": "https://github.com/dkharlanau/cutover-graph#rehearse-the-customer-cutover"
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

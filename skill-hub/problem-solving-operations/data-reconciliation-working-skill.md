@@ -15,7 +15,6 @@ sitemap: true
 search_intent: "How do I reconcile an SAP customer migration when the row counts match?"
 structured_data:
   type: TechArticle
-primary_topic: sap-data-migration
 teaches: "Check key coverage and separate a population gap from a value mismatch."
 related:
   - /skill-hub/problem-solving-operations/delta-cutoff-control-working-skill/
@@ -25,8 +24,19 @@ source_links:
     url: https://github.com/dkharlanau/reconciliation-as-code/tree/94d1d095a3072edb758214a32467a85d03bafcbd/examples/customer-migration
   - title: "Reconciliation as Code specification"
     url: https://github.com/dkharlanau/reconciliation-as-code/blob/94d1d095a3072edb758214a32467a85d03bafcbd/docs/specification.md
+inline_provenance: true
+# ai-discovery-managed:start
+primary_topic: "sap-data-migration"
+ai_sidecar: "/ai/pages/skill-hub--problem-solving-operations--data-reconciliation-working-skill.json"
+semantic_links:
+  - type: "related_topic"
+    title: "Why a delta load can miss a late commit"
+    url: "/skill-hub/problem-solving-operations/delta-cutoff-control-working-skill/"
+  - type: "related_topic"
+    title: "SAP cutover checks before reopening an interface"
+    url: "/skill-hub/problem-solving-operations/cutover-hypercare-control-working-skill/"
+# ai-discovery-managed:end
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>

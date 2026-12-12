@@ -706,3 +706,27 @@ def test_undated_glossary_entry_does_not_claim_the_build_time_as_publication():
     article = next(node for node in nodes if "TechArticle" in _node_types(node))
     assert article["dateModified"]
     assert "datePublished" not in article
+
+
+def test_published_reading_lists_match_their_catalog_and_evidence():
+    site = _require_site()
+    catalog = json.loads((site / "ai/page-knowledge-index.json").read_text(encoding="utf-8"))
+    root = "/skill-hub/problem-solving-operations/"
+    paths = {root + slug + "-working-skill/" for slug in (
+        "data-reconciliation", "delta-cutoff-control", "cutover-hypercare-control"
+    )}
+    paths.add("/blog/why-green-interfaces-still-produce-broken-business-processes/")
+    records = {urlparse(row["url"]).path: row for row in catalog["items"]}
+    for path in paths:
+        row = records[path]
+        route = Path(path.strip("/")) / "index.html"
+        content = (site / route).read_text(encoding="utf-8")
+        sidecar = json.loads((site / urlparse(row["sidecar"]).path.lstrip("/")).read_text(encoding="utf-8"))
+        article = next(n for n in _jsonld_blocks(content, route) if n.get("@id") == row["url"] + "#article")
+        assert row["url"] == sidecar["search"]["canonical"] == article["url"]
+        assert row["sidecar"] == article["subjectOf"]["contentUrl"]
+        assert sidecar["sources"]
+        assert [s["url"] for s in sidecar["sources"]] == [s["url"] for s in article["citation"]]
+        assert all(s["url"] in content for s in sidecar["sources"])
+        assert len(sidecar["relationships"]) == 2
+        assert all(rel["url"] in paths and rel["url"] != path for rel in sidecar["relationships"])

@@ -15,7 +15,6 @@ sitemap: true
 search_intent: "When can an SAP interface reopen after a migration cutover?"
 structured_data:
   type: TechArticle
-primary_topic: sap-data-migration
 teaches: "Verify the run behind a checkpoint and define a business test for reopening."
 related:
   - /skill-hub/problem-solving-operations/delta-cutoff-control-working-skill/
@@ -27,8 +26,19 @@ source_links:
     url: https://github.com/dkharlanau/cutover-graph/blob/10d5036f9b5d5f6ab41224ba82506741ece81fb5/examples/external-evidence/passed-reconciliation.json
   - title: "Cutover Graph rehearsal and expected results"
     url: https://github.com/dkharlanau/cutover-graph#rehearse-the-customer-cutover
+inline_provenance: true
+# ai-discovery-managed:start
+primary_topic: "sap-data-migration"
+ai_sidecar: "/ai/pages/skill-hub--problem-solving-operations--cutover-hypercare-control-working-skill.json"
+semantic_links:
+  - type: "related_topic"
+    title: "Why a delta load can miss a late commit"
+    url: "/skill-hub/problem-solving-operations/delta-cutoff-control-working-skill/"
+  - type: "related_topic"
+    title: "SAP migration reconciliation when row counts match"
+    url: "/skill-hub/problem-solving-operations/data-reconciliation-working-skill/"
+# ai-discovery-managed:end
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>

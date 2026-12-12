@@ -4268,7 +4268,10 @@
         "integration",
         "sap-architecture"
       ],
-      "related_urls": [],
+      "related_urls": [
+        "/skill-hub/problem-solving-operations/delta-cutoff-control-working-skill/",
+        "/skill-hub/problem-solving-operations/data-reconciliation-working-skill/"
+      ],
       "permalink": "/blog/why-green-interfaces-still-produce-broken-business-processes/",
       "status": "reviewed",
       "verified": true,

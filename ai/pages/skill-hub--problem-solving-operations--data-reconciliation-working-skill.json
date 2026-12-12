@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/data-reconciliation-working-skill/#knowledge",
+  "url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/data-reconciliation-working-skill/",
+  "title": "SAP migration reconciliation when row counts match",
+  "description": "Compare customer keys, credit limits and totals in an SAP migration. Reproduce a three-row load with one missing customer and one unexpected target record.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-12",
+    "last_modified_at": "2026-12-12",
+    "evidence_review_mode": "agent_source_review",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-12",
+    "last_reviewed_at": "2026-12-12",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-12"
+  },
+  "search": {
+    "intent": "How do I reconcile an SAP customer migration when the row counts match?",
+    "canonical": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/data-reconciliation-working-skill/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "sap-data-migration",
+    "id": "https://dkharlanau.github.io/entities/#sap-data-migration",
+    "name": "SAP Data Migration",
+    "type": "Thing",
+    "description": "Migration planning, data quality, bulk loading and reconciliation across SAP systems.",
+    "same_as": []
+  },
+  "mentions": [],
+  "tags": [],
+  "relationships": [
+    {
+      "type": "related_topic",
+      "title": "Why a delta load can miss a late commit",
+      "url": "/skill-hub/problem-solving-operations/delta-cutoff-control-working-skill/"
+    },
+    {
+      "type": "related_topic",
+      "title": "SAP cutover checks before reopening an interface",
+      "url": "/skill-hub/problem-solving-operations/cutover-hypercare-control-working-skill/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Customer migration extracts and YAML controls",
+      "url": "https://github.com/dkharlanau/reconciliation-as-code/tree/94d1d095a3072edb758214a32467a85d03bafcbd/examples/customer-migration"
+    },
+    {
+      "title": "Reconciliation as Code specification",
+      "url": "https://github.com/dkharlanau/reconciliation-as-code/blob/94d1d095a3072edb758214a32467a85d03bafcbd/docs/specification.md"
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

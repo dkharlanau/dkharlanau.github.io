@@ -161,7 +161,15 @@ def main() -> int:
     original_links = base.build_semantic_links
 
     def build_semantic_links(records: list[dict]) -> dict[str, list[dict]]:
-        generated = original_links(records)
+        # A reviewed reading list already orders the next checks. Keep these
+        # essays out of the topic-similarity pool used to connect Lab lessons.
+        reading_lists = {
+            record["route"]: page_meta[record["route"]]["related"]
+            for record in records
+            if record["route"].startswith(("/skill-hub/", "/blog/"))
+            and page_meta[record["route"]].get("related")
+        }
+        generated = original_links([record for record in records if record["route"] not in reading_lists])
         titles = {record["route"]: record["title"] for record in records}
         output: dict[str, list[dict]] = {}
         for record in records:
@@ -169,6 +177,8 @@ def main() -> int:
             selected: list[dict] = []
             seen_targets: set[str] = set()
             explicit = curated_relations.get(route, []) or []
+            if not explicit and route in reading_lists:
+                explicit = [{"type": "related_topic", "to": url} for url in reading_lists[route]]
             for relation in explicit:
                 if not isinstance(relation, dict):
                     raise RuntimeError(f"{route}: semantic relation must be a mapping")
@@ -208,6 +218,13 @@ def main() -> int:
     def sidecar_payload(record, relations, sources, readiness, entities):
         payload = original_payload(record, relations, sources, readiness, entities)
         fm = page_meta.get(record["route"], {})
+        if record["route"].startswith(("/skill-hub/", "/blog/")):
+            # Editorial citations already live in front matter and in the article.
+            # Reuse them without creating duplicate managed YAML keys.
+            if not sources and fm.get("source_links"):
+                payload["sources"] = fm["source_links"]
+            if fm.get("review_method"):
+                payload["publication"]["evidence_review_mode"] = fm["review_method"]
         payload["title"] = fm.get("seo_title") or payload["title"]
         publication = payload.setdefault("publication", {})
         publication["date_published"] = base.iso(fm.get("date_published") or fm.get("date") or fm.get("published"))

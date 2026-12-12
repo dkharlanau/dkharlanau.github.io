@@ -15,7 +15,6 @@ sitemap: true
 search_intent: "Why can an incremental load miss a committed row even with adjacent timestamp windows?"
 structured_data:
   type: TechArticle
-primary_topic: sap-integration
 teaches: "Separate event time from commit visibility and choose a replay boundary."
 related:
   - /skill-hub/problem-solving-operations/data-reconciliation-working-skill/
@@ -25,8 +24,19 @@ source_links:
     url: https://www.postgresql.org/docs/current/transaction-iso.html
   - title: "PostgreSQL date and time functions, including CURRENT_TIMESTAMP"
     url: https://www.postgresql.org/docs/current/functions-datetime.html
+inline_provenance: true
+# ai-discovery-managed:start
+primary_topic: "sap-integration"
+ai_sidecar: "/ai/pages/skill-hub--problem-solving-operations--delta-cutoff-control-working-skill.json"
+semantic_links:
+  - type: "related_topic"
+    title: "SAP migration reconciliation when row counts match"
+    url: "/skill-hub/problem-solving-operations/data-reconciliation-working-skill/"
+  - type: "related_topic"
+    title: "SAP cutover checks before reopening an interface"
+    url: "/skill-hub/problem-solving-operations/cutover-hypercare-control-working-skill/"
+# ai-discovery-managed:end
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>

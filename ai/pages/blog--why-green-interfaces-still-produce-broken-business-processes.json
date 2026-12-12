@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/blog/why-green-interfaces-still-produce-broken-business-processes/#knowledge",
+  "url": "https://dkharlanau.github.io/blog/why-green-interfaces-still-produce-broken-business-processes/",
+  "title": "When a green SAP interface hides a missing order",
+  "description": "Trace a document from sender to receiver to see why a green interface can hide a failed business process. Define reconciliation checks and ownership.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-03",
+    "last_modified_at": "2026-12-12",
+    "evidence_review_mode": null,
+    "publication_wave": null,
+    "date_published": "2026-07-17",
+    "content_updated_at": "2026-12-12",
+    "last_reviewed_at": "2026-12-03",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-12"
+  },
+  "search": {
+    "intent": "Why is an SAP order missing when the interface reports success?",
+    "canonical": "https://dkharlanau.github.io/blog/why-green-interfaces-still-produce-broken-business-processes/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "sap-integration",
+    "id": "https://dkharlanau.github.io/entities/#sap-integration",
+    "name": "SAP Integration Architecture",
+    "type": "Thing",
+    "description": "APIs, IDocs, events, middleware and operational integration patterns around SAP landscapes.",
+    "same_as": []
+  },
+  "mentions": [],
+  "tags": [
+    "integration",
+    "sap-architecture",
+    "sap-integration-architecture"
+  ],
+  "relationships": [
+    {
+      "type": "related_topic",
+      "title": "Why a delta load can miss a late commit",
+      "url": "/skill-hub/problem-solving-operations/delta-cutoff-control-working-skill/"
+    },
+    {
+      "type": "related_topic",
+      "title": "SAP migration reconciliation when row counts match",
+      "url": "/skill-hub/problem-solving-operations/data-reconciliation-working-skill/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "End-to-end integration monitoring",
+      "url": "https://help.sap.com/docs/sap-btp-guidance-framework/integration-architecture-guide/end-to-end-integration-monitoring"
+    },
+    {
+      "title": "Business process monitoring in SAP Cloud ALM",
+      "url": "https://help.sap.com/docs/cloud-alm/applicationhelp/business-process-monitoring"
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

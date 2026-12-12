@@ -23,27 +23,14 @@ CANONICAL_MODIFIED = (
 )
 
 AUGMENTATION_TEMPLATE = r'''{% comment %}
-Knowledge relationship augmentation for canonical WebPage/CollectionPage nodes only.
-Article and TechArticle relations already belong to the primary structured-data dispatcher,
-so this include deliberately does not emit a second fragment for #article identities.
+Append relationship properties inside the canonical page node. ProfilePage already
+supplies its own about and relatedLink properties in the parent template.
 {% endcomment %}
-
-{% assign graph_url = page.url | absolute_url %}
+{% if page.url != '/' %}
 {% assign graph_entities = site.data.knowledge_entities.entities | default: empty %}
 {% assign graph_primary_key = page.primary_topic | default: page.primary_entity %}
 {% assign graph_primary = graph_entities[graph_primary_key] %}
-{% assign graph_emit = false %}
-{% if page.url != '/' %}
-{% if include.page_type == 'WebPage' or include.page_type == 'CollectionPage' or include.page_type == 'ProfilePage' %}
-  {% if graph_primary or page.entity_mentions or page.ai_sidecar or page.source_links or page.semantic_links %}{% assign graph_emit = true %}{% endif %}
-{% endif %}
-{% endif %}
-
-{% if graph_emit %}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@id": "{{ graph_url }}#webpage"{% if graph_primary %},
+{% if graph_primary and include.page_type != 'ProfilePage' %},
   "about": {"@id": "{{ graph_primary.id | absolute_url }}"}{% endif %}{% if page.entity_mentions and page.entity_mentions.size > 0 %},
   "mentions": [
     {% for entity_key in page.entity_mentions %}
@@ -54,10 +41,8 @@ so this include deliberately does not emit a second fragment for #article identi
   "subjectOf": {"@type":"DataDownload","contentUrl":"{{ page.ai_sidecar | absolute_url }}","encodingFormat":"application/json"}{% endif %}{% if page.source_links and page.source_links.size > 0 %},
   "citation": [
     {% for source in page.source_links %}{"@type":{{ source.schema_type | default: 'WebPage' | jsonify }},"name":{{ source.title | default: source.url | jsonify }},"url":{{ source.url | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}
-  ]{% endif %}{% if page.semantic_links and page.semantic_links.size > 0 %},
+  ]{% endif %}{% if page.semantic_links and page.semantic_links.size > 0 and include.page_type != 'ProfilePage' %},
   "relatedLink": [{% for relation in page.semantic_links %}{{ relation.url | absolute_url | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}]{% endif %}
-}
-</script>
 {% endif %}
 '''
 
@@ -222,6 +207,8 @@ def validate_invariants(contents: dict[Path, str]) -> list[str]:
     for forbidden in ('"@type": "Person"', '"@type": "WebSite"', '"dateModified"', '"headline"', '#article'):
         if forbidden in augmentation_exec:
             errors.append(f"sitewide graph must not redefine Article/core node property {forbidden}")
+    if "<script" in augmentation_exec or "#webpage" in augmentation_exec:
+        errors.append("sitewide graph must append fields inside the existing page node")
     if "include.page_type" not in augmentation_exec or "page_type=page_type" not in structured:
         errors.append("sitewide graph must use the dispatcher's resolved page type")
     return errors
