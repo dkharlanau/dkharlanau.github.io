@@ -52,3 +52,15 @@ export function inspectPortraitFrames() {
   }
   return issues;
 }
+
+// Full-height PNGs of long course notes can stall Chromium. The layout audit
+// still examines the entire document before we capture these diagnostics.
+export function screenshotPlan(path, documentHeight, viewportHeight) {
+  if (documentHeight <= 16000) return [{ path, fullPage: true, top: 0 }];
+  const last = Math.max(0, documentHeight - viewportHeight);
+  return [
+    { path, fullPage: false, top: 0 },
+    { path: path.replace(/\.png$/, '-middle.png'), fullPage: false, top: Math.floor(last / 2) },
+    { path: path.replace(/\.png$/, '-end.png'), fullPage: false, top: last },
+  ];
+}
