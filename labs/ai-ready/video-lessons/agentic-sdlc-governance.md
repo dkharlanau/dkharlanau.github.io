@@ -3,10 +3,14 @@ layout: default
 title: "From AI Coding to an Agentic SDLC: Who Owns the Release?"
 description: "A practical architecture and leadership lesson on scaling coding agents through specifications, evidence, controls and delivery ownership."
 permalink: /labs/ai-ready/video-lessons/agentic-sdlc-governance/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+evidence_review_mode: selective_or_heuristic
+review_method: "Agent page-level editorial review: Review release ownership, review queue, change contract and business outcome metrics; original design, not a vendor implementation claim. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
+search_intent: "govern agentic software delivery and release ownership"
 last_modified_at: 2026-11-11
 hide_global_cta: true
 tags: [ai, sdlc, software-factory, governance, release, leadership]
@@ -98,4 +102,4 @@ Produce a **two-week correction plan**: freeze broad refactors, define a small c
 
 **Related:** [Evidence-Backed PRs](/labs/ai-ready/video-lessons/evidence-backed-ai-prs/) · [Build and Operate](/labs/ai-ready/build-operate/) · [Agent Skills Supply Chain](/labs/ai-ready/video-lessons/agent-skills-supply-chain/).
 
-*Editorial status: draft/noindex. All implementation contracts and SAP examples are synthetic.*
+*Agent-reviewed educational design; all implementation contracts and SAP examples are synthetic.*
