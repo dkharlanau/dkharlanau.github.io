@@ -3,10 +3,14 @@ layout: course-lesson
 title: "Stop Exposing Every API Method as an Agent Tool"
 description: "Practical AI Engineer lesson on MCP design, code mode, tool composition, sandboxes. Source-based insights, SAP decisions and an exercise."
 permalink: /labs/ai-ready/video-lessons/work-oriented-mcp-and-code-mode/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+evidence_review_mode: selective_or_heuristic
+review_method: "Agent page-level editorial review: Review task-oriented interfaces, sandbox isolation and deterministic composition; SAP interfaces are hypothetical. Original recordings and external product references were not independently rechecked; no live SAP or vendor experiment claimed."
+search_intent: "design task oriented MCP tools and code mode for enterprise agents"
 last_modified_at: 2026-11-11
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
@@ -79,4 +83,4 @@ Related: [Tools and MCP](/labs/ai-ready/tools-mcp/) · [Agent with Approval](/la
 
 **Source boundary:** Tool redesign and sandbox benefits are speaker-reported. SAP tools and interface names above are synthetic architecture sketches.
 
-*Editorial status: working study material, pending human review; noindex. All SAP scenarios are synthetic.*
+*Agent-reviewed educational interpretation; all SAP scenarios are synthetic. Speaker reports are not independent findings.*
