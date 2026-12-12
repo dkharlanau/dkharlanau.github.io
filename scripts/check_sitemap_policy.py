@@ -283,6 +283,24 @@ def main() -> int:
     for url in sorted(missing_from_sitemap):
         all_issues.append(f"{url}: verified Atlas page missing from sitemap")
 
+    # The course source inventory and the actual rendered sitemap must agree.
+    # Use the shared source policy rather than reinterpreting frontmatter.
+    if __package__:
+        from .search_discoverability_inventory import build_records, course_search_issues, public_course_records
+    else:
+        from search_discoverability_inventory import build_records, course_search_issues, public_course_records
+
+    records = build_records(repo_dir)
+    courses = public_course_records(records)
+    all_issues.extend(course_search_issues(records))
+    for record in courses:
+        url = BASE_URL + record.route
+        if url not in urls:
+            all_issues.append(f"{url}: public course page missing from sitemap")
+        if built_html_path(site_dir, record.route) is None:
+            all_issues.append(f"{url}: public course HTML missing from build")
+    print(f"Public course coverage: {sum(BASE_URL + r.route in urls for r in courses)}/{len(courses)} source routes in sitemap")
+
     if all_issues:
         print(f"Sitemap policy check failed: {len(all_issues)} issue(s)")
         for issue in all_issues[:50]:
