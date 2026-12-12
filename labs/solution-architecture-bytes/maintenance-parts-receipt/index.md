@@ -155,7 +155,7 @@ The example deliberately separates physical truth, integration knowledge and ERP
 {% capture receipt_trace %}
 | Situation | What is known | Permitted next action in the proposed design |
 |---|---|---|
-| `R-17` accepted in EAM; ERP call has not started | Physical quantity is 20 pieces; no ERP outcome has been claimed. | Validate reference data, authority and the target posting contract, then submit the operation once. |
+| `R-17` accepted in EAM; ERP call has not started | EAM records 20 pieces; no ERP outcome has been claimed. | Validate reference data, authority and the target posting contract, then submit the operation once. |
 | ERP commits; the reply is lost | Integration status is **unknown**. The target may already contain the result. | Use a proven receiver lookup or idempotency contract. Hold another write if the result cannot be established. |
 | The operator resends `R-17` | Same source identity and immutable content. | Return the established outcome or continue reconciliation. A new transport message must not become a new receiving decision. |
 | Correction `C-18` arrives while `R-17` is unresolved | The desired accepted total is now 17; the original ERP outcome is still unknown. | Resolve the predecessor. Do not assume that posting minus three against an unknown base will produce the right result. |
