@@ -3,10 +3,13 @@ layout: default
 title: "When a button lies — Your first virtual factory station"
 description: "Set up a small Python laboratory, investigate signal bounce, compare detection rules and prepare a first ESP32 station."
 permalink: /labs/industrial-ai/local-lab/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+review_method: "Agent editorial review of the signal model and reproduction of eight assertions from the inline Python fixture; physical board and SAP integration remain untested."
+search_intent: "ESP32 button debounce and synthetic factory station event counting"
 last_modified_at: 2026-12-05
 hide_global_cta: true
 tags: [esp32, signal-processing, manufacturing]
