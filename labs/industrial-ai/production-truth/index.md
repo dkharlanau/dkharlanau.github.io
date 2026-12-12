@@ -3,10 +3,13 @@ layout: default
 title: "Who owns the production truth? — From Sensor to Enterprise"
 description: "A worked manufacturing case about observations, business confirmations, duplicates and evidence, with a runnable Python exercise."
 permalink: /labs/industrial-ai/production-truth/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+review_method: "Agent page-level editorial review and local reproduction of all five inline Python assertions; synthetic exercise only, no hardware or SAP product behavior tested."
+search_intent: "reconcile manufacturing sensor observations execution records and ERP confirmations"
 last_modified_at: 2026-12-05
 hide_global_cta: true
 tags: [manufacturing, integration, reconciliation]
