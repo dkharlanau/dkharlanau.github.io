@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-12-11",
-    "last_modified_at": "2026-12-11",
+    "last_modified_at": "2026-12-12",
     "evidence_review_mode": null,
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-11",
+    "content_updated_at": "2026-12-12",
     "last_reviewed_at": "2026-12-11",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-11"
+    "significant_lastmod": "2026-12-12"
   },
   "search": {
     "intent": "How to prove SAP migration completeness and business correctness before cutover",

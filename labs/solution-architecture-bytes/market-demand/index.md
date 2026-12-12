@@ -9,7 +9,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-11
+last_modified_at: 2026-12-12
 last_reviewed: 2026-12-11
 review_method: "Agent review of original public procurement pages, RFP and dated vendor or partner project reports; no independent performance verification."
 search_intent: "Current enterprise SAP architecture project demand real RFP requirements and implementation examples"
@@ -19,18 +19,6 @@ tags: [enterprise-architecture, sap-s4hana, solution-design, integration]
 hide_global_cta: true
 structured_data:
   type: TechArticle
-primary_topic: "sap-s4hana"
-ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--market-demand.json"
-semantic_links:
-  - type: parent_context
-    title: "Solution Architecture Bytes"
-    url: "/labs/solution-architecture-bytes/"
-  - type: related_topic
-    title: "Enterprise architecture tasks"
-    url: "/labs/solution-architecture-bytes/tasks/"
-  - type: related_topic
-    title: "Enterprise solution patterns"
-    url: "/labs/solution-architecture-bytes/patterns/"
 # ai-discovery-managed:start
 primary_topic: "sap-s4hana"
 ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--market-demand.json"
@@ -57,11 +45,18 @@ semantic_links:
     url: "/labs/enterprise-context/finance-logistics/"
 # ai-discovery-managed:end
 ---
-# Market demand: what companies are trying to solve
+# Enterprise architecture market demand — public RFPs and real projects
+{: #market-demand-what-companies-are-trying-to-solve}
 
 I want this library to follow actual enterprise work, not just technology announcements. A tender can tell me what a buyer requires. A customer story can show that someone chose an implementation route. A community question can reveal a gap, but not necessarily a funded project.
 
 The nine signals below were reviewed on 11 December 2026. They are a small selected sample, not a statistically representative market survey. I distinguish the source's claims from my proposed architectures. Project reports by vendors and partners are not independent audits.
+
+## What can a buyer’s requirement prove?
+
+Read [MD-008](#md-008) twice. On the first pass, copy the requirement for a repeatable migration. On the second, try to find evidence that a supplier actually achieved it. The procurement requirement alone cannot answer that second question.
+
+My proposed test is to run the same historical batch twice, then correct one source row and run it again. Reconcile the unchanged population and the single correction separately. That is how I would turn the request into an [acceptance test](/labs/solution-architecture-bytes/migration-reconciliation/). It is my interpretation, with no claim about the buyer’s implementation.
 
 ## What to cover first
 

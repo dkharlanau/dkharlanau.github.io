@@ -9,7 +9,8 @@ robots: index,follow
 sitemap: true
 last_reviewed: 2026-12-10
 evidence_review_mode: owner_review_and_agent_sample
-last_modified_at: 2026-12-01
+last_modified_at: 2026-12-12
+study_course: engineering
 hide_global_cta: true
 tags: [ai, engineering, learning, agents, evals]
 career_impact: mapped
@@ -43,7 +44,20 @@ semantic_links:
 ---
 [AI Ready](/labs/ai-ready/) / [AI Engineering Course](/labs/ai-ready/engineering-course/)
 
-# Phase 2 — Connected systems
+# AI Engineering 04–06 — Connected Systems
+{: #phase-2--connected-systems}
+
+## Where did the second clause disappear?
+
+Run `python3 evidence_coverage.py` from the [offline exercise pack](/assets/downloads/ai-engineering-offline.zip). For M1, trace <code>MISSING@2#2</code> through <code>required</code>, <code>ranked</code> and <code>packed</code>. You have budget for one change. Would you retrieve more chunks or give the prompt more space?
+
+<details>
+<summary>Compare three runs with the same hit count</summary>
+<p>All three queries get a hit in every run. With one result and 40 words, M1 gets the first clause only. More space cannot recover the missing clause. With three results and zero words, retrieval finds all the required evidence for all three queries. None reaches the prompt. More retrieval cannot help there either.</p>
+<p>With three results and 40 words, all three evidence sets survive packing. This is a small synthetic coverage check. It says nothing about whether the answer respects the second clause.</p>
+</details>
+
+**Your test.** Reduce the 40-word budget until the first complete set breaks. Record the query, the lost evidence ID and the smallest budget that restores it. I want those three facts in a regression report before I discuss embeddings. Next, [replay observations out of order](/labs/ai-ready/engineering-course/reliable-systems/) and check whether your application preserves evidence it already had.
 
 ## 4. Context engineering and RAG — the right document is not enough
 

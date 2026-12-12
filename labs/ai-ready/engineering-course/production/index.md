@@ -9,7 +9,8 @@ robots: index,follow
 sitemap: true
 last_reviewed: 2026-12-10
 evidence_review_mode: owner_review_and_agent_sample
-last_modified_at: 2026-12-01
+last_modified_at: 2026-12-12
+study_course: engineering
 hide_global_cta: true
 tags: [ai, engineering, learning, agents, evals]
 career_impact: mapped
@@ -43,7 +44,20 @@ semantic_links:
 ---
 [AI Ready](/labs/ai-ready/) / [AI Engineering Course](/labs/ai-ready/engineering-course/)
 
-# Phase 4 — Production and architecture
+# AI Engineering 10–12 — Production and Capstone
+{: #phase-4--production-and-architecture}
+
+## Can the finding survive a rejected model response?
+
+Run `python3 responses_integration.py` from the [offline exercise pack](/assets/downloads/ai-engineering-offline.zip). Compare <code>correct</code>, <code>wrong_evidence</code> and <code>http_503</code>. Choose which field you would count in a migration exception report and which you would use to page the service owner.
+
+<details>
+<summary>Check the two decisions for BP 100</summary>
+<p>In all three fixtures the application already has the two values and can establish <code>MISMATCH</code>. With wrong evidence, a parseable <code>CANDIDATE</code> still earns <code>REJECTED</code>. A 503 also leaves the business finding intact. I would count the partner once for a given comparison run. The failed attempts belong in the service log.</p>
+<p>Now move the outage one step earlier. If the target read failed, the application could no longer prove the mismatch. The same red indicator on a dashboard could mean either a missing explanation or a missing fact.</p>
+</details>
+
+**Your test.** Write two independent release checks. Reject any proposal with a foreign evidence ID. Reject any mismatch without both authorized values for the agreed comparison point. Explain which check would catch [the missing read in Foundations](../foundations/).
 
 ## 10. LLMOps and observability
 

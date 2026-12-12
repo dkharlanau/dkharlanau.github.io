@@ -418,6 +418,20 @@
           "url_path": "/skill-hub/sap-ams/change-impact-analysis-working-skill/"
         },
         {
+          "title": "Where should an SAP extension make a decision?",
+          "canonical_url": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/extensions-and-automation/",
+          "content_type": "skill-hub",
+          "verification_status": "reviewed",
+          "url_path": "/skill-hub/sap-architecture-course/extensions-and-automation/"
+        },
+        {
+          "title": "Can I retry an SAP order after a timeout?",
+          "canonical_url": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/integration/",
+          "content_type": "skill-hub",
+          "verification_status": "reviewed",
+          "url_path": "/skill-hub/sap-architecture-course/integration/"
+        },
+        {
           "title": "Interface Requirement Analysis Working Skill",
           "canonical_url": "https://dkharlanau.github.io/skill-hub/systems-analysis/interface-requirement-analysis-working-skill/",
           "content_type": "skill-hub",
@@ -1046,6 +1060,34 @@
           "content_type": "skill-hub",
           "verification_status": "reviewed",
           "url_path": "/skill-hub/dama-dmbok/data-lineage-working-skill/"
+        },
+        {
+          "title": "Would you release this SAP order portal?",
+          "canonical_url": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/architecture-room/",
+          "content_type": "skill-hub",
+          "verification_status": "reviewed",
+          "url_path": "/skill-hub/sap-architecture-course/architecture-room/"
+        },
+        {
+          "title": "Which credit balance can the portal show?",
+          "canonical_url": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/data-and-intelligence/",
+          "content_type": "skill-hub",
+          "verification_status": "reviewed",
+          "url_path": "/skill-hub/sap-architecture-course/data-and-intelligence/"
+        },
+        {
+          "title": "How do you recover an order without releasing it?",
+          "canonical_url": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/operations-security-resilience/",
+          "content_type": "skill-hub",
+          "verification_status": "reviewed",
+          "url_path": "/skill-hub/sap-architecture-course/operations-security-resilience/"
+        },
+        {
+          "title": "Who can promise the last EUR 30,000?",
+          "canonical_url": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/system-mindset/",
+          "content_type": "skill-hub",
+          "verification_status": "reviewed",
+          "url_path": "/skill-hub/sap-architecture-course/system-mindset/"
         }
       ],
       "practice_routes": [

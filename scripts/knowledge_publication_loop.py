@@ -166,7 +166,7 @@ def main() -> int:
         reading_lists = {
             record["route"]: page_meta[record["route"]]["related"]
             for record in records
-            if record["route"].startswith(("/skill-hub/", "/blog/"))
+            if record["route"].startswith(("/skill-hub/", "/blog/", "/labs/"))
             and page_meta[record["route"]].get("related")
         }
         generated = original_links([record for record in records if record["route"] not in reading_lists])
@@ -218,7 +218,7 @@ def main() -> int:
     def sidecar_payload(record, relations, sources, readiness, entities):
         payload = original_payload(record, relations, sources, readiness, entities)
         fm = page_meta.get(record["route"], {})
-        if record["route"].startswith(("/skill-hub/", "/blog/")):
+        if record["route"].startswith(("/skill-hub/", "/blog/")) or fm.get("related"):
             # Editorial citations already live in front matter and in the article.
             # Reuse them without creating duplicate managed YAML keys.
             if not sources and fm.get("source_links"):

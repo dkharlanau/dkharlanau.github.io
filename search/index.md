@@ -6,7 +6,7 @@ permalink: /search/
 sitemap: false
 content_model: landing_page
 robots: "noindex,follow"
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-12
 hide_global_cta: true
 hide_site_share: true
 ---
@@ -73,6 +73,7 @@ hide_site_share: true
           "title": {{ page.title | strip_html | normalize_whitespace | jsonify }},
           "url": {{ page_path | relative_url | jsonify }},
           "description": {{ page.description | default: page.summary | default: page.excerpt | strip_html | normalize_whitespace | truncate: 200 | jsonify }},
+          {% if page.verified and page.search_intent %}"intent": {{ page.search_intent | strip_html | normalize_whitespace | jsonify }},{% endif %}
           {% assign expertise = page.expertise | default: empty_tags %}
           {% for group in page.expertise_groups %}{% assign expertise = expertise | concat: group.tags %}{% endfor %}
           {% if expertise.size > 0 %}"expertise": {{ expertise | uniq | jsonify }},{% endif %}
@@ -106,12 +107,17 @@ hide_site_share: true
 
   function score(item, terms) {
     if (!terms.length) return 0;
-    const title = item.title.toLowerCase();
+    const title = (item.title || '').toLowerCase();
+    // Keep partial labels such as S/4 searchable, but prefer architect over architecture.
+    const titleWords = new Set(title.split(/[^\p{L}\p{N}]+/u));
+    const intent = (item.intent || '').toLowerCase();
     const description = (item.description || '').toLowerCase();
     const tags = (item.expertise || []).map(tag => tag.toLowerCase());
     const exactTag = tags.includes(terms.join(' '));
     return terms.reduce((total, term) => {
+      if (titleWords.has(term)) return total + 5;
       if (title.includes(term)) return total + 3;
+      if (intent.includes(term)) return total + 1;
       if (description.includes(term)) return total + 1;
       return total;
     }, exactTag ? 4 * terms.length : 0);

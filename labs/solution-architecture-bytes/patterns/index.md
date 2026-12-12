@@ -9,7 +9,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-11
+last_modified_at: 2026-12-12
 last_reviewed: 2026-12-11
 review_method: "Agent editorial review of design heuristics against SAP extensibility, ISA-M, Azure and AWS pattern references; implementation examples are synthetic."
 search_intent: "SAP enterprise architecture solution patterns when to use and avoid implementation trade-offs"
@@ -19,18 +19,6 @@ tags: [solution-architecture, sap-s4hana, integration-patterns, clean-core, reli
 hide_global_cta: true
 structured_data:
   type: TechArticle
-primary_topic: "sap-s4hana"
-ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--patterns.json"
-semantic_links:
-  - type: parent_context
-    title: "Solution Architecture Bytes"
-    url: "/labs/solution-architecture-bytes/"
-  - type: related_topic
-    title: "Enterprise architecture tasks"
-    url: "/labs/solution-architecture-bytes/tasks/"
-  - type: related_topic
-    title: "SAP enterprise integration patterns"
-    url: "/labs/enterprise-context/integrations/"
 # ai-discovery-managed:start
 primary_topic: "sap-s4hana"
 ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--patterns.json"
@@ -55,13 +43,20 @@ semantic_links:
     url: "/labs/enterprise-context/finance-logistics/"
 # ai-discovery-managed:end
 ---
-# 20 architecture patterns worth having at hand
+# 20 enterprise solution architecture patterns for SAP projects
+{: #20-architecture-patterns-worth-having-at-hand}
 
 A pattern is a reusable response to a recurring problem. A product is one way to implement it. This distinction matters: CAP is not a solution to unreliable delivery by itself, and an event broker does not tell us which system owns an order.
 
 I use the following pattern vocabulary to prepare design discussions. Some entries are established architecture patterns; others are practical decision heuristics that I have grouped around enterprise work. The IDs are local to this catalog, not SAP identifiers or official pattern names.
 
 Start with the [business task catalog](/labs/solution-architecture-bytes/tasks/) when the customer describes a requirement. This page focuses on system-level decisions, not ABAP class design; for programming-level patterns, see the [SAP Development Pattern Library](/atlas/sap/development-patterns/).
+
+## Which pattern protects the last EUR 30,000?
+
+Use [idempotent intake](#p07) on a EUR 20,000 order. Send the request twice under the same identity. One commitment is correct. Now send two valid orders under different identities against EUR 30,000 of remaining credit. Both pass the duplicate check.
+
+I would ask which record both transactions have to change. A version check on each order protects two unrelated records. A conditional update on shared capacity can detect the collision if every writer participates and the losing writer reevaluates the rule. That is where [optimistic concurrency](#p09) and [data ownership](#p14) meet. Try the [two-channel credit experiment](/labs/solution-architecture-bytes/credit-capacity/) before choosing a mechanism.
 
 ## Choosing before implementing
 

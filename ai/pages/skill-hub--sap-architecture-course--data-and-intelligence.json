@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/data-and-intelligence/#knowledge",
+  "url": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/data-and-intelligence/",
+  "title": "Which credit balance can the portal show?",
+  "description": "Build a credit balance contract for an SAP portal. Trace payer, credit segment, time and missing evidence before a dashboard or an AI assistant explains a hold.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-12",
+    "last_modified_at": "2026-12-12",
+    "evidence_review_mode": "agent_source_review",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-12",
+    "last_reviewed_at": "2026-12-12",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-12"
+  },
+  "search": {
+    "intent": "Which SAP credit exposure, segment and timestamp should a portal display?",
+    "canonical": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/data-and-intelligence/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "sap-credit-management",
+    "id": "https://dkharlanau.github.io/entities/#sap-credit-management",
+    "name": "SAP Credit Management",
+    "type": "Thing",
+    "description": "Credit exposure, checks, decisions and sales-order integration in SAP S/4HANA.",
+    "same_as": []
+  },
+  "mentions": [],
+  "tags": [],
+  "relationships": [
+    {
+      "type": "related_topic",
+      "title": "Can I retry an SAP order after a timeout?",
+      "url": "/skill-hub/sap-architecture-course/integration/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Where should an SAP extension make a decision?",
+      "url": "/skill-hub/sap-architecture-course/extensions-and-automation/"
+    },
+    {
+      "type": "related_topic",
+      "title": "SAP credit management: who owns the available credit?",
+      "url": "/labs/solution-architecture-bytes/credit-capacity/"
+    },
+    {
+      "type": "related_topic",
+      "title": "AI Engineering 01–03 — Foundations",
+      "url": "/labs/ai-ready/engineering-course/foundations/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SAP KBA 3484173 on main segment checks",
+      "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3484173"
+    },
+    {
+      "title": "SAP KBA 3042870 on exposure after segment reassignment",
+      "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3042870"
+    },
+    {
+      "title": "PostgreSQL documentation on transaction isolation and snapshots",
+      "url": "https://www.postgresql.org/docs/current/transaction-iso.html"
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

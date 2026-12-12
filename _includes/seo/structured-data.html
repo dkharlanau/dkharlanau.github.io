@@ -296,6 +296,13 @@ Rules:
 
 {% comment %} Article / TechArticle. The canonical page carries navigation and the work carries its sources. {% endcomment %}
 {% if page_type == 'Article' or page_type == 'TechArticle' %}
+{% assign study_course = site.data.study_courses[page.study_course] %}
+{% if study_course %}
+  {% assign course_url = study_course.path | absolute_url %}
+  {% if page.url == study_course.path %}
+    {% include seo/study-course.html %}
+  {% endif %}
+{% endif %}
 {% assign article_headline = page_title %}
 {% if page.layout == 'blog' %}
   {% assign article_headline = page.title | default: page_title | strip_html | normalize_whitespace %}
@@ -354,12 +361,26 @@ Rules:
     {
       "@type": "WebSite",
       "@id": "{{ site_home }}#website"
-    }{% if article_section_url != '' %},
+    }{% if study_course and page.url != study_course.path %},
+    {"@id": "{{ course_url }}#course"}{% elsif article_section_url != '' %},
     {
       "@type": "CollectionPage",
       "@id": "{{ article_section_url }}#webpage"
     }{% endif %}
   ],
+  {% if study_course %}
+    {% if page.url == study_course.path %}
+  "mainEntity": {"@id": "{{ course_url }}#course"},
+    {% else %}
+  "learningResourceType": "Lesson",
+      {% for lesson in study_course.lessons %}
+        {% assign lesson_path = study_course.path | append: lesson | append: '/' %}
+        {% if page.url == lesson_path %}
+  "position": {{ forloop.index }},
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  {% endif %}
   {% if article_section_name %}"articleSection": {{ article_section_name | replace: '-', ' ' | jsonify }},{% endif %}
   {% if article_published_test != article_published %}"datePublished": "{{ article_published | date_to_xmlschema }}",{% endif %}
   {% if article_modified_test != article_modified %}"dateModified": "{{ article_modified | date_to_xmlschema }}",{% endif %}

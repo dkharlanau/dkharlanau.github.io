@@ -4,7 +4,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(18rem, .85fr);
   gap: clamp(2rem, 5vw, 5rem);
-  align-items: end;
+  align-items: center;
   padding-top: clamp(4.5rem, 9vw, 8rem);
   padding-bottom: clamp(4rem, 8vw, 7rem);
 }
@@ -54,7 +54,7 @@ body.site .architect-course-hero__signal h2 { color: #fff !important; }
 
 .course-bite { width: min(var(--ea-reading), 100%); margin-inline: auto; }
 .course-bite > header { margin-bottom: clamp(3rem, 7vw, 5rem); }
-.course-bite > header h1 { max-width: 12ch; }
+.course-bite > header h1 { max-width: 21ch; text-wrap: balance; }
 .course-bite > header .lead { margin-top: 1.35rem; }
 .course-bite > section { margin-top: clamp(3rem, 6vw, 5rem); }
 .course-bite > section > h2 { margin-bottom: 1.25rem; font-size: clamp(1.85rem, 3.4vw, 3rem); }
@@ -80,4 +80,15 @@ body.site .architect-course-hero__signal h2 { color: #fff !important; }
   .course-visual { width: min(var(--ea-content), calc(100% - 3rem)); }
   .course-diagram__node { min-height: auto; border-right: 0; border-bottom: 1px solid var(--ea-line-strong); }
   .course-diagram__node:last-child { border-bottom: 0; }
+}
+
+.course-bite details > summary { cursor: pointer; font-weight: 700; }
+.course-bite details[open] > summary, .course-bite__checkpoint + p { margin-block: 1rem; }
+.course-bite__artifact details { margin-top: 1rem; }
+.course-bite__artifact pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.architect-course-hero .atlas-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: 1.5rem;
 }

@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/solution-architecture-bytes/credit-capacity/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/credit-capacity/",
+  "title": "SAP credit management: who owns the available credit?",
+  "description": "Design credit control across SAP and sales channels, trace FSCM settings and exposure, and test why two valid checks can exceed one limit.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-12",
+    "last_modified_at": "2026-12-12",
+    "evidence_review_mode": "Agent review of SAP Help excerpts, four public KBA previews and ten local model tests. No SAP tenant test.",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-12",
+    "last_reviewed_at": "2026-12-12",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-12"
+  },
+  "search": {
+    "intent": "SAP S/4HANA credit management design and concurrent sales order credit exposure",
+    "canonical": "https://dkharlanau.github.io/labs/solution-architecture-bytes/credit-capacity/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "sap-credit-management",
+    "id": "https://dkharlanau.github.io/entities/#sap-credit-management",
+    "name": "SAP Credit Management",
+    "type": "Thing",
+    "description": "Credit exposure, checks, decisions and sales-order integration in SAP S/4HANA.",
+    "same_as": []
+  },
+  "mentions": [
+    "sap-s4hana",
+    "sap-sales"
+  ],
+  "tags": [
+    "credit-management",
+    "fi-ar",
+    "sales",
+    "sap-s4hana",
+    "solution-architecture"
+  ],
+  "relationships": [
+    {
+      "type": "related_topic",
+      "title": "Solution Architecture Bytes — SAP S/4HANA design studies",
+      "url": "/labs/solution-architecture-bytes/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Set up credit checks in SAP S/4HANA",
+      "url": "/labs/enterprise-context/credit/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Offline warehouse goods receipt with SAP S/4HANA: MDK, CAP or RAP?",
+      "url": "/labs/solution-architecture-bytes/offline-goods-receipt/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SAP KBA 3484173 — main segment limit",
+      "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3484173"
+    },
+    {
+      "title": "SAP KBA 3743394 — existing documented credit decision",
+      "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3743394"
+    },
+    {
+      "title": "SAP KBA 3042870 — assignment and exposure after payment",
+      "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3042870"
+    },
+    {
+      "title": "SAP KBA 3617102 — automatic credit check",
+      "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3617102"
+    },
+    {
+      "title": "Synthetic credit ledger and tests",
+      "url": "https://github.com/dkharlanau/dkharlanau.github.io/blob/main/labs/solution-architecture-bytes/experiments/credit_capacity.py"
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

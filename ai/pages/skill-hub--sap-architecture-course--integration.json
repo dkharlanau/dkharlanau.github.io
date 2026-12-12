@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/integration/#knowledge",
+  "url": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/integration/",
+  "title": "Can I retry an SAP order after a timeout?",
+  "description": "Design a safe retry for an SAP order whose reply was lost. Distinguish an HTTP acknowledgement, a committed order and a new credit decision.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-12",
+    "last_modified_at": "2026-12-12",
+    "evidence_review_mode": "agent_source_review",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-12",
+    "last_reviewed_at": "2026-12-12",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-12"
+  },
+  "search": {
+    "intent": "How do I recover an SAP order after a lost response without creating a duplicate?",
+    "canonical": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/integration/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "sap-integration",
+    "id": "https://dkharlanau.github.io/entities/#sap-integration",
+    "name": "SAP Integration Architecture",
+    "type": "Thing",
+    "description": "APIs, IDocs, events, middleware and operational integration patterns around SAP landscapes.",
+    "same_as": []
+  },
+  "mentions": [],
+  "tags": [],
+  "relationships": [
+    {
+      "type": "related_topic",
+      "title": "Who can promise the last EUR 30,000?",
+      "url": "/skill-hub/sap-architecture-course/system-mindset/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Which credit balance can the portal show?",
+      "url": "/skill-hub/sap-architecture-course/data-and-intelligence/"
+    },
+    {
+      "type": "related_topic",
+      "title": "SAP credit management: who owns the available credit?",
+      "url": "/labs/solution-architecture-bytes/credit-capacity/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Offline warehouse goods receipt with SAP S/4HANA: MDK, CAP or RAP?",
+      "url": "/labs/solution-architecture-bytes/offline-goods-receipt/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RFC 9110, section 15.3.3, 202 Accepted",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3"
+    },
+    {
+      "title": "RFC 9110, section 9.2.2, idempotent methods",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2"
+    },
+    {
+      "title": "Credit capacity experiment and ten independent examples",
+      "url": "https://github.com/dkharlanau/dkharlanau.github.io/blob/main/labs/solution-architecture-bytes/experiments/credit_capacity.py"
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/operations-security-resilience/#knowledge",
+  "url": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/operations-security-resilience/",
+  "title": "How do you recover an order without releasing it?",
+  "description": "Design an SAP order recovery runbook. Separate missing replies from credit holds, limit retry traffic and prove that support cannot accidentally approve credit.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-12",
+    "last_modified_at": "2026-12-12",
+    "evidence_review_mode": "agent_source_review",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-12",
+    "last_reviewed_at": "2026-12-12",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-12"
+  },
+  "search": {
+    "intent": "How should support recover uncertain SAP order outcomes without releasing a credit block?",
+    "canonical": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/operations-security-resilience/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "sap-integration",
+    "id": "https://dkharlanau.github.io/entities/#sap-integration",
+    "name": "SAP Integration Architecture",
+    "type": "Thing",
+    "description": "APIs, IDocs, events, middleware and operational integration patterns around SAP landscapes.",
+    "same_as": []
+  },
+  "mentions": [],
+  "tags": [],
+  "relationships": [
+    {
+      "type": "related_topic",
+      "title": "Where should an SAP extension make a decision?",
+      "url": "/skill-hub/sap-architecture-course/extensions-and-automation/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Would you release this SAP order portal?",
+      "url": "/skill-hub/sap-architecture-course/architecture-room/"
+    },
+    {
+      "type": "related_topic",
+      "title": "SAP credit management: who owns the available credit?",
+      "url": "/labs/solution-architecture-bytes/credit-capacity/"
+    },
+    {
+      "type": "related_topic",
+      "title": "SAP invoice approval: routing, identity and four-eyes control",
+      "url": "/labs/solution-architecture-bytes/approval-routing-and-identity/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Google SRE Workbook on incident response",
+      "url": "https://sre.google/workbook/incident-response/"
+    },
+    {
+      "title": "Google SRE on handling overload and retries",
+      "url": "https://sre.google/sre-book/handling-overload/"
+    },
+    {
+      "title": "SAP KBA 3743394 on existing documented credit decisions",
+      "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3743394"
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

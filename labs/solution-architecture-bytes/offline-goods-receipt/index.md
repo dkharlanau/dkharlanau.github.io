@@ -9,7 +9,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-11
+last_modified_at: 2026-12-12
 last_reviewed: 2026-12-11
 review_method: "Agent source and editorial review of SAP Mobile Services, MDK, CAP, RAP, Material Document API and EWM documentation. Architecture and estimates are illustrative; no SAP or physical-device test claimed."
 search_intent: "SAP S/4HANA offline warehouse barcode scanning goods receipt app architecture and implementation"
@@ -19,21 +19,6 @@ tags: [sap-s4hana, sap-btp, offline-mobile, warehouse, goods-receipt, barcode, s
 hide_global_cta: true
 structured_data:
   type: TechArticle
-primary_topic: "sap-s4hana"
-ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--offline-goods-receipt.json"
-semantic_links:
-  - type: parent_context
-    title: "Solution Architecture Bytes"
-    url: "/labs/solution-architecture-bytes/"
-  - type: related_topic
-    title: "Enterprise architecture tasks"
-    url: "/labs/solution-architecture-bytes/tasks/"
-  - type: related_topic
-    title: "Enterprise solution patterns"
-    url: "/labs/solution-architecture-bytes/patterns/"
-  - type: integrates_with
-    title: "SAP enterprise integration patterns"
-    url: "/labs/enterprise-context/integrations/"
 # ai-discovery-managed:start
 primary_topic: "sap-s4hana"
 ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--offline-goods-receipt.json"
@@ -58,7 +43,8 @@ semantic_links:
     url: "/labs/enterprise-context/master-data/batch-master/"
 # ai-discovery-managed:end
 ---
-# Offline warehouse goods receipt with SAP S/4HANA
+# Offline warehouse goods receipt with SAP S/4HANA: MDK, CAP or RAP?
+{: #offline-warehouse-goods-receipt-with-sap-s4hana}
 
 A warehouse operator scans a pallet. The phone says the receipt was saved. But the warehouse has no network at that moment. Has the company received the goods?
 
@@ -198,6 +184,20 @@ Use these states:
 For production, require either a backend-supported idempotency contract or a proven unique and searchable external correlation mechanism with a recovery procedure. Validate the actual API fields and their semantics; a reference field is not necessarily unique or searchable. If the outcome cannot be established, stop automatic writes for that intent and send it to an authorized operator. A generic retry with exponential backoff is appropriate only where the operation is known safe or idempotent.
 
 A transactional outbox can make the local event durable, but it does not provide an exactly-once SAP transaction over HTTP. Avoid claiming exactly-once delivery.
+
+### What if two scanners have different request IDs?
+
+I would put a pallet between two operators for the next test. The purchase order has 20 pieces open. There are ten on the pallet. Two offline scanners each record ten and generate valid, different IDs. Both postings fit the open quantity. The order is now complete on screen. The other ten pieces are still on the truck.
+
+Before choosing a duplicate rule, change one fact. A second pallet really did arrive with the other ten pieces. The two messages can look exactly the same in both exercises. Rejecting every second receipt with the same PO, item and quantity will lose a valid movement.
+
+<details>
+<summary>Which fact would justify the second posting?</summary>
+<p>Give each handling unit a trusted, unique reference for this inbound process. Capture the delivery item, unit, quantity and receipt operation. If one unit can be received in parts, distinguish those parts too. I would enforce the agreed claim at a shared posting boundary and keep both device references for investigation. A barcode identifying only the material cannot do that job.</p>
+<p>Without a reliable physical reference, route the ambiguous pair to receiving for a count and document check. Accept the resulting delay explicitly. A supervisor must be able to explain why two identical quantities represent two movements before releasing the second.</p>
+</details>
+
+This is a design exercise beyond the local replay test. Try reversing the question in [credit management](/labs/solution-architecture-bytes/credit-capacity/). Two legitimate requests can still break one shared limit. Which key identifies the action and which resource must be protected?
 
 ## 6. Identity, security and integration
 

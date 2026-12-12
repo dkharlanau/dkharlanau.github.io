@@ -9,7 +9,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-11
+last_modified_at: 2026-12-12
 last_reviewed: 2026-12-11
 review_method: "Agent source and independent editorial review of public RFPs, indexed SAP documentation and three locally executed synthetic RAC scenarios; 20 wrapper tests passed, no SAP tenant or business acceptance tested."
 search_intent: "How to prove SAP migration completeness and business correctness before cutover"
@@ -19,21 +19,6 @@ tags: [sap-s4hana, migration, reconciliation, data-quality, cutover]
 hide_global_cta: true
 structured_data:
   type: TechArticle
-primary_topic: "sap-integration"
-ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--migration-reconciliation.json"
-semantic_links:
-  - type: parent_context
-    title: "Solution Architecture Bytes"
-    url: "/labs/solution-architecture-bytes/"
-  - type: related_topic
-    title: "Enterprise solution patterns"
-    url: "/labs/solution-architecture-bytes/patterns/"
-  - type: prerequisite
-    title: "SAP Data Migration and Controlled Bulk Loading"
-    url: "/labs/enterprise-context/integrations/data-migration/"
-  - type: related_topic
-    title: "Solution design navigator"
-    url: "/labs/solution-architecture-bytes/solution-navigator/"
 # ai-discovery-managed:start
 primary_topic: "sap-integration"
 ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--migration-reconciliation.json"
@@ -60,7 +45,8 @@ semantic_links:
     url: "/labs/enterprise-context/experience-platforms/sap-build-work-zone/"
 # ai-discovery-managed:end
 ---
-# The load is green. Can the business use the data?
+# Migration reconciliation: prove the load before cutover
+{: #the-load-is-green-can-the-business-use-the-data}
 
 The migration job has finished. Both files contain the same number of rows. Someone asks whether we can close the defect and move on. I would first ask a less comfortable question: are these the right records, in the right organizational scope, with the right business meaning?
 
@@ -192,6 +178,20 @@ The gate checks declared scope, cutoff, mapping version, completeness, row inven
 The completeness flag and cutoff are declarations. A hash binds evidence to bytes; it does not prove that the extract is authoritative, that the business approved a rule, or that the source snapshot was complete. The experiment has no SAP connection, concurrent updates, financial totals, load testing, identity crosswalk, split/merge logic or business sign-off. Those remain separate verification tasks.
 
 **Capability status:** the demonstrated flat key and field checks are `supported` within this local fixture; their evidence is `observed`. SAP extraction, object-specific loading, process execution, production capacity and real approval remain `unknown` in this study. Do not expand the first statement to cover the second group.
+
+### Would you accept three target rows for two source rows?
+
+Take one customer with two sales areas. During a reorganization, area 10 becomes 10A and 10B. Area 20 stays as it is. The customer has an order block in 10 and no block in 20. The approved rule carries the block to both successors.
+
+The target contains three rows. 10A is blocked, 10B is open, 20 is open. A row-count comparison objects to the approved split. A comparison by customer alone can find a block and pass. Neither tells Sales which order could slip through.
+
+<details>
+<summary>Build the expected population before opening the target</summary>
+<p>Expand the two source rows through the effective, approved mapping. The expected set has three keys. Check uniqueness on each side, then compare coverage and block values by customer and successor area. The exception is a missing block on 10B. It belongs with the sales data owner and the transformation owner.</p>
+<p>Now remove the approval for the split. Stop before computing a match rate. Without that decision, generating the expected set from the observed target would let the load define its own acceptance test.</p>
+</details>
+
+This extension needs a mapping step outside the flat-file example. Write the [reconciliation control](/skill-hub/problem-solving-operations/data-reconciliation-working-skill/) and carry the same distinction into [AI Engineering](/labs/ai-ready/engineering-course/foundations/). What would a model be allowed to say if the mapping was unavailable?
 
 ## Turn the study into a small implementation project
 

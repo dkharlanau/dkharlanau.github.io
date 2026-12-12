@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Solution Architecture Bytes — SAP S/4HANA design studies"
-description: "Explore recurring SAP enterprise tasks, solution patterns, implementation options, trade-offs and practical architecture case studies."
+description: "Study SAP S/4HANA credit limits, offline receipts, migration and integration. Compare options and test the failure that changes the design."
 permalink: /labs/solution-architecture-bytes/
 author: "Dzmitryi Kharlanau"
 content_model: landing_page
@@ -9,7 +9,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-11
+last_modified_at: 2026-12-12
 last_reviewed: 2026-12-11
 review_method: "Agent editorial review of reader routes, case evidence labels and proposed practice backlog; no production experience claimed."
 search_intent: "SAP S/4HANA solution architecture case studies and practical implementation examples"
@@ -19,33 +19,6 @@ tags: [sap-s4hana, solution-architecture, sap-btp, integration, clean-core]
 hide_global_cta: true
 structured_data:
   type: TechArticle
-primary_topic: "sap-s4hana"
-ai_sidecar: "/ai/pages/labs--solution-architecture-bytes.json"
-semantic_links:
-  - type: deep_dive
-    title: "Enterprise architecture tasks"
-    url: "/labs/solution-architecture-bytes/tasks/"
-  - type: related_topic
-    title: "20 enterprise solution architecture patterns"
-    url: "/labs/solution-architecture-bytes/patterns/"
-  - type: deep_dive
-    title: "Offline warehouse goods receipt"
-    url: "/labs/solution-architecture-bytes/offline-goods-receipt/"
-  - type: deep_dive
-    title: "Enterprise document management for 65,000 users"
-    url: "/labs/solution-architecture-bytes/enterprise-document-management/"
-  - type: deep_dive
-    title: "Market demand and current projects"
-    url: "/labs/solution-architecture-bytes/market-demand/"
-  - type: deep_dive
-    title: "Solution design navigator"
-    url: "/labs/solution-architecture-bytes/solution-navigator/"
-  - type: deep_dive
-    title: "External transport demand integration"
-    url: "/labs/solution-architecture-bytes/transport-demand-integration/"
-  - type: deep_dive
-    title: "Migration reconciliation and release evidence"
-    url: "/labs/solution-architecture-bytes/migration-reconciliation/"
 # ai-discovery-managed:start
 primary_topic: "sap-s4hana"
 ai_sidecar: "/ai/pages/labs--solution-architecture-bytes.json"
@@ -72,13 +45,16 @@ semantic_links:
     url: "/labs/solution-architecture-bytes/solution-navigator/"
 # ai-discovery-managed:end
 ---
-# Solution Architecture Bytes
+# Solution Architecture Bytes — SAP S/4HANA design studies
+{: #solution-architecture-bytes}
 
-*Start with a business problem. Leave with a solution you can explain and a test that could prove it wrong.*
+“Can we just send it again?” is a good architecture question. I would give three different answers before opening the integration platform.
 
-A warehouse needs to work without Wi-Fi. A supplier sends the same ASN twice. Two systems show different customer data after a migration. I want a library that helps me investigate such requests even when I have never delivered that exact solution.
+1. **The scanner lost its reply.** Look up the [original goods receipt](/labs/solution-architecture-bytes/offline-goods-receipt/). One delivery can acquire two material documents if recovery creates a new posting.
+2. **The second order is genuine.** A different order ID is correct. Both orders still compete for [one customer's credit](/labs/solution-architecture-bytes/credit-capacity/). Deduplication alone lets both through.
+3. **The comparison found a missing partner.** Check the [selection and cutoff](/labs/solution-architecture-bytes/migration-reconciliation/). A reload can create a record that was deliberately excluded.
 
-My starting point is SAP S/4HANA, logistics and master data. Each study connects the business process to its data, configuration, integration, alternatives and operating responsibilities. Where an external product or a small custom service is a better candidate, it belongs in the comparison too.
+I use these cases to practise the part of solution architecture that rarely fits on a slide. Name the business action, show where it becomes binding and bring a test that could change the recommendation. The [SAP Architect Field Course](/skill-hub/sap-architecture-course/) takes the credit case through six decisions, from the wording on a portal to the evidence for release.
 
 ## What do you need to do?
 
@@ -95,7 +71,7 @@ For an unfamiliar request, start with one close task, then use the navigator to 
 ## Choose a case by the decision it teaches
 
 <ul class="research-route-list research-route-list--directory" role="list">
-<li><a href="/labs/solution-architecture-bytes/credit-capacity/"><strong>Two sales channels see the same available credit</strong><small>Working study: trace the FSCM controls, compare provisional and binding orders, and run a seven-test synthetic experiment on a shared limit.</small></a></li>
+<li><a href="/labs/solution-architecture-bytes/credit-capacity/"><strong>Two sales channels see the same available credit</strong><small>Trace the FSCM controls and test two competing orders. Then replay a held request after a payment. Should it pass?</small></a></li>
 <li><a href="/labs/solution-architecture-bytes/migration-reconciliation/"><strong>The load finished. Can we trust the data?</strong><small>Compare reconciliation approaches, exception ownership and release evidence. Public procurement requirements inform the design; synthetic practice separates equal row counts from correct business content.</small></a></li>
 <li><a href="/labs/solution-architecture-bytes/offline-goods-receipt/"><strong>A receipt was posted, but the device lost the response</strong><small>Compare warehouse standards, Fiori/RAP, MDK/CAP and an external mobile stack. A local Python/SQLite experiment accompanies the design; SAP and device behavior remain untested.</small></a></li>
 <li><a href="/labs/solution-architecture-bytes/selective-bp-replication/"><strong>The partner wants one BP field, not every change</strong><small>Distinguish current state from complete transition history. Compare DRF reuse, events and polling, with acknowledgement and recovery. Evidence: public question and documentation-based design.</small></a></li>

@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/extensions-and-automation/#knowledge",
+  "url": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/extensions-and-automation/",
+  "title": "Where should an SAP extension make a decision?",
+  "description": "Decide what belongs in SAP and what belongs in a portal extension. Test a proposed credit rule against a second sales channel and a missed notification.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-12",
+    "last_modified_at": "2026-12-12",
+    "evidence_review_mode": "agent_source_review",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-12",
+    "last_reviewed_at": "2026-12-12",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-12"
+  },
+  "search": {
+    "intent": "Should an SAP credit rule run in the core or in a side-by-side extension?",
+    "canonical": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/extensions-and-automation/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "sap-architecture-decisions",
+    "id": "https://dkharlanau.github.io/entities/#sap-architecture-decisions",
+    "name": "SAP Architecture Decisions",
+    "type": "Thing",
+    "description": "Authored decision models that connect SAP domain evidence to explicit defaults, trade-offs, exceptions, and recovery ownership.",
+    "same_as": []
+  },
+  "mentions": [],
+  "tags": [],
+  "relationships": [
+    {
+      "type": "related_topic",
+      "title": "Which credit balance can the portal show?",
+      "url": "/skill-hub/sap-architecture-course/data-and-intelligence/"
+    },
+    {
+      "type": "related_topic",
+      "title": "How do you recover an order without releasing it?",
+      "url": "/skill-hub/sap-architecture-course/operations-security-resilience/"
+    },
+    {
+      "type": "related_topic",
+      "title": "SAP credit management: who owns the available credit?",
+      "url": "/labs/solution-architecture-bytes/credit-capacity/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Selective BP replication: send only the customer block change",
+      "url": "/labs/solution-architecture-bytes/selective-bp-replication/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SAP Architecture Center",
+      "url": "https://architecture.learning.sap.com/"
+    },
+    {
+      "title": "SAP KBA 3484173 on main segment checks",
+      "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3484173"
+    },
+    {
+      "title": "Credit capacity experiment and ten independent examples",
+      "url": "https://github.com/dkharlanau/dkharlanau.github.io/blob/main/labs/solution-architecture-bytes/experiments/credit_capacity.py"
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

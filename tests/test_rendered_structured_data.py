@@ -730,3 +730,69 @@ def test_published_reading_lists_match_their_catalog_and_evidence():
         assert all(s["url"] in content for s in sidecar["sources"])
         assert len(sidecar["relationships"]) == 2
         assert all(rel["url"] in paths and rel["url"] != path for rel in sidecar["relationships"])
+
+
+@pytest.mark.parametrize("key, count", [("architect", 6), ("engineering", 4)])
+def test_course_parts_match_the_visible_syllabus_and_link_back(key, count):
+    site = _require_site()
+    courses = yaml.safe_load((REPO_ROOT / "_data/study_courses.yml").read_text())
+    syllabus = courses[key]
+    base = "https://dkharlanau.github.io"
+    path = syllabus["path"]
+
+    def read(route):
+        page = site / route.strip("/") / "index.html"
+        markup = page.read_text()
+        assert CANONICAL_RE.search(markup).group(1) == base + route
+        assert not any("noindex" in tag.lower() for tag in ROBOTS_RE.findall(markup))
+        nodes = _jsonld_blocks(markup, page)
+        article, = [node for node in nodes if node.get("@id") == base + route + "#article"]
+        return markup, article, [node for node in nodes if node.get("@type") == "Course"]
+
+    markup, overview, (course,) = read(path)
+    course_id = base + path + "#course"
+    assert course["@id"] == overview["mainEntity"]["@id"] == course_id
+    assert course["provider"]["@id"] == overview["author"]["@id"]
+    assert course["isAccessibleForFree"] is True
+    assert len(course["hasPart"]) == len(set(syllabus["lessons"])) == count
+    for position, part in enumerate(course["hasPart"], start=1):
+        route = path + syllabus["lessons"][position - 1] + "/"
+        assert f'href="{route}"' in markup
+        assert part["url"] == base + route
+        lesson_html, lesson, child_courses = read(route)
+        assert not child_courses
+        assert part["@id"] == lesson["@id"]
+        assert {"@id": course_id} in lesson["isPartOf"]
+        assert part["position"] == lesson["position"] == position
+        assert lesson["learningResourceType"] == "Lesson"
+        if key == "architect":
+            assert lesson["citation"]
+            for source in lesson["citation"]:
+                assert source["url"] in html.unescape(lesson_html)
+
+
+def test_public_courses_and_credit_study_are_discoverable():
+    site = _require_site()
+    base = "https://dkharlanau.github.io"
+    courses = yaml.safe_load((REPO_ROOT / "_data/study_courses.yml").read_text())
+    routes = {"/labs/solution-architecture-bytes/credit-capacity/"}
+    for course in courses.values():
+        routes.add(course["path"])
+        routes.update(course["path"] + slug + "/" for slug in course["lessons"])
+    search = (site / "search/index.html").read_text()
+    entries, _ = json.JSONDecoder().raw_decode(search.split("const SEARCH_INDEX = ", 1)[1])
+    internal = {entry["url"] for entry in entries}
+    assert routes <= internal
+    assert "/labs/ai-ready/engineering-course/progress/" not in internal
+    manifest = (site / "llms.txt").read_text()
+    catalog = json.loads((site / "ai/page-knowledge-index.json").read_text())
+    sources = {entry["url"]: entry["sidecar"] for entry in catalog["items"]}
+    pages = {loc.text for loc in ET.parse(site / "sitemap-pages.xml").iterfind(".//{*}loc")}
+    for route in routes:
+        url = base + route
+        assert url in pages
+        record = json.loads((site / urlparse(sources[url]).path.lstrip("/")).read_text())
+        assert record["search"]["canonical"] == url
+        assert record["publication"]["verified"] is True
+    for course in courses.values():
+        assert base + course["path"] in manifest

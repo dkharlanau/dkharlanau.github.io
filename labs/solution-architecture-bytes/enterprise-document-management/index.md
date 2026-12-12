@@ -9,7 +9,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-11
+last_modified_at: 2026-12-12
 last_reviewed: 2026-12-11
 review_method: "Agent review of vendor documentation, arithmetic and design trade-offs; original discussion supplied as a screenshot, not independently verified; no production benchmark claimed."
 search_intent: "Enterprise document management system for 65000 users architecture sizing SAP ECM vendor selection"
@@ -19,21 +19,6 @@ tags: [enterprise-architecture, document-management, ecm, capacity-planning, sap
 hide_global_cta: true
 structured_data:
   type: TechArticle
-primary_topic: "sap-s4hana"
-ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--enterprise-document-management.json"
-semantic_links:
-  - type: parent_context
-    title: "Solution Architecture Bytes"
-    url: "/labs/solution-architecture-bytes/"
-  - type: related_topic
-    title: "Enterprise architecture tasks"
-    url: "/labs/solution-architecture-bytes/tasks/"
-  - type: related_topic
-    title: "Enterprise solution patterns"
-    url: "/labs/solution-architecture-bytes/patterns/"
-  - type: integrates_with
-    title: "SAP enterprise integration patterns"
-    url: "/labs/enterprise-context/integrations/"
 # ai-discovery-managed:start
 primary_topic: "sap-s4hana"
 ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--enterprise-document-management.json"
@@ -58,7 +43,8 @@ semantic_links:
     url: "/labs/enterprise-context/finance-logistics/"
 # ai-discovery-managed:end
 ---
-# Can a document management system support 65,000 users?
+# Document management for 65,000 users: architecture and sizing
+{: #can-a-document-management-system-support-65000-users}
 
 I came across a question about introducing corporate document management for 65,000 users. It is an interesting number, but I would not use it to select a platform yet. A company with 65,000 employees who occasionally sign a document and a company with 65,000 people editing, uploading and searching at the same time have very different workloads.
 
@@ -96,6 +82,12 @@ The calculation is active users multiplied by operations per minute, divided by 
 A session does not mean continuous activity. Include login bursts, large downloads, expensive searches, permission checks and background work. If a deadline makes everyone submit a form in the same five-minute interval, a normal-day average will miss the peak. File transfer bandwidth, workflow events, metadata database writes and indexing queues each need their own demand model.
 
 For storage, suppose 20,000 new documents per workday at 2 MB each, 250 workdays per year and a five-year horizon. That is 50 TB of original content using decimal units. With an illustrative 1.5 multiplier for additional versions, it becomes 75 TB. Existing migration content, rendition files, search indexes, audit, replication, backup and retention exceptions are additional. Compression and deduplication depend on the actual file mix and platform.
+
+## What happens at 08:59?
+
+I would ask the business to put one deadline on the load test. Suppose the same 6,500 active users each submit one document in the final 20 seconds. That is 325 submissions per second on average during the burst. At four calls per submission it is 1,300 calls per second, even before retries.
+
+Now give the downstream archive capacity for 200 submissions per second. Starting empty and processing at that rate throughout a uniform burst, it has 2,500 left at the deadline. It needs another 12.5 seconds to drain with no new arrivals. Ask Legal whether a durable receipt before 09:00 counts or whether the final archived record must exist. I would settle that wording before buying capacity.
 
 ## Which products would I shortlist?
 

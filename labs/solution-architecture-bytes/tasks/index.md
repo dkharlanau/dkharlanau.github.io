@@ -9,7 +9,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-11
+last_modified_at: 2026-12-12
 last_reviewed: 2026-12-11
 review_method: "Agent editorial review of synthetic tasks and separately sourced public requirements; candidate products require scenario-specific validation."
 search_intent: "Typical SAP S/4HANA solution architecture tasks and implementation options"
@@ -19,18 +19,6 @@ tags: [sap-s4hana, solution-architecture, enterprise-integration, clean-core, de
 hide_global_cta: true
 structured_data:
   type: TechArticle
-primary_topic: "sap-s4hana"
-ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--tasks.json"
-semantic_links:
-  - type: parent_context
-    title: "Solution Architecture Bytes"
-    url: "/labs/solution-architecture-bytes/"
-  - type: related_topic
-    title: "Enterprise solution patterns"
-    url: "/labs/solution-architecture-bytes/patterns/"
-  - type: related_topic
-    title: "SAP enterprise integration patterns"
-    url: "/labs/enterprise-context/integrations/"
 # ai-discovery-managed:start
 primary_topic: "sap-s4hana"
 ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--tasks.json"
@@ -55,11 +43,18 @@ semantic_links:
     url: "/labs/enterprise-context/finance-logistics/"
 # ai-discovery-managed:end
 ---
-# Enterprise architecture tasks
+# SAP and enterprise architecture: practical task catalog
+{: #enterprise-architecture-tasks}
 
 Most design conversations begin with a sentence that does not mention a programming model: “We need a faster way to receive goods,” or “Our suppliers keep sending the same message.” I want a reference that helps me move from that sentence to two or three defensible options, even when I have not implemented that exact scenario before.
 
 This is a catalog of recurring requirement types and investigations inspired by real business requests. The initial 40 tasks are synthetic. Individually sourced requests identify what is known and what is assumed. This is not a ranking of market frequency or a list of completed projects. Product names below are candidates for investigation, not a promise of feature availability. For each task, confirm the S/4HANA edition, release, business scope, entitlements, released interfaces and existing platform before making a recommendation.
+
+## Two requests that sound like the same credit problem
+
+For task 26, the order is blocked and nobody can tell who may release it. Ask for one held document, the actual credit decision and the responsible reviewer. An authorized release and a denied attempt by an operator are useful tests.
+
+For [task 63](/labs/solution-architecture-bytes/business-requests/#br-017), two subsidiaries can each pass and still consume more than the group limit. Start with the account hierarchy and exposure contributions. A faster approval workflow will never see an order that should have stopped in the first place. I would use [the same two orders](/labs/solution-architecture-bytes/credit-capacity/) to test both designs.
 
 ## How to use the catalog
 
