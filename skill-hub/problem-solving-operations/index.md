@@ -1,54 +1,47 @@
 ---
 author: "Dzmitryi Kharlanau"
 layout: default
-title: "Problem Solving & Operations Skills"
-description: "Cross-domain working skills for diagnostics, data, integrations, operations, AI, delivery, governance, and Lead-level architecture decisions."
+title: "Problem solving and operations for SAP and integration teams"
+description: "Choose a working method for a missing transaction, a disputed data load or a cutover decision. Follow one customer change from extraction to release."
+search_intent: "Which diagnostic method should I use for a missing transaction or a cutover decision?"
+review_method: agent_editorial_review
+review_scope: "Directory routes and the three worked examples. Other linked methods retain their individual review states."
+last_reviewed: 2026-12-12
 permalink: /skill-hub/problem-solving-operations/
-last_modified_at: 2026-08-16
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+last_modified_at: 2026-12-12
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
 ---
 
-<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/skill-hub/">Skill Hub</a></li><li aria-current="page">Problem Solving &amp; Operations</li></ol></nav>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/machine/">Machine</a></li><li><a href="/skill-hub/">Skill Hub</a></li><li aria-current="page">Problem Solving &amp; Operations</li></ol></nav>
 
 <section class="section atlas-hero">
   <p class="eyebrow">Skill Hub / Problem Solving &amp; Operations</p>
-  <h1>Diagnose the system. Then decide how it should evolve.</h1>
-  <p class="lead">The same reasoning can be used across SAP, SaaS, APIs, files, cloud services, custom applications, and AI workflows. The lower layer helps find and control problems. The Lead layer turns evidence into architecture, ownership, controls, and operating decisions.</p>
+  <h1>Problem solving and operations for SAP and integration teams</h1>
+  <p class="lead">A customer change is missing after migration. The extraction job finished, both files contain the same number of rows and the team is waiting to open the interface. Which check would change your decision?</p>
 </section>
 
 <section class="section">
-  <header class="section-heading"><h2>The operating model</h2></header>
-  <p><strong>Situation → Map → Trace → Diagnose → Decide → Design → Change → Validate → Operate → Reuse</strong></p>
-  <pre><code>Business outcome
-├─ Service Dependency Mapping
-├─ Business Rule Ownership Analysis
-└─ Cross-System Ownership
-       ↓
-End-to-End Flow Trace
-       ↓
-Evidence-Driven Troubleshooting
-       ↓
-Root Cause / Decision / Change
-       ↓
-Lead architecture layer
-├─ Non-Functional Requirements
-├─ Solution Option Evaluation
-├─ Exception Strategy
-├─ Control Design
-├─ Failure Mode / Resilience Review
-├─ Technical Debt Decision
-├─ Architecture Fitness Review
-└─ Operating Model Design
-       ↓
-Release → Cutover → Monitoring → Improvement
-</code></pre>
+  <header class="section-heading"><h2>Follow one customer change</h2></header>
+  <ol>
+    <li><a href="/skill-hub/problem-solving-operations/delta-cutoff-control-working-skill/">Did the change reach the extract?</a> Check when the transaction became visible to the job. A timestamp inside the window can still be missed.</li>
+    <li><a href="/skill-hub/problem-solving-operations/data-reconciliation-working-skill/">Did the right customer reach SAP?</a> Compare normalized keys in both directions and account for every part of the credit limit difference.</li>
+    <li><a href="/skill-hub/problem-solving-operations/cutover-hypercare-control-working-skill/">Can the interface reopen?</a> Check the exact reconciliation run, pending messages and first order before handing over to support.</li>
+  </ol>
+  <p>Use the <a href="/lab/">Enterprise Engineering Toolkit</a> to reproduce the reconciliation and cutover examples. Start with the <a href="https://github.com/dkharlanau/reconciliation-as-code/tree/94d1d095a3072edb758214a32467a85d03bafcbd/examples/customer-migration">three synthetic customer records</a>. Then inspect the <a href="https://github.com/dkharlanau/cutover-graph/blob/10d5036f9b5d5f6ab41224ba82506741ece81fb5/examples/checkpoint-cutover.json">separate sample cutover plan</a> and find the run it expects.</p>
 </section>
 
 <section class="section">
-  <header class="section-heading"><h2>Lead / Architect layer</h2></header>
+  <header class="section-heading"><h2>Choose the next check</h2></header>
+  <p>When the file is complete, follow the business reference through the receiving application. If the document exists, check its status and downstream use before replaying anything. For an example, see <a href="/blog/why-green-interfaces-still-produce-broken-business-processes/">when a green SAP interface hides a missing order</a>.</p>
+  <p>For a recurring exception, ask which team can change the rule that caused it. Capture the smallest failing example and the expected result. That gives the owner a test for the next release.</p>
+  <p>The three examples above have been checked against their sources. The directory below also includes working methods still under review.</p>
+</section>
+
+<section class="section">
+  <header class="section-heading"><h2>Architecture decisions and ownership</h2></header>
   <p>This layer is about choices and accountability. It connects architecture to business outcomes, quality attributes, controls, ownership, and the real cost of operating the solution.</p>
   <div class="topic-grid">
     <div class="topic-card"><h3><a href="/skill-hub/problem-solving-operations/solution-option-evaluation-working-skill/">Solution Option Evaluation</a></h3><p>Compare materially different system shapes against outcomes, constraints, quality attributes, risk, cost, and reversibility.</p></div>
@@ -90,7 +83,7 @@ Release → Cutover → Monitoring → Improvement
 </section>
 
 <section class="section">
-  <header class="section-heading"><h2>How the Lead layer composes</h2></header>
+  <header class="section-heading"><h2>From a design decision to operation</h2></header>
   <pre><code>Business need / architecture pressure
   ↓
 Non-Functional Requirements
@@ -121,7 +114,8 @@ Architecture Fitness Review
 
 <section class="section">
   <header class="section-heading"><h2>Domain adapters</h2></header>
-  <table>
+  <div class="table-scroll study-table" tabindex="0" role="region" aria-label="Evidence by domain">
+  <table class="study-table__table">
     <thead><tr><th>Domain</th><th>Typical evidence</th><th>What stays product-neutral</th></tr></thead>
     <tbody>
       <tr><td>Web / SaaS</td><td>Network trace, logs, identity, feature flags, SLOs</td><td>Outcome → NFR → boundary → evidence → decision</td></tr>
@@ -132,6 +126,7 @@ Architecture Fitness Review
       <tr><td>SAP</td><td>Business documents, application logs, jobs, queues, configuration, master data</td><td>Same Lead method plus SAP-specific adapters and evidence</td></tr>
     </tbody>
   </table>
+  </div>
 </section>
 
 <section class="section">
@@ -141,7 +136,7 @@ Architecture Fitness Review
     <li><a href="/skill-hub/architecture/architecture-decision-record-working-skill/">Architecture Decision Record</a></li>
     <li><a href="/skill-hub/ai-assisted-analysis/ai-agent-authority-design-working-skill/">AI Agent Authority Design</a></li>
     <li><a href="/triz/">TRIZ for Digital Systems</a></li>
-    <li><a href="/labs/reusable-data-procedures/">Reusable Data Procedures</a></li>
+    <li><a href="/reusable-data-procedures/">Reusable Data Procedures</a></li>
     <li><a href="/labs/templates/">Operational Templates</a></li>
   </ul>
 </section>

@@ -1,5 +1,5 @@
 name: "Enterprise Engineering Toolkit"
-version: "2026.10"
+version: "2026.12"
 hub_url: "https://dkharlanau.github.io/lab/"
 description: "A connected set of executable tools for process, decisions, integration, mapping, reconciliation, transformation, cutover, architecture, visualization, and SAP operations."
 principle: "Start from the engineering task. The repository is the implementation detail."
@@ -88,7 +88,7 @@ tools:
     name: "Reconciliation as Code"
     stage: "Reconciliation"
     repo: "dkharlanau/reconciliation-as-code"
-    purpose: "Version deterministic migration and cross-system controls instead of rebuilding reconciliation spreadsheets for every cycle."
+    purpose: "Find missing, unexpected and changed customer records after migration, even when the source and target row counts agree."
     surface: "CLI + documentation"
     run_label: "Open tool guide"
     run_url: "https://dkharlanau.github.io/reconciliation-as-code/"
@@ -98,8 +98,9 @@ tools:
       git clone --depth 1 https://github.com/dkharlanau/reconciliation-as-code.git
       cd reconciliation-as-code
       python -m pip install -e .
+      rac validate examples/customer-migration/reconciliation.yaml
       rac run examples/customer-migration/reconciliation.yaml --evidence build/evidence.json --report build/evidence.md --no-fail-on-diff
-    output: "Deterministic control result, differences, evidence JSON, and human-readable reconciliation report."
+    output: "JSON and Markdown reports. The example returns a failed result with one missing key, one unexpected key and a credit limit difference."
     next: "Data Relationship Map"
 
   - order: "06"
@@ -148,9 +149,9 @@ tools:
     name: "Cutover Graph"
     stage: "Cutover"
     repo: "dkharlanau/cutover-graph"
-    purpose: "Control dependencies, readiness, timing, checkpoints, contingency, risk, and verified evidence during cutover."
+    purpose: "Check which cutover tasks can start, which are blocked and whether the referenced reconciliation run supports the next step."
     surface: "Browser control room + CLI"
-    run_label: "Open live control room"
+    run_label: "Open synthetic control room"
     run_url: "https://dkharlanau.github.io/cutover-graph/demo/control-room.html"
     docs_url: "https://dkharlanau.github.io/cutover-graph/"
     source_url: "https://github.com/dkharlanau/cutover-graph"
@@ -158,7 +159,10 @@ tools:
       git clone --depth 1 https://github.com/dkharlanau/cutover-graph.git
       cd cutover-graph
       python -m pip install .
-      cutover-graph control-room examples/timed-cutover-after.json --observed-at 2026-08-30T22:30:00Z --readiness-policy examples/readiness-policy.json --html build/control-room.html
+      mkdir -p build
+      cutover-graph snapshot create examples/snapshots/before.json --output build/before.json
+      cutover-graph evidence build build/registry.json examples/external-evidence/passed-reconciliation.json
+      cutover-graph control-room-verified examples/checkpoint-cutover.json --previous-snapshot build/before.json --observed-at 2026-08-30T23:10:00Z --readiness-policy examples/checkpoint-policy.json --evidence-registry build/registry.json --html build/control-room.html
     output: "Deterministic cutover state, dependency readiness, timing evidence, contingency status, and control-room report."
     next: "Enterprise Architecture Composer"
 

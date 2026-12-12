@@ -424,3 +424,25 @@ def test_atp_claim_review_checks_visible_context_without_claiming_a_source_obser
 
     changed = review_atlas_claims(REPO_ROOT, without_edition)
     assert all(claim["state"] == "needs_review" for claim in changed)
+
+
+def test_seo_lookup_uses_section_titles_and_only_eligible_page_targets(tmp_path, monkeypatch):
+    from scripts import generate_atlas_artifacts as generator
+
+    monkeypatch.setattr(generator, "REPO_DIR", tmp_path)
+    eligible = {"verified": True, "status": "reviewed"}
+    pages = {
+        "/atlas/concepts/": {"file": "atlas/concepts/index.md", "fm": {**eligible, "title": "Concepts", "breadcrumb_label": "Concept list"}},
+        "/hidden/": {"file": "hidden.md", "fm": {**eligible, "robots": "noindex,follow"}},
+        "/draft/": {"file": "draft.md", "fm": {**eligible, "status": "draft"}},
+        "/excluded/": {"file": "excluded.md", "fm": {**eligible, "sitemap": False}},
+        "/unverified/": {"file": "unverified.md", "fm": {**eligible, "verified": False}},
+        "/blog/story/": {"file": "_blog/story.md", "fm": eligible},
+    }
+    (tmp_path / "section.html").write_text(
+        "---\npermalink: /labs/operations/\ntitle: Operations\nverified: true\nstatus: reviewed\n---\n"
+    )
+    lookup = generator.build_seo_lookup(pages)
+    assert lookup["section_titles"] == {"/atlas/concepts/": "Concepts", "/labs/operations/": "Operations"}
+    assert lookup["breadcrumb_labels"] == {"/atlas/concepts/": "Concept list"}
+    assert lookup["eligible_related"] == {"/atlas/concepts/": True, "/labs/operations/": True}

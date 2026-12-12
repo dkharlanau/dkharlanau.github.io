@@ -15,7 +15,9 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/why-green-interfaces-still-produce-broken-business-processes/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-12
+primary_topic: sap-integration
+search_intent: "Why is an SAP order missing when the interface reports success?"
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -33,7 +35,7 @@ reading_sections:
   - {label: "Product documentation", id: "sources-and-further-reading"}
 ---
 
-Three days after a customer placed an order, the warehouse still had no picking request. The commerce platform had received an HTTP 200, SAP had created the sales order, and the delivery event had reached the broker. The warehouse rejected the unit of measure. Its error queue was outside the sales team’s monitoring.
+In this example, three days after a customer placed an order, the warehouse still had no picking request. The commerce platform had received an HTTP 200, SAP had created the sales order, and the delivery event had reached the broker. The warehouse rejected the unit of measure. Its error queue was outside the sales team’s monitoring.
 
 To find where this order stopped, take its external reference and trace it to the SAP document, the event and the warehouse acknowledgement. Decide which warehouse record should exist by which time. That gives the team a reconciliation check it can run on tomorrow’s orders.
 
@@ -598,29 +600,21 @@ Use clear process boundaries and link them through shared identifiers.
 
 ## Reconciliation is a comparison between expectation and evidence
 
-A reconciliation control needs three things:
+The first question I would ask is where the list of expected transactions came from.
 
-1. expected population;
-2. observed population;
-3. rule defining acceptable difference.
+If the outbound file contains 998 orders and the receiver created 998 orders, we can check what happened to those 998. We still know very little about the extraction. What if 1,000 orders were due?
 
-For example:
+Build the expected population independently. Take the source orders eligible for transfer by the agreed cutoff, including their external references and item numbers. Account for cancellations and orders still inside the allowed processing time. Then compare each eligible item with the outbound file, the SAP document and the warehouse acknowledgement.
 
-### Expected
+- **Missing from the file.** Check selection and [late commits around the delta cutoff](/skill-hub/problem-solving-operations/delta-cutoff-control-working-skill/).
+- **Present in the file, absent in SAP.** Trace the message and application result before considering a retry.
+- **Present in SAP, absent in the warehouse.** Check delivery eligibility and the receiver’s rejection reason. Replaying the original sales order can create another order and leave the warehouse problem untouched.
 
-All posted goods issues for billable deliveries.
+Now change one condition. The sender and receiver both show 1,000 rows. One order produced two target rows and another was skipped. The counts agree again. I would keep the missing and duplicated references in the handover, even if the dashboard shows a difference of zero.
 
-### Observed
+The [three-customer reconciliation example](/skill-hub/problem-solving-operations/data-reconciliation-working-skill/) lets you reproduce that arithmetic with a missing key, an unexpected key and a separate value difference.
 
-Invoices created for those deliveries.
-
-### Rule
-
-Every billable goods issue must produce one invoice within four hours unless a documented billing block exists.
-
-This is much stronger than checking whether the billing interface reported errors.
-
-### Six useful reconciliation dimensions
+## Six useful reconciliation dimensions
 
 ### 1. Completeness
 

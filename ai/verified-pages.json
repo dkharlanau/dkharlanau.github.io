@@ -1,11 +1,11 @@
 {
   "schema": "dkharlanau.site.verified_pages",
   "schema_version": "2.0",
-  "generated_at": "2026-12-11T00:00:00Z",
+  "generated_at": "2026-12-12T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 301,
+  "count": 305,
   "collections": [
     "_blog",
     "_glossary",
@@ -1563,7 +1563,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-03",
-      "last_modified_at": "2026-12-03",
+      "last_modified_at": "2026-12-12",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "sap-integration-architecture",
@@ -8734,6 +8734,136 @@
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/",
+      "title": "Problem solving and operations for SAP and integration teams",
+      "description": "Choose a working method for a missing transaction, a disputed data load or a cutover decision. Follow one customer change from extraction to release.",
+      "type": "skill-hub",
+      "section": "problem-solving-operations",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": []
+    },
+    {
+      "url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/cutover-hypercare-control-working-skill/",
+      "title": "SAP cutover checks before reopening an interface",
+      "description": "Decide when to reopen an SAP interface after a customer load. Compare a missing run with a passing one, then check the first order through hypercare.",
+      "type": "skill-hub",
+      "section": "problem-solving-operations",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-integration",
+        "expertise": [
+          "SAP integration diagnostics",
+          "AIF and IDoc monitoring",
+          "interface ownership"
+        ],
+        "problems": [
+          "recurring interface failures",
+          "unclear incident ownership",
+          "insufficient operational visibility"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/skill-hub/problem-solving-operations/delta-cutoff-control-working-skill/",
+          "/skill-hub/problem-solving-operations/data-reconciliation-working-skill/",
+          "/atlas/concepts/order-to-cash/",
+          "/atlas/concepts/sap-atp-is-not-inventory/",
+          "/atlas/concepts/sap-transformation-recovery-framework/"
+        ],
+        "cta_variant": "integration-monitoring",
+        "cta_heading": "Related SAP integration material",
+        "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/data-reconciliation-working-skill/",
+      "title": "SAP migration reconciliation when row counts match",
+      "description": "Compare customer keys, credit limits and totals in an SAP migration. Reproduce a three-row load with one missing customer and one unexpected target record.",
+      "type": "skill-hub",
+      "section": "problem-solving-operations",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [],
+      "expert_context": {
+        "enabled": true,
+        "domain": "enterprise-operations",
+        "expertise": [
+          "enterprise analysis",
+          "delivery control",
+          "AI-assisted work documentation"
+        ],
+        "problems": [
+          "unclear requirements",
+          "weak handovers",
+          "unreviewed delivery decisions"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/skill-hub/problem-solving-operations/delta-cutoff-control-working-skill/",
+          "/skill-hub/problem-solving-operations/cutover-hypercare-control-working-skill/",
+          "/skill-hub/business-analysis/acceptance-criteria-working-skill/",
+          "/skill-hub/business-analysis/assumption-constraint-mapping-working-skill/",
+          "/skill-hub/business-analysis/business-rules-discovery-working-skill/"
+        ],
+        "cta_variant": "focused-implementation",
+        "cta_heading": "Related enterprise-engineering material",
+        "cta_copy": "Related personal-lab material covers enterprise analysis, documentation, delivery controls, and AI-assisted working methods.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/delta-cutoff-control-working-skill/",
+      "title": "Why a delta load can miss a late commit",
+      "description": "Trace a row that falls between two successful delta loads. Test a timestamp watermark, handle a late commit and decide when a replay is safe.",
+      "type": "skill-hub",
+      "section": "problem-solving-operations",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-process-operations",
+        "expertise": [
+          "SAP SD/MM process diagnostics",
+          "logistics operations",
+          "document-flow analysis"
+        ],
+        "problems": [
+          "process blocks",
+          "master-data and configuration ambiguity",
+          "cross-team diagnostic delays"
+        ],
+        "service_url": "/atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/",
+        "evidence_urls": [
+          "/skill-hub/problem-solving-operations/data-reconciliation-working-skill/",
+          "/skill-hub/problem-solving-operations/cutover-hypercare-control-working-skill/",
+          "/atlas/concepts/sap-stock-exists-not-promisable/",
+          "/atlas/concepts/store-receiving-sap-retail/",
+          "/atlas/diagnostics/sap-goods-receipt-diagnostics/"
+        ],
+        "cta_variant": "diagnostic-review",
+        "cta_heading": "Related SAP process material",
+        "cta_copy": "Related personal-lab material covers SAP SD/MM diagnostics, document flow, logistics decisions, and practice scenarios.",
         "placement": "layout"
       }
     },

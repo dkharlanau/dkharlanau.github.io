@@ -46,7 +46,10 @@ Rules:
 {% assign allow_indexing = true %}
 {% if robots_directive contains 'noindex' %}{% assign allow_indexing = false %}{% endif %}
 
-{% assign article_published = page.date | default: page.published %}
+{% assign article_published = page.date | default: page.published %}{% if page.collection == 'glossary' %}
+  {% comment %}Undated glossary documents inherit the build time as page.date. Only emit an explicit publication date.{% endcomment %}
+  {% assign article_published = page.published_at %}
+{% endif %}
 {% assign article_published_test = article_published | date: '%s' %}
 {% assign article_modified = page.significant_lastmod | default: page.content_updated_at | default: page.schema_updated_at | default: page.last_modified_at | default: page.updated %}
 {% assign article_modified_test = article_modified | date: '%s' %}
@@ -223,6 +226,33 @@ Rules:
     {{ '/publications/' | absolute_url | jsonify }},
     {{ '/certifications/' | absolute_url | jsonify }}
   ],
+  {% elsif page_type == 'CollectionPage' and page.toolkit_page and page.url == '/lab/' %}
+  {% assign toolkit_items = site.data.enterprise_engineering_toolkit.tools %}
+  "mainEntity": {
+    "@type": "ItemList",
+    "@id": {{ canonical_url | append: '#tools' | jsonify }},
+    "name": {{ site.data.enterprise_engineering_toolkit.name | jsonify }},
+    "numberOfItems": {{ toolkit_items | size }},
+    "itemListOrder": "https://schema.org/ItemListUnordered",
+    "itemListElement": [
+      {% for tool in toolkit_items %}
+      {
+        "@type": "ListItem",
+        "position": {{ forloop.index }},
+        "url": {{ canonical_url | append: '#' | append: tool.id | jsonify }},
+        "item": {
+          "@type": "SoftwareSourceCode",
+          "@id": {{ tool.source_url | append: '#source' | jsonify }},
+          "name": {{ tool.name | jsonify }},
+          "description": {{ tool.purpose | jsonify }},
+          "codeRepository": {{ 'https://github.com/' | append: tool.repo | jsonify }},
+          "url": {{ tool.source_url | jsonify }},
+          "author": {"@type": "Person", "@id": {{ author_id | jsonify }}, "name": {{ resume.name | jsonify }}, "url": {{ author_profile_url | jsonify }}}
+        }
+      }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ]
+  },
   {% endif %}
   "author": {
     "@id": "{{ author_id }}"
@@ -259,7 +289,7 @@ Rules:
   "primaryImageOfPage": {
     "@type": "ImageObject",
     "url": "{{ og_image }}"
-  }
+  }{% if page.url != '/' %}{% include seo/structured-data-sitewide-graph.html page_type=page_type %}{% endif %}
 }
 </script>
 {% endif %}
@@ -276,10 +306,7 @@ Rules:
   {% elsif page.related %}
     {% assign first_eligible_related = true %}
     {% for related_url in page.related %}
-      {% assign related_page = site.pages | where: 'permalink', related_url | first %}
-      {% assign related_noindex = false %}
-      {% if related_page.robots contains 'noindex' %}{% assign related_noindex = true %}{% endif %}
-      {% if related_page.verified == true and related_page.status == 'reviewed' and related_page.sitemap != false and related_noindex == false %}
+      {% if site.data.seo_lookup.eligible_related[related_url] %}
         {% unless first_eligible_related %},{% endunless %}{{ related_url | absolute_url | jsonify }}
         {% assign first_eligible_related = false %}
       {% endif %}
@@ -661,8 +688,7 @@ Rules:
 {% assign atlas_parts = page.url | split: '/' %}
 {% assign atlas_section_slug = page.atlas_section | default: atlas_parts[2] %}
 {% assign atlas_section_path = '/atlas/' | append: atlas_section_slug | append: '/' %}
-{% assign atlas_section_page = site.pages | where: 'permalink', atlas_section_path | first %}
-{% assign atlas_section_name = atlas_section_page.title | default: atlas_section_slug | replace: '-', ' ' | capitalize %}
+{% assign atlas_section_name = site.data.seo_lookup.section_titles[atlas_section_path] | default: atlas_section_slug | replace: '-', ' ' | capitalize %}
 {% assign atlas_section_url = atlas_section_path | absolute_url %}
 {% assign atlas_is_section_hub = false %}
 {% if page.url == atlas_section_path %}{% assign atlas_is_section_hub = true %}{% endif %}
@@ -675,7 +701,7 @@ Rules:
 {% if page.url contains '/atlas/diagnostics/' %}
     {"@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site_home }}"},
     {"@type": "ListItem", "position": 2, "name": "Knowledge Atlas", "item": "{{ '/atlas/' | absolute_url }}"},
-    {"@type": "ListItem", "position": 3, "name": {% if atlas_is_section_hub %}{{ page.breadcrumb_label | default: page_title | jsonify }}{% else %}{{ atlas_section_page.breadcrumb_label | default: atlas_section_name | jsonify }}{% endif %}, "item": "{% if atlas_is_section_hub %}{{ canonical_url }}{% else %}{{ atlas_section_url }}{% endif %}"}{% unless atlas_is_section_hub %},
+    {"@type": "ListItem", "position": 3, "name": {% if atlas_is_section_hub %}{{ page.breadcrumb_label | default: page_title | jsonify }}{% else %}{{ site.data.seo_lookup.breadcrumb_labels[atlas_section_path] | default: atlas_section_name | jsonify }}{% endif %}, "item": "{% if atlas_is_section_hub %}{{ canonical_url }}{% else %}{{ atlas_section_url }}{% endif %}"}{% unless atlas_is_section_hub %},
     {"@type": "ListItem", "position": 4, "name": {{ page.breadcrumb_label | default: page_title | jsonify }}, "item": "{{ canonical_url }}"}{% endunless %}
 {% else %}
     {"@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site_home }}"},
@@ -704,8 +730,7 @@ Rules:
 {% assign sh_parts = page.url | split: '/' %}
 {% assign sh_section_slug = sh_parts[2] %}
 {% assign sh_parent_path = '/skill-hub/' | append: sh_section_slug | append: '/' %}
-{% assign sh_parent_page = site.pages | where: 'permalink', sh_parent_path | first %}
-{% assign sh_parent_title = sh_parent_page.title | default: sh_section_slug | replace: '-', ' ' | capitalize %}
+{% assign sh_parent_title = site.data.seo_lookup.section_titles[sh_parent_path] | default: sh_section_slug | replace: '-', ' ' | capitalize %}
 {% assign sh_parent_url = sh_parent_path | absolute_url %}
 {% assign sh_is_section_hub = false %}
 {% assign sh_terminal_position = 5 %}
@@ -787,8 +812,7 @@ Rules:
 {% assign ds_parts = page.url | split: '/' %}
 {% assign ds_collection_slug = ds_parts[3] %}
 {% assign ds_parent_path = '/datasets/' | append: ds_collection_slug | append: '/' %}
-{% assign ds_parent_page = site.pages | where: 'permalink', ds_parent_path | first %}
-{% assign ds_parent_title = ds_parent_page.title | default: ds_collection_slug | capitalize %}
+{% assign ds_parent_title = site.data.seo_lookup.section_titles[ds_parent_path] | default: ds_collection_slug | capitalize %}
 {% assign ds_parent_url = ds_parent_path | absolute_url %}
 <script type="application/ld+json">
 {
@@ -926,5 +950,4 @@ Rules:
 }
 </script>
 {% endif %}
-{% include seo/structured-data-sitewide-graph.html page_type=page_type %}
 {% endif %}

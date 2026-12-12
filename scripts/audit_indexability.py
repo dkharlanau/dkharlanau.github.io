@@ -21,7 +21,13 @@ import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urlparse
+
+if __package__:
+    from .search_discoverability_inventory import build_records
+    from .audit_internal_links import extract_links, is_external, normalize_local_path
+else:
+    from search_discoverability_inventory import build_records
+    from audit_internal_links import extract_links, is_external, normalize_local_path
 
 # --- Regex patterns ---------------------------------------------------------
 TITLE_RE = re.compile(r"<title>(.*?)</title>", re.IGNORECASE | re.DOTALL)
@@ -62,7 +68,6 @@ H2_RE = re.compile(r"<h2[^>]*>(.*?)</h2>", re.IGNORECASE | re.DOTALL)
 IMG_RE = re.compile(r"<img[^>]*>", re.IGNORECASE | re.DOTALL)
 IMG_ALT_RE = re.compile(r'alt=["\'](.*?)["\']', re.IGNORECASE | re.DOTALL)
 IMG_SRC_RE = re.compile(r'src=["\'](.*?)["\']', re.IGNORECASE | re.DOTALL)
-A_HREF_RE = re.compile(r'<a[^>]+href=["\'](.*?)["\'][^>]*>', re.IGNORECASE | re.DOTALL)
 JSONLD_RE = re.compile(
     r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
     re.IGNORECASE | re.DOTALL,
@@ -234,38 +239,6 @@ def classify_page(row: dict) -> str:
     return ", ".join(reasons)
 
 
-def extract_source_frontmatter_info(source_path: Path) -> dict:
-    """Try to read source .md file and extract frontmatter signals."""
-    result = {
-        "source_status": "",
-        "source_verified": "",
-        "source_robots": "",
-        "source_sitemap": "",
-    }
-    if not source_path.exists():
-        return result
-    try:
-        text = source_path.read_text(encoding="utf-8")
-        if not text.startswith("---"):
-            return result
-        end = text.find("---", 3)
-        if end == -1:
-            return result
-        fm = text[3:end].strip()
-        for line in fm.splitlines():
-            if line.startswith("status:"):
-                result["source_status"] = line.split(":", 1)[1].strip().strip('"').strip("'")
-            elif line.startswith("verified:"):
-                result["source_verified"] = line.split(":", 1)[1].strip().strip('"').strip("'")
-            elif line.startswith("robots:"):
-                result["source_robots"] = line.split(":", 1)[1].strip().strip('"').strip("'")
-            elif line.startswith("sitemap:"):
-                result["source_sitemap"] = line.split(":", 1)[1].strip().strip('"').strip("'")
-    except Exception:
-        pass
-    return result
-
-
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--site-dir", default="_site", help="Built site directory")
@@ -291,6 +264,10 @@ def main() -> int:
         csv_path = out_dir / f"indexability-audit-{today}.csv"
         md_path = out_dir / f"indexability-audit-{today}.md"
 
+    # Match the rendered path, since an alias may share a canonical with its target.
+    # The inventory applies Jekyll defaults and explicit collection permalinks.
+    sources = {item.route: item for item in build_records(repo_dir)
+               if item.classification != "MERGE_OR_FIX_ROUTE"}
     sitemap_urls = load_sitemap_urls(site_dir)
     llms_urls = load_llms_full_pages(repo_dir)
 
@@ -320,27 +297,19 @@ def main() -> int:
         h2_list = pick_all(H2_RE, content)
         images = IMG_RE.findall(content)
         images_missing_alt = sum(1 for img in images if not IMG_ALT_RE.search(img))
-        links = A_HREF_RE.findall(content)
         internal_links = 0
         external_links = 0
         broken_local = 0
-        for link in links:
-            parsed = urlparse(link)
-            if parsed.scheme in ("http", "https", "mailto", "tel", "data", "javascript"):
+        for link in extract_links(content):
+            if is_external(link):
                 external_links += 1
-            elif link.startswith("#"):
                 continue
-            else:
-                internal_links += 1
-                local_path = link.lstrip("/")
-                if local_path:
-                    target = site_dir / local_path
-                    if target.is_dir():
-                        target = target / "index.html"
-                    elif not str(target).endswith(".html"):
-                        target = target.with_suffix(".html")
-                    if not target.exists():
-                        broken_local += 1
+            target = normalize_local_path(link, site_dir, file_path.parent)
+            if target is None:
+                continue
+            internal_links += 1
+            if not target.exists():
+                broken_local += 1
 
         # JSON-LD
         jsonld_types = detect_jsonld_types(content)
@@ -350,16 +319,14 @@ def main() -> int:
         if not url:
             url = f"https://dkharlanau.github.io/{rel.replace('index.html', '').replace('.html', '')}"
 
-        # Source file guess
-        source_rel = rel.replace("index.html", "index.md").replace(".html", ".md")
-        source_path = repo_dir / source_rel
-        fm_info = extract_source_frontmatter_info(source_path)
+        route = "/" + rel.removesuffix("index.html") if file_path.name == "index.html" else "/" + rel
+        source = sources.get(route)
 
         sitemap_included = "yes" if url in sitemap_urls else "no"
         llms_included = "yes" if url in llms_urls else "no"
 
         # Track duplicates
-        if title:
+        if title and "noindex" not in robots.lower():
             all_titles.setdefault(title, []).append(rel)
         if canonical:
             all_canonicals.setdefault(canonical, []).append(rel)
@@ -368,7 +335,7 @@ def main() -> int:
         wc = word_count(body_text)
 
         row = {
-            "source_path": source_rel if source_path.exists() else "",
+            "source_path": source.source_path if source else "",
             "output_path": rel,
             "url": url,
             "title": title,
@@ -393,22 +360,23 @@ def main() -> int:
             "twitter_card": twitter_card,
             "sitemap_included": sitemap_included,
             "llms_included": llms_included,
-            "source_status": fm_info["source_status"],
-            "source_verified": fm_info["source_verified"],
-            "source_robots": fm_info["source_robots"],
-            "source_sitemap": fm_info["source_sitemap"],
+            "source_status": source.status if source else "",
+            "source_verified": str(source.verified).lower() if source else "",
+            "source_robots": source.robots if source else "",
+            "source_sitemap": str(source.sitemap).lower() if source else "",
             "_body": content,
         }
         row["classification"] = classify_page(row)
         rows.append(row)
 
-    # Detect duplicates across pages
+    # A noindex copy (such as a portable skill) does not compete for the title.
     for title, paths in all_titles.items():
         if len(paths) > 1:
             for row in rows:
-                if row["title"] == title and row["classification"] == "indexable_ok":
-                    row["classification"] = "duplicate_title"
-                    critical_issues.append(f"Duplicate title '{title}' on {', '.join(paths)}")
+                if row["output_path"] in paths:
+                    row["classification"] = ("duplicate_title" if row["classification"] == "indexable_ok"
+                                             else row["classification"] + ", duplicate_title")
+            critical_issues.append(f"Duplicate title '{title}' on {', '.join(paths)}")
 
     for canonical, paths in all_canonicals.items():
         if len(paths) > 1:
@@ -428,7 +396,7 @@ def main() -> int:
         "word_count", "internal_links", "external_links", "broken_local_links",
         "image_count", "images_missing_alt", "jsonld_types", "og_title",
         "og_description", "og_image", "twitter_card", "sitemap_included",
-        "llms_included", "source_status", "source_verified", "classification",
+        "llms_included", "source_path", "source_status", "source_verified", "classification",
     ]
     if csv_path is not None:
         with open(csv_path, "w", newline="", encoding="utf-8") as f:

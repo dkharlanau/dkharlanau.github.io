@@ -645,3 +645,64 @@ def test_agent_source_reviewed_concepts_disclose_review_and_sources():
         assert CANONICAL_RE.search(content).group(1) == base + route
         linked = set(re.findall(r'<a\b[^>]*\bhref="([^"]+)"', html.unescape(content)))
         assert {item['url'] for item in metadata['source_links']} <= linked
+
+
+def test_toolkit_schema_uses_the_visible_tools_and_source_repositories():
+    site = _require_site()
+    route = Path("lab/index.html")
+    content = (site / route).read_text(encoding="utf-8")
+    manifest = json.loads((site / "lab/toolkit.json").read_text(encoding="utf-8"))
+    collection = next(node for node in _jsonld_blocks(content, route)
+                      if node.get("@type") == "CollectionPage")
+    nodes = _jsonld_blocks(content, route)
+    assert sum(node.get("@id") == collection["@id"] for node in nodes) == 1
+    assert collection["subjectOf"]["contentUrl"] == manifest["hub_url"] + "toolkit.json"
+    assert collection["about"]["@id"].endswith("/entities/#sap-s4hana")
+    listing = collection["mainEntity"]
+    entries = listing["itemListElement"]
+    assert listing["@type"] == "ItemList"
+    assert listing["@id"] == manifest["hub_url"] + "#tools"
+    assert listing["numberOfItems"] == len(entries) == len(manifest["tools"]) > 0
+    assert len({row["item"]["@id"] for row in entries}) == len(entries)
+    for position, (row, tool) in enumerate(zip(entries, manifest["tools"]), 1):
+        item = row["item"]
+        assert row["position"] == position
+        assert row["url"] == manifest["hub_url"] + "#" + tool["id"]
+        assert f'id="{tool["id"]}"' in content
+        assert f'href="{tool["source_url"]}"' in content
+        assert item["@type"] == "SoftwareSourceCode"
+        assert item["@id"] == tool["source_url"] + "#source"
+        assert item["codeRepository"] == "https://github.com/" + tool["repo"]
+        assert item["name"] == tool["name"]
+        assert item["description"] == tool["purpose"]
+        assert item["author"]["@id"] == "https://dkharlanau.github.io/#dkharlanau"
+
+
+def test_migration_guides_link_visible_sources_and_each_other():
+    site = _require_site()
+    root = "https://dkharlanau.github.io/skill-hub/problem-solving-operations/"
+    slugs = ("data-reconciliation", "delta-cutoff-control", "cutover-hypercare-control")
+    urls = {root + slug + "-working-skill/" for slug in slugs}
+    for url in urls:
+        route = Path(urlparse(url).path.strip("/")) / "index.html"
+        content = (site / route).read_text(encoding="utf-8")
+        blocks = _jsonld_blocks(content, route)
+        article = next(n for n in blocks if n.get("@id") == url + "#article")
+        page = next(n for n in blocks if n.get("@id") == url + "#webpage")
+        assert "TechArticle" in _node_types(article)
+        assert article["author"]["@id"] == "https://dkharlanau.github.io/#dkharlanau"
+        assert page["lastReviewed"]
+        assert set(page["relatedLink"]) == urls - {url}
+        assert article["citation"]
+        for citation in article["citation"]:
+            assert f'href="{citation["url"]}"' in content
+        for related in page["relatedLink"]:
+            assert f'href="{urlparse(related).path}"' in content
+
+
+def test_undated_glossary_entry_does_not_claim_the_build_time_as_publication():
+    route = Path("atlas/glossary/business-partner/index.html")
+    nodes = _jsonld_blocks((_require_site() / route).read_text(encoding="utf-8"), route)
+    article = next(node for node in nodes if "TechArticle" in _node_types(node))
+    assert article["dateModified"]
+    assert "datePublished" not in article

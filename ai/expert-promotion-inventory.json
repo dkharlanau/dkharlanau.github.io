@@ -3,9 +3,9 @@
   "schema_version": "1.0",
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
-    "enabled": 190,
-    "excluded": 111,
-    "deferred": 739
+    "enabled": 193,
+    "excluded": 112,
+    "deferred": 735
   },
   "entries": [
     {
@@ -11364,13 +11364,13 @@
       "source_file": "skill-hub/problem-solving-operations/index.md",
       "content_type": "skill-hub",
       "canonical_url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
-      "title": "Problem Solving & Operations Skills",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Problem solving and operations for SAP and integration teams",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },
     {
       "source_file": "skill-hub/problem-solving-operations/ai-evaluation-guardrail-testing-working-skill.md",
@@ -11484,13 +11484,13 @@
       "source_file": "skill-hub/problem-solving-operations/cutover-hypercare-control-working-skill.md",
       "content_type": "skill-hub",
       "canonical_url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/cutover-hypercare-control-working-skill/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
-      "title": "Cutover & Hypercare Control — Working Skill",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "SAP cutover checks before reopening an interface",
+      "expert_domain": "sap-integration",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "skill-hub/problem-solving-operations/data-discovery-mapping-working-skill.md",
@@ -11520,13 +11520,13 @@
       "source_file": "skill-hub/problem-solving-operations/data-reconciliation-working-skill.md",
       "content_type": "skill-hub",
       "canonical_url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/data-reconciliation-working-skill/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
-      "title": "Data Reconciliation — Working Skill",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "SAP migration reconciliation when row counts match",
+      "expert_domain": "enterprise-operations",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "skill-hub/problem-solving-operations/decision-facilitation-working-skill.md",
@@ -11544,13 +11544,13 @@
       "source_file": "skill-hub/problem-solving-operations/delta-cutoff-control-working-skill.md",
       "content_type": "skill-hub",
       "canonical_url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/delta-cutoff-control-working-skill/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
-      "title": "Delta / Cutoff Control — Working Skill",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Why a delta load can miss a late commit",
+      "expert_domain": "sap-process-operations",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "skill-hub/problem-solving-operations/end-to-end-flow-trace-working-skill.md",
