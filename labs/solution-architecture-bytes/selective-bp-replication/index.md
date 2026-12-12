@@ -56,7 +56,7 @@ semantic_links:
     title: "Business Partner in SAP S/4HANA"
     url: "/labs/enterprise-context/business-partner/"
   - type: "related_topic"
-    title: "Credit checks in SAP S/4HANA"
+    title: "Set up credit checks in SAP S/4HANA"
     url: "/labs/enterprise-context/credit/"
 # ai-discovery-managed:end
 ---

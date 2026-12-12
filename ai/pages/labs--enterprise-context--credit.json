@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/enterprise-context/credit/#knowledge",
   "url": "https://dkharlanau.github.io/labs/enterprise-context/credit/",
-  "title": "Credit checks in SAP S/4HANA",
-  "description": "A practical SAP S/4HANA Credit Management guide to credit accounts, segments, check rules, exposure, document blocks, rechecks, and release decisions.",
+  "title": "Set up credit checks in SAP S/4HANA",
+  "description": "Configure SAP S/4HANA Credit Management through BP roles, credit segments, SD checks, exposure, authorizations, release decisions and practical acceptance scenarios.",
   "language": "en",
   "author": {
     "id": "https://dkharlanau.github.io/#dkharlanau",
@@ -13,15 +13,15 @@
   "publication": {
     "status": "reviewed",
     "verified": true,
-    "last_reviewed": "2026-09-25",
-    "last_modified_at": "2026-09-25",
+    "last_reviewed": "2026-12-11",
+    "last_modified_at": "2026-12-11",
     "evidence_review_mode": null,
     "publication_wave": "logistics-search-wave-02",
     "date_published": null,
-    "content_updated_at": "2026-09-25",
-    "last_reviewed_at": "2026-09-25",
+    "content_updated_at": "2026-12-11",
+    "last_reviewed_at": "2026-12-11",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-09-25"
+    "significant_lastmod": "2026-12-11"
   },
   "search": {
     "intent": "SAP credit management and sales order credit check",
