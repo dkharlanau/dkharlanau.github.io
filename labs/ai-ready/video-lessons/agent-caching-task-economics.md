@@ -3,10 +3,14 @@ layout: course-lesson
 title: "A Cheap Model Can Still Run an Expensive Agent"
 description: "Practical AI Engineer lesson: prompt caching, model selection, task economics. Includes source limitations, SAP decisions and measurable exercises."
 permalink: /labs/ai-ready/video-lessons/agent-caching-task-economics/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+evidence_review_mode: selective_or_heuristic
+review_method: "Agent page-level editorial review: Compare cost per accepted task, cache-prefix constraints, and cross-tenant failure; benchmark remains speaker-reported. Original talk and transcript were not independently rechecked in this pass; no live SAP or vendor experiment claimed."
+search_intent: "cost per accepted AI agent task and prompt caching"
 last_modified_at: 2026-11-11
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
@@ -20,7 +24,7 @@ career_skills: [ai-business-value, ai-evaluation, delivery-observability]
 
 A model's advertised price per million tokens is a poor answer to "How much does my agent cost?" The agent may call the model dozens of times, repeat most of its context, invoke tools, fail, retry, and need a human to check its work.
 
-In [Without Caching, Your AI Agent Costs 10x More](https://aietalks.com/talks/without-caching-your-ai-agent-costs-10x-more), George Cameron (Artificial Analysis) discusses task-level benchmarks and prompt-cache effects. A reported benchmark task costing over $200 without effective caching versus around $21 with caching is a **particular workload observation**, not a normal multiplier for every agent.
+In [Without Caching, Your AI Agent Costs 10x More](https://aietalks.com/talks/without-caching-your-ai-agent-costs-10x-more), George Cameron (Artificial Analysis) discusses task-level benchmarks and prompt-cache effects. The reported cost comparison concerns a particular workload, not a normal multiplier for every agent.
 
 ## Count the completed job, not the individual token
 
@@ -74,4 +78,4 @@ Related: [Token Economics](/labs/ai-ready/build-operate/#token-economics) · [Ag
 
 **Source boundary:** The headline cost comparison is reported by Artificial Analysis; formulas and SAP experiments are independent teaching proposals.
 
-*Editorial status: working study material, pending human review; noindex. All SAP scenarios are synthetic.*
+*Editorial review covers the educational reasoning and synthetic examples. Speaker reports are not independent findings; no live SAP experiment was performed.*
