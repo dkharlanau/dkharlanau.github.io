@@ -3,10 +3,14 @@ layout: default
 title: "When a machine sends the same event twice"
 description: "Replay a factory station log in Python and SQLite. Recover from a lost reply, reconcile late events and explain when an SAP confirmation needs review."
 permalink: /labs/industrial-ai/event-replay/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
+study_course: industrial
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+review_method: "Agent editorial review of the local receiver and test source; reconstructed SQLite replay fixture passed eight assertions. Full repository tests and SAP posting were not run."
+search_intent: "idempotent factory event replay with SQLite and SAP confirmation recovery"
 last_modified_at: 2026-12-06
 hide_global_cta: true
 tags: [manufacturing, idempotency, integration, sqlite]
@@ -14,8 +18,34 @@ career_impact: mapped
 career_skills:
   - integration-recovery
   - delivery-testing
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "sap-production"
+ai_sidecar: "/ai/pages/labs--industrial-ai--event-replay.json"
+entity_mentions:
+  - "sap-integration"
+semantic_links:
+  - type: "parent_context"
+    title: "From Sensor to Enterprise — SAP, ESP32 and the Shop Floor"
+    url: "/labs/industrial-ai/"
+  - type: "same_domain"
+    title: "Who owns the production truth? — From Sensor to Enterprise"
+    url: "/labs/industrial-ai/production-truth/"
+  - type: "same_domain"
+    title: "Production planning and execution in SAP S/4HANA"
+    url: "/labs/enterprise-context/production/"
+  - type: "same_domain"
+    title: "When a button lies — Your first virtual factory station"
+    url: "/labs/industrial-ai/local-lab/"
+  - type: "same_domain"
+    title: "Which order owns the last part?"
+    url: "/labs/industrial-ai/order-handover/"
+  - type: "integrates_with"
+    title: "When can an SAP integration message be retried?"
+    url: "/labs/enterprise-context/decisions/retry-idempotency/"
+# ai-discovery-managed:end
 ---
-
 # When a machine sends the same event twice
 
 At shift handover, a station sends observation E3. The receiver saves it, but the reply never reaches the station. The receiver restarts. Then E3 arrives again. As the person responsible for the shift report, would you ask the operator to count another part?

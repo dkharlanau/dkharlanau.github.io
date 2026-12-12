@@ -9,8 +9,8 @@ source_links:
     url: https://help.sap.com/docs/SUPPORT_CONTENT/techtsg/3362710617.html
 description: "Choose SMQ1, SMQ2 or SM58 for an SAP RFC delay. Check the first blocked unit, WAITUPDA, SYSFAIL and CPICERR before replaying work."
 permalink: /atlas/diagnostics/sap-qrfc-trfc-diagnostics/
-last_modified_at: 2026-09-12
-content_updated_at: 2026-12-10
+last_modified_at: 2026-12-12
+content_updated_at: 2026-12-12
 schema_updated_at: 2026-11-21
 primary_entity: sap-rfc-monitoring
 entity_mentions:
@@ -91,6 +91,10 @@ level: 2
     <h2>What if a process is awaiting an RFC response?</h2>
     <p>Record which screen shows the wait, the caller, the destination and when the call started. The wording alone cannot tell you whether the caller made a synchronous request, sent a transactional unit or used a queue. A synchronous call can be waiting while SM58 and both queue monitors are empty.</p>
     <p>For a synchronous request, ask the receiving team to match the function, user and time to the executing work and check for a <a href="/atlas/diagnostics/sap-lock-enqueue-diagnostics/">lock on the requested object</a> or a <a href="/atlas/diagnostics/sap-short-dump-diagnostics/">runtime error</a>. For a transactional call, trace the transaction ID. For qRFC, identify the queue and its first unfinished unit. If the destination itself fails, collect the <a href="/atlas/diagnostics/sap-rfc-destination-diagnostics/">SM59 test details</a>.</p>
+
+    <h3>Would a second request help?</h3>
+    <p>Suppose the receiving team finds a saved order at 10:02 while the caller still shows a wait. Ask for the order reference and match it to the original request. If they match, investigate the missing reply. If the receiver can only say “we have an order for that customer”, the outcome is still open.</p>
+    <p>In the <a href="/skill-hub/sap-architecture-course/integration/">lost-response exercise</a>, try recovering the order without its SAP number. For a queued change, add a second test. Can the <a href="/labs/solution-architecture-bytes/idoc-reprocessing/">earlier message overwrite a later correction</a> if someone sends it again outside the queue?</p>
 
     <h2>Where to check in SAP</h2>
     <ul>

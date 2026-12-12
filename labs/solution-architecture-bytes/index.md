@@ -71,6 +71,7 @@ For an unfamiliar request, start with one close task, then use the navigator to 
 ## Choose a case by the decision it teaches
 
 <ul class="research-route-list research-route-list--directory" role="list">
+<li><a href="/labs/solution-architecture-bytes/idoc-reprocessing/"><strong>One IDoc still shows 51. The customer has the right address.</strong><small>Decide what to do with the failed message. Try three duplicate checks and see which one could lose the next correction.</small></a></li>
 <li><a href="/labs/solution-architecture-bytes/credit-capacity/"><strong>Two sales channels see the same available credit</strong><small>Trace the FSCM controls and test two competing orders. Then replay a held request after a payment. Should it pass?</small></a></li>
 <li><a href="/labs/solution-architecture-bytes/migration-reconciliation/"><strong>The load finished. Can we trust the data?</strong><small>Compare reconciliation approaches, exception ownership and release evidence. Public procurement requirements inform the design; synthetic practice separates equal row counts from correct business content.</small></a></li>
 <li><a href="/labs/solution-architecture-bytes/offline-goods-receipt/"><strong>A receipt was posted, but the device lost the response</strong><small>Compare warehouse standards, Fiori/RAP, MDK/CAP and an external mobile stack. A local Python/SQLite experiment accompanies the design; SAP and device behavior remain untested.</small></a></li>

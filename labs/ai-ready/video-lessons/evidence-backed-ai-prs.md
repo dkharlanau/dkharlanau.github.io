@@ -3,17 +3,46 @@ layout: course-lesson
 title: "Your PR Says Tests Passed. Show the Evidence."
 description: "How to keep AI-generated pull requests reviewable: source provenance, exact commit tested, trace evidence and falsifiable claims."
 permalink: /labs/ai-ready/video-lessons/evidence-backed-ai-prs/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
+study_course: videos
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+evidence_review_mode: selective_or_heuristic
+review_method: "Agent page-level editorial review: Review exact-SHA evidence, stale tests and deterministic migration checks; vendor tools not benchmarked. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
+search_intent: "verify AI generated pull request claims with exact commit evidence"
 last_modified_at: 2026-11-17
 hide_global_cta: true
 tags: [ai, pull-requests, github, testing, evidence, provenance, video-learning]
 career_impact: mapped
 career_skills: [delivery-cicd, delivery-testing, lead-evidence]
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "ai-architecture"
+ai_sidecar: "/ai/pages/labs--ai-ready--video-lessons--evidence-backed-ai-prs.json"
+semantic_links:
+  - type: "parent_context"
+    title: "AI Engineering video lessons for SAP teams"
+    url: "/labs/ai-ready/video-lessons/"
+  - type: "parent_context"
+    title: "AI engineering and architecture"
+    url: "/labs/ai-ready/"
+  - type: "same_domain"
+    title: "A Cheap Model Can Still Run an Expensive Agent"
+    url: "/labs/ai-ready/video-lessons/agent-caching-task-economics/"
+  - type: "same_domain"
+    title: "Documentation for Humans and Agents: Small, Clear, Verifiable"
+    url: "/labs/ai-ready/video-lessons/agent-first-documentation/"
+  - type: "same_domain"
+    title: "Why One Bounded Agent Can Beat Ten Specialists"
+    url: "/labs/ai-ready/video-lessons/agent-harness-rebuild/"
+  - type: "same_domain"
+    title: "Your AI Agent Used a Token. Who Actually Did the Work?"
+    url: "/labs/ai-ready/video-lessons/agent-identity-delegation/"
+# ai-discovery-managed:end
 ---
-
 # Your PR Says Tests Passed. Show the Evidence.
 
 **Source:** Stephen Chin and Cassandra Chin, *“Your PR Says the Tests Passed. Prove It.”*, AI Engineer, 10 November 2026 (23 min). [Original talk and presentation](https://ai.engineer/talks/gbeuC0ud1p4-your-pr-says-tests-passed-prove-it).
@@ -97,4 +126,4 @@ Classify each claim **supported**, **contradicted**, **not tested**, or **unknow
 
 **Related:** [Evals and Reliability](/labs/ai-ready/evals-reliability/) · [Build and Operate](/labs/ai-ready/build-operate/) · [Coding Agents Playbook](/labs/ai-ready/coding-agents/).
 
-*Evidence boundary: Tracetoon and Relate features are described by the presenters and public project summaries; they are not independently benchmarked here. The evidence ledger and SAP file example are original, synthetic exercises. Human review is pending.*
+*Evidence boundary: Tracetoon and Relate features are described by the presenters and public project summaries; they are not independently benchmarked here. The evidence ledger and SAP file example are original, synthetic exercises. The educational design was agent-reviewed; the recording was not independently rechecked.*

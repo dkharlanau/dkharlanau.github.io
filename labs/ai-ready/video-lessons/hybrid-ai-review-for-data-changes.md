@@ -3,22 +3,51 @@ layout: course-lesson
 title: "Let Rules Prove Facts, AI Review Context, and Humans Own Risk"
 description: "Practical AI Engineer lesson about data PR reviews, schema, lineage, safeguards, applied to synthetic SAP decisions and reproducible evaluation."
 permalink: /labs/ai-ready/video-lessons/hybrid-ai-review-for-data-changes/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
+study_course: videos
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+evidence_review_mode: selective_or_heuristic
+review_method: "Agent page-level editorial review: Review deterministic checks, contextual review and protected decisions; avoid copying a company-reported automation rate. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
+search_intent: "risk based AI review of master data changes"
 last_modified_at: 2026-11-11
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
 career_skills: [ai-data-governance, delivery-cicd, lead-evidence]
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "ai-architecture"
+ai_sidecar: "/ai/pages/labs--ai-ready--video-lessons--hybrid-ai-review-for-data-changes.json"
+semantic_links:
+  - type: "parent_context"
+    title: "AI Engineering video lessons for SAP teams"
+    url: "/labs/ai-ready/video-lessons/"
+  - type: "same_domain"
+    title: "A Cheap Model Can Still Run an Expensive Agent"
+    url: "/labs/ai-ready/video-lessons/agent-caching-task-economics/"
+  - type: "same_domain"
+    title: "Documentation for Humans and Agents: Small, Clear, Verifiable"
+    url: "/labs/ai-ready/video-lessons/agent-first-documentation/"
+  - type: "same_domain"
+    title: "The Agent Was Fine. The Platform Failed."
+    url: "/labs/ai-ready/video-lessons/agent-platform-beyond-model-harness/"
+  - type: "same_domain"
+    title: "How Do You Evaluate an AI Answer with No Single Right Answer?"
+    url: "/labs/ai-ready/video-lessons/evaluating-answers-with-no-ground-truth/"
+  - type: "same_domain"
+    title: "One Changed Cell, One Defensible Decision"
+    url: "/labs/ai-ready/video-lessons/evidence-for-every-data-cell/"
+# ai-discovery-managed:end
 ---
-
 # Let Rules Prove Facts, AI Review Context, and Humans Own Risk
 
 Data teams can generate a pull request in minutes. Reviewing a risky schema or mapping change still requires someone who knows the dependencies. In [60% of Our Data PRs Now Merge With No Human Review](https://aietalks.com/talks/60-of-our-data-prs-now-merge-with-no-human-review), Chetas Joshi (Robinhood) describes a three-part review system: deterministic checks, contextual agent review, and protected human decisions.
 
-Joshi reports that by **31 August 2026**, roughly 60% of eligible data pipeline PRs merged without a human reviewer, while sensitive changes still went to people. These are **company-reported operating metrics**, not a general release threshold.
+Joshi describes a substantial share of eligible data pipeline PRs merging without a human reviewer, while sensitive changes still went to people. These are **company-reported operating metrics**, not a general release threshold.
 
 <figure>
 <img src="/assets/img/articles/hybrid-data-review-gates.svg" alt="A proposed data change passes exact deterministic checks, then an AI context review; sensitive or uncertain changes require a human decision before downstream validation." width="760" height="635" loading="lazy" decoding="async">
@@ -79,7 +108,7 @@ This is an educational contract, not a Robinhood product API. A `not_run` result
 
 Measure **dangerous misses** and **false escalations** separately. Escalating every change can reduce missed incidents while creating zero time savings. Approving everything is fast until a protected field is corrupted.
 
-Use severity-weighted miss rate, proportion safely auto-reviewed, average reviewer time, rework and post-merge incidents. Keep the actual baseline and reviewed decision record. The reported 60% is not a target you should copy.
+Use severity-weighted miss rate, proportion safely auto-reviewed, average reviewer time, rework and post-merge incidents. Keep the actual baseline and reviewed decision record. The reported share is not a target you should copy.
 
 ## A 60-minute lab for data architecture
 
@@ -93,4 +122,4 @@ Related: [Data Relationship Map](https://github.com/dkharlanau/data-relationship
 
 **Source boundary:** Robinhood's metrics, architecture and past incidents are speaker-reported. The SAP file example and proposed gate are synthetic.
 
-*Editorial status: working study material, pending human review; noindex. All SAP scenarios are synthetic.*
+*Agent-reviewed educational interpretation; all SAP scenarios are synthetic. Speaker reports are not independent findings.*

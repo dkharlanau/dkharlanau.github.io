@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/industrial-ai/production-truth/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/industrial-ai/production-truth/",
+  "title": "Who owns the production truth? — From Sensor to Enterprise",
+  "description": "A worked manufacturing case about observations, business confirmations, duplicates and evidence, with a runnable Python exercise.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-12",
+    "last_modified_at": "2026-12-05",
+    "evidence_review_mode": null,
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-05",
+    "last_reviewed_at": "2026-12-12",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-05"
+  },
+  "search": {
+    "intent": "reconcile manufacturing sensor observations execution records and ERP confirmations",
+    "canonical": "https://dkharlanau.github.io/labs/industrial-ai/production-truth/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "sap-production",
+    "id": "https://dkharlanau.github.io/entities/#sap-production",
+    "name": "SAP Production Planning and Execution",
+    "type": "Thing",
+    "description": "Planning, production execution, material flow and logistics handoffs in SAP S/4HANA.",
+    "same_as": []
+  },
+  "mentions": [
+    "sap-integration"
+  ],
+  "tags": [
+    "integration",
+    "manufacturing",
+    "reconciliation"
+  ],
+  "relationships": [
+    {
+      "type": "parent_context",
+      "title": "From Sensor to Enterprise — SAP, ESP32 and the Shop Floor",
+      "url": "/labs/industrial-ai/"
+    },
+    {
+      "type": "same_domain",
+      "title": "When a machine sends the same event twice",
+      "url": "/labs/industrial-ai/event-replay/"
+    },
+    {
+      "type": "same_domain",
+      "title": "Production planning and execution in SAP S/4HANA",
+      "url": "/labs/enterprise-context/production/"
+    },
+    {
+      "type": "same_domain",
+      "title": "When a button lies — Your first virtual factory station",
+      "url": "/labs/industrial-ai/local-lab/"
+    },
+    {
+      "type": "same_domain",
+      "title": "Which order owns the last part?",
+      "url": "/labs/industrial-ai/order-handover/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Who Owns a Warehouse Execution Mismatch? — SAP EWM Decision Card",
+      "url": "/labs/enterprise-context/decisions/ewm-execution-ownership/"
+    }
+  ],
+  "sources": [],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

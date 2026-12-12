@@ -3,17 +3,45 @@ layout: default
 title: "Context Is Not Memory: Five Lifecycles an AI Agent Must Respect"
 description: "An applied lesson on context lifecycle engineering, evidence freshness and SAP process ownership, grounded in the AI Native DevCon November 2026 agenda."
 permalink: /labs/ai-ready/video-lessons/context-lifecycle-engineering/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+evidence_review_mode: selective_or_heuristic
+review_method: "Agent page-level editorial review: Review context authority, freshness and evidence gate; inspected the three fixture cases and implementation; executable test not run in this pass. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
+search_intent: "context lifecycle engineering and stale SAP evidence"
 last_modified_at: 2026-11-11
 hide_global_cta: true
 tags: [ai, context-engineering, memory, rag, sap, architecture]
 career_impact: mapped
 career_skills: [ai-retrieval, ai-data-governance, ai-agents-mcp]
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "ai-architecture"
+ai_sidecar: "/ai/pages/labs--ai-ready--video-lessons--context-lifecycle-engineering.json"
+semantic_links:
+  - type: "parent_context"
+    title: "AI engineering and architecture"
+    url: "/labs/ai-ready/"
+  - type: "parent_context"
+    title: "AI Engineering video lessons for SAP teams"
+    url: "/labs/ai-ready/video-lessons/"
+  - type: "same_domain"
+    title: "A Cheap Model Can Still Run an Expensive Agent"
+    url: "/labs/ai-ready/video-lessons/agent-caching-task-economics/"
+  - type: "same_domain"
+    title: "Documentation for Humans and Agents: Small, Clear, Verifiable"
+    url: "/labs/ai-ready/video-lessons/agent-first-documentation/"
+  - type: "same_domain"
+    title: "Why One Bounded Agent Can Beat Ten Specialists"
+    url: "/labs/ai-ready/video-lessons/agent-harness-rebuild/"
+  - type: "same_domain"
+    title: "The Agent Was Fine. The Platform Failed."
+    url: "/labs/ai-ready/video-lessons/agent-platform-beyond-model-harness/"
+# ai-discovery-managed:end
 ---
-
 [AI Ready](/labs/ai-ready/) / [Video Lessons](/labs/ai-ready/video-lessons/)
 
 # Context Is Not Memory: Five Lifecycles an AI Agent Must Respect
@@ -91,7 +119,7 @@ Then change one condition: the target snapshot is fresh, but route determination
 
 ### Run the evidence gate locally
 
-The repository now contains a [dependency-free Python exercise](https://github.com/dkharlanau/dkharlanau.github.io/blob/main/labs/ai-ready/video-lessons/examples/context-evidence-gate.py) and [three synthetic cases](https://github.com/dkharlanau/dkharlanau.github.io/blob/main/labs/ai-ready/video-lessons/examples/context-cases.json). These links resolve on `main` **after this PR is merged**; in the meantime, inspect them on the PR branch.
+The repository now contains a [dependency-free Python exercise](https://github.com/dkharlanau/dkharlanau.github.io/blob/main/labs/ai-ready/video-lessons/examples/context-evidence-gate.py) and [three synthetic cases](https://github.com/dkharlanau/dkharlanau.github.io/blob/main/labs/ai-ready/video-lessons/examples/context-cases.json). The linked source and fixture define the reproducible local exercise.
 
 From the repository root:
 
@@ -120,4 +148,4 @@ Use a layered context builder, not one unlimited conversation:
 
 **Related:** [Memory and State](/labs/ai-ready/engineering/memory-state/) · [Data and RAG](/labs/ai-ready/data-rag/) · [Agent Architecture](/labs/ai-ready/agent-architecture/).
 
-*Editorial status: draft/noindex, pending source-level and human review.*
+*Agent-reviewed original educational design. The conference presentations were not independently reviewed.*

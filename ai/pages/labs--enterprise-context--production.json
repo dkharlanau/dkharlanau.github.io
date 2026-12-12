@@ -71,14 +71,14 @@
       "url": "/labs/enterprise-context/atp/"
     },
     {
-      "type": "related_topic",
-      "title": "Monitoring and reprocessing SAP AIF messages",
-      "url": "/labs/enterprise-context/aif/"
+      "type": "same_domain",
+      "title": "From Sensor to Enterprise — SAP, ESP32 and the Shop Floor",
+      "url": "/labs/industrial-ai/"
     },
     {
-      "type": "related_topic",
-      "title": "Tracing a delivery into SAP billing",
-      "url": "/labs/enterprise-context/billing/"
+      "type": "same_domain",
+      "title": "When a machine sends the same event twice",
+      "url": "/labs/industrial-ai/event-replay/"
     }
   ],
   "sources": [

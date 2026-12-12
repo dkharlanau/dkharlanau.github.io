@@ -3,17 +3,46 @@ layout: course-lesson
 title: "One Consultant Gets Faster. Why Does the Team Still Work the Same?"
 description: "Practical AI Engineer lesson on AI adoption, standardized process, organizational outcomes. Source-based insights, SAP decisions and an exercise."
 permalink: /labs/ai-ready/video-lessons/scaling-ai-beyond-the-power-user/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
+study_course: videos
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+evidence_review_mode: selective_or_heuristic
+review_method: "Agent page-level editorial review: Review system bottlenecks, shared playbooks and end-to-end value measurement; no productivity guarantee. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
+search_intent: "scale AI adoption from individual consultant to SAP delivery team"
 last_modified_at: 2026-11-11
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
 career_skills: [lead-team, ai-business-value, lead-stakeholders]
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "ai-architecture"
+ai_sidecar: "/ai/pages/labs--ai-ready--video-lessons--scaling-ai-beyond-the-power-user.json"
+semantic_links:
+  - type: "parent_context"
+    title: "AI Engineering video lessons for SAP teams"
+    url: "/labs/ai-ready/video-lessons/"
+  - type: "same_domain"
+    title: "A Cheap Model Can Still Run an Expensive Agent"
+    url: "/labs/ai-ready/video-lessons/agent-caching-task-economics/"
+  - type: "same_domain"
+    title: "Documentation for Humans and Agents: Small, Clear, Verifiable"
+    url: "/labs/ai-ready/video-lessons/agent-first-documentation/"
+  - type: "same_domain"
+    title: "The Agent Was Fine. The Platform Failed."
+    url: "/labs/ai-ready/video-lessons/agent-platform-beyond-model-harness/"
+  - type: "same_domain"
+    title: "How Do You Evaluate an AI Answer with No Single Right Answer?"
+    url: "/labs/ai-ready/video-lessons/evaluating-answers-with-no-ground-truth/"
+  - type: "same_domain"
+    title: "One Changed Cell, One Defensible Decision"
+    url: "/labs/ai-ready/video-lessons/evidence-for-every-data-cell/"
+# ai-discovery-managed:end
 ---
-
 # One Consultant Gets Faster. Why Does the Team Still Work the Same?
 
 A consultant uses AI to write code and documentation much faster. The rest of the project still waits for approvals, data extracts, inaccessible systems and unclear ownership. The individual gained speed; the delivery system did not.
@@ -70,4 +99,4 @@ Related: [Business AI](/labs/business-ai/) · [Decision Design](/ddd/) · [Talk 
 
 **Source boundary:** The organizational thesis is drawn from the talk. Quantified gains are not assumed. SAP scenarios and the experiment are proposals, not reported project results.
 
-*Editorial status: working study material, pending human review; noindex. All SAP scenarios are synthetic.*
+*Agent-reviewed educational interpretation; all SAP scenarios are synthetic. Speaker reports are not independent findings.*

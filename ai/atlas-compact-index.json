@@ -4300,14 +4300,14 @@
         "Inbound and outbound IDoc status codes",
         "Why 30 and 64 can both look stuck",
         "Can I reprocess a status 51 IDoc in BD87?",
+        "What if a replacement IDoc already reached status 53?",
         "Where to check in SAP",
         "Key tables / transactions / objects",
         "Diagnostic workflow",
         "What to capture first",
         "Reusable evidence checklist",
         "Safe reprocessing boundary",
-        "Practise a status handover",
-        "Official references"
+        "Practise a status handover"
       ],
       "sap_domain_keywords": [
         "sap ams",
@@ -4333,6 +4333,7 @@
         "inbound and outbound idoc status codes",
         "why 30 and 64 can both look stuck",
         "can i reprocess a status 51 idoc in bd87?",
+        "what if a replacement idoc already reached status 53?",
         "where to check in sap",
         "key tables / transactions / objects",
         "diagnostic workflow",
@@ -4340,7 +4341,6 @@
         "reusable evidence checklist",
         "safe reprocessing boundary",
         "practise a status handover",
-        "official references",
         "status",
         "codes",
         "check",
@@ -4365,6 +4365,9 @@
         "both",
         "stuck",
         "reprocess",
+        "replacement",
+        "already",
+        "reached",
         "key",
         "tables",
         "transactions",
@@ -4379,9 +4382,7 @@
         "reprocessing",
         "boundary",
         "practise",
-        "handover",
-        "official",
-        "references"
+        "handover"
       ],
       "expert_context": {
         "enabled": true,
@@ -6474,6 +6475,7 @@
         "What does qRFC add to tRFC?",
         "Choose the monitor by processing path",
         "What if a process is awaiting an RFC response?",
+        "Would a second request help?",
         "Where to check in SAP",
         "Key tables / transactions / objects",
         "Diagnostic workflow",
@@ -6481,8 +6483,7 @@
         "What to capture first",
         "Waiting, application error, or communication error?",
         "Interview exercise: one blocked unit, many waiting updates",
-        "When does a read-only qRFC queue check pay for itself?",
-        "Price one scheduled check"
+        "When does a read-only qRFC queue check pay for itself?"
       ],
       "sap_domain_keywords": [
         "sap ams",
@@ -6507,6 +6508,7 @@
         "what does qrfc add to trfc?",
         "choose the monitor by processing path",
         "what if a process is awaiting an rfc response?",
+        "would a second request help?",
         "where to check in sap",
         "key tables / transactions / objects",
         "diagnostic workflow",
@@ -6515,7 +6517,6 @@
         "waiting, application error, or communication error?",
         "interview exercise: one blocked unit, many waiting updates",
         "when does a read-only qrfc queue check pay for itself?",
-        "price one scheduled check",
         "qrfc",
         "trfc",
         "troubleshooting",
@@ -6547,6 +6548,10 @@
         "process",
         "awaiting",
         "response",
+        "would",
+        "second",
+        "request",
+        "help",
         "key",
         "tables",
         "transactions",
@@ -6569,9 +6574,7 @@
         "read-only",
         "queue",
         "pay",
-        "itself",
-        "price",
-        "scheduled"
+        "itself"
       ],
       "expert_context": {
         "enabled": true,

@@ -3,17 +3,45 @@ layout: default
 title: "AI Coding in Legacy Systems: Small Changes, Strong Evidence"
 description: "A practical approach to agentic coding in mature SAP-adjacent repositories, inspired by AI Native DevCon's legacy-code and deterministic-agent sessions."
 permalink: /labs/ai-ready/video-lessons/agentic-coding-in-legacy-sap/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+evidence_review_mode: selective_or_heuristic
+review_method: "Agent page-level editorial review: Review change envelope, behavioral invariants, role separation and exact-commit test exercise; original design, not a talk recap. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
+search_intent: "bounded AI coding and regression tests for legacy SAP-adjacent software"
 last_modified_at: 2026-11-11
 hide_global_cta: true
 tags: [ai, coding-agents, legacy-code, refactoring, sap, testing]
 career_impact: mapped
 career_skills: [delivery-testing, delivery-cicd, integration-development]
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "ai-architecture"
+ai_sidecar: "/ai/pages/labs--ai-ready--video-lessons--agentic-coding-in-legacy-sap.json"
+semantic_links:
+  - type: "parent_context"
+    title: "AI Engineering video lessons for SAP teams"
+    url: "/labs/ai-ready/video-lessons/"
+  - type: "parent_context"
+    title: "AI engineering and architecture"
+    url: "/labs/ai-ready/"
+  - type: "same_domain"
+    title: "A Cheap Model Can Still Run an Expensive Agent"
+    url: "/labs/ai-ready/video-lessons/agent-caching-task-economics/"
+  - type: "same_domain"
+    title: "Documentation for Humans and Agents: Small, Clear, Verifiable"
+    url: "/labs/ai-ready/video-lessons/agent-first-documentation/"
+  - type: "same_domain"
+    title: "Your AI Agent Used a Token. Who Actually Did the Work?"
+    url: "/labs/ai-ready/video-lessons/agent-identity-delegation/"
+  - type: "same_domain"
+    title: "The Agent Was Fine. The Platform Failed."
+    url: "/labs/ai-ready/video-lessons/agent-platform-beyond-model-harness/"
+# ai-discovery-managed:end
 ---
-
 [AI Ready](/labs/ai-ready/) / [Video Lessons](/labs/ai-ready/video-lessons/)
 
 # AI Coding in Legacy Systems: Small Changes, Strong Evidence
@@ -97,4 +125,4 @@ Make it run tests on the final commit and produce a PR evidence table: requireme
 
 **Related:** [Evidence-Backed PRs](/labs/ai-ready/video-lessons/evidence-backed-ai-prs/) · [Coding Agents Playbook](/labs/ai-ready/coding-agents/) · [Evals and Reliability](/labs/ai-ready/evals-reliability/).
 
-*Editorial status: draft/noindex. All examples are synthetic and do not assert SAP release-specific behavior.*
+*Agent-reviewed educational design; all examples are synthetic and do not assert SAP release-specific behavior.*

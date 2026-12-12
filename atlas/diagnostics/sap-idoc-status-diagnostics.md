@@ -14,8 +14,8 @@ source_links:
     url: https://help.sap.com/docs/SUPPORT_CONTENT/techtsg/3362709543.html
 description: "Check inbound and outbound IDoc status in WE02 or WE05. See when to look at dispatch, background processing, the receiver or BD87."
 permalink: /atlas/diagnostics/sap-idoc-status-diagnostics/
-last_modified_at: 2026-11-17
-content_updated_at: 2026-12-10
+last_modified_at: 2026-12-12
+content_updated_at: 2026-12-12
 schema_updated_at: 2026-11-21
 primary_entity: sap-idoc-status
 entity_mentions:
@@ -109,6 +109,10 @@ level: 2
     <h2>Can I reprocess a status 51 IDoc in BD87?</h2>
     <p>First read the application error and check for an existing business document. For example, if the message reports a missing customer sales area, confirm which sales area the order requires and whether that extension now exists. For an eligible IDoc, the responsible operator can then use BD87 under the local recovery procedure. Verify the new status and the document reference before processing more records.</p>
     <p>If WE02 shows the failed IDoc and the AIF search is empty, <a href="/atlas/diagnostics/idoc-aif-integration-diagnostics/">check the AIF assignment and processing role</a>. A second copy from the sender can make the original error harder to trace.</p>
+
+    <h3>What if a replacement IDoc already reached status 53?</h3>
+    <p>I would pause before selecting the original in BD87. A customer can have two approved address changes on the same morning. Establish which change the replacement carried, check the receiver’s change history and ask which address should be valid now. The original failure may still be visible after the work is complete.</p>
+    <p>Try the <a href="/labs/solution-architecture-bytes/idoc-reprocessing/">three-message reprocessing case</a>. Then give the same evidence to a <a href="/labs/ai-ready/video-lessons/ai-oncall-sap-ams/">read-only support assistant</a>. Can it explain why an open error and a correct address can coexist?</p>
 
     <h2>Where to check in SAP</h2>
     <ul>

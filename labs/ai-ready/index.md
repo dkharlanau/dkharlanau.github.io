@@ -22,6 +22,9 @@ primary_topic: "ai-architecture"
 ai_sidecar: "/ai/pages/labs--ai-ready.json"
 semantic_links:
   - type: "deep_dive"
+    title: "AI Engineering video lessons for SAP teams"
+    url: "/labs/ai-ready/video-lessons/"
+  - type: "deep_dive"
     title: "AI Engineering — From First Principles to Production"
     url: "/labs/ai-ready/engineering-course/"
   - type: "deep_dive"
@@ -36,9 +39,6 @@ semantic_links:
   - type: "deep_dive"
     title: "AI Engineering 07–09 — Reliable Systems"
     url: "/labs/ai-ready/engineering-course/reliable-systems/"
-  - type: "related_topic"
-    title: "Controlling access to ERP tools for AI agents"
-    url: "/labs/business-ai/erp-agent-gateway/"
 # ai-discovery-managed:end
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">

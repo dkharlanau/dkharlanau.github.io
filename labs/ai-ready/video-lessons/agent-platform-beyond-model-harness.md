@@ -3,17 +3,46 @@ layout: course-lesson
 title: "The Agent Was Fine. The Platform Failed."
 description: "How to build reliable agent platforms with sandboxes, durable state, scheduling, tenancy and recovery for enterprise work."
 permalink: /labs/ai-ready/video-lessons/agent-platform-beyond-model-harness/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
-last_modified_at: 2026-11-11
+study_course: videos
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+evidence_review_mode: selective_or_heuristic
+review_method: "Agent page-level editorial review: Review harness versus runtime/control-plane responsibilities and four recovery cases; vendor experience remains attributed. Original talk and transcript were not independently rechecked in this pass; no live SAP or vendor experiment claimed."
+search_intent: "reliable enterprise agent platform sandbox state and recovery"
+last_modified_at: 2026-12-12
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
 career_skills: [delivery-cicd, delivery-observability, ai-security]
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "ai-architecture"
+ai_sidecar: "/ai/pages/labs--ai-ready--video-lessons--agent-platform-beyond-model-harness.json"
+semantic_links:
+  - type: "parent_context"
+    title: "AI Engineering video lessons for SAP teams"
+    url: "/labs/ai-ready/video-lessons/"
+  - type: "same_domain"
+    title: "A Cheap Model Can Still Run an Expensive Agent"
+    url: "/labs/ai-ready/video-lessons/agent-caching-task-economics/"
+  - type: "same_domain"
+    title: "Documentation for Humans and Agents: Small, Clear, Verifiable"
+    url: "/labs/ai-ready/video-lessons/agent-first-documentation/"
+  - type: "same_domain"
+    title: "How Do You Evaluate an AI Answer with No Single Right Answer?"
+    url: "/labs/ai-ready/video-lessons/evaluating-answers-with-no-ground-truth/"
+  - type: "same_domain"
+    title: "One Changed Cell, One Defensible Decision"
+    url: "/labs/ai-ready/video-lessons/evidence-for-every-data-cell/"
+  - type: "same_domain"
+    title: "Three Graphs Behind a Dependable Agent"
+    url: "/labs/ai-ready/video-lessons/graph-engineering-execution-context/"
+# ai-discovery-managed:end
 ---
-
 # The Agent Was Fine. The Platform Failed.
 
 The agent can read code, write a patch and run tests. Yet production work fails because its workspace disappears, its secret expires, two agents edit the same branch, or a burst of tasks overloads a shared service. The model may be doing exactly what it was asked to do. **The operating platform is not ready.**
@@ -57,6 +86,12 @@ For SAP work, the workspace should receive **synthetic data by default**. Produc
 
 **How do we know it improved delivery?** Measure completed/accepted tasks, CI rework, review time, failures, resource use and cost. Agent output volume is not business value.
 
+### Stop the worker one line earlier
+
+Suppose a worker sends an order, saves the returned order number and then records the job as complete. Kill it after it saves the number. Recovery looks easy. The next worker can look up the order.
+
+Move the interruption back one line. SAP has accepted the order and the worker loses the reply before saving anything. A restart now has a job ID and no order number. I would ask the team to recover it using a [reference assigned before the send](/skill-hub/sap-architecture-course/integration/). If the only available lookup requires the missing number, we have just found the most useful test in the platform review.
+
 ## 45-minute tabletop test
 
 Simulate four incidents in a synthetic agent platform: a sandbox crash after an output file is written, a lost result after a downstream tool call, two agents editing one file, and an overloaded queue.
@@ -69,4 +104,4 @@ Related: [Build and Operate](/labs/ai-ready/build-operate/) · [Safe Handoffs](/
 
 **Source boundary:** Harvey/Modal product experience is speaker-reported; all SAP restrictions, platform choices and failure drills are independent architecture exercises.
 
-*Editorial status: working study material, pending human review; noindex. All SAP scenarios are synthetic.*
+*Editorial review covers the educational reasoning and synthetic examples. Speaker reports are not independent findings; no live SAP experiment was performed.*

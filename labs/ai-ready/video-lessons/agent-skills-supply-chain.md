@@ -3,17 +3,46 @@ layout: course-lesson
 title: "A Skill File Is Not a Security Review"
 description: "How to assess agent skills as software dependencies: transitive code, network behavior, sandboxes and runtime evidence."
 permalink: /labs/ai-ready/video-lessons/agent-skills-supply-chain/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
+study_course: videos
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+evidence_review_mode: selective_or_heuristic
+review_method: "Agent page-level editorial review: Review dependency closure, isolation, mock-data test and egress controls; reported investigations remain speaker-attributed. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
+search_intent: "assess AI agent skills as software supply chain dependencies"
 last_modified_at: 2026-11-11
 hide_global_cta: true
 tags: [ai, skills, supply-chain, security, prompt-injection, sandbox, video-learning]
 career_impact: mapped
 career_skills: [ai-security, ai-agents-mcp, delivery-cicd]
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "ai-architecture"
+ai_sidecar: "/ai/pages/labs--ai-ready--video-lessons--agent-skills-supply-chain.json"
+semantic_links:
+  - type: "parent_context"
+    title: "AI Engineering video lessons for SAP teams"
+    url: "/labs/ai-ready/video-lessons/"
+  - type: "parent_context"
+    title: "AI engineering and architecture"
+    url: "/labs/ai-ready/"
+  - type: "same_domain"
+    title: "A Cheap Model Can Still Run an Expensive Agent"
+    url: "/labs/ai-ready/video-lessons/agent-caching-task-economics/"
+  - type: "same_domain"
+    title: "Documentation for Humans and Agents: Small, Clear, Verifiable"
+    url: "/labs/ai-ready/video-lessons/agent-first-documentation/"
+  - type: "same_domain"
+    title: "Why One Bounded Agent Can Beat Ten Specialists"
+    url: "/labs/ai-ready/video-lessons/agent-harness-rebuild/"
+  - type: "same_domain"
+    title: "Your AI Agent Used a Token. Who Actually Did the Work?"
+    url: "/labs/ai-ready/video-lessons/agent-identity-delegation/"
+# ai-discovery-managed:end
 ---
-
 # A Skill File Is Not a Security Review
 
 **Source:** Roey Ben Chaim (Zenity / MATS Fellowship), *“You Can't Tell What an Agent Skill Will Do by Reading It”*, AI Engineer, 10 November 2026 (14 min). [Detailed talk notes and chapters](https://www.qabash.com/bash-tv/74559) · [AI Engineer channel](https://www.youtube.com/@aiDotEngineer).
@@ -87,4 +116,4 @@ Then build a short review record: intended purpose, expected commands, observed 
 
 **Related:** [Security and Governance](/labs/ai-ready/security-governance/) · [Coding Agents Playbook](/labs/ai-ready/coding-agents/) · [Standard Agents](/labs/ai-ready/standard-agents/).
 
-*Evidence boundary: the reported investigations belong to the speaker. This page does not independently validate his sample counts or individual malicious packages. The SAP skill and policy are synthetic. Human review is pending.*
+*Evidence boundary: the reported investigations belong to the speaker. This page does not independently validate his sample counts or individual malicious packages. The SAP skill and policy are synthetic. The educational design was agent-reviewed; the recording was not independently rechecked.*

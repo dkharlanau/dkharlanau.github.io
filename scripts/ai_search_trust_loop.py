@@ -48,6 +48,7 @@ ROUTE_ENTITY = {
     "/skill-hub/sap-architecture-course/extensions-and-automation/": "sap-architecture-decisions",
     "/skill-hub/sap-architecture-course/operations-security-resilience/": "sap-integration",
     "/skill-hub/sap-architecture-course/architecture-room/": "sap-architecture-decisions",
+    "/labs/solution-architecture-bytes/idoc-reprocessing/": "sap-integration",
     "/labs/solution-architecture-bytes/credit-capacity/": "sap-credit-management",
     "/labs/ai-ready/engineering-course/": "ai-architecture",
     "/labs/ai-ready/engineering-course/foundations/": "ai-architecture",
@@ -84,6 +85,14 @@ ROUTE_ENTITY = {
     "/labs/enterprise-context/shipping/": "sap-shipping",
     "/labs/enterprise-context/transportation-management/": "sap-tm",
     "/labs/enterprise-context/transportation-management/integrations/": "sap-tm",
+}
+
+# Stable fallback for reviewed course lessons, including newly added lessons.
+COURSE_ROUTE_ENTITY = {
+    "/labs/ai-ready/engineering-course/": "ai-architecture",
+    "/labs/ai-ready/video-lessons/": "ai-architecture",
+    "/labs/industrial-ai/": "sap-production",
+    "/labs/solution-architecture-bytes/": "sap-architecture-decisions",
 }
 
 TAG_ENTITY = {
@@ -582,7 +591,10 @@ def main() -> int:
         source_lookup[route] = (path, text, fm, raw, body)
         if route == "/" or not is_public_reviewed(fm) or not is_knowledge_route(route):
             continue
+        # Course ownership applies only after the reviewed/verified/indexable gate.
         primary = fm.get("primary_topic") or ROUTE_ENTITY.get(route)
+        if not primary:
+            primary = next((entity for prefix, entity in COURSE_ROUTE_ENTITY.items() if route.startswith(prefix)), None)
         # Only enforce entity metadata on public Lab pages and pages that already opt in.
         if not primary:
             continue

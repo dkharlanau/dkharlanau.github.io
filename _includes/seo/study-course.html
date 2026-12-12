@@ -16,7 +16,7 @@
   },
   "author": {"@id": {{ author_id | jsonify }}},
   "hasPart": [
-    {% for lesson in study_course.lessons %}
+    {% for lesson in study_lessons %}
     {
       "@id": "{{ course_url }}{{ lesson }}/#article",
       "url": "{{ course_url }}{{ lesson }}/",

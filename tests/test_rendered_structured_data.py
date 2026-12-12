@@ -732,11 +732,19 @@ def test_published_reading_lists_match_their_catalog_and_evidence():
         assert all(rel["url"] in paths and rel["url"] != path for rel in sidecar["relationships"])
 
 
-@pytest.mark.parametrize("key, count", [("architect", 6), ("engineering", 4)])
+def study_courses():
+    courses = yaml.safe_load((REPO_ROOT / "_data/study_courses.yml").read_text())
+    video = yaml.safe_load((REPO_ROOT / "_data/ai_course.yml").read_text())
+    courses["videos"]["lessons"] = [lesson["slug"] for lesson in video["lessons"]]
+    return courses
+
+
+@pytest.mark.parametrize("key, count", [
+    ("architect", 6), ("engineering", 4), ("industrial", 4), ("videos", 22),
+])
 def test_course_parts_match_the_visible_syllabus_and_link_back(key, count):
     site = _require_site()
-    courses = yaml.safe_load((REPO_ROOT / "_data/study_courses.yml").read_text())
-    syllabus = courses[key]
+    syllabus = study_courses()[key]
     base = "https://dkharlanau.github.io"
     path = syllabus["path"]
 
@@ -774,7 +782,7 @@ def test_course_parts_match_the_visible_syllabus_and_link_back(key, count):
 def test_public_courses_and_credit_study_are_discoverable():
     site = _require_site()
     base = "https://dkharlanau.github.io"
-    courses = yaml.safe_load((REPO_ROOT / "_data/study_courses.yml").read_text())
+    courses = study_courses()
     routes = {"/labs/solution-architecture-bytes/credit-capacity/"}
     for course in courses.values():
         routes.add(course["path"])

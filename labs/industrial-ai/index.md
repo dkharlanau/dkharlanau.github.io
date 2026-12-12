@@ -3,11 +3,15 @@ layout: default
 title: "From Sensor to Enterprise — SAP, ESP32 and the Shop Floor"
 description: "An independent hands-on engineering course connecting physical sensors, manufacturing processes, SAP Digital Manufacturing and industrial AI."
 permalink: /labs/industrial-ai/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
-last_modified_at: 2026-12-06
+study_course: industrial
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+review_method: "Agent editorial review of the curriculum, linked lesson descriptions and explicit planned versus tested boundaries; earlier cited source checks retained, no new hardware or SAP validation."
+search_intent: "industrial IoT SAP manufacturing and ESP32 practical course"
+last_modified_at: 2026-12-12
 hide_global_cta: true
 career_impact: mapped
 career_skills:
@@ -19,8 +23,32 @@ tags:
   - industrial-iot
   - industrial-ai
   - sap-digital-manufacturing
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "sap-production"
+ai_sidecar: "/ai/pages/labs--industrial-ai.json"
+semantic_links:
+  - type: "deep_dive"
+    title: "Which order owns the last part?"
+    url: "/labs/industrial-ai/order-handover/"
+  - type: "deep_dive"
+    title: "When a machine sends the same event twice"
+    url: "/labs/industrial-ai/event-replay/"
+  - type: "deep_dive"
+    title: "When a button lies — Your first virtual factory station"
+    url: "/labs/industrial-ai/local-lab/"
+  - type: "deep_dive"
+    title: "Who owns the production truth? — From Sensor to Enterprise"
+    url: "/labs/industrial-ai/production-truth/"
+  - type: "same_domain"
+    title: "Production planning and execution in SAP S/4HANA"
+    url: "/labs/enterprise-context/production/"
+  - type: "parent_context"
+    title: "SAP and AI learning labs"
+    url: "/labs/"
+# ai-discovery-managed:end
 ---
-
 # From Sensor to Enterprise
 
 *Building Smart Factories with SAP, IoT and AI*
@@ -28,6 +56,10 @@ tags:
 A production order is one piece short. On the shop floor, the counter shows one piece too many. I usually see this problem from the SAP side. Here I want to follow a single part from the inspection bench to the order and find out where the numbers part company.
 
 I am learning this by building a small workshop model. I use synthetic orders and readings, publish the experiments, and record which results come from software, a physical board or an SAP test system.
+
+Suppose the bench counted ten pieces and SAP shows nine. I would ask for the serial numbers before asking anyone to add one. A second reading of piece 7 and a missed reading of piece 8 can cancel out at the bench. The difference of one may belong to a completely different piece.
+
+Try this on paper with three lists. The traveler records 1 through 10. The bench records 1 through 7, then 7 again, 9 and 10. The order record covers 1 through 9. Which discrepancy would you investigate with the operator and which with the person reporting production? Carry those lists into the [event replay lab](/labs/industrial-ai/event-replay/).
 
 ## Start here
 

@@ -3,17 +3,46 @@ layout: course-lesson
 title: "Give Your On-Call an AI Teammate, Not a Production Password"
 description: "A practical SAP AMS autonomy ladder inspired by Meta's on-call AI design: investigate, propose and execute only narrow low-risk tasks."
 permalink: /labs/ai-ready/video-lessons/ai-oncall-sap-ams/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
-last_modified_at: 2026-11-17
+study_course: videos
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+evidence_review_mode: selective_or_heuristic
+review_method: "Agent page-level editorial review: Review autonomy tiers, authorization, evidence ownership and synthetic BP incident; no production performance claim. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
+search_intent: "design a read-only SAP AMS on-call AI assistant"
+last_modified_at: 2026-12-12
 hide_global_cta: true
 tags: [ai, operations, sap, ams, incident, autonomy, evaluation, video-learning]
 career_impact: mapped
 career_skills: [delivery-ams, ai-security, ai-business-value]
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "ai-architecture"
+ai_sidecar: "/ai/pages/labs--ai-ready--video-lessons--ai-oncall-sap-ams.json"
+semantic_links:
+  - type: "parent_context"
+    title: "AI Engineering video lessons for SAP teams"
+    url: "/labs/ai-ready/video-lessons/"
+  - type: "same_domain"
+    title: "A Cheap Model Can Still Run an Expensive Agent"
+    url: "/labs/ai-ready/video-lessons/agent-caching-task-economics/"
+  - type: "same_domain"
+    title: "Documentation for Humans and Agents: Small, Clear, Verifiable"
+    url: "/labs/ai-ready/video-lessons/agent-first-documentation/"
+  - type: "same_domain"
+    title: "The Agent Was Fine. The Platform Failed."
+    url: "/labs/ai-ready/video-lessons/agent-platform-beyond-model-harness/"
+  - type: "same_domain"
+    title: "AI Engineering Skills to Practise and Retest"
+    url: "/labs/ai-ready/video-lessons/ai-engineering-skills-refresh/"
+  - type: "same_domain"
+    title: "How Do You Evaluate an AI Answer with No Single Right Answer?"
+    url: "/labs/ai-ready/video-lessons/evaluating-answers-with-no-ground-truth/"
+# ai-discovery-managed:end
 ---
-
 # Give Your On-Call an AI Teammate, Not a Production Password
 
 **Source:** Swaapnika Motapothula, Chinmay Gandhi and Vlad Tsvang (Meta), *“Give Your On-Call Its Own AI Teammate”*, AI Engineer, 10 November 2026 (15 min). [Original talk and presentation](https://ai.engineer/talks/_NBx2NNOuA4-give-your-on-call-its-own-ai).
@@ -51,6 +80,12 @@ A useful on-call assistant would:
 
 This is also a lesson in ownership: a successful interface log is a technical signal. It is **not** the final business outcome.
 
+### Change just one fact in the incident
+
+Suppose a replacement message reached the target. The assistant sees a successful status and recommends closure. Hide the receiving change history, then repeat the test. I would expect a request for an authorized read of the relevant field and revision. A status alone cannot establish that the value the user needs is in force.
+
+Use the [two address approvals](/labs/solution-architecture-bytes/idoc-reprocessing/) as a test case. Ask the assistant what the support team can conclude about the old failed message. Score its suggested next action separately from its explanation of the error.
+
 ## What should the agent remember?
 
 Useful memory is **not** an archive of everything employees once said. It is a short, reviewed record of stable operating information: current runbook pointers, previously verified failure patterns, escalation ownership and known environmental limitations.
@@ -81,4 +116,4 @@ Test a read-only assistant against a fixed manual checklist. Require the agent t
 
 **Related:** [SAP Agent Architecture](/labs/ai-ready/agent-architecture/) · [Agent with Approval](/labs/ai-ready/labs/agent-approval/) · [Safe Multi-Agent Handoffs](/labs/ai-ready/video-lessons/safe-multi-agent-handoffs/).
 
-*Evidence boundary: the Meta speakers describe design principles and a ladder of autonomy. SAP cases and proposed evaluation are synthetic. This page is unreviewed study material.*
+*Evidence boundary: the Meta speakers describe design principles and a ladder of autonomy. SAP cases and proposed evaluation are synthetic. The educational design was agent-reviewed; the original recording was not independently rechecked.*

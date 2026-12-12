@@ -280,6 +280,48 @@ def build_records(repo: Path) -> list[PageRecord]:
     return records
 
 
+
+# Completed course families are monitored for coverage regressions. Other Lab
+# families remain in the inventory and editorial promotion queue until reviewed.
+PUBLIC_COURSE_PREFIXES = (
+    "/skill-hub/sap-architecture-course/",
+    "/labs/ai-ready/engineering-course/",
+    "/labs/ai-ready/video-lessons/",
+    "/labs/industrial-ai/",
+    "/labs/solution-architecture-bytes/",
+)
+COURSE_SEARCH_EXCLUSIONS = {
+    "labs/ai-ready/engineering-course/COURSE_PROGRESS.md": "Internal experiment and development log.",
+}
+
+
+def public_course_records(records: Iterable[PageRecord]) -> list[PageRecord]:
+    return [
+        record for record in records
+        if record.route.startswith(PUBLIC_COURSE_PREFIXES)
+        and record.source_path not in COURSE_SEARCH_EXCLUSIONS
+    ]
+
+
+def course_search_issues(records: Iterable[PageRecord]) -> list[str]:
+    issues: list[str] = []
+    selected = public_course_records(records)
+    for prefix in PUBLIC_COURSE_PREFIXES:
+        if not any(record.route == prefix for record in selected):
+            issues.append(f"{prefix}: course hub missing from source inventory")
+    for record in selected:
+        if (
+            not record.indexable
+            or record.status != "reviewed"
+            or record.verified is not True
+            or record.critical
+            or not record.title
+            or not record.description
+        ):
+            issues.append(f"{record.route}: public course page not search-ready ({record.classification})")
+    return issues
+
+
 def write_csv(path: Path, records: list[PageRecord]) -> None:
     fields = [
         "source_path", "route", "section", "classification", "indexable", "governed",

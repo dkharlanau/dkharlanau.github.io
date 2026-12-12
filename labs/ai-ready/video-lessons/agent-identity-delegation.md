@@ -3,17 +3,48 @@ layout: course-lesson
 title: "Your AI Agent Used a Token. Who Actually Did the Work?"
 description: "Agent identity and delegated access explained through a synthetic SAP integration incident: requester, runtime identity, authorization and audit."
 permalink: /labs/ai-ready/video-lessons/agent-identity-delegation/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
-last_modified_at: 2026-11-11
+study_course: videos
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+evidence_review_mode: selective_or_heuristic
+review_method: "Agent page-level editorial review: Review authentication versus delegated business intent, scoped read and write boundary and audit contract; SAP mechanisms remain landscape-dependent. Original talk and transcript were not independently rechecked in this pass; no live SAP or vendor experiment claimed."
+search_intent: "AI agent identity delegation and SAP authorization architecture"
+last_modified_at: 2026-12-12
 hide_global_cta: true
 tags: [ai, authorization, oauth, identity, integration, sap, video-learning]
 career_impact: mapped
 career_skills: [ai-security, integration-ownership, ai-agents-mcp]
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "ai-architecture"
+ai_sidecar: "/ai/pages/labs--ai-ready--video-lessons--agent-identity-delegation.json"
+entity_mentions:
+  - "sap-integration"
+semantic_links:
+  - type: "parent_context"
+    title: "AI Engineering video lessons for SAP teams"
+    url: "/labs/ai-ready/video-lessons/"
+  - type: "same_domain"
+    title: "A Cheap Model Can Still Run an Expensive Agent"
+    url: "/labs/ai-ready/video-lessons/agent-caching-task-economics/"
+  - type: "same_domain"
+    title: "Documentation for Humans and Agents: Small, Clear, Verifiable"
+    url: "/labs/ai-ready/video-lessons/agent-first-documentation/"
+  - type: "same_domain"
+    title: "The Agent Was Fine. The Platform Failed."
+    url: "/labs/ai-ready/video-lessons/agent-platform-beyond-model-harness/"
+  - type: "same_domain"
+    title: "AI Engineering Skills to Practise and Retest"
+    url: "/labs/ai-ready/video-lessons/ai-engineering-skills-refresh/"
+  - type: "same_domain"
+    title: "Give Your On-Call an AI Teammate, Not a Production Password"
+    url: "/labs/ai-ready/video-lessons/ai-oncall-sap-ams/"
+# ai-discovery-managed:end
 ---
-
 # Your AI Agent Used a Token. Who Actually Did the Work?
 
 **Source:** [Kamil Potrec (Keycard), “Who Is Making This Request? Agent Auth 101” — AI Engineer, 28 October 2026](https://www.youtube.com/watch?v=58ulJViGFgU) (18 min). [Searchable transcript](https://ainotes.us/summary/who-is-making-this-request-agent-auth-101-kamil-potrec-keycard).
@@ -74,6 +105,12 @@ A human approval may be mandatory even if the agent is technically able to call 
 
 This is a conceptual audit schema. In a real system, avoid storing reusable access tokens or unrestricted payloads in audit events. Link to source-specific evidence with retention and access rules.
 
+### Would you still honour the approval?
+
+Suppose the owner approved a resend for customer C7 at 10:04. At 10:05 a corrected address reached the source. At 10:06 the adapter reads the latest customer record. All three entries name C7. Which address did the owner authorize?
+
+I would stop here. An approval tied only to C7 cannot answer that question. Bind the decision to the operation, destination and reviewed version. If the version has changed, return the difference to the owner. In a test I want the trace to show the rejected version check and **zero outbound calls**.
+
 ## The architect's options
 
 | Pattern | Best fit | Limitation |
@@ -93,4 +130,4 @@ Your answer should name the additional approval, technical write authorization, 
 
 **Related:** [Security and Governance](/labs/ai-ready/security-governance/) · [ERP Agent Gateway](/labs/business-ai/erp-agent-gateway/) · [Agent with Approval](/labs/ai-ready/labs/agent-approval/).
 
-*Evidence boundary: the speaker describes the identity problem and possible authorization approaches. Specific SAP integration mechanisms depend on release, landscape and implementation. This page uses synthetic examples and remains unreviewed.*
+*Evidence boundary: the speaker describes the identity problem and possible authorization approaches. Specific SAP integration mechanisms depend on release, landscape and implementation. This page uses agent-reviewed synthetic examples; the original talk was not independently rechecked in this review.*

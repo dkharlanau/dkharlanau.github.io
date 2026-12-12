@@ -3,10 +3,14 @@ layout: default
 title: "When a button lies — Your first virtual factory station"
 description: "Set up a small Python laboratory, investigate signal bounce, compare detection rules and prepare a first ESP32 station."
 permalink: /labs/industrial-ai/local-lab/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
+study_course: industrial
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+review_method: "Agent editorial review of the signal model and reproduction of eight assertions from the inline Python fixture; physical board and SAP integration remain untested."
+search_intent: "ESP32 button debounce and synthetic factory station event counting"
 last_modified_at: 2026-12-05
 hide_global_cta: true
 tags: [esp32, signal-processing, manufacturing]
@@ -15,8 +19,32 @@ career_skills:
   - integration-recovery
   - logistics-production-quality
   - delivery-testing
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "sap-production"
+ai_sidecar: "/ai/pages/labs--industrial-ai--local-lab.json"
+semantic_links:
+  - type: "parent_context"
+    title: "From Sensor to Enterprise — SAP, ESP32 and the Shop Floor"
+    url: "/labs/industrial-ai/"
+  - type: "same_domain"
+    title: "Production planning and execution in SAP S/4HANA"
+    url: "/labs/enterprise-context/production/"
+  - type: "same_domain"
+    title: "When a machine sends the same event twice"
+    url: "/labs/industrial-ai/event-replay/"
+  - type: "same_domain"
+    title: "Which order owns the last part?"
+    url: "/labs/industrial-ai/order-handover/"
+  - type: "same_domain"
+    title: "Who owns the production truth? — From Sensor to Enterprise"
+    url: "/labs/industrial-ai/production-truth/"
+  - type: "parent_context"
+    title: "SAP and AI learning labs"
+    url: "/labs/"
+# ai-discovery-managed:end
 ---
-
 # When a button lies
 
 [From Sensor to Enterprise](/labs/industrial-ai/) · [Previous lesson: production truth](/labs/industrial-ai/production-truth/)

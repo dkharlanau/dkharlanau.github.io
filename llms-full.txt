@@ -3775,6 +3775,10 @@ Home
     First read the application error and check for an existing business document. For example, if the message reports a missing customer sales area, confirm which sales area the order requires and whether that extension now exists. For an eligible IDoc, the responsible operator can then use BD87 under the local recovery procedure. Verify the new status and the document reference before processing more records.
     If WE02 shows the failed IDoc and the AIF search is empty, check the AIF assignment and processing role. A second copy from the sender can make the original error harder to trace.
 
+    What if a replacement IDoc already reached status 53?
+    I would pause before selecting the original in BD87. A customer can have two approved address changes on the same morning. Establish which change the replacement carried, check the receiver’s change history and ask which address should be valid now. The original failure may still be visible after the work is complete.
+    Try the three-message reprocessing case. Then give the same evidence to a read-only support assistant. Can it explain why an open error and a correct address can coexist?
+
     Where to check in SAP
 
       WE02 / WE05 — IDoc list and detailed display with status history.
@@ -5557,6 +5561,10 @@ Home
     What if a process is awaiting an RFC response?
     Record which screen shows the wait, the caller, the destination and when the call started. The wording alone cannot tell you whether the caller made a synchronous request, sent a transactional unit or used a queue. A synchronous call can be waiting while SM58 and both queue monitors are empty.
     For a synchronous request, ask the receiving team to match the function, user and time to the executing work and check for a lock on the requested object or a runtime error. For a transactional call, trace the transaction ID. For qRFC, identify the queue and its first unfinished unit. If the destination itself fails, collect the SM59 test details.
+
+    Would a second request help?
+    Suppose the receiving team finds a saved order at 10:02 while the caller still shows a wait. Ask for the order reference and match it to the original request. If they match, investigate the missing reply. If the receiver can only say “we have an order for that customer”, the outcome is still open.
+    In the lost-response exercise, try recovering the order without its SAP number. For a queued change, add a second test. Can the earlier message overwrite a later correction if someone sends it again outside the queue?
 
     Where to check in SAP
 

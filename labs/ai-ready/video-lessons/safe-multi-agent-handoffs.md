@@ -3,17 +3,46 @@ layout: course-lesson
 title: "Your Subagents Are a Distributed System. Act Like It."
 description: "A practical introduction to partial failures, unknown outcomes, stale evidence and SAFE handoffs for multi-agent SAP operations."
 permalink: /labs/ai-ready/video-lessons/safe-multi-agent-handoffs/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
+study_course: videos
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+evidence_review_mode: selective_or_heuristic
+review_method: "Agent page-level editorial review: Review unknown write outcomes, reconciliation, typed handoff and shared fanout budget; not a consistency guarantee. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
+search_intent: "safe multi agent handoffs idempotency and SAP replication recovery"
 last_modified_at: 2026-11-11
 hide_global_cta: true
 tags: [ai, agents, distributed-systems, consistency, idempotency, sap, video-learning]
 career_impact: mapped
 career_skills: [ai-agents-mcp, integration-recovery, integration-ownership]
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "ai-architecture"
+ai_sidecar: "/ai/pages/labs--ai-ready--video-lessons--safe-multi-agent-handoffs.json"
+semantic_links:
+  - type: "parent_context"
+    title: "AI Engineering video lessons for SAP teams"
+    url: "/labs/ai-ready/video-lessons/"
+  - type: "parent_context"
+    title: "AI engineering and architecture"
+    url: "/labs/ai-ready/"
+  - type: "same_domain"
+    title: "A Cheap Model Can Still Run an Expensive Agent"
+    url: "/labs/ai-ready/video-lessons/agent-caching-task-economics/"
+  - type: "same_domain"
+    title: "Documentation for Humans and Agents: Small, Clear, Verifiable"
+    url: "/labs/ai-ready/video-lessons/agent-first-documentation/"
+  - type: "same_domain"
+    title: "Why One Bounded Agent Can Beat Ten Specialists"
+    url: "/labs/ai-ready/video-lessons/agent-harness-rebuild/"
+  - type: "same_domain"
+    title: "Your AI Agent Used a Token. Who Actually Did the Work?"
+    url: "/labs/ai-ready/video-lessons/agent-identity-delegation/"
+# ai-discovery-managed:end
 ---
-
 # Your Subagents Are a Distributed System. Act Like It.
 
 **Operating context:** Several subagents may inspect the same business object or invoke the same middleware. Their text replies are not proof that a write completed or that a retry is safe.
@@ -102,4 +131,4 @@ Now run four fixtures: normal processing, missing source data, lost reply, and d
 
 **Related:** [Agent Architecture](/labs/ai-ready/agent-architecture/) · [Standard Agents](/labs/ai-ready/standard-agents/) · [ERP Agent Gateway](/labs/business-ai/erp-agent-gateway/).
 
-*Evidence boundary: SAFE is the speaker's proposal. SAP examples are synthetic and must not be interpreted as release-independent transaction semantics. Human review is pending.*
+*Evidence boundary: SAFE is the speaker's proposal. SAP examples are synthetic and must not be interpreted as release-independent transaction semantics. The educational design was agent-reviewed; the original recording was not independently rechecked.*

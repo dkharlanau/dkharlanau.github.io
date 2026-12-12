@@ -3,17 +3,46 @@ layout: course-lesson
 title: "How Do You Evaluate an AI Answer with No Single Right Answer?"
 description: "Practical AI Engineer lesson: human calibration, LLM judges, confidence intervals. Includes source limitations, SAP decisions and measurable exercises."
 permalink: /labs/ai-ready/video-lessons/evaluating-answers-with-no-ground-truth/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
+study_course: videos
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+evidence_review_mode: selective_or_heuristic
+review_method: "Agent page-level editorial review: Review rubric calibration, judge disagreement and critical safety checks; Netflix process remains attributed. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
+search_intent: "evaluate subjective AI architecture answers with calibrated human rubrics"
 last_modified_at: 2026-11-11
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
 career_skills: [ai-evaluation, lead-evidence, ai-business-value]
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "ai-architecture"
+ai_sidecar: "/ai/pages/labs--ai-ready--video-lessons--evaluating-answers-with-no-ground-truth.json"
+semantic_links:
+  - type: "parent_context"
+    title: "AI Engineering video lessons for SAP teams"
+    url: "/labs/ai-ready/video-lessons/"
+  - type: "same_domain"
+    title: "A Cheap Model Can Still Run an Expensive Agent"
+    url: "/labs/ai-ready/video-lessons/agent-caching-task-economics/"
+  - type: "same_domain"
+    title: "Documentation for Humans and Agents: Small, Clear, Verifiable"
+    url: "/labs/ai-ready/video-lessons/agent-first-documentation/"
+  - type: "same_domain"
+    title: "The Agent Was Fine. The Platform Failed."
+    url: "/labs/ai-ready/video-lessons/agent-platform-beyond-model-harness/"
+  - type: "same_domain"
+    title: "One Changed Cell, One Defensible Decision"
+    url: "/labs/ai-ready/video-lessons/evidence-for-every-data-cell/"
+  - type: "same_domain"
+    title: "Three Graphs Behind a Dependable Agent"
+    url: "/labs/ai-ready/video-lessons/graph-engineering-execution-context/"
+# ai-discovery-managed:end
 ---
-
 # How Do You Evaluate an AI Answer with No Single Right Answer?
 
 An agent suggests an architecture for a customer. Is it good? Two architects may disagree. One values simplicity; another worries about availability; a third sees a missing FI/CO dependency. A unit test cannot choose the winner.
@@ -78,4 +107,4 @@ Related: [Assessment Practice](/labs/assessment/) · [Evals and Reliability](/la
 
 **Source boundary:** The evaluation loop is described by Netflix's speaker. The SAP rubric and numerical exercise are original suggestions.
 
-*Editorial status: working study material, pending human review; noindex. All SAP scenarios are synthetic.*
+*Agent-reviewed educational interpretation; all SAP scenarios are synthetic. Speaker reports are not independent findings.*

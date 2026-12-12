@@ -299,6 +299,10 @@ Rules:
 {% assign study_course = site.data.study_courses[page.study_course] %}
 {% if study_course %}
   {% assign course_url = study_course.path | absolute_url %}
+  {% assign study_lessons = study_course.lessons %}
+  {% if study_course.lesson_source == 'ai_course' %}
+    {% assign study_lessons = site.data.ai_course.lessons | map: 'slug' %}
+  {% endif %}
   {% if page.url == study_course.path %}
     {% include seo/study-course.html %}
   {% endif %}
@@ -373,7 +377,7 @@ Rules:
   "mainEntity": {"@id": "{{ course_url }}#course"},
     {% else %}
   "learningResourceType": "Lesson",
-      {% for lesson in study_course.lessons %}
+      {% for lesson in study_lessons %}
         {% assign lesson_path = study_course.path | append: lesson | append: '/' %}
         {% if page.url == lesson_path %}
   "position": {{ forloop.index }},

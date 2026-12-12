@@ -56,6 +56,9 @@ Useful entry points:
 
 - Enterprise Engineering Toolkit: https://dkharlanau.github.io/lab/
 - [AI Engineering](https://dkharlanau.github.io/labs/ai-ready/engineering-course/) teaches read-only ERP migration triage with offline Python exercises.
+- [AI Engineering video lessons](https://dkharlanau.github.io/labs/ai-ready/video-lessons/) connect 22 talks to practical decisions about data, access, cost and evaluation.
+- [From Sensor to Enterprise](https://dkharlanau.github.io/labs/industrial-ai/) traces shop floor observations through order changes, duplicate events and production reporting.
+- [IDoc reprocessing after a resend](https://dkharlanau.github.io/labs/solution-architecture-bytes/idoc-reprocessing/) tests duplicate keys against a failed delivery, a replacement and a later correction.
 - [SAP credit capacity study](https://dkharlanau.github.io/labs/solution-architecture-bytes/credit-capacity/) distinguishes an order retry from a credit reassessment in a synthetic ledger.
 - AI Ready workspace: https://dkharlanau.github.io/labs/ai-ready/
 - Business AI Lab: https://dkharlanau.github.io/labs/business-ai/

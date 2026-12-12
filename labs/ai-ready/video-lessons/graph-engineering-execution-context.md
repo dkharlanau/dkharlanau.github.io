@@ -3,17 +3,46 @@ layout: course-lesson
 title: "Three Graphs Behind a Dependable Agent"
 description: "Three graphs for predictable agents: execution, context and procedure, with a synthetic SAP exception walkthrough."
 permalink: /labs/ai-ready/video-lessons/graph-engineering-execution-context/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
+study_course: videos
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+evidence_review_mode: selective_or_heuristic
+review_method: "Agent page-level editorial review: Review execution/context/procedure semantics and observed versus inferred relationships; graph examples remain illustrative. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
+search_intent: "execution context and procedural graphs for SAP diagnostic agents"
 last_modified_at: 2026-11-11
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
 career_skills: [ai-agents-mcp, integration-ownership, ai-retrieval]
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "ai-architecture"
+ai_sidecar: "/ai/pages/labs--ai-ready--video-lessons--graph-engineering-execution-context.json"
+semantic_links:
+  - type: "parent_context"
+    title: "AI Engineering video lessons for SAP teams"
+    url: "/labs/ai-ready/video-lessons/"
+  - type: "same_domain"
+    title: "A Cheap Model Can Still Run an Expensive Agent"
+    url: "/labs/ai-ready/video-lessons/agent-caching-task-economics/"
+  - type: "same_domain"
+    title: "Documentation for Humans and Agents: Small, Clear, Verifiable"
+    url: "/labs/ai-ready/video-lessons/agent-first-documentation/"
+  - type: "same_domain"
+    title: "The Agent Was Fine. The Platform Failed."
+    url: "/labs/ai-ready/video-lessons/agent-platform-beyond-model-harness/"
+  - type: "same_domain"
+    title: "How Do You Evaluate an AI Answer with No Single Right Answer?"
+    url: "/labs/ai-ready/video-lessons/evaluating-answers-with-no-ground-truth/"
+  - type: "same_domain"
+    title: "One Changed Cell, One Defensible Decision"
+    url: "/labs/ai-ready/video-lessons/evidence-for-every-data-cell/"
+# ai-discovery-managed:end
 ---
-
 # Three Graphs Behind a Dependable Agent
 
 **The graph problem:** A diagram of connected systems does not prove which execution step is allowed next. We need clear edge meaning, evidence and ownership before using a graph to drive an agent.
@@ -97,4 +126,4 @@ Related: [Agent Architecture](/labs/ai-ready/agent-architecture/) · [Source tra
 
 **Source boundary:** Graph distinctions and demonstration are drawn from the speaker. The SAP structures and contracts are independent synthetic examples.
 
-*Editorial status: working study material, pending human review; noindex. All SAP scenarios are synthetic.*
+*Agent-reviewed educational interpretation; all SAP scenarios are synthetic. Speaker reports are not independent findings.*

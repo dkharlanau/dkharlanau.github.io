@@ -14,3 +14,13 @@ engineering:
     - connected-systems
     - reliable-systems
     - production
+industrial:
+  path: /labs/industrial-ai/
+  lessons:
+    - production-truth
+    - local-lab
+    - order-handover
+    - event-replay
+videos:
+  path: /labs/ai-ready/video-lessons/
+  lesson_source: ai_course

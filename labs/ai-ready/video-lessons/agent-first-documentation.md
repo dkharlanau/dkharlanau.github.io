@@ -3,17 +3,46 @@ layout: course-lesson
 title: "Documentation for Humans and Agents: Small, Clear, Verifiable"
 description: "How to write documentation for humans and AI agents from one source, with clear evidence, compact structure and measured retrieval tests."
 permalink: /labs/ai-ready/video-lessons/agent-first-documentation/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
+study_course: videos
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+evidence_review_mode: selective_or_heuristic
+review_method: "Agent page-level editorial review: Review one-source documentation model, retrieval metrics and synthetic BP evidence exercise; vendor traffic claim remains attributed. Original talk and transcript were not independently rechecked in this pass; no live SAP or vendor experiment claimed."
+search_intent: "write evidence-aware documentation for humans and AI retrieval"
 last_modified_at: 2026-11-11
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
 career_skills: [ai-retrieval, ai-data-governance, ai-agents-mcp]
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "ai-architecture"
+ai_sidecar: "/ai/pages/labs--ai-ready--video-lessons--agent-first-documentation.json"
+semantic_links:
+  - type: "parent_context"
+    title: "AI Engineering video lessons for SAP teams"
+    url: "/labs/ai-ready/video-lessons/"
+  - type: "same_domain"
+    title: "A Cheap Model Can Still Run an Expensive Agent"
+    url: "/labs/ai-ready/video-lessons/agent-caching-task-economics/"
+  - type: "same_domain"
+    title: "The Agent Was Fine. The Platform Failed."
+    url: "/labs/ai-ready/video-lessons/agent-platform-beyond-model-harness/"
+  - type: "same_domain"
+    title: "How Do You Evaluate an AI Answer with No Single Right Answer?"
+    url: "/labs/ai-ready/video-lessons/evaluating-answers-with-no-ground-truth/"
+  - type: "same_domain"
+    title: "One Changed Cell, One Defensible Decision"
+    url: "/labs/ai-ready/video-lessons/evidence-for-every-data-cell/"
+  - type: "same_domain"
+    title: "Three Graphs Behind a Dependable Agent"
+    url: "/labs/ai-ready/video-lessons/graph-engineering-execution-context/"
+# ai-discovery-managed:end
 ---
-
 # Documentation for Humans and Agents: Small, Clear, Verifiable
 
 A documentation page can be beautiful and still unusable to an agent. That is the tension in [Most of Your Docs Readers Are Now AI Agents](https://aietalks.com/talks/most-of-your-docs-readers-are-now-ai-agents), a November 2026 AI Engineer discussion with Hahnbee Lee (Mintlify) and Lincoln Murr (Coinbase). The speakers say that visits by agents to Mintlify-hosted docs have risen sharply. That is a vendor-reported traffic observation, not a claim that every website now has the same audience.
@@ -88,4 +117,4 @@ Further reading: [AI Ready — Data & RAG](/labs/ai-ready/data-rag/) · [Prompt 
 
 **Source boundary:** Traffic and product direction are speakers' accounts. The SAP documentation contract and exercise are independent synthetic designs.
 
-*Editorial status: working study material, pending human review; noindex. All SAP scenarios are synthetic.*
+*Editorial review covers the educational reasoning and synthetic examples. Speaker reports are not independent findings; no live SAP experiment was performed.*
