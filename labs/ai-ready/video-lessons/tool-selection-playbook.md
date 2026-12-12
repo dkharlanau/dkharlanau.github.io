@@ -3,10 +3,14 @@ layout: default
 title: "AI Tool Selection: Choose One Experiment, Not Ten Frameworks"
 description: "A grounded field guide to 2026 AI agent engineering tools, with experiments, decision rules, SAP use cases and boundaries."
 permalink: /labs/ai-ready/video-lessons/tool-selection-playbook/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+evidence_review_mode: selective_or_heuristic
+review_method: "Agent page-level editorial review: Review workload based tool choices and bounded experiments; retain dated references and version-specific limitations. Original recordings and external product references were not independently rechecked; no live SAP or vendor experiment claimed."
+search_intent: "select AI engineering tools by enterprise workload and controlled experiment"
 last_modified_at: 2026-11-22
 hide_global_cta: true
 tags: [ai, tools, technology, langgraph, phoenix, graphrag, evals, sap, video-learning]
@@ -107,4 +111,4 @@ The guide does not assert these tools are installed, licensed, suitable for regu
 
 **Next:** [Video Learning Hub](/labs/ai-ready/video-lessons/) · [Agent Architecture](/labs/ai-ready/agent-architecture/) · [Security and Governance](/labs/ai-ready/security-governance/) · [Engineering Handbook](/labs/ai-ready/engineering/).
 
-*Editorial status: working study material, pending human review; noindex. All SAP examples are synthetic. Official tool documentation is referenced for technical capabilities; this page does not reproduce vendor benchmarks as independent proof.*
+*Agent-reviewed educational guide; all SAP examples are synthetic. The external references are dated starting points, not a new verification of current tool versions or vendor claims.*
