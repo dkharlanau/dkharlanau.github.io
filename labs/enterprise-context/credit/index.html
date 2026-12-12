@@ -1,13 +1,13 @@
 ---
 layout: default
-title: "Credit checks in SAP S/4HANA"
-description: "A practical SAP S/4HANA Credit Management guide to credit accounts, segments, check rules, exposure, document blocks, rechecks, and release decisions."
+title: "Set up credit checks in SAP S/4HANA"
+description: "Configure SAP S/4HANA Credit Management through BP roles, credit segments, SD checks, exposure, authorizations, release decisions and practical acceptance scenarios."
 permalink: /labs/enterprise-context/credit/
 status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-09-25
+last_modified_at: 2026-12-11
 hide_global_cta: true
 enterprise_context_graph: true
 tags:
@@ -19,9 +19,9 @@ tags:
   - business-partner
   - integration
   - troubleshooting
-last_reviewed: 2026-09-25
+last_reviewed: 2026-12-11
 publication_wave: "logistics-search-wave-02"
-review_method: "SAP primary sources + factual review + editorial rewrite"
+review_method: "Agent review of primary SAP documentation, edition boundaries and synthetic scenarios; no SAP runtime testing"
 search_intent: "SAP credit management and sales order credit check"
 # ai-discovery-managed:start
 structured_data:
@@ -89,11 +89,25 @@ source_links:
   <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
 
-      <h1>Credit checks in SAP S/4HANA</h1>
-      <p>A sales order can be blocked even when the customer appears to have credit available. Trace the payer, credit segment, exposure and checking rule that applied when the order was saved.</p>
-      <a class="research-canvas__button" href="#credit-memory">Follow the decision <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
+      <h1>Set up credit checks in SAP S/4HANA</h1>
+      <p>Build a credit design you can explain and test. Connect the business policy to BP data, SD configuration, exposure, employee permissions and the decision that releases or stops an order.</p>
+      <a class="research-canvas__button" href="#credit-configuration-map">Work through the settings <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
   </header>
+
+
+  <nav aria-label="Credit Management study sections">
+    <ul>
+      <li><a href="#credit-configuration-map">Configuration and determination</a></li>
+      <li><a href="#credit-implementation-sequence">Eight implementation stages</a></li>
+      <li><a href="#credit-roles-and-ownership">Roles and permissions</a></li>
+      <li><a href="#credit-data-and-hierarchies">Segments and account hierarchies</a></li>
+      <li><a href="#credit-check-steps">Check steps and thresholds</a></li>
+      <li><a href="#credit-exposure-lab">Follow the exposure</a></li>
+      <li><a href="#credit-uat">Acceptance scenarios</a></li>
+      <li><a href="#credit-reading">SAP learning resources</a></li>
+    </ul>
+  </nav>
 
   <section class="research-canvas__boundary" data-reveal>
     <span class="material-symbols-outlined" aria-hidden="true">credit_score</span>
@@ -154,61 +168,223 @@ source_links:
         <span class="ecg-node ecg-node--output">Pass, warning, or block</span>
       </div>
     </div>
-    <p>SAP's current S/4HANA 2025 FPS01 documentation describes credit checks for sales orders and deliveries, including the post-goods-issue level. Billing documents themselves are not credit-checked, although billing and Accounts Receivable affect the exposure that later checks can use.</p>
+    <p>The S/4HANA 2025 FPS01 Sales documentation reviewed for this page describes credit checks for sales orders and deliveries, including the post-goods-issue level. Billing documents themselves are not credit-checked, although billing and Accounts Receivable affect the exposure that later checks can use.</p>
   </section>
 
-  <section class="research-canvas__inventory" data-reveal>
+  <section class="research-canvas__inventory" id="credit-configuration-map" data-reveal>
     <header>
-      <p class="research-canvas__eyebrow">Credit master data</p>
-      <h2>The profile defines policy; the segment carries the business exposure.</h2>
-      <p>The Business Partner credit profile contains global credit-management information such as the risk class and checking rule. A credit segment narrows that policy to an organizational slice where SAP can maintain a credit limit and calculate exposure and utilization. This distinction matters because a customer may be acceptable in one segment and constrained in another.</p>
+      <p class="research-canvas__eyebrow">Configuration and determination</p>
+      <h2>Connect the policy to the document that must obey it.</h2>
+      <p>After this section, you should be able to trace a failed or missing check to an owner, a setting, and a test. A configured credit limit is only one part of that chain.</p>
     </header>
-    <div class="ecg-decision-columns">
-      <div><h3>Credit account</h3><p>The SD document must resolve to the account whose creditworthiness is actually checked. In the standard Sales integration, the payer is central to this determination. A mismatch here can make a technically correct credit profile look irrelevant.</p></div>
-      <div><h3>Risk class and check rule</h3><p>The risk class describes the credit-risk classification. The check rule defines which checks SAP executes. The rule can contain several steps, so a customer can fail even when the numerical credit limit still has room.</p></div>
-      <div><h3>Credit segment</h3><p>The segment carries credit-relevant values such as the limit and exposure for that scope. Segment-level parameters can also influence individual checks.</p></div>
+    <p><strong>Release boundary:</strong> the implementation baseline is the <a href="https://help.sap.com/doc/792426924faa44698c76733bd0b88072/2023.003/en-US/loiobb4c195466432b18e10000000a174cb4_PDF_EN.pdf" target="_blank" rel="noopener">SAP S/4HANA 2023 configuration guide</a>. This page also uses Sales topic documentation reviewed for 2025 FPS01. Confirm release-sensitive details in your system before applying them to 2023. The GUI transactions below concern Private Edition / On-Premise. Public Cloud uses its available configuration activities and apps; the same business decisions do not imply the same setup screens.</p>
+    <div class="table-scroll study-table" tabindex="0" role="region" aria-label="Credit configuration objects and the decisions they control">
+      <table class="study-table__table">
+        <thead><tr><th scope="col">Object</th><th scope="col">Decision it controls</th><th scope="col">Useful distinction</th></tr></thead>
+        <tbody>
+          {% for row in graph.implementation_workbook.configuration_objects %}
+          <tr><th scope="row">{{ row.object | escape }}</th><td>{{ row.decision | escape }}</td><td>{{ row.distinction | escape }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
     </div>
+    <p>Sources: <a href="https://learning.sap.com/courses/functions-innovations-in-sap-s-4hana-sales/working-with-sap-credit-management_d6b177ee-a8bb-4b77-80dc-87c04a9dd3f1" target="_blank" rel="noopener">organizational mapping</a>, <a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD_PE/7b24a64d9d0941bda1afa753263d9e39/567d0684f1dc4b64ba4f658699eb9f67.html" target="_blank" rel="noopener">risk class and check rule</a>, and <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/7178d086ef4c40a6937126d05c83aec4.html" target="_blank" rel="noopener">check settings</a>.</p>
+    <p>The <strong>Customer Credit Group</strong> in the BP profile serves a different purpose from the SD Credit Group above. Likewise, BP role <strong>UKM000</strong> makes credit master data available; it does not give a user permission to approve risk.</p>
+    <p><strong>Synthetic design example:</strong> two sales organizations sell to the same payer. The business wants a shared limit. Mapping their Credit Control Areas to one segment is a candidate design, provided that account identity and exposure are consistent. If each business needs an independent limit, separate segments become a candidate. Before choosing, ask what should happen when one business has free credit while the other is blocked. That answer determines whether independent limits alone express the policy or whether an additional shared control is needed.</p>
   </section>
 
-  <section class="research-canvas__inventory" data-reveal>
+  <section class="research-canvas__inventory" id="credit-implementation-sequence" data-reveal>
     <header>
-      <p class="research-canvas__eyebrow">What the system can check</p>
-      <h2>A credit limit check is one step, not the whole policy.</h2>
-      <p>Checking rules can combine multiple standard steps. SAP documents checks such as static or dynamic credit-limit checks, maximum document value, overdue open items, and payment-behavior-related checks. Parameters can differ by check and, for some checks, by credit segment.</p>
+      <p class="research-canvas__eyebrow">Implementation sequence</p>
+      <h2>Finish each configuration stage with evidence.</h2>
+      <p>The sequence below is a recommended project approach. The tests are proposed acceptance tests, not results from a connected SAP system.</p>
     </header>
-    <p>Consider a payer with a limit of EUR 100,000 and exposure of EUR 82,000. A new EUR 25,000 order can fail a limit check because the combined commitment exceeds the limit. But the reverse is equally important: a EUR 5,000 order can still fail if another configured step finds an unacceptable condition. “Free limit exists” is therefore evidence about one part of the decision, not proof that the document should pass.</p>
+    <ol>
+      <li>
+        <h3>Agree what the business is protecting.</h3>
+        <p>Finance and Sales define the debtor, the limit scope, overdue tolerance, the last permitted stopping point, and exception authority. Compare checking at order entry with checking again before goods leave. Earlier checks expose risk sooner; later checks use a more recent financial position.</p>
+        <p><strong>Proof:</strong> approved examples show when to allow, block, recheck, or request a risk decision. Include one order below its limit that must still fail an overdue-item rule.</p>
+      </li>
+      <li>
+        <h3>Confirm activation and system boundaries.</h3>
+        <p>Inspect the existing SAP Credit Management activation and integration. The documented local scenario does not require the distributed SOAP preparations. A central credit system needs a separate integration design.</p>
+        <p><strong>Proof:</strong> identify the system executing the check and show one request with its result. Do not add a custom implementation simply because an activation BAdI exists. See <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/0bfd0ef8ac604566b03299809b86b10e/1bd871563cfcc159e10000000a441470.html?locale=en-US&amp;state=PRODUCTION&amp;version=2023.latest" target="_blank" rel="noopener">local and distributed integration</a>.</p>
+      </li>
+      <li>
+        <h3>Trace the actual area and account.</h3>
+        <p>In the documented SD determination, the credit-control-area sources have this precedence: user exit, payer sales-area data, sales-area assignment, then the sales organization's company code. Verify the resulting document values and the area-to-segment mapping.</p>
+        <p><strong>Proof:</strong> create two synthetic orders differing only in payer. Explain any changed area, credit account, and segment. A company-code assignment alone does not prove the result. See <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/f90419f1b5f449c2b6707242bb0afe22.html" target="_blank" rel="noopener">area determination</a>.</p>
+      </li>
+      <li>
+        <h3>Complete the credit account.</h3>
+        <p>Maintain UKM000, the profile's risk class and check rule, and the required segment data. Agree who owns these values. Resolve the link between payer, customer number, and BP instead of assuming their identifiers match. Confirm the assigned or default Rule for Scoring and Credit Limit Calculation required by the profile setup. This calculation rule and the transaction Check Rule have different purposes. Automatic scoring and external ratings are separate scope decisions.</p>
+        <p><strong>Proof:</strong> the account inspected by the analyst is the account used by the sales document. Show a limit for the correct segment, its validity, and the intended rule. Record expected behavior when required data is missing.</p>
+      </li>
+      <li>
+        <h3>Connect checks to Sales processing.</h3>
+        <p>OVAK uses automatic check type D; OVAD controls the delivery and goods-issue stages. OVA8 selects settings using Credit Control Area, SD Risk Category, and Credit Group. Configure the SAP Credit Management check and the intended reaction and status handling. Maintain the rule's individual steps in Financial Supply Chain Management &rarr; Credit Management &rarr; Credit Risk Monitoring &rarr; Credit Limit Check &rarr; Define Checking Rules. Select only the checks that implement the agreed policy, and maintain their applicable segment parameters.</p>
+        <p><strong>Proof:</strong> a failed case has the expected log, message, status, and blocked follow-on action. Saving with a warning does not by itself prove that subsequent processing is prevented.</p>
+      </li>
+      <li>
+        <h3>Define which amounts consume the limit.</h3>
+        <p>Check item-category billing relevance and Credit active, pricing Subtotal A for the credit price, and the Credit Control Area update group. SAP documents update group 12 starting at order and 15 starting at delivery.</p>
+        <p><strong>Proof:</strong> reconcile the chosen credit value with one item's pricing and the resulting exposure. Test exposure separately from check activation: disabling a document-type check can leave exposure updates active. Sources: <a href="https://help.sap.com/docs/PRODUCT_ID/7b24a64d9d0941bda1afa753263d9e39/0545365ca3aa4a5bb9c02f33cb42c5a8.html" target="_blank" rel="noopener">exposure settings</a> and <a href="https://userapps.support.sap.com/sap/support/knowledge/en/2256983" target="_blank" rel="noopener">KBA 2256983 public preview</a>.</p>
+        <p>Make the test discriminating: change quantity, add a discount, and use a partial delivery. Record which change should alter exposure and why. A matching total in one unchanged order is weak evidence for the complete pricing and document-flow design.</p>
+      </li>
+      <li>
+        <h3>Follow the commitment into Finance.</h3>
+        <p>The 2023 configuration guide describes online reading of FI exposure and an alternative replication mode. Define special G/L credit relevance and any excluded reconciliation accounts. Confirm the actual mode before adding transfer jobs.</p>
+        <p><strong>Proof:</strong> record exposure before and after partial delivery, billing transfer, payment, and clearing. Explain the amount owned by each stage. Then recheck a blocked order; a correct receivable balance and a current document credit status are separate observations.</p>
+      </li>
+      <li>
+        <h3>Plan for documents created before the change.</h3>
+        <p>Changing configuration does not establish that existing documents now contain the intended credit data. SAP documents UKM_RFDKLI20 for updating open SD transactions. It saves documents again and can invoke pricing, output, exits, and a new check.</p>
+        <p><strong>Proof:</strong> test a small, controlled old-document set beside new documents. Review side effects before any wider run. Use the applicable procedure from <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/de56842fe48a4023a1834a505d65be25.html?version=2023.latest" target="_blank" rel="noopener">updating credit data in existing documents</a>.</p>
+      </li>
+    </ol>
+    <p><strong>Workshop exercise:</strong> a customer wants one group limit but different overdue tolerances for two businesses. Sketch the account and segment boundaries, identify which settings are global, and list the checks that need segment parameters. Defend the proposed design before opening Customizing.</p>
   </section>
 
-  <section class="research-canvas__inventory" data-reveal>
+  <section class="research-canvas__inventory" id="credit-roles-and-ownership" data-reveal>
     <header>
-      <p class="research-canvas__eyebrow">Credit exposure</p>
-      <h2>Exposure is a moving commitment, not a static customer balance.</h2>
-      <p>SAP Credit Management combines credit-relevant commitments from the business process. For Sales and Distribution documents, SAP calculates credit values at item level and aggregates them into document exposure. As the document flow progresses, exposure shifts between stages and can later include receivables from Financial Accounting.</p>
+      <p class="research-canvas__eyebrow">Roles and responsibility</p>
+      <h2>Who owns the account, and who can change it?</h2>
+      <p>A customer can have valid credit data while the responsible employee cannot edit it. Start by separating the customer’s role, the employee’s access, and the person responsible for the decision.</p>
     </header>
-    <p>This is why exposure problems are often document-flow problems. A completed SD document is no longer considered in SD credit exposure, while open commitments continue to matter. If the total looks wrong, the useful investigation is to identify which business stage owns the unexpected amount rather than adjusting the limit until the order passes.</p>
-    <div class="ecg-lead-lens"><strong>Practical consequence:</strong> reconcile the unexpected commitment back to sales orders, deliveries, billing/transfer state, and receivables. A duplicated or missing amount has a lifecycle; find that lifecycle before changing policy.</div>
-  </section>
-
-  <section class="research-canvas__inventory" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">Block, recheck, and release</p>
-      <h2>Rechecking and releasing solve different problems.</h2>
-      <p>When a configured credit check produces a blocking result, SAP can create a documented credit decision for the affected SD document. That decision gives the credit analyst a controlled place to inspect the credit situation and decide what should happen next.</p>
-    </header>
-    <div class="ecg-decision-columns">
-      <div><h3>Recheck</h3><p>Run the credit check again after the underlying state has changed—for example, after exposure falls or credit master data is corrected. If the document now passes, the block can be removed because the policy result changed.</p></div>
-      <div><h3>Release</h3><p>Remove the credit block as an explicit credit decision. This does not prove that the original check was wrong; it records that the business accepted the risk and allowed processing to continue.</p></div>
-      <div><h3>Reject or keep blocked</h3><p>If the risk remains unacceptable, the correct result may be to stop the document. Credit Management is a control process, not a mechanism for forcing every order through.</p></div>
+    <div class="table-scroll study-table" tabindex="0" role="region" aria-label="Four meanings of a role in SAP Credit Management">
+      <table class="study-table__table">
+        <thead><tr><th scope="col">Object</th><th scope="col">Purpose</th><th scope="col">What to verify</th></tr></thead>
+        <tbody>
+          {% for row in graph.implementation_workbook.roles %}
+          <tr><th scope="row">{{ row.object | escape }}</th><td>{{ row.purpose | escape }}</td><td>{{ row.verify | escape }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
     </div>
+    <p>UKM000 is described in <a href="https://learning.sap.com/courses/detailing-credit-management-processes-in-accounts-receivable/managing-sap-credit-management-master-data_dd3827be-7003-4762-b5bb-401df15b3807">SAP’s credit master-data lesson</a>. Employee roles and analyst assignment are documented separately in the <a href="https://help.sap.com/doc/f04ef5889cfb20de7a259845b3a8ba85/2608/en-US/1QM_S4CLD2608_BPD_EN_US.pdf">Public Cloud 2608 process guide</a>. Assigning an analyst does not grant that employee permission to change a limit.</p>
+    <p>For the S/4HANA 2023 configuration, <code>F_UKM_SGMT</code> controls segment and activity access; <code>B_BUPA_RLT</code> with UKM000 controls access to segment-independent credit data. Case Management authorizations also matter for documented credit decisions in that generation. <a href="https://help.sap.com/doc/792426924faa44698c76733bd0b88072/2023.003/en-US/loiobb4c195466432b18e10000000a174cb4_PDF_EN.pdf">See the 2023 configuration guide, pages 51–53.</a></p>
+    <p>A field group or screen setting can explain why a field is visible, hidden or required. It does not demonstrate permission to save a change. Public Cloud provides a concrete example: a missing dependent BP catalog can hide the Edit action even when the credit-account catalog is assigned. <a href="https://userapps.support.sap.com/sap/support/knowledge/en/3742521">SAP KBA 3742521</a> documents the dependency and write restrictions.</p>
+    <p><strong>Recommended responsibility split:</strong> Sales explains the commercial request; Credit owns risk policy, limits and exceptions; FI-AR owns payment posting and clearing; the data team owns BP identity and approved replication rules. Integration support owns delivery failures and reconciliation. Agree this split before designing access.</p>
   </section>
 
-  <section class="research-canvas__inventory" data-reveal>
+  <section class="research-canvas__inventory" id="credit-data-and-hierarchies" data-reveal>
     <header>
-      <p class="research-canvas__eyebrow">When a block looks wrong</p>
-      <h2>Find the first wrong input to the decision.</h2>
-      <p>A useful diagnosis follows the same order as the business decision. First confirm that the SD document should trigger a credit check at this event. Then confirm the credit account and credit segment. Read the Business Partner's risk class, checking rule, segment limit, and exposure. Finally, inspect the failed check step and the values it used.</p>
+      <p class="research-canvas__eyebrow">Data scope</p>
+      <h2>A group limit needs a clear meaning.</h2>
+      <p>“One limit for the group” can mean one customer across business areas, or several related customers. These are different designs.</p>
     </header>
-    <p>If those inputs are correct, the block may be legitimate even when the sales user did not expect it. If one input is wrong, repair that layer: master data for an incorrect account or policy value, configuration for a wrong trigger or rule, or exposure processing when the commitment itself is stale. A manual release should not become the permanent fix for a reproducible data or configuration defect.</p>
+    <div class="table-scroll study-table" tabindex="0" role="region" aria-label="Credit data scope and hierarchy choices">
+      <table class="study-table__table">
+        <thead><tr><th scope="col">Scope</th><th scope="col">Business meaning</th><th scope="col">Design check</th></tr></thead>
+        <tbody>
+          {% for row in graph.implementation_workbook.data_scopes %}
+          <tr><th scope="row">{{ row.scope | escape }}</th><td>{{ row.meaning | escape }}</td><td>{{ row.design_check | escape }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p><a href="https://learning.sap.com/courses/detailing-credit-management-processes-in-accounts-receivable/managing-sap-credit-management-master-data_dd3827be-7003-4762-b5bb-401df15b3807">SAP’s master-data lesson</a> explains profile and segment scope. The <a href="https://help.sap.com/doc/792426924faa44698c76733bd0b88072/2023.003/en-US/loiobb4c195466432b18e10000000a174cb4_PDF_EN.pdf">2023 guide, pages 74–76</a>, documents credit-account relationships and their segment scope. Do not assume a normal sales customer hierarchy creates the required credit-account relationship.</p>
+    <p>A blocked credit account produces a negative check result. Special Attention is a monitoring and selection indicator. Test these separately. For governance, distinguish approved master-data values from exposure calculated through document processing: replicating a limit and repairing an exposure update are different responsibilities.</p>
+  </section>
+
+  <section class="research-canvas__inventory" id="credit-apps-by-edition" data-reveal>
+    <header>
+      <p class="research-canvas__eyebrow">Working applications</p>
+      <h2>Choose the task, then check the release.</h2>
+      <p>The following IDs are verified in SAP’s Public Cloud 2608 process guides. Check installed content and authorization details before applying them to another edition.</p>
+    </header>
+    <div class="table-scroll study-table study-table--compact" tabindex="0" role="region" aria-label="Credit-management tasks and verified Public Cloud 2608 applications">
+      <table class="study-table__table">
+        <thead><tr><th scope="col">Task</th><th scope="col">Application</th></tr></thead>
+        <tbody>
+          {% for row in graph.implementation_workbook.public_cloud_apps %}
+          <tr><th scope="row">{{ row.task | escape }}</th><td>{{ row.application | escape }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p><a href="https://help.sap.com/doc/f04ef5889cfb20de7a259845b3a8ba85/2608/en-US/1QM_S4CLD2608_BPD_EN_US.pdf">Source: Advanced Credit Management 2608, pages 11–13.</a> Public Cloud’s F5587A succeeds the older F5587 application and uses a different DCD business object. Follow the <a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/918bca53037f408f91a2295d04ac16bc/0ecfb15ae6974dd0ac59e39531ee2204.html">documented migration and authorization sequence</a>; changing a tile alone is insufficient. S/4HANA 2023 instructions describe the earlier Case Management-based setup.</p>
+    <p><a href="https://help.sap.com/doc/3606e844690ef13c0e9771674958ef8d/2608/en-US/BD6_S4CLD2608_BPD_EN_IN.pdf">Basic Credit Management</a> includes credit checks and handling blocked orders. Automated scoring, limit requests and advanced approval features have separate scope considerations. Confirm the selected release and <a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/918bca53037f408f91a2295d04ac16bc/708f5c74f0ef4ebfbcdc6fac70d040d1.html">contract-dependent feature availability</a> before committing to the design.</p>
+  </section>
+
+
+  <section class="research-canvas__inventory" id="credit-check-steps" data-reveal>
+    <header>
+      <p class="research-canvas__eyebrow">Checking rules</p>
+      <h2>Read the failed condition, then choose the correction.</h2>
+      <p>A rule can combine several steps. Available limit tells you about one condition; the log shows which conditions actually ran and which failed.</p>
+    </header>
+    <div class="table-scroll study-table" tabindex="0" role="region" aria-label="Standard credit check steps and diagnostic questions">
+      <table class="study-table__table">
+        <thead><tr><th scope="col">Step</th><th scope="col">Check</th><th scope="col">Business question</th><th scope="col">Evidence to inspect</th></tr></thead>
+        <tbody>
+          {% for step in graph.standard_check_steps %}
+          <tr><th scope="row">{{ step.code | escape }}</th><td>{{ step.title | escape }}</td><td>{{ step.business_question | escape }}</td><td>{{ step.first_check | escape }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p>Use the <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/3cb1182b4a184bdd93f8d62e3f1f0741/56ebef06e051488b97fd0faddd3c8837.html">available check steps</a> and <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/7178d086ef4c40a6937126d05c83aec4.html">check settings</a> for the selected release. In the documented configuration, some steps support segment parameters, including horizon, overdue percentage and days, maximum document value, and payment-behavior threshold. Do not assume every parameter belongs to every step.</p>
+    <p><strong>Synthetic policy:</strong> a EUR 100,000 limit and a rule containing 010, 110, 130 and 140 express different controls: exposure, the oldest item, the overdue share, and limit validity. Agree the thresholds with Credit. Test values below, at and above each threshold. <a href="https://userapps.support.sap.com/sap/support/knowledge/en/3016662">Public Cloud KBA 3016662</a> documents percentage and days for step 130 and configuration activity 102623. Its example does not justify guessing the exact equality boundary.</p>
+    <p>When comparing a new EUR 25,000 order with existing exposure of EUR 82,000, state that the EUR 82,000 excludes the proposed order. Under the example's static policy, the projected EUR 107,000 exceeds the limit. An existing order change needs a delta calculation so its earlier commitment is not added twice.</p>
+  </section>
+
+  <section class="research-canvas__inventory" id="credit-exposure-lab" data-reveal>
+    <header>
+      <p class="research-canvas__eyebrow">Follow the amount</p>
+      <h2>Where did the EUR 20,000 go?</h2>
+      <p>A useful reconciliation starts with one business flow. Follow its remaining commitment through the documents before judging the account total.</p>
+    </header>
+    <p><strong>Synthetic example:</strong> a credit-relevant stock-sale order has a credit value of EUR 20,000. Deliver and invoice EUR 12,000. Assume constant valuation, no tax or currency differences, and no other documents. These figures illustrate the expected reconciliation; they are not results from an SAP test.</p>
+    <div class="table-scroll study-table" tabindex="0" role="region" aria-label="Illustrative exposure amounts by document stage and liability category">
+      <table class="study-table__table">
+        <caption>Contribution of this business flow, in EUR</caption>
+        <thead><tr><th scope="col">Stage</th><th scope="col">100: order</th><th scope="col">400: delivery</th><th scope="col">500: billing</th><th scope="col">200: FI receivable</th><th scope="col">Total</th></tr></thead>
+        <tbody>
+          {% for row in graph.implementation_workbook.exposure_example %}
+          <tr><th scope="row">{{ row.stage | escape }}</th><td>{{ row.order | escape }}</td><td>{{ row.delivery | escape }}</td><td>{{ row.billing | escape }}</td><td>{{ row.receivable | escape }}</td><td>{{ row.total | escape }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p>The same commitment changes stage. Adding every original document value would count it several times. Real update timing and valuation depend on the process. SAP's <a href="https://userapps.support.sap.com/sap/support/knowledge/en/2501945">exposure-flow KBA preview</a> also identifies different exposure behavior for blocked orders and blocked deliveries; its complete explanation requires SAP access.</p>
+    <p>For a new-order calculation, state whether the exposure baseline excludes that order. For an order change, reconcile the value already recorded before adding an increase. Otherwise, even correct arithmetic can explain the wrong amount.</p>
+    <p>Keep horizon exposure separate from the full amount. <a href="https://userapps.support.sap.com/sap/support/knowledge/en/2939371">SAP KBA 2939371's public preview</a> identifies deliveries and order-related billing, including third-party scenarios, as cases that remain included within the horizon. A future requested date alone does not prove exclusion.</p>
+  </section>
+
+  <section class="research-canvas__inventory" id="credit-operations" data-reveal>
+    <header>
+      <p class="research-canvas__eyebrow">Operational decisions</p>
+      <h2>Choose the action that fixes the identified cause.</h2>
+      <p>Before changing anything, capture one affected document and its failed step. Compare the values used at check time with the source documents and current master data.</p>
+    </header>
+    <ol>
+      <li><strong>Recheck changed facts.</strong> After a relevant payment, data correction or approved policy change, evaluate the document again. Confirm the resulting status and next allowed business action.</li>
+      <li><strong>Release an accepted exception.</strong> The authorized credit owner records why the risk is acceptable, the decision scope and follow-up. Release does not prove that the original check was incorrect.</li>
+      <li><strong>Repair inconsistent exposure.</strong> First reconcile source documents and exposure items. Correct the originating defect, simulate or compare the intended result, then select the release-appropriate reconstruction procedure with operations.</li>
+      <li><strong>Recover a technical failure.</strong> Restore the failed dependency and identify affected documents. In the documented S/4HANA 2023 scenario, <code>UKM_RVKRED09_XI</code> rechecks documents blocked for technical reasons. It is not a general exposure-rebuild instruction.</li>
+    </ol>
+    <p>The <a href="https://help.sap.com/doc/792426924faa44698c76733bd0b88072/2023.003/en-US/loiobb4c195466432b18e10000000a174cb4_PDF_EN.pdf">S/4HANA 2023 configuration guide</a> separates reconstruction from technical-error rechecking. It also describes online FI exposure reading and an alternative replication mode. Establish the actual architecture before diagnosing an apparent missing transfer job. Public Cloud operations require their own supported apps and configuration.</p>
+    <p>A useful incident handoff states the failed condition, evidence, owner, justified action and proof required afterwards. For example: “The limit check passes, but the oldest invoice still fails the age check. FI-AR will verify allocation and clearing; Credit will recheck once the relevant data is correct.”</p>
+  </section>
+
+  <section class="research-canvas__inventory" id="credit-uat" data-reveal>
+    <header>
+      <p class="research-canvas__eyebrow">Acceptance practice</p>
+      <h2>Prove the policy with changes and exceptions.</h2>
+      <p>These {{ graph.implementation_workbook.acceptance_tests | size }} proposed tests have not been executed in an SAP system. Agree the expected policy, deployment and release first. For each test, record the credit account, segment, rule, document status, check time, log and responsible owner.</p>
+    </header>
+    <div class="table-scroll study-table" tabindex="0" role="region" aria-label="Proposed credit management acceptance scenarios and evidence">
+      <table class="study-table__table">
+        <thead><tr><th scope="col">Case</th><th scope="col">Change one condition</th><th scope="col">What should be proved</th><th scope="col">Owner</th></tr></thead>
+        <tbody>
+          {% for row in graph.implementation_workbook.acceptance_tests %}
+          <tr><th scope="row">{{ row.case | escape }}</th><td>{{ row.condition | escape }}</td><td>{{ row.evidence | escape }}</td><td>{{ row.owner | escape }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p>Release tests need particular care. <a href="https://userapps.support.sap.com/sap/support/knowledge/en/3412408">KBA 3412408's preview</a> describes same-day changes and deliveries without a new check after release. <a href="https://userapps.support.sap.com/sap/support/knowledge/en/2828716">KBA 2828716's preview</a> describes overlapping release and recheck jobs. These are reasons to test timing; the inaccessible resolutions have not been verified here.</p>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>
@@ -217,6 +393,8 @@ source_links:
       <h2>Credit Management sits across Sales, Business Partner, and Finance.</h2>
       <p>The sales order supplies the commercial event; Business Partner holds credit policy and segment data; SD and FI contribute exposure; the credit analyst owns the risk decision when a document is blocked. Keeping those boundaries visible makes both support and design conversations much clearer.</p>
     </header>
+    <p>Keep the Finance responsibilities visible: FI-AR owns posting and clearing; Credit decides whether further exposure is acceptable; dunning pursues overdue receivables; Collections organizes follow-up work. A dunning procedure by itself does not prove that a dunning-level credit check is active. MDG participation also needs an explicit ownership and replication design for the relevant credit fields.</p>
+    <p>For field-level study, continue with <a href="/labs/enterprise-context/master-data/credit-master-data/">credit master data</a>. For an incident, use <a href="/atlas/diagnostics/sap-credit-management-diagnostics/">credit diagnostics</a> and <a href="/atlas/diagnostics/sap-payment-run-dunning-diagnostics/">payment and dunning diagnostics</a>.</p>
     <div class="research-route-list">
       <a href="/labs/enterprise-context/sales-order/"><span>SD</span><strong>Sales Order</strong><small>See how partner, document, pricing, availability, and follow-on controls are determined before credit becomes one of the execution gates.</small></a>
       <a href="/labs/enterprise-context/business-partner/"><span>BP</span><strong>Business Partner</strong><small>Review the difference between shared BP identity, roles, organizational data, and process-specific extensions.</small></a>
@@ -238,11 +416,26 @@ source_links:
     </div>
   </section>
 
+  <section class="research-canvas__inventory" id="credit-reading" data-reveal>
+    <header>
+      <p class="research-canvas__eyebrow">Study and practice</p>
+      <h2>Read the source with a design question in mind.</h2>
+      <p>Use each resource to answer a different question, then explain one decision without reading the screen.</p>
+    </header>
+    <ol>
+      <li><a href="https://learning.sap.com/courses/detailing-credit-management-processes-in-accounts-receivable">Detailing Credit Management Processes in Accounts Receivable</a>: SAP's seven-lesson course covers master data, integration, operations, reporting, configuration and migration.</li>
+      <li><a href="https://learning.sap.com/courses/functions-innovations-in-sap-s-4hana-sales/working-with-sap-credit-management_d6b177ee-a8bb-4b77-80dc-87c04a9dd3f1">Working with SAP Credit Management</a>: connect the Sales process to credit configuration and use the linked exercises.</li>
+      <li><a href="https://help.sap.com/doc/792426924faa44698c76733bd0b88072/2023.003/en-US/loiobb4c195466432b18e10000000a174cb4_PDF_EN.pdf">S/4HANA 2023 configuration guide</a>: validate the configuration objects, authorization boundaries and integration mode for that release.</li>
+      <li><a href="https://help.sap.com/doc/f04ef5889cfb20de7a259845b3a8ba85/2608/en-US/1QM_S4CLD2608_BPD_EN_US.pdf">Advanced Credit Management 2608 test script</a>: use the role and application flow as a reference, then add your own policies and negative tests.</li>
+    </ol>
+    <p><strong>Interview case:</strong> a payer has EUR 40,000 available credit. A EUR 10,000 order is blocked after Finance confirms that a payment was received. Give a two-minute investigation plan. Name the evidence that would separate a valid overdue-item block, the wrong credit account, an exposure problem and an outdated document status. Do not choose a fix until those explanations have been tested.</p>
+  </section>
+
   <section class="research-canvas__inventory" data-reveal>
     <header>
       <p class="research-canvas__eyebrow">Evidence</p>
       <h2>Current behavior is checked against SAP documentation.</h2>
-      <p>The primary sources below cover the S/4HANA 2025 FPS01 credit-check process, Business Partner credit data, checking rules, exposure, document blocks, rechecks, and releases. The explanatory model on this page is independently written.</p>
+      <p>The configuration baseline is S/4HANA 2023, with 2025 FPS01 Sales references and explicitly identified Public Cloud 2608 applications. The December 2026 expansion was reviewed by an AI agent against primary SAP documentation. KBA preview limits are stated beside the affected claims. Examples and acceptance tests are synthetic and have not been run in a customer system.</p>
     </header>
     <div class="research-route-list">
       {% for source in evidence.sources %}
@@ -255,7 +448,7 @@ source_links:
     <div>
       <p class="research-canvas__eyebrow">Structured companion data</p>
       <h2>The detailed credit model remains machine-readable.</h2>
-      <p>The companion files keep the structured runtime stages, check steps, exposure lifecycle, source registry, and diagnostic material used by the wider Enterprise Context workspace.</p>
+      <p>The companion files hold the runtime stages, check steps, configuration objects, role boundaries, exposure example, acceptance scenarios and source registry. The reference tables above are rendered from this shared model.</p>
     </div>
     <div class="ecg-machine__actions">
       <a class="research-canvas__button" href="/labs/enterprise-context/data/credit-graph.json">Credit graph JSON <span class="material-symbols-outlined" aria-hidden="true">data_object</span></a>

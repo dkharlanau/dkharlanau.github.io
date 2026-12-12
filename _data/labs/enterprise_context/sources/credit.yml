@@ -1,4 +1,4 @@
-updated_at: "2026-10-30"
+updated_at: "2026-12-11"
 scope: "SAP S/4HANA Sales and SAP Credit Management"
 policy: >-
   Primary SAP sources verify documented behavior, configuration concepts, integration,
@@ -236,3 +236,220 @@ sources:
     release_scope: "SAP S/4HANA 2025 FPS02"
     product_scope: "Credit limit changes approval workflow and notifications"
     status: source_verified
+
+  - id: SRC-SAP-CREDIT-CONFIG-2023
+    publisher: SAP
+    source_type: official_help
+    title: SAP Credit Management Configuration Guide — S/4HANA 2023
+    url: https://help.sap.com/doc/792426924faa44698c76733bd0b88072/2023.003/en-US/loiobb4c195466432b18e10000000a174cb4_PDF_EN.pdf
+    accessed_at: '2026-12-11'
+    verified_at: '2026-12-11'
+    release_scope: SAP S/4HANA 2023, document version 2023.003
+    product_scope: Credit configuration, FI integration and credit master data
+    status: source_verified
+    notes: Full PDF text opened; relevant sections include pp. 61–66 and 74–75. Historical integration sections must
+      not be generalized to all newer service scenarios.
+  - id: SRC-SAP-CREDIT-LEARNING-INTEGRATION
+    publisher: SAP
+    source_type: official_help
+    title: Working with SAP Credit Management
+    url: https://learning.sap.com/courses/functions-innovations-in-sap-s-4hana-sales/working-with-sap-credit-management_d6b177ee-a8bb-4b77-80dc-87c04a9dd3f1
+    accessed_at: '2026-12-11'
+    verified_at: '2026-12-11'
+    release_scope: SAP S/4HANA learning course; no individual release shown
+    product_scope: Credit segment cardinality and SD integration
+    status: source_verified
+    notes: Full lesson opened. Not a release-specific IMG reference.
+  - id: SRC-SAP-CREDIT-AREA-DETERMINATION
+    publisher: SAP
+    source_type: official_help
+    title: Credit Control Area and Credit Segment
+    url: https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/f90419f1b5f449c2b6707242bb0afe22.html
+    accessed_at: '2026-12-11'
+    verified_at: '2026-12-11'
+    release_scope: Current S/4HANA Sales topic; version selector must be checked for target release
+    product_scope: Credit Control Area determination and segment mapping
+    status: source_verified
+    notes: Substantial indexed primary page text retrieved; direct HTML open yielded no readable lines. Do not treat
+      as observed target-system behavior.
+  - id: SRC-SAP-CREDIT-EXPOSURE-SETTINGS
+    publisher: SAP
+    source_type: official_help
+    title: Settings for Credit Exposure
+    url: https://help.sap.com/docs/PRODUCT_ID/7b24a64d9d0941bda1afa753263d9e39/0545365ca3aa4a5bb9c02f33cb42c5a8.html
+    accessed_at: '2026-12-11'
+    verified_at: '2026-12-11'
+    release_scope: Current S/4HANA Sales topic; release not exposed in retrieved text
+    product_scope: Item relevance, credit price and update groups
+    status: source_verified
+    notes: Substantial indexed primary page text retrieved; direct HTML open yielded no readable lines. Verify target-release
+      IMG fields; URL retains official indexed PRODUCT_ID path.
+  - id: SRC-SAP-CREDIT-LOCAL-INTEGRATION-2023
+    publisher: SAP
+    source_type: official_help
+    title: Integrating Services in the System
+    url: https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/0bfd0ef8ac604566b03299809b86b10e/1bd871563cfcc159e10000000a441470.html?locale=en-US&state=PRODUCTION&version=2023.latest
+    accessed_at: '2026-12-11'
+    verified_at: '2026-12-11'
+    release_scope: SAP S/4HANA 2023 Latest
+    product_scope: Local versus distributed integration prerequisites
+    status: source_verified
+    notes: Indexed primary page text; relevant configuration also corroborated in opened 2023 PDF. No customer BAdI
+      or integration configuration inspected.
+  - id: SRC-SAP-CREDIT-CHECK-EXPOSURE-INDEPENDENCE
+    publisher: SAP
+    source_type: official_help
+    title: 2256983 — How to exclude sales document types from credit value update
+    url: https://userapps.support.sap.com/sap/support/knowledge/en/2256983
+    accessed_at: '2026-12-11'
+    verified_at: '2026-12-11'
+    release_scope: SAP S/4HANA and Cloud Private Edition all versions
+    product_scope: Check activation versus exposure contribution
+    status: source_verified
+    notes: Public KBA preview opened; symptom section only. Protected resolution not accessed or represented.
+  - id: SRC-SAP-CREDIT-UPDATE-EXISTING-2023
+    publisher: SAP
+    source_type: official_help
+    title: Update Credit Data in Existing Documents
+    url: https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/de56842fe48a4023a1834a505d65be25.html?version=2023.latest
+    accessed_at: '2026-12-11'
+    verified_at: '2026-12-11'
+    release_scope: SAP S/4HANA 2023 Latest
+    product_scope: Open-document credit data updates and processing side effects
+    status: source_verified
+    notes: Substantial indexed primary page text retrieved. Report behavior not executed locally.
+  - id: SRC-SAP-CREDIT-MASTER-DATA-LEARNING
+    publisher: SAP
+    source_type: official_help
+    title: Managing SAP Credit Management Master Data
+    url: https://learning.sap.com/courses/detailing-credit-management-processes-in-accounts-receivable/managing-sap-credit-management-master-data_dd3827be-7003-4762-b5bb-401df15b3807
+    accessed_at: '2026-12-11'
+    verified_at: '2026-12-11'
+    release_scope: Cross-edition conceptual training; no exact 2023 UI guarantee
+    product_scope: SAP S/4HANA Credit Management
+    status: source_verified
+    notes: Opened readable HTML Main/subsegment checking must be qualified by actual configuration. No customer system
+      inspected.
+  - id: SRC-SAP-CREDIT-ADVANCED-2608
+    publisher: SAP
+    source_type: official_help
+    title: Advanced Credit Management (1QM) — Public Cloud 2608 Test Script
+    url: https://help.sap.com/doc/f04ef5889cfb20de7a259845b3a8ba85/2608/en-US/1QM_S4CLD2608_BPD_EN_US.pdf
+    accessed_at: '2026-12-11'
+    verified_at: '2026-12-11'
+    release_scope: 2608; US test script
+    product_scope: SAP S/4HANA Cloud Public Edition
+    status: source_verified
+    notes: Opened readable PDF; pages 5 and 10–13 Test script demonstrates the selected scope, not every customer's
+      licensing or role design.
+  - id: SRC-SAP-CREDIT-EDIT-AUTHORIZATION-KBA
+    publisher: SAP
+    source_type: official_help
+    title: 3742521 — Edit button missing in Manage Credit Accounts despite catalog assignment
+    url: https://userapps.support.sap.com/sap/support/knowledge/en/3742521
+    accessed_at: '2026-12-11'
+    verified_at: '2026-12-11'
+    release_scope: Public KBA lists Public Edition all versions; inspect target release
+    product_scope: SAP S/4HANA Cloud Public Edition
+    status: source_verified
+    notes: Opened full public KBA including cause and resolution This documented symptom does not establish the cause
+      of every missing Edit action.
+  - id: SRC-SAP-CREDIT-DCD-MIGRATION-CURRENT
+    publisher: SAP
+    source_type: official_help
+    title: Switching from the Deprecated Version to the New Version of Manage Documented Credit Decisions
+    url: https://help.sap.com/docs/SAP_S4HANA_CLOUD/918bca53037f408f91a2295d04ac16bc/0ecfb15ae6974dd0ac59e39531ee2204.html
+    accessed_at: '2026-12-11'
+    verified_at: '2026-12-11'
+    release_scope: Current Public Edition documentation inspected 2026-12-11; 2608 test script independently confirms
+      F5587A
+    product_scope: SAP S/4HANA Cloud Public Edition
+    status: source_verified
+    notes: Opened HTML returned empty; extensive official indexed text retrieved, including sequence and result Not
+      a procedure for the 2023 Case Management generation; complete target-system migration requirements need review.
+  - id: SRC-SAP-CREDIT-BASIC-2608
+    publisher: SAP
+    source_type: official_help
+    title: Basic Credit Management (BD6) — Public Cloud 2608 Test Script
+    url: https://help.sap.com/doc/3606e844690ef13c0e9771674958ef8d/2608/en-US/BD6_S4CLD2608_BPD_EN_IN.pdf
+    accessed_at: '2026-12-11'
+    verified_at: '2026-12-11'
+    release_scope: 2608; India test script
+    product_scope: SAP S/4HANA Cloud Public Edition
+    status: source_verified
+    notes: Opened readable PDF Not a complete entitlement matrix or permission to apply test values to production.
+  - id: SRC-SAP-CREDIT-FEATURE-AVAILABILITY
+    publisher: SAP
+    source_type: official_help
+    title: Available Features
+    url: https://help.sap.com/docs/SAP_S4HANA_CLOUD/918bca53037f408f91a2295d04ac16bc/708f5c74f0ef4ebfbcdc6fac70d040d1.html
+    accessed_at: '2026-12-11'
+    verified_at: '2026-12-11'
+    release_scope: Current indexed official documentation inspected 2026-12-11
+    product_scope: SAP S/4HANA Cloud Public Edition
+    status: source_verified
+    notes: Opened HTML returned empty; official indexed introduction read Interactive feature image not inspected.
+      No complete Basic/Advanced entitlement equivalence claimed.
+  - id: SRC-SAP-CREDIT-EXPOSURE-FLOW-KBA
+    publisher: SAP
+    source_type: official_kba_preview
+    title: 2501945 — How credit value is calculated and moved across credit exposure categories
+    url: https://userapps.support.sap.com/sap/support/knowledge/en/2501945
+    accessed_at: '2026-12-11'
+    verified_at: '2026-12-11'
+    release_scope: S/4HANA and Private Edition, as named by the KBA preview
+    product_scope: SD exposure categories 100, 400 and 500; blocked-document behavior
+    status: source_verified
+    notes: Public symptom section identifies category movement and different exposure symptoms for credit-blocked
+      orders and deliveries. Full calculation algorithm and resolution require SAP access. Numeric lifecycle table
+      is a synthetic teaching model with explicit assumptions.
+  - id: SRC-SAP-CREDIT-HORIZON-KBA
+    publisher: SAP
+    source_type: official_kba_preview
+    title: 2939371 — Dynamic Limit Check with Credit Horizon in SAP Credit Management
+    url: https://userapps.support.sap.com/sap/support/knowledge/en/2939371
+    accessed_at: '2026-12-11'
+    verified_at: '2026-12-11'
+    release_scope: S/4HANA and Private Edition, as named by the KBA preview
+    product_scope: Dynamic horizon; deliveries; order-related billing including third-party
+    status: source_verified
+    notes: Public preview states order-related billing is fully within horizon regardless of material availability
+      date and deliveries are always included. Complete algorithm and resolution were not accessible. Do not generalize
+      horizon exclusion to all future-dated documents.
+  - id: SRC-SAP-CREDIT-RELEASE-DAY-KBA
+    publisher: SAP
+    source_type: official_kba_preview
+    title: 3412408 — No new credit check of released documents on the same day
+    url: https://userapps.support.sap.com/sap/support/knowledge/en/3412408
+    accessed_at: '2026-12-11'
+    verified_at: '2026-12-11'
+    release_scope: S/4HANA and Private Edition, as named by the KBA preview
+    product_scope: Manual release, same-day order change and follow-on delivery
+    status: source_verified
+    notes: Public symptoms describe released-order changes and follow-on deliveries without a new credit check. Not
+      evidence that all same-day changes always bypass checking. Full resolution and exact release/tolerance configuration
+      were not read.
+  - id: SRC-SAP-CREDIT-RECHECK-OVERLAP-KBA
+    publisher: SAP
+    source_type: official_kba_preview
+    title: 2828716 — Released sales documents are blocked again by RVKRED06/RVKRED08/RVKRED09
+    url: https://userapps.support.sap.com/sap/support/knowledge/en/2828716
+    accessed_at: '2026-12-11'
+    verified_at: '2026-12-11'
+    release_scope: S/4HANA and Private Edition, as named by the KBA preview
+    product_scope: Manual release overlapping with background rechecks
+    status: source_verified
+    notes: Public symptom section describes released documents being rechecked when release and background checks
+      overlap. Full resolution was not accessible. Used to justify timing tests, not to prescribe an unverified fix.
+  - id: SRC-SAP-CREDIT-OVERDUE-130
+    publisher: SAP
+    source_type: official_kba
+    title: '3016662 — Credit check step 130: overdue open items'
+    url: https://userapps.support.sap.com/sap/support/knowledge/en/3016662
+    accessed_at: '2026-12-11'
+    verified_at: '2026-12-11'
+    release_scope: SAP S/4HANA Cloud Public Edition
+    product_scope: Overdue percentage and minimum days; checking rule activity 102623
+    status: source_verified
+    notes: Full public KBA read. Its example uses both exceeds and at least; equality must be tested in the target
+      system.
