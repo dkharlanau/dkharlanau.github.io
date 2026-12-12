@@ -1,12 +1,16 @@
 ---
 layout: course-lesson
-title: "We Built Ten Agents. Then We Went Back to One."
+title: "Why One Bounded Agent Can Beat Ten Specialists"
 description: "Lessons from Arize's production AI agent: why plans, memory, completion gates and regression tests matter more than agent count."
 permalink: /labs/ai-ready/video-lessons/agent-harness-rebuild/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+evidence_review_mode: selective_or_heuristic
+review_method: "Agent page-level editorial review: Review orchestration alternatives, completion gates and synthetic SAP diagnostic contract; product history remains speaker-reported. Original talk and transcript were not independently rechecked in this pass; no live SAP or vendor experiment claimed."
+search_intent: "choose single or multi-agent harness architecture for SAP support"
 last_modified_at: 2026-11-11
 hide_global_cta: true
 tags: [ai, agents, harness, memory, evaluation, architecture, video-learning]
@@ -14,7 +18,7 @@ career_impact: mapped
 career_skills: [ai-agents-mcp, ai-evaluation, ai-readiness]
 ---
 
-# We Built Ten Agents. Then We Went Back to One.
+# Why One Bounded Agent Can Beat Ten Specialists
 
 **The design problem:** Every additional specialist introduces coordination, duplicated context and more failure paths. First prove that separate agents outperform one bounded owner.
 
@@ -37,7 +41,7 @@ Arize's in-product assistant, Alex, evolved from a router and skills into a mult
 | One agent or many? | Around ten specialists | One agent with skills on demand | Coordination is a cost; measure whether it pays back. |
 | How do we test changes? | Read failures case by case | Traces converted into regression cases | Production failures should improve the next release. |
 
-The speaker's **8,000-character per-user memory file** is a reported design choice for Alex, not a recommended limit for every application. The same is true of its model selection: the practical insight is to choose the fastest sufficiently accurate configuration on task tests, not to copy a vendor's default model.
+The speaker's compact per-user memory file is a reported design choice for Alex, not a recommended storage limit for every application. The same is true of its model selection: the practical insight is to choose the fastest sufficiently accurate configuration on task tests, not to copy a vendor's default model.
 
 ## Why this matters in SAP
 
@@ -97,4 +101,4 @@ Keep the harness-owned completion gate, bounded context, and production-to-eval 
 
 **Related:** [Agent Architecture](/labs/ai-ready/agent-architecture/) · [Evals and Reliability](/labs/ai-ready/evals-reliability/) · [Memory and State](/labs/ai-ready/engineering/memory-state/).
 
-*Evidence boundary: Arize's product history and selected implementation decisions are speaker-reported. All SAP cases and metrics proposed here are independent synthetic training designs. This page has not completed human editorial review.*
+*Evidence boundary: Arize's product history and selected implementation decisions are speaker-reported. All SAP cases and metrics proposed here are independent synthetic training designs. This is an agent-reviewed educational interpretation, not independent confirmation of the speaker's product history.*
