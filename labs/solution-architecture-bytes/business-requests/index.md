@@ -357,6 +357,85 @@ Task 66; patterns P01, P03, P14, P17. Exact field mapping and enforcement need a
 
 Task 67; patterns P01, P03, P13, P14, P17. The forum's claimed experiment was not reproduced here.
 
+## Further decisions — 12 December 2026
+
+<h3 id="br-022">BR-022 · Approve delivery feasibility without exposing commercial amounts</h3>
+
+**Reported need:** [SAP Community, 30 October 2026](https://community.sap.com/t5/financial-management-q-a/authorization-restriction-hide-amount-fields-for-sales-order-approvers/qaq-p/14513472). A Public Edition user asks whether an approver can see quantities and delivery dates without seeing monetary fields. In a [follow-up](https://community.sap.com/t5/financial-management-q-a/authorization-restriction-hide-amount-fields-for-sales-order-approvers/qaa-p/14515372/highlight/true), the requester reports that restricting condition types did not remove header and item net value. An [April 2026 question](https://community.sap.com/t5/enterprise-resource-planning-q-a/sap-s-4hana-public-cloud-enables-user-based-authorization-control-for-sales/qaq-p/14377772) describes a related product-level restriction problem. I count it as corroboration of the decision boundary, not a second task.
+
+**Evidence boundary:** Publicly indexed question and response excerpts, not a customer system inspection. SAP's [2602 price-element documentation](https://help.sap.com/docs/PRODUCT_ID/a376cd9ea00d476b96f18dea1247e6a5/bf9f70beb3bb4258be53846b6363c52b.html) establishes the scope of the feature within supported price-element sections. The public preview of [KBA 3744032](https://userapps.support.sap.com/sap/support/knowledge/en/3744032) establishes the relevant symptom, not its full resolution. The limitation on net value is reported in the discussion; confirm the full KBA and actual tenant before selecting a design.
+
+#### The decision is about information, not just approval
+
+I would not start by hiding a field. A person can be authorized to judge whether 30 pieces can ship on Friday without being entitled to know their selling price. That is a different responsibility from approving a discount or a credit exception. If the actual process requires a financial decision, withholding its financial evidence could make the approval meaningless.
+
+There are three separate questions: which order may the person access, which facts may leave the commercial system, and which transition may the person authorize? A UI field restriction answers only part of that problem. A mixed-product sales order, a PDF, an export or a total returned by an API can reveal information even when one condition is hidden.
+
+Before designing anything, establish whether the policy covers every amount or just margins and discounts; whether the decision is operational or financial; whether the approver can access other apps, exports, analytical views, inbox links or notifications; who owns delegation and substitute approvals; whether changed quantities or dates require reapproval; and which release and released approval interfaces are available. Ask whether a sanitized task may replace the standard approval UI or whether the original order must remain directly accessible. The source does not settle these questions.
+
+#### Compare the real alternatives
+
+| Approach | Where it fits | What could disqualify it |
+|---|---|---|
+| Standard SD roles and price-element access | Only specified condition types or subtotals are confidential; existing workflow can remain | Any forbidden amount still visible through an authorized surface |
+| Separate operational confirmation from commercial approval | Logistics confirms dates and quantities; commercial staff retain responsibility for value | Business insists that the operational reviewer must independently approve a financial decision |
+| SAP BTP workflow or a narrow CAP task application | A separate task boundary is required and supported ERP contracts can execute the approved transition | No released, authorized way to read the required fields or perform the transition; extra runtime and support |
+| Existing non-SAP workflow platform with a minimal ERP adapter | Enterprise already operates a governed task engine and can prove the same authorization and transaction contracts | Broad ERP credentials exposed to reviewers, duplicate process state, or no reliable reconciliation |
+
+For the first route, [SAP's setup guide](https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/9c40ae09d5cc46d8b9d16d67edaeb5b2.html) and [KBA 3405405](https://userapps.support.sap.com/sap/support/knowledge/en/3405405) describe enabling relevant document types, defining sensitivity levels in activity 105412, assigning levels to pricing procedure steps in 101118 and maintaining read/write restrictions through KAPPL_PRCG_SOT_PRCG_ACC. Check every assigned role: the [Public Edition authorization model](https://help.sap.com/docs/SAP_S4HANA_CLOUD/53e36b5493804bcdb3f6f14de8b487dd/b9fd81647cdf45f5ad462a50222c2caa.html) explains why permissions from multiple roles matter. Test all relevant apps; do not assume a restriction on pricing steps is a restriction on every order amount.
+
+My decision rule: keep the standard process if it meets the entire disclosure policy. If not, separate the business decisions before extending SAP. If strict secrecy and the existing workflow are both mandatory, prove a supported reduced-data task and transition contract; otherwise stop and negotiate the requirement or request a product improvement. Do not grant broad access and depend on client-side masking.
+
+#### The minimum integration contract
+
+A proposed design, not a published SAP API: ERP owns the sales order and its authoritative approval status. A task service owns only its operational work item. Its server constructs an allowlisted projection containing an opaque task ID, item reference, quantity, unit, requested date and decision version. Even identifiers and descriptions need classification. No price, cost, discount, currency amount, unrestricted deep link or raw document payload is delivered to that reviewer.
+
+The decision command contains the task ID, expected version, decision, reason code and unique request ID. The server derives the reviewer identity from verified enterprise identity, checks the current assignment, prevents self-approval where required and revalidates the exact approved version against ERP. A technical identity has only the required supported service privileges; it does not turn the caller into an authorized approver. Keep decision evidence and mapping under restricted audit access, without amounts in ordinary application logs.
+
+Persist the decision intent before calling the approved ERP contract. Distinguish pending, committed, rejected and unknown outcomes. After a timeout, query authoritative status or reconcile before retrying an ambiguous transition. A changed date or quantity invalidates the approval under the proposed strict policy. A task completion is not proof of ERP approval. If no supported execution contract exists, the operational confirmation may remain a separate input for an authorized ERP decision; it must not be described as a native ERP release.
+
+#### Size the proof, not the user population
+
+Illustrative assumptions only: 10,000 orders per working day, two approval actions per order, eight active hours and a tenfold burst yield roughly seven action requests per second at peak (20,000 / 28,800 × 10). Inbox reads, reminders, ERP queries and retries are additional loads. If the ERP contract averages 0.5 seconds and each action requires two sequential remote calls, approximately seven actions may be in flight at that peak before headroom. Measure the real traffic distribution and sustainable ERP rate, then cap workers and monitor queue age. These numbers are not SAP limits or customer measurements.
+
+I would budget two to five person-days for a standard authorization fit test with an SD and IAM specialist, and another five to ten person-days for a thin isolated-task prototype with synthetic orders, an integration engineer and a security reviewer, assuming test access and interfaces already exist. Neither is a delivery estimate. Production effort depends on supported transition semantics, licensing, identity, security review, lifecycle and operations.
+
+| First proof | Expected evidence |
+|---|---|
+| Restricted and commercial reviewers open the same synthetic order | Required facts visible to each; prohibited amounts absent from responses, exports, links, notification and permitted analytics |
+| Review a mixed-product order; inspect totals and derived fields | No unauthorized disclosure through aggregates or adjacent item data |
+| Reassign task, revoke reviewer access, try an old task URL | Server rejects unauthorized action and access; define and measure revocation lag |
+| Change the delivery date after assignment | Stale decision rejected or routed for reapproval |
+| Replay an action after a lost ERP response | One attributable business decision; unknown outcome held for reconciliation |
+
+The useful proof is not a green workflow screen. It is evidence that an authorized reviewer can perform the intended operational decision while a forbidden information path remains closed. If a pricing analyst legitimately needs the net amount, change that role and process rather than weakening the security boundary for everybody.
+
+Task 68; [P01](/labs/solution-architecture-bytes/patterns/#p01), [P04](/labs/solution-architecture-bytes/patterns/#p04), [P10](/labs/solution-architecture-bytes/patterns/#p10), [P13](/labs/solution-architecture-bytes/patterns/#p13), [P18](/labs/solution-architecture-bytes/patterns/#p18), with P07/P09/P17 for recovery and version checks. Related: [approval routing and identity](/labs/solution-architecture-bytes/approval-routing-and-identity/). Career practice: defend a standard-first decision, explain the authorization boundary and design an acceptance test. Working architectural proposal; no deployment or authorization experiment performed.
+
+<h3 id="br-023">BR-023 · Assign externally supplied serials to the correct outbound delivery</h3>
+
+**Source:** [SAP Community, August 2025; an answer is dated 20 August](https://community.sap.com/t5/technology-q-a/automatic-batch-serial-no-determination-in-vl01n/qaq-p/14184751). The question describes automatic batch selection and serial assignment from a third-party list held in a custom table. The exact edition, serialization profile, source event, allocation timing and competing delivery behavior are unknown. Publicly indexed excerpt; extension and API suggestions in the thread are not verified product contracts.
+
+**Options and first proof:** Separate batch eligibility from serial allocation. Check standard delivery determination and serial assignment options for the target edition; compare a supported on-stack validation with a released delivery API and durable external allocation adapter. Do not select an exit solely because a screen opens. Test two deliveries competing for one serial, repeated external messages, changed quantities, and cancellation after assignment but before goods issue. ERP must confirm the actual delivery assignment; the external list is not inventory truth. This is allocation, not the lifetime retirement policy in BR-021.
+
+Task 69; patterns P01, P07, P09, P10, P14, P17.
+
+<h3 id="br-024">BR-024 · Evaluate AI processing of incoming quality certificates without confusing receipt and release</h3>
+
+**Source:** [SAP Community, 7 January 2026](https://community.sap.com/t5/enterprise-resource-planning-q-a/license-requirement-for-ai-assisted-quality-certificate-processing/qaq-p/14302542). A team wants to test incoming quality certificate processing in a Public Edition demonstration/test tenant and asks about entitlements. Actual document volume, acceptance criteria, languages, retention and production quality policy are not stated. This is evidence of a planned test, not an implemented solution or a confirmed price.
+
+**Options and first proof:** Compare standard manual certificate processing with SAP Document AI integration and an approved external document extraction service with validated matching. [SAP's integration documentation](https://help.sap.com/docs/PRODUCT_ID/d1e58be39d884a0dbf75a7526a9acbf4/c663da41ff1d4c949b299ea0e70a4aee.html) describes certificate matching, receipt updates and manual review for uncertain matches, and notes activation and entitlement prerequisites. Confirm licensing with SAP rather than extrapolating the old discussion. Compare extraction accuracy and the rate of wrong receipt matches against a manual baseline; include duplicate certificates, ambiguous references and corrected documents. Receiving a certificate and approving material quality are different decisions. Do not let extraction confidence authorize stock release.
+
+Task 70; patterns P01, P12, P13, P17, P20.
+
+<h3 id="br-025">BR-025 · Produce a redacted document that can safely leave the source repository</h3>
+
+**Source:** [UK Find a Tender, contract details notice 2025/S 000-058104, published 19 September 2025](https://www.find-tender.service.gov.uk/Notice/058104-2025/PDF#page=1). A public-sector procurement describes reducing manual document redaction work. This is an awarded-contract notice, not a current tender opportunity. Only the indexed first-page excerpt was accessible; the full PDF could not be retrieved. No AI requirement, accuracy target, volume or integration specification is established by that excerpt.
+
+**Options and first proof:** Compare native ECM redaction, an approved specialist document processing product, and a controlled rules/OCR/AI-assisted pipeline with human release review. Preserve the restricted original; produce a separate version with irreversible removal from text layers, annotations, metadata and embedded content as applicable. The release contract should identify the exact approved version and destination. Test with synthetic documents containing hidden text, scanned pages and false positives; inspect output with independent extraction tools before publishing. A black rectangle is not a proof of redaction. Assess confidentiality, review cost, residual error and deployment boundaries before vendor selection.
+
+Task 71; patterns P04, P12, P13, P18, P20. Proposed design only; buyer-specific requirements beyond the notice are unknown.
+
 ## Product references for the first checks
 
 - [SAP: Business Partner integration](https://help.sap.com/docs/SAP_S4HANA_CLOUD/f86dc2eb1f8b48c880a7607213104b27/377bfe5702c80f70e10000000a44147b.html)
@@ -369,7 +448,7 @@ Task 67; patterns P01, P03, P13, P14, P17. The forum's claimed experiment was no
 - [SAP KBA 3040874: PO output scheduling](https://userapps.support.sap.com/sap/support/knowledge/en/3040874)
 - [SAP: Print and mass printing](https://help.sap.com/docs/SAP_S4HANA_CLOUD/a630d57fc5004c6383e7a81efee7a8bb/ba75827e83f64903bba4a30172dfe10e.html)
 
-The first source set was reviewed on 11 December 2026; BR-018–021 were checked on 12 December 2026. These are candidate solution routes; product-specific availability, licensing, security and performance still need target-system proof.
+The first source set was reviewed on 11 December 2026; BR-018–025 were checked on 12 December 2026, with source-access limitations stated per entry. These are candidate solution routes; product-specific availability, licensing, security and performance still need target-system proof.
 
 ## Earlier study
 
