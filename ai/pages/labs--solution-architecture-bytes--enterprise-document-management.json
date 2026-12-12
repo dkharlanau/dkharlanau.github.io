@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-12-11",
-    "last_modified_at": "2026-12-11",
+    "last_modified_at": "2026-12-12",
     "evidence_review_mode": null,
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-11",
+    "content_updated_at": "2026-12-12",
     "last_reviewed_at": "2026-12-11",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-11"
+    "significant_lastmod": "2026-12-12"
   },
   "search": {
     "intent": "Enterprise document management system for 65000 users architecture sizing SAP ECM vendor selection",
@@ -79,7 +79,145 @@
       "url": "/labs/enterprise-context/finance-logistics/"
     }
   ],
-  "sources": [],
+  "sources": [
+    {
+      "id": "SRC-SAB-SHAREPOINT-LIMITS",
+      "publisher": "Microsoft",
+      "source_type": "official_documentation",
+      "title": "SharePoint Online Limits",
+      "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "notes": "Reference for service boundaries in a document-platform comparison. Licensed users, active users, repository size and concurrent request workload are different measures. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    },
+    {
+      "id": "SRC-SAB-SHAREPOINT-THROTTLING",
+      "publisher": "Microsoft",
+      "source_type": "official_documentation",
+      "title": "Avoid Getting Throttled or Blocked in SharePoint Online",
+      "url": "https://learn.microsoft.com/en-us/sharepoint/dev/general-development/how-to-avoid-getting-throttled-or-blocked-in-sharepoint-online",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "notes": "Reference for throttling-aware integration design; it is not a throughput promise for the synthetic ECM workload. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    },
+    {
+      "id": "SRC-SAB-POWER-PLATFORM-REQUESTS",
+      "publisher": "Microsoft",
+      "source_type": "official_documentation",
+      "title": "Power Platform Request Limits and Allocations",
+      "url": "https://learn.microsoft.com/en-us/power-platform/admin/api-request-limits-allocations",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "notes": "Reference for checking request allocations and ownership. Entitlement and actual workload must be sized for the selected licenses. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    },
+    {
+      "id": "SRC-SAB-DIRECTUM-LOAD-REPORT",
+      "publisher": "Directum",
+      "source_type": "vendor_report",
+      "title": "Directum RX 50,000-User Load-Test Announcement",
+      "url": "https://www.directum.ru/blog-post/v_directum_rx_mogut_odnovremenno_rabotat_50_tys_polzovatelejj",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "notes": "Vendor announcement from 2023 used as a sizing lead. It is not evidence for 65,000 simultaneous active users, the proposed workload or an independently reproduced benchmark. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    },
+    {
+      "id": "SRC-SAB-DIRECTUM-REQUIREMENTS",
+      "publisher": "Directum",
+      "source_type": "official_documentation",
+      "title": "Directum RX Technical Requirements",
+      "url": "https://www.directum.ru/products/directum/technical_requirements",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "notes": "Reference for infrastructure and platform requirements; production sizing for the hypothetical workload remains open. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    },
+    {
+      "id": "SRC-SAB-OPENTEXT-CONTENT",
+      "publisher": "OpenText",
+      "source_type": "official_documentation",
+      "title": "OpenText Content Management Documentation",
+      "url": "https://developer.opentext.com/ce/products/content-management",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "notes": "Reference for content-management and API investigation. The comparison does not establish licensed functionality, tested SAP integration or project capacity. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    },
+    {
+      "id": "SRC-SAB-IBM-ECM",
+      "publisher": "IBM",
+      "source_type": "vendor_overview",
+      "title": "IBM Enterprise Content Management",
+      "url": "https://www.ibm.com/solutions/enterprise-content-management",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "notes": "Vendor overview used to identify an ECM candidate; marketing positioning is not a project benchmark or proof of fit. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    },
+    {
+      "id": "SRC-SAB-ALFRESCO-CLUSTERING",
+      "publisher": "Hyland",
+      "source_type": "official_documentation",
+      "title": "Alfresco Content Services: High-Throughput Clustering",
+      "url": "https://docs.hyland.com/r/Alfresco/Alfresco-Content-Services/26.1/Alfresco-Content-Services/Administer/High-availability-features/Clustering/Recommendations-for-split-architecture/Scenario-Clustering-for-high-throughput?contentId=wAMI6GmBQGdjWCsz6v5UxQ",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "release_scope": "Alfresco Content Services 26.1",
+      "notes": "Reference for a split architecture and workload-specific clustering. No benchmark for the proposed user population was run. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    },
+    {
+      "id": "SRC-SAB-CAMUNDA-SIZING",
+      "publisher": "Camunda",
+      "source_type": "official_documentation",
+      "title": "Camunda Sizing and Benchmarks",
+      "url": "https://docs.camunda.io/docs/components/best-practices/architecture/sizing-benchmarks/",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "release_scope": "Camunda 8",
+      "notes": "Workload-specific benchmark guidance for the workflow part of a composition. A process engine alone is not a complete document repository or records-management system. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    },
+    {
+      "id": "SRC-SAB-SAP-DMS-REPOSITORY",
+      "publisher": "SAP",
+      "source_type": "official_help",
+      "title": "Connect Your Own Repository to Document Management Service",
+      "url": "https://help.sap.com/docs/document-management-service/sap-document-management-service/connecting-your-own-repository-to-document-management-service-integration-option?locale=en-US",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "release_scope": "SAP Document Management service, integration option",
+      "notes": "Reference for an external repository connection through SAP Document Management service. It does not establish a complete enterprise ECM capability set. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    },
+    {
+      "id": "SRC-SAB-S4-EXTERNAL-REPOSITORIES",
+      "publisher": "SAP",
+      "source_type": "official_help",
+      "title": "SAP S/4HANA External Content Repositories",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/4c3d1c6b3d744f84aab4c273f979f430/f0c8ccb85a2f4af98abb36ffa0458a24.html",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "release_scope": "SAP S/4HANA on-premise; target release must be checked",
+      "notes": "Reference for external content-repository investigation; protocol, retention and business-object linkage need project-specific checks. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    },
+    {
+      "id": "SRC-SAB-PUBLIC-ATTACHMENT-STORAGE",
+      "publisher": "SAP",
+      "source_type": "official_help",
+      "title": "SAP S/4HANA Cloud Public Edition Attachment Storage",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD/a630d57fc5004c6383e7a81efee7a8bb/9f2f1c9e067645418a20375211e1ea04.html",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "release_scope": "SAP S/4HANA Cloud Public Edition",
+      "notes": "Reference for attachment-storage boundaries in Public Edition; it is not a general enterprise records-management design. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    }
+  ],
   "factual_review": {
     "status": null,
     "claim_count": null,

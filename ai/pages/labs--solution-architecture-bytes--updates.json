@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/solution-architecture-bytes/updates/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/updates/",
+  "title": "Solution library updates, revision history and feedback",
+  "description": "Follow case revisions, inspect product and evidence boundaries, report corrections and see the next questions in the SAP solution library.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-12",
+    "last_modified_at": "2026-12-12",
+    "evidence_review_mode": null,
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-12",
+    "last_reviewed_at": "2026-12-12",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-12"
+  },
+  "search": {
+    "intent": "Solution Architecture Bytes revision history, feedback and maintenance",
+    "canonical": "https://dkharlanau.github.io/labs/solution-architecture-bytes/updates/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "documentation-engineering",
+    "id": "https://dkharlanau.github.io/entities/#documentation-engineering",
+    "name": "Documentation Engineering",
+    "type": "Thing",
+    "description": "Authoring, evidence, context selection and maintenance of technical knowledge for people and software agents.",
+    "same_as": []
+  },
+  "mentions": [],
+  "tags": [
+    "evidence",
+    "knowledge-maintenance",
+    "solution-architecture"
+  ],
+  "relationships": [
+    {
+      "type": "parent_context",
+      "title": "Solution Architecture Bytes — SAP S/4HANA design studies",
+      "url": "/labs/solution-architecture-bytes/"
+    },
+    {
+      "type": "related_topic",
+      "title": "SAP solution design navigator — choose an implementation approach",
+      "url": "/labs/solution-architecture-bytes/solution-navigator/"
+    },
+    {
+      "type": "parent_context",
+      "title": "SAP and AI learning labs",
+      "url": "/labs/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Business AI glossary",
+      "url": "/labs/business-ai/glossary/"
+    },
+    {
+      "type": "related_topic",
+      "title": "20 enterprise solution architecture patterns for SAP projects",
+      "url": "/labs/solution-architecture-bytes/patterns/"
+    },
+    {
+      "type": "related_topic",
+      "title": "SAP and enterprise architecture: practical task catalog",
+      "url": "/labs/solution-architecture-bytes/tasks/"
+    }
+  ],
+  "sources": [
+    {
+      "id": "SRC-SAB-TRACKING-BASELINE",
+      "publisher": "Dzmitryi Kharlanau",
+      "source_type": "author_owned_code",
+      "title": "Solution Architecture Bytes Source Baseline",
+      "url": "https://github.com/dkharlanau/dkharlanau.github.io/tree/a716bb5e5cebf7967a4293ea4fbc58ae6a7bf183/labs/solution-architecture-bytes",
+      "accessed_at": "2026-12-12",
+      "verified_at": "2026-12-12",
+      "status": "source_verified",
+      "access_scope": "local_git_snapshot_metadata",
+      "usage_mode": "author_owned",
+      "notes": "On 2026-12-12, git show resolved all seven existing case paths at this full commit SHA. Their recorded status and review-date metadata matched the baseline, including the credit case remaining needs_verification without a completed review date. The snapshot predates case-ID and numbered-history fields; revision 1 starts tracking rather than inventing earlier numbered revisions. This inspection does not revalidate the articles product claims."
+    },
+    {
+      "id": "SRC-SAB-GITHUB-FORM-SCHEMA",
+      "publisher": "GitHub",
+      "source_type": "official_documentation",
+      "title": "Syntax for GitHub's Form Schema",
+      "url": "https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-githubs-form-schema",
+      "accessed_at": "2026-12-12",
+      "verified_at": "2026-12-12",
+      "status": "source_verified",
+      "access_scope": "opened_full_page",
+      "notes": "Official guide opened on 2026-12-12. It documents field IDs as the keys for URL query parameter prefills, the allowed input types and required-field validation. The form schema is described as public preview. The local issue template and prefill keys were compared; no live issue was submitted and no authenticated GitHub form interaction was tested."
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

@@ -53,6 +53,21 @@ semantic_links:
   - type: "same_domain"
     title: "From a goods movement to an FI posting"
     url: "/labs/enterprise-context/finance-logistics/"
+source_links:
+  - title: "SAP S/4HANA Cloud Extensibility Options"
+    url: "https://help.sap.com/docs/SAP_S4HANA_CLOUD/0f69f8fb28ac4bf48d2b57b9637e81fa/533228e1e854433ab16d013f161ca509.html"
+  - title: "SAP Integration Solution Advisory Methodology"
+    url: "https://help.sap.com/docs/integration-suite/sap-integration-suite/sap-integration-solution-advisory-methodology"
+  - title: "SAP Integration Suite Capabilities"
+    url: "https://help.sap.com/docs/integration-suite/sap-integration-suite/capabilities?locale=en-US"
+  - title: "Azure Cloud Design Patterns"
+    url: "https://learn.microsoft.com/azure/architecture/patterns"
+  - title: "Queue-Based Load Leveling Pattern"
+    url: "https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling"
+  - title: "AWS Cloud Design Patterns"
+    url: "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/introduction.html"
+  - title: "Transactional Outbox Pattern"
+    url: "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html"
 # ai-discovery-managed:end
 ---
 # 20 architecture patterns worth having at hand

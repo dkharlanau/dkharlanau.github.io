@@ -1,11 +1,11 @@
 {
   "schema": "dkharlanau.site.verified_pages",
   "schema_version": "2.0",
-  "generated_at": "2026-12-11T00:00:00Z",
+  "generated_at": "2026-12-12T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 301,
+  "count": 303,
   "collections": [
     "_blog",
     "_glossary",
@@ -6160,7 +6160,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-11",
-      "last_modified_at": "2026-12-11",
+      "last_modified_at": "2026-12-12",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "sap-s4hana",
@@ -6179,7 +6179,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-11",
-      "last_modified_at": "2026-12-11",
+      "last_modified_at": "2026-12-12",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "sap-s4hana",
@@ -6197,8 +6197,8 @@
       "section": "solution-architecture-bytes",
       "status": "reviewed",
       "verified": true,
-      "last_reviewed": "2026-12-11",
-      "last_modified_at": "2026-12-11",
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "enterprise-architecture",
@@ -6216,7 +6216,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-11",
-      "last_modified_at": "2026-12-11",
+      "last_modified_at": "2026-12-12",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "enterprise-architecture",
@@ -6228,6 +6228,25 @@
       ]
     },
     {
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/maintenance-parts-receipt/",
+      "title": "EAM and ERP receiving: one delivery, two accountable records",
+      "description": "Design maintenance-parts receiving across an EAM and ERP: compare integration options, preserve receipt identity, recover uncertain postings and reconcile quantity with value.",
+      "type": "labs",
+      "section": "solution-architecture-bytes",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap-s4hana",
+        "procurement",
+        "inventory-management",
+        "integration",
+        "reconciliation"
+      ]
+    },
+    {
       "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/market-demand/",
       "title": "Enterprise architecture market demand — public RFPs and real projects",
       "description": "Research current enterprise needs from public procurement and project reports; compare implementation routes, constraints, risks and first tests.",
@@ -6235,8 +6254,8 @@
       "section": "solution-architecture-bytes",
       "status": "reviewed",
       "verified": true,
-      "last_reviewed": "2026-12-11",
-      "last_modified_at": "2026-12-11",
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "enterprise-architecture",
@@ -6254,7 +6273,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-11",
-      "last_modified_at": "2026-12-11",
+      "last_modified_at": "2026-12-12",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "sap-s4hana",
@@ -6273,7 +6292,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-11",
-      "last_modified_at": "2026-12-11",
+      "last_modified_at": "2026-12-12",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "sap-s4hana",
@@ -6315,7 +6334,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-11",
-      "last_modified_at": "2026-12-11",
+      "last_modified_at": "2026-12-12",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "sap-s4hana",
@@ -6352,8 +6371,8 @@
       "section": "solution-architecture-bytes",
       "status": "reviewed",
       "verified": true,
-      "last_reviewed": "2026-12-11",
-      "last_modified_at": "2026-12-11",
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "sap-s4hana",
@@ -6372,7 +6391,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-11",
-      "last_modified_at": "2026-12-11",
+      "last_modified_at": "2026-12-12",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "sap-s4hana",
@@ -6380,6 +6399,23 @@
         "tms",
         "sap-btp",
         "clean-core"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/updates/",
+      "title": "Solution library updates, revision history and feedback",
+      "description": "Follow case revisions, inspect product and evidence boundaries, report corrections and see the next questions in the SAP solution library.",
+      "type": "labs",
+      "section": "solution-architecture-bytes",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "solution-architecture",
+        "evidence",
+        "knowledge-maintenance"
       ]
     },
     {

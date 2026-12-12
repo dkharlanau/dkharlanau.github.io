@@ -79,7 +79,54 @@
       "url": "/labs/enterprise-context/finance-logistics/"
     }
   ],
-  "sources": [],
+  "sources": [
+    {
+      "id": "SRC-SAB-ISA-M",
+      "publisher": "SAP",
+      "source_type": "official_help",
+      "title": "SAP Integration Solution Advisory Methodology",
+      "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/sap-integration-solution-advisory-methodology",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "release_scope": "SAP Integration Suite",
+      "notes": "Methodology reference for classifying integration needs and selecting an approach; it does not validate any proposed customer landscape. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    },
+    {
+      "id": "SRC-SAB-CAP",
+      "publisher": "SAP",
+      "source_type": "official_documentation",
+      "title": "SAP Cloud Application Programming Model",
+      "url": "https://cap.cloud.sap/docs/",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "notes": "Development-model reference. Candidate fit, runtime services, connectivity and licensing are separate checks. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    },
+    {
+      "id": "SRC-SAB-RAP",
+      "publisher": "SAP",
+      "source_type": "official_help",
+      "title": "ABAP RESTful Application Programming Model",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-rap/abap-restful-application-programming-model?source=redirect",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "release_scope": "ABAP Cloud RAP; target platform and release must be checked",
+      "notes": "Development-model reference. RAP by itself does not provide a mobile offline queue, workflow, broker or document repository. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    },
+    {
+      "id": "SRC-SAB-AZURE-PATTERNS",
+      "publisher": "Microsoft",
+      "source_type": "official_documentation",
+      "title": "Azure Cloud Design Patterns",
+      "url": "https://learn.microsoft.com/azure/architecture/patterns",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "notes": "Pattern definitions support the reusable reasoning catalog. They do not establish SAP product support or fit in an uninspected landscape. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    }
+  ],
   "factual_review": {
     "status": null,
     "claim_count": null,

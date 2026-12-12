@@ -55,6 +55,15 @@ semantic_links:
   - type: "same_domain"
     title: "From a goods movement to an FI posting"
     url: "/labs/enterprise-context/finance-logistics/"
+source_links:
+  - title: "SAP Integration Solution Advisory Methodology"
+    url: "https://help.sap.com/docs/integration-suite/sap-integration-suite/sap-integration-solution-advisory-methodology"
+  - title: "SAP Cloud Application Programming Model"
+    url: "https://cap.cloud.sap/docs/"
+  - title: "ABAP RESTful Application Programming Model"
+    url: "https://help.sap.com/docs/abap-cloud/abap-rap/abap-restful-application-programming-model?source=redirect"
+  - title: "Azure Cloud Design Patterns"
+    url: "https://learn.microsoft.com/azure/architecture/patterns"
 # ai-discovery-managed:end
 ---
 # A solution navigator for enterprise design discussions

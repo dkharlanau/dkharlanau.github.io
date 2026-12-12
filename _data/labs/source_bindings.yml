@@ -1,5 +1,5 @@
-version: "1.0.0"
-updated_at: "2026-09-24"
+version: "1.1.0"
+updated_at: "2026-12-12"
 policy: >-
   Route-level provenance bindings for reviewed public Lab pages. The publication loop
   resolves these registries into visible source links, JSON-LD citations and page sidecars.
@@ -62,3 +62,198 @@ routes:
     registries:
       - transportation_management
       - transportation_management_deep_dives
+
+  # Explicit citations preserve provenance and are not subject to the legacy 12-link limit.
+  /labs/solution-architecture-bytes/approval-routing-and-identity/:
+    registries:
+    - solution_architecture
+    source_ids:
+    - SRC-SAB-ARIBA-SUBMITTER-QUESTION
+    - SRC-SAB-INVOICE-MATRIX-QUESTION
+    - SRC-SAB-INVOICE-WORKFLOW
+  /labs/solution-architecture-bytes/business-requests/:
+    registries:
+    - credit
+    - solution_architecture
+    source_ids:
+    - SRC-SAB-BP-FIELD-QUESTION
+    - SRC-SAB-ARIBA-SUBMITTER-QUESTION
+    - SRC-SAB-INVOICE-MATRIX-QUESTION
+    - SRC-SAB-DELIVERY-GROUPING-QUESTION
+    - SRC-SAB-STO-DELIVERY-QUESTION
+    - SRC-SAB-ATP-REQUIREMENTS-QUESTION
+    - SRC-SAB-GR-LABEL-QUESTION
+    - SRC-SAB-PO-MASS-PRINT-QUESTION
+    - SRC-SAB-PARTNER-OWNERSHIP-QUESTION
+    - SRC-SAB-DRJTBC-ERP-RFP
+    - SRC-SAB-BATCH-LINEAGE-QUESTION
+    - SRC-SAB-BATCH-DERIVATION
+    - SRC-SAB-MRP-AREA-QUESTION
+    - SRC-SAB-MRP-AREA-PLANNING
+    - SRC-SAB-CONSIGNMENT-QUESTION
+    - SRC-SAB-WAREHOUSE-SCOPE-PROCESSES
+    - SRC-SAB-INTERCOMPANY-STO-QUESTION
+    - SRC-SAB-ATTACHMENTS-QUESTION
+    - SRC-SAB-ATTACHMENT-SERVICE
+    - SRC-SAB-DOWN-PAYMENT-QUESTION
+    - SRC-SAB-SUPPLIER-INVOICE-APPS
+    - SRC-SAB-CREDIT-HIERARCHY-QUESTION
+    - SRC-SAP-CREDIT-LIMIT
+    - SRC-SAB-TCAT-ERP-ADDENDUM
+    - SRC-SAB-LEAN-RETURNS-QUESTION
+    - SRC-SAB-FRESHNESS-QUESTION
+    - SRC-SAB-FRESHNESS-SELECTION
+    - SRC-SAB-DELIVERY-BATCH-SELECTION
+    - SRC-SAB-SERIAL-RETIREMENT-QUESTION
+    - SRC-SAB-SERIAL-UNIQUENESS-KBA
+    - SRC-SAB-SERIAL-CHECK-EXTENSION
+    - SRC-SAB-BP-INTEGRATION
+    - SRC-SAB-DRF-FILTERS
+    - SRC-SAB-INVOICE-WORKFLOW
+    - SRC-SAB-KBA-3476442
+    - SRC-SAB-KBA-3701562
+    - SRC-SAB-BACKORDER-PROCESSING
+    - SRC-SAB-KBA-3610695
+    - SRC-SAB-KBA-3040874
+    - SRC-SAB-PRINT-MASS-PRINTING
+  /labs/solution-architecture-bytes/enterprise-document-management/:
+    registries:
+    - solution_architecture
+    source_ids:
+    - SRC-SAB-SHAREPOINT-LIMITS
+    - SRC-SAB-SHAREPOINT-THROTTLING
+    - SRC-SAB-POWER-PLATFORM-REQUESTS
+    - SRC-SAB-DIRECTUM-LOAD-REPORT
+    - SRC-SAB-DIRECTUM-REQUIREMENTS
+    - SRC-SAB-OPENTEXT-CONTENT
+    - SRC-SAB-IBM-ECM
+    - SRC-SAB-ALFRESCO-CLUSTERING
+    - SRC-SAB-CAMUNDA-SIZING
+    - SRC-SAB-SAP-DMS-REPOSITORY
+    - SRC-SAB-S4-EXTERNAL-REPOSITORIES
+    - SRC-SAB-PUBLIC-ATTACHMENT-STORAGE
+  /labs/solution-architecture-bytes/:
+    registries:
+    - solution_architecture
+    source_ids:
+    - SRC-SAB-RAP
+    - SRC-SAB-CAP
+    - SRC-SAB-OFFLINE-ODATA
+  /labs/solution-architecture-bytes/market-demand/:
+    registries:
+    - solution_architecture
+    source_ids:
+    - SRC-SAB-SEPTA-NOTICE
+    - SRC-SAB-SEPTA-ERP-RFP
+    - SRC-SAB-SAN-MATEO-NOTICE
+    - SRC-SAB-SAN-MATEO-SECONDARY
+    - SRC-SAB-MONDELEZ-EWM-REPORT
+    - SRC-SAB-AKZONOBEL-DATA-REPORT
+    - SRC-SAB-DACHSER-HCM-REPORT
+    - SRC-SAB-SCHNEIDER-TMS-REPORT
+    - SRC-SAB-SCHNELLECKE-KSEF-REPORT
+    - SRC-SAB-ALL-FOR-ONE-KSEF
+    - SRC-SAB-DRJTBC-ERP-RFP
+    - SRC-SAB-TCAT-ERP-ADDENDUM
+  /labs/solution-architecture-bytes/migration-reconciliation/:
+    registries:
+    - solution_architecture
+    source_ids:
+    - SRC-SAB-RAC-PINNED-RUNTIME
+    - SRC-SAB-RECONCILIATION-WRAPPER-TESTS
+    - SRC-SAB-DRJTBC-ERP-RFP
+    - SRC-SAB-TCAT-ERP-ADDENDUM
+    - SRC-SAB-MIGRATION-COCKPIT
+    - SRC-SAB-MIGRATION-PROCESS
+    - SRC-SAB-AKZONOBEL-DATA-REPORT
+  /labs/solution-architecture-bytes/offline-goods-receipt/:
+    registries:
+    - solution_architecture
+    source_ids:
+    - SRC-SAB-OFFLINE-ODATA
+    - SRC-SAB-MDK-SYNC
+    - SRC-SAB-MDK-ERRORS
+    - SRC-SAB-MDK-BARCODE
+    - SRC-SAB-MATERIAL-DOCUMENT-OPERATIONS
+    - SRC-SAB-CREATE-MATERIAL-DOCUMENTS
+    - SRC-SAB-EWM-RF-RECEIPT
+    - SRC-SAB-RAP
+    - SRC-SAB-CAP-OUTBOUND-AUTH
+    - SRC-SAB-PRINCIPAL-PROPAGATION
+    - SRC-SAB-PWA-OFFLINE
+    - SRC-SAB-EDGE-PWA-STORAGE
+  /labs/solution-architecture-bytes/patterns/:
+    registries:
+    - solution_architecture
+    source_ids:
+    - SRC-SAB-EXTENSIBILITY
+    - SRC-SAB-ISA-M
+    - SRC-SAB-INTEGRATION-CAPABILITIES
+    - SRC-SAB-AZURE-PATTERNS
+    - SRC-SAB-QUEUE-LEVELING
+    - SRC-SAB-AWS-PATTERNS
+    - SRC-SAB-TRANSACTIONAL-OUTBOX
+  /labs/solution-architecture-bytes/selective-bp-replication/:
+    registries:
+    - mdg_architecture_registry
+    - solution_architecture
+    source_ids:
+    - SRC-SAB-BP-FIELD-QUESTION
+    - SRC-SAB-DRF-FILTERS
+    - SRC-SAB-BP-INTEGRATION
+    - SRC-SAP-MDG-S4-PUBLIC-SOAP
+    - SRC-SAB-EVENT-TOPICS
+    - SRC-SAB-DATA-STORE
+    - SRC-SAB-IDEMPOTENT-CALL
+  /labs/solution-architecture-bytes/solution-navigator/:
+    registries:
+    - solution_architecture
+    source_ids:
+    - SRC-SAB-ISA-M
+    - SRC-SAB-CAP
+    - SRC-SAB-RAP
+    - SRC-SAB-AZURE-PATTERNS
+  /labs/solution-architecture-bytes/tasks/:
+    registries:
+    - solution_architecture
+    source_ids:
+    - SRC-SAB-EXTENSIBILITY
+    - SRC-SAB-ISA-M
+    - SRC-SAB-INTEGRATION-CAPABILITIES
+    - SRC-SAB-AZURE-PATTERNS
+    - SRC-SAB-AWS-PATTERNS
+  /labs/solution-architecture-bytes/transport-demand-integration/:
+    registries:
+    - solution_architecture
+    - transportation_management_deep_dives
+    source_ids:
+    - SRC-SAB-SCHNEIDER-TMS-REPORT
+    - SRC-SAP-TM-COM-ORDER-CONSOLIDATION
+    - SRC-SAB-PUBLIC-TM
+    - SRC-SAB-TRANSPORTATION-ORDER-API
+    - SRC-SAB-ADVANCED-EVENT-MESH
+  /labs/solution-architecture-bytes/maintenance-parts-receipt/:
+    registries:
+    - solution_architecture
+    source_ids:
+    - SRC-SAB-TCAT-ERP-ADDENDUM
+    - SRC-SAB-MATERIAL-VALUATION-LEARNING
+    - SRC-SAB-IDEMPOTENT-CALL-PINNED
+  /labs/solution-architecture-bytes/lean-returns-import/:
+    registries:
+    - solution_architecture
+    source_ids:
+    - SRC-SAB-LEAN-RETURNS-QUESTION
+    - SRC-SAB-IMPORT-SALES-DOCUMENTS
+    - SRC-SAB-RETURNS-API-COMPARISON
+    - SRC-SAB-CUSTOMER-RETURN-A2A
+    - SRC-SAB-MANAGE-CUSTOMER-RETURNS-V2
+    - SRC-SAB-RETURNS-V4-STRATEGY
+    - SRC-SAB-RETURN-SIMULATION-V4
+    - SRC-SAB-APIS-FOR-SALES
+  /labs/solution-architecture-bytes/updates/:
+    registries:
+    - solution_architecture
+    source_ids:
+    - SRC-SAB-TRACKING-BASELINE
+    - SRC-SAB-GITHUB-FORM-SCHEMA

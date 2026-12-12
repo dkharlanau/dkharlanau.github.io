@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-12-11",
-    "last_modified_at": "2026-12-11",
+    "last_modified_at": "2026-12-12",
     "evidence_review_mode": null,
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-11",
+    "content_updated_at": "2026-12-12",
     "last_reviewed_at": "2026-12-11",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-11"
+    "significant_lastmod": "2026-12-12"
   },
   "search": {
     "intent": "How to prove SAP migration completeness and business correctness before cutover",
@@ -48,6 +48,11 @@
   ],
   "relationships": [
     {
+      "type": "same_domain",
+      "title": "EAM and ERP receiving: one delivery, two accountable records",
+      "url": "/labs/solution-architecture-bytes/maintenance-parts-receipt/"
+    },
+    {
       "type": "integrates_with",
       "title": "SAP Data Migration and Controlled Bulk Loading",
       "url": "/labs/enterprise-context/integrations/data-migration/"
@@ -71,14 +76,96 @@
       "type": "same_domain",
       "title": "Experience platforms in an SAP landscape",
       "url": "/labs/enterprise-context/experience-platforms/"
-    },
-    {
-      "type": "same_domain",
-      "title": "SAP Build Work Zone for enterprise applications",
-      "url": "/labs/enterprise-context/experience-platforms/sap-build-work-zone/"
     }
   ],
-  "sources": [],
+  "sources": [
+    {
+      "id": "SRC-SAB-RAC-PINNED-RUNTIME",
+      "publisher": "Dzmitryi Kharlanau",
+      "source_type": "author_owned_code",
+      "title": "Reconciliation as Code",
+      "url": "https://github.com/dkharlanau/reconciliation-as-code/tree/94d1d095a3072edb758214a32467a85d03bafcbd",
+      "accessed_at": "2026-12-11",
+      "status": "source_verified",
+      "access_scope": "local_code_review_and_execution",
+      "verified_at": "2026-12-11",
+      "notes": "Pinned author-owned runtime inspected and executed locally on 2026-12-11 with three synthetic wrapper scenarios: equal-count mismatches blocked, corrected inputs satisfied scoped checks, and incompatible cutoff blocked despite a clean comparison. No SAP connection, financial acceptance or production deployment was tested.",
+      "usage_mode": "author_owned"
+    },
+    {
+      "id": "SRC-SAB-RECONCILIATION-WRAPPER-TESTS",
+      "publisher": "Dzmitryi Kharlanau",
+      "source_type": "author_owned_code",
+      "title": "Reconciliation Wrapper Tests",
+      "url": "https://github.com/dkharlanau/dkharlanau.github.io/blob/1b7f9ef80217057943e3fe8afac044b45e8eb076/tests/test_solution_reconciliation.py",
+      "accessed_at": "2026-12-11",
+      "status": "source_verified",
+      "access_scope": "local_code_review_and_execution",
+      "verified_at": "2026-12-11",
+      "notes": "Twenty focused wrapper tests passed locally on 2026-12-11. They cover declared comparison context, scoped input fingerprints, control strength and overwrite protection; they do not validate SAP posting, business balances, authorizations or acceptance authority.",
+      "usage_mode": "author_owned"
+    },
+    {
+      "id": "SRC-SAB-DRJTBC-ERP-RFP",
+      "publisher": "Delaware River Joint Toll Bridge Commission",
+      "source_type": "public_rfp",
+      "title": "DRJTBC C-798A ERP Request for Proposals",
+      "url": "https://www.drjtbc.org/wp-content/uploads/DRJTBC_C-798A_ERP_RFP.pdf",
+      "accessed_at": "2026-12-11",
+      "status": "source_verified",
+      "access_scope": "original_pdf_text_and_relevant_pages",
+      "verified_at": "2026-12-11",
+      "notes": "Issued 2026-10-16. Original PDF text and relevant pages inspected on 2026-12-11: printed page 165 SEC-001/002 requires SaaS and continental-US residency including backups and subcontracted components; Section 20.3, printed pages 174-176, requires tested historical imports, reconciliation evidence, eventual residence of all history in the new ERP and buyer acceptance. Buyer requirements do not establish a selected SAP implementation or delivered result."
+    },
+    {
+      "id": "SRC-SAB-TCAT-ERP-ADDENDUM",
+      "publisher": "Tompkins Consolidated Area Transit",
+      "source_type": "public_rfp",
+      "title": "TCAT RFP 2026-08 Addendum No. 2",
+      "url": "https://tcatbus.com/wp-content/uploads/TCAT_RFP_2026-08_Addendum_No_2.pdf",
+      "accessed_at": "2026-12-12",
+      "status": "source_verified",
+      "access_scope": "original_pdf_text_and_relevant_pages",
+      "verified_at": "2026-12-12",
+      "notes": "Issued 2026-11-16. Original migration acceptance and Data Migration Questions 1-3 and 9-12 were inspected on 2026-12-11: an approved archive may hold suitable history, but historical financial statements must be available in the new ERP and the buyer retains written acceptance. Full PDF accessed again on 2026-12-12 for IT and Systems Questions 6-12. Q9 covers UoM and ownership; Q10 requires EAM-authoritative physical receipt, one ERP financial outcome, a common transaction reference, retries and corrections; Q11 covers physical-subledger and financial-GL reconciliation; Q12 revises required and conditional interface fields. Q7 records that complete EAM integration documentation was not yet available. Question numbers refer to the distinct named sections. These are buyer requirements, not a selected SAP design or observed implementation."
+    },
+    {
+      "id": "SRC-SAB-MIGRATION-COCKPIT",
+      "publisher": "SAP",
+      "source_type": "official_help",
+      "title": "Migrate Your Data: Migration Cockpit",
+      "url": "https://help.sap.com/docs/PRODUCT_ID/d5699934e7004d048c4801b552f3b013/121b34742a904d10bca907bbf2fd5617.html",
+      "accessed_at": "2026-12-11",
+      "status": "needs_review",
+      "access_scope": "indexed_public_text",
+      "release_scope": "SAP S/4HANA Cloud Public Edition 2608",
+      "notes": "Reference supports only the general migration capabilities used in the reconciliation lesson. Object-specific scope and target-tenant behavior remain untested. Indexed documentation text was available; direct page opening returned an empty shell. No SAP system was inspected."
+    },
+    {
+      "id": "SRC-SAB-MIGRATION-PROCESS",
+      "publisher": "SAP",
+      "source_type": "official_help",
+      "title": "SAP S/4HANA Cloud Data Migration Process",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD/d5699934e7004d048c4801b552f3b013/b3fd91a776ea496fa79368613228fa8b.html",
+      "accessed_at": "2026-12-11",
+      "status": "needs_review",
+      "access_scope": "indexed_public_text",
+      "release_scope": "SAP S/4HANA Cloud Public Edition 2608",
+      "notes": "Reference supports only the general migration capabilities used in the reconciliation lesson. Object-specific scope and target-tenant behavior remain untested. Indexed documentation text was available; direct page opening returned an empty shell. No SAP system was inspected."
+    },
+    {
+      "id": "SRC-SAB-AKZONOBEL-DATA-REPORT",
+      "publisher": "SAP",
+      "source_type": "vendor_report",
+      "title": "Migration and Modernization Assistants for SAP Customer Transformations",
+      "url": "https://news.sap.com/2026/10/migration-and-modernization-assistants-sap-customer-cloud-erp-transformations/",
+      "accessed_at": "2026-12-11",
+      "status": "source_verified",
+      "access_scope": "opened_article",
+      "verified_at": "2026-12-11",
+      "notes": "Opened SAP article dated 2026-10-28 describes AkzoNobel in an early-adopter Data Management Assistant program, assessing and prioritizing data-quality issues. It does not establish general availability, independent performance or quantified ROI."
+    }
+  ],
   "factual_review": {
     "status": null,
     "claim_count": null,

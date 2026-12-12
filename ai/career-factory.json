@@ -7,11 +7,11 @@
   "summary": {
     "skills": 43,
     "tracks": 6,
-    "lab_pages": 362,
-    "mapped": 169,
-    "excluded": 4,
+    "lab_pages": 365,
+    "mapped": 171,
+    "excluded": 5,
     "needs_decision": 189,
-    "decision_coverage_percent": 47.8
+    "decision_coverage_percent": 48.2
   },
   "track_stats": {
     "sales": {
@@ -8013,6 +8013,32 @@
       "reason": "Navigation and study method; individual architecture cases map to career skills."
     },
     {
+      "source_file": "labs/solution-architecture-bytes/lean-returns-import/index.md",
+      "route": "/labs/solution-architecture-bytes/lean-returns-import/",
+      "title": "Mass lean customer returns: choosing an SAP import route",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "integration-patterns",
+        "integration-recovery",
+        "sales-o2c"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/maintenance-parts-receipt/index.md",
+      "route": "/labs/solution-architecture-bytes/maintenance-parts-receipt/",
+      "title": "EAM and ERP receiving: one delivery, two accountable records",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "integration-recovery",
+        "lead-decision",
+        "logistics-inventory"
+      ],
+      "reason": ""
+    },
+    {
       "source_file": "labs/solution-architecture-bytes/market-demand/index.md",
       "route": "/labs/solution-architecture-bytes/market-demand/",
       "title": "Enterprise architecture market demand — public RFPs and real projects",
@@ -8115,6 +8141,15 @@
         "logistics-tm"
       ],
       "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/updates/index.md",
+      "route": "/labs/solution-architecture-bytes/updates/",
+      "title": "Solution library updates, revision history and feedback",
+      "state": "excluded",
+      "career_impact": "none",
+      "skills": [],
+      "reason": "Library maintenance and navigation; technical learning and evidence remain in the individual cases."
     },
     {
       "source_file": "labs/templates/index.md",

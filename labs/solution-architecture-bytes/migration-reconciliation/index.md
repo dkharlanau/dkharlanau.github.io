@@ -3,13 +3,31 @@ layout: default
 title: "Migration reconciliation: prove the load before cutover"
 description: "Design migration reconciliation from real ERP requirements, compare control approaches, and run a synthetic evidence gate before business acceptance."
 permalink: /labs/solution-architecture-bytes/migration-reconciliation/
+case_id: SAB-006
+case_revision: 1
+solution_scope:
+  product: ERP migration reconciliation with SAP S/4HANA Cloud Public Edition references
+  release: Public Edition 2608 documentation; local comparison engine pinned separately in the article.
+  boundary: The experiment covers a synthetic customer-and-sales-area extract, not SAP loading or business acceptance.
+solution_evidence:
+  sources: Two public ERP RFPs, indexed SAP documentation and the inspected comparison runtime.
+  local_check: Three synthetic comparison scenarios and 20 wrapper tests recorded in the article.
+  target_system: No SAP extraction, loading, process execution or business sign-off tested.
+case_next_check: Can approved extracts prove key coverage, mapping and cutoff before a process owner accepts the loaded object?
+case_history:
+- revision: 1
+  date: '2026-12-12'
+  change_type: baseline
+  summary: Recorded the migration evidence and acceptance-boundary study.
+  reason: Keep later loading or business-acceptance evidence separate from the local comparison proof.
+  source_commit: a716bb5e5cebf7967a4293ea4fbc58ae6a7bf183
 author: "Dzmitryi Kharlanau"
 content_model: architecture
 status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-11
+last_modified_at: 2026-12-12
 last_reviewed: 2026-12-11
 review_method: "Agent source and independent editorial review of public RFPs, indexed SAP documentation and three locally executed synthetic RAC scenarios; 20 wrapper tests passed, no SAP tenant or business acceptance tested."
 search_intent: "How to prove SAP migration completeness and business correctness before cutover"
@@ -40,6 +58,9 @@ ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--migration-reconciliati
 entity_mentions:
   - "sap-s4hana"
 semantic_links:
+  - type: "same_domain"
+    title: "EAM and ERP receiving: one delivery, two accountable records"
+    url: "/labs/solution-architecture-bytes/maintenance-parts-receipt/"
   - type: "integrates_with"
     title: "SAP Data Migration and Controlled Bulk Loading"
     url: "/labs/enterprise-context/integrations/data-migration/"
@@ -55,9 +76,21 @@ semantic_links:
   - type: "same_domain"
     title: "Experience platforms in an SAP landscape"
     url: "/labs/enterprise-context/experience-platforms/"
-  - type: "same_domain"
-    title: "SAP Build Work Zone for enterprise applications"
-    url: "/labs/enterprise-context/experience-platforms/sap-build-work-zone/"
+source_links:
+  - title: "Reconciliation as Code"
+    url: "https://github.com/dkharlanau/reconciliation-as-code/tree/94d1d095a3072edb758214a32467a85d03bafcbd"
+  - title: "Reconciliation Wrapper Tests"
+    url: "https://github.com/dkharlanau/dkharlanau.github.io/blob/1b7f9ef80217057943e3fe8afac044b45e8eb076/tests/test_solution_reconciliation.py"
+  - title: "DRJTBC C-798A ERP Request for Proposals"
+    url: "https://www.drjtbc.org/wp-content/uploads/DRJTBC_C-798A_ERP_RFP.pdf"
+  - title: "TCAT RFP 2026-08 Addendum No. 2"
+    url: "https://tcatbus.com/wp-content/uploads/TCAT_RFP_2026-08_Addendum_No_2.pdf"
+  - title: "Migrate Your Data: Migration Cockpit"
+    url: "https://help.sap.com/docs/PRODUCT_ID/d5699934e7004d048c4801b552f3b013/121b34742a904d10bca907bbf2fd5617.html"
+  - title: "SAP S/4HANA Cloud Data Migration Process"
+    url: "https://help.sap.com/docs/SAP_S4HANA_CLOUD/d5699934e7004d048c4801b552f3b013/b3fd91a776ea496fa79368613228fa8b.html"
+  - title: "Migration and Modernization Assistants for SAP Customer Transformations"
+    url: "https://news.sap.com/2026/10/migration-and-modernization-assistants-sap-customer-cloud-erp-transformations/"
 # ai-discovery-managed:end
 ---
 # The load is green. Can the business use the data?
@@ -241,3 +274,5 @@ The scope inventory is **v1, reviewed 11 December 2026**. It combines three disc
 <p id="e5"><strong>E5 — executable evidence:</strong> <a href="https://github.com/dkharlanau/reconciliation-as-code/tree/94d1d095a3072edb758214a32467a85d03bafcbd">Reconciliation as Code at the pinned revision</a>, the local wrapper and its tests. Existing <a href="/reusable-data-procedures/cases/sales-order-material-reconciliation/">Reusable Data Procedures reconciliation case</a> informed the separation of rules, input, exceptions and replay evidence. The wrapper is not a second RDP runtime or a production acceptance authority.</p>
 
 [SAP migration tools and loading boundaries](/labs/enterprise-context/integrations/data-migration/) · [Patterns P12, P14 and P17](/labs/solution-architecture-bytes/patterns/) · [Prepare a decision brief](/labs/solution-architecture-bytes/solution-navigator/) · [Task 18 and related problems](/labs/solution-architecture-bytes/tasks/)
+
+{% include solution-case-record.html %}

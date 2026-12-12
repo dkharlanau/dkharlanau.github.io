@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-12-11",
-    "last_modified_at": "2026-12-11",
+    "last_modified_at": "2026-12-12",
     "evidence_review_mode": null,
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-11",
+    "content_updated_at": "2026-12-12",
     "last_reviewed_at": "2026-12-11",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-11"
+    "significant_lastmod": "2026-12-12"
   },
   "search": {
     "intent": "SAP S/4HANA solution architecture case studies and practical implementation examples",
@@ -80,7 +80,43 @@
       "url": "/labs/solution-architecture-bytes/solution-navigator/"
     }
   ],
-  "sources": [],
+  "sources": [
+    {
+      "id": "SRC-SAB-RAP",
+      "publisher": "SAP",
+      "source_type": "official_help",
+      "title": "ABAP RESTful Application Programming Model",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-rap/abap-restful-application-programming-model?source=redirect",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "release_scope": "ABAP Cloud RAP; target platform and release must be checked",
+      "notes": "Development-model reference. RAP by itself does not provide a mobile offline queue, workflow, broker or document repository. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    },
+    {
+      "id": "SRC-SAB-CAP",
+      "publisher": "SAP",
+      "source_type": "official_documentation",
+      "title": "SAP Cloud Application Programming Model",
+      "url": "https://cap.cloud.sap/docs/",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "notes": "Development-model reference. Candidate fit, runtime services, connectivity and licensing are separate checks. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    },
+    {
+      "id": "SRC-SAB-OFFLINE-ODATA",
+      "publisher": "SAP",
+      "source_type": "official_help",
+      "title": "SAP Mobile Services Offline OData Overview",
+      "url": "https://help.sap.com/doc/f53c64b93e5140918d676b927a3cd65b/Cloud/en-US/docs-en/guides/features/offline/overview.html",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "release_scope": "SAP Mobile Services cloud documentation",
+      "notes": "Reference for offline data and synchronization concepts. No physical device, target SAP service or offline store was exercised. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    }
+  ],
   "factual_review": {
     "status": null,
     "claim_count": null,

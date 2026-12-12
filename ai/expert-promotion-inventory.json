@@ -4,8 +4,8 @@
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
     "enabled": 190,
-    "excluded": 111,
-    "deferred": 739
+    "excluded": 113,
+    "deferred": 740
   },
   "entries": [
     {
@@ -9405,6 +9405,30 @@
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },
     {
+      "source_file": "labs/solution-architecture-bytes/lean-returns-import/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/lean-returns-import/",
+      "indexable": false,
+      "verified": false,
+      "status": "needs_verification",
+      "title": "Mass lean customer returns: choosing an SAP import route",
+      "expert_domain": "",
+      "decision": "deferred",
+      "reason": "Not promoted until human verification and indexability requirements are met."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/maintenance-parts-receipt/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/maintenance-parts-receipt/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "EAM and ERP receiving: one delivery, two accountable records",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
       "source_file": "labs/solution-architecture-bytes/market-demand/index.md",
       "content_type": "labs",
       "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/market-demand/",
@@ -9497,6 +9521,18 @@
       "status": "reviewed",
       "title": "Transport demand integration: SAP S/4HANA and external TMS",
       "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/updates/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/updates/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Solution library updates, revision history and feedback",
+      "expert_domain": "sap-architecture",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },

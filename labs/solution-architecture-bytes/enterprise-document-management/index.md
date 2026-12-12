@@ -3,13 +3,31 @@ layout: default
 title: "Document management for 65,000 users: architecture and sizing"
 description: "Compare ECM and workflow platforms for 65,000 users, estimate concurrent load and storage, and design secure integration with SAP S/4HANA."
 permalink: /labs/solution-architecture-bytes/enterprise-document-management/
+case_id: SAB-002
+case_revision: 1
+solution_scope:
+  product: Document platforms, process automation and SAP attachment integration
+  release: Mixed vendor references, including Alfresco 26.1 and Camunda 8; target versions unknown.
+  boundary: The supplied request and vendor statements do not establish measured capacity for 65,000 users.
+solution_evidence:
+  sources: Supplied question screenshot and public product references; original discussion not independently verified.
+  local_check: Illustrative workload and capacity calculations; no performance experiment.
+  target_system: No platform benchmark or target deployment tested.
+case_next_check: What common workload, access and retention test would let us compare the eligible platforms fairly?
+case_history:
+- revision: 1
+  date: '2026-12-12'
+  change_type: baseline
+  summary: Recorded the workload-based document-platform comparison.
+  reason: Preserve the assumptions that separate user population from measured platform capacity.
+  source_commit: a716bb5e5cebf7967a4293ea4fbc58ae6a7bf183
 author: "Dzmitryi Kharlanau"
 content_model: architecture
 status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-11
+last_modified_at: 2026-12-12
 last_reviewed: 2026-12-11
 review_method: "Agent review of vendor documentation, arithmetic and design trade-offs; original discussion supplied as a screenshot, not independently verified; no production benchmark claimed."
 search_intent: "Enterprise document management system for 65000 users architecture sizing SAP ECM vendor selection"
@@ -56,6 +74,31 @@ semantic_links:
   - type: "same_domain"
     title: "From a goods movement to an FI posting"
     url: "/labs/enterprise-context/finance-logistics/"
+source_links:
+  - title: "SharePoint Online Limits"
+    url: "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits"
+  - title: "Avoid Getting Throttled or Blocked in SharePoint Online"
+    url: "https://learn.microsoft.com/en-us/sharepoint/dev/general-development/how-to-avoid-getting-throttled-or-blocked-in-sharepoint-online"
+  - title: "Power Platform Request Limits and Allocations"
+    url: "https://learn.microsoft.com/en-us/power-platform/admin/api-request-limits-allocations"
+  - title: "Directum RX 50,000-User Load-Test Announcement"
+    url: "https://www.directum.ru/blog-post/v_directum_rx_mogut_odnovremenno_rabotat_50_tys_polzovatelejj"
+  - title: "Directum RX Technical Requirements"
+    url: "https://www.directum.ru/products/directum/technical_requirements"
+  - title: "OpenText Content Management Documentation"
+    url: "https://developer.opentext.com/ce/products/content-management"
+  - title: "IBM Enterprise Content Management"
+    url: "https://www.ibm.com/solutions/enterprise-content-management"
+  - title: "Alfresco Content Services: High-Throughput Clustering"
+    url: "https://docs.hyland.com/r/Alfresco/Alfresco-Content-Services/26.1/Alfresco-Content-Services/Administer/High-availability-features/Clustering/Recommendations-for-split-architecture/Scenario-Clustering-for-high-throughput?contentId=wAMI6GmBQGdjWCsz6v5UxQ"
+  - title: "Camunda Sizing and Benchmarks"
+    url: "https://docs.camunda.io/docs/components/best-practices/architecture/sizing-benchmarks/"
+  - title: "Connect Your Own Repository to Document Management Service"
+    url: "https://help.sap.com/docs/document-management-service/sap-document-management-service/connecting-your-own-repository-to-document-management-service-integration-option?locale=en-US"
+  - title: "SAP S/4HANA External Content Repositories"
+    url: "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/4c3d1c6b3d744f84aab4c273f979f430/f0c8ccb85a2f4af98abb36ffa0458a24.html"
+  - title: "SAP S/4HANA Cloud Public Edition Attachment Storage"
+    url: "https://help.sap.com/docs/SAP_S4HANA_CLOUD/a630d57fc5004c6383e7a81efee7a8bb/9f2f1c9e067645418a20375211e1ea04.html"
 # ai-discovery-managed:end
 ---
 # Can a document management system support 65,000 users?
@@ -222,3 +265,5 @@ Primary product documentation and vendor announcements consulted on 11 December 
 - [SAP S/4HANA Cloud Public Edition: attachment storage](https://help.sap.com/docs/SAP_S4HANA_CLOUD/a630d57fc5004c6383e7a81efee7a8bb/9f2f1c9e067645418a20375211e1ea04.html)
 
 [Back to Solution Architecture Bytes](/labs/solution-architecture-bytes/) · [Explore the task catalog](/labs/solution-architecture-bytes/tasks/)
+
+{% include solution-case-record.html %}

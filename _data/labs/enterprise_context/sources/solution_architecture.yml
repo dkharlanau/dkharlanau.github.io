@@ -1,0 +1,1241 @@
+updated_at: '2026-12-12'
+scope: Public evidence cited by Solution Architecture Bytes; source access and claim boundaries are independent
+  of page editorial status.
+policy: Preserve original URLs and historical access evidence. An accessed_at value is not product validation.
+  Null means the retrieval event was not recorded; the prior article review date belongs in notes. source_verified
+  applies only to the scoped source inspection described in notes, never to a proposed implementation.
+  Community excerpts, KBA previews and vendor or partner reports retain their limitations. Existing canonical
+  source IDs are reused through route bindings.
+sources:
+- id: SRC-SAB-ARIBA-SUBMITTER-QUESTION
+  publisher: SAP
+  source_type: public_question
+  title: 'Ariba Invoicing: original submitter and four-eyes approval'
+  url: https://community.sap.com/t5/enterprise-resource-planning-q-a/ariba-invoicing-real-submitter-lost-in-s-4hana-comm-user-4-eyes-approval/qaq-p/14530818
+  accessed_at: '2026-12-11'
+  status: needs_review
+  access_scope: indexed_public_text
+  notes: 'Question dated 2026-11-27. Reported need: preserve the human submitter when a technical integration
+    user creates a non-PO invoice, then exclude self-approval. Indexed public question excerpt reviewed
+    on 2026-12-11. Direct page access was unavailable. A reported need or symptom does not establish a
+    product limitation, root cause or successful implementation.'
+- id: SRC-SAB-INVOICE-MATRIX-QUESTION
+  publisher: SAP
+  source_type: public_question
+  title: Supplier invoice approval workflow matrix
+  url: https://community.sap.com/t5/enterprise-resource-planning-q-a/supplier-invoices-approval-wf-matrix/qaq-p/14498379
+  accessed_at: '2026-12-11'
+  status: needs_review
+  access_scope: indexed_public_text
+  notes: 'Question dated 2026-10-07. Reported scope: two approval levels across about 100 projects and
+    1,000 WBS elements; maintainability is the design problem. Indexed public question excerpt reviewed
+    on 2026-12-11. Direct page access was unavailable. A reported need or symptom does not establish a
+    product limitation, root cause or successful implementation.'
+- id: SRC-SAB-BP-FIELD-QUESTION
+  publisher: SAP
+  source_type: public_question
+  title: Trigger an integration flow only for a selected BP field change
+  url: https://community.sap.com/t5/enterprise-resource-planning-q-a/sap-s-4hana-public-cloud-trigger-integration-flow-only-when-a-specific/qaq-p/14525676
+  accessed_at: '2026-12-11'
+  status: needs_review
+  access_scope: indexed_public_text
+  notes: Question dated 2026-11-18. A Public Edition receiver needs the general sales order block while
+    broad BP changes reportedly produce unwanted processing. Indexed public question excerpt reviewed
+    on 2026-12-11. Direct page access was unavailable. A reported need or symptom does not establish a
+    product limitation, root cause or successful implementation.
+- id: SRC-SAB-DELIVERY-GROUPING-QUESTION
+  publisher: SAP
+  source_type: public_question
+  title: Delivery creation behavior in Schedule Delivery
+  url: https://community.sap.com/t5/enterprise-resource-planning-q-a/question-about-delivery-creation-behavior-in-quot-schedule-delivery/qaq-p/14476768
+  accessed_at: '2026-12-11'
+  status: needs_review
+  access_scope: indexed_public_text
+  notes: 'Question dated 2026-08-31. Reported need: keep sales orders in separate deliveries during a
+    collective run. Indexed public question excerpt reviewed on 2026-12-11. Direct page access was unavailable.
+    A reported need or symptom does not establish a product limitation, root cause or successful implementation.'
+- id: SRC-SAB-STO-DELIVERY-QUESTION
+  publisher: SAP
+  source_type: public_question
+  title: STO and outbound delivery creation
+  url: https://community.sap.com/t5/enterprise-resource-planning-q-a/clarification-on-sto-and-obd-creation/qaq-p/14369230
+  accessed_at: '2026-12-11'
+  status: needs_review
+  access_scope: indexed_public_text
+  notes: 'Question dated 2026-04-08. Reported need: combine STO items with different dates into one delivery;
+    compatible grouping criteria still need checking. Indexed public question excerpt reviewed on 2026-12-11.
+    Direct page access was unavailable. A reported need or symptom does not establish a product limitation,
+    root cause or successful implementation.'
+- id: SRC-SAB-ATP-REQUIREMENTS-QUESTION
+  publisher: SAP
+  source_type: public_question
+  title: Requirements class configuration equivalent in CBC
+  url: https://community.sap.com/t5/enterprise-resource-planning-q-a/requirements-class-configuration-ovzh-equivalent-in-cbc/qaq-p/14383203
+  accessed_at: '2026-12-11'
+  status: needs_review
+  access_scope: indexed_public_text
+  notes: Question dated 2026-04-25, reported Public Edition 2602 scope. Phased deliveries motivate a request
+    to keep availability checking but suppress requirements transfer; the proposed workaround is not validated.
+    Indexed public question excerpt reviewed on 2026-12-11. Direct page access was unavailable. A reported
+    need or symptom does not establish a product limitation, root cause or successful implementation.
+- id: SRC-SAB-GR-LABEL-QUESTION
+  publisher: SAP
+  source_type: public_question
+  title: Print one goods receipt label regardless of quantity
+  url: https://community.sap.com/t5/supply-chain-management-q-a/sap-s-4hana-public-cloud-ewm-how-to-print-only-one-gr-label-regardless-of/qaa-p/14448226
+  accessed_at: '2026-12-11'
+  status: needs_review
+  access_scope: indexed_public_text
+  notes: 'Question dated 2026-07-21. Reported Public Edition EWM need: one automatic label per inbound
+    delivery item, independent of receipt quantity. Indexed public question excerpt reviewed on 2026-12-11.
+    Direct page access was unavailable. A reported need or symptom does not establish a product limitation,
+    root cause or successful implementation.'
+- id: SRC-SAB-PO-MASS-PRINT-QUESTION
+  publisher: SAP
+  source_type: public_question
+  title: Mass purchase-order printing after release
+  url: https://community.sap.com/t5/enterprise-resource-planning-q-a/requirement-for-mass-po-printing-after-release-in-s-4hana-public-cloud/qaq-p/14163806
+  accessed_at: '2026-12-11'
+  status: needs_review
+  access_scope: indexed_public_text
+  notes: 'Question dated 2025-07-27. Reported need: bulk output after PO approval. Its age is retained;
+    it is not a newly reported 2026 demand. Indexed public question excerpt reviewed on 2026-12-11. Direct
+    page access was unavailable. A reported need or symptom does not establish a product limitation, root
+    cause or successful implementation.'
+- id: SRC-SAB-PARTNER-OWNERSHIP-QUESTION
+  publisher: SAP
+  source_type: public_question
+  title: Sales-area partner function replication into Sales Cloud V2
+  url: https://community.sap.com/t5/crm-and-cx-q-a/partner-function-replication-issue-in-c4c-v2-sales-area-dependent-account/qaq-p/14428140
+  accessed_at: '2026-12-11'
+  status: needs_review
+  access_scope: indexed_public_text
+  notes: Question dated 2026-06-26. Local account-team data is reportedly overwritten despite excluding
+    the partner-function node from middleware mapping; omission and deletion semantics need investigation.
+    Indexed public question excerpt reviewed on 2026-12-11. Direct page access was unavailable. A reported
+    need or symptom does not establish a product limitation, root cause or successful implementation.
+- id: SRC-SAB-BATCH-LINEAGE-QUESTION
+  publisher: SAP
+  source_type: public_question
+  title: Transfer a batch characteristic from outbound delivery to a new batch
+  url: https://community.sap.com/t5/enterprise-resource-planning-q-a/batch-characteristic-to-be-transferred-from-outbound-delivery-to-batch-in/qaa-p/14440031
+  accessed_at: '2026-12-11'
+  status: needs_review
+  access_scope: indexed_public_text
+  notes: 'Question dated 2026-07-14. Reported need: carry raw-material characteristics into a finished
+    batch during subcontracting or stock transfer. Mixed-batch lineage remains a design question. Indexed
+    public question excerpt reviewed on 2026-12-11. Direct page access was unavailable. A reported need
+    or symptom does not establish a product limitation, root cause or successful implementation.'
+- id: SRC-SAB-MRP-AREA-QUESTION
+  publisher: SAP
+  source_type: public_question
+  title: Exclude a storage location from reorder-point planning
+  url: https://community.sap.com/t5/enterprise-resource-planning-q-a/excluding-a-storage-location-from-reorder-point-planning-vb-while/qaa-p/14485512
+  accessed_at: '2026-12-11'
+  status: needs_review
+  access_scope: indexed_public_text
+  notes: Question dated 2026-09-10. Opened stock remains usable but should not suppress replenishment
+    of unopened stock; the desired planning and physical-stock scopes differ. Indexed public question
+    excerpt reviewed on 2026-12-11. Direct page access was unavailable. A reported need or symptom does
+    not establish a product limitation, root cause or successful implementation.
+- id: SRC-SAB-CONSIGNMENT-QUESTION
+  publisher: SAP
+  source_type: public_question
+  title: Consignment and customer-specific non-stock procurement
+  url: https://community.sap.com/t5/enterprise-resource-planning-q-a/consignment-process-and-sales-of-non-stock-item-with-order-specific/qaq-p/14336065
+  accessed_at: '2026-12-11'
+  status: needs_review
+  access_scope: indexed_public_text
+  notes: Question dated 2026-02-25. Reported Public Edition requirement combines customer-specific procurement
+    with consignment and delayed billing; this does not establish a supported combined scope. Indexed
+    public question excerpt reviewed on 2026-12-11. Direct page access was unavailable. A reported need
+    or symptom does not establish a product limitation, root cause or successful implementation.
+- id: SRC-SAB-INTERCOMPANY-STO-QUESTION
+  publisher: SAP
+  source_type: public_question
+  title: Intercompany STO without a billing document
+  url: https://community.sap.com/t5/enterprise-resource-planning-q-a/sto-process-intercompany-after-outbound-delivery-directly-goods-receipt-and/qaa-p/14348175/highlight/true
+  accessed_at: '2026-12-11'
+  status: needs_review
+  access_scope: indexed_public_text
+  notes: Question dated March 2026. Reported process needs delivery, transport charges, goods receipt
+    and invoice verification while requesting no billing document; accounting and tax consequences require
+    analysis. Indexed public question excerpt reviewed on 2026-12-11. Direct page access was unavailable.
+    A reported need or symptom does not establish a product limitation, root cause or successful implementation.
+- id: SRC-SAB-ATTACHMENTS-QUESTION
+  publisher: SAP
+  source_type: public_question
+  title: CDS view for attachments in S/4HANA Cloud Public Edition
+  url: https://community.sap.com/t5/enterprise-resource-planning-q-a/need-cds-view-for-attachments-in-s4hana-cloud-public/qaa-p/14344981
+  accessed_at: '2026-12-11'
+  status: needs_review
+  access_scope: indexed_public_text
+  notes: 'Question dated 2026-03-09. Reported need: discover attachments across purchasing, sales, BP
+    and accounting objects; cross-object API support is not established by the question. Indexed public
+    question excerpt reviewed on 2026-12-11. Direct page access was unavailable. A reported need or symptom
+    does not establish a product limitation, root cause or successful implementation.'
+- id: SRC-SAB-DOWN-PAYMENT-QUESTION
+  publisher: SAP
+  source_type: public_question
+  title: Purchase-order reference handling in down-payment integration
+  url: https://community.sap.com/t5/enterprise-resource-planning-q-a/clarification-on-po-reference-handling-in/qaa-p/14393292/highlight/true
+  accessed_at: '2026-12-11'
+  status: needs_review
+  access_scope: indexed_public_text
+  notes: Question dated May 2026. A posted down payment reportedly loses the PO reference in the chosen
+    API; request, payment and clearing objects must be distinguished. Indexed public question excerpt
+    reviewed on 2026-12-11. Direct page access was unavailable. A reported need or symptom does not establish
+    a product limitation, root cause or successful implementation.
+- id: SRC-SAB-CREDIT-HIERARCHY-QUESTION
+  publisher: SAP
+  source_type: public_question
+  title: Superordinate credit account reportedly checked only for the payer
+  url: https://community.sap.com/t5/enterprise-resource-planning-q-a/credit-management-superordinate-credit-account-not-checked-unless-assigned/qaq-p/14494505
+  accessed_at: '2026-12-11'
+  status: needs_review
+  access_scope: indexed_public_text
+  notes: Question dated 2026-09-30. Migration symptom concerns a shared parent credit limit. The maintained
+    BP hierarchy alone does not establish the determined account, check setup or root cause. Indexed public
+    question excerpt reviewed on 2026-12-11. Direct page access was unavailable. A reported need or symptom
+    does not establish a product limitation, root cause or successful implementation.
+- id: SRC-SAB-INVOICE-WORKFLOW
+  publisher: SAP
+  source_type: official_help
+  title: How to Configure the Flexible Workflow for Supplier Invoices
+  url: https://help.sap.com/docs/PRODUCT_ID/0e602d466b99490187fcbb30d1dc897c/ff92035b3da94a14a3d2d0faffad564c.html
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  release_scope: SAP S/4HANA Cloud Public Edition; target release must be checked
+  notes: 'Starting point for checking supported supplier-invoice workflow conditions and agent determination.
+    Cross-system submitter propagation and the proposed responsibility model remain untested. Article
+    review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation.'
+- id: SRC-SAB-BATCH-DERIVATION
+  publisher: SAP
+  source_type: official_help
+  title: Batch Derivation
+  url: https://help.sap.com/docs/SAP_S4HANA_CLOUD/32da8359c8ee4e8b8e8c5e15cacba5aa/8efeb753128eb44ce10000000a174cb4.html?locale=en-US
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  release_scope: SAP S/4HANA Cloud Public Edition
+  notes: 'Candidate standard process for transferring batch characteristics. It does not prove support
+    for every subcontracting or STO path, multiple-source combination or reversal. Article review: 2026-12-11;
+    a per-source retrieval event was not recorded. No target-system validation.'
+- id: SRC-SAB-MRP-AREA-PLANNING
+  publisher: SAP
+  source_type: official_help
+  title: MRP Area Planning
+  url: https://help.sap.com/docs/sap_s4hana_cloud/2bba750d1e124e1ea2a039bb1cd9b6c5/697ac053f89eb64ce10000000a174cb4.html?locale=en-US
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  release_scope: SAP S/4HANA Cloud Public Edition
+  notes: 'Reference for separating the planning scope from physical stock location. Proposed opened-stock
+    behavior needs process and target-system evidence. Article review: 2026-12-11; a per-source retrieval
+    event was not recorded. No target-system validation.'
+- id: SRC-SAB-WAREHOUSE-SCOPE-PROCESSES
+  publisher: SAP
+  source_type: official_help
+  title: 'Warehouse Outbound Processing: Succeeding Processes'
+  url: https://help.sap.com/docs/s4hana-cloud-best-practices/warehouse-outbound-processing-3bs-se/succeeding-processes?locale=en-US&state=PRODUCTION&version=2608
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  release_scope: SAP S/4HANA Cloud Public Edition 2608
+  notes: 'Scope-item navigation used to investigate process combinations. It does not prove that customer-specific
+    procurement and consignment form one supported end-to-end scenario. Article review: 2026-12-11; a
+    per-source retrieval event was not recorded. No target-system validation.'
+- id: SRC-SAB-ATTACHMENT-SERVICE
+  publisher: SAP
+  source_type: official_help
+  title: Attachment Service Operations
+  url: https://help.sap.com/docs/SAP_S4HANA_CLOUD/7489fa08cede494cbdf08fa3651598af/5f3ffd5a02cc46349e5257e2baac5898.html
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  release_scope: SAP S/4HANA Cloud Public Edition
+  notes: 'Reference for an object/key/operation/authorization matrix. Supported business objects, attachment
+    levels and deletion behavior must be confirmed separately. Article review: 2026-12-11; a per-source
+    retrieval event was not recorded. No target-system validation.'
+- id: SRC-SAB-SUPPLIER-INVOICE-APPS
+  publisher: SAP
+  source_type: official_help
+  title: Supplier Invoice Applications
+  url: https://help.sap.com/docs/SAP_S4HANA_CLOUD/0e602d466b99490187fcbb30d1dc897c/61dbea8a65014f779f97e5da07284ad0.html
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  release_scope: SAP S/4HANA Cloud Public Edition
+  notes: 'Starting point for distinguishing supplier-invoice and related payment processes; it is not
+    proof that the selected Journal Entry API carries the required PO reference. Article review: 2026-12-11;
+    a per-source retrieval event was not recorded. No target-system validation.'
+- id: SRC-SAB-BP-INTEGRATION
+  publisher: SAP
+  source_type: official_help
+  title: Integration for Business Partner
+  url: https://help.sap.com/docs/SAP_S4HANA_CLOUD/f86dc2eb1f8b48c880a7607213104b27/377bfe5702c80f70e10000000a44147b.html
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  release_scope: SAP S/4HANA Cloud Public Edition
+  notes: 'Reference for supported Business Partner integration mechanisms. Field-specific filtering and
+    receiver-side ownership remain scenario-specific. Article review: 2026-12-11; a per-source retrieval
+    event was not recorded. No target-system validation.'
+- id: SRC-SAB-DRF-FILTERS
+  publisher: SAP
+  source_type: official_help
+  title: Define Filter Criteria
+  url: https://help.sap.com/docs/SAP_S4HANA_CLOUD/a630d57fc5004c6383e7a81efee7a8bb/e7903a4370f04a138d1eb7a7d5142acf.html
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  release_scope: SAP S/4HANA Cloud Public Edition 2608
+  notes: 'Reference for checking documented filter criteria and their scope; it does not establish that
+    every BP field can be used as a changed-field trigger. Article review: 2026-12-11; a per-source retrieval
+    event was not recorded. No target-system validation.'
+- id: SRC-SAB-BACKORDER-PROCESSING
+  publisher: SAP
+  source_type: official_help
+  title: Backorder Processing
+  url: https://help.sap.com/docs/SAP_S4HANA_CLOUD/32da8359c8ee4e8b8e8c5e15cacba5aa/2a7db74efff042beae7185a6ddf8f9d7.html
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  release_scope: SAP S/4HANA Cloud Public Edition
+  notes: 'Candidate standard mechanism for reevaluating confirmations. Availability checking, transfer
+    of requirements and allocation policy remain distinct design decisions. Article review: 2026-12-11;
+    a per-source retrieval event was not recorded. No target-system validation.'
+- id: SRC-SAB-PRINT-MASS-PRINTING
+  publisher: SAP
+  source_type: official_help
+  title: Print and Mass Printing
+  url: https://help.sap.com/docs/SAP_S4HANA_CLOUD/a630d57fc5004c6383e7a81efee7a8bb/ba75827e83f64903bba4a30172dfe10e.html
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  release_scope: SAP S/4HANA Cloud Public Edition
+  notes: 'Reference for output scheduling and collective printing investigation. No particular output
+    configuration was exercised. Article review: 2026-12-11; a per-source retrieval event was not recorded.
+    No target-system validation.'
+- id: SRC-SAB-KBA-3476442
+  publisher: SAP
+  source_type: knowledge_base_preview
+  title: 'SAP KBA 3476442: Scheduled delivery creation'
+  url: https://userapps.support.sap.com/sap/support/knowledge/en/3476442
+  accessed_at: '2026-12-11'
+  status: needs_review
+  access_scope: public_preview
+  notes: Preview used to scope scheduled delivery creation behavior. Only the public KBA preview was available.
+    The protected resolution was not read; no release-specific remedy or complete SAP Note content is
+    claimed.
+- id: SRC-SAB-KBA-3701562
+  publisher: SAP
+  source_type: knowledge_base_preview
+  title: 'SAP KBA 3701562: Delivery split FAQ'
+  url: https://userapps.support.sap.com/sap/support/knowledge/en/3701562
+  accessed_at: '2026-12-11'
+  status: needs_review
+  access_scope: public_preview
+  notes: Preview used to identify delivery-split investigation topics. Only the public KBA preview was
+    available. The protected resolution was not read; no release-specific remedy or complete SAP Note
+    content is claimed.
+- id: SRC-SAB-KBA-3610695
+  publisher: SAP
+  source_type: knowledge_base_preview
+  title: 'SAP KBA 3610695: Goods receipt label count'
+  url: https://userapps.support.sap.com/sap/support/knowledge/en/3610695
+  accessed_at: '2026-12-11'
+  status: needs_review
+  access_scope: public_preview
+  notes: Preview used to locate the goods-receipt label-count topic. Only the public KBA preview was available.
+    The protected resolution was not read; no release-specific remedy or complete SAP Note content is
+    claimed.
+- id: SRC-SAB-KBA-3040874
+  publisher: SAP
+  source_type: knowledge_base_preview
+  title: 'SAP KBA 3040874: Purchase-order output scheduling'
+  url: https://userapps.support.sap.com/sap/support/knowledge/en/3040874
+  accessed_at: '2026-12-11'
+  status: needs_review
+  access_scope: public_preview
+  notes: Preview used to locate purchase-order output scheduling guidance. Only the public KBA preview
+    was available. The protected resolution was not read; no release-specific remedy or complete SAP Note
+    content is claimed.
+- id: SRC-SAB-SHAREPOINT-LIMITS
+  publisher: Microsoft
+  source_type: official_documentation
+  title: SharePoint Online Limits
+  url: https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  notes: 'Reference for service boundaries in a document-platform comparison. Licensed users, active users,
+    repository size and concurrent request workload are different measures. Article review: 2026-12-11;
+    a per-source retrieval event was not recorded. No target-system validation.'
+- id: SRC-SAB-SHAREPOINT-THROTTLING
+  publisher: Microsoft
+  source_type: official_documentation
+  title: Avoid Getting Throttled or Blocked in SharePoint Online
+  url: https://learn.microsoft.com/en-us/sharepoint/dev/general-development/how-to-avoid-getting-throttled-or-blocked-in-sharepoint-online
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  notes: 'Reference for throttling-aware integration design; it is not a throughput promise for the synthetic
+    ECM workload. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system
+    validation.'
+- id: SRC-SAB-POWER-PLATFORM-REQUESTS
+  publisher: Microsoft
+  source_type: official_documentation
+  title: Power Platform Request Limits and Allocations
+  url: https://learn.microsoft.com/en-us/power-platform/admin/api-request-limits-allocations
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  notes: 'Reference for checking request allocations and ownership. Entitlement and actual workload must
+    be sized for the selected licenses. Article review: 2026-12-11; a per-source retrieval event was not
+    recorded. No target-system validation.'
+- id: SRC-SAB-DIRECTUM-LOAD-REPORT
+  publisher: Directum
+  source_type: vendor_report
+  title: Directum RX 50,000-User Load-Test Announcement
+  url: https://www.directum.ru/blog-post/v_directum_rx_mogut_odnovremenno_rabotat_50_tys_polzovatelejj
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  notes: 'Vendor announcement from 2023 used as a sizing lead. It is not evidence for 65,000 simultaneous
+    active users, the proposed workload or an independently reproduced benchmark. Article review: 2026-12-11;
+    a per-source retrieval event was not recorded. No target-system validation.'
+- id: SRC-SAB-DIRECTUM-REQUIREMENTS
+  publisher: Directum
+  source_type: official_documentation
+  title: Directum RX Technical Requirements
+  url: https://www.directum.ru/products/directum/technical_requirements
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  notes: 'Reference for infrastructure and platform requirements; production sizing for the hypothetical
+    workload remains open. Article review: 2026-12-11; a per-source retrieval event was not recorded.
+    No target-system validation.'
+- id: SRC-SAB-OPENTEXT-CONTENT
+  publisher: OpenText
+  source_type: official_documentation
+  title: OpenText Content Management Documentation
+  url: https://developer.opentext.com/ce/products/content-management
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  notes: 'Reference for content-management and API investigation. The comparison does not establish licensed
+    functionality, tested SAP integration or project capacity. Article review: 2026-12-11; a per-source
+    retrieval event was not recorded. No target-system validation.'
+- id: SRC-SAB-IBM-ECM
+  publisher: IBM
+  source_type: vendor_overview
+  title: IBM Enterprise Content Management
+  url: https://www.ibm.com/solutions/enterprise-content-management
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  notes: 'Vendor overview used to identify an ECM candidate; marketing positioning is not a project benchmark
+    or proof of fit. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system
+    validation.'
+- id: SRC-SAB-ALFRESCO-CLUSTERING
+  publisher: Hyland
+  source_type: official_documentation
+  title: 'Alfresco Content Services: High-Throughput Clustering'
+  url: https://docs.hyland.com/r/Alfresco/Alfresco-Content-Services/26.1/Alfresco-Content-Services/Administer/High-availability-features/Clustering/Recommendations-for-split-architecture/Scenario-Clustering-for-high-throughput?contentId=wAMI6GmBQGdjWCsz6v5UxQ
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  release_scope: Alfresco Content Services 26.1
+  notes: 'Reference for a split architecture and workload-specific clustering. No benchmark for the proposed
+    user population was run. Article review: 2026-12-11; a per-source retrieval event was not recorded.
+    No target-system validation.'
+- id: SRC-SAB-CAMUNDA-SIZING
+  publisher: Camunda
+  source_type: official_documentation
+  title: Camunda Sizing and Benchmarks
+  url: https://docs.camunda.io/docs/components/best-practices/architecture/sizing-benchmarks/
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  release_scope: Camunda 8
+  notes: 'Workload-specific benchmark guidance for the workflow part of a composition. A process engine
+    alone is not a complete document repository or records-management system. Article review: 2026-12-11;
+    a per-source retrieval event was not recorded. No target-system validation.'
+- id: SRC-SAB-SAP-DMS-REPOSITORY
+  publisher: SAP
+  source_type: official_help
+  title: Connect Your Own Repository to Document Management Service
+  url: https://help.sap.com/docs/document-management-service/sap-document-management-service/connecting-your-own-repository-to-document-management-service-integration-option?locale=en-US
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  release_scope: SAP Document Management service, integration option
+  notes: 'Reference for an external repository connection through SAP Document Management service. It
+    does not establish a complete enterprise ECM capability set. Article review: 2026-12-11; a per-source
+    retrieval event was not recorded. No target-system validation.'
+- id: SRC-SAB-S4-EXTERNAL-REPOSITORIES
+  publisher: SAP
+  source_type: official_help
+  title: SAP S/4HANA External Content Repositories
+  url: https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/4c3d1c6b3d744f84aab4c273f979f430/f0c8ccb85a2f4af98abb36ffa0458a24.html
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  release_scope: SAP S/4HANA on-premise; target release must be checked
+  notes: 'Reference for external content-repository investigation; protocol, retention and business-object
+    linkage need project-specific checks. Article review: 2026-12-11; a per-source retrieval event was
+    not recorded. No target-system validation.'
+- id: SRC-SAB-PUBLIC-ATTACHMENT-STORAGE
+  publisher: SAP
+  source_type: official_help
+  title: SAP S/4HANA Cloud Public Edition Attachment Storage
+  url: https://help.sap.com/docs/SAP_S4HANA_CLOUD/a630d57fc5004c6383e7a81efee7a8bb/9f2f1c9e067645418a20375211e1ea04.html
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  release_scope: SAP S/4HANA Cloud Public Edition
+  notes: 'Reference for attachment-storage boundaries in Public Edition; it is not a general enterprise
+    records-management design. Article review: 2026-12-11; a per-source retrieval event was not recorded.
+    No target-system validation.'
+- id: SRC-SAB-RAP
+  publisher: SAP
+  source_type: official_help
+  title: ABAP RESTful Application Programming Model
+  url: https://help.sap.com/docs/abap-cloud/abap-rap/abap-restful-application-programming-model?source=redirect
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  release_scope: ABAP Cloud RAP; target platform and release must be checked
+  notes: 'Development-model reference. RAP by itself does not provide a mobile offline queue, workflow,
+    broker or document repository. Article review: 2026-12-11; a per-source retrieval event was not recorded.
+    No target-system validation.'
+- id: SRC-SAB-CAP
+  publisher: SAP
+  source_type: official_documentation
+  title: SAP Cloud Application Programming Model
+  url: https://cap.cloud.sap/docs/
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  notes: 'Development-model reference. Candidate fit, runtime services, connectivity and licensing are
+    separate checks. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system
+    validation.'
+- id: SRC-SAB-OFFLINE-ODATA
+  publisher: SAP
+  source_type: official_help
+  title: SAP Mobile Services Offline OData Overview
+  url: https://help.sap.com/doc/f53c64b93e5140918d676b927a3cd65b/Cloud/en-US/docs-en/guides/features/offline/overview.html
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  release_scope: SAP Mobile Services cloud documentation
+  notes: 'Reference for offline data and synchronization concepts. No physical device, target SAP service
+    or offline store was exercised. Article review: 2026-12-11; a per-source retrieval event was not recorded.
+    No target-system validation.'
+- id: SRC-SAB-MDK-SYNC
+  publisher: SAP
+  source_type: official_help
+  title: MDK Offline Initialization and Synchronization
+  url: https://help.sap.com/doc/f53c64b93e5140918d676b927a3cd65b/Cloud/en-US/docs-en/guides/features/offline/mdk/initialization-and-sync.html
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  release_scope: SAP Mobile Development Kit cloud documentation
+  notes: 'Reference for offline-store initialization and synchronization. Document existence and ambiguous
+    acknowledgements still require a business recovery design. Article review: 2026-12-11; a per-source
+    retrieval event was not recorded. No target-system validation.'
+- id: SRC-SAB-MDK-ERRORS
+  publisher: SAP
+  source_type: official_help
+  title: MDK Offline Error Handling
+  url: https://help.sap.com/doc/f53c64b93e5140918d676b927a3cd65b/Cloud/en-US/docs-en/guides/features/offline/mdk/error-handling.html
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  release_scope: SAP Mobile Development Kit cloud documentation
+  notes: 'Reference for synchronization error handling. A technical retry does not by itself prove one
+    business goods receipt. Article review: 2026-12-11; a per-source retrieval event was not recorded.
+    No target-system validation.'
+- id: SRC-SAB-MDK-BARCODE
+  publisher: SAP
+  source_type: official_help
+  title: MDK OpenBarcodeScanner Action
+  url: https://help.sap.com/doc/3642933ef2e1478fb1578ef2acba4ae9/Latest/en-US/reference/schemadoc/Action/OpenBarcodeScanner.schema.html
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  release_scope: SAP Mobile Development Kit latest reference
+  notes: 'Reference for a barcode scanning action. Scanning support is separate from offline persistence
+    and SAP posting semantics. Article review: 2026-12-11; a per-source retrieval event was not recorded.
+    No target-system validation.'
+- id: SRC-SAB-MATERIAL-DOCUMENT-OPERATIONS
+  publisher: SAP
+  source_type: official_help
+  title: Material Document API Operations
+  url: https://help.sap.com/docs/SAP_S4HANA_CLOUD/3f57e7df4a114edabffe8b2d581a59ed/1aef4e402acd4c8b8ec2ea2bfda7715b.html
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  release_scope: SAP S/4HANA Cloud Public Edition 2608
+  notes: 'Reference for available material-document operations. The selected movement, reference and error
+    behavior were not tested in a tenant. Article review: 2026-12-11; a per-source retrieval event was
+    not recorded. No target-system validation.'
+- id: SRC-SAB-CREATE-MATERIAL-DOCUMENTS
+  publisher: SAP
+  source_type: official_help
+  title: Create Material Documents
+  url: https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/eb2a39dd0c124fed8252f684002d55e1/8bb0d08295044ee3af444b4f2a6e4457.html
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  release_scope: SAP S/4HANA 2025 FPS01
+  notes: 'Reference for material-document creation in its documented deployment. No API interoperability
+    across editions is implied. Article review: 2026-12-11; a per-source retrieval event was not recorded.
+    No target-system validation.'
+- id: SRC-SAB-EWM-RF-RECEIPT
+  publisher: SAP
+  source_type: official_help
+  title: EWM RF Receipt of Handling Units
+  url: https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/9832125c23154a179bfa1784cdc9577a%20/466c454573cc4c9b8b675d568a12677e.html?locale=en-US&state=PRODUCTION&version=2025.002
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  release_scope: SAP S/4HANA EWM 2025 FPS02
+  notes: 'Reference retained exactly as cited in the offline-receipt article. The URL contains an encoded
+    space in its document path and needs link verification before relying on this entry. Article review:
+    2026-12-11; a per-source retrieval event was not recorded. No target-system validation.'
+- id: SRC-SAB-CAP-OUTBOUND-AUTH
+  publisher: SAP
+  source_type: official_documentation
+  title: CAP Outbound Authentication
+  url: https://cap.cloud.sap/docs/guides/security/remote-authentication
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  notes: 'Reference for remote-service authentication. A service identity and the business actor are separate
+    concerns; the proposed end-to-end principal chain was not tested. Article review: 2026-12-11; a per-source
+    retrieval event was not recorded. No target-system validation.'
+- id: SRC-SAB-PRINCIPAL-PROPAGATION
+  publisher: SAP
+  source_type: official_help
+  title: Configure Principal Propagation
+  url: https://help.sap.com/docs/SAP_CMH/7fed87e523cd47e195510bf124a2f532/9eb1edf91805441fa772ddcc69eefac5.html?locale=en-US
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  notes: 'Reference for investigating propagation prerequisites. It does not prove that every proposed
+    CAP, cloud-connector and S/4HANA combination supports the desired user context. Article review: 2026-12-11;
+    a per-source retrieval event was not recorded. No target-system validation.'
+- id: SRC-SAB-PWA-OFFLINE
+  publisher: MDN
+  source_type: official_documentation
+  title: Offline and Background Operation for Progressive Web Apps
+  url: https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Offline_and_background_operation
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  notes: 'Reference for browser offline and background mechanisms. Storage, lifecycle and device constraints
+    need real-device testing. Article review: 2026-12-11; a per-source retrieval event was not recorded.
+    No target-system validation.'
+- id: SRC-SAB-EDGE-PWA-STORAGE
+  publisher: Microsoft
+  source_type: official_documentation
+  title: Progressive Web App Local Data Storage
+  url: https://learn.microsoft.com/en-us/microsoft-edge/progressive-web-apps/how-to/offline
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  notes: 'Reference for local data and offline behavior. A browser queue is not proof of exactly-once
+    SAP posting or unrestricted background synchronization. Article review: 2026-12-11; a per-source retrieval
+    event was not recorded. No target-system validation.'
+- id: SRC-SAB-EXTENSIBILITY
+  publisher: SAP
+  source_type: official_help
+  title: SAP S/4HANA Cloud Extensibility Options
+  url: https://help.sap.com/docs/SAP_S4HANA_CLOUD/0f69f8fb28ac4bf48d2b57b9637e81fa/533228e1e854433ab16d013f161ca509.html
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  release_scope: SAP S/4HANA Cloud Public Edition
+  notes: 'Starting point for comparing standard configuration, in-app extension and side-by-side design.
+    Availability remains edition-, release- and scope-dependent. Article review: 2026-12-11; a per-source
+    retrieval event was not recorded. No target-system validation.'
+- id: SRC-SAB-ISA-M
+  publisher: SAP
+  source_type: official_help
+  title: SAP Integration Solution Advisory Methodology
+  url: https://help.sap.com/docs/integration-suite/sap-integration-suite/sap-integration-solution-advisory-methodology
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  release_scope: SAP Integration Suite
+  notes: 'Methodology reference for classifying integration needs and selecting an approach; it does not
+    validate any proposed customer landscape. Article review: 2026-12-11; a per-source retrieval event
+    was not recorded. No target-system validation.'
+- id: SRC-SAB-INTEGRATION-CAPABILITIES
+  publisher: SAP
+  source_type: official_help
+  title: SAP Integration Suite Capabilities
+  url: https://help.sap.com/docs/integration-suite/sap-integration-suite/capabilities?locale=en-US
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  release_scope: SAP Integration Suite
+  notes: 'Capability overview used to identify implementation candidates. Scope, licensing and supported
+    APIs still require confirmation. Article review: 2026-12-11; a per-source retrieval event was not
+    recorded. No target-system validation.'
+- id: SRC-SAB-AZURE-PATTERNS
+  publisher: Microsoft
+  source_type: official_documentation
+  title: Azure Cloud Design Patterns
+  url: https://learn.microsoft.com/azure/architecture/patterns
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  notes: 'Pattern definitions support the reusable reasoning catalog. They do not establish SAP product
+    support or fit in an uninspected landscape. Article review: 2026-12-11; a per-source retrieval event
+    was not recorded. No target-system validation.'
+- id: SRC-SAB-QUEUE-LEVELING
+  publisher: Microsoft
+  source_type: official_documentation
+  title: Queue-Based Load Leveling Pattern
+  url: https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  notes: 'Reference for buffering demand and controlling processing pressure. A queue does not remove
+    ordering, duplicate or recovery responsibilities. Article review: 2026-12-11; a per-source retrieval
+    event was not recorded. No target-system validation.'
+- id: SRC-SAB-AWS-PATTERNS
+  publisher: AWS
+  source_type: official_documentation
+  title: AWS Cloud Design Patterns
+  url: https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/introduction.html
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  notes: 'Pattern catalog used to structure implementation trade-offs; examples in the library are independent
+    synthetic designs. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system
+    validation.'
+- id: SRC-SAB-TRANSACTIONAL-OUTBOX
+  publisher: AWS
+  source_type: official_documentation
+  title: Transactional Outbox Pattern
+  url: https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  notes: 'Reference for coupling a local state change with eventual message publication. Receiver idempotency
+    and replay policy remain separate responsibilities. Article review: 2026-12-11; a per-source retrieval
+    event was not recorded. No target-system validation.'
+- id: SRC-SAB-EVENT-TOPICS
+  publisher: SAP
+  source_type: official_help
+  title: Configure Event Topics in SAP S/4HANA Cloud
+  url: https://help.sap.com/docs/btp/sap-business-technology-platform/configure-event-topics-in-sap-s-4hana-cloud
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  release_scope: SAP S/4HANA Cloud and SAP BTP
+  notes: 'Reference for event-topic configuration. Event availability and payload coverage must be checked
+    for the selected business object and release. Article review: 2026-12-11; a per-source retrieval event
+    was not recorded. No target-system validation.'
+- id: SRC-SAB-DATA-STORE
+  publisher: SAP
+  source_type: official_help
+  title: Define Data Store Operations
+  url: https://help.sap.com/docs/cloud-integration/sap-cloud-integration/define-data-store-operations
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  release_scope: SAP Cloud Integration
+  notes: 'Reference for integration-side persistence operations. An acknowledgement-aware projection baseline
+    is an architectural proposal, not a demonstrated SAP setup. Article review: 2026-12-11; a per-source
+    retrieval event was not recorded. No target-system validation.'
+- id: SRC-SAB-IDEMPOTENT-CALL
+  publisher: SAP
+  source_type: official_help
+  title: Define Idempotent Process Call
+  url: https://help.sap.com/docs/cloud-integration/sap-cloud-integration/define-idempotent-process-call
+  accessed_at: '2026-12-11'
+  status: needs_review
+  access_scope: indexed_public_text
+  release_scope: SAP Cloud Integration
+  notes: Indexed documentation was used to examine step-scoped duplicate handling and its limits. It does
+    not establish end-to-end exactly-once business execution or resolve every ambiguous receiver acknowledgement.
+    Indexed documentation text was available; direct page opening returned an empty shell. No tenant execution
+    was performed.
+- id: SRC-SAB-PUBLIC-TM
+  publisher: SAP
+  source_type: official_help
+  title: Transportation Management in SAP S/4HANA Cloud Public Edition
+  url: https://help.sap.com/docs/SAP_S4HANA_CLOUD/61e246f4b34c4e1790d8b7651c0b40a8/6486beeb38114fdc94261ef2829d5b03.html
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  release_scope: SAP S/4HANA Cloud Public Edition
+  notes: 'Reference for the documented Public Edition TM scope; external TMS candidate fit and enabled
+    scenario remain project-specific. Article review: 2026-12-11; a per-source retrieval event was not
+    recorded. No target-system validation.'
+- id: SRC-SAB-TRANSPORTATION-ORDER-API
+  publisher: SAP
+  source_type: official_help
+  title: Transportation Order API
+  url: https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/f5d3e1005efd4e86acf9a65abf428082/02b1184a9de64014aa8cd07a71680d7c.html
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  release_scope: SAP S/4HANA Private Edition / on-premise 2025 FPS02
+  notes: 'Reference for Transportation Order integration in the cited deployment. It must not be treated
+    as an identical Public Edition contract. Article review: 2026-12-11; a per-source retrieval event
+    was not recorded. No target-system validation.'
+- id: SRC-SAB-ADVANCED-EVENT-MESH
+  publisher: SAP
+  source_type: official_help
+  title: Decoupling Using SAP Integration Suite Advanced Event Mesh
+  url: https://help.sap.com/docs/integration-suite/sap-integration-suite/decoupling-using-sap-integration-suite-advanced-event-mesh?version=CLOUD
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  release_scope: SAP Integration Suite cloud documentation
+  notes: 'Reference for queue-based decoupling. The proposed transport demand version, acknowledgement
+    and recovery contract remains illustrative. Article review: 2026-12-11; a per-source retrieval event
+    was not recorded. No target-system validation.'
+- id: SRC-SAB-SEPTA-NOTICE
+  publisher: SEPTA
+  source_type: procurement_notice
+  title: SEPTA RFP 26-00268-AHAC Procurement Notice
+  url: https://wwww.septa.org/procurement/bids/test/
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  notes: 'Public procurement starting point for a November 2026 ERP software and implementation request.
+    This does not establish a selected supplier or completed implementation. Article review: 2026-12-11;
+    a per-source retrieval event was not recorded. No target-system validation.'
+- id: SRC-SAB-SEPTA-ERP-RFP
+  publisher: SEPTA
+  source_type: public_rfp
+  title: SEPTA ERP Software and Implementation Services RFP
+  url: https://wwww.septa.org/wp-content/uploads/bid/RFP-26-00268-AHAC-for-ERP-Software-and-Implementation-Services.pdf#page=56
+  accessed_at: '2026-12-11'
+  status: source_verified
+  access_scope: original_pdf_text_and_relevant_pages
+  verified_at: '2026-12-11'
+  notes: Original November 2026 RFP PDF pages 56 and 59 were inspected during the 2026-12-11 review. The
+    retained-system and separately procured iPaaS requirements support an integration demand signal, not
+    a SAP selection or project outcome.
+- id: SRC-SAB-SAN-MATEO-NOTICE
+  publisher: San Mateo County
+  source_type: procurement_notice
+  title: San Mateo County Public Works Projects Out to Bid
+  url: https://www.smcgov.org/publicworks/projects-out-bid
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  notes: 'Official listing cited for facility assessment, an equipment register, a cloud facility-condition
+    system and two-way IBM Maximo integration. Detailed barcode requirements and sizing are not established
+    here. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system
+    validation.'
+- id: SRC-SAB-SAN-MATEO-SECONDARY
+  publisher: GovernmentBidders
+  source_type: procurement_listing_secondary
+  title: Solicitation 2026-RFP-00266 Secondary Listing
+  url: https://governmentbidders.com/government_bids/detail/NBD21286611034804410.htm?ak=51c50
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  notes: 'Secondary listing cited for the 2026-11-03 notice date. Detailed scope, barcode claims and sizing
+    need the original specification; this record is not primary procurement evidence. Article review:
+    2026-12-11; a per-source retrieval event was not recorded. No target-system validation.'
+- id: SRC-SAB-MONDELEZ-EWM-REPORT
+  publisher: SAP
+  source_type: vendor_report
+  title: SAP Warehouse Management Report Featuring Mondelez
+  url: https://news.sap.com/2026/11/sap-leader-idc-marketscapes-warehouse-management-manufacturing-retail/
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  notes: 'SAP report dated 2026-11-13 describes EWM with automated storage and retrieval and more than
+    56,000 pallet positions. This is vendor-reported capacity, not a throughput benchmark or independently
+    verified outcome. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system
+    validation.'
+- id: SRC-SAB-AKZONOBEL-DATA-REPORT
+  publisher: SAP
+  source_type: vendor_report
+  title: Migration and Modernization Assistants for SAP Customer Transformations
+  url: https://news.sap.com/2026/10/migration-and-modernization-assistants-sap-customer-cloud-erp-transformations/
+  accessed_at: '2026-12-11'
+  status: source_verified
+  access_scope: opened_article
+  verified_at: '2026-12-11'
+  notes: Opened SAP article dated 2026-10-28 describes AkzoNobel in an early-adopter Data Management Assistant
+    program, assessing and prioritizing data-quality issues. It does not establish general availability,
+    independent performance or quantified ROI.
+- id: SRC-SAB-DACHSER-HCM-REPORT
+  publisher: SAP
+  source_type: vendor_report
+  title: DACHSER Migrates HCM with RISE with SAP
+  url: https://news.sap.com/2026/10/dachser-migrates-hcm-to-sap-s-4hana-cloud-rise-with-sap/
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  notes: 'SAP report dated 2026-10-14 describes a June 2026 HCM migration alongside retained proprietary
+    transport and warehouse systems. It does not establish that the whole ERP landscape was migrated.
+    Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation.'
+- id: SRC-SAB-SCHNEIDER-TMS-REPORT
+  publisher: SAP
+  source_type: vendor_report
+  title: How Schneider Electric India Eliminated Manual Shipping Delays
+  url: https://www.sap.com/korea/blogs/how-schneider-electric-india-eliminated-manual-shipping-delays
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  notes: 'SAP customer report dated 2026-06-16 describes S/4HANA Cloud-to-Manhattan TMS demand consolidation,
+    about 80 plants and 24,000 shipments per day. Reduced unused truck space is an expected benefit, not
+    a measured or independently verified saving. Article review: 2026-12-11; a per-source retrieval event
+    was not recorded. No target-system validation.'
+- id: SRC-SAB-SCHNELLECKE-KSEF-REPORT
+  publisher: PIKON
+  source_type: partner_report
+  title: Schnellecke KSeF E-Invoicing with SAP DRC
+  url: https://www.pikon.com/en/case-studies/how-pikon-helped-schnellecke-meet-poland-ksef-e-invoicing-with-sap-drc/
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  notes: 'Partner report describes a 2026-02-01 SAP DRC go-live and incoming-invoice integration. It is
+    not independent implementation evidence or a current legal compliance determination. Article review:
+    2026-12-11; a per-source retrieval event was not recorded. No target-system validation.'
+- id: SRC-SAB-ALL-FOR-ONE-KSEF
+  publisher: All for One
+  source_type: partner_report
+  title: All for One KSeF Platform Launch
+  url: https://www.all-for-one.pl/en/news/all-for-one-ksef-boldly-launched/
+  accessed_at: null
+  status: needs_review
+  access_scope: prior_review_method_not_recorded
+  notes: 'Partner report dated 2026-03-01 provides a signal for an alternative SAP-connected e-invoicing
+    provider route. It is not an independent benchmark or legal guidance. Article review: 2026-12-11;
+    a per-source retrieval event was not recorded. No target-system validation.'
+- id: SRC-SAB-DRJTBC-ERP-RFP
+  publisher: Delaware River Joint Toll Bridge Commission
+  source_type: public_rfp
+  title: DRJTBC C-798A ERP Request for Proposals
+  url: https://www.drjtbc.org/wp-content/uploads/DRJTBC_C-798A_ERP_RFP.pdf
+  accessed_at: '2026-12-11'
+  status: source_verified
+  access_scope: original_pdf_text_and_relevant_pages
+  verified_at: '2026-12-11'
+  notes: 'Issued 2026-10-16. Original PDF text and relevant pages inspected on 2026-12-11: printed page
+    165 SEC-001/002 requires SaaS and continental-US residency including backups and subcontracted components;
+    Section 20.3, printed pages 174-176, requires tested historical imports, reconciliation evidence,
+    eventual residence of all history in the new ERP and buyer acceptance. Buyer requirements do not establish
+    a selected SAP implementation or delivered result.'
+- id: SRC-SAB-TCAT-ERP-ADDENDUM
+  publisher: Tompkins Consolidated Area Transit
+  source_type: public_rfp
+  title: TCAT RFP 2026-08 Addendum No. 2
+  url: https://tcatbus.com/wp-content/uploads/TCAT_RFP_2026-08_Addendum_No_2.pdf
+  accessed_at: '2026-12-12'
+  status: source_verified
+  access_scope: original_pdf_text_and_relevant_pages
+  verified_at: '2026-12-12'
+  notes: 'Issued 2026-11-16. Original migration acceptance and Data Migration Questions 1-3 and 9-12 were
+    inspected on 2026-12-11: an approved archive may hold suitable history, but historical financial statements
+    must be available in the new ERP and the buyer retains written acceptance. Full PDF accessed again
+    on 2026-12-12 for IT and Systems Questions 6-12. Q9 covers UoM and ownership; Q10 requires EAM-authoritative
+    physical receipt, one ERP financial outcome, a common transaction reference, retries and corrections;
+    Q11 covers physical-subledger and financial-GL reconciliation; Q12 revises required and conditional
+    interface fields. Q7 records that complete EAM integration documentation was not yet available. Question
+    numbers refer to the distinct named sections. These are buyer requirements, not a selected SAP design
+    or observed implementation.'
+- id: SRC-SAB-RAC-PINNED-RUNTIME
+  publisher: Dzmitryi Kharlanau
+  source_type: author_owned_code
+  title: Reconciliation as Code
+  url: https://github.com/dkharlanau/reconciliation-as-code/tree/94d1d095a3072edb758214a32467a85d03bafcbd
+  accessed_at: '2026-12-11'
+  status: source_verified
+  access_scope: local_code_review_and_execution
+  verified_at: '2026-12-11'
+  notes: 'Pinned author-owned runtime inspected and executed locally on 2026-12-11 with three synthetic
+    wrapper scenarios: equal-count mismatches blocked, corrected inputs satisfied scoped checks, and incompatible
+    cutoff blocked despite a clean comparison. No SAP connection, financial acceptance or production deployment
+    was tested.'
+  usage_mode: author_owned
+- id: SRC-SAB-RECONCILIATION-WRAPPER-TESTS
+  publisher: Dzmitryi Kharlanau
+  source_type: author_owned_code
+  title: Reconciliation Wrapper Tests
+  url: https://github.com/dkharlanau/dkharlanau.github.io/blob/1b7f9ef80217057943e3fe8afac044b45e8eb076/tests/test_solution_reconciliation.py
+  accessed_at: '2026-12-11'
+  status: source_verified
+  access_scope: local_code_review_and_execution
+  verified_at: '2026-12-11'
+  notes: Twenty focused wrapper tests passed locally on 2026-12-11. They cover declared comparison context,
+    scoped input fingerprints, control strength and overwrite protection; they do not validate SAP posting,
+    business balances, authorizations or acceptance authority.
+  usage_mode: author_owned
+- id: SRC-SAB-MIGRATION-COCKPIT
+  publisher: SAP
+  source_type: official_help
+  title: 'Migrate Your Data: Migration Cockpit'
+  url: https://help.sap.com/docs/PRODUCT_ID/d5699934e7004d048c4801b552f3b013/121b34742a904d10bca907bbf2fd5617.html
+  accessed_at: '2026-12-11'
+  status: needs_review
+  access_scope: indexed_public_text
+  release_scope: SAP S/4HANA Cloud Public Edition 2608
+  notes: Reference supports only the general migration capabilities used in the reconciliation lesson.
+    Object-specific scope and target-tenant behavior remain untested. Indexed documentation text was available;
+    direct page opening returned an empty shell. No SAP system was inspected.
+- id: SRC-SAB-MIGRATION-PROCESS
+  publisher: SAP
+  source_type: official_help
+  title: SAP S/4HANA Cloud Data Migration Process
+  url: https://help.sap.com/docs/SAP_S4HANA_CLOUD/d5699934e7004d048c4801b552f3b013/b3fd91a776ea496fa79368613228fa8b.html
+  accessed_at: '2026-12-11'
+  status: needs_review
+  access_scope: indexed_public_text
+  release_scope: SAP S/4HANA Cloud Public Edition 2608
+  notes: Reference supports only the general migration capabilities used in the reconciliation lesson.
+    Object-specific scope and target-tenant behavior remain untested. Indexed documentation text was available;
+    direct page opening returned an empty shell. No SAP system was inspected.
+- id: SRC-SAB-MATERIAL-VALUATION-LEARNING
+  publisher: SAP
+  source_type: official_learning
+  title: Analyzing Material Valuation
+  url: https://learning.sap.com/courses/business-processes-in-sap-s-4hana-sourcing-procurement/analyzing-material-valuation
+  accessed_at: '2026-12-12'
+  status: source_verified
+  access_scope: opened_full_page
+  verified_at: '2026-12-12'
+  notes: Full SAP Learning page read on 2026-12-12. Supports material-document identity, valuation-dependent
+    accounting documents, and correction by cancellation and reposting. It does not establish the exact
+    API or configuration for an external EAM integration. Source inspection is scoped to those process
+    concepts; no SAP transaction was executed.
+- id: SRC-SAB-IDEMPOTENT-CALL-PINNED
+  publisher: SAP
+  source_type: official_help
+  title: Define Idempotent Process Call
+  url: https://github.com/SAP-docs/btp-integration-suite/blob/1fbd3852497c031e8687478434b9491384e55361/docs/ci/Development/define-idempotent-process-call-84c85d7.md
+  accessed_at: '2026-12-12'
+  status: source_verified
+  access_scope: opened_full_official_source
+  verified_at: '2026-12-12'
+  release_scope: SAP Cloud Integration; pinned documentation revision
+  notes: Full official SAP documentation read through the pinned GitHub source on 2026-12-12; blob ebae883853bc63f8ff9d1d3740f399d32a813df3.
+    Supports ambiguity after a late acknowledgement or timeout, default 90-day ID retention, uniqueness
+    scoped to a process-call step instance, and loss of that step history when the step is replaced. The
+    Help portal returned an empty shell. The official GitHub text was read in full; the integration behavior
+    was not executed in a tenant.
+- id: SRC-SAB-LEAN-RETURNS-QUESTION
+  publisher: SAP Community
+  source_type: public_question
+  title: Create Customer Return Sales Orders in Mass
+  url: https://community.sap.com/t5/supply-chain-management-q-a/need-to-create-customer-return-sales-order-in-mass/qaa-p/14481459
+  accessed_at: '2026-12-12'
+  status: needs_review
+  access_scope: indexed_public_text
+  notes: Question dated 2026-09-07 requests Excel header/item upload that creates CBRE lean returns, validates
+    input and returns per-document success or error results and document numbers. The source tenant, release
+    and volume are not known. Indexed question and answer were read on 2026-12-12; direct opening failed.
+    A Community answer is not evidence of SAP endpoint behavior.
+- id: SRC-SAB-IMPORT-SALES-DOCUMENTS
+  publisher: SAP
+  source_type: official_help
+  title: Import Sales Documents
+  url: https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/7efa7f406b974e17a7176f4d561164e6.html?q=Returns+and+CBAR+Process+
+  accessed_at: '2026-12-12'
+  status: needs_review
+  access_scope: indexed_primary_documentation
+  release_scope: SAP S/4HANA Cloud Public Edition 2608
+  notes: The documented returns import supports CBAR. F6192 is the general import launcher; it must not
+    be presented as the child returns application. No CBRE upload was executed. Read through indexed official
+    documentation. A full direct-page retrieval was not recorded; no SAP tenant behavior was observed.
+- id: SRC-SAB-RETURNS-API-COMPARISON
+  publisher: SAP
+  source_type: official_help
+  title: Feature Comparison for Customer Return APIs
+  url: https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/e236d0343feb422daa7a5730e2a25437.html?locale=ru-RU&state=PRODUCTION&version=2608.500
+  accessed_at: '2026-12-12'
+  status: needs_review
+  access_scope: indexed_primary_tables
+  release_scope: SAP S/4HANA Cloud Public Edition 2608.500
+  notes: 'Official indexed Russian and Dutch tables were read to confirm column alignment. The documented
+    matrix lists CBRE for V2 and A2A, CBAR only for V4, synchronous V2 and asynchronous A2A, A2A reference
+    to sales orders only, and A2A limits for serial numbers, BOMs and operations on orders created through
+    that interface. It also distinguishes header-only creation and external numbering. These are documentation
+    rows, not endpoint test results. Full indexed tables were available in Russian and Dutch; some sections
+    were machine-translated. Direct English/Russian Help access was unavailable or empty. No tenant was
+    inspected. Corroborating locale of the same document: https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/e236d0343feb422daa7a5730e2a25437.html?locale=nl-NL&state=PRODUCTION&version=2608.500
+    .'
+- id: SRC-SAB-CUSTOMER-RETURN-A2A
+  publisher: SAP
+  source_type: official_help
+  title: Customer Return (A2A)
+  url: https://help.sap.com/docs/PRODUCT_ID/03c04db2a7434731b7fe21dca77440da/88075b574160445a8aa3670f0edd12ed.html
+  accessed_at: '2026-12-12'
+  status: needs_review
+  access_scope: indexed_primary_documentation
+  release_scope: SAP S/4HANA Cloud Public Edition; confirm deployed release
+  notes: Documents CustomerReturnBulkRequest_In as asynchronous and bulk-enabled with sender-system and
+    header requirements. It does not establish full-message atomicity, throughput or duplicate-safe business
+    completion. Read through indexed official documentation. A full direct-page retrieval was not recorded;
+    no SAP tenant behavior was observed.
+- id: SRC-SAB-MANAGE-CUSTOMER-RETURNS-V2
+  publisher: SAP
+  source_type: official_help
+  title: Manage Customer Returns - Version 2
+  url: https://help.sap.com/docs/SAP_S4HANA_CLOUD/03c04db2a7434731b7fe21dca77440da/7eec8dcd568b4dfb8ffb1784ffdc6c2f.html?locale=en-US&state=PRODUCTION&version=2608.500
+  accessed_at: '2026-12-12'
+  status: needs_review
+  access_scope: indexed_primary_documentation
+  release_scope: SAP S/4HANA Cloud Public Edition 2608.500
+  notes: F4832 display scope includes lean returns, while the described create, edit and refund scope
+    is CBAR. Display capability must not be treated as proof of CBRE creation. Read through indexed official
+    documentation. A full direct-page retrieval was not recorded; no SAP tenant behavior was observed.
+- id: SRC-SAB-RETURNS-V4-STRATEGY
+  publisher: SAP
+  source_type: sap_product_blog
+  title: Why You Should Start Using the Customer Return A2X OData V4 API
+  url: https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/why-you-should-start-using-the-quot-customer-return-a2x-quot-odata-v4-api/ba-p/14365066
+  accessed_at: '2026-12-12'
+  status: needs_review
+  access_scope: indexed_public_text
+  notes: SAP product-expert post dated 2026-04-03 advocates V4 for new work and future enhancements. Strategic
+    guidance does not override a mandatory CBRE capability gap in the documented release. Indexed SAP-authored
+    post read on 2026-12-12; direct opening failed. It is product direction, not a demonstration that
+    the proposed import is supported.
+- id: SRC-SAB-APIS-FOR-SALES
+  publisher: SAP
+  source_type: official_help
+  title: APIs for Sales
+  url: https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/055923d19aeb49eca0a572db54105fa4.html?q=SD_BIL_DATA_TRANSFER
+  accessed_at: '2026-12-12'
+  status: needs_review
+  access_scope: indexed_primary_documentation
+  release_scope: SAP S/4HANA Cloud Public Edition 2608
+  notes: Reference distinguishes synchronous V2, V4 HTTP response modes, and message-based asynchronous
+    A2A without an immediate response payload. Separating transport acceptance from business completion
+    is the lesson design inference. Read through indexed official documentation. A full direct-page retrieval
+    was not recorded; no SAP tenant behavior was observed.
+- id: SRC-SAB-RETURN-SIMULATION-V4
+  publisher: SAP
+  source_type: official_help
+  title: Customer Return - Simulate (A2X, OData V4)
+  url: https://help.sap.com/docs/SAP_S4HANA_CLOUD/03c04db2a7434731b7fe21dca77440da/e2bca9e03c5a4a34b0822d4e782f44d7.html?q=sales+workflow
+  accessed_at: '2026-12-12'
+  status: needs_review
+  access_scope: indexed_primary_documentation
+  release_scope: SAP S/4HANA Cloud Public Edition; confirm deployed release
+  notes: The documented simulation is limited to CBAR. It must not be offered as complete prevalidation
+    for a CBRE import. Read through indexed official documentation. A full direct-page retrieval was not
+    recorded; no SAP tenant behavior was observed.
+- id: SRC-SAB-FRESHNESS-QUESTION
+  publisher: SAP Community
+  source_type: public_question
+  title: Batch Determination with Shelf-Life Freshness Control
+  url: https://community.sap.com/t5/enterprise-resource-planning-q-a/batch-determination-enhancement-with-shelf-life-freshness-control-75/qaq-p/14360897
+  accessed_at: '2026-12-12'
+  status: needs_review
+  access_scope: indexed_public_text
+  notes: Question dated 2026-03-30 requests a configurable freshness threshold, initially 75 percent,
+    for selected domestic customer channels while other channels retain their stated FIFO policy. It does
+    not establish that a proposed custom BP field participates in released determination; FIFO and earliest-expiry
+    sorting differ. Indexed question read on 2026-12-12; direct opening failed. No proposed enhancement
+    was tested.
+- id: SRC-SAB-FRESHNESS-SELECTION
+  publisher: SAP
+  source_type: official_help
+  title: Shelf-Life Criteria for Batch Determination
+  url: https://help.sap.com/docs/SAP_S4HANA_CLOUD/2bba750d1e124e1ea2a039bb1cd9b6c5/16feb753128eb44ce10000000a174cb4.html?locale=en-US&state=PRODUCTION&version=2608.500
+  accessed_at: '2026-12-12'
+  status: needs_review
+  access_scope: indexed_primary_documentation
+  release_scope: SAP S/4HANA Cloud Public Edition 2608.500
+  notes: Documents LOBM_RLZ_PROZ as a percentage of total shelf life and LOBM_LFDAT in relation to the
+    delivery date supplied by the calling function. It does not establish arbitrary customer-field determination.
+    Read through indexed official documentation. A full direct-page retrieval was not recorded; no SAP
+    tenant behavior was observed.
+- id: SRC-SAB-DELIVERY-BATCH-SELECTION
+  publisher: SAP
+  source_type: official_help
+  title: Batch Determination in Deliveries
+  url: https://help.sap.com/docs/SAP_S4HANA_CLOUD/32da8359c8ee4e8b8e8c5e15cacba5aa/55feb753128eb44ce10000000a174cb4.html
+  accessed_at: '2026-12-12'
+  status: needs_review
+  access_scope: indexed_primary_documentation
+  release_scope: SAP S/4HANA Cloud Public Edition
+  notes: Documents delivery batch selection for shelf life and batch splits, and the boundary that a batch
+    assigned in the sales order is copied and cannot be changed there. No target process was exercised.
+    Read through indexed official documentation. A full direct-page retrieval was not recorded; no SAP
+    tenant behavior was observed.
+- id: SRC-SAB-SERIAL-RETIREMENT-QUESTION
+  publisher: SAP Community
+  source_type: public_question
+  title: Serial Number and Equipment Number Permanent Uniqueness Requirement
+  url: https://community.sap.com/t5/enterprise-resource-planning-q-a/serial-number-equipment-number-permanent-uniqueness-requirement/qaq-p/14462928
+  accessed_at: '2026-12-12'
+  status: needs_review
+  access_scope: indexed_public_text
+  notes: Question dated 2026-08-13 requests permanent non-reuse across materials and plants after retirement.
+    Its reported test was not reproduced. A history or not-in-stock check may block legitimate returns
+    and lose evidence after archival; the requester mislabels movement 201 as scrapping. Indexed question,
+    claimed test and critical follow-up read on 2026-12-12; direct opening failed. Permanent retirement
+    remains a separate policy and evidence problem.
+- id: SRC-SAB-SERIAL-UNIQUENESS-KBA
+  publisher: SAP
+  source_type: public_knowledge_base
+  title: 'SAP KBA 3498664: Serial Number Uniqueness'
+  url: https://userapps.support.sap.com/sap/support/knowledge/en/3498664
+  accessed_at: '2026-12-12'
+  status: source_verified
+  access_scope: opened_full_public_kba
+  verified_at: '2026-12-12'
+  notes: Full public KBA read on 2026-12-12. Blank uniqueness level concerns material-plus-serial identity;
+    level 1 synchronizes equipment and serial numbers and must be applied consistently to all material
+    masters for client-wide uniqueness. This does not guarantee permanent retirement after archival. No
+    protected resolution was required for this public text. No SAP configuration or transaction was tested.
+- id: SRC-SAB-SERIAL-CHECK-EXTENSION
+  publisher: SAP
+  source_type: official_help
+  title: Serial Number Check Extension
+  url: https://help.sap.com/docs/SAP_S4HANA_CLOUD/32da8359c8ee4e8b8e8c5e15cacba5aa/09e8e0f9c1ef44eda2b0919602719040.html?locale=de-DE
+  accessed_at: '2026-12-12'
+  status: needs_review
+  access_scope: indexed_primary_documentation
+  release_scope: SAP S/4HANA Cloud Public Edition
+  notes: Official indexed German documentation identifies LOSN_SER_NUM_CHECK. It does not prove that proposed
+    custom logic correctly handles permanent retirement, archival and legitimate returns. German indexed
+    primary documentation read on 2026-12-12. No extension implementation or tenant behavior was inspected.
+    The indexed documentation explicitly excludes physical inventory and IQ01, IQ04 and F6879; the extension
+    must not be treated as a universal serial-allocation boundary.
+- id: SRC-SAB-GITHUB-FORM-SCHEMA
+  publisher: GitHub
+  source_type: official_documentation
+  title: Syntax for GitHub's Form Schema
+  url: https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-githubs-form-schema
+  accessed_at: '2026-12-12'
+  verified_at: '2026-12-12'
+  status: source_verified
+  access_scope: opened_full_page
+  notes: Official guide opened on 2026-12-12. It documents field IDs as the keys for URL query parameter
+    prefills, the allowed input types and required-field validation. The form schema is described as public
+    preview. The local issue template and prefill keys were compared; no live issue was submitted and
+    no authenticated GitHub form interaction was tested.
+- id: SRC-SAB-TRACKING-BASELINE
+  publisher: Dzmitryi Kharlanau
+  source_type: author_owned_code
+  title: Solution Architecture Bytes Source Baseline
+  url: https://github.com/dkharlanau/dkharlanau.github.io/tree/a716bb5e5cebf7967a4293ea4fbc58ae6a7bf183/labs/solution-architecture-bytes
+  accessed_at: '2026-12-12'
+  verified_at: '2026-12-12'
+  status: source_verified
+  access_scope: local_git_snapshot_metadata
+  usage_mode: author_owned
+  notes: On 2026-12-12, git show resolved all seven existing case paths at this full commit SHA. Their
+    recorded status and review-date metadata matched the baseline, including the credit case remaining
+    needs_verification without a completed review date. The snapshot predates case-ID and numbered-history
+    fields; revision 1 starts tracking rather than inventing earlier numbered revisions. This inspection
+    does not revalidate the articles product claims.
