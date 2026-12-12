@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-12-11",
-    "last_modified_at": "2026-12-11",
+    "last_modified_at": "2026-12-12",
     "evidence_review_mode": null,
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-11",
+    "content_updated_at": "2026-12-12",
     "last_reviewed_at": "2026-12-11",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-11"
+    "significant_lastmod": "2026-12-12"
   },
   "search": {
     "intent": "SAP S/4HANA offline warehouse barcode scanning goods receipt app architecture and implementation",
@@ -82,7 +82,148 @@
       "url": "/labs/enterprise-context/master-data/batch-master/"
     }
   ],
-  "sources": [],
+  "sources": [
+    {
+      "id": "SRC-SAB-OFFLINE-ODATA",
+      "publisher": "SAP",
+      "source_type": "official_help",
+      "title": "SAP Mobile Services Offline OData Overview",
+      "url": "https://help.sap.com/doc/f53c64b93e5140918d676b927a3cd65b/Cloud/en-US/docs-en/guides/features/offline/overview.html",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "release_scope": "SAP Mobile Services cloud documentation",
+      "notes": "Reference for offline data and synchronization concepts. No physical device, target SAP service or offline store was exercised. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    },
+    {
+      "id": "SRC-SAB-MDK-SYNC",
+      "publisher": "SAP",
+      "source_type": "official_help",
+      "title": "MDK Offline Initialization and Synchronization",
+      "url": "https://help.sap.com/doc/f53c64b93e5140918d676b927a3cd65b/Cloud/en-US/docs-en/guides/features/offline/mdk/initialization-and-sync.html",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "release_scope": "SAP Mobile Development Kit cloud documentation",
+      "notes": "Reference for offline-store initialization and synchronization. Document existence and ambiguous acknowledgements still require a business recovery design. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    },
+    {
+      "id": "SRC-SAB-MDK-ERRORS",
+      "publisher": "SAP",
+      "source_type": "official_help",
+      "title": "MDK Offline Error Handling",
+      "url": "https://help.sap.com/doc/f53c64b93e5140918d676b927a3cd65b/Cloud/en-US/docs-en/guides/features/offline/mdk/error-handling.html",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "release_scope": "SAP Mobile Development Kit cloud documentation",
+      "notes": "Reference for synchronization error handling. A technical retry does not by itself prove one business goods receipt. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    },
+    {
+      "id": "SRC-SAB-MDK-BARCODE",
+      "publisher": "SAP",
+      "source_type": "official_help",
+      "title": "MDK OpenBarcodeScanner Action",
+      "url": "https://help.sap.com/doc/3642933ef2e1478fb1578ef2acba4ae9/Latest/en-US/reference/schemadoc/Action/OpenBarcodeScanner.schema.html",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "release_scope": "SAP Mobile Development Kit latest reference",
+      "notes": "Reference for a barcode scanning action. Scanning support is separate from offline persistence and SAP posting semantics. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    },
+    {
+      "id": "SRC-SAB-MATERIAL-DOCUMENT-OPERATIONS",
+      "publisher": "SAP",
+      "source_type": "official_help",
+      "title": "Material Document API Operations",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD/3f57e7df4a114edabffe8b2d581a59ed/1aef4e402acd4c8b8ec2ea2bfda7715b.html",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "release_scope": "SAP S/4HANA Cloud Public Edition 2608",
+      "notes": "Reference for available material-document operations. The selected movement, reference and error behavior were not tested in a tenant. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    },
+    {
+      "id": "SRC-SAB-CREATE-MATERIAL-DOCUMENTS",
+      "publisher": "SAP",
+      "source_type": "official_help",
+      "title": "Create Material Documents",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/eb2a39dd0c124fed8252f684002d55e1/8bb0d08295044ee3af444b4f2a6e4457.html",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "release_scope": "SAP S/4HANA 2025 FPS01",
+      "notes": "Reference for material-document creation in its documented deployment. No API interoperability across editions is implied. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    },
+    {
+      "id": "SRC-SAB-EWM-RF-RECEIPT",
+      "publisher": "SAP",
+      "source_type": "official_help",
+      "title": "EWM RF Receipt of Handling Units",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/9832125c23154a179bfa1784cdc9577a%20/466c454573cc4c9b8b675d568a12677e.html?locale=en-US&state=PRODUCTION&version=2025.002",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "release_scope": "SAP S/4HANA EWM 2025 FPS02",
+      "notes": "Reference retained exactly as cited in the offline-receipt article. The URL contains an encoded space in its document path and needs link verification before relying on this entry. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    },
+    {
+      "id": "SRC-SAB-RAP",
+      "publisher": "SAP",
+      "source_type": "official_help",
+      "title": "ABAP RESTful Application Programming Model",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-rap/abap-restful-application-programming-model?source=redirect",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "release_scope": "ABAP Cloud RAP; target platform and release must be checked",
+      "notes": "Development-model reference. RAP by itself does not provide a mobile offline queue, workflow, broker or document repository. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    },
+    {
+      "id": "SRC-SAB-CAP-OUTBOUND-AUTH",
+      "publisher": "SAP",
+      "source_type": "official_documentation",
+      "title": "CAP Outbound Authentication",
+      "url": "https://cap.cloud.sap/docs/guides/security/remote-authentication",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "notes": "Reference for remote-service authentication. A service identity and the business actor are separate concerns; the proposed end-to-end principal chain was not tested. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    },
+    {
+      "id": "SRC-SAB-PRINCIPAL-PROPAGATION",
+      "publisher": "SAP",
+      "source_type": "official_help",
+      "title": "Configure Principal Propagation",
+      "url": "https://help.sap.com/docs/SAP_CMH/7fed87e523cd47e195510bf124a2f532/9eb1edf91805441fa772ddcc69eefac5.html?locale=en-US",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "notes": "Reference for investigating propagation prerequisites. It does not prove that every proposed CAP, cloud-connector and S/4HANA combination supports the desired user context. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    },
+    {
+      "id": "SRC-SAB-PWA-OFFLINE",
+      "publisher": "MDN",
+      "source_type": "official_documentation",
+      "title": "Offline and Background Operation for Progressive Web Apps",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Offline_and_background_operation",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "notes": "Reference for browser offline and background mechanisms. Storage, lifecycle and device constraints need real-device testing. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    },
+    {
+      "id": "SRC-SAB-EDGE-PWA-STORAGE",
+      "publisher": "Microsoft",
+      "source_type": "official_documentation",
+      "title": "Progressive Web App Local Data Storage",
+      "url": "https://learn.microsoft.com/en-us/microsoft-edge/progressive-web-apps/how-to/offline",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "notes": "Reference for local data and offline behavior. A browser queue is not proof of exactly-once SAP posting or unrestricted background synchronization. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    }
+  ],
   "factual_review": {
     "status": null,
     "claim_count": null,

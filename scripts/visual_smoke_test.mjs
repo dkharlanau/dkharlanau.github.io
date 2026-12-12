@@ -16,6 +16,9 @@ const DEFAULT_ROUTES = [
   '/labs/',
   '/labs/enterprise-assurance/',
   '/labs/business-ai/cases/',
+  '/labs/solution-architecture-bytes/updates/',
+  '/labs/solution-architecture-bytes/maintenance-parts-receipt/',
+  '/labs/solution-architecture-bytes/lean-returns-import/',
   '/frameworks/',
   '/machine/',
   '/products/',
@@ -397,6 +400,10 @@ async function main() {
           status = response?.status() || 0;
           await page.addStyleTag({ content: '*,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important;scroll-behavior:auto!important}' });
           await page.evaluate(async () => { if (document.fonts?.ready) await document.fonts.ready; });
+          // Inspect the evidence/history content as well as its closed disclosure.
+          await page.locator('.solution-case-record details').evaluateAll((records) => {
+            for (const record of records) record.open = true;
+          });
           await page.waitForTimeout(300);
           audit = await auditPage(page, viewport);
           screenshot = `${viewport.name}/${slugifyRoute(route)}.png`;

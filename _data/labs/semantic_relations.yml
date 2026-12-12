@@ -1,8 +1,44 @@
 version: 1
-updated_at: "2026-08-19"
+updated_at: "2026-12-12"
 policy: "Explicit relations are curated business/architecture links. Generated similarity links are only fallback navigation."
 
 routes:
+  /labs/solution-architecture-bytes/maintenance-parts-receipt/:
+    - type: parent_context
+      to: /labs/solution-architecture-bytes/
+    - type: prerequisite
+      to: /labs/enterprise-context/procurement/material-valuation/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/offline-goods-receipt/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/migration-reconciliation/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/solution-navigator/
+
+  /labs/enterprise-context/integrations/drf/:
+    - type: parent_context
+      to: /labs/enterprise-context/integrations/
+    - type: related_topic
+      to: /labs/enterprise-context/mdg/interfaces/
+    - type: related_topic
+      to: /labs/enterprise-context/aif/
+    - type: integrates_with
+      to: /labs/enterprise-context/sales-processes/integrations/
+    - type: same_domain
+      to: /labs/solution-architecture-bytes/selective-bp-replication/
+
+  /labs/enterprise-context/procurement/material-valuation/:
+    - type: parent_context
+      to: /labs/enterprise-context/procurement/
+    - type: related_topic
+      to: /labs/enterprise-context/inventory-management/
+    - type: related_topic
+      to: /labs/enterprise-context/decisions/grir-ownership/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/maintenance-parts-receipt/
+    - type: same_domain
+      to: /labs/enterprise-context/procurement/tax-code-determination/
+
   /labs/ai-ready/engineering-course/:
     - type: parent_context
       to: /labs/ai-ready/

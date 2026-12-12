@@ -1,0 +1,52 @@
+{% comment %}.solution-case-record reuses native disclosures and .library-link-list; it introduces no visual style.{% endcomment %}
+{% if page.case_id %}
+{% assign case_repository = 'https://github.com/dkharlanau/dkharlanau.github.io' %}
+{% assign case_page_url = page.permalink | default: page.url | absolute_url %}
+{% assign case_reviewed = page.last_reviewed_at | default: page.last_reviewed %}
+{% assign case_build_ref = site.github.build_revision | default: '' | append: '' %}
+{% capture case_issue_title %}[Solution library] [{{ page.case_id }}] {% endcapture %}
+{% capture case_issue_query %}is:issue in:title "{{ page.case_id }}"{% endcapture %}
+<section class="solution-case-record" aria-labelledby="case-record-title">
+  <h2 id="case-record-title">Case record and discussion</h2>
+  <p><strong>{{ page.case_id | escape }} · Revision {{ page.case_revision | escape }}</strong>. <a href="{{ '/labs/solution-architecture-bytes/updates/' | relative_url }}">How I maintain these cases</a>.</p>
+  <ul class="library-link-list">
+    <li><a href="{{ case_repository }}/issues/new?template=solution-library-feedback.yml&amp;title={{ case_issue_title | strip | url_encode }}&amp;case_id={{ page.case_id | url_encode }}&amp;page_url={{ case_page_url | url_encode }}&amp;revision={{ page.case_revision | url_encode }}">Ask a question or report a correction</a></li>
+    <li><a href="{{ case_repository }}/issues?q={{ case_issue_query | strip | url_encode }}">Read this case's comments and issue history</a></li>
+  </ul>
+  <p>Comments are public on GitHub. A GitHub account is needed to post. Keep the case ID in the issue title so later readers can find the conversation.</p>
+  <details>
+    <summary>Product scope, evidence and review</summary>
+    <p><strong>Product:</strong> {{ page.solution_scope.product | escape }}<br><strong>Release scope:</strong> {{ page.solution_scope.release | escape }}</p>
+    <p>{{ page.solution_scope.boundary | escape }}</p>
+    <ul>
+      <li><strong>Sources:</strong> {{ page.solution_evidence.sources | escape }}</li>
+      <li><strong>Local check:</strong> {{ page.solution_evidence.local_check | escape }}</li>
+      <li><strong>Target system:</strong> {{ page.solution_evidence.target_system | escape }}</li>
+    </ul>
+    <p><strong>Editorial status:</strong> {{ page.status | replace: '_', ' ' | escape }}. {% if case_reviewed %}<strong>Recorded review:</strong> <time datetime="{{ case_reviewed | date: '%Y-%m-%d' }}">{{ case_reviewed | date: '%d %b %Y' }}</time>.{% else %}No completed review date is recorded.{% endif %} A later edit does not extend the recorded review.</p>
+    {% if page.case_next_check %}<p><strong>Next evidence question:</strong> {{ page.case_next_check | escape }}</p>{% endif %}
+  </details>
+  <details>
+    <summary>Meaningful revisions and source history</summary>
+    <p>Case revisions describe changes to the reasoning or evidence. The Git history also includes smaller editorial and generated-file changes.</p>
+    <ol reversed>
+      {% assign case_revisions = page.case_history | reverse %}
+      {% for revision in case_revisions %}
+      <li id="case-revision-{{ revision.revision }}">
+        <p><strong>Revision {{ revision.revision | escape }} — {{ revision.change_type | replace: '-', ' ' | escape }}</strong>, <time datetime="{{ revision.date | date: '%Y-%m-%d' }}">{{ revision.date | date: '%d %b %Y' }}</time>. {{ revision.summary | escape }}</p>
+        <p>{{ revision.reason | escape }}</p>
+        {% if revision.source_commit %}
+        <p><a href="{{ case_repository }}/blob/{{ revision.source_commit | escape }}/{{ page.path | escape }}">{% if revision.change_type == 'baseline' %}Source snapshot when tracking began{% else %}Recorded source snapshot{% endif %}</a> · <code>{{ revision.source_commit | slice: 0, 12 | escape }}</code></p>
+        {% elsif forloop.first and case_build_ref.size == 40 %}
+        <p><a href="{{ case_repository }}/blob/{{ case_build_ref | escape }}/{{ page.path | escape }}">Source in this published build</a> · <code>{{ case_build_ref | slice: 0, 12 | escape }}</code></p>
+        {% else %}
+        <p>This revision has no pinned source snapshot yet; use the full Git history below.</p>
+        {% endif %}
+        {% if revision.correction_url %}<p><a href="{{ revision.correction_url | relative_url | escape }}">Material correction record</a></p>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+    <p><a href="{{ case_repository }}/commits/main/{{ page.path | escape }}">Full Git history for this case</a> · <a href="{{ '/trust/corrections/' | relative_url }}">Material corrections policy and ledger</a></p>
+  </details>
+</section>
+{% endif %}

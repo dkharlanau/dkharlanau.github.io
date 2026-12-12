@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-12-11",
-    "last_modified_at": "2026-12-11",
+    "last_modified_at": "2026-12-12",
     "evidence_review_mode": null,
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-11",
+    "content_updated_at": "2026-12-12",
     "last_reviewed_at": "2026-12-11",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-11"
+    "significant_lastmod": "2026-12-12"
   },
   "search": {
     "intent": "SAP S/4HANA external TMS integration transport demand consolidation clean core architecture",
@@ -80,7 +80,67 @@
       "url": "/labs/enterprise-context/development/"
     }
   ],
-  "sources": [],
+  "sources": [
+    {
+      "id": "SRC-SAB-SCHNEIDER-TMS-REPORT",
+      "publisher": "SAP",
+      "source_type": "vendor_report",
+      "title": "How Schneider Electric India Eliminated Manual Shipping Delays",
+      "url": "https://www.sap.com/korea/blogs/how-schneider-electric-india-eliminated-manual-shipping-delays",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "notes": "SAP customer report dated 2026-06-16 describes S/4HANA Cloud-to-Manhattan TMS demand consolidation, about 80 plants and 24,000 shipments per day. Reduced unused truck space is an expected benefit, not a measured or independently verified saving. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    },
+    {
+      "id": "SRC-SAP-TM-COM-ORDER-CONSOLIDATION",
+      "publisher": "SAP",
+      "source_type": "official_help",
+      "title": "Transportation Management – Order-Based Transportation Consolidation Integration (SAP_COM_0414)",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD/61e246f4b34c4e1790d8b7651c0b40a8/acd6eeec2bdc4c38880c86ad591ff134.html",
+      "accessed_at": "2026-08-15",
+      "verified_at": "2026-08-15",
+      "release_scope": "SAP S/4HANA Cloud Public Edition",
+      "product_scope": "External TM planning integration / SOAP",
+      "status": "source_verified"
+    },
+    {
+      "id": "SRC-SAB-PUBLIC-TM",
+      "publisher": "SAP",
+      "source_type": "official_help",
+      "title": "Transportation Management in SAP S/4HANA Cloud Public Edition",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD/61e246f4b34c4e1790d8b7651c0b40a8/6486beeb38114fdc94261ef2829d5b03.html",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "release_scope": "SAP S/4HANA Cloud Public Edition",
+      "notes": "Reference for the documented Public Edition TM scope; external TMS candidate fit and enabled scenario remain project-specific. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    },
+    {
+      "id": "SRC-SAB-TRANSPORTATION-ORDER-API",
+      "publisher": "SAP",
+      "source_type": "official_help",
+      "title": "Transportation Order API",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/f5d3e1005efd4e86acf9a65abf428082/02b1184a9de64014aa8cd07a71680d7c.html",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "release_scope": "SAP S/4HANA Private Edition / on-premise 2025 FPS02",
+      "notes": "Reference for Transportation Order integration in the cited deployment. It must not be treated as an identical Public Edition contract. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    },
+    {
+      "id": "SRC-SAB-ADVANCED-EVENT-MESH",
+      "publisher": "SAP",
+      "source_type": "official_help",
+      "title": "Decoupling Using SAP Integration Suite Advanced Event Mesh",
+      "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/decoupling-using-sap-integration-suite-advanced-event-mesh?version=CLOUD",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "release_scope": "SAP Integration Suite cloud documentation",
+      "notes": "Reference for queue-based decoupling. The proposed transport demand version, acknowledgement and recovery contract remains illustrative. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    }
+  ],
   "factual_review": {
     "status": null,
     "claim_count": null,

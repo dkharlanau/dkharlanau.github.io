@@ -44,6 +44,43 @@
   ],
   "components": [
     {
+      "id": "solution-case-record",
+      "title": "Solution case record",
+      "status": "candidate",
+      "scope": "Solution Architecture Bytes cases",
+      "intent": "Let readers identify a case revision, separate product scope from evidence, inspect meaningful history, and discuss a specific claim.",
+      "selectors": [
+        ".solution-case-record"
+      ],
+      "source_files": [
+        "_includes/solution-case-record.html",
+        "assets/css/components.css",
+        "assets/css/layout.css"
+      ],
+      "use_when": [
+        "A Solution Architecture Bytes case has canonical case_id, case_revision, scope, evidence and history frontmatter."
+      ],
+      "avoid_when": [
+        "Creating a second review status or publication-eligibility rule.",
+        "Presenting an unknown source revision as an immutable snapshot.",
+        "Treating a synthetic test as proof of the complete SAP solution."
+      ],
+      "accessibility": [
+        "Use native details and summary, semantic time elements, descriptive links and normal reading size.",
+        "Keep feedback links outside the disclosure and usable without JavaScript."
+      ],
+      "responsive": [
+        "Use normal document flow and existing disclosure/link styles; long fields wrap without reducing text size."
+      ],
+      "examples": [
+        {
+          "route": "/labs/solution-architecture-bytes/migration-reconciliation/",
+          "source_file": "labs/solution-architecture-bytes/migration-reconciliation/index.md"
+        }
+      ],
+      "documentation_anchor": "solution-case-record"
+    },
+    {
       "id": "atlas-provenance",
       "title": "Atlas provenance",
       "status": "domain",

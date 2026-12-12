@@ -9,8 +9,8 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-11
-last_reviewed: 2026-12-11
+last_modified_at: 2026-12-12
+last_reviewed: 2026-12-12
 review_method: "Agent editorial review of synthetic tasks and separately sourced public requirements; candidate products require scenario-specific validation."
 search_intent: "Typical SAP S/4HANA solution architecture tasks and implementation options"
 career_impact: mapped
@@ -53,6 +53,17 @@ semantic_links:
   - type: "same_domain"
     title: "From a goods movement to an FI posting"
     url: "/labs/enterprise-context/finance-logistics/"
+source_links:
+  - title: "SAP S/4HANA Cloud Extensibility Options"
+    url: "https://help.sap.com/docs/SAP_S4HANA_CLOUD/0f69f8fb28ac4bf48d2b57b9637e81fa/533228e1e854433ab16d013f161ca509.html"
+  - title: "SAP Integration Solution Advisory Methodology"
+    url: "https://help.sap.com/docs/integration-suite/sap-integration-suite/sap-integration-solution-advisory-methodology"
+  - title: "SAP Integration Suite Capabilities"
+    url: "https://help.sap.com/docs/integration-suite/sap-integration-suite/capabilities?locale=en-US"
+  - title: "Azure Cloud Design Patterns"
+    url: "https://learn.microsoft.com/azure/architecture/patterns"
+  - title: "AWS Cloud Design Patterns"
+    url: "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/introduction.html"
 # ai-discovery-managed:end
 ---
 # Enterprise architecture tasks
@@ -172,8 +183,12 @@ Find the closest business problem. Read the candidate approaches, ask the decidi
 | 61. [Consolidate transport demand from multiple plants for external TMS](/labs/solution-architecture-bytes/transport-demand-integration/) | Standard SAP TM external planning; BTP composition; approved non-SAP iPaaS and aggregation | [P04](/labs/solution-architecture-bytes/patterns/#p04), [P05](/labs/solution-architecture-bytes/patterns/#p05), [P06](/labs/solution-architecture-bytes/patterns/#p06), [P07](/labs/solution-architecture-bytes/patterns/#p07), [P10](/labs/solution-architecture-bytes/patterns/#p10), [P15](/labs/solution-architecture-bytes/patterns/#p15), [P17](/labs/solution-architecture-bytes/patterns/#p17) | Can the receiver safely update a planned demand? Test units, late changes, duplicates and cancellation. |
 | 62. [Roll out country-specific e-invoicing without rebuilding ERP each time](/labs/solution-architecture-bytes/market-demand/#md-007) | SAP DRC; eligible external provider; justified country adapter with reusable validation and recovery | [P01](/labs/solution-architecture-bytes/patterns/#p01), [P04](/labs/solution-architecture-bytes/patterns/#p04), [P07](/labs/solution-architecture-bytes/patterns/#p07), [P10](/labs/solution-architecture-bytes/patterns/#p10), [P15](/labs/solution-architecture-bytes/patterns/#p15), [P17](/labs/solution-architecture-bytes/patterns/#p17), [P18](/labs/solution-architecture-bytes/patterns/#p18) | Separate accounting, legal acceptance and corrections. Test rejection and lost acknowledgement. |
 | 63. [Preserve a shared customer-group credit limit during migration](/labs/solution-architecture-bytes/business-requests/#br-017) | Standard BP credit hierarchy and segment aggregation; supported extension only for an evidenced policy gap | [P01](/labs/solution-architecture-bytes/patterns/#p01), [P09](/labs/solution-architecture-bytes/patterns/#p09), [P14](/labs/solution-architecture-bytes/patterns/#p14), [P17](/labs/solution-architecture-bytes/patterns/#p17) | Who bears the risk, and which account is checked? Test distinct payers and competing child orders against one parent limit. |
+| 64. [Connect EAM physical receiving with ERP financial receiving](/labs/solution-architecture-bytes/maintenance-parts-receipt/) | Vendor-supported contracts; durable adapter for proven recovery gaps; agreed ownership change if required | [P07](/labs/solution-architecture-bytes/patterns/#p07), [P10](/labs/solution-architecture-bytes/patterns/#p10), [P14](/labs/solution-architecture-bytes/patterns/#p14), [P15](/labs/solution-architecture-bytes/patterns/#p15), [P17](/labs/solution-architecture-bytes/patterns/#p17) | Which receipt is authoritative? Test units, duplicate transmission, return and period-end reconciliation across physical quantity, inventory subledger and GL. |
+| 65. [Import CBRE lean customer returns in bulk](/labs/solution-architecture-bytes/lean-returns-import/) | Eligible OData V2 or A2A behind a controlled intake; standard CBAR import only after an accepted process change | [P01](/labs/solution-architecture-bytes/patterns/#p01), [P07](/labs/solution-architecture-bytes/patterns/#p07), [P10](/labs/solution-architecture-bytes/patterns/#p10), [P12](/labs/solution-architecture-bytes/patterns/#p12), [P17](/labs/solution-architecture-bytes/patterns/#p17), [P18](/labs/solution-architecture-bytes/patterns/#p18) | Does the route support the required type, references and item data? Test partial correction, lost creation response and a renamed replay file. Working documentation study; tenant proof remains open. |
+| 66. [Select batches that meet a customer freshness commitment](/labs/solution-architecture-bytes/business-requests/#br-020) | Standard percentage shelf-life criterion and supported strategy selection; delivery-time determination; released extension for an evidenced mapping gap | [P01](/labs/solution-architecture-bytes/patterns/#p01), [P03](/labs/solution-architecture-bytes/patterns/#p03), [P14](/labs/solution-architecture-bytes/patterns/#p14), [P17](/labs/solution-architecture-bytes/patterns/#p17) | Which date and total-life basis define 75%? Test a delayed delivery, batch split, missing expiry and excluded channel. |
+| 67. [Keep retired serial identities unavailable for new objects](/labs/solution-architecture-bytes/business-requests/#br-021) | Standard identity scope; explicit retirement policy and evidence; supported validation where standard lifecycle controls are insufficient | [P01](/labs/solution-architecture-bytes/patterns/#p01), [P03](/labs/solution-architecture-bytes/patterns/#p03), [P13](/labs/solution-architecture-bytes/patterns/#p13), [P14](/labs/solution-architecture-bytes/patterns/#p14), [P17](/labs/solution-architecture-bytes/patterns/#p17) | Is this a new object or the same object returning? Test retirement, valid return, reversal and archived history without confusing current stock with lifetime identity. |
 
-[Source register and detailed option notes for tasks 42–56 and 63](/labs/solution-architecture-bytes/business-requests/). The original ERP RFP also adds evidence to existing tasks 18 and 37. See [current market evidence](/labs/solution-architecture-bytes/market-demand/) for tasks 57–62 and the phased transformation variant of tasks 25 and 39.
+[Source register and detailed option notes for tasks 42–56 and 63–67](/labs/solution-architecture-bytes/business-requests/). The original ERP RFP also adds evidence to existing tasks 18 and 37. See [current market evidence](/labs/solution-architecture-bytes/market-demand/) for tasks 57–62, the TCAT requirement behind task 64 and the phased transformation variant of tasks 25 and 39.
 
 Source boundary for task 41: a professional discussion supplied as a screenshot on 11 December 2026; original post was not independently retrieved. Vendor capabilities are assessed in the linked study. The actual customer landscape and workload are unknown.
 

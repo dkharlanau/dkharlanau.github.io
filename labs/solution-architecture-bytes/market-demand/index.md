@@ -9,8 +9,8 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-11
-last_reviewed: 2026-12-11
+last_modified_at: 2026-12-12
+last_reviewed: 2026-12-12
 review_method: "Agent review of original public procurement pages, RFP and dated vendor or partner project reports; no independent performance verification."
 search_intent: "Current enterprise SAP architecture project demand real RFP requirements and implementation examples"
 career_impact: mapped
@@ -55,13 +55,38 @@ semantic_links:
   - type: "same_domain"
     title: "From a goods movement to an FI posting"
     url: "/labs/enterprise-context/finance-logistics/"
+source_links:
+  - title: "SEPTA RFP 26-00268-AHAC Procurement Notice"
+    url: "https://wwww.septa.org/procurement/bids/test/"
+  - title: "SEPTA ERP Software and Implementation Services RFP"
+    url: "https://wwww.septa.org/wp-content/uploads/bid/RFP-26-00268-AHAC-for-ERP-Software-and-Implementation-Services.pdf#page=56"
+  - title: "San Mateo County Public Works Projects Out to Bid"
+    url: "https://www.smcgov.org/publicworks/projects-out-bid"
+  - title: "Solicitation 2026-RFP-00266 Secondary Listing"
+    url: "https://governmentbidders.com/government_bids/detail/NBD21286611034804410.htm?ak=51c50"
+  - title: "SAP Warehouse Management Report Featuring Mondelez"
+    url: "https://news.sap.com/2026/11/sap-leader-idc-marketscapes-warehouse-management-manufacturing-retail/"
+  - title: "Migration and Modernization Assistants for SAP Customer Transformations"
+    url: "https://news.sap.com/2026/10/migration-and-modernization-assistants-sap-customer-cloud-erp-transformations/"
+  - title: "DACHSER Migrates HCM with RISE with SAP"
+    url: "https://news.sap.com/2026/10/dachser-migrates-hcm-to-sap-s-4hana-cloud-rise-with-sap/"
+  - title: "How Schneider Electric India Eliminated Manual Shipping Delays"
+    url: "https://www.sap.com/korea/blogs/how-schneider-electric-india-eliminated-manual-shipping-delays"
+  - title: "Schnellecke KSeF E-Invoicing with SAP DRC"
+    url: "https://www.pikon.com/en/case-studies/how-pikon-helped-schnellecke-meet-poland-ksef-e-invoicing-with-sap-drc/"
+  - title: "All for One KSeF Platform Launch"
+    url: "https://www.all-for-one.pl/en/news/all-for-one-ksef-boldly-launched/"
+  - title: "DRJTBC C-798A ERP Request for Proposals"
+    url: "https://www.drjtbc.org/wp-content/uploads/DRJTBC_C-798A_ERP_RFP.pdf"
+  - title: "TCAT RFP 2026-08 Addendum No. 2"
+    url: "https://tcatbus.com/wp-content/uploads/TCAT_RFP_2026-08_Addendum_No_2.pdf"
 # ai-discovery-managed:end
 ---
 # Market demand: what companies are trying to solve
 
 I want this library to follow actual enterprise work, not just technology announcements. A tender can tell me what a buyer requires. A customer story can show that someone chose an implementation route. A community question can reveal a gap, but not necessarily a funded project.
 
-The nine signals below were reviewed on 11 December 2026. They are a small selected sample, not a statistically representative market survey. I distinguish the source's claims from my proposed architectures. Project reports by vendors and partners are not independent audits.
+The nine signals below were reviewed on 11 December 2026. A 12 December review adds a separate receiving requirement from the existing TCAT source; it does not add another buyer. These remain a small selected sample, not a statistically representative market survey. I distinguish the source's claims from my proposed architectures. Project reports by vendors and partners are not independent audits.
 
 ## What to cover first
 
@@ -75,7 +100,7 @@ The nine signals below were reviewed on 11 December 2026. They are a small selec
 | MD-006 · Schneider Electric India | SAP report, 16 June 2026 | Transport demand consolidation across plants |
 | MD-007 · Schnellecke | Implementation partner report; go-live 1 February 2026 | Country-specific e-invoicing as a reusable template |
 | MD-008 · DRJTBC | Buyer RFP, 16 October 2026 | Repeatable migration, historical imports and acceptance evidence |
-| MD-009 · TCAT | Buyer addendum, 16 November 2026 | Reconciliation, approved archives and historical financial reporting |
+| MD-009 · TCAT | Buyer addendum, 16 November 2026 | Historical access and reconciliation; EAM physical receipt linked to ERP financial receiving |
 
 <h3 id="md-001">MD-001 · Replace legacy ERP without replacing every connected system</h3>
 
@@ -144,6 +169,8 @@ The nine signals below were reviewed on 11 December 2026. They are a small selec
 **Evidence:** [TCAT Addendum No. 2](https://tcatbus.com/wp-content/uploads/TCAT_RFP_2026-08_Addendum_No_2.pdf#page=55), issued 16 November 2026. An approved archive may hold suitable historical records. Historical financial statements must nevertheless be available in the new ERP, and migration needs written acceptance. Read both conditions together.
 
 **Decision:** separate operational data, archived detail and reporting. Test access and traceability as well as reconciliation. This strengthens tasks 18 and 30; it does not justify another duplicate task. [Compare the constraints and run the exercise](/labs/solution-architecture-bytes/migration-reconciliation/).
+
+**Additional requirement reviewed on 12 December:** IT & Systems Questions 9–12 assign physical maintenance receiving to EAM and financial receiving to ERP. The same addendum requires shared receipt identity, corrections and automated month-end inventory reconciliation. This is a distinct transaction-ownership decision within the same procurement, recorded as [BR-018](/labs/solution-architecture-bytes/business-requests/#br-018), task 64 and the [maintenance-parts receipt study](/labs/solution-architecture-bytes/maintenance-parts-receipt/). The source does not establish a selected SAP ERP or completed integration.
 
 ## Research discipline
 

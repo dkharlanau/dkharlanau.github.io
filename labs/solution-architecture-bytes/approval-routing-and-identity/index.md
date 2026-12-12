@@ -3,13 +3,31 @@ layout: default
 title: "SAP invoice approval: routing, identity and four-eyes control"
 description: "Design scalable WBS-based invoice approval and preserve the true initiator across ERP integrations; compare standard workflow and extensions."
 permalink: /labs/solution-architecture-bytes/approval-routing-and-identity/
+case_id: SAB-004
+case_revision: 1
+solution_scope:
+  product: SAP supplier-invoice workflow, Ariba integration and approval identity
+  release: Public Edition workflow documentation; target release and connector contract unknown.
+  boundary: Documented agent mechanisms do not prove that the original submitter reaches the required control point.
+solution_evidence:
+  sources: Indexed public requirements and SAP invoice-workflow documentation reviewed.
+  local_check: Proposed identity, routing and four-eyes tests; no execution recorded.
+  target_system: No invoice integration, recipient rule or authorization test performed.
+case_next_check: Can a trusted human submitter reach the correct workflow context and remain separate from the approver?
+case_history:
+- revision: 1
+  date: '2026-12-12'
+  change_type: baseline
+  summary: Recorded the approval-routing and human-identity study.
+  reason: Keep later connector or workflow findings separate from the proposed cross-system control.
+  source_commit: a716bb5e5cebf7967a4293ea4fbc58ae6a7bf183
 author: "Dzmitryi Kharlanau"
 content_model: architecture
 status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-11
+last_modified_at: 2026-12-12
 last_reviewed: 2026-12-11
 review_method: "Agent review of indexed public requirements and SAP invoice-workflow documentation; proposed cross-system controls and estimates remain untested."
 search_intent: "SAP S/4HANA supplier invoice approval WBS workflow dynamic approver original initiator four eyes"
@@ -56,6 +74,13 @@ semantic_links:
   - type: "same_domain"
     title: "Business Request Radar — enterprise architecture problems and options"
     url: "/labs/solution-architecture-bytes/business-requests/"
+source_links:
+  - title: "Ariba Invoicing: original submitter and four-eyes approval"
+    url: "https://community.sap.com/t5/enterprise-resource-planning-q-a/ariba-invoicing-real-submitter-lost-in-s-4hana-comm-user-4-eyes-approval/qaq-p/14530818"
+  - title: "Supplier invoice approval workflow matrix"
+    url: "https://community.sap.com/t5/enterprise-resource-planning-q-a/supplier-invoices-approval-wf-matrix/qaq-p/14498379"
+  - title: "How to Configure the Flexible Workflow for Supplier Invoices"
+    url: "https://help.sap.com/docs/PRODUCT_ID/0e602d466b99490187fcbb30d1dc897c/ff92035b3da94a14a3d2d0faffad564c.html"
 # ai-discovery-managed:end
 ---
 # Who should approve an invoice when the creator is a technical user?
@@ -203,3 +228,5 @@ The same thinking applies to discount approvals, credit release, procurement req
 Reviewed 11 December 2026. The design is conceptual; exact extension, integration and workflow behavior in the target release remains to be verified.
 
 [Business Request Radar](/labs/solution-architecture-bytes/business-requests/) · [Pattern catalog](/labs/solution-architecture-bytes/patterns/) · [Task catalog](/labs/solution-architecture-bytes/tasks/)
+
+{% include solution-case-record.html %}

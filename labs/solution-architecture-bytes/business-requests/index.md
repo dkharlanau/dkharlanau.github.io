@@ -9,8 +9,8 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-11
-last_reviewed: 2026-12-11
+last_modified_at: 2026-12-12
+last_reviewed: 2026-12-12
 review_method: "Agent review of dated public search-indexed SAP Community question excerpts, SAP primary documentation and original RFP pages; no implementation verification."
 search_intent: "Real enterprise architecture business requirements and SAP implementation solution options"
 career_impact: mapped
@@ -53,6 +53,87 @@ semantic_links:
   - type: "same_domain"
     title: "From a goods movement to an FI posting"
     url: "/labs/enterprise-context/finance-logistics/"
+source_links:
+  - title: "Trigger an integration flow only for a selected BP field change"
+    url: "https://community.sap.com/t5/enterprise-resource-planning-q-a/sap-s-4hana-public-cloud-trigger-integration-flow-only-when-a-specific/qaq-p/14525676"
+  - title: "Ariba Invoicing: original submitter and four-eyes approval"
+    url: "https://community.sap.com/t5/enterprise-resource-planning-q-a/ariba-invoicing-real-submitter-lost-in-s-4hana-comm-user-4-eyes-approval/qaq-p/14530818"
+  - title: "Supplier invoice approval workflow matrix"
+    url: "https://community.sap.com/t5/enterprise-resource-planning-q-a/supplier-invoices-approval-wf-matrix/qaq-p/14498379"
+  - title: "Delivery creation behavior in Schedule Delivery"
+    url: "https://community.sap.com/t5/enterprise-resource-planning-q-a/question-about-delivery-creation-behavior-in-quot-schedule-delivery/qaq-p/14476768"
+  - title: "STO and outbound delivery creation"
+    url: "https://community.sap.com/t5/enterprise-resource-planning-q-a/clarification-on-sto-and-obd-creation/qaq-p/14369230"
+  - title: "Requirements class configuration equivalent in CBC"
+    url: "https://community.sap.com/t5/enterprise-resource-planning-q-a/requirements-class-configuration-ovzh-equivalent-in-cbc/qaq-p/14383203"
+  - title: "Print one goods receipt label regardless of quantity"
+    url: "https://community.sap.com/t5/supply-chain-management-q-a/sap-s-4hana-public-cloud-ewm-how-to-print-only-one-gr-label-regardless-of/qaa-p/14448226"
+  - title: "Mass purchase-order printing after release"
+    url: "https://community.sap.com/t5/enterprise-resource-planning-q-a/requirement-for-mass-po-printing-after-release-in-s-4hana-public-cloud/qaq-p/14163806"
+  - title: "Sales-area partner function replication into Sales Cloud V2"
+    url: "https://community.sap.com/t5/crm-and-cx-q-a/partner-function-replication-issue-in-c4c-v2-sales-area-dependent-account/qaq-p/14428140"
+  - title: "DRJTBC C-798A ERP Request for Proposals"
+    url: "https://www.drjtbc.org/wp-content/uploads/DRJTBC_C-798A_ERP_RFP.pdf"
+  - title: "Transfer a batch characteristic from outbound delivery to a new batch"
+    url: "https://community.sap.com/t5/enterprise-resource-planning-q-a/batch-characteristic-to-be-transferred-from-outbound-delivery-to-batch-in/qaa-p/14440031"
+  - title: "Batch Derivation"
+    url: "https://help.sap.com/docs/SAP_S4HANA_CLOUD/32da8359c8ee4e8b8e8c5e15cacba5aa/8efeb753128eb44ce10000000a174cb4.html?locale=en-US"
+  - title: "Exclude a storage location from reorder-point planning"
+    url: "https://community.sap.com/t5/enterprise-resource-planning-q-a/excluding-a-storage-location-from-reorder-point-planning-vb-while/qaa-p/14485512"
+  - title: "MRP Area Planning"
+    url: "https://help.sap.com/docs/sap_s4hana_cloud/2bba750d1e124e1ea2a039bb1cd9b6c5/697ac053f89eb64ce10000000a174cb4.html?locale=en-US"
+  - title: "Consignment and customer-specific non-stock procurement"
+    url: "https://community.sap.com/t5/enterprise-resource-planning-q-a/consignment-process-and-sales-of-non-stock-item-with-order-specific/qaq-p/14336065"
+  - title: "Warehouse Outbound Processing: Succeeding Processes"
+    url: "https://help.sap.com/docs/s4hana-cloud-best-practices/warehouse-outbound-processing-3bs-se/succeeding-processes?locale=en-US&state=PRODUCTION&version=2608"
+  - title: "Intercompany STO without a billing document"
+    url: "https://community.sap.com/t5/enterprise-resource-planning-q-a/sto-process-intercompany-after-outbound-delivery-directly-goods-receipt-and/qaa-p/14348175/highlight/true"
+  - title: "CDS view for attachments in S/4HANA Cloud Public Edition"
+    url: "https://community.sap.com/t5/enterprise-resource-planning-q-a/need-cds-view-for-attachments-in-s4hana-cloud-public/qaa-p/14344981"
+  - title: "Attachment Service Operations"
+    url: "https://help.sap.com/docs/SAP_S4HANA_CLOUD/7489fa08cede494cbdf08fa3651598af/5f3ffd5a02cc46349e5257e2baac5898.html"
+  - title: "Purchase-order reference handling in down-payment integration"
+    url: "https://community.sap.com/t5/enterprise-resource-planning-q-a/clarification-on-po-reference-handling-in/qaa-p/14393292/highlight/true"
+  - title: "Supplier Invoice Applications"
+    url: "https://help.sap.com/docs/SAP_S4HANA_CLOUD/0e602d466b99490187fcbb30d1dc897c/61dbea8a65014f779f97e5da07284ad0.html"
+  - title: "Superordinate credit account reportedly checked only for the payer"
+    url: "https://community.sap.com/t5/enterprise-resource-planning-q-a/credit-management-superordinate-credit-account-not-checked-unless-assigned/qaq-p/14494505"
+  - title: "Credit Limit"
+    url: "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/a3237928c70b49b9ac35e41a3a4743b2.html"
+  - title: "TCAT RFP 2026-08 Addendum No. 2"
+    url: "https://tcatbus.com/wp-content/uploads/TCAT_RFP_2026-08_Addendum_No_2.pdf"
+  - title: "Create Customer Return Sales Orders in Mass"
+    url: "https://community.sap.com/t5/supply-chain-management-q-a/need-to-create-customer-return-sales-order-in-mass/qaa-p/14481459"
+  - title: "Batch Determination with Shelf-Life Freshness Control"
+    url: "https://community.sap.com/t5/enterprise-resource-planning-q-a/batch-determination-enhancement-with-shelf-life-freshness-control-75/qaq-p/14360897"
+  - title: "Shelf-Life Criteria for Batch Determination"
+    url: "https://help.sap.com/docs/SAP_S4HANA_CLOUD/2bba750d1e124e1ea2a039bb1cd9b6c5/16feb753128eb44ce10000000a174cb4.html?locale=en-US&state=PRODUCTION&version=2608.500"
+  - title: "Batch Determination in Deliveries"
+    url: "https://help.sap.com/docs/SAP_S4HANA_CLOUD/32da8359c8ee4e8b8e8c5e15cacba5aa/55feb753128eb44ce10000000a174cb4.html"
+  - title: "Serial Number and Equipment Number Permanent Uniqueness Requirement"
+    url: "https://community.sap.com/t5/enterprise-resource-planning-q-a/serial-number-equipment-number-permanent-uniqueness-requirement/qaq-p/14462928"
+  - title: "SAP KBA 3498664: Serial Number Uniqueness"
+    url: "https://userapps.support.sap.com/sap/support/knowledge/en/3498664"
+  - title: "Serial Number Check Extension"
+    url: "https://help.sap.com/docs/SAP_S4HANA_CLOUD/32da8359c8ee4e8b8e8c5e15cacba5aa/09e8e0f9c1ef44eda2b0919602719040.html?locale=de-DE"
+  - title: "Integration for Business Partner"
+    url: "https://help.sap.com/docs/SAP_S4HANA_CLOUD/f86dc2eb1f8b48c880a7607213104b27/377bfe5702c80f70e10000000a44147b.html"
+  - title: "Define Filter Criteria"
+    url: "https://help.sap.com/docs/SAP_S4HANA_CLOUD/a630d57fc5004c6383e7a81efee7a8bb/e7903a4370f04a138d1eb7a7d5142acf.html"
+  - title: "How to Configure the Flexible Workflow for Supplier Invoices"
+    url: "https://help.sap.com/docs/PRODUCT_ID/0e602d466b99490187fcbb30d1dc897c/ff92035b3da94a14a3d2d0faffad564c.html"
+  - title: "SAP KBA 3476442: Scheduled delivery creation"
+    url: "https://userapps.support.sap.com/sap/support/knowledge/en/3476442"
+  - title: "SAP KBA 3701562: Delivery split FAQ"
+    url: "https://userapps.support.sap.com/sap/support/knowledge/en/3701562"
+  - title: "Backorder Processing"
+    url: "https://help.sap.com/docs/SAP_S4HANA_CLOUD/32da8359c8ee4e8b8e8c5e15cacba5aa/2a7db74efff042beae7185a6ddf8f9d7.html"
+  - title: "SAP KBA 3610695: Goods receipt label count"
+    url: "https://userapps.support.sap.com/sap/support/knowledge/en/3610695"
+  - title: "SAP KBA 3040874: Purchase-order output scheduling"
+    url: "https://userapps.support.sap.com/sap/support/knowledge/en/3040874"
+  - title: "Print and Mass Printing"
+    url: "https://help.sap.com/docs/SAP_S4HANA_CLOUD/a630d57fc5004c6383e7a81efee7a8bb/ba75827e83f64903bba4a30172dfe10e.html"
 # ai-discovery-managed:end
 ---
 # Business Request Radar
@@ -232,6 +313,50 @@ Task 56; patterns P01, P10, P13, P17.
 
 [Working credit architecture study](/labs/solution-architecture-bytes/credit-capacity/). Task 63; patterns P01, P09, P14, P17.
 
+## Additional decisions — 12 December 2026
+
+These four entries add different process decisions. The TCAT requirement comes from an already recorded buyer; it does not increase the number of independent market signals. The three Community questions were read through indexed text. Proposed designs and failure tests remain separate from observed SAP behavior.
+
+<h3 id="br-018">BR-018 · Turn an EAM physical receipt into one ERP financial receipt</h3>
+
+**Source:** [TCAT Addendum No. 2, 16 November 2026, IT & Systems Questions 9–12](https://tcatbus.com/wp-content/uploads/TCAT_RFP_2026-08_Addendum_No_2.pdf#page=23). The buyer requires maintenance demand and physical receiving to originate in Concourse Tech EAM, while ERP manages purchasing, financial receiving and accounting. Shared transaction identity, unit conversions, partial receipts, corrections and reversals must reconcile. The addendum corrects conflicting wording in the original RFP; it does not identify SAP as the selected ERP.
+
+**Options:** Evaluate vendor-supported integration contracts first; add a durable adapter where mapping, recovery or traceability gaps remain; reconsider transaction ownership only through an agreed process change. Avoid two independent receipt entry points for the same physical delivery. Technical interface documentation was still incomplete when the addendum was issued.
+
+**Decision and first proof:** Separate received quantity from its financial effect. Test a case of 12 pieces, a duplicate transmission and a later return of 2 pieces. Reconcile the resulting operational quantity, inventory subledger and GL, including the accounting period. The buyer's acceptance requirement includes automated month-end reconciliation; a successful message is insufficient.
+
+[Maintenance-parts receipt study](/labs/solution-architecture-bytes/maintenance-parts-receipt/). Task 64; patterns P07, P10, P14, P15, P17. Additional coverage of existing market signal MD-009.
+
+<h3 id="br-019">BR-019 · Import lean customer returns without changing their business type</h3>
+
+**Source:** [SAP Community, 7 September 2026](https://community.sap.com/t5/supply-chain-management-q-a/need-to-create-customer-return-sales-order-in-mass/qaa-p/14481459). The request needs Excel header/item upload, validation, individual results and created document numbers, specifically for CBRE lean customer returns.
+
+**Options:** In the reviewed 2608 documentation, standard returns import supports CBAR only. Assess a controlled intake over eligible OData V2 or A2A after checking complete payload and operations. Reassess standard import if the business independently accepts CBAR; do not change the process merely to fit the upload. The 2608.500 API comparison distinguishes CBRE support from V4's CBAR scope, and A2A has narrower reference and item-data coverage.
+
+**Decision and first proof:** Does every required return fit the selected contract, including reference, serial numbers and business authorization? Correct one rejected request after other returns succeeded, then replay a request whose creation response was lost. Prove request-to-document identity and hold uncertain outcomes for reconciliation. A renamed file must not create another set of returns.
+
+[Working import design and source matrix](/labs/solution-architecture-bytes/lean-returns-import/). Task 65; patterns P01, P07, P10, P12, P17, P18. The study is documentation-based; no tenant behavior is claimed.
+
+<h3 id="br-020">BR-020 · Enforce customer freshness commitments when selecting a batch</h3>
+
+**Source:** [SAP Community, 30 March 2026](https://community.sap.com/t5/enterprise-resource-planning-q-a/batch-determination-enhancement-with-shelf-life-freshness-control-75/qaq-p/14360897). Selected domestic customer channels require a configurable freshness threshold, initially 75%; other channels retain the requested FIFO policy. Exports and branch transfers are excluded from that reported scope.
+
+**Options:** Start with standard batch search selection: [SAP documents `LOBM_RLZ_PROZ`](https://help.sap.com/docs/SAP_S4HANA_CLOUD/2bba750d1e124e1ea2a039bb1cd9b6c5/16feb753128eb44ce10000000a174cb4.html?locale=en-US&state=PRODUCTION&version=2608.500) for percentage of total shelf life. Check the supported channel-to-strategy mapping separately. [Delivery batch determination](https://help.sap.com/docs/SAP_S4HANA_CLOUD/32da8359c8ee4e8b8e8c5e15cacba5aa/55feb753128eb44ce10000000a174cb4.html) is another candidate when shelf life and batch splits drive selection. A proposed custom BP field is not proof that every determination path can use it.
+
+**Decision and first proof:** Define the reference date and total-life basis before calculating a percentage. A synthetic 100-day batch with 76 days remaining at order entry but 70 at arrival meets one policy and fails the other. Test delay, split quantities, missing expiry and exceptions. FIFO and earliest-expiry sorting are different choices. This decision concerns batch eligibility, not the speed of an availability response.
+
+Task 66; patterns P01, P03, P14, P17. Exact field mapping and enforcement need a target-release test.
+
+<h3 id="br-021">BR-021 · Retire a serial identity without blocking legitimate returns</h3>
+
+**Source:** [SAP Community, 13 August 2026](https://community.sap.com/t5/enterprise-resource-planning-q-a/serial-number-equipment-number-permanent-uniqueness-requirement/qaq-p/14462928). A reported Public Edition requirement wants used serial/equipment identifiers to remain unavailable for future allocation across materials and plants. The discussion distinguishes client-wide uniqueness from permanent retirement and raises return-process and archival concerns.
+
+**Options:** First establish consistent identity scope using the applicable standard model. [SAP KBA 3498664](https://userapps.support.sap.com/sap/support/knowledge/en/3498664) explains material-plus-serial uniqueness and serialization level 1; it does not guarantee permanent retirement. If policy requires a lifetime prohibition, investigate an explicit retirement record and a supported validation boundary. [SAP documents a serial-number check extension](https://help.sap.com/docs/SAP_S4HANA_CLOUD/32da8359c8ee4e8b8e8c5e15cacba5aa/09e8e0f9c1ef44eda2b0919602719040.html?locale=de-DE), but excludes physical inventory and the named serial-master creation/management apps. It is therefore not an established control over every allocation path; the proposed lifecycle rule still needs proof.
+
+**Decision and first proof:** Distinguish allocating an old number to a new physical object from returning the same object. Test a retired object, a legitimate return, reversal and archived history. A rule based only on “used before and not currently in stock” may reject valid re-entry or lose its evidence after archival. Define who may retire or correct an identity and how that evidence survives retention changes.
+
+Task 67; patterns P01, P03, P13, P14, P17. The forum's claimed experiment was not reproduced here.
+
 ## Product references for the first checks
 
 - [SAP: Business Partner integration](https://help.sap.com/docs/SAP_S4HANA_CLOUD/f86dc2eb1f8b48c880a7607213104b27/377bfe5702c80f70e10000000a44147b.html)
@@ -244,7 +369,7 @@ Task 56; patterns P01, P10, P13, P17.
 - [SAP KBA 3040874: PO output scheduling](https://userapps.support.sap.com/sap/support/knowledge/en/3040874)
 - [SAP: Print and mass printing](https://help.sap.com/docs/SAP_S4HANA_CLOUD/a630d57fc5004c6383e7a81efee7a8bb/ba75827e83f64903bba4a30172dfe10e.html)
 
-Source review: 11 December 2026. These are candidate solution routes; product-specific availability, licensing, security and performance still need target-system proof.
+The first source set was reviewed on 11 December 2026; BR-018–021 were checked on 12 December 2026. These are candidate solution routes; product-specific availability, licensing, security and performance still need target-system proof.
 
 ## Earlier study
 

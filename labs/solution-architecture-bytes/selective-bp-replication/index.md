@@ -3,13 +3,31 @@ layout: default
 title: "Selective BP replication: send only the customer block change"
 description: "Compare DRF, event-driven delta detection and polling for selective SAP BP replication, with recovery semantics, effort and verification."
 permalink: /labs/solution-architecture-bytes/selective-bp-replication/
+case_id: SAB-003
+case_revision: 1
+solution_scope:
+  product: SAP S/4HANA Cloud Public Edition and partner BP replication
+  release: Public Edition 2608 filtering reference; exact field and event contracts require inspection.
+  boundary: The design distinguishes current state from complete transition history; neither is proven in a tenant.
+solution_evidence:
+  sources: Indexed public question and SAP product documentation reviewed.
+  local_check: Conceptual comparison and recovery design; no executable experiment.
+  target_system: No SAP integration, payload inspection or load test performed.
+case_next_check: Does the released contract expose the required block value and the history the receiver actually needs?
+case_history:
+- revision: 1
+  date: '2026-12-12'
+  change_type: baseline
+  summary: Recorded the selective BP state-versus-history decision.
+  reason: Make future field-contract or event evidence visible without silently changing the delivery guarantee.
+  source_commit: a716bb5e5cebf7967a4293ea4fbc58ae6a7bf183
 author: "Dzmitryi Kharlanau"
 content_model: architecture
 status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-11
+last_modified_at: 2026-12-12
 last_reviewed: 2026-12-11
 review_method: "Agent review of indexed public question and SAP documentation; integration design and effort are illustrative, no target-system execution."
 search_intent: "SAP S/4HANA Public Edition replicate only changed Business Partner field order block DRF Event Mesh"
@@ -47,6 +65,9 @@ semantic_links:
     title: "SAP Integration Troubleshooting: IDocs and RFC Queues"
     url: "/labs/enterprise-context/integration-operations/"
   - type: "same_domain"
+    title: "EAM and ERP receiving: one delivery, two accountable records"
+    url: "/labs/solution-architecture-bytes/maintenance-parts-receipt/"
+  - type: "same_domain"
     title: "Migration reconciliation: prove the load before cutover"
     url: "/labs/solution-architecture-bytes/migration-reconciliation/"
   - type: "parent_context"
@@ -55,9 +76,21 @@ semantic_links:
   - type: "related_topic"
     title: "Business Partner in SAP S/4HANA"
     url: "/labs/enterprise-context/business-partner/"
-  - type: "related_topic"
-    title: "Credit checks in SAP S/4HANA"
-    url: "/labs/enterprise-context/credit/"
+source_links:
+  - title: "Trigger an integration flow only for a selected BP field change"
+    url: "https://community.sap.com/t5/enterprise-resource-planning-q-a/sap-s-4hana-public-cloud-trigger-integration-flow-only-when-a-specific/qaq-p/14525676"
+  - title: "Define Filter Criteria"
+    url: "https://help.sap.com/docs/SAP_S4HANA_CLOUD/a630d57fc5004c6383e7a81efee7a8bb/e7903a4370f04a138d1eb7a7d5142acf.html"
+  - title: "Integration for Business Partner"
+    url: "https://help.sap.com/docs/SAP_S4HANA_CLOUD/f86dc2eb1f8b48c880a7607213104b27/377bfe5702c80f70e10000000a44147b.html"
+  - title: "Data Replication Using SOAP"
+    url: "https://help.sap.com/docs/SAP_S4HANA_CLOUD/f86dc2eb1f8b48c880a7607213104b27/ba5eb8a54eef4822b3de4e2958f32554.html"
+  - title: "Configure Event Topics in SAP S/4HANA Cloud"
+    url: "https://help.sap.com/docs/btp/sap-business-technology-platform/configure-event-topics-in-sap-s-4hana-cloud"
+  - title: "Define Data Store Operations"
+    url: "https://help.sap.com/docs/cloud-integration/sap-cloud-integration/define-data-store-operations"
+  - title: "Define Idempotent Process Call"
+    url: "https://help.sap.com/docs/cloud-integration/sap-cloud-integration/define-idempotent-process-call"
 # ai-discovery-managed:end
 ---
 # Selective Business Partner replication: when only one field matters
@@ -207,3 +240,5 @@ The observable skill is selective replication design: explain source change sele
 Reviewed 11 December 2026. The field/API contract, licensing, source versions and target transaction semantics remain open verification items. No SAP integration, load test or customer implementation has been performed.
 
 [Back to Business Request Radar](/labs/solution-architecture-bytes/business-requests/) · [Patterns P05, P07, P14, P15, P17](/labs/solution-architecture-bytes/patterns/) · [Task catalog](/labs/solution-architecture-bytes/tasks/)
+
+{% include solution-case-record.html %}

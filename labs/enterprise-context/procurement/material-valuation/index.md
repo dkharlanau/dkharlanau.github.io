@@ -67,9 +67,6 @@ entity_mentions:
   - "sap-s4hana"
   - "sap-inventory-management"
 semantic_links:
-  - type: "same_domain"
-    title: "Tax code determination in SAP purchasing and invoice receipt"
-    url: "/labs/enterprise-context/procurement/tax-code-determination/"
   - type: "parent_context"
     title: "SAP procurement from requisition to invoice"
     url: "/labs/enterprise-context/procurement/"
@@ -77,14 +74,17 @@ semantic_links:
     title: "Inventory movements and stock in SAP S/4HANA"
     url: "/labs/enterprise-context/inventory-management/"
   - type: "related_topic"
-    title: "Business Partner in SAP S/4HANA"
-    url: "/labs/enterprise-context/business-partner/"
-  - type: "related_topic"
     title: "Who Owns an Open GR/IR Balance? — SAP Procurement Decision Card"
     url: "/labs/enterprise-context/decisions/grir-ownership/"
-  - type: "parent_context"
-    title: "SAP and AI learning labs"
-    url: "/labs/"
+  - type: "related_topic"
+    title: "EAM and ERP receiving: one delivery, two accountable records"
+    url: "/labs/solution-architecture-bytes/maintenance-parts-receipt/"
+  - type: "same_domain"
+    title: "Tax code determination in SAP purchasing and invoice receipt"
+    url: "/labs/enterprise-context/procurement/tax-code-determination/"
+  - type: "related_topic"
+    title: "Business Partner in SAP S/4HANA"
+    url: "/labs/enterprise-context/business-partner/"
 # ai-discovery-managed:end
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">

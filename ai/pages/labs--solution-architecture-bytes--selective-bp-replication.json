@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-12-11",
-    "last_modified_at": "2026-12-11",
+    "last_modified_at": "2026-12-12",
     "evidence_review_mode": null,
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-11",
+    "content_updated_at": "2026-12-12",
     "last_reviewed_at": "2026-12-11",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-11"
+    "significant_lastmod": "2026-12-12"
   },
   "search": {
     "intent": "SAP S/4HANA Public Edition replicate only changed Business Partner field order block DRF Event Mesh",
@@ -60,6 +60,11 @@
     },
     {
       "type": "same_domain",
+      "title": "EAM and ERP receiving: one delivery, two accountable records",
+      "url": "/labs/solution-architecture-bytes/maintenance-parts-receipt/"
+    },
+    {
+      "type": "same_domain",
       "title": "Migration reconciliation: prove the load before cutover",
       "url": "/labs/solution-architecture-bytes/migration-reconciliation/"
     },
@@ -72,14 +77,93 @@
       "type": "related_topic",
       "title": "Business Partner in SAP S/4HANA",
       "url": "/labs/enterprise-context/business-partner/"
-    },
-    {
-      "type": "related_topic",
-      "title": "Credit checks in SAP S/4HANA",
-      "url": "/labs/enterprise-context/credit/"
     }
   ],
-  "sources": [],
+  "sources": [
+    {
+      "id": "SRC-SAB-BP-FIELD-QUESTION",
+      "publisher": "SAP",
+      "source_type": "public_question",
+      "title": "Trigger an integration flow only for a selected BP field change",
+      "url": "https://community.sap.com/t5/enterprise-resource-planning-q-a/sap-s-4hana-public-cloud-trigger-integration-flow-only-when-a-specific/qaq-p/14525676",
+      "accessed_at": "2026-12-11",
+      "status": "needs_review",
+      "access_scope": "indexed_public_text",
+      "notes": "Question dated 2026-11-18. A Public Edition receiver needs the general sales order block while broad BP changes reportedly produce unwanted processing. Indexed public question excerpt reviewed on 2026-12-11. Direct page access was unavailable. A reported need or symptom does not establish a product limitation, root cause or successful implementation."
+    },
+    {
+      "id": "SRC-SAB-DRF-FILTERS",
+      "publisher": "SAP",
+      "source_type": "official_help",
+      "title": "Define Filter Criteria",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD/a630d57fc5004c6383e7a81efee7a8bb/e7903a4370f04a138d1eb7a7d5142acf.html",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "release_scope": "SAP S/4HANA Cloud Public Edition 2608",
+      "notes": "Reference for checking documented filter criteria and their scope; it does not establish that every BP field can be used as a changed-field trigger. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    },
+    {
+      "id": "SRC-SAB-BP-INTEGRATION",
+      "publisher": "SAP",
+      "source_type": "official_help",
+      "title": "Integration for Business Partner",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD/f86dc2eb1f8b48c880a7607213104b27/377bfe5702c80f70e10000000a44147b.html",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "release_scope": "SAP S/4HANA Cloud Public Edition",
+      "notes": "Reference for supported Business Partner integration mechanisms. Field-specific filtering and receiver-side ownership remain scenario-specific. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    },
+    {
+      "id": "SRC-SAP-MDG-S4-PUBLIC-SOAP",
+      "publisher": "SAP",
+      "source_type": "official_help",
+      "title": "Data Replication Using SOAP",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD/f86dc2eb1f8b48c880a7607213104b27/ba5eb8a54eef4822b3de4e2958f32554.html",
+      "accessed_at": "2026-08-14",
+      "verified_at": "2026-08-14",
+      "release_scope": "SAP S/4HANA Cloud Public Edition 2608",
+      "product_scope": "Inbound and outbound Business Partner and relationship replication through SOAP and DRF",
+      "status": "source_verified"
+    },
+    {
+      "id": "SRC-SAB-EVENT-TOPICS",
+      "publisher": "SAP",
+      "source_type": "official_help",
+      "title": "Configure Event Topics in SAP S/4HANA Cloud",
+      "url": "https://help.sap.com/docs/btp/sap-business-technology-platform/configure-event-topics-in-sap-s-4hana-cloud",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "release_scope": "SAP S/4HANA Cloud and SAP BTP",
+      "notes": "Reference for event-topic configuration. Event availability and payload coverage must be checked for the selected business object and release. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    },
+    {
+      "id": "SRC-SAB-DATA-STORE",
+      "publisher": "SAP",
+      "source_type": "official_help",
+      "title": "Define Data Store Operations",
+      "url": "https://help.sap.com/docs/cloud-integration/sap-cloud-integration/define-data-store-operations",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "release_scope": "SAP Cloud Integration",
+      "notes": "Reference for integration-side persistence operations. An acknowledgement-aware projection baseline is an architectural proposal, not a demonstrated SAP setup. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    },
+    {
+      "id": "SRC-SAB-IDEMPOTENT-CALL",
+      "publisher": "SAP",
+      "source_type": "official_help",
+      "title": "Define Idempotent Process Call",
+      "url": "https://help.sap.com/docs/cloud-integration/sap-cloud-integration/define-idempotent-process-call",
+      "accessed_at": "2026-12-11",
+      "status": "needs_review",
+      "access_scope": "indexed_public_text",
+      "release_scope": "SAP Cloud Integration",
+      "notes": "Indexed documentation was used to examine step-scoped duplicate handling and its limits. It does not establish end-to-end exactly-once business execution or resolve every ambiguous receiver acknowledgement. Indexed documentation text was available; direct page opening returned an empty shell. No tenant execution was performed."
+    }
+  ],
   "factual_review": {
     "status": null,
     "claim_count": null,

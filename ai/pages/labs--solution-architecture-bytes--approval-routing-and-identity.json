@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-12-11",
-    "last_modified_at": "2026-12-11",
+    "last_modified_at": "2026-12-12",
     "evidence_review_mode": null,
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-11",
+    "content_updated_at": "2026-12-12",
     "last_reviewed_at": "2026-12-11",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-11"
+    "significant_lastmod": "2026-12-12"
   },
   "search": {
     "intent": "SAP S/4HANA supplier invoice approval WBS workflow dynamic approver original initiator four eyes",
@@ -78,7 +78,42 @@
       "url": "/labs/solution-architecture-bytes/business-requests/"
     }
   ],
-  "sources": [],
+  "sources": [
+    {
+      "id": "SRC-SAB-ARIBA-SUBMITTER-QUESTION",
+      "publisher": "SAP",
+      "source_type": "public_question",
+      "title": "Ariba Invoicing: original submitter and four-eyes approval",
+      "url": "https://community.sap.com/t5/enterprise-resource-planning-q-a/ariba-invoicing-real-submitter-lost-in-s-4hana-comm-user-4-eyes-approval/qaq-p/14530818",
+      "accessed_at": "2026-12-11",
+      "status": "needs_review",
+      "access_scope": "indexed_public_text",
+      "notes": "Question dated 2026-11-27. Reported need: preserve the human submitter when a technical integration user creates a non-PO invoice, then exclude self-approval. Indexed public question excerpt reviewed on 2026-12-11. Direct page access was unavailable. A reported need or symptom does not establish a product limitation, root cause or successful implementation."
+    },
+    {
+      "id": "SRC-SAB-INVOICE-MATRIX-QUESTION",
+      "publisher": "SAP",
+      "source_type": "public_question",
+      "title": "Supplier invoice approval workflow matrix",
+      "url": "https://community.sap.com/t5/enterprise-resource-planning-q-a/supplier-invoices-approval-wf-matrix/qaq-p/14498379",
+      "accessed_at": "2026-12-11",
+      "status": "needs_review",
+      "access_scope": "indexed_public_text",
+      "notes": "Question dated 2026-10-07. Reported scope: two approval levels across about 100 projects and 1,000 WBS elements; maintainability is the design problem. Indexed public question excerpt reviewed on 2026-12-11. Direct page access was unavailable. A reported need or symptom does not establish a product limitation, root cause or successful implementation."
+    },
+    {
+      "id": "SRC-SAB-INVOICE-WORKFLOW",
+      "publisher": "SAP",
+      "source_type": "official_help",
+      "title": "How to Configure the Flexible Workflow for Supplier Invoices",
+      "url": "https://help.sap.com/docs/PRODUCT_ID/0e602d466b99490187fcbb30d1dc897c/ff92035b3da94a14a3d2d0faffad564c.html",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "release_scope": "SAP S/4HANA Cloud Public Edition; target release must be checked",
+      "notes": "Starting point for checking supported supplier-invoice workflow conditions and agent determination. Cross-system submitter propagation and the proposed responsibility model remain untested. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    }
+  ],
   "factual_review": {
     "status": null,
     "claim_count": null,

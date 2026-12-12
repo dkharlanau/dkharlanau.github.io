@@ -1,5 +1,5 @@
-version: "0.7.0"
-updated_at: "2026-08-15"
+version: "0.7.1"
+updated_at: "2026-12-12"
 
 common_fields:
   - id
@@ -259,6 +259,8 @@ source_contract:
     - status
   optional:
     - url
+    - verified_at
+    - access_scope
     - release_scope
     - product_scope
     - country_scope
@@ -266,6 +268,11 @@ source_contract:
     - rights_note
     - notes
   default_usage_mode: reference_and_verification_only
+  provenance_rules:
+    - "accessed_at is an ISO date string for a known retrieval event, or null when it was not recorded. A page editorial review date is not a substitute."
+    - "access_scope records the actual access boundary, such as original PDF pages, opened article, indexed text, public preview or local code execution."
+    - "verified_at is optional and applies only to the claim scope described in notes; source access does not prove product behavior or a proposed implementation."
+    - "Preserve protected-content, excerpt-only, release and synthetic-evidence limitations in notes."
 
 assertion_contract:
   required:

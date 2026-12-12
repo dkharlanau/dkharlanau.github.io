@@ -1,19 +1,19 @@
 {
   "schema": "dkharlanau.markdown_clusters",
   "schema_version": "1.0",
-  "generated_at": "2026-12-11T00:00:00Z",
+  "generated_at": "2026-12-12T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/ai/markdown-clusters.json",
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1080,
-    "indexable_pages": 515,
-    "reviewed_retrieval_pages": 301,
+    "markdown_pages": 1083,
+    "indexable_pages": 517,
+    "reviewed_retrieval_pages": 303,
     "routing_pages": 7,
-    "ready_pages": 508,
+    "ready_pages": 510,
     "needs_metadata": 1,
     "needs_depth": 6,
-    "deferred_pages": 565
+    "deferred_pages": 566
   },
   "clusters": [
     {
@@ -268,10 +268,10 @@
     {
       "id": "sap-integration",
       "label": "SAP integration and interoperability",
-      "page_count": 266,
-      "indexable_count": 120,
-      "retrieval_count": 102,
-      "ready_count": 116,
+      "page_count": 268,
+      "indexable_count": 121,
+      "retrieval_count": 103,
+      "ready_count": 117,
       "urls": [
         "https://dkharlanau.github.io/blog/build-a-sap-aif-fiori-mass-validation-workbench/",
         "https://dkharlanau.github.io/blog/centralized-or-federated-sap-integration-architecture-how-to-divide/",
@@ -475,6 +475,8 @@
         "https://dkharlanau.github.io/labs/solution-architecture-bytes/approval-routing-and-identity/",
         "https://dkharlanau.github.io/labs/solution-architecture-bytes/enterprise-document-management/",
         "https://dkharlanau.github.io/labs/solution-architecture-bytes/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/lean-returns-import/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/maintenance-parts-receipt/",
         "https://dkharlanau.github.io/labs/solution-architecture-bytes/market-demand/",
         "https://dkharlanau.github.io/labs/solution-architecture-bytes/patterns/",
         "https://dkharlanau.github.io/labs/solution-architecture-bytes/selective-bp-replication/",
@@ -1883,10 +1885,10 @@
     {
       "id": "pages",
       "label": "Public site pages",
-      "page_count": 99,
-      "indexable_count": 24,
-      "retrieval_count": 9,
-      "ready_count": 23,
+      "page_count": 100,
+      "indexable_count": 25,
+      "retrieval_count": 10,
+      "ready_count": 24,
       "urls": [
         "https://dkharlanau.github.io/atlas/glossary/available-to-promise/",
         "https://dkharlanau.github.io/atlas/glossary/clean-core/",
@@ -1968,6 +1970,7 @@
         "https://dkharlanau.github.io/labs/solution-architecture-bytes/business-requests/",
         "https://dkharlanau.github.io/labs/solution-architecture-bytes/credit-capacity/",
         "https://dkharlanau.github.io/labs/solution-architecture-bytes/migration-reconciliation/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/updates/",
         "https://dkharlanau.github.io/labs/templates/sap-lead-assessment-prep/",
         "https://dkharlanau.github.io/legal/accessibility/",
         "https://dkharlanau.github.io/legal/ai-crawler-policy/",
@@ -41395,7 +41398,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 23625,
+        "body_characters": 30606,
         "heading_count": 16,
         "headings": [
           "Research cycle — 11 December 2026",
@@ -41415,7 +41418,7 @@
           "BR-013 · Procure specifically for a customer but invoice at consumption",
           "BR-014 · Transfer stock between companies without an intercompany billing document"
         ],
-        "internal_link_count": 8,
+        "internal_link_count": 10,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -41555,7 +41558,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 9043,
+        "body_characters": 9695,
         "heading_count": 7,
         "headings": [
           "What do you need to do?",
@@ -41566,7 +41569,105 @@
           "How a study earns its place",
           "Related learning and source starting points"
         ],
-        "internal_link_count": 19,
+        "internal_link_count": 22,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/lean-returns-import/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/lean-returns-import/",
+      "title": "Mass lean customer returns: choosing an SAP import route",
+      "description": "Compare standard import, OData V2, OData V4 and A2A for CBRE customer returns, then design validation and recovery without duplicate orders.",
+      "content_type": "labs",
+      "section": "solution-architecture-bytes",
+      "clusters": [
+        "sap-integration"
+      ],
+      "primary_cluster": "sap-integration",
+      "tags": [
+        "sap-s4hana",
+        "customer-returns",
+        "sales",
+        "enterprise-integration",
+        "solution-architecture"
+      ],
+      "related_urls": [],
+      "permalink": "/labs/solution-architecture-bytes/lean-returns-import/",
+      "status": "needs_verification",
+      "verified": false,
+      "sitemap": false,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 13597,
+        "heading_count": 7,
+        "headings": [
+          "The contract hidden inside “upload an Excel file”",
+          "Compare the exact API surface",
+          "Three viable paths under different conditions",
+          "Build around one logical return",
+          "A test that can change the design",
+          "Explain the decision in a workshop",
+          "Sources and scope"
+        ],
+        "internal_link_count": 4,
+        "decision": "deferred",
+        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
+        "indexable": false,
+        "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/maintenance-parts-receipt/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/maintenance-parts-receipt/",
+      "title": "EAM and ERP receiving: one delivery, two accountable records",
+      "description": "Design maintenance-parts receiving across an EAM and ERP: compare integration options, preserve receipt identity, recover uncertain postings and reconcile quantity with value.",
+      "content_type": "labs",
+      "section": "solution-architecture-bytes",
+      "clusters": [
+        "sap-integration"
+      ],
+      "primary_cluster": "sap-integration",
+      "tags": [
+        "sap-s4hana",
+        "procurement",
+        "inventory-management",
+        "integration",
+        "reconciliation"
+      ],
+      "related_urls": [],
+      "permalink": "/labs/solution-architecture-bytes/maintenance-parts-receipt/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 15779,
+        "heading_count": 9,
+        "headings": [
+          "Give the operation an identity before giving it an API",
+          "What “financial receiving” means in an SAP candidate",
+          "Compare three ways to implement the agreement",
+          "Duplicate detection has a lifecycle too",
+          "Walk through a correction that arrives after a lost response",
+          "Make reconciliation explain the difference",
+          "The smallest useful proof",
+          "A source revision can change the architecture",
+          "Sources and evidence limits"
+        ],
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -41602,7 +41703,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 12146,
+        "body_characters": 12917,
         "heading_count": 11,
         "headings": [
           "What to cover first",
@@ -41617,7 +41718,7 @@
           "MD-009 · Reconcile the data without losing historical access",
           "Research discipline"
         ],
-        "internal_link_count": 6,
+        "internal_link_count": 8,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -41922,7 +42023,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 36757,
+        "body_characters": 39588,
         "heading_count": 13,
         "headings": [
           "How to use the catalog",
@@ -41939,7 +42040,7 @@
           "What to record when expanding a task",
           "References and next steps"
         ],
-        "internal_link_count": 260,
+        "internal_link_count": 284,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -41988,6 +42089,50 @@
           "Workload and acceptance",
           "Illustrative pilot delivery effort",
           "Sources and further study"
+        ],
+        "internal_link_count": 3,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/updates/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/updates/",
+      "title": "Solution library updates, revision history and feedback",
+      "description": "Follow case revisions, inspect product and evidence boundaries, report corrections and see the next questions in the SAP solution library.",
+      "content_type": "labs",
+      "section": "solution-architecture-bytes",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [
+        "solution-architecture",
+        "evidence",
+        "knowledge-maintenance"
+      ],
+      "related_urls": [],
+      "permalink": "/labs/solution-architecture-bytes/updates/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 5793,
+        "heading_count": 5,
+        "headings": [
+          "Three things I keep separate",
+          "Current cases and the next evidence question",
+          "Comments, corrections and the maintenance queue",
+          "When I reopen a recommendation",
+          "What earns a new revision?"
         ],
         "internal_link_count": 3,
         "decision": "ready",

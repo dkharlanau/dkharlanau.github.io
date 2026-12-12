@@ -1,0 +1,71 @@
+name: Solution library question or correction
+description: Discuss a case, correct a claim, or add public evidence that could change a recommendation.
+title: "[Solution library] [SAB-...] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Keep the case ID in the title. Please search the case's existing issues first and add a comment when the same question is already open. This is a public discussion: use public sources or synthetic examples, without customer data, credentials or internal screenshots.
+  - type: input
+    id: case_id
+    attributes:
+      label: Case ID
+      description: The stable ID shown in the case record.
+      placeholder: SAB-006
+    validations:
+      required: true
+  - type: input
+    id: page_url
+    attributes:
+      label: Case URL
+      placeholder: https://dkharlanau.github.io/labs/solution-architecture-bytes/migration-reconciliation/
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: Case revision
+      description: Record the article revision, not the SAP product release. If unknown, say so.
+      placeholder: "1"
+    validations:
+      required: true
+  - type: dropdown
+    id: feedback_type
+    attributes:
+      label: What would you like to discuss?
+      options:
+        - Question about the reasoning
+        - Factual correction
+        - Missing constraint or alternative
+        - New source or test evidence
+        - Broken link or editorial issue
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: Statement or decision to examine
+      description: Point to a heading or short passage. What is unclear, incorrect, missing or no longer current?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change or question
+      description: Explain what you would change, why it matters, or what answer you need.
+    validations:
+      required: true
+  - type: input
+    id: scope
+    attributes:
+      label: Product and release scope
+      description: Include the edition, release and relevant boundary. Use unknown or not applicable when appropriate.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Public evidence and limitations
+      description: Link primary documentation or give a small synthetic reproduction. Distinguish a documented statement, a local test and target-system observation. A question does not require a source; say what is still unknown.
+    validations:
+      required: true

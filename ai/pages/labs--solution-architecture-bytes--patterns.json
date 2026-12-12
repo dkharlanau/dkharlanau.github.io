@@ -78,7 +78,88 @@
       "url": "/labs/enterprise-context/finance-logistics/"
     }
   ],
-  "sources": [],
+  "sources": [
+    {
+      "id": "SRC-SAB-EXTENSIBILITY",
+      "publisher": "SAP",
+      "source_type": "official_help",
+      "title": "SAP S/4HANA Cloud Extensibility Options",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD/0f69f8fb28ac4bf48d2b57b9637e81fa/533228e1e854433ab16d013f161ca509.html",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "release_scope": "SAP S/4HANA Cloud Public Edition",
+      "notes": "Starting point for comparing standard configuration, in-app extension and side-by-side design. Availability remains edition-, release- and scope-dependent. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    },
+    {
+      "id": "SRC-SAB-ISA-M",
+      "publisher": "SAP",
+      "source_type": "official_help",
+      "title": "SAP Integration Solution Advisory Methodology",
+      "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/sap-integration-solution-advisory-methodology",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "release_scope": "SAP Integration Suite",
+      "notes": "Methodology reference for classifying integration needs and selecting an approach; it does not validate any proposed customer landscape. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    },
+    {
+      "id": "SRC-SAB-INTEGRATION-CAPABILITIES",
+      "publisher": "SAP",
+      "source_type": "official_help",
+      "title": "SAP Integration Suite Capabilities",
+      "url": "https://help.sap.com/docs/integration-suite/sap-integration-suite/capabilities?locale=en-US",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "release_scope": "SAP Integration Suite",
+      "notes": "Capability overview used to identify implementation candidates. Scope, licensing and supported APIs still require confirmation. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    },
+    {
+      "id": "SRC-SAB-AZURE-PATTERNS",
+      "publisher": "Microsoft",
+      "source_type": "official_documentation",
+      "title": "Azure Cloud Design Patterns",
+      "url": "https://learn.microsoft.com/azure/architecture/patterns",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "notes": "Pattern definitions support the reusable reasoning catalog. They do not establish SAP product support or fit in an uninspected landscape. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    },
+    {
+      "id": "SRC-SAB-QUEUE-LEVELING",
+      "publisher": "Microsoft",
+      "source_type": "official_documentation",
+      "title": "Queue-Based Load Leveling Pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "notes": "Reference for buffering demand and controlling processing pressure. A queue does not remove ordering, duplicate or recovery responsibilities. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    },
+    {
+      "id": "SRC-SAB-AWS-PATTERNS",
+      "publisher": "AWS",
+      "source_type": "official_documentation",
+      "title": "AWS Cloud Design Patterns",
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/introduction.html",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "notes": "Pattern catalog used to structure implementation trade-offs; examples in the library are independent synthetic designs. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    },
+    {
+      "id": "SRC-SAB-TRANSACTIONAL-OUTBOX",
+      "publisher": "AWS",
+      "source_type": "official_documentation",
+      "title": "Transactional Outbox Pattern",
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html",
+      "accessed_at": null,
+      "status": "needs_review",
+      "access_scope": "prior_review_method_not_recorded",
+      "notes": "Reference for coupling a local state change with eventual message publication. Receiver idempotency and replay policy remain separate responsibilities. Article review: 2026-12-11; a per-source retrieval event was not recorded. No target-system validation."
+    }
+  ],
   "factual_review": {
     "status": null,
     "claim_count": null,

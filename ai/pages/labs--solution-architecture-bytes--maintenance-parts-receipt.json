@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/solution-architecture-bytes/maintenance-parts-receipt/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/maintenance-parts-receipt/",
+  "title": "EAM and ERP receiving: one delivery, two accountable records",
+  "description": "Design maintenance-parts receiving across an EAM and ERP: compare integration options, preserve receipt identity, recover uncertain postings and reconcile quantity with value.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-12",
+    "last_modified_at": "2026-12-12",
+    "evidence_review_mode": null,
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-12",
+    "last_reviewed_at": "2026-12-12",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-12"
+  },
+  "search": {
+    "intent": "How to integrate EAM physical goods receipt with ERP financial receiving without duplicates",
+    "canonical": "https://dkharlanau.github.io/labs/solution-architecture-bytes/maintenance-parts-receipt/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "sap-integration",
+    "id": "https://dkharlanau.github.io/entities/#sap-integration",
+    "name": "SAP Integration Architecture",
+    "type": "Thing",
+    "description": "APIs, IDocs, events, middleware and operational integration patterns around SAP landscapes.",
+    "same_as": []
+  },
+  "mentions": [
+    "sap-s4hana",
+    "sap-procurement",
+    "sap-inventory-management"
+  ],
+  "tags": [
+    "integration",
+    "inventory-management",
+    "procurement",
+    "reconciliation",
+    "sap-s4hana"
+  ],
+  "relationships": [
+    {
+      "type": "parent_context",
+      "title": "Solution Architecture Bytes — SAP S/4HANA design studies",
+      "url": "/labs/solution-architecture-bytes/"
+    },
+    {
+      "type": "prerequisite",
+      "title": "SAP material valuation in procurement and FI",
+      "url": "/labs/enterprise-context/procurement/material-valuation/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Offline warehouse goods receipt with SAP S/4HANA: MDK, CAP or RAP?",
+      "url": "/labs/solution-architecture-bytes/offline-goods-receipt/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Migration reconciliation: prove the load before cutover",
+      "url": "/labs/solution-architecture-bytes/migration-reconciliation/"
+    },
+    {
+      "type": "related_topic",
+      "title": "SAP solution design navigator — choose an implementation approach",
+      "url": "/labs/solution-architecture-bytes/solution-navigator/"
+    },
+    {
+      "type": "integrates_with",
+      "title": "Replicating SAP master data with DRF",
+      "url": "/labs/enterprise-context/integrations/drf/"
+    }
+  ],
+  "sources": [
+    {
+      "id": "SRC-SAB-TCAT-ERP-ADDENDUM",
+      "publisher": "Tompkins Consolidated Area Transit",
+      "source_type": "public_rfp",
+      "title": "TCAT RFP 2026-08 Addendum No. 2",
+      "url": "https://tcatbus.com/wp-content/uploads/TCAT_RFP_2026-08_Addendum_No_2.pdf",
+      "accessed_at": "2026-12-12",
+      "status": "source_verified",
+      "access_scope": "original_pdf_text_and_relevant_pages",
+      "verified_at": "2026-12-12",
+      "notes": "Issued 2026-11-16. Original migration acceptance and Data Migration Questions 1-3 and 9-12 were inspected on 2026-12-11: an approved archive may hold suitable history, but historical financial statements must be available in the new ERP and the buyer retains written acceptance. Full PDF accessed again on 2026-12-12 for IT and Systems Questions 6-12. Q9 covers UoM and ownership; Q10 requires EAM-authoritative physical receipt, one ERP financial outcome, a common transaction reference, retries and corrections; Q11 covers physical-subledger and financial-GL reconciliation; Q12 revises required and conditional interface fields. Q7 records that complete EAM integration documentation was not yet available. Question numbers refer to the distinct named sections. These are buyer requirements, not a selected SAP design or observed implementation."
+    },
+    {
+      "id": "SRC-SAB-MATERIAL-VALUATION-LEARNING",
+      "publisher": "SAP",
+      "source_type": "official_learning",
+      "title": "Analyzing Material Valuation",
+      "url": "https://learning.sap.com/courses/business-processes-in-sap-s-4hana-sourcing-procurement/analyzing-material-valuation",
+      "accessed_at": "2026-12-12",
+      "status": "source_verified",
+      "access_scope": "opened_full_page",
+      "verified_at": "2026-12-12",
+      "notes": "Full SAP Learning page read on 2026-12-12. Supports material-document identity, valuation-dependent accounting documents, and correction by cancellation and reposting. It does not establish the exact API or configuration for an external EAM integration. Source inspection is scoped to those process concepts; no SAP transaction was executed."
+    },
+    {
+      "id": "SRC-SAB-IDEMPOTENT-CALL-PINNED",
+      "publisher": "SAP",
+      "source_type": "official_help",
+      "title": "Define Idempotent Process Call",
+      "url": "https://github.com/SAP-docs/btp-integration-suite/blob/1fbd3852497c031e8687478434b9491384e55361/docs/ci/Development/define-idempotent-process-call-84c85d7.md",
+      "accessed_at": "2026-12-12",
+      "status": "source_verified",
+      "access_scope": "opened_full_official_source",
+      "verified_at": "2026-12-12",
+      "release_scope": "SAP Cloud Integration; pinned documentation revision",
+      "notes": "Full official SAP documentation read through the pinned GitHub source on 2026-12-12; blob ebae883853bc63f8ff9d1d3740f399d32a813df3. Supports ambiguity after a late acknowledgement or timeout, default 90-day ID retention, uniqueness scoped to a process-call step instance, and loss of that step history when the step is replaced. The Help portal returned an empty shell. The official GitHub text was read in full; the integration behavior was not executed in a tenant."
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

@@ -9,7 +9,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-11
+last_modified_at: 2026-12-12
 last_reviewed: 2026-12-11
 review_method: "Agent editorial review of reader routes, case evidence labels and proposed practice backlog; no production experience claimed."
 search_intent: "SAP S/4HANA solution architecture case studies and practical implementation examples"
@@ -70,6 +70,13 @@ semantic_links:
   - type: "deep_dive"
     title: "SAP solution design navigator — choose an implementation approach"
     url: "/labs/solution-architecture-bytes/solution-navigator/"
+source_links:
+  - title: "ABAP RESTful Application Programming Model"
+    url: "https://help.sap.com/docs/abap-cloud/abap-rap/abap-restful-application-programming-model?source=redirect"
+  - title: "SAP Cloud Application Programming Model"
+    url: "https://cap.cloud.sap/docs/"
+  - title: "SAP Mobile Services Offline OData Overview"
+    url: "https://help.sap.com/doc/f53c64b93e5140918d676b927a3cd65b/Cloud/en-US/docs-en/guides/features/offline/overview.html"
 # ai-discovery-managed:end
 ---
 # Solution Architecture Bytes
@@ -88,6 +95,7 @@ My starting point is SAP S/4HANA, logistics and master data. Each study connects
 <li><a href="/labs/solution-architecture-bytes/patterns/"><strong>Understand how an approach works</strong><small>Compare 20 reusable patterns: when they fit, how to implement them, their benefits and the problems they introduce.</small></a></li>
 <li><a href="/labs/solution-architecture-bytes/business-requests/"><strong>Study a request someone actually raised</strong><small>Follow public business questions to their source. Keep the reported need separate from our proposed design.</small></a></li>
 <li><a href="/labs/solution-architecture-bytes/market-demand/"><strong>See what organizations are asking for</strong><small>Inspect procurement requirements and published project stories, including their dates, limitations and unresolved questions.</small></a></li>
+<li><a href="/labs/solution-architecture-bytes/updates/"><strong>Follow changes or challenge a case</strong><small>Inspect case revisions, product and evidence boundaries, the next review questions, and public comments or corrections.</small></a></li>
 </ul>
 
 For an unfamiliar request, start with one close task, then use the navigator to write your own constraints. A similar pattern is a starting hypothesis. Check what changes in your release, data and process before reusing the solution.
@@ -95,6 +103,8 @@ For an unfamiliar request, start with one close task, then use the navigator to 
 ## Choose a case by the decision it teaches
 
 <ul class="research-route-list research-route-list--directory" role="list">
+<li><a href="/labs/solution-architecture-bytes/maintenance-parts-receipt/"><strong>The EAM accepted the parts. Did the ERP record the receipt?</strong><small>Use a public procurement requirement to design shared receipt identity, quantity and value reconciliation, and recovery after an uncertain posting. Includes a worked synthetic trace; target interfaces remain untested.</small></a></li>
+<li><a href="/labs/solution-architecture-bytes/lean-returns-import/"><strong>The import app exists. Does it create the right return?</strong><small>Working study: compare standard import, OData V2, OData V4 and A2A for CBRE. Separate a documented feature from a complete payload, authorization and recovery proof.</small></a></li>
 <li><a href="/labs/solution-architecture-bytes/credit-capacity/"><strong>Two sales channels see the same available credit</strong><small>Working study: trace the FSCM controls, compare provisional and binding orders, and run a seven-test synthetic experiment on a shared limit.</small></a></li>
 <li><a href="/labs/solution-architecture-bytes/migration-reconciliation/"><strong>The load finished. Can we trust the data?</strong><small>Compare reconciliation approaches, exception ownership and release evidence. Public procurement requirements inform the design; synthetic practice separates equal row counts from correct business content.</small></a></li>
 <li><a href="/labs/solution-architecture-bytes/offline-goods-receipt/"><strong>A receipt was posted, but the device lost the response</strong><small>Compare warehouse standards, Fiori/RAP, MDK/CAP and an external mobile stack. A local Python/SQLite experiment accompanies the design; SAP and device behavior remain untested.</small></a></li>

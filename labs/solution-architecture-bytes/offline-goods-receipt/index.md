@@ -3,13 +3,31 @@ layout: default
 title: "Offline warehouse goods receipt with SAP S/4HANA: MDK, CAP or RAP?"
 description: "Design offline goods receipt for SAP S/4HANA: compare MDK, CAP, RAP and standard IM/EWM, with recovery risks, security and effort estimates."
 permalink: /labs/solution-architecture-bytes/offline-goods-receipt/
+case_id: SAB-001
+case_revision: 1
+solution_scope:
+  product: SAP S/4HANA goods receipt, EWM and mobile extension options
+  release: Public Edition 2608; S/4HANA 2025 FPS01/FPS02 references; mobile versions require selection.
+  boundary: The local model does not establish an MDK, CAP, RAP, SAP API or physical-device result.
+solution_evidence:
+  sources: SAP product documentation reviewed; architecture and effort remain illustrative.
+  local_check: Eight synthetic Python/SQLite checks recorded in the article.
+  target_system: No SAP tenant, mobile deployment or physical device tested.
+case_next_check: Can the selected posting contract recover a lost response without creating a second material document?
+case_history:
+- revision: 1
+  date: '2026-12-12'
+  change_type: baseline
+  summary: Recorded the lost-response and duplicate-receipt study.
+  reason: Keep future API and mobile evidence distinguishable from the existing synthetic model.
+  source_commit: a716bb5e5cebf7967a4293ea4fbc58ae6a7bf183
 author: "Dzmitryi Kharlanau"
 content_model: architecture
 status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-11
+last_modified_at: 2026-12-12
 last_reviewed: 2026-12-11
 review_method: "Agent source and editorial review of SAP Mobile Services, MDK, CAP, RAP, Material Document API and EWM documentation. Architecture and estimates are illustrative; no SAP or physical-device test claimed."
 search_intent: "SAP S/4HANA offline warehouse barcode scanning goods receipt app architecture and implementation"
@@ -56,6 +74,31 @@ semantic_links:
   - type: "same_domain"
     title: "Batch master data in SAP S/4HANA"
     url: "/labs/enterprise-context/master-data/batch-master/"
+source_links:
+  - title: "SAP Mobile Services Offline OData Overview"
+    url: "https://help.sap.com/doc/f53c64b93e5140918d676b927a3cd65b/Cloud/en-US/docs-en/guides/features/offline/overview.html"
+  - title: "MDK Offline Initialization and Synchronization"
+    url: "https://help.sap.com/doc/f53c64b93e5140918d676b927a3cd65b/Cloud/en-US/docs-en/guides/features/offline/mdk/initialization-and-sync.html"
+  - title: "MDK Offline Error Handling"
+    url: "https://help.sap.com/doc/f53c64b93e5140918d676b927a3cd65b/Cloud/en-US/docs-en/guides/features/offline/mdk/error-handling.html"
+  - title: "MDK OpenBarcodeScanner Action"
+    url: "https://help.sap.com/doc/3642933ef2e1478fb1578ef2acba4ae9/Latest/en-US/reference/schemadoc/Action/OpenBarcodeScanner.schema.html"
+  - title: "Material Document API Operations"
+    url: "https://help.sap.com/docs/SAP_S4HANA_CLOUD/3f57e7df4a114edabffe8b2d581a59ed/1aef4e402acd4c8b8ec2ea2bfda7715b.html"
+  - title: "Create Material Documents"
+    url: "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/eb2a39dd0c124fed8252f684002d55e1/8bb0d08295044ee3af444b4f2a6e4457.html"
+  - title: "EWM RF Receipt of Handling Units"
+    url: "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/9832125c23154a179bfa1784cdc9577a%20/466c454573cc4c9b8b675d568a12677e.html?locale=en-US&state=PRODUCTION&version=2025.002"
+  - title: "ABAP RESTful Application Programming Model"
+    url: "https://help.sap.com/docs/abap-cloud/abap-rap/abap-restful-application-programming-model?source=redirect"
+  - title: "CAP Outbound Authentication"
+    url: "https://cap.cloud.sap/docs/guides/security/remote-authentication"
+  - title: "Configure Principal Propagation"
+    url: "https://help.sap.com/docs/SAP_CMH/7fed87e523cd47e195510bf124a2f532/9eb1edf91805441fa772ddcc69eefac5.html?locale=en-US"
+  - title: "Offline and Background Operation for Progressive Web Apps"
+    url: "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Offline_and_background_operation"
+  - title: "Progressive Web App Local Data Storage"
+    url: "https://learn.microsoft.com/en-us/microsoft-edge/progressive-web-apps/how-to/offline"
 # ai-discovery-managed:end
 ---
 # Offline warehouse goods receipt with SAP S/4HANA
@@ -303,3 +346,5 @@ Primary references checked on 2026-12-11. Product, release and configuration dif
 - [SAP development architecture](/labs/enterprise-context/development/)
 - [SAP integration operations](/labs/enterprise-context/integration-operations/)
 - [Decision Design](/ddd/)
+
+{% include solution-case-record.html %}

@@ -3,13 +3,31 @@ layout: default
 title: "Transport demand integration: SAP S/4HANA and external TMS"
 description: "Design clean-core transport demand consolidation with SAP TM, BTP or an external integration platform; compare batching, events and recovery."
 permalink: /labs/solution-architecture-bytes/transport-demand-integration/
+case_id: SAB-005
+case_revision: 1
+solution_scope:
+  product: SAP S/4HANA transportation demand and an external TMS
+  release: Public Edition integration scope; Private Edition/on-premise 2025 FPS02 API reference.
+  boundary: A vendor project report informs the problem; the proposed contract is an independent, untested design.
+solution_evidence:
+  sources: SAP customer story and official TM integration documentation reviewed.
+  local_check: Synthetic fixture and reconciliation test proposed, not executed.
+  target_system: No SAP/TMS contract, delivery flow or load test performed.
+case_next_check: Can the supported contract express corrections and cancellations while keeping demand totals reconcilable?
+case_history:
+- revision: 1
+  date: '2026-12-12'
+  change_type: baseline
+  summary: Recorded the external transport-demand integration options.
+  reason: Preserve the boundary between reported project needs and the proposed integration contract.
+  source_commit: a716bb5e5cebf7967a4293ea4fbc58ae6a7bf183
 author: "Dzmitryi Kharlanau"
 content_model: architecture
 status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-11
+last_modified_at: 2026-12-12
 last_reviewed: 2026-12-11
 review_method: "Agent review of SAP customer story and official TM integration documentation; proposed contract, estimate and test plan are illustrative."
 search_intent: "SAP S/4HANA external TMS integration transport demand consolidation clean core architecture"
@@ -58,6 +76,17 @@ semantic_links:
   - type: "same_domain"
     title: "SAP Development Architecture — RAP, CAP, ABAP Cloud and Clean Core"
     url: "/labs/enterprise-context/development/"
+source_links:
+  - title: "How Schneider Electric India Eliminated Manual Shipping Delays"
+    url: "https://www.sap.com/korea/blogs/how-schneider-electric-india-eliminated-manual-shipping-delays"
+  - title: "Transportation Management – Order-Based Transportation Consolidation Integration (SAP_COM_0414)"
+    url: "https://help.sap.com/docs/SAP_S4HANA_CLOUD/61e246f4b34c4e1790d8b7651c0b40a8/acd6eeec2bdc4c38880c86ad591ff134.html"
+  - title: "Transportation Management in SAP S/4HANA Cloud Public Edition"
+    url: "https://help.sap.com/docs/SAP_S4HANA_CLOUD/61e246f4b34c4e1790d8b7651c0b40a8/6486beeb38114fdc94261ef2829d5b03.html"
+  - title: "Transportation Order API"
+    url: "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/f5d3e1005efd4e86acf9a65abf428082/02b1184a9de64014aa8cd07a71680d7c.html"
+  - title: "Decoupling Using SAP Integration Suite Advanced Event Mesh"
+    url: "https://help.sap.com/docs/integration-suite/sap-integration-suite/decoupling-using-sap-integration-suite-advanced-event-mesh?version=CLOUD"
 # ai-discovery-managed:end
 ---
 # From sales orders to transport demand: where should consolidation live?
@@ -190,3 +219,5 @@ These are planning assumptions for a limited custom pilot, not the effort of the
 Source review: 11 December 2026. Confirm target-specific contracts before applying the proposed design.
 
 [Market demand](/labs/solution-architecture-bytes/market-demand/) · [Task catalog](/labs/solution-architecture-bytes/tasks/) · [Patterns](/labs/solution-architecture-bytes/patterns/)
+
+{% include solution-case-record.html %}

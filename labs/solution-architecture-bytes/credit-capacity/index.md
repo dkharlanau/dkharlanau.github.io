@@ -3,13 +3,31 @@ layout: default
 title: "SAP credit management: who owns the available credit?"
 description: "Design credit control across SAP and sales channels, trace FSCM settings and exposure, and test why two valid checks can exceed one limit."
 permalink: /labs/solution-architecture-bytes/credit-capacity/
+case_id: SAB-007
+case_revision: 1
+solution_scope:
+  product: SAP Credit Management and credit decisions across sales channels
+  release: Private Edition/on-premise 2025 and Public Edition 2608 documentation.
+  boundary: The sequential local model is not a distributed reservation service or an SAP concurrency result.
+solution_evidence:
+  sources: Indexed SAP Help documentation and a reported hierarchy question reviewed.
+  local_check: Seven synthetic Python checks recorded in the working study.
+  target_system: No SAP tenant, exposure update, parallel-order or authorization test performed.
+case_next_check: Do all binding commitments reach the same credit authority under simultaneous orders and delayed exposure updates?
+case_history:
+- revision: 1
+  date: '2026-12-12'
+  change_type: baseline
+  summary: Recorded the shared-credit-capacity working study.
+  reason: Track future control and concurrency evidence without upgrading the page publication status.
+  source_commit: a716bb5e5cebf7967a4293ea4fbc58ae6a7bf183
 author: "Dzmitryi Kharlanau"
 content_model: architecture
 status: needs_verification
 verified: false
 robots: noindex,follow
 sitemap: false
-last_modified_at: 2026-12-11
+last_modified_at: 2026-12-12
 review_method: "Agent review of indexed SAP Help documentation for Private Edition 2025 and Public Edition 2608; seven local synthetic Python tests passed. Rendered site and target SAP behavior not yet verified."
 search_intent: "SAP S/4HANA credit management design and concurrent sales order credit exposure"
 career_impact: mapped
@@ -196,3 +214,5 @@ Product references reviewed through indexed SAP Help excerpts on 11 December 202
 - <span id="s9">S9</span> — [Manage Credit Accounts](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/3cb1182b4a184bdd93f8d62e3f1f0741/be5747120f22446dbaeabc02044722d3.html), [Public Edition DCD configuration](https://help.sap.com/docs/SAP_S4HANA_CLOUD/918bca53037f408f91a2295d04ac16bc/b899816c012c40c3ba6d510c02412e02.html), [Credit Check](https://help.sap.com/docs/SAP_S4HANA_CLOUD/918bca53037f408f91a2295d04ac16bc/811174d486d74c709469ef3d36f9b7bb.html).
 
 [Return to Solution Architecture Bytes](/labs/solution-architecture-bytes/) · [Prepare a decision brief](/labs/solution-architecture-bytes/solution-navigator/).
+
+{% include solution-case-record.html %}

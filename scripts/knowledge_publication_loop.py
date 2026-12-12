@@ -14,6 +14,7 @@ import importlib.util
 import json
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
 import yaml
@@ -104,6 +105,69 @@ def registry_links(names: list[str]) -> list[dict]:
     return found[:12]
 
 
+def selected_source_links(names: list[str], source_ids: list[str]) -> list[dict]:
+    """Resolve an explicit ordered selection without flattening or a display limit.
+
+    Copy complete source records so sidecars retain access and evidence boundaries.
+    Existing frontmatter/JSON-LD consumers project their title and URL as before.
+    """
+    if not isinstance(source_ids, list) or not source_ids or any(
+        not isinstance(ref, str) or not ref.strip() for ref in source_ids
+    ):
+        raise ValueError("source_ids must be a non-empty list of source ID strings")
+    if len(set(source_ids)) != len(source_ids):
+        duplicates = sorted({ref for ref in source_ids if source_ids.count(ref) > 1})
+        raise ValueError(f"Duplicate IDs in source_ids: {duplicates}")
+
+    available: dict[str, dict] = {}
+    owners: dict[str, str] = {}
+    for name in names:
+        path = registry_path(name)
+        if path is None:
+            raise ValueError(f"Unknown source registry: {name}")
+        document = load_data(path)
+        entries = document.get("sources") if isinstance(document, dict) else None
+        if not isinstance(entries, list):
+            raise ValueError(f"Source registry {name} must contain a sources list")
+        for entry in entries:
+            ref = entry.get("id") if isinstance(entry, dict) else None
+            if not isinstance(ref, str) or not ref.strip():
+                raise ValueError(f"Source registry {name} has an entry without a source ID")
+            if ref in available:
+                raise ValueError(f"Duplicate source ID {ref} in {owners[ref]} and {name}")
+            available[ref] = entry
+            owners[ref] = name
+    missing = set(source_ids).difference(available)
+    if missing:
+        raise ValueError(f"Unresolved source_ids: {sorted(missing)}")
+    selected = []
+    for ref in source_ids:
+        entry = available[ref]
+        if not isinstance(entry.get("title"), str) or not entry["title"].strip():
+            raise ValueError(f"Selected source {ref} has no title")
+        if not isinstance(entry.get("url"), str) or not entry["url"].startswith(("https://", "http://")):
+            raise ValueError(f"Selected source {ref} has no HTTP(S) URL")
+        selected.append({
+            key: value.isoformat() if isinstance(value, date) else value
+            for key, value in entry.items()
+        })
+    return selected
+
+
+def source_links_for_binding(body: str, binding: dict | None = None) -> list[dict]:
+    """Keep the legacy path unless a route opts into explicit source IDs."""
+    names = set(SOURCE_ASSIGN_RE.findall(body))
+    bound = binding if isinstance(binding, dict) else {}
+    names.update(str(item) for item in (bound.get("registries") or []))
+    if "source_ids" in bound:
+        if bound.get("source_graph"):
+            raise ValueError("A source binding cannot combine source_ids and source_graph")
+        return selected_source_links(sorted(names), bound["source_ids"])
+    if bound.get("source_graph"):
+        return graph_source_links(bound["source_graph"], sorted(names))
+    return registry_links(sorted(names))
+
+
 def graph_source_links(name: str, registries: list[str]) -> list[dict]:
     """Resolve only the primary references selected in this lesson's technical graph."""
     graph = load_yaml(SOURCES.parent / "graphs" / f"{name}.yml") or {}
@@ -150,13 +214,7 @@ def main() -> int:
 
     def extract_source_links(body: str) -> list[dict]:
         route = route_by_body.get(body)
-        names = set(SOURCE_ASSIGN_RE.findall(body))
-        bound = route_bindings.get(route, {}) if route else {}
-        if isinstance(bound, dict):
-            names.update(str(item) for item in (bound.get("registries") or []))
-            if bound.get("source_graph"):
-                return graph_source_links(bound["source_graph"], sorted(names))
-        return registry_links(sorted(names))
+        return source_links_for_binding(body, route_bindings.get(route, {}) if route else {})
 
     original_links = base.build_semantic_links
 

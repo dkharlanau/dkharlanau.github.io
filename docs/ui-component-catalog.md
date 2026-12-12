@@ -27,6 +27,7 @@ Choose from the reader task, not from visual similarity.
 | Summarize auditable hub content in a hero | hero-evidence-rail (candidate) |
 | Remember one central rule or distinction inside prose | key-idea-highlight (candidate) |
 | Share or cite the current page | site-share |
+| Inspect a solution case revision and discuss a claim | solution-case-record (candidate) |
 
 If the content does not fit, first change the information structure. Do not create
 a new component merely because a page-specific selector is easier.
@@ -260,6 +261,46 @@ and keep the same soft cobalt selection treatment on each line.
 
 Reference implementation:
 /skill-hub/architecture/capability-mapping-working-skill/
+
+## solution-case-record
+
+Purpose: expose a Solution Architecture Bytes case's identity, revision, evidence
+boundary and meaningful history, with public GitHub feedback links. This is a
+candidate semantic include, not a new visual style. It reuses native disclosures,
+normal document flow and the existing library-link-list treatment.
+
+Append `{% include solution-case-record.html %}` after the case's practical content,
+sources and related links. Its canonical input is the page frontmatter:
+
+- `case_id`: a permanent ID such as `SAB-006`, never reused for another study;
+- `case_revision`: a positive integer;
+- `solution_scope`: `product`, `release` and `boundary` text;
+- `solution_evidence`: `sources`, `local_check` and `target_system` text, including
+  explicit unknown or untested boundaries;
+- `case_next_check`: one concrete remaining evidence question;
+- `case_history`: entries in ascending revision order, each with `revision`, `date`,
+  `change_type`, `summary` and `reason`.
+
+History types are `initial`, `baseline`, `scope`, `recommendation`, `evidence` and
+`correction`. Optional `source_commit` identifies a full known 40-character commit
+SHA containing that recorded revision. A tracking baseline points to the existing
+content before tracking was added; it does not invent earlier revision numbers.
+New cases can omit a snapshot until a source commit exists. The include can use
+`site.github.build_revision` for the current entry only when available as a full SHA;
+otherwise it provides Git history without calling the mutable branch an immutable
+snapshot. When adding the next revision, pin the previous entry to its known commit.
+An optional `correction_url` points to the existing `/trust/corrections/` record;
+material corrections must not create a parallel ledger.
+
+Existing `status`, `verified`, `last_reviewed` and `review_method` keep their existing
+meaning. Case revisions neither promote publication status nor reset a review date.
+Feedback uses the repository's existing Issues capability and
+`.github/ISSUE_TEMPLATE/solution-library-feedback.yml`; there is no embedded comment
+client, live issue counter or copied issue-status registry. Keep the stable case ID
+in issue titles so case-specific search links remain useful.
+
+Reference implementation:
+/labs/solution-architecture-bytes/migration-reconciliation/#case-record-title
 
 ## atlas-provenance
 

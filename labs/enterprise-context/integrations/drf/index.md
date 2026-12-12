@@ -71,15 +71,15 @@ semantic_links:
   - type: "related_topic"
     title: "Monitoring and reprocessing SAP AIF messages"
     url: "/labs/enterprise-context/aif/"
-  - type: "related_topic"
-    title: "Business Partner in SAP S/4HANA"
-    url: "/labs/enterprise-context/business-partner/"
   - type: "integrates_with"
     title: "Integrating SAP sales with IDocs, APIs and events"
     url: "/labs/enterprise-context/sales-processes/integrations/"
   - type: "same_domain"
     title: "Selective BP replication: send only the customer block change"
     url: "/labs/solution-architecture-bytes/selective-bp-replication/"
+  - type: "related_topic"
+    title: "Business Partner in SAP S/4HANA"
+    url: "/labs/enterprise-context/business-partner/"
 # ai-discovery-managed:end
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
