@@ -119,16 +119,25 @@ def exchange(messages, command=None):
             incoming.put(None)
         threading.Thread(target=reader, daemon=True).start()
         replies = []
+        negotiated = False
+        initialized = False
         catalog_ready = False
         try:
             for msg in messages:
+                if msg["method"] == "initialize":
+                    negotiated = initialized = False
                 if msg["method"] in ("initialize", "tools/list"):
                     catalog_ready = False
+                if msg["method"] == "notifications/initialized":
+                    if not negotiated or initialized or "id" in msg:
+                        raise ValueError("Initialized notification requires successful negotiation")
                 if msg["method"] == "tools/call" and not catalog_ready:
                     raise ValueError("Tool call requires successful tool discovery")
                 proc.stdin.write(json.dumps(msg) + "\n")
                 proc.stdin.flush()
                 if "id" not in msg:
+                    if msg["method"] == "notifications/initialized":
+                        initialized = True
                     continue
                 line = incoming.get(timeout=5)
                 if line is None:
@@ -139,9 +148,26 @@ def exchange(messages, command=None):
                         or type(r["id"]) is not type(msg["id"]) or r["id"] != msg["id"]
                         or r.get("jsonrpc") != "2.0" or ("result" in r) == ("error" in r)):
                     raise ValueError("Unexpected response envelope or correlation ID")
-                if msg["method"] == "initialize" and "result" in r and r["result"]["protocolVersion"] != VERSION:
-                    raise ValueError("Unsupported server version")
+                if msg["method"] == "initialize":
+                    result = r.get("result")
+                    if not isinstance(result, dict):
+                        raise ValueError("Initialization failed or returned an invalid result")
+                    if result.get("protocolVersion") != VERSION:
+                        raise ValueError("Unsupported server version")
+                    capabilities = result.get("capabilities")
+                    info = result.get("serverInfo")
+                    # The one-tool lab requires this capability and implementation identity.
+                    if (not isinstance(capabilities, dict) or not isinstance(capabilities.get("tools"), dict)
+                            or not isinstance(info, dict)
+                            or any(not isinstance(info.get(key), str) or not info[key].strip()
+                                   for key in ("name", "version"))):
+                        raise ValueError("Initialization lacks the required capability or server info")
+                    negotiated = True
                 if msg["method"] == "tools/list" and "result" in r:
+                    # Keep the diagnostic pre-initialization requests in test_lifecycle,
+                    # but a premature success must never admit tools.
+                    if not initialized:
+                        raise ValueError("Tool discovery requires a completed initialization")
                     # This fixed one-tool lab never traverses a paginated catalog.
                     catalog = r["result"]
                     if (not isinstance(catalog, dict) or "nextCursor" in catalog
@@ -176,6 +202,63 @@ def data(reply):
 
 
 class Tests(unittest.TestCase):
+    def test_initialization_before_tool_admission(self):
+        # This peer deliberately offers a valid catalog even after a bad handshake.
+        peer = """import json, pathlib, sys
+for line in sys.stdin:
+    req = json.loads(line)
+    method = req["method"]
+    with pathlib.Path(sys.argv[2]).open("a") as log:
+        print(method, file=log)
+    if "id" not in req:
+        continue
+    if method == "initialize":
+        payload = json.loads(sys.argv[1])
+    elif method == "tools/list":
+        payload = {"result": {"tools": [json.loads(sys.argv[3])]}}
+    else:
+        payload = {"result": {}}
+    print(json.dumps({"jsonrpc": "2.0", "id": req["id"], **payload}), flush=True)
+"""
+        good = {"protocolVersion": VERSION, "capabilities": {"tools": {}},
+                "serverInfo": {"name": "fixture", "version": "1"}}
+        sequence = [initialize(), READY, request(2, "tools/list"), call(3, "100")]
+        invalid = [
+            {"error": {"code": -32602, "message": "Initialization failed"}},
+            {"result": None}, {"result": {}},
+            {"result": {**good, "protocolVersion": "1900-01-01"}},
+            {"result": {**good, "capabilities": None}},
+            {"result": {**good, "capabilities": {}}},
+            {"result": {**good, "capabilities": {"tools": True}}},
+            {"result": {**good, "serverInfo": None}},
+            {"result": {**good, "serverInfo": {"name": "fixture"}}},
+            {"result": {**good, "serverInfo": {"name": "fixture", "version": ""}}},
+        ]
+        cases = [("valid", {"result": good}, sequence, True)]
+        cases += [(f"invalid-{i}", payload, sequence, False)
+                  for i, payload in enumerate(invalid)]
+        cases += [
+            ("no-init", {"result": good}, sequence[2:], False),
+            ("no-ready", {"result": good}, sequence[:1] + sequence[2:], False),
+            ("early-ready", {"result": good}, [READY] + sequence, False),
+        ]
+        for label, payload, messages, valid in cases:
+            with self.subTest(label=label), tempfile.TemporaryDirectory() as tmp:
+                marker = Path(tmp) / "received-methods"
+                command = [sys.executable, "-c", peer, json.dumps(payload),
+                           str(marker), json.dumps(TOOL)]
+                if valid:
+                    self.assertEqual(len(exchange(messages, command)), 3)
+                    self.assertEqual(marker.read_text().splitlines(),
+                                     ["initialize", "notifications/initialized", "tools/list", "tools/call"])
+                else:
+                    with self.assertRaises(ValueError):
+                        exchange(messages, command)
+                    seen = marker.read_text().splitlines() if marker.exists() else []
+                    self.assertNotIn("tools/call", seen)
+                    if label.startswith("invalid-"):
+                        self.assertEqual(seen, ["initialize"])
+
     def test_call_requires_successful_discovery(self):
         peer = """import json, pathlib, sys
 catalogs = iter(json.loads(sys.argv[1]))
