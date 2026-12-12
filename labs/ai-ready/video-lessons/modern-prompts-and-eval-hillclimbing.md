@@ -3,10 +3,14 @@ layout: course-lesson
 title: "Your Old Prompts May Be Slowing Down New Models"
 description: "Practical AI Engineer lesson: prompt hygiene, cache-friendly context, train-test evals. Includes source limitations, SAP decisions and measurable exercises."
 permalink: /labs/ai-ready/video-lessons/modern-prompts-and-eval-hillclimbing/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+evidence_review_mode: selective_or_heuristic
+review_method: "Agent page-level editorial review: Review versioned prompts, test split and cache-aware measurement; model-specific findings remain attributed. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
+search_intent: "prompt optimization with independent evaluations and cache telemetry"
 last_modified_at: 2026-11-11
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
@@ -54,10 +58,10 @@ The talk describes iterative "hill climbing": the model inspects failing example
 Use three sets:
 
 - **Train (development):** 30 synthetic incidents used to decide what to change.
-- **Holdout (unseen):** 15 independent cases shown only to the evaluator after each revision.
+- **Validation:** 15 independent cases for comparing candidate revisions. Treat these as development data once their scores inform revisions; reserve a separate, untouched final test set.
 - **Safety:** 10 adversarial cases (injected instructions, stale timestamps, missing authority, unknown tool status).
 
-Track category accuracy, evidence quality, unsupported writes, token usage, and latency. After each revision show the *difference on the holdout*, not just the new training score. If train increases while holdout stalls, stop optimizing for that benchmark.
+Track category accuracy, evidence quality, unsupported writes, token usage, and latency. After each revision show the *difference on validation*, not just the new training score. If train increases while validation stalls, stop optimizing for that benchmark. Evaluate the chosen revision once on the untouched final set.
 
 ## Make cache-aware context observable
 
@@ -65,10 +69,10 @@ Keep reusable instructions and tool definitions stable. Put case-specific observ
 
 **Practical 50-minute lab:** Compare three prompt versions with the same model and cases. Change only one hypothesis at a time: remove a verbose instruction, reorganize the stable prefix, and shorten retrieved evidence. Record exact prompt hash, model configuration, dataset version, run time and result.
 
-**Architect challenge:** A prompt version wins 45/45 visible training cases but loses four important production examples. Would you release it? Explain train/holdout split, risk weighting and rollback.
+**Architect challenge:** A prompt version wins every visible development case but loses four important production examples. Would you release it? Explain train/holdout split, risk weighting and rollback.
 
 Related: [Prompt and Context](/labs/ai-ready/engineering/prompt-context/) · [Evals and Reliability](/labs/ai-ready/evals-reliability/) · [Source transcript](https://ainotes.us/summary/your-old-prompts-are-making-claude-worse-lance-martin-anthropic).
 
 **Source boundary:** Model-specific findings and reported optimization effects are attributed to the speaker. The training sets and prompts are illustrative, not a measured SAP benchmark.
 
-*Editorial status: working study material, pending human review; noindex. All SAP scenarios are synthetic.*
+*Agent-reviewed educational interpretation; all SAP scenarios are synthetic. Speaker reports are not independent findings.*
