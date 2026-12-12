@@ -106,3 +106,47 @@ def test_html_lab_source_is_in_inventory(tmp_path: Path):
     assert len(matching) == 1
     assert matching[0].source_path == "labs/example/index.html"
     assert matching[0].classification == "KEEP_NOINDEX"
+
+
+def test_public_course_coverage_detects_hidden_lesson_and_excludes_progress(tmp_path: Path):
+    from scripts.search_discoverability_inventory import (
+        PUBLIC_COURSE_PREFIXES, course_search_issues, public_course_records,
+    )
+
+    (tmp_path / "_config.yml").write_text("url: https://example.com\n", encoding="utf-8")
+
+    def write_page(rel, route, hidden=False):
+        path = tmp_path / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(
+            "---\n"
+            f"title: {path.stem} {route}\n"
+            "description: Course learning example.\n"
+            f"permalink: {route}\n"
+            f"status: {'draft' if hidden else 'reviewed'}\n"
+            f"verified: {'false' if hidden else 'true'}\n"
+            f"robots: {'noindex' if hidden else 'index'},follow\n"
+            f"sitemap: {'false' if hidden else 'true'}\n"
+            "---\n# Learning example\n",
+            encoding="utf-8",
+        )
+
+    for prefix in PUBLIC_COURSE_PREFIXES:
+        write_page(prefix.strip("/") + "/index.md", prefix)
+    write_page("labs/ai-ready/engineering-course/COURSE_PROGRESS.md",
+               "/labs/ai-ready/engineering-course/COURSE_PROGRESS/", hidden=True)
+    assert course_search_issues(build_records(tmp_path)) == []
+    write_page("labs/industrial-ai/hidden.md", "/labs/industrial-ai/hidden/", hidden=True)
+    records = build_records(tmp_path)
+    assert len(public_course_records(records)) == len(PUBLIC_COURSE_PREFIXES) + 1
+    assert course_search_issues(records) == [
+        "/labs/industrial-ai/hidden/: public course page not search-ready (KEEP_NOINDEX)"
+    ]
+    write_page("labs/industrial-ai/hidden.md", "/labs/industrial-ai/hidden/")
+    assert course_search_issues(build_records(tmp_path)) == []
+
+
+def test_public_course_coverage_detects_missing_hub():
+    from scripts.search_discoverability_inventory import PUBLIC_COURSE_PREFIXES, course_search_issues
+
+    assert len(course_search_issues([])) == len(PUBLIC_COURSE_PREFIXES)
