@@ -7,7 +7,7 @@ status: draft
 verified: false
 robots: noindex,follow
 sitemap: false
-last_modified_at: 2026-12-05
+last_modified_at: 2026-12-08
 hide_global_cta: true
 tags: [esp32, signal-processing, manufacturing]
 career_impact: mapped
@@ -182,9 +182,71 @@ Now imagine the factory doubles the conveyor speed. A manager asks you to increa
 
 Write a short architecture decision with the assumptions, options, measured or expected impact, and acceptance test. Distinguish a signal, observation, execution event and business confirmation.
 
+## 7. Can the station keep up with a faster conveyor?
+
+I would like to know the limits of my counter before using its results in a production report. A successful test with a slow button does not establish that it will work at the speed of a conveyor.
+
+Imagine a narrow optical sensor and a part that blocks its beam over a travel distance of 4 mm. At a constant speed of 1 m/s, the signal stays active for about 4 ms. At 2 m/s, it stays active for only 2 ms. The simple model is:
+
+`pulse width (ms) = effective travel distance (mm) / speed (m/s)`
+
+The distance is the actual length of travel during which the beam is blocked, not necessarily the full physical length of the part. This calculation neglects sensor response time, geometry and variations in speed. It gives us a starting hypothesis to test, not a sensor specification.
+
+### Predict, then measure in software
+
+In the earlier experiment, the trace was already a series of samples. Here I start with continuous-time rectangular pulses and choose when the software samples them. A 1 ms sampling period means 1,000 samples per second. The **phase** is the position of the sampling clock relative to the pulse. I vary that phase from 0 to 999 microseconds, keeping everything else fixed. The simulated receiver starts in a known inactive state.
+
+Before running, predict whether a pulse lasting 0.4 ms is always visible to a 1 ms polling loop. Then predict whether a 2.5 ms pulse always produces three consecutive active samples.
+
+Download [sampling_window.py](/labs/industrial-ai/local-lab/sampling_window.py) to the lab directory. No packages are needed; use the same Python environment as before.
+
+```sh
+python3 sampling_window.py
+```
+
+The script prints the pulse width in microseconds followed by the number of phases that report exactly one event using one and three consecutive active samples respectively. The second experiment checks whether two separate pulses remain distinct after filtering. Six unit tests run at the end.
+
+Observed reference run, Linux / Python 3.13.5, 2026-12-08:
+
+| Pulse width | Correct phases, one sample | Correct phases, three samples |
+|---|---:|---:|
+| 0.4 ms | 400 / 1,000 | 0 / 1,000 |
+| 1.5 ms | 1,000 / 1,000 | 0 / 1,000 |
+| 2.5 ms | 1,000 / 1,000 | 500 / 1,000 |
+| 3.0 ms | 1,000 / 1,000 | 1,000 / 1,000 |
+| 4.0 ms | 1,000 / 1,000 | 1,000 / 1,000 |
+
+With ideal periodic sampling and a rectangular pulse, three consecutive samples cover two intervals between their sample times. A pulse just longer than two intervals may pass the rule in some phases, but not in all. A pulse at least three full intervals long passes in all phases in this model. This does not include clock jitter or missed polling cycles.
+
+Now take two pulses, each 4 ms wide. With a three-sample filter, a 2 ms inactive gap gives the correct total of two in **zero** of the 1,000 phases. Increasing the gap to 2.5 ms gives 500 correct phases; at 3 ms all 1,000 phases report two. The first pulse is not necessarily the problem: the counter may never recognise a stable release between two real parts.
+
+All six tests passed. These are exact counts over the selected deterministic phase grid, **not measured detection probabilities** for actual production. Real phase distributions, speed variation, sampling delays and electrical noise have not been modelled. More repetitions of the same phase would not fix that gap in the experiment.
+
+### What would I change in the design?
+
+I would first request the minimum active and inactive intervals at maximum line speed, a reference count and a trace of real transitions. A sensor's stated response time and its electrical interface also matter. Verify the actual polling intervals under normal load and under the worst expected logging or communication load.
+
+- Faster polling can reveal shorter pulses, but it needs a bound on actual sampling delays.
+- Edge capture or a hardware counter can reduce dependence on a software polling loop. On the classic ESP32, the ESP-IDF 5.4 [pulse counter (PCNT) driver](https://docs.espressif.com/projects/esp-idf/en/v5.4/esp32/api-reference/peripherals/pcnt.html) provides hardware counting and a configurable short-glitch filter. That filter has clock-related constraints. It is not a guarantee of correct physical counting or product identification.
+- A different sensor, mounting position, or greater separation between parts may solve the physical ambiguity rather than increase software complexity.
+
+The existing Arduino sketch is intentionally different from this ideal model. It checks elapsed milliseconds since a sampled transition, and its loop is not guaranteed to run once per millisecond. Do not translate three samples directly into a 3 ms value for `DEBOUNCE_MS`. The board, core version and timing behaviour need their own bench test. No firmware change is included in this extension.
+
+For an actual measurement, compare indicated pulse widths with a trusted reference and record the differences across the operating range. Check repeatability at fixed conditions and vary speed separately. Calibration requires a known reference; agreement between the two counters in our software is not calibration.
+
+### A new requirement for the workshop
+
+The shift lead wants to double the line speed. Our sensor gives a 4 mm effective blocked distance, and the smallest inactive gap also corresponds to 4 mm of travel. Calculate both intervals at the new speed. Before you run the script again, predict whether the three-sample filter at 1 ms can reliably separate the parts.
+
+Change the simulated active widths and gap accordingly. Compare with a 500 microsecond sampling period, keeping the three-sample rule. Then add a short synthetic noise pulse and check whether the new design rejects it. Write an acceptance criterion that covers both missed parts and extra observations. A faster counter that counts noise is not a successful change.
+
+A design decision for the supervisor should identify the minimum tested pulse and gap, measured or assumed sampling limits, a reference count, and the conditions under which the chosen detector must be replaced. If the counts disagree, keep the production report open until the physical and execution records can be reconciled. A better sampling rule alone does not establish yield, scrap or an SAP confirmation.
+
+**Evidence boundaries:** the software experiment is tested locally; a real ESP32 build, oscilloscope trace and calibration remain open. SAP Digital Manufacturing is not connected. SAP S/4HANA Cloud Public Edition is not connected and no business transactions have been created. Neither product can reconstruct a part that was never observed solely from this counter.
+
 ## Skill gate
 
-You can move on when you can explain the state transition and the timing trade-off without reading the code; reproduce all five tests; design one additional failure test; and explain to a business user why a more aggressive filter can reduce the count. Record your own results rather than treating the reference run as your completion.
+You can move on when you can explain the state transition and the timing trade-off without reading the code; reproduce all five tests; design one additional failure test; and explain to a business user why a more aggressive filter can reduce the count. For the sampling extension, explain why a short inactive gap can merge two pulses, reproduce the six new tests, and propose a measurement that would establish a safe operating speed. Record your own results rather than treating the reference run as your completion.
 
 Take the next case, [Which order owns the last part?](/labs/industrial-ai/order-handover/). You have four observations and two production orders. Decide what the supervisor can report before the shift ends.
 
