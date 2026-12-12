@@ -292,14 +292,13 @@
   }
 
   form.addEventListener('input', () => render());
-  form.addEventListener('change', () => render());
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     render();
   });
 
   byId('ddd-copy-json')?.addEventListener('click', async () => {
-    render();
+    render(false);
     try {
       await navigator.clipboard.writeText(output.textContent || '');
       status.textContent = 'JSON copied to clipboard';
