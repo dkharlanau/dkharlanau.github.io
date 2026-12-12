@@ -66,6 +66,10 @@ verified: true
   <p>These pages extend the operational model into technical, repeatable diagnostic Skills. They remain noindex until they are reviewed.</p>
   <div class="topic-grid">
     <div class="topic-card">
+      <h3><a href="/skill-hub/sap-ams/sap-dunning-diagnostics-working-skill/">SAP Dunning Design and Diagnostics</a></h3>
+      <p>Translate a receivables policy into a procedure, trace missing notices, and validate the end-to-end FI-AR process.</p>
+    </div>
+    <div class="topic-card">
       <h3><a href="/skill-hub/sap-ams/fiori-app-troubleshooting-working-skill/">Fiori App Troubleshooting</a></h3>
       <p>Trace launchpad, browser, UI resources, service requests, Gateway, backend, authorization, cache, and performance evidence before choosing a fix.</p>
     </div>
