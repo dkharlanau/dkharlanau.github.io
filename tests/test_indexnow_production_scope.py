@@ -90,3 +90,42 @@ def test_release_waits_for_live_parity_and_keeps_failed_baseline(tmp_path, monke
     assert indexnow_submit.main(args) == 0
     assert sent == [url]
     assert json.loads(report.read_text())["status"] == "no_changes"
+
+
+def test_release_preview_exposes_same_batch_guard_without_submitting(tmp_path, monkeypatch):
+    import json
+    from unittest.mock import Mock
+
+    release = indexnow_submit.indexnow_release
+    root = tmp_path / "release"
+    root.mkdir()
+    context = {"state": "ready", "baseline": "accepted_manifest", "commit": "b" * 40,
+               "artifact": {}}
+    (root / "release.json").write_text(json.dumps(context))
+    urls = [f"{indexnow_submit.BASE_URL}/fixture-{i}/" for i in range(552)]
+    monkeypatch.setattr(release, "load_manifest", lambda *args: {"commit": "a" * 40, "digest": "old"})
+    monkeypatch.setattr(release, "build_manifest", lambda *args: {
+        "commit": context["commit"], "digest": "new", "generator": release.GENERATOR, "pages": {}
+    })
+    monkeypatch.setattr(release, "compare", lambda *args: {"added": urls, "changed": [], "deleted": []})
+    send = Mock(side_effect=AssertionError("No network submission"))
+    key = Mock(side_effect=AssertionError("No key lookup on preview or oversized submit"))
+    monkeypatch.setattr(indexnow_submit, "submit", send)
+    monkeypatch.setattr(indexnow_submit, "load_key", key)
+    report = tmp_path / "report.json"
+    args = ["--pages-release", str(root), "--report", str(report)]
+    for limit, fits in [(100, False), (551, False), (552, True), (10001, False)]:
+        assert indexnow_submit.main(args + ["--max-urls", str(limit)]) == 0
+        data = json.loads(report.read_text())
+        assert data["status"] == "dry_run"
+        assert data["submitted"] == []
+        assert data["candidates"] == urls
+        assert data["batch_limit"] == limit
+        assert data["within_batch_limit"] is fits
+    assert indexnow_submit.main(args + ["--submit", "--max-urls", "100"]) == 1
+    data = json.loads(report.read_text())
+    assert data["status"] == "blocked"
+    assert data["within_batch_limit"] is False
+    assert not (root / "manifest.json").exists()
+    send.assert_not_called()
+    key.assert_not_called()

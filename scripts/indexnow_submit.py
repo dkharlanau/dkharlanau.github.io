@@ -513,6 +513,8 @@ def process_release(args, site_dir, report_path):
         report["delta"] = delta
         urls = [*delta["added"], *delta["changed"], *delta["deleted"]] if delta else []
         report["candidates"] = urls
+        report["batch_limit"] = args.max_urls
+        report["within_batch_limit"] = 1 <= args.max_urls <= 10_000 and len(urls) <= args.max_urls
         if dry_run:
             if args.verify_live:
                 verified = verify_release_urls(urls, current)
@@ -521,7 +523,7 @@ def process_release(args, site_dir, report_path):
             report["status"] = "dry_run"
             return 0
 
-        if not 1 <= args.max_urls <= 10_000 or len(urls) > args.max_urls:
+        if not report["within_batch_limit"]:
             raise ValueError(f"Release contains {len(urls)} candidates outside the configured batch limit")
         if urls:
             key = load_key()
