@@ -30,6 +30,9 @@ semantic_links:
     title: "AI engineering and architecture"
     url: "/labs/ai-ready/"
   - type: "same_domain"
+    title: "AI Ready — Evals and Reliability"
+    url: "/labs/ai-ready/evals-reliability/"
+  - type: "same_domain"
     title: "A Cheap Model Can Still Run an Expensive Agent"
     url: "/labs/ai-ready/video-lessons/agent-caching-task-economics/"
   - type: "same_domain"
@@ -38,9 +41,6 @@ semantic_links:
   - type: "same_domain"
     title: "Why One Bounded Agent Can Beat Ten Specialists"
     url: "/labs/ai-ready/video-lessons/agent-harness-rebuild/"
-  - type: "same_domain"
-    title: "Your AI Agent Used a Token. Who Actually Did the Work?"
-    url: "/labs/ai-ready/video-lessons/agent-identity-delegation/"
 # ai-discovery-managed:end
 ---
 # Your PR Says Tests Passed. Show the Evidence.

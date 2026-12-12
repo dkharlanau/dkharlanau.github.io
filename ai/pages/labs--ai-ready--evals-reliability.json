@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/ai-ready/evals-reliability/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/ai-ready/evals-reliability/",
+  "title": "AI Ready — Evals and Reliability",
+  "description": "A practical guide to evaluation datasets, deterministic and model graders, retrieval evals, regression gates, revalidation, traces, latency, and cost.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-12",
+    "last_modified_at": "2026-12-12",
+    "evidence_review_mode": "selective_or_heuristic",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-12",
+    "last_reviewed_at": "2026-12-12",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-12"
+  },
+  "search": {
+    "intent": "How to evaluate AI systems with regression tests and reliable metrics",
+    "canonical": "https://dkharlanau.github.io/labs/ai-ready/evals-reliability/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "ai-architecture",
+    "id": "https://dkharlanau.github.io/entities/#ai-architecture",
+    "name": "Practical AI Architecture",
+    "type": "Thing",
+    "description": "RAG, tools, MCP, agents, evals, security and deployment patterns for practical AI systems.",
+    "same_as": []
+  },
+  "mentions": [],
+  "tags": [
+    "ai",
+    "evals",
+    "observability",
+    "reliability",
+    "testing"
+  ],
+  "relationships": [
+    {
+      "type": "diagnose_with",
+      "title": "AI Ready — Agent Architecture",
+      "url": "/labs/ai-ready/agent-architecture/"
+    },
+    {
+      "type": "related_topic",
+      "title": "AI Ready — Prompt and Context",
+      "url": "/labs/ai-ready/engineering/prompt-context/"
+    },
+    {
+      "type": "parent_context",
+      "title": "AI engineering and architecture",
+      "url": "/labs/ai-ready/"
+    },
+    {
+      "type": "same_domain",
+      "title": "AI Engineering — From First Principles to Production",
+      "url": "/labs/ai-ready/engineering-course/"
+    },
+    {
+      "type": "same_domain",
+      "title": "AI Engineering 04–06 — Connected Systems",
+      "url": "/labs/ai-ready/engineering-course/connected-systems/"
+    },
+    {
+      "type": "same_domain",
+      "title": "AI Engineering 01–03 — Foundations",
+      "url": "/labs/ai-ready/engineering-course/foundations/"
+    }
+  ],
+  "sources": [],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

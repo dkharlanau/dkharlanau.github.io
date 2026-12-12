@@ -6,6 +6,9 @@ permalink: /labs/ai-ready/engineering/prompt-context/
 status: reviewed
 verified: true
 review_method: agent_source_review
+last_reviewed: 2026-12-12
+evidence_review_mode: selective_or_heuristic
+primary_topic: ai-architecture
 robots: index,follow
 sitemap: true
 last_modified_at: 2026-12-12
@@ -14,8 +17,32 @@ career_impact: mapped
 career_skills: [ai-retrieval, ai-evaluation, ai-security]
 hide_global_cta: true
 tags: [ai, prompting, context, instructions, few-shot, context-engineering]
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "ai-architecture"
+ai_sidecar: "/ai/pages/labs--ai-ready--engineering--prompt-context.json"
+semantic_links:
+  - type: "used_by"
+    title: "AI Ready — Agent Architecture"
+    url: "/labs/ai-ready/agent-architecture/"
+  - type: "diagnose_with"
+    title: "AI Ready — Evals and Reliability"
+    url: "/labs/ai-ready/evals-reliability/"
+  - type: "parent_context"
+    title: "AI engineering and architecture"
+    url: "/labs/ai-ready/"
+  - type: "same_domain"
+    title: "Context Is Not Memory: Five Lifecycles an AI Agent Must Respect"
+    url: "/labs/ai-ready/video-lessons/context-lifecycle-engineering/"
+  - type: "same_domain"
+    title: "AI Engineering — From First Principles to Production"
+    url: "/labs/ai-ready/engineering-course/"
+  - type: "same_domain"
+    title: "AI Engineering 04–06 — Connected Systems"
+    url: "/labs/ai-ready/engineering-course/connected-systems/"
+# ai-discovery-managed:end
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol><li><a href="/labs/ai-ready/">AI Ready</a></li><li><a href="/labs/ai-ready/engineering/">Engineering</a></li><li aria-current="page">Prompt and Context</li></ol>
 </nav>
@@ -140,15 +167,11 @@ Useful metadata:
 
 **Do not use prompts for:** authorization, durable state, exact calculations, transaction safety, duplicate protection.
 
-## Practice
+## Practice: Compare three ways to select context
 
-Take one task such as “summarize a support incident”. Build three context versions:
-
-- entire incident history;
-- last five messages;
-- selected evidence with IDs and timestamps.
-
-Run the same eval questions against all three. Compare completeness, unsupported claims, latency, and cost; include an example where the oldest message contains the only relevant fact. Record the model and context-builder versions, hold back cases for a later comparison, and avoid treating a small sample as proof of general quality.
+1. Pick one task, such as “summarize a support incident”. Include a case where the oldest message contains the only relevant fact, and set aside cases for a later check.
+2. Build three inputs: the entire incident history, the last five messages, and selected evidence with IDs and timestamps.
+3. Run the same evaluation questions against all three inputs. Record the model and context-builder versions, then compare completeness, unsupported claims, latency, and cost. Treat a small sample as evidence about those cases, not as proof of general quality.
 
 ## Sources and scope
 
