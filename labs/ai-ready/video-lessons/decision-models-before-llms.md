@@ -3,10 +3,14 @@ layout: course-lesson
 title: "Not Every Agent Decision Needs a Language Model"
 description: "A practical route from rules to classifiers to LLMs, inspired by recursive decision models, with an SAP exception-routing exercise."
 permalink: /labs/ai-ready/video-lessons/decision-models-before-llms/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+evidence_review_mode: selective_or_heuristic
+review_method: "Agent page-level editorial review: Review deterministic routing, calibrated classifiers, abstention and authorization separation; RDM remains speaker research. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
+search_intent: "when to use rules classifiers or LLMs in enterprise agents"
 last_modified_at: 2026-11-11
 hide_global_cta: true
 tags: [ai, decision-models, classifiers, routing, cost, latency, sap, video-learning]
@@ -108,4 +112,4 @@ The best first implementation may be a **boring workflow with one carefully plac
 
 **Related:** [System Boundaries](/labs/ai-ready/system-boundaries/) · [Agent Architecture](/labs/ai-ready/agent-architecture/) · [Evals and Reliability](/labs/ai-ready/evals-reliability/).
 
-*Evidence boundary: RDM is the speaker's research and architectural proposal. The SAP routing design is illustrative, not a reported production result. Human review is pending.*
+*Evidence boundary: RDM is the speaker's research and architectural proposal. The SAP routing design is illustrative, not a reported production result. The educational design was agent-reviewed; the recording was not independently rechecked.*
