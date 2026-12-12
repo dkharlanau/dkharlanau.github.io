@@ -16,7 +16,9 @@ on:
       - 'atlas/**'
       - 'datasets/incident-lab/**'
       - 'labs/ai-ready/**'
+      - 'labs/industrial-ai/**'
       - 'labs/solution-architecture-bytes/**'
+      - 'skill-hub/sap-architecture-course/**'
       - 'legal/**'
       - 'llms-full.txt'
       - 'labs/enterprise-context/organizational-structure/**'
@@ -48,6 +50,25 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Check Leadership Toolkit print inputs
+        id: print
+        shell: bash
+        run: |
+          set -euo pipefail
+          pdf=assets/downloads/sap-lead-leadership-toolkit-print.pdf
+          previous=$(git log -1 --format=%H -- "$pdf")
+          generate=true
+          # Compare with the last published PDF, including missed or failed builds.
+          if [[ "$GITHUB_EVENT_NAME" != workflow_dispatch && -n "$previous" && -s "$pdf" ]] &&
+             [[ "$(head -c 5 "$pdf")" == '%PDF-' && $(wc -c < "$pdf") -gt 25000 ]] &&
+             git diff --quiet "$previous" HEAD -- labs/assessment/leadership-toolkit/ scripts/generate_leadership_print_pdf.py; then
+            generate=false
+          fi
+          echo "generate=$generate" >> "$GITHUB_OUTPUT"
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -55,12 +76,14 @@ jobs:
           python-version: '3.12'
 
       - name: Install PDF rendering dependencies
+        if: steps.print.outputs.generate == 'true'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y fonts-lato fonts-noto-core
           python -m pip install "weasyprint==68.0" "beautifulsoup4>=4.12,<5"
 
       - name: Generate the Leadership Toolkit PDF
+        if: steps.print.outputs.generate == 'true'
         run: |
           python scripts/generate_leadership_print_pdf.py \
             --source labs/assessment/leadership-toolkit/index.md \
@@ -74,6 +97,7 @@ jobs:
           PY
 
       - name: Persist generated leadership PDF
+        if: steps.print.outputs.generate == 'true'
         run: |
           if ! git diff --quiet -- assets/downloads/sap-lead-leadership-toolkit-print.pdf; then
             git config user.name "github-actions[bot]"
