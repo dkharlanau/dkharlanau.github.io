@@ -3,6 +3,7 @@ layout: course-lesson
 title: "Your Self-Hosted LLM Must Learn to Say No"
 description: "Practical AI inference admission control: KV cache, overload, deferral, goodput and task priorities, with a synthetic SAP AMS workload."
 permalink: /labs/ai-ready/video-lessons/llm-admission-control/
+study_course: videos
 status: reviewed
 verified: true
 robots: index,follow
@@ -16,8 +17,32 @@ hide_global_cta: true
 tags: [ai, inference, admission-control, kv-cache, latency, cost, gpu, sap, video-learning]
 career_impact: mapped
 career_skills: [ai-business-value, ai-evaluation, delivery-observability]
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "ai-architecture"
+ai_sidecar: "/ai/pages/labs--ai-ready--video-lessons--llm-admission-control.json"
+semantic_links:
+  - type: "same_domain"
+    title: "Not Every Agent Decision Needs a Language Model"
+    url: "/labs/ai-ready/video-lessons/decision-models-before-llms/"
+  - type: "parent_context"
+    title: "AI Engineering video lessons for SAP teams"
+    url: "/labs/ai-ready/video-lessons/"
+  - type: "same_domain"
+    title: "A Cheap Model Can Still Run an Expensive Agent"
+    url: "/labs/ai-ready/video-lessons/agent-caching-task-economics/"
+  - type: "same_domain"
+    title: "Documentation for Humans and Agents: Small, Clear, Verifiable"
+    url: "/labs/ai-ready/video-lessons/agent-first-documentation/"
+  - type: "same_domain"
+    title: "Your AI Agent Used a Token. Who Actually Did the Work?"
+    url: "/labs/ai-ready/video-lessons/agent-identity-delegation/"
+  - type: "same_domain"
+    title: "The Agent Was Fine. The Platform Failed."
+    url: "/labs/ai-ready/video-lessons/agent-platform-beyond-model-harness/"
+# ai-discovery-managed:end
 ---
-
 # Your Self-Hosted LLM Must Learn to Say No
 
 *Why letting every agent request through can destroy the performance of the tasks that matter.*

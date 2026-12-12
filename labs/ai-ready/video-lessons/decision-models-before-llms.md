@@ -3,6 +3,7 @@ layout: course-lesson
 title: "Not Every Agent Decision Needs a Language Model"
 description: "A practical route from rules to classifiers to LLMs, inspired by recursive decision models, with an SAP exception-routing exercise."
 permalink: /labs/ai-ready/video-lessons/decision-models-before-llms/
+study_course: videos
 status: reviewed
 verified: true
 robots: index,follow
@@ -16,8 +17,32 @@ hide_global_cta: true
 tags: [ai, decision-models, classifiers, routing, cost, latency, sap, video-learning]
 career_impact: mapped
 career_skills: [ai-business-value, ai-evaluation, ai-agents-mcp]
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "ai-architecture"
+ai_sidecar: "/ai/pages/labs--ai-ready--video-lessons--decision-models-before-llms.json"
+semantic_links:
+  - type: "same_domain"
+    title: "Your Self-Hosted LLM Must Learn to Say No"
+    url: "/labs/ai-ready/video-lessons/llm-admission-control/"
+  - type: "parent_context"
+    title: "AI Engineering video lessons for SAP teams"
+    url: "/labs/ai-ready/video-lessons/"
+  - type: "same_domain"
+    title: "A Cheap Model Can Still Run an Expensive Agent"
+    url: "/labs/ai-ready/video-lessons/agent-caching-task-economics/"
+  - type: "same_domain"
+    title: "Documentation for Humans and Agents: Small, Clear, Verifiable"
+    url: "/labs/ai-ready/video-lessons/agent-first-documentation/"
+  - type: "same_domain"
+    title: "Your AI Agent Used a Token. Who Actually Did the Work?"
+    url: "/labs/ai-ready/video-lessons/agent-identity-delegation/"
+  - type: "same_domain"
+    title: "The Agent Was Fine. The Platform Failed."
+    url: "/labs/ai-ready/video-lessons/agent-platform-beyond-model-harness/"
+# ai-discovery-managed:end
 ---
-
 # Not Every Agent Decision Needs a Language Model
 
 **The decision problem:** Calling a large model for exact checks adds expense and uncertainty without improving correctness. Use code for known rules and reserve generation for ambiguous work.

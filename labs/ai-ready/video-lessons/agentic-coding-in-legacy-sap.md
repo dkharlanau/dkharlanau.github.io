@@ -16,8 +16,32 @@ hide_global_cta: true
 tags: [ai, coding-agents, legacy-code, refactoring, sap, testing]
 career_impact: mapped
 career_skills: [delivery-testing, delivery-cicd, integration-development]
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "ai-architecture"
+ai_sidecar: "/ai/pages/labs--ai-ready--video-lessons--agentic-coding-in-legacy-sap.json"
+semantic_links:
+  - type: "parent_context"
+    title: "AI Engineering video lessons for SAP teams"
+    url: "/labs/ai-ready/video-lessons/"
+  - type: "parent_context"
+    title: "AI engineering and architecture"
+    url: "/labs/ai-ready/"
+  - type: "same_domain"
+    title: "A Cheap Model Can Still Run an Expensive Agent"
+    url: "/labs/ai-ready/video-lessons/agent-caching-task-economics/"
+  - type: "same_domain"
+    title: "Documentation for Humans and Agents: Small, Clear, Verifiable"
+    url: "/labs/ai-ready/video-lessons/agent-first-documentation/"
+  - type: "same_domain"
+    title: "Your AI Agent Used a Token. Who Actually Did the Work?"
+    url: "/labs/ai-ready/video-lessons/agent-identity-delegation/"
+  - type: "same_domain"
+    title: "The Agent Was Fine. The Platform Failed."
+    url: "/labs/ai-ready/video-lessons/agent-platform-beyond-model-harness/"
+# ai-discovery-managed:end
 ---
-
 [AI Ready](/labs/ai-ready/) / [Video Lessons](/labs/ai-ready/video-lessons/)
 
 # AI Coding in Legacy Systems: Small Changes, Strong Evidence

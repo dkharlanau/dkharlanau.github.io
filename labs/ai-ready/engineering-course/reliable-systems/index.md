@@ -9,7 +9,8 @@ robots: index,follow
 sitemap: true
 last_reviewed: 2026-12-10
 evidence_review_mode: owner_review_and_agent_sample
-last_modified_at: 2026-12-01
+last_modified_at: 2026-12-12
+study_course: engineering
 hide_global_cta: true
 tags: [ai, engineering, learning, agents, evals]
 career_impact: mapped
@@ -43,7 +44,20 @@ semantic_links:
 ---
 [AI Ready](/labs/ai-ready/) / [AI Engineering Course](/labs/ai-ready/engineering-course/)
 
-# Phase 3 — Reliable systems
+# AI Engineering 07–09 — Reliable Systems
+{: #phase-3--reliable-systems}
+
+## Can a cancelled job lose its cost?
+
+Run `python3 cancellation_order_eval.py` from the [offline exercise pack](/assets/downloads/ai-engineering-offline.zip). A job is cancelled. A second receipt for that job supplies usage of 30 input and 4 output tokens. An older cancellation receipt without usage arrives last. What goes into the operations report?
+
+<details>
+<summary>Reconcile the status and the usage separately</summary>
+<p>Keep <code>cancelled</code> and 34 tokens. An absent count is unknown. It cannot erase an observed count. If a second explicit total disagrees, surface the conflict instead of taking the last value or adding both readings.</p>
+<p>The fixture permutes four observations for each of four terminal states. That gives 96 orders. Two additional replays per order bring the total to 576 intermediate checks. Twenty further checks reject conflicting terminal states, usage or identity. This covers the listed observations only.</p>
+</details>
+
+**Your test.** Sketch a reducer that keeps the last receipt. Find the shortest sequence that breaks it. Then try the same reasoning on a [warehouse scanner that lost the posting response](/labs/solution-architecture-bytes/offline-goods-receipt/). Which fact would you refuse to erase? In [the production exercise](/labs/ai-ready/engineering-course/production/), apply the same test to a business finding when the model call fails.
 
 ## 7. Harness engineering — a timeout is not a rollback
 

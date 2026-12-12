@@ -1,11 +1,11 @@
 {
   "schema": "dkharlanau.site.verified_pages",
   "schema_version": "2.0",
-  "generated_at": "2026-12-11T00:00:00Z",
+  "generated_at": "2026-12-12T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 301,
+  "count": 346,
   "collections": [
     "_blog",
     "_glossary",
@@ -1563,7 +1563,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-03",
-      "last_modified_at": "2026-12-03",
+      "last_modified_at": "2026-12-12",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "sap-integration-architecture",
@@ -1585,11 +1585,11 @@
         ],
         "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
+          "/skill-hub/problem-solving-operations/delta-cutoff-control-working-skill/",
+          "/skill-hub/problem-solving-operations/data-reconciliation-working-skill/",
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-atp-is-not-inventory/",
-          "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
+          "/atlas/concepts/sap-transformation-recovery-framework/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -2541,7 +2541,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-07-25",
-      "last_modified_at": "2026-11-17",
+      "last_modified_at": "2026-12-12",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "concepts",
@@ -2773,7 +2773,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-07-25",
-      "last_modified_at": "2026-11-17",
+      "last_modified_at": "2026-12-12",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "concepts",
@@ -3158,7 +3158,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-06-13",
-      "last_modified_at": "2026-12-03",
+      "last_modified_at": "2026-12-12",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "master-data",
@@ -5217,13 +5217,13 @@
     {
       "url": "https://dkharlanau.github.io/labs/ai-ready/engineering-course/",
       "title": "AI Engineering — From First Principles to Production",
-      "description": "A twelve-week practical course: model inference, application code, evaluation, retrieval, MCP, agents, harnesses and enterprise AI.",
+      "description": "Build a read-only ERP migration assistant in Python. Test retrieval, MCP, agent recovery and release decisions in a twelve-week AI engineering course.",
       "type": "labs",
       "section": "ai-ready",
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-10",
-      "last_modified_at": "2026-12-01",
+      "last_modified_at": "2026-12-12",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "ai",
@@ -5242,7 +5242,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-10",
-      "last_modified_at": "2026-12-01",
+      "last_modified_at": "2026-12-12",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "ai",
@@ -5261,7 +5261,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-10",
-      "last_modified_at": "2026-12-02",
+      "last_modified_at": "2026-12-12",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "ai",
@@ -5280,7 +5280,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-10",
-      "last_modified_at": "2026-12-01",
+      "last_modified_at": "2026-12-12",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "ai",
@@ -5299,7 +5299,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-10",
-      "last_modified_at": "2026-12-01",
+      "last_modified_at": "2026-12-12",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "ai",
@@ -5307,6 +5307,568 @@
         "learning",
         "agents",
         "evals"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/",
+      "title": "AI Engineering video lessons for SAP teams",
+      "description": "22 practical AI Engineer lessons on agent architecture, AI tools, data, RAG, graph engineering, cost, evaluation and SAP operations.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai",
+        "video-learning",
+        "agents",
+        "sap",
+        "architecture",
+        "security",
+        "evaluation",
+        "tools"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/agent-caching-task-economics/",
+      "title": "A Cheap Model Can Still Run an Expensive Agent",
+      "description": "Practical AI Engineer lesson: prompt caching, model selection, task economics. Includes source limitations, SAP decisions and measurable exercises.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai",
+        "video-learning",
+        "architecture",
+        "sap",
+        "evaluation"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/agent-first-documentation/",
+      "title": "Documentation for Humans and Agents: Small, Clear, Verifiable",
+      "description": "How to write documentation for humans and AI agents from one source, with clear evidence, compact structure and measured retrieval tests.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-11-11",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai",
+        "video-learning",
+        "architecture",
+        "sap",
+        "evaluation"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/agent-harness-rebuild/",
+      "title": "Why One Bounded Agent Can Beat Ten Specialists",
+      "description": "Lessons from Arize's production AI agent: why plans, memory, completion gates and regression tests matter more than agent count.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-11-11",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai",
+        "agents",
+        "harness",
+        "memory",
+        "evaluation",
+        "architecture",
+        "video-learning"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/agent-identity-delegation/",
+      "title": "Your AI Agent Used a Token. Who Actually Did the Work?",
+      "description": "Agent identity and delegated access explained through a synthetic SAP integration incident: requester, runtime identity, authorization and audit.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai",
+        "authorization",
+        "oauth",
+        "identity",
+        "integration",
+        "sap",
+        "video-learning"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/agent-platform-beyond-model-harness/",
+      "title": "The Agent Was Fine. The Platform Failed.",
+      "description": "How to build reliable agent platforms with sandboxes, durable state, scheduling, tenancy and recovery for enterprise work.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai",
+        "video-learning",
+        "architecture",
+        "sap",
+        "evaluation"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/agent-skills-supply-chain/",
+      "title": "A Skill File Is Not a Security Review",
+      "description": "How to assess agent skills as software dependencies: transitive code, network behavior, sandboxes and runtime evidence.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-11-11",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai",
+        "skills",
+        "supply-chain",
+        "security",
+        "prompt-injection",
+        "sandbox",
+        "video-learning"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/agentic-coding-in-legacy-sap/",
+      "title": "AI Coding in Legacy Systems: Small Changes, Strong Evidence",
+      "description": "A practical approach to agentic coding in mature SAP-adjacent repositories, inspired by AI Native DevCon's legacy-code and deterministic-agent sessions.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-11-11",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai",
+        "coding-agents",
+        "legacy-code",
+        "refactoring",
+        "sap",
+        "testing"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/agentic-sdlc-governance/",
+      "title": "From AI Coding to an Agentic SDLC: Who Owns the Release?",
+      "description": "A practical architecture and leadership lesson on scaling coding agents through specifications, evidence, controls and delivery ownership.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-11-11",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai",
+        "sdlc",
+        "software-factory",
+        "governance",
+        "release",
+        "leadership"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/ai-engineering-skills-refresh/",
+      "title": "AI Engineering Skills to Practise and Retest",
+      "description": "An AI Engineer reading pass with hands-on SAP exercises, evidence to keep, and a method for retesting agent skills after a model change.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai",
+        "video-learning",
+        "agent-skills",
+        "evaluation",
+        "sap"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/ai-oncall-sap-ams/",
+      "title": "Give Your On-Call an AI Teammate, Not a Production Password",
+      "description": "A practical SAP AMS autonomy ladder inspired by Meta's on-call AI design: investigate, propose and execute only narrow low-risk tasks.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-11-17",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai",
+        "operations",
+        "sap",
+        "ams",
+        "incident",
+        "autonomy",
+        "evaluation",
+        "video-learning"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/context-lifecycle-engineering/",
+      "title": "Context Is Not Memory: Five Lifecycles an AI Agent Must Respect",
+      "description": "An applied lesson on context lifecycle engineering, evidence freshness and SAP process ownership, grounded in the AI Native DevCon November 2026 agenda.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-11-11",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai",
+        "context-engineering",
+        "memory",
+        "rag",
+        "sap",
+        "architecture"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/decision-models-before-llms/",
+      "title": "Not Every Agent Decision Needs a Language Model",
+      "description": "A practical route from rules to classifiers to LLMs, inspired by recursive decision models, with an SAP exception-routing exercise.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-11-11",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai",
+        "decision-models",
+        "classifiers",
+        "routing",
+        "cost",
+        "latency",
+        "sap",
+        "video-learning"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/evaluating-answers-with-no-ground-truth/",
+      "title": "How Do You Evaluate an AI Answer with No Single Right Answer?",
+      "description": "Practical AI Engineer lesson: human calibration, LLM judges, confidence intervals. Includes source limitations, SAP decisions and measurable exercises.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-11-11",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai",
+        "video-learning",
+        "architecture",
+        "sap",
+        "evaluation"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/evidence-backed-ai-prs/",
+      "title": "Your PR Says Tests Passed. Show the Evidence.",
+      "description": "How to keep AI-generated pull requests reviewable: source provenance, exact commit tested, trace evidence and falsifiable claims.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-11-17",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai",
+        "pull-requests",
+        "github",
+        "testing",
+        "evidence",
+        "provenance",
+        "video-learning"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/evidence-for-every-data-cell/",
+      "title": "One Changed Cell, One Defensible Decision",
+      "description": "Practical AI Engineer lesson on data quality, evidence per change, audit, human approval. Source-based insights, SAP decisions and an exercise.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai",
+        "video-learning",
+        "architecture",
+        "sap",
+        "evaluation"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/graph-engineering-execution-context/",
+      "title": "Three Graphs Behind a Dependable Agent",
+      "description": "Three graphs for predictable agents: execution, context and procedure, with a synthetic SAP exception walkthrough.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-11-11",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai",
+        "video-learning",
+        "architecture",
+        "sap",
+        "evaluation"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/graph-first-legacy-modernization/",
+      "title": "AI Can Translate Code. Can It Preserve the Whole Business Process?",
+      "description": "Practical AI Engineer lesson about legacy modernization, graph lineage, parity testing, applied to synthetic SAP decisions and reproducible evaluation.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-11-11",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai",
+        "video-learning",
+        "architecture",
+        "sap",
+        "evaluation"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/hybrid-ai-review-for-data-changes/",
+      "title": "Let Rules Prove Facts, AI Review Context, and Humans Own Risk",
+      "description": "Practical AI Engineer lesson about data PR reviews, schema, lineage, safeguards, applied to synthetic SAP decisions and reproducible evaluation.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-11-11",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai",
+        "video-learning",
+        "architecture",
+        "sap",
+        "evaluation"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/llm-admission-control/",
+      "title": "Your Self-Hosted LLM Must Learn to Say No",
+      "description": "Practical AI inference admission control: KV cache, overload, deferral, goodput and task priorities, with a synthetic SAP AMS workload.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-11-11",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai",
+        "inference",
+        "admission-control",
+        "kv-cache",
+        "latency",
+        "cost",
+        "gpu",
+        "sap",
+        "video-learning"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/modern-prompts-and-eval-hillclimbing/",
+      "title": "Your Old Prompts May Be Slowing Down New Models",
+      "description": "Practical AI Engineer lesson: prompt hygiene, cache-friendly context, train-test evals. Includes source limitations, SAP decisions and measurable exercises.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai",
+        "video-learning",
+        "architecture",
+        "sap",
+        "evaluation"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/product-intent-for-coding-agents/",
+      "title": "The Code Is Correct. Is It the Right Change?",
+      "description": "Practical AI Engineer lesson on product intent, code agents, design history, review. Source-based insights, SAP decisions and an exercise.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-11-11",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai",
+        "video-learning",
+        "architecture",
+        "sap",
+        "evaluation"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/retrieval-before-model-upgrade/",
+      "title": "Fix Retrieval Before Buying a Smarter Model",
+      "description": "Improve retrieval before upgrading models: evidence quality, multimodal search, source freshness and SAP RAG evaluation.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-11-17",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai",
+        "video-learning",
+        "architecture",
+        "sap",
+        "evaluation"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/safe-multi-agent-handoffs/",
+      "title": "Your Subagents Are a Distributed System. Act Like It.",
+      "description": "A practical introduction to partial failures, unknown outcomes, stale evidence and SAFE handoffs for multi-agent SAP operations.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-11-11",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai",
+        "agents",
+        "distributed-systems",
+        "consistency",
+        "idempotency",
+        "sap",
+        "video-learning"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/scaling-ai-beyond-the-power-user/",
+      "title": "One Consultant Gets Faster. Why Does the Team Still Work the Same?",
+      "description": "Practical AI Engineer lesson on AI adoption, standardized process, organizational outcomes. Source-based insights, SAP decisions and an exercise.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-11-11",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai",
+        "video-learning",
+        "architecture",
+        "sap",
+        "evaluation"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/self-improving-agents-eval-gates/",
+      "title": "Can an Agent Improve Itself Without Breaking Production?",
+      "description": "Practical AI Engineer lesson: GEPA, self-improvement, replay, holdout, approvals. Includes source limitations, SAP decisions and measurable exercises.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai",
+        "video-learning",
+        "architecture",
+        "sap",
+        "evaluation"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/tool-selection-playbook/",
+      "title": "AI Tool Selection: Choose One Experiment, Not Ten Frameworks",
+      "description": "A grounded field guide to 2026 AI agent engineering tools, with experiments, decision rules, SAP use cases and boundaries.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-11-22",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai",
+        "tools",
+        "technology",
+        "langgraph",
+        "phoenix",
+        "graphrag",
+        "evals",
+        "sap",
+        "video-learning"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/work-oriented-mcp-and-code-mode/",
+      "title": "Stop Exposing Every API Method as an Agent Tool",
+      "description": "Practical AI Engineer lesson on MCP design, code mode, tool composition, sandboxes. Source-based insights, SAP decisions and an exercise.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-11-11",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai",
+        "video-learning",
+        "architecture",
+        "sap",
+        "evaluation"
       ]
     },
     {
@@ -6120,6 +6682,93 @@
       ]
     },
     {
+      "url": "https://dkharlanau.github.io/labs/industrial-ai/",
+      "title": "From Sensor to Enterprise — SAP, ESP32 and the Shop Floor",
+      "description": "An independent hands-on engineering course connecting physical sensors, manufacturing processes, SAP Digital Manufacturing and industrial AI.",
+      "type": "labs",
+      "section": "industrial-ai",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "manufacturing",
+        "industrial-iot",
+        "industrial-ai",
+        "sap-digital-manufacturing"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/industrial-ai/event-replay/",
+      "title": "When a machine sends the same event twice",
+      "description": "Replay a factory station log in Python and SQLite. Recover from a lost reply, reconcile late events and explain when an SAP confirmation needs review.",
+      "type": "labs",
+      "section": "industrial-ai",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-06",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "manufacturing",
+        "idempotency",
+        "integration",
+        "sqlite"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/industrial-ai/local-lab/",
+      "title": "When a button lies — Your first virtual factory station",
+      "description": "Set up a small Python laboratory, investigate signal bounce, compare detection rules and prepare a first ESP32 station.",
+      "type": "labs",
+      "section": "industrial-ai",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-05",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "esp32",
+        "signal-processing",
+        "manufacturing"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/industrial-ai/order-handover/",
+      "title": "Which order owns the last part?",
+      "description": "Use an ESP32 observation, two production orders and a signed quality result to decide what a shift supervisor can report.",
+      "type": "labs",
+      "section": "industrial-ai",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "production-orders",
+        "sap-digital-manufacturing",
+        "manufacturing"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/industrial-ai/production-truth/",
+      "title": "Who owns the production truth? — From Sensor to Enterprise",
+      "description": "A worked manufacturing case about observations, business confirmations, duplicates and evidence, with a runnable Python exercise.",
+      "type": "labs",
+      "section": "industrial-ai",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-05",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "manufacturing",
+        "integration",
+        "reconciliation"
+      ]
+    },
+    {
       "url": "https://dkharlanau.github.io/labs/interview-readiness/",
       "title": "SAP Lead interview preparation",
       "description": "Rehearse an SAP Lead interview with questions on logistics, data and integration. Explain one project decision, then try the follow-up questions.",
@@ -6128,7 +6777,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-08-18",
-      "last_modified_at": "2026-12-03",
+      "last_modified_at": "2026-12-12",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "sap-lead-career",
@@ -6154,13 +6803,13 @@
     {
       "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/",
       "title": "Solution Architecture Bytes — SAP S/4HANA design studies",
-      "description": "Explore recurring SAP enterprise tasks, solution patterns, implementation options, trade-offs and practical architecture case studies.",
+      "description": "Study SAP S/4HANA credit limits, offline receipts, migration and integration. Compare options and test the failure that changes the design.",
       "type": "labs",
       "section": "solution-architecture-bytes",
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-11",
-      "last_modified_at": "2026-12-11",
+      "last_modified_at": "2026-12-12",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "sap-s4hana",
@@ -6179,7 +6828,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-11",
-      "last_modified_at": "2026-12-11",
+      "last_modified_at": "2026-12-12",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "sap-s4hana",
@@ -6198,13 +6847,32 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-11",
-      "last_modified_at": "2026-12-11",
+      "last_modified_at": "2026-12-12",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "enterprise-architecture",
         "business-requirements",
         "sap-s4hana",
         "solution-design"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/credit-capacity/",
+      "title": "SAP credit management: who owns the available credit?",
+      "description": "Design credit control across SAP and sales channels, trace FSCM settings and exposure, and test why two valid checks can exceed one limit.",
+      "type": "labs",
+      "section": "solution-architecture-bytes",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap-s4hana",
+        "credit-management",
+        "sales",
+        "fi-ar",
+        "solution-architecture"
       ]
     },
     {
@@ -6216,7 +6884,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-11",
-      "last_modified_at": "2026-12-11",
+      "last_modified_at": "2026-12-12",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "enterprise-architecture",
@@ -6236,7 +6904,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-11",
-      "last_modified_at": "2026-12-11",
+      "last_modified_at": "2026-12-12",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "enterprise-architecture",
@@ -6254,7 +6922,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-11",
-      "last_modified_at": "2026-12-11",
+      "last_modified_at": "2026-12-12",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "sap-s4hana",
@@ -6273,7 +6941,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-11",
-      "last_modified_at": "2026-12-11",
+      "last_modified_at": "2026-12-12",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "sap-s4hana",
@@ -6296,7 +6964,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-11",
-      "last_modified_at": "2026-12-11",
+      "last_modified_at": "2026-12-12",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "solution-architecture",
@@ -6315,7 +6983,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-11",
-      "last_modified_at": "2026-12-11",
+      "last_modified_at": "2026-12-12",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "sap-s4hana",
@@ -6335,7 +7003,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-11",
-      "last_modified_at": "2026-12-11",
+      "last_modified_at": "2026-12-12",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "enterprise-architecture",
@@ -6353,7 +7021,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-11",
-      "last_modified_at": "2026-12-11",
+      "last_modified_at": "2026-12-12",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "sap-s4hana",
@@ -6372,7 +7040,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-11",
-      "last_modified_at": "2026-12-11",
+      "last_modified_at": "2026-12-12",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "sap-s4hana",
@@ -8447,7 +9115,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "",
-      "last_modified_at": "2026-11-22",
+      "last_modified_at": "2026-12-12",
       "author": "Dzmitryi Kharlanau",
       "tags": []
     },
@@ -8734,6 +9402,136 @@
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/",
+      "title": "Problem solving and operations for SAP and integration teams",
+      "description": "Choose a working method for a missing transaction, a disputed data load or a cutover decision. Follow one customer change from extraction to release.",
+      "type": "skill-hub",
+      "section": "problem-solving-operations",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": []
+    },
+    {
+      "url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/cutover-hypercare-control-working-skill/",
+      "title": "SAP cutover checks before reopening an interface",
+      "description": "Decide when to reopen an SAP interface after a customer load. Compare a missing run with a passing one, then check the first order through hypercare.",
+      "type": "skill-hub",
+      "section": "problem-solving-operations",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-integration",
+        "expertise": [
+          "SAP integration diagnostics",
+          "AIF and IDoc monitoring",
+          "interface ownership"
+        ],
+        "problems": [
+          "recurring interface failures",
+          "unclear incident ownership",
+          "insufficient operational visibility"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/skill-hub/problem-solving-operations/delta-cutoff-control-working-skill/",
+          "/skill-hub/problem-solving-operations/data-reconciliation-working-skill/",
+          "/atlas/concepts/order-to-cash/",
+          "/atlas/concepts/sap-atp-is-not-inventory/",
+          "/atlas/concepts/sap-transformation-recovery-framework/"
+        ],
+        "cta_variant": "integration-monitoring",
+        "cta_heading": "Related SAP integration material",
+        "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/data-reconciliation-working-skill/",
+      "title": "SAP migration reconciliation when row counts match",
+      "description": "Compare customer keys, credit limits and totals in an SAP migration. Reproduce a three-row load with one missing customer and one unexpected target record.",
+      "type": "skill-hub",
+      "section": "problem-solving-operations",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [],
+      "expert_context": {
+        "enabled": true,
+        "domain": "enterprise-operations",
+        "expertise": [
+          "enterprise analysis",
+          "delivery control",
+          "AI-assisted work documentation"
+        ],
+        "problems": [
+          "unclear requirements",
+          "weak handovers",
+          "unreviewed delivery decisions"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/skill-hub/problem-solving-operations/delta-cutoff-control-working-skill/",
+          "/skill-hub/problem-solving-operations/cutover-hypercare-control-working-skill/",
+          "/skill-hub/business-analysis/acceptance-criteria-working-skill/",
+          "/skill-hub/business-analysis/assumption-constraint-mapping-working-skill/",
+          "/skill-hub/business-analysis/business-rules-discovery-working-skill/"
+        ],
+        "cta_variant": "focused-implementation",
+        "cta_heading": "Related enterprise-engineering material",
+        "cta_copy": "Related personal-lab material covers enterprise analysis, documentation, delivery controls, and AI-assisted working methods.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/delta-cutoff-control-working-skill/",
+      "title": "Why a delta load can miss a late commit",
+      "description": "Trace a row that falls between two successful delta loads. Test a timestamp watermark, handle a late commit and decide when a replay is safe.",
+      "type": "skill-hub",
+      "section": "problem-solving-operations",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-process-operations",
+        "expertise": [
+          "SAP SD/MM process diagnostics",
+          "logistics operations",
+          "document-flow analysis"
+        ],
+        "problems": [
+          "process blocks",
+          "master-data and configuration ambiguity",
+          "cross-team diagnostic delays"
+        ],
+        "service_url": "/atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/",
+        "evidence_urls": [
+          "/skill-hub/problem-solving-operations/data-reconciliation-working-skill/",
+          "/skill-hub/problem-solving-operations/cutover-hypercare-control-working-skill/",
+          "/atlas/concepts/sap-stock-exists-not-promisable/",
+          "/atlas/concepts/store-receiving-sap-retail/",
+          "/atlas/diagnostics/sap-goods-receipt-diagnostics/"
+        ],
+        "cta_variant": "diagnostic-review",
+        "cta_heading": "Related SAP process material",
+        "cta_copy": "Related personal-lab material covers SAP SD/MM diagnostics, document flow, logistics decisions, and practice scenarios.",
         "placement": "layout"
       }
     },
@@ -9280,6 +10078,253 @@
         "cta_variant": "ams-improvement",
         "cta_heading": "Related SAP operations material",
         "cta_copy": "Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/",
+      "title": "SAP Architect Field Course",
+      "description": "Work through six SAP architecture decisions on one shared credit limit. Write an interface contract, recovery plan and release decision with worked examples.",
+      "type": "skill-hub",
+      "section": "sap-architecture-course",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": []
+    },
+    {
+      "url": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/architecture-room/",
+      "title": "Would you release this SAP order portal?",
+      "description": "Write an SAP architecture decision record for an order portal. Defend a limited release and identify the evidence that would change its scope.",
+      "type": "skill-hub",
+      "section": "sap-architecture-course",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-architecture",
+        "expertise": [
+          "SAP architecture",
+          "integration boundaries",
+          "extension and transformation decisions"
+        ],
+        "problems": [
+          "fragmented architecture ownership",
+          "high change cost",
+          "unclear modernization boundaries"
+        ],
+        "service_url": "/labs/enterprise-context/integrations/",
+        "evidence_urls": [
+          "/skill-hub/sap-architecture-course/operations-security-resilience/",
+          "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
+          "/blog/do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and/",
+          "/blog/your-atp-is-not-a-stock-check-how-sap-aatp-gatp-ibp-allocation-and/",
+          "/scenarios/custom-extensions-driving-sap-change-cost/"
+        ],
+        "cta_variant": "architecture-review",
+        "cta_heading": "Related SAP architecture material",
+        "cta_copy": "Related personal-lab material covers architecture boundaries, decision trade-offs, clean-core choices, and transformation practice.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/data-and-intelligence/",
+      "title": "Which credit balance can the portal show?",
+      "description": "Build a credit balance contract for an SAP portal. Trace payer, credit segment, time and missing evidence before a dashboard or an AI assistant explains a hold.",
+      "type": "skill-hub",
+      "section": "sap-architecture-course",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-architecture",
+        "expertise": [
+          "SAP architecture",
+          "integration boundaries",
+          "extension and transformation decisions"
+        ],
+        "problems": [
+          "fragmented architecture ownership",
+          "high change cost",
+          "unclear modernization boundaries"
+        ],
+        "service_url": "/labs/enterprise-context/integrations/",
+        "evidence_urls": [
+          "/skill-hub/sap-architecture-course/integration/",
+          "/skill-hub/sap-architecture-course/extensions-and-automation/",
+          "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
+          "/blog/do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and/",
+          "/blog/your-atp-is-not-a-stock-check-how-sap-aatp-gatp-ibp-allocation-and/"
+        ],
+        "cta_variant": "architecture-review",
+        "cta_heading": "Related SAP architecture material",
+        "cta_copy": "Related personal-lab material covers architecture boundaries, decision trade-offs, clean-core choices, and transformation practice.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/extensions-and-automation/",
+      "title": "Where should an SAP extension make a decision?",
+      "description": "Decide what belongs in SAP and what belongs in a portal extension. Test a proposed credit rule against a second sales channel and a missed notification.",
+      "type": "skill-hub",
+      "section": "sap-architecture-course",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-integration",
+        "expertise": [
+          "SAP integration diagnostics",
+          "AIF and IDoc monitoring",
+          "interface ownership"
+        ],
+        "problems": [
+          "recurring interface failures",
+          "unclear incident ownership",
+          "insufficient operational visibility"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/skill-hub/sap-architecture-course/data-and-intelligence/",
+          "/skill-hub/sap-architecture-course/operations-security-resilience/",
+          "/atlas/concepts/order-to-cash/",
+          "/atlas/concepts/sap-atp-is-not-inventory/",
+          "/atlas/concepts/sap-transformation-recovery-framework/"
+        ],
+        "cta_variant": "integration-monitoring",
+        "cta_heading": "Related SAP integration material",
+        "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/integration/",
+      "title": "Can I retry an SAP order after a timeout?",
+      "description": "Design a safe retry for an SAP order whose reply was lost. Distinguish an HTTP acknowledgement, a committed order and a new credit decision.",
+      "type": "skill-hub",
+      "section": "sap-architecture-course",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-integration",
+        "expertise": [
+          "SAP integration diagnostics",
+          "AIF and IDoc monitoring",
+          "interface ownership"
+        ],
+        "problems": [
+          "recurring interface failures",
+          "unclear incident ownership",
+          "insufficient operational visibility"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/skill-hub/sap-architecture-course/system-mindset/",
+          "/skill-hub/sap-architecture-course/data-and-intelligence/",
+          "/atlas/concepts/order-to-cash/",
+          "/atlas/concepts/sap-atp-is-not-inventory/",
+          "/atlas/concepts/sap-transformation-recovery-framework/"
+        ],
+        "cta_variant": "integration-monitoring",
+        "cta_heading": "Related SAP integration material",
+        "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/operations-security-resilience/",
+      "title": "How do you recover an order without releasing it?",
+      "description": "Design an SAP order recovery runbook. Separate missing replies from credit holds, limit retry traffic and prove that support cannot accidentally approve credit.",
+      "type": "skill-hub",
+      "section": "sap-architecture-course",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-architecture",
+        "expertise": [
+          "SAP architecture",
+          "integration boundaries",
+          "extension and transformation decisions"
+        ],
+        "problems": [
+          "fragmented architecture ownership",
+          "high change cost",
+          "unclear modernization boundaries"
+        ],
+        "service_url": "/labs/enterprise-context/integrations/",
+        "evidence_urls": [
+          "/skill-hub/sap-architecture-course/extensions-and-automation/",
+          "/skill-hub/sap-architecture-course/architecture-room/",
+          "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
+          "/blog/do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and/",
+          "/blog/your-atp-is-not-a-stock-check-how-sap-aatp-gatp-ibp-allocation-and/"
+        ],
+        "cta_variant": "architecture-review",
+        "cta_heading": "Related SAP architecture material",
+        "cta_copy": "Related personal-lab material covers architecture boundaries, decision trade-offs, clean-core choices, and transformation practice.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/system-mindset/",
+      "title": "Who can promise the last EUR 30,000?",
+      "description": "Draw the boundary for an SAP credit decision. Work through two concurrent orders, a shared limit and a case where separate channel budgets are safe.",
+      "type": "skill-hub",
+      "section": "sap-architecture-course",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-architecture",
+        "expertise": [
+          "SAP architecture",
+          "integration boundaries",
+          "extension and transformation decisions"
+        ],
+        "problems": [
+          "fragmented architecture ownership",
+          "high change cost",
+          "unclear modernization boundaries"
+        ],
+        "service_url": "/labs/enterprise-context/integrations/",
+        "evidence_urls": [
+          "/skill-hub/sap-architecture-course/integration/",
+          "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
+          "/blog/do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and/",
+          "/blog/your-atp-is-not-a-stock-check-how-sap-aatp-gatp-ibp-allocation-and/",
+          "/scenarios/custom-extensions-driving-sap-change-cost/"
+        ],
+        "cta_variant": "architecture-review",
+        "cta_heading": "Related SAP architecture material",
+        "cta_copy": "Related personal-lab material covers architecture boundaries, decision trade-offs, clean-core choices, and transformation practice.",
         "placement": "layout"
       }
     },

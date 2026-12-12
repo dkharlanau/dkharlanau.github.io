@@ -16,8 +16,32 @@ hide_global_cta: true
 tags: [ai, sdlc, software-factory, governance, release, leadership]
 career_impact: mapped
 career_skills: [delivery-cicd, lead-evidence, lead-team]
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "ai-architecture"
+ai_sidecar: "/ai/pages/labs--ai-ready--video-lessons--agentic-sdlc-governance.json"
+semantic_links:
+  - type: "parent_context"
+    title: "AI engineering and architecture"
+    url: "/labs/ai-ready/"
+  - type: "parent_context"
+    title: "AI Engineering video lessons for SAP teams"
+    url: "/labs/ai-ready/video-lessons/"
+  - type: "same_domain"
+    title: "AI Engineering — From First Principles to Production"
+    url: "/labs/ai-ready/engineering-course/"
+  - type: "same_domain"
+    title: "AI Engineering 04–06 — Connected Systems"
+    url: "/labs/ai-ready/engineering-course/connected-systems/"
+  - type: "same_domain"
+    title: "AI Engineering 01–03 — Foundations"
+    url: "/labs/ai-ready/engineering-course/foundations/"
+  - type: "same_domain"
+    title: "AI Engineering 10–12 — Production and Capstone"
+    url: "/labs/ai-ready/engineering-course/production/"
+# ai-discovery-managed:end
 ---
-
 [AI Ready](/labs/ai-ready/) / [Video Lessons](/labs/ai-ready/video-lessons/)
 
 # From AI Coding to an Agentic SDLC: Who Owns the Release?

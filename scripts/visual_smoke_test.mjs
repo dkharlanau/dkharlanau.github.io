@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdir, stat, writeFile } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
 import process from 'node:process';
-import { inspectPortraitFrames } from './lib/visual_details.mjs';
+import { inspectPortraitFrames, screenshotPlan } from './lib/visual_details.mjs';
 
 const DEFAULT_ROUTES = [
   '/',
@@ -14,6 +14,7 @@ const DEFAULT_ROUTES = [
   '/atlas/ai-operations/ai-agent-for-sap-support/',
   '/knowledge/',
   '/labs/',
+  '/labs/ai-ready/engineering-course/foundations/',
   '/labs/enterprise-assurance/',
   '/labs/business-ai/cases/',
   '/frameworks/',
@@ -378,6 +379,7 @@ async function main() {
 
         let status = 0;
         let screenshot = '';
+        const screenshots = [];
         let audit = {
           rootOverflow: 0,
           brokenImages: [],
@@ -400,11 +402,21 @@ async function main() {
           await page.waitForTimeout(300);
           audit = await auditPage(page, viewport);
           screenshot = `${viewport.name}/${slugifyRoute(route)}.png`;
-          try {
-            await page.screenshot({ path: resolve(outputDir, screenshot), fullPage: true, animations: 'disabled' });
-          } catch (error) {
-            consoleErrors.push(`Full-page screenshot failed: ${error.message}`);
-            await page.screenshot({ path: resolve(outputDir, screenshot), fullPage: false, animations: 'disabled' });
+          const plan = screenshotPlan(screenshot, audit.documentHeight, viewport.height);
+          console.log(`Capturing ${viewport.name} ${route} (${audit.documentHeight}px, ${plan.length} image(s))`);
+          for (const shot of plan) {
+            if (!shot.fullPage) {
+              await page.evaluate(top => window.scrollTo(0, top), shot.top);
+            }
+            const options = { path: resolve(outputDir, shot.path), animations: 'disabled', timeout: 20000 };
+            try {
+              await page.screenshot({ ...options, fullPage: shot.fullPage });
+            } catch (error) {
+              if (!shot.fullPage) throw error;
+              consoleErrors.push(`Full-page screenshot failed: ${error.message}`);
+              await page.screenshot({ ...options, fullPage: false });
+            }
+            screenshots.push(shot.path);
           }
         } catch (error) {
           navigationError = error.message;
@@ -416,6 +428,7 @@ async function main() {
           viewport: viewport.name,
           status,
           screenshot,
+          screenshots,
           navigationError,
           pageErrors,
           consoleErrors: consoleErrors.slice(0, 20),

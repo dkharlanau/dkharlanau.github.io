@@ -3,6 +3,7 @@ layout: course-lesson
 title: "Why One Bounded Agent Can Beat Ten Specialists"
 description: "Lessons from Arize's production AI agent: why plans, memory, completion gates and regression tests matter more than agent count."
 permalink: /labs/ai-ready/video-lessons/agent-harness-rebuild/
+study_course: videos
 status: reviewed
 verified: true
 robots: index,follow
@@ -16,8 +17,32 @@ hide_global_cta: true
 tags: [ai, agents, harness, memory, evaluation, architecture, video-learning]
 career_impact: mapped
 career_skills: [ai-agents-mcp, ai-evaluation, ai-readiness]
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "ai-architecture"
+ai_sidecar: "/ai/pages/labs--ai-ready--video-lessons--agent-harness-rebuild.json"
+semantic_links:
+  - type: "parent_context"
+    title: "AI Engineering video lessons for SAP teams"
+    url: "/labs/ai-ready/video-lessons/"
+  - type: "parent_context"
+    title: "AI engineering and architecture"
+    url: "/labs/ai-ready/"
+  - type: "same_domain"
+    title: "A Cheap Model Can Still Run an Expensive Agent"
+    url: "/labs/ai-ready/video-lessons/agent-caching-task-economics/"
+  - type: "same_domain"
+    title: "Documentation for Humans and Agents: Small, Clear, Verifiable"
+    url: "/labs/ai-ready/video-lessons/agent-first-documentation/"
+  - type: "same_domain"
+    title: "The Agent Was Fine. The Platform Failed."
+    url: "/labs/ai-ready/video-lessons/agent-platform-beyond-model-harness/"
+  - type: "same_domain"
+    title: "How Do You Evaluate an AI Answer with No Single Right Answer?"
+    url: "/labs/ai-ready/video-lessons/evaluating-answers-with-no-ground-truth/"
+# ai-discovery-managed:end
 ---
-
 # Why One Bounded Agent Can Beat Ten Specialists
 
 **The design problem:** Every additional specialist introduces coordination, duplicated context and more failure paths. First prove that separate agents outperform one bounded owner.

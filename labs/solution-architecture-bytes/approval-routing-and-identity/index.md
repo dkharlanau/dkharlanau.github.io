@@ -9,7 +9,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-11
+last_modified_at: 2026-12-12
 last_reviewed: 2026-12-11
 review_method: "Agent review of indexed public requirements and SAP invoice-workflow documentation; proposed cross-system controls and estimates remain untested."
 search_intent: "SAP S/4HANA supplier invoice approval WBS workflow dynamic approver original initiator four eyes"
@@ -19,21 +19,6 @@ tags: [sap-s4hana, flexible-workflow, supplier-invoice, identity, segregation-of
 hide_global_cta: true
 structured_data:
   type: TechArticle
-primary_topic: "sap-s4hana"
-ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--approval-routing-and-identity.json"
-semantic_links:
-  - type: parent_context
-    title: "Solution Architecture Bytes"
-    url: "/labs/solution-architecture-bytes/"
-  - type: related_topic
-    title: "Business Request Radar"
-    url: "/labs/solution-architecture-bytes/business-requests/"
-  - type: related_topic
-    title: "Enterprise solution patterns"
-    url: "/labs/solution-architecture-bytes/patterns/"
-  - type: integrates_with
-    title: "SAP enterprise integration patterns"
-    url: "/labs/enterprise-context/integrations/"
 # ai-discovery-managed:start
 primary_topic: "sap-s4hana"
 ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--approval-routing-and-identity.json"
@@ -58,13 +43,20 @@ semantic_links:
     url: "/labs/solution-architecture-bytes/business-requests/"
 # ai-discovery-managed:end
 ---
-# Who should approve an invoice when the creator is a technical user?
+# SAP invoice approval: routing, identity and four-eyes control
+{: #who-should-approve-an-invoice-when-the-creator-is-a-technical-user}
 
 A supplier invoice reaches S/4HANA. Its creator is the communication account. The approval rule says that the cost-center owner must not approve an invoice they submitted. The integration works, but a key piece of business context has disappeared.
 
 In another organization, every project has different people responsible for invoice approval. Creating one workflow per WBS element looks like a solution until there are a thousand of them.
 
 These problems have something in common: they are not primarily about drawing a workflow. They are about deciding who has authority to approve a specific business transaction and preserving the information needed for that decision.
+
+## Who should approve an invoice when the creator is a technical user?
+
+I would ask for two audit trails. The first should show who submitted this invoice. The second should show how the approver was selected at the time of the decision. A current list of WBS owners cannot reconstruct either one.
+
+Try a role change between those two events. Anna submits on Monday. On Tuesday she becomes the substitute for the original approver. On Wednesday the workflow resolves the substitute. Even if every assignment is valid, the same person is on both sides. Under a four-eyes policy, I would require a different eligible approver or a controlled exception. Save the original actor, the resolved actor and the version of the routing rule. Compare this with [support recovering a credit hold](/skill-hub/sap-architecture-course/operations-security-resilience/).
 
 ## Two reported requirements
 

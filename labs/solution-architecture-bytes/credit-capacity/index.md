@@ -9,10 +9,9 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
+last_modified_at: 2026-12-12
 last_reviewed: 2026-12-12
-evidence_review_mode: selective_or_heuristic
-last_modified_at: 2026-12-11
-review_method: "Agent editorial review of the design and synthetic exercise; earlier 11 December source review and seven-test result retained. Rechecked SAP Help excerpts for credit exposure configuration and standard categories on 12 December. Target SAP behavior and rendered page remain untested."
+review_method: "Agent review of SAP Help excerpts, four public KBA previews and ten local model tests. No SAP tenant test."
 search_intent: "SAP S/4HANA credit management design and concurrent sales order credit exposure"
 career_impact: mapped
 career_skills: [lead-decision, integration-patterns, integration-recovery]
@@ -20,22 +19,48 @@ tags: [sap-s4hana, credit-management, sales, fi-ar, solution-architecture]
 hide_global_cta: true
 structured_data:
   type: TechArticle
+teaches: "Separate a displayed balance, a binding credit decision and a deliberate reassessment."
+related:
+  - /labs/solution-architecture-bytes/
+  - /labs/enterprise-context/credit/
+  - /labs/solution-architecture-bytes/offline-goods-receipt/
+source_links:
+  - title: "SAP KBA 3484173 — main segment limit"
+    url: https://userapps.support.sap.com/sap/support/knowledge/en/3484173
+  - title: "SAP KBA 3743394 — existing documented credit decision"
+    url: https://userapps.support.sap.com/sap/support/knowledge/en/3743394
+  - title: "SAP KBA 3042870 — assignment and exposure after payment"
+    url: https://userapps.support.sap.com/sap/support/knowledge/en/3042870
+  - title: "SAP KBA 3617102 — automatic credit check"
+    url: https://userapps.support.sap.com/sap/support/knowledge/en/3617102
+  - title: "Synthetic credit ledger and tests"
+    url: https://github.com/dkharlanau/dkharlanau.github.io/blob/main/labs/solution-architecture-bytes/experiments/credit_capacity.py
+# ai-discovery-managed:start
+primary_topic: "sap-credit-management"
+ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--credit-capacity.json"
+entity_mentions:
+  - "sap-s4hana"
+  - "sap-sales"
 semantic_links:
-  - type: parent_context
-    title: "Solution Architecture Bytes"
+  - type: "related_topic"
+    title: "Solution Architecture Bytes — SAP S/4HANA design studies"
     url: "/labs/solution-architecture-bytes/"
-  - type: related_topic
-    title: "Solution design navigator"
-    url: "/labs/solution-architecture-bytes/solution-navigator/"
-  - type: related_topic
-    title: "Enterprise solution patterns"
-    url: "/labs/solution-architecture-bytes/patterns/"
+  - type: "related_topic"
+    title: "Set up credit checks in SAP S/4HANA"
+    url: "/labs/enterprise-context/credit/"
+  - type: "related_topic"
+    title: "Offline warehouse goods receipt with SAP S/4HANA: MDK, CAP or RAP?"
+    url: "/labs/solution-architecture-bytes/offline-goods-receipt/"
+# ai-discovery-managed:end
 ---
-# Two valid credit checks. One broken credit limit.
+# SAP credit management: who owns the available credit?
+{: #two-valid-credit-checks-one-broken-credit-limit}
+
+For a shared hard limit, I would give the binding decision to the system that can account for every competing commitment. A portal can display an indicative balance. It can promise credit only if the decision also protects the amount against the next order.
 
 A customer has a credit limit of EUR 100,000. The current exposure is EUR 70,000. A salesperson enters a EUR 20,000 order while the customer places another EUR 20,000 order through a portal. Each channel sees sufficient credit. Together, the orders exceed the limit.
 
-This is a synthetic design problem, not a report of an SAP defect. It is useful because the obvious request — “show available credit in our portal” — can hide a much stronger requirement: never promise more credit than the business permits.
+The numbers are synthetic. They illustrate a requirement to test in the target system. They establish no defect in SAP.
 
 ## Find the point where a promise becomes binding
 
@@ -80,7 +105,7 @@ In SD, configure a risk category with the same ID as the BP risk class and assig
 
 The credit account is not automatically the sold-to party. In the documented SD design, the payer is the starting point for credit-account determination. Test alternative payers and any higher-level credit account relationships before approving the model.
 
-## Follow the money, not only the order status
+## Where does exposure move after delivery?
 
 Consider a simple EUR 20,000 order with a static limit and full delivery, billing and payment. The conceptual exposure moves through these stages:
 
@@ -106,7 +131,7 @@ Suppose Germany and France sell to the same customer group. A limit of EUR 100,0
 
 SAP documents a main credit segment and subordinate segment contributions, with configurable main/subsegment checking. It also supports higher-level credit account relationships [S8](#s8). These are two different design dimensions: organizational segmentation and relationships between BPs. I would assess standard aggregation before building an external limit engine. Finance must decide who bears the credit risk, whether liabilities aggregate, which currencies apply and how exceptions are approved.
 
-A [public migration question from 30 September 2026](https://community.sap.com/t5/enterprise-resource-planning-q-a/credit-management-superordinate-credit-account-not-checked-unless-assigned/qaq-p/14494505) illustrates the distinction. The author reported that a subordinate/superordinate BP relationship was maintained, yet the parent limit was checked only when the parent was the payer. This is a reported symptom, not a verified cause. Replacing the payer merely to obtain a credit result could alter the commercial and financial process. I would first compare the determined credit account, hierarchy settings, check log and exposure contributions. The target is a shared risk policy, not a particular partner-function workaround.
+Try a controlled swap. Keep the payer, currency and order value fixed. Add a commitment in a second country that should exhaust the group limit. Repeat the first order and compare the determined account, segment contributions and check log. Then repeat with an unrelated account as a control. If both orders change result, I would investigate what else the setup shares. Changing the payer to force a particular credit result can also change who owes the money.
 
 ## The limit looks right, but the order is still blocked
 
@@ -149,7 +174,21 @@ The local experiment [credit_capacity.py](https://github.com/dkharlanau/dkharlan
 
 `python3 labs/solution-architecture-bytes/experiments/credit_capacity.py`
 
-Observed locally: independent checks reach EUR 110,000; the sequential decision model accepts A and holds B, reaching EUR 90,000. All seven tests passed, including repeated request identity, a conflicting amount, the exact limit, invalid inputs and reconsideration after a confirmed exposure reduction.
+The ten local tests include a lost reply, a changed amount under an existing identity, the exact limit and a payment reversal. Independent reads produce EUR 110,000. A coordinated decision accepts A and holds B at EUR 90,000.
+
+### Can a retry release a held order after payment?
+
+Assume Finance confirms a EUR 10,000 reduction in exposure. There is now exactly enough room for B. A network recovery job resends B with its original key. Would you promise delivery?
+
+<details>
+<summary>Compare a retry, a new decision and a reversal</summary>
+<p>My recovery job has no authority to release an order. Under this policy, <code>submit("B", 20000)</code> returns the current hold. Exposure stays at EUR 80,000. A separate <code>reassess("B")</code> checks the original amount against current capacity and reserves it. Exposure reaches EUR 100,000. A further replay consumes nothing.</p>
+<p>Reverse the payment before reassessment. Exposure is back at EUR 90,000. B stays on hold. Changing B to EUR 10,000 under its original key must also fail. An amended order needs an explicit revision rule.</p>
+</details>
+
+A business can choose automatic reassessment on payment. In that design I want a confirmed exposure change as the trigger, an authorized rule and an audit record. I would be uncomfortable with a process where only customers with unreliable connections get a second credit decision.
+
+Try the [six-lesson SAP architecture exercise](/skill-hub/sap-architecture-course/) to turn this into an interface contract, support procedure and release decision.
 
 The code deliberately represents a decision as one indivisible step; it does not implement distributed locking, a persistent ledger, currency conversion, reservation expiry, financial postings or the actual SAP credit algorithm. Its purpose is to expose the invariant. A production design must prove that the chosen system really enforces it.
 
@@ -185,12 +224,12 @@ The transferable idea is simple: a check is not a reservation, and a reservation
 
 ## Source register
 
-Product references reviewed through indexed SAP Help excerpts on 11 December 2026. No SAP tenant was inspected; verify the relevant edition, feature scope and configuration before implementing. This independent architecture study is intended for public search. It does not establish target-system behavior; repository and rendered-page validation remain release gates.
+The product references below draw on SAP Help excerpts reviewed on 11 December 2026. The 12 December review checked the four public KBA previews above and reran the synthetic ledger. Full KBA details may require SAP access. No tenant was inspected. Verify edition, configuration, authorizations and concurrency behavior in your landscape.
 
 - <span id="s1">S1</span> — [Credit Control Area and Credit Segment (Private Edition 2025 FPS02)](https://help.sap.com/docs/SAP_S4HANA_CLOUD_PE/7b24a64d9d0941bda1afa753263d9e39/f90419f1b5f449c2b6707242bb0afe22.html).
-- <span id="s2">S2</span> — [Credit Master Data of Business Partner](https://help.sap.com/docs/PRODUCT_ID/7b24a64d9d0941bda1afa753263d9e39/faa59d153bf84212a5f0bbc829f9d364.html).
+- <span id="s2">S2</span> — [Credit Master Data of Business Partner](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/faa59d153bf84212a5f0bbc829f9d364.html).
 - <span id="s3">S3</span> — [Settings for Credit Check](https://help.sap.com/docs/sap_s4hana_on-premise/7b24a64d9d0941bda1afa753263d9e39/7178d086ef4c40a6937126d05c83aec4.html), [Check Rule and Risk Class Assignment](https://help.sap.com/docs/SAP_S4HANA_CLOUD_PE/7b24a64d9d0941bda1afa753263d9e39/567d0684f1dc4b64ba4f658699eb9f67.html).
-- <span id="s4">S4</span> — [Settings for Credit Exposure](https://help.sap.com/docs/PRODUCT_ID/7b24a64d9d0941bda1afa753263d9e39/0545365ca3aa4a5bb9c02f33cb42c5a8.html).
+- <span id="s4">S4</span> — [Settings for Credit Exposure](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/0545365ca3aa4a5bb9c02f33cb42c5a8.html).
 - <span id="s5">S5</span> — [Settings for Documented Credit Decisions](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/0bfd0ef8ac604566b03299809b86b10e/5729725676dc225ae10000000a4450e5.html), [Public Edition approval processes](https://help.sap.com/docs/SAP_S4HANA_CLOUD/918bca53037f408f91a2295d04ac16bc/2381c6da97e54310b28810da8afe9b7f.html).
 - <span id="s6">S6</span> — [Authorization objects](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/0bfd0ef8ac604566b03299809b86b10e/4d891f88dcee0944e10000000a15822b.html).
 - <span id="s7">S7</span> — [Credit Exposure Category](https://help.sap.com/docs/SAP_S4HANA_CLOUD/918bca53037f408f91a2295d04ac16bc/4afbe04131d54863868d5afd7c6d6ba3.html).

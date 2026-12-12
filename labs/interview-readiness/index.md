@@ -8,7 +8,7 @@ status: reviewed
 verified: true
 robots: index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1
 sitemap: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-12
 last_reviewed: 2026-08-18
 publication_wave: "career-search-wave-01"
 review_method: "editorial review + route validation + Career Factory coverage"
@@ -88,14 +88,42 @@ semantic_links:
   </section>
 
   <section class="research-canvas__inventory" id="decision-chain" data-reveal>
-    <header><p class="research-canvas__eyebrow">Decision graph</p><h2>Build answers as a chain, not as a pile of SAP facts.</h2><p>The useful Lead path is business problem → process → decision → evidence → architecture and control → outcome. Every Lab should eventually strengthen one or more links in this chain.</p></header>
+    <header>
+      <p class="research-canvas__eyebrow">Interview practice</p>
+      <h2>“The order timed out. Can we send it again?”</h2>
+      <p>Give yourself ninety seconds. A salesperson needs an answer before the customer leaves the counter. Work through this fictional order, then repeat the exercise with a decision you actually made.</p>
+    </header>
     <div class="ir-grid">
-      <article class="ir-card"><p class="ir-kicker">01 / Business problem</p><h3>Start with the job that is failing.</h3><p>Customer promise, purchase execution, stock use, warehouse flow, integration recovery, or a decision that is too slow.</p><p><a class="ir-link" href="/scenarios/">Open scenarios</a></p></article>
-      <article class="ir-card"><p class="ir-kicker">02 / Process</p><h3>Trace the end-to-end flow.</h3><p>Keep the main document, data, ownership, and hand-off points visible before diving into configuration.</p><p><a class="ir-link" href="/labs/enterprise-context/">Open SAP Enterprise</a></p></article>
-      <article class="ir-card"><p class="ir-kicker">03 / Decision</p><h3>Make the trade-off explicit.</h3><p>Compare options through business value, coupling, delivery cost, operational cost, risk, and reversibility.</p><p><a class="ir-link" href="/labs/assessment/core-boundaries/">Challenge a boundary</a></p></article>
-      <article class="ir-card"><p class="ir-kicker">04 / Evidence</p><h3>Separate fact from inference.</h3><p>Use source facts, supported inference, runtime proof, unsupported claims, and proof gaps deliberately.</p><p><a class="ir-link" href="/labs/assessment/evidence-coverage/">Check evidence coverage</a></p></article>
-      <article class="ir-card"><p class="ir-kicker">05 / Architecture & control</p><h3>Design for failure and ownership.</h3><p>Include integration pattern, observability, retry, idempotency, security, fallback, and the owner of recovery.</p><p><a class="ir-link" href="/labs/enterprise-context/integrations/">Open integration architecture</a></p></article>
-      <article class="ir-card"><p class="ir-kicker">06 / Outcome</p><h3>Finish with what changes.</h3><p>Cycle time, customer impact, stability, control, cost, decision quality, or a clear lesson that changes the next design.</p><p><a class="ir-link" href="/labs/interview-readiness/stories/">Attach project evidence</a></p></article>
+      <article class="ir-card">
+        <p class="ir-kicker">01 / Business problem</p><h3>What did we promise?</h3>
+        <p>Ask Sales to read back the message. “Request received” leaves room for review. “Credit confirmed” commits the company under this scenario.</p>
+        <p><a class="ir-link" href="/skill-hub/sap-architecture-course/">SAP Architect Field Course</a></p>
+      </article>
+      <article class="ir-card">
+        <p class="ir-kicker">02 / Process</p><h3>Where might the order be?</h3>
+        <p>Draw the last two steps. SAP may have saved the order before the response disappeared. Which reference survives a second click?</p>
+        <p><a class="ir-link" href="/skill-hub/sap-architecture-course/integration/">Trace a lost response</a></p>
+      </article>
+      <article class="ir-card">
+        <p class="ir-kicker">03 / Decision</p><h3>Can support safely retry?</h3>
+        <p>I would look up the original reference first. If the receiving system cannot prevent a duplicate and the outcome remains unknown, assign an investigation owner.</p>
+        <p><a class="ir-link" href="/labs/solution-architecture-bytes/">Compare recovery cases</a></p>
+      </article>
+      <article class="ir-card">
+        <p class="ir-kicker">04 / Evidence</p><h3>What if the lookup times out too?</h3>
+        <p>The attempted read failed. The order may still exist. Tell the interviewer what evidence would let you move from “unknown” to “safe to resubmit”.</p>
+        <p><a class="ir-link" href="/labs/ai-ready/engineering-course/foundations/">Compare two missing reads</a></p>
+      </article>
+      <article class="ir-card">
+        <p class="ir-kicker">05 / Control</p><h3>Finance has just received payment. Now what?</h3>
+        <p>The original order turns up on credit hold. Who can reassess it? Explain why a technical replay must respect the approved credit policy.</p>
+        <p><a class="ir-link" href="/labs/solution-architecture-bytes/credit-capacity/">Run the credit experiment</a></p>
+      </article>
+      <article class="ir-card">
+        <p class="ir-kicker">06 / Outcome</p><h3>What would you tell the customer?</h3>
+        <p>Give the reference, the confirmed state and the time of the next update. Then name the test that would prove your recovery procedure avoided a second order.</p>
+        <p><a class="ir-link" href="/labs/interview-readiness/stories/">Prepare your own example</a></p>
+      </article>
     </div>
   </section>
 

@@ -3,6 +3,7 @@ layout: course-lesson
 title: "Let Rules Prove Facts, AI Review Context, and Humans Own Risk"
 description: "Practical AI Engineer lesson about data PR reviews, schema, lineage, safeguards, applied to synthetic SAP decisions and reproducible evaluation."
 permalink: /labs/ai-ready/video-lessons/hybrid-ai-review-for-data-changes/
+study_course: videos
 status: reviewed
 verified: true
 robots: index,follow
@@ -16,8 +17,32 @@ hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
 career_skills: [ai-data-governance, delivery-cicd, lead-evidence]
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "ai-architecture"
+ai_sidecar: "/ai/pages/labs--ai-ready--video-lessons--hybrid-ai-review-for-data-changes.json"
+semantic_links:
+  - type: "parent_context"
+    title: "AI Engineering video lessons for SAP teams"
+    url: "/labs/ai-ready/video-lessons/"
+  - type: "same_domain"
+    title: "A Cheap Model Can Still Run an Expensive Agent"
+    url: "/labs/ai-ready/video-lessons/agent-caching-task-economics/"
+  - type: "same_domain"
+    title: "Documentation for Humans and Agents: Small, Clear, Verifiable"
+    url: "/labs/ai-ready/video-lessons/agent-first-documentation/"
+  - type: "same_domain"
+    title: "The Agent Was Fine. The Platform Failed."
+    url: "/labs/ai-ready/video-lessons/agent-platform-beyond-model-harness/"
+  - type: "same_domain"
+    title: "How Do You Evaluate an AI Answer with No Single Right Answer?"
+    url: "/labs/ai-ready/video-lessons/evaluating-answers-with-no-ground-truth/"
+  - type: "same_domain"
+    title: "One Changed Cell, One Defensible Decision"
+    url: "/labs/ai-ready/video-lessons/evidence-for-every-data-cell/"
+# ai-discovery-managed:end
 ---
-
 # Let Rules Prove Facts, AI Review Context, and Humans Own Risk
 
 Data teams can generate a pull request in minutes. Reviewing a risky schema or mapping change still requires someone who knows the dependencies. In [60% of Our Data PRs Now Merge With No Human Review](https://aietalks.com/talks/60-of-our-data-prs-now-merge-with-no-human-review), Chetas Joshi (Robinhood) describes a three-part review system: deterministic checks, contextual agent review, and protected human decisions.

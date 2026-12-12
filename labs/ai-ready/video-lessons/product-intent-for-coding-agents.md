@@ -3,6 +3,7 @@ layout: course-lesson
 title: "The Code Is Correct. Is It the Right Change?"
 description: "Practical AI Engineer lesson on product intent, code agents, design history, review. Source-based insights, SAP decisions and an exercise."
 permalink: /labs/ai-ready/video-lessons/product-intent-for-coding-agents/
+study_course: videos
 status: reviewed
 verified: true
 robots: index,follow
@@ -16,8 +17,32 @@ hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
 career_skills: [lead-decision, delivery-cicd, delivery-memory]
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "ai-architecture"
+ai_sidecar: "/ai/pages/labs--ai-ready--video-lessons--product-intent-for-coding-agents.json"
+semantic_links:
+  - type: "parent_context"
+    title: "AI Engineering video lessons for SAP teams"
+    url: "/labs/ai-ready/video-lessons/"
+  - type: "same_domain"
+    title: "A Cheap Model Can Still Run an Expensive Agent"
+    url: "/labs/ai-ready/video-lessons/agent-caching-task-economics/"
+  - type: "same_domain"
+    title: "Documentation for Humans and Agents: Small, Clear, Verifiable"
+    url: "/labs/ai-ready/video-lessons/agent-first-documentation/"
+  - type: "same_domain"
+    title: "The Agent Was Fine. The Platform Failed."
+    url: "/labs/ai-ready/video-lessons/agent-platform-beyond-model-harness/"
+  - type: "same_domain"
+    title: "How Do You Evaluate an AI Answer with No Single Right Answer?"
+    url: "/labs/ai-ready/video-lessons/evaluating-answers-with-no-ground-truth/"
+  - type: "same_domain"
+    title: "One Changed Cell, One Defensible Decision"
+    url: "/labs/ai-ready/video-lessons/evidence-for-every-data-cell/"
+# ai-discovery-managed:end
 ---
-
 # The Code Is Correct. Is It the Right Change?
 
 A coding agent adds a new option to a screen. All tests pass. Yet the team removed the same option six months earlier because it confused users. The code has no way to tell the agent **why the earlier decision existed**.

@@ -1,0 +1,26 @@
+architect:
+  path: /skill-hub/sap-architecture-course/
+  lessons:
+    - system-mindset
+    - integration
+    - data-and-intelligence
+    - extensions-and-automation
+    - operations-security-resilience
+    - architecture-room
+engineering:
+  path: /labs/ai-ready/engineering-course/
+  lessons:
+    - foundations
+    - connected-systems
+    - reliable-systems
+    - production
+industrial:
+  path: /labs/industrial-ai/
+  lessons:
+    - production-truth
+    - local-lab
+    - order-handover
+    - event-replay
+videos:
+  path: /labs/ai-ready/video-lessons/
+  lesson_source: ai_course

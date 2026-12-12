@@ -89,6 +89,10 @@ Important stable entities:
 - WebSite: `https://dkharlanau.github.io/#website`
 - Page/article entity: canonical URL plus `#webpage` or `#article`
 
+The toolkit at `/lab/` uses the same records for visible cards, `/lab/toolkit.json` and the collection's `ItemList`. Each `SoftwareSourceCode` identifier is the GitHub source URL plus `#source`. Reuse it on the corresponding project page. Keep the collection's topic and manifest on the same page node.
+
+Liquid reads breadcrumb titles, labels and eligible related pages from `_data/seo_lookup.json` to avoid scanning all pages for every link. Regenerate it with `python3 scripts/generate_atlas_artifacts.py` after changing routes, section metadata or publication eligibility. Run the same command with `--check` to detect stale data.
+
 ## CI controls
 
 The main CI workflow runs:

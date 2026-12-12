@@ -4,7 +4,7 @@ layout: default
 title: "Skill Hub — Practical Working Skills for Enterprise Consultants and AI Agents"
 description: "A library of practical working skills for enterprise consultants, business analysts, data consultants, solution architects, integration architects, SAP AMS consultants, and AI agents. Not a glossary. Not a framework encyclopedia. Usable work skills."
 permalink: /skill-hub/
-last_modified_at: 2026-11-22
+last_modified_at: 2026-12-12
 status: reviewed
 verified: true
 ---
@@ -148,7 +148,7 @@ verified: true
     </div>
     <div class="topic-card">
       <h3><a href="/skill-hub/sap-architecture-course/">SAP Architect Field Course</a></h3>
-      <p>A practical pathway through system boundaries, integration, data, extensions, operations, and architecture decisions.</p>
+      <p>Two orders compete for one credit limit. Work through six decisions and write an interface contract, recovery plan and release recommendation.</p>
     </div>
     <div class="topic-card">
       <h3><a href="/skill-hub/integration-architecture/">Integration Architecture</a></h3>
@@ -238,6 +238,8 @@ verified: true
     <li><a href="/skill-hub/ai-assisted-analysis/business-problem-to-backlog-working-skill/">Business Problem to Backlog</a></li>
   </ol>
 
+  <p>Try the <a href="/labs/ai-ready/engineering-course/">AI Engineering course</a> with one question in mind. A partner is missing from the target report. What would you need to see before asking the migration team to reload it?</p>
+
   <h3>Data Governance / DAMA path</h3>
   <ol>
     <li><a href="/skill-hub/dama-dmbok/data-governance-working-skill/">Data Governance</a></li>
@@ -255,6 +257,8 @@ verified: true
     <li><a href="/skill-hub/architecture/architecture-decision-record-working-skill/">Architecture Decision Record</a></li>
     <li><a href="/skill-hub/architecture/non-functional-requirements-working-skill/">Non-Functional Requirements</a></li>
   </ol>
+
+  <p>Choose a case in <a href="/labs/solution-architecture-bytes/">Solution Architecture Bytes</a> and write the decision before opening the recommendation. I would start with <a href="/labs/solution-architecture-bytes/offline-goods-receipt/">two scanners and one pallet</a>. Change the story to two identical pallets. Does your duplicate rule still work?</p>
 
   <h3>Integration Architect path</h3>
   <ol>

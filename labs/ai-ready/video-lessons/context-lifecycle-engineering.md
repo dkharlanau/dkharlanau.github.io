@@ -16,8 +16,32 @@ hide_global_cta: true
 tags: [ai, context-engineering, memory, rag, sap, architecture]
 career_impact: mapped
 career_skills: [ai-retrieval, ai-data-governance, ai-agents-mcp]
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "ai-architecture"
+ai_sidecar: "/ai/pages/labs--ai-ready--video-lessons--context-lifecycle-engineering.json"
+semantic_links:
+  - type: "parent_context"
+    title: "AI engineering and architecture"
+    url: "/labs/ai-ready/"
+  - type: "parent_context"
+    title: "AI Engineering video lessons for SAP teams"
+    url: "/labs/ai-ready/video-lessons/"
+  - type: "same_domain"
+    title: "A Cheap Model Can Still Run an Expensive Agent"
+    url: "/labs/ai-ready/video-lessons/agent-caching-task-economics/"
+  - type: "same_domain"
+    title: "Documentation for Humans and Agents: Small, Clear, Verifiable"
+    url: "/labs/ai-ready/video-lessons/agent-first-documentation/"
+  - type: "same_domain"
+    title: "Why One Bounded Agent Can Beat Ten Specialists"
+    url: "/labs/ai-ready/video-lessons/agent-harness-rebuild/"
+  - type: "same_domain"
+    title: "The Agent Was Fine. The Platform Failed."
+    url: "/labs/ai-ready/video-lessons/agent-platform-beyond-model-harness/"
+# ai-discovery-managed:end
 ---
-
 [AI Ready](/labs/ai-ready/) / [Video Lessons](/labs/ai-ready/video-lessons/)
 
 # Context Is Not Memory: Five Lifecycles an AI Agent Must Respect

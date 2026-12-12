@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/system-mindset/#knowledge",
+  "url": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/system-mindset/",
+  "title": "Who can promise the last EUR 30,000?",
+  "description": "Draw the boundary for an SAP credit decision. Work through two concurrent orders, a shared limit and a case where separate channel budgets are safe.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-12",
+    "last_modified_at": "2026-12-12",
+    "evidence_review_mode": "agent_source_review",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-12",
+    "last_reviewed_at": "2026-12-12",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-12"
+  },
+  "search": {
+    "intent": "How should an SAP architect define the system boundary for shared customer credit?",
+    "canonical": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/system-mindset/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "sap-credit-management",
+    "id": "https://dkharlanau.github.io/entities/#sap-credit-management",
+    "name": "SAP Credit Management",
+    "type": "Thing",
+    "description": "Credit exposure, checks, decisions and sales-order integration in SAP S/4HANA.",
+    "same_as": []
+  },
+  "mentions": [],
+  "tags": [],
+  "relationships": [
+    {
+      "type": "related_topic",
+      "title": "SAP Architect Field Course",
+      "url": "/skill-hub/sap-architecture-course/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Can I retry an SAP order after a timeout?",
+      "url": "/skill-hub/sap-architecture-course/integration/"
+    },
+    {
+      "type": "related_topic",
+      "title": "SAP credit management: who owns the available credit?",
+      "url": "/labs/solution-architecture-bytes/credit-capacity/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Credit capacity experiment and ten independent examples",
+      "url": "https://github.com/dkharlanau/dkharlanau.github.io/blob/main/labs/solution-architecture-bytes/experiments/credit_capacity.py"
+    },
+    {
+      "title": "SAP KBA 3484173 on main segment checks",
+      "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3484173"
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

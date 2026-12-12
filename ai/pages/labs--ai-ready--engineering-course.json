@@ -3,7 +3,7 @@
   "id": "https://dkharlanau.github.io/labs/ai-ready/engineering-course/#knowledge",
   "url": "https://dkharlanau.github.io/labs/ai-ready/engineering-course/",
   "title": "AI Engineering — From First Principles to Production",
-  "description": "A twelve-week practical course: model inference, application code, evaluation, retrieval, MCP, agents, harnesses and enterprise AI.",
+  "description": "Build a read-only ERP migration assistant in Python. Test retrieval, MCP, agent recovery and release decisions in a twelve-week AI engineering course.",
   "language": "en",
   "author": {
     "id": "https://dkharlanau.github.io/#dkharlanau",
@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-12-10",
-    "last_modified_at": "2026-12-01",
+    "last_modified_at": "2026-12-12",
     "evidence_review_mode": "owner_review_and_agent_sample",
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-01",
+    "content_updated_at": "2026-12-12",
     "last_reviewed_at": "2026-12-10",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-01"
+    "significant_lastmod": "2026-12-12"
   },
   "search": {
     "intent": "practical AI engineering course from model fundamentals to deployment",

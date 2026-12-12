@@ -3,6 +3,7 @@ layout: course-lesson
 title: "AI Can Translate Code. Can It Preserve the Whole Business Process?"
 description: "Practical AI Engineer lesson about legacy modernization, graph lineage, parity testing, applied to synthetic SAP decisions and reproducible evaluation."
 permalink: /labs/ai-ready/video-lessons/graph-first-legacy-modernization/
+study_course: videos
 status: reviewed
 verified: true
 robots: index,follow
@@ -16,8 +17,32 @@ hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
 career_skills: [integration-ownership, integration-recovery, ai-data-governance]
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "ai-architecture"
+ai_sidecar: "/ai/pages/labs--ai-ready--video-lessons--graph-first-legacy-modernization.json"
+semantic_links:
+  - type: "parent_context"
+    title: "AI Engineering video lessons for SAP teams"
+    url: "/labs/ai-ready/video-lessons/"
+  - type: "same_domain"
+    title: "A Cheap Model Can Still Run an Expensive Agent"
+    url: "/labs/ai-ready/video-lessons/agent-caching-task-economics/"
+  - type: "same_domain"
+    title: "Documentation for Humans and Agents: Small, Clear, Verifiable"
+    url: "/labs/ai-ready/video-lessons/agent-first-documentation/"
+  - type: "same_domain"
+    title: "The Agent Was Fine. The Platform Failed."
+    url: "/labs/ai-ready/video-lessons/agent-platform-beyond-model-harness/"
+  - type: "same_domain"
+    title: "How Do You Evaluate an AI Answer with No Single Right Answer?"
+    url: "/labs/ai-ready/video-lessons/evaluating-answers-with-no-ground-truth/"
+  - type: "same_domain"
+    title: "One Changed Cell, One Defensible Decision"
+    url: "/labs/ai-ready/video-lessons/evidence-for-every-data-cell/"
+# ai-discovery-managed:end
 ---
-
 # AI Can Translate Code. Can It Preserve the Whole Business Process?
 
 **The modernization problem:** A translated function can pass unit tests while changing a downstream posting, field meaning or restart behavior. Business parity requires evidence beyond source-code equivalence.

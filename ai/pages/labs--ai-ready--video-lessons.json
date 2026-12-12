@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/",
+  "title": "AI Engineering video lessons for SAP teams",
+  "description": "22 practical AI Engineer lessons on agent architecture, AI tools, data, RAG, graph engineering, cost, evaluation and SAP operations.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-12",
+    "last_modified_at": "2026-12-12",
+    "evidence_review_mode": null,
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-12",
+    "last_reviewed_at": "2026-12-12",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-12"
+  },
+  "search": {
+    "intent": "AI engineering video lessons on agents retrieval evaluation and enterprise architecture",
+    "canonical": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "ai-architecture",
+    "id": "https://dkharlanau.github.io/entities/#ai-architecture",
+    "name": "Practical AI Architecture",
+    "type": "Thing",
+    "description": "RAG, tools, MCP, agents, evals, security and deployment patterns for practical AI systems.",
+    "same_as": []
+  },
+  "mentions": [],
+  "tags": [
+    "agents",
+    "ai",
+    "architecture",
+    "evaluation",
+    "sap",
+    "security",
+    "tools",
+    "video-learning"
+  ],
+  "relationships": [
+    {
+      "type": "deep_dive",
+      "title": "A Cheap Model Can Still Run an Expensive Agent",
+      "url": "/labs/ai-ready/video-lessons/agent-caching-task-economics/"
+    },
+    {
+      "type": "deep_dive",
+      "title": "Documentation for Humans and Agents: Small, Clear, Verifiable",
+      "url": "/labs/ai-ready/video-lessons/agent-first-documentation/"
+    },
+    {
+      "type": "deep_dive",
+      "title": "Why One Bounded Agent Can Beat Ten Specialists",
+      "url": "/labs/ai-ready/video-lessons/agent-harness-rebuild/"
+    },
+    {
+      "type": "deep_dive",
+      "title": "The Agent Was Fine. The Platform Failed.",
+      "url": "/labs/ai-ready/video-lessons/agent-platform-beyond-model-harness/"
+    },
+    {
+      "type": "deep_dive",
+      "title": "How Do You Evaluate an AI Answer with No Single Right Answer?",
+      "url": "/labs/ai-ready/video-lessons/evaluating-answers-with-no-ground-truth/"
+    },
+    {
+      "type": "deep_dive",
+      "title": "One Changed Cell, One Defensible Decision",
+      "url": "/labs/ai-ready/video-lessons/evidence-for-every-data-cell/"
+    }
+  ],
+  "sources": [],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

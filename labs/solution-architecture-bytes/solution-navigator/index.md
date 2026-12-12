@@ -9,7 +9,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-11
+last_modified_at: 2026-12-12
 last_reviewed: 2026-12-11
 review_method: "Agent editorial review of decision method, synthetic value example and transfer exercises; product fit remains conditional on release and target-system evidence."
 search_intent: "How to choose SAP standard RAP CAP BTP integration workflow or external solution architecture"
@@ -19,18 +19,6 @@ tags: [enterprise-architecture, sap-s4hana, solution-design, integration]
 hide_global_cta: true
 structured_data:
   type: TechArticle
-primary_topic: "sap-s4hana"
-ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--solution-navigator.json"
-semantic_links:
-  - type: parent_context
-    title: "Solution Architecture Bytes"
-    url: "/labs/solution-architecture-bytes/"
-  - type: related_topic
-    title: "Enterprise architecture tasks"
-    url: "/labs/solution-architecture-bytes/tasks/"
-  - type: related_topic
-    title: "Enterprise solution patterns"
-    url: "/labs/solution-architecture-bytes/patterns/"
 # ai-discovery-managed:start
 primary_topic: "sap-s4hana"
 ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--solution-navigator.json"
@@ -57,9 +45,16 @@ semantic_links:
     url: "/labs/enterprise-context/finance-logistics/"
 # ai-discovery-managed:end
 ---
-# A solution navigator for enterprise design discussions
+# SAP solution design navigator — choose an implementation approach
+{: #a-solution-navigator-for-enterprise-design-discussions}
 
 A customer describes a slow process, an Excel file that has become critical, or an approval that keeps going to the wrong person. I use this page to turn that request into a short design brief: the outcome, viable alternatives, an owner and the first test. We can do useful architecture work before we have delivered that exact solution, provided we make the limits of our evidence clear.
+
+## Try the recommendation without the product name
+
+“We will use an event” tells me very little. I would write “The partner may display a block status up to five minutes old. Order acceptance still checks the responsible system. If the check fails, record the request as pending.” Now a reviewer can dispute the five minutes, the authority or the fallback.
+
+Change the requirement. The partner must prove every block and unblock during the day. Two identical snapshots can hide a transition. I would reopen the choice and ask for retained change evidence. Take this version to the [selective replication study](/labs/solution-architecture-bytes/selective-bp-replication/) and specify the smallest failing test.
 
 ## Turn the request into a decision
 

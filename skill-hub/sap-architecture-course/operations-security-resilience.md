@@ -1,27 +1,80 @@
 ---
 layout: default
-title: "Operate the Architecture You Designed — SAP Architect Field Course"
-description: "Make resilience, security, observability, ownership, and cost part of SAP architecture from the beginning."
+title: "How do you recover an order without releasing it?"
+description: "Design an SAP order recovery runbook. Separate missing replies from credit holds, limit retry traffic and prove that support cannot accidentally approve credit."
 permalink: /skill-hub/sap-architecture-course/operations-security-resilience/
-last_modified_at: 2026-07-31
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+author: Dzmitryi Kharlanau
+last_modified_at: 2026-12-12
+last_reviewed: 2026-12-12
+status: reviewed
+verified: true
+review_method: agent_source_review
+inline_provenance: true
+robots: index,follow
+sitemap: true
 sap_architecture_course: true
+study_course: architect
+hide_global_cta: true
+structured_data:
+  type: TechArticle
+search_intent: "How should support recover uncertain SAP order outcomes without releasing a credit block?"
+teaches: "Separate technical recovery from business approval and reconcile outstanding requests."
+related:
+  - /skill-hub/sap-architecture-course/extensions-and-automation/
+  - /skill-hub/sap-architecture-course/architecture-room/
+  - /labs/solution-architecture-bytes/credit-capacity/
+  - /labs/solution-architecture-bytes/approval-routing-and-identity/
+source_links:
+  - title: "Google SRE Workbook on incident response"
+    url: https://sre.google/workbook/incident-response/
+  - title: "Google SRE on handling overload and retries"
+    url: https://sre.google/sre-book/handling-overload/
+  - title: "SAP KBA 3743394 on existing documented credit decisions"
+    url: https://userapps.support.sap.com/sap/support/knowledge/en/3743394
+# ai-discovery-managed:start
+primary_topic: "sap-integration"
+ai_sidecar: "/ai/pages/skill-hub--sap-architecture-course--operations-security-resilience.json"
+semantic_links:
+  - type: "related_topic"
+    title: "Where should an SAP extension make a decision?"
+    url: "/skill-hub/sap-architecture-course/extensions-and-automation/"
+  - type: "related_topic"
+    title: "Would you release this SAP order portal?"
+    url: "/skill-hub/sap-architecture-course/architecture-room/"
+  - type: "related_topic"
+    title: "SAP credit management: who owns the available credit?"
+    url: "/labs/solution-architecture-bytes/credit-capacity/"
+  - type: "related_topic"
+    title: "SAP invoice approval: routing, identity and four-eyes control"
+    url: "/labs/solution-architecture-bytes/approval-routing-and-identity/"
+# ai-discovery-managed:end
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/skill-hub/">Skill Hub</a></li><li><a href="/skill-hub/sap-architecture-course/">SAP Architect Field Course</a></li><li aria-current="page">Operations, security, resilience</li></ol></nav>
 
 <article class="course-bite">
-  <header><p class="eyebrow">05 / Operate</p><h1>Operate the architecture you designed.</h1><p class="lead">A design is not complete because it works in a demo. It is complete when a reasonable operations team can see it, control it, recover it, and explain its cost.</p></header>
+  <header>
+    <p class="eyebrow">05 / Operations and access</p>
+    <h1>How do you recover an order without releasing it?</h1>
+    <p class="lead">Before restarting a queue, I want a list of the business decisions that a restart could accidentally make.</p>
+  </header>
 
-  <section><h2>Architecture meets reality after the happy path</h2><p>Production does not care whether a diagram looked clean. It introduces credentials that expire, queues that back up, users who change roles, data that arrives late, third parties that are unavailable, and month-end volume that was never in the sample file.</p><p>Operations and security are not a final review lane. They are design constraints. Ask the service desk, security owner, and process owner what they need to respond well before you decide how the solution is assembled.</p></section>
+  <section>
+    <h2>The queue says twelve. How many orders do we have?</h2>
+    <p>Twelve portal attempts timed out. Four are repeat clicks. Grouping by durable request reference leaves eight distinct orders. The SAP lookup shows five saved orders, including two credit holds. Two more references are still being processed. One has no conclusive trace.</p>
+    <p>My handover reads “Eight orders. Five saved, two pending, one unknown.” The two holds are part of the five. If you add them again, your incident report has just invented two orders.</p>
+    <p>I would pause blind resubmission, preserve the attempt log and limit the rate of status queries. Agree the recovery requirement with Sales. If the truck leaves at noon, a ten-minute-old request for that shipment may come before yesterday’s back order. A second wave of traffic can keep an overloaded service down.</p>
+  </section>
 
-  <section><h2>Design for four kinds of evidence</h2><h3>Business evidence</h3><p>Can support identify the affected order, partner, document, or process step without decoding a technical trace first?</p><h3>Technical evidence</h3><p>Can the team follow the request, message, job, or event across the boundary with timestamps and correlation IDs?</p><h3>Control evidence</h3><p>Can an auditor or owner understand who accessed what, which automated action occurred, and under which approval?</p><h3>Cost evidence</h3><p>Can the team see the consumption, storage, traffic, or support workload that the design introduces before it becomes a surprise?</p>
-  <aside class="course-bite__checkpoint"><h3>Practical test</h3><p>Give a support analyst one believable failure and fifteen minutes. If the design provides no route from business symptom to technical evidence, observability is not finished.</p></aside></section>
-
-  <section><h2>Resilience is business-specific</h2><p>Do not ask whether the solution is “highly available.” Ask which business capability can pause, for how long, and what the safe fallback is. A reporting delay may be tolerable. A legal posting path or critical warehouse confirmation may not be. Design the recovery objective around the process, not around an adjective.</p><p>Useful resilience design includes a failure mode, a temporary operating mode, a reconciliation point, and a person or service responsible for recovery. Redundancy without recovery procedure is mostly expensive optimism.</p><div class="course-bite__artifact"><h3>Operational readiness card</h3><pre><code>Critical business capability: [what must continue]
+  <section>
+    <h2>Give support the smallest useful action</h2>
+    <p>Let the integration operator reconcile references and repair missing acknowledgements. Let Finance evaluate the two holds. Test the operator role with a held case in a permitted environment. It should be able to recover the status while an attempt to approve credit is denied and logged.</p>
+    <p>For the unknown order, assign an owner and a time for the next check. Keep it visible even if the queue drains. I would close the incident only after all eight references have an evidenced disposition or a named, accepted follow-up.</p>
+    <div class="course-bite__artifact">
+      <h3>Operational readiness card</h3>
+      <p>Produce a handover with one row per order. Include the last confirmed fact, next permitted action, owner and due time. Give the incident lead one business count and one technical count.</p>
+      <details>
+        <summary>Open the blank template</summary>
+        <pre><code>Critical business capability: [what must continue]
 Allowed interruption: [time + business reason]
 Failure signals: [what alerts, who sees them]
 Safe fallback: [manual/queued/degraded behaviour]
@@ -29,11 +82,34 @@ Recovery and reconciliation: [steps + evidence]
 Access model: [human/service identity + least privilege]
 Runbook owner: [role]
 Cost watch: [usage or support measure]
-Review trigger: [when this design must be revisited]</code></pre></div></section>
+Review trigger: [when this design must be revisited]</code></pre>
+      </details>
+    </div>
+  </section>
 
-  <section><h2>Security belongs in the flow</h2><p>Architecture security is more than a list of controls. Identity tells the system who is acting. Authorisation tells it what that actor may do. Secrets, network paths, retention, and auditability determine whether the flow remains controlled when it leaves the diagram.</p><p>Keep service identities separate from people. Do not share technical users as a workaround. Limit access by purpose. And for AI or automation, be explicit about whether the system may read, recommend, draft, execute, or approve. These are different permission levels, not implementation details.</p></section>
+  <section>
+    <h2>Change one condition</h2>
+    <p>The customer calls back. A salesperson entered a replacement order under a different reference. The original now appears in SAP. Both are saved. Can the operator cancel the newer one?</p>
+    <aside class="course-bite__checkpoint">
+      <details>
+        <summary>Compare your decision with mine</summary>
+    <p>First establish whether the two documents represent one commercial request. Compare the customer reference, items, delivery instructions and downstream activity. Two equal amounts alone tell us very little.</p>
+    <p>Escalate any duplicate to the authorized business owner. Follow document flow before correction, then reconcile commitments. A support role intended to recover replies should have no implied cancellation or credit release authority.</p>
+      </details>
+    </aside>
+    <p>Review the <a href="/labs/solution-architecture-bytes/approval-routing-and-identity/">difference between a technical user and a responsible person</a>. Which identity should the decision record contain?</p>
+    <p class="course-bite__links"><a href="/skill-hub/sap-architecture-course/extensions-and-automation/">← Where should an SAP extension make a decision?</a><br><a href="/skill-hub/sap-architecture-course/architecture-room/">Would you release this SAP order portal? →</a></p>
+  </section>
 
-  <section><h2>Finish strong: review it in a room</h2><p>Now you have enough material for an actual architecture conversation: system boundary, integration contract, data product, extension decision, and operational readiness. The capstone gives you a short way to present it, pressure-test it, and leave with decisions instead of vague action items.</p><p class="course-bite__links"><a href="/skill-hub/sap-architecture-course/architecture-room/">Continue: Run the architecture room</a><br><a href="/skill-hub/integration-architecture/integration-observability-working-skill/">Deepen the skill: Integration Observability</a><br><a href="/skill-hub/architecture/non-functional-requirements-working-skill/">Deepen the skill: Non-Functional Requirements</a></p><p class="course-source">Independent course material informed by public SAP Architecture Center operations, security, identity, and resiliency references. It is not a security assessment or a product configuration guide.</p></section>
-
+  <section>
+    <h2>Sources and limits</h2>
+    <p class="course-source">The decisions here belong to a fictional company. Check the configuration, logs and authorizations in your own SAP release before applying them.</p>
+    <ul>
+      {% for source in page.source_links %}
+      <li><a href="{{ source.url | escape }}">{{ source.title | escape }}</a></li>
+      {% endfor %}
+    </ul>
+    <p><a href="{{ page.ai_sidecar }}">Machine-readable lesson and sources</a></p>
+  </section>
   {% include atlas/author-block.html %}
 </article>

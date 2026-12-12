@@ -1,27 +1,81 @@
 ---
 layout: default
-title: "Run the Architecture Room — SAP Architect Field Course"
-description: "Bring system, integration, data, extension, and operations thinking into a concise evidence-led SAP architecture review."
+title: "Would you release this SAP order portal?"
+description: "Write an SAP architecture decision record for an order portal. Defend a limited release and identify the evidence that would change its scope."
 permalink: /skill-hub/sap-architecture-course/architecture-room/
-last_modified_at: 2026-07-31
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+author: Dzmitryi Kharlanau
+last_modified_at: 2026-12-12
+last_reviewed: 2026-12-12
+status: reviewed
+verified: true
+review_method: agent_source_review
+inline_provenance: true
+robots: index,follow
+sitemap: true
 sap_architecture_course: true
+study_course: architect
+hide_global_cta: true
+structured_data:
+  type: TechArticle
+search_intent: "What evidence should an SAP solution architect require before releasing a sales order portal?"
+teaches: "Write a scoped release decision with counterexamples, residual risk and a reversal condition."
+related:
+  - /skill-hub/sap-architecture-course/operations-security-resilience/
+  - /skill-hub/sap-architecture-course/
+  - /labs/solution-architecture-bytes/credit-capacity/
+  - /labs/solution-architecture-bytes/solution-navigator/
+source_links:
+  - title: "Credit capacity experiment and ten independent examples"
+    url: https://github.com/dkharlanau/dkharlanau.github.io/blob/main/labs/solution-architecture-bytes/experiments/credit_capacity.py
+  - title: "Google SRE Workbook on incident response"
+    url: https://sre.google/workbook/incident-response/
+  - title: "SAP Architecture Center"
+    url: https://architecture.learning.sap.com/
+# ai-discovery-managed:start
+primary_topic: "sap-architecture-decisions"
+ai_sidecar: "/ai/pages/skill-hub--sap-architecture-course--architecture-room.json"
+semantic_links:
+  - type: "related_topic"
+    title: "How do you recover an order without releasing it?"
+    url: "/skill-hub/sap-architecture-course/operations-security-resilience/"
+  - type: "related_topic"
+    title: "SAP Architect Field Course"
+    url: "/skill-hub/sap-architecture-course/"
+  - type: "related_topic"
+    title: "SAP credit management: who owns the available credit?"
+    url: "/labs/solution-architecture-bytes/credit-capacity/"
+  - type: "related_topic"
+    title: "SAP solution design navigator — choose an implementation approach"
+    url: "/labs/solution-architecture-bytes/solution-navigator/"
+# ai-discovery-managed:end
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/skill-hub/">Skill Hub</a></li><li><a href="/skill-hub/sap-architecture-course/">SAP Architect Field Course</a></li><li aria-current="page">Architecture room</li></ol></nav>
 
 <article class="course-bite">
-  <header><p class="eyebrow">06 / Capstone</p><h1>Run the architecture room.</h1><p class="lead">The architect is not the person with the last opinion. The architect makes the important assumptions, constraints, trade-offs, and owners visible enough for a real decision.</p></header>
+  <header>
+    <p class="eyebrow">06 / Architecture review</p>
+    <h1>Would you release this SAP order portal?</h1>
+    <p class="lead">I would approve a narrower promise first. Let the customer submit a request and get a reference. Keep immediate credit confirmation out of scope until concurrent orders and uncertain outcomes have been tested in the target landscape.</p>
+  </header>
 
-  <section><h2>Bring a small pack, not a heroic deck</h2><p>For one chosen business moment, prepare five artifacts from the course: the architecture card, interface contract, data product sketch, extension placement note, and operational readiness card. Keep them short. The goal is not to demonstrate effort. The goal is to help the right people make a decision with their eyes open.</p><p>A good architecture room includes people who understand the business outcome, the process, the affected systems, security, and operations. It does not need every stakeholder in the company. It does need people authorised to answer the questions that would otherwise become late project risk.</p></section>
+  <section>
+    <h2>Put three pieces of evidence on the table</h2>
+    <p>In this fictional review, the portal team demonstrates that a submitted request survives a restart. The integration team can trace an order after a lost reply. The only concurrency evidence is a sequential Python model. Sales wants the button to say “Confirm order”.</p>
+    <p>Ask Sales to read the confirmation email aloud. Ask Finance to name the check that accounts for the second EUR 20,000. Ask support to find both attempts without creating a third. Each person should point to a record someone else can inspect.</p>
+    <p>The model explains why a hard limit needs coordination. It cannot prove SAP behavior under load. I would record that gap beside the decision, where the next reviewer can see it.</p>
+  </section>
 
-  <section><h2>Use the room in this order</h2><ol><li><strong>State the business moment.</strong> One sentence. No product list.</li><li><strong>Show the boundary.</strong> Identify the decision owner, dependencies, and state change.</li><li><strong>Walk the failure path.</strong> What if the interface is slow, data is invalid, or the receiving system is down?</li><li><strong>Check the operating model.</strong> Who sees it, who fixes it, and what evidence do they have?</li><li><strong>Name the hard choice.</strong> Present the viable options and their downside.</li><li><strong>Record the decision.</strong> Owner, conditions, consequences, review date.</li></ol>
-  <aside class="course-bite__checkpoint"><h3>Keep the energy honest</h3><p>When somebody says “we can solve that later,” ask whether the deferred item changes feasibility, safety, cost, or the ability to operate. If it does, it is not a later detail. It is today’s decision.</p></aside></section>
-
-  <section><h2>Capstone prompt: a supplier onboarding flow</h2><p>Imagine a new supplier is approved in a governed master-data process. The data has to reach a purchasing process and an external partner platform. A team also wants an AI assistant to prepare the missing-information request when onboarding stalls.</p><p>Do not jump to products. Start with the authoritative approval state. Decide what crosses the boundary and whether the external platform may delay the internal process. Define which supplier attributes are allowed to reach the assistant, what it may draft, and where a human remains accountable. Then make the recovery and reconciliation route visible.</p><div class="course-bite__artifact"><h3>Architecture room decision sheet</h3><pre><code>Decision question: [one neutral sentence]
+  <section>
+    <h2>The decision I would circulate</h2>
+    <p><strong>Scope.</strong> Pilot request capture for one agreed account group. Show “Request received, credit review pending” on screen and in the email. Keep fulfillment behind the existing approved control. Operations must reconcile all pilot references. Test recovery after a restart with two unacknowledged submissions.</p>
+    <p><strong>Stop condition.</strong> If a receipt cannot be matched to durable work, suspend new intake. Keep status lookup available and reconcile the outstanding set. Turning off a button cannot undo a promise already sent.</p>
+    <p><strong>Reopen.</strong> Finance and integration must show two competing orders, a lost response, a lower limit and a denied release. Bring both customer messages, the check logs, document references and final exposure. The hard limit is one acceptance criterion. Delivery commitments need separate evidence.</p>
+    <div class="course-bite__artifact">
+      <h3>Architecture room decision sheet</h3>
+      <p>Write one page. Include a rejected alternative, its advantage, the evidence still missing and the person authorized to widen the pilot. Put the stop condition where the support lead will see it.</p>
+      <details>
+        <summary>Open the blank template</summary>
+        <pre><code>Decision question: [one neutral sentence]
 Context and constraint: [why now; what cannot change]
 Options considered: [at least two]
 Evidence reviewed: [cards, metrics, policies, diagrams]
@@ -29,11 +83,34 @@ Decision: [chosen option]
 Trade-offs accepted: [what gets harder / later / more expensive]
 Owners: [business, technical, operational]
 Open risks + next proof: [what must be tested]
-Review date: [when assumptions will be challenged again]</code></pre></div></section>
+Review date: [when assumptions will be challenged again]</code></pre>
+      </details>
+    </div>
+  </section>
 
-  <section><h2>Know when to say “not enough evidence”</h2><p>That sentence is one of the most useful things an architect can say. Use it when the team has not established volume, business criticality, data ownership, legal constraints, support capability, or an actual dependency behaviour. A provisional decision is fine when it is labelled provisional and has a named proof step.</p><p>Do not fill gaps with confident platform claims. Do not turn a reference architecture into a guarantee. Use references to ask better questions, then validate against the landscape you are responsible for.</p></section>
+  <section>
+    <h2>Change one condition</h2>
+    <p>The customer contract treats receipt of the request as acceptance. Can the pilot proceed with different wording on the button?</p>
+    <aside class="course-bite__checkpoint">
+      <details>
+        <summary>Compare your decision with mine</summary>
+    <p>I would stop. The contract has moved the binding moment ahead of the proposed control. Verify the interpretation with the commercial owner. Change the agreed process or prove the required controls before acceptance.</p>
+    <p>My grading rule is simple. If this new fact leaves the release decision untouched, the original scope probably never described what the customer was buying.</p>
+      </details>
+    </aside>
+    <p>Take your decision sheet to the <a href="/labs/solution-architecture-bytes/solution-navigator/">solution design navigator</a> and repeat the review for a warehouse without connectivity.</p>
+    <p class="course-bite__links"><a href="/skill-hub/sap-architecture-course/operations-security-resilience/">← How do you recover an order without releasing it?</a><br><a href="/skill-hub/sap-architecture-course/">SAP Architect Field Course →</a></p>
+  </section>
 
-  <section><h2>You now have the mindset</h2><p>You will keep learning products, patterns, and SAP services. That never ends. The useful architect mindset is more stable: work from business state to system boundary; make contracts and ownership explicit; treat data as a promise; build for recovery; and record why the trade-off was accepted.</p><p class="course-bite__links"><a href="/skill-hub/sap-architecture-course/">Return to the course route</a><br><a href="/skill-hub/architecture/solution-architecture-review-working-skill/">Deepen the skill: Solution Architecture Review</a><br><a href="/skill-hub/architecture/architecture-decision-record-working-skill/">Deepen the skill: Architecture Decision Record</a></p><p class="course-source">This capstone is an independent working method. It is not official SAP training, a framework certification, or a substitute for specialist security, infrastructure, or legal review.</p></section>
-
+  <section>
+    <h2>Sources and limits</h2>
+    <p class="course-source">The decisions here belong to a fictional company. Check the configuration, logs and authorizations in your own SAP release before applying them.</p>
+    <ul>
+      {% for source in page.source_links %}
+      <li><a href="{{ source.url | escape }}">{{ source.title | escape }}</a></li>
+      {% endfor %}
+    </ul>
+    <p><a href="{{ page.ai_sidecar }}">Machine-readable lesson and sources</a></p>
+  </section>
   {% include atlas/author-block.html %}
 </article>

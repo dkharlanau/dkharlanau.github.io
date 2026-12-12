@@ -36,15 +36,26 @@ def test_cluster_entries_are_canonical_and_private_safe():
         assert not any(pattern in json.dumps(entry) for pattern in forbidden)
 
 
-def test_noindex_course_pages_are_not_retrieval_eligible():
+def test_excluded_pages_are_never_retrieval_candidates():
+    entries = [e for e in _artifact()["entries"] if not e["readiness"]["indexable"]]
+    assert entries
+    assert all(e["readiness"]["reviewed_retrieval_eligible"] is False for e in entries)
+
+
+def test_reviewed_sap_course_has_one_syllabus_and_six_retrievable_lessons():
     artifact = _artifact()
     course_entries = [
         entry for entry in artifact["entries"]
         if "sap-architecture-course" in entry["clusters"]
     ]
     assert len(course_entries) == 7
-    assert all(entry["readiness"]["indexable"] is False for entry in course_entries)
-    assert all(entry["readiness"]["reviewed_retrieval_eligible"] is False for entry in course_entries)
+    for entry in course_entries:
+        assert entry["status"] == "reviewed" and entry["verified"] is True
+        assert entry["sitemap"] is True
+        assert entry["readiness"]["indexable"] is True
+        assert entry["readiness"]["reviewed_retrieval_eligible"] is True
+        assert entry["readiness"]["substantive"] is True
+        assert len(entry["related_urls"]) >= 2
 
 
 def test_ai_intent_pages_are_routing_candidates_without_bypassing_review_policy():

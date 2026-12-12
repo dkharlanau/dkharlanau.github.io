@@ -3,7 +3,7 @@
   "id": "https://dkharlanau.github.io/labs/solution-architecture-bytes/#knowledge",
   "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/",
   "title": "Solution Architecture Bytes — SAP S/4HANA design studies",
-  "description": "Explore recurring SAP enterprise tasks, solution patterns, implementation options, trade-offs and practical architecture case studies.",
+  "description": "Study SAP S/4HANA credit limits, offline receipts, migration and integration. Compare options and test the failure that changes the design.",
   "language": "en",
   "author": {
     "id": "https://dkharlanau.github.io/#dkharlanau",
@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-12-11",
-    "last_modified_at": "2026-12-11",
+    "last_modified_at": "2026-12-12",
     "evidence_review_mode": null,
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-11",
+    "content_updated_at": "2026-12-12",
     "last_reviewed_at": "2026-12-11",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-11"
+    "significant_lastmod": "2026-12-12"
   },
   "search": {
     "intent": "SAP S/4HANA solution architecture case studies and practical implementation examples",

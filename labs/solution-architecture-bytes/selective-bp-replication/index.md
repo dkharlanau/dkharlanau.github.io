@@ -9,7 +9,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-11
+last_modified_at: 2026-12-12
 last_reviewed: 2026-12-11
 review_method: "Agent review of indexed public question and SAP documentation; integration design and effort are illustrative, no target-system execution."
 search_intent: "SAP S/4HANA Public Edition replicate only changed Business Partner field order block DRF Event Mesh"
@@ -19,21 +19,6 @@ tags: [sap-s4hana, business-partner, drf, event-mesh, integration-suite, change-
 hide_global_cta: true
 structured_data:
   type: TechArticle
-primary_topic: "sap-integration"
-ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--selective-bp-replication.json"
-semantic_links:
-  - type: parent_context
-    title: "Solution Architecture Bytes"
-    url: "/labs/solution-architecture-bytes/"
-  - type: related_topic
-    title: "Business Request Radar"
-    url: "/labs/solution-architecture-bytes/business-requests/"
-  - type: related_topic
-    title: "Enterprise solution patterns"
-    url: "/labs/solution-architecture-bytes/patterns/"
-  - type: integrates_with
-    title: "SAP enterprise integration patterns"
-    url: "/labs/enterprise-context/integrations/"
 # ai-discovery-managed:start
 primary_topic: "sap-integration"
 ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--selective-bp-replication.json"
@@ -60,11 +45,18 @@ semantic_links:
     url: "/labs/enterprise-context/credit/"
 # ai-discovery-managed:end
 ---
-# Selective Business Partner replication: when only one field matters
+# Selective BP replication: send only the customer block change
+{: #selective-business-partner-replication-when-only-one-field-matters}
 
 Imagine that an external order-entry system needs to know whether a customer is blocked for sales orders. It does not need a new message each time a phone number or address changes. Would changing a DRF filter solve the problem? Not necessarily.
 
 The interesting distinction is between selecting a business object, detecting a field transition, and sending a small message. These are three different operations. I would clarify which one is causing the cost before choosing a technology.
+
+## Can you prove that a customer was blocked for two minutes?
+
+At 14:00 the partner sees no block. At 14:01 Sales sets one. At 14:03 Sales removes it. A poll at 14:05 reads exactly what the partner saw at 14:00. For a current directory that may be a perfectly good result.
+
+Now add an order accepted at 14:02. An event history could help reconstruct the incident, but even a complete history delivered at 14:05 comes too late to prevent the order. If the block must stop acceptance, I would move that check to the [binding decision](/skill-hub/sap-architecture-course/system-mindset/) and test the outage behavior there. This one timestamp changes the integration requirement.
 
 ## The reported business need
 

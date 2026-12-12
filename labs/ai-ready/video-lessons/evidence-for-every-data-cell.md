@@ -3,6 +3,7 @@ layout: course-lesson
 title: "One Changed Cell, One Defensible Decision"
 description: "Practical AI Engineer lesson on data quality, evidence per change, audit, human approval. Source-based insights, SAP decisions and an exercise."
 permalink: /labs/ai-ready/video-lessons/evidence-for-every-data-cell/
+study_course: videos
 status: reviewed
 verified: true
 robots: index,follow
@@ -11,13 +12,37 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review distinction between detection, recommendation and execution and synthetic review ledger; reported productivity is not a general result. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "audit evidence for individual SAP master data changes"
-last_modified_at: 2026-11-11
+last_modified_at: 2026-12-12
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
 career_skills: [ai-data-governance, ai-business-value, integration-ownership]
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "ai-architecture"
+ai_sidecar: "/ai/pages/labs--ai-ready--video-lessons--evidence-for-every-data-cell.json"
+semantic_links:
+  - type: "parent_context"
+    title: "AI Engineering video lessons for SAP teams"
+    url: "/labs/ai-ready/video-lessons/"
+  - type: "same_domain"
+    title: "A Cheap Model Can Still Run an Expensive Agent"
+    url: "/labs/ai-ready/video-lessons/agent-caching-task-economics/"
+  - type: "same_domain"
+    title: "Documentation for Humans and Agents: Small, Clear, Verifiable"
+    url: "/labs/ai-ready/video-lessons/agent-first-documentation/"
+  - type: "same_domain"
+    title: "The Agent Was Fine. The Platform Failed."
+    url: "/labs/ai-ready/video-lessons/agent-platform-beyond-model-harness/"
+  - type: "same_domain"
+    title: "How Do You Evaluate an AI Answer with No Single Right Answer?"
+    url: "/labs/ai-ready/video-lessons/evaluating-answers-with-no-ground-truth/"
+  - type: "same_domain"
+    title: "Three Graphs Behind a Dependable Agent"
+    url: "/labs/ai-ready/video-lessons/graph-engineering-execution-context/"
+# ai-discovery-managed:end
 ---
-
 # One Changed Cell, One Defensible Decision
 
 **Problem and context:** In bulk master-data migration, a detected difference is not an approved correction. A reviewer needs the authoritative source, a versioned business rule and the owner of each proposed value.
@@ -59,6 +84,12 @@ Many migration utilities combine the first and third steps and skip the second. 
 This is a **synthetic review contract**, not a SAP API. Preserve enough identity to find the field while minimizing private data in logs.
 
 The key is an **explainable recommendation**: "Target is blank, source is A, rule v2 permits the value for this segment; source extraction was observed at time T." Avoid "AI says A is correct." If business exceptions exist, they should be represented as separate rules or review states.
+
+### The value changed while the spreadsheet was open
+
+Suppose the steward approves A for row 14 at noon. At 12:03 another team enters B in the target. At 12:05 the loader reaches row 14. The recommendation still has every required signature.
+
+I would make the expected old value part of the write condition. The target must still be blank at the moment of the update. If the target supports conditional writes, test that B survives and that the reviewer gets a conflict with a fresh reference. A read followed by an unconditional write leaves another interval in which B can be lost. Without a conditional operation I would agree a controlled update window with the owner.
 
 ## Which changes are safe to automate?
 

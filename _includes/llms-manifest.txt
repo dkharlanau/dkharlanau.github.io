@@ -1,4 +1,4 @@
-# LLM Access Manifest (v1.21)
+# LLM Access Manifest (v1.22)
 
 | Field | Value |
 |-------|-------|
@@ -19,7 +19,7 @@
 | ARWP site profile | https://dkharlanau.github.io/ai/site-profile.json |
 | Robots policy | https://dkharlanau.github.io/robots.txt |
 | Sitemap | https://dkharlanau.github.io/sitemap.xml |
-| Updated | 2026-10-24 |
+| Updated | 2026-12-12 |
 
 ## Site Status
 
@@ -40,6 +40,8 @@ Use this route for SAP concepts, diagnostics, decision cards, interview preparat
 Useful entry points:
 
 - Knowledge: https://dkharlanau.github.io/knowledge/
+- [SAP Architect Field Course](https://dkharlanau.github.io/skill-hub/sap-architecture-course/) follows one shared credit limit through six architecture decisions.
+- [Solution Architecture Bytes](https://dkharlanau.github.io/labs/solution-architecture-bytes/) compares SAP implementation options and the tests that distinguish them.
 - Interview Readiness: https://dkharlanau.github.io/labs/interview-readiness/
 - Reviewed Decision Cards: https://dkharlanau.github.io/labs/enterprise-context/decisions/
 - Knowledge Atlas: https://dkharlanau.github.io/atlas/
@@ -53,6 +55,10 @@ Use this route for executable enterprise tools, AI agents, MCP, RAG, evaluations
 Useful entry points:
 
 - Enterprise Engineering Toolkit: https://dkharlanau.github.io/lab/
+- [AI Engineering](https://dkharlanau.github.io/labs/ai-ready/engineering-course/) teaches read-only ERP migration triage with offline Python exercises.
+- [AI Engineering video lessons](https://dkharlanau.github.io/labs/ai-ready/video-lessons/) connect 22 talks to practical decisions about data, access, cost and evaluation.
+- [From Sensor to Enterprise](https://dkharlanau.github.io/labs/industrial-ai/) traces shop floor observations through order changes, duplicate events and production reporting.
+- [SAP credit capacity study](https://dkharlanau.github.io/labs/solution-architecture-bytes/credit-capacity/) distinguishes an order retry from a credit reassessment in a synthetic ledger.
 - AI Ready workspace: https://dkharlanau.github.io/labs/ai-ready/
 - Business AI Lab: https://dkharlanau.github.io/labs/business-ai/
 - Technology Radar: https://dkharlanau.github.io/radar/
@@ -100,5 +106,7 @@ Use: `Route → Domain → Decision → Scenario → Evidence`.
 Treat only pages marked reviewed, verified, and indexable as retrieval-ready when those flags are required by the publication contract.
 
 ## Change Log
+
+- 2026-12-12 v1.22 — Added the two course syllabi, architecture studies and credit experiment.
 
 - 2026-10-05 v1.21 — Repositioned the site as a personal SAP and AI lab and removed commercial-service routing from the canonical machine guidance.

@@ -1125,7 +1125,7 @@
     {
       "source_file": "labs/ai-ready/video-lessons/agent-harness-rebuild.md",
       "route": "/labs/ai-ready/video-lessons/agent-harness-rebuild/",
-      "title": "We Built Ten Agents. Then We Went Back to One.",
+      "title": "Why One Bounded Agent Can Beat Ten Specialists",
       "state": "mapped",
       "career_impact": "mapped",
       "skills": [
@@ -1333,7 +1333,7 @@
     {
       "source_file": "labs/ai-ready/video-lessons/index.md",
       "route": "/labs/ai-ready/video-lessons/",
-      "title": "AI Engineering course | 22 practical lessons",
+      "title": "AI Engineering video lessons for SAP teams",
       "state": "mapped",
       "career_impact": "mapped",
       "skills": [

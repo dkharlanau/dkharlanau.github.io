@@ -3,6 +3,7 @@ layout: default
 title: "Who owns the production truth? — From Sensor to Enterprise"
 description: "A worked manufacturing case about observations, business confirmations, duplicates and evidence, with a runnable Python exercise."
 permalink: /labs/industrial-ai/production-truth/
+study_course: industrial
 status: reviewed
 verified: true
 robots: index,follow
@@ -18,8 +19,34 @@ career_skills:
   - logistics-production-quality
   - integration-recovery
   - integration-ownership
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "sap-production"
+ai_sidecar: "/ai/pages/labs--industrial-ai--production-truth.json"
+entity_mentions:
+  - "sap-integration"
+semantic_links:
+  - type: "parent_context"
+    title: "From Sensor to Enterprise — SAP, ESP32 and the Shop Floor"
+    url: "/labs/industrial-ai/"
+  - type: "same_domain"
+    title: "When a machine sends the same event twice"
+    url: "/labs/industrial-ai/event-replay/"
+  - type: "same_domain"
+    title: "Production planning and execution in SAP S/4HANA"
+    url: "/labs/enterprise-context/production/"
+  - type: "same_domain"
+    title: "When a button lies — Your first virtual factory station"
+    url: "/labs/industrial-ai/local-lab/"
+  - type: "same_domain"
+    title: "Which order owns the last part?"
+    url: "/labs/industrial-ai/order-handover/"
+  - type: "related_topic"
+    title: "Who Owns a Warehouse Execution Mismatch? — SAP EWM Decision Card"
+    url: "/labs/enterprise-context/decisions/ewm-execution-ownership/"
+# ai-discovery-managed:end
 ---
-
 # Who owns the production truth?
 
 [Back to From Sensor to Enterprise](/labs/industrial-ai/)

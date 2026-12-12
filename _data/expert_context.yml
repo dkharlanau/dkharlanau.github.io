@@ -2085,11 +2085,11 @@ entries:
     - insufficient operational visibility
     service_url: /atlas/diagnostics/
     evidence_urls:
+    - /skill-hub/problem-solving-operations/delta-cutoff-control-working-skill/
+    - /skill-hub/problem-solving-operations/data-reconciliation-working-skill/
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/concepts/sap-transformation-recovery-framework/
-    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -3636,6 +3636,75 @@ entries:
     cta_copy: Related personal-lab material covers integration ownership, incident
       diagnostics, monitoring, recovery, and verification.
     placement: layout
+  /skill-hub/problem-solving-operations/cutover-hypercare-control-working-skill/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /atlas/diagnostics/
+    evidence_urls:
+    - /skill-hub/problem-solving-operations/delta-cutoff-control-working-skill/
+    - /skill-hub/problem-solving-operations/data-reconciliation-working-skill/
+    - /atlas/concepts/order-to-cash/
+    - /atlas/concepts/sap-atp-is-not-inventory/
+    - /atlas/concepts/sap-transformation-recovery-framework/
+    cta_variant: integration-monitoring
+    cta_heading: Related SAP integration material
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
+  /skill-hub/problem-solving-operations/data-reconciliation-working-skill/:
+    enabled: true
+    domain: enterprise-operations
+    expertise:
+    - enterprise analysis
+    - delivery control
+    - AI-assisted work documentation
+    problems:
+    - unclear requirements
+    - weak handovers
+    - unreviewed delivery decisions
+    service_url: /atlas/diagnostics/
+    evidence_urls:
+    - /skill-hub/problem-solving-operations/delta-cutoff-control-working-skill/
+    - /skill-hub/problem-solving-operations/cutover-hypercare-control-working-skill/
+    - /skill-hub/business-analysis/acceptance-criteria-working-skill/
+    - /skill-hub/business-analysis/assumption-constraint-mapping-working-skill/
+    - /skill-hub/business-analysis/business-rules-discovery-working-skill/
+    cta_variant: focused-implementation
+    cta_heading: Related enterprise-engineering material
+    cta_copy: Related personal-lab material covers enterprise analysis, documentation,
+      delivery controls, and AI-assisted working methods.
+    placement: layout
+  /skill-hub/problem-solving-operations/delta-cutoff-control-working-skill/:
+    enabled: true
+    domain: sap-process-operations
+    expertise:
+    - SAP SD/MM process diagnostics
+    - logistics operations
+    - document-flow analysis
+    problems:
+    - process blocks
+    - master-data and configuration ambiguity
+    - cross-team diagnostic delays
+    service_url: /atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/
+    evidence_urls:
+    - /skill-hub/problem-solving-operations/data-reconciliation-working-skill/
+    - /skill-hub/problem-solving-operations/cutover-hypercare-control-working-skill/
+    - /atlas/concepts/sap-stock-exists-not-promisable/
+    - /atlas/concepts/store-receiving-sap-retail/
+    - /atlas/diagnostics/sap-goods-receipt-diagnostics/
+    cta_variant: diagnostic-review
+    cta_heading: Related SAP process material
+    cta_copy: Related personal-lab material covers SAP SD/MM diagnostics, document
+      flow, logistics decisions, and practice scenarios.
+    placement: layout
   /skill-hub/productivity-execution-control/blocker-escalation-working-skill/:
     enabled: true
     domain: enterprise-operations
@@ -3934,6 +4003,144 @@ entries:
     cta_heading: Related SAP operations material
     cta_copy: Related personal-lab material covers recurring incidents, ownership,
       diagnostics, operational knowledge, and improvement hypotheses.
+    placement: layout
+  /skill-hub/sap-architecture-course/architecture-room/:
+    enabled: true
+    domain: sap-architecture
+    expertise:
+    - SAP architecture
+    - integration boundaries
+    - extension and transformation decisions
+    problems:
+    - fragmented architecture ownership
+    - high change cost
+    - unclear modernization boundaries
+    service_url: /labs/enterprise-context/integrations/
+    evidence_urls:
+    - /skill-hub/sap-architecture-course/operations-security-resilience/
+    - /atlas/concepts/sap-extension-retain-rebuild-retire-framework/
+    - /blog/do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and/
+    - /blog/your-atp-is-not-a-stock-check-how-sap-aatp-gatp-ibp-allocation-and/
+    - /scenarios/custom-extensions-driving-sap-change-cost/
+    cta_variant: architecture-review
+    cta_heading: Related SAP architecture material
+    cta_copy: Related personal-lab material covers architecture boundaries, decision
+      trade-offs, clean-core choices, and transformation practice.
+    placement: layout
+  /skill-hub/sap-architecture-course/data-and-intelligence/:
+    enabled: true
+    domain: sap-architecture
+    expertise:
+    - SAP architecture
+    - integration boundaries
+    - extension and transformation decisions
+    problems:
+    - fragmented architecture ownership
+    - high change cost
+    - unclear modernization boundaries
+    service_url: /labs/enterprise-context/integrations/
+    evidence_urls:
+    - /skill-hub/sap-architecture-course/integration/
+    - /skill-hub/sap-architecture-course/extensions-and-automation/
+    - /atlas/concepts/sap-extension-retain-rebuild-retire-framework/
+    - /blog/do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and/
+    - /blog/your-atp-is-not-a-stock-check-how-sap-aatp-gatp-ibp-allocation-and/
+    cta_variant: architecture-review
+    cta_heading: Related SAP architecture material
+    cta_copy: Related personal-lab material covers architecture boundaries, decision
+      trade-offs, clean-core choices, and transformation practice.
+    placement: layout
+  /skill-hub/sap-architecture-course/extensions-and-automation/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /atlas/diagnostics/
+    evidence_urls:
+    - /skill-hub/sap-architecture-course/data-and-intelligence/
+    - /skill-hub/sap-architecture-course/operations-security-resilience/
+    - /atlas/concepts/order-to-cash/
+    - /atlas/concepts/sap-atp-is-not-inventory/
+    - /atlas/concepts/sap-transformation-recovery-framework/
+    cta_variant: integration-monitoring
+    cta_heading: Related SAP integration material
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
+  /skill-hub/sap-architecture-course/integration/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /atlas/diagnostics/
+    evidence_urls:
+    - /skill-hub/sap-architecture-course/system-mindset/
+    - /skill-hub/sap-architecture-course/data-and-intelligence/
+    - /atlas/concepts/order-to-cash/
+    - /atlas/concepts/sap-atp-is-not-inventory/
+    - /atlas/concepts/sap-transformation-recovery-framework/
+    cta_variant: integration-monitoring
+    cta_heading: Related SAP integration material
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
+  /skill-hub/sap-architecture-course/operations-security-resilience/:
+    enabled: true
+    domain: sap-architecture
+    expertise:
+    - SAP architecture
+    - integration boundaries
+    - extension and transformation decisions
+    problems:
+    - fragmented architecture ownership
+    - high change cost
+    - unclear modernization boundaries
+    service_url: /labs/enterprise-context/integrations/
+    evidence_urls:
+    - /skill-hub/sap-architecture-course/extensions-and-automation/
+    - /skill-hub/sap-architecture-course/architecture-room/
+    - /atlas/concepts/sap-extension-retain-rebuild-retire-framework/
+    - /blog/do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and/
+    - /blog/your-atp-is-not-a-stock-check-how-sap-aatp-gatp-ibp-allocation-and/
+    cta_variant: architecture-review
+    cta_heading: Related SAP architecture material
+    cta_copy: Related personal-lab material covers architecture boundaries, decision
+      trade-offs, clean-core choices, and transformation practice.
+    placement: layout
+  /skill-hub/sap-architecture-course/system-mindset/:
+    enabled: true
+    domain: sap-architecture
+    expertise:
+    - SAP architecture
+    - integration boundaries
+    - extension and transformation decisions
+    problems:
+    - fragmented architecture ownership
+    - high change cost
+    - unclear modernization boundaries
+    service_url: /labs/enterprise-context/integrations/
+    evidence_urls:
+    - /skill-hub/sap-architecture-course/integration/
+    - /atlas/concepts/sap-extension-retain-rebuild-retire-framework/
+    - /blog/do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and/
+    - /blog/your-atp-is-not-a-stock-check-how-sap-aatp-gatp-ibp-allocation-and/
+    - /scenarios/custom-extensions-driving-sap-change-cost/
+    cta_variant: architecture-review
+    cta_heading: Related SAP architecture material
+    cta_copy: Related personal-lab material covers architecture boundaries, decision
+      trade-offs, clean-core choices, and transformation practice.
     placement: layout
   /skill-hub/systems-analysis/interface-requirement-analysis-working-skill/:
     enabled: true

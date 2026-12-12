@@ -9,7 +9,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-11
+last_modified_at: 2026-12-12
 last_reviewed: 2026-12-11
 review_method: "Agent review of SAP customer story and official TM integration documentation; proposed contract, estimate and test plan are illustrative."
 search_intent: "SAP S/4HANA external TMS integration transport demand consolidation clean core architecture"
@@ -19,21 +19,6 @@ tags: [sap-s4hana, transportation-management, tms, sap-btp, clean-core]
 hide_global_cta: true
 structured_data:
   type: TechArticle
-primary_topic: "sap-s4hana"
-ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--transport-demand-integration.json"
-semantic_links:
-  - type: parent_context
-    title: "Solution Architecture Bytes"
-    url: "/labs/solution-architecture-bytes/"
-  - type: related_topic
-    title: "Enterprise architecture market demand"
-    url: "/labs/solution-architecture-bytes/market-demand/"
-  - type: related_topic
-    title: "Enterprise solution patterns"
-    url: "/labs/solution-architecture-bytes/patterns/"
-  - type: integrates_with
-    title: "SAP enterprise integration patterns"
-    url: "/labs/enterprise-context/integrations/"
 # ai-discovery-managed:start
 primary_topic: "sap-s4hana"
 ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--transport-demand-integration.json"
@@ -60,11 +45,18 @@ semantic_links:
     url: "/labs/enterprise-context/development/"
 # ai-discovery-managed:end
 ---
-# From sales orders to transport demand: where should consolidation live?
+# Transport demand integration: SAP S/4HANA and external TMS
+{: #from-sales-orders-to-transport-demand-where-should-consolidation-live}
 
 A plant may know what it intends to ship, but the transportation planner needs something different: how much space and weight that freight requires, when it will be ready, where it is going, and which restrictions apply. Sending a list of sales orders to a transport management system does not solve that problem.
 
 I find this a useful architecture case because it combines familiar logistics objects with a distributed integration design. It also illustrates a problem in cloud ERP transformations: an old report may be doing important business work that nobody has formally described.
+
+## Where did the four pallets go?
+
+Suppose revision 3 assigns ten pallets to Tuesday. Revision 4 moves four to Wednesday. A receiver that sees only the new Wednesday demand will plan fourteen pallets. The new group is correct. The old one is still wrong.
+
+I would ask the planner to show six on Tuesday and four on Wednesday, linked to the same source revision. Lose the acknowledgement for Tuesday and replay Wednesday twice. Then deliver revision 3 late. Recovery is complete when both groups agree with the source and the total is still ten. If Tuesday’s load was already tendered, the planner needs a controlled amendment before capacity can be treated as free.
 
 ## The reported project
 

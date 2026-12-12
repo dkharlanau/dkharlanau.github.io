@@ -3,6 +3,7 @@ layout: default
 title: "Which order owns the last part?"
 description: "Use an ESP32 observation, two production orders and a signed quality result to decide what a shift supervisor can report."
 permalink: /labs/industrial-ai/order-handover/
+study_course: industrial
 status: reviewed
 verified: true
 robots: index,follow
@@ -10,15 +11,39 @@ sitemap: true
 last_reviewed: 2026-12-12
 review_method: "Agent editorial review and independent calculation of component demand and all four clock intervals; cited SAP behavior remains subject to release and access checks."
 search_intent: "assign shop floor observations to production orders across shift handover"
-last_modified_at: 2026-12-06
+last_modified_at: 2026-12-12
 hide_global_cta: true
 tags: [production-orders, sap-digital-manufacturing, manufacturing]
 career_impact: mapped
 career_skills:
   - logistics-production-quality
   - integration-patterns
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "sap-production"
+ai_sidecar: "/ai/pages/labs--industrial-ai--order-handover.json"
+semantic_links:
+  - type: "parent_context"
+    title: "From Sensor to Enterprise — SAP, ESP32 and the Shop Floor"
+    url: "/labs/industrial-ai/"
+  - type: "same_domain"
+    title: "Production planning and execution in SAP S/4HANA"
+    url: "/labs/enterprise-context/production/"
+  - type: "same_domain"
+    title: "When a machine sends the same event twice"
+    url: "/labs/industrial-ai/event-replay/"
+  - type: "same_domain"
+    title: "When a button lies — Your first virtual factory station"
+    url: "/labs/industrial-ai/local-lab/"
+  - type: "same_domain"
+    title: "Who owns the production truth? — From Sensor to Enterprise"
+    url: "/labs/industrial-ai/production-truth/"
+  - type: "parent_context"
+    title: "SAP and AI learning labs"
+    url: "/labs/"
+# ai-discovery-managed:end
 ---
-
 # Which order owns the last part?
 
 An operator changes orders at 10:00. Three seconds later, a message arrives from the small counter on the inspection bench. Which order gets the piece? I know which order is on the screen *now*. I want to know which order was on the bench when the piece passed.
@@ -70,6 +95,10 @@ The planning totals are **7 housings, 8 short clips and 9 long clips**. For the 
 I would ask the shift lead to check the unit’s traveler, a paper or electronic record that follows the piece, for an independent order reference. I would keep the original event and record the evidence and reviewer alongside the decision. If the evidence is missing, the case stays open. For a busy line with frequent handovers, scanning the order or unit at inspection may be worth the extra action. I would measure review frequency and operator time before choosing it.
 
 </details>
+
+### One second matters
+
+Suppose a clock check narrows E2’s maximum error to one second. Its latest possible time is now **10:00:00**. I would still leave E2 open. B owns that exact instant. With a proven half-second bound for the observation, the latest possible time becomes 09:59:59.500 and I can assign E2 to A. A clock check performed later needs evidence that its bound also applied when E2 occurred.
 
 ## Where SAP fits
 

@@ -3,6 +3,7 @@ layout: course-lesson
 title: "Documentation for Humans and Agents: Small, Clear, Verifiable"
 description: "How to write documentation for humans and AI agents from one source, with clear evidence, compact structure and measured retrieval tests."
 permalink: /labs/ai-ready/video-lessons/agent-first-documentation/
+study_course: videos
 status: reviewed
 verified: true
 robots: index,follow
@@ -16,8 +17,32 @@ hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
 career_skills: [ai-retrieval, ai-data-governance, ai-agents-mcp]
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "ai-architecture"
+ai_sidecar: "/ai/pages/labs--ai-ready--video-lessons--agent-first-documentation.json"
+semantic_links:
+  - type: "parent_context"
+    title: "AI Engineering video lessons for SAP teams"
+    url: "/labs/ai-ready/video-lessons/"
+  - type: "same_domain"
+    title: "A Cheap Model Can Still Run an Expensive Agent"
+    url: "/labs/ai-ready/video-lessons/agent-caching-task-economics/"
+  - type: "same_domain"
+    title: "The Agent Was Fine. The Platform Failed."
+    url: "/labs/ai-ready/video-lessons/agent-platform-beyond-model-harness/"
+  - type: "same_domain"
+    title: "How Do You Evaluate an AI Answer with No Single Right Answer?"
+    url: "/labs/ai-ready/video-lessons/evaluating-answers-with-no-ground-truth/"
+  - type: "same_domain"
+    title: "One Changed Cell, One Defensible Decision"
+    url: "/labs/ai-ready/video-lessons/evidence-for-every-data-cell/"
+  - type: "same_domain"
+    title: "Three Graphs Behind a Dependable Agent"
+    url: "/labs/ai-ready/video-lessons/graph-engineering-execution-context/"
+# ai-discovery-managed:end
 ---
-
 # Documentation for Humans and Agents: Small, Clear, Verifiable
 
 A documentation page can be beautiful and still unusable to an agent. That is the tension in [Most of Your Docs Readers Are Now AI Agents](https://aietalks.com/talks/most-of-your-docs-readers-are-now-ai-agents), a November 2026 AI Engineer discussion with Hahnbee Lee (Mintlify) and Lincoln Murr (Coinbase). The speakers say that visits by agents to Mintlify-hosted docs have risen sharply. That is a vendor-reported traffic observation, not a claim that every website now has the same audience.

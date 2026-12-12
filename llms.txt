@@ -2,7 +2,7 @@
 layout: null
 permalink: /llms.txt
 sitemap: true
-last_modified_at: 2026-09-10
+last_modified_at: 2026-12-12
 ---
 {% include llms-manifest.txt %}
 {% include llms-arwp-supplement.txt %}

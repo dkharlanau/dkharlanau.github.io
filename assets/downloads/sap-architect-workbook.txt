@@ -1,0 +1,118 @@
+SAP Architect Field Course | Dzmitryi Kharlanau
+https://dkharlanau.github.io/skill-hub/sap-architecture-course/
+
+Synthetic case. EUR 100,000 hard limit, EUR 70,000 exposure, two EUR 20,000 orders.
+A lost reply, a confirmed EUR 10,000 payment and a possible reversal.
+Write your answer before comparing it with each lesson.
+
+01 / Who can promise the last EUR 30,000?
+Write the exact sentence shown to the customer while SAP is unavailable. Underline the first action that could make the company liable. Put the owner of that action beside it.
+
+Your first architecture card
+Business moment: [what just happened?]
+State change: [before] → [after]
+Decision owner: [system / role]
+Inputs it trusts: [data + source]
+Outputs it creates: [event, document, status]
+Dependencies: [systems, people, time windows]
+Failure behaviour: [what waits, retries, stops, or escalates?]
+Evidence to collect: [IDs, timestamps, status, logs]
+
+Transfer
+The portal must confirm credit while disconnected. Finance offers the portal EUR 10,000 and Sales EUR 20,000 of exclusive capacity. Can both channels continue?
+My decision and the evidence that would change it
+
+
+02 / Can I retry an SAP order after a timeout?
+Write one example for a lost reply, one for a changed amount and one for a genuinely new order of the same value. Specify what the receiver persists and who resolves an unknown result.
+
+Interface contract card
+Business promise: [what change/question?]
+Producer + truth owner: [role/system]
+Consumer + use: [role/system]
+Pattern: request-response | event | batch
+Allowed delay: [minutes/hours + reason]
+Idempotency key: [how repeats are detected]
+Failure route: [retry, queue, manual recovery]
+Monitoring owner: [named role]
+Reconciliation: [how missing or wrong records are found]
+
+Transfer
+The gateway stores the request ID. SAP saves the order. The gateway crashes before storing the SAP document number. Its local lookup now returns nothing. Is a retry safe?
+My decision and the evidence that would change it
+
+
+03 / Which credit balance can the portal show?
+Specify an as-of time, completeness rule, currency, account scope and permitted use. Write the message shown when the latest refresh failed but an old reading is still available.
+
+Data product sketch
+Name: [business-readable data product]
+Consumer decision: [what it helps decide]
+Source of truth: [system + entity]
+Owner: [business role + technical steward]
+Meaning: [key terms and grain]
+Freshness: [expected delay]
+Quality controls: [validity, completeness, reconciliation]
+Access rule: [who may see/use it]
+Known limits: [what it must not be used for]
+
+Transfer
+Finance sees a cleared payment. The credit view has not moved. Would you add the payment amount to the displayed balance as a temporary fix?
+My decision and the evidence that would change it
+
+
+04 / Where should an SAP extension make a decision?
+Name the supported integration point you would need to verify for your edition. Record what happens when it is unavailable, which team owns upgrades and what would let you remove the extension.
+
+Extension placement note
+Requested outcome: [business change]
+Current process owner: [role]
+Canonical object/state: [what must remain true]
+Candidate homes: [standard | in-app | side-by-side | process change]
+Why this placement: [lifecycle + ownership reasoning]
+Integration needs: [events/APIs/data]
+Security boundary: [identity + permissions]
+Operational owner: [who supports it]
+Exit or reversal path: [how it is retired or replaced]
+
+Transfer
+Legal now requires a recorded acknowledgement before a specific class of orders may be released. Can the notification still be asynchronous?
+My decision and the evidence that would change it
+
+
+05 / How do you recover an order without releasing it?
+Produce a handover with one row per order. Include the last confirmed fact, next permitted action, owner and due time. Give the incident lead one business count and one technical count.
+
+Operational readiness card
+Critical business capability: [what must continue]
+Allowed interruption: [time + business reason]
+Failure signals: [what alerts, who sees them]
+Safe fallback: [manual/queued/degraded behaviour]
+Recovery and reconciliation: [steps + evidence]
+Access model: [human/service identity + least privilege]
+Runbook owner: [role]
+Cost watch: [usage or support measure]
+Review trigger: [when this design must be revisited]
+
+Transfer
+The customer calls back. A salesperson entered a replacement order under a different reference. The original now appears in SAP. Both are saved. Can the operator cancel the newer one?
+My decision and the evidence that would change it
+
+
+06 / Would you release this SAP order portal?
+Write one page. Include a rejected alternative, its advantage, the evidence still missing and the person authorized to widen the pilot. Put the stop condition where the support lead will see it.
+
+Architecture room decision sheet
+Decision question: [one neutral sentence]
+Context and constraint: [why now; what cannot change]
+Options considered: [at least two]
+Evidence reviewed: [cards, metrics, policies, diagrams]
+Decision: [chosen option]
+Trade-offs accepted: [what gets harder / later / more expensive]
+Owners: [business, technical, operational]
+Open risks + next proof: [what must be tested]
+Review date: [when assumptions will be challenged again]
+
+Transfer
+The customer contract treats receipt of the request as acceptance. Can the pilot proceed with different wording on the button?
+My decision and the evidence that would change it

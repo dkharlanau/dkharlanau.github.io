@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { inspectPortraitFrames } from '../scripts/lib/visual_details.mjs';
+import { inspectPortraitFrames, screenshotPlan } from '../scripts/lib/visual_details.mjs';
 
 const corners = ['borderTopLeftRadius', 'borderTopRightRadius', 'borderBottomRightRadius', 'borderBottomLeftRadius'];
 function fixture({ outer = '24px', inner = '0px', inset = 1, overflow = 'hidden', imageOverrides = {} } = {}) {
@@ -39,4 +39,20 @@ test('ignores intentional inset shapes and non-clipping wrappers', () => {
 test('does not report hidden portrait variants', () => {
   fixture({ outer: '3px', inner: '24px', imageOverrides: { visibility: 'hidden' } });
   assert.deepEqual(inspectPortraitFrames(), []);
+});
+
+test('ordinary pages keep a single full-page screenshot', () => {
+  assert.deepEqual(screenshotPlan('desktop/guide.png', 16000, 1000), [
+    { path: 'desktop/guide.png', fullPage: true, top: 0 },
+  ]);
+});
+
+test('long lessons keep the original filename and cover the middle and last viewport', () => {
+  const shots = screenshotPlan('mobile/lesson.png', 136059, 844);
+  assert.deepEqual(shots.map(shot => shot.path), [
+    'mobile/lesson.png', 'mobile/lesson-middle.png', 'mobile/lesson-end.png',
+  ]);
+  assert.ok(shots.every(shot => !shot.fullPage));
+  assert.deepEqual(shots.map(shot => shot.top), [0, 67607, 135215]);
+  assert.equal(shots.at(-1).top + 844, 136059);
 });

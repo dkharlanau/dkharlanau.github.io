@@ -645,3 +645,162 @@ def test_agent_source_reviewed_concepts_disclose_review_and_sources():
         assert CANONICAL_RE.search(content).group(1) == base + route
         linked = set(re.findall(r'<a\b[^>]*\bhref="([^"]+)"', html.unescape(content)))
         assert {item['url'] for item in metadata['source_links']} <= linked
+
+
+def test_toolkit_schema_uses_the_visible_tools_and_source_repositories():
+    site = _require_site()
+    route = Path("lab/index.html")
+    content = (site / route).read_text(encoding="utf-8")
+    manifest = json.loads((site / "lab/toolkit.json").read_text(encoding="utf-8"))
+    collection = next(node for node in _jsonld_blocks(content, route)
+                      if node.get("@type") == "CollectionPage")
+    nodes = _jsonld_blocks(content, route)
+    assert sum(node.get("@id") == collection["@id"] for node in nodes) == 1
+    assert collection["subjectOf"]["contentUrl"] == manifest["hub_url"] + "toolkit.json"
+    assert collection["about"]["@id"].endswith("/entities/#sap-s4hana")
+    listing = collection["mainEntity"]
+    entries = listing["itemListElement"]
+    assert listing["@type"] == "ItemList"
+    assert listing["@id"] == manifest["hub_url"] + "#tools"
+    assert listing["numberOfItems"] == len(entries) == len(manifest["tools"]) > 0
+    assert len({row["item"]["@id"] for row in entries}) == len(entries)
+    for position, (row, tool) in enumerate(zip(entries, manifest["tools"]), 1):
+        item = row["item"]
+        assert row["position"] == position
+        assert row["url"] == manifest["hub_url"] + "#" + tool["id"]
+        assert f'id="{tool["id"]}"' in content
+        assert f'href="{tool["source_url"]}"' in content
+        assert item["@type"] == "SoftwareSourceCode"
+        assert item["@id"] == tool["source_url"] + "#source"
+        assert item["codeRepository"] == "https://github.com/" + tool["repo"]
+        assert item["name"] == tool["name"]
+        assert item["description"] == tool["purpose"]
+        assert item["author"]["@id"] == "https://dkharlanau.github.io/#dkharlanau"
+
+
+def test_migration_guides_link_visible_sources_and_each_other():
+    site = _require_site()
+    root = "https://dkharlanau.github.io/skill-hub/problem-solving-operations/"
+    slugs = ("data-reconciliation", "delta-cutoff-control", "cutover-hypercare-control")
+    urls = {root + slug + "-working-skill/" for slug in slugs}
+    for url in urls:
+        route = Path(urlparse(url).path.strip("/")) / "index.html"
+        content = (site / route).read_text(encoding="utf-8")
+        blocks = _jsonld_blocks(content, route)
+        article = next(n for n in blocks if n.get("@id") == url + "#article")
+        page = next(n for n in blocks if n.get("@id") == url + "#webpage")
+        assert "TechArticle" in _node_types(article)
+        assert article["author"]["@id"] == "https://dkharlanau.github.io/#dkharlanau"
+        assert page["lastReviewed"]
+        assert set(page["relatedLink"]) == urls - {url}
+        assert article["citation"]
+        for citation in article["citation"]:
+            assert f'href="{citation["url"]}"' in content
+        for related in page["relatedLink"]:
+            assert f'href="{urlparse(related).path}"' in content
+
+
+def test_undated_glossary_entry_does_not_claim_the_build_time_as_publication():
+    route = Path("atlas/glossary/business-partner/index.html")
+    nodes = _jsonld_blocks((_require_site() / route).read_text(encoding="utf-8"), route)
+    article = next(node for node in nodes if "TechArticle" in _node_types(node))
+    assert article["dateModified"]
+    assert "datePublished" not in article
+
+
+def test_published_reading_lists_match_their_catalog_and_evidence():
+    site = _require_site()
+    catalog = json.loads((site / "ai/page-knowledge-index.json").read_text(encoding="utf-8"))
+    root = "/skill-hub/problem-solving-operations/"
+    paths = {root + slug + "-working-skill/" for slug in (
+        "data-reconciliation", "delta-cutoff-control", "cutover-hypercare-control"
+    )}
+    paths.add("/blog/why-green-interfaces-still-produce-broken-business-processes/")
+    records = {urlparse(row["url"]).path: row for row in catalog["items"]}
+    for path in paths:
+        row = records[path]
+        route = Path(path.strip("/")) / "index.html"
+        content = (site / route).read_text(encoding="utf-8")
+        sidecar = json.loads((site / urlparse(row["sidecar"]).path.lstrip("/")).read_text(encoding="utf-8"))
+        article = next(n for n in _jsonld_blocks(content, route) if n.get("@id") == row["url"] + "#article")
+        assert row["url"] == sidecar["search"]["canonical"] == article["url"]
+        assert row["sidecar"] == article["subjectOf"]["contentUrl"]
+        assert sidecar["sources"]
+        assert [s["url"] for s in sidecar["sources"]] == [s["url"] for s in article["citation"]]
+        assert all(s["url"] in content for s in sidecar["sources"])
+        assert len(sidecar["relationships"]) == 2
+        assert all(rel["url"] in paths and rel["url"] != path for rel in sidecar["relationships"])
+
+
+def study_courses():
+    courses = yaml.safe_load((REPO_ROOT / "_data/study_courses.yml").read_text())
+    video = yaml.safe_load((REPO_ROOT / "_data/ai_course.yml").read_text())
+    courses["videos"]["lessons"] = [lesson["slug"] for lesson in video["lessons"]]
+    return courses
+
+
+@pytest.mark.parametrize("key, count", [
+    ("architect", 6), ("engineering", 4), ("industrial", 4), ("videos", 22),
+])
+def test_course_parts_match_the_visible_syllabus_and_link_back(key, count):
+    site = _require_site()
+    syllabus = study_courses()[key]
+    base = "https://dkharlanau.github.io"
+    path = syllabus["path"]
+
+    def read(route):
+        page = site / route.strip("/") / "index.html"
+        markup = page.read_text()
+        assert CANONICAL_RE.search(markup).group(1) == base + route
+        assert not any("noindex" in tag.lower() for tag in ROBOTS_RE.findall(markup))
+        nodes = _jsonld_blocks(markup, page)
+        article, = [node for node in nodes if node.get("@id") == base + route + "#article"]
+        return markup, article, [node for node in nodes if node.get("@type") == "Course"]
+
+    markup, overview, (course,) = read(path)
+    course_id = base + path + "#course"
+    assert course["@id"] == overview["mainEntity"]["@id"] == course_id
+    assert course["provider"]["@id"] == overview["author"]["@id"]
+    assert course["isAccessibleForFree"] is True
+    assert len(course["hasPart"]) == len(set(syllabus["lessons"])) == count
+    for position, part in enumerate(course["hasPart"], start=1):
+        route = path + syllabus["lessons"][position - 1] + "/"
+        assert f'href="{route}"' in markup
+        assert part["url"] == base + route
+        lesson_html, lesson, child_courses = read(route)
+        assert not child_courses
+        assert part["@id"] == lesson["@id"]
+        assert {"@id": course_id} in lesson["isPartOf"]
+        assert part["position"] == lesson["position"] == position
+        assert lesson["learningResourceType"] == "Lesson"
+        if key == "architect":
+            assert lesson["citation"]
+            for source in lesson["citation"]:
+                assert source["url"] in html.unescape(lesson_html)
+
+
+def test_public_courses_and_credit_study_are_discoverable():
+    site = _require_site()
+    base = "https://dkharlanau.github.io"
+    courses = study_courses()
+    routes = {"/labs/solution-architecture-bytes/credit-capacity/"}
+    for course in courses.values():
+        routes.add(course["path"])
+        routes.update(course["path"] + slug + "/" for slug in course["lessons"])
+    search = (site / "search/index.html").read_text()
+    entries, _ = json.JSONDecoder().raw_decode(search.split("const SEARCH_INDEX = ", 1)[1])
+    internal = {entry["url"] for entry in entries}
+    assert routes <= internal
+    assert "/labs/ai-ready/engineering-course/progress/" not in internal
+    manifest = (site / "llms.txt").read_text()
+    catalog = json.loads((site / "ai/page-knowledge-index.json").read_text())
+    sources = {entry["url"]: entry["sidecar"] for entry in catalog["items"]}
+    pages = {loc.text for loc in ET.parse(site / "sitemap-pages.xml").iterfind(".//{*}loc")}
+    for route in routes:
+        url = base + route
+        assert url in pages
+        record = json.loads((site / urlparse(sources[url]).path.lstrip("/")).read_text())
+        assert record["search"]["canonical"] == url
+        assert record["publication"]["verified"] is True
+    for course in courses.values():
+        assert base + course["path"] in manifest

@@ -15,7 +15,7 @@ status: reviewed
 verified: true
 level: 2
 last_reviewed: 2026-06-13
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-12
 
 tags:
   - master-data
@@ -82,6 +82,11 @@ author: Dzmitryi Kharlanau
   <p><strong>Synthetic example.</strong> A buying team needs 80 supplier and purchasing organization pairs this month. Five pairs lack the required extension. The gap is 5 out of 80, or 6.25%. Counting every supplier in the system would hide how often the missing data affects this team. Count each required pair once, even if several purchase orders failed for it.</p>
   <p>When a supplier is present but cannot be used for an order, see <a href="/scenarios/vendor-supplier-master-data-procurement-issues/">supplier data and purchasing organization checks</a>.</p>
   <p>Split those five cases by where the data went missing. For an absent local role or segment, <a href="/atlas/diagnostics/sap-cvi-synchronization-diagnostics/">check FLVN01 and purchasing organization data</a>. If the approved extension exists centrally, <a href="/atlas/diagnostics/sap-mdg-to-s4-replication-diagnostics/">trace selection for the affected receiver</a>. After the correction, repeat the check on the same 80 pairs and verify that the previously blocked orders can proceed.</p>
+
+  <h3>Did the team actually fix all five?</h3>
+  <p>Suppose next month’s report is green. The team extended four suppliers. The fifth supplier disappeared from the buying plan. Reporting five corrections would overstate the work. Reporting one remaining blocker could also mislead the buyer if that supplier is no longer needed.</p>
+  <p>I would keep the original 80 pairs and show four repairs plus one approved scope change. For the revised plan, report 79 usable pairs out of 79, assuming nothing else changed. If nobody can explain the removal, leave it open. A filter change should never count as a repair.</p>
+  <p>Use the <a href="/labs/solution-architecture-bytes/migration-reconciliation/">migration reconciliation exercise</a> to try the reverse problem. One original sales area becomes two. Both new rows exist, yet only one carries the required order block. The expected population has to come from the approved mapping.</p>
 
   <h2>A practical rule</h2>
   <p>When a master-data incident repeats, stop asking only “which value should we enter?” Ask “why was this invalid state possible, and where should it have been caught?” That is the point where AMS, process design, and data governance meet.</p>

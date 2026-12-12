@@ -8,6 +8,7 @@ Regenerates the static Atlas discovery layer:
   - ai/rag/related.json        — related-content graph from frontmatter
   - ai/atlas-compact-index.json — compact signal-matching index
   - ai/verified-pages.json     — site-wide inventory of reviewed, verified, indexable pages
+  - _data/seo_lookup.json     — section titles and eligible related links for Liquid
   - ai/markdown-clusters.json  — cluster-aware readiness map for the complete Markdown corpus
 
 Usage:
@@ -304,6 +305,41 @@ def build_permalink_map():
                         "fm": fm,
                     }
     return all_pages
+
+
+def build_seo_lookup(all_pages):
+    """Index the small subset of Jekyll page fields used repeatedly in JSON-LD.
+
+    Liquid's where filter materializes every page and its front matter defaults
+    for each lookup. Use the same eligibility policy as the verified inventory.
+    Jekyll collections are documents, not members of site.pages.
+    """
+    pages = {url: info["fm"] for url, info in all_pages.items()
+             if not info["file"].startswith("_")}
+    for root, dirs, files in os.walk(REPO_DIR):
+        dirs[:] = [d for d in dirs if d not in PUBLIC_DISCOVERY_EXCLUDED_DIRS
+                   and not d.startswith((".", "_"))]
+        for filename in files:
+            if filename.endswith(".html"):
+                fm, _ = parse_frontmatter(Path(root) / filename)
+                if fm.get("permalink"):
+                    pages[fm["permalink"]] = fm
+
+    parents = {}
+    labels = {}
+    eligible = {}
+    for url, fm in sorted(pages.items()):
+        if re.fullmatch(r"/(?:atlas|skill-hub|datasets|labs)/[^/]+/", url) and fm.get("title"):
+            parents[url] = fm["title"]
+            if fm.get("breadcrumb_label"):
+                labels[url] = fm["breadcrumb_label"]
+        if is_retrieval_eligible_frontmatter(fm):
+            eligible[url] = True
+    return {"section_titles": parents, "breadcrumb_labels": labels, "eligible_related": eligible}
+
+
+def seo_lookup_text(all_pages):
+    return json.dumps(build_seo_lookup(all_pages), indent=2, ensure_ascii=False) + "\n"
 
 
 def _discover_markdown_documents():
@@ -1318,6 +1354,10 @@ def run_check(all_pages, atlas_files):
     """Validate existing artifacts against regenerated content. Returns list of issues."""
     issues = []
 
+    lookup = REPO_DIR / "_data" / "seo_lookup.json"
+    if not lookup.exists() or lookup.read_text(encoding="utf-8") != seo_lookup_text(all_pages):
+        issues.append("_data/seo_lookup.json: missing or stale — regenerate Atlas artifacts")
+
     # --- manifest.json ---
     print("\n[CHECK 1/6] manifest.json")
     manifest_generated = generate_manifest(all_pages, atlas_files, check_mode=True)
@@ -1641,6 +1681,8 @@ def main():
         else:
             print("CHECK PASSED — all artifacts are up to date and valid.")
             sys.exit(0)
+
+    (REPO_DIR / "_data" / "seo_lookup.json").write_text(seo_lookup_text(all_pages), encoding="utf-8")
 
     # Generate manifest
     print("\n[1/5] Generating atlas/manifest.json ...")

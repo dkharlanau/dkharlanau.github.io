@@ -3,6 +3,7 @@ layout: course-lesson
 title: "A Cheap Model Can Still Run an Expensive Agent"
 description: "Practical AI Engineer lesson: prompt caching, model selection, task economics. Includes source limitations, SAP decisions and measurable exercises."
 permalink: /labs/ai-ready/video-lessons/agent-caching-task-economics/
+study_course: videos
 status: reviewed
 verified: true
 robots: index,follow
@@ -11,13 +12,37 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Compare cost per accepted task, cache-prefix constraints, and cross-tenant failure; benchmark remains speaker-reported. Original talk and transcript were not independently rechecked in this pass; no live SAP or vendor experiment claimed."
 search_intent: "cost per accepted AI agent task and prompt caching"
-last_modified_at: 2026-11-11
+last_modified_at: 2026-12-12
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
 career_skills: [ai-business-value, ai-evaluation, delivery-observability]
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "ai-architecture"
+ai_sidecar: "/ai/pages/labs--ai-ready--video-lessons--agent-caching-task-economics.json"
+semantic_links:
+  - type: "parent_context"
+    title: "AI Engineering video lessons for SAP teams"
+    url: "/labs/ai-ready/video-lessons/"
+  - type: "same_domain"
+    title: "Documentation for Humans and Agents: Small, Clear, Verifiable"
+    url: "/labs/ai-ready/video-lessons/agent-first-documentation/"
+  - type: "same_domain"
+    title: "The Agent Was Fine. The Platform Failed."
+    url: "/labs/ai-ready/video-lessons/agent-platform-beyond-model-harness/"
+  - type: "same_domain"
+    title: "How Do You Evaluate an AI Answer with No Single Right Answer?"
+    url: "/labs/ai-ready/video-lessons/evaluating-answers-with-no-ground-truth/"
+  - type: "same_domain"
+    title: "One Changed Cell, One Defensible Decision"
+    url: "/labs/ai-ready/video-lessons/evidence-for-every-data-cell/"
+  - type: "same_domain"
+    title: "Three Graphs Behind a Dependable Agent"
+    url: "/labs/ai-ready/video-lessons/graph-engineering-execution-context/"
+# ai-discovery-managed:end
 ---
-
 # A Cheap Model Can Still Run an Expensive Agent
 
 **The cost problem:** A low token price can hide repeated context, unnecessary model turns and human rework. Compare total cost per accepted task, not price per call.
@@ -26,7 +51,7 @@ A model's advertised price per million tokens is a poor answer to "How much does
 
 In [Without Caching, Your AI Agent Costs 10x More](https://aietalks.com/talks/without-caching-your-ai-agent-costs-10x-more), George Cameron (Artificial Analysis) discusses task-level benchmarks and prompt-cache effects. The reported cost comparison concerns a particular workload, not a normal multiplier for every agent.
 
-## Count the completed job, not the individual token
+## What did one accepted answer cost?
 
 For one accepted case, separate:
 
@@ -63,6 +88,14 @@ Avoid putting volatile timestamps or case IDs at the beginning of the stable sec
 - Model C is excellent at classification but weak at final causal explanations.
 
 You may use A for extraction, C for a narrow routing decision and B for uncertain cross-system diagnosis. That composition is justified **only if** its measured quality, latency and end-to-end cost beat the simpler baseline. Complex routing also increases operating risk.
+
+### How much review time would close the gap?
+
+Suppose A costs EUR 12 for a batch of 100 cases and B costs EUR 24. The team accepts 80 answers from A and 90 from B. These are synthetic figures. Include retries and tools in both prices.
+
+A needs 24 minutes of review. B needs six. At EUR 1 per minute the cost per accepted answer is EUR 36 / 80 = **EUR 0.45** for A and EUR 30 / 90 = **EUR 0.33** for B, rounded. Now suppose a better evidence display saves A four minutes. A still costs EUR 0.40 per acceptance.
+
+How much review time would A have to save to draw level? I get about **9 minutes 20 seconds** out of 24. I would time the review before negotiating a better token price. The comparison assumes the same acceptance rule and comparable case difficulty. Separately cost what happens to the 20 and 10 unresolved cases.
 
 ## A 45-minute spreadsheet exercise
 

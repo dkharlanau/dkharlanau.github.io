@@ -59,14 +59,18 @@ def normalize_local_path(link: str, site_dir: Path, current_dir: Path) -> Path |
     return target
 
 
-def extract_page_info(html_path: Path) -> dict:
-    content = html_path.read_text(encoding="utf-8", errors="ignore")
+def extract_links(content: str) -> list[str]:
     link_content = re.sub(
         r"<(?:script|style)[^>]*>.*?</(?:script|style)>",
         "",
         content,
         flags=re.IGNORECASE | re.DOTALL,
     )
+    return LINK_HREF_RE.findall(link_content)
+
+
+def extract_page_info(html_path: Path) -> dict:
+    content = html_path.read_text(encoding="utf-8", errors="ignore")
     robots_match = META_ROBOTS_RE.search(content)
     robots = robots_match.group(1).lower() if robots_match else ""
     title_match = TITLE_RE.search(content)
@@ -74,7 +78,7 @@ def extract_page_info(html_path: Path) -> dict:
     return {
         "title": title,
         "is_noindex": "noindex" in robots,
-        "links": LINK_HREF_RE.findall(link_content),
+        "links": extract_links(content),
     }
 
 

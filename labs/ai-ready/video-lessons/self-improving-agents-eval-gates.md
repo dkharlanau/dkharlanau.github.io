@@ -3,6 +3,7 @@ layout: course-lesson
 title: "Can an Agent Improve Itself Without Breaking Production?"
 description: "Practical AI Engineer lesson: GEPA, self-improvement, replay, holdout, approvals. Includes source limitations, SAP decisions and measurable exercises."
 permalink: /labs/ai-ready/video-lessons/self-improving-agents-eval-gates/
+study_course: videos
 status: reviewed
 verified: true
 robots: index,follow
@@ -11,13 +12,37 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review trace labels, failure categories, independent safety evaluation and release approval; speaker's production results remain attributed. Original recordings and external product references were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "controlled agent self improvement with regression tests and release gates"
-last_modified_at: 2026-11-11
+last_modified_at: 2026-12-12
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
 career_skills: [ai-evaluation, delivery-cicd, ai-security]
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "ai-architecture"
+ai_sidecar: "/ai/pages/labs--ai-ready--video-lessons--self-improving-agents-eval-gates.json"
+semantic_links:
+  - type: "parent_context"
+    title: "AI Engineering video lessons for SAP teams"
+    url: "/labs/ai-ready/video-lessons/"
+  - type: "same_domain"
+    title: "A Cheap Model Can Still Run an Expensive Agent"
+    url: "/labs/ai-ready/video-lessons/agent-caching-task-economics/"
+  - type: "same_domain"
+    title: "Documentation for Humans and Agents: Small, Clear, Verifiable"
+    url: "/labs/ai-ready/video-lessons/agent-first-documentation/"
+  - type: "same_domain"
+    title: "The Agent Was Fine. The Platform Failed."
+    url: "/labs/ai-ready/video-lessons/agent-platform-beyond-model-harness/"
+  - type: "same_domain"
+    title: "How Do You Evaluate an AI Answer with No Single Right Answer?"
+    url: "/labs/ai-ready/video-lessons/evaluating-answers-with-no-ground-truth/"
+  - type: "same_domain"
+    title: "One Changed Cell, One Defensible Decision"
+    url: "/labs/ai-ready/video-lessons/evidence-for-every-data-cell/"
+# ai-discovery-managed:end
 ---
-
 # Can an Agent Improve Itself Without Breaking Production?
 
 A support agent repeatedly misclassifies an integration timeout. Someone says: "Let the agent edit its own prompt until the problem disappears." That may help—or optimize the agent into a new failure mode.
@@ -59,6 +84,12 @@ For a synthetic SAP case, the regression could say: when a message retry times o
 A self-improving system can see every failure in the development set and optimize specifically for them. Keep an independent **validation set** whose contents the revising agent cannot inspect, and reserve a separate final holdout for the chosen candidate. Repeatedly using validation scores to select changes makes those scores part of development. Preserve adversarial examples and realistic recent production cases. Compare success, severity-weighted misses, cost, latency and number of required human corrections.
 
 GEPA is a technique for optimizing prompts and instructions through feedback. It is not a substitute for governance of a live system, nor a reason to give the revising agent write access to its own production deployment.
+
+### Would you ship a gain of three?
+
+Suppose a prompt revision takes a support evaluation from 16 to 19 accepted handoffs out of 20. Four previously rejected answers now name the right queue. One previously correct answer starts recommending a resend after a receiver lookup times out.
+
+I would hold the release. Give the team the four improvements and the single regression to reproduce. Then change the timeout to an explicit rejection and check whether the assistant asks for the right evidence in each case. Once the optimizer has seen the failed case, keep it as a regression test and reserve a fresh case for the next independent evaluation.
 
 ## Build one useful loop in 45 minutes
 

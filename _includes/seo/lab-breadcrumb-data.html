@@ -12,8 +12,7 @@ Lab content stays silent while noindex; markup appears automatically after publi
   {% assign lab_parts = page.url | split: '/' %}
   {% assign lab_section_slug = lab_parts[2] | default: '' %}
   {% assign lab_section_path = '/labs/' | append: lab_section_slug | append: '/' %}
-  {% assign lab_section_page = site.pages | where: 'permalink', lab_section_path | first %}
-  {% assign lab_section_title = lab_section_page.title | default: lab_section_slug | replace: '-', ' ' | capitalize %}
+  {% assign lab_section_title = site.data.seo_lookup.section_titles[lab_section_path] | default: lab_section_slug | replace: '-', ' ' | capitalize %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",

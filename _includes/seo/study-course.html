@@ -1,0 +1,28 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "@id": "{{ course_url }}#course",
+  "url": {{ course_url | jsonify }},
+  "name": {{ page.title | jsonify }},
+  "description": {{ page_description | jsonify }},
+  "inLanguage": {{ structured_language | jsonify }},
+  "isAccessibleForFree": true,
+  "provider": {
+    "@type": "Person",
+    "@id": {{ author_id | jsonify }},
+    "name": {{ resume.name | jsonify }},
+    "url": {{ author_profile_url | jsonify }}
+  },
+  "author": {"@id": {{ author_id | jsonify }}},
+  "hasPart": [
+    {% for lesson in study_lessons %}
+    {
+      "@id": "{{ course_url }}{{ lesson }}/#article",
+      "url": "{{ course_url }}{{ lesson }}/",
+      "position": {{ forloop.index }}
+    }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+}
+</script>

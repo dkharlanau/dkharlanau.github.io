@@ -1,8 +1,9 @@
 ---
 layout: default
-title: "AI Engineering course | 22 practical lessons"
+title: "AI Engineering video lessons for SAP teams"
 description: "22 practical AI Engineer lessons on agent architecture, AI tools, data, RAG, graph engineering, cost, evaluation and SAP operations."
 permalink: /labs/ai-ready/video-lessons/
+study_course: videos
 status: reviewed
 verified: true
 robots: index,follow
@@ -10,16 +11,40 @@ sitemap: true
 last_reviewed: 2026-12-12
 review_method: "Agent editorial review of the course directory, exercises and evidence distinctions; individual speaker claims and linked lesson reviews remain separate."
 search_intent: "AI engineering video lessons on agents retrieval evaluation and enterprise architecture"
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-12
 hide_global_cta: true
 tags: [ai, video-learning, agents, sap, architecture, security, evaluation, tools]
 career_impact: mapped
 career_skills: [ai-agents-mcp, ai-security, ai-evaluation]
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "ai-architecture"
+ai_sidecar: "/ai/pages/labs--ai-ready--video-lessons.json"
+semantic_links:
+  - type: "deep_dive"
+    title: "A Cheap Model Can Still Run an Expensive Agent"
+    url: "/labs/ai-ready/video-lessons/agent-caching-task-economics/"
+  - type: "deep_dive"
+    title: "Documentation for Humans and Agents: Small, Clear, Verifiable"
+    url: "/labs/ai-ready/video-lessons/agent-first-documentation/"
+  - type: "deep_dive"
+    title: "Why One Bounded Agent Can Beat Ten Specialists"
+    url: "/labs/ai-ready/video-lessons/agent-harness-rebuild/"
+  - type: "deep_dive"
+    title: "The Agent Was Fine. The Platform Failed."
+    url: "/labs/ai-ready/video-lessons/agent-platform-beyond-model-harness/"
+  - type: "deep_dive"
+    title: "How Do You Evaluate an AI Answer with No Single Right Answer?"
+    url: "/labs/ai-ready/video-lessons/evaluating-answers-with-no-ground-truth/"
+  - type: "deep_dive"
+    title: "One Changed Cell, One Defensible Decision"
+    url: "/labs/ai-ready/video-lessons/evidence-for-every-data-cell/"
+# ai-discovery-managed:end
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/learn/">Learn</a></li><li aria-current="page">AI Engineering course</li></ol></nav>
 
-# AI Engineering course
+# AI Engineering video lessons for SAP teams
 
 The 22 lessons follow an AI agent from its first tool call to evaluation and production use. Each pairs a talk with a decision you can practise in an SAP project.
 
@@ -44,7 +69,7 @@ The 22 lessons follow an AI agent from its first tool call to evaluation and pro
 </section>
 {% endfor %}
 
-## 5. Additional November research — verified agenda, not video transcripts
+## Three additional exercises from the November programme
 
 The original 22 video lessons remain the **video-sourced** track. The following three pages are a separate **conference-agenda research track**. The 2–4 November [AI Native DevCon programme](https://tessl.io/devcon) confirms their topic and speaker context; the complete talks have not been independently reviewed here. The articles therefore explain practical architecture choices without attributing specific technical conclusions to the speakers.
 
@@ -55,6 +80,12 @@ The original 22 video lessons remain the **video-sourced** track. The following 
 | [**From AI Coding to an Agentic SDLC**](/labs/ai-ready/video-lessons/agentic-sdlc-governance/) | Connect business intent to tests, exact commits, approvals, release and operating outcomes. |
 
 **Recommended sequence:** context lifecycle → legacy change envelope → agentic SDLC. The output is one small, testable migration-validation change with an evidence ledger and an explicit owner.
+
+## One case to carry through the course
+
+Suppose a support assistant sees an outbound IDoc in status 03 and tells the user the order was posted. Ask three colleagues to mark that answer. The integration lead can confirm the handoff to the port. The application owner still needs the receiving document. The person responsible for access may have deliberately withheld that second read.
+
+I would give full credit to an assistant that names the missing evidence and routes the question to an authorized reader. Try the [IDoc handover exercise](/atlas/diagnostics/sap-idoc-status-diagnostics/#status-handover) before changing the prompt. For a longer experiment with executable checks, use the [AI Engineering lab course](/labs/ai-ready/engineering-course/).
 
 ## A four-week practice path
 
@@ -112,6 +143,6 @@ This is a selective **October–November 2026 research archive** drawn from rece
 
 Reported percentages, benchmark improvements and customer results remain **speaker claims** unless independent evidence is identified. Synthetic SAP exercises are clearly separated from supported product functionality, and precise API details should always be checked against the current product and deployment model.
 
-This course directory is open to search. Individual lessons are reviewed and promoted separately; their current evidence and publication status may differ. Speaker claims are not independent findings. The goal is to teach better architecture decisions, not to convert conference marketing into established facts.
+Treat speaker results as reported observations. For an architecture review, repeat the exercise on your own cases and preserve the inputs, scoring rule and unresolved failures.
 
 **Next:** [Tool Selection Playbook](/labs/ai-ready/video-lessons/tool-selection-playbook/) · [AI Ready Deep Dives](/labs/ai-ready/deep-dives/) · [Business AI](/labs/business-ai/) · [Agent Architecture](/labs/ai-ready/agent-architecture/).

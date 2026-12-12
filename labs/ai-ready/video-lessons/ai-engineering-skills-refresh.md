@@ -11,13 +11,37 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review paired evaluation design, false activation, holdout cases and evidence retention; prior dated source pass retained, timestamps not rechecked. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "evaluate agent skills with paired task tests after model changes"
-last_modified_at: 2026-11-22
+last_modified_at: 2026-12-12
 hide_global_cta: true
 tags: [ai, video-learning, agent-skills, evaluation, sap]
 career_impact: mapped
 career_skills: [agent-skill-evaluation, ai-evaluation, ai-agents-mcp]
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "ai-architecture"
+ai_sidecar: "/ai/pages/labs--ai-ready--video-lessons--ai-engineering-skills-refresh.json"
+semantic_links:
+  - type: "parent_context"
+    title: "AI Engineering video lessons for SAP teams"
+    url: "/labs/ai-ready/video-lessons/"
+  - type: "same_domain"
+    title: "A Cheap Model Can Still Run an Expensive Agent"
+    url: "/labs/ai-ready/video-lessons/agent-caching-task-economics/"
+  - type: "same_domain"
+    title: "Documentation for Humans and Agents: Small, Clear, Verifiable"
+    url: "/labs/ai-ready/video-lessons/agent-first-documentation/"
+  - type: "same_domain"
+    title: "The Agent Was Fine. The Platform Failed."
+    url: "/labs/ai-ready/video-lessons/agent-platform-beyond-model-harness/"
+  - type: "same_domain"
+    title: "Give Your On-Call an AI Teammate, Not a Production Password"
+    url: "/labs/ai-ready/video-lessons/ai-oncall-sap-ams/"
+  - type: "same_domain"
+    title: "How Do You Evaluate an AI Answer with No Single Right Answer?"
+    url: "/labs/ai-ready/video-lessons/evaluating-answers-with-no-ground-truth/"
+# ai-discovery-managed:end
 ---
-
 [AI Ready](/labs/ai-ready/) / [Video Lessons](/labs/ai-ready/video-lessons/)
 
 # AI Engineering Skills to Practise and Retest
@@ -57,6 +81,10 @@ Start with the first three rows for the lab below. Use the [Tool Selection Playb
 3. Run the same tasks in clean sessions with the skill available and with it absent. Add one unrelated request to check false activation and hold back a new case until after you edit the skill. Repeat each pair three times for a first pass. Keep model, runtime, fixtures, tools, and settings fixed during a comparison.
 4. Count task passes and inappropriate triggers separately. Inspect tool receipts and verify that a failed read produces an unresolved result. Keep raw counts and record time or tokens when the runtime reports them.
 5. Write one decision for the current environment. **Keep** rules that protect team-specific behavior or improve outcomes. **Trim** duplicate material when the shorter version preserves the tested behavior and costs less. **Retire** the skill from a tested runtime when that runtime passes the critical and held-out cases without it and satisfies the agreed quality threshold. Keep the tests. When the results vary too much to support a decision, record the uncertainty and retest.
+
+Suppose both versions pass nine of ten cases. The shorter skill fixes a formatting error and loses the instruction to stop when access is denied. I would keep the longer version for now. Put the two changed rows next to each other in the review. A total of nine gives the team no reason to investigate either one.
+
+For a second run, change the permission failure into a timeout. Both should stop the diagnosis. Only the first supports an access request. Check which next action the handoff recommends.
 
 The useful artifact is a short evaluation record that another engineer can rerun. It names the skill revision, model, runtime, case version, any critical failure, and the next review trigger. Take the same record into an interview and explain what changed your decision. The package is available in the repository's `lead-architect` profile. It includes the record template and a synthetic case starter. [Agent Skill Evaluation package](https://github.com/dkharlanau/dkharlanau.github.io/tree/main/agent-skills/skills/agent-skill-evaluation) · [Agent Skills specification](https://agentskills.io/specification).
 

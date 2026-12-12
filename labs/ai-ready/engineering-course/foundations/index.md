@@ -9,7 +9,8 @@ robots: index,follow
 sitemap: true
 last_reviewed: 2026-12-10
 evidence_review_mode: owner_review_and_agent_sample
-last_modified_at: 2026-12-02
+last_modified_at: 2026-12-12
+study_course: engineering
 hide_global_cta: true
 tags: [ai, engineering, learning, agents, evals]
 career_impact: mapped
@@ -43,7 +44,20 @@ semantic_links:
 ---
 [AI Ready](/labs/ai-ready/) / [AI Engineering Course](/labs/ai-ready/engineering-course/)
 
-# Phase 1 — Foundations
+# AI Engineering 01–03 — Foundations
+{: #phase-1--foundations}
+
+## Would you send both cases to the same team?
+
+Run `python3 lab.py --gate` from the [offline exercise pack](/assets/downloads/ai-engineering-offline.zip). Read C04 and C08. Cover the case descriptions and look at the target value in [lab.py](../lab.py). Which case would you give to the migration lead to reload?
+
+<details>
+<summary>Compare the two reads</summary>
+<p>I would release neither for a reload. BP 400 timed out. The fixture describes BP 600 as missing in the target. Both target values are <code>None</code> and both answers are <code>INSUFFICIENT</code>. The evaluator gives full marks. My support analyst still needs to know what happened.</p>
+<p>Carry a separate read outcome alongside the value. For the timeout, check availability and retry a safe read. For the reported absence, first prove the key mapping, selection scope and cutoff. A record excluded by the agreed scope needs no repair. A description in a test case is a poor place to store that distinction.</p>
+</details>
+
+**Your test.** Keep the verdict identical. Make the test fail if the two cases produce the same recovery instruction. Use the [cutover comparison contract](/labs/solution-architecture-bytes/migration-reconciliation/) to decide what evidence to collect.
 
 ## 1. Inside a language model: a more certain mistake
 

@@ -9,7 +9,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-11
+last_modified_at: 2026-12-12
 last_reviewed: 2026-12-11
 review_method: "Agent review of dated public search-indexed SAP Community question excerpts, SAP primary documentation and original RFP pages; no implementation verification."
 search_intent: "Real enterprise architecture business requirements and SAP implementation solution options"
@@ -19,18 +19,6 @@ tags: [enterprise-architecture, business-requirements, sap-s4hana, solution-desi
 hide_global_cta: true
 structured_data:
   type: TechArticle
-primary_topic: "sap-s4hana"
-ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--business-requests.json"
-semantic_links:
-  - type: parent_context
-    title: "Solution Architecture Bytes"
-    url: "/labs/solution-architecture-bytes/"
-  - type: related_topic
-    title: "Enterprise architecture tasks"
-    url: "/labs/solution-architecture-bytes/tasks/"
-  - type: related_topic
-    title: "Enterprise solution patterns"
-    url: "/labs/solution-architecture-bytes/patterns/"
 # ai-discovery-managed:start
 primary_topic: "sap-s4hana"
 ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--business-requests.json"
@@ -55,7 +43,8 @@ semantic_links:
     url: "/labs/enterprise-context/finance-logistics/"
 # ai-discovery-managed:end
 ---
-# Business Request Radar
+# Business Request Radar — enterprise architecture problems and options
+{: #business-request-radar}
 
 I find practical architecture questions in places where people are trying to make a process work, not just where vendors describe their products. A request may be small enough for a standard setting, or it may uncover a problem of data ownership, transactional consistency or security. Both are worth studying.
 
@@ -230,7 +219,7 @@ Task 56; patterns P01, P10, P13, P17.
 
 **Decision and first proof:** Test two child customers with distinct payers against the same parent limit. Capture the credit account, credit segment, risk class, check log and exposure before and after both orders. Test a local limit as well as the common limit. The public question does not establish a root cause. [Credit Limit and account hierarchies](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/a3237928c70b49b9ac35e41a3a4743b2.html) documents the standard design.
 
-[Working credit architecture study](/labs/solution-architecture-bytes/credit-capacity/). Task 63; patterns P01, P09, P14, P17.
+[Trace the credit account and test two concurrent orders](/labs/solution-architecture-bytes/credit-capacity/). Task 63; patterns P01, P09, P14, P17.
 
 ## Product references for the first checks
 

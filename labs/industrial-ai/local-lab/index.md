@@ -3,6 +3,7 @@ layout: default
 title: "When a button lies — Your first virtual factory station"
 description: "Set up a small Python laboratory, investigate signal bounce, compare detection rules and prepare a first ESP32 station."
 permalink: /labs/industrial-ai/local-lab/
+study_course: industrial
 status: reviewed
 verified: true
 robots: index,follow
@@ -18,8 +19,32 @@ career_skills:
   - integration-recovery
   - logistics-production-quality
   - delivery-testing
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "sap-production"
+ai_sidecar: "/ai/pages/labs--industrial-ai--local-lab.json"
+semantic_links:
+  - type: "parent_context"
+    title: "From Sensor to Enterprise — SAP, ESP32 and the Shop Floor"
+    url: "/labs/industrial-ai/"
+  - type: "same_domain"
+    title: "Production planning and execution in SAP S/4HANA"
+    url: "/labs/enterprise-context/production/"
+  - type: "same_domain"
+    title: "When a machine sends the same event twice"
+    url: "/labs/industrial-ai/event-replay/"
+  - type: "same_domain"
+    title: "Which order owns the last part?"
+    url: "/labs/industrial-ai/order-handover/"
+  - type: "same_domain"
+    title: "Who owns the production truth? — From Sensor to Enterprise"
+    url: "/labs/industrial-ai/production-truth/"
+  - type: "parent_context"
+    title: "SAP and AI learning labs"
+    url: "/labs/"
+# ai-discovery-managed:end
 ---
-
 # When a button lies
 
 [From Sensor to Enterprise](/labs/industrial-ai/) · [Previous lesson: production truth](/labs/industrial-ai/production-truth/)

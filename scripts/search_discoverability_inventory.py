@@ -284,6 +284,7 @@ def build_records(repo: Path) -> list[PageRecord]:
 # Completed course families are monitored for coverage regressions. Other Lab
 # families remain in the inventory and editorial promotion queue until reviewed.
 PUBLIC_COURSE_PREFIXES = (
+    "/skill-hub/sap-architecture-course/",
     "/labs/ai-ready/engineering-course/",
     "/labs/ai-ready/video-lessons/",
     "/labs/industrial-ai/",
