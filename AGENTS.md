@@ -143,6 +143,8 @@ Expert context and CTA blocks are opt-in, topic-specific, visible HTML/Markdown 
 
 Read `docs/content-quality-pipeline.md` for architecture, content models, scoring, hard blockers, baseline workflow, safe-fix boundaries, and CI behavior.
 
+For cross-page knowledge maintenance, optionally run `python3 scripts/knowledge_impact.py impact <route-or-source-file>` before planning an edit, and `python3 scripts/knowledge_impact.py check` to inspect graph coverage. This read-only pilot uses the existing Markdown inventory, not a separate knowledge store. Its `related` links are navigation signals, not proof or semantic dependencies. See `docs/knowledge-impact-pilot.md`; existing publication gates and human review remain authoritative.
+
 ## Practice / Entity Positioning
 
 The physical `services/` directory is a legacy stable route. Its public meaning is now **practice playbooks**, not consulting offers.
