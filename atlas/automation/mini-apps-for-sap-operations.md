@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Mini Apps and Prototypes for SAP Operations"
-description: "Common patterns for small utilities and prototypes that remove manual work around SAP without touching the core."
+description: "Choose and test small SAP operations utilities with clear data, authorization, replay, and ownership boundaries."
 permalink: /atlas/automation/mini-apps-for-sap-operations/
 atlas_section: automation
 domain: Automation
@@ -9,9 +9,13 @@ subdomain: Developer automation
 concept_type: automation pattern
 sap_area: Support automation / developer tooling
 business_process: Support operations
-status: needs_verification
-verified: false
-last_reviewed: 2026-06-05
+status: reviewed
+verified: true
+review_method: agent_source_review
+level: 2
+search_intent: "How to design small SAP support utilities with safe integration and operational controls"
+last_reviewed: 2026-12-12
+last_modified_at: 2026-12-12
 author: Dzmitryi Kharlanau
 tags:
   - automation
@@ -23,8 +27,8 @@ related:
   - /atlas/automation/agent-assisted-development-workflows/
   - /atlas/ai-operations/ai-agent-for-sap-support/
   - /atlas/concepts/composable-erp-for-sap-operations/
-robots: noindex,follow
-sitemap: false
+robots: index,follow
+sitemap: true
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -39,101 +43,45 @@ sitemap: false
   <header class="note-header">
     <p class="eyebrow">Atlas Automation</p>
     <h1>Mini apps and prototypes for SAP operations</h1>
-    <p class="note-subtitle">Small, outcome-focused tools that remove manual work without breaking the core.</p>
+    <p class="note-subtitle">Start with one support decision, then make access, failure and ownership visible.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
   <div class="note-body">
-    <h2>Core idea</h2>
-    <p>Not every SAP operations problem needs a full project. Sometimes a small utility — a reprocessing handler, a validation pre-check, a dashboard — removes enough manual work to justify building it in days rather than months. The key is keeping these tools outside the SAP core, speaking to it through released APIs and events, and treating each prototype as a test of whether the problem is worth solving at scale.</p>
+    <h2>Pick a small decision, not just a small interface</h2>
+    <p>A useful support utility helps someone perform a defined task: compare two authorized records, find messages waiting beyond a threshold, or check a file against agreed input rules. A dashboard or retry button is not automatically an improvement. Name the user, the decision, the evidence and the action that follows before choosing a technology.</p>
+    <p>A separate application can have its own runtime and lifecycle, but an external location does not make it secure or compatible by itself. SAP describes on-stack and side-by-side extensibility choices; check that the required API or event is released for the specific product and version. A utility can also be read-only or run offline on approved synthetic data.</p>
 
-    <h2>Common mini app patterns</h2>
+    <h2>Worked example: compare two order extracts</h2>
+    <p>Suppose a fictional support team receives two approved exports of order status. Today an analyst compares them manually. A first prototype accepts sanitized test files and reports missing keys, duplicate keys and status differences. The match key and comparison time are declared in advance. If either extract contains two rows for the same key, the tool reports an ambiguous match instead of silently choosing one.</p>
+    <p>Include source and extraction time in each output. A difference may be caused by a later snapshot rather than a failed interface; the user checks timestamps and source scope before investigating. The prototype reports evidence only. It does not change an order, replay a message or claim to know the cause.</p>
+    <p>To decide whether it helps, compare the manual and prototype results on the same labeled test cases. Record missed differences, incorrect matches, ambiguous cases and analyst review time. A small sample can reveal defects but cannot prove the tool will save a particular amount of time in production.</p>
 
-    <h3>Interface reprocessing handlers</h3>
-    <p>Failed IDocs or AIF messages often queue up because of master data gaps, timing issues, or partner profile mismatches. A reprocessing handler can:</p>
+    <h2>Other candidates and their boundaries</h2>
     <ul>
-      <li>Enrich the payload with missing fields from a lookup.</li>
-      <li>Retry with adjusted parameters after a configurable delay.</li>
-      <li>Bulk-retry safe failures while flagging risky ones for manual review.</li>
-      <li>Log every action for audit without changing SAP configuration.</li>
+      <li><strong>Backlog view:</strong> show owner and age for a defined message population. Specify the source time, refresh interval and access scope; an empty view is not proof that all messages succeeded.</li>
+      <li><strong>Pre-check:</strong> flag missing fields or invalid formats before submission. SAP or the receiving system remains authoritative for its own validations; matching local rules can still be incomplete or stale.</li>
+      <li><strong>OData inspector:</strong> browse a permitted service's metadata and construct read queries. Keep credentials and sensitive responses out of shared query examples, and verify the interface and permissions for the intended release.</li>
+      <li><strong>Cutover checklist:</strong> track dependencies, owners and evidence. A simulation can check declared prerequisites; do not call a live operation a dry run unless that operation provides a documented non-mutating mode.</li>
+      <li><strong>Reprocessing aid:</strong> prepare an operator's list of candidates and evidence. A later write or replay is a separate capability requiring authority, a supported interface, target-state reconciliation and duplicate-handling rules.</li>
     </ul>
 
-    <h3>One-click reconciliations</h3>
-    <p>Reconciling SAP data with partner systems, spreadsheets, or APIs is often manual and error-prone. A reconciliation mini app can:</p>
-    <ul>
-      <li>Pull data from SAP and the external source through standard APIs.</li>
-      <li>Match records by key and flag deltas by amount, date, or status.</li>
-      <li>Produce a structured exception report with suggested corrections.</li>
-      <li>Track reconciliation history to spot recurring mismatch patterns.</li>
-    </ul>
+    <h2>Before connecting live systems</h2>
+    <ol>
+      <li>Assign an accountable owner, support contact, permitted users, data scope and service identity. Confirm that the source authorizes the read and that users may see the output.</li>
+      <li>Use a documented, supported interface for the target release and define timeouts, pagination, error states, rate limits and how stale results are displayed. Do not assume that every landscape exposes the same API.</li>
+      <li>Keep writes disabled until an explicit design defines the business authorization, approval, effect verification, recovery and audit requirements. If a write times out, reconcile the target before deciding whether another attempt is safe.</li>
+      <li>Log the minimum needed to diagnose and audit: operation, time, outcome and appropriate references. Avoid credentials and unnecessary personal or business data; protect logs and set retention. See <a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html">OWASP's logging guidance</a>.</li>
+      <li>Document installation, configuration, tests, dependencies, ownership and a disable procedure. A prototype does not acquire production support simply because it is useful.</li>
+    </ol>
 
-    <h3>Operational dashboards</h3>
-    <p>Standard SAP screens show too much detail for daily operations. A focused dashboard can:</p>
-    <ul>
-      <li>Show the next best action rather than all fields.</li>
-      <li>Highlight aging backlogs by process step and owner.</li>
-      <li>Surface golden signals: orders stuck, IDoc backlog, cash delay.</li>
-      <li>Link directly to the SAP transaction or document for drill-down.</li>
-    </ul>
+    <h2>When to stop or change the design</h2>
+    <p>Stop the pilot if it cannot respect source authorization, if mismatches cannot be reviewed, or if users need undocumented workarounds to interpret the result. Revisit scope when a team asks for automatic postings, cross-company data or a new service-level commitment. Those additions change the control and operating model even if the screen still looks small.</p>
+    <p>See <a href="/atlas/concepts/retry-and-error-handling/">retry and error handling</a> for uncertain outcomes and <a href="/atlas/automation/sap-ams-operating-model/">the SAP AMS operating model</a> for ownership and handovers.</p>
 
-    <h3>Pre-posting validators</h3>
-    <p>Business partner, material, or supplier master data often fails posting because of missing roles, bad addresses, or duplicate checks. A validator can:</p>
-    <ul>
-      <li>Check rules before the data reaches SAP.</li>
-      <li>Flag duplicates against existing records.</li>
-      <li>Validate postal formats, tax numbers, and required fields.</li>
-      <li>Return a clear error list that the user can fix before retrying.</li>
-    </ul>
-
-    <h3>Cutover simulators</h3>
-    <p>Major changes — migrations, go-lives, reorganizations — depend on step-by-step execution. A simulator can:</p>
-    <ul>
-      <li>Dry-run each step against the target system.</li>
-      <li>Validate prerequisites before execution.</li>
-      <li>Produce a runbook with risk flags and rollback options.</li>
-      <li>Track execution state so the team knows what completed and what failed.</li>
-    </ul>
-
-    <h3>OData inspectors</h3>
-    <p>Exploring OData services in SAP is often trial-and-error. An inspector can:</p>
-    <ul>
-      <li>List available entities and associations for a service.</li>
-      <li>Build filter, expand, and select clauses interactively.</li>
-      <li>Show example payloads for create and update operations.</li>
-      <li>Save and share queries for team reuse.</li>
-    </ul>
-
-    <h2>Design principles for mini apps</h2>
-    <ul>
-      <li><strong>Core stays untouched.</strong> Mini apps read from and write to SAP through released APIs. They do not modify configuration or custom code inside the core.</li>
-      <li><strong>Portable by default.</strong> Use standard runtimes and open interfaces so the tool can move if the platform changes.</li>
-      <li><strong>Observable.</strong> Every action logs input, output, and errors. Metrics show usage, failure rate, and time saved.</li>
-      <li><strong>Scoped.</strong> Solve one pain point well rather than building a platform. If the scope grows, treat it as a product decision, not a prototype.</li>
-      <li><strong>Measurable.</strong> Define the metric before building: time saved, errors removed, tickets reduced. Prove value before scaling.</li>
-    </ul>
-
-    <h2>Common failure modes</h2>
-    <ul>
-      <li>Prototype becomes production without documentation — knowledge walks away with the builder.</li>
-      <li>Direct database access instead of APIs — breaks upgrade safety and audit trails.</li>
-      <li>No error handling — a tool that fails silently creates more work than it saves.</li>
-      <li>Scope creep — a "small" tool that tries to replace a whole process module.</li>
-      <li>Missing authorization checks — a utility that bypasses SAP user limits.</li>
-    </ul>
-
-    <h2>Practical questions</h2>
-    <ul>
-      <li>How many times per week does this manual step occur?</li>
-      <li>What is the cost of one error in this step?</li>
-      <li>Can the tool run without changing SAP customizing?</li>
-      <li>Who maintains it when the original builder leaves?</li>
-      <li>Can we measure the impact in two weeks?</li>
-    </ul>
-
-    <h2>Boundaries and non-goals</h2>
-    <p>This page describes patterns, not a specific technology stack or vendor recommendation. It does not replace SAP's extensibility guidelines or BTP documentation. It does not advocate building shadow IT outside governance.</p>
-
-    <p><em>This is not official SAP documentation and not a replacement for system-specific analysis.</em></p>
+    <h2>Sources and scope</h2>
+    <p>Checked 12 December 2026: SAP's <a href="https://help.sap.com/docs/btp/btp-developers-guide/develop-abap?locale=en-US">extensibility overview</a> distinguishes on-stack and side-by-side development; OWASP's <a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html">logging guidance</a> discusses event selection and sensitive data. The examples and control checklist are independent design guidance, not product guarantees or results of a deployed tool. Interface availability and behavior vary by product and release.</p>
+    <p><em>This is independent material, not official SAP documentation or authorization to access a system.</em></p>
   </div>
 
   <aside class="atlas-meta-panel atlas-record">

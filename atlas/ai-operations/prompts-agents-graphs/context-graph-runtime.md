@@ -7,13 +7,16 @@ atlas_section: ai-operations
 domain: Enterprise AI architecture
 subdomain: Context engineering and retrieval control
 concept_type: architecture decision guide
-status: needs_verification
-verified: false
-level: 1
-last_modified_at: 2026-10-10
+status: reviewed
+verified: true
+review_method: agent_source_review
+level: 2
+search_intent: "How to choose live and synchronized context for enterprise agents while enforcing permissions"
+last_reviewed: 2026-12-12
+last_modified_at: 2026-12-12
 author: Dzmitryi Kharlanau
-robots: noindex,follow
-sitemap: false
+robots: index,follow
+sitemap: true
 tags:
   - context-graphs
   - context-engineering
@@ -36,7 +39,7 @@ related:
 <article class="section note-detail atlas-page">
   <header class="note-header">
     <p class="eyebrow">Architecture decision · Enterprise agent context</p>
-    <h1>Context graphs: the system that decides what an agent should know</h1>
+    <h1>Context graphs: selecting evidence for an enterprise agent</h1>
     <p class="note-subtitle">Connecting an agent to ten systems does not give it ten systems' worth of understanding. The hard part is choosing the right evidence, under the right identity, before the answer becomes too slow, stale, expensive, or unsafe.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
@@ -45,7 +48,7 @@ related:
     <h2>Start with the query that breaks a tool-only agent</h2>
     <p><strong>Question A:</strong> "What is the status of this one support ticket?" A narrow live API read can usually answer it. <strong>Question B:</strong> "Which customers had repeated unresolved complaints during the previous quarter, and which are still at risk today?" That needs historical coverage, aggregation, identity resolution, a business definition of "at risk," and a fresh check of current state.</p>
     <p>Calling every MCP tool on every request is not a strategy. It creates latency, rate-limit pressure, inconsistent snapshots, excess tokens, and opportunities to surface records the requester must not see. Building a vector index of everything is not a strategy either: similarity search is not a substitute for accurate counts, joins, time filters, or permissions.</p>
-    <p>The useful interpretation of a <strong>context graph</strong> here is a <strong>runtime context-selection and assembly layer</strong>. It decides what evidence an AI system may use for this request, where it can obtain it, and how that evidence remains traceable. It may use graph-shaped relationships, but it does <em>not</em> require a graph database. This operating definition follows Gil Feig's presentation and accompanying explanation; the decision rules below are an independent architecture synthesis.</p>
+    <p>The useful interpretation of a <strong>context graph</strong> here is a <strong>runtime context-selection and assembly layer</strong>. It decides what evidence an AI system may use for this request, where it can obtain it, and how that evidence remains traceable. It may use graph-shaped relationships, but it does <em>not</em> require a graph database. This operating definition follows <a href="https://www.merge.dev/blog/context-graph-misconceptions">Gil Feig’s explanation</a>; the decision rules below are independent design guidance. Other authors use the term differently: <a href="https://foundationcapital.com/ideas/context-graphs-one-month-in">Foundation Capital</a>, for example, emphasizes recorded decision traces. Neither usage is a settled standard.</p>
 
     <h2>Do not confuse four different jobs</h2>
     <div class="table-scroll study-table" tabindex="0" role="region" aria-label="Four different enterprise AI graph and context responsibilities">
@@ -83,7 +86,7 @@ related:
              Evidence trace + evaluation
                          |
              Action gate if writes exist</code></pre>
-    <p><strong>The router is the main design decision.</strong> It need not be another autonomous agent. Deterministic rules, a small classifier, or a bounded workflow may be easier to test. Skills encode approved definitions and procedures (for example, what counts as an "unresolved complaint"); memory holds selected reusable knowledge, not indiscriminate chat transcripts. Neither overrides source authorization or live system truth.</p>
+    <p><strong>The router is one design decision.</strong> It need not be another autonomous agent. Deterministic rules, a small classifier, or a bounded workflow may be easier to test. Skills encode approved definitions and procedures (for example, what counts as an "unresolved complaint"); memory holds selected reusable knowledge, not indiscriminate chat transcripts. Neither overrides source authorization or live system truth.</p>
 
     <h2>Choose the evidence path by question, not by fashion</h2>
     <div class="table-scroll study-table" tabindex="0" role="region" aria-label="Context retrieval selection rules">
@@ -96,18 +99,18 @@ related:
         <tr><td>High-risk decision or state-changing recommendation</td><td>Fresh authoritative read and deterministic checks</td><td>Evidence conflicts, authorization is unclear, or a human approval gate is required</td></tr>
       </tbody></table>
     </div>
-    <p><strong>Default route:</strong> check identity and authorization → start with the cheapest adequate scoped evidence → make one high-yield live call if current state or confidence demands it → stop when evidence suffices. Do not ask the model to evaluate records it was never authorized to receive.</p>
+    <p><strong>Default route:</strong> check identity and authorization → start with the cheapest adequate scoped evidence → make an authorized live read when the decision requires fresher evidence and the source supports it → stop when evidence suffices. Do not ask the model to evaluate records it was never authorized to receive.</p>
 
     <h2>Live, synced, and derived data have different failure modes</h2>
-    <h3>Live: accurate now, but not a warehouse</h3>
-    <p>MCP can expose useful tools and resources, and APIs can return the current state of a specific object. Neither guarantees a query across every historical record or a safe bulk aggregation. Check pagination, supported filters, rate limits, tenant boundaries, token scope, retries, and timeout behavior. MCP is a protocol for access, not a completeness or freshness guarantee.</p>
+    <h3>Live: potentially fresher, but not automatically complete</h3>
+    <p>MCP can expose useful tools and resources, and APIs may return a recent state of a specific object, subject to the source’s own consistency, permissions and update lag. Neither guarantees a query across every historical record or a safe bulk aggregation. Check pagination, supported filters, rate limits, tenant boundaries, token scope, retries, and timeout behavior. MCP is a protocol for access, not a completeness or freshness guarantee.</p>
     <h3>Synced: coverage and repeatability, at the price of freshness</h3>
     <p>When cross-account history matters, ingest the <em>minimum necessary</em> source data under an explicit ownership, retention, and access model. Keep structured fields for accurate SQL-style aggregation; use full-text and embeddings for narrative discovery. Record source IDs, update times, sync cursor, deletions, and ACL changes. Define when a webhook or change stream invalidates a record; use a documented TTL when events are unavailable.</p>
     <h3>Derived: useful compression, never unquestioned truth</h3>
     <p>Summaries, embeddings, entity links, and previously produced findings are derived evidence. Each needs source lineage, transformation version, freshness, and inherited access restrictions. A summary of a revoked document must not remain readable simply because its text lives in a different database. If the question depends on a nuance removed during compression, return to the source.</p>
 
     <h2>Make the authorization and provenance contract executable</h2>
-    <p>Attach metadata to <em>every retrieved item</em>, including cached and derived items. This illustrative record shows the minimum shape; store principal references and audit correlation IDs securely, not access tokens in retrieval output.</p>
+    <p>Define the metadata needed to evaluate and trace retrieved evidence, including cached and derived items. This illustrative record is a starting point, not a universal minimum; store principal references and audit correlation IDs securely, not access tokens in retrieval output.</p>
     <pre><code>{
   "source": "support-system",
   "object_id": "SYNTHETIC-CASE-42",
@@ -126,8 +129,8 @@ related:
     <h2>SAP example: who has a replication problem right now?</h2>
     <p><em>Synthetic example; not a client incident or a claim about standard SAP configuration.</em> Consider: "Show customer records with repeated MDG-to-S/4 replication errors this month, their latest target status, and the likely responsible integration layer."</p>
     <ol>
-      <li><strong>Define the business question.</strong> "Repeated" means at least two distinct failed processing attempts within the chosen period; deduplicate retries carefully. Agree the relevant customer identity and source/target boundary.</li>
-      <li><strong>Read historical candidates from a synchronized operational index.</strong> Query error events and their normalized cross-system record IDs. A vector database alone cannot reliably count failures or enforce all filters.</li>
+      <li><strong>Define the business question.</strong> For this fictional exercise, "repeated" means at least two distinct failed attempts for the same business object in the chosen period. Deduplicate duplicate observations by attempt ID while preserving genuinely separate retries; agree this definition with the process owner. Agree the relevant customer identity and source/target boundary.</li>
+      <li><strong>Read historical candidates from a synchronized operational index.</strong> Query error events and their normalized cross-system record IDs. Do not assume a similarity search provides complete counts or enforces the required policy; validate the query and access controls of the actual store.</li>
       <li><strong>Apply requester-specific access before retrieval.</strong> Enforce permitted organizational scope, data classification, and the source-specific visibility model; absent a safe mapping, omit the record and mark the gap.</li>
       <li><strong>Refresh only matching records.</strong> Read current processing/target state from authorized interfaces. Do not mistake yesterday's failed message for an incident that is still open today.</li>
       <li><strong>Attach the source trail.</strong> Link source event, outbound/inbound processing evidence, transformation, timestamp, and target observation. Treat owner hypotheses as hypotheses until checked against approved routing/mapping ownership.</li>
@@ -162,15 +165,15 @@ related:
     <h2>What to explain in an architecture review</h2>
     <p><strong>Business explanation:</strong> "We are not collecting all company data for an AI. We are building a governed way to select only the information needed for each decision."</p>
     <p><strong>Technical explanation:</strong> "The request-scoped router enforces identity, freshness, and cost policies; chooses live or synchronized sources; preserves record-level lineage and permissions; and emits a small, auditable context bundle. Exact aggregation remains in structured queries, while semantic retrieval serves narrative discovery."</p>
-    <p><strong>Changed-condition exercise:</strong> A support manager loses access to a customer account after a summary was cached. Would the system still return that summary? A working design checks authorization at read time and invalidates or excludes derived descendants, rather than trusting the ACL captured when the cache was built.</p>
+    <p><strong>Changed-condition exercise:</strong> A support manager loses access to a customer account after a summary was cached. Would the system still return that summary? The design should recheck authorization when serving the summary and invalidate or exclude derived descendants according to policy. Test revocation propagation and failure behavior rather than trusting the ACL captured when the cache was built.</p>
 
     <h2>Sources and interpretation boundary</h2>
     <ul>
-      <li><a href="https://www.youtube.com/watch?v=cSz7aL2nl2U" target="_blank" rel="noopener noreferrer">Gil Feig (Merge) — Why Your Company Needs a Context Graph (and How to Build It)</a>, AI Engineer World's Fair 2026 presentation, video published 9 October 2026. The presentation frames a context graph as a combination of live/synced context, routing, skills, memory, and provenance.</li>
-      <li><a href="https://www.merge.dev/blog/context-graph-misconceptions" target="_blank" rel="noopener noreferrer">Gil Feig — What everyone is getting wrong about context graphs</a>, author-written explanation of source selection, live/cached/derived tiers, security, and traceability.</li>
+      <li><a href="https://www.merge.dev/blog/context-graph-misconceptions" target="_blank" rel="noopener noreferrer">Gil Feig — What everyone is getting wrong about context graphs</a>, Merge’s perspective on request-time source selection and permissions.</li>
+      <li><a href="https://foundationcapital.com/ideas/context-graphs-one-month-in">Foundation Capital — Context graphs, one month in</a>, an alternative framing centered on decision traces.</li>
       <li><a href="https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2026-07-28/basic/index.mdx" target="_blank" rel="noopener noreferrer">Model Context Protocol specification (2026-07-28)</a>, protocol reference. MCP supplies access primitives; it does not by itself supply business semantics, historical completeness, or application authorization policy.</li>
     </ul>
-    <p><strong>Evidence boundary:</strong> the architecture, decision matrix, acceptance gates, and SAP scenario here are independently constructed guidance, not a quoted implementation from Merge, a benchmark claim, or official SAP documentation. Validate semantics, visibility, and available APIs against the actual landscape.</p>
+    <p><strong>Evidence boundary:</strong> the architecture, decision matrix, acceptance gates, and SAP scenario here are independently constructed guidance, not a quoted implementation from Merge, a benchmark claim, or official SAP documentation. The attribution above is based on Feig’s written explanation. Validate semantics, visibility, and available APIs against the actual landscape.</p>
 
     <h2>Continue</h2>
     <p>Use the <a href="/atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/">architecture selection guide</a> to decide whether this additional layer is warranted, then review <a href="/atlas/ai-operations/authorization-aware-ai-for-sap/">authorization-aware AI</a> and <a href="/atlas/ai-operations/prompts-agents-graphs/state-memory-provenance/">state, memory, and provenance</a>.</p>

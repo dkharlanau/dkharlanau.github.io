@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "AI Coding Agents Landscape"
-description: "Terminal agents, IDE agents, and autonomous engineering agents: how they differ, when to use each, and how to choose without losing engineering control."
+description: "Choose a coding-agent workflow by execution environment, permissions, review, data handling, and evidence from a bounded pilot."
 permalink: /atlas/ai-tools/ai-coding-agents-landscape/
 atlas_section: ai-tools
 domain: AI-assisted development
@@ -9,12 +9,15 @@ subdomain: Coding agents
 concept_type: decision framework
 sap_area: Developer automation / support tooling
 business_process: Knowledge work
-status: needs_verification
-verified: false
-level: 1
-robots: noindex,follow
-sitemap: false
-last_reviewed: 2026-06-13
+status: reviewed
+verified: true
+review_method: agent_source_review
+level: 2
+search_intent: "How to choose and evaluate an AI coding agent for a development workflow"
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+last_modified_at: 2026-12-12
 author: Dzmitryi Kharlanau
 tags:
   - ai-tools
@@ -53,133 +56,39 @@ related:
 </header>
 
 <div class="note-body">
+<h2>Choose the workflow, not a label</h2>
+<p>A coding agent may inspect source, propose edits and use tools within the access it receives. Choosing one requires more than a claim that it is a “terminal agent” or an “autonomous engineer”: the same product can have local, editor and remote interfaces with different permissions and data paths.</p>
+<p>Start with a task you can review. Identify where code and commands execute, which data may leave the environment, who can approve a change, and how success will be checked. An agent that fits a team’s editor but cannot access the required test environment may not fit the task.</p>
 
-<h2>What problem this solves</h2>
-
-<p>Coding agents differ more than their marketing suggests. The right choice depends on where the work happens, how much context the agent can see, and how much autonomy the team is willing to delegate. A terminal agent forced into an IDE workflow, or a cloud agent run without review gates, creates cost and risk that outweigh the productivity gain.</p>
-
-<h2>Three agent shapes</h2>
-
-<h3>1. Terminal agents</h3>
-
-<p>Terminal agents run in the shell. They suit backend work, complex refactors, headless runs, and teams that want to stay editor-agnostic. The trade-off is that the developer must drive the session; there is no inline completion or visual diff.</p>
-
-<table>
-  <thead>
-    <tr><th>Tool</th><th>Vendor</th><th>Key traits</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><a href="https://github.com/openai/codex">Codex CLI</a></td><td>OpenAI</td><td>Open-source Rust CLI; cloud tasks in OpenAI-managed sandboxes; bundled with ChatGPT Plus/Pro; MCP-native.</td></tr>
-    <tr><td><a href="https://claude.com/code">Claude Code</a></td><td>Anthropic</td><td>Terminal-first agent; strong multi-file reasoning; native MCP; project memory via <code>CLAUDE.md</code>; usage-based billing.</td></tr>
-    <tr><td><a href="https://github.com/Aider-AI/aider">Aider</a></td><td>Open source (Paul Gauthier)</td><td>BYO-LLM, model-agnostic via LiteLLM; git-native auto-commits; repo map; architect mode; no PTY required for headless use.</td></tr>
-  </tbody>
-</table>
-
-<p>Use terminal agents when the work spans many files, runs over SSH, or needs to be scripted into CI. Avoid them when the team lives inside an IDE and values visual diffs.</p>
-
-<h3>2. IDE agents</h3>
-
-<p>IDE agents embed AI into the editor. They excel at daily coding, visual diffs, and inline suggestions, but they are usually tied to a specific editor or vendor ecosystem.</p>
-
-<table>
-  <thead>
-    <tr><th>Tool</th><th>Vendor</th><th>Key traits</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><a href="https://cursor.com">Cursor</a></td><td>Anysphere</td><td>VS Code fork with Composer multi-file agent, tab completion, Agents Window for parallel tasks, and MCP support.</td></tr>
-    <tr><td><a href="https://windsurf.com">Windsurf</a></td><td>Codeium / OpenAI (acquired May 2026)</td><td>VS Code fork with Cascade agentic flow; lower starting price; strategic uncertainty after acquisition.</td></tr>
-    <tr><td><a href="https://github.com/features/copilot">GitHub Copilot</a></td><td>GitHub / Microsoft</td><td>IDE extension for VS Code, JetBrains, Neovim, Xcode; agent mode for synchronous multi-step tasks; coding agent for async issue-to-PR.</td></tr>
-  </tbody>
-</table>
-
-<p>Use IDE agents for front-end work, small-scope changes, and teams that review through visual diffs. They are less suited to long-running, multi-file tasks that exceed an editor session.</p>
-
-<h3>3. Autonomous engineering agents</h3>
-
-<p>Autonomous agents attempt larger tasks with less supervision. They are useful for well-scoped, isolated work, but they need strong stop conditions and human review before any merge.</p>
-
-<table>
-  <thead>
-    <tr><th>Tool</th><th>Vendor</th><th>Key traits</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Devin</td><td>Cognition</td><td>Cloud-based autonomous engineer; high cost; waitlist/enterprise focus.</td></tr>
-    <tr><td><a href="https://github.com/All-Hands-AI/OpenHands">OpenHands</a></td><td>Open source (All Hands AI)</td><td>Docker-based sandboxed agent; multi-model; heavier setup.</td></tr>
-    <tr><td><a href="https://github.com/princeton-nlp/SWE-agent">SWE-agent</a></td><td>Open source (Princeton NLP)</td><td>Research agent for GitHub issues; strong benchmark results; not a commercial product.</td></tr>
-  </tbody>
-</table>
-
-<p>Use autonomous agents for research spikes, benchmarking, or isolated tasks with clear acceptance criteria. Do not use them for production changes without human review at every gate.</p>
-
-<h2>Decision criteria</h2>
-
-<table>
-  <thead>
-    <tr><th>Question</th><th>If yes, consider</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Do you work mostly in the terminal or over SSH?</td><td>Codex CLI, Claude Code, Aider</td></tr>
-    <tr><td>Do you want inline completion and visual diffs?</td><td>Cursor, Windsurf, Copilot</td></tr>
-    <tr><td>Are you already deep in the OpenAI ecosystem?</td><td>Codex CLI, ChatGPT Copilot</td></tr>
-    <tr><td>Do you need model flexibility or local models?</td><td>Aider, OpenHands</td></tr>
-    <tr><td>Is your workflow GitHub-centric?</td><td>GitHub Copilot coding agent, CodeRabbit</td></tr>
-    <tr><td>Do you need maximum reasoning on complex refactors?</td><td>Claude Code, Cursor</td></tr>
-    <tr><td>Do you need fully autonomous issue-to-PR?</td><td>Devin, OpenHands, Copilot coding agent</td></tr>
-  </tbody>
-</table>
-
-<h2>How to decide</h2>
-
+<h2>Three useful workflow questions</h2>
 <ul>
-  <li><strong>Repomix + terminal agent</strong> when the task needs a full codebase snapshot and focused implementation.</li>
-  <li><strong>Cursor / Copilot</strong> for daily editing and small-scope changes inside the IDE.</li>
-  <li><strong>Claude Code / Codex CLI</strong> for complex, multi-file refactors and terminal-centric workflows.</li>
-  <li><strong>Aider</strong> when model choice, git-native workflow, or programmatic invocation matters more than vendor polish.</li>
-  <li><strong>CodeRabbit / Copilot code review</strong> for first-pass review, not final approval.</li>
+  <li><strong>Interactive local work:</strong> can the developer inspect the diff and control commands as the agent works? Verify the process identity, writable paths, network access and any sandbox or approval settings.</li>
+  <li><strong>Editor-assisted work:</strong> can the team see proposed changes in its normal review environment? Check which files and diagnostics are sent to the provider and whether the editor integration supports the required language and platform.</li>
+  <li><strong>Delegated remote work:</strong> can an isolated task run while the developer does something else, and can the result be reviewed later? Check repository access, secrets, environment setup, branch protection, costs and what remains behind after the run.</li>
 </ul>
+<p>These categories overlap. A terminal interface is not proof that inference stays local; a remote workspace is not proof that a task is safe to merge. Read the actual configuration and product terms.</p>
 
-<h2>Safety and privacy checks</h2>
+<h2>Examples, not a ranking</h2>
+<p>As of 12 December 2026, OpenAI describes <a href="https://developers.openai.com/api/docs/guides/code-generation">Codex</a> across CLI, IDE, web and SDK surfaces. Anthropic describes <a href="https://code.claude.com/docs/en/overview">Claude Code</a> in terminal, IDE, desktop and browser environments. GitHub documents <a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github">Copilot on GitHub</a> for repository questions and delegated changes. <a href="https://aider.chat/docs/">Aider's documentation</a> describes multiple model connections and development integrations. These examples illustrate overlapping surfaces, not equivalent features, privacy terms or measured performance.</p>
+<p>Ownership and availability also change. Cognition <a href="https://cognition.com/blog/windsurf">announced an agreement to acquire Windsurf in July 2025</a>; an earlier version of this guide incorrectly described an OpenAI acquisition in 2026. Check the current product, contract and support terms before a procurement decision.</p>
 
+<h2>Design a small comparison</h2>
+<p>Use a permitted repository or a synthetic fixture. Select a few representative tasks with known acceptance criteria: a small bug, a test that exposes a boundary defect, and a change that requires understanding a cross-file contract. Give each candidate the same starting revision, task description, allowed tools, time and budget where possible. Record differences in environment and model settings rather than treating them as identical.</p>
+<p>For each result, check whether the requested behavior works, relevant tests pass, the diff contains unrelated changes, and a reviewer can explain the solution. Record time spent preparing, reviewing and correcting the output as well as run time and cost. A passing test suite covers the cases it executes; it does not prove the patch has no other defect.</p>
+<p>For example, if an agent fixes a duplicated retry but removes the retry entirely, a happy-path test might pass while transient failures stop recovering. The reviewer needs the intended retry contract and tests for both outcomes. This is a fictional evaluation case, not a measured product comparison.</p>
+
+<h2>Set the boundaries first</h2>
 <ul>
-  <li>Cloud agents copy repository content to vendor-managed infrastructure. Review the vendor's data policy before use.</li>
-  <li>Terminal agents with shell access can run destructive commands. Use permission prompts, sandboxing, and dry runs.</li>
-  <li>IDE agents may send code to third-party models. Configure privacy modes and enterprise controls where available.</li>
-  <li>Autonomous agents need explicit stop conditions and human review gates before merge.</li>
+  <li>Use least-privilege repository, filesystem and service access; verify the effective permissions rather than relying on the interface label.</li>
+  <li>Decide whether network access, credentials, package installation and production systems are needed. Use synthetic or approved test data and limit secrets.</li>
+  <li>Set task, time and spend limits, including what happens when a run cannot finish. Confirm how the product counts usage and whether a limit is enforced or only estimated.</li>
+  <li>Require review and approval according to the repository's policy. Inspect the current diff and check results before merging or deploying.</li>
+  <li>Review logs, retention and deletion rules for each provider and execution surface. A local shell may still send source context to a remote model.</li>
 </ul>
+<p>For focused source snapshots, see <a href="/atlas/ai-tools/repository-context-packaging/">Repository Context Packaging</a>. For evaluating pull-request comments, see <a href="/atlas/ai-tools/ai-code-review-agents/">AI Code Review Agents</a>.</p>
 
-<h2>Common mistakes</h2>
-
-<ul>
-  <li>Treating an IDE agent as a substitute for architectural thinking.</li>
-  <li>Letting a terminal agent run broad shell commands without reviewing the plan.</li>
-  <li>Using a cloud agent on a private repo without checking data residency.</li>
-  <li>Comparing agents by hype instead of by workflow fit.</li>
-</ul>
-
-<p>Most teams overestimate the productivity gain and underestimate the review cost. Start with a narrow scope, measure review time and error rate, and expand only when the agent consistently produces diffs a human can approve without rework.</p>
-
-<h2>Related Atlas pages</h2>
-
-<ul>
-  <li><a href="/atlas/ai-tools/repository-context-packaging/">Repository Context Packaging</a></li>
-  <li><a href="/atlas/ai-tools/repomix-for-ai-codebase-analysis/">Repomix for AI Codebase Analysis</a></li>
-  <li><a href="/atlas/ai-tools/mcp-for-development-workflows/">MCP for Development Workflows</a></li>
-  <li><a href="/atlas/ai-tools/ai-code-review-agents/">AI Code Review Agents</a></li>
-  <li><a href="/atlas/automation/agent-assisted-development-workflows/">Agent-Assisted Development Workflows</a></li>
-</ul>
-
-<h2>Related Skill Hub pages</h2>
-
-<ul>
-  <li><a href="/skill-hub/ai-assisted-development/ai-coding-agent-task-design/">AI Coding Agent Task Design</a></li>
-  <li><a href="/skill-hub/ai-assisted-development/ai-tool-selection-for-development/">AI Tool Selection for Development</a></li>
-  <li><a href="/skill-hub/ai-assisted-development/ai-generated-code-review/">AI-Generated Code Review</a></li>
-</ul>
-
-<h2>Sources and limitations</h2>
-
-<p>Primary sources: official product pages and GitHub repositories for Codex CLI, Claude Code, Aider, Cursor, Windsurf, GitHub Copilot, OpenHands, and SWE-agent. Pricing and feature availability change frequently; verify on official sites. Claims about benchmark performance are vendor or third-party reported and should be treated as directional, not proof of suitability for a specific codebase.</p>
-
+<h2>Sources and scope</h2>
+<p>Product documentation and the Cognition announcement above were checked on 12 December 2026. Features, ownership, pricing and availability can change. No agent was benchmarked for this article; the comparison procedure is independent guidance, not a recommendation to purchase a particular product.</p>
 </div>
 
   <aside class="atlas-meta-panel atlas-record">
@@ -187,7 +96,7 @@ related:
     <dl>
     <div><dt>Domain</dt><dd>AI-assisted development</dd></div>
     <div><dt>Type</dt><dd>decision framework</dd></div>
-    <div><dt>Last reviewed</dt><dd>2026-06-13</dd></div>
+    <div><dt>Last reviewed</dt><dd>2026-12-12</dd></div>
   </dl>
     </details>
   </aside>

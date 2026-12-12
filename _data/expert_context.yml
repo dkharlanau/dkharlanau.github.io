@@ -25,6 +25,29 @@ entries:
     cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
       evaluation, and human review around SAP operations.
     placement: source
+  /atlas/ai-operations/ai-ml-sidecars-for-sap/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /atlas/diagnostics/
+    evidence_urls:
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/automation/rule-based-automation-vs-ai/
+    - /atlas/ai-operations/ai-agent-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
+    cta_variant: integration-monitoring
+    cta_heading: Related SAP integration material
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
   /atlas/ai-operations/ai-ready-process-documentation/:
     enabled: true
     domain: ai-sap-operations
@@ -42,7 +65,7 @@ entries:
     - /atlas/ai-operations/ai-agent-for-sap-support/
     - /atlas/automation/operational-memory-for-sap-ams/
     - /atlas/ai-operations/authorization-aware-ai-for-sap/
-    - /atlas/automation/agent-assisted-development-workflows/
+    - /atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/
     cta_variant: ai-readiness
     cta_heading: Related SAP AI material
     cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
@@ -65,7 +88,306 @@ entries:
     - /atlas/ai-operations/ai-agent-for-sap-support/
     - /atlas/data-quality/sap-master-data-quality/
     - /atlas/ai-operations/ai-ready-process-documentation/
+    - /atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/
+    cta_variant: ai-readiness
+    cta_heading: Related SAP AI material
+    cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
+      evaluation, and human review around SAP operations.
+    placement: layout
+  /atlas/ai-operations/practical-ai-ml-for-sap-support/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /atlas/diagnostics/
+    evidence_urls:
+    - /atlas/ai-operations/ai-agent-for-sap-support/
+    - /atlas/ai-operations/ai-ready-process-documentation/
+    - /atlas/automation/rule-based-automation-vs-ai/
+    - /atlas/automation/sap-ams-operating-model/
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    cta_variant: integration-monitoring
+    cta_heading: Related SAP integration material
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
+  /atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/:
+    enabled: true
+    domain: ai-sap-operations
+    expertise:
+    - controlled AI-assisted SAP support
+    - operational knowledge systems
+    - human-review boundaries
+    problems:
+    - unsafe AI pilots
+    - unstructured support knowledge
+    - unclear authorization and escalation boundaries
+    service_url: /labs/business-ai/
+    evidence_urls:
+    - /atlas/ai-operations/prompts-agents-graphs/system-one-models-jev/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/automation/rule-based-automation-vs-ai/
+    - /atlas/ai-operations/ai-agent-for-sap-support/
+    - /atlas/ai-operations/ai-ready-process-documentation/
+    cta_variant: ai-readiness
+    cta_heading: Related SAP AI material
+    cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
+      evaluation, and human review around SAP operations.
+    placement: layout
+  /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /atlas/diagnostics/
+    evidence_urls:
+    - /atlas/ai-operations/prompts-agents-graphs/three-graphs/
+    - /atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/
+    - /atlas/ai-operations/authorization-aware-ai-for-sap/
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    cta_variant: integration-monitoring
+    cta_heading: Related SAP integration material
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
+  /atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/:
+    enabled: true
+    domain: sap-master-data
+    expertise:
+    - SAP master data
+    - Business Partner and MDG
+    - customer and supplier replication
+    problems:
+    - replication failures
+    - data-quality drift
+    - unclear ownership of master-data defects
+    service_url: /labs/enterprise-context/mdg/
+    evidence_urls:
+    - /atlas/ai-operations/prompts-agents-graphs/three-graphs/
+    - /atlas/data-quality/master-data-governance-failure-modes/
+    - /atlas/data-quality/sap-master-data-quality/
+    - /atlas/diagnostics/sap-business-partner-replication-diagnostics/
+    - /atlas/diagnostics/sap-customer-master-replication-diagnostics/
+    cta_variant: master-data-replication
+    cta_heading: Related SAP master-data material
+    cta_copy: Related personal-lab material covers master-data replication, governance,
+      ownership, controls, and diagnostic practice.
+    placement: layout
+  /atlas/ai-operations/prompts-agents-graphs/system-one-models-jev/:
+    enabled: true
+    domain: ai-sap-operations
+    expertise:
+    - controlled AI-assisted SAP support
+    - operational knowledge systems
+    - human-review boundaries
+    problems:
+    - unsafe AI pilots
+    - unstructured support knowledge
+    - unclear authorization and escalation boundaries
+    service_url: /labs/business-ai/
+    evidence_urls:
+    - /atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/
+    - /atlas/automation/rule-based-automation-vs-ai/
+    - /atlas/ai-operations/ai-agent-for-sap-support/
+    - /atlas/ai-operations/ai-ready-process-documentation/
+    - /atlas/ai-operations/authorization-aware-ai-for-sap/
+    cta_variant: ai-readiness
+    cta_heading: Related SAP AI material
+    cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
+      evaluation, and human review around SAP operations.
+    placement: layout
+  /atlas/ai-operations/prompts-agents-graphs/three-graphs/:
+    enabled: true
+    domain: ai-sap-operations
+    expertise:
+    - controlled AI-assisted SAP support
+    - operational knowledge systems
+    - human-review boundaries
+    problems:
+    - unsafe AI pilots
+    - unstructured support knowledge
+    - unclear authorization and escalation boundaries
+    service_url: /labs/business-ai/
+    evidence_urls:
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/
+    - /atlas/ai-operations/ai-agent-for-sap-support/
+    - /atlas/ai-operations/ai-ready-process-documentation/
+    - /atlas/ai-operations/authorization-aware-ai-for-sap/
+    cta_variant: ai-readiness
+    cta_heading: Related SAP AI material
+    cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
+      evaluation, and human review around SAP operations.
+    placement: layout
+  /atlas/ai-tools/ai-assisted-testing-and-quality/:
+    enabled: true
+    domain: ai-sap-operations
+    expertise:
+    - controlled AI-assisted SAP support
+    - operational knowledge systems
+    - human-review boundaries
+    problems:
+    - unsafe AI pilots
+    - unstructured support knowledge
+    - unclear authorization and escalation boundaries
+    service_url: /labs/business-ai/
+    evidence_urls:
+    - /atlas/ai-tools/ai-code-review-agents/
+    - /atlas/ai-tools/ai-security-for-generated-code/
+    - /atlas/automation/rule-based-automation-vs-ai/
+    - /skill-hub/ai-assisted-development/ai-generated-code-review/
+    - /skill-hub/ai-assisted-analysis/ai-assisted-test-case-generation-working-skill/
+    cta_variant: ai-readiness
+    cta_heading: Related SAP AI material
+    cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
+      evaluation, and human review around SAP operations.
+    placement: layout
+  /atlas/ai-tools/ai-code-review-agents/:
+    enabled: true
+    domain: ai-sap-operations
+    expertise:
+    - controlled AI-assisted SAP support
+    - operational knowledge systems
+    - human-review boundaries
+    problems:
+    - unsafe AI pilots
+    - unstructured support knowledge
+    - unclear authorization and escalation boundaries
+    service_url: /labs/business-ai/
+    evidence_urls:
+    - /atlas/ai-tools/ai-coding-agents-landscape/
+    - /atlas/ai-tools/ai-assisted-testing-and-quality/
+    - /atlas/ai-tools/ai-security-for-generated-code/
     - /atlas/automation/agent-assisted-development-workflows/
+    - /skill-hub/ai-assisted-development/ai-generated-code-review/
+    cta_variant: ai-readiness
+    cta_heading: Related SAP AI material
+    cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
+      evaluation, and human review around SAP operations.
+    placement: layout
+  /atlas/ai-tools/ai-coding-agents-landscape/:
+    enabled: true
+    domain: ai-sap-operations
+    expertise:
+    - controlled AI-assisted SAP support
+    - operational knowledge systems
+    - human-review boundaries
+    problems:
+    - unsafe AI pilots
+    - unstructured support knowledge
+    - unclear authorization and escalation boundaries
+    service_url: /labs/business-ai/
+    evidence_urls:
+    - /atlas/ai-tools/repository-context-packaging/
+    - /atlas/ai-tools/repomix-for-ai-codebase-analysis/
+    - /atlas/ai-tools/mcp-for-development-workflows/
+    - /atlas/ai-tools/ai-code-review-agents/
+    - /atlas/automation/agent-assisted-development-workflows/
+    cta_variant: ai-readiness
+    cta_heading: Related SAP AI material
+    cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
+      evaluation, and human review around SAP operations.
+    placement: layout
+  /atlas/ai-tools/ai-security-for-generated-code/:
+    enabled: true
+    domain: ai-sap-operations
+    expertise:
+    - controlled AI-assisted SAP support
+    - operational knowledge systems
+    - human-review boundaries
+    problems:
+    - unsafe AI pilots
+    - unstructured support knowledge
+    - unclear authorization and escalation boundaries
+    service_url: /labs/business-ai/
+    evidence_urls:
+    - /atlas/ai-tools/ai-code-review-agents/
+    - /atlas/ai-tools/ai-assisted-testing-and-quality/
+    - /atlas/ai-tools/mcp-for-development-workflows/
+    - /atlas/ai-operations/authorization-aware-ai-for-sap/
+    - /skill-hub/ai-assisted-development/ai-generated-code-review/
+    cta_variant: ai-readiness
+    cta_heading: Related SAP AI material
+    cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
+      evaluation, and human review around SAP operations.
+    placement: layout
+  /atlas/ai-tools/mcp-for-development-workflows/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /atlas/diagnostics/
+    evidence_urls:
+    - /atlas/ai-tools/ai-coding-agents-landscape/
+    - /atlas/ai-tools/ai-code-review-agents/
+    - /atlas/ai-tools/ai-security-for-generated-code/
+    - /atlas/ai-operations/ai-agent-for-sap-support/
+    - /skill-hub/ai-assisted-development/mcp-development-workflow/
+    cta_variant: integration-monitoring
+    cta_heading: Related SAP integration material
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
+  /atlas/ai-tools/repomix-for-ai-codebase-analysis/:
+    enabled: true
+    domain: ai-sap-operations
+    expertise:
+    - controlled AI-assisted SAP support
+    - operational knowledge systems
+    - human-review boundaries
+    problems:
+    - unsafe AI pilots
+    - unstructured support knowledge
+    - unclear authorization and escalation boundaries
+    service_url: /labs/business-ai/
+    evidence_urls:
+    - /atlas/ai-tools/repository-context-packaging/
+    - /atlas/ai-tools/ai-coding-agents-landscape/
+    - /atlas/ai-tools/mcp-for-development-workflows/
+    - /atlas/automation/agent-assisted-development-workflows/
+    - /skill-hub/ai-assisted-development/repository-context-packing-with-repomix/
+    cta_variant: ai-readiness
+    cta_heading: Related SAP AI material
+    cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
+      evaluation, and human review around SAP operations.
+    placement: layout
+  /atlas/ai-tools/repository-context-packaging/:
+    enabled: true
+    domain: ai-sap-operations
+    expertise:
+    - controlled AI-assisted SAP support
+    - operational knowledge systems
+    - human-review boundaries
+    problems:
+    - unsafe AI pilots
+    - unstructured support knowledge
+    - unclear authorization and escalation boundaries
+    service_url: /labs/business-ai/
+    evidence_urls:
+    - /atlas/ai-tools/repomix-for-ai-codebase-analysis/
+    - /atlas/ai-tools/ai-coding-agents-landscape/
+    - /atlas/ai-tools/mcp-for-development-workflows/
+    - /atlas/ai-operations/ai-ready-process-documentation/
+    - /skill-hub/ai-assisted-development/repository-context-packing-with-repomix/
     cta_variant: ai-readiness
     cta_heading: Related SAP AI material
     cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
@@ -88,7 +410,30 @@ entries:
     - /atlas/ai-operations/ai-agent-for-sap-support/
     - /atlas/ai-operations/ai-ready-process-documentation/
     - /atlas/ai-operations/authorization-aware-ai-for-sap/
+    - /atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/
+    cta_variant: ai-readiness
+    cta_heading: Related SAP AI material
+    cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
+      evaluation, and human review around SAP operations.
+    placement: layout
+  /atlas/automation/mini-apps-for-sap-operations/:
+    enabled: true
+    domain: ai-sap-operations
+    expertise:
+    - controlled AI-assisted SAP support
+    - operational knowledge systems
+    - human-review boundaries
+    problems:
+    - unsafe AI pilots
+    - unstructured support knowledge
+    - unclear authorization and escalation boundaries
+    service_url: /labs/business-ai/
+    evidence_urls:
     - /atlas/automation/operational-memory-for-sap-ams/
+    - /atlas/automation/agent-assisted-development-workflows/
+    - /atlas/ai-operations/ai-agent-for-sap-support/
+    - /atlas/ai-operations/ai-ready-process-documentation/
+    - /atlas/ai-operations/authorization-aware-ai-for-sap/
     cta_variant: ai-readiness
     cta_heading: Related SAP AI material
     cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
@@ -111,7 +456,7 @@ entries:
     - /atlas/ai-operations/ai-agent-for-sap-support/
     - /atlas/data-quality/sap-master-data-quality/
     - /atlas/ai-operations/authorization-aware-ai-for-sap/
-    - /atlas/automation/agent-assisted-development-workflows/
+    - /atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/
     cta_variant: ai-readiness
     cta_heading: Related SAP AI material
     cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
@@ -134,7 +479,53 @@ entries:
     - /atlas/ai-operations/ai-agent-for-sap-support/
     - /atlas/ai-operations/authorization-aware-ai-for-sap/
     - /atlas/ai-operations/ai-ready-process-documentation/
-    - /atlas/automation/agent-assisted-development-workflows/
+    - /atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/
+    cta_variant: ai-readiness
+    cta_heading: Related SAP AI material
+    cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
+      evaluation, and human review around SAP operations.
+    placement: layout
+  /atlas/automation/sap-ams-operating-model/:
+    enabled: true
+    domain: ai-sap-operations
+    expertise:
+    - controlled AI-assisted SAP support
+    - operational knowledge systems
+    - human-review boundaries
+    problems:
+    - unsafe AI pilots
+    - unstructured support knowledge
+    - unclear authorization and escalation boundaries
+    service_url: /labs/business-ai/
+    evidence_urls:
+    - /atlas/automation/operational-memory-for-sap-ams/
+    - /atlas/ai-operations/ai-agent-for-sap-support/
+    - /atlas/automation/rule-based-automation-vs-ai/
+    - /atlas/ai-operations/ai-ready-process-documentation/
+    - /atlas/ai-operations/authorization-aware-ai-for-sap/
+    cta_variant: ai-readiness
+    cta_heading: Related SAP AI material
+    cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
+      evaluation, and human review around SAP operations.
+    placement: layout
+  /atlas/automation/sap-planning-exception-automation/:
+    enabled: true
+    domain: ai-sap-operations
+    expertise:
+    - controlled AI-assisted SAP support
+    - operational knowledge systems
+    - human-review boundaries
+    problems:
+    - unsafe AI pilots
+    - unstructured support knowledge
+    - unclear authorization and escalation boundaries
+    service_url: /labs/business-ai/
+    evidence_urls:
+    - /atlas/concepts/sap-atp-is-not-inventory/
+    - /atlas/automation/rule-based-automation-vs-ai/
+    - /atlas/ai-operations/ai-agent-for-sap-support/
+    - /atlas/ai-operations/ai-ready-process-documentation/
+    - /atlas/ai-operations/authorization-aware-ai-for-sap/
     cta_variant: ai-readiness
     cta_heading: Related SAP AI material
     cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
@@ -157,7 +548,7 @@ entries:
     - /atlas/ai-operations/ai-ready-process-documentation/
     - /atlas/ai-operations/authorization-aware-ai-for-sap/
     - /atlas/ai-operations/ai-agent-for-sap-support/
-    - /atlas/automation/agent-assisted-development-workflows/
+    - /atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/
     cta_variant: ai-readiness
     cta_heading: Related SAP AI material
     cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
@@ -180,7 +571,7 @@ entries:
     - /atlas/concepts/sap-stock-exists-not-promisable/
     - /atlas/diagnostics/sap-idoc-status-diagnostics/
     - /atlas/diagnostics/sap-business-partner-replication-diagnostics/
-    - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -224,9 +615,9 @@ entries:
     evidence_urls:
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/sap-stock-exists-not-promisable/
-    - /atlas/concepts/sap-transformation-recovery-framework/
-    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -292,10 +683,10 @@ entries:
     service_url: /atlas/diagnostics/
     evidence_urls:
     - /atlas/concepts/sap-extension-retain-rebuild-retire-framework/
-    - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -340,8 +731,8 @@ entries:
     - /atlas/data-quality/sap-master-data-quality/
     - /atlas/ai-operations/authorization-aware-ai-for-sap/
     - /atlas/automation/operational-memory-for-sap-ams/
+    - /atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/
     - /atlas/diagnostics/sap-business-partner-replication-diagnostics/
-    - /atlas/diagnostics/sap-customer-master-replication-diagnostics/
     cta_variant: master-data-replication
     cta_heading: Related SAP master-data material
     cta_copy: Related personal-lab material covers master-data replication, governance,
@@ -363,8 +754,8 @@ entries:
     - /atlas/data-quality/master-data-governance-failure-modes/
     - /atlas/ai-operations/ai-ready-process-documentation/
     - /atlas/ai-operations/authorization-aware-ai-for-sap/
+    - /atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/
     - /atlas/diagnostics/sap-business-partner-replication-diagnostics/
-    - /atlas/diagnostics/sap-customer-master-replication-diagnostics/
     cta_variant: master-data-replication
     cta_heading: Related SAP master-data material
     cta_copy: Related personal-lab material covers master-data replication, governance,
@@ -387,7 +778,7 @@ entries:
     - /atlas/diagnostics/sap-btp-cloud-integration-diagnostics/
     - /atlas/diagnostics/sap-inbound-processing-diagnostics/
     - /atlas/diagnostics/sap-interface-monitoring-diagnostics/
-    - /atlas/concepts/order-to-cash/
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -409,8 +800,8 @@ entries:
     - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-idoc-status-diagnostics/
     - /atlas/diagnostics/sap-key-mapping-diagnostics/
-    - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -502,7 +893,7 @@ entries:
     - /atlas/diagnostics/sap-soap-diagnostics/
     - /atlas/diagnostics/sap-odata-service-diagnostics/
     - /atlas/diagnostics/sap-idoc-status-diagnostics/
-    - /atlas/concepts/order-to-cash/
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -570,8 +961,8 @@ entries:
     - /atlas/diagnostics/sap-business-partner-replication-diagnostics/
     - /atlas/diagnostics/sap-vendor-master-replication-diagnostics/
     - /atlas/diagnostics/sap-customer-master-replication-diagnostics/
+    - /atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/
     - /atlas/data-quality/master-data-governance-failure-modes/
-    - /atlas/data-quality/sap-master-data-quality/
     cta_variant: master-data-replication
     cta_heading: Related SAP master-data material
     cta_copy: Related personal-lab material covers master-data replication, governance,
@@ -661,9 +1052,9 @@ entries:
     evidence_urls:
     - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-idoc-status-diagnostics/
-    - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -732,7 +1123,7 @@ entries:
     - /atlas/diagnostics/sap-idoc-status-diagnostics/
     - /atlas/diagnostics/sap-qrfc-trfc-diagnostics/
     - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-    - /atlas/concepts/order-to-cash/
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -778,7 +1169,7 @@ entries:
     - /atlas/diagnostics/sap-mdg-to-s4-replication-diagnostics/
     - /atlas/diagnostics/sap-vendor-master-replication-diagnostics/
     - /atlas/diagnostics/sap-customer-master-replication-diagnostics/
-    - /atlas/concepts/order-to-cash/
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -800,8 +1191,8 @@ entries:
     - /atlas/diagnostics/sap-update-termination-diagnostics/
     - /atlas/diagnostics/sap-background-job-diagnostics/
     - /atlas/diagnostics/sap-application-log-diagnostics/
-    - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -847,7 +1238,7 @@ entries:
     - /atlas/diagnostics/sap-key-mapping-diagnostics/
     - /atlas/diagnostics/sap-soap-diagnostics/
     - /atlas/diagnostics/sap-cvi-synchronization-diagnostics/
-    - /atlas/data-quality/master-data-governance-failure-modes/
+    - /atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/
     cta_variant: master-data-replication
     cta_heading: Related SAP master-data material
     cta_copy: Related personal-lab material covers master-data replication, governance,
@@ -893,7 +1284,7 @@ entries:
     - /atlas/diagnostics/sap-authorization-diagnostics/
     - /atlas/diagnostics/sap-application-log-diagnostics/
     - /atlas/diagnostics/sap-btp-cloud-integration-diagnostics/
-    - /atlas/concepts/order-to-cash/
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -939,7 +1330,7 @@ entries:
     - /atlas/diagnostics/sap-release-strategy-diagnostics/
     - /atlas/diagnostics/sap-purchase-requisition-diagnostics/
     - /atlas/diagnostics/sap-invoice-verification-diagnostics/
-    - /atlas/data-quality/master-data-governance-failure-modes/
+    - /atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/
     cta_variant: master-data-replication
     cta_heading: Related SAP master-data material
     cta_copy: Related personal-lab material covers master-data replication, governance,
@@ -962,7 +1353,7 @@ entries:
     - /atlas/diagnostics/sap-release-strategy-diagnostics/
     - /atlas/diagnostics/sap-source-determination-diagnostics/
     - /atlas/maps/procure-to-pay-map/
-    - /atlas/data-quality/master-data-governance-failure-modes/
+    - /atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/
     cta_variant: master-data-replication
     cta_heading: Related SAP master-data material
     cta_copy: Related personal-lab material covers master-data replication, governance,
@@ -984,8 +1375,8 @@ entries:
     - /atlas/diagnostics/idoc-aif-integration-diagnostics/
     - /atlas/diagnostics/sap-idoc-status-diagnostics/
     - /atlas/diagnostics/sap-interface-monitoring-diagnostics/
-    - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -1031,7 +1422,7 @@ entries:
     - /atlas/diagnostics/sap-idoc-status-diagnostics/
     - /atlas/diagnostics/sap-interface-monitoring-diagnostics/
     - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
-    - /atlas/concepts/order-to-cash/
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -1076,8 +1467,8 @@ entries:
     - /atlas/diagnostics/sap-btp-cloud-integration-diagnostics/
     - /atlas/diagnostics/sap-business-partner-replication-diagnostics/
     - /atlas/diagnostics/sap-application-log-diagnostics/
-    - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -1238,7 +1629,7 @@ entries:
     - /atlas/data-quality/sap-master-data-quality/
     - /atlas/data-quality/master-data-governance-failure-modes/
     - /atlas/automation/operational-memory-for-sap-ams/
-    - /atlas/concepts/order-to-cash/
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -1260,8 +1651,8 @@ entries:
     - /atlas/ai-operations/ai-agent-for-sap-support/
     - /atlas/ai-operations/ai-ready-process-documentation/
     - /atlas/ai-operations/authorization-aware-ai-for-sap/
-    - /atlas/automation/agent-assisted-development-workflows/
-    - /atlas/automation/operational-memory-for-sap-ams/
+    - /atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/
+    - /atlas/ai-operations/prompts-agents-graphs/system-one-models-jev/
     cta_variant: ai-readiness
     cta_heading: Related SAP AI material
     cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
@@ -1280,11 +1671,11 @@ entries:
     - insufficient operational visibility
     service_url: /atlas/diagnostics/
     evidence_urls:
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
     - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
-    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -1303,11 +1694,11 @@ entries:
     - insufficient operational visibility
     service_url: /atlas/diagnostics/
     evidence_urls:
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
     - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
-    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -1349,11 +1740,11 @@ entries:
     - insufficient operational visibility
     service_url: /atlas/diagnostics/
     evidence_urls:
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
     - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
-    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -1375,8 +1766,8 @@ entries:
     - /atlas/ai-operations/ai-agent-for-sap-support/
     - /atlas/ai-operations/ai-ready-process-documentation/
     - /atlas/ai-operations/authorization-aware-ai-for-sap/
-    - /atlas/automation/agent-assisted-development-workflows/
-    - /atlas/automation/operational-memory-for-sap-ams/
+    - /atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/
+    - /atlas/ai-operations/prompts-agents-graphs/system-one-models-jev/
     cta_variant: ai-readiness
     cta_heading: Related SAP AI material
     cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
@@ -1395,11 +1786,11 @@ entries:
     - insufficient operational visibility
     service_url: /atlas/diagnostics/
     evidence_urls:
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
     - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
-    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -1418,11 +1809,11 @@ entries:
     - unclear ownership of master-data defects
     service_url: /labs/enterprise-context/mdg/
     evidence_urls:
+    - /atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/
     - /atlas/data-quality/master-data-governance-failure-modes/
     - /atlas/data-quality/sap-master-data-quality/
     - /atlas/diagnostics/sap-business-partner-replication-diagnostics/
     - /atlas/diagnostics/sap-customer-master-replication-diagnostics/
-    - /atlas/diagnostics/sap-cvi-synchronization-diagnostics/
     cta_variant: master-data-replication
     cta_heading: Related SAP master-data material
     cta_copy: Related personal-lab material covers master-data replication, governance,
@@ -1444,8 +1835,8 @@ entries:
     - /atlas/ai-operations/ai-agent-for-sap-support/
     - /atlas/ai-operations/ai-ready-process-documentation/
     - /atlas/ai-operations/authorization-aware-ai-for-sap/
-    - /atlas/automation/agent-assisted-development-workflows/
-    - /atlas/automation/operational-memory-for-sap-ams/
+    - /atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/
+    - /atlas/ai-operations/prompts-agents-graphs/system-one-models-jev/
     cta_variant: ai-readiness
     cta_heading: Related SAP AI material
     cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
@@ -1467,8 +1858,8 @@ entries:
     - /atlas/ai-operations/ai-agent-for-sap-support/
     - /atlas/ai-operations/ai-ready-process-documentation/
     - /atlas/ai-operations/authorization-aware-ai-for-sap/
-    - /atlas/automation/agent-assisted-development-workflows/
-    - /atlas/automation/operational-memory-for-sap-ams/
+    - /atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/
+    - /atlas/ai-operations/prompts-agents-graphs/system-one-models-jev/
     cta_variant: ai-readiness
     cta_heading: Related SAP AI material
     cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
@@ -1487,11 +1878,11 @@ entries:
     - insufficient operational visibility
     service_url: /atlas/diagnostics/
     evidence_urls:
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
     - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
-    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -1510,11 +1901,11 @@ entries:
     - insufficient operational visibility
     service_url: /atlas/diagnostics/
     evidence_urls:
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
     - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
-    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -1533,11 +1924,11 @@ entries:
     - insufficient operational visibility
     service_url: /atlas/diagnostics/
     evidence_urls:
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
     - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
-    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -1556,11 +1947,11 @@ entries:
     - insufficient operational visibility
     service_url: /atlas/diagnostics/
     evidence_urls:
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
     - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
-    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -1579,11 +1970,11 @@ entries:
     - insufficient operational visibility
     service_url: /atlas/diagnostics/
     evidence_urls:
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
     - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
-    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -1602,11 +1993,11 @@ entries:
     - insufficient operational visibility
     service_url: /atlas/diagnostics/
     evidence_urls:
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
     - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
-    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -1625,11 +2016,11 @@ entries:
     - insufficient operational visibility
     service_url: /atlas/diagnostics/
     evidence_urls:
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
     - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
-    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -1717,11 +2108,11 @@ entries:
     - insufficient operational visibility
     service_url: /atlas/diagnostics/
     evidence_urls:
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
     - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
-    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -1766,8 +2157,8 @@ entries:
     - /atlas/ai-operations/ai-agent-for-sap-support/
     - /atlas/ai-operations/ai-ready-process-documentation/
     - /atlas/ai-operations/authorization-aware-ai-for-sap/
-    - /atlas/automation/agent-assisted-development-workflows/
-    - /atlas/automation/operational-memory-for-sap-ams/
+    - /atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/
+    - /atlas/ai-operations/prompts-agents-graphs/system-one-models-jev/
     cta_variant: ai-readiness
     cta_heading: Related SAP AI material
     cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
@@ -1786,11 +2177,11 @@ entries:
     - insufficient operational visibility
     service_url: /atlas/diagnostics/
     evidence_urls:
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
     - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
-    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -1809,11 +2200,11 @@ entries:
     - insufficient operational visibility
     service_url: /atlas/diagnostics/
     evidence_urls:
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
     - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
-    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -1832,11 +2223,11 @@ entries:
     - insufficient operational visibility
     service_url: /atlas/diagnostics/
     evidence_urls:
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
     - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
-    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -1855,11 +2246,11 @@ entries:
     - unclear ownership of master-data defects
     service_url: /labs/enterprise-context/mdg/
     evidence_urls:
+    - /atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/
     - /atlas/data-quality/master-data-governance-failure-modes/
     - /atlas/data-quality/sap-master-data-quality/
     - /atlas/diagnostics/sap-business-partner-replication-diagnostics/
     - /atlas/diagnostics/sap-customer-master-replication-diagnostics/
-    - /atlas/diagnostics/sap-cvi-synchronization-diagnostics/
     cta_variant: master-data-replication
     cta_heading: Related SAP master-data material
     cta_copy: Related personal-lab material covers master-data replication, governance,
@@ -1878,11 +2269,11 @@ entries:
     - unclear ownership of master-data defects
     service_url: /labs/enterprise-context/mdg/
     evidence_urls:
+    - /atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/
     - /atlas/data-quality/master-data-governance-failure-modes/
     - /atlas/data-quality/sap-master-data-quality/
     - /atlas/diagnostics/sap-business-partner-replication-diagnostics/
     - /atlas/diagnostics/sap-customer-master-replication-diagnostics/
-    - /atlas/diagnostics/sap-cvi-synchronization-diagnostics/
     cta_variant: master-data-replication
     cta_heading: Related SAP master-data material
     cta_copy: Related personal-lab material covers master-data replication, governance,
@@ -1901,11 +2292,11 @@ entries:
     - unclear ownership of master-data defects
     service_url: /labs/enterprise-context/mdg/
     evidence_urls:
+    - /atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/
     - /atlas/data-quality/master-data-governance-failure-modes/
     - /atlas/data-quality/sap-master-data-quality/
     - /atlas/diagnostics/sap-business-partner-replication-diagnostics/
     - /atlas/diagnostics/sap-customer-master-replication-diagnostics/
-    - /atlas/diagnostics/sap-cvi-synchronization-diagnostics/
     cta_variant: master-data-replication
     cta_heading: Related SAP master-data material
     cta_copy: Related personal-lab material covers master-data replication, governance,
@@ -1927,8 +2318,8 @@ entries:
     - /atlas/ai-operations/ai-agent-for-sap-support/
     - /atlas/ai-operations/ai-ready-process-documentation/
     - /atlas/ai-operations/authorization-aware-ai-for-sap/
-    - /atlas/automation/agent-assisted-development-workflows/
-    - /atlas/automation/operational-memory-for-sap-ams/
+    - /atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/
+    - /atlas/ai-operations/prompts-agents-graphs/system-one-models-jev/
     cta_variant: ai-readiness
     cta_heading: Related SAP AI material
     cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
@@ -1950,8 +2341,8 @@ entries:
     - /atlas/ai-operations/ai-agent-for-sap-support/
     - /atlas/ai-operations/ai-ready-process-documentation/
     - /atlas/ai-operations/authorization-aware-ai-for-sap/
-    - /atlas/automation/agent-assisted-development-workflows/
-    - /atlas/automation/operational-memory-for-sap-ams/
+    - /atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/
+    - /atlas/ai-operations/prompts-agents-graphs/system-one-models-jev/
     cta_variant: ai-readiness
     cta_heading: Related SAP AI material
     cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
@@ -1996,8 +2387,8 @@ entries:
     - /atlas/ai-operations/ai-agent-for-sap-support/
     - /atlas/ai-operations/ai-ready-process-documentation/
     - /atlas/ai-operations/authorization-aware-ai-for-sap/
-    - /atlas/automation/agent-assisted-development-workflows/
-    - /atlas/automation/operational-memory-for-sap-ams/
+    - /atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/
+    - /atlas/ai-operations/prompts-agents-graphs/system-one-models-jev/
     cta_variant: ai-readiness
     cta_heading: Related SAP AI material
     cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
@@ -2016,11 +2407,11 @@ entries:
     - insufficient operational visibility
     service_url: /atlas/diagnostics/
     evidence_urls:
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
     - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
-    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -2039,11 +2430,11 @@ entries:
     - insufficient operational visibility
     service_url: /atlas/diagnostics/
     evidence_urls:
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
     - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
-    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -2062,11 +2453,11 @@ entries:
     - insufficient operational visibility
     service_url: /atlas/diagnostics/
     evidence_urls:
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
     - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
-    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -2087,9 +2478,9 @@ entries:
     evidence_urls:
     - /skill-hub/problem-solving-operations/delta-cutoff-control-working-skill/
     - /skill-hub/problem-solving-operations/data-reconciliation-working-skill/
-    - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -2131,11 +2522,11 @@ entries:
     - insufficient operational visibility
     service_url: /atlas/diagnostics/
     evidence_urls:
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
     - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
-    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -2154,11 +2545,11 @@ entries:
     - insufficient operational visibility
     service_url: /atlas/diagnostics/
     evidence_urls:
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
     - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
-    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -2180,8 +2571,8 @@ entries:
     - /atlas/ai-operations/ai-agent-for-sap-support/
     - /atlas/ai-operations/ai-ready-process-documentation/
     - /atlas/ai-operations/authorization-aware-ai-for-sap/
-    - /atlas/automation/agent-assisted-development-workflows/
-    - /atlas/automation/operational-memory-for-sap-ams/
+    - /atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/
+    - /atlas/ai-operations/prompts-agents-graphs/system-one-models-jev/
     cta_variant: ai-readiness
     cta_heading: Related SAP AI material
     cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
@@ -2200,11 +2591,11 @@ entries:
     - insufficient operational visibility
     service_url: /atlas/diagnostics/
     evidence_urls:
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
     - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
-    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -2246,11 +2637,11 @@ entries:
     - insufficient operational visibility
     service_url: /atlas/diagnostics/
     evidence_urls:
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
     - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
-    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -2269,11 +2660,11 @@ entries:
     - insufficient operational visibility
     service_url: /atlas/diagnostics/
     evidence_urls:
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
     - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
-    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -2292,11 +2683,11 @@ entries:
     - insufficient operational visibility
     service_url: /atlas/diagnostics/
     evidence_urls:
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
     - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
-    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -2318,8 +2709,8 @@ entries:
     - /atlas/ai-operations/ai-agent-for-sap-support/
     - /atlas/ai-operations/ai-ready-process-documentation/
     - /atlas/ai-operations/authorization-aware-ai-for-sap/
-    - /atlas/automation/agent-assisted-development-workflows/
-    - /atlas/automation/operational-memory-for-sap-ams/
+    - /atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/
+    - /atlas/ai-operations/prompts-agents-graphs/system-one-models-jev/
     cta_variant: ai-readiness
     cta_heading: Related SAP AI material
     cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
@@ -2338,11 +2729,11 @@ entries:
     - insufficient operational visibility
     service_url: /atlas/diagnostics/
     evidence_urls:
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
     - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
-    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -2454,10 +2845,10 @@ entries:
     service_url: /atlas/diagnostics/
     evidence_urls:
     - /atlas/concepts/sap-ams-cost-reduction-framework/
+    - /atlas/automation/sap-ams-operating-model/
     - /atlas/automation/operational-memory-for-sap-ams/
     - /atlas/diagnostics/sap-application-log-diagnostics/
     - /atlas/diagnostics/sap-authorization-diagnostics/
-    - /atlas/diagnostics/sap-background-job-diagnostics/
     cta_variant: ams-improvement
     cta_heading: Related SAP operations material
     cta_copy: Related personal-lab material covers recurring incidents, ownership,
@@ -2479,8 +2870,8 @@ entries:
     - /atlas/ai-operations/ai-agent-for-sap-support/
     - /atlas/ai-operations/ai-ready-process-documentation/
     - /atlas/ai-operations/authorization-aware-ai-for-sap/
-    - /atlas/automation/agent-assisted-development-workflows/
-    - /atlas/automation/operational-memory-for-sap-ams/
+    - /atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/
+    - /atlas/ai-operations/prompts-agents-graphs/system-one-models-jev/
     cta_variant: ai-readiness
     cta_heading: Related SAP AI material
     cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
@@ -2502,8 +2893,8 @@ entries:
     - /atlas/ai-operations/ai-agent-for-sap-support/
     - /atlas/ai-operations/ai-ready-process-documentation/
     - /atlas/ai-operations/authorization-aware-ai-for-sap/
-    - /atlas/automation/agent-assisted-development-workflows/
-    - /atlas/automation/operational-memory-for-sap-ams/
+    - /atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/
+    - /atlas/ai-operations/prompts-agents-graphs/system-one-models-jev/
     cta_variant: ai-readiness
     cta_heading: Related SAP AI material
     cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
@@ -2525,8 +2916,8 @@ entries:
     - /atlas/ai-operations/ai-agent-for-sap-support/
     - /atlas/ai-operations/ai-ready-process-documentation/
     - /atlas/ai-operations/authorization-aware-ai-for-sap/
-    - /atlas/automation/agent-assisted-development-workflows/
-    - /atlas/automation/operational-memory-for-sap-ams/
+    - /atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/
+    - /atlas/ai-operations/prompts-agents-graphs/system-one-models-jev/
     cta_variant: ai-readiness
     cta_heading: Related SAP AI material
     cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
@@ -2548,8 +2939,8 @@ entries:
     - /atlas/ai-operations/ai-agent-for-sap-support/
     - /atlas/ai-operations/ai-ready-process-documentation/
     - /atlas/ai-operations/authorization-aware-ai-for-sap/
-    - /atlas/automation/agent-assisted-development-workflows/
-    - /atlas/automation/operational-memory-for-sap-ams/
+    - /atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/
+    - /atlas/ai-operations/prompts-agents-graphs/system-one-models-jev/
     cta_variant: ai-readiness
     cta_heading: Related SAP AI material
     cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
@@ -2571,8 +2962,8 @@ entries:
     - /atlas/ai-operations/ai-agent-for-sap-support/
     - /atlas/ai-operations/ai-ready-process-documentation/
     - /atlas/ai-operations/authorization-aware-ai-for-sap/
-    - /atlas/automation/agent-assisted-development-workflows/
-    - /atlas/automation/operational-memory-for-sap-ams/
+    - /atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/
+    - /atlas/ai-operations/prompts-agents-graphs/system-one-models-jev/
     cta_variant: ai-readiness
     cta_heading: Related SAP AI material
     cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
@@ -2594,8 +2985,8 @@ entries:
     - /atlas/ai-operations/ai-agent-for-sap-support/
     - /atlas/ai-operations/ai-ready-process-documentation/
     - /atlas/ai-operations/authorization-aware-ai-for-sap/
-    - /atlas/automation/agent-assisted-development-workflows/
-    - /atlas/automation/operational-memory-for-sap-ams/
+    - /atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/
+    - /atlas/ai-operations/prompts-agents-graphs/system-one-models-jev/
     cta_variant: ai-readiness
     cta_heading: Related SAP AI material
     cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
@@ -2617,8 +3008,8 @@ entries:
     - /atlas/ai-operations/ai-agent-for-sap-support/
     - /atlas/ai-operations/ai-ready-process-documentation/
     - /atlas/ai-operations/authorization-aware-ai-for-sap/
-    - /atlas/automation/agent-assisted-development-workflows/
-    - /atlas/automation/operational-memory-for-sap-ams/
+    - /atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/
+    - /atlas/ai-operations/prompts-agents-graphs/system-one-models-jev/
     cta_variant: ai-readiness
     cta_heading: Related SAP AI material
     cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
@@ -2640,8 +3031,8 @@ entries:
     - /atlas/ai-operations/ai-agent-for-sap-support/
     - /atlas/ai-operations/ai-ready-process-documentation/
     - /atlas/ai-operations/authorization-aware-ai-for-sap/
-    - /atlas/automation/agent-assisted-development-workflows/
-    - /atlas/automation/operational-memory-for-sap-ams/
+    - /atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/
+    - /atlas/ai-operations/prompts-agents-graphs/system-one-models-jev/
     cta_variant: ai-readiness
     cta_heading: Related SAP AI material
     cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
@@ -2663,8 +3054,8 @@ entries:
     - /atlas/ai-operations/ai-agent-for-sap-support/
     - /atlas/ai-operations/ai-ready-process-documentation/
     - /atlas/ai-operations/authorization-aware-ai-for-sap/
-    - /atlas/automation/agent-assisted-development-workflows/
-    - /atlas/automation/operational-memory-for-sap-ams/
+    - /atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/
+    - /atlas/ai-operations/prompts-agents-graphs/system-one-models-jev/
     cta_variant: ai-readiness
     cta_heading: Related SAP AI material
     cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
@@ -2686,8 +3077,8 @@ entries:
     - /atlas/ai-operations/ai-agent-for-sap-support/
     - /atlas/ai-operations/ai-ready-process-documentation/
     - /atlas/ai-operations/authorization-aware-ai-for-sap/
-    - /atlas/automation/agent-assisted-development-workflows/
-    - /atlas/automation/operational-memory-for-sap-ams/
+    - /atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/
+    - /atlas/ai-operations/prompts-agents-graphs/system-one-models-jev/
     cta_variant: ai-readiness
     cta_heading: Related SAP AI material
     cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
@@ -2709,8 +3100,8 @@ entries:
     - /atlas/ai-operations/ai-agent-for-sap-support/
     - /atlas/ai-operations/ai-ready-process-documentation/
     - /atlas/ai-operations/authorization-aware-ai-for-sap/
-    - /atlas/automation/agent-assisted-development-workflows/
-    - /atlas/automation/operational-memory-for-sap-ams/
+    - /atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/
+    - /atlas/ai-operations/prompts-agents-graphs/system-one-models-jev/
     cta_variant: ai-readiness
     cta_heading: Related SAP AI material
     cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
@@ -2732,8 +3123,8 @@ entries:
     - /atlas/ai-operations/ai-agent-for-sap-support/
     - /atlas/ai-operations/ai-ready-process-documentation/
     - /atlas/ai-operations/authorization-aware-ai-for-sap/
-    - /atlas/automation/agent-assisted-development-workflows/
-    - /atlas/automation/operational-memory-for-sap-ams/
+    - /atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/
+    - /atlas/ai-operations/prompts-agents-graphs/system-one-models-jev/
     cta_variant: ai-readiness
     cta_heading: Related SAP AI material
     cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
@@ -2755,8 +3146,8 @@ entries:
     - /atlas/ai-operations/ai-agent-for-sap-support/
     - /atlas/ai-operations/ai-ready-process-documentation/
     - /atlas/ai-operations/authorization-aware-ai-for-sap/
-    - /atlas/automation/agent-assisted-development-workflows/
-    - /atlas/automation/operational-memory-for-sap-ams/
+    - /atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/
+    - /atlas/ai-operations/prompts-agents-graphs/system-one-models-jev/
     cta_variant: ai-readiness
     cta_heading: Related SAP AI material
     cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
@@ -2778,8 +3169,8 @@ entries:
     - /atlas/ai-operations/ai-agent-for-sap-support/
     - /atlas/ai-operations/ai-ready-process-documentation/
     - /atlas/ai-operations/authorization-aware-ai-for-sap/
-    - /atlas/automation/agent-assisted-development-workflows/
-    - /atlas/automation/operational-memory-for-sap-ams/
+    - /atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/
+    - /atlas/ai-operations/prompts-agents-graphs/system-one-models-jev/
     cta_variant: ai-readiness
     cta_heading: Related SAP AI material
     cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
@@ -2801,8 +3192,8 @@ entries:
     - /atlas/ai-operations/ai-agent-for-sap-support/
     - /atlas/ai-operations/ai-ready-process-documentation/
     - /atlas/ai-operations/authorization-aware-ai-for-sap/
-    - /atlas/automation/agent-assisted-development-workflows/
-    - /atlas/automation/operational-memory-for-sap-ams/
+    - /atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/
+    - /atlas/ai-operations/prompts-agents-graphs/system-one-models-jev/
     cta_variant: ai-readiness
     cta_heading: Related SAP AI material
     cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
@@ -2913,11 +3304,11 @@ entries:
     - insufficient operational visibility
     service_url: /atlas/diagnostics/
     evidence_urls:
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
     - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
-    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -3189,11 +3580,11 @@ entries:
     - insufficient operational visibility
     service_url: /atlas/diagnostics/
     evidence_urls:
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
     - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
-    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -3258,11 +3649,11 @@ entries:
     - unclear ownership of master-data defects
     service_url: /labs/enterprise-context/mdg/
     evidence_urls:
+    - /atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/
     - /atlas/data-quality/master-data-governance-failure-modes/
     - /atlas/data-quality/sap-master-data-quality/
     - /atlas/diagnostics/sap-business-partner-replication-diagnostics/
     - /atlas/diagnostics/sap-customer-master-replication-diagnostics/
-    - /atlas/diagnostics/sap-cvi-synchronization-diagnostics/
     cta_variant: master-data-replication
     cta_heading: Related SAP master-data material
     cta_copy: Related personal-lab material covers master-data replication, governance,
@@ -3281,11 +3672,11 @@ entries:
     - insufficient operational visibility
     service_url: /atlas/diagnostics/
     evidence_urls:
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
     - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
-    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -3488,11 +3879,11 @@ entries:
     - insufficient operational visibility
     service_url: /atlas/diagnostics/
     evidence_urls:
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
     - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
-    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -3511,11 +3902,11 @@ entries:
     - insufficient operational visibility
     service_url: /atlas/diagnostics/
     evidence_urls:
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
     - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
-    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -3534,11 +3925,11 @@ entries:
     - insufficient operational visibility
     service_url: /atlas/diagnostics/
     evidence_urls:
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
     - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
-    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -3557,11 +3948,11 @@ entries:
     - insufficient operational visibility
     service_url: /atlas/diagnostics/
     evidence_urls:
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
     - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
-    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -3580,11 +3971,11 @@ entries:
     - insufficient operational visibility
     service_url: /atlas/diagnostics/
     evidence_urls:
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
     - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
-    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -3603,11 +3994,11 @@ entries:
     - insufficient operational visibility
     service_url: /atlas/diagnostics/
     evidence_urls:
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
     - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
-    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -3626,11 +4017,11 @@ entries:
     - insufficient operational visibility
     service_url: /atlas/diagnostics/
     evidence_urls:
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
     - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
-    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -3651,9 +4042,9 @@ entries:
     evidence_urls:
     - /skill-hub/problem-solving-operations/delta-cutoff-control-working-skill/
     - /skill-hub/problem-solving-operations/data-reconciliation-working-skill/
-    - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -3902,11 +4293,11 @@ entries:
     - insufficient operational visibility
     service_url: /atlas/diagnostics/
     evidence_urls:
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
     - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
-    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -4065,9 +4456,9 @@ entries:
     evidence_urls:
     - /skill-hub/sap-architecture-course/data-and-intelligence/
     - /skill-hub/sap-architecture-course/operations-security-resilience/
-    - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -4088,9 +4479,9 @@ entries:
     evidence_urls:
     - /skill-hub/sap-architecture-course/system-mindset/
     - /skill-hub/sap-architecture-course/data-and-intelligence/
-    - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -4155,11 +4546,11 @@ entries:
     - insufficient operational visibility
     service_url: /atlas/diagnostics/
     evidence_urls:
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
     - /atlas/concepts/order-to-cash/
-    - /atlas/concepts/sap-atp-is-not-inventory/
-    - /atlas/concepts/sap-transformation-recovery-framework/
-    - /atlas/diagnostics/idoc-aif-integration-diagnostics/
-    - /atlas/diagnostics/sap-ale-distribution-model-diagnostics/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident

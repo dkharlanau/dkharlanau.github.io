@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Repository Context Packaging"
-description: "How to package a codebase into AI-readable context: Repomix, gitingest, llms.txt, context compression, and token budgets."
+description: "Choose a scoped repository snapshot for an AI task, check what it omits, and control what leaves the environment."
 permalink: /atlas/ai-tools/repository-context-packaging/
 atlas_section: ai-tools
 domain: AI-assisted development
@@ -9,12 +9,15 @@ subdomain: Repository context engineering
 concept_type: workflow pattern
 sap_area: Developer automation / support tooling
 business_process: Knowledge work
-status: needs_verification
-verified: false
-level: 1
-robots: noindex,follow
-sitemap: false
-last_reviewed: 2026-06-13
+status: reviewed
+verified: true
+review_method: agent_source_review
+level: 2
+search_intent: "How to package repository context for an AI task without exposing unnecessary files"
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+last_modified_at: 2026-12-12
 author: Dzmitryi Kharlanau
 tags:
   - ai-tools
@@ -48,114 +51,37 @@ related:
 </header>
 
 <div class="note-body">
+<h2>Choose the evidence for the question</h2>
+<p>A repository pack is a selected snapshot of source files and their paths for an analysis task. It can make a review reproducible when a model cannot explore the repository directly. It can also omit the file that explains the behavior, include material the recipient should not see, or become stale after a commit.</p>
+<p>Start with the question and the recipient's authorized data scope. For a small change, the relevant source, its tests and the contract may be enough. For an architecture review, include a map of components and selected entry points, then expand to dependencies when a question requires them. More text is not automatically better evidence.</p>
 
-<h2>What problem this solves</h2>
+<h2>Example: a retry defect</h2>
+<p>Suppose a fictional issue says an order is created twice after a timeout. A useful pack might contain the caller, retry policy, receiver contract, relevant test and a sanitized failure trace. The dependency manifest can identify the HTTP library version. Include the source revision and the paths so a reviewer can return to the original files.</p>
+<p>If compression removes the code that decides whether a request can be retried, the remaining function names are not enough to verify the defect. Retrieve that implementation and its tests before recommending a fix. If the trace is unavailable or sensitive, record the missing evidence rather than inventing it.</p>
 
-<p>Large language models have limited context windows and no automatic knowledge of your repository. If you ask an agent to "fix the bug" without showing it the relevant files, it guesses. If you paste the entire repo blindly, you burn tokens on generated artifacts, private notes, and irrelevant history.</p>
-
-<p>Repository context packaging is the deliberate act of selecting, compressing, and formatting repository content so an AI model can reason about it accurately and safely.</p>
-
-<h2>When to use it</h2>
-
-<ul>
-  <li>You want an AI agent to audit architecture, suggest a refactor, or plan an implementation.</li>
-  <li>You need a compact briefing for a code review or incident post-mortem.</li>
-  <li>You are onboarding a new team member or agent to a codebase.</li>
-  <li>You want to generate AI-ready documentation bundles such as <code>llms.txt</code> or <code>llms-full.txt</code>.</li>
-</ul>
-
-<h2>When not to use it</h2>
-
-<ul>
-  <li>The repository contains secrets, tokens, or unredacted client data. Package only after exclusion.</li>
-  <li>The task is a one-line change in a single known file. Direct file references are cheaper.</li>
-  <li>You need live execution context such as runtime state, logs, or database content. A static pack cannot provide that.</li>
-</ul>
-
-<h2>Core approaches</h2>
-
-<h3>1. Full-repo packs for architecture overview</h3>
-
-<p>Tools like <a href="https://github.com/yamadashy/repomix">Repomix</a> can pack an entire repository into XML or Markdown. This is useful for understanding structure, dependencies, and conventions, but the result is often too large for a single model prompt. On this site, a full pack of Atlas, Skill Hub, includes, layouts, data, scripts, tests, docs, and root files produced roughly 1.3 million tokens in XML and 1.2 million tokens in compressed Markdown. Most models require focused subsets.</p>
-
-<h3>2. Focused include/ignore packs for tasks</h3>
-
-<p>The practical pattern is to include only the files relevant to the task and ignore everything else: build artifacts, <code>_site/</code>, <code>node_modules/</code>, images, private notes, environment files, and generated bundles. Use globs that match your project structure and review the file list before sending it to a model.</p>
-
-<h3>3. Repository-to-text web services</h3>
-
-<p>Services like <a href="https://gitingest.com/">gitingest</a> convert a public GitHub repository into LLM-friendly text without local installation. They work well for quick looks at open-source projects. Do not use them for private repositories or proprietary code.</p>
-
-<h3>4. <code>llms.txt</code> and <code>llms-full.txt</code></h3>
-
-<p>Proposed by <a href="https://llmstxt.org/">llmstxt.org</a>, <code>llms.txt</code> is a Markdown file at the root of a site that points AI agents to the most important clean-text pages. <code>llms-full.txt</code> embeds those pages directly. Adoption is strongest among documentation platforms and developer tools; major consumer search crawlers do not consistently read it. It is best treated as a Business-to-Agent (B2A) signal, not an SEO guarantee.</p>
-
-<h2>Workflow pattern</h2>
-
+<h2>Build a reviewable snapshot</h2>
 <ol>
-  <li><strong>Define the question.</strong> The pack should answer a specific question, not dump everything.</li>
-  <li><strong>Choose the scope.</strong> Full repo for architecture; focused subset for implementation tasks.</li>
-  <li><strong>Apply exclusion rules.</strong> Remove secrets, credentials, private notes, generated artifacts, large binaries, and images.</li>
-  <li><strong>Select a format.</strong> XML preserves file boundaries and is easy for models to parse; Markdown is more readable; compressed Markdown reduces tokens.</li>
-  <li><strong>Check the token count.</strong> If it exceeds the target model's context window, split by concern or summarize.</li>
-  <li><strong>Review before sending.</strong> Open the pack and confirm no private paths or secrets are included.</li>
-  <li><strong>Store temporarily.</strong> Keep packs in <code>.tmp/</code> or <code>/tmp</code>; do not commit them.</li>
+  <li><strong>Record the question and revision.</strong> Capture the commit or other snapshot identifier and note uncommitted changes. Do not present a pack from one state as evidence for a later revision.</li>
+  <li><strong>Choose explicit paths.</strong> Include the implementation, contracts, configuration and tests needed for the task. Inspect the resulting file list; a path filter or ignore pattern can exclude a necessary file as well as an unwanted one.</li>
+  <li><strong>Apply data boundaries.</strong> Exclude credentials, private keys, customer data, private notes and other material the recipient is not authorized to receive. Generated files and binary content may be unnecessary, but retain an artifact if it is the object of the investigation.</li>
+  <li><strong>Inspect content and destination.</strong> Review the actual output and where it will be stored or sent. Automated secret detection and ignore files reduce risk but do not prove that a pack contains no sensitive information. Treat the pack as potentially sensitive and apply access and retention rules.</li>
+  <li><strong>Record omissions and limits.</strong> List filtered paths, truncation, compression, the tool and version, and the evidence still needed. Count tokens using the target model's tokenizer where available; estimates and usable context limits vary by model and request overhead.</li>
 </ol>
 
-<h2>Tool examples</h2>
-
-<table>
-  <thead>
-    <tr><th>Tool</th><th>Best for</th><th>Notes</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Repomix</td><td>Local CLI packs with fine-grained include/ignore</td><td>Open source; supports XML, Markdown, compressed Markdown; runs a security check.</td></tr>
-    <tr><td>gitingest</td><td>Quick public-repo overview</td><td>Web service; do not use for private code.</td></tr>
-    <tr><td><code>llms.txt</code></td><td>Public documentation routing</td><td>Static convention; adoption growing among dev tools.</td></tr>
-    <tr><td>Custom scripts</td><td>Project-specific filtering</td><td>Use when generic tools do not match your directory conventions.</td></tr>
-  </tbody>
-</table>
-
-<h2>Safety and privacy checks</h2>
-
+<h2>Choose a method</h2>
 <ul>
-  <li>Exclude dotenv files, secrets files, private keys, and any file containing credentials.</li>
-  <li>Exclude local-only directories such as draft working folders or private working notes.</li>
-  <li>Exclude generated directories such as <code>_site/</code>, <code>dist/</code>, <code>node_modules/</code>, and cache folders.</li>
-  <li>Exclude large binaries and images. They add tokens without adding meaning.</li>
-  <li>Confirm the tool does not upload code to a cloud service unless that is intentional and approved.</li>
+  <li><strong>Direct exploration:</strong> a suitably authorized local assistant can inspect specific files and tests as questions arise. Check its tool permissions and any content sent to a model provider.</li>
+  <li><strong>Local pack:</strong> <a href="https://github.com/yamadashy/repomix">Repomix</a> can assemble selected repository content into a single output. Its <a href="https://repomix.com/guide/security">security documentation</a> describes ignore behavior and secret checks; verify the output rather than relying on those checks as a guarantee. See the <a href="/atlas/ai-tools/repomix-for-ai-codebase-analysis/">tested Repomix fixture example</a> for a reproducible command.</li>
+  <li><strong>Remote conversion:</strong> a service that ingests a repository introduces another recipient and retention boundary. Use it only for content and credentials the service is authorized to handle; public availability does not automatically permit uploading a private checkout.</li>
+  <li><strong>Published documentation index:</strong> the <a href="https://llmstxt.org/">llms.txt proposal</a> describes a public site-level guide for agents. It is not a replacement for a task-specific source snapshot, and publishing it does not guarantee that a particular crawler will use it.</li>
 </ul>
 
-<h2>Practical evaluation criteria</h2>
+<h2>Compare two packs</h2>
+<p>For an authorized pilot, prepare a focused pack and a broader pack from the same revision. Give both the same task and independently check whether the answer identifies the relevant file, cites an actual line or behavior, names missing evidence and avoids unsupported claims. Record file counts, tokenization method, limits and reviewer time. A single successful answer does not prove general accuracy or that the larger pack caused a better result.</p>
+<p>For tool permissions, see <a href="/atlas/ai-tools/mcp-for-development-workflows/">MCP Permissions for Development Workflows</a>. For deciding whether a proposed test actually catches a defect, see <a href="/atlas/ai-tools/ai-assisted-testing-and-quality/">AI-Assisted Testing and Quality</a>.</p>
 
-<ul>
-  <li>Does the pack answer the specific question, or is it undirected?</li>
-  <li>Is the token count within the target model's context budget?</li>
-  <li>Are secrets, private notes, and generated artifacts excluded?</li>
-  <li>Does the format make it easy for the model to map text back to files?</li>
-  <li>Can the pack be reproduced by another team member with the same command?</li>
-</ul>
-
-<h2>Related Atlas pages</h2>
-
-<ul>
-  <li><a href="/atlas/ai-tools/repomix-for-ai-codebase-analysis/">Repomix for AI Codebase Analysis</a></li>
-  <li><a href="/atlas/ai-tools/ai-coding-agents-landscape/">AI Coding Agents Landscape</a></li>
-  <li><a href="/atlas/ai-tools/mcp-for-development-workflows/">MCP for Development Workflows</a></li>
-  <li><a href="/atlas/ai-operations/ai-ready-process-documentation/">AI-Ready Process Documentation</a></li>
-</ul>
-
-<h2>Related Skill Hub pages</h2>
-
-<ul>
-  <li><a href="/skill-hub/ai-assisted-development/repository-context-packing-with-repomix/">Repository Context Packing with Repomix</a></li>
-  <li><a href="/skill-hub/ai-assisted-development/ai-tool-selection-for-development/">AI Tool Selection for Development</a></li>
-</ul>
-
-<h2>Sources and limitations</h2>
-
-<p>Primary sources: Repomix GitHub repository and local verification; llmstxt.org specification; public vendor documentation. Limitations: Tool availability and pricing change frequently; verify current capabilities on official sites. <code>llms.txt</code> is a proposed convention, not a formal W3C standard, and major search crawlers do not consistently read it.</p>
-
+<h2>Sources and scope</h2>
+<p>Checked 12 December 2026: the <a href="https://github.com/yamadashy/repomix">Repomix repository</a> and <a href="https://repomix.com/guide/security">security guide</a>, the <a href="https://github.com/coderamp-labs/gitingest">Gitingest repository</a>, and the <a href="https://llmstxt.org/">llms.txt proposal</a>. The retry scenario and evaluation method are fictional design guidance; no tool, token count or provider policy was tested for this article. Tool behavior and terms can change.</p>
 </div>
 
   <aside class="atlas-meta-panel atlas-record">
@@ -163,7 +89,7 @@ related:
     <dl>
     <div><dt>Domain</dt><dd>AI-assisted development</dd></div>
     <div><dt>Type</dt><dd>workflow pattern</dd></div>
-    <div><dt>Last reviewed</dt><dd>2026-06-13</dd></div>
+    <div><dt>Last reviewed</dt><dd>2026-12-12</dd></div>
   </dl>
     </details>
   </aside>

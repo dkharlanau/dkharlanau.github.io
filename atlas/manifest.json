@@ -4,12 +4,13 @@
   "generated_at": "2026-12-12T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/atlas/manifest.json",
   "description": "Canonical manifest of reviewed, verified, indexable Atlas articles and their eligible public relationships.",
-  "count": 70,
-  "verified_count": 70,
+  "count": 87,
+  "verified_count": 87,
   "unverified_count": 0,
   "eligibility_policy": "verified=true; status=reviewed; indexable; sitemap-enabled",
   "sections": [
     "ai-operations",
+    "ai-tools",
     "automation",
     "concepts",
     "data-quality",
@@ -41,6 +42,7 @@
       "related": [
         "https://dkharlanau.github.io/atlas/concepts/enterprise-ai-around-sap-decision-framework/",
         "https://dkharlanau.github.io/atlas/automation/rule-based-automation-vs-ai/",
+        "https://dkharlanau.github.io/atlas/ai-operations/practical-ai-ml-for-sap-support/",
         "https://dkharlanau.github.io/atlas/ai-operations/ai-ready-process-documentation/",
         "https://dkharlanau.github.io/atlas/ai-operations/authorization-aware-ai-for-sap/",
         "https://dkharlanau.github.io/atlas/automation/operational-memory-for-sap-ams/"
@@ -70,6 +72,58 @@
         "cta_heading": "Related SAP AI material",
         "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
         "placement": "source"
+      }
+    },
+    {
+      "title": "AI and ML Sidecars for SAP",
+      "description": "Decide when an AI sidecar helps SAP support, and design its data, authorization, review, and failure boundaries.",
+      "url": "https://dkharlanau.github.io/atlas/ai-operations/ai-ml-sidecars-for-sap/",
+      "atlas_section": "ai-operations",
+      "domain": "AI-assisted operations",
+      "subdomain": "AI/ML integration",
+      "concept_type": "operating pattern",
+      "sap_area": "SAP support / BTP-adjacent architecture",
+      "business_process": "Support operations",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai-operations",
+        "sap-ams",
+        "automation",
+        "machine-learning"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/ai-operations/practical-ai-ml-for-sap-support/",
+        "https://dkharlanau.github.io/atlas/automation/rule-based-automation-vs-ai/",
+        "https://dkharlanau.github.io/atlas/ai-operations/ai-agent-for-sap-support/"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-integration",
+        "expertise": [
+          "SAP integration diagnostics",
+          "AIF and IDoc monitoring",
+          "interface ownership"
+        ],
+        "problems": [
+          "recurring interface failures",
+          "unclear incident ownership",
+          "insufficient operational visibility"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/ai-operations/practical-ai-ml-for-sap-support/",
+          "/atlas/automation/rule-based-automation-vs-ai/",
+          "/atlas/ai-operations/ai-agent-for-sap-support/",
+          "/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/",
+          "/atlas/ai-tools/mcp-for-development-workflows/"
+        ],
+        "cta_variant": "integration-monitoring",
+        "cta_heading": "Related SAP integration material",
+        "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
+        "placement": "layout"
       }
     },
     {
@@ -118,7 +172,7 @@
           "/atlas/ai-operations/ai-agent-for-sap-support/",
           "/atlas/automation/operational-memory-for-sap-ams/",
           "/atlas/ai-operations/authorization-aware-ai-for-sap/",
-          "/atlas/automation/agent-assisted-development-workflows/"
+          "/atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/"
         ],
         "cta_variant": "ai-readiness",
         "cta_heading": "Related SAP AI material",
@@ -172,7 +226,727 @@
           "/atlas/ai-operations/ai-agent-for-sap-support/",
           "/atlas/data-quality/sap-master-data-quality/",
           "/atlas/ai-operations/ai-ready-process-documentation/",
+          "/atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/"
+        ],
+        "cta_variant": "ai-readiness",
+        "cta_heading": "Related SAP AI material",
+        "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
+        "placement": "layout"
+      }
+    },
+    {
+      "title": "Practical AI and ML for SAP Support",
+      "description": "A practical evaluation frame for AI and ML use cases in SAP support work, focusing on incident triage, root-cause patterns, and safe hand-off to deterministic systems.",
+      "url": "https://dkharlanau.github.io/atlas/ai-operations/practical-ai-ml-for-sap-support/",
+      "atlas_section": "ai-operations",
+      "domain": "AI-assisted operations",
+      "subdomain": "AI/ML integration",
+      "concept_type": "operating pattern",
+      "sap_area": "SAP support / BTP-adjacent architecture",
+      "business_process": "Support operations",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai-operations",
+        "sap-ams",
+        "automation"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/ai-operations/ai-agent-for-sap-support/",
+        "https://dkharlanau.github.io/atlas/ai-operations/ai-ready-process-documentation/",
+        "https://dkharlanau.github.io/atlas/automation/rule-based-automation-vs-ai/",
+        "https://dkharlanau.github.io/atlas/automation/sap-ams-operating-model/"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-integration",
+        "expertise": [
+          "SAP integration diagnostics",
+          "AIF and IDoc monitoring",
+          "interface ownership"
+        ],
+        "problems": [
+          "recurring interface failures",
+          "unclear incident ownership",
+          "insufficient operational visibility"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/ai-operations/ai-agent-for-sap-support/",
+          "/atlas/ai-operations/ai-ready-process-documentation/",
+          "/atlas/automation/rule-based-automation-vs-ai/",
+          "/atlas/automation/sap-ams-operating-model/",
+          "/atlas/ai-operations/ai-ml-sidecars-for-sap/"
+        ],
+        "cta_variant": "integration-monitoring",
+        "cta_heading": "Related SAP integration material",
+        "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
+        "placement": "layout"
+      }
+    },
+    {
+      "title": "Choosing an AI Architecture: Workflow, Agent, Retrieval, or Graph",
+      "description": "A practical decision guide for choosing between rules, prompts, workflows, typed decision models, agents, RAG, and graphs without unnecessary complexity.",
+      "url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/",
+      "atlas_section": "ai-operations",
+      "domain": "Enterprise AI architecture",
+      "subdomain": "Architecture decisions",
+      "concept_type": "decision guide",
+      "sap_area": "",
+      "business_process": "",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "architecture",
+        "agents",
+        "rag",
+        "graphs",
+        "decision-framework",
+        "typed-decisions"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/",
+        "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/system-one-models-jev/",
+        "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/",
+        "https://dkharlanau.github.io/atlas/automation/rule-based-automation-vs-ai/",
+        "https://dkharlanau.github.io/atlas/ai-operations/ai-agent-for-sap-support/"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "ai-sap-operations",
+        "expertise": [
+          "controlled AI-assisted SAP support",
+          "operational knowledge systems",
+          "human-review boundaries"
+        ],
+        "problems": [
+          "unsafe AI pilots",
+          "unstructured support knowledge",
+          "unclear authorization and escalation boundaries"
+        ],
+        "service_url": "/labs/business-ai/",
+        "evidence_urls": [
+          "/atlas/ai-operations/prompts-agents-graphs/system-one-models-jev/",
+          "/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/",
+          "/atlas/automation/rule-based-automation-vs-ai/",
+          "/atlas/ai-operations/ai-agent-for-sap-support/",
+          "/atlas/ai-operations/ai-ready-process-documentation/"
+        ],
+        "cta_variant": "ai-readiness",
+        "cta_heading": "Related SAP AI material",
+        "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
+        "placement": "layout"
+      }
+    },
+    {
+      "title": "Context Graphs for Enterprise Agents: Live, Synced, and Traceable Context",
+      "description": "A practical context-graph architecture: route between live MCP/API reads and synced data, preserve authorization and provenance, and evaluate retrieval with an SAP example.",
+      "url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/",
+      "atlas_section": "ai-operations",
+      "domain": "Enterprise AI architecture",
+      "subdomain": "Context engineering and retrieval control",
+      "concept_type": "architecture decision guide",
+      "sap_area": "",
+      "business_process": "",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "context-graphs",
+        "context-engineering",
+        "mcp",
+        "enterprise-ai",
+        "retrieval",
+        "authorization",
+        "provenance",
+        "sap"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/",
+        "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/three-graphs/",
+        "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/",
+        "https://dkharlanau.github.io/atlas/ai-operations/authorization-aware-ai-for-sap/"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-integration",
+        "expertise": [
+          "SAP integration diagnostics",
+          "AIF and IDoc monitoring",
+          "interface ownership"
+        ],
+        "problems": [
+          "recurring interface failures",
+          "unclear incident ownership",
+          "insufficient operational visibility"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/ai-operations/prompts-agents-graphs/three-graphs/",
+          "/atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/",
+          "/atlas/ai-operations/authorization-aware-ai-for-sap/",
+          "/atlas/ai-operations/ai-ml-sidecars-for-sap/",
+          "/atlas/ai-operations/practical-ai-ml-for-sap-support/"
+        ],
+        "cta_variant": "integration-monitoring",
+        "cta_heading": "Related SAP integration material",
+        "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
+        "placement": "layout"
+      }
+    },
+    {
+      "title": "SAP Case: A Business Partner Change as an Event Graph",
+      "description": "An illustrative SAP MDG-to-S/4 case showing how execution, domain, event, and provenance models change diagnosis and safe automation.",
+      "url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/",
+      "atlas_section": "ai-operations",
+      "domain": "SAP Enterprise AI",
+      "subdomain": "Business Partner and MDG diagnostics",
+      "concept_type": "illustrative case study",
+      "sap_area": "",
+      "business_process": "",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap-mdg",
+        "business-partner",
+        "event-graph",
+        "reconciliation",
+        "enterprise-ai"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/",
+        "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/three-graphs/"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-master-data",
+        "expertise": [
+          "SAP master data",
+          "Business Partner and MDG",
+          "customer and supplier replication"
+        ],
+        "problems": [
+          "replication failures",
+          "data-quality drift",
+          "unclear ownership of master-data defects"
+        ],
+        "service_url": "/labs/enterprise-context/mdg/",
+        "evidence_urls": [
+          "/atlas/ai-operations/prompts-agents-graphs/three-graphs/",
+          "/atlas/data-quality/master-data-governance-failure-modes/",
+          "/atlas/data-quality/sap-master-data-quality/",
+          "/atlas/diagnostics/sap-business-partner-replication-diagnostics/",
+          "/atlas/diagnostics/sap-customer-master-replication-diagnostics/"
+        ],
+        "cta_variant": "master-data-replication",
+        "cta_heading": "Related SAP master-data material",
+        "cta_copy": "Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.",
+        "placement": "layout"
+      }
+    },
+    {
+      "title": "Jev and System One Models: Fast Decisions Inside Software",
+      "description": "How TypeSafe describes Jev’s typed decision outputs, and how to evaluate a bounded routing use case before automation.",
+      "url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/system-one-models-jev/",
+      "atlas_section": "ai-operations",
+      "domain": "Enterprise AI architecture",
+      "subdomain": "Machine-native decision models",
+      "concept_type": "emerging architecture pattern",
+      "sap_area": "",
+      "business_process": "",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "jev",
+        "system-one-models",
+        "typesafe-ai",
+        "decision-intelligence",
+        "enterprise-ai",
+        "sap-ai",
+        "workflow-automation"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/",
+        "https://dkharlanau.github.io/atlas/automation/rule-based-automation-vs-ai/",
+        "https://dkharlanau.github.io/atlas/ai-operations/ai-agent-for-sap-support/"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "ai-sap-operations",
+        "expertise": [
+          "controlled AI-assisted SAP support",
+          "operational knowledge systems",
+          "human-review boundaries"
+        ],
+        "problems": [
+          "unsafe AI pilots",
+          "unstructured support knowledge",
+          "unclear authorization and escalation boundaries"
+        ],
+        "service_url": "/labs/business-ai/",
+        "evidence_urls": [
+          "/atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/",
+          "/atlas/automation/rule-based-automation-vs-ai/",
+          "/atlas/ai-operations/ai-agent-for-sap-support/",
+          "/atlas/ai-operations/ai-ready-process-documentation/",
+          "/atlas/ai-operations/authorization-aware-ai-for-sap/"
+        ],
+        "cta_variant": "ai-readiness",
+        "cta_heading": "Related SAP AI material",
+        "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
+        "placement": "layout"
+      }
+    },
+    {
+      "title": "Execution, Knowledge, and Provenance Graphs",
+      "description": "A detailed distinction between execution graphs, domain knowledge graphs, and event/provenance graphs in agentic enterprise systems.",
+      "url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/three-graphs/",
+      "atlas_section": "ai-operations",
+      "domain": "Enterprise AI architecture",
+      "subdomain": "Graph-based system design",
+      "concept_type": "concept deep dive",
+      "sap_area": "",
+      "business_process": "",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "workflow-graphs",
+        "knowledge-graphs",
+        "event-graphs",
+        "provenance",
+        "agents"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/",
+        "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/",
+        "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "ai-sap-operations",
+        "expertise": [
+          "controlled AI-assisted SAP support",
+          "operational knowledge systems",
+          "human-review boundaries"
+        ],
+        "problems": [
+          "unsafe AI pilots",
+          "unstructured support knowledge",
+          "unclear authorization and escalation boundaries"
+        ],
+        "service_url": "/labs/business-ai/",
+        "evidence_urls": [
+          "/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/",
+          "/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/",
+          "/atlas/ai-operations/ai-agent-for-sap-support/",
+          "/atlas/ai-operations/ai-ready-process-documentation/",
+          "/atlas/ai-operations/authorization-aware-ai-for-sap/"
+        ],
+        "cta_variant": "ai-readiness",
+        "cta_heading": "Related SAP AI material",
+        "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
+        "placement": "layout"
+      }
+    },
+    {
+      "title": "AI-Assisted Testing and Quality",
+      "description": "Generate tests, run regression checks, and validate AI-authored changes without handing off quality ownership.",
+      "url": "https://dkharlanau.github.io/atlas/ai-tools/ai-assisted-testing-and-quality/",
+      "atlas_section": "ai-tools",
+      "domain": "AI-assisted development",
+      "subdomain": "Testing and quality",
+      "concept_type": "workflow pattern",
+      "sap_area": "Developer automation / support tooling",
+      "business_process": "Quality assurance",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai-tools",
+        "testing",
+        "quality-gates",
+        "regression-testing",
+        "test-generation",
+        "developer-automation"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/ai-tools/ai-code-review-agents/",
+        "https://dkharlanau.github.io/atlas/ai-tools/ai-security-for-generated-code/",
+        "https://dkharlanau.github.io/atlas/automation/rule-based-automation-vs-ai/",
+        "https://dkharlanau.github.io/skill-hub/ai-assisted-development/ai-generated-code-review/",
+        "https://dkharlanau.github.io/skill-hub/ai-assisted-analysis/ai-assisted-test-case-generation-working-skill/"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "ai-sap-operations",
+        "expertise": [
+          "controlled AI-assisted SAP support",
+          "operational knowledge systems",
+          "human-review boundaries"
+        ],
+        "problems": [
+          "unsafe AI pilots",
+          "unstructured support knowledge",
+          "unclear authorization and escalation boundaries"
+        ],
+        "service_url": "/labs/business-ai/",
+        "evidence_urls": [
+          "/atlas/ai-tools/ai-code-review-agents/",
+          "/atlas/ai-tools/ai-security-for-generated-code/",
+          "/atlas/automation/rule-based-automation-vs-ai/",
+          "/skill-hub/ai-assisted-development/ai-generated-code-review/",
+          "/skill-hub/ai-assisted-analysis/ai-assisted-test-case-generation-working-skill/"
+        ],
+        "cta_variant": "ai-readiness",
+        "cta_heading": "Related SAP AI material",
+        "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
+        "placement": "layout"
+      }
+    },
+    {
+      "title": "AI Code Review Agents",
+      "description": "Evaluate AI code review findings, preserve accountable review, and measure useful results on representative pull requests.",
+      "url": "https://dkharlanau.github.io/atlas/ai-tools/ai-code-review-agents/",
+      "atlas_section": "ai-tools",
+      "domain": "AI-assisted development",
+      "subdomain": "Code review",
+      "concept_type": "workflow pattern",
+      "sap_area": "Developer automation / support tooling",
+      "business_process": "Quality assurance",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai-tools",
+        "code-review",
+        "coderabbit",
+        "copilot",
+        "quality-gates",
+        "developer-automation"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/ai-tools/ai-coding-agents-landscape/",
+        "https://dkharlanau.github.io/atlas/ai-tools/ai-assisted-testing-and-quality/",
+        "https://dkharlanau.github.io/atlas/ai-tools/ai-security-for-generated-code/",
+        "https://dkharlanau.github.io/atlas/automation/agent-assisted-development-workflows/",
+        "https://dkharlanau.github.io/skill-hub/ai-assisted-development/ai-generated-code-review/"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "ai-sap-operations",
+        "expertise": [
+          "controlled AI-assisted SAP support",
+          "operational knowledge systems",
+          "human-review boundaries"
+        ],
+        "problems": [
+          "unsafe AI pilots",
+          "unstructured support knowledge",
+          "unclear authorization and escalation boundaries"
+        ],
+        "service_url": "/labs/business-ai/",
+        "evidence_urls": [
+          "/atlas/ai-tools/ai-coding-agents-landscape/",
+          "/atlas/ai-tools/ai-assisted-testing-and-quality/",
+          "/atlas/ai-tools/ai-security-for-generated-code/",
+          "/atlas/automation/agent-assisted-development-workflows/",
+          "/skill-hub/ai-assisted-development/ai-generated-code-review/"
+        ],
+        "cta_variant": "ai-readiness",
+        "cta_heading": "Related SAP AI material",
+        "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
+        "placement": "layout"
+      }
+    },
+    {
+      "title": "AI Coding Agents Landscape",
+      "description": "Choose a coding-agent workflow by execution environment, permissions, review, data handling, and evidence from a bounded pilot.",
+      "url": "https://dkharlanau.github.io/atlas/ai-tools/ai-coding-agents-landscape/",
+      "atlas_section": "ai-tools",
+      "domain": "AI-assisted development",
+      "subdomain": "Coding agents",
+      "concept_type": "decision framework",
+      "sap_area": "Developer automation / support tooling",
+      "business_process": "Knowledge work",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai-tools",
+        "coding-agents",
+        "claude-code",
+        "codex",
+        "cursor",
+        "copilot",
+        "aider",
+        "developer-automation"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/ai-tools/repository-context-packaging/",
+        "https://dkharlanau.github.io/atlas/ai-tools/repomix-for-ai-codebase-analysis/",
+        "https://dkharlanau.github.io/atlas/ai-tools/mcp-for-development-workflows/",
+        "https://dkharlanau.github.io/atlas/ai-tools/ai-code-review-agents/",
+        "https://dkharlanau.github.io/atlas/automation/agent-assisted-development-workflows/",
+        "https://dkharlanau.github.io/skill-hub/ai-assisted-development/ai-coding-agent-task-design/",
+        "https://dkharlanau.github.io/skill-hub/ai-assisted-development/ai-tool-selection-for-development/"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "ai-sap-operations",
+        "expertise": [
+          "controlled AI-assisted SAP support",
+          "operational knowledge systems",
+          "human-review boundaries"
+        ],
+        "problems": [
+          "unsafe AI pilots",
+          "unstructured support knowledge",
+          "unclear authorization and escalation boundaries"
+        ],
+        "service_url": "/labs/business-ai/",
+        "evidence_urls": [
+          "/atlas/ai-tools/repository-context-packaging/",
+          "/atlas/ai-tools/repomix-for-ai-codebase-analysis/",
+          "/atlas/ai-tools/mcp-for-development-workflows/",
+          "/atlas/ai-tools/ai-code-review-agents/",
           "/atlas/automation/agent-assisted-development-workflows/"
+        ],
+        "cta_variant": "ai-readiness",
+        "cta_heading": "Related SAP AI material",
+        "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
+        "placement": "layout"
+      }
+    },
+    {
+      "title": "AI Security for Generated Code",
+      "description": "Review AI-assisted code changes, prioritize security findings, and verify fixes in the environment where they are used.",
+      "url": "https://dkharlanau.github.io/atlas/ai-tools/ai-security-for-generated-code/",
+      "atlas_section": "ai-tools",
+      "domain": "AI-assisted development",
+      "subdomain": "Security",
+      "concept_type": "operating pattern",
+      "sap_area": "Developer automation / support tooling",
+      "business_process": "Security and compliance",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai-tools",
+        "security",
+        "generated-code",
+        "secrets-leakage",
+        "codeql",
+        "copilot-autofix",
+        "developer-automation"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/ai-tools/ai-code-review-agents/",
+        "https://dkharlanau.github.io/atlas/ai-tools/ai-assisted-testing-and-quality/",
+        "https://dkharlanau.github.io/atlas/ai-tools/mcp-for-development-workflows/",
+        "https://dkharlanau.github.io/atlas/ai-operations/authorization-aware-ai-for-sap/",
+        "https://dkharlanau.github.io/skill-hub/ai-assisted-development/ai-generated-code-review/"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "ai-sap-operations",
+        "expertise": [
+          "controlled AI-assisted SAP support",
+          "operational knowledge systems",
+          "human-review boundaries"
+        ],
+        "problems": [
+          "unsafe AI pilots",
+          "unstructured support knowledge",
+          "unclear authorization and escalation boundaries"
+        ],
+        "service_url": "/labs/business-ai/",
+        "evidence_urls": [
+          "/atlas/ai-tools/ai-code-review-agents/",
+          "/atlas/ai-tools/ai-assisted-testing-and-quality/",
+          "/atlas/ai-tools/mcp-for-development-workflows/",
+          "/atlas/ai-operations/authorization-aware-ai-for-sap/",
+          "/skill-hub/ai-assisted-development/ai-generated-code-review/"
+        ],
+        "cta_variant": "ai-readiness",
+        "cta_heading": "Related SAP AI material",
+        "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
+        "placement": "layout"
+      }
+    },
+    {
+      "title": "MCP Permissions for Development Workflows",
+      "description": "Design and review MCP tool permissions for repository investigation and proposed changes, with concrete approval and verification boundaries.",
+      "url": "https://dkharlanau.github.io/atlas/ai-tools/mcp-for-development-workflows/",
+      "atlas_section": "ai-tools",
+      "domain": "AI-assisted development",
+      "subdomain": "Tool integration",
+      "concept_type": "operating pattern",
+      "sap_area": "Developer automation / support tooling",
+      "business_process": "Knowledge work",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai-tools",
+        "mcp",
+        "model-context-protocol",
+        "tool-integration",
+        "developer-automation",
+        "security"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/ai-tools/ai-coding-agents-landscape/",
+        "https://dkharlanau.github.io/atlas/ai-tools/ai-code-review-agents/",
+        "https://dkharlanau.github.io/atlas/ai-tools/ai-security-for-generated-code/",
+        "https://dkharlanau.github.io/atlas/ai-operations/ai-agent-for-sap-support/",
+        "https://dkharlanau.github.io/skill-hub/ai-assisted-development/mcp-development-workflow/"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-integration",
+        "expertise": [
+          "SAP integration diagnostics",
+          "AIF and IDoc monitoring",
+          "interface ownership"
+        ],
+        "problems": [
+          "recurring interface failures",
+          "unclear incident ownership",
+          "insufficient operational visibility"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/ai-tools/ai-coding-agents-landscape/",
+          "/atlas/ai-tools/ai-code-review-agents/",
+          "/atlas/ai-tools/ai-security-for-generated-code/",
+          "/atlas/ai-operations/ai-agent-for-sap-support/",
+          "/skill-hub/ai-assisted-development/mcp-development-workflow/"
+        ],
+        "cta_variant": "integration-monitoring",
+        "cta_heading": "Related SAP integration material",
+        "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
+        "placement": "layout"
+      }
+    },
+    {
+      "title": "Repomix for AI Codebase Analysis",
+      "description": "Create and inspect a focused Repomix snapshot with a reproducible version and clear data-handling limits.",
+      "url": "https://dkharlanau.github.io/atlas/ai-tools/repomix-for-ai-codebase-analysis/",
+      "atlas_section": "ai-tools",
+      "domain": "AI-assisted development",
+      "subdomain": "Repository context engineering",
+      "concept_type": "tool guide",
+      "sap_area": "Developer automation / support tooling",
+      "business_process": "Knowledge work",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai-tools",
+        "repomix",
+        "context-engineering",
+        "codebase-audit",
+        "developer-automation"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/ai-tools/repository-context-packaging/",
+        "https://dkharlanau.github.io/atlas/ai-tools/ai-coding-agents-landscape/",
+        "https://dkharlanau.github.io/atlas/ai-tools/mcp-for-development-workflows/",
+        "https://dkharlanau.github.io/atlas/automation/agent-assisted-development-workflows/",
+        "https://dkharlanau.github.io/skill-hub/ai-assisted-development/repository-context-packing-with-repomix/"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "ai-sap-operations",
+        "expertise": [
+          "controlled AI-assisted SAP support",
+          "operational knowledge systems",
+          "human-review boundaries"
+        ],
+        "problems": [
+          "unsafe AI pilots",
+          "unstructured support knowledge",
+          "unclear authorization and escalation boundaries"
+        ],
+        "service_url": "/labs/business-ai/",
+        "evidence_urls": [
+          "/atlas/ai-tools/repository-context-packaging/",
+          "/atlas/ai-tools/ai-coding-agents-landscape/",
+          "/atlas/ai-tools/mcp-for-development-workflows/",
+          "/atlas/automation/agent-assisted-development-workflows/",
+          "/skill-hub/ai-assisted-development/repository-context-packing-with-repomix/"
+        ],
+        "cta_variant": "ai-readiness",
+        "cta_heading": "Related SAP AI material",
+        "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
+        "placement": "layout"
+      }
+    },
+    {
+      "title": "Repository Context Packaging",
+      "description": "Choose a scoped repository snapshot for an AI task, check what it omits, and control what leaves the environment.",
+      "url": "https://dkharlanau.github.io/atlas/ai-tools/repository-context-packaging/",
+      "atlas_section": "ai-tools",
+      "domain": "AI-assisted development",
+      "subdomain": "Repository context engineering",
+      "concept_type": "workflow pattern",
+      "sap_area": "Developer automation / support tooling",
+      "business_process": "Knowledge work",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai-tools",
+        "repomix",
+        "context-engineering",
+        "llms-txt",
+        "developer-automation"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/ai-tools/repomix-for-ai-codebase-analysis/",
+        "https://dkharlanau.github.io/atlas/ai-tools/ai-coding-agents-landscape/",
+        "https://dkharlanau.github.io/atlas/ai-tools/mcp-for-development-workflows/",
+        "https://dkharlanau.github.io/atlas/ai-operations/ai-ready-process-documentation/",
+        "https://dkharlanau.github.io/skill-hub/ai-assisted-development/repository-context-packing-with-repomix/"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "ai-sap-operations",
+        "expertise": [
+          "controlled AI-assisted SAP support",
+          "operational knowledge systems",
+          "human-review boundaries"
+        ],
+        "problems": [
+          "unsafe AI pilots",
+          "unstructured support knowledge",
+          "unclear authorization and escalation boundaries"
+        ],
+        "service_url": "/labs/business-ai/",
+        "evidence_urls": [
+          "/atlas/ai-tools/repomix-for-ai-codebase-analysis/",
+          "/atlas/ai-tools/ai-coding-agents-landscape/",
+          "/atlas/ai-tools/mcp-for-development-workflows/",
+          "/atlas/ai-operations/ai-ready-process-documentation/",
+          "/skill-hub/ai-assisted-development/repository-context-packing-with-repomix/"
         ],
         "cta_variant": "ai-readiness",
         "cta_heading": "Related SAP AI material",
@@ -223,7 +997,59 @@
           "/atlas/ai-operations/ai-agent-for-sap-support/",
           "/atlas/ai-operations/ai-ready-process-documentation/",
           "/atlas/ai-operations/authorization-aware-ai-for-sap/",
-          "/atlas/automation/operational-memory-for-sap-ams/"
+          "/atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/"
+        ],
+        "cta_variant": "ai-readiness",
+        "cta_heading": "Related SAP AI material",
+        "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
+        "placement": "layout"
+      }
+    },
+    {
+      "title": "Mini Apps and Prototypes for SAP Operations",
+      "description": "Choose and test small SAP operations utilities with clear data, authorization, replay, and ownership boundaries.",
+      "url": "https://dkharlanau.github.io/atlas/automation/mini-apps-for-sap-operations/",
+      "atlas_section": "automation",
+      "domain": "Automation",
+      "subdomain": "Developer automation",
+      "concept_type": "automation pattern",
+      "sap_area": "Support automation / developer tooling",
+      "business_process": "Support operations",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "automation",
+        "sap-ams",
+        "prototyping",
+        "developer-tooling"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/automation/operational-memory-for-sap-ams/",
+        "https://dkharlanau.github.io/atlas/automation/agent-assisted-development-workflows/",
+        "https://dkharlanau.github.io/atlas/ai-operations/ai-agent-for-sap-support/"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "ai-sap-operations",
+        "expertise": [
+          "controlled AI-assisted SAP support",
+          "operational knowledge systems",
+          "human-review boundaries"
+        ],
+        "problems": [
+          "unsafe AI pilots",
+          "unstructured support knowledge",
+          "unclear authorization and escalation boundaries"
+        ],
+        "service_url": "/labs/business-ai/",
+        "evidence_urls": [
+          "/atlas/automation/operational-memory-for-sap-ams/",
+          "/atlas/automation/agent-assisted-development-workflows/",
+          "/atlas/ai-operations/ai-agent-for-sap-support/",
+          "/atlas/ai-operations/ai-ready-process-documentation/",
+          "/atlas/ai-operations/authorization-aware-ai-for-sap/"
         ],
         "cta_variant": "ai-readiness",
         "cta_heading": "Related SAP AI material",
@@ -274,7 +1100,7 @@
           "/atlas/ai-operations/ai-agent-for-sap-support/",
           "/atlas/data-quality/sap-master-data-quality/",
           "/atlas/ai-operations/authorization-aware-ai-for-sap/",
-          "/atlas/automation/agent-assisted-development-workflows/"
+          "/atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/"
         ],
         "cta_variant": "ai-readiness",
         "cta_heading": "Related SAP AI material",
@@ -327,7 +1153,111 @@
           "/atlas/ai-operations/ai-agent-for-sap-support/",
           "/atlas/ai-operations/authorization-aware-ai-for-sap/",
           "/atlas/ai-operations/ai-ready-process-documentation/",
-          "/atlas/automation/agent-assisted-development-workflows/"
+          "/atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/"
+        ],
+        "cta_variant": "ai-readiness",
+        "cta_heading": "Related SAP AI material",
+        "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
+        "placement": "layout"
+      }
+    },
+    {
+      "title": "SAP AMS Operating Model",
+      "description": "Design an SAP application support operating model with clear handovers, repeat-incident investigation, measurable service outcomes, and owned follow-up.",
+      "url": "https://dkharlanau.github.io/atlas/automation/sap-ams-operating-model/",
+      "atlas_section": "automation",
+      "domain": "Automation",
+      "subdomain": "AMS operating model",
+      "concept_type": "operating pattern",
+      "sap_area": "AMS support operations",
+      "business_process": "Support operations",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "automation",
+        "sap-ams",
+        "operational-memory"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/automation/operational-memory-for-sap-ams/",
+        "https://dkharlanau.github.io/atlas/ai-operations/ai-agent-for-sap-support/",
+        "https://dkharlanau.github.io/atlas/automation/rule-based-automation-vs-ai/"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "ai-sap-operations",
+        "expertise": [
+          "controlled AI-assisted SAP support",
+          "operational knowledge systems",
+          "human-review boundaries"
+        ],
+        "problems": [
+          "unsafe AI pilots",
+          "unstructured support knowledge",
+          "unclear authorization and escalation boundaries"
+        ],
+        "service_url": "/labs/business-ai/",
+        "evidence_urls": [
+          "/atlas/automation/operational-memory-for-sap-ams/",
+          "/atlas/ai-operations/ai-agent-for-sap-support/",
+          "/atlas/automation/rule-based-automation-vs-ai/",
+          "/atlas/ai-operations/ai-ready-process-documentation/",
+          "/atlas/ai-operations/authorization-aware-ai-for-sap/"
+        ],
+        "cta_variant": "ai-readiness",
+        "cta_heading": "Related SAP AI material",
+        "cta_copy": "Related personal-lab material covers AI evidence, authorization boundaries, evaluation, and human review around SAP operations.",
+        "placement": "layout"
+      }
+    },
+    {
+      "title": "SAP Planning Exception Automation — Recommendations, Controls, and Human Commitment",
+      "description": "A controlled-automation pattern for SAP planning exceptions: automate evidence and recommendations, not supply, allocation, or customer commitments.",
+      "url": "https://dkharlanau.github.io/atlas/automation/sap-planning-exception-automation/",
+      "atlas_section": "automation",
+      "domain": "Automation",
+      "subdomain": "Planning exception management",
+      "concept_type": "operating pattern",
+      "sap_area": "Planning / MRP / IBP / aATP",
+      "business_process": "Planning exception review and fulfillment decision-making",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "planning",
+        "exception-management",
+        "automation",
+        "human-in-the-loop",
+        "sap-ibp",
+        "aatp"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/concepts/sap-atp-is-not-inventory/",
+        "https://dkharlanau.github.io/atlas/automation/rule-based-automation-vs-ai/"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "ai-sap-operations",
+        "expertise": [
+          "controlled AI-assisted SAP support",
+          "operational knowledge systems",
+          "human-review boundaries"
+        ],
+        "problems": [
+          "unsafe AI pilots",
+          "unstructured support knowledge",
+          "unclear authorization and escalation boundaries"
+        ],
+        "service_url": "/labs/business-ai/",
+        "evidence_urls": [
+          "/atlas/concepts/sap-atp-is-not-inventory/",
+          "/atlas/automation/rule-based-automation-vs-ai/",
+          "/atlas/ai-operations/ai-agent-for-sap-support/",
+          "/atlas/ai-operations/ai-ready-process-documentation/",
+          "/atlas/ai-operations/authorization-aware-ai-for-sap/"
         ],
         "cta_variant": "ai-readiness",
         "cta_heading": "Related SAP AI material",
@@ -411,7 +1341,7 @@
           "/atlas/ai-operations/ai-ready-process-documentation/",
           "/atlas/ai-operations/authorization-aware-ai-for-sap/",
           "/atlas/ai-operations/ai-agent-for-sap-support/",
-          "/atlas/automation/agent-assisted-development-workflows/"
+          "/atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/"
         ],
         "cta_variant": "ai-readiness",
         "cta_heading": "Related SAP AI material",
@@ -514,7 +1444,7 @@
           "/atlas/concepts/sap-stock-exists-not-promisable/",
           "/atlas/diagnostics/sap-idoc-status-diagnostics/",
           "/atlas/diagnostics/sap-business-partner-replication-diagnostics/",
-          "/atlas/concepts/sap-transformation-recovery-framework/"
+          "/atlas/ai-operations/ai-ml-sidecars-for-sap/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -638,9 +1568,9 @@
         "evidence_urls": [
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/sap-stock-exists-not-promisable/",
-          "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
+          "/atlas/ai-operations/ai-ml-sidecars-for-sap/",
+          "/atlas/ai-operations/practical-ai-ml-for-sap-support/",
+          "/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -789,10 +1719,10 @@
         "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
-          "/atlas/concepts/order-to-cash/",
-          "/atlas/concepts/sap-atp-is-not-inventory/",
-          "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
-          "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
+          "/atlas/ai-operations/ai-ml-sidecars-for-sap/",
+          "/atlas/ai-operations/practical-ai-ml-for-sap-support/",
+          "/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/",
+          "/atlas/ai-tools/mcp-for-development-workflows/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -917,8 +1847,8 @@
           "/atlas/data-quality/sap-master-data-quality/",
           "/atlas/ai-operations/authorization-aware-ai-for-sap/",
           "/atlas/automation/operational-memory-for-sap-ams/",
-          "/atlas/diagnostics/sap-business-partner-replication-diagnostics/",
-          "/atlas/diagnostics/sap-customer-master-replication-diagnostics/"
+          "/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/",
+          "/atlas/diagnostics/sap-business-partner-replication-diagnostics/"
         ],
         "cta_variant": "master-data-replication",
         "cta_heading": "Related SAP master-data material",
@@ -968,8 +1898,8 @@
           "/atlas/data-quality/master-data-governance-failure-modes/",
           "/atlas/ai-operations/ai-ready-process-documentation/",
           "/atlas/ai-operations/authorization-aware-ai-for-sap/",
-          "/atlas/diagnostics/sap-business-partner-replication-diagnostics/",
-          "/atlas/diagnostics/sap-customer-master-replication-diagnostics/"
+          "/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/",
+          "/atlas/diagnostics/sap-business-partner-replication-diagnostics/"
         ],
         "cta_variant": "master-data-replication",
         "cta_heading": "Related SAP master-data material",
@@ -1049,7 +1979,7 @@
           "/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/",
           "/atlas/diagnostics/sap-inbound-processing-diagnostics/",
           "/atlas/diagnostics/sap-interface-monitoring-diagnostics/",
-          "/atlas/concepts/order-to-cash/"
+          "/atlas/ai-operations/ai-ml-sidecars-for-sap/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -1100,8 +2030,8 @@
           "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
           "/atlas/diagnostics/sap-idoc-status-diagnostics/",
           "/atlas/diagnostics/sap-key-mapping-diagnostics/",
-          "/atlas/concepts/order-to-cash/",
-          "/atlas/concepts/sap-atp-is-not-inventory/"
+          "/atlas/ai-operations/ai-ml-sidecars-for-sap/",
+          "/atlas/ai-operations/practical-ai-ml-for-sap-support/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -1313,7 +2243,7 @@
           "/atlas/diagnostics/sap-soap-diagnostics/",
           "/atlas/diagnostics/sap-odata-service-diagnostics/",
           "/atlas/diagnostics/sap-idoc-status-diagnostics/",
-          "/atlas/concepts/order-to-cash/"
+          "/atlas/ai-operations/ai-ml-sidecars-for-sap/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -1473,8 +2403,8 @@
           "/atlas/diagnostics/sap-business-partner-replication-diagnostics/",
           "/atlas/diagnostics/sap-vendor-master-replication-diagnostics/",
           "/atlas/diagnostics/sap-customer-master-replication-diagnostics/",
-          "/atlas/data-quality/master-data-governance-failure-modes/",
-          "/atlas/data-quality/sap-master-data-quality/"
+          "/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/",
+          "/atlas/data-quality/master-data-governance-failure-modes/"
         ],
         "cta_variant": "master-data-replication",
         "cta_heading": "Related SAP master-data material",
@@ -1689,9 +2619,9 @@
         "evidence_urls": [
           "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
           "/atlas/diagnostics/sap-idoc-status-diagnostics/",
-          "/atlas/concepts/order-to-cash/",
-          "/atlas/concepts/sap-atp-is-not-inventory/",
-          "/atlas/concepts/sap-transformation-recovery-framework/"
+          "/atlas/ai-operations/ai-ml-sidecars-for-sap/",
+          "/atlas/ai-operations/practical-ai-ml-for-sap-support/",
+          "/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -1877,7 +2807,7 @@
           "/atlas/diagnostics/sap-idoc-status-diagnostics/",
           "/atlas/diagnostics/sap-qrfc-trfc-diagnostics/",
           "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
-          "/atlas/concepts/order-to-cash/"
+          "/atlas/ai-operations/ai-ml-sidecars-for-sap/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -1983,7 +2913,7 @@
           "/atlas/diagnostics/sap-mdg-to-s4-replication-diagnostics/",
           "/atlas/diagnostics/sap-vendor-master-replication-diagnostics/",
           "/atlas/diagnostics/sap-customer-master-replication-diagnostics/",
-          "/atlas/concepts/order-to-cash/"
+          "/atlas/ai-operations/ai-ml-sidecars-for-sap/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -2035,8 +2965,8 @@
           "/atlas/diagnostics/sap-update-termination-diagnostics/",
           "/atlas/diagnostics/sap-background-job-diagnostics/",
           "/atlas/diagnostics/sap-application-log-diagnostics/",
-          "/atlas/concepts/order-to-cash/",
-          "/atlas/concepts/sap-atp-is-not-inventory/"
+          "/atlas/ai-operations/ai-ml-sidecars-for-sap/",
+          "/atlas/ai-operations/practical-ai-ml-for-sap-support/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -2141,7 +3071,7 @@
           "/atlas/diagnostics/sap-key-mapping-diagnostics/",
           "/atlas/diagnostics/sap-soap-diagnostics/",
           "/atlas/diagnostics/sap-cvi-synchronization-diagnostics/",
-          "/atlas/data-quality/master-data-governance-failure-modes/"
+          "/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/"
         ],
         "cta_variant": "master-data-replication",
         "cta_heading": "Related SAP master-data material",
@@ -2268,7 +3198,7 @@
           "/atlas/diagnostics/sap-authorization-diagnostics/",
           "/atlas/diagnostics/sap-application-log-diagnostics/",
           "/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/",
-          "/atlas/concepts/order-to-cash/"
+          "/atlas/ai-operations/ai-ml-sidecars-for-sap/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -2375,7 +3305,7 @@
           "/atlas/diagnostics/sap-release-strategy-diagnostics/",
           "/atlas/diagnostics/sap-purchase-requisition-diagnostics/",
           "/atlas/diagnostics/sap-invoice-verification-diagnostics/",
-          "/atlas/data-quality/master-data-governance-failure-modes/"
+          "/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/"
         ],
         "cta_variant": "master-data-replication",
         "cta_heading": "Related SAP master-data material",
@@ -2428,7 +3358,7 @@
           "/atlas/diagnostics/sap-release-strategy-diagnostics/",
           "/atlas/diagnostics/sap-source-determination-diagnostics/",
           "/atlas/maps/procure-to-pay-map/",
-          "/atlas/data-quality/master-data-governance-failure-modes/"
+          "/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/"
         ],
         "cta_variant": "master-data-replication",
         "cta_heading": "Related SAP master-data material",
@@ -2479,8 +3409,8 @@
           "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
           "/atlas/diagnostics/sap-idoc-status-diagnostics/",
           "/atlas/diagnostics/sap-interface-monitoring-diagnostics/",
-          "/atlas/concepts/order-to-cash/",
-          "/atlas/concepts/sap-atp-is-not-inventory/"
+          "/atlas/ai-operations/ai-ml-sidecars-for-sap/",
+          "/atlas/ai-operations/practical-ai-ml-for-sap-support/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -2585,7 +3515,7 @@
           "/atlas/diagnostics/sap-idoc-status-diagnostics/",
           "/atlas/diagnostics/sap-interface-monitoring-diagnostics/",
           "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/",
-          "/atlas/concepts/order-to-cash/"
+          "/atlas/ai-operations/ai-ml-sidecars-for-sap/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -2690,8 +3620,8 @@
           "/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/",
           "/atlas/diagnostics/sap-business-partner-replication-diagnostics/",
           "/atlas/diagnostics/sap-application-log-diagnostics/",
-          "/atlas/concepts/order-to-cash/",
-          "/atlas/concepts/sap-atp-is-not-inventory/"
+          "/atlas/ai-operations/ai-ml-sidecars-for-sap/",
+          "/atlas/ai-operations/practical-ai-ml-for-sap-support/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -3057,7 +3987,7 @@
           "/atlas/data-quality/sap-master-data-quality/",
           "/atlas/data-quality/master-data-governance-failure-modes/",
           "/atlas/automation/operational-memory-for-sap-ams/",
-          "/atlas/concepts/order-to-cash/"
+          "/atlas/ai-operations/ai-ml-sidecars-for-sap/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",

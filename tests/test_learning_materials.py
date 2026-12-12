@@ -21,7 +21,7 @@ def test_case_routes_and_explicit_skills_resolve():
     rows = {row['route']: row for row in report['items']}
     assert 'sales-atp' in rows['/labs/enterprise-context/atp/']['practice_skills']
     assert 'ai-evaluation' in rows['/labs/ai-ready/evals-reliability/']['practice_skills']
-    assert rows['/labs/ai-ready/evals-reliability/']['verified'] is False
+    assert rows['/labs/ai-ready/evals-reliability/']['verified'] is True
 
 def test_worked_case_quantities_match_the_reasoning():
     cases = {c['id']: c for c in yaml.safe_load((ROOT / '_data/learning_cases.yml').read_text())}

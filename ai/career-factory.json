@@ -8,10 +8,10 @@
     "skills": 43,
     "tracks": 6,
     "lab_pages": 363,
-    "mapped": 170,
+    "mapped": 172,
     "excluded": 4,
-    "needs_decision": 189,
-    "decision_coverage_percent": 47.9
+    "needs_decision": 187,
+    "decision_coverage_percent": 48.5
   },
   "track_stats": {
     "sales": {
@@ -32,7 +32,7 @@
     "ai": {
       "label": "AI & Data",
       "skills": 8,
-      "lab_routes": 4
+      "lab_routes": 7
     },
     "delivery": {
       "label": "Delivery & Operations",
@@ -50,39 +50,14 @@
       "source_file": "labs/ai-ready/agent-architecture.md",
       "route": "/labs/ai-ready/agent-architecture/",
       "title": "AI Ready — Agent Architecture",
-      "state": "needs_decision",
-      "career_impact": "undeclared",
-      "skills": [],
-      "reason": "",
-      "suggested_skills": [
-        {
-          "skill_id": "ai-agents-mcp",
-          "score": 5,
-          "matched_terms": [
-            "agents",
-            "approvals",
-            "ready",
-            "tool",
-            "tools"
-          ]
-        },
-        {
-          "skill_id": "ai-readiness",
-          "score": 2,
-          "matched_terms": [
-            "control",
-            "ready"
-          ]
-        },
-        {
-          "skill_id": "ai-security",
-          "score": 2,
-          "matched_terms": [
-            "control",
-            "ready"
-          ]
-        }
-      ]
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "ai-agents-mcp",
+        "ai-evaluation",
+        "ai-security"
+      ],
+      "reason": ""
     },
     {
       "source_file": "labs/ai-ready/build-operate.md",
@@ -94,6 +69,15 @@
       "reason": "",
       "suggested_skills": [
         {
+          "skill_id": "ai-evaluation",
+          "score": 3,
+          "matched_terms": [
+            "production",
+            "ready",
+            "reliability"
+          ]
+        },
+        {
           "skill_id": "integration-recovery",
           "score": 3,
           "matched_terms": [
@@ -103,19 +87,11 @@
           ]
         },
         {
-          "skill_id": "ai-evaluation",
+          "skill_id": "ai-readiness",
           "score": 2,
           "matched_terms": [
-            "production",
-            "ready"
-          ]
-        },
-        {
-          "skill_id": "ai-security",
-          "score": 2,
-          "matched_terms": [
-            "production",
-            "ready"
+            "ready",
+            "reliability"
           ]
         }
       ]
@@ -166,9 +142,19 @@
       "suggested_skills": [
         {
           "skill_id": "ai-readiness",
-          "score": 3,
+          "score": 4,
           "matched_terms": [
             "data",
+            "evals",
+            "evaluation",
+            "ready"
+          ]
+        },
+        {
+          "skill_id": "ai-evaluation",
+          "score": 3,
+          "matched_terms": [
+            "evals",
             "evaluation",
             "ready"
           ]
@@ -179,14 +165,6 @@
           "matched_terms": [
             "data",
             "retrieval"
-          ]
-        },
-        {
-          "skill_id": "ai-evaluation",
-          "score": 2,
-          "matched_terms": [
-            "evaluation",
-            "ready"
           ]
         }
       ]
@@ -202,26 +180,30 @@
       "suggested_skills": [
         {
           "skill_id": "ai-agents-mcp",
-          "score": 3,
+          "score": 4,
           "matched_terms": [
             "agents",
+            "architecture",
             "mcp",
             "ready"
           ]
         },
         {
           "skill_id": "ai-evaluation",
-          "score": 2,
+          "score": 4,
           "matched_terms": [
+            "architecture",
+            "evals",
             "failure",
             "ready"
           ]
         },
         {
           "skill_id": "ai-readiness",
-          "score": 2,
+          "score": 3,
           "matched_terms": [
             "controls",
+            "evals",
             "ready"
           ]
         }
@@ -282,21 +264,21 @@
           ]
         },
         {
-          "skill_id": "ai-retrieval",
+          "skill_id": "ai-evaluation",
           "score": 3,
           "matched_terms": [
+            "evals",
             "model",
-            "ready",
-            "retrieval"
+            "ready"
           ]
         },
         {
-          "skill_id": "ai-security",
+          "skill_id": "ai-readiness",
           "score": 3,
           "matched_terms": [
+            "evals",
             "model",
-            "ready",
-            "security"
+            "ready"
           ]
         }
       ]
@@ -385,6 +367,16 @@
       "reason": "",
       "suggested_skills": [
         {
+          "skill_id": "ai-evaluation",
+          "score": 4,
+          "matched_terms": [
+            "agent",
+            "metrics",
+            "model",
+            "ready"
+          ]
+        },
+        {
           "skill_id": "agent-skill-evaluation",
           "score": 3,
           "matched_terms": [
@@ -394,21 +386,12 @@
           ]
         },
         {
-          "skill_id": "ai-evaluation",
+          "skill_id": "ai-agents-mcp",
           "score": 3,
           "matched_terms": [
-            "metrics",
-            "model",
-            "ready"
-          ]
-        },
-        {
-          "skill_id": "ai-retrieval",
-          "score": 3,
-          "matched_terms": [
-            "model",
+            "agent",
             "ready",
-            "retrieval"
+            "tools"
           ]
         }
       ]
@@ -417,37 +400,14 @@
       "source_file": "labs/ai-ready/engineering/prompt-context.md",
       "route": "/labs/ai-ready/engineering/prompt-context/",
       "title": "AI Ready — Prompt and Context",
-      "state": "needs_decision",
-      "career_impact": "undeclared",
-      "skills": [],
-      "reason": "",
-      "suggested_skills": [
-        {
-          "skill_id": "integration-patterns",
-          "score": 3,
-          "matched_terms": [
-            "guide",
-            "practical",
-            "selection"
-          ]
-        },
-        {
-          "skill_id": "agent-skill-evaluation",
-          "score": 2,
-          "matched_terms": [
-            "engineering",
-            "evaluation"
-          ]
-        },
-        {
-          "skill_id": "ai-evaluation",
-          "score": 2,
-          "matched_terms": [
-            "evaluation",
-            "ready"
-          ]
-        }
-      ]
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "ai-evaluation",
+        "ai-retrieval",
+        "ai-security"
+      ],
+      "reason": ""
     },
     {
       "source_file": "labs/ai-ready/engineering/structured-output.md",
@@ -596,8 +556,9 @@
       "suggested_skills": [
         {
           "skill_id": "ai-agents-mcp",
-          "score": 3,
+          "score": 4,
           "matched_terms": [
+            "agent",
             "agents",
             "ready",
             "tools"
@@ -605,19 +566,21 @@
         },
         {
           "skill_id": "ai-security",
-          "score": 3,
+          "score": 4,
           "matched_terms": [
+            "agent",
             "can",
             "ready",
             "security"
           ]
         },
         {
-          "skill_id": "agent-skill-evaluation",
-          "score": 2,
+          "skill_id": "ai-evaluation",
+          "score": 3,
           "matched_terms": [
             "agent",
-            "can"
+            "can",
+            "ready"
           ]
         }
       ]
@@ -670,8 +633,9 @@
       "suggested_skills": [
         {
           "skill_id": "ai-evaluation",
-          "score": 3,
+          "score": 4,
           "matched_terms": [
+            "evals",
             "production",
             "readiness",
             "ready"
@@ -679,8 +643,9 @@
         },
         {
           "skill_id": "ai-readiness",
-          "score": 2,
+          "score": 3,
           "matched_terms": [
+            "evals",
             "readiness",
             "ready"
           ]
@@ -705,24 +670,26 @@
       "reason": "",
       "suggested_skills": [
         {
-          "skill_id": "ai-retrieval",
+          "skill_id": "ai-evaluation",
           "score": 2,
           "matched_terms": [
-            "ready",
-            "retrieval"
-          ]
-        },
-        {
-          "skill_id": "ai-agents-mcp",
-          "score": 1,
-          "matched_terms": [
+            "evals",
             "ready"
           ]
         },
         {
-          "skill_id": "ai-data-governance",
-          "score": 1,
+          "skill_id": "ai-readiness",
+          "score": 2,
           "matched_terms": [
+            "evals",
+            "ready"
+          ]
+        },
+        {
+          "skill_id": "ai-retrieval",
+          "score": 2,
+          "matched_terms": [
+            "ready",
             "retrieval"
           ]
         }
@@ -789,28 +756,30 @@
       "reason": "",
       "suggested_skills": [
         {
+          "skill_id": "ai-evaluation",
+          "score": 3,
+          "matched_terms": [
+            "evals",
+            "model",
+            "ready"
+          ]
+        },
+        {
+          "skill_id": "ai-readiness",
+          "score": 3,
+          "matched_terms": [
+            "evals",
+            "model",
+            "ready"
+          ]
+        },
+        {
           "skill_id": "ai-retrieval",
           "score": 3,
           "matched_terms": [
             "model",
             "ready",
             "retrieval"
-          ]
-        },
-        {
-          "skill_id": "agent-skill-evaluation",
-          "score": 2,
-          "matched_terms": [
-            "engineering",
-            "model"
-          ]
-        },
-        {
-          "skill_id": "ai-agents-mcp",
-          "score": 2,
-          "matched_terms": [
-            "agents",
-            "ready"
           ]
         }
       ]
@@ -863,20 +832,22 @@
       "suggested_skills": [
         {
           "skill_id": "ai-readiness",
-          "score": 5,
+          "score": 6,
           "matched_terms": [
             "before",
             "cases",
             "choosing",
+            "evals",
             "model",
             "ready"
           ]
         },
         {
           "skill_id": "ai-evaluation",
-          "score": 3,
+          "score": 4,
           "matched_terms": [
             "before",
+            "evals",
             "model",
             "ready"
           ]
@@ -902,27 +873,27 @@
       "reason": "",
       "suggested_skills": [
         {
+          "skill_id": "ai-evaluation",
+          "score": 2,
+          "matched_terms": [
+            "evals",
+            "ready"
+          ]
+        },
+        {
+          "skill_id": "ai-readiness",
+          "score": 2,
+          "matched_terms": [
+            "evals",
+            "ready"
+          ]
+        },
+        {
           "skill_id": "ai-retrieval",
           "score": 2,
           "matched_terms": [
             "ready",
             "retrieval"
-          ]
-        },
-        {
-          "skill_id": "ai-security",
-          "score": 2,
-          "matched_terms": [
-            "ready",
-            "same"
-          ]
-        },
-        {
-          "skill_id": "integration-recovery",
-          "score": 2,
-          "matched_terms": [
-            "practice",
-            "same"
           ]
         }
       ]
@@ -990,13 +961,24 @@
       "suggested_skills": [
         {
           "skill_id": "ai-security",
-          "score": 5,
+          "score": 6,
           "matched_terms": [
+            "architecture",
             "control",
             "data",
             "human",
             "model",
             "ready"
+          ]
+        },
+        {
+          "skill_id": "ai-agents-mcp",
+          "score": 4,
+          "matched_terms": [
+            "architecture",
+            "ready",
+            "state",
+            "tools"
           ]
         },
         {
@@ -1007,15 +989,6 @@
             "data",
             "model",
             "ready"
-          ]
-        },
-        {
-          "skill_id": "ai-agents-mcp",
-          "score": 3,
-          "matched_terms": [
-            "ready",
-            "state",
-            "tools"
           ]
         }
       ]
@@ -1080,18 +1053,20 @@
         },
         {
           "skill_id": "ai-agents-mcp",
-          "score": 2,
+          "score": 3,
           "matched_terms": [
             "agents",
+            "architecture",
             "ready"
           ]
         },
         {
-          "skill_id": "ai-business-value",
-          "score": 2,
+          "skill_id": "ai-security",
+          "score": 3,
           "matched_terms": [
-            "use",
-            "work"
+            "architecture",
+            "data",
+            "ready"
           ]
         }
       ]
@@ -2313,8 +2288,9 @@
       "suggested_skills": [
         {
           "skill_id": "ai-agents-mcp",
-          "score": 4,
+          "score": 5,
           "matched_terms": [
+            "agent",
             "agents",
             "approvals",
             "mcp",
@@ -2323,9 +2299,10 @@
         },
         {
           "skill_id": "ai-security",
-          "score": 3,
+          "score": 4,
           "matched_terms": [
             "access",
+            "agent",
             "data",
             "security"
           ]
@@ -2505,20 +2482,21 @@
           ]
         },
         {
+          "skill_id": "ai-evaluation",
+          "score": 3,
+          "matched_terms": [
+            "agent",
+            "quality",
+            "readiness"
+          ]
+        },
+        {
           "skill_id": "delivery-testing",
           "score": 3,
           "matched_terms": [
             "erp",
             "evidence",
             "tests"
-          ]
-        },
-        {
-          "skill_id": "ai-evaluation",
-          "score": 2,
-          "matched_terms": [
-            "quality",
-            "readiness"
           ]
         }
       ]
@@ -2533,20 +2511,21 @@
       "reason": "",
       "suggested_skills": [
         {
+          "skill_id": "ai-evaluation",
+          "score": 3,
+          "matched_terms": [
+            "architecture",
+            "evaluation",
+            "metrics"
+          ]
+        },
+        {
           "skill_id": "integration-deployment",
           "score": 3,
           "matched_terms": [
             "architecture",
             "business",
             "public"
-          ]
-        },
-        {
-          "skill_id": "ai-evaluation",
-          "score": 2,
-          "matched_terms": [
-            "evaluation",
-            "metrics"
           ]
         },
         {
@@ -2569,6 +2548,15 @@
       "reason": "",
       "suggested_skills": [
         {
+          "skill_id": "ai-agents-mcp",
+          "score": 3,
+          "matched_terms": [
+            "agent",
+            "agents",
+            "mcp"
+          ]
+        },
+        {
           "skill_id": "agent-skill-evaluation",
           "score": 2,
           "matched_terms": [
@@ -2577,18 +2565,10 @@
           ]
         },
         {
-          "skill_id": "ai-agents-mcp",
+          "skill_id": "ai-evaluation",
           "score": 2,
           "matched_terms": [
-            "agents",
-            "mcp"
-          ]
-        },
-        {
-          "skill_id": "ai-readiness",
-          "score": 2,
-          "matched_terms": [
-            "controls",
+            "agent",
             "evaluation"
           ]
         }
@@ -2718,21 +2698,21 @@
           ]
         },
         {
+          "skill_id": "ai-evaluation",
+          "score": 3,
+          "matched_terms": [
+            "architecture",
+            "failure",
+            "quality"
+          ]
+        },
+        {
           "skill_id": "ai-readiness",
           "score": 3,
           "matched_terms": [
             "business",
             "controls",
             "process"
-          ]
-        },
-        {
-          "skill_id": "delivery-memory",
-          "score": 3,
-          "matched_terms": [
-            "evidence",
-            "quality",
-            "reusable"
           ]
         }
       ]
@@ -2898,6 +2878,14 @@
       "reason": "",
       "suggested_skills": [
         {
+          "skill_id": "ai-agents-mcp",
+          "score": 2,
+          "matched_terms": [
+            "agents",
+            "architecture"
+          ]
+        },
+        {
           "skill_id": "integration-cleancore",
           "score": 2,
           "matched_terms": [
@@ -2907,14 +2895,6 @@
         },
         {
           "skill_id": "integration-deployment",
-          "score": 2,
-          "matched_terms": [
-            "architecture",
-            "business"
-          ]
-        },
-        {
-          "skill_id": "integration-ownership",
           "score": 2,
           "matched_terms": [
             "architecture",
@@ -3147,6 +3127,15 @@
       "reason": "",
       "suggested_skills": [
         {
+          "skill_id": "ai-agents-mcp",
+          "score": 3,
+          "matched_terms": [
+            "agents",
+            "architecture",
+            "governance"
+          ]
+        },
+        {
           "skill_id": "integration-cleancore",
           "score": 3,
           "matched_terms": [
@@ -3162,14 +3151,6 @@
             "business",
             "index",
             "map"
-          ]
-        },
-        {
-          "skill_id": "ai-agents-mcp",
-          "score": 2,
-          "matched_terms": [
-            "agents",
-            "governance"
           ]
         }
       ]
@@ -5556,11 +5537,11 @@
           ]
         },
         {
-          "skill_id": "ai-business-value",
+          "skill_id": "ai-agents-mcp",
           "score": 2,
           "matched_terms": [
-            "business",
-            "time"
+            "architecture",
+            "what"
           ]
         }
       ]
@@ -5858,10 +5839,10 @@
           ]
         },
         {
-          "skill_id": "delivery-testing",
+          "skill_id": "ai-agents-mcp",
           "score": 1,
           "matched_terms": [
-            "across"
+            "architecture"
           ]
         }
       ]
@@ -5988,22 +5969,22 @@
           ]
         },
         {
+          "skill_id": "ai-evaluation",
+          "score": 4,
+          "matched_terms": [
+            "architecture",
+            "failure",
+            "model",
+            "quality"
+          ]
+        },
+        {
           "skill_id": "integration-deployment",
           "score": 4,
           "matched_terms": [
             "architecture",
             "model",
             "operating",
-            "ownership"
-          ]
-        },
-        {
-          "skill_id": "integration-ownership",
-          "score": 4,
-          "matched_terms": [
-            "architecture",
-            "data",
-            "failure",
             "ownership"
           ]
         }
@@ -6539,19 +6520,19 @@
           ]
         },
         {
+          "skill_id": "ai-evaluation",
+          "score": 2,
+          "matched_terms": [
+            "architecture",
+            "model"
+          ]
+        },
+        {
           "skill_id": "ai-retrieval",
           "score": 2,
           "matched_terms": [
             "model",
             "source"
-          ]
-        },
-        {
-          "skill_id": "delivery-cicd",
-          "score": 2,
-          "matched_terms": [
-            "gates",
-            "rules"
           ]
         }
       ]

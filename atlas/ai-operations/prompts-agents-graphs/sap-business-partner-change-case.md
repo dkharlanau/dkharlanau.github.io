@@ -7,13 +7,16 @@ atlas_section: ai-operations
 domain: SAP Enterprise AI
 subdomain: Business Partner and MDG diagnostics
 concept_type: illustrative case study
-status: needs_verification
-verified: false
-level: 1
-last_modified_at: 2026-09-12
+status: reviewed
+verified: true
+review_method: agent_source_review
+level: 2
+search_intent: "How to investigate an SAP business partner replication mismatch and a later overwrite"
+last_reviewed: 2026-12-12
+last_modified_at: 2026-12-12
 author: Dzmitryi Kharlanau
-robots: noindex,follow
-sitemap: false
+robots: index,follow
+sitemap: true
 tags:
   - sap-mdg
   - business-partner
@@ -32,12 +35,12 @@ related:
   <header class="note-header">
     <p class="eyebrow">Illustrative case · SAP MDG and S/4</p>
     <h1>A Business Partner change as an event graph</h1>
-    <p class="note-subtitle">A snapshot tells you that two systems disagree. A change graph can tell you how they came to disagree — which is usually the more valuable question.</p>
+    <p class="note-subtitle">A snapshot shows a mismatch. Correlated change and message evidence can help distinguish a failed replication from a later overwrite.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
   <div class="note-body">
-    <p><strong>Boundary:</strong> this is a deliberately generic, illustrative architecture case. IDs, times, systems, and events below are fictional and are not taken from a client landscape.</p>
+    <p><strong>Boundary:</strong> this is a fictional architecture case, not a customer incident or a tested SAP configuration. It assumes a separate MDG hub, an S/4 target, an approved and activated change, configured outbound replication and accessible target change records. Approval alone does not prove activation, delivery or target update; confirm each step in the actual release and landscape.</p>
 
     <h2>The incident</h2>
     <p>A customer email is changed through SAP MDG. The change is approved. Later, a user notices that MDG shows the new email while S/4 shows the old one.</p>
@@ -70,10 +73,10 @@ Replication Path RP-01
     <p>The model does not need to contain every SAP object ever invented. It needs the relationships necessary to answer the operational questions we care about.</p>
 
     <h2>Then reconstruct the event graph</h2>
-    <p>Assume the system collects the following evidence:</p>
+    <p>Assume the team collects the following correlated evidence, including the same business partner and field identifiers in the source, message and target records. Times establish sequence; the linked payload and change records are the additional evidence used here to attribute each write:</p>
     <div class="decision-table"><table><thead><tr><th>Time</th><th>Event</th><th>Observed result</th></tr></thead><tbody>
       <tr><td>10:04</td><td>MDG change submitted</td><td>Email becomes <code>new@example.test</code> in governed change context.</td></tr>
-      <tr><td>10:11</td><td>Change approved</td><td>Change request reaches approved state.</td></tr>
+      <tr><td>10:11</td><td>Change approved</td><td>Change request is approved and the change is active in the hub (assumed for this case).</td></tr>
       <tr><td>10:12</td><td>Outbound message M42 created</td><td>Payload contains the new email.</td></tr>
       <tr><td>10:13</td><td>M42 processed in S/4</td><td>S/4 change evidence shows the new email.</td></tr>
       <tr><td>10:19</td><td>Another inbound event M57 processed</td><td>Payload contains the old email.</td></tr>
@@ -97,7 +100,7 @@ S/4 change E4: new → old
 Mismatch R1</code></pre>
 
     <h2>The diagnosis changes</h2>
-    <p>“Replication failed” is now contradicted by evidence. The primary replication path delivered the intended value successfully. The discrepancy was produced later.</p>
+    <p>In this constructed case, the linked payload and target change records support the conclusion that M42 delivered the intended value and a later write changed it. A timestamp or a successful message status alone would not prove the target field was updated by that message. If these records are unavailable, keep both explanations open.</p>
     <p>This distinction matters because the obvious correction — resend M42 or update the field again — may repair the symptom but leave the failure mechanism active. If M57 is part of a recurring inbound path, the value can be overwritten again.</p>
 
     <h2>The next question is ownership</h2>
@@ -124,7 +127,7 @@ Mismatch R1</code></pre>
       <li>Determine whether M57 was stale, invalid, or legitimately authoritative.</li>
       <li>Only then propose correction and prevention.</li>
     </ol>
-    <p>The value is not that the model “reasons harder.” The value is that the system gives reasoning a better map of reality.</p>
+    <p>The value comes from traceable evidence and clear ownership, not from assuming the graph or the model is correct. A relationship can be incomplete or misattributed; retain its source and confidence.</p>
 
     <h2>Add the execution graph</h2>
     <p>The execution graph controls the investigation itself:</p>
@@ -135,7 +138,7 @@ Read source and target values
 Find latest source change
     ↓
 Find outbound event
-    ├── not found → investigate selection/filter path
+    ├── not found → check source, scope, filters and evidence availability
     └── found
           ↓
       find target processing
@@ -158,7 +161,7 @@ Find outbound event
     <p>Notice that this execution graph is different from the event graph describing what happened to the BP. One graph controls the investigation; the other is evidence being investigated.</p>
 
     <h2>What a safe correction proposal should contain</h2>
-    <p>A production-oriented agent should not end with “change the email.” A useful proposal is closer to a change package:</p>
+    <p>A production-oriented agent should not end with “change the email.” A useful proposal is closer to a change package. Bind any approval to the action, target and relevant preconditions, and recheck them before execution:</p>
     <ul>
       <li><strong>Observed discrepancy:</strong> source value, target value, timestamps.</li>
       <li><strong>Evidence chain:</strong> IDs for change, outbound message, inbound processing, later writer.</li>
@@ -166,8 +169,8 @@ Find outbound event
       <li><strong>Correction:</strong> smallest action that restores intended state.</li>
       <li><strong>Prevention:</strong> change to ownership, mapping, filtering, sequencing, or monitoring if required.</li>
       <li><strong>Blast radius:</strong> whether other BPs or attributes may be affected.</li>
-      <li><strong>Verification:</strong> exact post-action checks.</li>
-      <li><strong>Rollback / escalation:</strong> what happens if verification fails.</li>
+      <li><strong>Verification:</strong> an authorized target read, source and timestamp, followed by a defined observation window and relevant downstream checks.</li>
+      <li><strong>Rollback / escalation:</strong> what happens if verification fails or a write times out with an unknown outcome. Reconcile before retrying unless the receiving contract safely handles repetition.</li>
     </ul>
 
     <h2>Reconciliation becomes more powerful when it creates investigation edges</h2>
@@ -194,16 +197,20 @@ Find outbound event
  + verification</code></pre>
 
     <h2>What this case demonstrates</h2>
-    <p>The progression from prompt to agent to graph is not really about newer AI fashion. It is a progression in what the system can represent.</p>
+    <p>The case separates instruction, control, domain relationships and history. It does not require a graph database or an autonomous agent; records and queries can represent the same evidence when they meet the task.</p>
     <ul>
       <li>A <strong>prompt</strong> can tell the model how to investigate.</li>
       <li>An <strong>agent</strong> can choose and execute diagnostic steps.</li>
       <li>An <strong>execution graph</strong> can control those steps and recovery paths.</li>
       <li>A <strong>domain graph</strong> can represent the entities and ownership relationships involved.</li>
       <li>An <strong>event/provenance graph</strong> can explain how the current state arose.</li>
-      <li>A <strong>closed loop</strong> can correct the state and verify the outcome.</li>
+      <li>A <strong>closed loop</strong> can include an authorized correction and a scoped outcome check; a successful call alone is not proof of lasting convergence.</li>
     </ul>
     <p>That composition is much harder to reduce to a copied prompt because the value lives in the model of the enterprise and the evidence flowing through it.</p>
+
+    <h2>SAP sources and scope</h2>
+    <p>Checked 12 December 2026: SAP's <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d52de87aa0d4fb6a90924720a5b0549/97d8ed5024226766e10000000a445394.html?version=2023.latest">Replicating a Business Partner</a> describes an object-selection replication flow and its prerequisites in MDG 2023. The <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d52de87aa0d4fb6a90924720a5b0549/1a0f845270a9836ae10000000a423f68.html">MDG event-control documentation</a> describes DRF use for Business Partner replication in S/4HANA 2025 FPS02. Neither source confirms this fictional message sequence or proves a particular customer's configuration. Check the actual edition, activation state, communication channel, permissions and field ownership.</p>
+    <p>For message handling and duplicate protection, use <a href="/atlas/concepts/retry-and-error-handling/">Retry Policies for SAP Integrations</a>; for business-partner investigation see <a href="/atlas/diagnostics/sap-bp-relationship-diagnostics/">Business Partner diagnostics</a>.</p>
 
     <h2>Next</h2>
     <p>Finish with the <a href="/atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/">architecture selection guide</a>: when prompts, rules, workflows, agents, retrieval, or graphs are actually justified.</p>

@@ -9,12 +9,15 @@ subdomain: Testing and quality
 concept_type: workflow pattern
 sap_area: Developer automation / support tooling
 business_process: Quality assurance
-status: needs_verification
-verified: false
-level: 1
-robots: noindex,follow
-sitemap: false
-last_reviewed: 2026-06-13
+status: reviewed
+verified: true
+review_method: agent_source_review
+level: 2
+search_intent: "How to review AI-generated tests and verify that a regression test catches the intended defect"
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+last_modified_at: 2026-12-12
 author: Dzmitryi Kharlanau
 tags:
   - ai-tools
@@ -49,111 +52,36 @@ related:
 </header>
 
 <div class="note-body">
+<h2>Start with the behavior, then ask for tests</h2>
+<p>An assistant can suggest test cases, fixtures and assertions. The reviewer still needs an independent source for expected behavior: an agreed requirement, protocol contract, observed defect or domain decision. A test copied from the implementation can repeat its mistake and pass while the product is wrong.</p>
+<p>GitHub's Copilot documentation describes generating tests and warns that generated cases may be incomplete. That is a capability of the documented product, not a guarantee about every assistant or framework. Whether an agent can execute a test depends on its configured tools and permissions.</p>
 
-<h2>What problem this solves</h2>
+<h2>A boundary example</h2>
+<p>Suppose a fictional order rule says that an order of at least 100 units earns a 10-unit discount; below 100, the discount is zero. A useful test set includes 99, 100 and 101 units with expected discounts of 0, 10 and 10. Confirm how zero, negative values and non-integers should behave with the rule owner before inventing expected results. The sample is a teaching example, not an assertion about an SAP pricing rule.</p>
+<p>If a generated test only calls the function at 100 and asserts that a number is returned, it can pass when the discount is wrong. An exact assertion against the agreed result distinguishes a threshold defect. For a reported regression, run the focused test against the faulty version when available, confirm it fails for the intended reason, then run it against the fix. A test that fails due to a missing dependency or setup error has not demonstrated the defect.</p>
 
-<p>Writing tests is repetitive and easy to defer. AI assistants can generate candidate tests from code, requirements, or examples, and can iterate when tests fail. The risk is that generated tests look plausible while missing the actual failure modes. The goal is to use AI for speed and humans for judgment.</p>
-
-<h2>When to use it</h2>
-
-<ul>
-  <li>You need to expand test coverage for a changed area quickly.</li>
-  <li>You want candidate edge cases and boundary-value tests from a requirements document.</li>
-  <li>You have failing tests and want help diagnosing the root cause.</li>
-  <li>You want to generate regression tests for a fixed bug.</li>
-</ul>
-
-<h2>When not to use it</h2>
-
-<ul>
-  <li>The correctness criteria are subtle or domain-specific. Human test design is safer.</li>
-  <li>The test environment contains sensitive data. Generated tests may expose it.</li>
-  <li>You plan to merge generated tests without running them and reviewing coverage.</li>
-  <li>The tool does not understand your framework or test data conventions.</li>
-</ul>
-
-<h2>What AI test generation does well</h2>
-
-<ul>
-  <li>Drafts happy-path and obvious error-path cases.</li>
-  <li>Produces boilerplate for new test files.</li>
-  <li>Suggests boundary values based on type and range.</li>
-  <li>Adapts existing tests to new interfaces or parameters.</li>
-</ul>
-
-<h2>What AI test generation misses</h2>
-
-<ul>
-  <li>Domain-specific edge cases and real-world data distributions.</li>
-  <li>Tests that verify the right behavior was implemented, not just that the code runs.</li>
-  <li>Flaky tests caused by timing, concurrency, or external dependencies.</li>
-  <li>Subtle integration failures across service boundaries.</li>
-</ul>
-
-<h2>Safe workflow pattern</h2>
-
+<h2>Review a proposed test</h2>
 <ol>
-  <li><strong>Define the test target.</strong> State what behavior must be verified and what counts as a pass.</li>
-  <li><strong>Gather inputs.</strong> Provide requirements, acceptance criteria, existing tests, and valid test data constraints.</li>
-  <li><strong>Generate a draft.</strong> Let AI produce candidate tests in your framework's style.</li>
-  <li><strong>Validate coverage.</strong> Check that every requirement and edge case has a corresponding test.</li>
-  <li><strong>Validate correctness.</strong> Review assertions, mock data, and expected results against real system behavior.</li>
-  <li><strong>Run the tests.</strong> Execute the suite and inspect failures, not just the pass count.</li>
-  <li><strong>Commit with review.</strong> Treat generated tests like any other code change.</li>
+  <li><strong>Trace the expectation.</strong> Identify the requirement or incident evidence behind each meaningful assertion. Ask the domain owner when the expected result is unclear; do not copy the current output merely to make the test green.</li>
+  <li><strong>Check the boundary and failure paths.</strong> Include relevant valid, invalid, missing and denied cases; consider duplicates, ordering and partial failures where the behavior depends on them.</li>
+  <li><strong>Inspect fixtures and mocks.</strong> A mock that always returns the expected answer may conceal an integration error. Use representative, authorized data and keep the tested boundary explicit.</li>
+  <li><strong>Run the focused test and inspect its failure.</strong> Where practical, check that a controlled change to the relevant condition causes the test to fail. Restore the code, rerun, and avoid making changes to a live system for this exercise.</li>
+  <li><strong>Run the appropriate wider checks.</strong> A unit test may not cover an API contract or a browser flow. Choose integration or end-to-end tests where the risk crosses those boundaries, then review failures and CI results.</li>
 </ol>
+<p>Deliberately changing a condition is a small form of mutation testing: a surviving change can reveal a missing assertion. Some changes are equivalent or outside the test's scope, so one surviving mutation is a prompt to investigate, not an automatic quality score.</p>
 
-<h2>Regression testing with AI assistance</h2>
+<h2>Coverage is a map, not an oracle</h2>
+<p>Line or branch coverage can show code that did not run. It does not tell you whether the expected behavior was correct or whether a covered path was tested with the right inputs. Use a team's threshold as a signal for discussion, alongside risk-based cases and review; raising a percentage by adding assertion-free tests is not meaningful evidence.</p>
 
-<p>AI can help identify which existing tests are affected by a change and suggest new regression tests for fixed defects. The human reviewer must confirm that the suggested regression test actually reproduces the original failure and passes after the fix.</p>
+<h2>Keep the test environment within its authority</h2>
+<p>Before giving an assistant access to a repository, test runner or logs, determine what it can read, execute and send to a provider. Use synthetic or otherwise authorized fixtures, limit credentials and network access, and review generated commands before allowing them to run. A test can write files, call services or change data even when it is named “test.” Never assume a repair loop is read-only.</p>
+<p>If a test fails, distinguish a product defect from a flaky fixture, an unavailable dependency and an incorrect expectation. Do not let an agent disable a failing test or change expected values solely to produce a green result. Record the reason for any deliberate test change and the evidence that supports it.</p>
 
-<h2>CI gates for AI changes</h2>
+<h2>Related guides</h2>
+<p>For evaluating automated pull-request comments, see <a href="/atlas/ai-tools/ai-code-review-agents/">AI Code Review Agents</a>. For reviewing generated fixes and their deployment evidence, see <a href="/atlas/ai-tools/ai-security-for-generated-code/">AI Security for Generated Code</a>. For evaluation datasets, error analysis and release gates, see <a href="/labs/ai-ready/evals-reliability/">Evals and Reliability</a>.</p>
 
-<ul>
-  <li>Require all existing tests to pass before merge.</li>
-  <li>Require new tests for new behavior or fixed bugs.</li>
-  <li>Run linting, type checking, and static analysis.</li>
-  <li>Block merge if test coverage drops.</li>
-  <li>Keep a human reviewer accountable for test quality, not just presence.</li>
-</ul>
-
-<h2>Common mistakes</h2>
-
-<ul>
-  <li>Accepting generated tests because they look comprehensive rather than because they prove behavior.</li>
-  <li>Letting AI invent test data that does not exist in the target environment.</li>
-  <li>Ignoring failing generated tests or disabling them instead of fixing the root cause.</li>
-  <li>Using AI-generated tests as the only quality gate.</li>
-</ul>
-
-<h2>Practical evaluation criteria</h2>
-
-<ul>
-  <li>Does every new behavior have a test that would fail if the behavior were removed?</li>
-  <li>Do tests cover boundary values and explicit error paths?</li>
-  <li>Are assertions specific enough to catch real bugs?</li>
-  <li>Do tests run deterministically in CI?</li>
-  <li>Has a human reviewed the generated tests for domain correctness?</li>
-</ul>
-
-<h2>Related Atlas pages</h2>
-
-<ul>
-  <li><a href="/atlas/ai-tools/ai-code-review-agents/">AI Code Review Agents</a></li>
-  <li><a href="/atlas/ai-tools/ai-security-for-generated-code/">AI Security for Generated Code</a></li>
-  <li><a href="/atlas/automation/rule-based-automation-vs-ai/">Rule-Based Automation vs AI</a></li>
-</ul>
-
-<h2>Related Skill Hub pages</h2>
-
-<ul>
-  <li><a href="/skill-hub/ai-assisted-development/ai-generated-code-review/">AI-Generated Code Review</a></li>
-  <li><a href="/skill-hub/ai-assisted-analysis/ai-assisted-test-case-generation-working-skill/">AI-Assisted Test Case Generation</a></li>
-</ul>
-
-<h2>Sources and limitations</h2>
-
-<p>Derived from public vendor documentation for Cursor, GitHub Copilot, Claude Code, Aider, Qodo, and test-generation tooling; combined with established testing practice. AI test generation is rapidly evolving; verify current capabilities on official sites. No generated test replaces human verification of intent and coverage.</p>
-
+<h2>Sources and scope</h2>
+<p>Checked 12 December 2026: GitHub's <a href="https://docs.github.com/en/enterprise-cloud%40latest/copilot/tutorials/write-tests">test-generation tutorial</a>; Google's <a href="https://testing.googleblog.com/2020/08/code-coverage-best-practices.html">coverage guidance</a>; and Martin Fowler's explanation of <a href="https://martinfowler.com/bliki/MutationTesting.html">mutation testing</a>. The examples and review procedure above are independent guidance; no particular model, test suite or production system was evaluated. Tool features and access policies change.</p>
 </div>
 
   <aside class="atlas-meta-panel atlas-record">
@@ -161,7 +89,7 @@ related:
     <dl>
     <div><dt>Domain</dt><dd>AI-assisted development</dd></div>
     <div><dt>Type</dt><dd>workflow pattern</dd></div>
-    <div><dt>Last reviewed</dt><dd>2026-06-13</dd></div>
+    <div><dt>Last reviewed</dt><dd>2026-12-12</dd></div>
   </dl>
     </details>
   </aside>

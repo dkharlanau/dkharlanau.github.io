@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/rag/related.json",
   "description": "Static related-content graph for reviewed, verified, indexable Atlas pages. Generated from frontmatter 'related' fields for agent navigation and controlled RAG ingestion.",
   "eligibility_policy": "source and target are verified, reviewed, indexable, and sitemap-enabled",
-  "count": 222,
+  "count": 292,
   "broken_link_count": 0,
   "edges": [
     {
@@ -56,6 +56,24 @@
         "operational-memory",
         "ai-in-business"
       ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-operations/practical-ai-ml-for-sap-support/",
+      "target_title": "Practical AI and ML for SAP Support",
+      "target_file": "atlas/ai-operations/practical-ai-ml-for-sap-support.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-operations/ai-agent-for-sap-support/",
+      "source_title": "AI Agent for SAP Support",
+      "source_section": "ai-operations",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-operations",
+        "sap-ams",
+        "operational-memory",
+        "ai-in-business"
+      ],
       "target_url": "https://dkharlanau.github.io/atlas/ai-operations/ai-ready-process-documentation/",
       "target_title": "AI-Ready Process Documentation",
       "target_file": "atlas/ai-operations/ai-ready-process-documentation.md",
@@ -95,6 +113,60 @@
       "target_url": "https://dkharlanau.github.io/atlas/automation/operational-memory-for-sap-ams/",
       "target_title": "Operational Memory for SAP AMS",
       "target_file": "atlas/automation/operational-memory-for-sap-ams.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-operations/ai-ml-sidecars-for-sap/",
+      "source_title": "AI and ML Sidecars for SAP",
+      "source_section": "ai-operations",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-operations",
+        "sap-ams",
+        "automation",
+        "machine-learning"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-operations/practical-ai-ml-for-sap-support/",
+      "target_title": "Practical AI and ML for SAP Support",
+      "target_file": "atlas/ai-operations/practical-ai-ml-for-sap-support.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-operations/ai-ml-sidecars-for-sap/",
+      "source_title": "AI and ML Sidecars for SAP",
+      "source_section": "ai-operations",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-operations",
+        "sap-ams",
+        "automation",
+        "machine-learning"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/automation/rule-based-automation-vs-ai/",
+      "target_title": "Rule-Based Automation vs AI",
+      "target_file": "atlas/automation/rule-based-automation-vs-ai.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-operations/ai-ml-sidecars-for-sap/",
+      "source_title": "AI and ML Sidecars for SAP",
+      "source_section": "ai-operations",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-operations",
+        "sap-ams",
+        "automation",
+        "machine-learning"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-operations/ai-agent-for-sap-support/",
+      "target_title": "AI Agent for SAP Support",
+      "target_file": "atlas/ai-operations/ai-agent-for-sap-support.md",
       "relation_source": "frontmatter",
       "valid": true
     },
@@ -247,6 +319,1169 @@
       "target_url": "https://dkharlanau.github.io/atlas/ai-operations/ai-ready-process-documentation/",
       "target_title": "AI-Ready Process Documentation",
       "target_file": "atlas/ai-operations/ai-ready-process-documentation.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-operations/practical-ai-ml-for-sap-support/",
+      "source_title": "Practical AI and ML for SAP Support",
+      "source_section": "ai-operations",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-operations",
+        "sap-ams",
+        "automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-operations/ai-agent-for-sap-support/",
+      "target_title": "AI Agent for SAP Support",
+      "target_file": "atlas/ai-operations/ai-agent-for-sap-support.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-operations/practical-ai-ml-for-sap-support/",
+      "source_title": "Practical AI and ML for SAP Support",
+      "source_section": "ai-operations",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-operations",
+        "sap-ams",
+        "automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-operations/ai-ready-process-documentation/",
+      "target_title": "AI-Ready Process Documentation",
+      "target_file": "atlas/ai-operations/ai-ready-process-documentation.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-operations/practical-ai-ml-for-sap-support/",
+      "source_title": "Practical AI and ML for SAP Support",
+      "source_section": "ai-operations",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-operations",
+        "sap-ams",
+        "automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/automation/rule-based-automation-vs-ai/",
+      "target_title": "Rule-Based Automation vs AI",
+      "target_file": "atlas/automation/rule-based-automation-vs-ai.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-operations/practical-ai-ml-for-sap-support/",
+      "source_title": "Practical AI and ML for SAP Support",
+      "source_section": "ai-operations",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-operations",
+        "sap-ams",
+        "automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/automation/sap-ams-operating-model/",
+      "target_title": "SAP AMS Operating Model",
+      "target_file": "atlas/automation/sap-ams-operating-model.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/",
+      "source_title": "Choosing an AI Architecture: Workflow, Agent, Retrieval, or Graph",
+      "source_section": "ai-operations",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "architecture",
+        "agents",
+        "rag",
+        "graphs",
+        "decision-framework",
+        "typed-decisions"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/",
+      "target_title": "Enterprise AI Architecture: Workflows, Agents, and Graphs",
+      "target_file": "atlas/ai-operations/prompts-agents-graphs/index.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/",
+      "source_title": "Choosing an AI Architecture: Workflow, Agent, Retrieval, or Graph",
+      "source_section": "ai-operations",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "architecture",
+        "agents",
+        "rag",
+        "graphs",
+        "decision-framework",
+        "typed-decisions"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/system-one-models-jev/",
+      "target_title": "Jev and System One Models: Fast Decisions Inside Software",
+      "target_file": "atlas/ai-operations/prompts-agents-graphs/system-one-models-jev.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/",
+      "source_title": "Choosing an AI Architecture: Workflow, Agent, Retrieval, or Graph",
+      "source_section": "ai-operations",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "architecture",
+        "agents",
+        "rag",
+        "graphs",
+        "decision-framework",
+        "typed-decisions"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/",
+      "target_title": "Context Graphs for Enterprise Agents: Live, Synced, and Traceable Context",
+      "target_file": "atlas/ai-operations/prompts-agents-graphs/context-graph-runtime.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/",
+      "source_title": "Choosing an AI Architecture: Workflow, Agent, Retrieval, or Graph",
+      "source_section": "ai-operations",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "architecture",
+        "agents",
+        "rag",
+        "graphs",
+        "decision-framework",
+        "typed-decisions"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/automation/rule-based-automation-vs-ai/",
+      "target_title": "Rule-Based Automation vs AI",
+      "target_file": "atlas/automation/rule-based-automation-vs-ai.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/",
+      "source_title": "Choosing an AI Architecture: Workflow, Agent, Retrieval, or Graph",
+      "source_section": "ai-operations",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "architecture",
+        "agents",
+        "rag",
+        "graphs",
+        "decision-framework",
+        "typed-decisions"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-operations/ai-agent-for-sap-support/",
+      "target_title": "AI Agent for SAP Support",
+      "target_file": "atlas/ai-operations/ai-agent-for-sap-support.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/",
+      "source_title": "Context Graphs for Enterprise Agents: Live, Synced, and Traceable Context",
+      "source_section": "ai-operations",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "context-graphs",
+        "context-engineering",
+        "mcp",
+        "enterprise-ai",
+        "retrieval",
+        "authorization",
+        "provenance",
+        "sap"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/",
+      "target_title": "Enterprise AI Architecture: Workflows, Agents, and Graphs",
+      "target_file": "atlas/ai-operations/prompts-agents-graphs/index.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/",
+      "source_title": "Context Graphs for Enterprise Agents: Live, Synced, and Traceable Context",
+      "source_section": "ai-operations",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "context-graphs",
+        "context-engineering",
+        "mcp",
+        "enterprise-ai",
+        "retrieval",
+        "authorization",
+        "provenance",
+        "sap"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/three-graphs/",
+      "target_title": "Execution, Knowledge, and Provenance Graphs",
+      "target_file": "atlas/ai-operations/prompts-agents-graphs/three-graphs.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/",
+      "source_title": "Context Graphs for Enterprise Agents: Live, Synced, and Traceable Context",
+      "source_section": "ai-operations",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "context-graphs",
+        "context-engineering",
+        "mcp",
+        "enterprise-ai",
+        "retrieval",
+        "authorization",
+        "provenance",
+        "sap"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/",
+      "target_title": "Choosing an AI Architecture: Workflow, Agent, Retrieval, or Graph",
+      "target_file": "atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/",
+      "source_title": "Context Graphs for Enterprise Agents: Live, Synced, and Traceable Context",
+      "source_section": "ai-operations",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "context-graphs",
+        "context-engineering",
+        "mcp",
+        "enterprise-ai",
+        "retrieval",
+        "authorization",
+        "provenance",
+        "sap"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-operations/authorization-aware-ai-for-sap/",
+      "target_title": "Authorization-Aware AI for SAP",
+      "target_file": "atlas/ai-operations/authorization-aware-ai-for-sap.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/",
+      "source_title": "SAP Case: A Business Partner Change as an Event Graph",
+      "source_section": "ai-operations",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "sap-mdg",
+        "business-partner",
+        "event-graph",
+        "reconciliation",
+        "enterprise-ai"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/",
+      "target_title": "Enterprise AI Architecture: Workflows, Agents, and Graphs",
+      "target_file": "atlas/ai-operations/prompts-agents-graphs/index.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/",
+      "source_title": "SAP Case: A Business Partner Change as an Event Graph",
+      "source_section": "ai-operations",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "sap-mdg",
+        "business-partner",
+        "event-graph",
+        "reconciliation",
+        "enterprise-ai"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/three-graphs/",
+      "target_title": "Execution, Knowledge, and Provenance Graphs",
+      "target_file": "atlas/ai-operations/prompts-agents-graphs/three-graphs.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/system-one-models-jev/",
+      "source_title": "Jev and System One Models: Fast Decisions Inside Software",
+      "source_section": "ai-operations",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "jev",
+        "system-one-models",
+        "typesafe-ai",
+        "decision-intelligence",
+        "enterprise-ai",
+        "sap-ai",
+        "workflow-automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/",
+      "target_title": "Choosing an AI Architecture: Workflow, Agent, Retrieval, or Graph",
+      "target_file": "atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/system-one-models-jev/",
+      "source_title": "Jev and System One Models: Fast Decisions Inside Software",
+      "source_section": "ai-operations",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "jev",
+        "system-one-models",
+        "typesafe-ai",
+        "decision-intelligence",
+        "enterprise-ai",
+        "sap-ai",
+        "workflow-automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/automation/rule-based-automation-vs-ai/",
+      "target_title": "Rule-Based Automation vs AI",
+      "target_file": "atlas/automation/rule-based-automation-vs-ai.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/system-one-models-jev/",
+      "source_title": "Jev and System One Models: Fast Decisions Inside Software",
+      "source_section": "ai-operations",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "jev",
+        "system-one-models",
+        "typesafe-ai",
+        "decision-intelligence",
+        "enterprise-ai",
+        "sap-ai",
+        "workflow-automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-operations/ai-agent-for-sap-support/",
+      "target_title": "AI Agent for SAP Support",
+      "target_file": "atlas/ai-operations/ai-agent-for-sap-support.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/three-graphs/",
+      "source_title": "Execution, Knowledge, and Provenance Graphs",
+      "source_section": "ai-operations",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "workflow-graphs",
+        "knowledge-graphs",
+        "event-graphs",
+        "provenance",
+        "agents"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/",
+      "target_title": "Enterprise AI Architecture: Workflows, Agents, and Graphs",
+      "target_file": "atlas/ai-operations/prompts-agents-graphs/index.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/three-graphs/",
+      "source_title": "Execution, Knowledge, and Provenance Graphs",
+      "source_section": "ai-operations",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "workflow-graphs",
+        "knowledge-graphs",
+        "event-graphs",
+        "provenance",
+        "agents"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/",
+      "target_title": "Context Graphs for Enterprise Agents: Live, Synced, and Traceable Context",
+      "target_file": "atlas/ai-operations/prompts-agents-graphs/context-graph-runtime.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/three-graphs/",
+      "source_title": "Execution, Knowledge, and Provenance Graphs",
+      "source_section": "ai-operations",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "workflow-graphs",
+        "knowledge-graphs",
+        "event-graphs",
+        "provenance",
+        "agents"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/",
+      "target_title": "SAP Case: A Business Partner Change as an Event Graph",
+      "target_file": "atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-tools/ai-assisted-testing-and-quality/",
+      "source_title": "AI-Assisted Testing and Quality",
+      "source_section": "ai-tools",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-tools",
+        "testing",
+        "quality-gates",
+        "regression-testing",
+        "test-generation",
+        "developer-automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-tools/ai-code-review-agents/",
+      "target_title": "AI Code Review Agents",
+      "target_file": "atlas/ai-tools/ai-code-review-agents.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-tools/ai-assisted-testing-and-quality/",
+      "source_title": "AI-Assisted Testing and Quality",
+      "source_section": "ai-tools",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-tools",
+        "testing",
+        "quality-gates",
+        "regression-testing",
+        "test-generation",
+        "developer-automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-tools/ai-security-for-generated-code/",
+      "target_title": "AI Security for Generated Code",
+      "target_file": "atlas/ai-tools/ai-security-for-generated-code.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-tools/ai-assisted-testing-and-quality/",
+      "source_title": "AI-Assisted Testing and Quality",
+      "source_section": "ai-tools",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-tools",
+        "testing",
+        "quality-gates",
+        "regression-testing",
+        "test-generation",
+        "developer-automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/automation/rule-based-automation-vs-ai/",
+      "target_title": "Rule-Based Automation vs AI",
+      "target_file": "atlas/automation/rule-based-automation-vs-ai.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-tools/ai-assisted-testing-and-quality/",
+      "source_title": "AI-Assisted Testing and Quality",
+      "source_section": "ai-tools",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-tools",
+        "testing",
+        "quality-gates",
+        "regression-testing",
+        "test-generation",
+        "developer-automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/skill-hub/ai-assisted-development/ai-generated-code-review/",
+      "target_title": "AI-Generated Code Review",
+      "target_file": "skill-hub/ai-assisted-development/ai-generated-code-review.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-tools/ai-assisted-testing-and-quality/",
+      "source_title": "AI-Assisted Testing and Quality",
+      "source_section": "ai-tools",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-tools",
+        "testing",
+        "quality-gates",
+        "regression-testing",
+        "test-generation",
+        "developer-automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/skill-hub/ai-assisted-analysis/ai-assisted-test-case-generation-working-skill/",
+      "target_title": "AI-Assisted Test Case Generation Working Skill",
+      "target_file": "skill-hub/ai-assisted-analysis/ai-assisted-test-case-generation-working-skill.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-tools/ai-code-review-agents/",
+      "source_title": "AI Code Review Agents",
+      "source_section": "ai-tools",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-tools",
+        "code-review",
+        "coderabbit",
+        "copilot",
+        "quality-gates",
+        "developer-automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-tools/ai-coding-agents-landscape/",
+      "target_title": "AI Coding Agents Landscape",
+      "target_file": "atlas/ai-tools/ai-coding-agents-landscape.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-tools/ai-code-review-agents/",
+      "source_title": "AI Code Review Agents",
+      "source_section": "ai-tools",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-tools",
+        "code-review",
+        "coderabbit",
+        "copilot",
+        "quality-gates",
+        "developer-automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-tools/ai-assisted-testing-and-quality/",
+      "target_title": "AI-Assisted Testing and Quality",
+      "target_file": "atlas/ai-tools/ai-assisted-testing-and-quality.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-tools/ai-code-review-agents/",
+      "source_title": "AI Code Review Agents",
+      "source_section": "ai-tools",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-tools",
+        "code-review",
+        "coderabbit",
+        "copilot",
+        "quality-gates",
+        "developer-automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-tools/ai-security-for-generated-code/",
+      "target_title": "AI Security for Generated Code",
+      "target_file": "atlas/ai-tools/ai-security-for-generated-code.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-tools/ai-code-review-agents/",
+      "source_title": "AI Code Review Agents",
+      "source_section": "ai-tools",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-tools",
+        "code-review",
+        "coderabbit",
+        "copilot",
+        "quality-gates",
+        "developer-automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/automation/agent-assisted-development-workflows/",
+      "target_title": "Agent-Assisted Development Workflows",
+      "target_file": "atlas/automation/agent-assisted-development-workflows.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-tools/ai-code-review-agents/",
+      "source_title": "AI Code Review Agents",
+      "source_section": "ai-tools",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-tools",
+        "code-review",
+        "coderabbit",
+        "copilot",
+        "quality-gates",
+        "developer-automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/skill-hub/ai-assisted-development/ai-generated-code-review/",
+      "target_title": "AI-Generated Code Review",
+      "target_file": "skill-hub/ai-assisted-development/ai-generated-code-review.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-tools/ai-coding-agents-landscape/",
+      "source_title": "AI Coding Agents Landscape",
+      "source_section": "ai-tools",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-tools",
+        "coding-agents",
+        "claude-code",
+        "codex",
+        "cursor",
+        "copilot",
+        "aider",
+        "developer-automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-tools/repository-context-packaging/",
+      "target_title": "Repository Context Packaging",
+      "target_file": "atlas/ai-tools/repository-context-packaging.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-tools/ai-coding-agents-landscape/",
+      "source_title": "AI Coding Agents Landscape",
+      "source_section": "ai-tools",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-tools",
+        "coding-agents",
+        "claude-code",
+        "codex",
+        "cursor",
+        "copilot",
+        "aider",
+        "developer-automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-tools/repomix-for-ai-codebase-analysis/",
+      "target_title": "Repomix for AI Codebase Analysis",
+      "target_file": "atlas/ai-tools/repomix-for-ai-codebase-analysis.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-tools/ai-coding-agents-landscape/",
+      "source_title": "AI Coding Agents Landscape",
+      "source_section": "ai-tools",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-tools",
+        "coding-agents",
+        "claude-code",
+        "codex",
+        "cursor",
+        "copilot",
+        "aider",
+        "developer-automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-tools/mcp-for-development-workflows/",
+      "target_title": "MCP Permissions for Development Workflows",
+      "target_file": "atlas/ai-tools/mcp-for-development-workflows.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-tools/ai-coding-agents-landscape/",
+      "source_title": "AI Coding Agents Landscape",
+      "source_section": "ai-tools",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-tools",
+        "coding-agents",
+        "claude-code",
+        "codex",
+        "cursor",
+        "copilot",
+        "aider",
+        "developer-automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-tools/ai-code-review-agents/",
+      "target_title": "AI Code Review Agents",
+      "target_file": "atlas/ai-tools/ai-code-review-agents.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-tools/ai-coding-agents-landscape/",
+      "source_title": "AI Coding Agents Landscape",
+      "source_section": "ai-tools",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-tools",
+        "coding-agents",
+        "claude-code",
+        "codex",
+        "cursor",
+        "copilot",
+        "aider",
+        "developer-automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/automation/agent-assisted-development-workflows/",
+      "target_title": "Agent-Assisted Development Workflows",
+      "target_file": "atlas/automation/agent-assisted-development-workflows.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-tools/ai-coding-agents-landscape/",
+      "source_title": "AI Coding Agents Landscape",
+      "source_section": "ai-tools",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-tools",
+        "coding-agents",
+        "claude-code",
+        "codex",
+        "cursor",
+        "copilot",
+        "aider",
+        "developer-automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/skill-hub/ai-assisted-development/ai-coding-agent-task-design/",
+      "target_title": "AI Coding Agent Task Design",
+      "target_file": "skill-hub/ai-assisted-development/ai-coding-agent-task-design.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-tools/ai-coding-agents-landscape/",
+      "source_title": "AI Coding Agents Landscape",
+      "source_section": "ai-tools",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-tools",
+        "coding-agents",
+        "claude-code",
+        "codex",
+        "cursor",
+        "copilot",
+        "aider",
+        "developer-automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/skill-hub/ai-assisted-development/ai-tool-selection-for-development/",
+      "target_title": "AI Tool Selection for Development",
+      "target_file": "skill-hub/ai-assisted-development/ai-tool-selection-for-development.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-tools/ai-security-for-generated-code/",
+      "source_title": "AI Security for Generated Code",
+      "source_section": "ai-tools",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-tools",
+        "security",
+        "generated-code",
+        "secrets-leakage",
+        "codeql",
+        "copilot-autofix",
+        "developer-automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-tools/ai-code-review-agents/",
+      "target_title": "AI Code Review Agents",
+      "target_file": "atlas/ai-tools/ai-code-review-agents.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-tools/ai-security-for-generated-code/",
+      "source_title": "AI Security for Generated Code",
+      "source_section": "ai-tools",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-tools",
+        "security",
+        "generated-code",
+        "secrets-leakage",
+        "codeql",
+        "copilot-autofix",
+        "developer-automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-tools/ai-assisted-testing-and-quality/",
+      "target_title": "AI-Assisted Testing and Quality",
+      "target_file": "atlas/ai-tools/ai-assisted-testing-and-quality.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-tools/ai-security-for-generated-code/",
+      "source_title": "AI Security for Generated Code",
+      "source_section": "ai-tools",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-tools",
+        "security",
+        "generated-code",
+        "secrets-leakage",
+        "codeql",
+        "copilot-autofix",
+        "developer-automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-tools/mcp-for-development-workflows/",
+      "target_title": "MCP Permissions for Development Workflows",
+      "target_file": "atlas/ai-tools/mcp-for-development-workflows.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-tools/ai-security-for-generated-code/",
+      "source_title": "AI Security for Generated Code",
+      "source_section": "ai-tools",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-tools",
+        "security",
+        "generated-code",
+        "secrets-leakage",
+        "codeql",
+        "copilot-autofix",
+        "developer-automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-operations/authorization-aware-ai-for-sap/",
+      "target_title": "Authorization-Aware AI for SAP",
+      "target_file": "atlas/ai-operations/authorization-aware-ai-for-sap.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-tools/ai-security-for-generated-code/",
+      "source_title": "AI Security for Generated Code",
+      "source_section": "ai-tools",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-tools",
+        "security",
+        "generated-code",
+        "secrets-leakage",
+        "codeql",
+        "copilot-autofix",
+        "developer-automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/skill-hub/ai-assisted-development/ai-generated-code-review/",
+      "target_title": "AI-Generated Code Review",
+      "target_file": "skill-hub/ai-assisted-development/ai-generated-code-review.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-tools/mcp-for-development-workflows/",
+      "source_title": "MCP Permissions for Development Workflows",
+      "source_section": "ai-tools",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-tools",
+        "mcp",
+        "model-context-protocol",
+        "tool-integration",
+        "developer-automation",
+        "security"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-tools/ai-coding-agents-landscape/",
+      "target_title": "AI Coding Agents Landscape",
+      "target_file": "atlas/ai-tools/ai-coding-agents-landscape.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-tools/mcp-for-development-workflows/",
+      "source_title": "MCP Permissions for Development Workflows",
+      "source_section": "ai-tools",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-tools",
+        "mcp",
+        "model-context-protocol",
+        "tool-integration",
+        "developer-automation",
+        "security"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-tools/ai-code-review-agents/",
+      "target_title": "AI Code Review Agents",
+      "target_file": "atlas/ai-tools/ai-code-review-agents.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-tools/mcp-for-development-workflows/",
+      "source_title": "MCP Permissions for Development Workflows",
+      "source_section": "ai-tools",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-tools",
+        "mcp",
+        "model-context-protocol",
+        "tool-integration",
+        "developer-automation",
+        "security"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-tools/ai-security-for-generated-code/",
+      "target_title": "AI Security for Generated Code",
+      "target_file": "atlas/ai-tools/ai-security-for-generated-code.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-tools/mcp-for-development-workflows/",
+      "source_title": "MCP Permissions for Development Workflows",
+      "source_section": "ai-tools",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-tools",
+        "mcp",
+        "model-context-protocol",
+        "tool-integration",
+        "developer-automation",
+        "security"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-operations/ai-agent-for-sap-support/",
+      "target_title": "AI Agent for SAP Support",
+      "target_file": "atlas/ai-operations/ai-agent-for-sap-support.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-tools/mcp-for-development-workflows/",
+      "source_title": "MCP Permissions for Development Workflows",
+      "source_section": "ai-tools",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-tools",
+        "mcp",
+        "model-context-protocol",
+        "tool-integration",
+        "developer-automation",
+        "security"
+      ],
+      "target_url": "https://dkharlanau.github.io/skill-hub/ai-assisted-development/mcp-development-workflow/",
+      "target_title": "MCP Development Workflow",
+      "target_file": "skill-hub/ai-assisted-development/mcp-development-workflow.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-tools/repomix-for-ai-codebase-analysis/",
+      "source_title": "Repomix for AI Codebase Analysis",
+      "source_section": "ai-tools",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-tools",
+        "repomix",
+        "context-engineering",
+        "codebase-audit",
+        "developer-automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-tools/repository-context-packaging/",
+      "target_title": "Repository Context Packaging",
+      "target_file": "atlas/ai-tools/repository-context-packaging.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-tools/repomix-for-ai-codebase-analysis/",
+      "source_title": "Repomix for AI Codebase Analysis",
+      "source_section": "ai-tools",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-tools",
+        "repomix",
+        "context-engineering",
+        "codebase-audit",
+        "developer-automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-tools/ai-coding-agents-landscape/",
+      "target_title": "AI Coding Agents Landscape",
+      "target_file": "atlas/ai-tools/ai-coding-agents-landscape.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-tools/repomix-for-ai-codebase-analysis/",
+      "source_title": "Repomix for AI Codebase Analysis",
+      "source_section": "ai-tools",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-tools",
+        "repomix",
+        "context-engineering",
+        "codebase-audit",
+        "developer-automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-tools/mcp-for-development-workflows/",
+      "target_title": "MCP Permissions for Development Workflows",
+      "target_file": "atlas/ai-tools/mcp-for-development-workflows.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-tools/repomix-for-ai-codebase-analysis/",
+      "source_title": "Repomix for AI Codebase Analysis",
+      "source_section": "ai-tools",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-tools",
+        "repomix",
+        "context-engineering",
+        "codebase-audit",
+        "developer-automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/automation/agent-assisted-development-workflows/",
+      "target_title": "Agent-Assisted Development Workflows",
+      "target_file": "atlas/automation/agent-assisted-development-workflows.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-tools/repomix-for-ai-codebase-analysis/",
+      "source_title": "Repomix for AI Codebase Analysis",
+      "source_section": "ai-tools",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-tools",
+        "repomix",
+        "context-engineering",
+        "codebase-audit",
+        "developer-automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/skill-hub/ai-assisted-development/repository-context-packing-with-repomix/",
+      "target_title": "Repository Context Packing with Repomix",
+      "target_file": "skill-hub/ai-assisted-development/repository-context-packing-with-repomix.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-tools/repository-context-packaging/",
+      "source_title": "Repository Context Packaging",
+      "source_section": "ai-tools",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-tools",
+        "repomix",
+        "context-engineering",
+        "llms-txt",
+        "developer-automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-tools/repomix-for-ai-codebase-analysis/",
+      "target_title": "Repomix for AI Codebase Analysis",
+      "target_file": "atlas/ai-tools/repomix-for-ai-codebase-analysis.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-tools/repository-context-packaging/",
+      "source_title": "Repository Context Packaging",
+      "source_section": "ai-tools",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-tools",
+        "repomix",
+        "context-engineering",
+        "llms-txt",
+        "developer-automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-tools/ai-coding-agents-landscape/",
+      "target_title": "AI Coding Agents Landscape",
+      "target_file": "atlas/ai-tools/ai-coding-agents-landscape.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-tools/repository-context-packaging/",
+      "source_title": "Repository Context Packaging",
+      "source_section": "ai-tools",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-tools",
+        "repomix",
+        "context-engineering",
+        "llms-txt",
+        "developer-automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-tools/mcp-for-development-workflows/",
+      "target_title": "MCP Permissions for Development Workflows",
+      "target_file": "atlas/ai-tools/mcp-for-development-workflows.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-tools/repository-context-packaging/",
+      "source_title": "Repository Context Packaging",
+      "source_section": "ai-tools",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-tools",
+        "repomix",
+        "context-engineering",
+        "llms-txt",
+        "developer-automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-operations/ai-ready-process-documentation/",
+      "target_title": "AI-Ready Process Documentation",
+      "target_file": "atlas/ai-operations/ai-ready-process-documentation.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-tools/repository-context-packaging/",
+      "source_title": "Repository Context Packaging",
+      "source_section": "ai-tools",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-tools",
+        "repomix",
+        "context-engineering",
+        "llms-txt",
+        "developer-automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/skill-hub/ai-assisted-development/repository-context-packing-with-repomix/",
+      "target_title": "Repository Context Packing with Repomix",
+      "target_file": "skill-hub/ai-assisted-development/repository-context-packing-with-repomix.md",
       "relation_source": "frontmatter",
       "valid": true
     },
@@ -302,6 +1537,60 @@
       "valid": true
     },
     {
+      "source_url": "https://dkharlanau.github.io/atlas/automation/mini-apps-for-sap-operations/",
+      "source_title": "Mini Apps and Prototypes for SAP Operations",
+      "source_section": "automation",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "automation",
+        "sap-ams",
+        "prototyping",
+        "developer-tooling"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/automation/operational-memory-for-sap-ams/",
+      "target_title": "Operational Memory for SAP AMS",
+      "target_file": "atlas/automation/operational-memory-for-sap-ams.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/automation/mini-apps-for-sap-operations/",
+      "source_title": "Mini Apps and Prototypes for SAP Operations",
+      "source_section": "automation",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "automation",
+        "sap-ams",
+        "prototyping",
+        "developer-tooling"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/automation/agent-assisted-development-workflows/",
+      "target_title": "Agent-Assisted Development Workflows",
+      "target_file": "atlas/automation/agent-assisted-development-workflows.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/automation/mini-apps-for-sap-operations/",
+      "source_title": "Mini Apps and Prototypes for SAP Operations",
+      "source_section": "automation",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "automation",
+        "sap-ams",
+        "prototyping",
+        "developer-tooling"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-operations/ai-agent-for-sap-support/",
+      "target_title": "AI Agent for SAP Support",
+      "target_file": "atlas/ai-operations/ai-agent-for-sap-support.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
       "source_url": "https://dkharlanau.github.io/atlas/automation/operational-memory-for-sap-ams/",
       "source_title": "Operational Memory for SAP AMS",
       "source_section": "automation",
@@ -406,6 +1695,97 @@
       "target_url": "https://dkharlanau.github.io/atlas/ai-operations/authorization-aware-ai-for-sap/",
       "target_title": "Authorization-Aware AI for SAP",
       "target_file": "atlas/ai-operations/authorization-aware-ai-for-sap.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/automation/sap-ams-operating-model/",
+      "source_title": "SAP AMS Operating Model",
+      "source_section": "automation",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "automation",
+        "sap-ams",
+        "operational-memory"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/automation/operational-memory-for-sap-ams/",
+      "target_title": "Operational Memory for SAP AMS",
+      "target_file": "atlas/automation/operational-memory-for-sap-ams.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/automation/sap-ams-operating-model/",
+      "source_title": "SAP AMS Operating Model",
+      "source_section": "automation",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "automation",
+        "sap-ams",
+        "operational-memory"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/ai-operations/ai-agent-for-sap-support/",
+      "target_title": "AI Agent for SAP Support",
+      "target_file": "atlas/ai-operations/ai-agent-for-sap-support.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/automation/sap-ams-operating-model/",
+      "source_title": "SAP AMS Operating Model",
+      "source_section": "automation",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "automation",
+        "sap-ams",
+        "operational-memory"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/automation/rule-based-automation-vs-ai/",
+      "target_title": "Rule-Based Automation vs AI",
+      "target_file": "atlas/automation/rule-based-automation-vs-ai.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/automation/sap-planning-exception-automation/",
+      "source_title": "SAP Planning Exception Automation — Recommendations, Controls, and Human Commitment",
+      "source_section": "automation",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "planning",
+        "exception-management",
+        "automation",
+        "human-in-the-loop",
+        "sap-ibp",
+        "aatp"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/sap-atp-is-not-inventory/",
+      "target_title": "SAP ATP Is Not Inventory",
+      "target_file": "atlas/concepts/sap-atp-is-not-inventory.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/automation/sap-planning-exception-automation/",
+      "source_title": "SAP Planning Exception Automation — Recommendations, Controls, and Human Commitment",
+      "source_section": "automation",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "planning",
+        "exception-management",
+        "automation",
+        "human-in-the-loop",
+        "sap-ibp",
+        "aatp"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/automation/rule-based-automation-vs-ai/",
+      "target_title": "Rule-Based Automation vs AI",
+      "target_file": "atlas/automation/rule-based-automation-vs-ai.md",
       "relation_source": "frontmatter",
       "valid": true
     },

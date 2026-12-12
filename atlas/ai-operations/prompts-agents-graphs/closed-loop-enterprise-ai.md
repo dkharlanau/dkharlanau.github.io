@@ -9,8 +9,9 @@ subdomain: Closed-loop automation
 concept_type: operating pattern
 status: needs_verification
 verified: false
+search_action: merge
 level: 1
-last_modified_at: 2026-09-12
+last_modified_at: 2026-12-12
 author: Dzmitryi Kharlanau
 robots: noindex,follow
 sitemap: false
@@ -37,8 +38,8 @@ related:
   </header>
 
   <div class="note-body">
-    <h2>Most AI systems stop one step too early</h2>
-    <p>A model analyzes a problem and produces a recommendation. A person reads it. Perhaps the recommendation is implemented. The AI system usually loses the story at that point.</p>
+    <h2>Follow the outcome</h2>
+    <p>In an advisory workflow, a model may recommend an action without receiving evidence of what happened afterwards. A separate process may still perform verification; the relevant question is whether the people and systems responsible for the decision can access the outcome.</p>
     <p>Did the action happen? Did it work? Did it create a side effect? Did the problem recur? Was the original diagnosis correct? If none of this returns to the system, the architecture has an open loop.</p>
 
     <pre><code>Open loop
@@ -50,18 +51,18 @@ Observe → Analyze → Recommend
 Verified closed loop
 Observe → Diagnose → Plan → Gate → Act → Verify
    ↑                                      │
-   └──── update state / evidence / model ─┘</code></pre>
+   └──── record outcome / evidence ─┘</code></pre>
 
     <h2>Verification changes the meaning of “done”</h2>
     <p>Without verification, “done” often means an API returned HTTP 200, a tool call did not throw an exception, or an agent declared success. None of those prove the business outcome.</p>
     <p>If the task is “correct the email in S/4,” success is not “the update service accepted the request.” Success may require:</p>
     <ul>
-      <li>the target record now contains the expected value;</li>
+      <li>an authorized target read returns the expected value at a recorded time;</li>
       <li>the source and target agree under the relevant ownership rule;</li>
-      <li>no later replication immediately overwrote the correction;</li>
+      <li>a defined follow-up observation checks for a later overwrite; it cannot prove that no overwrite will ever occur;</li>
       <li>the action created the expected audit trail;</li>
-      <li>dependent processes were not broken;</li>
-      <li>the original failure mechanism is addressed rather than temporarily masked.</li>
+      <li>relevant downstream checks pass within their stated scope;</li>
+      <li>evidence supports whether the underlying failure mechanism was addressed or remains unresolved.</li>
     </ul>
     <p>The acceptance criterion belongs in the architecture before the action is executed.</p>
 
@@ -78,7 +79,7 @@ Observe → Diagnose → Plan → Gate → Act → Verify
 
     <h2>Observe and verify should be different moments</h2>
     <p>A subtle but important rule: the evidence that justified an action is not evidence that the action worked. The system should re-read the environment afterwards.</p>
-    <p>Otherwise an agent can accidentally verify itself. It proposed a value, sent the value, and then reports the proposed value as proof of success. That is circular. Verification must come from the target environment or an independent observation path.</p>
+    <p>Otherwise an agent can accidentally verify itself. It proposed a value, sent the value, and then reports the proposed value as proof of success. That is circular. Use a target read or another observation path appropriate to the claim. Record its source, permissions, time and freshness; a cached replica or a second path sharing the same failure may not be independent.</p>
 
     <h2>Closed loop does not mean fully autonomous</h2>
     <p>The loop can contain humans. In high-impact operations, it often should.</p>
@@ -111,10 +112,10 @@ Human sees result if exception remains</code></pre>
 
     <h2>The hidden requirement: idempotency</h2>
     <p>Once an agent can act, retries become dangerous. A network timeout can leave the system uncertain whether the action happened. If the agent blindly retries, one logical action can become two physical actions.</p>
-    <p>Production-grade tools therefore need concepts such as idempotency keys, action identifiers, precondition checks, and post-action reads. “Try again” is not a safe universal recovery strategy.</p>
+    <p>Depending on the write contract, tools may need action identifiers, enforced idempotency keys, precondition checks, and post-action reads. A key created by the caller does not prevent duplicates unless the receiving system honors it for the relevant scope and time. “Try again” is not a safe universal recovery strategy.</p>
 
     <h2>Another hidden requirement: blast-radius control</h2>
-    <p>A closed loop should start narrow. Read one entity. Propose one correction. Act on one controlled record. Verify one expected outcome. Only after repeated evidence of reliability should the boundary widen.</p>
+    <p>A closed loop should start narrow. Read one entity. Propose one correction. Act on one controlled record. Verify one expected outcome. Widen the boundary only under an agreed policy after reviewing representative evidence, remaining failures and the consequences of a larger action.</p>
     <p>Batch actions, broad credentials, and self-modifying policies multiply the consequences of a wrong diagnosis. The goal is not maximum autonomy. It is maximum useful work per unit of operational risk.</p>
 
     <h2>Where graphs become genuinely valuable</h2>
@@ -126,7 +127,7 @@ Human sees result if exception remains</code></pre>
       <li>What will this action affect downstream?</li>
       <li>Which verification paths can independently confirm the result?</li>
     </ul>
-    <p>These are relationship-heavy questions. A domain graph helps identify what can be affected; an event/provenance graph helps explain how the current state arose; the execution graph controls what the agent is allowed to do next.</p>
+    <p>Explicit relationships can help answer these questions. A domain graph is one representation of dependencies; an event record can help reconstruct history; an execution state machine can represent permitted transitions. Graphs are optional, and recorded edges do not by themselves prove causality or enforce authorization.</p>
 
     <h2>What “learning” should mean in a controlled system</h2>
     <p>It should not mean that every model conclusion automatically rewrites the knowledge base. Learning should be an evidence-controlled promotion process.</p>
@@ -144,6 +145,13 @@ Human sees result if exception remains</code></pre>
     <h2>The architecture target</h2>
     <blockquote>Build systems that can explain what they observed, why they proposed an action, what authority allowed it, what actually changed, and how they verified the outcome.</blockquote>
     <p>That sentence is a more useful north star for enterprise agents than “make the agent more autonomous.”</p>
+
+    <h2>Exercise: response lost after a write</h2>
+    <p>In a fictional case, a correction service commits a change but the response is lost. The workflow cannot infer failure from the timeout. Mark the outcome unknown, look up the action identifier or authorized target state, and reconcile before retrying. If the target is unavailable or the result conflicts with the intended change, retain the case and escalate; do not treat an old snapshot as proof. Define when to recheck and who can authorize a subsequent action.</p>
+    <p>The example illustrates a design choice, not a tested SAP implementation. For implementation boundaries and evaluation cases, see <a href="/labs/ai-ready/agent-architecture/">Agent Architecture</a> and <a href="/atlas/concepts/retry-and-error-handling/">Retry Policies</a>.</p>
+
+    <h2>Sources and scope</h2>
+    <p>Checked 12 December 2026: <a href="https://airc.nist.gov/airmf-resources/airmf/5-sec-core/">NIST AI Risk Management Framework Core</a> for ongoing governance and risk management, and <a href="https://docs.aws.amazon.com/durable-execution/patterns/best-practices/idempotency/">AWS guidance on idempotency and retries</a> for one documented execution environment. The seven-step loop is this article's design model, not a NIST or SAP requirement. Product behavior, permissions and verification methods depend on the implementation.</p>
 
     <h2>Next</h2>
     <p>Continue with the concrete <a href="/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/">SAP Business Partner change case</a>.</p>

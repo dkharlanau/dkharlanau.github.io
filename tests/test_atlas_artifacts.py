@@ -37,7 +37,7 @@ def test_related_json_is_valid():
         assert edge["source_verified"] is True
         assert edge["source_status"] == "reviewed"
         assert edge["source_url"].startswith("https://dkharlanau.github.io/atlas/")
-        assert edge["target_url"].startswith("https://dkharlanau.github.io/atlas/")
+        assert edge["target_url"].startswith("https://dkharlanau.github.io/")
 
 
 def test_compact_signal_index_is_valid():
@@ -173,13 +173,47 @@ def test_manifest_sections_complete():
 
 
 def test_manifest_related_urls_are_retrieval_eligible():
+    from urllib.parse import urlparse
+    from scripts.generate_atlas_artifacts import build_permalink_map
+    from scripts.lib.content_model import is_retrieval_eligible_frontmatter
+
     data = json.loads((REPO_ROOT / "atlas" / "manifest.json").read_text(encoding="utf-8"))
-    eligible_urls = {entry["url"] for entry in data["entries"]}
+    atlas_urls = {entry["url"] for entry in data["entries"]}
+    pages = build_permalink_map()
     for entry in data["entries"]:
         for related_url in entry["related"]:
-            assert related_url in eligible_urls, (
+            parsed = urlparse(related_url)
+            assert parsed.scheme == "https" and parsed.netloc == "dkharlanau.github.io"
+            target = pages.get(parsed.path)
+            assert target and is_retrieval_eligible_frontmatter(target["fm"]), (
                 f"{entry['url']} references non-eligible related URL {related_url}"
             )
+            if parsed.path.startswith("/atlas/") and not target["file"].endswith("/index.md"):
+                assert related_url in atlas_urls, (
+                    f"{entry['url']} references an Atlas page missing from the manifest: {related_url}"
+                )
+
+
+def test_related_skips_existing_unreviewed_hub_but_reports_missing_target(tmp_path, monkeypatch):
+    from scripts import generate_atlas_artifacts as gen
+
+    source = tmp_path / "case.md"
+    source.write_text(
+        "---\npermalink: /atlas/case/\ntitle: Case\natlas_section: diagnostics\n"
+        "status: reviewed\nverified: true\nrobots: index,follow\nsitemap: true\n"
+        "related: [/atlas/hub/, /atlas/missing/]\n---\nCase\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(gen, "REPO_DIR", tmp_path)
+    pages = {"/atlas/hub/": {"file": "atlas/hub/index.md", "title": "Hub", "fm": {
+        "status": "needs_verification", "verified": False,
+        "robots": "noindex,follow", "sitemap": False,
+    }}}
+    edges, broken, _ = gen.generate_related(pages, ["case.md"], check_mode=True)
+    assert edges == []
+    assert [item["target_url"] for item in broken] == [
+        "https://dkharlanau.github.io/atlas/missing/"
+    ]
 
 
 def test_related_edges_have_valid_targets():

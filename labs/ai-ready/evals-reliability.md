@@ -3,11 +3,13 @@ layout: default
 title: "AI Ready — Evals and Reliability"
 description: "A practical guide to evaluation datasets, deterministic and model graders, retrieval evals, regression gates, revalidation, traces, latency, and cost."
 permalink: /labs/ai-ready/evals-reliability/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
-last_modified_at: 2026-12-03
+status: reviewed
+verified: true
+review_method: agent_source_review
+robots: index,follow
+sitemap: true
+last_modified_at: 2026-12-12
+search_intent: "How to evaluate AI systems with regression tests and reliable metrics"
 career_impact: mapped
 career_skills: [ai-evaluation, ai-readiness]
 hide_global_cta: true
@@ -30,7 +32,7 @@ A small evaluation set is useful long before it becomes a benchmark. The first v
 
 Real incidents are particularly valuable. When a system fails in testing or production, that case tells us something the original dataset missed. Once fixed, it can become part of the regression set.
 
-The goal is coverage of **decisions and failure conditions**, not a large number of nearly identical prompts. Twenty well-chosen cases can teach us more than hundreds of easy variations.
+The goal is coverage of **decisions and failure conditions**, not a large number of nearly identical prompts. A small, deliberately varied set can reveal failure modes that a larger set of near-duplicates misses. It is a starting point for investigation, not a sample-size guarantee or a substitute for a representative evaluation.
 
 ## Measure the layer that can fail
 
@@ -55,7 +57,7 @@ If software can check a requirement directly, let software check it.
 
 Schema validity, expected identifiers, required source IDs, forbidden tool calls, maximum step count, exact error states, and latency budgets are good examples. These checks are cheap, repeatable, and easy to explain when they fail.
 
-Model graders are useful for qualities that resist exact rules: whether an explanation covers the important evidence, whether a summary preserves the main limitation, or whether two pieces of prose express the same conclusion. Their criteria should still be narrow. A grader is another model-based component, so it needs its own validation and spot checks.
+Model graders can help assess qualities that resist exact rules, such as whether a summary preserves a key limitation. Define narrow criteria and compare grader decisions with independently reviewed examples, including disagreements and borderline cases. A grader can miss errors or reject acceptable work; measure that disagreement and revisit it when the model or rubric changes.
 
 ## Retrieval should be evaluated before generation
 
@@ -87,11 +89,17 @@ This is where traces become part of the evaluation dataset. They show not only w
 
 Evaluation results are easy to make impressive by changing the denominator.
 
-Suppose 100 tasks are offered, 60 are completed, 35 are accepted by a reviewer, and 32 are usable without further correction. We can describe completion as `60/100` and usable output as `32/100`. The ratio `32/60` answers a different question: usable output among completed tasks.
+In this synthetic example, suppose 100 tasks are offered, 60 are completed, 35 are accepted by a reviewer, and 32 are usable without further correction. We can describe completion as `60/100` and usable output as `32/100`. The ratio `32/60` answers a different question: usable output among completed tasks.
 
 [Work through the 100-task evaluation](#study-case-title) and decide whether the pilot is ready to expand.
 
 The same principle applies when comparing two runs. Keep the evaluation population, success criteria, observation window, and review effort comparable. If the same number of outputs becomes usable but human correction time doubles, the operating result changed even if a headline pass rate did not.
+
+## Keep a separate evaluation set
+
+Repeatedly tuning against the same examples can improve the score without improving performance on new work. Keep development cases for iteration and a separate, appropriately sampled holdout for release decisions; protect both from unnecessary exposure. Document how cases were selected and whether reviewers saw the system being tested.
+
+For a synthetic pilot, suppose a change passes every one of 20 permission-denial cases. That is useful evidence about those cases, not proof that the system has no authorization failures. Report the number of cases and their coverage, review severe failures individually, and combine tests with enforced access controls and production monitoring. If the result will support a population-level claim, plan the sample and uncertainty analysis for that claim before drawing conclusions.
 
 ## Release gates should reflect risk
 
@@ -141,7 +149,8 @@ That loop keeps improvement tied to evidence. It also makes architecture discuss
 
 ## Further reading
 
+- [OpenAI — Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices)
 - [OpenAI — A practical guide to building AI agents](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/)
 - [OpenAI Academy — Builder Bootcamp: Evals](https://academy.openai.com/public/clubs/builders-etkn1/events/builder-bootcamp-evals-rzpwt996jy)
 
-Related: [Sample Eval Dataset](/labs/ai-ready/data/eval-sample.jsonl) · [Data and RAG](/labs/ai-ready/data-rag/) · [Production Readiness Lab](/labs/ai-ready/labs/production-readiness/)
+Related: [Agent Architecture](/labs/ai-ready/agent-architecture/) · [Sample Eval Dataset](/labs/ai-ready/data/eval-sample.jsonl) · [Data and RAG](/labs/ai-ready/data-rag/) · [Production Readiness Lab](/labs/ai-ready/labs/production-readiness/)

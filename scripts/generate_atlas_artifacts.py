@@ -1095,10 +1095,10 @@ def generate_llms_full(all_pages, atlas_files, check_mode=False):
         lines.append(f"PAGE: {title}")
         lines.append(f"URL: {url}")
         lines.append(f"SECTION: {fm.get('atlas_section', '')}")
-        lines.append(f"DOMAIN: {fm.get('domain', '')}")
-        lines.append(f"TYPE: {fm.get('concept_type', '')}")
-        lines.append(f"SAP AREA: {fm.get('sap_area', '')}")
-        lines.append(f"BUSINESS PROCESS: {fm.get('business_process', '')}")
+        lines.append(f"DOMAIN: {fm.get('domain', '')}".rstrip())
+        lines.append(f"TYPE: {fm.get('concept_type', '')}".rstrip())
+        lines.append(f"SAP AREA: {fm.get('sap_area', '')}".rstrip())
+        lines.append(f"BUSINESS PROCESS: {fm.get('business_process', '')}".rstrip())
         lines.append(f"TAGS: {', '.join(tags)}")
         lines.append(f"REVIEWED: {serialize_value(fm.get('last_reviewed', ''))}")
         for citation in read_atlas_citation_sections(
@@ -1264,6 +1264,9 @@ def generate_related(all_pages, atlas_files, check_mode=False):
                     "relation_source": "frontmatter",
                     "valid": True,
                 })
+            elif target:
+                # A known but ineligible page is intentionally omitted.
+                continue
             else:
                 # Try file-path resolution as fallback
                 file_guess = link.strip("/") + ".md"

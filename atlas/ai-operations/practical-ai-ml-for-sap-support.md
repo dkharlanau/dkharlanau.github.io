@@ -10,9 +10,12 @@ subdomain: AI/ML integration
 concept_type: operating pattern
 sap_area: SAP support / BTP-adjacent architecture
 business_process: Support operations
-status: needs_verification
-verified: false
-last_reviewed: 2026-06-05
+status: reviewed
+verified: true
+review_method: agent_source_review
+level: 2
+search_intent: "How can an SAP support team evaluate AI-assisted incident routing safely?"
+last_reviewed: 2026-12-12
 author: Dzmitryi Kharlanau
 
 tags:
@@ -24,9 +27,9 @@ related:
   - /atlas/ai-operations/ai-ready-process-documentation/
   - /atlas/automation/rule-based-automation-vs-ai/
   - /atlas/automation/sap-ams-operating-model/
-robots: noindex,follow
-sitemap: false
-last_modified_at: 2026-12-03
+robots: index,follow
+sitemap: true
+last_modified_at: 2026-12-12
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -41,59 +44,36 @@ last_modified_at: 2026-12-03
   <header class="note-header">
     <p class="eyebrow">Knowledge Atlas</p>
     <h1>Practical AI and ML for SAP support</h1>
-    <p class="note-subtitle">Deterministic core. Probabilistic edge. Know which problem deserves which approach.</p>
+    <p class="note-subtitle">Choose a support task, compare a baseline and define what happens when the suggestion is wrong.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
   <div class="note-body">
-    <h2>Core idea</h2>
-    <p>Enterprise systems like SAP were designed as deterministic machines: every transaction posts the same way, every document follows strict rules. AI and ML are probabilistic: forecasts, risk scores, and recommendations carry uncertainty. The boundary between the two is where most SAP AI initiatives fail. The safe pattern is to keep deterministic logic inside S/4 and run probabilistic services at the edge, connected through released APIs and events with clear contracts.</p>
-    <p>Try the proposed classifier on a closed ticket with its resolution hidden. Compare its suggested owner and supporting evidence with what actually resolved the incident.</p>
+    <h2>Start with a support decision</h2>
+    <p>An SAP support team may want to find a relevant runbook, suggest the next queue for an incident, or identify likely duplicate tickets. These are different jobs: retrieval finds evidence, classification proposes a category, and similarity search offers candidates for a person to compare. None establishes the root cause by itself.</p>
+    <p>Choose one decision and compare it with the current workflow. A stable interface-to-queue table may be cheaper and easier to maintain than a model. If the text varies and a model is considered, keep the existing route available as a baseline and fallback.</p>
 
-    <h2>When AI/ML makes sense</h2>
+    <h2>A small evaluation: incident routing</h2>
+    <p>Take a permission-cleared sample of resolved incidents from the relevant queues. Remove resolution notes and other information unavailable at routing time. Define what a correct route means with the support owners; an old assigned queue may reflect a handoff or a historical mistake. Reserve a later period or separate cases for testing so the team does not tune on the same cases it reports.</p>
+    <p>For each approach, record correct first routes, incorrect high-impact routes, cases where the system abstained, and time spent correcting its suggestion. Break results down by queue and rare incident type. A high overall score can hide poor performance on a small but critical group. If the sample is small or unrepresentative, report the counts and limitations instead of treating the result as a production forecast.</p>
+    <p>Test access restrictions, missing fields, stale configuration, model or service timeouts, and an unrecognized queue. A default queue and a visible escalation path can preserve the work when a suggestion is unavailable. Decide whether the service only recommends or is allowed to change an assignment; a write needs its own authorization, audit and recovery design.</p>
+
+    <h2>Fit the implementation to the landscape</h2>
+    <p>SAP documents both embedded and side-by-side intelligent scenarios for S/4HANA and S/4HANA Cloud Private Edition. The placement is a design choice constrained by product edition, release, supported interfaces, data handling and operations; AI does not inherently have to run outside SAP. See the <a href="/atlas/ai-operations/ai-ml-sidecars-for-sap/">sidecar design guide</a> for a separate-service example and failure boundaries.</p>
+    <p>Identify who owns each source, which service identity can access it and which user can see the result. Keep unnecessary personal or confidential data out of prompts and logs, and check retention and access. Depending on the task, information may move through an API, event or scheduled transfer; choose based on the required freshness, delivery guarantees and recovery behavior rather than assuming one mechanism fits everything.</p>
+
+    <h2>Operate the decision, not just the model</h2>
     <ul>
-      <li><strong>If the process is rule-driven and stable</strong> — keep it in SAP with validations or BRF+. Do not complicate it.</li>
-      <li><strong>If the outcome depends on probability or patterns</strong> — consider AI/ML outside the core. Forecasts, risks, and recommendations belong here.</li>
-      <li><strong>If the gain is measurable in money or defects</strong> — it is usually worth a pilot. If not, think twice.</li>
-      <li><strong>If training data is poor or rare</strong> — start with clustering, anomalies, or rules; ML can wait.</li>
+      <li>Assign owners for the support decision, data, integration and model or service.</li>
+      <li>Record the model and configuration version, evidence references where useful, and the reason for escalation or correction. Protect the trace as potentially sensitive data.</li>
+      <li>Monitor input changes, service errors and outcomes. Investigate whether a change in observed accuracy reflects a data shift, changing cases, labels or the model itself.</li>
+      <li>Set a review cadence and a rollback or disable procedure. Acceptance by an analyst is a useful signal, but it is not automatically a verified correct label.</li>
     </ul>
+    <p>See <a href="/atlas/automation/rule-based-automation-vs-ai/">rule-based automation versus AI</a> for choosing a baseline and <a href="/labs/ai-ready/evals-reliability/">evaluation and reliability</a> for separating retrieval, output and operational checks.</p>
 
-    <h2>Where the data lives</h2>
-    <ul>
-      <li><strong>Facts stay in SAP.</strong> Master data and transactions remain the system of record.</li>
-      <li><strong>History and patterns live outside.</strong> Raw history in cheap storage, curated views for analysis and model training.</li>
-      <li><strong>Signals flow in events.</strong> Real-time changes should travel through events rather than point-to-point integrations.</li>
-      <li><strong>Features need consistency.</strong> What the model sees in training must match what it sees in production.</li>
-    </ul>
-
-    <h2>Extensibility placement</h2>
-    <p>SAP’s clean-core model maps naturally to AI/ML placement:</p>
-    <ul>
-      <li><strong>In-stack (in-app):</strong> fields, validations, BRF+, lightweight enhancements inside S/4. Deterministic rules stay close to transactions.</li>
-      <li><strong>Side-by-side and remote:</strong> separate services that talk to S/4 via released APIs and events. Probabilistic logic lives here, returning results with confidence and reason codes.</li>
-    </ul>
-
-    <h2>Principles for safe AI/ML around SAP</h2>
-    <ul>
-      <li><strong>Clean core, contracted edge.</strong> Keep S/4 upgrade-safe. All AI/ML logic runs outside, connected through versioned contracts.</li>
-      <li><strong>AI/ML as products, not projects.</strong> Every model needs an owner, KPIs, and a lifecycle. Shared rails reduce duplication.</li>
-      <li><strong>Events first.</strong> Use events for scale and decoupling. Synchronous calls are only for fast UX hints; heavy inference runs asynchronously.</li>
-      <li><strong>Trust by design.</strong> Predictions must be transparent: reason codes, model version, and audit trail. Security and observability from the start.</li>
-      <li><strong>Portability and cost discipline.</strong> Track unit cost per decision, minimise data transfer, and prove redeployability across environments.</li>
-    </ul>
-
-    <h2>Common issues</h2>
-    <ul>
-      <li>Teams use AI for problems better solved with validation rules, workflow, or clear ownership.</li>
-      <li>Models are deployed without monitoring, retraining plans, or cost tracking.</li>
-      <li>Probabilistic logic is embedded inside transactional processes without fallback or human review.</li>
-      <li>Feature drift between training and production goes undetected until accuracy drops.</li>
-    </ul>
-
-    <h2>Support takeaway</h2>
-    <p>AI and ML around SAP are most useful when they act as disciplined support layers: retrieval, classification, forecasting, and risk scoring that feed into human decisions. They are risky when they pretend to own transactional outcomes or when they bypass authorization, audit, and escalation boundaries. Start with measurable pilots, prove value before scaling, and always keep a deterministic fallback.</p>
-
-    <p><em>This is not official SAP documentation and not a replacement for system-specific analysis.</em></p>
+    <h2>Source and scope</h2>
+    <p>Checked 12 December 2026: SAP's <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/8308e6d301d54584a33cd04a9861bc52/436151b128614f0e84024015136043d3.html">Intelligent Scenario Lifecycle Management overview</a> describes embedded and side-by-side scenarios for S/4HANA and Private Edition, 2025 FPS01. The routing exercise and evaluation measures above are independent design guidance, not a claim of a completed pilot or an SAP requirement. Check applicable capabilities and interfaces for the target release.</p>
+    <p><em>This is independent material, not official SAP documentation or a replacement for system-specific analysis.</em></p>
   </div>
 
   <aside class="atlas-meta-panel atlas-record">
@@ -101,7 +81,7 @@ last_modified_at: 2026-12-03
     <dl>
       <div><dt>Domain</dt><dd>AI-assisted operations</dd></div>
       <div><dt>Type</dt><dd>operating pattern</dd></div>
-      <div><dt>Reviewed</dt><dd>2026-06-05</dd></div>
+      <div><dt>Reviewed</dt><dd>2026-12-12</dd></div>
     </dl>
     </details>
   </aside>

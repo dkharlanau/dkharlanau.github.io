@@ -314,6 +314,7 @@ skills:
     interview_signal: You can reject weak AI use cases for concrete business and control reasons.
     capabilities: [know, diagnose, design, lead]
     sources:
+      - {kind: lab, label: Evals and Reliability, href: /labs/ai-ready/evals-reliability/}
       - {kind: lab, label: AI Ready, href: /labs/ai-ready/}
   - id: ai-business-value
     track: ai
@@ -332,6 +333,7 @@ skills:
     interview_signal: You can diagnose a wrong answer without blaming the model first.
     capabilities: [know, diagnose, design]
     sources:
+      - {kind: lab, label: Prompt and Context, href: /labs/ai-ready/engineering/prompt-context/}
       - {kind: lab, label: AI Ready, href: /labs/ai-ready/}
   - id: ai-agents-mcp
     track: ai
@@ -341,6 +343,7 @@ skills:
     interview_signal: You explain what MCP enables and what governance problems it does not solve.
     capabilities: [know, design, lead]
     sources:
+      - {kind: lab, label: Agent Architecture, href: /labs/ai-ready/agent-architecture/}
       - {kind: machine, label: Machine Layer, href: /machine/}
       - {kind: lab, label: AI Ready, href: /labs/ai-ready/}
   - id: ai-evaluation
@@ -351,6 +354,9 @@ skills:
     interview_signal: You can define task-level metrics, failure classes, test sets, and release criteria.
     capabilities: [diagnose, design, lead]
     sources:
+      - {kind: lab, label: Agent Architecture, href: /labs/ai-ready/agent-architecture/}
+      - {kind: lab, label: Prompt and Context, href: /labs/ai-ready/engineering/prompt-context/}
+      - {kind: lab, label: Evals and Reliability, href: /labs/ai-ready/evals-reliability/}
       - {kind: lab, label: AI Ready, href: /labs/ai-ready/}
   - id: agent-skill-evaluation
     track: ai
@@ -369,6 +375,8 @@ skills:
     interview_signal: You can keep AI assistance inside the same enterprise control model as other production capabilities.
     capabilities: [diagnose, design, lead]
     sources:
+      - {kind: lab, label: Agent Architecture, href: /labs/ai-ready/agent-architecture/}
+      - {kind: lab, label: Prompt and Context, href: /labs/ai-ready/engineering/prompt-context/}
       - {kind: lab, label: AI Ready, href: /labs/ai-ready/}
   - id: ai-data-governance
     track: ai

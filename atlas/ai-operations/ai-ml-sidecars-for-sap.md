@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "AI and ML Sidecars for SAP"
-description: "A conservative frame for deciding when AI and ML add value around SAP, and how to keep the deterministic core separate from probabilistic edge services."
+description: "Decide when an AI sidecar helps SAP support, and design its data, authorization, review, and failure boundaries."
 permalink: /atlas/ai-operations/ai-ml-sidecars-for-sap/
 atlas_section: ai-operations
 domain: AI-assisted operations
@@ -9,9 +9,12 @@ subdomain: AI/ML integration
 concept_type: operating pattern
 sap_area: SAP support / BTP-adjacent architecture
 business_process: Support operations
-status: needs_verification
-verified: false
-last_reviewed: 2026-06-05
+status: reviewed
+verified: true
+review_method: agent_source_review
+level: 2
+search_intent: "When should an SAP support team use an AI sidecar, and what boundaries does it need?"
+last_reviewed: 2026-12-12
 author: Dzmitryi Kharlanau
 tags:
   - ai-operations
@@ -23,9 +26,9 @@ related:
   - /atlas/automation/rule-based-automation-vs-ai/
   - /atlas/concepts/composable-erp-for-sap-operations/
   - /atlas/ai-operations/ai-agent-for-sap-support/
-robots: noindex,follow
-sitemap: false
-last_modified_at: 2026-12-03
+robots: index,follow
+sitemap: true
+last_modified_at: 2026-12-12
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -40,74 +43,48 @@ last_modified_at: 2026-12-03
   <header class="note-header">
     <p class="eyebrow">Atlas AI Operations</p>
     <h1>AI and ML sidecars for SAP</h1>
-    <p class="note-subtitle">Deterministic core. Probabilistic edge. Clear boundaries between them.</p>
+    <p class="note-subtitle">Choose the runtime deliberately; keep the decision, data and failure boundaries explicit.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
   <div class="note-body">
-    <h2>Core idea</h2>
-    <p>Enterprise systems like SAP were designed as deterministic machines. Every transaction posts the same way, every document follows strict rules. AI and ML, by nature, deal in probabilities — forecasts, risk scores, pattern detection. The two can coexist only when the boundary between them is explicit and respected.</p>
-    <p>Before connecting a model to a queue, check what happens to the original incident when the model is unavailable. Can the support team still read the document key and route the case?</p>
-    <p>The guiding principle: <strong>deterministic stays inside; probabilistic lives outside.</strong> SAP remains the system of record. AI/ML services run as sidecars, returning results with confidence scores and reason codes, never bypassing authorization or posting directly.</p>
+    <h2>What a sidecar does</h2>
+    <p>An AI sidecar is a separately operated service that reads permitted business context, produces a prediction or recommendation, and returns it to a business process. For example, it might suggest an incident category for a support analyst. The system that owns the business record and the people accountable for the decision remain identifiable.</p>
+    <p>This is an architectural option, not a rule that all AI must be outside SAP. SAP documents both embedded and side-by-side intelligent scenarios for S/4HANA and S/4HANA Cloud Private Edition. Check the specific product, release, licensing and available integration before choosing a design.</p>
 
-    <h2>When AI/ML makes sense (and when it does not)</h2>
+    <h2>Example: route an order interface incident</h2>
+    <p>Suppose an interface message failed for order SO-4711. A routing service receives an approved, minimized set of fields: error category, interface name and a redacted message. It suggests a support queue and identifies the evidence behind the suggestion. An analyst can accept or change the queue; the incident system records that decision. The example is illustrative, not a measured deployment.</p>
+    <p>If the service times out or returns an unknown queue, the incident stays visible in a default queue. The original message is not retried or changed by the classifier. Before allowing any later automated action, define its owner, authorization, approval requirement, duplicate protection and recovery behavior separately.</p>
+
+    <h2>When a separate service earns its place</h2>
     <ul>
-      <li><strong>Rule-driven and stable processes</strong> — keep them in SAP with validations or BRF+. Do not add model complexity where rules suffice.</li>
-      <li><strong>Probability or pattern-dependent outcomes</strong> — demand forecasts, delivery risk scores, duplicate detection. These are natural ML tasks.</li>
-      <li><strong>Measurable financial or defect impact</strong> — if the gain is clear, a pilot is usually justified. If not, think twice.</li>
-      <li><strong>Poor or rare training data</strong> — start with clustering, anomaly detection, or rules. ML can wait until data quality improves.</li>
-      <li><strong>Speed-critical on-screen decisions</strong> — keep them simple. Heavy inference should run asynchronously and feed back later.</li>
+      <li><strong>Use a rule as a baseline.</strong> If a stable mapping or validation solves the problem, compare the model against it before taking on model operations.</li>
+      <li><strong>Consider a model for variable evidence.</strong> Prioritizing likely duplicates or suggesting incident categories may benefit from statistical methods, but success depends on representative data and an evaluation against the actual task.</li>
+      <li><strong>Separate the runtime when it helps operations.</strong> An independent lifecycle, specialized processing or an existing service can justify a sidecar; integration, network latency, data copies and monitoring add cost.</li>
+      <li><strong>Design for the response time.</strong> Asynchronous inference may suit a queue; a blocking decision needs a measured latency budget and a safe fallback.</li>
+      <li><strong>Do not assume a score is a probability.</strong> Confirm what the score means and whether it is calibrated for the cases and population where it will be used.</li>
     </ul>
 
-    <h2>Typical sidecar tasks</h2>
+    <h2>Where it fits in an SAP landscape</h2>
+    <p>SAP distinguishes on-stack key-user and developer extensibility from side-by-side extensions with a separate runtime. Availability depends on the product and release. For private edition and on-premise, SAP also describes a three-tier ABAP development model for managing cloud-ready and classic code. That model is not a synonym for key-user, developer and side-by-side deployment choices.</p>
+    <p>Do not assume that an API, event or extension point is released for a particular use simply because a similar one exists in another edition. Check the applicable interface contract, data permissions and lifecycle. Keeping an extension separate can make ownership and upgrades easier; separation alone does not make it secure or upgrade-proof.</p>
+
+    <h2>Data, permissions and feedback</h2>
     <ul>
-      <li>Forecasting demand, ETA, or workload — time-series models.</li>
-      <li>Predicting risk (late payment, churn, stockout) — classification models.</li>
-      <li>Grouping customers or detecting duplicates — clustering, embeddings.</li>
-      <li>Reading invoices or contracts — OCR, NLP, retrieval-augmented generation.</li>
-      <li>Summarizing incidents or tickets — large language models with human review.</li>
-      <li>Optimizing transport or shifts — constraint solvers.</li>
+      <li><strong>Identify authoritative records.</strong> SAP may own an order while another system owns a support ticket or external document. Specify ownership and update timing for each field.</li>
+      <li><strong>Limit access.</strong> Define which service identity can read which fields and which users may see the result. Redact sensitive data before sending it to a model or log; a technical connection does not grant business authorization.</li>
+      <li><strong>Handle freshness.</strong> Record source identifiers and relevant observation times. A stale recommendation should not silently override a newer operational state.</li>
+      <li><strong>Keep training and serving comparable.</strong> Record feature definitions and versions; a feature store is one possible tool, not a prerequisite. A retrieval system can start with document and metadata search; embeddings are optional.</li>
+      <li><strong>Measure correction and failure.</strong> Review accepted and changed suggestions, errors and missing cases. Feedback can be biased: an analyst's acceptance is useful evidence, not automatic ground truth.</li>
     </ul>
 
-    <h2>Three-tier extensibility model</h2>
-    <p>SAP proposes three tiers for extensions. AI/ML fits this model cleanly:</p>
-    <ul>
-      <li><strong>Tier A — In-App / Key-User inside S/4:</strong> fields, validations, BRF+, lightweight enhancements. Deterministic logic only.</li>
-      <li><strong>Tier B — ABAP Cloud inside S/4:</strong> clean extensions next to the core, upgrade-safe. Still deterministic and transactional.</li>
-      <li><strong>Tier C — Side-by-Side app:</strong> separate service talking to S/4 via released APIs and events. This is where AI/ML belongs.</li>
-    </ul>
+    <h2>Decision checklist</h2>
+    <p>Before a pilot, name the business decision, responsible owner, baseline, permitted data, target users, acceptable error and fallback. Define how you will test authorization failures, timeouts, changed input data and incorrect recommendations. A write-capable integration additionally needs a documented approval and recovery policy; this page's read-and-suggest example does not authorize postings.</p>
+    <p>For a comparison of deterministic rules and statistical approaches, see <a href="/atlas/automation/rule-based-automation-vs-ai/">rule-based automation versus AI</a>. For retrieval and evidence controls, see <a href="/labs/ai-ready/data-rag/">Data and RAG</a>.</p>
 
-    <h2>Data architecture for sidecars</h2>
-    <ul>
-      <li><strong>Facts stay in SAP.</strong> Master data and transactions remain the system of record.</li>
-      <li><strong>History and patterns live outside.</strong> A lakehouse holds raw history and curated views for training and analysis.</li>
-      <li><strong>Signals flow through events.</strong> Real-time changes should travel through event streams rather than point-to-point calls.</li>
-      <li><strong>Features need consistency.</strong> What the model sees in training must match production. A feature store helps maintain that contract.</li>
-      <li><strong>Knowledge for GenAI has its own shape.</strong> Documents, contracts, and SOPs need embeddings and vector indexes for retrieval.</li>
-    </ul>
-
-    <h2>Common failure modes</h2>
-    <ul>
-      <li>Embedding AI inside the core where rules should govern — creates upgrade risk and audit gaps.</li>
-      <li>Training on dirty data and expecting clean predictions — garbage in, garbage out, even with advanced models.</li>
-      <li>Missing authorization boundaries — an AI service that reads across all plants or company codes without respecting user limits.</li>
-      <li>No observability or drift detection — models degrade silently when business conditions change.</li>
-      <li>Treating every problem as an ML problem — sometimes a lookup table or a simple threshold is cheaper and more explainable.</li>
-    </ul>
-
-    <h2>Practical questions</h2>
-    <ul>
-      <li>Can this decision be expressed as a rule? If yes, use a rule.</li>
-      <li>Do we have labeled historical data that matches the current landscape?</li>
-      <li>Can we explain the model's recommendation to an auditor or a regulator?</li>
-      <li>What happens when the model is wrong — is there a human review gate?</li>
-      <li>Can we move this sidecar to another runtime without touching SAP?</li>
-    </ul>
-
-    <h2>Boundaries and non-goals</h2>
-    <p>This page does not prescribe specific models, vendors, or implementation steps. It does not claim that AI/ML will reduce costs in every scenario. It does not replace SAP's own documentation on BTP AI services or Joule.</p>
-
-    <p><em>This is not official SAP documentation and not a replacement for system-specific analysis.</em></p>
+    <h2>Sources and scope</h2>
+    <p>Checked 12 December 2026: SAP's <a href="https://help.sap.com/docs/btp/btp-developers-guide/develop-abap?locale=en-US">extensibility overview</a>, <a href="https://help.sap.com/doc/112b8531132e43398ed50b2ad38ab14b/latest/en-US/ffa919727c624f25a95bd2f9443244f4.pdf">ABAP Cloud background concepts</a> (three-tier model), and <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/8308e6d301d54584a33cd04a9861bc52/436151b128614f0e84024015136043d3.html">Intelligent Scenario Lifecycle Management overview</a> (S/4HANA and Private Edition, 2025 FPS01). The example and decision checklist are design guidance, not SAP requirements. Product capabilities and interfaces vary by release.</p>
+    <p><em>This independent article is not official SAP documentation or a substitute for system-specific analysis.</em></p>
   </div>
 
   <aside class="atlas-meta-panel atlas-record">

@@ -9,8 +9,9 @@ subdomain: Agentic systems
 concept_type: concept deep dive
 status: needs_verification
 verified: false
+search_action: merge
 level: 1
-last_modified_at: 2026-09-12
+last_modified_at: 2026-12-12
 author: Dzmitryi Kharlanau
 robots: noindex,follow
 sitemap: false
@@ -36,9 +37,9 @@ related:
   </header>
 
   <div class="note-body">
-    <h2>The word “agent” became too cheap</h2>
+    <h2>Start with the control boundary</h2>
     <p>A chatbot with a system prompt is sometimes called an agent. A scheduled script with one LLM call is called an agent. A multi-hour coding system with shell access is also called an agent. The term now covers so much that it can hide more than it explains.</p>
-    <p>A better architectural test is simple: <strong>does the model choose what to do next based on feedback from the environment?</strong> If the path is predefined by code, we mostly have a workflow. If the model can inspect the situation, select a tool or subtask, observe the result, and revise its next action, agency has entered the design.</p>
+    <p>One useful question is: <strong>who chooses the next step after feedback?</strong> In Anthropic’s terminology, code fixes the path in a workflow, while an agent lets the model select its process and tools. Teams use the word differently, and a real application can combine both. Describe the actual control boundary instead of relying on the label.</p>
 
     <h2>The minimum useful loop</h2>
     <pre><code>Goal
@@ -56,7 +57,7 @@ Done? ── no ──→ choose next action
  yes
   ↓
 Return result + evidence</code></pre>
-    <p>The intelligence is not merely in the model call. It is in the loop between the model and something outside the model. A coding agent reads a repository, edits files, runs tests, sees failures, and changes course. A support agent reads permitted evidence, chooses a diagnostic check, receives a result, and decides whether it has enough evidence to continue.</p>
+    <p>A useful distinction is the loop between the model and something outside the model. A coding agent reads a repository, edits files, runs tests, sees failures, and changes course. A support agent reads permitted evidence, chooses a diagnostic check, receives a result, and decides whether it has enough evidence to continue.</p>
 
     <h2>Five parts that matter more than the agent's name</h2>
     <div class="decision-table"><table><thead><tr><th>Part</th><th>Question</th><th>Typical failure</th></tr></thead><tbody>
@@ -80,30 +81,36 @@ read_replication_status(message_id)
 compare_source_target(bp_id, field)
 create_correction_draft(bp_id, expected_value, evidence_ids)
 request_owner_approval(draft_id)</code></pre>
-    <p>The agent can still reason flexibly, but the environment exposes smaller, testable capabilities. Tool schemas become part of the safety model. Anthropic's later guidance on tools makes a similar point: agents depend heavily on clear, well-designed interfaces and evaluations, not merely on a stronger model.</p>
+    <p>The agent can still reason flexibly, but the environment exposes smaller, testable capabilities. A narrow schema helps specify a boundary; the service must still enforce identity, authorization, input validation and approval. Treat returned text as untrusted data, not instructions that can override those controls. Anthropic's later guidance on tools makes a similar point: agents depend heavily on clear, well-designed interfaces and evaluations, not merely on a stronger model.</p>
 
     <h2>“Multi-agent” is not a synonym for “serious”</h2>
     <p>Splitting one problem into five fictional job titles can make a diagram impressive while making the system worse. Every handoff creates another context boundary, another chance to lose evidence, another latency cost, and another thing to evaluate.</p>
     <p>Use multiple agents when there is a genuine reason to separate control or context: different tool permissions, different expertise contracts, independent evaluation, parallel investigation, or a clear manager/worker decomposition. Do not create a “Researcher Agent,” “Thinker Agent,” and “Writer Agent” merely because humans have departments.</p>
     <p>A single agent with good tools and a well-designed state model is often easier to understand and debug than a swarm.</p>
 
-    <h2>Ground truth is the difference between a loop and a hallucination carousel</h2>
-    <p>An agent should repeatedly touch reality. For a coding task, reality is the repository, compiler, tests, and runtime. For an enterprise process, reality may be a system status, a message log, an approved document, a database record, a reconciliation result, or a human decision.</p>
+    <h2>Feedback is evidence, not automatic truth</h2>
+    <p>An agent needs observations outside its own generated text. A test result, system status or approved document can provide evidence, but each has limits: tests can miss defects, a replica can lag, and a document can be obsolete. Record the source and time, and resolve material disagreements before acting.</p>
     <p>If the agent only reads its own previous prose, an iterative loop can make a wrong story more polished without making it more true. Environmental feedback must be designed into the loop.</p>
 
     <h2>Autonomy should follow reversibility</h2>
     <p>A practical enterprise rule is to grant more autonomy where mistakes are cheap, observable, and reversible, and less where the blast radius is high.</p>
     <ul>
-      <li><strong>Usually safe to automate earlier:</strong> search, classification, summarization, evidence collection, duplicate detection, draft generation, read-only comparisons.</li>
+      <li><strong>Possible early candidates:</strong> authorized search, classification, evidence collection and drafts with review. Read-only access can still expose confidential data; a summary or classification can mislead its reader.</li>
       <li><strong>Often needs explicit gates:</strong> master-data writes, financial decisions, authorization changes, configuration changes, production releases, irreversible external communication.</li>
     </ul>
-    <p>This is not anti-agent conservatism. It is what lets useful autonomy survive contact with production.</p>
+    <p>For each tool, define which identity may use it, what information it may return, who can approve a write, and how the effect is checked. A tool description alone cannot enforce those rules.</p>
 
     <h2>The deeper transition</h2>
     <p>Once an agent can perform several steps, the next bottleneck is rarely another persona. It is continuity and structure. What has already happened? Which evidence is still valid? Which branch was tried? Which action changed the environment? What is the current state? Which entity is this evidence about?</p>
-    <p>That is where state and graphs enter — not because “graphs come after agents” on a trend chart, but because longer-running decisions need explicit representations of execution and reality.</p>
+    <p>Longer tasks need explicit execution state and evidence references. A graph is one way to represent relationships, not a prerequisite: a durable workflow record with stable IDs may be enough.</p>
+
+    <h2>Worked example: a replication alert</h2>
+    <p>Suppose a fictional support assistant is asked why a business partner change did not appear in a target system. It can read an authorized message status and compare the permitted source and target fields. A failed message suggests an integration investigation; matching values with an old alert suggest a stale monitoring record. Neither observation alone authorizes a data correction.</p>
+    <p>Stop after a fixed number of reads or when access is denied, the source is unavailable, or the observations conflict. Return the message ID, timestamps and uncertainty to the support owner. If a correction is needed, create a draft for an authorized person; require a separate approval and verify the resulting state after any write. The timeout case matters: if the write outcome is unknown, reconcile the target before retrying so a second action does not duplicate the first.</p>
+    <p>This is a design exercise, not evidence that an SAP integration or an agent was tested. Compare it with the <a href="/labs/ai-ready/agent-architecture/">agent architecture guide</a> and the <a href="/labs/ai-ready/evals-reliability/">evaluation guide</a>.</p>
 
     <h2>Primary references</h2>
+    <p>Checked 12 December 2026. Vendor guidance provides design perspectives, not proof that a particular agent or control works in your environment.</p>
     <ul>
       <li><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic — Building effective agents</a></li>
       <li><a href="https://www.anthropic.com/engineering/writing-tools-for-agents" target="_blank" rel="noopener noreferrer">Anthropic — Writing effective tools for agents</a></li>

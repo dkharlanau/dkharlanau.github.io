@@ -3,11 +3,15 @@ layout: default
 title: "AI Ready — Agent Architecture"
 description: "A practical guide to workflows, routers, bounded tool loops, orchestration, budgets, approvals, and agent control."
 permalink: /labs/ai-ready/agent-architecture/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
-last_modified_at: 2026-10-04
+status: reviewed
+verified: true
+review_method: agent_source_review
+robots: index,follow
+sitemap: true
+last_modified_at: 2026-12-12
+search_intent: "When to use agent workflows and how to bound their tool use"
+career_impact: mapped
+career_skills: [ai-agents-mcp, ai-evaluation, ai-security]
 hide_global_cta: true
 tags: [ai, agents, workflow, orchestration, tools, approval]
 ---
@@ -18,7 +22,7 @@ tags: [ai, agents, workflow, orchestration, tools, approval]
 
 # Agent Architecture
 
-An agent is useful when the system cannot know every next step before the task starts. That is the architectural reason to add autonomy. The word *agent* by itself is not a design goal.
+An agent can be useful when the system cannot know every next step before the task starts. That is the architectural reason to add autonomy. The word *agent* by itself is not a design goal.
 
 If a task always follows the same sequence, a normal workflow is easier to test, operate, and explain. When the next useful action depends on evidence found during the run, a bounded agent can earn its extra complexity.
 
@@ -78,7 +82,7 @@ read -> interpret -> gather more evidence if needed
      -> execute through a narrow write path
 ```
 
-The investigative part may be adaptive. The write path should usually be much more controlled.
+The investigative part may be adaptive. Bind any approval to a specific proposed action and target, and recheck permissions and preconditions at execution time. A changed target or expired approval can require a new decision. The write path should usually be much more controlled.
 
 ## Budgets are part of the design
 
@@ -86,7 +90,7 @@ Without explicit limits, an agent can continue searching long after the useful i
 
 Useful limits include maximum steps, tool calls, wall-clock time, model or token cost, retries, parallel workers, and the set of tools the agent may call. [Token economics](/labs/ai-ready/build-operate/#token-economics) gives the cost-control view: measure cost per successful task, not only tokens per call. Data scope matters just as much: an agent that can read every repository or every customer record has a much larger failure surface than one that can read only the current workspace.
 
-The run also needs explicit stop states. `resolved` is only one of them. `insufficient_evidence`, `permission_denied`, `approval_required`, `tool_failure`, and `budget_exhausted` are legitimate outcomes. A reliable system is allowed to stop without pretending it solved the task.
+Enforce limits in the runtime, including concurrent work already in flight; a model instruction alone is not a budget control. Decide whether limits are hard caps or estimates and what happens when the provider reports usage after a call. The run also needs explicit stop states. `resolved` is only one of them. `insufficient_evidence`, `permission_denied`, `approval_required`, `tool_failure`, and `budget_exhausted` are legitimate outcomes. A reliable system is allowed to stop without pretending it solved the task.
 
 ## Multi-agent designs solve a narrower problem than they appear to
 
@@ -126,9 +130,13 @@ verification -> did the system return to the expected state?
 
 Correlation helps us find candidates. It is not enough to prove root cause.
 
-For an agent to investigate across a complex environment, it needs more than logs and a large context window. It needs an operational model that connects the important entities: services, applications, interfaces, business objects, recent changes, dependencies, ownership, telemetry, and known operating knowledge.
+For investigations across a complex environment, an operational model can help beyond logs and a large context window. It can connect the important entities: services, applications, interfaces, business objects, recent changes, dependencies, ownership, telemetry, and known operating knowledge.
 
-The model does not need to copy every raw event into the prompt. Its job is to make relationships queryable so the agent can move from symptom to plausible upstream causes, test them against evidence, and prune the paths that do not fit.
+This operational model does not need to copy every raw event into the prompt. Its job is to make relationships queryable so the agent can move from symptom to plausible upstream causes, test them against evidence, and prune the paths that do not fit.
+
+### Test competing explanations
+
+In a synthetic delivery incident, an overdue warehouse task and a failed integration message occur at nearly the same time. Either may explain the delay, or both may be consequences of another failure. Compare timestamps and document identifiers, inspect the message payload and target response, then check whether the warehouse task was created and accepted. If evidence is missing or contradictory, report the competing explanations and the next discriminating read. A dependency graph or a fluent narrative does not by itself prove causation.
 
 ### Autonomy is a ladder, not a switch
 
@@ -163,9 +171,11 @@ detect
 
 Verification should use the business or operational condition that originally mattered. A successful API call, deployment, retry, or configuration update is not proof that the incident is resolved.
 
+If a write times out, its outcome may be unknown even when the target committed it. Reconcile the action ID or current target state before retrying. A caller-supplied idempotency key helps only when the receiver enforces the matching contract for the relevant scope and retention period. Record the verification source and time; an old replica may not establish the current result. See [AWS guidance on idempotency and retries](https://docs.aws.amazon.com/durable-execution/patterns/best-practices/idempotency/) for a specific execution environment.
+
 ### Translate this to SAP operations
 
-The same reasoning works for SAP, although the system model is different.
+The same reasoning works for SAP, although the system model is different. The fictional [Business Partner mismatch case](/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/) shows how later writes and ownership evidence can change the investigation.
 
 For a logistics incident, useful relationships may connect:
 
@@ -193,9 +203,9 @@ Full autonomous remediation should be limited to narrow, reversible, well-observ
 
 ### Case evidence
 
-A 2026 Traversal talk presents this idea as “self-driving production”: detect an incident, find the root cause, prepare or apply a fix, then verify recovery. Traversal's current public material describes a continuously updated production model and a causal search layer for multi-hop investigations. These are vendor claims and architecture examples, not neutral industry benchmarks.
+Traversal describes a “self-driving production” architecture: detect an incident, investigate, prepare or apply a fix, then verify recovery. Its public material also describes a continuously updated production model and a causal search layer for multi-hop investigations. These are vendor claims and architecture examples, not neutral industry benchmarks.
 
-Sources: [Traversal — Self-Driving Production](https://www.traversal.com/blog/self-driving-production) · [Traversal — Production World Model](https://www.traversal.com/blog/introducing-production-world-model-ai-readable-model-your-entire-production-environment) · [Traversal — Causal Search Engine](https://www.traversal.com/blog/introducing-causal-search-engine-from-correlated-alerts-to-causally-consistent-diagnoses) · [Video case](https://youtu.be/y-OVWZD4j6U?si=ZoQDKWftpF8cNawM)
+Sources: [Traversal — Self-Driving Production](https://www.traversal.com/blog/self-driving-production) · [Traversal — Production World Model](https://www.traversal.com/blog/introducing-production-world-model-ai-readable-model-your-entire-production-environment) · [Traversal — Causal Search Engine](https://www.traversal.com/blog/introducing-causal-search-engine-from-correlated-alerts-to-causally-consistent-diagnoses)
 
 ## A simple rule to remember
 
@@ -206,7 +216,7 @@ More autonomy should solve a real uncertainty. Otherwise it is only more moving 
 ## Further reading
 
 - [OpenAI — A practical guide to building AI agents](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/)
-- [Anthropic — Building Effective AI Agents](https://www.anthropic.com/engineering/building-effective-agents)
+- [Anthropic — Building Effective AI Agents](https://www.anthropic.com/research/building-effective-agents)
 
 Learn to package and evaluate bounded specialists in the [Standard Agents practical course](/labs/ai-ready/standard-agents/). This is a proposed specification, not a required architecture for SAP.
 

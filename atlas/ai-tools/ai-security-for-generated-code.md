@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "AI Security for Generated Code"
-description: "Security checks for AI-generated code, cyber tempo, vulnerability triage, verified remediation, and CI gates."
+description: "Review AI-assisted code changes, prioritize security findings, and verify fixes in the environment where they are used."
 permalink: /atlas/ai-tools/ai-security-for-generated-code/
 atlas_section: ai-tools
 domain: AI-assisted development
@@ -9,12 +9,15 @@ subdomain: Security
 concept_type: operating pattern
 sap_area: Developer automation / support tooling
 business_process: Security and compliance
-status: needs_verification
-verified: false
-level: 1
-robots: noindex,follow
-sitemap: false
-last_reviewed: 2026-06-13
+status: reviewed
+verified: true
+review_method: agent_source_review
+level: 2
+search_intent: "How to review and verify security fixes in AI-generated code"
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+last_modified_at: 2026-12-12
 author: Dzmitryi Kharlanau
 tags:
   - ai-tools
@@ -50,169 +53,42 @@ related:
 </header>
 
 <div class="note-body">
+<h2>Review the change and its evidence</h2>
+<p>AI can propose a patch quickly, but a convincing explanation or a passing scanner does not establish that the vulnerability is fixed. The review needs an affected asset, an authorized test, a change owner and evidence that the relevant security condition holds after deployment. Apply the same standard to human-authored changes.</p>
 
-<h2>What problem this solves</h2>
-
-<p>Coding agents can increase the rate of code changes beyond a team's review capacity. Unsafe patterns may slip through when review capacity does not scale with that rate. Typical risks include hardcoded secrets, vulnerable dependencies, and missing input validation.</p>
-
-<h2 id="cyber-tempo">Cyber tempo: when security cannot keep up</h2>
-
-<p>Cyber tempo is the pace at which a team can turn a security signal into a verified reduction in risk. AI-assisted development can increase the number of changes that require review. AI-assisted discovery and additional scanners can also produce more findings. Neither means that the team can investigate, fix, deploy, and verify issues at the same rate.</p>
-
-<p>OpenAI's <a href="https://openai.com/index/safety-overview-gpt-6-astra/">GPT-6 Astra safety overview (3 September 2026)</a> reports a Critical cybersecurity capability designation under its Preparedness Framework and stronger deployment safeguards. This is an assessment of model capability, not a rating of a customer's applications. A provider's safeguards do not replace the customer's own authorization, testing, and change controls.</p>
-
-<h3>Find the bottleneck before choosing a tool</h3>
-
-<ul>
-  <li><strong>Discover:</strong> collect scanner findings, dependency advisories, code review results, and authorized security reports.</li>
-  <li><strong>Triage:</strong> remove duplicates, validate applicability and reachability, and identify the affected asset and its owner. AI can help prepare this evidence; it cannot establish the facts merely by producing a confident explanation.</li>
-  <li><strong>Prioritize:</strong> combine technical severity with exploitation evidence, exposure, business impact, and available controls. CVSS describes severity; <a href="https://www.first.org/epss/faq.html">FIRST EPSS</a> estimates exploitation probability over the next 30 days for disclosed vulnerabilities. Neither alone establishes local business risk.</li>
-  <li><strong>Remediate:</strong> prepare a small patch or compensating control, with a responsible engineering owner and a reviewable change.</li>
-  <li><strong>Verify and close:</strong> require approved changes, appropriate tests, deployment evidence for the affected environment, and a recheck of the original security condition. Record residual risk, exceptions, owners, and expiry dates separately from fixed issues.</li>
-</ul>
-
-<p>Each stage needs an explicit owner. A growing scanner backlog suggests a capacity mismatch; repeated false positives suggest a triage problem; accepted patches waiting for release suggest a delivery bottleneck. Better discovery alone does not solve the last two problems.</p>
-
-<h3>Measure the flow, not the number of AI findings</h3>
-
-<p>Consider a simplified, fictional weekly queue. A team starts with 120 confirmed open issues. It receives 80 newly confirmed issues and verifies 50 fixes. With no reopened issues or other exits, it ends the week with 150 open issues. Doubling discovery without improving remediation or verification would increase the queue further. Raw scanner alerts should not be counted as confirmed issues.</p>
-
-<ul>
-  <li><strong>Backlog:</strong> track confirmed open issues by risk and age, including reopened issues; report accepted risks separately.</li>
-  <li><strong>Time to triage:</strong> measure elapsed time from finding intake to a supported disposition. Report the median and 90th percentile, not just the average.</li>
-  <li><strong>Time to verified remediation:</strong> measure from confirmation to evidence of a deployed fix; show unresolved issue age as well to avoid looking only at successful closures.</li>
-  <li><strong>Verified throughput:</strong> compare newly confirmed issues and verified fixes per week, using consistent severity groups and counting rules.</li>
-  <li><strong>Quality guardrails:</strong> monitor incorrectly dismissed findings, reopened fixes, missing evidence, and unauthorized actions. Sample dismissed findings and recheck fixes independently.</li>
-</ul>
-
-<p>Start with a baseline and a limited read-only pilot. Compare equivalent repositories, risk categories, and time windows. If triage gets faster but time to verified remediation does not improve, investigate the downstream constraint before expanding the pilot.</p>
-
-<h3>Enterprise example: SAP integration</h3>
-
-<p>Suppose a scanner flags a missing authorization check in a custom API that updates business partner data in an SAP landscape. This is an illustrative case, not a claim about standard SAP behavior or a real customer incident.</p>
-
-<p>An AI assistant may collect the finding, identify relevant code, and draft a patch in an isolated development environment. The integration owner checks the caller identity and intended permissions; the security reviewer confirms the authorization design. In an authorized test environment, verify that an allowed caller can make the intended change, a disallowed caller is rejected without a state change, and existing integration flows still work. Only the normal change approval and transport or deployment process may release the fix. Close the issue after evidence confirms the corrected behavior in the target scope.</p>
-
-<p>Do not give a security agent unrestricted production credentials, access to real business partner records, or authority to suppress a finding or approve its own fix. For runtime agent controls, see <a href="/labs/ai-ready/security-governance/">Security and Governance</a>. For secure development practices across the lifecycle, see <a href="https://csrc.nist.gov/pubs/sp/800/218/final">NIST SP 800-218, Secure Software Development Framework v1.1 (February 2022)</a>.</p>
-
-<h3>Design question for a security workshop</h3>
-
-<p>A customer says developers now deliver twice as many changes, but the security team cannot reduce its backlog. What evidence would tell you whether to invest in automated triage, engineering capacity, or faster release verification? Ask for arrival and closure rates, age by risk, ownership, and waiting time at each stage before recommending an AI tool.</p>
-
-<p>The goal is not more alerts or more AI-generated patches. It is a shorter, evidence-backed path from finding to verified fix, without weakening the controls that protect the business.</p>
-
-<h2>When to use it</h2>
-
-<ul>
-  <li>You are merging code authored or edited by an AI agent.</li>
-  <li>You want to prevent secrets and credentials from entering version control.</li>
-  <li>You need to check dependency changes for known vulnerabilities.</li>
-  <li>You are using MCP tools or external context that could carry prompt-injection payloads.</li>
-</ul>
-
-<h2>When not to rely on it alone</h2>
-
-<ul>
-  <li>Security tools find patterns, not intent. A tool may miss a novel vulnerability.</li>
-  <li>AI-generated fixes can be shallow. A suggested fix may silence a scanner without removing the root cause.</li>
-  <li>Static analysis cannot verify runtime behavior, business-logic authorization, or architecture correctness.</li>
-</ul>
-
-<h2>Key risk areas</h2>
-
-<h3>1. Secrets leakage</h3>
-
-<p>Generated code often contains placeholder credentials or connection strings that look like examples but may be real enough to leak. Secret scanning and pre-commit hooks catch what manual review misses.</p>
-
-<h3>2. Dependency and supply-chain risks</h3>
-
-<p>Agents add dependencies to solve problems quickly. Those dependencies may be outdated, unmaintained, or malicious. Every new package needs a justification and a software-composition scan.</p>
-
-<h3>3. Unsafe generated patterns</h3>
-
-<p>SQL injection, cross-site scripting, path traversal, unsafe deserialization, and missing input validation appear in generated code just as they do in junior code. Static analysis helps, but it does not catch business-logic flaws.</p>
-
-<h3>4. Prompt injection through context</h3>
-
-<p>External documentation, MCP resources, and fetched web pages can carry embedded instructions. Treat any content the agent did not originate as untrusted, especially when it reaches write-capable tools.</p>
-
-<h2>Security tools</h2>
-
-<table>
-  <thead>
-    <tr><th>Tool / capability</th><th>Use</th><th>Limitation</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Secret scanning (GitHub, GitLab, TruffleHog, etc.)</td><td>Detect committed credentials and tokens</td><td>Cannot prevent all leaks; must be paired with pre-commit hooks</td></tr>
-    <tr><td>CodeQL / SAST</td><td>Static analysis for common vulnerability classes</td><td>Rule-based; may miss novel or business-logic flaws</td></tr>
-    <tr><td>Copilot Autofix</td><td>AI-generated suggestions for CodeQL alerts</td><td>Requires review; fixes can be shallow</td></tr>
-    <tr><td>Dependency review / SCA</td><td>Scan dependencies for known CVEs</td><td>Known-vulnerability coverage only</td></tr>
-    <tr><td>MCP security boundaries</td><td>Limit what tools an agent can invoke</td><td>Requires explicit configuration and audit</td></tr>
-  </tbody>
-</table>
-
-<h2>Safe workflow pattern</h2>
-
+<h2>From alert to verified fix</h2>
 <ol>
-  <li><strong>Scan before commit.</strong> Run secret scanning and linting locally.</li>
-  <li><strong>Review every diff.</strong> Inspect AI-generated changes for unsafe patterns and new dependencies.</li>
-  <li><strong>Run static analysis in CI.</strong> Block merge on high-severity SAST findings.</li>
-  <li><strong>Review dependency changes.</strong> Every new package must have a justification and a security check.</li>
-  <li><strong>Validate fixes.</strong> If an AI tool suggests a security fix, confirm it removes the root cause and does not break tests.</li>
-  <li><strong>Maintain audit logs.</strong> Record which agent or tool made changes and what checks passed.</li>
+  <li><strong>Identify and triage.</strong> Deduplicate alerts; establish the affected version, reachable path, owner and whether the finding applies. Record uncertainty rather than closing an unfamiliar alert by assumption.</li>
+  <li><strong>Prioritize in context.</strong> Consider exposure, business impact, known exploitation and available controls. CVSS describes severity. FIRST's EPSS estimates the likelihood that exploitation activity for a published vulnerability will be observed in the next 30 days; it is not the probability that this particular organization will be breached.</li>
+  <li><strong>Prepare a reviewable change.</strong> Restrict the assistant to the authorized repository and data. Inspect new dependencies, configuration, tests and unrelated modifications. A proposed patch is not approval to deploy.</li>
+  <li><strong>Test the security property.</strong> Reproduce the issue safely where practical, test an allowed path and a denied path, and check that denial leaves protected state unchanged. Add a regression case that would fail on the vulnerable version when feasible.</li>
+  <li><strong>Release and verify.</strong> Use the service's change process. Check that the intended version reached the affected environment and recheck the original condition. Record residual risk and exceptions separately from fixed issues.</li>
 </ol>
 
-<h2>CI gates for AI-generated PRs</h2>
+<h2>Example: a business-partner API</h2>
+<p>A scanner flags a possible missing authorization check in a fictional custom API that updates business-partner data. An assistant drafts a patch in an isolated development environment. The integration owner identifies the protected operation and permitted callers; a security reviewer checks the intended policy.</p>
+<p>In an authorized test environment, the team tests a permitted caller, a caller without the required access, and a cross-organization request that should be denied. It checks the response and persisted state, not only the HTTP status. A green static-analysis result is useful evidence about that analysis configuration; it is not a complete test of business authorization or every route to the data.</p>
+<p>If the service cannot be tested safely or deployment cannot be confirmed, leave the finding open with an owner and a documented temporary control. This example is illustrative, not a tested SAP vulnerability or claim about standard SAP behavior.</p>
 
+<h2>Use tools for different failure modes</h2>
 <ul>
-  <li>Secret scanning must pass.</li>
-  <li>SAST must not introduce new high-severity findings.</li>
-  <li>Dependency review must pass for any changed lock file.</li>
-  <li>Tests must pass, including new regression tests for security fixes.</li>
-  <li>Human security review for changes to authentication, authorization, or data handling.</li>
+  <li><strong>Secret scanning:</strong> detects some credential patterns, but coverage is incomplete. Treat a real exposed credential as an incident: revoke or rotate it using the provider's process and assess access; removing a line from a commit alone does not neutralize it.</li>
+  <li><strong>Static analysis:</strong> flags patterns it can model. It may miss runtime conditions, business authorization defects or vulnerabilities outside its configured rules.</li>
+  <li><strong>Dependency checks:</strong> identify applicable known advisories, subject to inventory and database coverage. Review why a package is needed and whether the affected code is actually present and exposed.</li>
+  <li><strong>Generated fixes:</strong> are candidate changes. GitHub's Autofix documentation asks reviewers to examine and test suggestions; a tool-specific re-scan does not replace tests of the application and its deployment.</li>
+  <li><strong>Agent tools:</strong> need permissions enforced by the runtime and services. Treat retrieved files, logs and external tool output as untrusted input; an instruction inside a document should not grant new authority.</li>
 </ul>
 
-<h2>Common mistakes</h2>
+<h2>Measure the bottleneck</h2>
+<p>In a fictional week, a team starts with 120 confirmed open issues, confirms 80 new ones and verifies 50 fixes. Assuming no other entries or exits, the queue ends at 150. Scanner alerts are not automatically confirmed issues. Faster discovery can increase the queue when triage, engineering or deployment verification is the limiting stage.</p>
+<p>Track confirmed arrivals, verified fixes, reopened issues and unresolved age by risk over a defined interval. Measure time from intake to supported triage and from confirmation to verified deployment; report the number of cases and the distribution, including the age of items still open. Review samples of dismissals and reopened fixes. A shorter queue or faster average alone does not establish reduced risk if scope, severity or counting rules changed.</p>
 
-<ul>
-  <li>Assuming generated code is safe because a popular tool produced it.</li>
-  <li>Accepting AI-suggested security fixes without reading the diff.</li>
-  <li>Letting agents add dependencies without review.</li>
-  <li>Running agents with full filesystem or cloud access by default.</li>
-</ul>
+<h2>Choose gates for the actual system</h2>
+<p>A reasonable baseline is secret detection, relevant static and dependency checks, tests for changed behavior, and review of the diff. Define which failures block a release, who may grant an exception, its expiry and the follow-up owner. Authentication, authorization and sensitive-data changes deserve an appropriately qualified reviewer and focused negative tests. A gate that is routinely bypassed without ownership is not evidence of control.</p>
+<p>For reviewing test assertions and regression evidence, see <a href="/atlas/ai-tools/ai-assisted-testing-and-quality/">AI-Assisted Testing and Quality</a>. For repository tool permissions see <a href="/atlas/ai-tools/mcp-for-development-workflows/">MCP Permissions for Development Workflows</a>. For agent runtime boundaries see <a href="/labs/ai-ready/security-governance/">Security and Governance</a>; for broader engineering checks see <a href="/labs/ai-ready/evals-reliability/">Evals and Reliability</a>.</p>
 
-<h2>Practical evaluation criteria</h2>
-
-<ul>
-  <li>Are secrets scanners running in pre-commit and CI?</li>
-  <li>Does every new dependency have a recorded justification?</li>
-  <li>Are SAST findings triaged and resolved before merge?</li>
-  <li>Are write-capable MCP tools gated by approval?</li>
-  <li>Is there a documented incident response path for AI-generated security issues?</li>
-</ul>
-
-<p>The strongest signal of a mature workflow is not the number of scanners; it is whether the team reads AI-generated diffs as carefully as human-written ones.</p>
-
-<h2>Related Atlas pages</h2>
-
-<ul>
-  <li><a href="/atlas/ai-tools/ai-code-review-agents/">AI Code Review Agents</a></li>
-  <li><a href="/atlas/ai-tools/ai-assisted-testing-and-quality/">AI-Assisted Testing and Quality</a></li>
-  <li><a href="/atlas/ai-tools/mcp-for-development-workflows/">MCP for Development Workflows</a></li>
-  <li><a href="/atlas/ai-operations/authorization-aware-ai-for-sap/">Authorization-Aware AI for SAP</a></li>
-</ul>
-
-<h2>Related Skill Hub pages</h2>
-
-<ul>
-  <li><a href="/skill-hub/ai-assisted-development/ai-generated-code-review/">AI-Generated Code Review</a></li>
-  <li><a href="/skill-hub/ai-assisted-development/mcp-development-workflow/">MCP Development Workflow</a></li>
-</ul>
-
-<h2>Sources and limitations</h2>
-
-<p>Primary sources: GitHub Advanced Security documentation, CodeQL documentation, GitHub Copilot Autofix documentation, MCP security research and advisories from 2025–2026. Security tooling changes continuously; verify current rule coverage and supported languages on official sites. No automated tool guarantees security.</p>
-
+<h2>Sources and scope</h2>
+<p>Checked 12 December 2026: <a href="https://csrc.nist.gov/pubs/sp/800/218/final">NIST Secure Software Development Framework 1.1</a>; <a href="https://www.first.org/epss/faq.html">FIRST EPSS FAQ</a>; GitHub documentation for <a href="https://docs.github.com/en/code-security/concepts/code-scanning/autofix-for-code-scanning">code-scanning autofix</a> and <a href="https://docs.github.com/en/code-security/concepts/secret-security/secret-scanning">secret scanning</a>. The workflow and fictional examples are independent guidance, not a tool-coverage guarantee or security certification. Product availability, policies and scanner rules can change.</p>
 </div>
 
   <aside class="atlas-meta-panel atlas-record">
@@ -220,7 +96,7 @@ related:
     <dl>
     <div><dt>Domain</dt><dd>AI-assisted development</dd></div>
     <div><dt>Type</dt><dd>operating pattern</dd></div>
-    <div><dt>Last reviewed</dt><dd>2026-06-13</dd></div>
+    <div><dt>Last reviewed</dt><dd>2026-12-12</dd></div>
   </dl>
     </details>
   </aside>
