@@ -3,10 +3,14 @@ layout: course-lesson
 title: "Three Graphs Behind a Dependable Agent"
 description: "Three graphs for predictable agents: execution, context and procedure, with a synthetic SAP exception walkthrough."
 permalink: /labs/ai-ready/video-lessons/graph-engineering-execution-context/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+evidence_review_mode: selective_or_heuristic
+review_method: "Agent page-level editorial review: Review execution/context/procedure semantics and observed versus inferred relationships; graph examples remain illustrative. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
+search_intent: "execution context and procedural graphs for SAP diagnostic agents"
 last_modified_at: 2026-11-11
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
@@ -97,4 +101,4 @@ Related: [Agent Architecture](/labs/ai-ready/agent-architecture/) · [Source tra
 
 **Source boundary:** Graph distinctions and demonstration are drawn from the speaker. The SAP structures and contracts are independent synthetic examples.
 
-*Editorial status: working study material, pending human review; noindex. All SAP scenarios are synthetic.*
+*Agent-reviewed educational interpretation; all SAP scenarios are synthetic. Speaker reports are not independent findings.*
