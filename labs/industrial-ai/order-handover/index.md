@@ -3,10 +3,13 @@ layout: default
 title: "Which order owns the last part?"
 description: "Use an ESP32 observation, two production orders and a signed quality result to decide what a shift supervisor can report."
 permalink: /labs/industrial-ai/order-handover/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+review_method: "Agent editorial review and independent calculation of component demand and all four clock intervals; cited SAP behavior remains subject to release and access checks."
+search_intent: "assign shop floor observations to production orders across shift handover"
 last_modified_at: 2026-12-06
 hide_global_cta: true
 tags: [production-orders, sap-digital-manufacturing, manufacturing]
