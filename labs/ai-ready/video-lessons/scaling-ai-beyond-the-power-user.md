@@ -3,10 +3,14 @@ layout: course-lesson
 title: "One Consultant Gets Faster. Why Does the Team Still Work the Same?"
 description: "Practical AI Engineer lesson on AI adoption, standardized process, organizational outcomes. Source-based insights, SAP decisions and an exercise."
 permalink: /labs/ai-ready/video-lessons/scaling-ai-beyond-the-power-user/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+evidence_review_mode: selective_or_heuristic
+review_method: "Agent page-level editorial review: Review system bottlenecks, shared playbooks and end-to-end value measurement; no productivity guarantee. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
+search_intent: "scale AI adoption from individual consultant to SAP delivery team"
 last_modified_at: 2026-11-11
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
@@ -70,4 +74,4 @@ Related: [Business AI](/labs/business-ai/) · [Decision Design](/ddd/) · [Talk 
 
 **Source boundary:** The organizational thesis is drawn from the talk. Quantified gains are not assumed. SAP scenarios and the experiment are proposals, not reported project results.
 
-*Editorial status: working study material, pending human review; noindex. All SAP scenarios are synthetic.*
+*Agent-reviewed educational interpretation; all SAP scenarios are synthetic. Speaker reports are not independent findings.*
