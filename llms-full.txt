@@ -841,6 +841,11 @@ Home
 
     The companion scenario, Why AI pilots in SAP support fail before they create value, converts these gates into a readiness review.
 
+    Which outage should stop the pilot?
+    Take a migration assistant that compares two authorized records and writes a support note. Turn off the model after the comparison. I still want the discrepancy in the worklist, with the two values and their timestamps. The explanation can wait.
+    Now turn off the target read instead. If the assistant still reports a mismatch, I would stop the pilot. Operations would be sending the migration team a repair request for a fact nobody had established.
+    I would count unsupported repair requests separately from missing explanations. A single availability figure hides the cost of getting those two failures confused. The AI Engineering course provides the offline fixtures. Try the production exercise and decide which failure belongs in each count.
+
     Decision outputs
 
       A ranked task list with baseline, expected mechanism of value, and accountable owner.
@@ -1603,6 +1608,11 @@ Home
     Synthetic example: a custom report has no recorded use in a three-month observation window, but its owner says it supports a year-end reconciliation. That observation alone does not justify retirement. Check the monitoring coverage and the relevant reporting cycle, identify downstream consumers, and ask the owner to confirm whether a standard alternative meets the requirement. Record the decision and evidence before scheduling a change.
     This framework is a decision aid, not an SAP retirement procedure. Tool availability, collected data, dependencies, and change controls vary by landscape and release. Sources checked 17 November 2026.
 
+    Would you retire half an extension?
+    Suppose a sales portal calculates available credit and also keeps the reference used to find an order after a timeout. The project demonstrates that the configured SAP check can replace the calculation. Which part can we switch off?
+    I would retire the calculation once both sales channels pass the same control tests. I would keep the lookup until support can find every order in the agreed recovery window, including those placed before cutover. Removing the table on Friday can make Monday’s retry the most expensive order of the week.
+    Test that decision with the shared credit limit experiment. Then use the extension placement lesson to decide where the remaining lookup belongs. Give the lookup a retirement condition of its own.
+
     Architecture and organisational implications
     An extension decision is not complete until someone owns the capability, the data consequences, the integration consequences, and the run-state support model. A technically clean rebuild on BTP can still make the operating landscape worse if it adds another runtime with no owner, weak monitoring, and unclear retirement rules.
 
@@ -2189,6 +2199,11 @@ HomeKnowledge AtlasData QualitySAP Master Data Quality
   Synthetic example. A buying team needs 80 supplier and purchasing organization pairs this month. Five pairs lack the required extension. The gap is 5 out of 80, or 6.25%. Counting every supplier in the system would hide how often the missing data affects this team. Count each required pair once, even if several purchase orders failed for it.
   When a supplier is present but cannot be used for an order, see supplier data and purchasing organization checks.
   Split those five cases by where the data went missing. For an absent local role or segment, check FLVN01 and purchasing organization data. If the approved extension exists centrally, trace selection for the affected receiver. After the correction, repeat the check on the same 80 pairs and verify that the previously blocked orders can proceed.
+
+  Did the team actually fix all five?
+  Suppose next month’s report is green. The team extended four suppliers. The fifth supplier disappeared from the buying plan. Reporting five corrections would overstate the work. Reporting one remaining blocker could also mislead the buyer if that supplier is no longer needed.
+  I would keep the original 80 pairs and show four repairs plus one approved scope change. For the revised plan, report 79 usable pairs out of 79, assuming nothing else changed. If nobody can explain the removal, leave it open. A filter change should never count as a repair.
+  Use the migration reconciliation exercise to try the reverse problem. One original sales area becomes two. Both new rows exist, yet only one carries the required order block. The expected population has to come from the approved mapping.
 
   A practical rule
   When a master-data incident repeats, stop asking only “which value should we enter?” Ask “why was this invalid state possible, and where should it have been caught?” That is the point where AMS, process design, and data governance meet.

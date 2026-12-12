@@ -238,6 +238,8 @@ verified: true
     <li><a href="/skill-hub/ai-assisted-analysis/business-problem-to-backlog-working-skill/">Business Problem to Backlog</a></li>
   </ol>
 
+  <p>Try the <a href="/labs/ai-ready/engineering-course/">AI Engineering course</a> with one question in mind. A partner is missing from the target report. What would you need to see before asking the migration team to reload it?</p>
+
   <h3>Data Governance / DAMA path</h3>
   <ol>
     <li><a href="/skill-hub/dama-dmbok/data-governance-working-skill/">Data Governance</a></li>
@@ -255,6 +257,8 @@ verified: true
     <li><a href="/skill-hub/architecture/architecture-decision-record-working-skill/">Architecture Decision Record</a></li>
     <li><a href="/skill-hub/architecture/non-functional-requirements-working-skill/">Non-Functional Requirements</a></li>
   </ol>
+
+  <p>Choose a case in <a href="/labs/solution-architecture-bytes/">Solution Architecture Bytes</a> and write the decision before opening the recommendation. I would start with <a href="/labs/solution-architecture-bytes/offline-goods-receipt/">two scanners and one pallet</a>. Change the story to two identical pallets. Does your duplicate rule still work?</p>
 
   <h3>Integration Architect path</h3>
   <ol>
