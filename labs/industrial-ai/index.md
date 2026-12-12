@@ -3,10 +3,13 @@ layout: default
 title: "From Sensor to Enterprise — SAP, ESP32 and the Shop Floor"
 description: "An independent hands-on engineering course connecting physical sensors, manufacturing processes, SAP Digital Manufacturing and industrial AI."
 permalink: /labs/industrial-ai/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+review_method: "Agent editorial review of the curriculum, linked lesson descriptions and explicit planned versus tested boundaries; earlier cited source checks retained, no new hardware or SAP validation."
+search_intent: "industrial IoT SAP manufacturing and ESP32 practical course"
 last_modified_at: 2026-12-06
 hide_global_cta: true
 career_impact: mapped
