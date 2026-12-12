@@ -59,3 +59,7 @@ CI uploads these files in the `search-discoverability-inventory` artifact:
 ## Current priority rule
 
 Prefer source-supported P1 pages with a clear long-tail intent and strong links. Core assessment topics normally come before broad catalog pages: Sales Order, Pricing, ATP/aATP, Shipping, Procurement, EWM, Integration, Inventory Management, Automotive JIT, Production, Quality Management and Transportation Management.
+
+## Public course completeness
+
+All substantive reader-facing lessons, worked examples, case studies, course hubs and curriculum pages in public courses are intended to become indexable. A new or revised course is not publication-complete while its reader-facing pages remain `noindex` without a documented blocker. Review and promote individual pages with the evidence-based workflow above; do not use blanket verification or remove the publication gate. Record remaining blockers by canonical URL and resolve them in the course's editorial backlog. Exclude internal instructions, duplicate routes, private material, raw fixtures, generated files and genuine unfinished drafts from this target. Before closing a course release, compare its source inventory against the rendered robots directives and sitemap, confirm crawlable hub-to-lesson links, and record eligible, blocked and deployed URL counts. Indexability is not a guarantee of external search indexing.
