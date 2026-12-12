@@ -3,10 +3,14 @@ layout: default
 title: "AI Engineering Skills to Practise and Retest"
 description: "An AI Engineer reading pass with hands-on SAP exercises, evidence to keep, and a method for retesting agent skills after a model change."
 permalink: /labs/ai-ready/video-lessons/ai-engineering-skills-refresh/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-12
+evidence_review_mode: selective_or_heuristic
+review_method: "Agent page-level editorial review: Review paired evaluation design, false activation, holdout cases and evidence retention; prior dated source pass retained, timestamps not rechecked. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
+search_intent: "evaluate agent skills with paired task tests after model changes"
 last_modified_at: 2026-11-22
 hide_global_cta: true
 tags: [ai, video-learning, agent-skills, evaluation, sap]
