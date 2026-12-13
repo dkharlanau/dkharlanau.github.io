@@ -9,7 +9,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-12
+last_modified_at: 2026-12-13
 last_reviewed: 2026-12-11
 review_method: "Agent review of dated public search-indexed SAP Community question excerpts, SAP primary documentation and original RFP pages; no implementation verification."
 search_intent: "Real enterprise architecture business requirements and SAP implementation solution options"
@@ -220,6 +220,50 @@ Task 56; patterns P01, P10, P13, P17.
 **Decision and first proof:** Test two child customers with distinct payers against the same parent limit. Capture the credit account, credit segment, risk class, check log and exposure before and after both orders. Test a local limit as well as the common limit. The public question does not establish a root cause. [Credit Limit and account hierarchies](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/a3237928c70b49b9ac35e41a3a4743b2.html) documents the standard design.
 
 [Trace the credit account and test two concurrent orders](/labs/solution-architecture-bytes/credit-capacity/). Task 63; patterns P01, P09, P14, P17.
+
+## Research cycle — 13 December 2026
+
+The SAP questions below were inspected through indexed discussion text; opening the original pages was unavailable. The Keycloak item is a public engineering feature request, not evidence of a paid customer project. IDs 64–71 and BR-018–025 are reserved for earlier unpublished work; they are not counted as entries in the current catalog.
+
+<h3 id="br-026">BR-026 · Enforce a stricter exchange-rate deviation policy</h3>
+
+**Source:** [SAP Community, 31 August 2026](https://community.sap.com/t5/enterprise-resource-planning-q-a/clarification-on-exchange-rate-deviation-tolerance-configuration/qaa-p/14476006/highlight/true). A Public Edition 2608 question asks for a lower tolerance and coverage across posting channels. The mandatory-block interpretation is a design hypothesis, not a confirmed business policy.
+
+**Options:** Verify native company-code settings and severity; investigate released posting validation; use a shared policy/approval service only when multiple ERP systems require it. Unknown: approved rate basis, exceptions, channel coverage and exposed validation inputs.
+
+**Decision and first proof:** A warning is not a posting prohibition. Test 4.99%, 5% and 5.01% in each authorized posting route and check persisted documents, not just messages. [SAP 2608 validation documentation](https://help.sap.com/docs/SAP_S4HANA_CLOUD/0fa84c9d9c634132b7c4abb9ffdd8f06/fed79813a60447669f096d9fb0713e16.html) supports local error checks but does not prove this exact rule is feasible.
+
+[Detailed architecture study — review candidate](/labs/solution-architecture-bytes/exchange-rate-posting-control/). Task 72; patterns P01, P03, P14, P17, P18.
+
+<h3 id="br-027">BR-027 · Avoid a second quality inspection when stock enters EWM</h3>
+
+**Source:** [SAP Community, discussion dated 22 May 2026](https://community.sap.com/t5/supply-chain-management-q-a/how-to-stop-automatic-creation-of-inspection-lot-in-embedded-ewm-for-sloc/qaa-p/14401530/highlight/true). A follow-up clarifies that existing ERP-to-ERP storage location inspections must remain while an ERP-to-EWM transfer should not create an extra lot.
+
+**Options:** Investigate inspection-rule scope, inspection origin/type, stock status and the exact movement path before changing global material settings. If a supported rule cannot distinguish the flows, assess a released extension or change the transfer process. Unknown: release, movement types, reason for existing inspections and quality release obligations.
+
+**Decision and first proof:** Run the same material through external procurement, ERP-to-ERP and ERP-to-EWM movements. Trace inspection lots, stock status and reversal. Do not globally switch off an inspection type to solve a local routing issue. [SAP's EWM/QM integration overview for S/4HANA 2022](https://community.sap.com/t5/supply-chain-management-blog-posts-by-sap/sap-extended-warehouse-management-in-sap-s-4hana-2022-what-s-new/bc-p/13558237/highlight/true) describes scenario-specific capabilities, not a solution to this exact request.
+
+Task 73; patterns P01, P03, P14, P17.
+
+<h3 id="br-028">BR-028 · Bulk payment intake and reversal without reversing the wrong item</h3>
+
+**Source:** [SAP Community, 1 August 2026](https://community.sap.com/t5/enterprise-resource-planning-q-a/functionality-to-upload-vendor-payments-customer-payments-and-reversal-of/qaa-p/14457465). The request asks for high-volume supplier/customer payment uploads and bulk reversal of accounting or clearing documents. No volume or specific payment method is given.
+
+**Options:** Check standard bank statement/payment processing and supported import or mass-action tools first. If they do not cover the actual posting and clearing operations, consider a staged intake using released APIs and per-operation recovery. Unknown: whether files represent bank evidence, proposed payments or accounting entries; reversal scope, bank transmission and authorization requirements.
+
+**Decision and first proof:** Separate a payment instruction, an accounting posting and clearing. Reversing one may not undo the others. Test duplicate input, partial acceptance, a lost response, closed period, previously reversed document and any external bank side effect. Reconcile by document and original operation reference. No API coverage is asserted here.
+
+Task 74; patterns P01, P07, P12, P15, P17, P18.
+
+<h3 id="br-029">BR-029 · Delegate user administration without sharing tenant-wide groups</h3>
+
+**Source:** [Keycloak issue #43507, 15 October 2025](https://github.com/keycloak/keycloak/issues/43507). This public engineering request proposes groups scoped to organizations rather than an entire realm to support delegated administration. The issue is marked closed with milestone 26.6.0; this is not evidence of a particular customer's deployment.
+
+**Options:** Evaluate organization-scoped groups and fine-grained permissions in the target IAM release; use separate realms when tenant isolation requires an independent administration boundary; or use a dedicated entitlement service when application-specific object permissions cannot be expressed through identity groups. Unknown: membership overlap, regulatory isolation, group counts and required revocation latency.
+
+**Decision and first proof:** Group membership is not sufficient proof of authority over a business object. Test two organizations with identically named groups, a multi-organization user, a delegated admin changing membership outside their scope and a revoked entitlement with a previously issued token. Check server-side resource authorization. Validate the [Keycloak release documentation](https://github.com/keycloak/keycloak/blob/main/docs/documentation/release_notes/topics/26_7_0.adoc) against the deployed version rather than assuming the main branch is the installed feature set.
+
+Task 75; patterns P04, P14, P17, P18.
 
 ## Product references for the first checks
 
