@@ -9,9 +9,12 @@ subdomain: Credit control
 concept_type: diagnostic guide
 sap_area: "SAP Credit Management / Sales"
 business_process: Order to cash
-status: needs_verification
-verified: false
-last_reviewed: 2026-06-05
+status: reviewed
+verified: true
+review_method: agent_source_review
+level: 2
+last_reviewed: 2026-12-12
+last_modified_at: 2026-12-12
 author: Dzmitryi Kharlanau
 tags:
   - order-to-cash
@@ -19,11 +22,10 @@ tags:
   - diagnostics
   - credit-management
 related:
-  - /labs/enterprise-context/credit/
   - /atlas/diagnostics/sap-sales-order-block-diagnosis/
   - /atlas/diagnostics/sap-delivery-block-analysis/
-robots: noindex,follow
-sitemap: false
+robots: index,follow
+sitemap: true
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -43,8 +45,8 @@ sitemap: false
   </header>
 
   <div class="note-body">
-    <h2>Find the first wrong input</h2>
-    <p>A credit block is an outcome of a credit check. Diagnose it in the same order as the decision. Confirm the Sales event that triggered the check, the account and credit segment that were evaluated, the credit profile/check rule, the exposure used by the check, and the specific failed step. Only then decide whether the system state is wrong or the business policy has produced a legitimate block.</p>
+    <h2>Understand the credit problem before changing an input</h2>
+    <p>In the SAP Credit Management process described here, a failed check can result in a credit block. Diagnose the decision using the evidence available for that document. Confirm the Sales event that triggered the check, the account and credit segment that were evaluated, the credit profile/check rule, the exposure used by the check, and the specific failed step. Only then decide whether the system state is wrong or the business policy has produced a legitimate block.</p>
 
     <h2>Five diagnostic questions</h2>
     <ol>
@@ -56,10 +58,10 @@ sitemap: false
     </ol>
 
     <h2>Recheck is not release</h2>
-    <p>Use a <strong>recheck</strong> when the underlying state has changed and you want the policy to run again—for example, after exposure falls or master data is corrected. Use <strong>release</strong> when an authorized credit decision accepts the risk and allows processing even though the original block was a valid result. Treating these as the same action hides whether the problem was data, configuration, timing, or an explicit business override.</p>
+    <p>Use a <strong>recheck</strong> when the underlying state has changed and you want the policy to run again—for example, after exposure falls or master data is corrected. A <strong>release</strong> is a separate authorized decision to allow processing; it may involve an approval process and does not by itself establish that the original check was wrong. Treating these as the same action hides whether the problem was data, configuration, timing, or an explicit business override.</p>
 
-    <h2>Changed-case example</h2>
-    <p>An order is blocked today. A customer payment is posted and exposure later falls. The useful next step is to prove that the exposure is now correct and recheck the document. If the check still fails but the credit team chooses to proceed, that is a release decision, not evidence that the original check was defective.</p>
+    <h2>Illustrative changed case</h2>
+    <p>In this synthetic example, an order is blocked today. A customer payment is posted and exposure later falls. The useful next step is to verify the exposure and ask the credit owner whether a recheck is appropriate. If the check still fails but the credit team chooses to proceed, that is a release decision, not evidence that the original check was defective.</p>
 
     <h2>Evidence to keep</h2>
     <ul>
@@ -71,17 +73,18 @@ sitemap: false
       <li>the exact change that should make a recheck produce a different result.</li>
     </ul>
 
-    <h2>Public Edition boundary</h2>
-    <p>For C_S4CS/Public Edition preparation, do not make classic ECC artifacts such as FD32, KNKK, or a credit-control-area checklist the default mental model. This companion follows the current S/4HANA Credit Management concepts used in Public Edition: Business Partner credit data, credit segments, check rules, exposure, and documented credit decisions. Classic or Private Edition details can still matter in a real landscape, but they should be labeled as such.</p>
+    <h2>Product boundary</h2>
+    <p>This companion focuses on SAP S/4HANA Credit Management: Business Partner credit data, credit segments, check rules, exposure, and documented credit decisions. Check events, apps, approval paths and controls depend on the product, release and configuration. Classic ECC terminology and tools require separate validation.</p>
 
     <h2>Sources</h2>
     <ul>
-      <li><a href="https://help.sap.com/docs/s4hana-cloud-best-practices/basic-credit-management-bd6-cz/set-credit-limit?locale=en-US&state=PRODUCTION&version=2608">SAP Help: Basic Credit Management — Set a Credit Limit</a></li>
-      <li><a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/ee9ee0ca4c3942068ea584d2f929b5b1/4d96d58aa6634da68aefe7563190ab3b.html?locale=en-US&state=PRODUCTION&version=2602.00">SAP Help: Manage Documented Credit Decisions successor in Public Edition 2602</a></li>
-      <li><a href="/labs/enterprise-context/credit/">Primary study page: SAP Credit Management — Checks, Exposure and Release</a></li>
+      <li><a href="https://help.sap.com/docs/s4hana-cloud-best-practices/basic-credit-management-bd6-cz/set-credit-limit?locale=en-US&amp;state=PRODUCTION&amp;version=2608">SAP Help: Basic Credit Management — Set a Credit Limit</a></li>
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/ee9ee0ca4c3942068ea584d2f929b5b1/4d96d58aa6634da68aefe7563190ab3b.html?locale=en-US&amp;state=PRODUCTION&amp;version=2602.00">SAP Help: Manage Documented Credit Decisions successor in Public Edition 2602</a></li>
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/918bca53037f408f91a2295d04ac16bc/811174d486d74c709469ef3d36f9b7bb.html">SAP Help: Credit Check</a> — check rules, steps, segment context and the credit log.</li>
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/3cb1182b4a184bdd93f8d62e3f1f0741/a4b5da83b43142fc97adeb4d8a58b062.html">SAP Help: Manage Documented Credit Decisions</a> — distinct recheck, release and reject actions.</li>
+      <li><a href="/labs/enterprise-context/credit/">SAP Credit Management study page</a></li>
     </ul>
 
-    <p class="disclaimer">This is not official SAP documentation and not a replacement for system-specific analysis or an authorized credit decision.</p>
   </div>
 
   <aside class="atlas-meta-panel atlas-record">

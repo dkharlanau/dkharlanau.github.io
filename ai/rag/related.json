@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/rag/related.json",
   "description": "Static related-content graph for reviewed, verified, indexable Atlas pages. Generated from frontmatter 'related' fields for agent navigation and controlled RAG ingestion.",
   "eligibility_policy": "source and target are verified, reviewed, indexable, and sitemap-enabled",
-  "count": 390,
+  "count": 412,
   "broken_link_count": 0,
   "edges": [
     {
@@ -41,6 +41,24 @@
       "target_url": "https://dkharlanau.github.io/atlas/automation/rule-based-automation-vs-ai/",
       "target_title": "Rule-Based Automation vs AI",
       "target_file": "atlas/automation/rule-based-automation-vs-ai.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/ai-operations/ai-agent-for-sap-support/",
+      "source_title": "AI Agent for SAP Support",
+      "source_section": "ai-operations",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "ai-operations",
+        "sap-ams",
+        "operational-memory",
+        "ai-in-business"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/",
+      "target_title": "SAP Sales Order Block Diagnosis",
+      "target_file": "atlas/diagnostics/sap-sales-order-block-diagnosis.md",
       "relation_source": "frontmatter",
       "valid": true
     },
@@ -2086,6 +2104,22 @@
         "order-to-cash",
         "sap-sd"
       ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/",
+      "target_title": "SAP Sales Order Block Diagnosis",
+      "target_file": "atlas/diagnostics/sap-sales-order-block-diagnosis.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/order-to-cash/",
+      "source_title": "SAP Order-to-Cash Process",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "order-to-cash",
+        "sap-sd"
+      ],
       "target_url": "https://dkharlanau.github.io/atlas/concepts/sap-stock-exists-not-promisable/",
       "target_title": "SAP Stock Exists but Is Not Promisable",
       "target_file": "atlas/concepts/sap-stock-exists-not-promisable.md",
@@ -2188,6 +2222,23 @@
         "sap-sd",
         "diagnostics"
       ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/",
+      "target_title": "SAP Sales Order Block Diagnosis",
+      "target_file": "atlas/diagnostics/sap-sales-order-block-diagnosis.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/sap-atp-is-not-inventory/",
+      "source_title": "SAP ATP Is Not Inventory",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "order-to-cash",
+        "sap-sd",
+        "diagnostics"
+      ],
       "target_url": "https://dkharlanau.github.io/atlas/concepts/sap-stock-exists-not-promisable/",
       "target_title": "SAP Stock Exists but Is Not Promisable",
       "target_file": "atlas/concepts/sap-stock-exists-not-promisable.md",
@@ -2245,6 +2296,24 @@
       "target_url": "https://dkharlanau.github.io/atlas/concepts/order-to-cash/",
       "target_title": "SAP Order-to-Cash Process",
       "target_file": "atlas/concepts/order-to-cash.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/sap-stock-exists-not-promisable/",
+      "source_title": "SAP Stock Exists but Is Not Promisable",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "order-to-cash",
+        "sap-sd",
+        "diagnostics",
+        "retail"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/",
+      "target_title": "SAP Sales Order Block Diagnosis",
+      "target_file": "atlas/diagnostics/sap-sales-order-block-diagnosis.md",
       "relation_source": "frontmatter",
       "valid": true
     },
@@ -2911,6 +2980,42 @@
       "valid": true
     },
     {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-billing-block-analysis/",
+      "source_title": "SAP Billing Block Analysis",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "order-to-cash",
+        "sap-sd",
+        "diagnostics",
+        "billing"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/",
+      "target_title": "SAP Sales Order Block Diagnosis",
+      "target_file": "atlas/diagnostics/sap-sales-order-block-diagnosis.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-billing-block-analysis/",
+      "source_title": "SAP Billing Block Analysis",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "order-to-cash",
+        "sap-sd",
+        "diagnostics",
+        "billing"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/order-to-cash/",
+      "target_title": "SAP Order-to-Cash Process",
+      "target_file": "atlas/concepts/order-to-cash.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
       "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/",
       "source_title": "SAP Cloud Integration shows Completed. Where is the document?",
       "source_section": "diagnostics",
@@ -3255,6 +3360,42 @@
       "valid": true
     },
     {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-credit-management-diagnostics/",
+      "source_title": "SAP Credit Management Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "order-to-cash",
+        "sap-sd",
+        "diagnostics",
+        "credit-management"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/",
+      "target_title": "SAP Sales Order Block Diagnosis",
+      "target_file": "atlas/diagnostics/sap-sales-order-block-diagnosis.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-credit-management-diagnostics/",
+      "source_title": "SAP Credit Management Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "order-to-cash",
+        "sap-sd",
+        "diagnostics",
+        "credit-management"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-delivery-block-analysis/",
+      "target_title": "SAP Delivery Block Analysis",
+      "target_file": "atlas/diagnostics/sap-delivery-block-analysis.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
       "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-customer-master-replication-diagnostics/",
       "source_title": "SAP Customer Master Replication Diagnostics",
       "source_section": "diagnostics",
@@ -3431,6 +3572,118 @@
       "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-supplier-master-diagnostics/",
       "target_title": "SAP Supplier Master Diagnostics",
       "target_file": "atlas/diagnostics/sap-supplier-master-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-delivery-block-analysis/",
+      "source_title": "SAP Delivery Block Analysis",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "order-to-cash",
+        "sap-sd",
+        "diagnostics",
+        "delivery"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-incompletion-procedure-diagnostics/",
+      "target_title": "SAP Incompletion Procedure Diagnostics",
+      "target_file": "atlas/diagnostics/sap-incompletion-procedure-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-delivery-block-analysis/",
+      "source_title": "SAP Delivery Block Analysis",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "order-to-cash",
+        "sap-sd",
+        "diagnostics",
+        "delivery"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/",
+      "target_title": "SAP Sales Order Block Diagnosis",
+      "target_file": "atlas/diagnostics/sap-sales-order-block-diagnosis.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-delivery-block-analysis/",
+      "source_title": "SAP Delivery Block Analysis",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "order-to-cash",
+        "sap-sd",
+        "diagnostics",
+        "delivery"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-credit-management-diagnostics/",
+      "target_title": "SAP Credit Management Diagnostics",
+      "target_file": "atlas/diagnostics/sap-credit-management-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-delivery-block-analysis/",
+      "source_title": "SAP Delivery Block Analysis",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "order-to-cash",
+        "sap-sd",
+        "diagnostics",
+        "delivery"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/order-to-cash/",
+      "target_title": "SAP Order-to-Cash Process",
+      "target_file": "atlas/concepts/order-to-cash.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-delivery-processing-diagnostics/",
+      "source_title": "SAP Delivery Processing Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "delivery",
+        "sap-sd",
+        "sap-le",
+        "sap-wm",
+        "diagnostics",
+        "order-to-cash"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-delivery-block-analysis/",
+      "target_title": "SAP Delivery Block Analysis",
+      "target_file": "atlas/diagnostics/sap-delivery-block-analysis.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-delivery-processing-diagnostics/",
+      "source_title": "SAP Delivery Processing Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "delivery",
+        "sap-sd",
+        "sap-le",
+        "sap-wm",
+        "diagnostics",
+        "order-to-cash"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/",
+      "target_title": "SAP Sales Order Block Diagnosis",
+      "target_file": "atlas/diagnostics/sap-sales-order-block-diagnosis.md",
       "relation_source": "frontmatter",
       "valid": true
     },
@@ -3913,6 +4166,42 @@
       "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-background-job-diagnostics/",
       "target_title": "SAP SM37 job status — Ready, Canceled or Finished?",
       "target_file": "atlas/diagnostics/sap-background-job-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-incompletion-procedure-diagnostics/",
+      "source_title": "SAP Incompletion Procedure Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "order-to-cash",
+        "sap-sd",
+        "diagnostics",
+        "master-data"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/",
+      "target_title": "SAP Sales Order Block Diagnosis",
+      "target_file": "atlas/diagnostics/sap-sales-order-block-diagnosis.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-incompletion-procedure-diagnostics/",
+      "source_title": "SAP Incompletion Procedure Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "order-to-cash",
+        "sap-sd",
+        "diagnostics",
+        "master-data"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-delivery-block-analysis/",
+      "target_title": "SAP Delivery Block Analysis",
+      "target_file": "atlas/diagnostics/sap-delivery-block-analysis.md",
       "relation_source": "frontmatter",
       "valid": true
     },
@@ -5941,6 +6230,108 @@
       "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-source-determination-diagnostics/",
       "target_title": "SAP Source Determination Diagnostics",
       "target_file": "atlas/diagnostics/sap-source-determination-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/",
+      "source_title": "SAP Sales Order Block Diagnosis",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "order-to-cash",
+        "sap-sd",
+        "diagnostics"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-delivery-block-analysis/",
+      "target_title": "SAP Delivery Block Analysis",
+      "target_file": "atlas/diagnostics/sap-delivery-block-analysis.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/",
+      "source_title": "SAP Sales Order Block Diagnosis",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "order-to-cash",
+        "sap-sd",
+        "diagnostics"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-billing-block-analysis/",
+      "target_title": "SAP Billing Block Analysis",
+      "target_file": "atlas/diagnostics/sap-billing-block-analysis.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/",
+      "source_title": "SAP Sales Order Block Diagnosis",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "order-to-cash",
+        "sap-sd",
+        "diagnostics"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-credit-management-diagnostics/",
+      "target_title": "SAP Credit Management Diagnostics",
+      "target_file": "atlas/diagnostics/sap-credit-management-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/",
+      "source_title": "SAP Sales Order Block Diagnosis",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "order-to-cash",
+        "sap-sd",
+        "diagnostics"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-incompletion-procedure-diagnostics/",
+      "target_title": "SAP Incompletion Procedure Diagnostics",
+      "target_file": "atlas/diagnostics/sap-incompletion-procedure-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/",
+      "source_title": "SAP Sales Order Block Diagnosis",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "order-to-cash",
+        "sap-sd",
+        "diagnostics"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/order-to-cash/",
+      "target_title": "SAP Order-to-Cash Process",
+      "target_file": "atlas/concepts/order-to-cash.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/",
+      "source_title": "SAP Sales Order Block Diagnosis",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "order-to-cash",
+        "sap-sd",
+        "diagnostics"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/sap-atp-is-not-inventory/",
+      "target_title": "SAP ATP Is Not Inventory",
+      "target_file": "atlas/concepts/sap-atp-is-not-inventory.md",
       "relation_source": "frontmatter",
       "valid": true
     },

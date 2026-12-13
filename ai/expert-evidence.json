@@ -82,11 +82,32 @@
           "url_path": "/atlas/diagnostics/sap-ale-distribution-model-diagnostics/"
         },
         {
+          "title": "SAP Billing Block Analysis",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-billing-block-analysis/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-billing-block-analysis/"
+        },
+        {
           "title": "SAP Cloud Integration shows Completed. Where is the document?",
           "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/",
           "content_type": "atlas",
           "verification_status": "reviewed",
           "url_path": "/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/"
+        },
+        {
+          "title": "SAP Credit Management Diagnostics",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-credit-management-diagnostics/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-credit-management-diagnostics/"
+        },
+        {
+          "title": "SAP Delivery Block Analysis",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-delivery-block-analysis/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-delivery-block-analysis/"
         },
         {
           "title": "SAP IDoc Diagnostics",
@@ -108,6 +129,13 @@
           "content_type": "atlas",
           "verification_status": "reviewed",
           "url_path": "/atlas/diagnostics/sap-inbound-processing-diagnostics/"
+        },
+        {
+          "title": "SAP Incompletion Procedure Diagnostics",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-incompletion-procedure-diagnostics/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-incompletion-procedure-diagnostics/"
         },
         {
           "title": "Which SAP monitor should I open for a missing message?",
@@ -164,6 +192,13 @@
           "content_type": "atlas",
           "verification_status": "reviewed",
           "url_path": "/atlas/diagnostics/sap-rfc-destination-diagnostics/"
+        },
+        {
+          "title": "SAP Sales Order Block Diagnosis",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-sales-order-block-diagnosis/"
         },
         {
           "title": "SRT_MONI or SRT_ELOG? Finding an SAP SOAP failure",

@@ -3,9 +3,9 @@
   "schema_version": "1.0",
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
-    "enabled": 239,
+    "enabled": 244,
     "excluded": 152,
-    "deferred": 650
+    "deferred": 645
   },
   "entries": [
     {
@@ -1452,13 +1452,13 @@
       "source_file": "atlas/diagnostics/sap-billing-block-analysis.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-billing-block-analysis/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
       "title": "SAP Billing Block Analysis",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "expert_domain": "sap-integration",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/diagnostics/sap-bp-email-remark-update-bupa-c-changeaddress.md",
@@ -1584,13 +1584,13 @@
       "source_file": "atlas/diagnostics/sap-credit-management-diagnostics.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-credit-management-diagnostics/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
       "title": "SAP Credit Management Diagnostics",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "expert_domain": "sap-integration",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/diagnostics/sap-customer-master-replication-diagnostics.md",
@@ -1632,13 +1632,13 @@
       "source_file": "atlas/diagnostics/sap-delivery-block-analysis.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-delivery-block-analysis/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
       "title": "SAP Delivery Block Analysis",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "expert_domain": "sap-integration",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/diagnostics/sap-delivery-processing-diagnostics.md",
@@ -1752,13 +1752,13 @@
       "source_file": "atlas/diagnostics/sap-incompletion-procedure-diagnostics.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-incompletion-procedure-diagnostics/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
       "title": "SAP Incompletion Procedure Diagnostics",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "expert_domain": "sap-integration",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/diagnostics/sap-integration-diagnostics-hub.md",
@@ -2280,13 +2280,13 @@
       "source_file": "atlas/diagnostics/sap-sales-order-block-diagnosis.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
       "title": "SAP Sales Order Block Diagnosis",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "expert_domain": "sap-integration",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/diagnostics/sap-schedule-agreement-diagnostics.md",

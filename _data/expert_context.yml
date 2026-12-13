@@ -568,10 +568,10 @@ entries:
     service_url: /atlas/diagnostics/
     evidence_urls:
     - /atlas/concepts/sap-atp-is-not-inventory/
+    - /atlas/diagnostics/sap-sales-order-block-diagnosis/
     - /atlas/concepts/sap-stock-exists-not-promisable/
     - /atlas/diagnostics/sap-idoc-status-diagnostics/
     - /atlas/diagnostics/sap-business-partner-replication-diagnostics/
-    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -614,10 +614,10 @@ entries:
     service_url: /atlas/diagnostics/
     evidence_urls:
     - /atlas/concepts/order-to-cash/
+    - /atlas/diagnostics/sap-sales-order-block-diagnosis/
     - /atlas/concepts/sap-stock-exists-not-promisable/
     - /atlas/ai-operations/ai-ml-sidecars-for-sap/
     - /atlas/ai-operations/practical-ai-ml-for-sap-support/
-    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
@@ -661,9 +661,9 @@ entries:
     evidence_urls:
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/concepts/order-to-cash/
+    - /atlas/diagnostics/sap-sales-order-block-diagnosis/
     - /atlas/concepts/store-receiving-sap-retail/
     - /atlas/diagnostics/sap-account-assignment-diagnostics/
-    - /atlas/diagnostics/sap-batch-determination-diagnostics/
     cta_variant: diagnostic-review
     cta_heading: Related SAP process material
     cta_copy: Related personal-lab material covers SAP SD/MM diagnostics, document
@@ -922,6 +922,29 @@ entries:
     cta_copy: Related personal-lab material covers SAP SD/MM diagnostics, document
       flow, logistics decisions, and practice scenarios.
     placement: layout
+  /atlas/diagnostics/sap-billing-block-analysis/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /atlas/diagnostics/
+    evidence_urls:
+    - /atlas/diagnostics/sap-sales-order-block-diagnosis/
+    - /atlas/concepts/order-to-cash/
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    cta_variant: integration-monitoring
+    cta_heading: Related SAP integration material
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
   /atlas/diagnostics/sap-btp-cloud-integration-diagnostics/:
     enabled: true
     domain: sap-integration
@@ -1037,6 +1060,29 @@ entries:
     cta_copy: Related personal-lab material covers master-data replication, governance,
       ownership, controls, and diagnostic practice.
     placement: layout
+  /atlas/diagnostics/sap-credit-management-diagnostics/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /atlas/diagnostics/
+    evidence_urls:
+    - /atlas/diagnostics/sap-sales-order-block-diagnosis/
+    - /atlas/diagnostics/sap-delivery-block-analysis/
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    cta_variant: integration-monitoring
+    cta_heading: Related SAP integration material
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
   /atlas/diagnostics/sap-customer-master-replication-diagnostics/:
     enabled: true
     domain: sap-master-data
@@ -1083,6 +1129,29 @@ entries:
     cta_copy: Related personal-lab material covers master-data replication, governance,
       ownership, controls, and diagnostic practice.
     placement: layout
+  /atlas/diagnostics/sap-delivery-block-analysis/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /atlas/diagnostics/
+    evidence_urls:
+    - /atlas/diagnostics/sap-incompletion-procedure-diagnostics/
+    - /atlas/diagnostics/sap-sales-order-block-diagnosis/
+    - /atlas/diagnostics/sap-credit-management-diagnostics/
+    - /atlas/concepts/order-to-cash/
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    cta_variant: integration-monitoring
+    cta_heading: Related SAP integration material
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
   /atlas/diagnostics/sap-delivery-processing-diagnostics/:
     enabled: true
     domain: sap-process-operations
@@ -1096,11 +1165,11 @@ entries:
     - cross-team diagnostic delays
     service_url: /atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/
     evidence_urls:
+    - /atlas/diagnostics/sap-delivery-block-analysis/
+    - /atlas/diagnostics/sap-sales-order-block-diagnosis/
     - /atlas/diagnostics/sap-movement-types-diagnostics/
     - /atlas/diagnostics/sap-batch-determination-diagnostics/
     - /atlas/concepts/sap-stock-exists-not-promisable/
-    - /atlas/concepts/store-receiving-sap-retail/
-    - /atlas/diagnostics/sap-account-assignment-diagnostics/
     cta_variant: diagnostic-review
     cta_heading: Related SAP process material
     cta_copy: Related personal-lab material covers SAP SD/MM diagnostics, document
@@ -1243,6 +1312,29 @@ entries:
     cta_heading: Related SAP operations material
     cta_copy: Related personal-lab material covers recurring incidents, ownership,
       diagnostics, operational knowledge, and improvement hypotheses.
+    placement: layout
+  /atlas/diagnostics/sap-incompletion-procedure-diagnostics/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /atlas/diagnostics/
+    evidence_urls:
+    - /atlas/diagnostics/sap-sales-order-block-diagnosis/
+    - /atlas/diagnostics/sap-delivery-block-analysis/
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    cta_variant: integration-monitoring
+    cta_heading: Related SAP integration material
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
     placement: layout
   /atlas/diagnostics/sap-integration-diagnostics-hub/:
     enabled: true
@@ -1841,6 +1933,29 @@ entries:
     cta_heading: Related SAP process material
     cta_copy: Related personal-lab material covers SAP SD/MM diagnostics, document
       flow, logistics decisions, and practice scenarios.
+    placement: layout
+  /atlas/diagnostics/sap-sales-order-block-diagnosis/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /atlas/diagnostics/
+    evidence_urls:
+    - /atlas/diagnostics/sap-delivery-block-analysis/
+    - /atlas/diagnostics/sap-billing-block-analysis/
+    - /atlas/diagnostics/sap-credit-management-diagnostics/
+    - /atlas/diagnostics/sap-incompletion-procedure-diagnostics/
+    - /atlas/concepts/order-to-cash/
+    cta_variant: integration-monitoring
+    cta_heading: Related SAP integration material
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
     placement: layout
   /atlas/diagnostics/sap-schedule-agreement-diagnostics/:
     enabled: true

@@ -2918,10 +2918,10 @@ Related personal-lab material covers integration ownership, incident diagnostics
 Related practice: https://dkharlanau.github.io/atlas/diagnostics/
 Related evidence:
 - https://dkharlanau.github.io/atlas/concepts/sap-atp-is-not-inventory/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/
 - https://dkharlanau.github.io/atlas/concepts/sap-stock-exists-not-promisable/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-idoc-status-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-business-partner-replication-diagnostics/
-- https://dkharlanau.github.io/atlas/ai-operations/ai-ml-sidecars-for-sap/
 
 ==================================================
 
@@ -3299,10 +3299,10 @@ Related personal-lab material covers integration ownership, incident diagnostics
 Related practice: https://dkharlanau.github.io/atlas/diagnostics/
 Related evidence:
 - https://dkharlanau.github.io/atlas/concepts/order-to-cash/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/
 - https://dkharlanau.github.io/atlas/concepts/sap-stock-exists-not-promisable/
 - https://dkharlanau.github.io/atlas/ai-operations/ai-ml-sidecars-for-sap/
 - https://dkharlanau.github.io/atlas/ai-operations/practical-ai-ml-for-sap-support/
-- https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
 
 ==================================================
 
@@ -3556,9 +3556,9 @@ Related practice: https://dkharlanau.github.io/atlas/diagnostics/sap-sd-order-to
 Related evidence:
 - https://dkharlanau.github.io/atlas/concepts/sap-atp-is-not-inventory/
 - https://dkharlanau.github.io/atlas/concepts/order-to-cash/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/
 - https://dkharlanau.github.io/atlas/concepts/store-receiving-sap-retail/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-account-assignment-diagnostics/
-- https://dkharlanau.github.io/atlas/diagnostics/sap-batch-determination-diagnostics/
 
 ==================================================
 
@@ -4988,6 +4988,87 @@ Related evidence:
 
 ==================================================
 
+PAGE: SAP Billing Block Analysis
+URL: https://dkharlanau.github.io/atlas/diagnostics/sap-billing-block-analysis/
+SECTION: diagnostics
+DOMAIN: SAP AMS
+TYPE: diagnostic guide
+SAP AREA: SD billing
+BUSINESS PROCESS: Order to cash
+TAGS: order-to-cash, sap-sd, diagnostics, billing
+REVIEWED: 2026-12-12
+----------------------------------------
+Home
+    Knowledge Atlas
+    Diagnostics
+    SAP Billing Block Analysis
+
+
+
+    Atlas Diagnostic
+    SAP billing block analysis
+    A first-pass structure for understanding why a sales document cannot be billed.
+
+
+
+
+    For a missing customer refund after a return, see returns processing diagnostics.
+    When an expected customer invoice is missing, first identify what should be billed: an order, a delivery or another billing-relevant document. A billing block can be an intentional control. A missing invoice can also have another cause, so capture the document status and processing message before deciding what to change.
+    Find the billing problem and affected reference
+    Follow document flow and check whether the item has already been billed, partially billed or is still awaiting a billing prerequisite. Some processes use order-related billing; do not assume an outbound delivery exists. SAP's Create Billing Documents documentation describes several types of billing reference and partial billing in its cloud app.
+    Inspect the applicable billing block and reason at the relevant document and item level, along with incompletion and other statuses. In the ERP sales-order blocking process SAP documents header and item billing blocks and explains that a delivery blocked through its underlying sales order is excluded from collective billing. Product edition, configuration and processing mode matter.
+    If a billing document already exists but is not posted to Financial Accounting, investigate its posting status and accounting-interface messages rather than treating it as a missing billing document. SAP documents several possible reasons, including a posting block or account-determination error, in Manage Billing Documents.
+    Investigate without bypassing the control
+
+      Record the source document, item, expected billing date and exact error or run log. Check document flow and existing billing documents before retrying.
+      Inspect the reference's billing status and displayed block reason. If the document is absent from a due list, check selection criteria and billing relevance as well as blocks; absence alone does not identify a cause.
+      Establish why the hold exists and which team owns it. Review relevant commercial or operational evidence with that owner. Missing information, credit status and a manually assigned block are distinct issues and can coexist.
+      After the responsible owner approves a release, an authorized user can follow the local process. Retry the appropriate scope and verify the resulting document and remaining open items; investigate unexpected results before repeating the run.
+
+    Where available, a blocked-sales-document worklist can help identify the reason and level. SAP describes an ERP report that includes header- and item-level information; its prerequisites and availability are version-specific.
+    Illustrative case
+    A delivery exists for a synthetic order, but the expected invoice is absent. The analyst finds no invoice in document flow and records a billing hold on the order item. The sales and billing owners confirm whether their review is complete. Following an approved release, the billing team runs the normal process for that item and checks the result and remaining quantities. A hold reason on its own does not prove the owner should release it.
+    Evidence and accounting
+    Keep the reference and item, billing status, block reason, relevant dates, processing message, owner and decision together. Delayed billing may affect invoicing and collection. Revenue recognition depends on the contract and accounting policy, so ask the accounting owner rather than deriving it from the presence of a block.
+    For the earlier decision between a missing delivery and a missing invoice, see the delivery and billing scenario. For order-level holds, see sales order block diagnosis.
+    Review limits
+    This guide uses the linked SAP documentation and a synthetic example. No SAP system was tested; screens, permissions and behavior depend on the edition, release and configuration.
+
+
+
+    Article details
+
+      ProcessOrder to cash
+      SAP areaSales billing
+
+
+
+
+
+    Related Atlas Pages
+
+      SAP Sales Order Block Diagnosis
+      SAP Invoice Split Analysis
+      Order to Cash
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP INTEGRATION MATERIAL
+Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.
+Related practice: https://dkharlanau.github.io/atlas/diagnostics/
+Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/
+- https://dkharlanau.github.io/atlas/concepts/order-to-cash/
+- https://dkharlanau.github.io/atlas/ai-operations/ai-ml-sidecars-for-sap/
+- https://dkharlanau.github.io/atlas/ai-operations/practical-ai-ml-for-sap-support/
+- https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+
+==================================================
+
 PAGE: SAP Cloud Integration shows Completed. Where is the document?
 URL: https://dkharlanau.github.io/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/
 SECTION: diagnostics
@@ -5441,6 +5522,105 @@ Related evidence:
 
 ==================================================
 
+PAGE: SAP Credit Management Diagnostics
+URL: https://dkharlanau.github.io/atlas/diagnostics/sap-credit-management-diagnostics/
+SECTION: diagnostics
+DOMAIN: SAP AMS
+TYPE: diagnostic guide
+SAP AREA: SAP Credit Management / Sales
+BUSINESS PROCESS: Order to cash
+TAGS: order-to-cash, sap-sd, diagnostics, credit-management
+REVIEWED: 2026-12-12
+----------------------------------------
+Home
+    Knowledge Atlas
+    Diagnostics
+    SAP Credit Management Diagnostics
+
+
+
+    Atlas Diagnostic
+    SAP credit management diagnostics
+    A focused companion for one question: why did this Sales document fail its credit decision, and what evidence would justify a recheck or release?
+
+
+
+
+    Understand the credit problem before changing an input
+    In the SAP Credit Management process described here, a failed check can result in a credit block. Diagnose the decision using the evidence available for that document. Confirm the Sales event that triggered the check, the account and credit segment that were evaluated, the credit profile/check rule, the exposure used by the check, and the specific failed step. Only then decide whether the system state is wrong or the business policy has produced a legitimate block.
+
+    Five diagnostic questions
+
+      Trigger: should this sales order or delivery be credit checked at this event?
+      Account and segment: is SAP checking the intended payer/credit account and the relevant credit segment?
+      Policy: which risk class, check rule, limit, and check steps are active for that account?
+      Exposure: which open commitments or receivables explain the value seen by the check, and is one amount stale, duplicated, or missing?
+      Decision: did the check create a block that should be rechecked after the underlying state changes, or does an authorized credit decision need to release or reject it?
+
+
+    Recheck is not release
+    Use a recheck when the underlying state has changed and you want the policy to run again—for example, after exposure falls or master data is corrected. A release is a separate authorized decision to allow processing; it may involve an approval process and does not by itself establish that the original check was wrong. Treating these as the same action hides whether the problem was data, configuration, timing, or an explicit business override.
+
+    Illustrative changed case
+    In this synthetic example, an order is blocked today. A customer payment is posted and exposure later falls. The useful next step is to verify the exposure and ask the credit owner whether a recheck is appropriate. If the check still fails but the credit team chooses to proceed, that is a release decision, not evidence that the original check was defective.
+
+    Evidence to keep
+
+      blocked document and the event where the check ran;
+      credit account/payer and credit segment;
+      risk class, check rule, relevant limit, and failed check step;
+      exposure before and after the suspected change;
+      documented credit decision status and any authorized release/reject action;
+      the exact change that should make a recheck produce a different result.
+
+
+    Product boundary
+    This companion focuses on SAP S/4HANA Credit Management: Business Partner credit data, credit segments, check rules, exposure, and documented credit decisions. Check events, apps, approval paths and controls depend on the product, release and configuration. Classic ECC terminology and tools require separate validation.
+
+    Sources
+
+      SAP Help: Basic Credit Management — Set a Credit Limit
+      SAP Help: Manage Documented Credit Decisions successor in Public Edition 2602
+      SAP Help: Credit Check — check rules, steps, segment context and the credit log.
+      SAP Help: Manage Documented Credit Decisions — distinct recheck, release and reject actions.
+      SAP Credit Management study page
+
+
+
+
+
+    Article details
+
+      Primary study pageSAP Credit Management — Checks, Exposure and Release
+      Diagnostic unitDocument event → credit account/segment → policy → exposure → result → decision
+
+
+
+
+
+    Related diagnostics
+
+      Sales Order Block Diagnosis
+      Delivery Block Analysis
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP INTEGRATION MATERIAL
+Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.
+Related practice: https://dkharlanau.github.io/atlas/diagnostics/
+Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-delivery-block-analysis/
+- https://dkharlanau.github.io/atlas/ai-operations/ai-ml-sidecars-for-sap/
+- https://dkharlanau.github.io/atlas/ai-operations/practical-ai-ml-for-sap-support/
+- https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+
+==================================================
+
 PAGE: SAP Customer Master Replication Diagnostics
 URL: https://dkharlanau.github.io/atlas/diagnostics/sap-customer-master-replication-diagnostics/
 SECTION: diagnostics
@@ -5775,6 +5955,85 @@ Related evidence:
 
 ==================================================
 
+PAGE: SAP Delivery Block Analysis
+URL: https://dkharlanau.github.io/atlas/diagnostics/sap-delivery-block-analysis/
+SECTION: diagnostics
+DOMAIN: SAP AMS
+TYPE: diagnostic guide
+SAP AREA: SD delivery
+BUSINESS PROCESS: Order to cash
+TAGS: order-to-cash, sap-sd, diagnostics, delivery
+REVIEWED: 2026-12-12
+----------------------------------------
+Home
+    Knowledge Atlas
+    Diagnostics
+    SAP Delivery Block Analysis
+
+
+
+    Atlas Diagnostic
+    SAP delivery block analysis
+    A first-pass structure for understanding why a sales order cannot create a delivery.
+
+
+
+
+    A sales order can be due for delivery but still fail a delivery-creation run. A delivery block is one possible explanation. Start with the affected order, item and schedule line, and capture the processing message before changing anything.
+    Locate the delivery-block problem
+    Inspect the delivery block at the order header and on the affected schedule line. In SAP's documented ERP 6.0 EHP8 process, a header block is effective for a delivery type when the block is assigned to that delivery type in configuration. A schedule-line block works independently of that assignment. This distinction is from the documented classic ERP process; check your edition and configuration. SAP describes this distinction in its ERP 6.0 EHP8 delivery prerequisites.
+    If the delivery already exists, inspect its own shipping and processing statuses rather than assuming that the order's delivery block explains the later problem. SAP lists delivery, credit and shipping issues separately in its sales order fulfillment analysis.
+    Diagnostic sequence
+
+      Record the order, item, schedule line, expected delivery date and exact message or collective-processing log. Check document flow for an existing or partial delivery.
+      Record the block reason and where it appears. Determine whether it was assigned manually or by a process, and ask its owner what condition must be met for release.
+      Review other prerequisites separately: due dates, confirmed quantity, incompletion and any relevant credit or compliance status. A cleared block does not establish that all other checks have passed.
+      For a header block that does not behave as expected, have an authorized configuration specialist inspect its assignment to the intended delivery type. Do not change configuration merely to force an individual order through.
+      After the responsible owner approves any release and the authorized user acts, retry the affected scope under local procedures. Confirm the delivery, quantity and remaining open items; record any new message.
+
+    Example
+    In a synthetic order, the first item has a delivery while a second item remains open. The processing log identifies a hold on the second item's schedule line. The analyst records the reason and asks the team that owns the hold whether the condition has been met. After an approved release, the team checks the retry result and confirms that no duplicate delivery was created. The example illustrates a decision path; it does not predict a particular system response.
+    Handoff and limitations
+    Share the relevant document and item identifiers, block reason and level, processing message, expected next step, owner and decision. Screens, authorization and behavior vary by release and setup. The diagnostic example is synthetic and has not been tested in an SAP system.
+    For a cross-functional view of delayed fulfillment and invoicing, see the delivery and billing scenario. For missing required fields, use incompletion diagnostics.
+
+
+
+    Article details
+
+      ProcessOrder to cash
+      SAP areaSales delivery
+
+
+
+
+
+    Related Atlas Pages
+
+      SAP Sales Order Block Diagnosis
+      SAP Credit Management Diagnostics
+      SAP Delivery Processing Diagnostics
+      SAP Returns Processing Diagnostics (working draft)
+      Order to Cash
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP INTEGRATION MATERIAL
+Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.
+Related practice: https://dkharlanau.github.io/atlas/diagnostics/
+Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-incompletion-procedure-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-credit-management-diagnostics/
+- https://dkharlanau.github.io/atlas/concepts/order-to-cash/
+- https://dkharlanau.github.io/atlas/ai-operations/ai-ml-sidecars-for-sap/
+
+==================================================
+
 PAGE: SAP Delivery Processing Diagnostics
 URL: https://dkharlanau.github.io/atlas/diagnostics/sap-delivery-processing-diagnostics/
 SECTION: diagnostics
@@ -5802,6 +6061,8 @@ Home
     Start the delivery problem at the last completed step
     A sales order can have a confirmed quantity while the warehouse cannot pick it. A warehouse can also finish picking while goods issue is still open in SAP. These are different failures. Find the last completed business event before choosing a transaction or changing data.
     This guide follows a normal stock sale in SAP S/4HANA: sales order and availability confirmation, outbound delivery, picking and packing where required, post goods issue (PGI), then delivery-related billing. In a typical valuated stock sale, PGI reduces inventory and records the inventory value change and cost of goods sold. In the cited conventional sell-from-stock example, releasing billing to accounting records revenue and customer receivables. Revenue-recognition timing can differ under event-based processes and accounting policy. Some processes, including configured EWM direct billing, allow billing before goods issue; check the actual process design rather than assuming that this sequence is universal.
+
+    When the delivery has not yet been created, start with sales-order block diagnosis or the specific delivery-block check.
 
     Find the owner of the failed step
 
@@ -5873,11 +6134,11 @@ RELATED SAP PROCESS MATERIAL
 Related personal-lab material covers SAP SD/MM diagnostics, document flow, logistics decisions, and practice scenarios.
 Related practice: https://dkharlanau.github.io/atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/
 Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-delivery-block-analysis/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-movement-types-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-batch-determination-diagnostics/
 - https://dkharlanau.github.io/atlas/concepts/sap-stock-exists-not-promisable/
-- https://dkharlanau.github.io/atlas/concepts/store-receiving-sap-retail/
-- https://dkharlanau.github.io/atlas/diagnostics/sap-account-assignment-diagnostics/
 
 ==================================================
 
@@ -6621,6 +6882,100 @@ Related evidence:
 - https://dkharlanau.github.io/atlas/concepts/sap-ams-cost-reduction-framework/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-authorization-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-short-dump-diagnostics/
+
+==================================================
+
+PAGE: SAP Incompletion Procedure Diagnostics
+URL: https://dkharlanau.github.io/atlas/diagnostics/sap-incompletion-procedure-diagnostics/
+SECTION: diagnostics
+DOMAIN: SAP AMS
+TYPE: diagnostic guide
+SAP AREA: Sales document incompleteness
+BUSINESS PROCESS: Order to cash
+TAGS: order-to-cash, sap-sd, diagnostics, master-data
+REVIEWED: 2026-12-12
+----------------------------------------
+Home
+    Knowledge Atlas
+    Diagnostics
+    SAP Incompletion Procedure Diagnostics
+
+
+
+    Atlas Diagnostic
+    SAP incompletion procedure diagnostics
+    A saved sales document can still be incomplete. Trace the missing data, the configured consequence, and the first follow-on step that cannot continue.
+
+
+
+
+    A saved sales document can still be incomplete for a later business step. Start with the missing field and its document level, then determine which configured incompletion status is relevant to the blocked action. An incompletion log identifies a missing requirement; it does not by itself explain why the value was missing.
+    This guide concerns sales-document incompleteness in SAP S/4HANA. The procedure, status consequences, apps and allowed configuration depend on the document, deployment and release. Some missing information can prevent a document from being saved; do not assume every incomplete document can be saved.
+
+    Separate the incompletion problem from its consequence
+    An incompletion procedure groups fields to be checked. A status group associated with a check determines which subsequent activities may be affected. A document can therefore be complete for one purpose and incomplete for another. Identify the actual procedure and configured status in the affected system rather than inferring behavior from a status-group number.
+    Keep adjacent controls separate. A delivery block is an explicit control; partner determination proposes or requires partners; pricing and credit have their own logic. Incompletion can reveal missing data produced by one of those mechanisms, but the missing-field log is not itself proof that the mechanism failed.
+
+    Trace one blocked delivery
+    In this synthetic example, a saved order item has no delivering plant, and its incompletion status prevents the expected delivery step under the configured rules. The example assumes that the order could be saved and that the relevant plant check affects delivery; neither is a universal setting.
+
+      Capture the sales document and item, expected follow-on action, exact message, and the missing field and document level shown in the incompletion evidence. Record whether an explicit delivery block or another status is also present.
+      Ask the sales-process owner which incompletion procedure applies and which status consequence is configured for the field. In the documented SAP model, the check and the consequence are separate configuration decisions.
+      Trace where the correct plant should have come from for this scenario: master data, determination, a reference document, manual entry or an approved extension. Compare a genuinely similar working order before concluding that configuration is wrong.
+      Correct the confirmed source through the authorized process. Recheck incompletion and test the intended next step in an appropriate environment. A clear incompletion log does not prove that availability, shipping, credit or other delivery prerequisites are satisfied.
+
+    Do not enter an arbitrary plant or partner to clear the log. If the configuration itself needs change, assess affected document variants and agree regression tests and rollback with the SD owner.
+
+    Public Edition and classic-system boundary
+    SAP's List Incomplete Sales Documents app can list supported document categories and navigate to the incompletion log in S/4HANA Cloud Public Edition, subject to role and availability. Classic GUI configuration and technical table names are not evidence that the same navigation or database access is provided in Public Edition.
+    For technical investigations in a classic-to-S/4HANA transition, SAP's S/4HANA 1610 simplification documentation describes moving the former VBUK/VBUP status fields to corresponding document tables. Verify the target release and supported interfaces before reusing legacy queries; a compatibility or extraction surface may present data differently from physical storage.
+
+    What belongs in the incident record
+    Keep the document and item, missing field and level, actual log/status, expected follow-on action, relevant configuration context, suspected source of the field, correction and retest result. If the log is clear but delivery still fails, investigate the new first error instead of treating incompletion as the continuing cause.
+
+    Sources and related diagnostics
+
+      SAP Learning: main concepts of incompleteness — Public Edition and differing completion statuses.
+      SAP Help: define incompleteness procedures — a documented configuration example for fields and status groups.
+      SAP Help: List Incomplete Sales Documents — Public Edition app scope and log navigation.
+      SAP S/4HANA 1610 simplification list — the historical SD status-data-model change.
+
+    For another stopping control, see the delivery block analysis. For broader Sales context, use the sales order decision map.
+
+
+
+    Article details
+
+      ProcessOrder to cash
+      SAP areaSales document incompleteness
+
+
+
+
+
+    Related Atlas Pages
+
+      SAP Sales Order Block Diagnosis — broader triage when the first stopping control is not yet known.
+      SAP Delivery Block Analysis — when an explicit delivery block is the evidence.
+      SAP Partner Determination Failures — when missing partner data is the likely source of incompleteness.
+      Sales Order Decision Map — place incompleteness beside item category, schedule line, copy control, and output.
+      Sales Mechanism Library (working draft) — compact mechanism card with configuration surfaces, failure traces, tests, and classic transaction landmarks.
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP INTEGRATION MATERIAL
+Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.
+Related practice: https://dkharlanau.github.io/atlas/diagnostics/
+Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-delivery-block-analysis/
+- https://dkharlanau.github.io/atlas/ai-operations/ai-ml-sidecars-for-sap/
+- https://dkharlanau.github.io/atlas/ai-operations/practical-ai-ml-for-sap-support/
+- https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
 
 ==================================================
 
@@ -9457,6 +9812,132 @@ Related evidence:
 
 ==================================================
 
+PAGE: SAP Sales Order Block Diagnosis
+URL: https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/
+SECTION: diagnostics
+DOMAIN: SAP AMS
+TYPE: diagnostic guide
+SAP AREA: SD sales order processing
+BUSINESS PROCESS: Order to cash
+TAGS: order-to-cash, sap-sd, diagnostics
+REVIEWED: 2026-12-12
+----------------------------------------
+Home
+    Knowledge Atlas
+    Diagnostics
+    SAP Sales Order Block Diagnosis
+
+
+
+    Atlas Diagnostic
+    SAP sales order block diagnosis
+    A sales order can exist and still be unable to move. The useful question is not “why is the order blocked?” but “which control stops the next business step?”
+
+
+
+
+    Start with the next expected step
+    “Blocked order” is a user description, not a diagnosis. Before looking for configuration, define what should happen next. Should the order receive a confirmation, appear in the delivery due list, create a delivery, become billable, or pass a commercial approval?
+    This changes the investigation. A delivery block, a credit decision, missing mandatory data, a rejected item, and a custom workflow can all stop progress, but they are different controls with different owners.
+
+    Separate the main paths
+
+
+        What you seeWhat it usually meansFirst evidence to check
+
+          The order is incompleteRequired business data is missing or inconsistent.Header and item incompletion status, missing fields, partner/material/customer context.
+          Credit status prevents processingA credit or risk control needs a decision or release.Credit status, check result, exposure context, release ownership.
+          Delivery cannot be createdA delivery block, due-date issue, confirmation problem, or delivery-relevant status may stop fulfilment.Header/item block fields, schedule lines, confirmed quantity/date, delivery status.
+          Billing cannot continueA billing block or missing billing relevance may be active.Billing block, document flow, billing status, reference document.
+          The standard statuses look normalThe stop may come from workflow, compliance, enhancement, interface logic, or a business rule outside the obvious SD fields.Messages, change history, workflow/status evidence, enhancement or integration traces used in this landscape.
+
+
+
+
+    A diagnostic sequence that keeps the scope small
+
+      Capture one concrete example. Record order, item, customer, material, sales area, requested date, user message, and the business step that should happen next.
+      Read the document flow and statuses. Find the last successful step. Check header, item, and schedule-line status rather than treating the order as one object.
+      Look for explicit controls. Check incompletion, credit status, delivery or billing blocks, rejection reasons, and relevant approvals.
+      Check the data behind the control. A block can be correct while the data that triggered it is wrong. Customer, material, partner, plant, shipping, pricing, and credit data are common examples.
+      Check what changed. Compare a working order with the failing one and review recent master-data, configuration, workflow, or interface changes.
+      Test the proposed correction against the next step. The incident is not solved because a field changed. It is solved when the expected process can continue and the control still behaves correctly.
+
+
+    What not to do
+    Do not remove a block simply to see whether the order moves. In production, that “test” can create a delivery, invoice, credit exposure, or compliance problem. First identify why the control exists and who owns the release decision.
+    Also avoid using authorization analysis as a generic pre-check. If a user actually receives an authorization failure during an attempted action, tools such as SU53 can help analyse that failed check. They do not explain why a business block was set in the first place.
+
+    Evidence worth putting into the ticket
+
+      Order and item, exact symptom, and the next expected business result.
+      Relevant header, item, and schedule-line statuses.
+      Block or incompletion reason and whether it was set manually or by process logic, where this is known.
+      Customer, material, plant, dates, confirmed quantity, and credit context when relevant.
+      Document flow before and after the stopped point.
+      A comparable working document if one exists.
+      The owner who can approve a release when the block represents a business control.
+
+
+    Illustrative case: an order without a delivery
+    Assume an order item was saved but a delivery run did not create the expected delivery. In this synthetic case, first check the processing message, delivery relevance and the schedule line's date and confirmed quantity. Then check for delivery, credit or incompletion controls. A saved order alone does not tell you which check failed; the comparison is a diagnostic starting point, not a claim about a real incident.
+    If a delivery block is found, capture its reason and level and involve the owner before release. In the SAP ERP process documented for delivery prerequisites, header-block effectiveness depends on its delivery-type assignment, while a schedule-line block is handled differently. The applicable behavior depends on the target release and configuration.
+
+    Sources
+
+      SAP Help: sales order fulfillment monitoring — S/4HANA 2021 issue categories and schedule-line details.
+      SAP Help: prerequisites for processing deliveries — ERP 6.0 EHP8 delivery-block behavior.
+      SAP Help: analyzing authorization checks — scope of the last failed check in SU53.
+
+    Applications, controls and available displays vary by release and deployment. Do not infer local configuration or a real production outcome from the example.
+
+    The practical distinction
+    A good support result is not “block removed.” It is “the blocking control was identified, its trigger was understood, the correct owner accepted the action, and the order reached the expected next step.” That small change in wording prevents a surprising amount of bad troubleshooting.
+
+    Where to continue
+
+      Order to Cash Map for the wider document and control chain.
+      SAP Delivery Block Analysis when delivery creation is the exact stopped step.
+      SAP Billing Block Analysis when billing is the first missing result.
+      SAP Credit Management Diagnostics when the evidence points to credit or risk control.
+
+
+
+
+    Article details
+
+      ProcessOrder to cash
+      SAP areaSales order processing
+
+
+
+
+
+    Related Atlas Pages
+
+      Order to Cash
+      SAP ATP Is Not Inventory
+      SAP AMS consulting
+      SAP Process Audit
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP INTEGRATION MATERIAL
+Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.
+Related practice: https://dkharlanau.github.io/atlas/diagnostics/
+Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-delivery-block-analysis/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-billing-block-analysis/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-credit-management-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-incompletion-procedure-diagnostics/
+- https://dkharlanau.github.io/atlas/concepts/order-to-cash/
+
+==================================================
+
 PAGE: SAP Scheduling Agreement Diagnostics
 URL: https://dkharlanau.github.io/atlas/diagnostics/sap-schedule-agreement-diagnostics/
 SECTION: diagnostics
@@ -11616,4 +12097,4 @@ Home
 
 ==================================================
 
-END OF MANIFEST — 110 verified pages included
+END OF MANIFEST — 115 verified pages included

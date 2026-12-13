@@ -4,8 +4,8 @@
   "generated_at": "2026-12-12T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/atlas/manifest.json",
   "description": "Canonical manifest of reviewed, verified, indexable Atlas articles and their eligible public relationships.",
-  "count": 110,
-  "verified_count": 110,
+  "count": 115,
+  "verified_count": 115,
   "unverified_count": 0,
   "eligibility_policy": "verified=true; status=reviewed; indexable; sitemap-enabled",
   "sections": [
@@ -42,6 +42,7 @@
       "related": [
         "https://dkharlanau.github.io/atlas/concepts/enterprise-ai-around-sap-decision-framework/",
         "https://dkharlanau.github.io/atlas/automation/rule-based-automation-vs-ai/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/",
         "https://dkharlanau.github.io/atlas/ai-operations/practical-ai-ml-for-sap-support/",
         "https://dkharlanau.github.io/atlas/ai-operations/ai-ready-process-documentation/",
         "https://dkharlanau.github.io/atlas/ai-operations/authorization-aware-ai-for-sap/",
@@ -1422,6 +1423,7 @@
       ],
       "related": [
         "https://dkharlanau.github.io/atlas/concepts/sap-atp-is-not-inventory/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/",
         "https://dkharlanau.github.io/atlas/concepts/sap-stock-exists-not-promisable/",
         "https://dkharlanau.github.io/atlas/diagnostics/sap-idoc-status-diagnostics/",
         "https://dkharlanau.github.io/atlas/diagnostics/sap-business-partner-replication-diagnostics/"
@@ -1442,10 +1444,10 @@
         "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/sap-atp-is-not-inventory/",
+          "/atlas/diagnostics/sap-sales-order-block-diagnosis/",
           "/atlas/concepts/sap-stock-exists-not-promisable/",
           "/atlas/diagnostics/sap-idoc-status-diagnostics/",
-          "/atlas/diagnostics/sap-business-partner-replication-diagnostics/",
-          "/atlas/ai-operations/ai-ml-sidecars-for-sap/"
+          "/atlas/diagnostics/sap-business-partner-replication-diagnostics/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -1550,6 +1552,7 @@
       ],
       "related": [
         "https://dkharlanau.github.io/atlas/concepts/order-to-cash/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/",
         "https://dkharlanau.github.io/atlas/concepts/sap-stock-exists-not-promisable/"
       ],
       "expert_context": {
@@ -1568,10 +1571,10 @@
         "service_url": "/atlas/diagnostics/",
         "evidence_urls": [
           "/atlas/concepts/order-to-cash/",
+          "/atlas/diagnostics/sap-sales-order-block-diagnosis/",
           "/atlas/concepts/sap-stock-exists-not-promisable/",
           "/atlas/ai-operations/ai-ml-sidecars-for-sap/",
-          "/atlas/ai-operations/practical-ai-ml-for-sap-support/",
-          "/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/"
+          "/atlas/ai-operations/practical-ai-ml-for-sap-support/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
@@ -1652,6 +1655,7 @@
       "related": [
         "https://dkharlanau.github.io/atlas/concepts/sap-atp-is-not-inventory/",
         "https://dkharlanau.github.io/atlas/concepts/order-to-cash/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/",
         "https://dkharlanau.github.io/atlas/concepts/store-receiving-sap-retail/"
       ],
       "expert_context": {
@@ -1671,9 +1675,9 @@
         "evidence_urls": [
           "/atlas/concepts/sap-atp-is-not-inventory/",
           "/atlas/concepts/order-to-cash/",
+          "/atlas/diagnostics/sap-sales-order-block-diagnosis/",
           "/atlas/concepts/store-receiving-sap-retail/",
-          "/atlas/diagnostics/sap-account-assignment-diagnostics/",
-          "/atlas/diagnostics/sap-batch-determination-diagnostics/"
+          "/atlas/diagnostics/sap-account-assignment-diagnostics/"
         ],
         "cta_variant": "diagnostic-review",
         "cta_heading": "Related SAP process material",
@@ -2308,6 +2312,57 @@
       }
     },
     {
+      "title": "SAP Billing Block Analysis",
+      "description": "A conservative diagnostic frame for billing blocks in SAP sales documents.",
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-billing-block-analysis/",
+      "atlas_section": "diagnostics",
+      "domain": "SAP AMS",
+      "subdomain": "Billing control",
+      "concept_type": "diagnostic guide",
+      "sap_area": "SD billing",
+      "business_process": "Order to cash",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "order-to-cash",
+        "sap-sd",
+        "diagnostics",
+        "billing"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/",
+        "https://dkharlanau.github.io/atlas/concepts/order-to-cash/"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-integration",
+        "expertise": [
+          "SAP integration diagnostics",
+          "AIF and IDoc monitoring",
+          "interface ownership"
+        ],
+        "problems": [
+          "recurring interface failures",
+          "unclear incident ownership",
+          "insufficient operational visibility"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/diagnostics/sap-sales-order-block-diagnosis/",
+          "/atlas/concepts/order-to-cash/",
+          "/atlas/ai-operations/ai-ml-sidecars-for-sap/",
+          "/atlas/ai-operations/practical-ai-ml-for-sap-support/",
+          "/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/"
+        ],
+        "cta_variant": "integration-monitoring",
+        "cta_heading": "Related SAP integration material",
+        "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
+        "placement": "layout"
+      }
+    },
+    {
       "title": "SAP Cloud Integration shows Completed. Where is the document?",
       "description": "Use the message processing log in SAP Cloud Integration to follow one iFlow execution, match the receiver request and check for a missing or duplicate posting.",
       "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/",
@@ -2572,6 +2627,57 @@
       }
     },
     {
+      "title": "SAP Credit Management Diagnostics",
+      "description": "Failure-specific diagnostics for SAP Credit Management blocks: trace the checked account, segment, policy, exposure, failed step, and documented decision.",
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-credit-management-diagnostics/",
+      "atlas_section": "diagnostics",
+      "domain": "SAP AMS",
+      "subdomain": "Credit control",
+      "concept_type": "diagnostic guide",
+      "sap_area": "SAP Credit Management / Sales",
+      "business_process": "Order to cash",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "order-to-cash",
+        "sap-sd",
+        "diagnostics",
+        "credit-management"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-delivery-block-analysis/"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-integration",
+        "expertise": [
+          "SAP integration diagnostics",
+          "AIF and IDoc monitoring",
+          "interface ownership"
+        ],
+        "problems": [
+          "recurring interface failures",
+          "unclear incident ownership",
+          "insufficient operational visibility"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/diagnostics/sap-sales-order-block-diagnosis/",
+          "/atlas/diagnostics/sap-delivery-block-analysis/",
+          "/atlas/ai-operations/ai-ml-sidecars-for-sap/",
+          "/atlas/ai-operations/practical-ai-ml-for-sap-support/",
+          "/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/"
+        ],
+        "cta_variant": "integration-monitoring",
+        "cta_heading": "Related SAP integration material",
+        "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
+        "placement": "layout"
+      }
+    },
+    {
       "title": "SAP Customer Master Replication Diagnostics",
       "description": "A conservative diagnostic frame for customer master replication issues in SAP, covering BP, customer, and partner data flows.",
       "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-customer-master-replication-diagnostics/",
@@ -2680,6 +2786,59 @@
       }
     },
     {
+      "title": "SAP Delivery Block Analysis",
+      "description": "A conservative diagnostic frame for delivery blocks in SAP sales documents.",
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-delivery-block-analysis/",
+      "atlas_section": "diagnostics",
+      "domain": "SAP AMS",
+      "subdomain": "Delivery control",
+      "concept_type": "diagnostic guide",
+      "sap_area": "SD delivery",
+      "business_process": "Order to cash",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "order-to-cash",
+        "sap-sd",
+        "diagnostics",
+        "delivery"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-incompletion-procedure-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-credit-management-diagnostics/",
+        "https://dkharlanau.github.io/atlas/concepts/order-to-cash/"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-integration",
+        "expertise": [
+          "SAP integration diagnostics",
+          "AIF and IDoc monitoring",
+          "interface ownership"
+        ],
+        "problems": [
+          "recurring interface failures",
+          "unclear incident ownership",
+          "insufficient operational visibility"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/diagnostics/sap-incompletion-procedure-diagnostics/",
+          "/atlas/diagnostics/sap-sales-order-block-diagnosis/",
+          "/atlas/diagnostics/sap-credit-management-diagnostics/",
+          "/atlas/concepts/order-to-cash/",
+          "/atlas/ai-operations/ai-ml-sidecars-for-sap/"
+        ],
+        "cta_variant": "integration-monitoring",
+        "cta_heading": "Related SAP integration material",
+        "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
+        "placement": "layout"
+      }
+    },
+    {
       "title": "SAP Delivery Processing Diagnostics",
       "description": "Diagnostic guide for SAP delivery processing failures including picking, packing, warehouse transfer order, and post goods issue blockers.",
       "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-delivery-processing-diagnostics/",
@@ -2702,6 +2861,8 @@
         "order-to-cash"
       ],
       "related": [
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-delivery-block-analysis/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/",
         "https://dkharlanau.github.io/atlas/diagnostics/sap-movement-types-diagnostics/",
         "https://dkharlanau.github.io/atlas/diagnostics/sap-batch-determination-diagnostics/"
       ],
@@ -2720,11 +2881,11 @@
         ],
         "service_url": "/atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/",
         "evidence_urls": [
+          "/atlas/diagnostics/sap-delivery-block-analysis/",
+          "/atlas/diagnostics/sap-sales-order-block-diagnosis/",
           "/atlas/diagnostics/sap-movement-types-diagnostics/",
           "/atlas/diagnostics/sap-batch-determination-diagnostics/",
-          "/atlas/concepts/sap-stock-exists-not-promisable/",
-          "/atlas/concepts/store-receiving-sap-retail/",
-          "/atlas/diagnostics/sap-account-assignment-diagnostics/"
+          "/atlas/concepts/sap-stock-exists-not-promisable/"
         ],
         "cta_variant": "diagnostic-review",
         "cta_heading": "Related SAP process material",
@@ -3049,6 +3210,57 @@
         "cta_variant": "ams-improvement",
         "cta_heading": "Related SAP operations material",
         "cta_copy": "Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.",
+        "placement": "layout"
+      }
+    },
+    {
+      "title": "SAP Incompletion Procedure Diagnostics",
+      "description": "Diagnose incomplete SAP sales documents by tracing the missing field, incompletion procedure, status consequence, and blocked follow-on step.",
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-incompletion-procedure-diagnostics/",
+      "atlas_section": "diagnostics",
+      "domain": "SAP AMS",
+      "subdomain": "Document completeness",
+      "concept_type": "diagnostic guide",
+      "sap_area": "Sales document incompleteness",
+      "business_process": "Order to cash",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "order-to-cash",
+        "sap-sd",
+        "diagnostics",
+        "master-data"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-delivery-block-analysis/"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-integration",
+        "expertise": [
+          "SAP integration diagnostics",
+          "AIF and IDoc monitoring",
+          "interface ownership"
+        ],
+        "problems": [
+          "recurring interface failures",
+          "unclear incident ownership",
+          "insufficient operational visibility"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/diagnostics/sap-sales-order-block-diagnosis/",
+          "/atlas/diagnostics/sap-delivery-block-analysis/",
+          "/atlas/ai-operations/ai-ml-sidecars-for-sap/",
+          "/atlas/ai-operations/practical-ai-ml-for-sap-support/",
+          "/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/"
+        ],
+        "cta_variant": "integration-monitoring",
+        "cta_heading": "Related SAP integration material",
+        "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
     },
@@ -4484,6 +4696,60 @@
         "cta_variant": "diagnostic-review",
         "cta_heading": "Related SAP process material",
         "cta_copy": "Related personal-lab material covers SAP SD/MM diagnostics, document flow, logistics decisions, and practice scenarios.",
+        "placement": "layout"
+      }
+    },
+    {
+      "title": "SAP Sales Order Block Diagnosis",
+      "description": "Diagnose why a sales order cannot reach delivery or billing using status, document flow, and evidence checks.",
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/",
+      "atlas_section": "diagnostics",
+      "domain": "SAP AMS",
+      "subdomain": "Sales order support",
+      "concept_type": "diagnostic guide",
+      "sap_area": "SD sales order processing",
+      "business_process": "Order to cash",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "order-to-cash",
+        "sap-sd",
+        "diagnostics"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-delivery-block-analysis/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-billing-block-analysis/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-credit-management-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-incompletion-procedure-diagnostics/",
+        "https://dkharlanau.github.io/atlas/concepts/order-to-cash/",
+        "https://dkharlanau.github.io/atlas/concepts/sap-atp-is-not-inventory/"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-integration",
+        "expertise": [
+          "SAP integration diagnostics",
+          "AIF and IDoc monitoring",
+          "interface ownership"
+        ],
+        "problems": [
+          "recurring interface failures",
+          "unclear incident ownership",
+          "insufficient operational visibility"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/diagnostics/sap-delivery-block-analysis/",
+          "/atlas/diagnostics/sap-billing-block-analysis/",
+          "/atlas/diagnostics/sap-credit-management-diagnostics/",
+          "/atlas/diagnostics/sap-incompletion-procedure-diagnostics/",
+          "/atlas/concepts/order-to-cash/"
+        ],
+        "cta_variant": "integration-monitoring",
+        "cta_heading": "Related SAP integration material",
+        "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
     },

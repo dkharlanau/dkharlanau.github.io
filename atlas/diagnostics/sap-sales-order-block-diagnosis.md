@@ -2,11 +2,11 @@
 
 layout: default
 title: "SAP Sales Order Block Diagnosis"
-description: "Diagnose why a sales order cannot reach delivery or billing, with evidence checks and a read-only AI triage pilot."
+description: "Diagnose why a sales order cannot reach delivery or billing using status, document flow, and evidence checks."
 search_intent: "Why a sales order does not reach delivery or billing in SAP S/4HANA"
 structured_data:
   type: TechArticle
-last_modified_at: 2026-11-07
+last_modified_at: 2026-12-12
 permalink: /atlas/diagnostics/sap-sales-order-block-diagnosis/
 atlas_section: diagnostics
 domain: SAP AMS
@@ -14,9 +14,11 @@ subdomain: Sales order support
 concept_type: diagnostic guide
 sap_area: "SD sales order processing"
 business_process: Order to cash
-status: needs_verification
-verified: false
-last_reviewed: 2026-05-06
+status: reviewed
+verified: true
+review_method: agent_source_review
+level: 2
+last_reviewed: 2026-12-12
 author: Dzmitryi Kharlanau
 
 tags:
@@ -24,12 +26,16 @@ tags:
   - sap-sd
   - diagnostics
 related:
+  - /atlas/diagnostics/sap-delivery-block-analysis/
+  - /atlas/diagnostics/sap-billing-block-analysis/
+  - /atlas/diagnostics/sap-credit-management-diagnostics/
+  - /atlas/diagnostics/sap-incompletion-procedure-diagnostics/
   - /atlas/concepts/order-to-cash/
   - /atlas/concepts/sap-atp-is-not-inventory/
   - /services/sap-ams-consulting/
   - /atlas/diagnostics/sap-process-audit/
-robots: noindex,follow
-sitemap: false
+robots: index,follow
+sitemap: true
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -92,22 +98,17 @@ sitemap: false
       <li>The owner who can approve a release when the block represents a business control.</li>
     </ul>
 
-    <h2>A useful AI experiment: explain why the order did not move</h2>
-    <p><strong>Simulated case:</strong> a sales order was saved, but no delivery is created. A support assistant should not guess a missing delivery block or remove one. It should first identify the exact missing business step and ask for the evidence that separates three explanations: the schedule line is not due, the item is not delivery-relevant, or an active control prevents processing.</p>
-    <p>A small <strong>read-only evidence record</strong> is enough to test this idea. These are diagnostic labels, not SAP database or API field names:</p>
-    <pre><code class="language-json">{
-  "case": "synthetic-order-01",
-  "next_business_step": "delivery creation",
-  "item_delivery_relevance": "unknown",
-  "schedule_line_due": "unknown",
-  "confirmed_quantity": "unknown",
-  "delivery_block": "unknown",
-  "credit_decision": "unknown",
-  "next_check": "compare schedule line and item control with a working order",
-  "write_allowed": false
-}</code></pre>
-    <p><strong>Test in ten days:</strong> take 20 anonymised historical incidents and record the correct next diagnostic check before using AI. Compare the time to assemble complete evidence, the share of first checks accepted by an SD expert, and unsupported claims or proposed releases. If the source evidence is missing, the assistant must say <em>unknown</em> rather than infer a block from the symptom. The support owner validates the next check; no ERP write-back is part of this pilot.</p>
-    <p><strong>Release boundary:</strong> delivery prerequisites depend on document, item and schedule-line controls, dates, quantities and configuration. For example, a header delivery block may depend on its delivery-type assignment, while a schedule-line block behaves differently. Confirm the applicable design in the target release; see <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/c7894a248ca14f74aca67f97528e5ad7/571bbf53d25ab64ce10000000a174cb4.html">SAP Help: prerequisites for processing deliveries</a> (S/4HANA 2025 FPS01).</p>
+    <h2>Illustrative case: an order without a delivery</h2>
+    <p>Assume an order item was saved but a delivery run did not create the expected delivery. In this synthetic case, first check the processing message, delivery relevance and the schedule line's date and confirmed quantity. Then check for delivery, credit or incompletion controls. A saved order alone does not tell you which check failed; the comparison is a diagnostic starting point, not a claim about a real incident.</p>
+    <p>If a delivery block is found, capture its reason and level and involve the owner before release. In the SAP ERP process documented for delivery prerequisites, header-block effectiveness depends on its delivery-type assignment, while a schedule-line block is handled differently. The applicable behavior depends on the target release and configuration.</p>
+
+    <h2>Sources</h2>
+    <ul>
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/e296651f454c4284ade361292c633d69/da10a6023e7346e782606398e4674350.html?version=2021.000">SAP Help: sales order fulfillment monitoring</a> — S/4HANA 2021 issue categories and schedule-line details.</li>
+      <li><a href="https://help.sap.com/docs/SAP_ERP_SPV/072e1e902dfa4546970c7966a47c42da/571bbf53d25ab64ce10000000a174cb4.html?version=6.18.24">SAP Help: prerequisites for processing deliveries</a> — ERP 6.0 EHP8 delivery-block behavior.</li>
+      <li><a href="https://help.sap.com/docs/ABAP_PLATFORM_NEW/c6e6d078ab99452db94ed7b3b7bbcccf/526716b3439b11d1896f0000e8322d00.html?version=202210.latest">SAP Help: analyzing authorization checks</a> — scope of the last failed check in SU53.</li>
+    </ul>
+    <p>Applications, controls and available displays vary by release and deployment. Do not infer local configuration or a real production outcome from the example.</p>
 
     <h2>The practical distinction</h2>
     <p>A good support result is not “block removed.” It is “the blocking control was identified, its trigger was understood, the correct owner accepted the action, and the order reached the expected next step.” That small change in wording prevents a surprising amount of bad troubleshooting.</p>

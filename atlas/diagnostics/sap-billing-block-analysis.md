@@ -9,9 +9,12 @@ subdomain: Billing control
 concept_type: diagnostic guide
 sap_area: "SD billing"
 business_process: Order to cash
-status: needs_verification
-verified: false
-last_reviewed: 2026-06-05
+status: reviewed
+verified: true
+review_method: agent_source_review
+level: 2
+last_reviewed: 2026-12-12
+last_modified_at: 2026-12-12
 author: Dzmitryi Kharlanau
 
 tags:
@@ -23,8 +26,8 @@ related:
   - /atlas/diagnostics/sap-sales-order-block-diagnosis/
   - /atlas/diagnostics/sap-invoice-split-analysis/
   - /atlas/concepts/order-to-cash/
-robots: noindex,follow
-sitemap: false
+robots: index,follow
+sitemap: true
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -44,66 +47,27 @@ sitemap: false
   </header>
 
   <div class="note-body">
-    <h2>Core idea</h2>
-    <p>A billing block prevents a sales document from being included in billing creation. Unlike a delivery block, which stops goods from leaving the warehouse, a billing block stops the invoice from being generated. The block may be set automatically by the system or manually by a user. The support goal is to identify the block reason, whether it is at order or delivery level, and what must change before billing can proceed.</p>
-
-    <h2>Why it matters</h2>
-    <p>Billing blocks are often discovered late in the process — after delivery and goods issue have already occurred. At this point, the goods have left the warehouse but no invoice exists. This creates revenue recognition delays, cash flow gaps, and customer confusion. Understanding whether the block was intentional or accidental, and whether it applies to the order or the delivery, determines the right resolution path.</p>
-
-    <h2>First split</h2>
-    <ul>
-      <li><strong>Order-level billing block:</strong> the sales order itself is blocked from billing, often due to incomplete data, a pending approval, or a business rule.</li>
-      <li><strong>Delivery-level billing block:</strong> the delivery document is blocked from billing, which may happen independently of the order block.</li>
-      <li><strong>Manual block:</strong> a user has set a block for a specific reason such as a pricing dispute, a pending customer confirmation, or a hold for consolidated invoicing.</li>
-      <li><strong>Automatic block:</strong> the system has set a block based on configuration, such as a document type that defaults to blocked until a specific condition is met.</li>
-      <li><strong>Copy control issue:</strong> when a document is copied from another, billing relevance may not transfer as expected.</li>
-    </ul>
-
-    <h2>Diagnostic questions</h2>
-    <ul>
-      <li>Is the block on the sales order, the delivery, or both?</li>
-      <li>What is the block reason, and is it automatic or manual?</li>
-      <li>If manual — who set it, when, and for what business reason?</li>
-      <li>If automatic — what system condition triggered it?</li>
-      <li>Has the delivery been goods-issued? Billing blocks discovered after goods issue are more urgent.</li>
-      <li>Is the billing block related to a delivery block that was recently removed?</li>
-      <li>Does the user attempting to release the block have the appropriate authorization?</li>
-    </ul>
-
-    <h2>Common failure patterns</h2>
-    <p>A common issue is the billing block that survives delivery creation. An order with a billing block may still create a delivery if the delivery block is not set. The goods ship, and only later does finance discover that no invoice can be created. Another pattern is the manual billing block set for "consolidated invoicing" that is never removed, causing invoices to accumulate unbilled.</p>
-
-    <h2>Support takeaway</h2>
-    <p>Treat billing blocks as financial controls, not administrative obstacles. Before releasing a block, confirm the business reason it was set, whether goods have already shipped, and what the customer expects. A useful billing block ticket should include the order number, delivery number, block reason, block level, goods issue status, and the expected billing date.</p>
-
-    <h2>Boundaries and non-goals</h2>
-    <p>This page is a diagnostic frame, not a billing configuration guide. It does not cover billing type determination, pricing procedure setup, or revenue recognition rules. It does not replace the judgment of finance or accounting teams who own billing policy.</p>
-
-    <p class="disclaimer">This is not official SAP documentation and not a replacement for system-specific analysis.</p>
-
-    <h2>Next diagnostic steps</h2>
-    <ul>
-      <li><a href="/atlas/maps/order-to-cash-map/">Order to Cash Map</a> — use this map to see how billing blocks fit into the end-to-end order-to-cash path.</li>
-      <li><a href="/atlas/diagnostics/sap-sales-order-block-diagnosis/">SAP Sales Order Block Diagnosis</a> — start here if the block is visible on the sales order.</li>
-      <li><a href="/atlas/diagnostics/sap-delivery-block-analysis/">SAP Delivery Block Analysis</a> — go here if the delivery may still be possible while billing is held.</li>
-      <li><a href="/atlas/diagnostics/sap-invoice-split-analysis/">SAP Invoice Split Analysis</a> — check this if billing creates unexpected splits or missing invoices.</li>
-      <li><a href="/atlas/sap/sap-account-determination-diagnostics/">SAP Account Determination Diagnostics</a> — use this when the wrong G/L account appears after billing.</li>
-    </ul>
-
-    <h2>Practical checklist</h2>
-    <div markdown="1">
-- [ ] Collect order, delivery, billing block reason, goods issue status, and expected invoice date. **Synthetic example:** delivery 1234567890, block "Consolidated invoicing".
-
-- [ ] Check VF01/VF02 or the billing document for the block reason at order and delivery level.
-
-- [ ] Confirm whether goods have already shipped; if yes, treat as a finance escalation.
-
-- [ ] Document the business reason for the block and the approver authorized to release.
-
-- [ ] Verify that releasing will not create duplicate invoices or revenue recognition issues.
-
-- [ ] Safety limit: do not release billing blocks for shipped goods without finance approval.
-</div>
+    <p>For a missing customer refund after a return, see <a href="/atlas/diagnostics/sap-returns-processing-diagnostics/">returns processing diagnostics</a>.</p>
+    <p>When an expected customer invoice is missing, first identify what should be billed: an order, a delivery or another billing-relevant document. A billing block can be an intentional control. A missing invoice can also have another cause, so capture the document status and processing message before deciding what to change.</p>
+    <h2>Find the billing problem and affected reference</h2>
+    <p>Follow document flow and check whether the item has already been billed, partially billed or is still awaiting a billing prerequisite. Some processes use order-related billing; do not assume an outbound delivery exists. SAP's <a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/7dc3125477a98c24e10000000a4450e5.html">Create Billing Documents documentation</a> describes several types of billing reference and partial billing in its cloud app.</p>
+    <p>Inspect the applicable billing block and reason at the relevant document and item level, along with incompletion and other statuses. In the <a href="https://help.sap.com/docs/SAP_ERP/78e0627c34ef43879d72718e21ea517b/0865b65334e6b54ce10000000a174cb4.html">ERP sales-order blocking process</a> SAP documents header and item billing blocks and explains that a delivery blocked through its underlying sales order is excluded from collective billing. Product edition, configuration and processing mode matter.</p>
+    <p>If a billing document already exists but is not posted to Financial Accounting, investigate its posting status and accounting-interface messages rather than treating it as a missing billing document. SAP documents several possible reasons, including a posting block or account-determination error, in <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/d2185b549a8c8e4ce10000000a4450e5.html">Manage Billing Documents</a>.</p>
+    <h2>Investigate without bypassing the control</h2>
+    <ol>
+      <li>Record the source document, item, expected billing date and exact error or run log. Check document flow and existing billing documents before retrying.</li>
+      <li>Inspect the reference's billing status and displayed block reason. If the document is absent from a due list, check selection criteria and billing relevance as well as blocks; absence alone does not identify a cause.</li>
+      <li>Establish why the hold exists and which team owns it. Review relevant commercial or operational evidence with that owner. Missing information, credit status and a manually assigned block are distinct issues and can coexist.</li>
+      <li>After the responsible owner approves a release, an authorized user can follow the local process. Retry the appropriate scope and verify the resulting document and remaining open items; investigate unexpected results before repeating the run.</li>
+    </ol>
+    <p>Where available, a blocked-sales-document worklist can help identify the reason and level. SAP describes an <a href="https://help.sap.com/docs/SAP_ERP/04ed152d92884a6da49c778a13aecb21/00a7c6535e601e4be10000000a174cb4.html">ERP report</a> that includes header- and item-level information; its prerequisites and availability are version-specific.</p>
+    <h2>Illustrative case</h2>
+    <p>A delivery exists for a synthetic order, but the expected invoice is absent. The analyst finds no invoice in document flow and records a billing hold on the order item. The sales and billing owners confirm whether their review is complete. Following an approved release, the billing team runs the normal process for that item and checks the result and remaining quantities. A hold reason on its own does not prove the owner should release it.</p>
+    <h2>Evidence and accounting</h2>
+    <p>Keep the reference and item, billing status, block reason, relevant dates, processing message, owner and decision together. Delayed billing may affect invoicing and collection. Revenue recognition depends on the contract and accounting policy, so ask the accounting owner rather than deriving it from the presence of a block.</p>
+    <p>For the earlier decision between a missing delivery and a missing invoice, see the <a href="/scenarios/delivery-billing-block-order-to-cash-delays/">delivery and billing scenario</a>. For order-level holds, see <a href="/atlas/diagnostics/sap-sales-order-block-diagnosis/">sales order block diagnosis</a>.</p>
+    <h2>Review limits</h2>
+    <p>This guide uses the linked SAP documentation and a synthetic example. No SAP system was tested; screens, permissions and behavior depend on the edition, release and configuration.</p>
   </div>
 
   <aside class="atlas-meta-panel atlas-record">
