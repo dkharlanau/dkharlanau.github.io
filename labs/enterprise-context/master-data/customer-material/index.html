@@ -1,622 +1,123 @@
 ---
 layout: default
-title: "SAP Sales Master Data — Customer Material"
-description: "A practical SAP Lead guide to Customer Material in SAP S/4HANA Sales: CMIR keys and fields, F2499, runtime behavior, plant priority, unit conversion, classification, additional customer materials, APIs, migration and diagnostics."
+title: "SAP Customer-Material Info Records: Keys, Plant and Order Diagnosis"
+description: "Diagnose customer product mapping and sales-order values using SAP customer-material records, plant proposal and document evidence."
 permalink: /labs/enterprise-context/master-data/customer-material/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
-last_modified_at: 2026-09-30
+search_intent: "How do customer material records affect sales order mapping and plant determination?"
+status: reviewed
+verified: true
+review_method: agent_editorial_review
+last_reviewed: 2026-12-13
+last_modified_at: 2026-12-13
+robots: index,follow
+sitemap: true
 hide_global_cta: true
 tags:
   - sap-s4hana
   - sap-sd
   - master-data
   - customer-material
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "sap-sales"
+ai_sidecar: "/ai/pages/labs--enterprise-context--master-data--customer-material.json"
+entity_mentions:
+  - "sap-s4hana"
+semantic_links:
+  - type: "used_by"
+    title: "How an SAP sales order is processed"
+    url: "/labs/enterprise-context/sales-order/"
+  - type: "diagnose_with"
+    title: "SAP Partner Determination in Sales"
+    url: "/atlas/sap/sap-partner-determination-failures/"
+  - type: "related_topic"
+    title: "Business Partner in SAP S/4HANA"
+    url: "/labs/enterprise-context/business-partner/"
+  - type: "related_topic"
+    title: "Batch master data in SAP S/4HANA"
+    url: "/labs/enterprise-context/master-data/batch-master/"
+  - type: "related_topic"
+    title: "Availability checks in SAP S/4HANA"
+    url: "/labs/enterprise-context/atp/"
+  - type: "integrates_with"
+    title: "Replicating SAP master data with DRF"
+    url: "/labs/enterprise-context/integrations/drf/"
+# ai-discovery-managed:end
 ---
-
-<nav class="breadcrumbs" aria-label="Breadcrumb">
-  <ol>
-    <li><a href="/">Home</a></li>
-    <li><a href="/labs/">Labs</a></li>
-    <li><a href="/labs/enterprise-context/">SAP Enterprise</a></li>
-    <li><a href="/labs/enterprise-context/master-data/">Master Data</a></li>
-    <li aria-current="page">Customer Material</li>
-  </ol>
-</nav>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol>
+  <li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/enterprise-context/">SAP Enterprise</a></li><li><a href="/labs/enterprise-context/master-data/">Master Data</a></li><li aria-current="page">Customer Material</li>
+</ol></nav>
 
 <div class="research-canvas context-graph">
   <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-
-      <h1>Customer Material</h1>
-      <p>A Customer-Material Info Record (CMIR) stores the relationship between one customer and one internal product in a Sales context. It lets SAP understand the customer's product number and can also hold customer-specific logistics values. The product remains one internal SAP product; the relationship adds the customer-specific view.</p>
-      <a class="research-canvas__button" href="#runtime">Follow the runtime path <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
+      <h1>SAP customer-material records: from customer SKU to order evidence</h1>
+      <p>A customer-material info record (CMIR) associates a customer's product reference and other Sales data with an internal product. It does not create another material. To diagnose an order, establish which relationship and sales context were used, then check the resulting document item.</p>
+      <a class="research-canvas__button" href="#diagnostics">Start with the diagnosis <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
     </div>
-    <details class="research-canvas__signal lab-reference"><summary>Object reference</summary>
-      <div class="research-canvas__signal-line"><strong>MD.SD.CMIR</strong><small>Catalogue ID</small></div>
-      <div class="research-canvas__signal-line"><strong>relationship master data</strong><small>Data class</small></div>
-      <em>Customer + sales organization + distribution channel + internal product/material.</em>
-    </details>
+    <details class="research-canvas__signal lab-reference"><summary>Object reference</summary><div class="research-canvas__signal-line"><strong>MD.SD.CMIR</strong><small>Catalogue ID</small></div><em>Customer, product, sales organization and distribution channel</em></details>
   </header>
 
-  <section class="research-canvas__inventory" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">Mental model</p>
-      <h2>One internal product can have a different commercial identity for each customer.</h2>
-      <p>The CMIR does not create a new product. It translates the customer-product relationship into values that Sales can use during order processing.</p>
-    </header>
-
-    <div class="ecg-decision-columns">
-      <div>
-        <h3>Internal identity</h3>
-        <p>SAP uses the internal product or material number for stock, ATP, MRP, delivery, goods issue and most internal processing.</p>
-      </div>
-      <div>
-        <h3>Customer identity</h3>
-        <p>The customer can call the same product by a different SKU and description. CMIR keeps that mapping close to the Sales process.</p>
-      </div>
-      <div>
-        <h3>Relationship rules</h3>
-        <p>Supported logistics values such as plant, delivery priority, sales unit, tolerances, partial-delivery settings and texts can specialize this customer-product pair.</p>
-      </div>
-    </div>
-
-    <div class="research-canvas__boundary">
-      <span class="material-symbols-outlined" aria-hidden="true">hub</span>
-      <p><strong>Lead rule:</strong> use CMIR when the rule belongs to the customer × product relationship. Do not duplicate the product master only because a customer uses another SKU.</p>
-    </div>
-  </section>
-
   <section class="research-canvas__inventory" id="maintenance" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">Maintenance</p>
-      <h2>Current S/4HANA uses the Manage Customer Materials app; classic GUI transactions still matter in some landscapes.</h2>
-      <p>The exact maintenance UI depends on the S/4HANA deployment and release. Keep the business object separate from the transaction used to maintain it.</p>
-    </header>
-
-    <div class="table-scroll">
-      <table>
-        <thead>
-          <tr>
-            <th>Tool</th>
-            <th>Use</th>
-            <th>Boundary</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><code>F2499</code> Manage Customer Materials</td>
-            <td>Create, copy, change, search and delete Customer Material records; manage drafts and important change history.</td>
-            <td>Current S/4HANA Fiori app. It also supports advanced functions such as additional customer materials, classification and address-dependent shipping when the prerequisites exist.</td>
-          </tr>
-          <tr>
-            <td><code>VD51</code></td>
-            <td>Create customer-material information.</td>
-            <td>Classic GUI / on-premise-oriented knowledge. Check availability in the target deployment.</td>
-          </tr>
-          <tr>
-            <td><code>VD52</code></td>
-            <td>Change customer-material information.</td>
-            <td>Useful in classic and migration validation scenarios where the transaction is available.</td>
-          </tr>
-          <tr>
-            <td><code>VD53</code></td>
-            <td>Display customer-material information.</td>
-            <td>Useful for read-only troubleshooting in classic environments.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <p class="ecg-caption">Do not project classic GUI transactions into SAP S/4HANA Cloud Public Edition without checking the current app and scope. For assessment answers, state the concept first and the maintenance UI second.</p>
-  </section>
-
-  <section class="research-canvas__inventory" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">Key and fields</p>
-      <h2>The key is narrow; the consequences can reach several Sales decisions.</h2>
-      <p>The standard API entity uses customer, sales organization, distribution channel and material as key fields. The record then carries the customer-specific values for that relationship.</p>
-    </header>
-
-    <div class="table-scroll">
-      <table>
-        <thead>
-          <tr>
-            <th>Field or group</th>
-            <th>What it means</th>
-            <th>Why a Lead cares</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Customer</td>
-            <td>The customer to which the relationship applies.</td>
-            <td>A correct material mapping for another customer proves nothing for this order.</td>
-          </tr>
-          <tr>
-            <td>Sales Organization + Distribution Channel</td>
-            <td>The Sales context in which the record is valid.</td>
-            <td>A frequent cause of “CMIR exists but SAP does not use it” is a different sales-area context.</td>
-          </tr>
-          <tr>
-            <td>Internal Material / Product</td>
-            <td>Your company's product identity.</td>
-            <td>This remains the object used by internal logistics.</td>
-          </tr>
-          <tr>
-            <td>Customer Material</td>
-            <td>The product number used by the customer.</td>
-            <td>Important for manual order entry, EDI and external order capture.</td>
-          </tr>
-          <tr>
-            <td>Customer Material Description</td>
-            <td>A customer-specific product description.</td>
-            <td>Can make customer-facing documents easier to reconcile with the customer's own catalogue.</td>
-          </tr>
-          <tr>
-            <td>Plant</td>
-            <td>A customer-product specific delivering plant.</td>
-            <td>It has a higher priority than the ship-to and material-master plant during standard plant proposal.</td>
-          </tr>
-          <tr>
-            <td>Delivery Priority</td>
-            <td>A priority value for this customer-product combination.</td>
-            <td>Do not place a customer-specific rule in the general customer master if it applies to one product only.</td>
-          </tr>
-          <tr>
-            <td>Minimum Delivery Quantity</td>
-            <td>Minimum quantity to be delivered for this relationship.</td>
-            <td>Can explain why an order behaves differently from the same material for another customer.</td>
-          </tr>
-          <tr>
-            <td>Partial Delivery / Maximum Partial Deliveries</td>
-            <td>Controls whether and how the order quantity can be split into partial deliveries.</td>
-            <td>Separate relationship-level agreements from generic customer settings.</td>
-          </tr>
-          <tr>
-            <td>Under- / Overdelivery Tolerance</td>
-            <td>Accepted quantity deviation around the order quantity.</td>
-            <td>Important for delivery completion and quantity-control discussions.</td>
-          </tr>
-          <tr>
-            <td>Sales Unit and Conversion</td>
-            <td>Customer-specific sales unit and conversion factors where supported.</td>
-            <td>Useful when the customer orders the same product in its own commercial packaging unit.</td>
-          </tr>
-          <tr>
-            <td>Item Usage</td>
-            <td>An indicator that can participate in item-category determination.</td>
-            <td>It can change sales-item behavior for one relationship without creating another material.</td>
-          </tr>
-          <tr>
-            <td>Rounding Profile</td>
-            <td>Rules used to round order quantities to deliverable units.</td>
-            <td>Check the complete UoM and product setup before using CMIR to compensate for a weak base design.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    <header><p class="research-canvas__eyebrow">Scope and maintenance</p><h2>Find the relationship for the actual order context.</h2></header>
+    <p>In the documented Customer Material API, the key combines customer, material, sales organization and distribution channel. The record can hold the customer's material number and description, plant, delivery settings, sales unit and conversion values. A record for another customer or sales context is not evidence that the order used this one.</p>
+    <p>SAP documents the <strong>Manage Customer Materials</strong> app, F2499, for creating and maintaining records. Classic environments may also offer VD51, VD52 and VD53. Availability, fields and app capabilities depend on the target deployment and release; check them before designing a procedure.</p>
+    <p>In the documented on-premise app, additional customer materials and classification are supported; address-dependent shipping needs multiple-address handling for business partners. These features do not mean every interface or sales process uses every maintained value.</p>
   </section>
 
   <section class="research-canvas__inventory" id="runtime" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">Runtime path</p>
-      <h2>Translate the customer's SKU first, then prove which customer-specific values reached the order.</h2>
-      <p>Example: the customer sends SKU <code>AX-4711</code>, while SAP internally uses material <code>FG-100045</code>.</p>
-    </header>
-
-    <ol class="ecg-compact-sequence">
-      <li><h3>Resolve the Sales context</h3><p>SAP knows the relevant customer, sales organization and distribution channel for the document.</p></li>
-      <li><h3>Receive the customer product reference</h3><p>The user, EDI message, API or external order channel provides the customer's product number.</p></li>
-      <li><h3>Resolve the relationship</h3><p>The customer-material relationship connects <code>AX-4711</code> with internal product <code>FG-100045</code> in the valid Sales context.</p></li>
-      <li><h3>Use the internal product</h3><p>ATP, inventory, MRP, delivery and accounting-relevant logistics continue with the internal SAP product.</p></li>
-      <li><h3>Copy supported relationship values</h3><p>The sales item can receive customer-specific description, plant, sales unit, tolerances, partial-delivery rules, delivery priority, item usage or texts according to the maintained data and scenario.</p></li>
-      <li><h3>Prove the document result</h3><p>Check what the sales order actually stored. The master record is a possible source; the document result is the evidence for downstream processing.</p></li>
-    </ol>
-
-    <div class="research-canvas__boundary">
-      <span class="material-symbols-outlined" aria-hidden="true">fact_check</span>
-      <p><strong>Diagnostic rule:</strong> when the order is wrong, do not stop at “the CMIR is correct”. Prove the exact key, then inspect the values stored in the order item and the later document flow.</p>
-    </div>
-  </section>
-
-  <section class="research-canvas__inventory" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">Plant determination</p>
-      <h2>CMIR is the most specific standard plant source in the normal Sales sequence.</h2>
-      <p>For standard sales-item plant proposal, SAP documents the priority in this order:</p>
-    </header>
-
-    <ol class="ecg-compact-sequence">
-      <li><h3>Customer Material</h3><p>Use the plant maintained for this customer-product relationship.</p></li>
-      <li><h3>Ship-to Party</h3><p>If CMIR does not provide a plant, use the delivering plant from the ship-to customer master data.</p></li>
-      <li><h3>Material Master</h3><p>If neither relationship nor ship-to data provides a plant, use the delivering plant from the material master.</p></li>
-      <li><h3>Manual or extended logic</h3><p>If the standard proposal does not satisfy the requirement, evaluate manual entry, address-dependent data, sourcing functionality or a justified extension.</p></li>
-    </ol>
-
-    <p class="ecg-caption">This priority explains a common incident: “the material master plant is correct, but the order gets another plant.” The more specific customer-material relationship can intentionally win.</p>
-  </section>
-
-  <section class="research-canvas__inventory" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">Customer-specific units</p>
-      <h2>Use CMIR for a customer-specific commercial unit, not for a broken base-UoM design.</h2>
-      <p>A customer may use a different commercial unit name or conversion for the same physical product. S/4HANA Customer Material can hold sales-unit and conversion information where the scenario supports it.</p>
-    </header>
-
-    <div class="ecg-decision-columns">
-      <div>
-        <h3>Example</h3>
-        <p>SAP manages the product in <code>PC</code>. One customer orders <code>CASE</code>, where one case contains 20 pieces.</p>
-      </div>
-      <div>
-        <h3>Good design</h3>
-        <p>The base and alternative units remain coherent in the product master. CMIR adds the customer-specific commercial view.</p>
-      </div>
-      <div>
-        <h3>Weak design</h3>
-        <p>Using customer-specific conversion to hide inconsistent product units across Sales, warehouse and purchasing.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="research-canvas__inventory" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">Classification</p>
-      <h2>Customer Material can carry default configuration values for configurable products.</h2>
-      <p>SAP supports class type <code>052</code> for Customer-Material Info Record classification. This lets a customer-product relationship hold characteristic values that can be passed to sales-document configuration when the prerequisites and Customizing are in place.</p>
-    </header>
-
-    <ol class="ecg-compact-sequence">
-      <li><h3>Use a configurable product</h3><p>The material must support the relevant configuration process.</p></li>
-      <li><h3>Use class type 052</h3><p>Maintain a class and characteristics that are permitted for Customer-Material Info Record classification.</p></li>
-      <li><h3>Maintain the relationship values</h3><p>Example: one customer always buys the pump with <code>Voltage = 230V</code> and <code>Housing = Stainless Steel</code>.</p></li>
-      <li><h3>Adopt values into the sales item</h3><p>Where configured, the sales document can reuse these characteristic values instead of asking the user to enter the same customer defaults every time.</p></li>
-    </ol>
-
-    <div class="research-canvas__boundary">
-      <span class="material-symbols-outlined" aria-hidden="true">tune</span>
-      <p><strong>Boundary:</strong> CMIR classification provides customer-specific defaults or values. The configurable product model still owns which characteristics and combinations are valid.</p>
-    </div>
-  </section>
-
-  <section class="research-canvas__inventory" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">Modern S/4HANA capabilities</p>
-      <h2>Do not repeat old ECC limitations as universal S/4HANA rules.</h2>
-      <p>The F2499 app contains functions that are easy to miss if the design is based only on the classic KNMT mental model.</p>
-    </header>
-
-    <div class="ecg-decision-columns">
-      <div>
-        <h3>Additional customer materials</h3>
-        <p>F2499 can assign several customer-material identifiers to one product. This helps with customer renumbering, mergers, legacy SKUs, e-commerce identifiers and parallel external systems.</p>
-      </div>
-      <div>
-        <h3>Address-dependent shipping</h3>
-        <p>If multiple address handling for Business Partners is active, the app can link customer addresses to specific delivering plants for each customer material.</p>
-      </div>
-      <div>
-        <h3>Draft and change support</h3>
-        <p>The app supports draft records and exposes important changes, which improves controlled maintenance compared with treating CMIR as a small hidden table.</p>
-      </div>
-    </div>
-
-    <div class="research-canvas__boundary">
-      <span class="material-symbols-outlined" aria-hidden="true">warning</span>
-      <p><strong>Assessment trap:</strong> the classic key of table <code>KNMT</code> is useful technical knowledge, but it is not enough to conclude that modern S/4HANA cannot support several customer identifiers or address-dependent behavior.</p>
-    </div>
-  </section>
-
-  <section class="research-canvas__inventory" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">Boundaries</p>
-      <h2>CMIR, pricing, substitution and sellability solve different problems.</h2>
-      <p>A strong design starts by naming the problem correctly. Similar-looking functions should not be used as substitutes for each other.</p>
-    </header>
-
-    <div class="table-scroll">
-      <table>
-        <thead>
-          <tr>
-            <th>Function</th>
-            <th>Question it answers</th>
-            <th>Example</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Customer Material</td>
-            <td>What does this customer call our product, and what relationship-specific Sales values apply?</td>
-            <td><code>Customer SKU AX-4711 → SAP Material FG-100045</code></td>
-          </tr>
-          <tr>
-            <td>Pricing Condition Record</td>
-            <td>What price, discount, surcharge, freight or tax condition applies?</td>
-            <td>Customer + material determines a negotiated price.</td>
-          </tr>
-          <tr>
-            <td>Material Determination</td>
-            <td>Should the material entered in the sales document be replaced or substituted by another material?</td>
-            <td>Discontinued material is replaced by its successor.</td>
-          </tr>
-          <tr>
-            <td>Listing / Exclusion</td>
-            <td>May this customer order the product at all?</td>
-            <td>A regulated product is excluded for a customer or market.</td>
-          </tr>
-          <tr>
-            <td>Product Master</td>
-            <td>What is the product itself?</td>
-            <td>Base UoM, product group, plant-level and Sales-relevant product settings.</td>
-          </tr>
-          <tr>
-            <td>Customer / Business Partner</td>
-            <td>What applies to this customer generally?</td>
-            <td>Partner roles, shipping data, payment and Sales-area customer settings.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="research-canvas__boundary">
-      <span class="material-symbols-outlined" aria-hidden="true">compare_arrows</span>
-      <p><strong>Memory model:</strong> CMIR translates the customer's language into your product context. Material Determination can change the product. Pricing calculates the commercial amount. Listing and Exclusion control sellability.</p>
-    </div>
-  </section>
-
-  <section class="research-canvas__inventory" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">EDI and integration</p>
-      <h2>CMIR removes customer-specific product translation from every interface.</h2>
-      <p>In B2B integration, the external order often contains the customer's SKU, not your internal material number. A governed Customer Material relationship lets the Sales process own that translation instead of hard-coding mappings in each interface.</p>
-    </header>
-
-    <ul class="ecg-compact-sequence">
-      <li><h3>External order arrives</h3><p>Customer, customer SKU, quantity and unit come from EDI, API, portal or another order-capture channel.</p></li>
-      <li><h3>Resolve the customer product</h3><p>The relationship converts the external customer identifier into the internal SAP product context.</p></li>
-      <li><h3>Create the sales item</h3><p>The internal material drives standard Sales and logistics processing.</p></li>
-      <li><h3>Return the customer's identity where required</h3><p>Confirmations, invoices or other outputs can expose the customer reference when the document and form mapping are designed to do so.</p></li>
-    </ul>
-
-    <div class="research-canvas__boundary">
-      <span class="material-symbols-outlined" aria-hidden="true">integration_instructions</span>
-      <p><strong>Architecture rule:</strong> before building a custom cross-reference table in middleware, check whether Customer Material already owns the business mapping. Keep the mapping close to the business object that consumes it.</p>
-    </div>
-  </section>
-
-  <section class="research-canvas__inventory" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">API and data access</p>
-      <h2>Use released interfaces before designing new direct-table dependencies.</h2>
-      <p>S/4HANA exposes Customer Material through standard API and CDS surfaces. Direct table access can still be useful for diagnosis in permitted environments, but it should not be the default integration design.</p>
-    </header>
-
-    <div class="table-scroll">
-      <table>
-        <thead>
-          <tr>
-            <th>Surface</th>
-            <th>Technical name</th>
-            <th>Use</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>OData API</td>
-            <td><code>API_CUSTOMER_MATERIAL_SRV</code></td>
-            <td>Create, read, update and delete Customer Material data from external applications where the API is available.</td>
-          </tr>
-          <tr>
-            <td>API entity</td>
-            <td><code>A_CustomerMaterial</code></td>
-            <td>Exposes key and business properties such as customer material, description, plant, item usage, delivery priority, UoM and tolerances.</td>
-          </tr>
-          <tr>
-            <td>CDS view</td>
-            <td><code>I_CustomerMaterial_2</code></td>
-            <td>Current Customer Material CDS view for analytical or extension scenarios supported by the target deployment.</td>
-          </tr>
-          <tr>
-            <td>Deprecated CDS</td>
-            <td><code>I_CustomerMaterial</code></td>
-            <td>Do not start new development on a deprecated view when the successor is available.</td>
-          </tr>
-          <tr>
-            <td>Classic table</td>
-            <td><code>KNMT</code></td>
-            <td>Important for technical diagnosis and legacy understanding; do not make it the universal integration contract.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="research-canvas__inventory" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">Migration</p>
-      <h2>Migration scope depends on the migration approach; validate business behavior, not only record counts.</h2>
-      <p>For direct transfer from ERP to SAP S/4HANA, SAP documents the migration object <code>S4_SD_CUSTOMER_MATERIAL</code>. Its scope includes basic data, long texts and classification data, while address-dependent data is documented as out of scope for that direct-transfer object.</p>
-    </header>
-
-    <ul class="ecg-compact-sequence">
-      <li><h3>Migrate prerequisites first</h3><p>Customer, product, class and characteristic dependencies must be available before relationship data can be used consistently.</p></li>
-      <li><h3>Select the migration approach</h3><p>Direct transfer, staging or another project method can expose different object structures and scope. Do not treat one technical alias as universal across releases.</p></li>
-      <li><h3>Load the relationship</h3><p>Move the required basic data, texts and classification according to the selected object and target release.</p></li>
-      <li><h3>Validate in the target system</h3><p>Confirm the customer, product and Sales-area keys and inspect the migrated relationship in the available app or transaction.</p></li>
-      <li><h3>Prove Sales behavior</h3><p>Create a test sales order using the customer SKU. Check material resolution, plant, UoM, tolerances, texts and configuration values that are in project scope.</p></li>
-    </ul>
-
-    <div class="research-canvas__boundary">
-      <span class="material-symbols-outlined" aria-hidden="true">rule</span>
-      <p><strong>Lead acceptance criterion:</strong> “10,000 CMIR rows loaded” is not enough. The migrated data is accepted when the business mapping and dependent Sales behavior work in representative orders.</p>
-    </div>
+    <header><p class="research-canvas__eyebrow">Example</p><h2>Trace a customer reference into one sales item.</h2></header>
+    <p>Suppose a customer sends <code>AX-4711</code> for internal material <code>FG-100045</code>. This is a hypothetical case. First capture the customer, sales organization, distribution channel, entered reference and sales document type. Find the relevant relationship and compare its customer reference with the inbound value. Then inspect the saved item: which internal material, plant, quantity and unit actually appear?</p>
+    <p>Do not assume every channel resolves the reference in the same place. An interface may translate it before the order reaches SAP, and SAP material determination can also replace an entered customer material with an internal material. Check the channel contract, determination records and item evidence before changing a shared mapping.</p>
+    <div class="research-canvas__boundary"><span class="material-symbols-outlined" aria-hidden="true">fact_check</span><p><strong>Evidence boundary:</strong> a correct record is a candidate source, not proof of the value used on a particular order. Document type, configuration, extensions and manual changes can affect the result.</p></div>
   </section>
 
   <section class="research-canvas__inventory" id="diagnostics" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">Diagnostics</p>
-      <h2>Start from the symptom and identify the first wrong layer.</h2>
-      <p>CMIR incidents are often solved quickly when the investigation starts with the exact relationship key and the sales-order result instead of changing generic master data.</p>
-    </header>
+    <header><p class="research-canvas__eyebrow">Diagnosis</p><h2>Separate the record from the value proposed to the order.</h2></header>
+    <div class="table-scroll study-table" tabindex="0" role="region" aria-label="Customer material diagnostic checks"><table>
+      <thead><tr><th>Symptom</th><th>First evidence</th><th>Next boundary</th></tr></thead>
+      <tbody>
+        <tr><td>Customer SKU does not resolve</td><td>Inbound reference, customer and Sales context; matching customer-material record.</td><td>Identify whether the channel, SAP material determination or an extension performs the mapping.</td></tr>
+        <tr><td>Unexpected delivering plant</td><td>Plant on the relationship and the saved item, followed by ship-to and material-master sources.</td><td>Check document changes, address-dependent data or other sourcing logic used in the scenario.</td></tr>
+        <tr><td>Unexpected quantity or unit</td><td>Order quantity and unit, product base and alternative units, and applicable relationship values.</td><td>Check the inbound unit and conversion used for the specific channel and release.</td></tr>
+        <tr><td>Wrong delivery setting</td><td>Compare the relationship's maintained setting with the saved sales item.</td><td>If the item is correct, follow the value into delivery processing rather than changing the record again.</td></tr>
+      </tbody>
+    </table></div>
+    <p>For standard plant proposal, SAP documents the sequence customer-material record, ship-to party, then material master. This is a proposal sequence, not a guarantee that a later document cannot differ. Compare the saved order and its processing context before selecting a correction.</p>
+    <p>For a customer-specific unit, verify the product's base and alternative units as well as the relationship data. SAP's documented best-practice scenario requires the material unit and conversion to be maintained; that example should not be projected unchanged onto every integration or release. See the <a href="/labs/enterprise-context/master-data/units-of-measure/">units-of-measure guide</a> for the broader conversion boundary.</p>
+  </section>
 
-    <div class="table-scroll">
-      <table>
-        <thead>
-          <tr>
-            <th>Symptom</th>
-            <th>First checks</th>
-            <th>Next boundary</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Customer SKU does not resolve</td>
-            <td>Customer, sales organization, distribution channel, internal product, customer-material identifier and record validity.</td>
-            <td>Inbound mapping / material determination / custom logic only after the relationship key is proven.</td>
-          </tr>
-          <tr>
-            <td>Wrong plant in the sales order</td>
-            <td>CMIR plant first, then ship-to plant, then material-master plant. Check address-dependent shipping if used.</td>
-            <td>Sourcing or extension logic if the standard sequence is not the requirement.</td>
-          </tr>
-          <tr>
-            <td>Wrong customer description</td>
-            <td>Customer Material description and what the sales item stored.</td>
-            <td>Output form or interface mapping if the document item is already correct.</td>
-          </tr>
-          <tr>
-            <td>Wrong partial-delivery behavior</td>
-            <td>Relationship-level partial-delivery indicator, maximum partial deliveries and document item values.</td>
-            <td>Customer master, document logic or delivery processing only after the item data is proven.</td>
-          </tr>
-          <tr>
-            <td>Wrong under- / overdelivery behavior</td>
-            <td>CMIR tolerances and the resulting order/delivery item values.</td>
-            <td>Delivery and completion logic.</td>
-          </tr>
-          <tr>
-            <td>Wrong unit conversion</td>
-            <td>Product base/alternative UoM, CMIR sales unit and conversion factors.</td>
-            <td>Interface unit mapping or custom conversion after master data is consistent.</td>
-          </tr>
-          <tr>
-            <td>Wrong configurable-product defaults</td>
-            <td>CMIR class type 052 values and adoption settings, then the sales-item configuration instance.</td>
-            <td>Variant Configuration model if the relationship values were transferred correctly.</td>
-          </tr>
-          <tr>
-            <td>CMIR exists but order ignores it</td>
-            <td>Exact Sales-area key, product/customer pair, document result and target-release behavior. In classic implementations also verify relevant sales-document settings before assuming an ABAP defect.</td>
-            <td>Enhancement or custom processing only after standard determination is excluded.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+  <section class="research-canvas__inventory" data-reveal>
+    <header><p class="research-canvas__eyebrow">Configuration and interfaces</p><h2>Check prerequisites before relying on defaults or APIs.</h2></header>
+    <p>For configurable products, SAP describes class type <code>052</code> customer-material characteristics that can be adopted into a sales item when the documented prerequisites apply. Only characteristics also present in the configurable material's class are adopted. In Advanced Variant Configuration, applicable dependencies and product restrictions take precedence over these defaults. SAP also cautions that changing the customer after adoption does not automatically adopt the new customer's values. Verify the relevant configuration and test the order path.</p>
+    <p>The documented Customer Material A2X service exposes <code>API_CUSTOMER_MATERIAL_SRV</code> and the <code>A_CustomerMaterial</code> entity. SAP's example supports create, read, update and delete; its batch change-set limitation is one customer material per change set. SAP's CDS listing marks <code>I_CustomerMaterial</code> deprecated and lists <code>I_CustomerMaterial_2</code>. Before using either interface, verify its availability and release status for the target edition, version and intended extension scenario.</p>
+    <p>For the documented ERP-to-S/4HANA 2023 direct-transfer migration object, SAP lists basic data, long texts and classification in scope, with address-dependent data outside that object's scope. Other migration approaches and versions can differ. Reconcile migrated keys and test representative orders; a successful row count alone does not establish correct order behavior.</p>
   </section>
 
   <section class="research-canvas__inventory" id="lead-decision" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">Lead decisions</p>
-      <h2>Use the narrowest correct owner for the rule.</h2>
-      <p>CMIR is useful because it limits the blast radius of a customer-specific rule. That benefit disappears when the object becomes a dumping ground for unstable exceptions.</p>
-    </header>
-
-    <div class="ecg-decision-columns">
-      <div>
-        <h3>Use CMIR</h3>
-        <p>The value is stable for the same customer-product relationship and has a clear business owner.</p>
-      </div>
-      <div>
-        <h3>Use customer or product master</h3>
-        <p>The value is generic for the customer or product and should apply across many relationships.</p>
-      </div>
-      <div>
-        <h3>Use runtime logic</h3>
-        <p>The value changes by order, date, stock, route, plant load or another runtime condition that master data should not freeze.</p>
-      </div>
-      <div>
-        <h3>Use an extension</h3>
-        <p>The requirement truly depends on a dimension not represented by the standard object and standard S/4HANA capabilities cannot model it safely.</p>
-      </div>
-    </div>
-
-    <div class="research-canvas__boundary">
-      <span class="material-symbols-outlined" aria-hidden="true">psychology</span>
-      <p><strong>Lead question:</strong> “Should this value still be true for the next order from the same customer for the same product?” If not, master data may be the wrong owner.</p>
-    </div>
-  </section>
-
-  <section class="research-canvas__inventory" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">Assessment traps</p>
-      <h2>Five shortcuts create weak CMIR answers.</h2>
-    </header>
-
-    <div class="ecg-decision-columns">
-      <div>
-        <h3>“CMIR is only customer SKU mapping”</h3>
-        <p>The SKU mapping is central, but the object can also carry customer-product specific logistics values, UoM information, classification and modern Fiori extensions.</p>
-      </div>
-      <div>
-        <h3>“The material master plant always wins”</h3>
-        <p>Standard plant proposal gives Customer Material higher priority than ship-to and material-master sources.</p>
-      </div>
-      <div>
-        <h3>“One internal material can have only one customer identifier”</h3>
-        <p>Modern F2499 supports additional customer materials, so do not generalize an old technical limitation into a current product rule.</p>
-      </div>
-      <div>
-        <h3>“CMIR contains the sales price”</h3>
-        <p>Pricing belongs to condition technique. Relationship master data and commercial price are different responsibilities.</p>
-      </div>
-      <div>
-        <h3>“If CMIR is correct, the incident is solved”</h3>
-        <p>The sales order is the runtime evidence. Always check which value reached the item and which later process consumed it.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="research-canvas__inventory" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">Assessment recall</p>
-      <h2>Customer language → internal product → relationship rules → document evidence.</h2>
-    </header>
-
-    <div class="research-canvas__boundary">
-      <span class="material-symbols-outlined" aria-hidden="true">record_voice_over</span>
-      <p><strong>60-second answer:</strong> A Customer-Material Info Record is Sales master data for the relationship between a customer and an internal product. I mainly use it when the customer has its own SKU or description, but it can also hold relationship-specific values such as plant, delivery priority, sales unit, partial-delivery settings, tolerances, item usage and texts. In standard plant proposal, CMIR is checked before the ship-to customer and the material master. In modern S/4HANA, F2499 also supports additional customer materials, classification and address-dependent shipping. For integration I prefer the released Customer Material API and current CDS view instead of building new direct-table dependencies. For diagnosis I prove the exact customer and Sales-area key, then check what the sales order actually stored before changing shared master data or code.</p>
-    </div>
+    <header><p class="research-canvas__eyebrow">Decision</p><h2>Put the rule where its scope belongs.</h2></header>
+    <p>Use a customer-material relationship when a supported value belongs to a particular customer and product in the relevant Sales context. A generic product property belongs in product data; a price may belong in pricing conditions; a time-dependent substitution may belong in material determination. These mechanisms can interact, so trace which one actually produced the item before assigning ownership.</p>
+    <p>When the customer reference is correct but the plant is wrong, compare the relationship, ship-to and material sources with the saved item. If the item already has the expected plant but the later process differs, continue into document flow instead of changing master data. Record the evidence and test the proposed fix in the relevant system.</p>
   </section>
 
   <section class="research-canvas__inventory" id="evidence" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">Primary sources</p>
-      <h2>Current SAP documentation used for release-sensitive points.</h2>
-      <p>This page remains a working Lab with <code>verified: false</code>. The sources below support the current Fiori capabilities, API/CDS interfaces, plant priority, classification and migration boundaries.</p>
-    </header>
-
-    <div class="research-route-list">
-      <a href="https://help.sap.com/docs/PRODUCT_ID/a376cd9ea00d476b96f18dea1247e6a5/0f988925a9f446f8aa27e04eda4105d2.html?locale=en-US&amp;state=PRODUCTION&amp;version=2602.500" target="_blank" rel="noopener"><span>SRC</span><strong>Manage Customer Materials</strong><small>SAP S/4HANA · F2499, additional customer materials, classification, address-dependent shipping</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
-      <a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/03c04db2a7434731b7fe21dca77440da/818ca99efeea42bcbe995cbe8c6b24be.html?version=2602.500" target="_blank" rel="noopener"><span>SRC</span><strong>Customer Materials API Entity</strong><small>SAP S/4HANA Cloud · A_CustomerMaterial keys and properties</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
-      <a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/c0c54048d35849128be8e872df5bea6d/87fae757dc3bf032e10000000a441470.html" target="_blank" rel="noopener"><span>SRC</span><strong>CDS Views for Sales</strong><small>SAP S/4HANA · I_CustomerMaterial_2 and deprecated predecessor</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
-      <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/168bc95360267214e10000000a174cb4.html" target="_blank" rel="noopener"><span>SRC</span><strong>Delivering Plants</strong><small>SAP S/4HANA 2025 FPS01 · CMIR → ship-to → material master priority</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
-      <a href="https://help.sap.com/docs/PRODUCT_ID/7b24a64d9d0941bda1afa753263d9e39/b9cdc353b677b44ce10000000a174cb4.html" target="_blank" rel="noopener"><span>SRC</span><strong>Classifying Customer-Material Info Records</strong><small>SAP S/4HANA · class type 052 and transfer to sales-document configuration</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
-      <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/d3a3eb7caa1842858bf0372e17ad3909/6e17a3a2949c4623b10d3d5e4b5f3c1e.html" target="_blank" rel="noopener"><span>SRC</span><strong>SD - Customer Material Migration Object</strong><small>SAP S/4HANA · direct transfer, S4_SD_CUSTOMER_MATERIAL, scope and validation</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
-      <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/3614994254bf4625aeb761c6ca05dd73.html" target="_blank" rel="noopener"><span>SRC</span><strong>Material Determination</strong><small>SAP S/4HANA · boundary between customer-product mapping and material substitution</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
-    </div>
+    <header><p class="research-canvas__eyebrow">Primary sources</p><h2>SAP documentation and scope</h2><p>Reviewed against the sources below. Examples are illustrative; behavior must be checked in the target system and release.</p></header>
+    <ul>
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/0f988925a9f446f8aa27e04eda4105d2.html">Manage Customer Materials</a> — F2499 features and prerequisites.</li>
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/168bc95360267214e10000000a174cb4.html">Delivering plants</a> — standard plant proposal.</li>
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/c6caab8f62b84c93a83da06074616765.html">Material determination</a> — replacement and substitution examples.</li>
+      <li><a href="https://help.sap.com/docs/PRODUCT_ID/7b24a64d9d0941bda1afa753263d9e39/b9cdc353b677b44ce10000000a174cb4.html">Classifying customer-material info records</a> — classification prerequisites and adoption boundaries.</li>
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/03c04db2a7434731b7fe21dca77440da/05685c9bab7b46ccb42c40ed18314f27.html">Customer Material API operations</a> and <a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/c0c54048d35849128be8e872df5bea6d/87fae757dc3bf032e10000000a441470.html">CDS views for Sales</a> — documented operations and view status.</li>
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/d3a3eb7caa1842858bf0372e17ad3909/6e17a3a2949c4623b10d3d5e4b5f3c1e.html">SD customer-material migration object</a> — 2023 direct-transfer scope.</li>
+      <li><a href="https://help.sap.com/docs/s4hana-best-practices/create-customer-material-info-record-2yx-3f02077fef85aed84d2f672d085b9701/56e578eac0424a819ec06dea66068ec0.html">Customer-material sales unit example</a> — product unit prerequisites in the documented scenario.</li>
+    </ul>
   </section>
-
-  <nav class="ecg-context-links" aria-label="Related SAP Enterprise pages">
-    <span>Continue</span>
+  <nav class="ecg-context-links" aria-label="Related SAP Enterprise pages"><span>Continue</span>
     <a href="/labs/enterprise-context/master-data/">Master Data</a>
-    <a href="/labs/enterprise-context/master-data/product/">Product / Material</a>
-    <a href="/labs/enterprise-context/master-data/pricing-condition-record/">Pricing Condition Record</a>
-    <a href="/labs/enterprise-context/master-data/material-determination/">Material Determination</a>
-    <a href="/labs/enterprise-context/master-data/listing-exclusion/">Listing &amp; Exclusion</a>
-    <a href="/labs/enterprise-context/master-data/variant-configuration/">Variant Configuration</a>
+    <a href="/labs/enterprise-context/master-data/material/">Material</a>
+    <a href="/labs/enterprise-context/master-data/units-of-measure/">Units of Measure</a>
+    <a href="/labs/enterprise-context/master-data/classification/">Classification</a>
     <a href="/labs/enterprise-context/sales-order/">Sales Order</a>
   </nav>
 </div>

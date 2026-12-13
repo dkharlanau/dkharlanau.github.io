@@ -9,10 +9,12 @@ subdomain: External workforce management
 concept_type: product
 sap_area: "Fieldglass"
 business_process: "External workforce management"
-status: needs_verification
-verified: false
+status: reviewed
+verified: true
+review_method: agent_source_review
+level: 2
 last_synced: 2026-07-14
-last_reviewed: 2026-09-23
+last_reviewed: 2026-12-13
 author: Dzmitryi Kharlanau
 
 tags:
@@ -24,8 +26,9 @@ related:
   - /atlas/sap/sap-s4hana/
   - /atlas/sap/sap-ariba/
   - /atlas/sap/sap-successfactors/
-robots: noindex,follow
-sitemap: false
+robots: index,follow
+sitemap: true
+last_modified_at: 2026-12-13
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -65,18 +68,20 @@ sitemap: false
     <h2>ERP integration is a document contract, not a generic sync</h2>
     <p>SAP provides Fieldglass integration with SAP ERP and SAP S/4HANA for supported editions and processes. Current SAP material describes exchanges that can include master data, purchase requisitions and purchase orders, time sheets, service entry sheets, invoices, and other procurement objects. Which documents actually move depends on whether the customer is running contingent workforce management, services procurement, or another supported integration scenario.</p>
 
-    <p>Some current services-procurement scenarios also involve SAP Business Network and SAP Integration Suite, managed gateway for spend management and SAP Business Network. For example, SAP documents a 4R2 flow in which service documents move between S/4HANA Cloud, SAP Fieldglass, and SAP Business Network. That path should not be assumed for every Fieldglass implementation.</p>
+    <p>Some current services-procurement scenarios also involve SAP Business Network and SAP Integration Suite, managed gateway for spend management and SAP Business Network. For example, SAP documents a 4R2 flow for S/4HANA Cloud Public Edition in which service entry sheets and invoices pass through SAP Business Network and the managed gateway. That path should not be assumed for every Fieldglass implementation.</p>
 
     <h2>Start support from the business object</h2>
     <p>When an external-workforce process fails, the first question is which business model is in use. For contingent labor, we trace the job posting, work order, worker, submitted time or expense, approval, and invoice. For services procurement, we trace the SOW, its line items or events, the proof of service, invoicing state, and any ERP or Business Network document created from it.</p>
 
     <p>This avoids vague “Fieldglass integration” diagnosis. A missing worker, an incorrect rate, an unapproved time sheet, a service-entry mismatch, and an ERP invoice failure belong to different stages and often to different owners.</p>
 
+    <p>In a hypothetical case, if a supplier says an invoice has not progressed, first identify the specific SOW or assignment and the relevant submitted record. Check whether the required approval has occurred and whether the downstream document exists in the configured flow. An approved time sheet alone does not prove that an invoice was created or paid. Use the organization's approved systems when handling real worker and commercial data.</p>
+
     <h2>Source references</h2>
     <ul>
       <li>SAP — <a href="https://www.sap.com/products/spend-management/services-procurement.html">SAP Fieldglass Services Procurement</a>.</li>
       <li>SAP — <a href="https://www.sap.com/products/spend-management/worker-profile-management.html">SAP Fieldglass Worker Profile Management</a>.</li>
-      <li>SAP Help Portal — <a href="https://help.sap.com/docs/SAP_Fieldglass/3b75472dc6104b0e8224345605250b54/3b4b67af57ee4f2e82949e1256fa735a.html">Work Order Field Definitions</a>.</li>
+      <li>SAP Help Portal — <a href="https://help.sap.com/docs/SAP_Fieldglass/83ee364ad6f849fc82ad6e5dd1bef38a/ad36023564e244d4b03e250b2c98ca6e.html">Work Orders</a>.</li>
       <li>SAP Help Portal — <a href="https://help.sap.com/docs/SAP_Fieldglass/83ee364ad6f849fc82ad6e5dd1bef38a/28598019c7e644a2aa0bd1e04166ab81.html">Statements of Work</a>.</li>
       <li>SAP Help Portal — <a href="https://help.sap.com/docs/sisgw/sap-ariba-cloud-integration-gateway-overview-guide/service-procurement-with-ariba-network-and-sap-fieldglass-4r2">Service Procurement with SAP Business Network and SAP Fieldglass (4R2)</a>.</li>
     </ul>
@@ -97,7 +102,7 @@ sitemap: false
   <section class="atlas-related">
     <h2>Related pages</h2>
     <ul>
-      <li><a href="/atlas/sap/sap-product-portfolio/">SAP Product Portfolio</a></li>
+      <li><a href="/atlas/glossary/procure-to-pay/">Procure to Pay</a> — the broader purchasing and payment process.</li>
       <li><a href="/atlas/sap/sap-ariba/">SAP Ariba</a></li>
       <li><a href="/atlas/sap/sap-successfactors/">SAP SuccessFactors</a></li>
       <li><a href="/atlas/sap/sap-s4hana/">SAP S/4HANA</a></li>

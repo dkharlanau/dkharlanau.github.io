@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/enterprise-context/master-data/customer-material/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/enterprise-context/master-data/customer-material/",
+  "title": "SAP Customer-Material Info Records: Keys, Plant and Order Diagnosis",
+  "description": "Diagnose customer product mapping and sales-order values using SAP customer-material records, plant proposal and document evidence.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-13",
+    "last_modified_at": "2026-12-13",
+    "evidence_review_mode": null,
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-13",
+    "last_reviewed_at": "2026-12-13",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-13"
+  },
+  "search": {
+    "intent": "How do customer material records affect sales order mapping and plant determination?",
+    "canonical": "https://dkharlanau.github.io/labs/enterprise-context/master-data/customer-material/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "sap-sales",
+    "id": "https://dkharlanau.github.io/entities/#sap-sales",
+    "name": "SAP Sales",
+    "type": "Thing",
+    "description": "Sales and order-to-cash capabilities in SAP S/4HANA.",
+    "same_as": []
+  },
+  "mentions": [
+    "sap-s4hana"
+  ],
+  "tags": [
+    "customer-material",
+    "master-data",
+    "sap-s4hana",
+    "sap-sd"
+  ],
+  "relationships": [
+    {
+      "type": "used_by",
+      "title": "How an SAP sales order is processed",
+      "url": "/labs/enterprise-context/sales-order/"
+    },
+    {
+      "type": "diagnose_with",
+      "title": "SAP Partner Determination in Sales",
+      "url": "/atlas/sap/sap-partner-determination-failures/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Business Partner in SAP S/4HANA",
+      "url": "/labs/enterprise-context/business-partner/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Batch master data in SAP S/4HANA",
+      "url": "/labs/enterprise-context/master-data/batch-master/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Availability checks in SAP S/4HANA",
+      "url": "/labs/enterprise-context/atp/"
+    },
+    {
+      "type": "integrates_with",
+      "title": "Replicating SAP master data with DRF",
+      "url": "/labs/enterprise-context/integrations/drf/"
+    }
+  ],
+  "sources": [],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

@@ -4,11 +4,13 @@ layout: default
 title: "Service Dependency Mapping — Working Skill"
 description: "A cross-domain method for mapping the runtime dependencies behind a business capability, including APIs, queues, data, identity, jobs, platforms, owners, and failure impact."
 permalink: /skill-hub/problem-solving-operations/service-dependency-mapping-working-skill/
-last_modified_at: 2026-08-16
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+last_modified_at: 2026-12-13
+last_reviewed: 2026-12-13
+review_method: agent_source_review
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/skill-hub/">Skill Hub</a></li><li><a href="/skill-hub/problem-solving-operations/">Problem Solving &amp; Operations</a></li><li aria-current="page">Service Dependency Mapping</li></ol></nav>
@@ -33,21 +35,30 @@ sitemap: false
 <li><strong>Classify dependency type.</strong> Hard runtime, soft/degraded, asynchronous, data freshness, security, operational, or human dependency.</li>
 <li><strong>Record failure effect.</strong> Blocked, delayed, stale, partial, duplicate, degraded, or invisible failure.</li>
 <li><strong>Record ownership.</strong> Name provider owner, consumer owner, and escalation boundary.</li>
-<li><strong>Attach health evidence.</strong> Define what signal proves each critical dependency is healthy for this business path.</li>
+<li><strong>Attach health evidence.</strong> Define signals that can indicate whether each critical dependency supports the business path, and state what those signals cannot show.</li>
 <li><strong>Identify single points and shared dependencies.</strong> Note high-blast-radius components and weak ownership.</li>
-<li><strong>Validate with a real trace.</strong> Follow one known-good transaction or object through the map.</li>
+<li><strong>Check an observed path.</strong> Follow a known-good transaction or object through available evidence, and mark unobserved branches and missing instrumentation.</li>
 <li><strong>Use the map operationally.</strong> Connect it to observability, incident triage, change impact, and release readiness.</li>
 </ol>
+
+<h2>Example: order confirmation</h2>
+<p>In a fictional order journey, the order service calls inventory and publishes a confirmation event. Inventory is a hard dependency for immediate availability; the notification service is asynchronous, so an order may be accepted while the customer message is delayed. This classification is specific to the agreed behavior: another process may require notification before considering the order complete.</p>
+<p>Record each edge with the caller, provider, business purpose, failure effect, owner and evidence. For example, a successful API health check shows that a service answered the probe; it does not establish that current stock is correct. Compare the order state, inventory response and confirmation backlog for a representative case, then check other paths such as cancellations and fallback behavior.</p>
+
+<h2>What a trace can and cannot show</h2>
+<p>An observed trace is evidence for the path it captures, not a complete inventory of every dependency. Rare branches, scheduled jobs and manual recovery may not appear in it; missing spans can also result from sampling or export gaps. Combine traces with configuration, operational knowledge and targeted checks. Label an edge as observed, documented or assumed, and assign an owner to resolve important unknowns.</p>
 
 <h2>Decision rules</h2>
 <ul><li>Do not add a component only because it exists in the landscape. Add it when the selected business outcome depends on it.</li><li>Separate runtime dependency from administrative ownership or deployment grouping.</li><li>A dependency can be technically healthy and still provide stale or semantically wrong data.</li><li>If ownership is unknown for a critical boundary, record that as an operational risk.</li><li>Validate the map with evidence from a real flow instead of treating architecture slides as runtime truth.</li></ul>
 
 <h2>Output</h2>
-<p>Produce a <strong>Service Dependency Map Record</strong> with business outcome, nodes, typed dependencies, failure effects, owners, health evidence, critical/shared dependencies, operational gaps, and a validated trace.</p>
+<p>Produce a <strong>Service Dependency Map Record</strong> with business outcome, nodes, typed dependencies, failure effects, owners, health evidence, critical/shared dependencies, operational gaps, observed paths and unresolved assumptions.</p>
 
 <h2>Quality gates</h2>
-<ul><li>The map starts from a business capability or journey.</li><li>Dependencies are typed and directional.</li><li>Failure impact is stated for critical boundaries.</li><li>Provider and consumer ownership is visible.</li><li>Critical dependencies have a health signal or a documented observability gap.</li><li>At least one real trace validates the map.</li></ul>
+<ul><li>The map starts from a business capability or journey.</li><li>Dependencies are typed and directional.</li><li>Failure impact is stated for critical boundaries.</li><li>Provider and consumer ownership is visible.</li><li>Critical dependencies have a health signal or a documented observability gap.</li><li>Observed paths and unverified branches are distinguished.</li></ul>
 
 <h2>Related skills</h2>
 <ul><li><a href="/skill-hub/problem-solving-operations/end-to-end-flow-trace-working-skill/">End-to-End Flow Trace</a></li><li><a href="/skill-hub/integration-architecture/integration-observability-working-skill/">Integration Observability</a></li><li><a href="/skill-hub/sap-ams/change-impact-analysis-working-skill/">Change Impact Analysis</a></li><li><a href="/skill-hub/problem-solving-operations/release-readiness-working-skill/">Release Readiness</a></li></ul>
+<h2>Further reading</h2>
+<p>AWS describes <a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/ops01-bp03.html">dependency telemetry and hard and soft dependencies</a>. OpenTelemetry explains why <a href="https://opentelemetry.io/docs/specs/otel/trace/data-model/">a trace can be incomplete</a>. Use these concepts with the evidence and operational constraints of the actual system.</p>
 </article>

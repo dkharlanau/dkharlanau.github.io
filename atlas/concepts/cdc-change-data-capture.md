@@ -95,6 +95,8 @@ If the target falls behind, the useful question is not simply “Is CDC running?
 
 The same example also shows why CDC should not replace business semantics. A replicated change to an item quantity is data evidence. If another application needs to react to a business event such as an order being created or released, a business-event contract may be the clearer integration boundary.
 
+For the broader cutover decision, use the [data migration validation guide](/skill-hub/problem-solving-operations/data-migration-validation-working-skill/) to reconcile identities, exceptions and business use across the intended population.
+
 ## Source references
 
 - SAP Help Portal — [Analytics Annotations](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/44ec04bc8de24103b400d261fde99462/c2dd92fb83784c4a87e16e66abeeacbd.html), including `Analytics.dataExtraction` and trigger-based CDC annotations for ABAP CDS.

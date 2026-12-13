@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP Purchasing Info Record Diagnostics"
-description: "A conservative diagnostic frame for purchasing info record issues in SAP MM."
+description: "Trace missing purchasing sources, unexpected PO prices, and info-record updates in SAP."
 permalink: /atlas/diagnostics/sap-purchasing-info-record-diagnostics/
 atlas_section: diagnostics
 domain: SAP AMS
@@ -9,9 +9,12 @@ subdomain: Procurement and logistics
 concept_type: diagnostic guide
 sap_area: "MM purchasing"
 business_process: Procure to pay
-status: needs_verification
-verified: false
-last_reviewed: 2026-06-05
+status: reviewed
+verified: true
+review_method: agent_source_review
+level: 2
+last_reviewed: 2026-12-13
+last_modified_at: 2026-12-13
 author: Dzmitryi Kharlanau
 
 tags:
@@ -23,8 +26,8 @@ related:
   - /atlas/diagnostics/sap-source-determination-diagnostics/
   - /atlas/diagnostics/sap-purchase-order-creation-diagnostics/
   - /atlas/sap/sap-mm-procurement-overview/
-robots: noindex,follow
-sitemap: false
+robots: index,follow
+sitemap: true
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -44,70 +47,40 @@ sitemap: false
   </header>
 
   <div class="note-body">
-    <h2>Core idea</h2>
-    <p>The purchasing info record links a material, a supplier, and a purchasing organization with agreed terms, prices, and delivery data. When it is missing, expired, or inconsistent, source determination fails, PO creation blocks, or prices default incorrectly. The support goal is to identify which info record element is missing and whether the gap is a master data maintenance issue or a sourcing policy change.</p>
+    <p>A purchasing info record can hold purchasing data for a supplier and a material or service, including conditions and delivery information. It can be maintained for a purchasing organization, with plant-specific data where relevant. When a purchase order selects the wrong source or price, first identify the actual document context; the info record is one possible input, not a universal explanation.</p>
+    <p>This is a first-pass guide to SAP purchasing. Classic SAP GUI transaction examples apply where available and authorized; application and pricing behavior depend on the deployment, release and configuration.</p>
 
-    <h2>Common symptoms</h2>
+    <h2>Define the purchasing problem before looking for a fix</h2>
     <ul>
-      <li>ME21N cannot find a price or delivery term for a material-supplier combination.</li>
-      <li>ME59N skips a material because no valid info record exists.</li>
-      <li>PO price differs from the expected contract or catalog price.</li>
-      <li>Info record shows a plant-specific record that conflicts with the purchasing organization level.</li>
-      <li>Old info record price is used even though a new price was negotiated.</li>
+      <li><strong>No supplier or agreement is selected:</strong> establish the creation path, material or service, plant, date and purchasing organization. Source determination can consider a quota arrangement, source list, outline agreement or info record depending on the process.</li>
+      <li><strong>A supplier is selected but the PO price differs:</strong> inspect the actual source/reference and PO condition details. Compare the expected record or agreement, validity dates, currency, order unit, price unit and relevant organization. A valid source does not by itself prove which price was applied.</li>
+      <li><strong>Automatic conversion skips a requisition:</strong> read the conversion log and prerequisites. A missing info record is a hypothesis only if the message or source analysis supports it.</li>
+      <li><strong>A price was negotiated but the record is unchanged:</strong> compare the agreement and applicable conditions with the maintained record, and identify the authorized owner and update process.</li>
     </ul>
 
-    <h2>Likely causes</h2>
-    <ul>
-      <li><strong>Missing info record:</strong> no record was created for the material, supplier, and purchasing organization.</li>
-      <li><strong>Expired validity:</strong> the info record validity period ended and was not extended.</li>
-      <li><strong>Wrong organizational level:</strong> a plant-specific record exists but the PO uses a different plant, or vice versa.</li>
-      <li><strong>Condition record mismatch:</strong> the price condition in the info record is not the one the pricing procedure expects.</li>
-      <li><strong>Supplier block:</strong> the supplier is blocked for purchasing, making the info record inactive.</li>
-    </ul>
-
-    <h2>Where to check in SAP</h2>
-    <ul>
-      <li>ME13 — display info record for material, supplier, and purchasing organization.</li>
-      <li>ME1N — info record list with validity dates.</li>
-      <li>ME21N — check which price and terms default from the info record.</li>
-      <li>ME59N log — see if missing info record is the rejection reason.</li>
-      <li>A017 — info record validity table.</li>
-    </ul>
-
-    <h2>Key tables / transactions / objects</h2>
-    <ul>
-      <li><strong>EINA / EINE</strong> — info record general and purchasing organization data.</li>
-      <li><strong>A017</strong> — info record validity (condition technique).</li>
-      <li><strong>LFA1 / LFB1</strong> — supplier master.</li>
-      <li><strong>MARA / MARC</strong> — material master general and plant data.</li>
-    </ul>
-
-    <h2>Diagnostic workflow</h2>
+    <h2>Trace one unexpected price</h2>
+    <p>In this synthetic case, a buyer expects supplier S1's price for material M1 in purchasing organization O1 and plant P1, but the saved PO item shows a different amount. Record the PO/item, document creation path, pricing date, currency, quantity and unit, expected amount and evidence for it. Then:</p>
     <ol>
-      <li>Identify the material, supplier, and purchasing organization where the issue occurs.</li>
-      <li>Check ME13 for an existing info record and its validity period.</li>
-      <li>Verify the organizational level: general, purchasing organization, or plant-specific.</li>
-      <li>Check if the supplier is blocked or not extended to the purchasing organization.</li>
-      <li>Compare the info record price with the PO price to identify defaulting behavior.</li>
-      <li>If the info record is missing, determine if it should be created manually or via info update from a previous PO.</li>
+      <li>Inspect the PO item and its source or reference. If the item references a contract, investigate that contract and its conditions before assuming the info record supplied the price.</li>
+      <li>Inspect the relevant info record and purchasing-organization/plant data, including category and any deletion indicator. Compare the condition validity with the date actually used in pricing. A condition's validity is not the same as a blanket expiry date for the whole record.</li>
+      <li>Compare the condition details on the PO with the expected price, units, scale and currency. Check whether an authorized user changed the document and whether another configured source supplied a value. Do not infer the pricing sequence from one screen alone.</li>
+      <li>Check supplier purchasing data and blocks only if the evidence points to supplier eligibility. A supplier block and an info-record deletion indicator are distinct controls; changing either requires the responsible owner's decision.</li>
+      <li>After the appropriate owner approves a correction, repeat the original process in an appropriate test environment and compare the new result with the expected conditions.</li>
     </ol>
 
-    <h2>Typical fixes or next actions</h2>
+    <h2>Automatic updates are document-specific</h2>
+    <p>SAP documents an Info Update indicator for purchasing documents, but the transferred data depends on the document. In its example, a quotation can transfer conditions and a document reference, while a PO, contract release order or scheduling agreement updates the last-document reference. Contract behavior also depends on whether an info record already exists. Do not assume that saving a PO creates or updates reusable price conditions; inspect the applicable settings and record.</p>
+    <p>For classic GUI systems, SAP lists <code>ME13</code> to display an info record and <code>ME14</code> to display its changes. Use the supported application for the deployment and role. Tables and condition records can help an authorized analyst, but a single condition table is not a universal validity index for every configuration.</p>
+
+    <h2>Sources and related diagnostics</h2>
     <ul>
-      <li>Create or extend the info record with correct validity dates and terms.</li>
-      <li>Update the info record price if a new agreement exists.</li>
-      <li>Ensure the info record is maintained at the correct organizational level.</li>
-      <li>Unblock the supplier master if the block is no longer valid.</li>
-      <li>If the issue is recurring, review the process for maintaining info records after new supplier agreements.</li>
+      <li><a href="https://learning.sap.com/courses/sourcing-in-sap-s4hana/working-with-purchasing-info-records">SAP Learning: working with purchasing info records</a> — organizational levels and document-specific updates.</li>
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/8a57feade137489098f59374c06f1e0e/6e07b753128eb44ce10000000a174cb4.html">SAP Help: maintain purchasing info record</a> — classic transaction purposes.</li>
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/af9ef57f504840d2b81be8667206d485/ab7fb65334e6b54ce10000000a174cb4.html">SAP Help: creating purchase orders with source determination</a> — possible sources in the documented process.</li>
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/af9ef57f504840d2b81be8667206d485/637fb65334e6b54ce10000000a174cb4.html">SAP Help: display purchasing info record by supplier</a> — organizational context and a documented price fallback.</li>
     </ul>
-
-    <h2>Support takeaway</h2>
-    <p>Info record issues are master data maintenance gaps, not system errors. A useful ticket should include: material, supplier, purchasing organization, the expected price or term, the actual result, and whether the info record ever existed.</p>
-
-    <h2>Boundaries and non-goals</h2>
-    <p>This page is a diagnostic frame, not an info record configuration guide. It does not cover condition technique setup, pricing procedure design, or outline agreements. It does not replace SAP's purchasing documentation.</p>
-
-    <p class="disclaimer">This is not official SAP documentation and not a replacement for system-specific analysis.</p>
+    <p>Use <a href="/atlas/diagnostics/sap-source-determination-diagnostics/">source determination</a> when the supplier or agreement is missing, <a href="/atlas/diagnostics/sap-contract-diagnostics/">purchasing contract diagnostics</a> for a contract reference, and <a href="/atlas/diagnostics/sap-purchase-order-creation-diagnostics/">PO creation diagnostics</a> for the broader save or conversion failure. The longer <a href="/labs/enterprise-context/master-data/purchasing-info-record/">info-record study page</a> remains a working draft.</p>
+    <p class="disclaimer">This is not official SAP documentation and does not replace system-specific analysis.</p>
   </div>
 
   <aside class="atlas-meta-panel atlas-record">

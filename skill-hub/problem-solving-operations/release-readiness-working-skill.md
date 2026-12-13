@@ -4,11 +4,13 @@ layout: default
 title: "Release Readiness — Working Skill"
 description: "A cross-domain method for deciding whether a change is ready to move into production based on scope, evidence, dependencies, rollback, monitoring, ownership, and business acceptance."
 permalink: /skill-hub/problem-solving-operations/release-readiness-working-skill/
-last_modified_at: 2026-08-16
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+last_modified_at: 2026-12-13
+last_reviewed: 2026-12-13
+review_method: agent_source_review
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/skill-hub/">Skill Hub</a></li><li><a href="/skill-hub/problem-solving-operations/">Problem Solving &amp; Operations</a></li><li aria-current="page">Release Readiness</li></ol></nav>
@@ -16,7 +18,8 @@ sitemap: false
 <article class="section note-detail atlas-page">
 <p class="eyebrow">Working skill / Delivery control</p>
 <h1>Ready means evidence exists for the risky parts.</h1>
-<p class="lead">A release is not ready because the ticket says "tested". Readiness means the change boundary is known, critical behavior was validated, dependencies and owners are clear, rollback is possible, and production signals are prepared.</p>
+<p class="lead">A release is not ready because the ticket says "tested". A readiness decision needs a known change boundary, evidence for critical behavior, clear dependencies and owners, an executable recovery approach, and production signals.</p>
+<p>Use this page to frame the go/no-go decision and its trade-offs. For a detailed list of deployment prerequisites, use the <a href="/skill-hub/testing-quality-delivery/deployment-readiness-checklist-working-skill/">Deployment Readiness Checklist</a> and adapt it to the release.</p>
 
 <h2>Use when</h2>
 <ul>
@@ -25,6 +28,13 @@ sitemap: false
 <li>Testing passed but production dependencies, monitoring, rollback, or business readiness are uncertain.</li>
 <li>A high-risk change needs explicit evidence before approval.</li>
 </ul>
+
+<h2>Example: a release with an irreversible data change</h2>
+<p>A fictional release adds a new order status and migrates existing records. Tests pass, but restoring the old application would not automatically reverse new records created after migration. The release owner asks the data owner for a rehearsed recovery path, reconciliation method, estimated time, and a clear point after which rollback is no longer safe. Until those are evidenced, the record says <em>hold</em>; a green deployment pipeline does not resolve the data risk.</p>
+<p>If recovery is feasible and the accountable owner accepts the remaining risk, a conditional go might limit the initial rollout to an agreed group, with a named observer and a stop signal. A quiet dashboard is insufficient if that group has not exercised the changed order path; confirm both usage and the business result before expanding exposure. The actual approval authority and conditions come from the organisation's release process.</p>
+
+<h2>Example decision record</h2>
+<p>Record the release version and decision time; the highest-impact failure scenario; the evidence and its environment; unresolved risk and accepting owner; the recovery action and decision deadline; the signal and observation window; and the person authorised to stop or continue. Mark missing evidence as unknown rather than assuming a test covers it.</p>
 
 <h2>Required inputs</h2>
 <ul>
@@ -79,6 +89,9 @@ sitemap: false
 <li><a href="/skill-hub/sap-ams/change-impact-analysis-working-skill/">Change Impact Analysis</a></li>
 <li><a href="/skill-hub/testing-quality-delivery/deployment-readiness-checklist-working-skill/">Deployment Readiness Checklist</a></li>
 <li><a href="/skill-hub/decision-validation/risk-dependency-mapping-working-skill/">Risk and Dependency Mapping</a></li>
+<li><a href="/skill-hub/problem-solving-operations/cutover-hypercare-control-working-skill/">Cutover &amp; Hypercare Control</a></li>
 <li><a href="/skill-hub/problem-solving-operations/procedure-design-working-skill/">Procedure / Runbook Design</a></li>
 </ul>
+<h2>Further reading</h2>
+<p>For software deployment examples, see the Google SRE Workbook on <a href="https://sre.google/workbook/canarying-releases/">canarying releases</a> and Microsoft's guidance on <a href="https://learn.microsoft.com/en-us/azure/well-architected/operational-excellence/safe-deployments">safe deployments</a>. These describe staged exposure and health checks; the decision model here is general working guidance and must fit the change and the organisation's controls.</p>
 </article>

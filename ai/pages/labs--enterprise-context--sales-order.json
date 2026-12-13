@@ -84,8 +84,8 @@
     },
     {
       "type": "same_domain",
-      "title": "SAP sales processes and document flow",
-      "url": "/labs/enterprise-context/sales-processes/"
+      "title": "SAP Customer-Material Info Records: Keys, Plant and Order Diagnosis",
+      "url": "/labs/enterprise-context/master-data/customer-material/"
     }
   ],
   "sources": [

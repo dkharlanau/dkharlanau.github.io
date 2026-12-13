@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/enterprise-context/master-data/equipment/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/enterprise-context/master-data/equipment/",
+  "title": "SAP Equipment and Serial Numbers: When Is Equipment Required?",
+  "description": "Assess when a serialized SAP material needs equipment data, how the serial-number profile affects creation, and who owns the record.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-13",
+    "last_modified_at": "2026-12-13",
+    "evidence_review_mode": null,
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-13",
+    "last_reviewed_at": "2026-12-13",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-13"
+  },
+  "search": {
+    "intent": "When does a serialized SAP material need an equipment master record?",
+    "canonical": "https://dkharlanau.github.io/labs/enterprise-context/master-data/equipment/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "sap-s4hana",
+    "id": "https://dkharlanau.github.io/entities/#sap-s4hana",
+    "name": "SAP S/4HANA",
+    "type": "SoftwareApplication",
+    "description": "Enterprise ERP platform used as the primary SAP application context in this knowledge base.",
+    "same_as": [
+      "https://www.sap.com/products/erp/s4hana.html"
+    ]
+  },
+  "mentions": [],
+  "tags": [
+    "equipment",
+    "logistics",
+    "master-data",
+    "sap-s4hana",
+    "serial-number"
+  ],
+  "relationships": [
+    {
+      "type": "related_topic",
+      "title": "SAP S/4HANA Serial Numbers — Profiles, Logistics Flow, EWM and Equipment",
+      "url": "/labs/enterprise-context/master-data/serial-numbers/"
+    },
+    {
+      "type": "diagnose_with",
+      "title": "SAP Plant Maintenance Order Diagnostics",
+      "url": "/atlas/diagnostics/sap-plant-maintenance-order-diagnostics/"
+    },
+    {
+      "type": "same_domain",
+      "title": "SAP logistics capabilities across the supply chain",
+      "url": "/labs/enterprise-context/logistics-capabilities/"
+    },
+    {
+      "type": "same_domain",
+      "title": "From a goods movement to an FI posting",
+      "url": "/labs/enterprise-context/finance-logistics/"
+    },
+    {
+      "type": "same_domain",
+      "title": "Batch master data in SAP S/4HANA",
+      "url": "/labs/enterprise-context/master-data/batch-master/"
+    },
+    {
+      "type": "parent_context",
+      "title": "SAP and AI learning labs",
+      "url": "/labs/"
+    }
+  ],
+  "sources": [],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

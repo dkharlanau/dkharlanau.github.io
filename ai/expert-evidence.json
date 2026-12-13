@@ -306,6 +306,13 @@
           "url_path": "/atlas/sap/development-patterns/strategy-policy/"
         },
         {
+          "title": "SAP Fieldglass",
+          "canonical_url": "https://dkharlanau.github.io/atlas/sap/sap-fieldglass/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/sap/sap-fieldglass/"
+        },
+        {
           "title": "SAP Partner Determination in Sales",
           "canonical_url": "https://dkharlanau.github.io/atlas/sap/sap-partner-determination-failures/",
           "content_type": "atlas",
@@ -565,11 +572,32 @@
           "url_path": "/skill-hub/integration-architecture/interface-ownership-working-skill/"
         },
         {
+          "title": "Cross-System Ownership — Working Skill",
+          "canonical_url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/cross-system-ownership-working-skill/",
+          "content_type": "skill-hub",
+          "verification_status": "reviewed",
+          "url_path": "/skill-hub/problem-solving-operations/cross-system-ownership-working-skill/"
+        },
+        {
           "title": "SAP cutover checks before reopening an interface",
           "canonical_url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/cutover-hypercare-control-working-skill/",
           "content_type": "skill-hub",
           "verification_status": "reviewed",
           "url_path": "/skill-hub/problem-solving-operations/cutover-hypercare-control-working-skill/"
+        },
+        {
+          "title": "Integration Contract Change Review — Working Skill",
+          "canonical_url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/integration-contract-change-review-working-skill/",
+          "content_type": "skill-hub",
+          "verification_status": "reviewed",
+          "url_path": "/skill-hub/problem-solving-operations/integration-contract-change-review-working-skill/"
+        },
+        {
+          "title": "Service Dependency Mapping — Working Skill",
+          "canonical_url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/service-dependency-mapping-working-skill/",
+          "content_type": "skill-hub",
+          "verification_status": "reviewed",
+          "url_path": "/skill-hub/problem-solving-operations/service-dependency-mapping-working-skill/"
         },
         {
           "title": "Change Impact Analysis — Working Skill",
@@ -857,6 +885,13 @@
           "content_type": "atlas",
           "verification_status": "reviewed",
           "url_path": "/atlas/diagnostics/sap-incident-triage-diagnostics/"
+        },
+        {
+          "title": "SAP Plant Maintenance Order Diagnostics",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-plant-maintenance-order-diagnostics/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-plant-maintenance-order-diagnostics/"
         },
         {
           "title": "How to read an ABAP short dump in ST22",
@@ -1531,6 +1566,13 @@
           "url_path": "/skill-hub/dama-dmbok/data-lineage-working-skill/"
         },
         {
+          "title": "Data Migration Validation — Working Skill",
+          "canonical_url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/data-migration-validation-working-skill/",
+          "content_type": "skill-hub",
+          "verification_status": "reviewed",
+          "url_path": "/skill-hub/problem-solving-operations/data-migration-validation-working-skill/"
+        },
+        {
           "title": "Would you release this SAP order portal?",
           "canonical_url": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/architecture-room/",
           "content_type": "skill-hub",
@@ -1664,6 +1706,13 @@
           "url_path": "/atlas/diagnostics/sap-physical-inventory-diagnostics/"
         },
         {
+          "title": "SAP Purchasing Info Record Diagnostics",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-purchasing-info-record-diagnostics/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-purchasing-info-record-diagnostics/"
+        },
+        {
           "title": "SAP Release Strategy Diagnostics",
           "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-release-strategy-diagnostics/",
           "content_type": "atlas",
@@ -1711,6 +1760,13 @@
           "content_type": "atlas",
           "verification_status": "reviewed",
           "url_path": "/atlas/diagnostics/sap-vendor-confirmation-diagnostics/"
+        },
+        {
+          "title": "SAP Transportation Management (TM)",
+          "canonical_url": "https://dkharlanau.github.io/atlas/sap/sap-tm/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/sap/sap-tm/"
         },
         {
           "title": "Where SAP logistics savings move costs downstream",
@@ -1930,11 +1986,39 @@
           "url_path": "/skill-hub/decision-validation/trade-off-analysis-working-skill/"
         },
         {
+          "title": "Control Design — Working Skill",
+          "canonical_url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/control-design-working-skill/",
+          "content_type": "skill-hub",
+          "verification_status": "reviewed",
+          "url_path": "/skill-hub/problem-solving-operations/control-design-working-skill/"
+        },
+        {
+          "title": "Data Discovery & Mapping — Working Skill",
+          "canonical_url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/data-discovery-mapping-working-skill/",
+          "content_type": "skill-hub",
+          "verification_status": "reviewed",
+          "url_path": "/skill-hub/problem-solving-operations/data-discovery-mapping-working-skill/"
+        },
+        {
           "title": "SAP migration reconciliation when row counts match",
           "canonical_url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/data-reconciliation-working-skill/",
           "content_type": "skill-hub",
           "verification_status": "reviewed",
           "url_path": "/skill-hub/problem-solving-operations/data-reconciliation-working-skill/"
+        },
+        {
+          "title": "Exception Strategy — Working Skill",
+          "canonical_url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/exception-strategy-working-skill/",
+          "content_type": "skill-hub",
+          "verification_status": "reviewed",
+          "url_path": "/skill-hub/problem-solving-operations/exception-strategy-working-skill/"
+        },
+        {
+          "title": "Release Readiness — Working Skill",
+          "canonical_url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/release-readiness-working-skill/",
+          "content_type": "skill-hub",
+          "verification_status": "reviewed",
+          "url_path": "/skill-hub/problem-solving-operations/release-readiness-working-skill/"
         },
         {
           "title": "Blocker Escalation Working Skill",

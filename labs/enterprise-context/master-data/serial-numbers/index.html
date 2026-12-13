@@ -3,11 +3,14 @@ layout: default
 title: "SAP S/4HANA Serial Numbers — Profiles, Logistics Flow, EWM and Equipment"
 description: "A practical SAP S/4HANA guide to Serial Number Management: identity, OIS2 profiles and procedures, MM/SD/PP/EWM flow, equipment linkage, APIs, diagnostics, and Lead-level design decisions."
 permalink: /labs/enterprise-context/master-data/serial-numbers/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
-last_modified_at: 2026-09-29
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_modified_at: 2026-12-13
+last_reviewed: 2026-12-13
+review_method: "Agent editorial and source review against SAP serial-number and EWM documentation; no target-system process was executed."
+search_intent: "How do SAP serial-number profiles control logistics and EWM processing?"
 hide_global_cta: true
 tags:
   - sap-s4hana
@@ -16,8 +19,34 @@ tags:
   - inventory-management
   - master-data
   - logistics
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "sap-inventory-management"
+ai_sidecar: "/ai/pages/labs--enterprise-context--master-data--serial-numbers.json"
+entity_mentions:
+  - "sap-s4hana"
+semantic_links:
+  - type: "related_topic"
+    title: "SAP Equipment and Serial Numbers: When Is Equipment Required?"
+    url: "/labs/enterprise-context/master-data/equipment/"
+  - type: "integrates_with"
+    title: "Warehouse execution and integration in SAP EWM"
+    url: "/labs/enterprise-context/ewm/"
+  - type: "related_topic"
+    title: "Inventory movements and stock in SAP S/4HANA"
+    url: "/labs/enterprise-context/inventory-management/"
+  - type: "related_topic"
+    title: "SAP logistics capabilities across the supply chain"
+    url: "/labs/enterprise-context/logistics-capabilities/"
+  - type: "related_topic"
+    title: "SAP EWM Warehouse Product Master Data"
+    url: "/labs/enterprise-context/master-data/warehouse-product/"
+  - type: "integrates_with"
+    title: "SAP decision cards for logistics and integration"
+    url: "/labs/enterprise-context/decisions/"
+# ai-discovery-managed:end
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
@@ -60,8 +89,8 @@ tags:
   <section class="research-canvas__inventory" data-reveal>
     <header>
       <p class="research-canvas__eyebrow">Key and scope</p>
-      <h2>Know the key before you debug the value.</h2>
-      <p>The same value can be correct in one object or organizational context and wrong in another.</p>
+      <h2>Start with material, serial number and plant.</h2>
+      <p>Use the material and serial number to identify the unit, then inspect the plant profile and document that govern the failed operation.</p>
     </header>
     <div class="table-scroll study-table" tabindex="0" role="region" aria-label="Serial Numbers key fields and process effects">
       <table class="study-table__table">
@@ -99,13 +128,14 @@ tags:
       <table class="study-table__table">
         <thead><tr><th>Usage</th><th>Meaning</th><th>Practical interpretation</th></tr></thead>
         <tbody>
-          <tr><td><code>01</code></td><td>None</td><td>The procedure does not require serial-number assignment.</td></tr>
+          <tr><td><code>01</code></td><td>None</td><td>No serial numbers are assigned under that procedure setting.</td></tr>
           <tr><td><code>02</code></td><td>Optional</td><td>Serial numbers may be entered, but this step does not require full assignment.</td></tr>
-          <tr><td><code>03</code></td><td>Obligatory</td><td>The relevant quantity must be covered by serial numbers before the controlled step can complete.</td></tr>
+          <tr><td><code>03</code></td><td>Obligatory</td><td>Serial numbers must be assigned for the relevant operation; verify its completeness and quantity checks in the target process.</td></tr>
           <tr><td><code>04</code></td><td>Automatic</td><td>The system can generate serial numbers automatically for procedures that support this mode.</td></tr>
         </tbody>
       </table>
     </div>
+    <p>These usage values are documented in SAP's <a href="https://help.sap.com/docs/SUPPORT_CONTENT/erpscm/3362167960.html">delivery serial-number reference</a>. Their effect can also depend on the operation and release: SAP documents a <a href="https://userapps.support.sap.com/sap/support/knowledge/en/3460707">Public Edition delivery-app change from 2408</a> for optional serial numbers and completeness settings. Check the target process rather than applying one rule to every app.</p>
 
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">priority_high</span>
@@ -122,10 +152,10 @@ tags:
           <tr><td><code>SDAU</code></td><td>Sales order, inquiry and quotation</td><td>Is a specific unit part of the commercial promise?</td></tr>
           <tr><td><code>SDLS</code></td><td>Delivery serialization</td><td>Should the physical unit be selected during delivery execution?</td></tr>
           <tr><td><code>SDCC</code></td><td>Delivery completeness check</td><td>Must the delivery be serial-complete before the next step?</td></tr>
-          <tr><td><code>SDCR</code> / <code>SDRE</code></td><td>Returns-related serialization</td><td>Do we need to prove that the returned unit is the one we supplied?</td></tr>
+          <tr><td><code>SDCR</code> / <code>SDRE</code></td><td>Returns delivery completeness (SDCR) and serial assignment (SDRE)</td><td>Do we need to prove that the returned unit is the one we supplied?</td></tr>
           <tr><td><code>PPAU</code> / <code>PPRL</code></td><td>Production and refurbishment order processing / release</td><td>When should a manufactured unit receive its identity?</td></tr>
           <tr><td><code>HUSL</code></td><td>Handling Unit serialization</td><td>Must unit identity remain consistent with HU assignment?</td></tr>
-          <tr><td><code>QMSL</code></td><td>Quality inspection context</td><td>Does quality need evidence against the individual unit?</td></tr>
+          <tr><td><code>QMSL</code></td><td>Serial assignment for original values in an inspection lot</td><td>Does quality need evidence against the individual unit?</td></tr>
         </tbody>
       </table>
     </div>
@@ -156,7 +186,7 @@ tags:
     <header>
       <p class="research-canvas__eyebrow">Procurement and Inventory Management</p>
       <h2>At goods receipt, quantity becomes individual pieces.</h2>
-      <p>If serialization is obligatory, receiving quantity 10 is not complete until ten individual units are identified. This is the cleanest way to separate quantity management from unit identity.</p>
+      <p>For a goods-receipt operation configured to require serial numbers, a receipt of ten individual pieces needs the corresponding unit identities. Confirm the base unit, quantity conversion and the checks used by the target process.</p>
     </header>
     <div class="ecg-decision-columns">
       <div><h3>External serial</h3><p>Use the supplier or manufacturer identifier when the physical product already carries the authoritative serial number.</p></div>
@@ -185,7 +215,7 @@ tags:
     <header>
       <p class="research-canvas__eyebrow">Production</p>
       <h2>Choose when a manufactured unit receives its identity.</h2>
-      <p>Depending on the manufacturing scenario, serial numbers can be required or generated around order release, production execution, assembly, or finished-goods receipt. The right point is the earliest moment when the business can reliably preserve the identity through scrap, rework, and rescheduling.</p>
+      <p>Depending on the manufacturing scenario, serial numbers can be assigned around production-order processing or release and transferred to the goods-receipt document. Other execution or assembly steps depend on the active process. Choose a capture point that the business can support through scrap, rework and rescheduling, and verify the applicable profile.</p>
     </header>
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">precision_manufacturing</span>
@@ -217,22 +247,23 @@ tags:
       <p><strong>Trade-off:</strong> A → B → C gives more traceability but also more scanning, validation, and exception handling. Choose the lowest level that still meets the business control.</p>
     </div>
 
-    <p>From SAP S/4HANA 2020, harmonized serial number profiles can be used for embedded and S/4HANA-based decentralized EWM. Changing serialization for products that already have warehouse stock or open warehouse documents needs controlled migration; it is not a casual master-data change.</p>
+    <p>From SAP S/4HANA 2020, harmonized serial number profiles can be used for embedded and S/4HANA-based decentralized EWM when the documented activation and backend conditions are met. SAP notes that activation affects new warehouse products, not existing ones. For a profile repair in the documented scenario, check for warehouse stock, open warehouse tasks and open deliveries; do not assume that enabling the profile migrates existing products.</p>
+    <p>Length matters at the boundary too: SAP's EWM training describes up to 30 characters in EWM and an 18-character ERP compatibility limit, with a conversion option where applicable. Verify the actual integration and release before prescribing a mapping.</p>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>
     <header>
       <p class="research-canvas__eyebrow">Serial Number and Equipment</p>
-      <h2>Create Equipment only when the unit needs a technical lifecycle.</h2>
+      <h2>Check both the technical lifecycle and the serial-number profile.</h2>
     </header>
     <div class="ecg-decision-columns">
-      <div><h3>Serial only</h3><p>Enough when the main requirement is logistics traceability: receive, move, ship, return, and prove document history.</p></div>
-      <div><h3>Serial + Equipment</h3><p>Use when the individual unit becomes a maintainable technical object with maintenance orders, installation history, technical location, warranty, or service lifecycle.</p></div>
+      <div><h3>Serial number</h3><p>Identifies an individual material item. Whether a logistics procedure also requires an equipment record depends on its configured profile.</p></div>
+      <div><h3>Serial + Equipment</h3><p>Equipment can provide additional technical data for maintenance and service. Check the target process and release for the fields and functions needed.</p></div>
       <div><h3>Synchronization</h3><p>The profile controls equipment requirements and serialization level. Some designs synchronize serial and equipment identifiers; others keep separate identifiers linked to the same unit.</p></div>
     </div>
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">build</span>
-      <p><strong>Lead decision:</strong> do not create Equipment for every serialized product by default. Equipment adds lifecycle capability, but also master-data governance and maintenance responsibility.</p>
+      <p><strong>Lead decision:</strong> assess the technical lifecycle and the profile's equipment requirement for each relevant procedure. An equipment record adds governance and maintenance responsibility; it may also be created automatically by configured processing. See the <a href="/labs/enterprise-context/master-data/equipment/">equipment decision guide</a>.</p>
     </div>
   </section>
 
@@ -252,7 +283,7 @@ tags:
           <tr><td><code>IQ09</code></td><td>List serial numbers</td><td>Useful for support and inventory investigation.</td></tr>
           <tr><td><code>MIGO</code></td><td>Goods receipt / goods issue serialization</td><td>Runtime quantity plus individual-unit capture.</td></tr>
           <tr><td><code>VL02N</code></td><td>Delivery processing and serial assignment in classic SD/LE</td><td>Execution may instead occur through Fiori or EWM.</td></tr>
-          <tr><td><code>API_MATERIALSERIALNUMBER</code></td><td>Create, read, and update material serial numbers through OData V4</td><td>Use the released API where it fits the integration requirement.</td></tr>
+          <tr><td><code>API_MATERIALSERIALNUMBER</code></td><td>Create, read, and update material serial numbers through OData V4</td><td>Check availability, supported operations and authorization in the target edition and release.</td></tr>
         </tbody>
       </table>
     </div>
@@ -283,7 +314,7 @@ tags:
 
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">record_voice_over</span>
-      <p><strong>60-second assessment answer:</strong> “A serial number identifies one physical unit of a material. I control serialization through a Serial Number Profile assigned at plant level. The profile defines the business procedures — for example goods movements, delivery, or production — and for each procedure whether serial numbers are none, optional, obligatory, or automatic. Then I decide where the unit identity must be captured: at GR, production, delivery, warehouse movement, return, or service. If EWM is used, I also choose the warehouse tracking depth: document item, warehouse level, or exact inventory/bin level. Equipment is a separate decision and is needed when the unit requires a maintenance or service lifecycle.”</p>
+      <p><strong>60-second assessment answer:</strong> “A serial number identifies an individual item of a material. I check the serial-number profile assigned at plant level and its settings for each relevant procedure, such as goods movement or delivery. I then establish where identity must be captured and which EWM tracking depth is required. I assess the technical lifecycle and check whether the profile requires or automatically creates equipment for the relevant process.”</p>
     </div>
 
     <div class="ecg-decision-columns">
@@ -302,8 +333,13 @@ tags:
     <ul>
       <li><a href="https://learning.sap.com/courses/optimizing-advanced-logistics-and-analytics-in-sap-s-4hana-cloud-public-edition/exploring-serial-number-management-bll-_ef017eae-3db5-4b9e-a53d-7843f4ac73b6">SAP Learning — Exploring Serial Number Management</a></li>
       <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/25a41481f62e469ba0e61015a0d39d20/9f0eb753128eb44ce10000000a174cb4.html">SAP Help — Serial Number Master Record</a></li>
+      <li><a href="https://help.sap.com/docs/SUPPORT_CONTENT/erpscm/3362167960.html">SAP Help — Serial Numbers in Delivery</a> and <a href="https://help.sap.com/docs/SAP_ERP/beef6a3baaa149d18944b7170c427838/a785d45556af7b43e10000000a4450e5.html">material and plant attributes</a> — classic profile and field reference.</li>
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/c7894a248ca14f74aca67f97528e5ad7/8a1cbf53d25ab64ce10000000a174cb4.html">SAP Help — Creating Equipment in Deliveries</a></li>
       <li><a href="https://help.sap.com/docs/SAP_ERP/611aa90786d3433b8e1f9be5ddb6a8c1/db0eb753128eb44ce10000000a174cb4.html">SAP Help — Serialization Business Procedures</a></li>
+      <li><a href="https://help.sap.com/docs/SAP_ERP/611aa90786d3433b8e1f9be5ddb6a8c1/e70eb753128eb44ce10000000a174cb4.html">SAP Help — Serial Numbers in Production Orders</a> — ERP process reference; confirm the target release.</li>
+      <li><a href="https://help.sap.com/docs/SAP_ERP/248c3cdd7e6548999a7f5b95118f4522/ec28b753128eb44ce10000000a174cb4.html">SAP Help — Serial Numbers in Purchasing</a> and <a href="https://help.sap.com/docs/SAP_ERP_SPV/248c3cdd7e6548999a7f5b95118f4522/ea0eb753128eb44ce10000000a174cb4.html">Serial Numbers in Quality Management</a> — ERP references; check applicability in the target release.</li>
       <li><a href="https://learning.sap.com/courses/advanced-customizing-in-sap-s-4hana-ewm/using-serial-numbers">SAP Learning — Using Serial Numbers in EWM</a></li>
+      <li><a href="https://help.sap.com/doc/b7a0ce5314894208e10000000a174cb4/700_SFIN3E%20006/en-US/e9fcb8535c39b44ce10000000a174cb4.html">SAP Help — Serial Number History tables</a> — historical ERP archiving reference; verify applicability before using table-level advice.</li>
       <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/9a02a02d849d4b38a7320d94a71d2a22/b6116dbbcff74afd851343ca65c54d3c.html">SAP Help — Material Serial Number API</a></li>
       <li><a href="https://help.sap.com/docs/sap_s4hana_cloud/32da8359c8ee4e8b8e8c5e15cacba5aa/7e0eb753128eb44ce10000000a174cb4.html">SAP Help — Serial Number History</a></li>
       <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/25a41481f62e469ba0e61015a0d39d20/20f4d8b2420544f7a5e41471c5bf5dac.html">SAP Help — Extensibility for Serial Number Creation</a></li>

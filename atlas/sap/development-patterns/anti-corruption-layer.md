@@ -52,6 +52,7 @@ tags:
                                                    ↓
                                        policy + target API</code></pre>
     <h2>Checks before release</h2>
+    <p>For changes across producers and consumers, use the <a href="/skill-hub/problem-solving-operations/integration-contract-change-review-working-skill/">integration contract change review</a> to plan compatibility and rollout.</p>
     <p>Test a known value, an unknown value and an ambiguous mapping for each source and effective date. Check units and identifier scope, not just field names. A mapping change can alter business meaning even when the interface shape stays the same; have the business owner approve it. Use a correlation ID in operational logs and limit sensitive payload access.</p>
     <h2>Say it in a design review</h2>
     <blockquote><p>Put an Anti-Corruption Layer in front of the domain; source-system codes must not control downstream business rules.</p></blockquote>

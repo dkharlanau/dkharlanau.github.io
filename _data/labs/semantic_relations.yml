@@ -3,6 +3,58 @@ updated_at: "2026-08-19"
 policy: "Explicit relations are curated business/architecture links. Generated similarity links are only fallback navigation."
 
 routes:
+  /labs/solution-architecture-bytes/approval-routing-and-identity/:
+    - type: parent_context
+      to: /labs/solution-architecture-bytes/
+    - type: parent_context
+      to: /labs/
+    - type: same_domain
+      to: /labs/enterprise-context/finance-logistics/
+    - type: same_domain
+      to: /labs/enterprise-context/logistics-capabilities/
+    - type: same_domain
+      to: /labs/enterprise-context/master-data/batch-master/
+    - type: same_domain
+      to: /labs/solution-architecture-bytes/business-requests/
+  /labs/enterprise-context/finance-logistics/:
+    - type: same_domain
+      to: /labs/enterprise-context/logistics-capabilities/
+    - type: parent_context
+      to: /labs/
+    - type: same_domain
+      to: /labs/enterprise-context/master-data/batch-master/
+    - type: same_domain
+      to: /labs/enterprise-context/performance/
+    - type: related_topic
+      to: /labs/enterprise-context/quality-management/
+    - type: same_domain
+      to: /labs/enterprise-context/release-readiness/
+  /labs/enterprise-context/master-data/warehouse-product/:
+    - type: integrates_with
+      to: /labs/enterprise-context/ewm/
+    - type: related_topic
+      to: /labs/enterprise-context/master-data/serial-numbers/
+    - type: related_topic
+      to: /labs/enterprise-context/inventory-management/
+  /labs/enterprise-context/master-data/equipment/:
+    - type: related_topic
+      to: /labs/enterprise-context/master-data/serial-numbers/
+    - type: diagnose_with
+      to: /atlas/diagnostics/sap-plant-maintenance-order-diagnostics/
+  /labs/enterprise-context/master-data/serial-numbers/:
+    - type: related_topic
+      to: /labs/enterprise-context/master-data/equipment/
+    - type: integrates_with
+      to: /labs/enterprise-context/ewm/
+    - type: related_topic
+      to: /labs/enterprise-context/inventory-management/
+  /labs/enterprise-context/master-data/customer-material/:
+    - type: used_by
+      to: /labs/enterprise-context/sales-order/
+    - type: diagnose_with
+      to: /atlas/sap/sap-partner-determination-failures/
+    - type: related_topic
+      to: /labs/enterprise-context/business-partner/
   /labs/ai-ready/agent-architecture/:
     - type: related_topic
       to: /labs/ai-ready/engineering/prompt-context/

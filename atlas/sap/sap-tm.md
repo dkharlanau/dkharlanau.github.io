@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "SAP TM"
+title: "SAP Transportation Management (TM)"
 description: "SAP Transportation Management explained through transportation requirements, freight units, freight orders, execution, charges, and settlement."
 permalink: /atlas/sap/sap-tm/
 atlas_section: sap
@@ -9,9 +9,11 @@ subdomain: Transportation management
 concept_type: product
 sap_area: "TM"
 business_process: "Transportation planning and execution"
-status: needs_verification
-verified: false
-last_reviewed: 2026-09-23
+status: reviewed
+verified: true
+review_method: agent_source_review
+level: 2
+last_reviewed: 2026-12-13
 author: Dzmitryi Kharlanau
 
 tags:
@@ -24,8 +26,9 @@ related:
   - /atlas/sap/supply-chain-domain/
   - /atlas/sap/sap-s4hana/
   - /atlas/sap/sap-ewm/
-robots: noindex,follow
-sitemap: false
+robots: index,follow
+sitemap: true
+last_modified_at: 2026-12-13
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -39,7 +42,7 @@ sitemap: false
 <article class="section note-detail atlas-page">
   <header class="note-header">
     <p class="eyebrow">Atlas Product</p>
-    <h1>SAP TM</h1>
+    <h1>SAP Transportation Management (TM)</h1>
     <p class="note-subtitle">Transportation Management turns demand for movement into planned, executable, and settleable freight.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
@@ -71,19 +74,19 @@ sitemap: false
 
     <p>That separation explains why “the freight order is planned” does not mean “the truck can leave.” Picking, packing, staging, loading, warehouse readiness, and transport execution may still have to synchronize across TM and EWM.</p>
 
-    <h2>Charges and settlement come after the transport plan</h2>
-    <p>Charge calculation determines expected transportation charges from the freight context and the relevant agreements, rates, and calculation rules. After execution, TM can create <strong>freight settlement documents</strong> for the shipper-side settlement process.</p>
+    <h2>Charges and settlement are separate states</h2>
+    <p>Charge calculation determines expected transportation charges from the freight context and the relevant agreements, rates, and calculation rules; it can occur while a freight document is created or changed. In an applicable settlement process, TM can create <strong>freight settlement documents</strong> for the shipper-side settlement process.</p>
 
     <p>A freight settlement document should not be described as the carrier invoice itself. In current SAP S/4HANA documentation, an FSD can be posted to Materials Management for further financial processing and invoice verification. Carrier-submitted invoice data and the TM settlement expectation can then be compared in the relevant process.</p>
 
-    <h2>Three different failures can look like “transportation is broken”</h2>
-    <p>A missing freight unit is a demand-integration problem. An unplanned freight unit is a planning or capacity problem. A freight order with wrong charges is a calculation or commercial-master-data problem. A completed freight order whose settlement cannot continue is a settlement integration problem.</p>
+    <h2>Different states call for different checks</h2>
+    <p>A missing freight unit may point to source-document relevance, integration or freight-unit-building settings. An unplanned freight unit calls for checking planning constraints and capacity. Incorrect charges warrant review of the agreement, calculation inputs and rules. A settlement that cannot continue may involve an integration or posting error. These are starting points, not diagnoses from status alone.</p>
 
     <p>Keeping those states separate is more useful than memorizing one long list of TM transactions. Start with the source document, locate the transportation requirement and freight unit, then follow the assigned freight document through execution and settlement.</p>
 
     <h2>Related Atlas links</h2>
     <ul>
-      <li><a href="/atlas/sap/sap-tm-integration-overview/">SAP TM Integration Overview</a></li>
+      <li><a href="/labs/enterprise-context/transportation-management/">Freight planning and settlement in SAP TM</a> — a deeper process and evidence guide.</li>
       <li><a href="/atlas/sap/supply-chain-domain/">Supply Chain Domain</a></li>
       <li><a href="/atlas/sap/sap-ewm/">SAP EWM</a></li>
       <li><a href="/atlas/sap/sap-s4hana/">SAP S/4HANA</a></li>
@@ -94,7 +97,7 @@ sitemap: false
       <li>SAP Help Portal, <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/e3dc5400c1cc41d1bc0ae0e7fd9aa5a2/04474a8485384e3fbfcb346d943b3217.html">Internal TM Component Integration</a>, SAP S/4HANA 2025 FPS01.</li>
       <li>SAP Help Portal, <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/e3dc5400c1cc41d1bc0ae0e7fd9aa5a2/36f56df518d34f95b56582784dc6b056.html">Creation of Delivery Proposals</a>, SAP S/4HANA 2025 FPS01.</li>
       <li>SAP Help Portal, <a href="https://help.sap.com/docs/sap_s4hana_on-premise/e3dc5400c1cc41d1bc0ae0e7fd9aa5a2/bd1fbe54f20dc40ae10000000a441470.html">Integration with Extended Warehouse Management</a>, SAP S/4HANA 2025 FPS01.</li>
-      <li>SAP Help Portal, <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/e3dc5400c1cc41d1bc0ae0e7fd9aa5a2/15501287309340b0a189820da173943c.html">Collective Settlement</a>, SAP S/4HANA 2025 FPS01.</li>
+      <li>SAP Help Portal, <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/e3dc5400c1cc41d1bc0ae0e7fd9aa5a2/7eb8bdf270d84b16ab8a755d09b11e81.html">Freight Settlement</a> and <a href="https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-transportation-management/explaining-the-freight-settlement-process_d61530e5-33a2-44f8-9d9b-7a5145882719">charge calculation in a Cloud Public Edition scenario</a>.</li>
     </ul>
 
     <h2>Verification limitations</h2>
@@ -115,7 +118,7 @@ sitemap: false
   <section class="atlas-related">
     <h2>Related pages</h2>
     <ul>
-      <li><a href="/atlas/sap/sap-tm-integration-overview/">SAP TM Integration Overview</a></li>
+      <li><a href="/atlas/sap/sap-tm-integration-overview/">SAP TM Integration Overview</a> — working draft.</li>
       <li><a href="/atlas/sap/supply-chain-domain/">Supply Chain Domain</a></li>
       <li><a href="/atlas/sap/sap-ewm/">SAP EWM</a></li>
     </ul>

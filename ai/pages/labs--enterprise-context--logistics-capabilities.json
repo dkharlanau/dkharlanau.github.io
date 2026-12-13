@@ -52,6 +52,11 @@
   "relationships": [
     {
       "type": "same_domain",
+      "title": "SAP Equipment and Serial Numbers: When Is Equipment Required?",
+      "url": "/labs/enterprise-context/master-data/equipment/"
+    },
+    {
+      "type": "same_domain",
       "title": "From a goods movement to an FI posting",
       "url": "/labs/enterprise-context/finance-logistics/"
     },
@@ -66,19 +71,14 @@
       "url": "/labs/"
     },
     {
+      "type": "related_topic",
+      "title": "SAP S/4HANA Serial Numbers — Profiles, Logistics Flow, EWM and Equipment",
+      "url": "/labs/enterprise-context/master-data/serial-numbers/"
+    },
+    {
       "type": "same_domain",
       "title": "Checking feature availability in SAP S/4HANA 2025",
       "url": "/labs/enterprise-context/release-readiness/"
-    },
-    {
-      "type": "same_domain",
-      "title": "Testing an SAP S/4HANA change",
-      "url": "/labs/enterprise-context/testing/"
-    },
-    {
-      "type": "same_domain",
-      "title": "Solution Architecture Bytes — SAP S/4HANA design studies",
-      "url": "/labs/solution-architecture-bytes/"
     }
   ],
   "sources": [

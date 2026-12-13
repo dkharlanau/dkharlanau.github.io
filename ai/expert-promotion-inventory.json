@@ -3,9 +3,9 @@
   "schema_version": "1.0",
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
-    "enabled": 276,
+    "enabled": 288,
     "excluded": 152,
-    "deferred": 613
+    "deferred": 601
   },
   "entries": [
     {
@@ -2064,13 +2064,13 @@
       "source_file": "atlas/diagnostics/sap-plant-maintenance-order-diagnostics.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-plant-maintenance-order-diagnostics/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
       "title": "SAP Plant Maintenance Order Diagnostics",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "expert_domain": "sap-ams",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/diagnostics/sap-process-audit.md",
@@ -2136,13 +2136,13 @@
       "source_file": "atlas/diagnostics/sap-purchasing-info-record-diagnostics.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-purchasing-info-record-diagnostics/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
       "title": "SAP Purchasing Info Record Diagnostics",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "expert_domain": "sap-process-operations",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/diagnostics/sap-purchasing-organization-data-diagnostics.md",
@@ -3780,13 +3780,13 @@
       "source_file": "atlas/sap/sap-fieldglass.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/sap/sap-fieldglass/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
       "title": "SAP Fieldglass",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "expert_domain": "sap-integration",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/sap/sap-grc.md",
@@ -4044,13 +4044,13 @@
       "source_file": "atlas/sap/sap-tm.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/sap/sap-tm/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
-      "title": "SAP TM",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "SAP Transportation Management (TM)",
+      "expert_domain": "sap-process-operations",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/sap/semantic-layer.md",
@@ -11472,25 +11472,25 @@
       "source_file": "skill-hub/problem-solving-operations/control-design-working-skill.md",
       "content_type": "skill-hub",
       "canonical_url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/control-design-working-skill/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
       "title": "Control Design — Working Skill",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "expert_domain": "enterprise-operations",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "skill-hub/problem-solving-operations/cross-system-ownership-working-skill.md",
       "content_type": "skill-hub",
       "canonical_url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/cross-system-ownership-working-skill/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
       "title": "Cross-System Ownership — Working Skill",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "expert_domain": "sap-integration",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "skill-hub/problem-solving-operations/cutover-hypercare-control-working-skill.md",
@@ -11508,25 +11508,25 @@
       "source_file": "skill-hub/problem-solving-operations/data-discovery-mapping-working-skill.md",
       "content_type": "skill-hub",
       "canonical_url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/data-discovery-mapping-working-skill/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
       "title": "Data Discovery & Mapping — Working Skill",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "expert_domain": "enterprise-operations",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "skill-hub/problem-solving-operations/data-migration-validation-working-skill.md",
       "content_type": "skill-hub",
       "canonical_url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/data-migration-validation-working-skill/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
       "title": "Data Migration Validation — Working Skill",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "expert_domain": "sap-architecture",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "skill-hub/problem-solving-operations/data-reconciliation-working-skill.md",
@@ -11592,13 +11592,13 @@
       "source_file": "skill-hub/problem-solving-operations/exception-strategy-working-skill.md",
       "content_type": "skill-hub",
       "canonical_url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/exception-strategy-working-skill/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
       "title": "Exception Strategy — Working Skill",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "expert_domain": "enterprise-operations",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "skill-hub/problem-solving-operations/failure-mode-resilience-review-working-skill.md",
@@ -11616,13 +11616,13 @@
       "source_file": "skill-hub/problem-solving-operations/integration-contract-change-review-working-skill.md",
       "content_type": "skill-hub",
       "canonical_url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/integration-contract-change-review-working-skill/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
       "title": "Integration Contract Change Review — Working Skill",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "expert_domain": "sap-integration",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "skill-hub/problem-solving-operations/non-functional-requirements-working-skill.md",
@@ -11688,25 +11688,25 @@
       "source_file": "skill-hub/problem-solving-operations/release-readiness-working-skill.md",
       "content_type": "skill-hub",
       "canonical_url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/release-readiness-working-skill/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
       "title": "Release Readiness — Working Skill",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "expert_domain": "enterprise-operations",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "skill-hub/problem-solving-operations/service-dependency-mapping-working-skill.md",
       "content_type": "skill-hub",
       "canonical_url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/service-dependency-mapping-working-skill/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
       "title": "Service Dependency Mapping — Working Skill",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "expert_domain": "sap-integration",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "skill-hub/problem-solving-operations/solution-option-evaluation-working-skill.md",

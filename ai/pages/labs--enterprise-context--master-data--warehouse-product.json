@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/enterprise-context/master-data/warehouse-product/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/enterprise-context/master-data/warehouse-product/",
+  "title": "SAP EWM Warehouse Product Master Data",
+  "description": "A concise SAP EWM warehouse-product master-data guide covering warehouse-number-specific product settings and their effect on putaway, picking, replenishment and execution.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-13",
+    "last_modified_at": "2026-12-13",
+    "evidence_review_mode": null,
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-13",
+    "last_reviewed_at": "2026-12-13",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-13"
+  },
+  "search": {
+    "intent": "How do warehouse-product settings affect SAP EWM putaway, picking and replenishment?",
+    "canonical": "https://dkharlanau.github.io/labs/enterprise-context/master-data/warehouse-product/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "sap-ewm",
+    "id": "https://dkharlanau.github.io/entities/#sap-ewm",
+    "name": "SAP Extended Warehouse Management",
+    "type": "SoftwareApplication",
+    "description": "Warehouse planning and execution capabilities in embedded or decentralized deployment models.",
+    "same_as": []
+  },
+  "mentions": [
+    "sap-s4hana"
+  ],
+  "tags": [
+    "logistics",
+    "master-data",
+    "sap-ewm",
+    "sap-s4hana",
+    "warehouse-product"
+  ],
+  "relationships": [
+    {
+      "type": "integrates_with",
+      "title": "Warehouse execution and integration in SAP EWM",
+      "url": "/labs/enterprise-context/ewm/"
+    },
+    {
+      "type": "related_topic",
+      "title": "SAP S/4HANA Serial Numbers — Profiles, Logistics Flow, EWM and Equipment",
+      "url": "/labs/enterprise-context/master-data/serial-numbers/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Inventory movements and stock in SAP S/4HANA",
+      "url": "/labs/enterprise-context/inventory-management/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Batch master data in SAP S/4HANA",
+      "url": "/labs/enterprise-context/master-data/batch-master/"
+    },
+    {
+      "type": "related_topic",
+      "title": "SAP Equipment and Serial Numbers: When Is Equipment Required?",
+      "url": "/labs/enterprise-context/master-data/equipment/"
+    },
+    {
+      "type": "integrates_with",
+      "title": "SAP decision cards for logistics and integration",
+      "url": "/labs/enterprise-context/decisions/"
+    }
+  ],
+  "sources": [],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

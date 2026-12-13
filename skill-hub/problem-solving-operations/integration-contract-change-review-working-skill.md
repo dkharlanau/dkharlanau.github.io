@@ -4,11 +4,13 @@ layout: default
 title: "Integration Contract Change Review — Working Skill"
 description: "A practical method to review API, message, event, and file contract changes across producers, consumers, semantics, rollout, compatibility, and recovery."
 permalink: /skill-hub/problem-solving-operations/integration-contract-change-review-working-skill/
-last_modified_at: 2026-08-16
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+last_modified_at: 2026-12-13
+last_reviewed: 2026-12-13
+review_method: agent_source_review
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/skill-hub/">Skill Hub</a></li><li><a href="/skill-hub/problem-solving-operations/">Problem Solving &amp; Operations</a></li><li aria-current="page">Integration Contract Change Review</li></ol></nav>
@@ -56,7 +58,7 @@ sitemap: false
   <table>
     <thead><tr><th>Change</th><th>Typical risk</th></tr></thead>
     <tbody>
-      <tr><td>Add optional field</td><td>Usually compatible, but consumers may reject unknown fields</td></tr>
+      <tr><td>Add optional field</td><td>Compatibility depends on direction, format, defaults, and whether consumers reject unknown fields</td></tr>
       <tr><td>Make field mandatory</td><td>Old producers may fail immediately</td></tr>
       <tr><td>Change allowed values</td><td>Consumer mapping or business rules may reject new value</td></tr>
       <tr><td>Change meaning only</td><td>Silent semantic corruption</td></tr>
@@ -65,6 +67,13 @@ sitemap: false
       <tr><td>Change ordering/timing</td><td>Consumer state may become inconsistent</td></tr>
     </tbody>
   </table>
+</section>
+
+<section class="section">
+  <header class="section-heading"><h2>Example: adding a delivery priority</h2></header>
+  <p>A fictional producer plans to add an optional <code>priority</code> field to order messages. One consumer ignores unknown fields; another rejects them. A third accepts the field but assumes missing priority means “urgent.” The change cannot be classified from the schema alone: test each relevant producer/consumer version with the field absent, present with an expected value, and present with an unknown value, then check the resulting business decision.</p>
+  <p>A possible transition is to update and verify affected consumers before the producer emits the field, then enable emission for an agreed scope. This order is conditional on the actual contracts and deployment control. If a consumer cannot be upgraded, use a verified compatibility path or separate version. Record an owner and retirement evidence for that path rather than assuming it can be removed on a date alone.</p>
+  <p>Dual-writing can create inconsistent state or duplicate side effects; it needs its own reconciliation, failure-handling, and retirement design. Returning to old code also may not undo messages or data already written in the new form.</p>
 </section>
 
 <section class="section">
@@ -114,5 +123,12 @@ Owner:
     <li><a href="/skill-hub/integration-architecture/interface-ownership-working-skill/">Interface Ownership</a></li>
     <li><a href="/skill-hub/sap-ams/change-impact-analysis-working-skill/">Change Impact Analysis</a></li>
     <li><a href="/skill-hub/problem-solving-operations/release-readiness-working-skill/">Release Readiness</a></li>
+    <li><a href="/skill-hub/integration-architecture/api-integration-working-skill/">API Integration</a></li>
+    <li><a href="/skill-hub/integration-architecture/event-driven-architecture-working-skill/">Event-Driven Architecture</a></li>
   </ul>
+</section>
+
+<section class="section">
+  <header class="section-heading"><h2>Further reading</h2></header>
+  <p>Protocol Buffers documents format-specific evolution limits in its <a href="https://protobuf.dev/programming-guides/json/">ProtoJSON guide</a> and <a href="https://protobuf.dev/best-practices/dos-donts/">schema best practices</a>. Those rules are not universal rules for all APIs or event formats. Validate the actual serialization, deployed clients, business meaning, and rollout sequence.</p>
 </section>

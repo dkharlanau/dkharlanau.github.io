@@ -41,6 +41,9 @@ semantic_links:
   - type: "same_domain"
     title: "Business Request Radar — enterprise architecture problems and options"
     url: "/labs/solution-architecture-bytes/business-requests/"
+  - type: "same_domain"
+    title: "SAP Equipment and Serial Numbers: When Is Equipment Required?"
+    url: "/labs/enterprise-context/master-data/equipment/"
 # ai-discovery-managed:end
 ---
 # SAP invoice approval: routing, identity and four-eyes control

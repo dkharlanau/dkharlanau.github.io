@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/rag/related.json",
   "description": "Static related-content graph for reviewed, verified, indexable Atlas pages. Generated from frontmatter 'related' fields for agent navigation and controlled RAG ingestion.",
   "eligibility_policy": "source and target are verified, reviewed, indexable, and sitemap-enabled",
-  "count": 446,
+  "count": 455,
   "broken_link_count": 0,
   "edges": [
     {
@@ -6166,6 +6166,57 @@
       "valid": true
     },
     {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-plant-maintenance-order-diagnostics/",
+      "source_title": "SAP Plant Maintenance Order Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "diagnostics",
+        "sap-ams",
+        "plant-maintenance"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-background-job-diagnostics/",
+      "target_title": "SAP SM37 job status — Ready, Canceled or Finished?",
+      "target_file": "atlas/diagnostics/sap-background-job-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-plant-maintenance-order-diagnostics/",
+      "source_title": "SAP Plant Maintenance Order Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "diagnostics",
+        "sap-ams",
+        "plant-maintenance"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-incident-triage-diagnostics/",
+      "target_title": "SAP Incident Triage Diagnostics",
+      "target_file": "atlas/diagnostics/sap-incident-triage-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-plant-maintenance-order-diagnostics/",
+      "source_title": "SAP Plant Maintenance Order Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "diagnostics",
+        "sap-ams",
+        "plant-maintenance"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-reservation-diagnostics/",
+      "target_title": "SAP Reservation Diagnostics",
+      "target_file": "atlas/diagnostics/sap-reservation-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
       "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-purchase-order-creation-diagnostics/",
       "source_title": "SAP Purchase Order Creation Diagnostics",
       "source_section": "diagnostics",
@@ -6382,6 +6433,42 @@
       "valid": true
     },
     {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-purchasing-info-record-diagnostics/",
+      "source_title": "SAP Purchasing Info Record Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "procure-to-pay",
+        "sap-mm",
+        "diagnostics",
+        "purchasing"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-source-determination-diagnostics/",
+      "target_title": "SAP Source Determination Diagnostics",
+      "target_file": "atlas/diagnostics/sap-source-determination-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-purchasing-info-record-diagnostics/",
+      "source_title": "SAP Purchasing Info Record Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "procure-to-pay",
+        "sap-mm",
+        "diagnostics",
+        "purchasing"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-purchase-order-creation-diagnostics/",
+      "target_title": "SAP Purchase Order Creation Diagnostics",
+      "target_file": "atlas/diagnostics/sap-purchase-order-creation-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
       "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-purchasing-organization-data-diagnostics/",
       "source_title": "SAP Purchasing Organization Data Diagnostics",
       "source_section": "diagnostics",
@@ -6540,6 +6627,24 @@
       "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-purchase-requisition-diagnostics/",
       "target_title": "SAP Purchase Requisition Diagnostics",
       "target_file": "atlas/diagnostics/sap-purchase-requisition-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-reservation-diagnostics/",
+      "source_title": "SAP Reservation Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "procure-to-pay",
+        "sap-mm",
+        "diagnostics",
+        "inventory-management"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-plant-maintenance-order-diagnostics/",
+      "target_title": "SAP Plant Maintenance Order Diagnostics",
+      "target_file": "atlas/diagnostics/sap-plant-maintenance-order-diagnostics.md",
       "relation_source": "frontmatter",
       "valid": true
     },
@@ -6743,6 +6848,23 @@
       "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-source-determination-diagnostics/",
       "target_title": "SAP Source Determination Diagnostics",
       "target_file": "atlas/diagnostics/sap-source-determination-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-rfq-quota-arrangement-diagnostics/",
+      "source_title": "SAP RFQ and Quota Arrangement Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "diagnostics",
+        "sap-ams",
+        "quota-arrangement"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-purchasing-info-record-diagnostics/",
+      "target_title": "SAP Purchasing Info Record Diagnostics",
+      "target_file": "atlas/diagnostics/sap-purchasing-info-record-diagnostics.md",
       "relation_source": "frontmatter",
       "valid": true
     },
@@ -7064,6 +7186,24 @@
       "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-purchase-order-creation-diagnostics/",
       "target_title": "SAP Purchase Order Creation Diagnostics",
       "target_file": "atlas/diagnostics/sap-purchase-order-creation-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-source-determination-diagnostics/",
+      "source_title": "SAP Source Determination Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "procure-to-pay",
+        "sap-mm",
+        "diagnostics",
+        "purchasing"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-purchasing-info-record-diagnostics/",
+      "target_title": "SAP Purchasing Info Record Diagnostics",
+      "target_file": "atlas/diagnostics/sap-purchasing-info-record-diagnostics.md",
       "relation_source": "frontmatter",
       "valid": true
     },
@@ -7533,6 +7673,24 @@
       "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-source-determination-diagnostics/",
       "target_title": "SAP Source Determination Diagnostics",
       "target_file": "atlas/diagnostics/sap-source-determination-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-vendor-confirmation-diagnostics/",
+      "source_title": "SAP Vendor Confirmation Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "sap-mm",
+        "procurement",
+        "vendor-confirmation",
+        "diagnostics"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-purchasing-info-record-diagnostics/",
+      "target_title": "SAP Purchasing Info Record Diagnostics",
+      "target_file": "atlas/diagnostics/sap-purchasing-info-record-diagnostics.md",
       "relation_source": "frontmatter",
       "valid": true
     },

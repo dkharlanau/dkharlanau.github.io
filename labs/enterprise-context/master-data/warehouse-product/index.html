@@ -3,35 +3,103 @@ layout: default
 title: "SAP EWM Warehouse Product Master Data"
 description: "A concise SAP EWM warehouse-product master-data guide covering warehouse-number-specific product settings and their effect on putaway, picking, replenishment and execution."
 permalink: /labs/enterprise-context/master-data/warehouse-product/
-status: draft
-verified: false
-robots: noindex,follow
-sitemap: false
-last_modified_at: 2026-09-29
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_modified_at: 2026-12-13
+last_reviewed: 2026-12-13
+review_method: "Agent editorial and source review against SAP EWM documentation; the example is illustrative and no target-system process was executed."
+search_intent: "How do warehouse-product settings affect SAP EWM putaway, picking and replenishment?"
 hide_global_cta: true
 tags: [sap-s4hana, sap-ewm, warehouse-product, master-data, logistics]
+# ai-discovery-managed:start
+structured_data:
+  type: TechArticle
+primary_topic: "sap-ewm"
+ai_sidecar: "/ai/pages/labs--enterprise-context--master-data--warehouse-product.json"
+entity_mentions:
+  - "sap-s4hana"
+semantic_links:
+  - type: "integrates_with"
+    title: "Warehouse execution and integration in SAP EWM"
+    url: "/labs/enterprise-context/ewm/"
+  - type: "related_topic"
+    title: "SAP S/4HANA Serial Numbers — Profiles, Logistics Flow, EWM and Equipment"
+    url: "/labs/enterprise-context/master-data/serial-numbers/"
+  - type: "related_topic"
+    title: "Inventory movements and stock in SAP S/4HANA"
+    url: "/labs/enterprise-context/inventory-management/"
+  - type: "related_topic"
+    title: "Batch master data in SAP S/4HANA"
+    url: "/labs/enterprise-context/master-data/batch-master/"
+  - type: "related_topic"
+    title: "SAP Equipment and Serial Numbers: When Is Equipment Required?"
+    url: "/labs/enterprise-context/master-data/equipment/"
+  - type: "integrates_with"
+    title: "SAP decision cards for logistics and integration"
+    url: "/labs/enterprise-context/decisions/"
+# ai-discovery-managed:end
 ---
-
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/enterprise-context/">SAP Enterprise</a></li><li><a href="/labs/enterprise-context/master-data/">Master Data</a></li><li aria-current="page">Warehouse Product</li></ol></nav>
 
 <div class="research-canvas context-graph">
   <header class="research-canvas__hero lab-intro" data-reveal>
     <div class="research-canvas__hero-copy">
-
-      <h1>Warehouse Product</h1>
-      <p>The generic material/product describes what the product is. EWM adds warehouse-specific product data that controls how the product should behave inside a warehouse. This is the layer to inspect when Sales and Inventory data look correct but putaway, picking, replenishment or warehouse-task behavior is still wrong.</p>
+      <h1>Warehouse product: why the same material behaves differently in EWM.</h1>
+      <p>Global product data describes the material; a warehouse product adds the attributes used in a particular EWM warehouse context. To diagnose a difference between warehouses, compare the relevant product data, configuration and execution evidence—not just the material number.</p>
     </div>
-    <details class="research-canvas__signal lab-reference"><summary>Diagnostic split</summary><div class="research-canvas__signal-line"><strong>Product</strong><small>Enterprise default</small></div><div class="research-canvas__signal-line"><strong>Warehouse</strong><small>EWM behavior</small></div><em>Same product, different warehouse execution context.</em></details>
   </header>
 
+  <section class="research-canvas__boundary" data-reveal>
+    <span class="material-symbols-outlined" aria-hidden="true">rule</span>
+    <p><strong>Boundary:</strong> Warehouse-product fields participate in EWM decisions; they do not by themselves guarantee a particular bin, task or replenishment result. The relevant data and applications depend on the EWM deployment, release and configured process. Product preparation and replication can matter before warehouse execution begins.</p>
+  </section>
+
   <section class="research-canvas__inventory" data-reveal>
-    <header><p class="research-canvas__eyebrow">Runtime use</p><h2>Warehouse-specific data becomes important only after the process reaches EWM.</h2></header>
+    <header><p class="research-canvas__eyebrow">Data scope</p><h2>Compare the same product in the right warehouse context.</h2></header>
     <div class="ecg-decision-columns">
-      <div><h3>Putaway</h3><p>Warehouse product settings can participate in storage-type and putaway behavior together with EWM configuration.</p></div>
-      <div><h3>Stock removal</h3><p>Picking and removal behavior can depend on warehouse-specific product attributes and process settings.</p></div>
-      <div><h3>Replenishment and handling</h3><p>Warehouse-level parameters can support replenishment, packaging, handling and execution rules.</p></div>
+      <div><h3>Product</h3><p>Start with the product identity and global attributes, including base and alternative units that the warehouse process uses.</p></div>
+      <div><h3>Warehouse and entitled party</h3><p>In the documented S/4HANA EWM maintenance context, warehouse-dependent data applies to a warehouse number and party entitled to dispose. Check both before comparing records.</p></div>
+      <div><h3>Storage type</h3><p>Some attributes are maintained at storage-type level. A warehouse-level comparison alone may miss a different setting in the picking or reserve area.</p></div>
+      <div><h3>Configuration</h3><p>Indicators are inputs to configured warehouse processes. Check the selected process and search rules before assigning a different indicator.</p></div>
     </div>
-    <div class="research-canvas__boundary"><span class="material-symbols-outlined" aria-hidden="true">troubleshoot</span><p><strong>Lead diagnostic:</strong> if the same product behaves differently by warehouse, compare warehouse-specific product data before changing the global material master.</p></div>
-    <nav class="ecg-context-links" aria-label="Warehouse Product related pages"><span>Related</span><a href="/labs/enterprise-context/master-data/material/">Material</a><a href="/labs/enterprise-context/ewm/">EWM</a><a href="/labs/enterprise-context/master-data/">Master Data Catalogue</a></nav>
+  </section>
+
+  <section class="research-canvas__inventory" data-reveal>
+    <header><p class="research-canvas__eyebrow">What to compare</p><h2>Match the attribute to the failing decision.</h2></header>
+    <div class="table-scroll study-table" tabindex="0" role="region" aria-label="Warehouse product diagnostic inputs">
+      <table class="study-table__table">
+        <thead><tr><th scope="col">Question</th><th scope="col">Product data to inspect</th><th scope="col">Additional evidence</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Why was putaway directed differently?</th><td>Warehouse product and putaway control indicator.</td><td>The applicable storage-type search configuration, warehouse process and task result. An indicator does not name a destination bin by itself.</td></tr>
+          <tr><th scope="row">Why did picking use a different area?</th><td>Stock-removal control indicator and relevant storage-type data where used.</td><td>Removal strategy, available stock, stock restrictions and the actual warehouse task.</td></tr>
+          <tr><th scope="row">Why was replenishment not proposed?</th><td>Relevant storage-type quantities and replenishment settings.</td><td>Replenishment method, fixed-bin assignments where applicable, current stock and the trigger or job for the configured process.</td></tr>
+          <tr><th scope="row">Why do displayed quantities differ?</th><td>Base, alternative and warehouse-preferred units where used.</td><td>Product conversion, handling units and the exact quantity and unit in the document.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The private-edition setup example cited below lists putaway and stock-removal indicators as optional fields. Their availability and meaning in a live design must be checked against that warehouse's configuration.</p>
+  </section>
+
+  <section class="research-canvas__inventory" data-reveal>
+    <header><p class="research-canvas__eyebrow">Worked diagnosis</p><h2>A product is picked differently in two warehouses.</h2></header>
+    <p>Illustrative case: an analyst expects the same product to be picked from a forward area in warehouses A and B, but B creates a task from a reserve area. Similar material data does not establish that the warehouse decisions should match.</p>
+    <ol class="ecg-compact-sequence">
+      <li><h3>Freeze the context</h3><p>Record product, warehouse number, entitled party, delivery and warehouse task. Compare the requirement quantity and unit, available stock and relevant stock restrictions at the time of each decision.</p></li>
+      <li><h3>Compare the product and rules</h3><p>Inspect the warehouse and relevant storage-type product views. Then trace the removal process and configured search sequence in each warehouse; a different indicator is one hypothesis, not proof of the cause.</p></li>
+      <li><h3>Test the proposed correction</h3><p>Give the warehouse master-data or configuration owner the evidence. Reproduce the decision with comparable stock in a test system and inspect the resulting task before changing productive settings.</p></li>
+    </ol>
+  </section>
+
+  <section class="research-canvas__inventory" data-reveal>
+    <header><p class="research-canvas__eyebrow">Sources and next steps</p><h2>Use the documentation for the deployed EWM model.</h2></header>
+    <ul>
+      <li><a href="https://help.sap.com/docs/sap_s4hana_on-premise/9832125c23154a179bfa1784cdc9577a/4fc7441636fe1b10e10000000a42189d.html">SAP Help — Warehouse Product</a>: warehouse and entitled-party scope.</li>
+      <li><a href="https://help.sap.com/docs/s4hana-best-practices/administration-guide-to-implementation-of-sap-s-4hana-cloud-private-edition-2023-with-sap-best-practices/maintaining-warehouse-product-attributes-in-sap-s-4hana-decentralized-ewm-system">SAP Best Practices — Maintaining Warehouse Product Attributes</a>: a specific decentralized EWM setup.</li>
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/3c916ef10fc240c9afc594b346ffaf77/a605a004657f49049be6ebde9b397e0b.html?version=2602.500">SAP Help — Product EWM Storage Type API</a>: fields and keys for that API.</li>
+      <li><a href="https://help.sap.com/docs/SAP_SUPPLY_CHAIN_MANAGEMENT/dc8e3ce481cc493aad2145b99e6c53eb/95cecb53ad377114e10000000a174cb4.html?version=7.0.1">SAP Help — Replenishment Control</a>: process prerequisites in the documented EWM version.</li>
+    </ul>
+    <nav class="ecg-context-links" aria-label="Warehouse product related pages"><span>Related</span><a href="/labs/enterprise-context/master-data/material/">Material</a><a href="/labs/enterprise-context/master-data/units-of-measure/">Units of Measure</a><a href="/labs/enterprise-context/ewm/">EWM</a><a href="/labs/enterprise-context/master-data/">Master Data Catalogue</a></nav>
   </section>
 </div>

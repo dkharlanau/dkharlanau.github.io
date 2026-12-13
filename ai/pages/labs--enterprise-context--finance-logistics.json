@@ -80,6 +80,11 @@
       "type": "same_domain",
       "title": "Checking feature availability in SAP S/4HANA 2025",
       "url": "/labs/enterprise-context/release-readiness/"
+    },
+    {
+      "type": "same_domain",
+      "title": "SAP Equipment and Serial Numbers: When Is Equipment Required?",
+      "url": "/labs/enterprise-context/master-data/equipment/"
     }
   ],
   "sources": [

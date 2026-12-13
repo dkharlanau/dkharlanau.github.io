@@ -2504,6 +2504,8 @@ If the target falls behind, the useful question is not simply “Is CDC running?
 
 The same example also shows why CDC should not replace business semantics. A replicated change to an item quantity is data evidence. If another application needs to react to a business event such as an order being created or released, a business-event contract may be the clearer integration boundary.
 
+For the broader cutover decision, use the [data migration validation guide](/skill-hub/problem-solving-operations/data-migration-validation-working-skill/) to reconcile identities, exceptions and business use across the intended population.
+
 ## Source references
 
 - SAP Help Portal — [Analytics Annotations](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/44ec04bc8de24103b400d261fde99462/c2dd92fb83784c4a87e16e66abeeacbd.html), including `Analytics.dataExtraction` and trigger-based CDC annotations for ABAP CDS.
@@ -7520,7 +7522,7 @@ Related evidence:
 - https://dkharlanau.github.io/atlas/diagnostics/sap-background-job-diagnostics/
 - https://dkharlanau.github.io/atlas/concepts/sap-ams-cost-reduction-framework/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-authorization-diagnostics/
-- https://dkharlanau.github.io/atlas/diagnostics/sap-short-dump-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-plant-maintenance-order-diagnostics/
 
 ==================================================
 
@@ -9617,6 +9619,76 @@ Related evidence:
 
 ==================================================
 
+PAGE: SAP Plant Maintenance Order Diagnostics
+URL: https://dkharlanau.github.io/atlas/diagnostics/sap-plant-maintenance-order-diagnostics/
+SECTION: diagnostics
+DOMAIN: SAP AMS
+TYPE: diagnostic guide
+SAP AREA: PM
+BUSINESS PROCESS: Plant maintenance
+TAGS: diagnostics, sap-ams, plant-maintenance
+REVIEWED: 2026-12-13
+----------------------------------------
+Home
+    Knowledge Atlas
+    Diagnostics
+    SAP Plant Maintenance Order Diagnostics
+
+
+
+    Atlas Diagnostic
+    SAP plant maintenance order diagnostics
+    Trace an order problem to the failed maintenance, materials or settlement step.
+
+
+
+
+    Find the failed step first
+    A maintenance order can carry the operations, components and costs for a maintenance task. Creation, release, confirmation, goods issue, technical completion and settlement are separate events. Start with the exact action and error, order and operation, status, plant, user and timestamp. Do not treat an open notification as a general reason an order cannot be created: an order can be created directly without one, and notification handling depends on the process. SAP's maintenance-order overview describes both paths.
+
+    For the master-data choice behind an individually maintained object, see equipment and serial numbers.
+
+    Trace by symptom
+
+      Creation or release fails. Capture the full message and compare the order type, planning plant, reference object and notification, if present, with the intended process. For release, inspect relevant permits, safety checks, required data, system and user statuses and authorizations. The exact checks depend on configuration. SAP's release lesson describes the checks and subsequent execution activities.
+      A confirmation fails. Identify the operation, its status, the entered time and the exact message. Compare the attempted action with the order and operation status and the configured process. Do not release or close an order merely to bypass an error; ask the maintenance owner to confirm that the work and permits are ready.
+      A component cannot be issued. Trace the component and reservation, plant, storage location, stock category, quantity and goods-movement message. An order may also use an unplanned component, so a missing reservation alone is not a complete diagnosis. Follow the reservation diagnostic when applicable.
+      Costs remain or settlement fails. Inspect actual costs, the settlement rule and receiver, relevant period, prior settlement documents and the exact log with Controlling. Technical completion is not itself settlement: SAP describes settlement as a separate financial step and notes that further costs can be posted and settled later. Do not infer an error solely from an open balance immediately after technical completion. See SAP's settlement lesson.
+
+
+    Example: technically complete, balance still open
+    A maintenance order is technically completed after work ends. It has $800 in posted costs and no settlement document for those costs yet. The balance is expected to remain until a suitable settlement is posted; it does not establish that the completion failed. A later supplier invoice may add costs requiring further review and settlement. This is a constructed example, not an actual order or a rule that every cost is eligible for the same receiver.
+
+    Evidence and corrections
+    In applicable SAP GUI systems, IW33 displays a maintenance order and IW23 displays a notification. SAP lists IW41 among confirmation transactions and IW42 among collective time confirmations; IW42 should not be described generically as a cancellation transaction. App and transaction availability varies by release; see SAP's transaction list for maintenance documents.
+    Record the failed event, order and operation, current status, relevant documents, applicable period and full error. An authorized maintenance or finance owner should evaluate corrections, reversals and settlement before any write. For widespread failures, compare the affected order types, plants, jobs and recent changes rather than altering a single order and assuming the underlying issue is resolved.
+    This guide covers operational maintenance orders; investment, project and customer-service processes may have different controls. It does not replace system-specific analysis.
+
+
+
+    Article details
+
+      ProcessPlant maintenance
+      SAP areaPM
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with recurring incidents, operational ownership, support improvement, and reusable support knowledge. This guide frames AMS decisions around the operating conditions that create repeated effort.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP OPERATIONS MATERIAL
+Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.
+Related practice: https://dkharlanau.github.io/atlas/diagnostics/
+Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-background-job-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-incident-triage-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-reservation-diagnostics/
+- https://dkharlanau.github.io/atlas/concepts/sap-ams-cost-reduction-framework/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-application-log-diagnostics/
+
+==================================================
+
 PAGE: SAP Purchase Order Creation Diagnostics
 URL: https://dkharlanau.github.io/atlas/diagnostics/sap-purchase-order-creation-diagnostics/
 SECTION: diagnostics
@@ -9877,6 +9949,100 @@ Related evidence:
 - https://dkharlanau.github.io/atlas/diagnostics/sap-source-determination-diagnostics/
 - https://dkharlanau.github.io/atlas/maps/procure-to-pay-map/
 - https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/
+
+==================================================
+
+PAGE: SAP Purchasing Info Record Diagnostics
+URL: https://dkharlanau.github.io/atlas/diagnostics/sap-purchasing-info-record-diagnostics/
+SECTION: diagnostics
+DOMAIN: SAP AMS
+TYPE: diagnostic guide
+SAP AREA: MM purchasing
+BUSINESS PROCESS: Procure to pay
+TAGS: procure-to-pay, sap-mm, diagnostics, purchasing
+REVIEWED: 2026-12-13
+----------------------------------------
+Home
+    Knowledge Atlas
+    Diagnostics
+    SAP Purchasing Info Record Diagnostics
+
+
+
+    Atlas Diagnostic
+    SAP purchasing info record diagnostics
+    A first-pass structure for finding why a supplier, material, or price relationship is missing or invalid.
+
+
+
+
+    A purchasing info record can hold purchasing data for a supplier and a material or service, including conditions and delivery information. It can be maintained for a purchasing organization, with plant-specific data where relevant. When a purchase order selects the wrong source or price, first identify the actual document context; the info record is one possible input, not a universal explanation.
+    This is a first-pass guide to SAP purchasing. Classic SAP GUI transaction examples apply where available and authorized; application and pricing behavior depend on the deployment, release and configuration.
+
+    Define the purchasing problem before looking for a fix
+
+      No supplier or agreement is selected: establish the creation path, material or service, plant, date and purchasing organization. Source determination can consider a quota arrangement, source list, outline agreement or info record depending on the process.
+      A supplier is selected but the PO price differs: inspect the actual source/reference and PO condition details. Compare the expected record or agreement, validity dates, currency, order unit, price unit and relevant organization. A valid source does not by itself prove which price was applied.
+      Automatic conversion skips a requisition: read the conversion log and prerequisites. A missing info record is a hypothesis only if the message or source analysis supports it.
+      A price was negotiated but the record is unchanged: compare the agreement and applicable conditions with the maintained record, and identify the authorized owner and update process.
+
+
+    Trace one unexpected price
+    In this synthetic case, a buyer expects supplier S1's price for material M1 in purchasing organization O1 and plant P1, but the saved PO item shows a different amount. Record the PO/item, document creation path, pricing date, currency, quantity and unit, expected amount and evidence for it. Then:
+
+      Inspect the PO item and its source or reference. If the item references a contract, investigate that contract and its conditions before assuming the info record supplied the price.
+      Inspect the relevant info record and purchasing-organization/plant data, including category and any deletion indicator. Compare the condition validity with the date actually used in pricing. A condition's validity is not the same as a blanket expiry date for the whole record.
+      Compare the condition details on the PO with the expected price, units, scale and currency. Check whether an authorized user changed the document and whether another configured source supplied a value. Do not infer the pricing sequence from one screen alone.
+      Check supplier purchasing data and blocks only if the evidence points to supplier eligibility. A supplier block and an info-record deletion indicator are distinct controls; changing either requires the responsible owner's decision.
+      After the appropriate owner approves a correction, repeat the original process in an appropriate test environment and compare the new result with the expected conditions.
+
+
+    Automatic updates are document-specific
+    SAP documents an Info Update indicator for purchasing documents, but the transferred data depends on the document. In its example, a quotation can transfer conditions and a document reference, while a PO, contract release order or scheduling agreement updates the last-document reference. Contract behavior also depends on whether an info record already exists. Do not assume that saving a PO creates or updates reusable price conditions; inspect the applicable settings and record.
+    For classic GUI systems, SAP lists ME13 to display an info record and ME14 to display its changes. Use the supported application for the deployment and role. Tables and condition records can help an authorized analyst, but a single condition table is not a universal validity index for every configuration.
+
+    Sources and related diagnostics
+
+      SAP Learning: working with purchasing info records — organizational levels and document-specific updates.
+      SAP Help: maintain purchasing info record — classic transaction purposes.
+      SAP Help: creating purchase orders with source determination — possible sources in the documented process.
+      SAP Help: display purchasing info record by supplier — organizational context and a documented price fallback.
+
+    Use source determination when the supplier or agreement is missing, purchasing contract diagnostics for a contract reference, and PO creation diagnostics for the broader save or conversion failure. The longer info-record study page remains a working draft.
+    This is not official SAP documentation and does not replace system-specific analysis.
+
+
+
+    Article details
+
+      ProcessProcure to pay
+      SAP areaMM purchasing
+
+
+
+
+
+    Related Atlas Pages
+
+      SAP Source Determination Diagnostics
+      SAP Purchase Order Creation Diagnostics
+      SAP Mm Procurement Overview
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with SD/MM process diagnostics, logistics execution, document flow, and operational improvement.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP PROCESS MATERIAL
+Related personal-lab material covers SAP SD/MM diagnostics, document flow, logistics decisions, and practice scenarios.
+Related practice: https://dkharlanau.github.io/atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/
+Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-source-determination-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-purchase-order-creation-diagnostics/
+- https://dkharlanau.github.io/atlas/concepts/sap-stock-exists-not-promisable/
+- https://dkharlanau.github.io/atlas/concepts/store-receiving-sap-retail/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-account-assignment-diagnostics/
 
 ==================================================
 
@@ -10420,11 +10586,11 @@ RELATED SAP PROCESS MATERIAL
 Related personal-lab material covers SAP SD/MM diagnostics, document flow, logistics decisions, and practice scenarios.
 Related practice: https://dkharlanau.github.io/atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/
 Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-plant-maintenance-order-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-mrp-exception-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-material-document-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-movement-types-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-goods-receipt-diagnostics/
-- https://dkharlanau.github.io/atlas/concepts/sap-stock-exists-not-promisable/
 
 ==================================================
 
@@ -10681,10 +10847,10 @@ Related personal-lab material covers SAP SD/MM diagnostics, document flow, logis
 Related practice: https://dkharlanau.github.io/atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/
 Related evidence:
 - https://dkharlanau.github.io/atlas/diagnostics/sap-source-determination-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-purchasing-info-record-diagnostics/
 - https://dkharlanau.github.io/atlas/concepts/sap-stock-exists-not-promisable/
 - https://dkharlanau.github.io/atlas/concepts/store-receiving-sap-retail/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-account-assignment-diagnostics/
-- https://dkharlanau.github.io/atlas/diagnostics/sap-batch-determination-diagnostics/
 
 ==================================================
 
@@ -11099,8 +11265,8 @@ Related evidence:
 - https://dkharlanau.github.io/atlas/diagnostics/sap-rfq-quota-arrangement-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-schedule-agreement-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-purchase-order-creation-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-purchasing-info-record-diagnostics/
 - https://dkharlanau.github.io/atlas/maps/procure-to-pay-map/
-- https://dkharlanau.github.io/atlas/concepts/sap-stock-exists-not-promisable/
 
 ==================================================
 
@@ -11769,9 +11935,9 @@ Related practice: https://dkharlanau.github.io/atlas/diagnostics/sap-sd-order-to
 Related evidence:
 - https://dkharlanau.github.io/atlas/diagnostics/sap-purchase-order-creation-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-source-determination-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-purchasing-info-record-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-goods-receipt-diagnostics/
 - https://dkharlanau.github.io/atlas/concepts/sap-stock-exists-not-promisable/
-- https://dkharlanau.github.io/atlas/concepts/store-receiving-sap-retail/
 
 ==================================================
 
@@ -12768,6 +12934,107 @@ Home
 
 ==================================================
 
+PAGE: SAP Fieldglass
+URL: https://dkharlanau.github.io/atlas/sap/sap-fieldglass/
+SECTION: sap
+DOMAIN: SAP operations
+TYPE: product
+SAP AREA: Fieldglass
+BUSINESS PROCESS: External workforce management
+TAGS: sap-fieldglass, contingent-workforce, services-procurement
+REVIEWED: 2026-12-13
+----------------------------------------
+Home
+    Knowledge Atlas
+    SAP
+    SAP Fieldglass
+
+
+
+    Atlas Product
+    SAP Fieldglass
+    Cloud applications for contingent workers, external services, and visibility over nonpayroll workers.
+
+
+
+
+    SAP Fieldglass is SAP's vendor-management portfolio for external labor and services. The important distinction is between contingent workforce management, where an individual worker is engaged for an assignment, and services procurement, where a supplier delivers work under a statement of work. SAP Fieldglass Worker Profile Management adds another use case: tracking nonpayroll workers who may not have entered through either sourcing flow.
+
+    Contingent labor follows a worker assignment
+    A standard contingent process can begin with a job posting and candidates or job seekers. After selection, a work order describes the commercial and operational terms of the assignment. SAP's current Fieldglass documentation shows that a work order can carry start and end dates, worker settings, time-sheet rules, rates, cost allocation, and a purchase-order reference, depending on company configuration.
+
+    Once the assignment is active, the worker can record time or expenses when those processes are enabled. Approved quantities and rates can then contribute to invoicing. The useful model is therefore not simply “worker → invoice.” The job posting, work order, worker record, time or expense evidence, and invoice each answer a different question about demand, authorization, execution, and payment.
+
+    Services procurement starts from a statement of work
+    A statement of work (SOW) is a buyer-supplier agreement for services. SAP describes SOWs as suitable for larger or ongoing work outside the scope of one job posting. Multiple workers can be associated with an SOW, and payment can be driven by time sheets, events, fees, schedules, or milestones according to the configured commercial model.
+
+    This is a different operating model from hiring one contingent worker. The SOW defines the service commitment and its invoicing rules; the evidence of delivery may be time, a completed event, a fee, or another approved service record. In integrated procurement scenarios, that evidence can be converted or mapped into ERP procurement documents such as service entry sheets, but the exact document path depends on the integration scenario.
+
+    Worker Profile Management solves a visibility problem
+    Not every external worker is sourced through a job posting or an SOW. SAP Fieldglass Worker Profile Management is designed to maintain standardized records for nonpayroll workers, including people who sit outside the normal vendor-management workflow. SAP positions it around visibility, onboarding and offboarding, access, certifications, and compliance.
+
+    This matters when discussing “the Fieldglass worker.” A worker profile can be used for workforce visibility, while a work order represents a contingent assignment and an SOW represents a service agreement. Treating those objects as interchangeable makes integrations and reporting harder to reason about.
+
+    ERP integration is a document contract, not a generic sync
+    SAP provides Fieldglass integration with SAP ERP and SAP S/4HANA for supported editions and processes. Current SAP material describes exchanges that can include master data, purchase requisitions and purchase orders, time sheets, service entry sheets, invoices, and other procurement objects. Which documents actually move depends on whether the customer is running contingent workforce management, services procurement, or another supported integration scenario.
+
+    Some current services-procurement scenarios also involve SAP Business Network and SAP Integration Suite, managed gateway for spend management and SAP Business Network. For example, SAP documents a 4R2 flow for S/4HANA Cloud Public Edition in which service entry sheets and invoices pass through SAP Business Network and the managed gateway. That path should not be assumed for every Fieldglass implementation.
+
+    Start support from the business object
+    When an external-workforce process fails, the first question is which business model is in use. For contingent labor, we trace the job posting, work order, worker, submitted time or expense, approval, and invoice. For services procurement, we trace the SOW, its line items or events, the proof of service, invoicing state, and any ERP or Business Network document created from it.
+
+    This avoids vague “Fieldglass integration” diagnosis. A missing worker, an incorrect rate, an unapproved time sheet, a service-entry mismatch, and an ERP invoice failure belong to different stages and often to different owners.
+
+    In a hypothetical case, if a supplier says an invoice has not progressed, first identify the specific SOW or assignment and the relevant submitted record. Check whether the required approval has occurred and whether the downstream document exists in the configured flow. An approved time sheet alone does not prove that an invoice was created or paid. Use the organization's approved systems when handling real worker and commercial data.
+
+    Source references
+
+      SAP — SAP Fieldglass Services Procurement.
+      SAP — SAP Fieldglass Worker Profile Management.
+      SAP Help Portal — Work Orders.
+      SAP Help Portal — Statements of Work.
+      SAP Help Portal — Service Procurement with SAP Business Network and SAP Fieldglass (4R2).
+
+
+    Verification limitations
+    SAP Fieldglass editions, workflow configuration, connectors, document mappings, and S/4HANA integration patterns vary by customer and release. Verify the subscribed Fieldglass solution and the exact integration scenario before treating these object relationships as a system-specific design.
+
+
+
+    Article details
+
+      ProcessExternal workforce management
+      SAP areaFieldglass
+
+
+
+
+
+    Related pages
+
+      Procure to Pay — the broader purchasing and payment process.
+      SAP Ariba
+      SAP SuccessFactors
+      SAP S/4HANA
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP INTEGRATION MATERIAL
+Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.
+Related practice: https://dkharlanau.github.io/atlas/diagnostics/
+Related evidence:
+- https://dkharlanau.github.io/atlas/ai-operations/ai-ml-sidecars-for-sap/
+- https://dkharlanau.github.io/atlas/ai-operations/practical-ai-ml-for-sap-support/
+- https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+- https://dkharlanau.github.io/atlas/ai-tools/mcp-for-development-workflows/
+- https://dkharlanau.github.io/atlas/concepts/cdc-change-data-capture/
+
+==================================================
+
 PAGE: SAP IBP Integration Overview
 URL: https://dkharlanau.github.io/atlas/sap/sap-ibp-integration-overview/
 SECTION: sap
@@ -13061,4 +13328,120 @@ Related evidence:
 
 ==================================================
 
-END OF MANIFEST — 125 verified pages included
+PAGE: SAP Transportation Management (TM)
+URL: https://dkharlanau.github.io/atlas/sap/sap-tm/
+SECTION: sap
+DOMAIN: SAP operations
+TYPE: product
+SAP AREA: TM
+BUSINESS PROCESS: Transportation planning and execution
+TAGS: sap-tm, transportation, logistics
+REVIEWED: 2026-12-13
+----------------------------------------
+Home
+    Knowledge Atlas
+    SAP
+    SAP TM
+
+
+
+    Atlas Product
+    SAP Transportation Management (TM)
+    Transportation Management turns demand for movement into planned, executable, and settleable freight.
+
+
+
+
+    SAP Transportation Management (TM) manages the transportation layer between a business demand and the physical movement of goods. It can take transportation-relevant orders or deliveries, derive transportation demand, consolidate that demand, plan capacity, execute with carriers or internal resources, calculate charges, and support freight settlement.
+
+    The simplest way to understand TM is to separate what needs to be moved from how it will be moved. The first side is transportation demand. The second side is transportation capacity and execution.
+
+    Transportation demand becomes freight units
+    Sales, purchasing, stock-transfer, delivery, and other supported logistics processes can create transportation requirements in TM. Depending on the scenario, planning can be order-based or delivery-based. That distinction matters because transportation planning does not always start after a delivery exists.
+
+    TM uses freight units to represent transportable demand for planning. A freight unit carries the quantity to move together with relevant locations, dates, and other planning attributes. Freight-unit building determines how source demand is split or grouped into those planning units.
+
+    This gives us an important boundary: a sales order, purchase order, stock transport order, or delivery expresses the business requirement; the freight unit expresses the transportation demand that TM can plan.
+
+    Freight orders describe execution capacity
+    Planning assigns freight units to capacity documents such as freight orders or, for relevant modes and scenarios, freight bookings. A freight order describes the planned transportation execution: stops, stages, dates, resources, carrier, and the cargo assigned to the movement.
+
+    TM can plan manually or with optimization and can include carrier selection, tendering, routing, scheduling, and charge calculation where the scenario uses those capabilities. The resulting freight document is not merely a copied delivery. It is the transportation plan that can combine demand from several source documents.
+
+    Order-based and delivery-based planning solve different timing problems
+    With order-based planning, TM can plan transportation before the logistics delivery is created. SAP even supports delivery proposals from TM for relevant SD and MM orders. This is useful when transportation capacity or routing decisions need to influence delivery creation.
+
+    With delivery-based planning, the delivery already exists and becomes the basis for the transportation requirement. Current SAP documentation also describes processes where a delivery-based transportation requirement consumes freight units that were previously created from an order-based requirement. In other words, the transport plan can evolve as the logistics document chain becomes more concrete.
+
+    Warehouse execution is connected, not absorbed
+    TM and EWM solve different parts of logistics. TM plans the movement between locations; EWM executes the work inside a warehouse. SAP S/4HANA supports several integration patterns between them, including freight-order-based Advanced Shipping and Receiving and delivery/EWM-transportation-unit-based integration.
+
+    That separation explains why “the freight order is planned” does not mean “the truck can leave.” Picking, packing, staging, loading, warehouse readiness, and transport execution may still have to synchronize across TM and EWM.
+
+    Charges and settlement are separate states
+    Charge calculation determines expected transportation charges from the freight context and the relevant agreements, rates, and calculation rules; it can occur while a freight document is created or changed. In an applicable settlement process, TM can create freight settlement documents for the shipper-side settlement process.
+
+    A freight settlement document should not be described as the carrier invoice itself. In current SAP S/4HANA documentation, an FSD can be posted to Materials Management for further financial processing and invoice verification. Carrier-submitted invoice data and the TM settlement expectation can then be compared in the relevant process.
+
+    Different states call for different checks
+    A missing freight unit may point to source-document relevance, integration or freight-unit-building settings. An unplanned freight unit calls for checking planning constraints and capacity. Incorrect charges warrant review of the agreement, calculation inputs and rules. A settlement that cannot continue may involve an integration or posting error. These are starting points, not diagnoses from status alone.
+
+    Keeping those states separate is more useful than memorizing one long list of TM transactions. Start with the source document, locate the transportation requirement and freight unit, then follow the assigned freight document through execution and settlement.
+
+    Related Atlas links
+
+      Freight planning and settlement in SAP TM — a deeper process and evidence guide.
+      Supply Chain Domain
+      SAP EWM
+      SAP S/4HANA
+
+
+    Source references
+
+      SAP Help Portal, Internal TM Component Integration, SAP S/4HANA 2025 FPS01.
+      SAP Help Portal, Creation of Delivery Proposals, SAP S/4HANA 2025 FPS01.
+      SAP Help Portal, Integration with Extended Warehouse Management, SAP S/4HANA 2025 FPS01.
+      SAP Help Portal, Freight Settlement and charge calculation in a Cloud Public Edition scenario.
+
+
+    Verification limitations
+    TM document flow and available functions depend on the shipper or logistics-service-provider scenario, transportation mode, integration pattern, release, and activated scope. This page describes the durable conceptual model and current documented S/4HANA patterns, not a universal configuration recipe.
+
+    This is not official SAP documentation and not a replacement for system-specific analysis.
+
+
+
+    Article details
+
+      ProcessTransportation planning and execution
+      SAP areaTM
+
+
+
+
+
+    Related pages
+
+      SAP TM Integration Overview — working draft.
+      Supply Chain Domain
+      SAP EWM
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with SD/MM process diagnostics, logistics execution, document flow, and operational improvement.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP PROCESS MATERIAL
+Related personal-lab material covers SAP SD/MM diagnostics, document flow, logistics decisions, and practice scenarios.
+Related practice: https://dkharlanau.github.io/atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/
+Related evidence:
+- https://dkharlanau.github.io/atlas/concepts/sap-stock-exists-not-promisable/
+- https://dkharlanau.github.io/atlas/concepts/store-receiving-sap-retail/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-account-assignment-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-batch-determination-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-consignment-procurement-diagnostics/
+
+==================================================
+
+END OF MANIFEST — 129 verified pages included
