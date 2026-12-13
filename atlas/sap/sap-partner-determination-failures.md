@@ -14,7 +14,7 @@ verified: true
 review_method: agent_source_review
 level: 2
 last_reviewed: 2026-12-12
-last_modified_at: 2026-12-12
+last_modified_at: 2026-12-13
 tags:
   - order-to-cash
   - sap-sd
@@ -64,6 +64,8 @@ author: Dzmitryi Kharlanau
 <p>In S/4HANA, Business Partner is the central master-data object, but a generic BP relationship is not automatically the same thing as an SD partner function in a sales document. The Sales process still needs the relevant customer/sales-area data and partner-determination setup. A BP can exist and still fail to appear as the expected ship-to or payer if the Sales-specific partner data does not support that role.</p>
 
 <p>This distinction is especially useful in replication and migration issues. “The BP exists” proves identity, not that the full Sales relationship needed by the document was maintained correctly.</p>
+
+<p>For a migrated contact that exists as a BP but is missing from a Sales document, follow the <a href="/atlas/diagnostics/sap-bp-relationship-diagnostics/">contact relationship diagnostic</a> from identity mapping through sales-area assignment and partner determination.</p>
 
 <h2>Read a failure from the role backwards</h2>
 <p>When a sales document contains the wrong partner, we begin with the affected function: ship-to, payer, bill-to, or another role. Then we check whether that function is expected in the document procedure, whether the intended partner is valid for that role and sales context, and whether the document inherited, copied, or manually changed the value.</p>

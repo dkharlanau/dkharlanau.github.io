@@ -1,6 +1,6 @@
 Atlas Full-Text Manifest
 ==================================================
-Generated: 2026-12-12T00:00:00Z
+Generated: 2026-12-13T00:00:00Z
 Canonical: https://dkharlanau.github.io/llms-full.txt
 Source: https://dkharlanau.github.io/atlas/manifest.json
 
@@ -5069,6 +5069,106 @@ Related evidence:
 
 ==================================================
 
+PAGE: SAP BP Relationship Diagnostics
+URL: https://dkharlanau.github.io/atlas/diagnostics/sap-bp-relationship-diagnostics/
+SECTION: diagnostics
+DOMAIN: SAP AMS
+TYPE: diagnostic guide
+SAP AREA: BP / relationships / CVI
+BUSINESS PROCESS: Master data governance
+TAGS: master-data, sap-mdg, diagnostics, business-partner
+REVIEWED: 2026-12-13
+----------------------------------------
+Home
+    Knowledge Atlas
+    Diagnostics
+    SAP BP Relationship Diagnostics
+
+
+
+    Atlas Diagnostic
+    SAP BP relationship diagnostics
+    Find why a migrated or replicated BP contact exists but is missing from the expected sales process.
+
+
+
+
+    Problem: the contact is missing from a sales document
+    A customer may have a valid contact person in Business Partner (BP) master data, yet that person may not appear in a sales order. A BP relationship records a link between two business partners. A sales partner function describes the responsibility of a partner in a business transaction. These are related controls, not the same control.
+    In SAP S/4HANA, a contact person is represented by a person BP linked to a customer or supplier. SAP Sales also supports the contact-person partner type (AP). Whether and how a particular contact is selected in a sales document depends on the relevant partner determination procedure and data. The presence of a relationship alone does not prove that a particular sales document must contain that contact. See SAP references 1–3 below.
+
+    Find the first missing link
+    For a contact-person migration or replication incident, follow the chain: approved source relationship → source-to-target contact identity mapping → target BP relationship → customer sales-area partner data → sales document partner determination. Check each stage separately. The following is a proposed diagnostic control, not a standard SAP migration report.
+
+      Business requirement and source: obtain the approved customer, contact, relationship category, relevant date, expected sales area (sales organization, distribution channel and division), and document type. Confirm whether the contact is mandatory, optional or outside migration scope. The approved scope and mapping specification are the authority for intended data, not simply every row in a legacy extract.
+      Identity: reconcile both the organization and person identifiers in the target. Use the approved mapping or migration result; do not assume that the legacy contact identifier is also the target contact partner number. A mapping with multiple possible targets needs human resolution.
+      Relationship: display the target BP and the linked person in the release-appropriate BP app or transaction. Confirm both endpoints, category, direction and validity against the relevant key date. If the relationship is absent, compare the approved source, the actual message or load result and the target state. A successful technical message is not proof of the relationship. Check whether the evidence is complete and authorized before calling an empty result a defect.
+      Sales-area assignment: display the customer partner functions for the exact sales area and verify the contact partner number where the approved design requires an explicit assignment. Use the actual partner type and configured function; the presence of a BP relationship does not prove that this assignment exists.
+      Document determination: inspect the affected document's partner list, its type, the relevant header or item procedure, mandatory settings and configured source. SAP can use another customer master record or other sources for partner determination (reference 3). Verify the determination path before assuming that a missing explicit assignment is an error. Check whether the document predates the master-data change; do not assume that correcting the master will refresh existing documents. Prove the expected behavior in an approved test environment without posting a production transaction.
+
+
+    One synthetic migration case
+    Assume customer C-100 and legacy contact L-17 must be migrated for two sales areas. The target person BP is P-701, with contact partner number CP-92. The approved requirement explicitly calls for CP-92 in sales area A; the contact is optional and not in scope for sales area B. All identifiers here are invented.
+    The target relationship between C-100's BP and P-701 is present and valid. Area A has no required assignment; area B has none either. A new test order for area A does not propose the contact. A count of migrated BP relationships would report success. A blanket completeness rule across all sales areas would report two defects. The evidence supports only one candidate defect: the missing assignment in area A. Confirm the document's configured source before approving correction.
+    SAP documents restrictions for the staging-table migration object Customer - extend existing record by new org levels in S/4HANA Cloud Public Edition 2608 (reference 4). In that documented version, sales partners cannot be extended separately for an existing sales area, and customer and BP must use the same ID. The documentation also discusses a deprecated object in a contact-person example. Check the supported object, mapping and release for your project; do not treat either example as a general instruction to rerun migration.
+
+    Choose a correction at the failing control
+
+      Repair identity or relationship data: if the target link is absent or wrong, the data owner confirms the two identities and approved relationship dates before a controlled correction or replay. Do not create a second person BP or extend an expired relationship merely to remove an error. Verify the target relationship and intended contact number afterwards.
+      Repair the required sales-area assignment: when identity and relationship are correct but the approved explicit assignment is missing, the customer master-data owner corrects that segment through the governed process. Reconcile only the authorized sales areas and test a new document. If the gap repeats, repair the mapping or migration sequence rather than adding contacts one by one.
+      Correct the determination rule or the expectation: if the target master data satisfies the approved design, ask the SD process owner to review partner source, procedure and document history. A configuration change has wider effects and needs regression tests across affected document types. If the contact is optional or outside scope, record a valid exception instead of changing master data.
+
+
+    Evidence and boundaries
+    Record the source and target systems, extraction time, mapping version, approved scope, both BP identifiers, contact partner number, relationship category and dates, sales area, document type, actual partner list and exact error. A steward approves data changes; the SD owner approves process-rule changes. CVI synchronization, cross-system replication, and document partner determination have different evidence and owners. This guide does not prescribe direct table updates or universal transaction codes. Check release-specific display tools and local configuration.
+
+    Official SAP references
+
+      Partner Type and Partner Function — contact-person identity and partner type in Sales.
+      Address Determination in SD Documents — BP contact data and the separation of sales-area partner determination from address determination (S/4HANA 2025 FPS01).
+      Configuring Partner Functions and a Partner Determination Procedure — procedure assignment and alternative sources.
+      Customer - extend existing record by new org levels — scope and restrictions of the documented migration object (Public Edition 2608).
+      Find Business Partner Relationship Basic Data by Elements — relationship category, key date, validity and authorization limits in the documented Transactional Banking service; not a required Sales API.
+
+    Key SAP sources checked 13 December 2026. The migration case is synthetic; verify the relevant product, migration object and release before applying its controls.
+
+    This is not official SAP documentation and not a replacement for system-specific analysis.
+
+
+
+    Article details
+
+      ProcessMaster data governance
+      SAP areaBP / relationships / CVI
+
+
+
+
+
+    Related Atlas Pages
+
+      SAP Business Partner Replication Diagnostics
+      SAP CVI Synchronization Diagnostics
+      SAP Partner Determination Failures
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP INTEGRATION MATERIAL
+Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.
+Related practice: https://dkharlanau.github.io/atlas/diagnostics/
+Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-business-partner-replication-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-cvi-synchronization-diagnostics/
+- https://dkharlanau.github.io/atlas/sap/sap-partner-determination-failures/
+- https://dkharlanau.github.io/atlas/ai-operations/ai-ml-sidecars-for-sap/
+- https://dkharlanau.github.io/atlas/ai-operations/practical-ai-ml-for-sap-support/
+
+==================================================
+
 PAGE: SAP Cloud Integration shows Completed. Where is the document?
 URL: https://dkharlanau.github.io/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/
 SECTION: diagnostics
@@ -5756,7 +5856,86 @@ Related evidence:
 - https://dkharlanau.github.io/atlas/diagnostics/sap-cvi-synchronization-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-key-mapping-diagnostics/
 - https://dkharlanau.github.io/atlas/data-quality/sap-master-data-quality/
-- https://dkharlanau.github.io/atlas/data-quality/master-data-governance-failure-modes/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-bp-relationship-diagnostics/
+
+==================================================
+
+PAGE: SAP Customer and Vendor Master Diagnostics
+URL: https://dkharlanau.github.io/atlas/diagnostics/sap-customer-vendor-master-diagnostics/
+SECTION: diagnostics
+DOMAIN: SAP AMS
+TYPE: diagnostic guide
+SAP AREA: SD / MM / FI / BP / CVI
+BUSINESS PROCESS: Cross-process operations
+TAGS: master-data, diagnostics, sap-sd, sap-mm, business-partner
+REVIEWED: 2026-12-13
+----------------------------------------
+Home
+    Knowledge Atlas
+    Diagnostics
+    SAP Customer and Vendor Master Diagnostics
+
+
+
+    Atlas Diagnostics Note
+    SAP customer and vendor master diagnostics
+    Distinguish organizational data, document rules, payment controls and synchronization issues before changing a record.
+
+
+
+
+    Begin with the transaction, not the master record
+    A sales-order error, an invoice failure and a payment exception can involve the same business partner, but they do not necessarily have the same cause. Record the exact error, document and item, customer or supplier, company code, sales area or purchasing organization, and the time and action that failed. Compare a working example only when the business process and organizational context are comparable.
+    In SAP S/4HANA, Business Partner (BP) is the central entry point for customer and supplier data, with Customer/Vendor Integration (CVI) linking the corresponding objects. Supplier purchasing data and company-code accounting data serve different contexts. Having a BP number does not establish that every required organizational segment is complete. SAP describes the supplier roles and data levels in its Business Partner lesson. ECC and S/4HANA interfaces, transaction availability and integration paths differ.
+
+    Choose the right investigation
+
+      Sales order: inspect the message or incompletion details, the relevant customer and sales area, and the partner functions in the actual document. A missing field may originate in the master record or in the document or configuration. See partner determination diagnostics when the problem is a missing or unexpected partner.
+      Supplier invoice: record the exact tax or posting message, invoice and purchase-order context, country and company code. Check the document's tax code and relevant determination and validation rules. Withholding tax data and invoice tax-code determination are distinct topics; a generic claim that a missing vendor tax code caused every MIRO error is not sufficient evidence. Involve the tax and invoice-processing owners. The tax determination draft provides additional checks and remains subject to SAP and tax-process review.
+      Payment proposal: inspect the actual exception and item selection, due date, payment method, blocks and relevant bank determination. A payment block can apply to an account or an item, and a missing bank detail is only one possible cause. SAP describes supplier payment control data. Never remove a block or change bank details solely to make a run pass; follow the authorized approval and verification process. For the wider run and dunning distinction, see payment run and dunning diagnostics.
+      BP and customer/supplier inconsistency: establish the affected object and identifier, source system, intended direction of synchronization, relevant roles, organizational data and actual error log. CVI links and mapping are configuration-dependent; do not rerun synchronization or alter number assignments until the owner has assessed the cause and duplicate risk. SAP describes the BP and customer/vendor integration relationship.
+
+
+    Example: the same supplier, different purchasing organizations
+    A supplier works on an order for purchasing organization P1, but an order for P2 fails. The first comparison is the full message and the supplier's data for P2, together with the document's plant and source context. A P1 success does not establish that P2 is maintained, and it does not prove that an extension is the only missing prerequisite. This is a constructed example.
+
+    Controls for sensitive changes
+    Confirm where the record is owned and whether it is distributed from a governance or source system before correcting it locally. Bank and payment details require the organization's independent verification and approval controls. SAP also supports confirmation of configured sensitive master-data changes; such a control may itself explain a payment block. See SAP's dual-control description. Record the evidence and responsible owner; use authorized displays and logs rather than changing a record as a diagnostic test.
+    For a deeper supplier-specific trace, continue with supplier master diagnostics. Country-specific tax requirements, credit controls and deployment-specific interfaces require their own review.
+    This is not official SAP documentation and not a replacement for system-specific analysis.
+
+
+
+    Article details
+
+      ProcessCross-process operations
+      SAP areaSD / MM / FI / BP / CVI
+
+
+
+
+
+    Related Atlas Pages
+
+      SAP Master Data Quality
+      SAP Partner Determination Failures
+      SAP Supplier Master Diagnostics
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP INTEGRATION MATERIAL
+Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.
+Related practice: https://dkharlanau.github.io/atlas/diagnostics/
+Related evidence:
+- https://dkharlanau.github.io/atlas/data-quality/sap-master-data-quality/
+- https://dkharlanau.github.io/atlas/sap/sap-partner-determination-failures/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-supplier-master-diagnostics/
+- https://dkharlanau.github.io/atlas/ai-operations/ai-ml-sidecars-for-sap/
+- https://dkharlanau.github.io/atlas/ai-operations/practical-ai-ml-for-sap-support/
 
 ==================================================
 
@@ -5950,8 +6129,8 @@ Related evidence:
 - https://dkharlanau.github.io/atlas/diagnostics/sap-business-partner-replication-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-vendor-master-replication-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-customer-master-replication-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-bp-relationship-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-company-code-data-diagnostics/
-- https://dkharlanau.github.io/atlas/diagnostics/sap-supplier-master-diagnostics/
 
 ==================================================
 
@@ -10752,8 +10931,8 @@ Related evidence:
 - https://dkharlanau.github.io/atlas/diagnostics/sap-company-code-data-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-purchasing-organization-data-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-vendor-master-replication-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-customer-vendor-master-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-business-partner-replication-diagnostics/
-- https://dkharlanau.github.io/atlas/diagnostics/sap-key-mapping-diagnostics/
 
 ==================================================
 
@@ -11267,7 +11446,7 @@ Related evidence:
 - https://dkharlanau.github.io/atlas/diagnostics/sap-cvi-synchronization-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-key-mapping-diagnostics/
 - https://dkharlanau.github.io/atlas/data-quality/sap-master-data-quality/
-- https://dkharlanau.github.io/atlas/data-quality/master-data-governance-failure-modes/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-bp-relationship-diagnostics/
 
 ==================================================
 
@@ -12373,6 +12552,8 @@ In S/4HANA, Business Partner is the central master-data object, but a generic BP
 
 This distinction is especially useful in replication and migration issues. “The BP exists” proves identity, not that the full Sales relationship needed by the document was maintained correctly.
 
+For a migrated contact that exists as a BP but is missing from a Sales document, follow the contact relationship diagnostic from identity mapping through sales-area assignment and partner determination.
+
 Read a failure from the role backwards
 When a sales document contains the wrong partner, we begin with the affected function: ship-to, payer, bill-to, or another role. Then we check whether that function is expected in the document procedure, whether the intended partner is valid for that role and sales context, and whether the document inherited, copied, or manually changed the value.
 
@@ -12414,10 +12595,10 @@ Related practice: https://dkharlanau.github.io/atlas/diagnostics/
 Related evidence:
 - https://dkharlanau.github.io/atlas/concepts/order-to-cash/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-bp-relationship-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-customer-master-replication-diagnostics/
 - https://dkharlanau.github.io/atlas/ai-operations/ai-ml-sidecars-for-sap/
-- https://dkharlanau.github.io/atlas/ai-operations/practical-ai-ml-for-sap-support/
 
 ==================================================
 
-END OF MANIFEST — 118 verified pages included
+END OF MANIFEST — 120 verified pages included

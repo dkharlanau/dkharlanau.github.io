@@ -3,7 +3,7 @@ layout: default
 title: "SAP BP Relationship Diagnostics"
 description: "Trace missing SAP BP contacts from migration identity and relationship evidence to sales-area assignments and document partner determination."
 search_intent: "Diagnose missing SAP BP contact person after migration or replication"
-last_modified_at: 2026-11-26
+last_modified_at: 2026-12-13
 permalink: /atlas/diagnostics/sap-bp-relationship-diagnostics/
 atlas_section: diagnostics
 domain: SAP AMS
@@ -11,9 +11,11 @@ subdomain: Master data and MDG
 concept_type: diagnostic guide
 sap_area: "BP / relationships / CVI"
 business_process: Master data governance
-status: needs_verification
-verified: false
-last_reviewed: 2026-06-05
+status: reviewed
+verified: true
+review_method: agent_source_review
+level: 2
+last_reviewed: 2026-12-13
 author: Dzmitryi Kharlanau
 
 tags:
@@ -25,8 +27,8 @@ related:
   - /atlas/diagnostics/sap-business-partner-replication-diagnostics/
   - /atlas/diagnostics/sap-cvi-synchronization-diagnostics/
   - /atlas/sap/sap-partner-determination-failures/
-robots: noindex,follow
-sitemap: false
+robots: index,follow
+sitemap: true
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -46,7 +48,7 @@ sitemap: false
   </header>
 
   <div class="note-body">
-    <h2>Start with the missing business result</h2>
+    <h2>Problem: the contact is missing from a sales document</h2>
     <p>A customer may have a valid contact person in Business Partner (BP) master data, yet that person may not appear in a sales order. A BP relationship records a link between two business partners. A sales partner function describes the responsibility of a partner in a business transaction. These are related controls, not the same control.</p>
     <p>In SAP S/4HANA, a contact person is represented by a person BP linked to a customer or supplier. SAP Sales also supports the contact-person partner type (AP). Whether and how a particular contact is selected in a sales document depends on the relevant partner determination procedure and data. The presence of a relationship alone does not prove that a particular sales document must contain that contact. See SAP references 1–3 below.</p>
 
@@ -63,7 +65,7 @@ sitemap: false
     <h2>One synthetic migration case</h2>
     <p>Assume customer C-100 and legacy contact L-17 must be migrated for two sales areas. The target person BP is P-701, with contact partner number CP-92. The approved requirement explicitly calls for CP-92 in sales area A; the contact is optional and not in scope for sales area B. All identifiers here are invented.</p>
     <p>The target relationship between C-100's BP and P-701 is present and valid. Area A has no required assignment; area B has none either. A new test order for area A does not propose the contact. A count of migrated BP relationships would report success. A blanket completeness rule across all sales areas would report two defects. The evidence supports only one candidate defect: the missing assignment in area A. Confirm the document's configured source before approving correction.</p>
-    <p>SAP documents an example of this sequencing issue for the staging-table migration object <em>Customer - extend existing record by new org levels</em> in S/4HANA Cloud Public Edition 2608 (reference 4). Contact IDs are assigned during migration; SAP provides a post-migration contact mapping task. This object has restrictions, including no updates to existing sales areas and a same-ID requirement for customer and BP. Check the supported object and release in your own project; do not treat that example as a general instruction to rerun migration.</p>
+    <p>SAP documents restrictions for the staging-table migration object <em>Customer - extend existing record by new org levels</em> in S/4HANA Cloud Public Edition 2608 (reference 4). In that documented version, sales partners cannot be extended separately for an existing sales area, and customer and BP must use the same ID. The documentation also discusses a deprecated object in a contact-person example. Check the supported object, mapping and release for your project; do not treat either example as a general instruction to rerun migration.</p>
 
     <h2>Choose a correction at the failing control</h2>
     <ul>
@@ -71,12 +73,6 @@ sitemap: false
       <li><strong>Repair the required sales-area assignment:</strong> when identity and relationship are correct but the approved explicit assignment is missing, the customer master-data owner corrects that segment through the governed process. Reconcile only the authorized sales areas and test a new document. If the gap repeats, repair the mapping or migration sequence rather than adding contacts one by one.</li>
       <li><strong>Correct the determination rule or the expectation:</strong> if the target master data satisfies the approved design, ask the SD process owner to review partner source, procedure and document history. A configuration change has wider effects and needs regression tests across affected document types. If the contact is optional or outside scope, record a valid exception instead of changing master data.</li>
     </ul>
-
-    <h2>A ten-day AI-assisted reconciliation test</h2>
-    <p>Hypothesis: an assistant can group incomplete migration evidence faster than a consultant reading individual exports, without increasing incorrect defect flags. It is not needed for exact joins, date comparisons or scope checks; use deterministic rules for those.</p>
-    <p>Prepare 40 synthetic or approved anonymized cases: 20 real defects (identity, relationship, assignment or determination) and 20 valid exceptions or inconclusive cases. Include optional contacts, excluded sales areas, multiple possible mappings, restricted evidence and old documents. A data steward and SD consultant label the expected next check and defect status before evaluation. Keep identifiers consistent but remove names, addresses and communication data.</p>
-    <p>Baseline: a spreadsheet joins approved scope, contact mapping, target relationships and sales-area assignments, with explicit missing-evidence and exception rules; a consultant checks the determination evidence. AI variant: give an offline assistant the same rule output and sanitized notes or log excerpts. It returns the case ID, proposed failing stage, evidence row IDs, missing evidence and next read-only check, or abstains. It cannot create a BP, change a mapping, assign a partner, call SAP or approve a change.</p>
-    <p>Run both methods on the same cases in counterbalanced order. Count correct next checks out of 40, missed defects out of 20 confirmed defects, and false positives (valid or inconclusive cases incorrectly called defects) out of 20 non-confirmed cases. Count abstentions separately; include human verification time in the median minutes per case. Require at least 20% lower median time, no increase in false positives or missed defects versus baseline, and no reduction in next-check accuracy. Stop immediately on an invented identity match, unauthorized data exposure or a recommendation to bypass approval. If the targets are missed, keep the rules and manual review. These are proposed acceptance criteria, not measured results.</p>
 
     <h2>Evidence and boundaries</h2>
     <p>Record the source and target systems, extraction time, mapping version, approved scope, both BP identifiers, contact partner number, relationship category and dates, sales area, document type, actual partner list and exact error. A steward approves data changes; the SD owner approves process-rule changes. CVI synchronization, cross-system replication, and document partner determination have different evidence and owners. This guide does not prescribe direct table updates or universal transaction codes. Check release-specific display tools and local configuration.</p>
@@ -86,10 +82,10 @@ sitemap: false
       <li><a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/0871bd534f22b44ce10000000a174cb4.html">Partner Type and Partner Function</a> — contact-person identity and partner type in Sales.</li>
       <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/3ca897ae1c384861ab8df820af8859e4.html">Address Determination in SD Documents</a> — BP contact data and the separation of sales-area partner determination from address determination (S/4HANA 2025 FPS01).</li>
       <li><a href="https://learning.sap.com/courses/fundamental-customizing-in-sap-s-4hana-sales/configuring-partner-functions-and-a-partner-determination-procedure_b9d77500-5034-440e-86bb-883b1961fc51">Configuring Partner Functions and a Partner Determination Procedure</a> — procedure assignment and alternative sources.</li>
-      <li><a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/d5699934e7004d048c4801b552f3b013/b127a62235874379bd4f8fbaf1cea619.html">Customer - extend existing record by new org levels</a> — contact mapping, sequencing and migration-object restrictions (Public Edition 2608).</li>
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/d5699934e7004d048c4801b552f3b013/b127a62235874379bd4f8fbaf1cea619.html">Customer - extend existing record by new org levels</a> — scope and restrictions of the documented migration object (Public Edition 2608).</li>
       <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/9cd0efd395874f248a69ce2d5f770b85/2ac9145598f03f6ae10000000a44176d.html">Find Business Partner Relationship Basic Data by Elements</a> — relationship category, key date, validity and authorization limits in the documented Transactional Banking service; not a required Sales API.</li>
     </ol>
-    <p>Source check: 2026-11-26 (public SAP documentation and SAP Learning). Author: Dzmitryi Kharlanau. New editorial and SAP review pending author approval.</p>
+    <p>Key SAP sources checked 13 December 2026. The migration case is synthetic; verify the relevant product, migration object and release before applying its controls.</p>
 
     <p class="disclaimer">This is not official SAP documentation and not a replacement for system-specific analysis.</p>
   </div>

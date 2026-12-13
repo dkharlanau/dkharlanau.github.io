@@ -89,6 +89,13 @@
           "url_path": "/atlas/diagnostics/sap-billing-block-analysis/"
         },
         {
+          "title": "SAP BP Relationship Diagnostics",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-bp-relationship-diagnostics/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-bp-relationship-diagnostics/"
+        },
+        {
           "title": "SAP Cloud Integration shows Completed. Where is the document?",
           "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/",
           "content_type": "atlas",
@@ -101,6 +108,13 @@
           "content_type": "atlas",
           "verification_status": "reviewed",
           "url_path": "/atlas/diagnostics/sap-credit-management-diagnostics/"
+        },
+        {
+          "title": "SAP Customer and Vendor Master Diagnostics",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-customer-vendor-master-diagnostics/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-customer-vendor-master-diagnostics/"
         },
         {
           "title": "SAP Delivery Block Analysis",

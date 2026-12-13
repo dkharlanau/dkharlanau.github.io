@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP Customer and Vendor Master Diagnostics"
-description: "A diagnostic frame for customer and vendor master data issues in SAP, with symptoms, checks, tables, and typical fixes."
+description: "Diagnose SAP customer and supplier master issues across sales, purchasing, payments and business partner integration."
 permalink: /atlas/diagnostics/sap-customer-vendor-master-diagnostics/
 atlas_section: diagnostics
 domain: SAP AMS
@@ -9,9 +9,12 @@ subdomain: Master data support
 concept_type: diagnostic guide
 sap_area: SD / MM / FI / BP / CVI
 business_process: Cross-process operations
-status: needs_verification
-verified: false
-last_reviewed: 2026-06-09
+status: reviewed
+verified: true
+review_method: agent_source_review
+level: 2
+last_reviewed: 2026-12-13
+last_modified_at: 2026-12-13
 author: Dzmitryi Kharlanau
 tags:
   - master-data
@@ -22,9 +25,9 @@ tags:
 related:
   - /atlas/data-quality/sap-master-data-quality/
   - /atlas/sap/sap-partner-determination-failures/
-  - /atlas/data-quality/sap-mdg-governance-patterns/
-robots: noindex,follow
-sitemap: false
+  - /atlas/diagnostics/sap-supplier-master-diagnostics/
+robots: index,follow
+sitemap: true
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -39,94 +42,30 @@ sitemap: false
   <header class="note-header">
     <p class="eyebrow">Atlas Diagnostics Note</p>
     <h1>SAP customer and vendor master diagnostics</h1>
-    <p class="note-subtitle">A first-pass structure for tracing blocked transactions back to customer, vendor, or Business Partner master data gaps.</p>
+    <p class="note-subtitle">Distinguish organizational data, document rules, payment controls and synchronization issues before changing a record.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
   <div class="note-body">
-    <h2>Core idea</h2>
-    <p>Many SAP support tickets that look like process failures — blocked sales order, failed invoice, excluded payment — are actually master data failures. Customer and vendor master data spans sales, procurement, finance, and logistics. A diagnostic that jumps to transaction-level fixes without checking the master data object will produce repeat incidents.</p>
+    <h2>Begin with the transaction, not the master record</h2>
+    <p>A sales-order error, an invoice failure and a payment exception can involve the same business partner, but they do not necessarily have the same cause. Record the exact error, document and item, customer or supplier, company code, sales area or purchasing organization, and the time and action that failed. Compare a working example only when the business process and organizational context are comparable.</p>
+    <p>In SAP S/4HANA, Business Partner (BP) is the central entry point for customer and supplier data, with Customer/Vendor Integration (CVI) linking the corresponding objects. Supplier purchasing data and company-code accounting data serve different contexts. Having a BP number does not establish that every required organizational segment is complete. SAP describes the supplier roles and data levels in its <a href="https://learning.sap.com/courses/sap-s-4hana-sourcing-procurement-innovations/working-with-business-partners-in-sap-s-4hana_fbf39423-74f9-4851-bf8b-6a79ebd8cb73">Business Partner lesson</a>. ECC and S/4HANA interfaces, transaction availability and integration paths differ.</p>
 
-    <h2>Key sections</h2>
-
-    <h3>Common symptoms and where to look</h3>
-
-    <h4>Sales order blocked due to incomplete customer master</h4>
-    <p>The order cannot be created or released because a required field or organizational extension is missing. Check:</p>
-    <ul>
-      <li><strong>XD03</strong> — customer display: general data, company code, sales area, and partner roles.</li>
-      <li>Incompletion log in the sales order (VA02) to see which field is flagged.</li>
-      <li>Whether the customer is extended to the sales area and distribution channel of the order.</li>
-    </ul>
-
-    <h4>Invoice fails due to missing tax code in vendor master</h4>
-    <p>MIRO or a logistics invoice verification document cannot post because tax data is incomplete. Check:</p>
-    <ul>
-      <li><strong>XK03</strong> — vendor display: general data, company code, and purchasing organization.</li>
-      <li>Tax indicator fields in the vendor master for the relevant country and company code.</li>
-      <li>Whether the vendor is subject to withholding tax and the corresponding data is maintained.</li>
-    </ul>
-
-    <h4>Payment run excludes vendor due to missing bank details</h4>
-    <p>The automatic payment program (F110) skips a vendor because payment method data is incomplete. Check:</p>
-    <ul>
-      <li><strong>XK03</strong> — vendor display: general data and company code payment transactions.</li>
-      <li>Bank details in the vendor master (or Business Partner bank data if CVI is active).</li>
-      <li>Payment method and house bank assignment for the company code and payment method.</li>
-    </ul>
-
-    <h4>Business Partner not synchronized to customer or vendor (CVI issue)</h4>
-    <p>A Business Partner exists in BP transaction but the linked customer or vendor does not appear, or vice versa. Check:</p>
-    <ul>
-      <li><strong>BP</strong> — Business Partner display: identification, roles, and relationships.</li>
-      <li><strong>FLBPC1 / FLBPC2</strong> — CVI synchronization reports and error logs.</li>
-      <li>CVI mapping tables for number ranges and groupings.</li>
-      <li>Whether the BP role (FLCU01, FLCU00, FLVN01, FLVN00) is assigned.</li>
-    </ul>
-
-    <h3>Key tables</h3>
-    <ul>
-      <li><strong>KNA1</strong> — customer master general data.</li>
-      <li><strong>LFA1</strong> — vendor master general data.</li>
-      <li><strong>BUT000</strong> — Business Partner general data.</li>
-      <li><strong>CVI_CUST_LINK</strong> — link between Business Partner and customer.</li>
-      <li><strong>CVI_VEND_LINK</strong> — link between Business Partner and vendor.</li>
-    </ul>
-
-    <h3>Account balance and open item checks</h3>
-    <p>Some symptoms are financial rather than master-data, but the boundary is blurry:</p>
-    <ul>
-      <li><strong>FD10N</strong> — customer account balance and open items.</li>
-      <li><strong>FK10N</strong> — vendor account balance and open items.</li>
-      <li>Check whether a credit limit block or payment block flag is set in the customer or vendor master.</li>
-    </ul>
-
-    <h2>Diagnostic workflow</h2>
+    <h2>Choose the right investigation</h2>
     <ol>
-      <li>Identify the failing transaction and the error message or symptom.</li>
-      <li>Determine whether the issue is missing data, inconsistent data, duplicate data, or a synchronization gap.</li>
-      <li>Display the customer (XD03), vendor (XK03), or Business Partner (BP) and compare with the organizational context of the failing transaction.</li>
-      <li>If CVI is active, check FLBPC1/FLBPC2 for synchronization errors and verify the link tables.</li>
-      <li>Check account balance and open items if the symptom involves payment, credit, or collection.</li>
-      <li>Confirm whether the record was created directly in the operational system or distributed from MDG or another source system.</li>
+      <li><strong>Sales order:</strong> inspect the message or incompletion details, the relevant customer and sales area, and the partner functions in the actual document. A missing field may originate in the master record or in the document or configuration. See <a href="/atlas/sap/sap-partner-determination-failures/">partner determination diagnostics</a> when the problem is a missing or unexpected partner.</li>
+      <li><strong>Supplier invoice:</strong> record the exact tax or posting message, invoice and purchase-order context, country and company code. Check the document's tax code and relevant determination and validation rules. Withholding tax data and invoice tax-code determination are distinct topics; a generic claim that a missing vendor tax code caused every MIRO error is not sufficient evidence. Involve the tax and invoice-processing owners. The <a href="/atlas/diagnostics/sap-tax-determination-diagnostics/">tax determination draft</a> provides additional checks and remains subject to SAP and tax-process review.</li>
+      <li><strong>Payment proposal:</strong> inspect the actual exception and item selection, due date, payment method, blocks and relevant bank determination. A payment block can apply to an account or an item, and a missing bank detail is only one possible cause. SAP describes <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/3eb1567cf97543c08087efb0936964e6/a84bd953189a424de10000000a174cb4.html">supplier payment control data</a>. Never remove a block or change bank details solely to make a run pass; follow the authorized approval and verification process. For the wider run and dunning distinction, see <a href="/atlas/diagnostics/sap-payment-run-dunning-diagnostics/">payment run and dunning diagnostics</a>.</li>
+      <li><strong>BP and customer/supplier inconsistency:</strong> establish the affected object and identifier, source system, intended direction of synchronization, relevant roles, organizational data and actual error log. CVI links and mapping are configuration-dependent; do not rerun synchronization or alter number assignments until the owner has assessed the cause and duplicate risk. SAP describes <a href="https://learning.sap.com/courses/functions-innovations-in-sap-s-4hana-sales/working-with-business-partners_a6b68cce-1d88-41a5-b2c4-513775c98be6">the BP and customer/vendor integration relationship</a>.</li>
     </ol>
 
-    <h2>Typical fixes</h2>
-    <ul>
-      <li>Extend the customer or vendor to the missing sales area, company code, or purchasing organization.</li>
-      <li>Maintain missing tax, bank, or payment method data in the relevant organizational view.</li>
-      <li>Assign the correct Business Partner role for CVI synchronization.</li>
-      <li>Run CVI synchronization or reconciliation if the link between BP and customer/vendor is broken.</li>
-      <li>Remove a payment block or credit block flag if it was set in error.</li>
-    </ul>
+    <h2>Example: the same supplier, different purchasing organizations</h2>
+    <p>A supplier works on an order for purchasing organization P1, but an order for P2 fails. The first comparison is the full message and the supplier's data for P2, together with the document's plant and source context. A P1 success does not establish that P2 is maintained, and it does not prove that an extension is the only missing prerequisite. This is a constructed example.</p>
 
-    <h2>Support takeaway</h2>
-    <p>A customer or vendor master ticket should include: the object number, the organizational context (company code, sales area, purchasing org), the failing transaction, the exact error message, and whether the record was created locally or replicated. Avoid fixing the symptom in the transaction without checking whether the master data gap will affect the next transaction too.</p>
-
-    <h2>Boundaries and non-goals</h2>
-    <p>This page does not provide step-by-step master data creation instructions. It does not cover every country-specific field or industry-specific extension. It does not replace SAP's official documentation for customer, vendor, or Business Partner management.</p>
-
-    <p><em>This is not official SAP documentation and not a replacement for system-specific analysis.</em></p>
+    <h2>Controls for sensitive changes</h2>
+    <p>Confirm where the record is owned and whether it is distributed from a governance or source system before correcting it locally. Bank and payment details require the organization's independent verification and approval controls. SAP also supports confirmation of configured sensitive master-data changes; such a control may itself explain a payment block. See <a href="https://learning.sap.com/courses/basics-of-customizing-for-financial-accounting-gl-ap-ar-in-sap-s-4hana/managing-business-partners">SAP's dual-control description</a>. Record the evidence and responsible owner; use authorized displays and logs rather than changing a record as a diagnostic test.</p>
+    <p>For a deeper supplier-specific trace, continue with <a href="/atlas/diagnostics/sap-supplier-master-diagnostics/">supplier master diagnostics</a>. Country-specific tax requirements, credit controls and deployment-specific interfaces require their own review.</p>
+    <p class="disclaimer">This is not official SAP documentation and not a replacement for system-specific analysis.</p>
   </div>
 
   <aside class="atlas-meta-panel atlas-record">
@@ -143,7 +82,7 @@ sitemap: false
     <ul>
       <li><a href="/atlas/data-quality/sap-master-data-quality/">SAP Master Data Quality</a></li>
       <li><a href="/atlas/sap/sap-partner-determination-failures/">SAP Partner Determination Failures</a></li>
-      <li><a href="/atlas/data-quality/sap-mdg-governance-patterns/">SAP MDG Governance Patterns</a></li>
+      <li><a href="/atlas/diagnostics/sap-supplier-master-diagnostics/">SAP Supplier Master Diagnostics</a></li>
     </ul>
   </section>
 

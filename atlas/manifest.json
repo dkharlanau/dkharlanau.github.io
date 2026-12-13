@@ -1,11 +1,11 @@
 {
   "schema": "dkharlanau.atlas.manifest",
   "schema_version": "2.0",
-  "generated_at": "2026-12-12T00:00:00Z",
+  "generated_at": "2026-12-13T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/atlas/manifest.json",
   "description": "Canonical manifest of reviewed, verified, indexable Atlas articles and their eligible public relationships.",
-  "count": 118,
-  "verified_count": 118,
+  "count": 120,
+  "verified_count": 120,
   "unverified_count": 0,
   "eligibility_policy": "verified=true; status=reviewed; indexable; sitemap-enabled",
   "sections": [
@@ -2365,6 +2365,58 @@
       }
     },
     {
+      "title": "SAP BP Relationship Diagnostics",
+      "description": "Trace missing SAP BP contacts from migration identity and relationship evidence to sales-area assignments and document partner determination.",
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-bp-relationship-diagnostics/",
+      "atlas_section": "diagnostics",
+      "domain": "SAP AMS",
+      "subdomain": "Master data and MDG",
+      "concept_type": "diagnostic guide",
+      "sap_area": "BP / relationships / CVI",
+      "business_process": "Master data governance",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-13",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "master-data",
+        "sap-mdg",
+        "diagnostics",
+        "business-partner"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-business-partner-replication-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-cvi-synchronization-diagnostics/",
+        "https://dkharlanau.github.io/atlas/sap/sap-partner-determination-failures/"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-integration",
+        "expertise": [
+          "SAP integration diagnostics",
+          "AIF and IDoc monitoring",
+          "interface ownership"
+        ],
+        "problems": [
+          "recurring interface failures",
+          "unclear incident ownership",
+          "insufficient operational visibility"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/diagnostics/sap-business-partner-replication-diagnostics/",
+          "/atlas/diagnostics/sap-cvi-synchronization-diagnostics/",
+          "/atlas/sap/sap-partner-determination-failures/",
+          "/atlas/ai-operations/ai-ml-sidecars-for-sap/",
+          "/atlas/ai-operations/practical-ai-ml-for-sap-support/"
+        ],
+        "cta_variant": "integration-monitoring",
+        "cta_heading": "Related SAP integration material",
+        "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
+        "placement": "layout"
+      }
+    },
+    {
       "title": "SAP Cloud Integration shows Completed. Where is the document?",
       "description": "Use the message processing log in SAP Cloud Integration to follow one iFlow execution, match the receiver request and check for a missing or duplicate posting.",
       "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/",
@@ -2704,6 +2756,7 @@
         "https://dkharlanau.github.io/atlas/diagnostics/sap-cvi-synchronization-diagnostics/",
         "https://dkharlanau.github.io/atlas/diagnostics/sap-key-mapping-diagnostics/",
         "https://dkharlanau.github.io/atlas/data-quality/sap-master-data-quality/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-bp-relationship-diagnostics/",
         "https://dkharlanau.github.io/atlas/data-quality/master-data-governance-failure-modes/"
       ],
       "expert_context": {
@@ -2725,11 +2778,64 @@
           "/atlas/diagnostics/sap-cvi-synchronization-diagnostics/",
           "/atlas/diagnostics/sap-key-mapping-diagnostics/",
           "/atlas/data-quality/sap-master-data-quality/",
-          "/atlas/data-quality/master-data-governance-failure-modes/"
+          "/atlas/diagnostics/sap-bp-relationship-diagnostics/"
         ],
         "cta_variant": "master-data-replication",
         "cta_heading": "Related SAP master-data material",
         "cta_copy": "Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.",
+        "placement": "layout"
+      }
+    },
+    {
+      "title": "SAP Customer and Vendor Master Diagnostics",
+      "description": "Diagnose SAP customer and supplier master issues across sales, purchasing, payments and business partner integration.",
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-customer-vendor-master-diagnostics/",
+      "atlas_section": "diagnostics",
+      "domain": "SAP AMS",
+      "subdomain": "Master data support",
+      "concept_type": "diagnostic guide",
+      "sap_area": "SD / MM / FI / BP / CVI",
+      "business_process": "Cross-process operations",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-13",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "master-data",
+        "diagnostics",
+        "sap-sd",
+        "sap-mm",
+        "business-partner"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/data-quality/sap-master-data-quality/",
+        "https://dkharlanau.github.io/atlas/sap/sap-partner-determination-failures/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-supplier-master-diagnostics/"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-integration",
+        "expertise": [
+          "SAP integration diagnostics",
+          "AIF and IDoc monitoring",
+          "interface ownership"
+        ],
+        "problems": [
+          "recurring interface failures",
+          "unclear incident ownership",
+          "insufficient operational visibility"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/data-quality/sap-master-data-quality/",
+          "/atlas/sap/sap-partner-determination-failures/",
+          "/atlas/diagnostics/sap-supplier-master-diagnostics/",
+          "/atlas/ai-operations/ai-ml-sidecars-for-sap/",
+          "/atlas/ai-operations/practical-ai-ml-for-sap-support/"
+        ],
+        "cta_variant": "integration-monitoring",
+        "cta_heading": "Related SAP integration material",
+        "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
     },
@@ -2757,6 +2863,7 @@
         "https://dkharlanau.github.io/atlas/diagnostics/sap-business-partner-replication-diagnostics/",
         "https://dkharlanau.github.io/atlas/diagnostics/sap-vendor-master-replication-diagnostics/",
         "https://dkharlanau.github.io/atlas/diagnostics/sap-customer-master-replication-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-bp-relationship-diagnostics/",
         "https://dkharlanau.github.io/atlas/diagnostics/sap-company-code-data-diagnostics/",
         "https://dkharlanau.github.io/atlas/diagnostics/sap-supplier-master-diagnostics/"
       ],
@@ -2778,8 +2885,8 @@
           "/atlas/diagnostics/sap-business-partner-replication-diagnostics/",
           "/atlas/diagnostics/sap-vendor-master-replication-diagnostics/",
           "/atlas/diagnostics/sap-customer-master-replication-diagnostics/",
-          "/atlas/diagnostics/sap-company-code-data-diagnostics/",
-          "/atlas/diagnostics/sap-supplier-master-diagnostics/"
+          "/atlas/diagnostics/sap-bp-relationship-diagnostics/",
+          "/atlas/diagnostics/sap-company-code-data-diagnostics/"
         ],
         "cta_variant": "master-data-replication",
         "cta_heading": "Related SAP master-data material",
@@ -5200,6 +5307,7 @@
         "https://dkharlanau.github.io/atlas/diagnostics/sap-company-code-data-diagnostics/",
         "https://dkharlanau.github.io/atlas/diagnostics/sap-purchasing-organization-data-diagnostics/",
         "https://dkharlanau.github.io/atlas/diagnostics/sap-vendor-master-replication-diagnostics/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-customer-vendor-master-diagnostics/",
         "https://dkharlanau.github.io/atlas/diagnostics/sap-business-partner-replication-diagnostics/",
         "https://dkharlanau.github.io/atlas/diagnostics/sap-key-mapping-diagnostics/",
         "https://dkharlanau.github.io/atlas/data-quality/sap-master-data-quality/"
@@ -5222,8 +5330,8 @@
           "/atlas/diagnostics/sap-company-code-data-diagnostics/",
           "/atlas/diagnostics/sap-purchasing-organization-data-diagnostics/",
           "/atlas/diagnostics/sap-vendor-master-replication-diagnostics/",
-          "/atlas/diagnostics/sap-business-partner-replication-diagnostics/",
-          "/atlas/diagnostics/sap-key-mapping-diagnostics/"
+          "/atlas/diagnostics/sap-customer-vendor-master-diagnostics/",
+          "/atlas/diagnostics/sap-business-partner-replication-diagnostics/"
         ],
         "cta_variant": "master-data-replication",
         "cta_heading": "Related SAP master-data material",
@@ -5464,6 +5572,7 @@
         "https://dkharlanau.github.io/atlas/diagnostics/sap-cvi-synchronization-diagnostics/",
         "https://dkharlanau.github.io/atlas/diagnostics/sap-key-mapping-diagnostics/",
         "https://dkharlanau.github.io/atlas/data-quality/sap-master-data-quality/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-bp-relationship-diagnostics/",
         "https://dkharlanau.github.io/atlas/data-quality/master-data-governance-failure-modes/"
       ],
       "expert_context": {
@@ -5485,7 +5594,7 @@
           "/atlas/diagnostics/sap-cvi-synchronization-diagnostics/",
           "/atlas/diagnostics/sap-key-mapping-diagnostics/",
           "/atlas/data-quality/sap-master-data-quality/",
-          "/atlas/data-quality/master-data-governance-failure-modes/"
+          "/atlas/diagnostics/sap-bp-relationship-diagnostics/"
         ],
         "cta_variant": "master-data-replication",
         "cta_heading": "Related SAP master-data material",
@@ -5822,6 +5931,7 @@
       "related": [
         "https://dkharlanau.github.io/atlas/concepts/order-to-cash/",
         "https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/",
+        "https://dkharlanau.github.io/atlas/diagnostics/sap-bp-relationship-diagnostics/",
         "https://dkharlanau.github.io/atlas/diagnostics/sap-customer-master-replication-diagnostics/"
       ],
       "expert_context": {
@@ -5841,9 +5951,9 @@
         "evidence_urls": [
           "/atlas/concepts/order-to-cash/",
           "/atlas/diagnostics/sap-sales-order-block-diagnosis/",
+          "/atlas/diagnostics/sap-bp-relationship-diagnostics/",
           "/atlas/diagnostics/sap-customer-master-replication-diagnostics/",
-          "/atlas/ai-operations/ai-ml-sidecars-for-sap/",
-          "/atlas/ai-operations/practical-ai-ml-for-sap-support/"
+          "/atlas/ai-operations/ai-ml-sidecars-for-sap/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",

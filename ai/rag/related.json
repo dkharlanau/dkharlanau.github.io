@@ -1,11 +1,11 @@
 {
   "schema": "dkharlanau.atlas.related",
   "schema_version": "2.0",
-  "generated_at": "2026-12-12T00:00:00Z",
+  "generated_at": "2026-12-13T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/ai/rag/related.json",
   "description": "Static related-content graph for reviewed, verified, indexable Atlas pages. Generated from frontmatter 'related' fields for agent navigation and controlled RAG ingestion.",
   "eligibility_policy": "source and target are verified, reviewed, indexable, and sitemap-enabled",
-  "count": 424,
+  "count": 435,
   "broken_link_count": 0,
   "edges": [
     {
@@ -3051,6 +3051,60 @@
       "valid": true
     },
     {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-bp-relationship-diagnostics/",
+      "source_title": "SAP BP Relationship Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "master-data",
+        "sap-mdg",
+        "diagnostics",
+        "business-partner"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-business-partner-replication-diagnostics/",
+      "target_title": "SAP Business Partner Replication Diagnostics",
+      "target_file": "atlas/diagnostics/sap-business-partner-replication-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-bp-relationship-diagnostics/",
+      "source_title": "SAP BP Relationship Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "master-data",
+        "sap-mdg",
+        "diagnostics",
+        "business-partner"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-cvi-synchronization-diagnostics/",
+      "target_title": "SAP CVI Synchronization Diagnostics",
+      "target_file": "atlas/diagnostics/sap-cvi-synchronization-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-bp-relationship-diagnostics/",
+      "source_title": "SAP BP Relationship Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "master-data",
+        "sap-mdg",
+        "diagnostics",
+        "business-partner"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/sap/sap-partner-determination-failures/",
+      "target_title": "SAP Partner Determination in Sales",
+      "target_file": "atlas/sap/sap-partner-determination-failures.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
       "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/",
       "source_title": "SAP Cloud Integration shows Completed. Where is the document?",
       "source_section": "diagnostics",
@@ -3514,9 +3568,84 @@
         "diagnostics",
         "replication"
       ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-bp-relationship-diagnostics/",
+      "target_title": "SAP BP Relationship Diagnostics",
+      "target_file": "atlas/diagnostics/sap-bp-relationship-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-customer-master-replication-diagnostics/",
+      "source_title": "SAP Customer Master Replication Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "master-data",
+        "sap-mdg",
+        "diagnostics",
+        "replication"
+      ],
       "target_url": "https://dkharlanau.github.io/atlas/data-quality/master-data-governance-failure-modes/",
       "target_title": "Master Data Governance Failure Modes",
       "target_file": "atlas/data-quality/master-data-governance-failure-modes.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-customer-vendor-master-diagnostics/",
+      "source_title": "SAP Customer and Vendor Master Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "master-data",
+        "diagnostics",
+        "sap-sd",
+        "sap-mm",
+        "business-partner"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/data-quality/sap-master-data-quality/",
+      "target_title": "SAP Master Data Quality",
+      "target_file": "atlas/data-quality/sap-master-data-quality.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-customer-vendor-master-diagnostics/",
+      "source_title": "SAP Customer and Vendor Master Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "master-data",
+        "diagnostics",
+        "sap-sd",
+        "sap-mm",
+        "business-partner"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/sap/sap-partner-determination-failures/",
+      "target_title": "SAP Partner Determination in Sales",
+      "target_file": "atlas/sap/sap-partner-determination-failures.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-customer-vendor-master-diagnostics/",
+      "source_title": "SAP Customer and Vendor Master Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "master-data",
+        "diagnostics",
+        "sap-sd",
+        "sap-mm",
+        "business-partner"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-supplier-master-diagnostics/",
+      "target_title": "SAP Supplier Master Diagnostics",
+      "target_file": "atlas/diagnostics/sap-supplier-master-diagnostics.md",
       "relation_source": "frontmatter",
       "valid": true
     },
@@ -3571,6 +3700,24 @@
       "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-customer-master-replication-diagnostics/",
       "target_title": "SAP Customer Master Replication Diagnostics",
       "target_file": "atlas/diagnostics/sap-customer-master-replication-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-cvi-synchronization-diagnostics/",
+      "source_title": "SAP CVI Synchronization Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "master-data",
+        "sap-mdg",
+        "diagnostics",
+        "cvi"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-bp-relationship-diagnostics/",
+      "target_title": "SAP BP Relationship Diagnostics",
+      "target_file": "atlas/diagnostics/sap-bp-relationship-diagnostics.md",
       "relation_source": "frontmatter",
       "valid": true
     },
@@ -6927,6 +7074,24 @@
         "supplier",
         "diagnostics"
       ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-customer-vendor-master-diagnostics/",
+      "target_title": "SAP Customer and Vendor Master Diagnostics",
+      "target_file": "atlas/diagnostics/sap-customer-vendor-master-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-supplier-master-diagnostics/",
+      "source_title": "SAP Supplier Master Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "sap-mm",
+        "master-data",
+        "supplier",
+        "diagnostics"
+      ],
       "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-business-partner-replication-diagnostics/",
       "target_title": "SAP Business Partner Replication Diagnostics",
       "target_file": "atlas/diagnostics/sap-business-partner-replication-diagnostics.md",
@@ -7237,6 +7402,24 @@
       "target_url": "https://dkharlanau.github.io/atlas/data-quality/sap-master-data-quality/",
       "target_title": "SAP Master Data Quality",
       "target_file": "atlas/data-quality/sap-master-data-quality.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-vendor-master-replication-diagnostics/",
+      "source_title": "SAP Vendor Master Replication Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "master-data",
+        "sap-mdg",
+        "diagnostics",
+        "replication"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-bp-relationship-diagnostics/",
+      "target_title": "SAP BP Relationship Diagnostics",
+      "target_file": "atlas/diagnostics/sap-bp-relationship-diagnostics.md",
       "relation_source": "frontmatter",
       "valid": true
     },
@@ -7777,6 +7960,24 @@
       "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/",
       "target_title": "SAP Sales Order Block Diagnosis",
       "target_file": "atlas/diagnostics/sap-sales-order-block-diagnosis.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/sap/sap-partner-determination-failures/",
+      "source_title": "SAP Partner Determination in Sales",
+      "source_section": "sap",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "order-to-cash",
+        "sap-sd",
+        "master-data",
+        "diagnostics"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-bp-relationship-diagnostics/",
+      "target_title": "SAP BP Relationship Diagnostics",
+      "target_file": "atlas/diagnostics/sap-bp-relationship-diagnostics.md",
       "relation_source": "frontmatter",
       "valid": true
     },

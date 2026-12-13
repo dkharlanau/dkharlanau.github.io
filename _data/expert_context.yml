@@ -945,6 +945,29 @@ entries:
     cta_copy: Related personal-lab material covers integration ownership, incident
       diagnostics, monitoring, recovery, and verification.
     placement: layout
+  /atlas/diagnostics/sap-bp-relationship-diagnostics/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /atlas/diagnostics/
+    evidence_urls:
+    - /atlas/diagnostics/sap-business-partner-replication-diagnostics/
+    - /atlas/diagnostics/sap-cvi-synchronization-diagnostics/
+    - /atlas/sap/sap-partner-determination-failures/
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    cta_variant: integration-monitoring
+    cta_heading: Related SAP integration material
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
   /atlas/diagnostics/sap-btp-cloud-integration-diagnostics/:
     enabled: true
     domain: sap-integration
@@ -1100,11 +1123,34 @@ entries:
     - /atlas/diagnostics/sap-cvi-synchronization-diagnostics/
     - /atlas/diagnostics/sap-key-mapping-diagnostics/
     - /atlas/data-quality/sap-master-data-quality/
-    - /atlas/data-quality/master-data-governance-failure-modes/
+    - /atlas/diagnostics/sap-bp-relationship-diagnostics/
     cta_variant: master-data-replication
     cta_heading: Related SAP master-data material
     cta_copy: Related personal-lab material covers master-data replication, governance,
       ownership, controls, and diagnostic practice.
+    placement: layout
+  /atlas/diagnostics/sap-customer-vendor-master-diagnostics/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /atlas/diagnostics/
+    evidence_urls:
+    - /atlas/data-quality/sap-master-data-quality/
+    - /atlas/sap/sap-partner-determination-failures/
+    - /atlas/diagnostics/sap-supplier-master-diagnostics/
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    cta_variant: integration-monitoring
+    cta_heading: Related SAP integration material
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
     placement: layout
   /atlas/diagnostics/sap-cvi-synchronization-diagnostics/:
     enabled: true
@@ -1122,8 +1168,8 @@ entries:
     - /atlas/diagnostics/sap-business-partner-replication-diagnostics/
     - /atlas/diagnostics/sap-vendor-master-replication-diagnostics/
     - /atlas/diagnostics/sap-customer-master-replication-diagnostics/
+    - /atlas/diagnostics/sap-bp-relationship-diagnostics/
     - /atlas/diagnostics/sap-company-code-data-diagnostics/
-    - /atlas/diagnostics/sap-supplier-master-diagnostics/
     cta_variant: master-data-replication
     cta_heading: Related SAP master-data material
     cta_copy: Related personal-lab material covers master-data replication, governance,
@@ -2157,8 +2203,8 @@ entries:
     - /atlas/diagnostics/sap-company-code-data-diagnostics/
     - /atlas/diagnostics/sap-purchasing-organization-data-diagnostics/
     - /atlas/diagnostics/sap-vendor-master-replication-diagnostics/
+    - /atlas/diagnostics/sap-customer-vendor-master-diagnostics/
     - /atlas/diagnostics/sap-business-partner-replication-diagnostics/
-    - /atlas/diagnostics/sap-key-mapping-diagnostics/
     cta_variant: master-data-replication
     cta_heading: Related SAP master-data material
     cta_copy: Related personal-lab material covers master-data replication, governance,
@@ -2273,7 +2319,7 @@ entries:
     - /atlas/diagnostics/sap-cvi-synchronization-diagnostics/
     - /atlas/diagnostics/sap-key-mapping-diagnostics/
     - /atlas/data-quality/sap-master-data-quality/
-    - /atlas/data-quality/master-data-governance-failure-modes/
+    - /atlas/diagnostics/sap-bp-relationship-diagnostics/
     cta_variant: master-data-replication
     cta_heading: Related SAP master-data material
     cta_copy: Related personal-lab material covers master-data replication, governance,
@@ -2340,9 +2386,9 @@ entries:
     evidence_urls:
     - /atlas/concepts/order-to-cash/
     - /atlas/diagnostics/sap-sales-order-block-diagnosis/
+    - /atlas/diagnostics/sap-bp-relationship-diagnostics/
     - /atlas/diagnostics/sap-customer-master-replication-diagnostics/
     - /atlas/ai-operations/ai-ml-sidecars-for-sap/
-    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
     cta_variant: integration-monitoring
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
