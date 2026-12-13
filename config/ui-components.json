@@ -48,17 +48,19 @@
       "title": "Atlas provenance",
       "status": "domain",
       "scope": "reviewed knowledge pages",
-      "intent": "Show review status and genuine modification dates without conflating them. Keep the byline compact and offer the source and scope record after the article.",
+      "intent": "Show review status and genuine modification dates without conflating them. Keep the byline compact and offer the source and scope record after the article. Link named authors to the profile and keep the CV next to the professional record.",
       "selectors": [
         ".atlas-pill-row",
-        ".article-provenance"
+        ".article-provenance",
+        ".atlas-status__author"
       ],
       "source_files": [
         "_includes/atlas/status-badge.html",
         "_includes/atlas/verification-badge.html",
         "_includes/atlas/trust-block.html",
         "_includes/atlas/disclaimer.html",
-        "assets/css/layout.css"
+        "assets/css/layout.css",
+        "_includes/atlas/author-block.html"
       ],
       "use_when": [
         "A reviewed knowledge page has recorded review or modification metadata."
@@ -277,14 +279,18 @@
       "title": "Route list",
       "status": "domain",
       "scope": "research-canvas",
-      "intent": "Help the reader choose among peer destinations using one clear linked row per route.",
+      "intent": "Help the reader choose among peer destinations using one clear linked row per route. Reviewed Atlas directories support progressive local filtering.",
       "selectors": [
         ".research-route-list",
         ".research-route-list--home",
-        ".research-route-list--directory"
+        ".research-route-list--directory",
+        ".reviewed-directory"
       ],
       "source_files": [
-        "assets/research-canvas.css"
+        "assets/research-canvas.css",
+        "_includes/atlas/reviewed-directory.html",
+        "assets/css/layout.css",
+        "assets/guide-filter.js"
       ],
       "content_signals": [
         "choose topic",
@@ -302,12 +308,14 @@
       ],
       "accessibility": [
         "Use one primary link target per row.",
-        "Use clear link titles and visible keyboard focus. Directory rows omit ornamental arrows and sequence numbers."
+        "Use clear link titles and visible keyboard focus. Directory rows omit ornamental arrows and sequence numbers.",
+        "Keep the complete server-rendered list and announce the filtered count."
       ],
       "responsive": [
         "Fields stack in source order.",
         "The full row remains a usable target.",
-        "A homepage insight may show its destination's actual update date above the title."
+        "A homepage insight may show its destination's actual update date above the title.",
+        "Stack guide titles and descriptions in a single column on small screens."
       ],
       "examples": [
         {
@@ -451,13 +459,17 @@
       "id": "context-links",
       "title": "Context links",
       "status": "domain",
-      "scope": "enterprise-context",
-      "intent": "Offer a small group of related deep dives without creating another card or navigation section.",
+      "scope": "enterprise-context and cross-topic reading",
+      "intent": "Offer a small group of related deep dives without creating another card or navigation section. Show the relationship to the current page alongside each linked title.",
       "selectors": [
-        ".ecg-context-links"
+        ".ecg-context-links",
+        ".semantic-related__label"
       ],
       "source_files": [
-        "assets/enterprise-context-polish.css"
+        "assets/enterprise-context-polish.css",
+        "_includes/seo/semantic-related.html",
+        "_data/relation_labels.yml",
+        "assets/css/layout.css"
       ],
       "content_signals": [
         "go deeper",
@@ -494,7 +506,7 @@
       "title": "Site share panel",
       "status": "stable",
       "scope": "global",
-      "intent": "Offer page sharing and citation actions in a centered, self-contained utility panel that stays readable even when the page canvas is full width.",
+      "intent": "Offer page sharing and citation actions in a centered, self-contained utility panel that stays readable even when the page canvas is full width. Use inline icons with visible action names even when web fonts are unavailable.",
       "selectors": [
         ".site-share",
         ".site-share__actions",
@@ -766,7 +778,7 @@
       "title": "Agent connection entry",
       "status": "candidate",
       "scope": "machine hub",
-      "intent": "Copy public-source context into an agent and reach the setup guide.",
+      "intent": "Copy public-source context into an agent and reach the setup guide. Expose the Markdown workflows and JSON catalog in the machine setup guide.",
       "selectors": [
         ".agent-connection",
         ".agent-connection__prompt",
@@ -872,6 +884,39 @@
           "route": "/lab/documentation-contracts/"
         }
       ]
+    },
+    {
+      "id": "atlas-process-map",
+      "title": "Atlas process map",
+      "status": "candidate",
+      "scope": "Atlas process and evidence flows",
+      "intent": "Trace an ordered sequence of checkpoints and compare the evidence for each step.",
+      "selectors": [
+        ".atlas-process-map",
+        ".atlas-process-map__steps"
+      ],
+      "source_files": [
+        "assets/css/components.css"
+      ],
+      "use_when": [
+        "Each step has an object and a description of its evidence."
+      ],
+      "avoid_when": [
+        "Branches or concurrent events make a linear sequence misleading."
+      ],
+      "accessibility": [
+        "Keep the figure caption and native ordered list. Connectors are decorative."
+      ],
+      "responsive": [
+        "Use the available figure width. On narrow screens put evidence below its step."
+      ],
+      "examples": [
+        {
+          "route": "/atlas/maps/procure-to-pay-map/",
+          "source_file": "atlas/maps/procure-to-pay-map.md"
+        }
+      ],
+      "documentation_anchor": "atlas-process-map"
     }
   ]
 }

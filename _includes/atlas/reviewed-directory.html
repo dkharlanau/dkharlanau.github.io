@@ -3,12 +3,17 @@
 {% assign directory_prefix_length = include.prefix | size %}
 {% assign directory_count = 0 %}
 {% assign directory_items_json = '' %}
-<section class="section" aria-labelledby="reviewed-directory-title">
-  <header class="section-heading">
+<section class="section reviewed-directory" aria-labelledby="reviewed-directory-title">
+  <header class="reviewed-directory__intro">
     <h2 id="reviewed-directory-title">{{ include.title | escape }}</h2>
     <p>{{ include.description | escape }}</p>
   </header>
-  <div class="atlas-card-grid">
+  <div class="reviewed-directory__filter" hidden>
+    <label for="guide-filter">Filter reviewed guides</label>
+    <input type="search" id="guide-filter" aria-controls="guide-list" autocomplete="off">
+    <span role="status" aria-live="polite"></span>
+  </div>
+  <ul id="guide-list" class="research-route-list research-route-list--directory" role="list">
     {% for entry in directory_pages %}
       {% assign entry_route = entry.permalink | default: entry.url %}
       {% assign entry_prefix = entry_route | slice: 0, directory_prefix_length %}
@@ -16,15 +21,15 @@
         {% unless entry.robots contains 'noindex' %}
         {% assign directory_count = directory_count | plus: 1 %}
         {% capture directory_items_json %}{{ directory_items_json }}{% if directory_count > 1 %},{% endif %}{"@type":"ListItem","position":{{ directory_count }},"name":{{ entry.short_title | default: entry.title | jsonify }},"url":{{ entry_route | absolute_url | jsonify }}}{% endcapture %}
-        <a class="atlas-card" href="{{ entry_route | relative_url }}">
-          <h3>{{ entry.short_title | default: entry.title | escape }}</h3>
-          <p>{{ entry.description | escape }}</p>
-          <span class="link-arrow">Read the checks and limits</span>
-        </a>
+        <li><a href="{{ entry_route | relative_url }}">
+          <strong>{{ entry.short_title | default: entry.title | escape }}</strong>
+          <small>{{ entry.description | escape }}</small>
+        </a></li>
         {% endunless %}
       {% endif %}
     {% endfor %}
-  </div>
+  </ul>
+  <script src="{{ '/assets/guide-filter.js' | relative_url }}" defer></script>
 </section>
 {% if directory_count > 0 and page.verified == true and page.status == 'reviewed' and page.sitemap != false %}
   {% unless page.robots contains 'noindex' %}

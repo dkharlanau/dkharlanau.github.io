@@ -21,6 +21,8 @@ const DEFAULT_ROUTES = [
   '/machine/',
   '/products/',
   '/atlas/diagnostics/sap-idoc-diagnostics/',
+  '/atlas/maps/procure-to-pay-map/',
+  '/atlas/diagnostics/',
   '/skill-hub/ai-assisted-analysis/ai-agent-authority-design-working-skill/',
   '/datasets/view/ai-business-signals/aibs-004/',
   '/services/',
@@ -197,6 +199,7 @@ function buildFailureSummary(result) {
   if (result.audit.rootOverflow > 2) failures.push(`page overflows viewport by ${result.audit.rootOverflow}px`);
   if (result.audit.brokenImages.length) failures.push(`${result.audit.brokenImages.length} broken image(s)`);
   if (result.audit.frameCornerMismatches.length) failures.push(`${result.audit.frameCornerMismatches.length} mismatched portrait corner(s)`);
+  if (result.audit.crowdedProcessSteps.length) failures.push(`${result.audit.crowdedProcessSteps.length} crowded process step(s)`);
   if (result.audit.hugeTextBlocks.length) failures.push(`${result.audit.hugeTextBlocks.length} huge text block(s)`);
   if (result.audit.interactiveOverlaps.length) failures.push(`${result.audit.interactiveOverlaps.length} overlapping interactive pair(s)`);
   return failures;
@@ -269,6 +272,18 @@ async function auditPage(page, viewport) {
       .slice(0, 20)
       .map((el) => ({ label: label(el), fontSize: window.getComputedStyle(el).fontSize }));
 
+    // A five-column map can fit the page while leaving only one word per line.
+    const crowdedProcessSteps = [...document.querySelectorAll('.atlas-process-map__steps > li')]
+      .filter(isVisible)
+      .filter((step) => {
+        const evidence = step.querySelector('small');
+        const previous = step.previousElementSibling;
+        return step.scrollWidth > step.clientWidth + 2 ||
+          (previous && previous.getBoundingClientRect().bottom > step.getBoundingClientRect().top + 1) ||
+          (evidence && evidence.getBoundingClientRect().width < Math.min(200, step.clientWidth * 0.65));
+      })
+      .map(label);
+
     const rawMarkdownSignals = [];
     const prose = [];
     const textWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -323,6 +338,7 @@ async function auditPage(page, viewport) {
       documentWidth: root.scrollWidth,
       documentHeight: root.scrollHeight,
       rootOverflow,
+      crowdedProcessSteps,
       brokenImages,
       hugeTextBlocks,
       clippedText,
@@ -385,6 +401,7 @@ async function main() {
           brokenImages: [],
           frameCornerMismatches: [],
           hugeTextBlocks: [],
+          crowdedProcessSteps: [],
           clippedText: [],
           tinyText: [],
           rawMarkdownSignals: [],

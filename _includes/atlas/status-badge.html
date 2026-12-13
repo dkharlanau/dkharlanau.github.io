@@ -1,5 +1,8 @@
 {% assign atlas_status = include.status | default: page.status | default: 'draft' %}
 {% assign atlas_verified = include.verified | default: page.verified %}
+{% if page.url contains '/atlas/' and page.author == site.data.identity.name and atlas_verified == true %}
+  <a class="atlas-status__author" href="{{ site.data.identity.canonical_url | escape }}" rel="author">{{ page.author | escape }}</a>
+{% endif %}
 <span class="atlas-status atlas-status--{{ atlas_status | replace: '_', '-' }}">
   {% if atlas_status == 'needs_verification' %}
     Working draft

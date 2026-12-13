@@ -15,20 +15,20 @@
   </div>
   <div class="site-share__actions" aria-label="Share this page">
     <button class="site-share__action" type="button" data-site-share-native hidden>
-      <span class="material-symbols-outlined" aria-hidden="true">ios_share</span><span>Share</span>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14V2m-4 4 4-4 4 4M7 10H4v11h16V10h-3"/></svg><span>Share</span>
     </button>
     <button class="site-share__action" type="button" data-site-share-copy hidden>
-      <span class="material-symbols-outlined" aria-hidden="true">link</span><span>Copy link</span>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15l6-6M8 8l-4 4a5 5 0 0 0 7 7l3-3M16 16l4-4a5 5 0 0 0-7-7l-3 3"/></svg><span>Copy link</span>
     </button>
     <button class="site-share__action" type="button" data-site-share-citation hidden>
-      <span class="material-symbols-outlined" aria-hidden="true">format_quote</span><span>Copy citation</span>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h6v6l-4 6H4l3-6H4zM14 6h6v6l-4 6h-2l3-6h-3z"/></svg><span>Copy citation</span>
     </button>
     <noscript><a class="site-share__action" href="{{ share_url | escape }}">Permanent link</a></noscript>
     <a class="site-share__action" data-site-share-email href="mailto:?subject={{ share_title | url_encode }}&amp;body={{ share_url | url_encode }}">
-      <span class="material-symbols-outlined" aria-hidden="true">mail</span><span>Send by email</span>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Send by email</span>
     </a>
     <button class="site-share__action" type="button" data-site-share-like aria-pressed="false" hidden>
-      <span class="material-symbols-outlined" aria-hidden="true">thumb_up</span><span>Helpful</span>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h4v11H3zM7 11l5-9c3 1 2 5 2 7h6a2 2 0 0 1 2 2l-2 8a2 2 0 0 1-2 2H7"/></svg><span>Helpful</span>
     </button>
   </div>
   <p class="site-share__status" aria-live="polite" aria-atomic="true" data-site-share-status></p>

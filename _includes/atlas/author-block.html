@@ -5,5 +5,5 @@
     <source srcset="/assets/img/DzmitryiKharlanau.avif" type="image/avif">
     <img src="/assets/img/DzmitryiKharlanau.webp" alt="" width="40" height="40" loading="lazy" decoding="async">
   </picture>
-  <p><a href="/about/" rel="author" id="article-author-name" data-open-same-tab="true">{{ site.data.identity.name | escape }}</a><br>{{ site.data.identity.role.title | escape }}</p>
+  <p><a href="/about/" rel="author" id="article-author-name" data-open-same-tab="true">{{ site.data.identity.name | escape }}</a><br>{{ site.data.identity.role.title | escape }}{% if page.url contains '/atlas/' and page.verified == true %} · <a href="{{ '/cv/' | relative_url }}">Experience and selected work</a>{% endif %}</p>
 </aside>

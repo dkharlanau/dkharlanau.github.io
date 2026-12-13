@@ -3,7 +3,8 @@
   <h2 id="semantic-related-title">Related reading</h2>
   <ul class="library-link-list" role="list">
     {% for relation in page.semantic_links %}
-      <li><a href="{{ relation.url | relative_url }}" data-open-same-tab="true">{{ relation.title | escape }}</a></li>
+      {% assign label = site.data.relation_labels[relation.type] | default: 'Related topic' %}
+      <li><a href="{{ relation.url | relative_url }}" data-open-same-tab="true"><span class="semantic-related__label">{{ label | escape }}</span>{{ relation.title | escape }}</a></li>
     {% endfor %}
   </ul>
 </nav>

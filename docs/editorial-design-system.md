@@ -156,10 +156,15 @@ diagrams).
   acceptable when each block is short; long explanations should resolve to two
   or one column. The sentence after a comparison group may be shown as a quiet
   memory rule when it summarizes the distinction.
-- **Atlas process maps**: `.atlas-process-map` renders a semantic ordered
-  list of process steps as a five-tile grid (one column on mobile) with
-  numbered step tiles, arrow connectors, and a caption. Used on Atlas
-  process/evidence maps.
+- **Atlas process maps** use a single vertical reading order. The numbered
+  rail connects the steps. At a figure width of 36rem or more, evidence aligns
+  beside the object. Smaller containers stack the description below it. Keep the
+  ordered list, figure caption and readable body text at every size.
+- **Reviewed directories** use the route list with a local filter. Each row
+  pairs a title with enough context to choose the next guide. Related reading
+  links carry their relationship in text. The review row identifies the author
+  when the page records matching authorship. Shared navigation and share icons
+  use inline outlines to preserve labels when fonts fail.
 - **Breadcrumbs**: 14px, normal casing, `/` separators, muted with a darker
   current page. Never uppercase micro-labels.
 - **TOC**: `reader-tools.js` injects `.reader-toc` from H2s (min 3, max 12).

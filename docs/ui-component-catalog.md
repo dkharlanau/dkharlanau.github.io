@@ -106,6 +106,11 @@ Reference implementation:
 
 ## route-list
 
+The reviewed directories at /atlas/diagnostics/ and /atlas/concepts/ pair a guide title
+with its description. Stack these on narrow screens. The optional search field
+filters the rendered links in place and announces the number of matches. Keep
+the unfiltered list and its ItemList in the same order.
+
 Purpose: navigation among peer destinations.
 
 One row equals one destination. The row should contain enough information to choose
@@ -198,6 +203,10 @@ Reference implementation:
 
 ## context-links
 
+The shared related reading list pairs each topic with a plain-language label from
+`_data/relation_labels.yml`. Keep the linked title as the primary text. The label
+moves above its title on narrow screens. Preserve link order from the source.
+
 Purpose: secondary internal deep dives.
 
 Use for a small set of related links after the explanation. If route choice is the
@@ -263,6 +272,9 @@ Reference implementation:
 
 ## atlas-provenance
 
+For verified Atlas pages with matching authorship, link the author name in the
+header. Keep the CV link with the full attribution after the explanation.
+
 Purpose: show a reviewed knowledge page's status and its recorded update date
 without presenting the update as a new human review. The shared Atlas status and
 trust includes own the labels. Modification dates use the same precedence as
@@ -278,6 +290,9 @@ Reference implementation:
 /atlas/ai-operations/ai-agent-for-sap-support/
 
 ## site-share
+
+Header search and share actions use inline outline icons with visible labels.
+Icons stay hidden from assistive technology and work without remote fonts.
 
 Purpose: provide standard share, copy-link, citation, email, and lightweight
 feedback actions without depending on the width of the current route canvas.
@@ -328,6 +343,9 @@ These are information-design problems, not styling opportunities.
 
 ## agent-connection
 
+The setup guide offers a downloadable Markdown skill map and JSON catalog.
+Keep the downloads separate from the prompt and the local MCP instructions.
+
 Status: candidate.
 
 Purpose: let readers give the site's public sources to their own agent. Reuse
@@ -372,3 +390,16 @@ The tool rejects unknown fields rather than silently dropping them. A context th
 exceeds the byte budget returns an explicit insufficient-budget result. No model or
 live source is connected, and matching declared fields does not establish runtime
 correctness. This is an authoring experiment, not a production policy editor.
+
+## atlas-process-map
+
+Status: candidate.
+
+Use a captioned figure with an ordered list when a reader needs to follow one
+process. Each step pairs a strong action name and an object with the evidence
+needed at that handoff. The component uses the figure width to decide whether
+evidence fits beside the step. On phones it follows the object. Keep steps in
+source order and reserve the connector for sequential relationships.
+
+Reference implementation:
+/atlas/maps/procure-to-pay-map/
