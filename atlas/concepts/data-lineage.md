@@ -12,10 +12,17 @@ tags:
   - integration
 permalink: /atlas/concepts/data-lineage/
 parent: Concepts
-robots: noindex, follow
-sitemap: false
-verified: false
-last_reviewed: 2026-09-23
+robots: index,follow
+sitemap: true
+atlas_section: concepts
+level: 2
+status: reviewed
+verified: true
+review_method: agent_source_review
+last_reviewed: 2026-12-13
+last_modified_at: 2026-12-13
+content_updated_at: 2026-12-13
+search_intent: "How can SAP data lineage support root-cause and change-impact analysis?"
 related:
   - /atlas/maps/data-mesh-architecture-map/
   - /atlas/concepts/data-mesh-for-sap-landscapes/
@@ -27,12 +34,11 @@ related:
 
 # Data Lineage
 
-> **Status**: Under review.  
 > **Scope**: Data provenance and impact analysis for SAP landscapes.
 
 Data lineage answers a simple question that becomes difficult in a large landscape: **where did this value come from?** It follows data from its source through transformations and models to the object that a report, API, data product, or analytical application consumes.
 
-Impact analysis asks the opposite question: **what will be affected if we change this object?** The same dependency graph can therefore support two different jobs. Lineage looks upstream; impact analysis looks downstream.
+Impact analysis asks a related question: **what might be affected if we change this object?** A lineage graph can support investigation in both directions. SAP Datasphere's catalog labels the selected asset's sources as lineage and its known dependents as impact; other tools may use the terms differently.
 
 ## Why it matters in SAP work
 
@@ -52,7 +58,7 @@ SAP Datasphere provides **Impact and Lineage Analysis** for supported catalog an
 
 This does not mean that every relationship in a landscape is automatically visible. The current Datasphere documentation notes, for example, that associations are not shown in the impact and lineage diagram. Coverage also depends on which systems and assets are represented in the catalog. We should treat the diagram as evidence of known dependencies, not as proof that no other dependency exists.
 
-A practical example is a sales analytic model with an unexpected net-value figure. We can start at the analytic asset, follow lineage into its views and source objects, and identify where the value was filtered, joined, or transformed. If we instead want to rename or remove a source field, the impact side of the graph helps identify models that depend on it before we make the change.
+In a hypothetical example, a sales analytic model shows an unexpected net-value figure. Start at the asset and use its lineage to identify candidate views and source objects. Then inspect the relevant model definitions and reconcile a sample against source records to determine where a filter, join or transformation changed the value. If a source field is to be removed, use the impact graph to find known dependent objects, then check the actual field usage and consult their owners. An object-level edge alone does not establish which field is used or prove the cause of an incorrect value.
 
 ## Granularity changes the answer
 
@@ -69,12 +75,15 @@ The operational test is simple: if a model changes today, can we identify the im
 ## Related Atlas pages
 
 - [Data Quality Controls](/atlas/concepts/data-quality-controls/)
+- [Data Contracts](/atlas/concepts/data-contracts/) — document what consumers can rely on.
+- [SAP Data Products](/atlas/concepts/sap-data-product/) — distinguish a managed offering from its downstream models.
 - [Data Mesh for SAP Landscapes](/atlas/concepts/data-mesh-for-sap-landscapes/)
-- [SAP Datasphere](/atlas/sap/sap-datasphere/)
+- [SAP Datasphere](/atlas/sap/sap-datasphere/) (draft)
 
 ## Source references
 
 - SAP Help Portal — [Catalog Concepts: Impact and Lineage](https://help.sap.com/docs/SAP_DATASPHERE/aca3ccb4b2f84eb8b6154e8fd2812c0e/5772386034824e2ba7146fe7b3109d21.html)
+- SAP Help Portal — [Catalog Asset Details](https://help.sap.com/docs/SAP_DATASPHERE/c8a54ee704e94e15926551293243fd1d/afccc581146542c485a52563167e23cc.html)
 - SAP Help Portal — [SAP Datasphere documentation](https://help.sap.com/docs/SAP_DATASPHERE)
 
 ## Verification limitations

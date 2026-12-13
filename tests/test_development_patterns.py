@@ -50,10 +50,20 @@ def test_hub_pattern_links_and_noindex_policy() -> None:
     assert 'id="pattern-group"' in hub
 
 
-def test_pattern_pages_keep_provisional_review_state() -> None:
+def test_pattern_pages_require_individual_review_for_indexing() -> None:
+    reviewed = {
+        "anti-corruption-layer.md",
+        "delta-aware-merge.md",
+        "idempotent-consumer.md",
+        "retry-and-dead-letter.md",
+        "transactional-outbox.md",
+    }
+    assert reviewed <= {page.name for page in CATALOG_ROOT.glob("*.md")}
     for page in CATALOG_ROOT.glob("*.md"):
         source = page.read_text(encoding="utf-8")
-        assert "status: needs_verification" in source, page
-        assert "verified: false" in source, page
-        assert "robots: noindex,follow" in source, page
-        assert "sitemap: false" in source, page
+        if page.name in reviewed:
+            for expected in ("status: reviewed", "verified: true", "review_method: agent_source_review", "robots: index,follow", "sitemap: true"):
+                assert expected in source, (page, expected)
+        else:
+            for expected in ("status: needs_verification", "verified: false", "robots: noindex,follow", "sitemap: false"):
+                assert expected in source, (page, expected)

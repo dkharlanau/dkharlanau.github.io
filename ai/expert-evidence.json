@@ -47,6 +47,27 @@
           "url_path": "/atlas/ai-tools/mcp-for-development-workflows/"
         },
         {
+          "title": "Change Data Capture (CDC)",
+          "canonical_url": "https://dkharlanau.github.io/atlas/concepts/cdc-change-data-capture/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/concepts/cdc-change-data-capture/"
+        },
+        {
+          "title": "Data Federation",
+          "canonical_url": "https://dkharlanau.github.io/atlas/concepts/data-federation/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/concepts/data-federation/"
+        },
+        {
+          "title": "Data Lineage",
+          "canonical_url": "https://dkharlanau.github.io/atlas/concepts/data-lineage/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/concepts/data-lineage/"
+        },
+        {
           "title": "SAP Order-to-Cash Process",
           "canonical_url": "https://dkharlanau.github.io/atlas/concepts/order-to-cash/",
           "content_type": "atlas",
@@ -66,6 +87,13 @@
           "content_type": "atlas",
           "verification_status": "reviewed",
           "url_path": "/atlas/concepts/sap-transformation-recovery-framework/"
+        },
+        {
+          "title": "Semantic Layers for SAP Analytics: Measures, Meaning and Ownership",
+          "canonical_url": "https://dkharlanau.github.io/atlas/concepts/semantic-layer/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/concepts/semantic-layer/"
         },
         {
           "title": "Why an IDoc appears in WE02 but is missing from SAP AIF",
@@ -1279,11 +1307,53 @@
       ],
       "evidence": [
         {
+          "title": "Data Mesh for SAP Landscapes: Ownership and Readiness",
+          "canonical_url": "https://dkharlanau.github.io/atlas/concepts/data-mesh-for-sap-landscapes/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/concepts/data-mesh-for-sap-landscapes/"
+        },
+        {
           "title": "SAP Extension Retain, Rebuild, or Retire Framework",
           "canonical_url": "https://dkharlanau.github.io/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
           "content_type": "atlas",
           "verification_status": "reviewed",
           "url_path": "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/"
+        },
+        {
+          "title": "Anti-Corruption Layer (ACL) | SAP Development Patterns",
+          "canonical_url": "https://dkharlanau.github.io/atlas/sap/development-patterns/anti-corruption-layer/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/sap/development-patterns/anti-corruption-layer/"
+        },
+        {
+          "title": "Delta-Aware Merge / Patch Semantics | SAP Development Patterns",
+          "canonical_url": "https://dkharlanau.github.io/atlas/sap/development-patterns/delta-aware-merge/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/sap/development-patterns/delta-aware-merge/"
+        },
+        {
+          "title": "Idempotent Consumer | SAP Development Patterns",
+          "canonical_url": "https://dkharlanau.github.io/atlas/sap/development-patterns/idempotent-consumer/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/sap/development-patterns/idempotent-consumer/"
+        },
+        {
+          "title": "Retry + Dead Letter / Quarantine | SAP Development Patterns",
+          "canonical_url": "https://dkharlanau.github.io/atlas/sap/development-patterns/retry-and-dead-letter/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/sap/development-patterns/retry-and-dead-letter/"
+        },
+        {
+          "title": "Transactional Outbox / Commit-Then-Publish | SAP Development Patterns",
+          "canonical_url": "https://dkharlanau.github.io/atlas/sap/development-patterns/transactional-outbox/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/sap/development-patterns/transactional-outbox/"
         },
         {
           "title": "What changes when you choose RISE with SAP?",

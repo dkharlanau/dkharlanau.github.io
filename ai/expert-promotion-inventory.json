@@ -3,9 +3,9 @@
   "schema_version": "1.0",
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
-    "enabled": 249,
+    "enabled": 259,
     "excluded": 152,
-    "deferred": 640
+    "deferred": 630
   },
   "entries": [
     {
@@ -768,13 +768,13 @@
       "source_file": "atlas/concepts/cdc-change-data-capture.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/concepts/cdc-change-data-capture/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
       "title": "Change Data Capture (CDC)",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "expert_domain": "sap-integration",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/concepts/composable-erp-for-sap-operations.md",
@@ -828,13 +828,13 @@
       "source_file": "atlas/concepts/data-federation.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/concepts/data-federation/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
       "title": "Data Federation",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "expert_domain": "sap-integration",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/concepts/data-file-formats.md",
@@ -852,25 +852,25 @@
       "source_file": "atlas/concepts/data-lineage.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/concepts/data-lineage/",
-      "indexable": false,
-      "verified": false,
-      "status": "",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
       "title": "Data Lineage",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "expert_domain": "sap-integration",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/concepts/data-mesh-for-sap-landscapes.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/concepts/data-mesh-for-sap-landscapes/",
-      "indexable": false,
-      "verified": false,
-      "status": "",
-      "title": "Data Mesh for SAP Landscapes",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Data Mesh for SAP Landscapes: Ownership and Readiness",
+      "expert_domain": "sap-architecture",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/concepts/data-product.md",
@@ -1188,13 +1188,13 @@
       "source_file": "atlas/concepts/semantic-layer.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/concepts/semantic-layer/",
-      "indexable": false,
-      "verified": false,
-      "status": "",
-      "title": "Semantic Layer — Concept",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Semantic Layers for SAP Analytics: Measures, Meaning and Ownership",
+      "expert_domain": "sap-integration",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/concepts/store-receiving-sap-retail.md",
@@ -3024,13 +3024,13 @@
       "source_file": "atlas/sap/development-patterns/anti-corruption-layer.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/sap/development-patterns/anti-corruption-layer/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
       "title": "Anti-Corruption Layer (ACL) | SAP Development Patterns",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "expert_domain": "sap-architecture",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/sap/development-patterns/behavior-rule-placement.md",
@@ -3120,13 +3120,13 @@
       "source_file": "atlas/sap/development-patterns/delta-aware-merge.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/sap/development-patterns/delta-aware-merge/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
       "title": "Delta-Aware Merge / Patch Semantics | SAP Development Patterns",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "expert_domain": "sap-architecture",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/sap/development-patterns/design-review.md",
@@ -3168,13 +3168,13 @@
       "source_file": "atlas/sap/development-patterns/idempotent-consumer.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/sap/development-patterns/idempotent-consumer/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
       "title": "Idempotent Consumer | SAP Development Patterns",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "expert_domain": "sap-architecture",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/sap/development-patterns/managed-rap-business-object.md",
@@ -3216,13 +3216,13 @@
       "source_file": "atlas/sap/development-patterns/retry-and-dead-letter.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/sap/development-patterns/retry-and-dead-letter/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
       "title": "Retry + Dead Letter / Quarantine | SAP Development Patterns",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "expert_domain": "sap-architecture",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/sap/development-patterns/specification.md",
@@ -3300,13 +3300,13 @@
       "source_file": "atlas/sap/development-patterns/transactional-outbox.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/sap/development-patterns/transactional-outbox/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
       "title": "Transactional Outbox / Commit-Then-Publish | SAP Development Patterns",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "expert_domain": "sap-architecture",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/sap/development-patterns/unit-of-work.md",

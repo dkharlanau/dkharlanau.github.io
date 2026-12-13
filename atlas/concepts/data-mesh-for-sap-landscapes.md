@@ -1,146 +1,78 @@
 ---
 layout: default
-title: "Data Mesh for SAP Landscapes"
-description: "Data mesh is a decentralized sociotechnical approach that treats data as a product owned by domain teams."
-tags:
-  - concept
-  - sap-mm
-  - sap-master-data
-  - sap-wm
-  - sap-s4hana
-  - sap-datasphere
-  - data-quality
+title: "Data Mesh for SAP Landscapes: Ownership and Readiness"
+description: "Assess data mesh in SAP landscapes through domain ownership, shared platform responsibilities, governance and a practical pilot."
+tags: [concept, sap-s4hana, sap-datasphere, data-quality, data-architecture]
 permalink: /atlas/concepts/data-mesh-for-sap-landscapes/
 parent: Concepts
-robots: noindex, follow
-sitemap: false
-verified: false
+robots: index,follow
+sitemap: true
+atlas_section: concepts
+level: 2
+status: reviewed
+verified: true
+review_method: agent_source_review
+last_reviewed: 2026-12-13
+last_modified_at: 2026-12-13
+content_updated_at: 2026-12-13
+search_intent: "When does data mesh fit an SAP landscape and who owns each part?"
 related:
-  - /atlas/maps/data-mesh-architecture-map/
-  - /atlas/maps/sap-data-products-map/
   - /atlas/concepts/data-product/
   - /atlas/concepts/sap-data-product/
   - /atlas/concepts/data-contracts/
-  - /atlas/concepts/data-quality-controls/
   - /atlas/concepts/data-lineage/
-  - /atlas/concepts/semantic-layer/
-  - /atlas/sap/sap-s4hana/
-  - /atlas/sap/sap-datasphere/
-  - /atlas/sap/sap-analytics-cloud/
-  - /atlas/sap/sap-mdg/
+  - /atlas/concepts/data-federation/
 ---
 
+# Data mesh for SAP landscapes: ownership and readiness
 
-# Data Mesh for SAP Landscapes
+> **Scope:** Domain ownership and data-product decisions in SAP-centered analytical landscapes.
 
-> **Status**: Skeleton — under review.  
-> **Scope**: Applying data mesh principles to SAP-centric enterprise data architecture.
+Data mesh is an approach to organizing data work around domains that produce and support data for other teams. It combines domain responsibility, data as a product, self-service platform capabilities and shared governance. These are the four principles described in [Zhamak Dehghani's data-mesh architecture](https://martinfowler.com/articles/data-mesh-principles.html); adopting a particular SAP product does not, by itself, establish them.
 
-## What it is
+For an SAP-centric organization, the hard question is practical: **can a domain make and support a reliable data promise while other teams share infrastructure and standards?** A space, catalog entry or published view can help, but a named owner, consumer agreement and operating process must exist around it.
 
-Data mesh is a decentralized sociotechnical approach that treats data as a product owned by domain teams. In SAP landscapes, it aligns domain-oriented operational ownership (sales, procurement, manufacturing) with analytical data ownership, reducing central data team bottlenecks.
+## Separate the responsibilities
 
-## When to use it
+| Responsibility | Example decision | Evidence to look for |
+|---|---|---|
+| Domain producer | What does “open order item” include, and who approves a change? | A named decision owner and a reviewed definition. |
+| Data-product team | How will consumers access the data, and what freshness and quality are promised? | A discoverable interface, [contract](/atlas/concepts/data-contracts/) and support route. |
+| Shared platform | How do teams provision access, monitor delivery and deploy changes? | Documented capabilities and a team that operates them. |
+| Federated governance | Which rules must work across domains, and who resolves exceptions? | Agreed standards, accountable representatives and checks suited to the rule. |
+| Consumer | Is the offering fit for the specific use, and who owns its use downstream? | A known use case, validation and a contact for migration. |
 
-- Multiple business domains need independent analytical data ownership
-- Central data team is a bottleneck for domain-specific reporting and analytics
-- SAP Datasphere spaces can align to domain boundaries
-- Organization has mature domain teams with data product management capacity
+The same group can hold more than one role. Assigning a domain owner does not transfer ownership of every source system, nor does a central platform team automatically own business definitions. Agree the boundaries and escalation path before publishing the product.
 
-## When not to use it
+## What SAP components can—and cannot—provide
 
-- Small organizations with a single central analytics team
-- Legacy landscapes where domain boundaries are unclear or tightly coupled
-- Teams without product management skills or self-serve platform support
-- Scenarios where a centralized data warehouse already meets all needs efficiently
+SAP Datasphere organizes acquisition and modeling work in spaces. Authorized modelers can share selected entities between spaces; SAP documents that sharing grants access to the entity in its original space. A space can therefore support a domain boundary, but access configuration is not a substitute for product ownership, a change policy or consumer support. See SAP's [space guide](https://help.sap.com/docs/SAP_DATASPHERE/c8a54ee704e94e15926551293243fd1d/6a396f6cf7ad41faa3a8cdd24f4e728a.html) and [sharing guidance](https://help.sap.com/docs/SAP_DATASPHERE/c8a54ee704e94e15926551293243fd1d/8b84bd8dbbbf498f9dff8add4bff6489.html).
 
-## SAP landscape fit
+SAP Master Data Governance addresses master-data processes; its [federated MDG documentation](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d52de87aa0d4fb6a90924720a5b0549/5d61be02ae0c46f791a22806cc139f05.html) describes a core data owner coordinating with application data owners. That is a specific governance arrangement, not proof that all MDG implementations or all analytical domains are decentralized. Decide separately who governs a master record and who owns a downstream analytical offering built from it.
 
-- **S/4HANA domains**: Sales, Procurement, Manufacturing, Supply Chain, Finance already have domain boundaries
-- **SAP Datasphere**: Spaces align to domain ownership; cross-space sharing enables reuse
-- **SAP MDG**: Master data governance provides federated control without centralization
-- **SAP Analytics Cloud**: Consumer-oriented analytics platform for data product consumption
-- **CDS Views**: Domain-oriented data product interfaces with built-in semantics
+A released source interface may provide a supported technical boundary. The [SAP data-product guide](/atlas/concepts/sap-data-product/) explains how a platform offering can be activated or shared; the [general data-product guide](/atlas/concepts/data-product/) covers the consumer-facing purpose and support responsibilities. Neither a released view nor a listed product alone proves that the consumer's quality and freshness needs are met.
 
-## Data mesh readiness checklist
+## Pilot one real exchange
 
-| Check | Requirement | SAP Implementation |
-|-------|-------------|-------------------|
-| Domain owner | Named domain team per data product | S/4HANA functional team (e.g., Sales, Procurement) |
-| Data product owner | Product manager for data product | Domain analyst or data steward |
-| Contract | Schema, semantics, quality, SLA | CDS view + Datasphere space contract |
-| Lineage | Technical and business lineage | Datasphere Impact and Lineage Analysis |
-| Quality rules | Validation, completeness, timeliness | MDG rules + Datasphere data quality metrics |
-| Semantic definitions | Business glossary, KPI definitions | Datasphere Catalog + business glossary |
-| Access model | Role-based, need-to-know | SAC roles, Datasphere space permissions |
-| Lifecycle/versioning | Deprecation, migration, sunset | Semantic versioning; CDS view deprecation |
-| Documentation | Consumer onboarding guide | Data catalog entry with examples and constraints |
-| Monitoring | Freshness, availability, consumer usage | Datasphere monitoring + SAC usage analytics |
+In this hypothetical pilot, a sales domain offers an order-item dataset to a finance analytics team. The producer defines the row grain, statuses and currency semantics. Finance tests the definition against a reconciled sample and states when it needs the data. The platform team supplies the agreed access path and monitors the pipeline; a governance representative helps resolve shared customer identifiers and access rules.
 
-## Design decisions
+Before rollout, agree what happens when the source changes, a delivery is late, or a consumer finds an incorrect number. Record who contacts whom and how the impact is assessed. If no domain can commit time to support the offering, a centrally managed dataset with explicit ownership may be a better near-term choice. If domains need different platforms but cannot operate them safely, improve shared services before multiplying products.
 
-| Decision | Recommendation |
-|----------|---------------|
-| Domain boundary | Align to S/4HANA functional areas + BTP extension domains |
-| Data product interface | CDS analytical views for operational; Datasphere models for analytical |
-| Platform | SAP Datasphere as self-serve data infrastructure platform |
-| Governance | Federated: domain owns product; central platform owns tooling and standards |
-| Quality | Shift-left: MDG validation at source; Datasphere metrics at consumption |
+## Decide whether to expand
 
-## Operational failure modes
+Evaluate a pilot using actual consumer onboarding time, support incidents, contract breaches and the effort needed to make a change. Compare those observations with the prior process, while accounting for differences in data and team experience. A shorter queue or a new catalog entry alone does not demonstrate better data quality or lower total cost.
 
-- Domain team lacks analytical skills → low-quality data products, poor documentation
-- Unclear domain boundaries → conflicting ownership, duplicate data products
-- Platform team becomes new bottleneck → self-serve tooling insufficient
-- Cross-domain analytics requires joining products → federation performance issues
+Expand when at least one producer can sustain the responsibility, a real consumer finds the offering useful, and shared access, monitoring and governance decisions are workable. Revisit the boundary when ownership or consumers change; there is no required number of products per domain and no universal threshold at which data mesh becomes worthwhile.
 
-## Monitoring/support model
+## Related guides
 
-- Data catalog for product discoverability, ownership, and usage tracking
-- Datasphere lineage for impact analysis and change propagation
-- MDG data quality scorecards for master data domains
-- Consumer feedback loop for product improvement and SLA refinement
+- [Data mesh architecture map](/atlas/maps/data-mesh-architecture-map/) — trace ownership and delivery boundaries.
 
-## Ownership model
+- [Data products](/atlas/concepts/data-product/) — define a managed offering for consumers.
+- [Data contracts](/atlas/concepts/data-contracts/) — agree on grain, semantics and service expectations.
+- [Data lineage](/atlas/concepts/data-lineage/) — investigate known dependencies and their limits.
+- [Data federation](/atlas/concepts/data-federation/) — compare remote access with replication.
 
-- **Domain team**: owns data product definition, quality, documentation, and consumer onboarding
-- **Data platform team**: owns Datasphere infrastructure, security, catalog, and governance tooling
-- **Consumer teams**: own integration testing, usage compliance, and feedback
+## Sources and review limits
 
-## AMS incident patterns
-
-- Data product schema change breaks SAC story → verify consumer notification and migration timeline
-- Replication lag exceeds SLA → check SLT/Datasphere flow performance and source load
-- Master data quality issue propagates to multiple products → trace to MDG rule or source system
-- Cross-space join performance degradation → review federation vs replication decision
-
-## AI/agent opportunity
-
-- Auto-generate data product documentation from CDS view metadata
-- Detect schema changes that break downstream consumers
-- Recommend domain boundaries from S/4HANA transaction and table usage patterns
-- Predict data product quality issues from source system health metrics
-
-## Related Atlas pages
-
-- [Data Product](/atlas/concepts/data-product/)
-- [SAP Data Product](/atlas/concepts/sap-data-product/)
-- [Data Contracts](/atlas/concepts/data-contracts/)
-- [Data Quality Controls](/atlas/concepts/data-quality-controls/)
-- [Data Lineage](/atlas/concepts/data-lineage/)
-- [Semantic Layer](/atlas/concepts/semantic-layer/)
-- [Data Mesh Architecture Map](/atlas/maps/data-mesh-architecture-map/)
-- [SAP Datasphere](/atlas/sap/sap-datasphere/)
-- [SAP MDG](/atlas/sap/sap-mdg/)
-
-## Source references
-
-- [Data Mesh Principles — Martin Fowler](https://martinfowler.com/articles/data-monolith-to-mesh.html)
-- [SAP Datasphere documentation](https://help.sap.com/docs/datasphere)
-- [SAP Community — Datasphere Best Practices](https://community.sap.com/t5/technology-blog-posts-by-sap/sap-datasphere-space-data-integration-and-data-modeling-best-practices/ba-p/13651889)
-
-## Verification limitations
-
-- Data mesh is an organizational pattern, not a product; SAP implementation requires custom architecture.
-- Content is synthesized from public architecture literature and SAP documentation.
-- No private implementation details are included.
+The pilot is hypothetical; no organization, SAP tenant or data product was tested. Product capabilities and governance arrangements vary by release and implementation.

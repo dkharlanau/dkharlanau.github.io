@@ -4,11 +4,15 @@ title: "Delta-Aware Merge / Patch Semantics | SAP Development Patterns"
 description: "A missing field, an explicitly cleared field and a deleted segment must not mean the same thing. Practical SAP ABAP, RAP, CAP architecture pattern."
 permalink: /atlas/sap/development-patterns/delta-aware-merge/
 author: "Dzmitryi Kharlanau"
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
-last_modified_at: 2026-11-17
+status: reviewed
+verified: true
+review_method: agent_source_review
+robots: index,follow
+sitemap: true
+last_modified_at: 2026-12-13
+last_reviewed: 2026-12-13
+level: 2
+search_intent: "How to safely process SAP IDoc deltas and partial updates"
 hide_global_cta: true
 tags:
   - sap
@@ -36,21 +40,24 @@ tags:
     <p><strong>Use when:</strong> Master-data IDocs, event-driven updates, partial API updates, reduced messages and selective field protection.</p>
     <h2>How to apply it</h2>
     <ol>
-<li>Interpret operation and MSGFN at the correct segment level before making a persistence decision.</li>
+<li>For an IDoc, interpret the operation and, where present, MSGFN at the correct segment level before making a persistence decision. Other protocols have their own update contract.</li>
 <li>Determine presence semantics from the actual message format: absent, not supplied, explicit blank, suppression marker and delete can differ.</li>
 <li>Resolve external organizational keys through value mappings before locating the target record.</li>
 <li>Apply only allowed changes; separately document replace and delete semantics per message type; do not treat 018 as 'delete' or blindly ignore descendants.</li>
 </ol>
     <h2>A small SAP example</h2>
-    <p>A synthetic customer delta sends changed general data and an unchanged parent carrying a changed child. The parent is not rewritten, but child processing continues. A protected existing field is left intact by an explicit merge rule.</p>
+    <p>A synthetic customer delta sends changed general data and an unchanged parent carrying a changed child. In this hypothetical interface, the contract says the unchanged parent is a hierarchy carrier: the parent is not rewritten, but child processing continues. Do not assume that treatment for every receiver; SAP’s general inbound master-data guidance describes adding or changing data for 018, and individual message types can differ. A protected existing field is left intact by an explicit merge rule.</p>
     <p><strong>Implementation sketch</strong> — conceptual only. This is not a compiled SAP sample, an API availability guarantee, or a production-ready implementation.</p>
     <pre><code>FOR EACH segment (illustrative):
   operation = classify_msgfn(segment)
   keys      = map_external_keys(segment)
-  IF operation = CARRIER_ONLY: process_children(); CONTINUE
+  IF contract_classifies_as_carrier_only: process_children(); CONTINUE
   IF operation = DELETE: apply_authorized_delete(keys); CONTINUE
   changes = select_explicit_allowed_fields(segment)
   merge_into_target(keys, changes)</code></pre>
+    <h2>Two contracts, different meanings</h2>
+    <p>For reducible master-data IDocs, SAP describes a slash marker that preserves the existing database field. That is not a universal rule for every interface. OData version 3 describes PATCH as changing supplied properties and leaving omitted properties unchanged; whether a supplied null is accepted depends on the property and service contract. Check the actual protocol version and API, and do not carry IDoc markers into an OData request.</p>
+    <p>Partial updates can still overwrite a concurrent change. Where the API supports an ETag, use its documented conditional-update behavior and handle conflicts rather than silently retrying with stale data. Repeated or out-of-order messages also need an explicit deduplication and ordering strategy.</p>
     <h2>Say it in a design review</h2>
     <blockquote><p>We need Delta-Aware Merge: resolve MSGFN and field presence before lookup or write, then protect fields explicitly.</p></blockquote>
     <h2>Trade-offs and failure modes</h2>
@@ -60,7 +67,7 @@ tags:
     <p>Do tests cover 003, 004, 005, 009, 018, 023 where supported, blank vs missing, protected fields, parent/child segments and org mapping?</p>
     <h2>References and scope</h2>
     <p>These are independent architecture explanations. Vendor sources establish platform capabilities; the design recommendation is a synthesis that still requires release, security and transaction-boundary verification in your own landscape.</p>
-    <ul><li><a href="https://help.sap.com/saphelp_em900/helpdata/en/4a/66efbfcbff260be10000000a42189b/content.htm">Processing Inbound Master Data — SAP Help</a></li></ul>
+    <ul><li><a href="https://help.sap.com/saphelp_em900/helpdata/en/4a/66efbfcbff260be10000000a42189b/content.htm">Processing Inbound Master Data — SAP Help</a></li><li><a href="https://help.sap.com/saphelp_snc700_ehp04/helpdata/en/4a/6dcbe9c95261a3e10000000a421937/content.htm">Distributing Master Data Using the SMD Tool — SAP Help</a></li><li><a href="https://www.odata.org/documentation/odata-version-3-0/odata-version-3-0-core-protocol/">OData version 3 core protocol</a></li></ul>
     <h2>Continue the design</h2>
     <ul><li><a href="/atlas/sap/development-patterns/anti-corruption-layer/">SDP-04 · Anti-Corruption Layer (ACL)</a></li>
 <li><a href="/atlas/sap/development-patterns/idempotent-consumer/">SDP-14 · Idempotent Consumer</a></li><li><a href="/atlas/sap/development-patterns/design-review/">Design-review template</a></li></ul>

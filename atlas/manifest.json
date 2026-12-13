@@ -4,8 +4,8 @@
   "generated_at": "2026-12-13T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/atlas/manifest.json",
   "description": "Canonical manifest of reviewed, verified, indexable Atlas articles and their eligible public relationships.",
-  "count": 120,
-  "verified_count": 120,
+  "count": 125,
+  "verified_count": 125,
   "unverified_count": 0,
   "eligibility_policy": "verified=true; status=reviewed; indexable; sitemap-enabled",
   "sections": [
@@ -1268,6 +1268,220 @@
       }
     },
     {
+      "title": "Change Data Capture (CDC)",
+      "description": "Understand CDC in SAP: initial and delta loads, CDS extraction, SLT, Datasphere replication flows, and consistency checks.",
+      "url": "https://dkharlanau.github.io/atlas/concepts/cdc-change-data-capture/",
+      "atlas_section": "concepts",
+      "domain": "",
+      "subdomain": "",
+      "concept_type": "",
+      "sap_area": "",
+      "business_process": "",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-13",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "concept",
+        "sap-wm",
+        "sap-s4hana",
+        "sap-datasphere",
+        "ai-operations",
+        "integration",
+        "data-architecture"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/concepts/data-mesh-for-sap-landscapes/",
+        "https://dkharlanau.github.io/atlas/concepts/data-federation/",
+        "https://dkharlanau.github.io/atlas/sap/business-events/"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-integration",
+        "expertise": [
+          "SAP integration diagnostics",
+          "AIF and IDoc monitoring",
+          "interface ownership"
+        ],
+        "problems": [
+          "recurring interface failures",
+          "unclear incident ownership",
+          "insufficient operational visibility"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/concepts/data-mesh-for-sap-landscapes/",
+          "/atlas/concepts/data-federation/",
+          "/atlas/ai-operations/ai-ml-sidecars-for-sap/",
+          "/atlas/ai-operations/practical-ai-ml-for-sap-support/",
+          "/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/"
+        ],
+        "cta_variant": "integration-monitoring",
+        "cta_heading": "Related SAP integration material",
+        "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
+        "placement": "layout"
+      }
+    },
+    {
+      "title": "Data Federation",
+      "description": "Compare federated remote access and replication in SAP Datasphere, including pushdown, freshness, security and workload trade-offs.",
+      "url": "https://dkharlanau.github.io/atlas/concepts/data-federation/",
+      "atlas_section": "concepts",
+      "domain": "",
+      "subdomain": "",
+      "concept_type": "",
+      "sap_area": "",
+      "business_process": "",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-13",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "concept",
+        "sap-s4hana",
+        "sap-datasphere",
+        "ai-operations",
+        "integration",
+        "data-architecture"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/concepts/data-mesh-for-sap-landscapes/",
+        "https://dkharlanau.github.io/atlas/concepts/semantic-layer/"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-integration",
+        "expertise": [
+          "SAP integration diagnostics",
+          "AIF and IDoc monitoring",
+          "interface ownership"
+        ],
+        "problems": [
+          "recurring interface failures",
+          "unclear incident ownership",
+          "insufficient operational visibility"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/concepts/data-mesh-for-sap-landscapes/",
+          "/atlas/concepts/semantic-layer/",
+          "/atlas/ai-operations/ai-ml-sidecars-for-sap/",
+          "/atlas/ai-operations/practical-ai-ml-for-sap-support/",
+          "/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/"
+        ],
+        "cta_variant": "integration-monitoring",
+        "cta_heading": "Related SAP integration material",
+        "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
+        "placement": "layout"
+      }
+    },
+    {
+      "title": "Data Lineage",
+      "description": "Data lineage shows where data comes from, how it changes, and which downstream objects depend on it across an SAP data landscape.",
+      "url": "https://dkharlanau.github.io/atlas/concepts/data-lineage/",
+      "atlas_section": "concepts",
+      "domain": "",
+      "subdomain": "",
+      "concept_type": "",
+      "sap_area": "",
+      "business_process": "",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-13",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "concept",
+        "sap-s4hana",
+        "sap-datasphere",
+        "data-quality",
+        "ai-operations",
+        "automation",
+        "integration"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/concepts/data-mesh-for-sap-landscapes/",
+        "https://dkharlanau.github.io/atlas/concepts/data-quality-controls/"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-integration",
+        "expertise": [
+          "SAP integration diagnostics",
+          "AIF and IDoc monitoring",
+          "interface ownership"
+        ],
+        "problems": [
+          "recurring interface failures",
+          "unclear incident ownership",
+          "insufficient operational visibility"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/concepts/data-mesh-for-sap-landscapes/",
+          "/atlas/ai-operations/ai-ml-sidecars-for-sap/",
+          "/atlas/ai-operations/practical-ai-ml-for-sap-support/",
+          "/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/",
+          "/atlas/ai-tools/mcp-for-development-workflows/"
+        ],
+        "cta_variant": "integration-monitoring",
+        "cta_heading": "Related SAP integration material",
+        "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
+        "placement": "layout"
+      }
+    },
+    {
+      "title": "Data Mesh for SAP Landscapes: Ownership and Readiness",
+      "description": "Assess data mesh in SAP landscapes through domain ownership, shared platform responsibilities, governance and a practical pilot.",
+      "url": "https://dkharlanau.github.io/atlas/concepts/data-mesh-for-sap-landscapes/",
+      "atlas_section": "concepts",
+      "domain": "",
+      "subdomain": "",
+      "concept_type": "",
+      "sap_area": "",
+      "business_process": "",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-13",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "concept",
+        "sap-s4hana",
+        "sap-datasphere",
+        "data-quality",
+        "data-architecture"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/concepts/data-lineage/",
+        "https://dkharlanau.github.io/atlas/concepts/data-federation/"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-architecture",
+        "expertise": [
+          "SAP architecture",
+          "integration boundaries",
+          "extension and transformation decisions"
+        ],
+        "problems": [
+          "fragmented architecture ownership",
+          "high change cost",
+          "unclear modernization boundaries"
+        ],
+        "service_url": "/labs/enterprise-context/integrations/",
+        "evidence_urls": [
+          "/atlas/concepts/data-lineage/",
+          "/atlas/concepts/data-federation/",
+          "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
+          "/atlas/sap/development-patterns/anti-corruption-layer/",
+          "/atlas/sap/development-patterns/delta-aware-merge/"
+        ],
+        "cta_variant": "architecture-review",
+        "cta_heading": "Related SAP architecture material",
+        "cta_copy": "Related personal-lab material covers architecture boundaries, decision trade-offs, clean-core choices, and transformation practice.",
+        "placement": "layout"
+      }
+    },
+    {
       "title": "Data Quality Controls: Prevent, Detect and Correct",
       "description": "Design preventive, detective and corrective data quality controls, assign an owner and measure whether exceptions are resolved.",
       "url": "https://dkharlanau.github.io/atlas/concepts/data-quality-controls/",
@@ -1621,10 +1835,10 @@
         "service_url": "/labs/enterprise-context/integrations/",
         "evidence_urls": [
           "/atlas/concepts/sap-transformation-recovery-framework/",
-          "/blog/do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and/",
-          "/blog/your-atp-is-not-a-stock-check-how-sap-aatp-gatp-ibp-allocation-and/",
-          "/scenarios/custom-extensions-driving-sap-change-cost/",
-          "/skill-hub/architecture/architecture-decision-record-working-skill/"
+          "/atlas/concepts/data-mesh-for-sap-landscapes/",
+          "/atlas/sap/development-patterns/anti-corruption-layer/",
+          "/atlas/sap/development-patterns/delta-aware-merge/",
+          "/atlas/sap/development-patterns/idempotent-consumer/"
         ],
         "cta_variant": "architecture-review",
         "cta_heading": "Related SAP architecture material",
@@ -1728,6 +1942,58 @@
           "/atlas/ai-operations/practical-ai-ml-for-sap-support/",
           "/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/",
           "/atlas/ai-tools/mcp-for-development-workflows/"
+        ],
+        "cta_variant": "integration-monitoring",
+        "cta_heading": "Related SAP integration material",
+        "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
+        "placement": "layout"
+      }
+    },
+    {
+      "title": "Semantic Layers for SAP Analytics: Measures, Meaning and Ownership",
+      "description": "Understand how semantic models define analytical measures and dimensions, and what to check before reusing them across SAP analytics consumers.",
+      "url": "https://dkharlanau.github.io/atlas/concepts/semantic-layer/",
+      "atlas_section": "concepts",
+      "domain": "",
+      "subdomain": "",
+      "concept_type": "",
+      "sap_area": "",
+      "business_process": "",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-13",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "concept",
+        "sap-datasphere",
+        "sap-integration",
+        "analytics",
+        "data-architecture"
+      ],
+      "related": [
+        "https://dkharlanau.github.io/atlas/concepts/data-federation/",
+        "https://dkharlanau.github.io/atlas/concepts/cdc-change-data-capture/"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-integration",
+        "expertise": [
+          "SAP integration diagnostics",
+          "AIF and IDoc monitoring",
+          "interface ownership"
+        ],
+        "problems": [
+          "recurring interface failures",
+          "unclear incident ownership",
+          "insufficient operational visibility"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/concepts/data-federation/",
+          "/atlas/concepts/cdc-change-data-capture/",
+          "/atlas/ai-operations/ai-ml-sidecars-for-sap/",
+          "/atlas/ai-operations/practical-ai-ml-for-sap-support/",
+          "/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/"
         ],
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",

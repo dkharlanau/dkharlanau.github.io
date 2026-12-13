@@ -2442,6 +2442,385 @@ Related evidence:
 
 ==================================================
 
+PAGE: Change Data Capture (CDC)
+URL: https://dkharlanau.github.io/atlas/concepts/cdc-change-data-capture/
+SECTION: concepts
+DOMAIN:
+TYPE:
+SAP AREA:
+BUSINESS PROCESS:
+TAGS: concept, sap-wm, sap-s4hana, sap-datasphere, ai-operations, integration, data-architecture
+REVIEWED: 2026-12-13
+----------------------------------------
+# Change Data Capture (CDC)
+
+> **Scope:** Initial loads and delta capture in selected SAP extraction and replication paths.
+
+Change Data Capture is a way to keep a target copy of data current by moving the changes that happened after a known point, rather than reading the whole source again. In practice, the useful model is not simply “real-time replication.” It is a chain: establish a consistent starting state, capture inserts, updates, and deletes, move them in the right sequence, and apply them to the target without losing or duplicating changes.
+
+That distinction matters in SAP landscapes because several technologies can participate in that chain. ABAP CDS extraction, SAP Landscape Transformation Replication Server (SLT), SAP Datasphere replication flows, and other data-provisioning mechanisms do not all capture changes in the same way. “CDC” describes the change-capture pattern; it does not name one universal SAP product or protocol.
+
+## The initial load and the delta belong to one consistency problem
+
+A CDC process normally starts with an initial load. That gives the target its baseline. After that point, delta processing applies only records that changed. The difficult part is the boundary between the two: changes can continue in the source while the initial copy is being built, so the capture mechanism must make sure those changes are not lost during the handover.
+
+The target also needs enough information to reproduce the source state. An insert must create a record, an update must identify the record that changed, and a delete must remove or invalidate the corresponding target record. Keys, change order, delete handling, and restart behavior therefore matter as much as replication speed. A pipeline that is only “fast” can still be wrong if it misses deletes or resumes from the wrong position.
+
+## Separate change capture, delivery and business events
+
+CDC records or exposes changes, which can reduce the amount of data read after an initial load. The mechanism can use database triggers, a source-specific change log, an extraction framework, or another delta implementation. Polling describes how often a consumer checks; it can be used to retrieve captured changes. A periodic full-table read and a periodic read of a change stream are different designs.
+
+A [business event](/atlas/sap/business-events/) solves a different problem. It tells a consumer that a meaningful business change happened. CDC is usually concerned with data-state changes needed for replication. A table-level change saying that one row was updated does not automatically tell a consumer why the business object changed or which business action should follow. Event-driven integration and CDC can complement each other, but they should not be treated as synonyms.
+
+## SAP has several CDC paths
+
+In an SAP S/4HANA landscape, the right mechanism depends on the source object and the consumer.
+
+**ABAP CDS extraction** can expose delta-capable views. SAP documents a trigger-based CDC mechanism for CDS extraction in which changes to the underlying tables are recorded. For simple projection-style views, the mapping between the CDS view and the underlying table keys can be derived automatically. More complex views, especially those with joins, can require explicit mapping through the `Analytics.dataExtraction.delta.changeDataCapture.mapping` annotation. This is why “it is a CDS view” is not enough to conclude that the view is suitable for CDC.
+
+**SAP SLT Replication Server** works closer to the table layer. In real-time replication mode, SAP describes SLT as trigger-based: database triggers record table changes for later transfer to the target. The same product can also run replication on a schedule. This is a useful reminder that the capture mechanism and the delivery frequency are separate design choices.
+
+**SAP Datasphere replication flows** move data between supported sources and targets. SAP documents Initial Only, Initial and Delta, and Delta Only load types; the supported operations depend on the connector and target. Do not assume that every delta path transfers deletions. Check the exact source, target and load type, then test deletion handling and recovery against the intended consumer state.
+
+## The CDS model determines what can be captured safely
+
+CDS-based CDC is often misunderstood as a switch that can be added to any view. The mapping has to let the framework relate changes in the underlying tables back to the extracted CDS records. SAP's current ABAP documentation distinguishes automatic mapping for simple cases from explicit mapping for more complex joins.
+
+This has an architectural consequence: an analytical view designed for rich consumption is not automatically a good extraction contract. A wide view with joins, calculated semantics, and many associations may be convenient for a report but difficult or unsupported for delta capture. Sometimes a simpler extraction view is the better boundary, with semantic enrichment applied later in the data platform.
+
+The same caution applies to keys. “CDC requires a primary key” is too broad as a universal rule. SAP documents selected replication-flow scenarios for source objects without a declared primary key: for example, CDS views with Initial Only into a Datasphere file space, and an ODP Initial and Delta case into a standard space with manually configured unique, non-null target key columns. Other source and target combinations have different restrictions. Check whether the selected path can identify and apply changes unambiguously.
+
+## Freshness is a run setting, not the definition of CDC
+
+CDC is often sold internally as “real time,” but practical freshness depends on capture delay, replication frequency, backlog, network time, and target processing. In SAP Datasphere's documented **On Delta Interval** setting, the default frequency is 60 minutes and can be changed; zero requests immediate replication of source changes. This interval setting applies only to that delta-run mode. It is not an end-to-end latency guarantee.
+
+That does not make zero the correct default. SAP warns that delta frequency can materially affect system load, and Datasphere billing for replication-flow jobs is tied to job duration. A five-minute business freshness requirement and a nightly analytical requirement should not receive the same replication design merely because both can use CDC.
+
+## A practical S/4HANA-to-Datasphere example
+
+In this hypothetical example, a team needs sales-order item data in SAP Datasphere with frequent updates. A suitable extraction-enabled CDS view provides the source contract. The replication flow first performs the initial load. When quantities or dates later change in S/4HANA, the source delta mechanism records those changes and the replication flow consumes and applies them to the target according to its run settings.
+
+If the target falls behind, the useful question is not simply “Is CDC running?” We need to locate the boundary that stopped moving: did the source record the change, is the delta-capable object still valid, is the replication flow active, is there a backlog between capture and consumption, and did the target apply the record successfully? That sequence turns an abstract “stale data” incident into a concrete consistency problem.
+
+The same example also shows why CDC should not replace business semantics. A replicated change to an item quantity is data evidence. If another application needs to react to a business event such as an order being created or released, a business-event contract may be the clearer integration boundary.
+
+## Source references
+
+- SAP Help Portal — [Analytics Annotations](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/44ec04bc8de24103b400d261fde99462/c2dd92fb83784c4a87e16e66abeeacbd.html), including `Analytics.dataExtraction` and trigger-based CDC annotations for ABAP CDS.
+- SAP Help Portal — [Loading and Replicating Data from ABAP CDS Views in SAP S/4HANA](https://help.sap.com/docs/data-intelligence-cloud/sap-data-intelligence-abap-integration-guide/55b2a17f987744cba62903e97dd99aae.html), including automatic and explicit CDC mapping.
+- SAP Help Portal — [Loading and Replicating Data from ABAP CDS Views with SLT](https://help.sap.com/docs/SAP_LANDSCAPE_TRANSFORMATION_REPLICATION_SERVER_FOR_SAP_S4HANA/6c1517d53535498181a2c12d31d1b54a/369eff37c3144f5b894d84d8dc7ff645.html), including trigger-based extraction and key mapping.
+- SAP Help Portal — [Creating a Configuration](https://help.sap.com/docs/SAP_LANDSCAPE_TRANSFORMATION_REPLICATION_SERVER_FOR_SAP_S4HANA/6c1517d53535498181a2c12d31d1b54a/84f36f563126c31ee10000000a441470.html), describing SLT real-time trigger-based replication and scheduled alternatives.
+- SAP Help Portal — [Configure the Run Settings of a Replication Flow](https://help.sap.com/docs/SAP_DATASPHERE/c8a54ee704e94e15926551293243fd1d/3f5ba0c5ae3944c1b7279bb989a2a5b5.html), covering Initial Only, Initial and Delta, Delta Only, and delta-load frequency.
+- SAP Help Portal — [SAP S/4HANA and Other ABAP Sources for Replication Flows](https://help.sap.com/docs/SAP_DATASPHERE/c8a54ee704e94e15926551293243fd1d/3f70579c92434f4f88471bba2bd70893.html), including source-object and key restrictions for replication flows.
+
+## Verification limitations
+
+CDC capabilities vary by SAP product, release, source object, connector, and target. A supported delta mechanism in one extraction path does not imply support in another. Before implementation, verify the current source-object requirements, supported load type, restart behavior, and operational limits for the exact landscape.
+
+## Related Atlas pages
+
+- [Data Federation](/atlas/concepts/data-federation/)
+- [Data Mesh for SAP Landscapes](/atlas/concepts/data-mesh-for-sap-landscapes/)
+- [Data Product](/atlas/concepts/data-product/)
+- [SAP Data Product](/atlas/concepts/sap-data-product/)
+- [Business Events](/atlas/sap/business-events/)
+- [SAP Datasphere](/atlas/sap/sap-datasphere/)
+- [SAP S/4HANA](/atlas/sap/sap-s4hana/)
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP INTEGRATION MATERIAL
+Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.
+Related practice: https://dkharlanau.github.io/atlas/diagnostics/
+Related evidence:
+- https://dkharlanau.github.io/atlas/concepts/data-mesh-for-sap-landscapes/
+- https://dkharlanau.github.io/atlas/concepts/data-federation/
+- https://dkharlanau.github.io/atlas/ai-operations/ai-ml-sidecars-for-sap/
+- https://dkharlanau.github.io/atlas/ai-operations/practical-ai-ml-for-sap-support/
+- https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+
+==================================================
+
+PAGE: Data Federation
+URL: https://dkharlanau.github.io/atlas/concepts/data-federation/
+SECTION: concepts
+DOMAIN:
+TYPE:
+SAP AREA:
+BUSINESS PROCESS:
+TAGS: concept, sap-s4hana, sap-datasphere, ai-operations, integration, data-architecture
+REVIEWED: 2026-12-13
+----------------------------------------
+# Data Federation
+
+> **Scope**: Remote data access and federation decisions in SAP analytics landscapes.
+
+Data federation lets a query use data held in another system without first creating a separate persisted copy in the analytical platform. The source remains where the data lives; the federating layer provides a virtual access path to it.
+
+That sounds simple, but one distinction matters immediately: **federation is not the same thing as real-time replication**. A federated access path queries the remote source, subject to the platform's execution and caching behavior. Real-time replication copies source changes into a local replica where the source and connector support it. Both can provide fresh data, but neither label alone proves a specific freshness or consistency guarantee.
+
+## A remote table can be federated or replicated
+
+SAP Datasphere makes this distinction visible through remote tables. When a supported remote table is deployed with remote data access, its data is read from the source through a virtual table and is not stored locally in Datasphere. SAP documents this as the default behavior for remote tables.
+
+For supported connections, the same remote table can instead use replicated access. Datasphere can create a snapshot copy, refresh it on a schedule, or maintain a real-time replica where the source and connector support change data capture. Once that happens, queries read the replica table rather than the remote source.
+
+This is why the object name alone is not enough. A “remote table” may currently be federated or replicated. The useful question is: **where will this query actually read the data from?**
+
+## Federation moves query cost to runtime
+
+Federation can avoid a separate replication pipeline and reduce duplicated storage. It makes the analytical result more directly dependent on the source and the connection at query time; caching or other persisted layers can change the exact path and freshness.
+
+Performance therefore depends on more than the analytical model. Network latency, source workload, adapter behavior, filters, joins, and query pushdown all matter. When the source and adapter can execute filters or aggregations remotely, less data needs to cross the connection. When pushdown is weak, a seemingly simple analytical request can move much more data than expected.
+
+SAP's current Datasphere guidance reflects this difference. For SAP HANA sources, SAP recommends Smart Data Access for remote access because it can provide stronger query pushdown, while replication-oriented scenarios use other acquisition mechanisms where local copies are the goal. The architectural point is broader than one adapter: federation works best when the remote source can serve the analytical workload efficiently.
+
+## Federation and replication solve different constraints
+
+There is no reliable rule such as “federate small data, replicate big data.” Volume matters, but workload shape matters more.
+
+| Requirement | Federation usually fits better when… | Replication usually fits better when… |
+|---|---|---|
+| Freshness | access to source state is needed and the source can serve it within the required latency | a local copy must stay close to the source through supported scheduled or real-time updates |
+| Workload | queries are selective and the source can execute them efficiently | consumers repeatedly scan, join, or transform large datasets |
+| Availability | the source and network can be available at query time | analytics should continue from a local copy when the source is unavailable |
+| Data movement | avoiding another persisted copy is important | local processing, history, or transformation justifies the copy |
+| Change capture | no local replica is required | change data capture is available and a continuously updated replica is useful |
+
+The decision can also change over time. A remote table can start as federated access during exploration, then move to replication when repeated workloads begin to stress the source. The consumer-facing model does not necessarily have to change just because the physical access pattern changes.
+
+Before choosing, test representative queries with the source owner: measure latency and remote workload at expected concurrency, inspect which filters and joins are pushed down, and compare the results with a suitably refreshed replica. Record the permitted staleness, source maintenance window and recovery owner. If either approach misses its requirement, a hybrid or a different model may be needed; a single successful query is not a capacity test.
+
+## “Live” can hide more than one remote hop
+
+Consider an SAP S/4HANA data source exposed to SAP Datasphere through a supported connection. Datasphere imports a source object as a remote table, a model is built on top of it, and SAP Analytics Cloud consumes that model through a live connection.
+
+If the remote table remains federated, a user action in Analytics Cloud can ultimately cause Datasphere to query the S/4HANA-side source. If the remote table is switched to replicated access, the same analytical model may read the local replica instead. The word “live” at the consumption layer therefore does not tell us where every underlying dataset is physically read.
+
+This also explains why capability restrictions must be checked at each boundary. For example, SAP's current documentation for live connections from SAP Analytics Cloud to SAP Datasphere lists planning and smart features as unsupported for that connection type. That is a consumption-layer limitation, not a general property of data federation itself.
+
+## Virtual access does not create business semantics
+
+Federation answers **how data is accessed**, not **what the data means**. A remote table can expose source fields without giving consumers a stable definition of revenue, open quantity, customer hierarchy, currency conversion, or fiscal period.
+
+That semantic work still belongs in the appropriate source or modeling layer. In SAP Datasphere, views and analytic models can add reusable business structure on top of remote or replicated data. This separation is useful because the physical access strategy can change while the analytical contract remains stable.
+
+The same caution applies to security. A federated path does not automatically mean that source-system business authorizations are reproduced unchanged in every consuming layer. Datasphere permissions, connection credentials, source privileges, and the identity model of the specific connector all remain part of the design.
+
+## The support boundary follows the data path
+
+Federation makes the runtime path part of analytics operations. A slow or failed query may originate in the consuming model, Datasphere query plan, remote-table configuration, connection or agent, network path, source authorization, or source workload. The most useful diagnosis follows that chain instead of treating the dashboard as the system where the problem must live.
+
+That is also the main operational difference from replication. With federation, source availability and source performance are felt at query time. With replication, the analytical query is less dependent on the source at that moment, but the replication process introduces its own freshness, monitoring, and recovery responsibilities.
+
+## Source references
+
+- SAP Help Portal — [Monitoring Remote Tables](https://help.sap.com/docs/SAP_DATASPHERE/be5967d099974c69b77f4549425ca4c0/4dd95d7bff1f48b399c8b55dbdd34b9e.html).
+- SAP Help Portal — [Acquiring Data](https://help.sap.com/docs/SAP_DATASPHERE/d4f3c5a0bb074d09ae9b42b2b9bd7a08/023bae1b232c426e98a06b969ae1a047.html).
+- SAP BTP Guidance Framework — [Data Virtualization](https://help.sap.com/docs/sap-btp-guidance-framework/integration-architecture-guide/data-virtualization).
+- SAP Help Portal — [Importing Entities with Semantics from SAP S/4HANA](https://help.sap.com/docs/SAP_DATASPHERE/c8a54ee704e94e15926551293243fd1d/845fedbd28574aa8b84239df848936f6.html).
+- SAP Help Portal — [Live Data Connections to SAP Datasphere](https://help.sap.com/docs/SAP_ANALYTICS_CLOUD/00f68c2e08b941f081002fd3691d86a7/ad4281e2875949f0b4d45d1072ff4c38.html).
+
+## Verification limitations
+
+Connection types, adapter capabilities, replication modes, query pushdown, identity handling, and SAP Analytics Cloud live-connection features vary by source and release. Verify the exact connection and product documentation before using this page as an implementation design.
+
+## Related Atlas pages
+
+- [Change Data Capture](/atlas/concepts/cdc-change-data-capture/) — initial and delta-load consistency.
+- [SAP Master Data Replication Patterns](/atlas/data-quality/sap-master-data-replication-patterns/) — compare distribution choices.
+- [Data Mesh for SAP Landscapes](/atlas/concepts/data-mesh-for-sap-landscapes/).
+- [Semantic Layer](/atlas/concepts/semantic-layer/) — define reusable analytical meaning.
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP INTEGRATION MATERIAL
+Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.
+Related practice: https://dkharlanau.github.io/atlas/diagnostics/
+Related evidence:
+- https://dkharlanau.github.io/atlas/concepts/data-mesh-for-sap-landscapes/
+- https://dkharlanau.github.io/atlas/concepts/semantic-layer/
+- https://dkharlanau.github.io/atlas/ai-operations/ai-ml-sidecars-for-sap/
+- https://dkharlanau.github.io/atlas/ai-operations/practical-ai-ml-for-sap-support/
+- https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+
+==================================================
+
+PAGE: Data Lineage
+URL: https://dkharlanau.github.io/atlas/concepts/data-lineage/
+SECTION: concepts
+DOMAIN:
+TYPE:
+SAP AREA:
+BUSINESS PROCESS:
+TAGS: concept, sap-s4hana, sap-datasphere, data-quality, ai-operations, automation, integration
+REVIEWED: 2026-12-13
+----------------------------------------
+# Data Lineage
+
+> **Scope**: Data provenance and impact analysis for SAP landscapes.
+
+Data lineage answers a simple question that becomes difficult in a large landscape: **where did this value come from?** It follows data from its source through transformations and models to the object that a report, API, data product, or analytical application consumes.
+
+Impact analysis asks a related question: **what might be affected if we change this object?** A lineage graph can support investigation in both directions. SAP Datasphere's catalog labels the selected asset's sources as lineage and its known dependents as impact; other tools may use the terms differently.
+
+## Why it matters in SAP work
+
+In a small report, a consultant may still know the path from source table to output. In an S/4HANA, Datasphere, and analytics landscape, the path can cross CDS views, replicated tables, transformations, semantic models, and several consuming applications. At that point, memory and naming conventions are not enough.
+
+We normally use lineage for three kinds of work:
+
+- tracing a wrong analytical value back toward its source;
+- checking downstream dependencies before changing a model or interface;
+- documenting how important data is produced for governance, audit, or support.
+
+Lineage is most useful when it records actual technical dependencies. A diagram that only says “S/4HANA → Datasphere → Analytics” is architecture documentation, not detailed lineage.
+
+## SAP Datasphere: lineage and impact are different views of the same graph
+
+SAP Datasphere provides **Impact and Lineage Analysis** for supported catalog and modeling assets. SAP defines lineage as the objects used as sources by the selected object, while impact shows objects that use the selected object as a source. The diagram can therefore help us move from a symptom toward an upstream cause, or from a planned change toward the objects that may be affected.
+
+This does not mean that every relationship in a landscape is automatically visible. The current Datasphere documentation notes, for example, that associations are not shown in the impact and lineage diagram. Coverage also depends on which systems and assets are represented in the catalog. We should treat the diagram as evidence of known dependencies, not as proof that no other dependency exists.
+
+In a hypothetical example, a sales analytic model shows an unexpected net-value figure. Start at the asset and use its lineage to identify candidate views and source objects. Then inspect the relevant model definitions and reconcile a sample against source records to determine where a filter, join or transformation changed the value. If a source field is to be removed, use the impact graph to find known dependent objects, then check the actual field usage and consult their owners. An object-level edge alone does not establish which field is used or prove the cause of an incorrect value.
+
+## Granularity changes the answer
+
+Object-level lineage tells us that model A depends on table B. Column-level lineage tries to answer a harder question: which source fields contribute to this particular output field? The second is more useful for precise change impact, but it is also harder to capture across transformations, custom code, external tools, and older systems.
+
+For that reason, we should not promise enterprise-wide column lineage simply because one platform offers detailed lineage inside its own scope. Cross-system lineage usually requires metadata from several products and, in some landscapes, a catalog or governance tool that can connect them.
+
+## What good lineage needs
+
+Useful lineage is maintained as part of the delivery process, not reconstructed only when an audit or incident starts. At minimum, we want stable object identities, source and target relationships, transformation context, ownership, and enough metadata to distinguish an active production path from an obsolete one.
+
+The operational test is simple: if a model changes today, can we identify the important consumers before they fail? If a KPI is wrong tomorrow, can we trace the value far enough upstream to find the responsible transformation or source? If the answer is no, the lineage is not yet doing useful work.
+
+## Related Atlas pages
+
+- [Data Quality Controls](/atlas/concepts/data-quality-controls/)
+- [Data Contracts](/atlas/concepts/data-contracts/) — document what consumers can rely on.
+- [SAP Data Products](/atlas/concepts/sap-data-product/) — distinguish a managed offering from its downstream models.
+- [Data Mesh for SAP Landscapes](/atlas/concepts/data-mesh-for-sap-landscapes/)
+- [SAP Datasphere](/atlas/sap/sap-datasphere/) (draft)
+
+## Source references
+
+- SAP Help Portal — [Catalog Concepts: Impact and Lineage](https://help.sap.com/docs/SAP_DATASPHERE/aca3ccb4b2f84eb8b6154e8fd2812c0e/5772386034824e2ba7146fe7b3109d21.html)
+- SAP Help Portal — [Catalog Asset Details](https://help.sap.com/docs/SAP_DATASPHERE/c8a54ee704e94e15926551293243fd1d/afccc581146542c485a52563167e23cc.html)
+- SAP Help Portal — [SAP Datasphere documentation](https://help.sap.com/docs/SAP_DATASPHERE)
+
+## Verification limitations
+
+Lineage coverage varies by product, connection, object type, and modeling technique. This page describes the concept and current SAP Datasphere behavior without assuming that one tool provides complete end-to-end lineage for every SAP and non-SAP system.
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP INTEGRATION MATERIAL
+Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.
+Related practice: https://dkharlanau.github.io/atlas/diagnostics/
+Related evidence:
+- https://dkharlanau.github.io/atlas/concepts/data-mesh-for-sap-landscapes/
+- https://dkharlanau.github.io/atlas/ai-operations/ai-ml-sidecars-for-sap/
+- https://dkharlanau.github.io/atlas/ai-operations/practical-ai-ml-for-sap-support/
+- https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+- https://dkharlanau.github.io/atlas/ai-tools/mcp-for-development-workflows/
+
+==================================================
+
+PAGE: Data Mesh for SAP Landscapes: Ownership and Readiness
+URL: https://dkharlanau.github.io/atlas/concepts/data-mesh-for-sap-landscapes/
+SECTION: concepts
+DOMAIN:
+TYPE:
+SAP AREA:
+BUSINESS PROCESS:
+TAGS: concept, sap-s4hana, sap-datasphere, data-quality, data-architecture
+REVIEWED: 2026-12-13
+----------------------------------------
+# Data mesh for SAP landscapes: ownership and readiness
+
+> **Scope:** Domain ownership and data-product decisions in SAP-centered analytical landscapes.
+
+Data mesh is an approach to organizing data work around domains that produce and support data for other teams. It combines domain responsibility, data as a product, self-service platform capabilities and shared governance. These are the four principles described in [Zhamak Dehghani's data-mesh architecture](https://martinfowler.com/articles/data-mesh-principles.html); adopting a particular SAP product does not, by itself, establish them.
+
+For an SAP-centric organization, the hard question is practical: **can a domain make and support a reliable data promise while other teams share infrastructure and standards?** A space, catalog entry or published view can help, but a named owner, consumer agreement and operating process must exist around it.
+
+## Separate the responsibilities
+
+| Responsibility | Example decision | Evidence to look for |
+|---|---|---|
+| Domain producer | What does “open order item” include, and who approves a change? | A named decision owner and a reviewed definition. |
+| Data-product team | How will consumers access the data, and what freshness and quality are promised? | A discoverable interface, [contract](/atlas/concepts/data-contracts/) and support route. |
+| Shared platform | How do teams provision access, monitor delivery and deploy changes? | Documented capabilities and a team that operates them. |
+| Federated governance | Which rules must work across domains, and who resolves exceptions? | Agreed standards, accountable representatives and checks suited to the rule. |
+| Consumer | Is the offering fit for the specific use, and who owns its use downstream? | A known use case, validation and a contact for migration. |
+
+The same group can hold more than one role. Assigning a domain owner does not transfer ownership of every source system, nor does a central platform team automatically own business definitions. Agree the boundaries and escalation path before publishing the product.
+
+## What SAP components can—and cannot—provide
+
+SAP Datasphere organizes acquisition and modeling work in spaces. Authorized modelers can share selected entities between spaces; SAP documents that sharing grants access to the entity in its original space. A space can therefore support a domain boundary, but access configuration is not a substitute for product ownership, a change policy or consumer support. See SAP's [space guide](https://help.sap.com/docs/SAP_DATASPHERE/c8a54ee704e94e15926551293243fd1d/6a396f6cf7ad41faa3a8cdd24f4e728a.html) and [sharing guidance](https://help.sap.com/docs/SAP_DATASPHERE/c8a54ee704e94e15926551293243fd1d/8b84bd8dbbbf498f9dff8add4bff6489.html).
+
+SAP Master Data Governance addresses master-data processes; its [federated MDG documentation](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d52de87aa0d4fb6a90924720a5b0549/5d61be02ae0c46f791a22806cc139f05.html) describes a core data owner coordinating with application data owners. That is a specific governance arrangement, not proof that all MDG implementations or all analytical domains are decentralized. Decide separately who governs a master record and who owns a downstream analytical offering built from it.
+
+A released source interface may provide a supported technical boundary. The [SAP data-product guide](/atlas/concepts/sap-data-product/) explains how a platform offering can be activated or shared; the [general data-product guide](/atlas/concepts/data-product/) covers the consumer-facing purpose and support responsibilities. Neither a released view nor a listed product alone proves that the consumer's quality and freshness needs are met.
+
+## Pilot one real exchange
+
+In this hypothetical pilot, a sales domain offers an order-item dataset to a finance analytics team. The producer defines the row grain, statuses and currency semantics. Finance tests the definition against a reconciled sample and states when it needs the data. The platform team supplies the agreed access path and monitors the pipeline; a governance representative helps resolve shared customer identifiers and access rules.
+
+Before rollout, agree what happens when the source changes, a delivery is late, or a consumer finds an incorrect number. Record who contacts whom and how the impact is assessed. If no domain can commit time to support the offering, a centrally managed dataset with explicit ownership may be a better near-term choice. If domains need different platforms but cannot operate them safely, improve shared services before multiplying products.
+
+## Decide whether to expand
+
+Evaluate a pilot using actual consumer onboarding time, support incidents, contract breaches and the effort needed to make a change. Compare those observations with the prior process, while accounting for differences in data and team experience. A shorter queue or a new catalog entry alone does not demonstrate better data quality or lower total cost.
+
+Expand when at least one producer can sustain the responsibility, a real consumer finds the offering useful, and shared access, monitoring and governance decisions are workable. Revisit the boundary when ownership or consumers change; there is no required number of products per domain and no universal threshold at which data mesh becomes worthwhile.
+
+## Related guides
+
+- [Data mesh architecture map](/atlas/maps/data-mesh-architecture-map/) — trace ownership and delivery boundaries.
+
+- [Data products](/atlas/concepts/data-product/) — define a managed offering for consumers.
+- [Data contracts](/atlas/concepts/data-contracts/) — agree on grain, semantics and service expectations.
+- [Data lineage](/atlas/concepts/data-lineage/) — investigate known dependencies and their limits.
+- [Data federation](/atlas/concepts/data-federation/) — compare remote access with replication.
+
+## Sources and review limits
+
+The pilot is hypothetical; no organization, SAP tenant or data product was tested. Product capabilities and governance arrangements vary by release and implementation.
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with SAP architecture decisions, integration boundaries, extension strategy, and practical transformation planning.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP ARCHITECTURE MATERIAL
+Related personal-lab material covers architecture boundaries, decision trade-offs, clean-core choices, and transformation practice.
+Related practice: https://dkharlanau.github.io/labs/enterprise-context/integrations/
+Related evidence:
+- https://dkharlanau.github.io/atlas/concepts/data-lineage/
+- https://dkharlanau.github.io/atlas/concepts/data-federation/
+- https://dkharlanau.github.io/atlas/concepts/sap-extension-retain-rebuild-retire-framework/
+- https://dkharlanau.github.io/atlas/sap/development-patterns/anti-corruption-layer/
+- https://dkharlanau.github.io/atlas/sap/development-patterns/delta-aware-merge/
+
+==================================================
+
 PAGE: Data Quality Controls: Prevent, Detect and Correct
 URL: https://dkharlanau.github.io/atlas/concepts/data-quality-controls/
 SECTION: concepts
@@ -3423,10 +3802,10 @@ Related personal-lab material covers architecture boundaries, decision trade-off
 Related practice: https://dkharlanau.github.io/labs/enterprise-context/integrations/
 Related evidence:
 - https://dkharlanau.github.io/atlas/concepts/sap-transformation-recovery-framework/
-- https://dkharlanau.github.io/blog/do-you-actually-need-rise-with-sap-what-it-is-what-it-includes-and/
-- https://dkharlanau.github.io/blog/your-atp-is-not-a-stock-check-how-sap-aatp-gatp-ibp-allocation-and/
-- https://dkharlanau.github.io/scenarios/custom-extensions-driving-sap-change-cost/
-- https://dkharlanau.github.io/skill-hub/architecture/architecture-decision-record-working-skill/
+- https://dkharlanau.github.io/atlas/concepts/data-mesh-for-sap-landscapes/
+- https://dkharlanau.github.io/atlas/sap/development-patterns/anti-corruption-layer/
+- https://dkharlanau.github.io/atlas/sap/development-patterns/delta-aware-merge/
+- https://dkharlanau.github.io/atlas/sap/development-patterns/idempotent-consumer/
 
 ==================================================
 
@@ -3675,6 +4054,87 @@ Related evidence:
 - https://dkharlanau.github.io/atlas/ai-operations/practical-ai-ml-for-sap-support/
 - https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
 - https://dkharlanau.github.io/atlas/ai-tools/mcp-for-development-workflows/
+
+==================================================
+
+PAGE: Semantic Layers for SAP Analytics: Measures, Meaning and Ownership
+URL: https://dkharlanau.github.io/atlas/concepts/semantic-layer/
+SECTION: concepts
+DOMAIN:
+TYPE:
+SAP AREA:
+BUSINESS PROCESS:
+TAGS: concept, sap-datasphere, sap-integration, analytics, data-architecture
+REVIEWED: 2026-12-13
+----------------------------------------
+# Semantic layers for SAP analytics: measures, meaning and ownership
+
+> **Scope:** Shared analytical definitions and modeling boundaries in SAP landscapes.
+
+A semantic layer gives analytical consumers a defined way to interpret data: which values are measures, how they may be aggregated, which dimensions describe them, and what business rules or units apply. It can make a model easier to use than a collection of source tables, but it does not automatically make every report consistent. Consumers must use the intended model and interpret its definitions in the same context.
+
+The semantic model answers **what does this number mean?** A [federated or replicated access path](/atlas/concepts/data-federation/) answers **where is the data read?** A team can change one without necessarily changing the other, provided the new path preserves the model's contract.
+
+## Define the measure before sharing it
+
+Suppose two teams report “open order value.” One counts orders still awaiting delivery; the other includes partially delivered orders and subtracts billed amounts. Both may sum a field called `amount`, yet they are answering different questions.
+
+A reusable definition needs more than the formula:
+
+- **Grain:** one row per order, order item, schedule line or another business object.
+- **Population:** statuses, dates, cancellations and partial processing included or excluded.
+- **Units and currency:** whether values can be added together and which conversion date and rate type apply.
+- **Time:** the business date, reporting timezone and whether the number represents a current or historical state.
+- **Owner and change policy:** who approves a definition, how consumers learn of changes, and which version a report uses.
+
+These are design questions, not default SAP settings. Document a concrete example and reconcile it with source records before treating the measure as a shared business definition. A model can calculate the formula correctly while the formula itself answers the wrong question.
+
+## Model the fact and its context
+
+In SAP Datasphere, a fact can hold measures and be associated with dimensions that describe them; an analytic model can expose a fact and its dimensions for analytical consumption. SAP also documents calculated measures and reuse of one analytic model in another. The exact available features and consumption paths depend on the release and connection. See SAP's [data modeling overview](https://help.sap.com/docs/SAP_DATASPHERE/d4f3c5a0bb074d09ae9b42b2b9bd7a08/83a5259b699e4bd4894470adf91192a7.html) and [analytic-model guide](https://help.sap.com/docs/SAP_DATASPHERE/9f804b8efa8043539289f42f372c4862/e5fbe9e2cb93484dab8b1963145e565f.html).
+
+Semantics can exist at other layers too. SAP's [ABAP analytical-query guidance](https://help.sap.com/docs/ABAP_PLATFORM_NEW/68b9c2480c274cdcb8ef74297f302564/ed3439d1237f4739ad02385723f88e52.html) describes measures with currency or unit references. A source view, a Datasphere model and a consuming report can each contribute logic. Map those boundaries explicitly to avoid calculating a conversion or applying a filter twice.
+
+A shared model does not automatically govern consumers that read source tables directly or create their own calculations. Nor does an analytic model remove the need to configure permissions: check source access, data controls and the consuming application's authorization behavior for the actual connection.
+
+## Test semantics as well as the query
+
+For the hypothetical order-value measure, build a small agreed sample containing a cancelled order, a partially delivered item, two currencies and a change near a reporting cutoff. Compare the expected result with the model and with each intended consumer. Then test how joins affect row counts: a one-to-many association can multiply a value even when every individual source row is correct.
+
+Record both the business expectation and the technical result. If the numbers disagree, trace the grain, filters, associations, units and conversion logic before changing the visualization. Repeat the comparison when the source contract, model or reporting rules change.
+
+## Choose the modeling boundary deliberately
+
+A shared semantic model is useful when several consumers need the same governed definitions and owners can maintain them. A small one-off investigation may reasonably use a simpler model, provided its purpose and limitations are clear. Neither option guarantees a particular response time: test real queries, source load, permissions and refresh requirements rather than assuming that a semantic layer is too slow for operational reporting.
+
+SAP Analytics Cloud can consume supported Datasphere analytic models through a live connection, but SAP documents feature limitations for that specific connection. A live connection also does not establish whether an underlying Datasphere source is federated or replicated; inspect the full data path. See [SAP's live-connection documentation](https://help.sap.com/docs/SAP_ANALYTICS_CLOUD/00f68c2e08b941f081002fd3691d86a7/ad4281e2875949f0b4d45d1072ff4c38.html).
+
+## Related guides
+
+- [Data federation](/atlas/concepts/data-federation/) — compare remote access and replication.
+- [Change data capture](/atlas/concepts/cdc-change-data-capture/) — understand initial and delta-load consistency.
+- [SAP data products](/atlas/concepts/sap-data-product/) — distinguish packaged data from the model used to interpret it.
+- [SAP master data replication patterns](/atlas/data-quality/sap-master-data-replication-patterns/) — choose how source data reaches a consumer.
+
+## Sources and review limits
+
+The order-value scenario is hypothetical; no model, connection, SAP tenant or performance test was run. Product capabilities and access controls vary by release and configuration.
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP INTEGRATION MATERIAL
+Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.
+Related practice: https://dkharlanau.github.io/atlas/diagnostics/
+Related evidence:
+- https://dkharlanau.github.io/atlas/concepts/data-federation/
+- https://dkharlanau.github.io/atlas/concepts/cdc-change-data-capture/
+- https://dkharlanau.github.io/atlas/ai-operations/ai-ml-sidecars-for-sap/
+- https://dkharlanau.github.io/atlas/ai-operations/practical-ai-ml-for-sap-support/
+- https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
 
 ==================================================
 
@@ -12601,4 +13061,4 @@ Related evidence:
 
 ==================================================
 
-END OF MANIFEST — 120 verified pages included
+END OF MANIFEST — 125 verified pages included

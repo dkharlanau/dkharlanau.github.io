@@ -4,11 +4,15 @@ title: "Retry + Dead Letter / Quarantine | SAP Development Patterns"
 description: "Retry a temporary outage; quarantine bad data; never run an infinite retry storm. Practical SAP ABAP, RAP, CAP architecture pattern."
 permalink: /atlas/sap/development-patterns/retry-and-dead-letter/
 author: "Dzmitryi Kharlanau"
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
-last_modified_at: 2026-11-17
+status: reviewed
+verified: true
+review_method: agent_source_review
+robots: index,follow
+sitemap: true
+last_modified_at: 2026-12-13
+last_reviewed: 2026-12-13
+level: 2
+search_intent: "How to handle retry and dead-letter messages in SAP integrations"
 hide_global_cta: true
 tags:
   - sap
@@ -36,18 +40,21 @@ tags:
     <p><strong>Use when:</strong> API and messaging integrations, CAP event queues, workers, IDoc monitoring and high-volume background processing.</p>
     <h2>How to apply it</h2>
     <ol>
-<li>Separate transient faults (network, 429, service unavailable) from permanent faults (schema, business validation, authorization).</li>
+<li>Classify failures using the actual endpoint contract: throttling or temporary unavailability may be transient; invalid data usually needs correction. An authorization failure needs investigation and may be recoverable after a credential refresh or configuration fix, not blind repeated calls.</li>
 <li>Use a bounded retry policy with exponential backoff and jitter for transient failures.</li>
 <li>Move exhausted or non-retriable messages to a visible quarantine/dead-letter path with sanitized diagnostics.</li>
 <li>Define operator replay, poison-message handling, deduplication and alert thresholds.</li>
 </ol>
     <h2>A small SAP example</h2>
-    <p>A synthetic partner update is rejected for an invalid country code. Retrying cannot make the payload valid; it goes to quarantine. A timeout on the same API can be retried within a bounded budget.</p>
+    <p>A synthetic partner update is rejected for an invalid country code. Retrying cannot make the payload valid; it goes to quarantine. A timeout on the same API may be retried within a bounded budget only if repeating the operation is safe. The server might have applied the first request before its response was lost; use a supported idempotency key or reconcile the outcome.</p>
     <p><strong>Implementation sketch</strong> — conceptual only. This is not a compiled SAP sample, an API availability guarantee, or a production-ready implementation.</p>
     <pre><code>transient → retry (max attempts, backoff, jitter)
 permanent → quarantine + actionable reason
 unknown   → bounded retry → quarantine + triage
 replay    → idempotency check → process</code></pre>
+    <h2>Operate the recovery path</h2>
+    <p>Set limits on elapsed time as well as attempts, honor a documented retry delay where applicable, and avoid multiplying retries at several layers. Alert on the age and volume of failed work, assign ownership, and record why a replay was approved. Before replay, check whether the target already applied the change and whether newer events have made the old message stale.</p>
+    <p>In SAP CAP transactional event queues, exhausted entries remain in the queue table for intervention in the documented CAP runtime; check your version and configuration. SAP notes that increasing the retry limit can make old entries eligible again and create load. Other brokers and IDoc processors have different retention, replay and dead-letter behavior: verify their own configuration rather than assuming a common queue.</p>
     <h2>Say it in a design review</h2>
     <blockquote><p>Add a Retry Budget and Dead Letter policy: operators must know what failed, why it stopped and how to replay safely.</p></blockquote>
     <h2>Trade-offs and failure modes</h2>
@@ -58,7 +65,7 @@ replay    → idempotency check → process</code></pre>
     <h2>References and scope</h2>
     <p>These are independent architecture explanations. Vendor sources establish platform capabilities; the design recommendation is a synthesis that still requires release, security and transaction-boundary verification in your own landscape.</p>
     <ul><li><a href="https://cap.cloud.sap/docs/guides/events/event-queues">CAP transactional event queues — SAP CAP documentation</a></li>
-<li><a href="https://cap.cloud.sap/docs/guides/">CAP cookbook — SAP CAP documentation</a></li></ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/retry">Retry pattern — Microsoft Architecture Center</a></li></ul>
     <h2>Continue the design</h2>
     <ul><li><a href="/atlas/sap/development-patterns/idempotent-consumer/">SDP-14 · Idempotent Consumer</a></li>
 <li><a href="/atlas/sap/development-patterns/transactional-outbox/">SDP-15 · Transactional Outbox / Commit-Then-Publish</a></li><li><a href="/atlas/sap/development-patterns/design-review/">Design-review template</a></li></ul>

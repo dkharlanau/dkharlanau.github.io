@@ -4,11 +4,15 @@ title: "Transactional Outbox / Commit-Then-Publish | SAP Development Patterns"
 description: "Never claim an event was delivered just because business code reached its last line. Practical SAP ABAP, RAP, CAP architecture pattern."
 permalink: /atlas/sap/development-patterns/transactional-outbox/
 author: "Dzmitryi Kharlanau"
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
-last_modified_at: 2026-11-17
+status: reviewed
+verified: true
+review_method: agent_source_review
+robots: index,follow
+sitemap: true
+last_modified_at: 2026-12-13
+last_reviewed: 2026-12-13
+level: 2
+search_intent: "How transactional outbox prevents missing SAP integration events after commit"
 hide_global_cta: true
 tags:
   - sap
@@ -48,7 +52,12 @@ tags:
   UPDATE request SET status='APPROVED'
   INSERT outbox(event_id, payload, state='PENDING')
 COMMIT
-worker: publish pending event → mark delivered (duplicates possible)</code></pre>
+worker: publish pending event → record broker acceptance
+        retry uncertain outcomes (duplicates possible)</code></pre>
+    <h2>What an outbox proves</h2>
+    <p>The atomic guarantee covers the local state and the intent to publish, provided both are in the same transaction. It does not by itself prove that a broker accepted the event or that a consumer completed its work. A publisher can crash after broker acceptance but before recording it, so a retry may send the event again. Preserve a stable event ID and have consumers handle duplicates.</p>
+    <p>Monitor the oldest pending item, retry failures and dead letters; define an owner and a replay or reconciliation procedure. If order matters, design and test ordering per business key rather than assuming parallel dispatch preserves it. Retain enough diagnostic context without exposing unnecessary personal data.</p>
+    <p>SAP CAP documents transactional event queues for work recorded with business data and dispatched after commit. Queued calls do not provide the remote response synchronously; confirm configuration, version and transaction scope for the actual service. A permanent failure still needs operational recovery.</p>
     <h2>Say it in a design review</h2>
     <blockquote><p>Use a Transactional Outbox or platform-managed event queue, and make the consumer idempotent.</p></blockquote>
     <h2>Trade-offs and failure modes</h2>

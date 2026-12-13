@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/rag/related.json",
   "description": "Static related-content graph for reviewed, verified, indexable Atlas pages. Generated from frontmatter 'related' fields for agent navigation and controlled RAG ingestion.",
   "eligibility_policy": "source and target are verified, reviewed, indexable, and sitemap-enabled",
-  "count": 435,
+  "count": 446,
   "broken_link_count": 0,
   "edges": [
     {
@@ -1828,6 +1828,189 @@
       "valid": true
     },
     {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/cdc-change-data-capture/",
+      "source_title": "Change Data Capture (CDC)",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-wm",
+        "sap-s4hana",
+        "sap-datasphere",
+        "ai-operations",
+        "integration",
+        "data-architecture"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/data-mesh-for-sap-landscapes/",
+      "target_title": "Data Mesh for SAP Landscapes: Ownership and Readiness",
+      "target_file": "atlas/concepts/data-mesh-for-sap-landscapes.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/cdc-change-data-capture/",
+      "source_title": "Change Data Capture (CDC)",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-wm",
+        "sap-s4hana",
+        "sap-datasphere",
+        "ai-operations",
+        "integration",
+        "data-architecture"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/data-federation/",
+      "target_title": "Data Federation",
+      "target_file": "atlas/concepts/data-federation.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/cdc-change-data-capture/",
+      "source_title": "Change Data Capture (CDC)",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-wm",
+        "sap-s4hana",
+        "sap-datasphere",
+        "ai-operations",
+        "integration",
+        "data-architecture"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/sap/business-events/",
+      "target_title": "SAP Business Events: From Object Change to Consumer",
+      "target_file": "atlas/sap/business-events.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/data-federation/",
+      "source_title": "Data Federation",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-s4hana",
+        "sap-datasphere",
+        "ai-operations",
+        "integration",
+        "data-architecture"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/data-mesh-for-sap-landscapes/",
+      "target_title": "Data Mesh for SAP Landscapes: Ownership and Readiness",
+      "target_file": "atlas/concepts/data-mesh-for-sap-landscapes.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/data-federation/",
+      "source_title": "Data Federation",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-s4hana",
+        "sap-datasphere",
+        "ai-operations",
+        "integration",
+        "data-architecture"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/semantic-layer/",
+      "target_title": "Semantic Layers for SAP Analytics: Measures, Meaning and Ownership",
+      "target_file": "atlas/concepts/semantic-layer.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/data-lineage/",
+      "source_title": "Data Lineage",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-s4hana",
+        "sap-datasphere",
+        "data-quality",
+        "ai-operations",
+        "automation",
+        "integration"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/data-mesh-for-sap-landscapes/",
+      "target_title": "Data Mesh for SAP Landscapes: Ownership and Readiness",
+      "target_file": "atlas/concepts/data-mesh-for-sap-landscapes.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/data-lineage/",
+      "source_title": "Data Lineage",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-s4hana",
+        "sap-datasphere",
+        "data-quality",
+        "ai-operations",
+        "automation",
+        "integration"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/data-quality-controls/",
+      "target_title": "Data Quality Controls: Prevent, Detect and Correct",
+      "target_file": "atlas/concepts/data-quality-controls.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/data-mesh-for-sap-landscapes/",
+      "source_title": "Data Mesh for SAP Landscapes: Ownership and Readiness",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-s4hana",
+        "sap-datasphere",
+        "data-quality",
+        "data-architecture"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/data-lineage/",
+      "target_title": "Data Lineage",
+      "target_file": "atlas/concepts/data-lineage.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/data-mesh-for-sap-landscapes/",
+      "source_title": "Data Mesh for SAP Landscapes: Ownership and Readiness",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-s4hana",
+        "sap-datasphere",
+        "data-quality",
+        "data-architecture"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/data-federation/",
+      "target_title": "Data Federation",
+      "target_file": "atlas/concepts/data-federation.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
       "source_url": "https://dkharlanau.github.io/atlas/concepts/data-quality-controls/",
       "source_title": "Data Quality Controls: Prevent, Detect and Correct",
       "source_section": "concepts",
@@ -2350,6 +2533,44 @@
       "target_url": "https://dkharlanau.github.io/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
       "target_title": "SAP Extension Retain, Rebuild, or Retire Framework",
       "target_file": "atlas/concepts/sap-extension-retain-rebuild-retire-framework.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/semantic-layer/",
+      "source_title": "Semantic Layers for SAP Analytics: Measures, Meaning and Ownership",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-datasphere",
+        "sap-integration",
+        "analytics",
+        "data-architecture"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/data-federation/",
+      "target_title": "Data Federation",
+      "target_file": "atlas/concepts/data-federation.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/semantic-layer/",
+      "source_title": "Semantic Layers for SAP Analytics: Measures, Meaning and Ownership",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-datasphere",
+        "sap-integration",
+        "analytics",
+        "data-architecture"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/cdc-change-data-capture/",
+      "target_title": "Change Data Capture (CDC)",
+      "target_file": "atlas/concepts/cdc-change-data-capture.md",
       "relation_source": "frontmatter",
       "valid": true
     },

@@ -4,11 +4,15 @@ title: "Idempotent Consumer | SAP Development Patterns"
 description: "A retry must not create a second business effect. Practical SAP ABAP, RAP, CAP architecture pattern."
 permalink: /atlas/sap/development-patterns/idempotent-consumer/
 author: "Dzmitryi Kharlanau"
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
-last_modified_at: 2026-11-17
+status: reviewed
+verified: true
+review_method: agent_source_review
+robots: index,follow
+sitemap: true
+last_modified_at: 2026-12-13
+last_reviewed: 2026-12-13
+level: 2
+search_intent: "How to prevent duplicate effects when SAP integration messages are retried"
 hide_global_cta: true
 tags:
   - sap
@@ -37,17 +41,23 @@ tags:
     <h2>How to apply it</h2>
     <ol>
 <li>Define an idempotency key from stable source identity and business intent; do not rely only on payload hash.</li>
-<li>Store processing state atomically with the local business update wherever the transaction boundary allows.</li>
-<li>On duplicates return the previous outcome or a safe no-op; distinguish repeat delivery from a legitimate newer change.</li>
+<li>Enforce key uniqueness and commit the completed marker together with the local business update, when both participate in the same transaction. A separate committed reservation requires its own recovery protocol.</li>
+<li>On a duplicate of a completed request, return the previous outcome or a safe no-op. Treat reuse of the same key for conflicting content as an error to investigate; a new event for the same business object can be a legitimate change.</li>
 <li>Define retention, ordering, concurrent delivery and recovery from 'in progress' explicitly.</li>
 </ol>
     <h2>A small SAP example</h2>
     <p>A synthetic shipment notification is delivered three times. The handler recognizes one message identity and records one business effect, while allowing a new notification with the same shipment ID and new event ID.</p>
     <p><strong>Implementation sketch</strong> — conceptual only. This is not a compiled SAP sample, an API availability guarantee, or a production-ready implementation.</p>
-    <pre><code>message key = source-system + event-id
-if completed(key): return recorded result
-atomically claim key + execute local effect
-record success; recover interrupted claims explicitly</code></pre>
+    <pre><code>key = source-system + event-id
+BEGIN local transaction
+  insert unique key, or handle existing key as duplicate/conflict
+  apply local business update
+  record completed outcome for key
+COMMIT transaction
+acknowledge delivery after commit</code></pre>
+    <h2>Where the guarantee stops</h2>
+    <p>In this illustration, the unique key, update and outcome share one local transaction. If the process fails after commit but before acknowledgment, redelivery finds the recorded outcome. Two concurrent deliveries must be resolved by the database uniqueness constraint and transaction handling, not by a check followed by an unprotected insert.</p>
+    <p>An email or remote API call is outside that local transaction. Use a durable handoff such as an outbox where appropriate, and seek downstream idempotency or reconciliation for an uncertain result; an outbox alone does not prevent the recipient acting twice. A separately committed in-progress claim needs timeouts, recovery ownership and protection against an old worker continuing after takeover. Keep keys long enough for the agreed replay window; after expiry, an old replay can have an effect again.</p>
     <h2>Say it in a design review</h2>
     <blockquote><p>Add an Idempotent Consumer. We must tolerate duplicate delivery, not hope the broker sends once.</p></blockquote>
     <h2>Trade-offs and failure modes</h2>
@@ -57,7 +67,8 @@ record success; recover interrupted claims explicitly</code></pre>
     <p>What happens on concurrent duplicates, timeout after commit, replay and an event with a different ID but same business key?</p>
     <h2>References and scope</h2>
     <p>These are independent architecture explanations. Vendor sources establish platform capabilities; the design recommendation is a synthesis that still requires release, security and transaction-boundary verification in your own landscape.</p>
-    <ul><li><a href="https://cap.cloud.sap/docs/guides/events/event-queues">CAP transactional event queues — SAP CAP documentation</a></li>
+    <ul><li><a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/idempotent-consumer">Idempotent Consumer pattern — Microsoft Architecture Center</a></li>
+<li><a href="https://cap.cloud.sap/docs/guides/events/event-queues">CAP transactional event queues — SAP CAP documentation</a></li>
 <li><a href="https://help.sap.com/saphelp_em900/helpdata/en/4a/66efbfcbff260be10000000a42189b/content.htm">Processing Inbound Master Data — SAP Help</a></li></ul>
     <h2>Continue the design</h2>
     <ul><li><a href="/atlas/sap/development-patterns/transactional-outbox/">SDP-15 · Transactional Outbox / Commit-Then-Publish</a></li>
