@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP Subcontracting Procurement Diagnostics"
-description: "A conservative diagnostic frame for subcontracting procurement issues in SAP MM."
+description: "Trace SAP subcontracting provision, component consumption, supplier stock, goods receipt and invoice valuation before correcting an exception."
 permalink: /atlas/diagnostics/sap-subcontracting-procurement-diagnostics/
 atlas_section: diagnostics
 domain: SAP AMS
@@ -9,9 +9,13 @@ subdomain: Procurement and logistics
 concept_type: diagnostic guide
 sap_area: "MM special procurement"
 business_process: Procure to pay
-status: needs_verification
-verified: false
-last_reviewed: 2026-06-05
+search_intent: "Diagnose SAP subcontracting component provision and consumption mismatches"
+last_modified_at: 2026-12-12
+status: reviewed
+verified: true
+review_method: agent_source_review
+level: 2
+last_reviewed: 2026-12-12
 author: Dzmitryi Kharlanau
 
 tags:
@@ -23,8 +27,8 @@ related:
   - /atlas/diagnostics/sap-purchase-order-creation-diagnostics/
   - /atlas/diagnostics/sap-material-document-diagnostics/
   - /atlas/diagnostics/sap-consignment-procurement-diagnostics/
-robots: noindex,follow
-sitemap: false
+robots: index,follow
+sitemap: true
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -44,70 +48,44 @@ sitemap: false
   </header>
 
   <div class="note-body">
-    <h2>Core idea</h2>
-    <p>Subcontracting procurement means the company provides components to a supplier who assembles or processes them into a finished product. When components cannot be issued, finished goods cannot be received, or costs do not match expectations, the support goal is to identify whether the issue is in the BOM, component stock, PO item category, goods issue, or goods receipt process.</p>
 
-    <h2>Common symptoms</h2>
-    <ul>
-      <li>ME2N shows subcontracting PO but components cannot be issued to the supplier.</li>
-      <li>Goods issue (MB1B 541) fails due to missing component stock or wrong storage location.</li>
-      <li>Goods receipt of finished product does not consume the expected component quantity.</li>
-      <li>Subcontracting stock shows in MMBE but is not available for issue.</li>
-      <li>Invoice verification shows wrong price or missing component cost.</li>
-    </ul>
+    <h2>Problem: the supplier has the parts, but the receipt fails</h2>
+    <p>In this synthetic scenario, a subcontractor reports that 40 assemblies are ready, but a receipt is rejected with a component-stock message even though purchasing says all parts were shipped. The first question is not whether the BOM is wrong. It is whether the required stock exists for the right supplier and whether the planned consumption describes the work actually completed.</p>
 
-    <h2>Likely causes</h2>
-    <ul>
-      <li><strong>Missing BOM:</strong> the subcontracting PO references a BOM that is missing, expired, or has wrong component quantities.</li>
-      <li><strong>Component stock shortage:</strong> the required components are not in stock at the issuing plant or storage location.</li>
-      <li><strong>Wrong PO item category:</strong> the PO item is not set to L (subcontracting), so the system does not expect component issue or BOM explosion.</li>
-      <li><strong>Goods issue not posted:</strong> the finished product was received but components were never issued, causing stock and cost mismatches.</li>
-      <li><strong>Over- or under-consumption:</strong> the supplier used more or fewer components than the BOM specifies, and the variance was not adjusted.</li>
-    </ul>
-
-    <h2>Where to check in SAP</h2>
-    <ul>
-      <li>ME23N — subcontracting PO with BOM and component overview.</li>
-      <li>MB1B / MIGO — component issue to subcontractor (movement type 541).</li>
-      <li>MMBE — component stock at plant and subcontractor stock.</li>
-      <li>ME2N — PO history showing goods issue and receipt.</li>
-      <li>CK13N — cost estimate for finished product including component costs.</li>
-    </ul>
-
-    <h2>Key tables / transactions / objects</h2>
-    <ul>
-      <li><strong>EKPO / EKBE</strong> — PO items and history.</li>
-      <li><strong>MKPF / MSEG</strong> — material documents (541 for issue, 101 for receipt).</li>
-      <li><strong>MSLB</strong> — subcontracting stock at supplier.</li>
-      <li><strong>STPO / STAS</strong> — BOM items.</li>
-    </ul>
-
-    <h2>Diagnostic workflow</h2>
+    <h2>Follow the material and the money</h2>
+    <p>In standard stock subcontracting, the purchase order (PO) uses item category L and contains the components to be supplied. These may come from a bill of materials (BOM) or be entered manually. The PO component list is the operational plan for that order; today's BOM is not proof of what was agreed earlier. See <a href="https://learning.sap.com/courses/detailing-subcontracting-and-supplier-consignment/outlining-subcontracting_af403e3e-188d-4dbb-bde1-632253739fa6">SAP Learning: Outlining Subcontracting</a>.</p>
     <ol>
-      <li>Identify the subcontracting PO and the exact error during component issue or finished goods receipt.</li>
-      <li>Check ME23N for the BOM and component list. Verify the BOM is valid and components are correct.</li>
-      <li>Check MMBE or MB52 for component stock availability at the issuing plant.</li>
-      <li>Verify the PO item category is L (subcontracting).</li>
-      <li>Check ME2N or MIGO for goods issue documents (541) and goods receipt documents (101).</li>
-      <li>Compare expected component consumption (BOM quantity × finished quantity) with actual consumption.</li>
+      <li><strong>Plan and order:</strong> MRP or a buyer creates demand for the assembly; purchasing confirms the supplier, plant, quantity, component list and service price.</li>
+      <li><strong>Provide components:</strong> standard movement 541 transfers company-owned components to stock held for the subcontractor (special stock O). It is not component consumption. A separate delivery may support the physical shipment.</li>
+      <li><strong>Receive the assembly:</strong> standard goods receipt 101 records the finished product; component consumption (543) reduces stock held for that supplier. Check both lines, not just the receipt header.</li>
+      <li><strong>Verify the supplier invoice:</strong> the supplier normally charges for subcontracting work. The assembly's valuation also considers the components consumed. FI/CO must distinguish the service price, component value and any valuation difference; the exact accounts and amounts depend on price control and account determination.</li>
     </ol>
+    <p>Applicable stock and negative-stock controls can affect whether a shortage prevents posting. SAP documents these stock events in <a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/0e602d466b99490187fcbb30d1dc897c/857bfa75f4c3453bacf512c3f9a1a970.html">Subcontracting (Public Edition)</a> and describes the receipt, supplier stock and invoice sequence in <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/fe39e10a9a864a8f8dc9537704f0fa13/4f13b953495bb44ce10000000a174cb4.html">Subcontracting (S/4HANA Inventory Management)</a>. If the assembly is needed for a sales order or production, confirm its actual usable stock and availability separately before promising a delivery.</p>
 
-    <h2>Typical fixes or next actions</h2>
-    <ul>
-      <li>Update or create the BOM if it is missing or has wrong component quantities.</li>
-      <li>Transfer or procure missing components before issuing to the subcontractor.</li>
-      <li>Correct the PO item category to L if it was wrong.</li>
-      <li>Post the missing component issue (541) before or with the goods receipt.</li>
-      <li>Adjust component consumption with a subsequent adjustment movement if actual usage differed from BOM.</li>
-    </ul>
+    <h2>Diagnostic workflow: find the first failed control</h2>
+    <ol>
+      <li><strong>Check the order.</strong> Read the PO item, component quantities, units, plant, supplier, receipt quantity and change history. Confirm the current order component list against the approved production requirement. Do not assume a later BOM change was copied to an existing order.</li>
+      <li><strong>Check provision.</strong> Match the supplier's receipt evidence to material documents, including reversals, and the supplier-specific stock balance. Stock at another supplier, plant, batch or in quality inspection is not proof of usable stock here. A delivery message alone does not prove a posting. Components purchased directly for the subcontractor can also arrive into supplier stock without a separate 541 from your warehouse; check that PO's receipt. See <a href="https://learning.sap.com/courses/inventory-management-and-physical-inventory-in-sap-s-4hana/performing-the-process-of-subcontracting">SAP Learning: Performing the Process of Subcontracting</a>.</li>
+      <li><strong>Check consumption.</strong> Read the exact posting error if receipt failed. If it succeeded, compare the component lines and net consumption (including reversals and adjustments) with the supplier's confirmed usage. Check the component unit and batch. SAP allows component quantity correction during the receipt where needed; see <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/91b21005dded4984bcccf4a69ae1300c/b591e33c19fc4bd7a07959bab5eb13d8.html">How to Post a Goods Receipt with Subcontracting</a>.</li>
+      <li><strong>Check financial evidence.</strong> Read PO history, the material and accounting documents, and supplier invoice. Do not treat the difference between total assembly inventory value and supplier invoice as an invoice defect. Check the agreed service price and component valuation separately, and involve FI/CO for unexpected account postings.</li>
+    </ol>
+    <p>For classic GUI systems, ME23N and MMBE can help with order and stock context; use material-document display and the subcontracting cockpit for the posted movements. MIGO is a posting tool, not a safe way to reproduce an error in production. Use display-only access for diagnosis. Public Edition uses the available Fiori apps and business roles; do not assume classic transaction or direct table access.</p>
 
-    <h2>Support takeaway</h2>
-    <p>Subcontracting issues are usually BOM or stock availability problems. A useful ticket should include: PO number, finished material, component material, expected and actual component quantities, movement types used, and any BOM or stock errors.</p>
+    <h2>Synthetic example: 120 parts sent does not mean 120 parts consumed</h2>
+    <p>Assume a PO for 60 assemblies with two components per assembly, one supplier and one plant, no other movements, no batch restrictions and a common unit of measure. Provision of 120 components is posted. A partial receipt of 40 assemblies records consumption of 80 components. SAP now shows 40 components held for the supplier. The subcontractor later confirms that 84 were used, with 36 physically remaining.</p>
+    <p>The four-component difference is a consumption issue, not missing provision. Sending or posting another 120 components would hide the difference. Under these assumptions, an approved subsequent adjustment of four additional components should bring the recorded balance from 40 to 36. If the supplier had instead confirmed consumption of 80, the remaining 40 would be normal stock for the next partial receipt, not a defect.</p>
+    <p>For a separate simplified value illustration, assume a service price of EUR 5 per assembly and a component value of EUR 2 each, ignoring tax, other charges and price differences. The simplified receipt-value calculation for 40 assemblies combines EUR 200 of service value and EUR 160 of component value. A EUR 200 service invoice is therefore not necessarily short by EUR 160. This is not a universal inventory carrying value or journal-entry template: price control, valuation and other charges can change the accounting result.</p>
 
-    <h2>Boundaries and non-goals</h2>
-    <p>This page is a diagnostic frame, not a subcontracting configuration guide. It does not cover BOM design, routing, or production integration. It does not replace SAP's special procurement documentation.</p>
+    <h2>Three solution paths</h2>
+    <ol>
+      <li><strong>Missing provision:</strong> when the supplier has physically received the components but SAP has no matching posting, warehouse and purchasing reconcile the shipment and stock before authorizing the missing transaction. If the parts never arrived, arrange supply rather than inventing a receipt. Verify the supplier-specific usable stock and avoid duplicating a direct-delivery receipt.</li>
+      <li><strong>Wrong planned components:</strong> purchasing and engineering confirm the intended component list and correct the PO or BOM through the approved change process. Test future and existing orders separately. Review any receipts already posted before changing the plan.</li>
+      <li><strong>Real usage variance after receipt:</strong> obtain the supplier's usage confirmation, check existing corrections, then have authorized inventory staff process the subsequent adjustment. If the original receipt itself is wrong, assess reversal and reposting with FI/CO and downstream owners. SAP provides <a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/32da8359c8ee4e8b8e8c5e15cacba5aa/79824a704b7742ff8252c0c8575fbea3.html">Post Subsequent Adjustment (F5476)</a> in the documented cloud context. Check availability in your release.</li>
+    </ol>
+    <p>Do not change movement types, add fictitious stock, or release an invoice simply to close the ticket. Confirm the supplier balance, net consumption, assembly receipt, accounting impact and invoice status after an approved correction.</p>
 
-    <p class="disclaimer">This is not official SAP documentation and not a replacement for system-specific analysis.</p>
+    <h2>Boundaries and transfer exercise</h2>
+    <p>This guide covers ordinary stock subcontracting, not repair subcontracting, external processing of production operations, by-products or customer special stock. Local negative-stock rules, warehouse integration, stock types, valuation and posting authorizations need separate checks. Try the example again with 120 components purchased directly for the supplier. Which evidence proves provision now, and which checks remain unchanged?</p>
   </div>
 
   <aside class="atlas-meta-panel atlas-record">

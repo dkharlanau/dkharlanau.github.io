@@ -12,7 +12,8 @@ business_process: Procure to pay
 status: reviewed
 verified: true
 level: 2
-last_reviewed: 2026-06-13
+last_reviewed: 2026-12-12
+review_method: agent_source_review
 author: Dzmitryi Kharlanau
 
 tags:
@@ -21,13 +22,15 @@ tags:
   - diagnostics
   - purchasing
 related:
+  - /atlas/diagnostics/sap-rfq-quota-arrangement-diagnostics/
+  - /atlas/diagnostics/sap-schedule-agreement-diagnostics/
   - /atlas/diagnostics/sap-purchase-order-creation-diagnostics/
   - /atlas/diagnostics/sap-purchasing-info-record-diagnostics/
   - /atlas/sap/sap-mm-procurement-overview/
   - /atlas/maps/procure-to-pay-map/
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-12
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -47,80 +50,25 @@ last_modified_at: 2026-12-03
   </header>
 
   <div class="note-body">
-    <h2>Core idea</h2>
-    <p>Source determination is the logic that selects which supplier should fulfill a procurement need. When it fails, the PR cannot be converted to a PO or automatic PO creation produces no result. The support goal is to identify which source element is missing or invalid: info record, source list, quota arrangement, contract, or preferred supplier setting.</p>
-    <p>Suppose the expected supplier disappears for orders dated next month. Compare the source-list validity periods for the same material and plant on a working date and the failing date. <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/af9ef57f504840d2b81be8667206d485/9c7fb65334e6b54ce10000000a174cb4.html">Source Determination</a>.</p>
-
-    <h2>Common symptoms</h2>
-    <ul>
-      <li>ME59N or ME21N reports 'no source of supply could be determined'.</li>
-      <li>PR remains unassigned to a supplier after MRP run.</li>
-      <li>Automatic PO creation skips certain materials even though a supplier exists.</li>
-      <li>Wrong supplier is selected for a material that has multiple potential sources.</li>
-      <li>Source list validity expired but users expected the supplier to remain valid.</li>
-    </ul>
-
-    <h2>Likely causes</h2>
-    <ul>
-      <li><strong>Missing info record:</strong> no purchasing info record exists for the material, supplier, and purchasing organization combination.</li>
-      <li><strong>Source list block:</strong> the source list entry is blocked, expired, or not marked as relevant for automatic sourcing.</li>
-      <li><strong>Quota arrangement mismatch:</strong> the quota arrangement does not cover the required period or plant.</li>
-      <li><strong>Supplier master block:</strong> the supplier is blocked for purchasing at the plant or organization level.</li>
-      <li><strong>Plant / org mismatch:</strong> the material is not extended to the plant, or the supplier is not assigned to the purchasing organization.</li>
-    </ul>
-
-    <h2>Where to check in SAP</h2>
-    <ul>
-      <li>ME03 — source list display for material and plant.</li>
-      <li>ME13 — info record display.</li>
-      <li>MEQ1 — quota arrangement display.</li>
-      <li>ME53N — PR item to see if a source was proposed.</li>
-      <li>ME59N log — automatic PO creation rejection reasons.</li>
-    </ul>
-
-    <h2>Key tables / transactions / objects</h2>
-    <ul>
-      <li><strong>EINA / EINE</strong> — purchasing info record.</li>
-      <li><strong>A017</strong> — info record validity.</li>
-      <li><strong>ESLH / ESLP</strong> — source list header and items.</li>
-      <li><strong>EQBS / EQBP</strong> — quota arrangement.</li>
-      <li><strong>LFA1 / LFB1</strong> — supplier master.</li>
-    </ul>
-
-    <h2>Diagnostic workflow</h2>
+    <h2>The problem: a source is missing or unexpected</h2>
+    <p>A supplier may be eligible in one procurement path but not selected in another. Start with the material, plant, purchasing organization, required date, document and item, exact message, and whether the decision was made in a planning run or during manual processing. A supplier record alone does not establish a valid source for the particular requirement.</p>
+    <p>This guide covers first-pass diagnostics for SAP purchasing and MRP. Source priorities, master data, available applications and custom enhancements depend on the process and deployment. A failed automatic PO run can have causes other than source selection, so inspect the run log before changing purchasing data.</p>
+    <h2>Compare the decision path</h2>
     <ol>
-      <li>Identify the material, plant, and purchasing organization where source determination failed.</li>
-      <li>Check ME03 for a valid source list entry.</li>
-      <li>Check ME13 for a valid info record.</li>
-      <li>Check MEQ1 for a quota arrangement if multiple suppliers exist.</li>
-      <li>Verify the supplier master is not blocked and is extended to the purchasing organization.</li>
-      <li>If automatic sourcing fails, test manual PO creation (ME21N) to isolate the issue.</li>
+      <li><strong>Identify the decision.</strong> Capture the requisition item or planning result, the time and input snapshot, the source actually proposed, and the expected supplier or agreement. Distinguish no proposal from a later PO conversion error.</li>
+      <li><strong>Inspect eligible sources.</strong> Compare the relevant material, plant, dates and purchasing context with the applicable quota arrangement, source list, contract or purchasing info record. A source can be present but outside the applicable validity or blocked in the relevant process.</li>
+      <li><strong>Establish which rules applied.</strong> SAP documents different source-selection flows for planning and manual requisitions. Check actual configuration, quota usage and any enhancement before concluding that one source record must override another. See <a href="https://learning.sap.com/courses/sourcing-in-sap-s4hana/outlining-source-determination">SAP Learning: source determination</a>.</li>
+      <li><strong>Separate selection from conversion.</strong> If a source is assigned but an automatic PO was not created, inspect the run and item messages, release state and applicable prerequisites. SAP's <a href="https://help.sap.com/docs/SUPPORT_CONTENT/spmm/3362167730.html">ME59N troubleshooting guide</a> describes examples; no single prerequisite is universal across deployments.</li>
+      <li><strong>Correct with the owner.</strong> Ask purchasing and master-data owners to approve any change after assessing other requirements that use the same source. Retest the original path in an appropriate environment and compare the resulting source and document.</li>
     </ol>
-
-    <h2>Typical fixes or next actions</h2>
-    <ul>
-      <li>Create or extend the purchasing info record for the material and supplier.</li>
-      <li>Update the source list to include the correct supplier with valid dates.</li>
-      <li>Adjust the quota arrangement if the wrong supplier is being selected.</li>
-      <li>Unblock the supplier master or extend it to the required organization.</li>
-      <li>If the material has no fixed source, train users to create POs manually or maintain the info record.</li>
-    </ul>
-
-    <h2>Support takeaway</h2>
-    <p>Source determination failures are almost always master data gaps. A useful ticket should include: material, plant, purchasing organization, the expected supplier, the transaction where the failure appeared, and whether a source list or info record ever existed.</p>
-
-    <h2>Escalation signals</h2>
-    <ul>
-      <li>No valid source is found for a material across multiple plants or purchasing organizations.</li>
-      <li>The selected source conflicts with an existing contract, quota arrangement, or procurement policy.</li>
-      <li>Info records or outline agreements appear incorrect and procurement must confirm commercial validity.</li>
-      <li>The issue affects a strategic material category or regulatory sourcing requirement.</li>
-    </ul>
-
-    <h2>Boundaries and non-goals</h2>
-    <p>This page is a diagnostic frame, not a source determination configuration guide. It does not cover MRP sourcing logic, scheduling agreements, or outline agreements. It does not replace SAP's purchasing documentation.</p>
-
-    <p class="disclaimer">This is not official SAP documentation and not a replacement for system-specific analysis.</p>
+    <h2>Illustrative example: a source changes with the date</h2>
+    <p>For a fictional material and plant, an agreed source is proposed for a requisition due on 30 June but not for an otherwise comparable requirement due on 1 July. Compare the source records and their validity on those dates, the relevant quota and the exact source-selection process. An expired entry is one possible explanation; without those observations the cause is unknown. Do not extend a contract or alter a source list merely to force the expected result.</p>
+    <h2>Display tools and limitations</h2>
+    <p>In classic SAP GUI deployments with the relevant authorization, <code>ME03</code> displays a source list, <code>ME13</code> an info record, <code>MEQ3</code> a quota arrangement, and <code>ME53N</code> a purchase requisition. The available apps and authorizations vary by edition. SAP lists these as display functions in its <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/8a57feade137489098f59374c06f1e0e/a806b753128eb44ce10000000a174cb4.html">purchasing display role</a>. Do not use a create or change transaction merely to inspect a record.</p>
+    <p>Where technical table access is supported and authorized, SAP's <a href="https://help.sap.com/docs/SUPPORT_CONTENT/mrp/3138697807.html">MRP source-determination troubleshooting example</a> describes reading source-list entries from <code>EORD</code>. Table presence is supporting evidence, not proof of eligibility in every application. Avoid generalizing one MRP implementation to every purchasing path.</p>
+    <h2>Related decisions</h2>
+    <p>Use <a href="/atlas/diagnostics/sap-rfq-quota-arrangement-diagnostics/">RFQ and quota diagnostics</a> when the quotation or quota rating is disputed, or <a href="/atlas/diagnostics/sap-schedule-agreement-diagnostics/">scheduling-agreement diagnostics</a> when the schedule sent to a supplier differs. For a PO conversion failure, continue with <a href="/atlas/diagnostics/sap-purchase-order-creation-diagnostics/">purchase-order creation diagnostics</a>.</p>
+    <p>Sources checked 12 December 2026. The example is synthetic and has not been tested in a customer system.</p>
   </div>
 
   <aside class="atlas-meta-panel atlas-record">

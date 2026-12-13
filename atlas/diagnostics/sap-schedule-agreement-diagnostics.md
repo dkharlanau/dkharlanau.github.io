@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "SAP Schedule Agreement Diagnostics"
-description: "A conservative diagnostic frame for scheduling agreements, delivery schedules, and releases in SAP."
+title: "SAP Scheduling Agreement Diagnostics"
+description: "Diagnose SAP purchasing scheduling agreement lines, releases, confirmations, and supplier communication."
 permalink: /atlas/diagnostics/sap-schedule-agreement-diagnostics/
 atlas_section: diagnostics
 domain: SAP AMS
@@ -9,116 +9,79 @@ subdomain: Procurement and logistics
 concept_type: diagnostic guide
 sap_area: "MM purchasing"
 business_process: Procure to pay
-status: needs_verification
-verified: false
-level: 1
+status: reviewed
+verified: true
+review_method: agent_source_review
+level: 2
+last_reviewed: 2026-12-12
+last_modified_at: 2026-12-12
 author: Dzmitryi Kharlanau
 tags:
   - diagnostics
   - sap-ams
   - scheduling-agreement
 related:
-  - /atlas/diagnostics/sap-purchase-order-diagnostics/
-  - /atlas/diagnostics/sap-vendor-confirmation-diagnostics/
-robots: noindex,follow
-sitemap: false
+  - /atlas/diagnostics/sap-source-determination-diagnostics/
+  - /atlas/diagnostics/sap-release-strategy-diagnostics/
+  - /atlas/diagnostics/sap-contract-diagnostics/
+robots: index,follow
+sitemap: true
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
     <li><a href="/atlas/">Knowledge Atlas</a></li>
     <li><a href="/atlas/diagnostics/">Diagnostics</a></li>
-    <li aria-current="page">SAP Schedule Agreement Diagnostics</li>
+    <li aria-current="page">SAP Scheduling Agreement Diagnostics</li>
   </ol>
 </nav>
 
 <article class="section note-detail atlas-page">
   <header class="note-header">
     <p class="eyebrow">Atlas Diagnostic</p>
-    <h1>SAP schedule agreement diagnostics</h1>
+    <h1>SAP scheduling agreement diagnostics</h1>
     <p class="note-subtitle">A first-pass structure for finding why scheduling agreement releases, delivery schedules, or confirmations do not match expectations.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
   <div class="note-body">
-    <h2>Core idea</h2>
-    <p>Scheduling agreements in SAP are outline purchase agreements with fixed delivery schedules. They combine the stability of an outline agreement with the detail of individual schedule lines. Problems usually appear as missing releases, incorrect quantities, or delivery dates that do not match the vendor confirmation. The diagnostic task is to compare the agreement header, the schedule lines, the release, and the inbound delivery or goods receipt.</p>
-    <p>This guide covers standard scheduling agreement processing in MM, not JIT or Kanban-specific flows.</p>
+    <p>A purchasing scheduling agreement sets an outline agreement for materials or services; delivery schedule lines express quantities and dates. When the supplier sees a different schedule, compare the current internal schedule, what was issued, any supplier confirmation, and the actual receipt. These are different pieces of evidence, not interchangeable statuses.</p>
+    <p>This guide focuses on purchasing agreements in classic SAP ERP or S/4HANA scenarios where the described functions are available. Document types, release profiles, approval and output mechanisms vary by configuration and deployment. It does not attempt to configure JIT, Kanban, EDI or subcontracting.</p>
 
-    <h2>Common symptoms</h2>
+    <h2>First establish what “release” means</h2>
+    <p>A scheduling agreement release communicates delivery requirements to a supplier; an internal approval release authorizes a purchasing document. A contract release order is a third, related term. Establish which event is missing before investigating an approval strategy or a message.</p>
+    <p>In SAP's classic standard example, document type LPA uses release documentation: schedule lines are internal until a forecast or JIT release is created. LP is the standard example without release documentation; saved schedule lines have official character and follow the configured output process. These are examples, not a promise about a customized document type. Check the agreement's actual settings and the output status: a generated document or message is not proof the supplier received or accepted it.</p>
+
+    <h2>Start with the problem at the failed handoff</h2>
     <ul>
-      <li>Release cannot be created for a scheduling agreement in ME38.</li>
-      <li>Delivery schedule shows quantities or dates different from the vendor agreement.</li>
-      <li>Goods receipt cannot be posted against a schedule line.</li>
-      <li>MRP creates new schedule lines that conflict with an existing release.</li>
-      <li>Vendor confirmation is not reflected in the scheduling agreement.</li>
-      <li>Invoice verification fails because the purchase order history does not match the schedule.</li>
+      <li><strong>Internal schedule differs from the plan:</strong> compare item, line dates and quantities, the time of the snapshot, and whether lines were entered manually or generated by planning.</li>
+      <li><strong>Supplier sees an older schedule:</strong> determine whether the agreement uses release documentation. If it does, compare the latest relevant release with the current schedule; inspect output and transport separately. For an agreement without release documentation, investigate its applicable output path instead of searching for a release history that may not exist.</li>
+      <li><strong>Confirmation differs:</strong> compare supplier-confirmed quantities and dates with what was issued. A confirmation can describe an alternative delivery and is not automatically the same thing as the buyer's current schedule.</li>
+      <li><strong>Receipt fails or differs:</strong> capture the exact goods-movement error, reference, item, quantities and dates. Trace the receipt and agreement history before assuming the schedule itself is invalid.</li>
     </ul>
 
-    <h2>Likely causes</h2>
-    <ul>
-      <li><strong>Missing or expired schedule line:</strong> the requested delivery date falls outside the valid schedule lines.</li>
-      <li><strong>Release strategy or blocking:</strong> the scheduling agreement or release is blocked and cannot be transmitted.</li>
-      <li><strong>Source list or info record issue:</strong> the material and vendor combination is not valid for the plant.</li>
-      <li><strong>Confirmation not updated:</strong> vendor confirmation was received but not entered in ME38.</li>
-      <li><strong>MRP settings:</strong> lot size, rounding value, or schedule agreement MRP indicator causes unexpected quantities.</li>
-      <li><strong>Organizational mismatch:</strong> plant, purchasing organization, or storage location differs between documents.</li>
-    </ul>
-
-    <h2>Where to check in SAP</h2>
-    <ul>
-      <li><strong>ME33N / ME32N</strong> — display/change scheduling agreement and schedule lines.</li>
-      <li><strong>ME38</strong> — maintain scheduling agreement delivery schedules and releases.</li>
-      <li><strong>ME2N / ME2L</strong> — list purchasing documents including scheduling agreements.</li>
-      <li><strong>ME23N</strong> — purchase order history and goods receipt references.</li>
-      <li><strong>ME11 / ME13</strong> — purchasing info record for price and vendor data.</li>
-      <li><strong>ME01 / ME03</strong> — source list validity for the material and plant.</li>
-      <li><strong>MMBE / MD04 / MD05</strong> — stock and MRP exception overview for schedule line impact.</li>
-    </ul>
-
-    <h2>Key tables / transactions / objects</h2>
-    <ul>
-      <li><strong>EKKO / EKPO</strong> — scheduling agreement header and item data.</li>
-      <li><strong>EKET</strong> — scheduling agreement delivery schedule lines.</li>
-      <li><strong>EKES</strong> — vendor confirmations against schedule lines.</li>
-      <li><strong>EKKN</strong> — account assignment data for schedule agreement items.</li>
-      <li><strong>EORD</strong> — source list entries.</li>
-      <li><strong>EINA / EINE</strong> — purchasing info record general and purchasing-organization data.</li>
-    </ul>
-
-    <h2>Diagnostic workflow</h2>
+    <h2>Illustrative example</h2>
+    <p>In this synthetic case, an LPA-style agreement shows 80 units due Friday internally; the buyer says the supplier received a forecast for 100 units. First record the agreement and item, system, supplier, relevant dates, schedule snapshot and the exact document the supplier received. Check whether the 80-unit line was changed before or after the last forecast release.</p>
     <ol>
-      <li>Open the scheduling agreement in ME33N and confirm the agreement is not blocked or deleted.</li>
-      <li>Review the schedule lines in the item detail and compare quantities and dates with the user report.</li>
-      <li>Check ME38 for existing releases and whether the schedule line has an active release.</li>
-      <li>Compare vendor confirmations in EKES or the confirmation tab with the schedule lines.</li>
-      <li>Verify source list and info record validity for the material, vendor, and plant.</li>
-      <li>Check MRP results in MD04/MD05 if quantities look unexpected.</li>
-      <li>Review purchase order history in ME23N to confirm receipts and invoices match the schedule.</li>
+      <li>Confirm the document's actual release-documentation settings and approval status. Do not infer either from the document-type name alone.</li>
+      <li>Compare the current schedule with the relevant forecast release and its creation time. SAP documents creation profiles that can affect transmitted dates and quantities; investigate the applicable profile when differences need explanation.</li>
+      <li>Inspect the output and, where relevant, the integration delivery evidence. A message generated in SAP is not the same as confirmed receipt by the supplier.</li>
+      <li>Compare supplier confirmation and goods receipt separately. Ask the planning and purchasing owners whether the schedule or communication should change, then use the approved process and verify the next handoff.</li>
     </ol>
+    <p>This example identifies possible checkpoints; it does not establish that the release was stale or that any particular configuration caused the difference.</p>
 
-    <h2>Typical fixes or next actions</h2>
+    <h2>Classic SAP GUI starting points</h2>
+    <p>Where these transactions are available and authorized, <code>ME31L</code>, <code>ME32L</code> and <code>ME33L</code> create, change and display scheduling agreements. <code>ME38</code> maintains delivery schedules and, in the documented release-documentation process, can generate a forecast or JIT schedule. <code>ME84</code> can generate releases using a report. Use display and existing logs first; do not create a live release or alter a schedule merely to diagnose it. Apps and capabilities differ in other editions.</p>
+    <p>When planning results are unexpected, capture the agreement item, planning run and input context before consulting the planning owner. Do not change lot sizing, source lists or supplier master data solely because a schedule looks surprising.</p>
+
+    <h2>Sources and related diagnostics</h2>
     <ul>
-      <li>Add or correct schedule lines in ME38 to match the required delivery dates and quantities.</li>
-      <li>Release the scheduling agreement or release document if a release strategy is blocking it.</li>
-      <li>Enter or correct vendor confirmations in the confirmation tab.</li>
-      <li>Update the source list or info record if the vendor is not valid for the plant.</li>
-      <li>Adjust MRP lot-size settings if MRP creates schedule lines with rounding issues.</li>
+      <li><a href="https://help.sap.com/docs/SAP_ERP/15f6005df5a343d096f63b554e47e14a/217fb65334e6b54ce10000000a174cb4.html">SAP Help: Scheduling Agreement</a> — classic ERP distinction between agreements with and without release documentation and between release meanings.</li>
+      <li><a href="https://help.sap.com/docs/SUPPORT_CONTENT/spmm/3362167894.html">SAP Help: scheduling agreement release documentation</a> — release history, creation profiles and generation.</li>
+      <li><a href="https://help.sap.com/docs/SAP_ERP/666b7ae6edfe4c05a90ac0150637f964/8607b753128eb44ce10000000a174cb4.html">SAP Help: Process Scheduling Agreements</a> — classic GUI transaction purposes.</li>
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/af9ef57f504840d2b81be8667206d485/d580b65334e6b54ce10000000a174cb4.html">SAP Help: Messages for Scheduling Agreement Releases</a> — output and transmitted-release context.</li>
     </ul>
-
-    <h2>What to capture first</h2>
-    <p>Capture the scheduling agreement number, item number, schedule line number, release number, material, plant, vendor, expected quantity and date, actual quantity and date, and any exact error message from ME38 or goods receipt.</p>
-
-    <h2>Escalation signals</h2>
-    <ul>
-      <li>Multiple scheduling agreements show missing releases after an MRP run.</li>
-      <li>Vendor confirmations are systematically not reflected in delivery schedules.</li>
-      <li>EDI or IDoc inbound schedules fail to update scheduling agreements.</li>
-      <li>Release strategy configuration blocks a high volume of agreements.</li>
-    </ul>
-
-    <h2>Boundaries and non-goals</h2>
-    <p>This page is a diagnostic frame for standard scheduling agreement processing, not a guide to JIT/Kanban, vendor-managed inventory, or EDI message design. It does not cover subcontracting scheduling agreements.</p>
+    <p>For a source-selection problem, continue with <a href="/atlas/diagnostics/sap-source-determination-diagnostics/">source determination</a>; for internal approval, use <a href="/atlas/diagnostics/sap-release-strategy-diagnostics/">release strategy diagnostics</a>. A <a href="/atlas/diagnostics/sap-contract-diagnostics/">purchasing contract</a> uses a different call-off process.</p>
   </div>
 
   <aside class="atlas-meta-panel atlas-record">

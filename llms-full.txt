@@ -3557,8 +3557,8 @@ Related evidence:
 - https://dkharlanau.github.io/atlas/concepts/sap-atp-is-not-inventory/
 - https://dkharlanau.github.io/atlas/concepts/order-to-cash/
 - https://dkharlanau.github.io/atlas/concepts/store-receiving-sap-retail/
-- https://dkharlanau.github.io/atlas/diagnostics/sap-goods-receipt-diagnostics/
-- https://dkharlanau.github.io/atlas/diagnostics/sap-invoice-verification-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-account-assignment-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-consignment-procurement-diagnostics/
 
 ==================================================
 
@@ -3741,9 +3741,9 @@ Related practice: https://dkharlanau.github.io/atlas/diagnostics/sap-sd-order-to
 Related evidence:
 - https://dkharlanau.github.io/atlas/concepts/sap-stock-exists-not-promisable/
 - https://dkharlanau.github.io/atlas/data-quality/sap-master-data-quality/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-account-assignment-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-consignment-procurement-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-goods-receipt-diagnostics/
-- https://dkharlanau.github.io/atlas/diagnostics/sap-invoice-verification-diagnostics/
-- https://dkharlanau.github.io/atlas/diagnostics/sap-material-document-diagnostics/
 
 ==================================================
 
@@ -4257,6 +4257,139 @@ Related evidence:
 - https://dkharlanau.github.io/atlas/diagnostics/sap-inbound-processing-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-interface-monitoring-diagnostics/
 - https://dkharlanau.github.io/atlas/ai-operations/ai-ml-sidecars-for-sap/
+
+==================================================
+
+PAGE: SAP Account Assignment Diagnostics
+URL: https://dkharlanau.github.io/atlas/diagnostics/sap-account-assignment-diagnostics/
+SECTION: diagnostics
+DOMAIN: SAP AMS
+TYPE: diagnostic guide
+SAP AREA: MM / CO procurement
+BUSINESS PROCESS: Procure to pay
+TAGS: procure-to-pay, sap-mm, diagnostics, accounting
+REVIEWED: 2026-12-12
+----------------------------------------
+Home
+    Knowledge Atlas
+    Diagnostics
+    SAP Account Assignment Diagnostics
+
+
+
+    Atlas Diagnostic
+    SAP account assignment diagnostics
+    Trace the purchase from business purpose to cost object, then separate that assignment from G/L account determination and downstream posting.
+
+
+
+
+    Account assignment answers a business question: which object should carry the cost of this purchase? A cost center, internal order, WBS element, asset, sales-related object, or another allowed receiver may be correct depending on the procurement scenario. The purchasing document then carries that intent into goods receipt, service entry, invoice verification, commitments, and accounting.
+
+    This diagnostic is scoped to purchasing in SAP S/4HANA. Document behavior, allowed assignments and correction paths depend on release, deployment and configuration; involve the appropriate purchasing and finance owners. When a requisition or purchase order fails, or when the accounting result is wrong, do not start by changing whichever field shows an error. First separate three things that are easy to mix together: the account assignment category, the receiving object and distribution, and the G/L account determination. They interact, but they are not the same decision.
+
+
+      Working rule: prove the intended cost receiver first. Then find the first document where the assignment, distribution, or accounting result diverges from that intent.
+
+
+    The account assignment category defines the purchasing context
+    In SAP purchasing, an account-assigned requisition or purchase-order item can be assigned to one account or to several accounts. SAP documents standard examples such as cost center, asset, order, project/WBS, sales-order-related, and network scenarios. The category tells the purchasing process what kind of account assignment is expected; the detailed receiver data identifies the actual business object.
+
+    This distinction is useful in support. A valid cost center entered under the wrong purchasing scenario does not make the document correct. Conversely, an account assignment category can be valid while the receiver is closed, outside its valid period, not available for the relevant organizational context, or simply not the object approved by the business.
+
+    Start with the purchase itself. Is it stock procurement, direct consumption, project work, an asset acquisition, maintenance or order-related work, a service, or another scenario? That answer should make the selected account assignment understandable before we inspect technical details.
+
+    Follow the assignment through the document chain
+    The most useful evidence is usually not one master-data screen. It is the chain from demand to posting. Read the requisition or source document, the purchase order, any goods receipt or service acceptance, the supplier invoice, and the resulting accounting document only as far as the incident requires.
+
+    Where the issue first appearsMain questionEvidence to compare
+      Purchase requisitionDoes the request describe the intended receiver and purchasing scenario?Account assignment category, receiver, G/L field where relevant, source/defaulting, approval context.
+      Purchase orderWas the assignment copied, changed, split, or newly determined?Source document, PO item account assignment, distribution, change history, approval.
+      Goods receipt or service entryDoes the follow-on posting use the PO assignment and the expected valuation behavior?PO history, receipt/service document, account assignment, posting error or accounting document.
+      Supplier invoiceIs the invoice still consistent with the PO assignment and its distribution?PO history, invoice reference, account assignment, variance/block information, FI document.
+      FI/CO resultIs the wrong result a receiver problem, a G/L account problem, or both?Accounting document, purchasing assignment, material/valuation context, account-determination evidence.
+
+
+    The first document where expected and actual data separate normally gives the shortest diagnostic path. If the requisition already carries the wrong WBS element, invoice verification is too late to start the analysis. If the PO receiver is correct but the final expense account is unexpected, changing the WBS element would attack the wrong problem.
+
+    Multiple account assignment is part of the business rule
+    One purchasing item can distribute its cost across several account assignments. Current SAP S/4HANA documentation describes distribution by quantity, percentage, or amount. For partial receipts and invoices, the purchasing setup can also determine whether values are distributed proportionally or on a progressive fill-up basis.
+
+    That means “the PO total is correct” is not enough. In an illustrative example, a EUR 10,000 service split 70/30 between two cost centers is a different accounting instruction from the same service split 50/50. Diagnose the individual account-assignment items and the distribution method, not only the item total.
+
+    Goods-receipt behavior also matters. SAP documents both valuated and non-valuated goods receipt for account-assigned purchasing, with restrictions for valuated goods receipt in multiple-account-assignment scenarios. Treat that as part of the purchasing design rather than assuming that every account-assigned PO posts cost at the same step.
+
+    Posting history changes what can still be corrected
+    Before changing an account assignment, check whether follow-on documents already exist. For the multiple-assignment process described in SAP S/4HANA 2025 FPS02, after a valuated goods receipt or an invoice has been entered for a purchase-order item, the account assignment category and the actual account assignments are no longer freely changeable in the same way as before posting. Distribution handling at invoice time has its own rules, but the original receivers are no longer just draft data.
+
+    This boundary matters operationally. A wrong receiver discovered before follow-on posting may be corrected in the purchasing document. The same error discovered after goods receipt, service acceptance, invoice, asset capitalization, project posting, or period-end processing can require reversal and reposting according to the affected process. Check the full downstream chain before treating reversal as a simple technical fix.
+
+    Separate the cost receiver from the G/L account
+    A cost center, WBS element, order, or asset answers where the cost belongs. The G/L account answers what kind of accounting value is being posted. A document can therefore have the correct receiver and the wrong G/L account, or the correct G/L account and the wrong receiver.
+
+    In procurement and invoice verification, the G/L result can depend on entered account data, material and valuation information, document history, and configured account determination. SAP Learning describes how an account-assigned purchasing item can use the account-assignment category and, where applicable, the material or material group's valuation class in default-account determination. The actual invoice posting must still be traced in its own process context.
+
+    That is why changing valuation class, account-determination configuration, or unrelated master data to repair one bad document is risky. First prove whether the disputed account came from the purchasing assignment, material valuation/account determination, invoice-specific data, or another configured derivation step. A broad master-data change can alter many later postings while leaving the original reasoning unclear.
+
+    A compact diagnostic sequence
+
+      State the intended accounting result. Name the purchase purpose, expected receiver, and—where known—the expected expense, asset, or stock treatment.
+      Find the first affected document and item. Requisition, PO, goods receipt, service entry, invoice, or accounting document.
+      Read the purchasing assignment. Capture the account assignment category, receiver(s), distribution, and relevant G/L field or determination context.
+      Validate the receiver. Check that the business object exists, is valid for the intended posting, has an appropriate status, and is the object the business actually approved.
+      Compare source and follow-on documents. Identify whether the assignment or split changed between demand, PO, receipt/service, invoice, and FI/CO result.
+      Separate receiver logic from G/L derivation. Do not diagnose an account-determination issue as a cost-object issue, or vice versa.
+      Check posting history before correction. Determine whether a safe purchasing-document change is still possible or whether the process now requires controlled reversal/reposting.
+      Retest the same path. Use the same procurement scenario and compare the resulting document chain, not merely whether one error message disappeared.
+
+
+    What belongs in the incident record
+    Keep the evidence small enough to compare but complete enough to explain the result: document and item, purchase purpose, account assignment category, expected and actual receiver, distribution when multiple assignments are used, exact error or unexpected posting, follow-on document history, and the accounting document if one exists. Add a working comparison when it helps isolate one determination difference.
+
+    Boundaries
+    This page does not define account-assignment-category configuration, automatic account determination, CO budgeting, Asset Accounting, Project System, Funds Management, or industry-specific procurement rules. Once the failed boundary is known, use the relevant process documentation or specialist owner rather than extending one purchasing diagnosis into every downstream component.
+    For the receiver, see cost-center and profit-center diagnostics. For an account master or field-status issue, see G/L account diagnostics.
+
+    Source references
+
+      SAP S/4HANA 2025 FPS02 — Entering Account Assignments.
+      SAP S/4HANA 2025 FPS01 — Specifying Multiple Account Assignments (ME21N, ME22N).
+      SAP Learning — Adjusting Account Determination for Special Cases.
+
+
+
+
+
+    Article details
+
+      ProcessProcure to pay
+      SAP areaMM / CO procurement
+
+
+
+
+
+    Related Atlas Pages
+
+      SAP Purchase Requisition Diagnostics
+      SAP Purchase Order Creation Diagnostics
+      SAP Invoice Verification Diagnostics
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with SD/MM process diagnostics, logistics execution, document flow, and operational improvement.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP PROCESS MATERIAL
+Related personal-lab material covers SAP SD/MM diagnostics, document flow, logistics decisions, and practice scenarios.
+Related practice: https://dkharlanau.github.io/atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/
+Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-cost-center-profit-center-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-gl-account-master-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-purchase-requisition-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-purchase-order-creation-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-invoice-verification-diagnostics/
 
 ==================================================
 
@@ -4996,6 +5129,171 @@ Related evidence:
 
 ==================================================
 
+PAGE: SAP Consignment Procurement Diagnostics
+URL: https://dkharlanau.github.io/atlas/diagnostics/sap-consignment-procurement-diagnostics/
+SECTION: diagnostics
+DOMAIN: SAP AMS
+TYPE: diagnostic guide
+SAP AREA: MM special procurement
+BUSINESS PROCESS: Procure to pay
+TAGS: procure-to-pay, sap-mm, diagnostics, special-procurement
+REVIEWED: 2026-12-12
+----------------------------------------
+Home
+    Knowledge Atlas
+    Diagnostics
+    SAP Consignment Procurement Diagnostics
+
+
+
+    Atlas Diagnostic
+    SAP consignment procurement diagnostics
+    A first-pass structure for finding why consignment stock is not visible, cannot be consumed, or creates wrong liability postings.
+
+
+
+
+    Start with the problem and event
+    In supplier consignment, material is held as supplier-owned stock until it is withdrawn. A receipt into consignment stock is normally not valuated for the customer; a withdrawal for consumption or transfer to company-owned stock creates the relevant liability. Settlement subsequently clears the consignment liability and posts to the supplier account. A missing invoice immediately after a consignment receipt is therefore not, by itself, evidence of a failure. See SAP Learning on supplier consignment settlement and SAP’s posting example.
+
+    Follow the stock and the documents
+
+      Identify the expected stock. Record material, plant, storage location, supplier, stock type, quantity and posting date. Compare the stock overview with the receipt document and later movements; a total for the material alone can hide a supplier or location mismatch.
+      Inspect the purchase order and receipt. Check the consignment item category and the receipt's special stock indicator, supplier and quantity. In standard processing, the consignment special stock indicator is K; do not assume that a material-master special procurement key has the same meaning. If the receipt went to company-owned stock, first trace subsequent documents and agree a correction with the process owner.
+      Trace the withdrawal. If stock is visible but a movement fails, compare its supplier, location, quantity and stock status with the attempted posting. Check the exact error and authorizations before proposing a change. A transfer to own stock also counts as a withdrawal; it need not be direct consumption.
+      Reconcile liability and settlement separately. Open the withdrawal's accounting document, then inspect the unsettled withdrawal list and any settlement documents. Compare supplier, dates and selection criteria, and investigate the actual processing message. In SAP's standard example, settlement clears the consignment liability and posts to the supplier account; the receipt does not create that withdrawal liability.
+      Check pricing when amounts differ. Compare the withdrawal date and quantity with the applicable consignment purchasing info record, price unit and conditions. For transfers to own stock, valuation differences can depend on price control; reconcile the actual accounting entries rather than assuming the full amount is an expense. SAP explains the standard transfer posting.
+
+
+    Example: a receipt is not a settlement
+    Suppose a supplier delivers 100 units to consignment stock and 20 are later withdrawn. With no other movements, 80 remain in consignment. If the agreed price applicable at withdrawal is $5 per unit and the price unit is one, the illustrative withdrawal value is $100 before tax. The finance team should trace that withdrawal and its liability into settlement; expecting a $500 supplier liability from the receipt alone would confuse receipt with withdrawal. This is a constructed example, not an actual customer case.
+
+    Useful evidence and tools
+    Depending on the SAP edition and authorizations, use a stock overview such as MMBE, material-document display or movement list, ME13 for the purchasing info record, and MRKO or the corresponding settlement app. Record document numbers, dates, supplier, quantity, valuation, the settlement selection and the complete error. Transaction availability and table access differ by release; use supported displays and reports in the system concerned.
+    Do not reverse a receipt or rerun settlement solely because an expected document is missing. Establish the document chain, financial impact and whether a previous run already posted; agree any correction with procurement and finance. SAP’s public-cloud process walkthrough describes stock movements and unsettled withdrawals.
+
+    Scope
+    This guide concerns supplier consignment, where a supplier owns stock at the customer's site. Subcontracting is a different process involving components provided for an external manufacturing service. Local configuration, contracts and SAP edition affect the exact posting and settlement steps.
+
+
+
+    Article details
+
+      ProcessProcure to pay
+      SAP areaMM special procurement
+
+
+
+
+
+    Related Atlas Pages
+
+      SAP Purchase Order Creation Diagnostics
+      SAP Material Document Diagnostics
+      SAP Subcontracting Procurement Diagnostics
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with SD/MM process diagnostics, logistics execution, document flow, and operational improvement.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP PROCESS MATERIAL
+Related personal-lab material covers SAP SD/MM diagnostics, document flow, logistics decisions, and practice scenarios.
+Related practice: https://dkharlanau.github.io/atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/
+Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-purchase-order-creation-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-material-document-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-subcontracting-procurement-diagnostics/
+- https://dkharlanau.github.io/atlas/concepts/sap-stock-exists-not-promisable/
+- https://dkharlanau.github.io/atlas/concepts/store-receiving-sap-retail/
+
+==================================================
+
+PAGE: SAP Cost Center and Profit Center Diagnostics
+URL: https://dkharlanau.github.io/atlas/diagnostics/sap-cost-center-profit-center-diagnostics/
+SECTION: diagnostics
+DOMAIN: SAP AMS
+TYPE: diagnostic guide
+SAP AREA: CO-OM
+BUSINESS PROCESS: Management accounting
+TAGS: diagnostics, sap-ams, cost-center
+REVIEWED: 2026-12-12
+----------------------------------------
+Home
+    Knowledge Atlas
+    Diagnostics
+    SAP Cost Center and Profit Center Diagnostics
+
+
+
+    Atlas Diagnostic
+    SAP cost center and profit center diagnostics
+    A first-pass structure for finding why postings cannot use a cost center or profit center, or why hierarchies show incorrect totals.
+
+
+
+
+    A rejected posting and a misleading hierarchy report may mention the same cost center but need different investigations. A cost center records a place of cost responsibility; a profit center provides a management-reporting perspective and may be derived from another account-assignment object. Begin with the exact posting or report, its organizational context and key date.
+    Examples concern SAP S/4HANA management accounting. Available apps, posting rules, hierarchy types and authorization depend on the deployment and configuration. Do not change master data, remove locks or repost financial documents solely to make an error disappear.
+
+    Separate three problem paths
+
+      Cost-center posting rejected: capture the exact message, posting date, company code, controlling area, cost center and posting type. Inspect the relevant time interval and the specific lock for the activity; a planning lock and an actual-cost lock are not interchangeable. Check the document's account-assignment context as well as the master record.
+      Profit center missing or unexpected: identify the business process and the account-assignment object actually used by the posting. SAP describes profit centers as often derived from objects such as cost centers or internal orders; the source and timing depend on the transaction. Compare the source assignment and valid profit-center/company-code context before changing derivation.
+      Hierarchy report has an unexpected total: identify the report, hierarchy and version, selected node, key date, period, organizational filters, ledger and authorizations. Reconcile a sample of underlying line items with the same selections before concluding that hierarchy membership is wrong.
+
+    A company code and a controlling area have different accounting roles. Several company codes can be assigned to a controlling area under the applicable design; do not treat them as interchangeable identifiers. Profit-center company-code assignments are a separate check.
+
+    Illustrative trace: posting versus report
+    Assume a vendor-invoice test for company code C1 rejects cost center CC1 on 1 April, while a management report does not show CC1 under the expected node. These are invented facts; neither symptom proves the other's cause.
+
+      For the rejected posting, capture the complete message and identify the controlling area, posting date and real account-assignment object. Compare CC1's valid period and the relevant actual-posting control with the intended business use. If the data is restricted, record the missing evidence rather than assuming the record is absent.
+      If a profit center is also disputed, trace the assignment from the actual source object and relevant time interval. Compare the value proposed on the document with the intended value and check the applicable company-code assignment. The responsible finance owner decides whether the source data or the expectation is wrong.
+      For the report, record its actual hierarchy and filters rather than assuming it uses the standard hierarchy. Compare the key date and node with the applicable master-data and hierarchy view, then reconcile selected line items and totals. A master-data list and an accounting report may have different selection rules.
+      Escalate the evidenced first mismatch to the controlling or reporting owner. After an approved correction, repeat the same controlled test and reconcile the report; preserve the original error and selection parameters for auditability.
+
+
+    Validity, locks and hierarchy boundaries
+    SAP describes time-dependent cost-center fields and separate lock indicators for types of plan and actual activity. Check the specific interval and control rather than asking whether a center is simply “locked.” The permitted validity changes are also app- and release-specific: for example, SAP's Public Edition cost-center documentation sets limits on moving validity dates.
+    SAP supports standard and alternative hierarchies. In its S/4HANA Cloud Public Edition documentation, standard-hierarchy defaults for newly created cost centers changed from version 2502 depending on whether existing cost centers were present. Check the hierarchy actually used by the report and its validity; do not assume classic group tables or a particular hierarchy are the universal source of every report.
+    Where classic SAP GUI transactions are available and authorized, SAP lists KS03 for displaying a cost center and KE53 for displaying a profit center. Use supported applications in other editions. A read-only display cannot prove that a later posting will pass all document-level rules.
+
+    Sources and related diagnostics
+
+      SAP Help: Cost Center Master Data — time-dependent fields and activity-specific locks.
+      SAP Learning: assigning profit centers to account-assignment objects — derivation examples.
+      SAP Help: assigning company codes to profit centers — company-code assignment context.
+      SAP Help: cost center standard hierarchy and editing cost centers — Public Edition hierarchy and validity boundaries.
+      SAP Help: roles and classic transactions — display transaction references.
+
+    For the broader posting context, continue with account-assignment diagnostics. For account master and field-status issues, see G/L account master diagnostics. This guide does not replace accounting policy, a system-specific configuration review or period-end controls.
+
+
+
+    Article details
+
+      ProcessManagement accounting
+      SAP areaCO-OM
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with Business Partner, customer and supplier data, replication diagnostics, and master-data governance. This guide focuses on the evidence needed to separate data, mapping, and ownership problems.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP MASTER-DATA MATERIAL
+Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.
+Related practice: https://dkharlanau.github.io/labs/enterprise-context/mdg/
+Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-account-assignment-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-gl-account-master-diagnostics/
+- https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/
+- https://dkharlanau.github.io/atlas/data-quality/master-data-governance-failure-modes/
+- https://dkharlanau.github.io/atlas/data-quality/sap-master-data-quality/
+
+==================================================
+
 PAGE: SAP Customer Master Replication Diagnostics
 URL: https://dkharlanau.github.io/atlas/diagnostics/sap-customer-master-replication-diagnostics/
 SECTION: diagnostics
@@ -5327,6 +5625,90 @@ Related evidence:
 - https://dkharlanau.github.io/atlas/diagnostics/sap-customer-master-replication-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-company-code-data-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-supplier-master-diagnostics/
+
+==================================================
+
+PAGE: SAP GL Account Master Diagnostics
+URL: https://dkharlanau.github.io/atlas/diagnostics/sap-gl-account-master-diagnostics/
+SECTION: diagnostics
+DOMAIN: SAP AMS
+TYPE: diagnostic guide
+SAP AREA: FI-GL
+BUSINESS PROCESS: Financial accounting
+TAGS: diagnostics, sap-ams, gl-account
+REVIEWED: 2026-12-12
+----------------------------------------
+Home
+    Knowledge Atlas
+    Diagnostics
+    SAP GL Account Master Diagnostics
+
+
+
+    Atlas Diagnostic
+    SAP GL account master diagnostics
+    A first-pass structure for finding why a G/L account cannot be posted to, extended, or used in account determination.
+
+
+
+
+    When a G/L account fails in a posting, first establish the account, company code, exact message and business process. Account existence, company-code data, posting controls, field status, and automatic account determination are related checks with different owners. An account balance display by itself does not prove that a new posting will be permitted.
+    This guide is a first-pass diagnostic for SAP S/4HANA financial accounting. Apps, authorization, account types and posting rules vary by edition, release and local design. Use read-only evidence first; Finance owns account and configuration changes.
+
+    Identify the problem and failing boundary
+
+      Account not defined for a company code: identify the company code's chart of accounts, then compare the account's chart-level data with the relevant company-code segment. A chart-level record does not itself establish that company-code data is maintained.
+      Account blocked or unsuitable: inspect the actual posting block and other relevant account settings in context. A deletion flag and a posting block are different indicators; neither should be removed merely to clear an error.
+      A field is hidden or required unexpectedly: capture the field, posting key, account field-status group, document path and exact message. In SAP's documented classic posting context, the account and posting-key field statuses interact; optional status is subordinate to required or suppressed status. Investigate the actual conflict rather than treating optional and hidden as equivalent.
+      Wrong account selected automatically: identify the source process, input and determination evidence before attributing the problem to the account master. A correct account determination may select an account that then fails a separate master-data check.
+      Expected open items are missing: compare the account's open-item settings with the report's company code, ledger, date and open/cleared selection. Line-item display and open-item management are distinct concerns, and the behavior of a specific display depends on the release and application.
+
+
+    Illustrative example: investigate a posting
+    In this synthetic case, an invoice for company code C1 proposes account A1, but a required cost-center field is unavailable. Record the exact error, account and company code, posting key if applicable, posting date, source process and account field-status group. Confirm whether the issue also occurs in a comparable approved test case.
+
+      Verify that A1 is the intended account for this transaction and that its company-code data exists. If determination chose the wrong account, follow that process with its functional owner.
+      Compare field status for the relevant account and posting key in the applicable posting path. Determine whether a field is suppressed, required or optional and whether additional application-specific rules are involved. Do not change a shared posting key or field-status group without assessing other accounts and processes.
+      Ask the finance configuration owner to determine the approved correction. Reproduce the scenario in an appropriate test environment and include other affected postings in regression testing.
+
+    If the symptom concerns open items instead, preserve the report selections and inspect the relevant items and clearing state. Do not activate open-item management as a quick repair: SAP documents system checks and different procedures depending on the existing account and management type. Finance must assess balances, posting history, clearing and the release-specific procedure before a controlled change.
+
+    Where to look
+    Use the G/L master-data and line-item applications supported by the deployment and the access granted to the analyst. In classic GUI environments, FS00 can be used for central G/L master-data maintenance; display and change rights may differ. For a valuation or MM/SD account-determination problem, capture the source transaction and hand the specific determination or selection evidence to its owner rather than assuming that the master record is the root cause.
+
+    Sources and related diagnostics
+
+      SAP Learning: managing G/L master data — chart and company-code levels.
+      SAP Help: linking field-status definitions — account and posting-key interaction in classic ERP.
+      SAP Help: posting key — account type, debit/credit and entry-screen context.
+      SAP Help: manage G/L account master data — application and classic FS00 context.
+      SAP Help: G/L account master data FAQ — Public Edition checks and open-item-management change paths.
+      SAP Help: G/L view for line-item display — open, cleared and all-item selections.
+
+    For a disputed cost center or profit center, continue with cost-center and profit-center diagnostics. This guide does not replace financial policy, configuration review, valuation or closing controls.
+
+
+
+    Article details
+
+      ProcessFinancial accounting
+      SAP areaFI-GL
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with Business Partner, customer and supplier data, replication diagnostics, and master-data governance. This guide focuses on the evidence needed to separate data, mapping, and ownership problems.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP MASTER-DATA MATERIAL
+Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.
+Related practice: https://dkharlanau.github.io/labs/enterprise-context/mdg/
+Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-cost-center-profit-center-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-account-assignment-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-company-code-data-diagnostics/
+- https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/
+- https://dkharlanau.github.io/atlas/data-quality/master-data-governance-failure-modes/
 
 ==================================================
 
@@ -6443,7 +6825,7 @@ Home
       Capture the invoice state. Supplier, invoice/reference number, PO/item, company code, posting date, amount, currency, and whether the document is parked, posted, blocked, or rejected.
       Read the PO history. Reconcile ordered, received or accepted, reversed/returned, and already invoiced quantities and values.
       Read the actual variance or block reason. Do not infer it from the user's description. Use the invoice document and the release/blocking information available in the release.
-      Check whether the source document is wrong. A valid invoice should not be “fixed” by changing tolerance if the PO price, quantity, account assignment, or receipt is simply incorrect.
+      Check whether the source document is wrong. A valid invoice should not be “fixed” by changing tolerance if the PO price, quantity, account assignment, or receipt is simply incorrect. For a disputed cost receiver, trace the purchasing account assignment.
       Check whether the supplier invoice is wrong. A system block can be the correct control when the supplier billed the wrong quantity, price, reference, or tax.
       Check duplicate risk before any release or reposting. Use supplier/reference and PO history together; a second payment is a remarkably expensive way to prove that the first ticket was urgent.
       Route the decision to the right owner. Procurement owns commercial terms, receiving owns the physical event, finance/tax owns accounting treatment, and support should keep the evidence chain clear.
@@ -6509,11 +6891,11 @@ RELATED SAP PROCESS MATERIAL
 Related personal-lab material covers SAP SD/MM diagnostics, document flow, logistics decisions, and practice scenarios.
 Related practice: https://dkharlanau.github.io/atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/
 Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-account-assignment-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-goods-receipt-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-three-way-match-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-purchase-order-creation-diagnostics/
 - https://dkharlanau.github.io/atlas/maps/procure-to-pay-map/
-- https://dkharlanau.github.io/atlas/concepts/sap-stock-exists-not-promisable/
 
 ==================================================
 
@@ -7698,6 +8080,7 @@ Home
 
 
 
+    For later purchasing stages, compare supplier confirmations, subcontracting and supplier consignment.
     Related Atlas Pages
 
       SAP MM Procurement Overview
@@ -7715,11 +8098,11 @@ RELATED SAP MASTER-DATA MATERIAL
 Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.
 Related practice: https://dkharlanau.github.io/labs/enterprise-context/mdg/
 Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-vendor-confirmation-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-subcontracting-procurement-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-consignment-procurement-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-account-assignment-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-source-determination-diagnostics/
-- https://dkharlanau.github.io/atlas/diagnostics/sap-release-strategy-diagnostics/
-- https://dkharlanau.github.io/atlas/diagnostics/sap-purchase-requisition-diagnostics/
-- https://dkharlanau.github.io/atlas/diagnostics/sap-invoice-verification-diagnostics/
-- https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/
 
 ==================================================
 
@@ -8327,7 +8710,7 @@ Related evidence:
 - https://dkharlanau.github.io/atlas/diagnostics/sap-purchase-requisition-diagnostics/
 - https://dkharlanau.github.io/atlas/concepts/sap-stock-exists-not-promisable/
 - https://dkharlanau.github.io/atlas/concepts/store-receiving-sap-retail/
-- https://dkharlanau.github.io/atlas/diagnostics/sap-goods-receipt-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-account-assignment-diagnostics/
 
 ==================================================
 
@@ -8420,6 +8803,162 @@ Related evidence:
 - https://dkharlanau.github.io/atlas/diagnostics/sap-interface-monitoring-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-ale-distribution-model-diagnostics/
 - https://dkharlanau.github.io/atlas/ai-operations/ai-ml-sidecars-for-sap/
+
+==================================================
+
+PAGE: SAP RFQ and Quota Arrangement Diagnostics
+URL: https://dkharlanau.github.io/atlas/diagnostics/sap-rfq-quota-arrangement-diagnostics/
+SECTION: diagnostics
+DOMAIN: SAP AMS
+TYPE: diagnostic guide
+SAP AREA: MM purchasing
+BUSINESS PROCESS: Procure to pay
+TAGS: diagnostics, sap-ams, quota-arrangement
+REVIEWED: 2026-12-12
+----------------------------------------
+Home
+    Knowledge Atlas
+    Diagnostics
+    SAP RFQ and Quota Arrangement Diagnostics
+
+
+
+    Atlas Diagnostic
+    SAP RFQ and quota arrangement diagnostics
+    Separate supplier quotation handling from source assignment and quota-based planning.
+
+
+
+
+    The problem: two sourcing questions, two document trails
+    A request for quotation (RFQ) asks suppliers for offers; a quota arrangement is a source-determination mechanism for a material and plant. A quotation issue and an unexpected quota assignment may involve the same suppliers, but one does not prove the cause of the other. First identify the failed action, document, material, plant, date, source and expected result.
+    SAP describes creating an RFQ directly or with reference to an existing document such as a requisition. Follow the RFQ, supplier quotation and any resulting contract or purchase order in the process actually used. A valid supplier offer is not automatically proof that a purchasing info record was created or updated, or that a later PO must use that price. See SAP Help: Issuing RFQs and Obtaining Quotations.
+
+    When quotation or price handling is unexpected
+
+      Record the requisition or RFQ item, supplier, purchasing organization, quantity, unit, currency, dates and exact message. Check the creation path and status before assuming a missing master-data field.
+      Compare the quotation's validity and conditions with the source and dates on the actual follow-on document. Determine whether the process created a contract, PO or info record, and inspect that document's own pricing evidence.
+      For a missing or unexpected supplier, trace the source determination used at the relevant step; do not assume that a quotation automatically overrides or populates a quota arrangement. See source determination diagnostics and purchasing info record diagnostics.
+
+
+    When a quota result looks wrong
+    Identify whether the decision occurred during MRP or outside MRP, and check the material, plant, delivery date, valid arrangement, eligible sources, quotas and relevant history. SAP documents different behavior for source determination outside MRP and splitting within MRP. In the documented non-MRP case, the lowest quota rating is selected; a single requisition is not necessarily divided in the stated percentages. In MRP, splitting depends on the applicable lot-sizing and minimum-split settings. See SAP Learning: quota arrangements.
+    For example, a buyer expects every requisition to be divided 60/40 between two suppliers, but one manually created requisition is assigned entirely to one supplier. That observation alone does not prove the quota was ignored. Check whether the documented non-MRP selection applies, the ratings at that time and the eligibility of each source. This scenario is constructed; actual distribution over time depends on the process and history.
+    Source-determination priority also depends on the process. SAP describes a valid quota arrangement before a source list in its documented automatic MRP and manual-requisition examples. Do not claim that a source list or info record universally overrides a valid quota; inspect the actual configuration, inputs and any enhancement. See SAP's source-determination comparison.
+
+    Safe handoff
+    Capture the document and item, material, plant, purchasing organization, delivery date, source-selection method, quota and relevant allocation history, expected versus actual result and exact message. Compare like-for-like decisions at the same stage. The buyer and master-data owner should approve any quota, source-list or condition change after assessing other affected materials and documents; avoid changing percentages to force a single result.
+    This guide concerns SAP purchasing examples; strategic sourcing, supplier-network integration and release-specific applications may follow different flows.
+
+
+
+    Article details
+
+      ProcessProcure to pay
+      SAP areaMM purchasing
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with SD/MM process diagnostics, logistics execution, document flow, and operational improvement.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP PROCESS MATERIAL
+Related personal-lab material covers SAP SD/MM diagnostics, document flow, logistics decisions, and practice scenarios.
+Related practice: https://dkharlanau.github.io/atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/
+Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-source-determination-diagnostics/
+- https://dkharlanau.github.io/atlas/concepts/sap-stock-exists-not-promisable/
+- https://dkharlanau.github.io/atlas/concepts/store-receiving-sap-retail/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-account-assignment-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-consignment-procurement-diagnostics/
+
+==================================================
+
+PAGE: SAP Scheduling Agreement Diagnostics
+URL: https://dkharlanau.github.io/atlas/diagnostics/sap-schedule-agreement-diagnostics/
+SECTION: diagnostics
+DOMAIN: SAP AMS
+TYPE: diagnostic guide
+SAP AREA: MM purchasing
+BUSINESS PROCESS: Procure to pay
+TAGS: diagnostics, sap-ams, scheduling-agreement
+REVIEWED: 2026-12-12
+----------------------------------------
+Home
+    Knowledge Atlas
+    Diagnostics
+    SAP Scheduling Agreement Diagnostics
+
+
+
+    Atlas Diagnostic
+    SAP scheduling agreement diagnostics
+    A first-pass structure for finding why scheduling agreement releases, delivery schedules, or confirmations do not match expectations.
+
+
+
+
+    A purchasing scheduling agreement sets an outline agreement for materials or services; delivery schedule lines express quantities and dates. When the supplier sees a different schedule, compare the current internal schedule, what was issued, any supplier confirmation, and the actual receipt. These are different pieces of evidence, not interchangeable statuses.
+    This guide focuses on purchasing agreements in classic SAP ERP or S/4HANA scenarios where the described functions are available. Document types, release profiles, approval and output mechanisms vary by configuration and deployment. It does not attempt to configure JIT, Kanban, EDI or subcontracting.
+
+    First establish what “release” means
+    A scheduling agreement release communicates delivery requirements to a supplier; an internal approval release authorizes a purchasing document. A contract release order is a third, related term. Establish which event is missing before investigating an approval strategy or a message.
+    In SAP's classic standard example, document type LPA uses release documentation: schedule lines are internal until a forecast or JIT release is created. LP is the standard example without release documentation; saved schedule lines have official character and follow the configured output process. These are examples, not a promise about a customized document type. Check the agreement's actual settings and the output status: a generated document or message is not proof the supplier received or accepted it.
+
+    Start with the problem at the failed handoff
+
+      Internal schedule differs from the plan: compare item, line dates and quantities, the time of the snapshot, and whether lines were entered manually or generated by planning.
+      Supplier sees an older schedule: determine whether the agreement uses release documentation. If it does, compare the latest relevant release with the current schedule; inspect output and transport separately. For an agreement without release documentation, investigate its applicable output path instead of searching for a release history that may not exist.
+      Confirmation differs: compare supplier-confirmed quantities and dates with what was issued. A confirmation can describe an alternative delivery and is not automatically the same thing as the buyer's current schedule.
+      Receipt fails or differs: capture the exact goods-movement error, reference, item, quantities and dates. Trace the receipt and agreement history before assuming the schedule itself is invalid.
+
+
+    Illustrative example
+    In this synthetic case, an LPA-style agreement shows 80 units due Friday internally; the buyer says the supplier received a forecast for 100 units. First record the agreement and item, system, supplier, relevant dates, schedule snapshot and the exact document the supplier received. Check whether the 80-unit line was changed before or after the last forecast release.
+
+      Confirm the document's actual release-documentation settings and approval status. Do not infer either from the document-type name alone.
+      Compare the current schedule with the relevant forecast release and its creation time. SAP documents creation profiles that can affect transmitted dates and quantities; investigate the applicable profile when differences need explanation.
+      Inspect the output and, where relevant, the integration delivery evidence. A message generated in SAP is not the same as confirmed receipt by the supplier.
+      Compare supplier confirmation and goods receipt separately. Ask the planning and purchasing owners whether the schedule or communication should change, then use the approved process and verify the next handoff.
+
+    This example identifies possible checkpoints; it does not establish that the release was stale or that any particular configuration caused the difference.
+
+    Classic SAP GUI starting points
+    Where these transactions are available and authorized, ME31L, ME32L and ME33L create, change and display scheduling agreements. ME38 maintains delivery schedules and, in the documented release-documentation process, can generate a forecast or JIT schedule. ME84 can generate releases using a report. Use display and existing logs first; do not create a live release or alter a schedule merely to diagnose it. Apps and capabilities differ in other editions.
+    When planning results are unexpected, capture the agreement item, planning run and input context before consulting the planning owner. Do not change lot sizing, source lists or supplier master data solely because a schedule looks surprising.
+
+    Sources and related diagnostics
+
+      SAP Help: Scheduling Agreement — classic ERP distinction between agreements with and without release documentation and between release meanings.
+      SAP Help: scheduling agreement release documentation — release history, creation profiles and generation.
+      SAP Help: Process Scheduling Agreements — classic GUI transaction purposes.
+      SAP Help: Messages for Scheduling Agreement Releases — output and transmitted-release context.
+
+    For a source-selection problem, continue with source determination; for internal approval, use release strategy diagnostics. A purchasing contract uses a different call-off process.
+
+
+
+    Article details
+
+      ProcessProcure to pay
+      SAP areaMM purchasing
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with Business Partner, customer and supplier data, replication diagnostics, and master-data governance. This guide focuses on the evidence needed to separate data, mapping, and ownership problems.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP MASTER-DATA MATERIAL
+Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.
+Related practice: https://dkharlanau.github.io/labs/enterprise-context/mdg/
+Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-source-determination-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-release-strategy-diagnostics/
+- https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/
+- https://dkharlanau.github.io/atlas/data-quality/master-data-governance-failure-modes/
+- https://dkharlanau.github.io/atlas/data-quality/sap-master-data-quality/
 
 ==================================================
 
@@ -8554,7 +9093,7 @@ TYPE: diagnostic guide
 SAP AREA: MM purchasing
 BUSINESS PROCESS: Procure to pay
 TAGS: procure-to-pay, sap-mm, diagnostics, purchasing
-REVIEWED: 2026-06-13
+REVIEWED: 2026-12-12
 ----------------------------------------
 Home
     Knowledge Atlas
@@ -8570,80 +9109,25 @@ Home
 
 
 
-    Core idea
-    Source determination is the logic that selects which supplier should fulfill a procurement need. When it fails, the PR cannot be converted to a PO or automatic PO creation produces no result. The support goal is to identify which source element is missing or invalid: info record, source list, quota arrangement, contract, or preferred supplier setting.
-    Suppose the expected supplier disappears for orders dated next month. Compare the source-list validity periods for the same material and plant on a working date and the failing date. Source Determination.
+    The problem: a source is missing or unexpected
+    A supplier may be eligible in one procurement path but not selected in another. Start with the material, plant, purchasing organization, required date, document and item, exact message, and whether the decision was made in a planning run or during manual processing. A supplier record alone does not establish a valid source for the particular requirement.
+    This guide covers first-pass diagnostics for SAP purchasing and MRP. Source priorities, master data, available applications and custom enhancements depend on the process and deployment. A failed automatic PO run can have causes other than source selection, so inspect the run log before changing purchasing data.
+    Compare the decision path
 
-    Common symptoms
+      Identify the decision. Capture the requisition item or planning result, the time and input snapshot, the source actually proposed, and the expected supplier or agreement. Distinguish no proposal from a later PO conversion error.
+      Inspect eligible sources. Compare the relevant material, plant, dates and purchasing context with the applicable quota arrangement, source list, contract or purchasing info record. A source can be present but outside the applicable validity or blocked in the relevant process.
+      Establish which rules applied. SAP documents different source-selection flows for planning and manual requisitions. Check actual configuration, quota usage and any enhancement before concluding that one source record must override another. See SAP Learning: source determination.
+      Separate selection from conversion. If a source is assigned but an automatic PO was not created, inspect the run and item messages, release state and applicable prerequisites. SAP's ME59N troubleshooting guide describes examples; no single prerequisite is universal across deployments.
+      Correct with the owner. Ask purchasing and master-data owners to approve any change after assessing other requirements that use the same source. Retest the original path in an appropriate environment and compare the resulting source and document.
 
-      ME59N or ME21N reports 'no source of supply could be determined'.
-      PR remains unassigned to a supplier after MRP run.
-      Automatic PO creation skips certain materials even though a supplier exists.
-      Wrong supplier is selected for a material that has multiple potential sources.
-      Source list validity expired but users expected the supplier to remain valid.
-
-
-    Likely causes
-
-      Missing info record: no purchasing info record exists for the material, supplier, and purchasing organization combination.
-      Source list block: the source list entry is blocked, expired, or not marked as relevant for automatic sourcing.
-      Quota arrangement mismatch: the quota arrangement does not cover the required period or plant.
-      Supplier master block: the supplier is blocked for purchasing at the plant or organization level.
-      Plant / org mismatch: the material is not extended to the plant, or the supplier is not assigned to the purchasing organization.
-
-
-    Where to check in SAP
-
-      ME03 — source list display for material and plant.
-      ME13 — info record display.
-      MEQ1 — quota arrangement display.
-      ME53N — PR item to see if a source was proposed.
-      ME59N log — automatic PO creation rejection reasons.
-
-
-    Key tables / transactions / objects
-
-      EINA / EINE — purchasing info record.
-      A017 — info record validity.
-      ESLH / ESLP — source list header and items.
-      EQBS / EQBP — quota arrangement.
-      LFA1 / LFB1 — supplier master.
-
-
-    Diagnostic workflow
-
-      Identify the material, plant, and purchasing organization where source determination failed.
-      Check ME03 for a valid source list entry.
-      Check ME13 for a valid info record.
-      Check MEQ1 for a quota arrangement if multiple suppliers exist.
-      Verify the supplier master is not blocked and is extended to the purchasing organization.
-      If automatic sourcing fails, test manual PO creation (ME21N) to isolate the issue.
-
-
-    Typical fixes or next actions
-
-      Create or extend the purchasing info record for the material and supplier.
-      Update the source list to include the correct supplier with valid dates.
-      Adjust the quota arrangement if the wrong supplier is being selected.
-      Unblock the supplier master or extend it to the required organization.
-      If the material has no fixed source, train users to create POs manually or maintain the info record.
-
-
-    Support takeaway
-    Source determination failures are almost always master data gaps. A useful ticket should include: material, plant, purchasing organization, the expected supplier, the transaction where the failure appeared, and whether a source list or info record ever existed.
-
-    Escalation signals
-
-      No valid source is found for a material across multiple plants or purchasing organizations.
-      The selected source conflicts with an existing contract, quota arrangement, or procurement policy.
-      Info records or outline agreements appear incorrect and procurement must confirm commercial validity.
-      The issue affects a strategic material category or regulatory sourcing requirement.
-
-
-    Boundaries and non-goals
-    This page is a diagnostic frame, not a source determination configuration guide. It does not cover MRP sourcing logic, scheduling agreements, or outline agreements. It does not replace SAP's purchasing documentation.
-
-    This is not official SAP documentation and not a replacement for system-specific analysis.
+    Illustrative example: a source changes with the date
+    For a fictional material and plant, an agreed source is proposed for a requisition due on 30 June but not for an otherwise comparable requirement due on 1 July. Compare the source records and their validity on those dates, the relevant quota and the exact source-selection process. An expired entry is one possible explanation; without those observations the cause is unknown. Do not extend a contract or alter a source list merely to force the expected result.
+    Display tools and limitations
+    In classic SAP GUI deployments with the relevant authorization, ME03 displays a source list, ME13 an info record, MEQ3 a quota arrangement, and ME53N a purchase requisition. The available apps and authorizations vary by edition. SAP lists these as display functions in its purchasing display role. Do not use a create or change transaction merely to inspect a record.
+    Where technical table access is supported and authorized, SAP's MRP source-determination troubleshooting example describes reading source-list entries from EORD. Table presence is supporting evidence, not proof of eligibility in every application. Avoid generalizing one MRP implementation to every purchasing path.
+    Related decisions
+    Use RFQ and quota diagnostics when the quotation or quota rating is disputed, or scheduling-agreement diagnostics when the schedule sent to a supplier differs. For a PO conversion failure, continue with purchase-order creation diagnostics.
+    Sources checked 12 December 2026. The example is synthetic and has not been tested in a customer system.
 
 
 
@@ -8672,11 +9156,11 @@ RELATED SAP PROCESS MATERIAL
 Related personal-lab material covers SAP SD/MM diagnostics, document flow, logistics decisions, and practice scenarios.
 Related practice: https://dkharlanau.github.io/atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/
 Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-rfq-quota-arrangement-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-schedule-agreement-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-purchase-order-creation-diagnostics/
 - https://dkharlanau.github.io/atlas/maps/procure-to-pay-map/
 - https://dkharlanau.github.io/atlas/concepts/sap-stock-exists-not-promisable/
-- https://dkharlanau.github.io/atlas/concepts/store-receiving-sap-retail/
-- https://dkharlanau.github.io/atlas/diagnostics/sap-goods-receipt-diagnostics/
 
 ==================================================
 
@@ -8821,6 +9305,104 @@ Related evidence:
 - https://dkharlanau.github.io/atlas/diagnostics/sap-goods-receipt-diagnostics/
 - https://dkharlanau.github.io/atlas/concepts/sap-stock-exists-not-promisable/
 - https://dkharlanau.github.io/atlas/concepts/store-receiving-sap-retail/
+
+==================================================
+
+PAGE: SAP Subcontracting Procurement Diagnostics
+URL: https://dkharlanau.github.io/atlas/diagnostics/sap-subcontracting-procurement-diagnostics/
+SECTION: diagnostics
+DOMAIN: SAP AMS
+TYPE: diagnostic guide
+SAP AREA: MM special procurement
+BUSINESS PROCESS: Procure to pay
+TAGS: procure-to-pay, sap-mm, diagnostics, special-procurement
+REVIEWED: 2026-12-12
+----------------------------------------
+Home
+    Knowledge Atlas
+    Diagnostics
+    SAP Subcontracting Procurement Diagnostics
+
+
+
+    Atlas Diagnostic
+    SAP subcontracting procurement diagnostics
+    A first-pass structure for finding why subcontracting components are not issued, finished goods are not received, or costs are misallocated.
+
+
+
+
+
+    Problem: the supplier has the parts, but the receipt fails
+    In this synthetic scenario, a subcontractor reports that 40 assemblies are ready, but a receipt is rejected with a component-stock message even though purchasing says all parts were shipped. The first question is not whether the BOM is wrong. It is whether the required stock exists for the right supplier and whether the planned consumption describes the work actually completed.
+
+    Follow the material and the money
+    In standard stock subcontracting, the purchase order (PO) uses item category L and contains the components to be supplied. These may come from a bill of materials (BOM) or be entered manually. The PO component list is the operational plan for that order; today's BOM is not proof of what was agreed earlier. See SAP Learning: Outlining Subcontracting.
+
+      Plan and order: MRP or a buyer creates demand for the assembly; purchasing confirms the supplier, plant, quantity, component list and service price.
+      Provide components: standard movement 541 transfers company-owned components to stock held for the subcontractor (special stock O). It is not component consumption. A separate delivery may support the physical shipment.
+      Receive the assembly: standard goods receipt 101 records the finished product; component consumption (543) reduces stock held for that supplier. Check both lines, not just the receipt header.
+      Verify the supplier invoice: the supplier normally charges for subcontracting work. The assembly's valuation also considers the components consumed. FI/CO must distinguish the service price, component value and any valuation difference; the exact accounts and amounts depend on price control and account determination.
+
+    Applicable stock and negative-stock controls can affect whether a shortage prevents posting. SAP documents these stock events in Subcontracting (Public Edition) and describes the receipt, supplier stock and invoice sequence in Subcontracting (S/4HANA Inventory Management). If the assembly is needed for a sales order or production, confirm its actual usable stock and availability separately before promising a delivery.
+
+    Diagnostic workflow: find the first failed control
+
+      Check the order. Read the PO item, component quantities, units, plant, supplier, receipt quantity and change history. Confirm the current order component list against the approved production requirement. Do not assume a later BOM change was copied to an existing order.
+      Check provision. Match the supplier's receipt evidence to material documents, including reversals, and the supplier-specific stock balance. Stock at another supplier, plant, batch or in quality inspection is not proof of usable stock here. A delivery message alone does not prove a posting. Components purchased directly for the subcontractor can also arrive into supplier stock without a separate 541 from your warehouse; check that PO's receipt. See SAP Learning: Performing the Process of Subcontracting.
+      Check consumption. Read the exact posting error if receipt failed. If it succeeded, compare the component lines and net consumption (including reversals and adjustments) with the supplier's confirmed usage. Check the component unit and batch. SAP allows component quantity correction during the receipt where needed; see How to Post a Goods Receipt with Subcontracting.
+      Check financial evidence. Read PO history, the material and accounting documents, and supplier invoice. Do not treat the difference between total assembly inventory value and supplier invoice as an invoice defect. Check the agreed service price and component valuation separately, and involve FI/CO for unexpected account postings.
+
+    For classic GUI systems, ME23N and MMBE can help with order and stock context; use material-document display and the subcontracting cockpit for the posted movements. MIGO is a posting tool, not a safe way to reproduce an error in production. Use display-only access for diagnosis. Public Edition uses the available Fiori apps and business roles; do not assume classic transaction or direct table access.
+
+    Synthetic example: 120 parts sent does not mean 120 parts consumed
+    Assume a PO for 60 assemblies with two components per assembly, one supplier and one plant, no other movements, no batch restrictions and a common unit of measure. Provision of 120 components is posted. A partial receipt of 40 assemblies records consumption of 80 components. SAP now shows 40 components held for the supplier. The subcontractor later confirms that 84 were used, with 36 physically remaining.
+    The four-component difference is a consumption issue, not missing provision. Sending or posting another 120 components would hide the difference. Under these assumptions, an approved subsequent adjustment of four additional components should bring the recorded balance from 40 to 36. If the supplier had instead confirmed consumption of 80, the remaining 40 would be normal stock for the next partial receipt, not a defect.
+    For a separate simplified value illustration, assume a service price of EUR 5 per assembly and a component value of EUR 2 each, ignoring tax, other charges and price differences. The simplified receipt-value calculation for 40 assemblies combines EUR 200 of service value and EUR 160 of component value. A EUR 200 service invoice is therefore not necessarily short by EUR 160. This is not a universal inventory carrying value or journal-entry template: price control, valuation and other charges can change the accounting result.
+
+    Three solution paths
+
+      Missing provision: when the supplier has physically received the components but SAP has no matching posting, warehouse and purchasing reconcile the shipment and stock before authorizing the missing transaction. If the parts never arrived, arrange supply rather than inventing a receipt. Verify the supplier-specific usable stock and avoid duplicating a direct-delivery receipt.
+      Wrong planned components: purchasing and engineering confirm the intended component list and correct the PO or BOM through the approved change process. Test future and existing orders separately. Review any receipts already posted before changing the plan.
+      Real usage variance after receipt: obtain the supplier's usage confirmation, check existing corrections, then have authorized inventory staff process the subsequent adjustment. If the original receipt itself is wrong, assess reversal and reposting with FI/CO and downstream owners. SAP provides Post Subsequent Adjustment (F5476) in the documented cloud context. Check availability in your release.
+
+    Do not change movement types, add fictitious stock, or release an invoice simply to close the ticket. Confirm the supplier balance, net consumption, assembly receipt, accounting impact and invoice status after an approved correction.
+
+    Boundaries and transfer exercise
+    This guide covers ordinary stock subcontracting, not repair subcontracting, external processing of production operations, by-products or customer special stock. Local negative-stock rules, warehouse integration, stock types, valuation and posting authorizations need separate checks. Try the example again with 120 components purchased directly for the supplier. Which evidence proves provision now, and which checks remain unchanged?
+
+
+
+    Article details
+
+      ProcessProcure to pay
+      SAP areaMM special procurement
+
+
+
+
+
+    Related Atlas Pages
+
+      SAP Purchase Order Creation Diagnostics
+      SAP Material Document Diagnostics
+      SAP Consignment Procurement Diagnostics
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with Business Partner, customer and supplier data, replication diagnostics, and master-data governance. This guide focuses on the evidence needed to separate data, mapping, and ownership problems.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP MASTER-DATA MATERIAL
+Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.
+Related practice: https://dkharlanau.github.io/labs/enterprise-context/mdg/
+Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-purchase-order-creation-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-material-document-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-consignment-procurement-diagnostics/
+- https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/
+- https://dkharlanau.github.io/atlas/data-quality/master-data-governance-failure-modes/
 
 ==================================================
 
@@ -9215,6 +9797,76 @@ Related evidence:
 - https://dkharlanau.github.io/atlas/diagnostics/sap-qrfc-trfc-diagnostics/
 - https://dkharlanau.github.io/atlas/concepts/sap-ams-cost-reduction-framework/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-application-log-diagnostics/
+
+==================================================
+
+PAGE: SAP Vendor Confirmation Diagnostics
+URL: https://dkharlanau.github.io/atlas/diagnostics/sap-vendor-confirmation-diagnostics/
+SECTION: diagnostics
+DOMAIN: SAP AMS
+TYPE: diagnostic guide
+SAP AREA: MM purchasing
+BUSINESS PROCESS: Procure to pay
+TAGS: sap-mm, procurement, vendor-confirmation, diagnostics
+REVIEWED: 2026-12-12
+----------------------------------------
+Home
+    Knowledge Atlas
+    Diagnostics
+    SAP Vendor Confirmation Diagnostics
+
+
+
+    Atlas Diagnostic
+    SAP vendor confirmation diagnostics
+    Track why a supplier confirmation is missing, late, or does not match the purchase order.
+
+
+
+
+    Identify the problem and expected record
+    A supplier's acknowledgment, a shipping notification and an inbound delivery represent different events. Start with the purchase order item, supplier, requested and confirmed quantities and dates, and the specific record expected in SAP. A supplier email confirming a date does not by itself prove that a confirmation was entered or that an inbound delivery exists.
+    In the classic purchasing process, a confirmation control key can define the expected confirmation categories and sequence. SAP also documents an acknowledgment-only option using the acknowledgment requirement indicator without a confirmation control key. Therefore, an empty key is not automatically a configuration defect. See SAP Help: acknowledgment requirement.
+
+    Trace the failure
+
+      Confirm what was requested. Inspect the PO item, confirmation control or acknowledgment indicator, relevant category, schedule lines and actual business process. A key may be proposed from an info record or adopted from a contract, depending on how the PO was created; check the actual item rather than assuming its source. SAP explains these paths in Confirmations from the Purchasing Viewpoint.
+      Prove the exchange. Check the PO output and supplier response through the implemented channel. A sent PO is not proof of supplier receipt or acceptance. For EDI, trace the incoming message, application status and any created record; see EDI procurement diagnostics.
+      Compare dates and quantities. Identify whether the supplier confirmed all or part of the item, whether multiple entries represent separate shipments, and what has already been delivered or reversed. Compare units and the actual category before treating multiple confirmations as duplicates.
+      Check the downstream process. A shipping notification may create an inbound delivery in a configured flow. In SAP's documented direct-procurement example, an appropriate inbound-delivery confirmation category in the PO item is a prerequisite; do not generalize that setup to every procurement process. See SAP's inbound-delivery example.
+      Inspect planning and monitoring separately. Compare the applicable confirmation category, control settings, dates and planning elements before concluding that a date change requires a new plan. SAP's confirmation-monitoring documentation states that its particular analysis requires a confirmation control key; that limitation does not mean acknowledgments cannot exist without one. See Monitoring Vendor Confirmations.
+
+
+    Example: partial acknowledgment
+    A PO requests 100 units for June 10. The supplier acknowledges 60 for June 10 and 40 for June 14. Those two entries may describe a planned split rather than a duplicate; compare the supplier message, item quantities and subsequent deliveries. This example is constructed. Whether and how the dates influence a particular planning run depends on the configured confirmation and planning process.
+
+    Evidence and safe next action
+    Capture the PO and item, supplier, expected confirmation category, quantities and units, dates, control settings, message and error history, and downstream delivery or receipt references. Depending on the release and access, a PO display such as ME23N or a confirmation-monitoring app may help; use the system's supported tools rather than assuming a scheduling-agreement transaction displays every PO confirmation.
+    Do not resend an order, delete a confirmation or rerun planning just to clear a symptom. Verify the supplier's actual promise and existing downstream documents, then agree any correction with the buyer and integration or planning owner. See purchase-order diagnostics and goods-receipt diagnostics for adjacent steps.
+
+
+
+    Article details
+
+      ProcessProcure to pay
+      SAP areaMM purchasing
+      Reviewed12 Dec 2026
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with SD/MM process diagnostics, logistics execution, document flow, and operational improvement.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP PROCESS MATERIAL
+Related personal-lab material covers SAP SD/MM diagnostics, document flow, logistics decisions, and practice scenarios.
+Related practice: https://dkharlanau.github.io/atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/
+Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-purchase-order-creation-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-source-determination-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-goods-receipt-diagnostics/
+- https://dkharlanau.github.io/atlas/concepts/sap-stock-exists-not-promisable/
+- https://dkharlanau.github.io/atlas/concepts/store-receiving-sap-retail/
 
 ==================================================
 
@@ -10417,4 +11069,4 @@ Home
 
 ==================================================
 
-END OF MANIFEST — 96 verified pages included
+END OF MANIFEST — 104 verified pages included

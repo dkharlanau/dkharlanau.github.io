@@ -21,6 +21,10 @@ tags:
   - diagnostics
   - purchasing
 related:
+  - /atlas/diagnostics/sap-vendor-confirmation-diagnostics/
+  - /atlas/diagnostics/sap-subcontracting-procurement-diagnostics/
+  - /atlas/diagnostics/sap-consignment-procurement-diagnostics/
+  - /atlas/diagnostics/sap-account-assignment-diagnostics/
   - /atlas/sap/sap-mm-procurement-overview/
   - /atlas/diagnostics/sap-source-determination-diagnostics/
   - /atlas/diagnostics/sap-release-strategy-diagnostics/
@@ -121,6 +125,7 @@ last_modified_at: 2026-12-03
   </aside>
 
   <section class="atlas-related">
+    <p>For later purchasing stages, compare <a href="/atlas/diagnostics/sap-vendor-confirmation-diagnostics/">supplier confirmations</a>, <a href="/atlas/diagnostics/sap-subcontracting-procurement-diagnostics/">subcontracting</a> and <a href="/atlas/diagnostics/sap-consignment-procurement-diagnostics/">supplier consignment</a>.</p>
     <h2>Related Atlas Pages</h2>
     <ul>
       <li><a href="/atlas/sap/sap-mm-procurement-overview/">SAP MM Procurement Overview</a></li>

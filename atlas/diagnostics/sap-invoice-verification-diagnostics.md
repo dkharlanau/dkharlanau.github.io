@@ -21,6 +21,7 @@ tags:
   - diagnostics
   - invoice-verification
 related:
+  - /atlas/diagnostics/sap-account-assignment-diagnostics/
   - /atlas/sap/sap-mm-procurement-overview/
   - /atlas/sap/gr-ir-clearing-explained/
   - /atlas/diagnostics/sap-goods-receipt-diagnostics/
@@ -68,7 +69,7 @@ last_modified_at: 2026-12-03
       <li><strong>Capture the invoice state.</strong> Supplier, invoice/reference number, PO/item, company code, posting date, amount, currency, and whether the document is parked, posted, blocked, or rejected.</li>
       <li><strong>Read the PO history.</strong> Reconcile ordered, received or accepted, reversed/returned, and already invoiced quantities and values.</li>
       <li><strong>Read the actual variance or block reason.</strong> Do not infer it from the user's description. Use the invoice document and the release/blocking information available in the release.</li>
-      <li><strong>Check whether the source document is wrong.</strong> A valid invoice should not be “fixed” by changing tolerance if the PO price, quantity, account assignment, or receipt is simply incorrect.</li>
+      <li><strong>Check whether the source document is wrong.</strong> A valid invoice should not be “fixed” by changing tolerance if the PO price, quantity, account assignment, or receipt is simply incorrect. For a disputed cost receiver, trace the <a href="/atlas/diagnostics/sap-account-assignment-diagnostics/">purchasing account assignment</a>.</li>
       <li><strong>Check whether the supplier invoice is wrong.</strong> A system block can be the correct control when the supplier billed the wrong quantity, price, reference, or tax.</li>
       <li><strong>Check duplicate risk before any release or reposting.</strong> Use supplier/reference and PO history together; a second payment is a remarkably expensive way to prove that the first ticket was urgent.</li>
       <li><strong>Route the decision to the right owner.</strong> Procurement owns commercial terms, receiving owns the physical event, finance/tax owns accounting treatment, and support should keep the evidence chain clear.</li>

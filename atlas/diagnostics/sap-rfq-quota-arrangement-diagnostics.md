@@ -9,9 +9,14 @@ subdomain: Procurement and logistics
 concept_type: diagnostic guide
 sap_area: "MM purchasing"
 business_process: Procure to pay
-status: needs_verification
-verified: false
-level: 1
+status: reviewed
+verified: true
+review_method: agent_source_review
+level: 2
+last_reviewed: 2026-12-12
+last_modified_at: 2026-12-12
+review_method: agent_source_review
+level: 2
 author: Dzmitryi Kharlanau
 tags:
   - diagnostics
@@ -20,8 +25,8 @@ tags:
 related:
   - /atlas/diagnostics/sap-source-determination-diagnostics/
   - /atlas/diagnostics/sap-purchasing-info-record-diagnostics/
-robots: noindex,follow
-sitemap: false
+robots: index,follow
+sitemap: true
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -36,89 +41,30 @@ sitemap: false
   <header class="note-header">
     <p class="eyebrow">Atlas Diagnostic</p>
     <h1>SAP RFQ and quota arrangement diagnostics</h1>
-    <p class="note-subtitle">A first-pass structure for finding why request for quotation, quotation comparison, or quota arrangement source split behaves unexpectedly.</p>
+    <p class="note-subtitle">Separate supplier quotation handling from source assignment and quota-based planning.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
   <div class="note-body">
-    <h2>Core idea</h2>
-    <p>RFQs and quotations support competitive sourcing, while quota arrangements distribute requirements across multiple vendors according to predefined quotas. Problems appear as missing RFQ outputs, quotation prices that do not copy correctly, or source determination that ignores the quota arrangement. The diagnostic task is to check the quota master data, the quotation validity, and the source determination sequence.</p>
-    <p>This guide focuses on operational sourcing and quota arrangement issues, not strategic sourcing or SAP SRM functionality.</p>
+    <h2>The problem: two sourcing questions, two document trails</h2>
+    <p>A request for quotation (RFQ) asks suppliers for offers; a quota arrangement is a source-determination mechanism for a material and plant. A quotation issue and an unexpected quota assignment may involve the same suppliers, but one does not prove the cause of the other. First identify the failed action, document, material, plant, date, source and expected result.</p>
+    <p>SAP describes creating an RFQ directly or with reference to an existing document such as a requisition. Follow the RFQ, supplier quotation and any resulting contract or purchase order in the process actually used. A valid supplier offer is not automatically proof that a purchasing info record was created or updated, or that a later PO must use that price. See <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/af9ef57f504840d2b81be8667206d485/797eb65334e6b54ce10000000a174cb4.html?locale=en-us">SAP Help: Issuing RFQs and Obtaining Quotations</a>.</p>
 
-    <h2>Common symptoms</h2>
-    <ul>
-      <li>RFQ cannot be created from a purchase requisition in ME41.</li>
-      <li>Quotation prices are not copied into the info record or purchase order.</li>
-      <li>Source determination selects a vendor outside the quota arrangement.</li>
-      <li>Quota arrangement percentages do not match actual purchase order splits.</li>
-      <li>PR to PO conversion ignores the quota arrangement and always picks one vendor.</li>
-      <li>Quotation is marked as rejected and blocks subsequent source determination.</li>
-    </ul>
-
-    <h2>Likely causes</h2>
-    <ul>
-      <li><strong>Missing or inactive quota arrangement:</strong> no quota exists for the material and plant, or it is outside the validity period.</li>
-      <li><strong>Quota not included in source determination:</strong> the source determination logic or info record priority overrides the quota.</li>
-      <li><strong>Invalid quotation:</strong> the quotation is expired, rejected, or has a different purchasing organization.</li>
-      <li><strong>Info record mismatch:</strong> the copied quotation did not create or update the info record correctly.</li>
-      <li><strong>Plant or material mismatch:</strong> the quota arrangement was created for a different plant or material.</li>
-      <li><strong>Custom enhancement:</strong> a user exit changes source determination behavior.</li>
-    </ul>
-
-    <h2>Where to check in SAP</h2>
-    <ul>
-      <li><strong>ME41 / ME42 / ME43</strong> — create/change/display RFQ and quotation data.</li>
-      <li><strong>ME47</strong> — maintain quotation prices and conditions.</li>
-      <li><strong>ME48</strong> — quotation comparison list.</li>
-      <li><strong>MEQ1 / MEQ3</strong> — maintain/display quota arrangement.</li>
-      <li><strong>ME11 / ME13</strong> — purchasing info record created from quotation.</li>
-      <li><strong>ME01 / ME03</strong> — source list and source determination check.</li>
-      <li><strong>ME51N / ME53N</strong> — purchase requisition source of supply.</li>
-    </ul>
-
-    <h2>Key tables / transactions / objects</h2>
-    <ul>
-      <li><strong>EKKO / EKPO</strong> — RFQ/quotation document header and item.</li>
-      <li><strong>EKKN</strong> — account assignment in RFQ/quotation.</li>
-      <li><strong>A501-A504</strong> — info record condition tables (examples; actual tables depend on access sequence).</li>
-      <li><strong>EINA / EINE</strong> — purchasing info record general and org-level data.</li>
-      <li><strong>EQBS / EQBE</strong> — quota arrangement item and source details.</li>
-      <li><strong>EORD</strong> — source list entries.</li>
-    </ul>
-
-    <h2>Diagnostic workflow</h2>
+    <h2>When quotation or price handling is unexpected</h2>
     <ol>
-      <li>Identify the material, plant, and vendors involved in the expected source split.</li>
-      <li>Open MEQ3 and check whether a valid quota arrangement exists for the material and plant.</li>
-      <li>Review the quota percentages, minimum quantity, and allocated quantity for each vendor.</li>
-      <li>Check ME13 for info records linked to the quota vendors and confirm validity.</li>
-      <li>If a quotation is involved, verify ME43/ME47 for price, validity, and rejection status.</li>
-      <li>Run source determination for the PR in ME53N or ME57 and compare the result with the quota.</li>
-      <li>Check ME03 for source list entries that might override the quota.</li>
+      <li>Record the requisition or RFQ item, supplier, purchasing organization, quantity, unit, currency, dates and exact message. Check the creation path and status before assuming a missing master-data field.</li>
+      <li>Compare the quotation's validity and conditions with the source and dates on the actual follow-on document. Determine whether the process created a contract, PO or info record, and inspect that document's own pricing evidence.</li>
+      <li>For a missing or unexpected supplier, trace the source determination used at the relevant step; do not assume that a quotation automatically overrides or populates a quota arrangement. See <a href="/atlas/diagnostics/sap-source-determination-diagnostics/">source determination diagnostics</a> and <a href="/atlas/diagnostics/sap-purchasing-info-record-diagnostics/">purchasing info record diagnostics</a>.</li>
     </ol>
 
-    <h2>Typical fixes or next actions</h2>
-    <ul>
-      <li>Create or extend the quota arrangement in MEQ1 for the missing material and plant.</li>
-      <li>Correct quota percentages or minimum quantities to reflect the intended source split.</li>
-      <li>Update or extend the quotation validity and reject status in ME42/ME47.</li>
-      <li>Create or update the info record from the accepted quotation.</li>
-      <li>Adjust source list entries so they do not override the quota arrangement.</li>
-    </ul>
+    <h2>When a quota result looks wrong</h2>
+    <p>Identify whether the decision occurred during MRP or outside MRP, and check the material, plant, delivery date, valid arrangement, eligible sources, quotas and relevant history. SAP documents different behavior for source determination outside MRP and splitting within MRP. In the documented non-MRP case, the lowest quota rating is selected; a single requisition is not necessarily divided in the stated percentages. In MRP, splitting depends on the applicable lot-sizing and minimum-split settings. See <a href="https://learning.sap.com/courses/sourcing-in-sap-s4hana/controlling-source-determination-with-quota-arrangements">SAP Learning: quota arrangements</a>.</p>
+    <p>For example, a buyer expects every requisition to be divided 60/40 between two suppliers, but one manually created requisition is assigned entirely to one supplier. That observation alone does not prove the quota was ignored. Check whether the documented non-MRP selection applies, the ratings at that time and the eligibility of each source. This scenario is constructed; actual distribution over time depends on the process and history.</p>
+    <p>Source-determination priority also depends on the process. SAP describes a valid quota arrangement before a source list in its documented automatic MRP and manual-requisition examples. Do not claim that a source list or info record universally overrides a valid quota; inspect the actual configuration, inputs and any enhancement. See <a href="https://learning.sap.com/courses/sourcing-in-sap-s4hana/outlining-source-determination">SAP's source-determination comparison</a>.</p>
 
-    <h2>What to capture first</h2>
-    <p>Capture the material, plant, purchasing organization, quota arrangement number, vendors, expected and actual split percentages, RFQ/quotation numbers, info record numbers, and the exact symptom from source determination or PO creation.</p>
-
-    <h2>Escalation signals</h2>
-    <ul>
-      <li>Quota arrangements are ignored across many materials after a system change.</li>
-      <li>Quotations cannot be copied into info records systematically.</li>
-      <li>Source determination results differ between PR conversion and standalone PO creation.</li>
-      <li>A custom enhancement is suspected to alter sourcing logic.</li>
-    </ul>
-
-    <h2>Boundaries and non-goals</h2>
-    <p>This page is a diagnostic frame for operational RFQ, quotation, and quota arrangement behavior, not a guide to supplier negotiation, strategic sourcing, or SAP Ariba integration.</p>
+    <h2>Safe handoff</h2>
+    <p>Capture the document and item, material, plant, purchasing organization, delivery date, source-selection method, quota and relevant allocation history, expected versus actual result and exact message. Compare like-for-like decisions at the same stage. The buyer and master-data owner should approve any quota, source-list or condition change after assessing other affected materials and documents; avoid changing percentages to force a single result.</p>
+    <p>This guide concerns SAP purchasing examples; strategic sourcing, supplier-network integration and release-specific applications may follow different flows.</p>
   </div>
 
   <aside class="atlas-meta-panel atlas-record">

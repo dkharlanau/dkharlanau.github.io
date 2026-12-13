@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 377,
+  "count": 385,
   "collections": [
     "_blog",
     "_glossary",
@@ -773,9 +773,9 @@
         "evidence_urls": [
           "/atlas/concepts/sap-stock-exists-not-promisable/",
           "/atlas/concepts/store-receiving-sap-retail/",
-          "/atlas/diagnostics/sap-goods-receipt-diagnostics/",
-          "/atlas/diagnostics/sap-invoice-verification-diagnostics/",
-          "/atlas/diagnostics/sap-material-document-diagnostics/"
+          "/atlas/diagnostics/sap-account-assignment-diagnostics/",
+          "/atlas/diagnostics/sap-consignment-procurement-diagnostics/",
+          "/atlas/diagnostics/sap-goods-receipt-diagnostics/"
         ],
         "cta_variant": "diagnostic-review",
         "cta_heading": "Related SAP process material",
@@ -815,9 +815,9 @@
         "evidence_urls": [
           "/atlas/concepts/sap-stock-exists-not-promisable/",
           "/atlas/concepts/store-receiving-sap-retail/",
-          "/atlas/diagnostics/sap-goods-receipt-diagnostics/",
-          "/atlas/diagnostics/sap-invoice-verification-diagnostics/",
-          "/atlas/diagnostics/sap-material-document-diagnostics/"
+          "/atlas/diagnostics/sap-account-assignment-diagnostics/",
+          "/atlas/diagnostics/sap-consignment-procurement-diagnostics/",
+          "/atlas/diagnostics/sap-goods-receipt-diagnostics/"
         ],
         "cta_variant": "diagnostic-review",
         "cta_heading": "Related SAP process material",
@@ -857,9 +857,9 @@
         "evidence_urls": [
           "/atlas/concepts/sap-stock-exists-not-promisable/",
           "/atlas/concepts/store-receiving-sap-retail/",
-          "/atlas/diagnostics/sap-goods-receipt-diagnostics/",
-          "/atlas/diagnostics/sap-invoice-verification-diagnostics/",
-          "/atlas/diagnostics/sap-material-document-diagnostics/"
+          "/atlas/diagnostics/sap-account-assignment-diagnostics/",
+          "/atlas/diagnostics/sap-consignment-procurement-diagnostics/",
+          "/atlas/diagnostics/sap-goods-receipt-diagnostics/"
         ],
         "cta_variant": "diagnostic-review",
         "cta_heading": "Related SAP process material",
@@ -1374,9 +1374,9 @@
         "evidence_urls": [
           "/atlas/concepts/sap-stock-exists-not-promisable/",
           "/atlas/concepts/store-receiving-sap-retail/",
-          "/atlas/diagnostics/sap-goods-receipt-diagnostics/",
-          "/atlas/diagnostics/sap-invoice-verification-diagnostics/",
-          "/atlas/diagnostics/sap-material-document-diagnostics/"
+          "/atlas/diagnostics/sap-account-assignment-diagnostics/",
+          "/atlas/diagnostics/sap-consignment-procurement-diagnostics/",
+          "/atlas/diagnostics/sap-goods-receipt-diagnostics/"
         ],
         "cta_variant": "diagnostic-review",
         "cta_heading": "Related SAP process material",
@@ -1629,9 +1629,9 @@
         "evidence_urls": [
           "/atlas/concepts/sap-stock-exists-not-promisable/",
           "/atlas/concepts/store-receiving-sap-retail/",
-          "/atlas/diagnostics/sap-goods-receipt-diagnostics/",
-          "/atlas/diagnostics/sap-invoice-verification-diagnostics/",
-          "/atlas/diagnostics/sap-material-document-diagnostics/"
+          "/atlas/diagnostics/sap-account-assignment-diagnostics/",
+          "/atlas/diagnostics/sap-consignment-procurement-diagnostics/",
+          "/atlas/diagnostics/sap-goods-receipt-diagnostics/"
         ],
         "cta_variant": "diagnostic-review",
         "cta_heading": "Related SAP process material",
@@ -3768,8 +3768,8 @@
           "/atlas/concepts/sap-atp-is-not-inventory/",
           "/atlas/concepts/order-to-cash/",
           "/atlas/concepts/store-receiving-sap-retail/",
-          "/atlas/diagnostics/sap-goods-receipt-diagnostics/",
-          "/atlas/diagnostics/sap-invoice-verification-diagnostics/"
+          "/atlas/diagnostics/sap-account-assignment-diagnostics/",
+          "/atlas/diagnostics/sap-consignment-procurement-diagnostics/"
         ],
         "cta_variant": "diagnostic-review",
         "cta_heading": "Related SAP process material",
@@ -3854,9 +3854,9 @@
         "evidence_urls": [
           "/atlas/concepts/sap-stock-exists-not-promisable/",
           "/atlas/data-quality/sap-master-data-quality/",
-          "/atlas/diagnostics/sap-goods-receipt-diagnostics/",
-          "/atlas/diagnostics/sap-invoice-verification-diagnostics/",
-          "/atlas/diagnostics/sap-material-document-diagnostics/"
+          "/atlas/diagnostics/sap-account-assignment-diagnostics/",
+          "/atlas/diagnostics/sap-consignment-procurement-diagnostics/",
+          "/atlas/diagnostics/sap-goods-receipt-diagnostics/"
         ],
         "cta_variant": "diagnostic-review",
         "cta_heading": "Related SAP process material",
@@ -4066,6 +4066,50 @@
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-account-assignment-diagnostics/",
+      "title": "SAP Account Assignment Diagnostics",
+      "description": "Trace a purchasing item to its cost object, distribution and G/L account. Use its invoice and goods receipt history to locate the mismatch.",
+      "type": "atlas",
+      "section": "diagnostics",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "procure-to-pay",
+        "sap-mm",
+        "diagnostics",
+        "accounting"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-process-operations",
+        "expertise": [
+          "SAP SD/MM process diagnostics",
+          "logistics operations",
+          "document-flow analysis"
+        ],
+        "problems": [
+          "process blocks",
+          "master-data and configuration ambiguity",
+          "cross-team diagnostic delays"
+        ],
+        "service_url": "/atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/",
+        "evidence_urls": [
+          "/atlas/diagnostics/sap-cost-center-profit-center-diagnostics/",
+          "/atlas/diagnostics/sap-gl-account-master-diagnostics/",
+          "/atlas/diagnostics/sap-purchase-requisition-diagnostics/",
+          "/atlas/diagnostics/sap-purchase-order-creation-diagnostics/",
+          "/atlas/diagnostics/sap-invoice-verification-diagnostics/"
+        ],
+        "cta_variant": "diagnostic-review",
+        "cta_heading": "Related SAP process material",
+        "cta_copy": "Related personal-lab material covers SAP SD/MM diagnostics, document flow, logistics decisions, and practice scenarios.",
         "placement": "layout"
       }
     },
@@ -4382,6 +4426,93 @@
       }
     },
     {
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-consignment-procurement-diagnostics/",
+      "title": "SAP Consignment Procurement Diagnostics",
+      "description": "A conservative diagnostic frame for consignment procurement issues in SAP MM.",
+      "type": "atlas",
+      "section": "diagnostics",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "procure-to-pay",
+        "sap-mm",
+        "diagnostics",
+        "special-procurement"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-process-operations",
+        "expertise": [
+          "SAP SD/MM process diagnostics",
+          "logistics operations",
+          "document-flow analysis"
+        ],
+        "problems": [
+          "process blocks",
+          "master-data and configuration ambiguity",
+          "cross-team diagnostic delays"
+        ],
+        "service_url": "/atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/",
+        "evidence_urls": [
+          "/atlas/diagnostics/sap-purchase-order-creation-diagnostics/",
+          "/atlas/diagnostics/sap-material-document-diagnostics/",
+          "/atlas/diagnostics/sap-subcontracting-procurement-diagnostics/",
+          "/atlas/concepts/sap-stock-exists-not-promisable/",
+          "/atlas/concepts/store-receiving-sap-retail/"
+        ],
+        "cta_variant": "diagnostic-review",
+        "cta_heading": "Related SAP process material",
+        "cta_copy": "Related personal-lab material covers SAP SD/MM diagnostics, document flow, logistics decisions, and practice scenarios.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-cost-center-profit-center-diagnostics/",
+      "title": "SAP Cost Center and Profit Center Diagnostics",
+      "description": "Separate cost-center posting errors, profit-center derivation, and hierarchy-report discrepancies in SAP.",
+      "type": "atlas",
+      "section": "diagnostics",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "diagnostics",
+        "sap-ams",
+        "cost-center"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-master-data",
+        "expertise": [
+          "SAP master data",
+          "Business Partner and MDG",
+          "customer and supplier replication"
+        ],
+        "problems": [
+          "replication failures",
+          "data-quality drift",
+          "unclear ownership of master-data defects"
+        ],
+        "service_url": "/labs/enterprise-context/mdg/",
+        "evidence_urls": [
+          "/atlas/diagnostics/sap-account-assignment-diagnostics/",
+          "/atlas/diagnostics/sap-gl-account-master-diagnostics/",
+          "/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/",
+          "/atlas/data-quality/master-data-governance-failure-modes/",
+          "/atlas/data-quality/sap-master-data-quality/"
+        ],
+        "cta_variant": "master-data-replication",
+        "cta_heading": "Related SAP master-data material",
+        "cta_copy": "Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.",
+        "placement": "layout"
+      }
+    },
+    {
       "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-customer-master-replication-diagnostics/",
       "title": "SAP Customer Master Replication Diagnostics",
       "description": "A conservative diagnostic frame for customer master replication issues in SAP, covering BP, customer, and partner data flows.",
@@ -4462,6 +4593,49 @@
           "/atlas/diagnostics/sap-customer-master-replication-diagnostics/",
           "/atlas/diagnostics/sap-company-code-data-diagnostics/",
           "/atlas/diagnostics/sap-supplier-master-diagnostics/"
+        ],
+        "cta_variant": "master-data-replication",
+        "cta_heading": "Related SAP master-data material",
+        "cta_copy": "Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-gl-account-master-diagnostics/",
+      "title": "SAP GL Account Master Diagnostics",
+      "description": "Trace G/L account posting errors, company-code data, field status, and open-item questions in SAP.",
+      "type": "atlas",
+      "section": "diagnostics",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "diagnostics",
+        "sap-ams",
+        "gl-account"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-master-data",
+        "expertise": [
+          "SAP master data",
+          "Business Partner and MDG",
+          "customer and supplier replication"
+        ],
+        "problems": [
+          "replication failures",
+          "data-quality drift",
+          "unclear ownership of master-data defects"
+        ],
+        "service_url": "/labs/enterprise-context/mdg/",
+        "evidence_urls": [
+          "/atlas/diagnostics/sap-cost-center-profit-center-diagnostics/",
+          "/atlas/diagnostics/sap-account-assignment-diagnostics/",
+          "/atlas/diagnostics/sap-company-code-data-diagnostics/",
+          "/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/",
+          "/atlas/data-quality/master-data-governance-failure-modes/"
         ],
         "cta_variant": "master-data-replication",
         "cta_heading": "Related SAP master-data material",
@@ -4830,11 +5004,11 @@
         ],
         "service_url": "/atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/",
         "evidence_urls": [
+          "/atlas/diagnostics/sap-account-assignment-diagnostics/",
           "/atlas/diagnostics/sap-goods-receipt-diagnostics/",
           "/atlas/diagnostics/sap-three-way-match-diagnostics/",
           "/atlas/diagnostics/sap-purchase-order-creation-diagnostics/",
-          "/atlas/maps/procure-to-pay-map/",
-          "/atlas/concepts/sap-stock-exists-not-promisable/"
+          "/atlas/maps/procure-to-pay-map/"
         ],
         "cta_variant": "diagnostic-review",
         "cta_heading": "Related SAP process material",
@@ -5423,11 +5597,11 @@
         ],
         "service_url": "/labs/enterprise-context/mdg/",
         "evidence_urls": [
-          "/atlas/diagnostics/sap-source-determination-diagnostics/",
-          "/atlas/diagnostics/sap-release-strategy-diagnostics/",
-          "/atlas/diagnostics/sap-purchase-requisition-diagnostics/",
-          "/atlas/diagnostics/sap-invoice-verification-diagnostics/",
-          "/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/"
+          "/atlas/diagnostics/sap-vendor-confirmation-diagnostics/",
+          "/atlas/diagnostics/sap-subcontracting-procurement-diagnostics/",
+          "/atlas/diagnostics/sap-consignment-procurement-diagnostics/",
+          "/atlas/diagnostics/sap-account-assignment-diagnostics/",
+          "/atlas/diagnostics/sap-source-determination-diagnostics/"
         ],
         "cta_variant": "master-data-replication",
         "cta_heading": "Related SAP master-data material",
@@ -5603,7 +5777,7 @@
           "/atlas/diagnostics/sap-purchase-requisition-diagnostics/",
           "/atlas/concepts/sap-stock-exists-not-promisable/",
           "/atlas/concepts/store-receiving-sap-retail/",
-          "/atlas/diagnostics/sap-goods-receipt-diagnostics/"
+          "/atlas/diagnostics/sap-account-assignment-diagnostics/"
         ],
         "cta_variant": "diagnostic-review",
         "cta_heading": "Related SAP process material",
@@ -5653,6 +5827,92 @@
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-rfq-quota-arrangement-diagnostics/",
+      "title": "SAP RFQ and Quota Arrangement Diagnostics",
+      "description": "A conservative diagnostic frame for RFQ, quotation, quota arrangement, and source split issues in SAP.",
+      "type": "atlas",
+      "section": "diagnostics",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "diagnostics",
+        "sap-ams",
+        "quota-arrangement"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-process-operations",
+        "expertise": [
+          "SAP SD/MM process diagnostics",
+          "logistics operations",
+          "document-flow analysis"
+        ],
+        "problems": [
+          "process blocks",
+          "master-data and configuration ambiguity",
+          "cross-team diagnostic delays"
+        ],
+        "service_url": "/atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/",
+        "evidence_urls": [
+          "/atlas/diagnostics/sap-source-determination-diagnostics/",
+          "/atlas/concepts/sap-stock-exists-not-promisable/",
+          "/atlas/concepts/store-receiving-sap-retail/",
+          "/atlas/diagnostics/sap-account-assignment-diagnostics/",
+          "/atlas/diagnostics/sap-consignment-procurement-diagnostics/"
+        ],
+        "cta_variant": "diagnostic-review",
+        "cta_heading": "Related SAP process material",
+        "cta_copy": "Related personal-lab material covers SAP SD/MM diagnostics, document flow, logistics decisions, and practice scenarios.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-schedule-agreement-diagnostics/",
+      "title": "SAP Scheduling Agreement Diagnostics",
+      "description": "Diagnose SAP purchasing scheduling agreement lines, releases, confirmations, and supplier communication.",
+      "type": "atlas",
+      "section": "diagnostics",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "diagnostics",
+        "sap-ams",
+        "scheduling-agreement"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-master-data",
+        "expertise": [
+          "SAP master data",
+          "Business Partner and MDG",
+          "customer and supplier replication"
+        ],
+        "problems": [
+          "replication failures",
+          "data-quality drift",
+          "unclear ownership of master-data defects"
+        ],
+        "service_url": "/labs/enterprise-context/mdg/",
+        "evidence_urls": [
+          "/atlas/diagnostics/sap-source-determination-diagnostics/",
+          "/atlas/diagnostics/sap-release-strategy-diagnostics/",
+          "/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/",
+          "/atlas/data-quality/master-data-governance-failure-modes/",
+          "/atlas/data-quality/sap-master-data-quality/"
+        ],
+        "cta_variant": "master-data-replication",
+        "cta_heading": "Related SAP master-data material",
+        "cta_copy": "Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.",
         "placement": "layout"
       }
     },
@@ -5754,8 +6014,8 @@
       "section": "diagnostics",
       "status": "reviewed",
       "verified": true,
-      "last_reviewed": "2026-06-13",
-      "last_modified_at": "2026-12-03",
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "procure-to-pay",
@@ -5778,11 +6038,11 @@
         ],
         "service_url": "/atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/",
         "evidence_urls": [
+          "/atlas/diagnostics/sap-rfq-quota-arrangement-diagnostics/",
+          "/atlas/diagnostics/sap-schedule-agreement-diagnostics/",
           "/atlas/diagnostics/sap-purchase-order-creation-diagnostics/",
           "/atlas/maps/procure-to-pay-map/",
-          "/atlas/concepts/sap-stock-exists-not-promisable/",
-          "/atlas/concepts/store-receiving-sap-retail/",
-          "/atlas/diagnostics/sap-goods-receipt-diagnostics/"
+          "/atlas/concepts/sap-stock-exists-not-promisable/"
         ],
         "cta_variant": "diagnostic-review",
         "cta_heading": "Related SAP process material",
@@ -5831,6 +6091,50 @@
         "cta_variant": "diagnostic-review",
         "cta_heading": "Related SAP process material",
         "cta_copy": "Related personal-lab material covers SAP SD/MM diagnostics, document flow, logistics decisions, and practice scenarios.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-subcontracting-procurement-diagnostics/",
+      "title": "SAP Subcontracting Procurement Diagnostics",
+      "description": "Trace SAP subcontracting provision, component consumption, supplier stock, goods receipt and invoice valuation before correcting an exception.",
+      "type": "atlas",
+      "section": "diagnostics",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "procure-to-pay",
+        "sap-mm",
+        "diagnostics",
+        "special-procurement"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-master-data",
+        "expertise": [
+          "SAP master data",
+          "Business Partner and MDG",
+          "customer and supplier replication"
+        ],
+        "problems": [
+          "replication failures",
+          "data-quality drift",
+          "unclear ownership of master-data defects"
+        ],
+        "service_url": "/labs/enterprise-context/mdg/",
+        "evidence_urls": [
+          "/atlas/diagnostics/sap-purchase-order-creation-diagnostics/",
+          "/atlas/diagnostics/sap-material-document-diagnostics/",
+          "/atlas/diagnostics/sap-consignment-procurement-diagnostics/",
+          "/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/",
+          "/atlas/data-quality/master-data-governance-failure-modes/"
+        ],
+        "cta_variant": "master-data-replication",
+        "cta_heading": "Related SAP master-data material",
+        "cta_copy": "Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.",
         "placement": "layout"
       }
     },
@@ -6008,6 +6312,50 @@
         "cta_variant": "ams-improvement",
         "cta_heading": "Related SAP operations material",
         "cta_copy": "Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-vendor-confirmation-diagnostics/",
+      "title": "SAP Vendor Confirmation Diagnostics",
+      "description": "A diagnostic frame for missing, late, or inconsistent vendor order confirmations in SAP MM.",
+      "type": "atlas",
+      "section": "diagnostics",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap-mm",
+        "procurement",
+        "vendor-confirmation",
+        "diagnostics"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-process-operations",
+        "expertise": [
+          "SAP SD/MM process diagnostics",
+          "logistics operations",
+          "document-flow analysis"
+        ],
+        "problems": [
+          "process blocks",
+          "master-data and configuration ambiguity",
+          "cross-team diagnostic delays"
+        ],
+        "service_url": "/atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/",
+        "evidence_urls": [
+          "/atlas/diagnostics/sap-purchase-order-creation-diagnostics/",
+          "/atlas/diagnostics/sap-source-determination-diagnostics/",
+          "/atlas/diagnostics/sap-goods-receipt-diagnostics/",
+          "/atlas/concepts/sap-stock-exists-not-promisable/",
+          "/atlas/concepts/store-receiving-sap-retail/"
+        ],
+        "cta_variant": "diagnostic-review",
+        "cta_heading": "Related SAP process material",
+        "cta_copy": "Related personal-lab material covers SAP SD/MM diagnostics, document flow, logistics decisions, and practice scenarios.",
         "placement": "layout"
       }
     },
@@ -10120,9 +10468,9 @@
         "evidence_urls": [
           "/atlas/concepts/sap-stock-exists-not-promisable/",
           "/atlas/concepts/store-receiving-sap-retail/",
-          "/atlas/diagnostics/sap-goods-receipt-diagnostics/",
-          "/atlas/diagnostics/sap-invoice-verification-diagnostics/",
-          "/atlas/diagnostics/sap-material-document-diagnostics/"
+          "/atlas/diagnostics/sap-account-assignment-diagnostics/",
+          "/atlas/diagnostics/sap-consignment-procurement-diagnostics/",
+          "/atlas/diagnostics/sap-goods-receipt-diagnostics/"
         ],
         "cta_variant": "diagnostic-review",
         "cta_heading": "Related SAP process material",
@@ -10798,7 +11146,7 @@
           "/skill-hub/problem-solving-operations/cutover-hypercare-control-working-skill/",
           "/atlas/concepts/sap-stock-exists-not-promisable/",
           "/atlas/concepts/store-receiving-sap-retail/",
-          "/atlas/diagnostics/sap-goods-receipt-diagnostics/"
+          "/atlas/diagnostics/sap-account-assignment-diagnostics/"
         ],
         "cta_variant": "diagnostic-review",
         "cta_heading": "Related SAP process material",
@@ -10965,9 +11313,9 @@
         "evidence_urls": [
           "/atlas/concepts/sap-stock-exists-not-promisable/",
           "/atlas/concepts/store-receiving-sap-retail/",
-          "/atlas/diagnostics/sap-goods-receipt-diagnostics/",
-          "/atlas/diagnostics/sap-invoice-verification-diagnostics/",
-          "/atlas/diagnostics/sap-material-document-diagnostics/"
+          "/atlas/diagnostics/sap-account-assignment-diagnostics/",
+          "/atlas/diagnostics/sap-consignment-procurement-diagnostics/",
+          "/atlas/diagnostics/sap-goods-receipt-diagnostics/"
         ],
         "cta_variant": "diagnostic-review",
         "cta_heading": "Related SAP process material",
@@ -11082,9 +11430,9 @@
         "evidence_urls": [
           "/atlas/concepts/sap-stock-exists-not-promisable/",
           "/atlas/concepts/store-receiving-sap-retail/",
-          "/atlas/diagnostics/sap-goods-receipt-diagnostics/",
-          "/atlas/diagnostics/sap-invoice-verification-diagnostics/",
-          "/atlas/diagnostics/sap-material-document-diagnostics/"
+          "/atlas/diagnostics/sap-account-assignment-diagnostics/",
+          "/atlas/diagnostics/sap-consignment-procurement-diagnostics/",
+          "/atlas/diagnostics/sap-goods-receipt-diagnostics/"
         ],
         "cta_variant": "diagnostic-review",
         "cta_heading": "Related SAP process material",
@@ -12070,9 +12418,9 @@
         "evidence_urls": [
           "/atlas/concepts/sap-stock-exists-not-promisable/",
           "/atlas/concepts/store-receiving-sap-retail/",
-          "/atlas/diagnostics/sap-goods-receipt-diagnostics/",
-          "/atlas/diagnostics/sap-invoice-verification-diagnostics/",
-          "/atlas/diagnostics/sap-material-document-diagnostics/"
+          "/atlas/diagnostics/sap-account-assignment-diagnostics/",
+          "/atlas/diagnostics/sap-consignment-procurement-diagnostics/",
+          "/atlas/diagnostics/sap-goods-receipt-diagnostics/"
         ],
         "cta_variant": "diagnostic-review",
         "cta_heading": "Related SAP process material",

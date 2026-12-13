@@ -516,6 +516,13 @@
           "url_path": "/atlas/diagnostics/sap-company-code-data-diagnostics/"
         },
         {
+          "title": "SAP Cost Center and Profit Center Diagnostics",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-cost-center-profit-center-diagnostics/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-cost-center-profit-center-diagnostics/"
+        },
+        {
           "title": "SAP Customer Master Replication Diagnostics",
           "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-customer-master-replication-diagnostics/",
           "content_type": "atlas",
@@ -528,6 +535,13 @@
           "content_type": "atlas",
           "verification_status": "reviewed",
           "url_path": "/atlas/diagnostics/sap-cvi-synchronization-diagnostics/"
+        },
+        {
+          "title": "SAP GL Account Master Diagnostics",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-gl-account-master-diagnostics/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-gl-account-master-diagnostics/"
         },
         {
           "title": "SAP Master Data Activation Diagnostics",
@@ -591,6 +605,20 @@
           "content_type": "atlas",
           "verification_status": "reviewed",
           "url_path": "/atlas/diagnostics/sap-purchasing-organization-data-diagnostics/"
+        },
+        {
+          "title": "SAP Scheduling Agreement Diagnostics",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-schedule-agreement-diagnostics/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-schedule-agreement-diagnostics/"
+        },
+        {
+          "title": "SAP Subcontracting Procurement Diagnostics",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-subcontracting-procurement-diagnostics/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-subcontracting-procurement-diagnostics/"
         },
         {
           "title": "SAP Supplier Master Diagnostics",
@@ -1300,6 +1328,20 @@
           "url_path": "/atlas/concepts/store-receiving-sap-retail/"
         },
         {
+          "title": "SAP Account Assignment Diagnostics",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-account-assignment-diagnostics/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-account-assignment-diagnostics/"
+        },
+        {
+          "title": "SAP Consignment Procurement Diagnostics",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-consignment-procurement-diagnostics/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-consignment-procurement-diagnostics/"
+        },
+        {
           "title": "SAP Goods Receipt Diagnostics",
           "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-goods-receipt-diagnostics/",
           "content_type": "atlas",
@@ -1335,6 +1377,13 @@
           "url_path": "/atlas/diagnostics/sap-release-strategy-diagnostics/"
         },
         {
+          "title": "SAP RFQ and Quota Arrangement Diagnostics",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-rfq-quota-arrangement-diagnostics/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-rfq-quota-arrangement-diagnostics/"
+        },
+        {
           "title": "SAP Source Determination Diagnostics",
           "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-source-determination-diagnostics/",
           "content_type": "atlas",
@@ -1354,6 +1403,13 @@
           "content_type": "atlas",
           "verification_status": "reviewed",
           "url_path": "/atlas/diagnostics/sap-three-way-match-diagnostics/"
+        },
+        {
+          "title": "SAP Vendor Confirmation Diagnostics",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-vendor-confirmation-diagnostics/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-vendor-confirmation-diagnostics/"
         },
         {
           "title": "Where SAP logistics savings move costs downstream",
