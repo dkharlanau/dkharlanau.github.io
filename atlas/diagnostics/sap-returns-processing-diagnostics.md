@@ -9,13 +9,14 @@ subdomain: Sales returns and reverse logistics
 concept_type: diagnostic guide
 sap_area: "Sales complaint processing / customer returns"
 business_process: Order to cash
-status: needs_verification
-verified: false
-last_reviewed: 2026-06-09
+status: reviewed
+verified: true
+review_method: agent_source_review
+last_reviewed: 2026-12-12
 author: Dzmitryi Kharlanau
-level: 1
-robots: noindex,follow
-sitemap: false
+level: 2
+robots: index,follow
+sitemap: true
 tags:
   - returns
   - sap-sd
@@ -23,10 +24,9 @@ tags:
   - diagnostics
   - order-to-cash
 related:
-  - /labs/enterprise-context/sales-processes/control-plane/returns-claims/
   - /atlas/diagnostics/sap-delivery-processing-diagnostics/
   - /atlas/diagnostics/sap-billing-block-analysis/
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-12
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -49,7 +49,7 @@ last_modified_at: 2026-12-03
     <h2>Start with the complaint type</h2>
     <p>Do not begin with a transaction code. First decide whether the customer needs a financial correction only, a physical return with a simple logistics path, or a physical return where inspection and follow-up decisions matter. In the current SAP S/4HANA Cloud Public Edition Sales Complaint Processing course, Customer Returns Management (BKP) and Lean Customer Returns (BDD) are taught as separate return processes alongside credit/debit memo and invoice-correction paths.</p>
     <p>For a returns problem involving a missing credit, trace one item from the returns order to the receipt, disposition and expected financial document. The first missing document identifies the team that can investigate.</p>
-    <p>This distinction changes the expected document flow. A financial correction does not require a goods movement. A physical return does not mean the refund must wait for every warehouse step. The expected path must be clear before the failure can be diagnosed.</p>
+    <p>This distinction changes the expected document flow. A financial correction does not require a goods movement. Refund timing depends on the chosen process and its settings. Establish the expected path before deciding that a missing financial document is an error.</p>
 
     <h2>Trace five states, not one "return status"</h2>
     <ol>
@@ -61,7 +61,7 @@ last_modified_at: 2026-12-03
     </ol>
     <p>The first incorrect state is normally more useful than the last visible error. If receipt is correct but compensation is still blocked, changing warehouse data is unlikely to solve the case.</p>
 
-    <h2>Changed-case example</h2>
+    <h2>Constructed example</h2>
     <p>A customer returns a damaged item. The warehouse has received it, but the customer still has no credit. "Goods received" proves only the physical state. Check the intended complaint process, then the compensation/release state and the billing result. If the process also uses inspection and disposition, verify those decisions separately instead of assuming that receipt automatically authorizes the refund.</p>
 
     <h2>Evidence to capture</h2>
@@ -81,6 +81,7 @@ last_modified_at: 2026-12-03
     <h2>Sources</h2>
     <ul>
       <li><a href="https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-sales-complaint-processing">SAP Learning: Implementing SAP S/4HANA Cloud Public Edition, Sales Complaint Processing</a></li>
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/a3d12e631d814c7cac20ef34f1eaab6d.html">SAP Help: Customer Returns</a> — distinguishes the two solution variants.</li>
       <li><a href="/labs/enterprise-context/sales-processes/control-plane/returns-claims/">Primary study page: Customer Returns and Claims Control Plane</a></li>
     </ul>
 

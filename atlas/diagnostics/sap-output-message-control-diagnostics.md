@@ -9,10 +9,12 @@ subdomain: Sales document output
 concept_type: diagnostic guide
 sap_area: "Sales Output Management"
 business_process: Order to cash
-status: needs_verification
-verified: false
-last_reviewed: 2026-09-24
-last_modified_at: 2026-09-24
+status: reviewed
+verified: true
+review_method: agent_source_review
+level: 2
+last_reviewed: 2026-12-12
+last_modified_at: 2026-12-12
 author: Dzmitryi Kharlanau
 sales_preparation: sales
 
@@ -22,12 +24,11 @@ tags:
   - diagnostics
   - output-determination
 related:
-  - /atlas/sap/output-control/
-  - /atlas/diagnostics/sap-spool-output-diagnostics/
   - /atlas/diagnostics/sap-outbound-processing-diagnostics/
-  - /labs/assessment/sales-certification/
-robots: noindex,follow
-sitemap: false
+  - /atlas/diagnostics/idoc-aif-integration-diagnostics/
+  - /atlas/diagnostics/sap-sales-order-block-diagnosis/
+robots: index,follow
+sitemap: true
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -70,7 +71,7 @@ sitemap: false
     <p>It also explains why one symptom can have several causes. A missing order confirmation may mean no output type was selected, output relevance evaluated to false, or a later processing step failed. An email to the wrong person may have the correct output type and channel but the wrong receiver or email-recipient result. Duplicate outputs can be caused by multiple matching rule rows where multiple results are allowed rather than by a duplicate sales order.</p>
 
     <h2>Worked example: the order exists, but no confirmation email arrives</h2>
-    <p>Assume a sales order is saved and visible in the document flow. The customer reports that no order confirmation arrived. We should not start by resending email or changing the customer's address.</p>
+    <p>In this constructed example, assume a sales order is saved and visible in the document flow. The customer reports that no order confirmation arrived. We should not start by resending email or changing the customer's address.</p>
 
     <p>First inspect the output result. If <strong>ORDER_CONFIRMATION</strong> was not selected, stay in output-type determination. If it was selected but the output is not relevant because the document fails a configured status check, resolve that business state first. If the output is relevant and the receiver is correct but the channel is PRINT, investigate channel determination. If EMAIL is selected and the form is produced correctly, only then move to output-processing and transmission evidence.</p>
 
@@ -104,7 +105,7 @@ sitemap: false
     <h2>Safe recovery</h2>
     <p>Resending is a business action, not a harmless diagnostic step. Before resending an invoice, order confirmation, or electronic message, confirm whether the original output already left SAP, whether the receiver was correct, and whether duplicate communication has a business or legal consequence. If a determination rule is changed, simulate or test representative cases where the product supports that capability, then verify both the corrected case and a previously working case.</p>
 
-    <p>The incident is closed when the intended output is determined once, rendered with the correct content, addressed to the intended receiver through the intended channel, and its processing result is observable. “Document saved” and “email sent again” are weaker proofs.</p>
+    <p>The incident is ready for the business owner to close when the intended output is determined according to the business requirement, rendered with the correct content, addressed to the intended receiver through the intended channel, and its processing result is observable. A successful internal status is not always proof of final delivery; use channel and recipient evidence where needed. “Document saved” and “email sent again” are weaker proofs.</p>
 
     <h2>Recall</h2>
     <ul>
@@ -118,12 +119,12 @@ sitemap: false
     <ul>
       <li>SAP Learning — <a href="https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-sales-configuration/configuring-output-management_c8269e30-dda5-4096-962d-a7e81384bfed">Configuring Output Management</a> — Public Edition Sales determination steps, rule behavior, output relevance, and Sales examples.</li>
       <li>SAP Help Portal — <a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/a630d57fc5004c6383e7a81efee7a8bb/1e3ea57929574984905547ff2f7d8490.html">Output Item Processing Error</a> — Public Edition error handling linked to Manage Output Items.</li>
-      <li>SAP Learning — <a href="https://learning.sap.com/courses/sap-s-4hana-cloud-private-edition-sales/output-management-and-nast-navigation-in-sales">Output Management and NAST Navigation in Sales</a> — Private Edition context for NAST navigation.</li>
-      <li><a href="/atlas/sap/output-control/">Output Control</a> — architecture companion explaining why the output framework must be identified per application.</li>
+      <li>SAP Learning — <a href="https://learning.sap.com/courses/sap-s-4hana-cloud-private-edition-sales/output-management-and-nast-navigation-in-sales_c2585f37-e3a8-40c0-9676-b51013159154">Output Management and NAST Navigation in Sales</a> — Private Edition context for NAST navigation.</li>
+      <li><a href="/atlas/sap/output-control/">Output Control</a> — draft architecture companion explaining why the output framework must be identified per application.</li>
       <li><a href="/labs/assessment/sales-certification/">C_S4CS Sales preparation hub</a> — use this diagnostic as the incident companion to the official Public Edition configuration material.</li>
     </ul>
 
-    <p class="disclaimer">This is not official SAP documentation and not a replacement for system-specific analysis. Verification and indexing boundaries remain unchanged.</p>
+    <p class="disclaimer">This is not official SAP documentation and not a replacement for system-specific analysis.</p>
   </div>
 
   <aside class="atlas-meta-panel atlas-record">
@@ -139,7 +140,7 @@ sitemap: false
     <h2>Related Atlas Pages</h2>
     <ul>
       <li><a href="/atlas/sap/output-control/">Output Control</a> — framework and architecture explanation.</li>
-      <li><a href="/atlas/diagnostics/sap-spool-output-diagnostics/">SAP Spool and Print Output Diagnostics</a> — when print processing is the proven failed boundary.</li>
+      <li><a href="/atlas/diagnostics/sap-spool-output-diagnostics/">SAP Spool and Print Output Diagnostics</a> — draft for when print processing is the proven failed boundary.</li>
       <li><a href="/atlas/diagnostics/sap-outbound-processing-diagnostics/">SAP Outbound Processing Diagnostics</a> — when output hands off to a broader outbound integration flow.</li>
       <li><a href="/atlas/diagnostics/idoc-aif-integration-diagnostics/">IDoc and AIF Integration Diagnostics</a> — when a proven IDoc/AIF path, rather than Sales output determination itself, is failing.</li>
     </ul>

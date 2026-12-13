@@ -3899,10 +3899,10 @@ Related personal-lab material covers master-data replication, governance, owners
 Related practice: https://dkharlanau.github.io/labs/enterprise-context/mdg/
 Related evidence:
 - https://dkharlanau.github.io/atlas/data-quality/sap-master-data-quality/
+- https://dkharlanau.github.io/atlas/sap/sap-partner-determination-failures/
 - https://dkharlanau.github.io/atlas/ai-operations/authorization-aware-ai-for-sap/
 - https://dkharlanau.github.io/atlas/automation/operational-memory-for-sap-ams/
 - https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/
-- https://dkharlanau.github.io/atlas/diagnostics/sap-business-partner-replication-diagnostics/
 
 ==================================================
 
@@ -5061,11 +5061,11 @@ RELATED SAP INTEGRATION MATERIAL
 Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.
 Related practice: https://dkharlanau.github.io/atlas/diagnostics/
 Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-returns-processing-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/
 - https://dkharlanau.github.io/atlas/concepts/order-to-cash/
 - https://dkharlanau.github.io/atlas/ai-operations/ai-ml-sidecars-for-sap/
 - https://dkharlanau.github.io/atlas/ai-operations/practical-ai-ml-for-sap-support/
-- https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
 
 ==================================================
 
@@ -6973,9 +6973,9 @@ Related practice: https://dkharlanau.github.io/atlas/diagnostics/
 Related evidence:
 - https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-delivery-block-analysis/
+- https://dkharlanau.github.io/atlas/sap/sap-partner-determination-failures/
 - https://dkharlanau.github.io/atlas/ai-operations/ai-ml-sidecars-for-sap/
 - https://dkharlanau.github.io/atlas/ai-operations/practical-ai-ml-for-sap-support/
-- https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
 
 ==================================================
 
@@ -8744,6 +8744,144 @@ Related evidence:
 
 ==================================================
 
+PAGE: SAP Sales Output Diagnostics
+URL: https://dkharlanau.github.io/atlas/diagnostics/sap-output-message-control-diagnostics/
+SECTION: diagnostics
+DOMAIN: SAP AMS
+TYPE: diagnostic guide
+SAP AREA: Sales Output Management
+BUSINESS PROCESS: Order to cash
+TAGS: order-to-cash, sap-sd, diagnostics, output-determination
+REVIEWED: 2026-12-12
+----------------------------------------
+Home
+    Knowledge Atlas
+    Diagnostics
+    SAP Sales Output Diagnostics
+
+
+
+    Atlas Diagnostic
+    SAP Sales output diagnostics
+    The sales document can be correct while its output is missing, wrong, or unsent. Find the exact output stage that failed before changing rules or resending anything.
+
+
+
+
+    An order confirmation or invoice has two lives: the business document inside SAP and the output sent to a customer. Creating the document does not prove that the right output type was determined, that the right receiver and channel were selected, that the form rendered, or that transmission completed.
+
+    For C_S4CS preparation, start with the current SAP S/4HANA Cloud Public Edition model. SAP's Sales configuration course uses Output Parameter Determination business rules for sales output. Do not begin a Public Edition question with NACE, NAST, or classic condition records unless the scenario explicitly places you in a classic or Private Edition context.
+
+    Trace one output through five boundaries
+    The useful mental model is business document → output relevance and type → receiver and channel → form/rendering → transmission status. Each boundary proves something different.
+
+
+      Business document: the sales order, delivery, or billing document exists and is in the business state expected by the scenario.
+      Output determination: the relevant output type is selected and any output-relevance conditions are satisfied.
+      Receiver and channel: the intended partner and route, such as email or print, are selected.
+      Form: the appropriate template can render the required business data.
+      Transmission: the output request is processed successfully by the selected channel.
+
+
+    This ordering prevents a common support mistake. If no output is relevant, an email trace is too late in the chain. If the output item is correct but the generated PDF is wrong, changing receiver rules is the wrong layer. If the form is correct and the output request ends in an error, determination may already be healthy.
+
+    Public Edition: determine the parameters separately
+    SAP's current Public Edition Sales course describes separate determination steps for output type, receiver, channel, printer settings, email settings, email recipient, form template, and output relevance. This is more precise than thinking of “output” as one switch.
+
+    It also explains why one symptom can have several causes. A missing order confirmation may mean no output type was selected, output relevance evaluated to false, or a later processing step failed. An email to the wrong person may have the correct output type and channel but the wrong receiver or email-recipient result. Duplicate outputs can be caused by multiple matching rule rows where multiple results are allowed rather than by a duplicate sales order.
+
+    Worked example: the order exists, but no confirmation email arrives
+    In this constructed example, assume a sales order is saved and visible in the document flow. The customer reports that no order confirmation arrived. We should not start by resending email or changing the customer's address.
+
+    First inspect the output result. If ORDER_CONFIRMATION was not selected, stay in output-type determination. If it was selected but the output is not relevant because the document fails a configured status check, resolve that business state first. If the output is relevant and the receiver is correct but the channel is PRINT, investigate channel determination. If EMAIL is selected and the form is produced correctly, only then move to output-processing and transmission evidence.
+
+    Suppose the rule result is EMAIL to the intended receiver, but processing ends in an error. At that point the sales order and most determination logic are already proven. The investigation belongs to output processing, the email settings or template, and the transmission layer. Changing the sales document type would widen the problem without evidence.
+
+    Use symptoms to choose the first boundary
+
+
+        Observed resultFirst boundary to proveDo not assume yet
+
+          No expected output is shownOutput type and output relevanceDo not blame email, print, or EDI infrastructure.
+          Output exists, wrong customer receives itReceiver and email-recipient determinationDo not treat the form template as the root cause.
+          Receiver is right, channel is wrongChannel decision-table resultDo not change partner master data unless it is evidence for the rule.
+          PDF is created but data/layout is wrongForm template and form dataDo not redesign output-type determination.
+          Output item exists with processing errorOutput-item log and selected channelDo not resend repeatedly before the error is understood.
+          Two outputs are producedMultiple rule hits and exclusivityDo not assume duplicate business documents.
+
+
+
+
+    Evidence in SAP S/4HANA Cloud Public Edition
+    The Output Parameter Determination app is the configuration surface for the decision tables used in the Sales course. SAP also provides Manage Output Items as a cross-application overview for output requests and their statuses; current Public Edition documentation describes it as a place to analyze failed output processing and perform follow-up actions. Use the application-specific output view where the business object provides one, then move to the central output evidence when appropriate.
+
+    For an incident, capture the business document, application object, output type, receiver, channel, form template, output relevance result where available, processing status, and exact error. That set of evidence makes it possible to state where the chain first becomes unproven.
+
+    Classic SD and Private Edition are a different branch
+    Classic output determination uses concepts such as condition technique, output types, condition records, partner functions, transmission media, and NAST. SAP's current Private Edition Sales learning content explicitly discusses navigation to NAST output control from Sales Fiori apps. That is useful SD depth, but it is not the default mechanism to memorize for a Public Edition C_S4CS question.
+
+    When supporting a real landscape, identify the application's actual output framework before choosing tools. Do not infer the framework from an old transaction list, a familiar form, or the fact that another application in the same S/4HANA system uses classic output.
+
+    Safe recovery
+    Resending is a business action, not a harmless diagnostic step. Before resending an invoice, order confirmation, or electronic message, confirm whether the original output already left SAP, whether the receiver was correct, and whether duplicate communication has a business or legal consequence. If a determination rule is changed, simulate or test representative cases where the product supports that capability, then verify both the corrected case and a previously working case.
+
+    The incident is ready for the business owner to close when the intended output is determined according to the business requirement, rendered with the correct content, addressed to the intended receiver through the intended channel, and its processing result is observable. A successful internal status is not always proof of final delivery; use channel and recipient evidence where needed. “Document saved” and “email sent again” are weaker proofs.
+
+    Recall
+
+      What is the first question in Public Edition Sales output diagnostics? Whether the expected output type is relevant and determined for the business document — not whether NAST contains a record.
+      Why can the correct output type still reach the wrong person? Output type, receiver, channel, and email recipient are separate determination decisions.
+      Why can two outputs be created from one document? More than one rule can match in determination steps that allow multiple results; exclusivity controls whether processing stops at the first relevant match in supported steps.
+      When is NAST relevant? In a classic/Private Edition or application-specific context that actually uses classic message control. Establish that context first.
+
+
+    Sources and study boundary
+
+      SAP Learning — Configuring Output Management — Public Edition Sales determination steps, rule behavior, output relevance, and Sales examples.
+      SAP Help Portal — Output Item Processing Error — Public Edition error handling linked to Manage Output Items.
+      SAP Learning — Output Management and NAST Navigation in Sales — Private Edition context for NAST navigation.
+      Output Control — draft architecture companion explaining why the output framework must be identified per application.
+      C_S4CS Sales preparation hub — use this diagnostic as the incident companion to the official Public Edition configuration material.
+
+
+    This is not official SAP documentation and not a replacement for system-specific analysis.
+
+
+
+    Article details
+
+      ProcessOrder to cash
+      SAP areaSales Output Management
+
+
+
+
+
+    Related Atlas Pages
+
+      Output Control — framework and architecture explanation.
+      SAP Spool and Print Output Diagnostics — draft for when print processing is the proven failed boundary.
+      SAP Outbound Processing Diagnostics — when output hands off to a broader outbound integration flow.
+      IDoc and AIF Integration Diagnostics — when a proven IDoc/AIF path, rather than Sales output determination itself, is failing.
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP INTEGRATION MATERIAL
+Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.
+Related practice: https://dkharlanau.github.io/atlas/diagnostics/
+Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-outbound-processing-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/idoc-aif-integration-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/
+- https://dkharlanau.github.io/atlas/ai-operations/ai-ml-sidecars-for-sap/
+- https://dkharlanau.github.io/atlas/ai-operations/practical-ai-ml-for-sap-support/
+
+==================================================
+
 PAGE: SAP Physical Inventory Diagnostics
 URL: https://dkharlanau.github.io/atlas/diagnostics/sap-physical-inventory-diagnostics/
 SECTION: diagnostics
@@ -9651,6 +9789,105 @@ Related evidence:
 
 ==================================================
 
+PAGE: SAP Returns Processing Diagnostics
+URL: https://dkharlanau.github.io/atlas/diagnostics/sap-returns-processing-diagnostics/
+SECTION: diagnostics
+DOMAIN: SAP AMS
+TYPE: diagnostic guide
+SAP AREA: Sales complaint processing / customer returns
+BUSINESS PROCESS: Order to cash
+TAGS: returns, sap-sd, reverse-logistics, diagnostics, order-to-cash
+REVIEWED: 2026-12-12
+----------------------------------------
+Home
+    Knowledge Atlas
+    Diagnostics
+    SAP Returns Processing Diagnostics
+
+
+
+    Atlas Diagnostic
+    SAP returns processing diagnostics
+    A failure-specific companion for finding where a customer complaint stopped. Learn the complete returns model on the primary Returns & Claims page; use this route when one concrete case is wrong.
+
+
+
+
+    Start with the complaint type
+    Do not begin with a transaction code. First decide whether the customer needs a financial correction only, a physical return with a simple logistics path, or a physical return where inspection and follow-up decisions matter. In the current SAP S/4HANA Cloud Public Edition Sales Complaint Processing course, Customer Returns Management (BKP) and Lean Customer Returns (BDD) are taught as separate return processes alongside credit/debit memo and invoice-correction paths.
+    For a returns problem involving a missing credit, trace one item from the returns order to the receipt, disposition and expected financial document. The first missing document identifies the team that can investigate.
+    This distinction changes the expected document flow. A financial correction does not require a goods movement. Refund timing depends on the chosen process and its settings. Establish the expected path before deciding that a missing financial document is an error.
+
+    Trace five states, not one "return status"
+
+      Authorization and reference: was the complaint accepted against the correct commercial reference and with the intended return reason or correction path?
+      Physical receipt: if goods are expected back, did the planned return quantity reach the correct logistics state?
+      Inspection and disposition: when the process requires inspection, is there a valid decision about what happens to the returned goods next?
+      Customer compensation: is the intended refund, credit, replacement, or other outcome released and created?
+      Financial completion: if a billing correction exists, has the expected accounting outcome completed rather than merely producing a Sales document?
+
+    The first incorrect state is normally more useful than the last visible error. If receipt is correct but compensation is still blocked, changing warehouse data is unlikely to solve the case.
+
+    Constructed example
+    A customer returns a damaged item. The warehouse has received it, but the customer still has no credit. "Goods received" proves only the physical state. Check the intended complaint process, then the compensation/release state and the billing result. If the process also uses inspection and disposition, verify those decisions separately instead of assuming that receipt automatically authorizes the refund.
+
+    Evidence to capture
+
+      original commercial reference and the selected complaint/returns process;
+      expected outcome: refund, replacement, additional charge, or logistics-only correction;
+      current document flow and the first state that is wrong;
+      quantity and status at receipt when goods move;
+      inspection/follow-up decision when the selected process uses it;
+      compensation or billing status and, where relevant, the accounting result;
+      exact error or block reason before any manual release.
+
+
+    Public Edition boundary
+    This companion deliberately avoids a classic-SD transaction and table checklist. Those details can be useful in Private Edition or older landscapes, but they are a poor default for C_S4CS preparation. For Public Edition study, anchor the process in the current SAP Learning complaint course and use the primary Returns & Claims page for the deeper mechanism and boundary explanations.
+
+    Sources
+
+      SAP Learning: Implementing SAP S/4HANA Cloud Public Edition, Sales Complaint Processing
+      SAP Help: Customer Returns — distinguishes the two solution variants.
+      Primary study page: Customer Returns and Claims Control Plane
+
+
+    This is not official SAP documentation and not a replacement for system-specific analysis.
+
+
+
+    Article details
+
+      Primary study pageCustomer Returns and Claims Control Plane
+      QuestionWhich return state is the first one that differs from the intended business outcome?
+
+
+
+
+
+    Related diagnostics
+
+      Delivery Processing Diagnostics
+      Billing Block Analysis
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP INTEGRATION MATERIAL
+Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.
+Related practice: https://dkharlanau.github.io/atlas/diagnostics/
+Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-delivery-processing-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-billing-block-analysis/
+- https://dkharlanau.github.io/atlas/ai-operations/ai-ml-sidecars-for-sap/
+- https://dkharlanau.github.io/atlas/ai-operations/practical-ai-ml-for-sap-support/
+- https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+
+==================================================
+
 PAGE: SAP RFC Destination Diagnostics
 URL: https://dkharlanau.github.io/atlas/diagnostics/sap-rfc-destination-diagnostics/
 SECTION: diagnostics
@@ -9836,6 +10073,7 @@ Home
 
 
 
+    If the order is complete but its confirmation is missing, follow the sales output diagnostic to separate output determination from transmission.
     Start with the next expected step
     “Blocked order” is a user description, not a diagnosis. Before looking for configuration, define what should happen next. Should the order receive a confirmation, appear in the delivery due list, create a delivery, become billable, or pass a commercial approval?
     This changes the investigation. A delivery block, a credit decision, missing mandatory data, a rejected item, and a custom workflow can all stop progress, but they are different controls with different owners.
@@ -9930,11 +10168,11 @@ RELATED SAP INTEGRATION MATERIAL
 Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.
 Related practice: https://dkharlanau.github.io/atlas/diagnostics/
 Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-output-message-control-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-delivery-block-analysis/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-billing-block-analysis/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-credit-management-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-incompletion-procedure-diagnostics/
-- https://dkharlanau.github.io/atlas/concepts/order-to-cash/
 
 ==================================================
 
@@ -12097,4 +12335,89 @@ Home
 
 ==================================================
 
-END OF MANIFEST — 115 verified pages included
+PAGE: SAP Partner Determination in Sales
+URL: https://dkharlanau.github.io/atlas/sap/sap-partner-determination-failures/
+SECTION: sap
+DOMAIN: SAP operations
+TYPE: SAP concept
+SAP AREA: SD partner determination
+BUSINESS PROCESS: Order to cash
+TAGS: order-to-cash, sap-sd, master-data, diagnostics
+REVIEWED: 2026-12-12
+----------------------------------------
+HomeKnowledge AtlasSAPPartner Determination in Sales
+
+Knowledge Atlas
+SAP partner determination in Sales
+Sold-to, ship-to, bill-to, and payer are document roles. Partner determination decides which roles are required and where their partners come from.
+
+This guide concerns partner determination in SAP Sales. Procedure assignment, available apps and redetermination behavior depend on the document, deployment, release and configuration. A partner role or BP record existing alone is not proof of the value used on a specific order.
+
+A partner function is a role in the transaction
+One customer can play several roles in a sales process, or several business partners can divide those roles between them. The party that orders the goods can be different from the party that receives them, receives the invoice, or pays it. SAP represents those responsibilities through partner functions such as sold-to, ship-to, bill-to, and payer.
+
+This distinction is more than naming. The ship-to partner can influence delivery address and logistics data; the payer matters for payment-related processing; the bill-to party is relevant to invoicing. A missing or unexpected partner can therefore surface later as a delivery, billing, output, pricing, or credit-processing problem even though the original cause is partner data.
+
+The procedure defines which roles belong in the document
+A partner determination procedure groups the partner functions that are relevant for a business object. In Sales, procedures can be assigned to contexts such as customer master records, sales document types, billing documents, or item categories. The procedure can define whether a partner function is mandatory and whether users are allowed to change it in the document.
+
+So when a partner is missing, we separate two questions. First: should this partner function exist in this document at all? That is a procedure/configuration question. Second: if the function belongs here, which partner should fill it? That is usually a master-data and determination question.
+
+Customer master data supplies the normal relationship
+SAP documentation describes partner relationships as being maintained in customer master data and then proposed into sales documents. In the common case, the sold-to party has the related ship-to, bill-to, and payer partners maintained for the relevant sales context. In the documented common pattern, those relationships can be proposed into the document according to partner determination. Other configured sources can also be used, so trace the actual determination sequence.
+
+The document can then have its own partner state. Depending on configuration, a user may change a proposed partner, and partners can also exist at item level. This is why checking only today's master data does not always explain an old sales order: the document contains the partner data that was determined or changed in its own processing history.
+
+Do not confuse SD partner functions with every BP relationship
+In S/4HANA, Business Partner is the central master-data object, but a generic BP relationship is not automatically the same thing as an SD partner function in a sales document. The Sales process still needs the relevant customer/sales-area data and partner-determination setup. A BP can exist and still fail to appear as the expected ship-to or payer if the Sales-specific partner data does not support that role.
+
+This distinction is especially useful in replication and migration issues. “The BP exists” proves identity, not that the full Sales relationship needed by the document was maintained correctly.
+
+Read a failure from the role backwards
+When a sales document contains the wrong partner, we begin with the affected function: ship-to, payer, bill-to, or another role. Then we check whether that function is expected in the document procedure, whether the intended partner is valid for that role and sales context, and whether the document inherited, copied, or manually changed the value.
+
+A good explanation sounds like this: “The order requires a ship-to partner, but the sold-to customer did not provide the expected ship-to relationship for this sales area,” or “The correct payer exists in master data, but the document already contains a manually changed payer.” That tells us which layer owns the correction.
+
+Illustrative trace: unexpected ship-to
+In this synthetic example, an order in sales area A contains ship-to S2, but the requester expected S1. Record the order/item, partner function, sales area and document history; check whether the value is at header or item level. Compare the active procedure and source sequence with the applicable customer master data and any reference document. If the document value was changed, establish by whom and under which permitted process. A current master-data value alone cannot establish what was determined when the order was created.
+Ask the Sales and master-data owners to decide whether the document, source data or configuration is wrong. Retest the relevant path in an appropriate environment; do not change a partner merely to remove a subsequent delivery error.
+
+Sources
+
+  SAP Learning: partner functions and determination — example sources and determination sequence in S/4HANA Sales.
+  SAP Help: partner control in master records and documents — Public Edition procedure assignment and partner source.
+  SAP Help: Partner Determination in Sales and Distribution
+  SAP Help: Partner Determination Procedure
+  SAP Help: Partner Functions
+
+
+    Article details
+    DomainSAP operationsTypeSAP conceptReviewed2026-12-12
+
+
+
+Related pages
+Order to Cash
+Sales Order Block Diagnosis
+SAP BP Relationship Diagnostics
+SAP Customer Master Replication Diagnostics
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP INTEGRATION MATERIAL
+Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.
+Related practice: https://dkharlanau.github.io/atlas/diagnostics/
+Related evidence:
+- https://dkharlanau.github.io/atlas/concepts/order-to-cash/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-customer-master-replication-diagnostics/
+- https://dkharlanau.github.io/atlas/ai-operations/ai-ml-sidecars-for-sap/
+- https://dkharlanau.github.io/atlas/ai-operations/practical-ai-ml-for-sap-support/
+
+==================================================
+
+END OF MANIFEST — 118 verified pages included

@@ -180,11 +180,25 @@
           "url_path": "/atlas/diagnostics/sap-outbound-processing-diagnostics/"
         },
         {
+          "title": "SAP Sales Output Diagnostics",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-output-message-control-diagnostics/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-output-message-control-diagnostics/"
+        },
+        {
           "title": "SAP qRFC and tRFC Troubleshooting: SMQ1, SMQ2 and SM58",
           "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-qrfc-trfc-diagnostics/",
           "content_type": "atlas",
           "verification_status": "reviewed",
           "url_path": "/atlas/diagnostics/sap-qrfc-trfc-diagnostics/"
+        },
+        {
+          "title": "SAP Returns Processing Diagnostics",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-returns-processing-diagnostics/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-returns-processing-diagnostics/"
         },
         {
           "title": "SAP RFC Destination Diagnostics",
@@ -213,6 +227,13 @@
           "content_type": "atlas",
           "verification_status": "reviewed",
           "url_path": "/atlas/maps/procure-to-pay-map/"
+        },
+        {
+          "title": "SAP Partner Determination in Sales",
+          "canonical_url": "https://dkharlanau.github.io/atlas/sap/sap-partner-determination-failures/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/sap/sap-partner-determination-failures/"
         },
         {
           "title": "Who owns an SAP integration platform?",

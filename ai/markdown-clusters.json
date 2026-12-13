@@ -7,13 +7,13 @@
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
     "markdown_pages": 1081,
-    "indexable_pages": 610,
-    "reviewed_retrieval_pages": 396,
+    "indexable_pages": 613,
+    "reviewed_retrieval_pages": 399,
     "routing_pages": 7,
-    "ready_pages": 603,
+    "ready_pages": 606,
     "needs_metadata": 1,
     "needs_depth": 6,
-    "deferred_pages": 471
+    "deferred_pages": 468
   },
   "clusters": [
     {
@@ -57,9 +57,9 @@
       "id": "sap-ams",
       "label": "SAP AMS and operations",
       "page_count": 203,
-      "indexable_count": 160,
-      "retrieval_count": 104,
-      "ready_count": 160,
+      "indexable_count": 162,
+      "retrieval_count": 106,
+      "ready_count": 162,
       "urls": [
         "https://dkharlanau.github.io/blog/15-sap-ams-tasks-that-should-be-automated-and-10-that-should-not/",
         "https://dkharlanau.github.io/blog/clean-core-does-not-mean-zero-complexity-in-sap-operations/",
@@ -540,9 +540,9 @@
       "id": "sap-master-data",
       "label": "SAP master data and governance",
       "page_count": 129,
-      "indexable_count": 70,
-      "retrieval_count": 54,
-      "ready_count": 68,
+      "indexable_count": 71,
+      "retrieval_count": 55,
+      "ready_count": 69,
       "urls": [
         "https://dkharlanau.github.io/blog/how-to-automate-sap-master-data-exception-handling-without-automating/",
         "https://dkharlanau.github.io/blog/how-to-build-ai-workflows-around-sap-without-creating-a-second/",
@@ -677,9 +677,9 @@
       "id": "sap-process-operations",
       "label": "SAP process and logistics operations",
       "page_count": 144,
-      "indexable_count": 70,
-      "retrieval_count": 60,
-      "ready_count": 66,
+      "indexable_count": 73,
+      "retrieval_count": 63,
+      "ready_count": 69,
       "urls": [
         "https://dkharlanau.github.io/blog/how-to-reduce-logistics-costs-in-sap-without-moving-the-problem/",
         "https://dkharlanau.github.io/blog/how-to-reduce-transportation-costs-without-destroying-delivery/",
@@ -989,9 +989,9 @@
       "id": "atlas",
       "label": "Knowledge Atlas",
       "page_count": 307,
-      "indexable_count": 126,
-      "retrieval_count": 126,
-      "ready_count": 126,
+      "indexable_count": 129,
+      "retrieval_count": 129,
+      "ready_count": 129,
       "urls": [
         "https://dkharlanau.github.io/atlas/ai-operations/ai-agent-for-sap-support/",
         "https://dkharlanau.github.io/atlas/ai-operations/ai-ml-sidecars-for-sap/",
@@ -12497,6 +12497,7 @@
         "billing"
       ],
       "related_urls": [
+        "/atlas/diagnostics/sap-returns-processing-diagnostics/",
         "/atlas/diagnostics/sap-sales-order-block-diagnosis/",
         "/atlas/diagnostics/sap-invoice-split-analysis/",
         "/atlas/concepts/order-to-cash/"
@@ -15149,22 +15150,21 @@
         "output-determination"
       ],
       "related_urls": [
-        "/atlas/sap/output-control/",
-        "/atlas/diagnostics/sap-spool-output-diagnostics/",
         "/atlas/diagnostics/sap-outbound-processing-diagnostics/",
-        "/labs/assessment/sales-certification/"
+        "/atlas/diagnostics/idoc-aif-integration-diagnostics/",
+        "/atlas/diagnostics/sap-sales-order-block-diagnosis/"
       ],
       "permalink": "/atlas/diagnostics/sap-output-message-control-diagnostics/",
-      "status": "needs_verification",
-      "verified": false,
-      "sitemap": false,
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
       "readiness": {
         "title_present": true,
         "description_present": true,
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 9404,
+        "body_characters": 9575,
         "heading_count": 10,
         "headings": [
           "Trace one output through five boundaries",
@@ -15179,10 +15179,10 @@
           "Related Atlas Pages"
         ],
         "internal_link_count": 8,
-        "decision": "deferred",
-        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
-        "indexable": false,
-        "reviewed_retrieval_eligible": false,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
         "routing_eligible": false
       }
     },
@@ -16147,36 +16147,35 @@
         "order-to-cash"
       ],
       "related_urls": [
-        "/labs/enterprise-context/sales-processes/control-plane/returns-claims/",
         "/atlas/diagnostics/sap-delivery-processing-diagnostics/",
         "/atlas/diagnostics/sap-billing-block-analysis/"
       ],
       "permalink": "/atlas/diagnostics/sap-returns-processing-diagnostics/",
-      "status": "needs_verification",
-      "verified": false,
-      "sitemap": false,
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
       "readiness": {
         "title_present": true,
         "description_present": true,
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 4281,
+        "body_characters": 4361,
         "heading_count": 7,
         "headings": [
           "Start with the complaint type",
           "Trace five states, not one \"return status\"",
-          "Changed-case example",
+          "Constructed example",
           "Evidence to capture",
           "Public Edition boundary",
           "Sources",
           "Related diagnostics"
         ],
         "internal_link_count": 6,
-        "decision": "deferred",
-        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
-        "indexable": false,
-        "reviewed_retrieval_eligible": false,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
         "routing_eligible": false
       }
     },
@@ -16302,6 +16301,7 @@
         "diagnostics"
       ],
       "related_urls": [
+        "/atlas/diagnostics/sap-output-message-control-diagnostics/",
         "/atlas/diagnostics/sap-delivery-block-analysis/",
         "/atlas/diagnostics/sap-billing-block-analysis/",
         "/atlas/diagnostics/sap-credit-management-diagnostics/",
@@ -16321,7 +16321,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6384,
+        "body_characters": 6533,
         "heading_count": 10,
         "headings": [
           "Start with the next expected step",
@@ -16335,7 +16335,7 @@
           "Where to continue",
           "Related Atlas Pages"
         ],
-        "internal_link_count": 10,
+        "internal_link_count": 11,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -23426,30 +23426,31 @@
         "/atlas/diagnostics/sap-customer-master-replication-diagnostics/"
       ],
       "permalink": "/atlas/sap/sap-partner-determination-failures/",
-      "status": "needs_verification",
-      "verified": false,
-      "sitemap": false,
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
       "readiness": {
         "title_present": true,
         "description_present": true,
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 4317,
-        "heading_count": 6,
+        "body_characters": 5723,
+        "heading_count": 7,
         "headings": [
           "A partner function is a role in the transaction",
           "The procedure defines which roles belong in the document",
           "Customer master data supplies the normal relationship",
           "Do not confuse SD partner functions with every BP relationship",
           "Read a failure from the role backwards",
+          "Illustrative trace: unexpected ship-to",
           "Sources"
         ],
         "internal_link_count": 6,
-        "decision": "deferred",
-        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
-        "indexable": false,
-        "reviewed_retrieval_eligible": false,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
         "routing_eligible": false
       }
     },

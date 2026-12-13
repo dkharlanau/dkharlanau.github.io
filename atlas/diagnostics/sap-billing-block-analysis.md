@@ -23,6 +23,7 @@ tags:
   - diagnostics
   - billing
 related:
+  - /atlas/diagnostics/sap-returns-processing-diagnostics/
   - /atlas/diagnostics/sap-sales-order-block-diagnosis/
   - /atlas/diagnostics/sap-invoice-split-analysis/
   - /atlas/concepts/order-to-cash/

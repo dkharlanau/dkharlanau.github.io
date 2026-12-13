@@ -26,6 +26,7 @@ tags:
   - sap-sd
   - diagnostics
 related:
+  - /atlas/diagnostics/sap-output-message-control-diagnostics/
   - /atlas/diagnostics/sap-delivery-block-analysis/
   - /atlas/diagnostics/sap-billing-block-analysis/
   - /atlas/diagnostics/sap-credit-management-diagnostics/
@@ -55,6 +56,7 @@ sitemap: true
   </header>
 
   <div class="note-body">
+    <p>If the order is complete but its confirmation is missing, follow the <a href="/atlas/diagnostics/sap-output-message-control-diagnostics/">sales output diagnostic</a> to separate output determination from transmission.</p>
     <h2>Start with the next expected step</h2>
     <p>“Blocked order” is a user description, not a diagnosis. Before looking for configuration, define what should happen next. Should the order receive a confirmation, appear in the delivery due list, create a delivery, become billable, or pass a commercial approval?</p>
     <p>This changes the investigation. A delivery block, a credit decision, missing mandatory data, a rejected item, and a custom workflow can all stop progress, but they are different controls with different owners.</p>
