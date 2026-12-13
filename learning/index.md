@@ -17,13 +17,22 @@ hide_global_cta: true
   <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Learn</li></ol></nav>
   <header class="learn-intro">
     <h1>Learn by doing</h1>
-    <p>Pick a question, try it on an example, then compare your reasoning with the worked answer. Start with AI engineering, or follow a logistics or data problem through SAP.</p>
+    <p>Pick a problem and make a decision before you read the worked answer. Change one condition and see if your reasoning still holds.</p>
   </header>
+
+  <section class="learn-section" aria-labelledby="learning-start-title">
+    <h2 id="learning-start-title">What do you want to practise?</h2>
+    <ul class="learn-routes">
+      <li><a href="/labs/solution-architecture-bytes/"><strong>Solve one case in Solution Architecture Bytes</strong><span>A warehouse scanner lost its reply. Decide what you would check before retrying the goods receipt.</span></a></li>
+      <li><a href="/skill-hub/sap-architecture-course/"><strong>Work through the SAP Architect Field Course</strong><span>Two orders compete for one credit limit. Follow the same case from the business rule to the release decision.</span></a></li>
+      <li><a href="/labs/ai-ready/practice/"><strong>Run an AI Engineering experiment</strong><span>Run a small Python project, change one constraint, and compare the results before you add complexity.</span></a></li>
+    </ul>
+  </section>
 
   <section class="learn-course" aria-labelledby="learning-course-title">
     <div>
       <p class="learn-meta">22 lessons · Python lab</p>
-      <h2 id="learning-course-title">AI Engineering course</h2>
+      <h2 id="learning-course-title">AI Engineering video lessons</h2>
       <p>Follow an agent from tool selection and retrieval to evaluation. Then test its answers against five SAP support cases.</p>
     </div>
     <div class="learn-course__actions">
