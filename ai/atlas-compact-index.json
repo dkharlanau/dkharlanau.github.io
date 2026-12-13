@@ -3525,7 +3525,7 @@
           "/atlas/concepts/data-federation/",
           "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
           "/atlas/sap/development-patterns/anti-corruption-layer/",
-          "/atlas/sap/development-patterns/delta-aware-merge/"
+          "/atlas/sap/development-patterns/cap-event-handler/"
         ],
         "cta_variant": "architecture-review",
         "cta_heading": "Related SAP architecture material",
@@ -4637,8 +4637,8 @@
           "/atlas/concepts/sap-transformation-recovery-framework/",
           "/atlas/concepts/data-mesh-for-sap-landscapes/",
           "/atlas/sap/development-patterns/anti-corruption-layer/",
-          "/atlas/sap/development-patterns/delta-aware-merge/",
-          "/atlas/sap/development-patterns/idempotent-consumer/"
+          "/atlas/sap/development-patterns/cap-event-handler/",
+          "/atlas/sap/development-patterns/cap-service-facade/"
         ],
         "cta_variant": "architecture-review",
         "cta_heading": "Related SAP architecture material",

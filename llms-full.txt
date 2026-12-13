@@ -2817,7 +2817,7 @@ Related evidence:
 - https://dkharlanau.github.io/atlas/concepts/data-federation/
 - https://dkharlanau.github.io/atlas/concepts/sap-extension-retain-rebuild-retire-framework/
 - https://dkharlanau.github.io/atlas/sap/development-patterns/anti-corruption-layer/
-- https://dkharlanau.github.io/atlas/sap/development-patterns/delta-aware-merge/
+- https://dkharlanau.github.io/atlas/sap/development-patterns/cap-event-handler/
 
 ==================================================
 
@@ -3804,8 +3804,8 @@ Related evidence:
 - https://dkharlanau.github.io/atlas/concepts/sap-transformation-recovery-framework/
 - https://dkharlanau.github.io/atlas/concepts/data-mesh-for-sap-landscapes/
 - https://dkharlanau.github.io/atlas/sap/development-patterns/anti-corruption-layer/
-- https://dkharlanau.github.io/atlas/sap/development-patterns/delta-aware-merge/
-- https://dkharlanau.github.io/atlas/sap/development-patterns/idempotent-consumer/
+- https://dkharlanau.github.io/atlas/sap/development-patterns/cap-event-handler/
+- https://dkharlanau.github.io/atlas/sap/development-patterns/cap-service-facade/
 
 ==================================================
 

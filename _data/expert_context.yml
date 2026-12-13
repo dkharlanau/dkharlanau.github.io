@@ -617,7 +617,7 @@ entries:
     - /atlas/concepts/data-federation/
     - /atlas/concepts/sap-extension-retain-rebuild-retire-framework/
     - /atlas/sap/development-patterns/anti-corruption-layer/
-    - /atlas/sap/development-patterns/delta-aware-merge/
+    - /atlas/sap/development-patterns/cap-event-handler/
     cta_variant: architecture-review
     cta_heading: Related SAP architecture material
     cta_copy: Related personal-lab material covers architecture boundaries, decision
@@ -731,8 +731,8 @@ entries:
     - /atlas/concepts/sap-transformation-recovery-framework/
     - /atlas/concepts/data-mesh-for-sap-landscapes/
     - /atlas/sap/development-patterns/anti-corruption-layer/
-    - /atlas/sap/development-patterns/delta-aware-merge/
-    - /atlas/sap/development-patterns/idempotent-consumer/
+    - /atlas/sap/development-patterns/cap-event-handler/
+    - /atlas/sap/development-patterns/cap-service-facade/
     cta_variant: architecture-review
     cta_heading: Related SAP architecture material
     cta_copy: Related personal-lab material covers architecture boundaries, decision
@@ -2486,6 +2486,29 @@ entries:
     cta_copy: Related personal-lab material covers integration ownership, incident
       diagnostics, monitoring, recovery, and verification.
     placement: layout
+  /atlas/sap/development-patterns/adapter/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /atlas/diagnostics/
+    evidence_urls:
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
+    - /atlas/concepts/cdc-change-data-capture/
+    cta_variant: integration-monitoring
+    cta_heading: Related SAP integration material
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
   /atlas/sap/development-patterns/anti-corruption-layer/:
     enabled: true
     domain: sap-architecture
@@ -2501,9 +2524,101 @@ entries:
     evidence_urls:
     - /atlas/concepts/data-mesh-for-sap-landscapes/
     - /atlas/concepts/sap-extension-retain-rebuild-retire-framework/
-    - /atlas/sap/development-patterns/delta-aware-merge/
-    - /atlas/sap/development-patterns/idempotent-consumer/
-    - /atlas/sap/development-patterns/retry-and-dead-letter/
+    - /atlas/sap/development-patterns/cap-event-handler/
+    - /atlas/sap/development-patterns/cap-service-facade/
+    - /atlas/sap/development-patterns/decision-table/
+    cta_variant: architecture-review
+    cta_heading: Related SAP architecture material
+    cta_copy: Related personal-lab material covers architecture boundaries, decision
+      trade-offs, clean-core choices, and transformation practice.
+    placement: layout
+  /atlas/sap/development-patterns/cap-event-handler/:
+    enabled: true
+    domain: sap-architecture
+    expertise:
+    - SAP architecture
+    - integration boundaries
+    - extension and transformation decisions
+    problems:
+    - fragmented architecture ownership
+    - high change cost
+    - unclear modernization boundaries
+    service_url: /labs/enterprise-context/integrations/
+    evidence_urls:
+    - /atlas/concepts/data-mesh-for-sap-landscapes/
+    - /atlas/concepts/sap-extension-retain-rebuild-retire-framework/
+    - /atlas/sap/development-patterns/anti-corruption-layer/
+    - /atlas/sap/development-patterns/cap-service-facade/
+    - /atlas/sap/development-patterns/decision-table/
+    cta_variant: architecture-review
+    cta_heading: Related SAP architecture material
+    cta_copy: Related personal-lab material covers architecture boundaries, decision
+      trade-offs, clean-core choices, and transformation practice.
+    placement: layout
+  /atlas/sap/development-patterns/cap-service-facade/:
+    enabled: true
+    domain: sap-architecture
+    expertise:
+    - SAP architecture
+    - integration boundaries
+    - extension and transformation decisions
+    problems:
+    - fragmented architecture ownership
+    - high change cost
+    - unclear modernization boundaries
+    service_url: /labs/enterprise-context/integrations/
+    evidence_urls:
+    - /atlas/concepts/data-mesh-for-sap-landscapes/
+    - /atlas/concepts/sap-extension-retain-rebuild-retire-framework/
+    - /atlas/sap/development-patterns/anti-corruption-layer/
+    - /atlas/sap/development-patterns/cap-event-handler/
+    - /atlas/sap/development-patterns/decision-table/
+    cta_variant: architecture-review
+    cta_heading: Related SAP architecture material
+    cta_copy: Related personal-lab material covers architecture boundaries, decision
+      trade-offs, clean-core choices, and transformation practice.
+    placement: layout
+  /atlas/sap/development-patterns/decision-table/:
+    enabled: true
+    domain: sap-architecture
+    expertise:
+    - SAP architecture
+    - integration boundaries
+    - extension and transformation decisions
+    problems:
+    - fragmented architecture ownership
+    - high change cost
+    - unclear modernization boundaries
+    service_url: /labs/enterprise-context/integrations/
+    evidence_urls:
+    - /atlas/concepts/data-mesh-for-sap-landscapes/
+    - /atlas/concepts/sap-extension-retain-rebuild-retire-framework/
+    - /atlas/sap/development-patterns/anti-corruption-layer/
+    - /atlas/sap/development-patterns/cap-event-handler/
+    - /atlas/sap/development-patterns/cap-service-facade/
+    cta_variant: architecture-review
+    cta_heading: Related SAP architecture material
+    cta_copy: Related personal-lab material covers architecture boundaries, decision
+      trade-offs, clean-core choices, and transformation practice.
+    placement: layout
+  /atlas/sap/development-patterns/decorator/:
+    enabled: true
+    domain: sap-architecture
+    expertise:
+    - SAP architecture
+    - integration boundaries
+    - extension and transformation decisions
+    problems:
+    - fragmented architecture ownership
+    - high change cost
+    - unclear modernization boundaries
+    service_url: /labs/enterprise-context/integrations/
+    evidence_urls:
+    - /atlas/concepts/data-mesh-for-sap-landscapes/
+    - /atlas/concepts/sap-extension-retain-rebuild-retire-framework/
+    - /atlas/sap/development-patterns/anti-corruption-layer/
+    - /atlas/sap/development-patterns/cap-event-handler/
+    - /atlas/sap/development-patterns/cap-service-facade/
     cta_variant: architecture-review
     cta_heading: Related SAP architecture material
     cta_copy: Related personal-lab material covers architecture boundaries, decision
@@ -2525,8 +2640,54 @@ entries:
     - /atlas/concepts/data-mesh-for-sap-landscapes/
     - /atlas/concepts/sap-extension-retain-rebuild-retire-framework/
     - /atlas/sap/development-patterns/anti-corruption-layer/
-    - /atlas/sap/development-patterns/idempotent-consumer/
-    - /atlas/sap/development-patterns/retry-and-dead-letter/
+    - /atlas/sap/development-patterns/cap-event-handler/
+    - /atlas/sap/development-patterns/cap-service-facade/
+    cta_variant: architecture-review
+    cta_heading: Related SAP architecture material
+    cta_copy: Related personal-lab material covers architecture boundaries, decision
+      trade-offs, clean-core choices, and transformation practice.
+    placement: layout
+  /atlas/sap/development-patterns/design-review/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /atlas/diagnostics/
+    evidence_urls:
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
+    - /atlas/concepts/cdc-change-data-capture/
+    cta_variant: integration-monitoring
+    cta_heading: Related SAP integration material
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
+  /atlas/sap/development-patterns/factory-method/:
+    enabled: true
+    domain: sap-architecture
+    expertise:
+    - SAP architecture
+    - integration boundaries
+    - extension and transformation decisions
+    problems:
+    - fragmented architecture ownership
+    - high change cost
+    - unclear modernization boundaries
+    service_url: /labs/enterprise-context/integrations/
+    evidence_urls:
+    - /atlas/concepts/data-mesh-for-sap-landscapes/
+    - /atlas/concepts/sap-extension-retain-rebuild-retire-framework/
+    - /atlas/sap/development-patterns/anti-corruption-layer/
+    - /atlas/sap/development-patterns/cap-event-handler/
+    - /atlas/sap/development-patterns/cap-service-facade/
     cta_variant: architecture-review
     cta_heading: Related SAP architecture material
     cta_copy: Related personal-lab material covers architecture boundaries, decision
@@ -2548,12 +2709,81 @@ entries:
     - /atlas/concepts/data-mesh-for-sap-landscapes/
     - /atlas/concepts/sap-extension-retain-rebuild-retire-framework/
     - /atlas/sap/development-patterns/anti-corruption-layer/
-    - /atlas/sap/development-patterns/delta-aware-merge/
-    - /atlas/sap/development-patterns/retry-and-dead-letter/
+    - /atlas/sap/development-patterns/cap-event-handler/
+    - /atlas/sap/development-patterns/cap-service-facade/
     cta_variant: architecture-review
     cta_heading: Related SAP architecture material
     cta_copy: Related personal-lab material covers architecture boundaries, decision
       trade-offs, clean-core choices, and transformation practice.
+    placement: layout
+  /atlas/sap/development-patterns/managed-rap-business-object/:
+    enabled: true
+    domain: sap-architecture
+    expertise:
+    - SAP architecture
+    - integration boundaries
+    - extension and transformation decisions
+    problems:
+    - fragmented architecture ownership
+    - high change cost
+    - unclear modernization boundaries
+    service_url: /labs/enterprise-context/integrations/
+    evidence_urls:
+    - /atlas/concepts/data-mesh-for-sap-landscapes/
+    - /atlas/concepts/sap-extension-retain-rebuild-retire-framework/
+    - /atlas/sap/development-patterns/anti-corruption-layer/
+    - /atlas/sap/development-patterns/cap-event-handler/
+    - /atlas/sap/development-patterns/cap-service-facade/
+    cta_variant: architecture-review
+    cta_heading: Related SAP architecture material
+    cta_copy: Related personal-lab material covers architecture boundaries, decision
+      trade-offs, clean-core choices, and transformation practice.
+    placement: layout
+  /atlas/sap/development-patterns/released-api-boundary/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /atlas/diagnostics/
+    evidence_urls:
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
+    - /atlas/concepts/cdc-change-data-capture/
+    cta_variant: integration-monitoring
+    cta_heading: Related SAP integration material
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
+  /atlas/sap/development-patterns/repository-and-dependency-injection/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /atlas/diagnostics/
+    evidence_urls:
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
+    - /atlas/concepts/cdc-change-data-capture/
+    cta_variant: integration-monitoring
+    cta_heading: Related SAP integration material
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
     placement: layout
   /atlas/sap/development-patterns/retry-and-dead-letter/:
     enabled: true
@@ -2571,8 +2801,123 @@ entries:
     - /atlas/concepts/data-mesh-for-sap-landscapes/
     - /atlas/concepts/sap-extension-retain-rebuild-retire-framework/
     - /atlas/sap/development-patterns/anti-corruption-layer/
-    - /atlas/sap/development-patterns/delta-aware-merge/
-    - /atlas/sap/development-patterns/idempotent-consumer/
+    - /atlas/sap/development-patterns/cap-event-handler/
+    - /atlas/sap/development-patterns/cap-service-facade/
+    cta_variant: architecture-review
+    cta_heading: Related SAP architecture material
+    cta_copy: Related personal-lab material covers architecture boundaries, decision
+      trade-offs, clean-core choices, and transformation practice.
+    placement: layout
+  /atlas/sap/development-patterns/specification/:
+    enabled: true
+    domain: sap-architecture
+    expertise:
+    - SAP architecture
+    - integration boundaries
+    - extension and transformation decisions
+    problems:
+    - fragmented architecture ownership
+    - high change cost
+    - unclear modernization boundaries
+    service_url: /labs/enterprise-context/integrations/
+    evidence_urls:
+    - /atlas/concepts/data-mesh-for-sap-landscapes/
+    - /atlas/concepts/sap-extension-retain-rebuild-retire-framework/
+    - /atlas/sap/development-patterns/anti-corruption-layer/
+    - /atlas/sap/development-patterns/cap-event-handler/
+    - /atlas/sap/development-patterns/cap-service-facade/
+    cta_variant: architecture-review
+    cta_heading: Related SAP architecture material
+    cta_copy: Related personal-lab material covers architecture boundaries, decision
+      trade-offs, clean-core choices, and transformation practice.
+    placement: layout
+  /atlas/sap/development-patterns/strategy-policy/:
+    enabled: true
+    domain: sap-integration
+    expertise:
+    - SAP integration diagnostics
+    - AIF and IDoc monitoring
+    - interface ownership
+    problems:
+    - recurring interface failures
+    - unclear incident ownership
+    - insufficient operational visibility
+    service_url: /atlas/diagnostics/
+    evidence_urls:
+    - /atlas/ai-operations/ai-ml-sidecars-for-sap/
+    - /atlas/ai-operations/practical-ai-ml-for-sap-support/
+    - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+    - /atlas/ai-tools/mcp-for-development-workflows/
+    - /atlas/concepts/cdc-change-data-capture/
+    cta_variant: integration-monitoring
+    cta_heading: Related SAP integration material
+    cta_copy: Related personal-lab material covers integration ownership, incident
+      diagnostics, monitoring, recovery, and verification.
+    placement: layout
+  /atlas/sap/development-patterns/test-data-builder/:
+    enabled: true
+    domain: sap-architecture
+    expertise:
+    - SAP architecture
+    - integration boundaries
+    - extension and transformation decisions
+    problems:
+    - fragmented architecture ownership
+    - high change cost
+    - unclear modernization boundaries
+    service_url: /labs/enterprise-context/integrations/
+    evidence_urls:
+    - /atlas/concepts/data-mesh-for-sap-landscapes/
+    - /atlas/concepts/sap-extension-retain-rebuild-retire-framework/
+    - /atlas/sap/development-patterns/anti-corruption-layer/
+    - /atlas/sap/development-patterns/cap-event-handler/
+    - /atlas/sap/development-patterns/cap-service-facade/
+    cta_variant: architecture-review
+    cta_heading: Related SAP architecture material
+    cta_copy: Related personal-lab material covers architecture boundaries, decision
+      trade-offs, clean-core choices, and transformation practice.
+    placement: layout
+  /atlas/sap/development-patterns/thin-entry-point/:
+    enabled: true
+    domain: sap-architecture
+    expertise:
+    - SAP architecture
+    - integration boundaries
+    - extension and transformation decisions
+    problems:
+    - fragmented architecture ownership
+    - high change cost
+    - unclear modernization boundaries
+    service_url: /labs/enterprise-context/integrations/
+    evidence_urls:
+    - /atlas/concepts/data-mesh-for-sap-landscapes/
+    - /atlas/concepts/sap-extension-retain-rebuild-retire-framework/
+    - /atlas/sap/development-patterns/anti-corruption-layer/
+    - /atlas/sap/development-patterns/cap-event-handler/
+    - /atlas/sap/development-patterns/cap-service-facade/
+    cta_variant: architecture-review
+    cta_heading: Related SAP architecture material
+    cta_copy: Related personal-lab material covers architecture boundaries, decision
+      trade-offs, clean-core choices, and transformation practice.
+    placement: layout
+  /atlas/sap/development-patterns/thin-rap-handler/:
+    enabled: true
+    domain: sap-architecture
+    expertise:
+    - SAP architecture
+    - integration boundaries
+    - extension and transformation decisions
+    problems:
+    - fragmented architecture ownership
+    - high change cost
+    - unclear modernization boundaries
+    service_url: /labs/enterprise-context/integrations/
+    evidence_urls:
+    - /atlas/concepts/data-mesh-for-sap-landscapes/
+    - /atlas/concepts/sap-extension-retain-rebuild-retire-framework/
+    - /atlas/sap/development-patterns/anti-corruption-layer/
+    - /atlas/sap/development-patterns/cap-event-handler/
+    - /atlas/sap/development-patterns/cap-service-facade/
     cta_variant: architecture-review
     cta_heading: Related SAP architecture material
     cta_copy: Related personal-lab material covers architecture boundaries, decision
@@ -2594,8 +2939,54 @@ entries:
     - /atlas/concepts/data-mesh-for-sap-landscapes/
     - /atlas/concepts/sap-extension-retain-rebuild-retire-framework/
     - /atlas/sap/development-patterns/anti-corruption-layer/
-    - /atlas/sap/development-patterns/delta-aware-merge/
-    - /atlas/sap/development-patterns/idempotent-consumer/
+    - /atlas/sap/development-patterns/cap-event-handler/
+    - /atlas/sap/development-patterns/cap-service-facade/
+    cta_variant: architecture-review
+    cta_heading: Related SAP architecture material
+    cta_copy: Related personal-lab material covers architecture boundaries, decision
+      trade-offs, clean-core choices, and transformation practice.
+    placement: layout
+  /atlas/sap/development-patterns/unit-of-work/:
+    enabled: true
+    domain: sap-architecture
+    expertise:
+    - SAP architecture
+    - integration boundaries
+    - extension and transformation decisions
+    problems:
+    - fragmented architecture ownership
+    - high change cost
+    - unclear modernization boundaries
+    service_url: /labs/enterprise-context/integrations/
+    evidence_urls:
+    - /atlas/concepts/data-mesh-for-sap-landscapes/
+    - /atlas/concepts/sap-extension-retain-rebuild-retire-framework/
+    - /atlas/sap/development-patterns/anti-corruption-layer/
+    - /atlas/sap/development-patterns/cap-event-handler/
+    - /atlas/sap/development-patterns/cap-service-facade/
+    cta_variant: architecture-review
+    cta_heading: Related SAP architecture material
+    cta_copy: Related personal-lab material covers architecture boundaries, decision
+      trade-offs, clean-core choices, and transformation practice.
+    placement: layout
+  /atlas/sap/development-patterns/unmanaged-rap-facade/:
+    enabled: true
+    domain: sap-architecture
+    expertise:
+    - SAP architecture
+    - integration boundaries
+    - extension and transformation decisions
+    problems:
+    - fragmented architecture ownership
+    - high change cost
+    - unclear modernization boundaries
+    service_url: /labs/enterprise-context/integrations/
+    evidence_urls:
+    - /atlas/concepts/data-mesh-for-sap-landscapes/
+    - /atlas/concepts/sap-extension-retain-rebuild-retire-framework/
+    - /atlas/sap/development-patterns/anti-corruption-layer/
+    - /atlas/sap/development-patterns/cap-event-handler/
+    - /atlas/sap/development-patterns/cap-service-facade/
     cta_variant: architecture-review
     cta_heading: Related SAP architecture material
     cta_copy: Related personal-lab material covers architecture boundaries, decision
@@ -2709,8 +3100,8 @@ entries:
     - /atlas/concepts/data-mesh-for-sap-landscapes/
     - /atlas/concepts/sap-extension-retain-rebuild-retire-framework/
     - /atlas/sap/development-patterns/anti-corruption-layer/
-    - /atlas/sap/development-patterns/delta-aware-merge/
-    - /atlas/sap/development-patterns/idempotent-consumer/
+    - /atlas/sap/development-patterns/cap-event-handler/
+    - /atlas/sap/development-patterns/cap-service-facade/
     cta_variant: architecture-review
     cta_heading: Related SAP architecture material
     cta_copy: Related personal-lab material covers architecture boundaries, decision
@@ -3767,8 +4158,8 @@ entries:
     - /atlas/concepts/data-mesh-for-sap-landscapes/
     - /atlas/concepts/sap-extension-retain-rebuild-retire-framework/
     - /atlas/sap/development-patterns/anti-corruption-layer/
-    - /atlas/sap/development-patterns/delta-aware-merge/
-    - /atlas/sap/development-patterns/idempotent-consumer/
+    - /atlas/sap/development-patterns/cap-event-handler/
+    - /atlas/sap/development-patterns/cap-service-facade/
     cta_variant: architecture-review
     cta_heading: Related SAP architecture material
     cta_copy: Related personal-lab material covers architecture boundaries, decision
@@ -3814,7 +4205,7 @@ entries:
     - /atlas/concepts/sap-transformation-recovery-framework/
     - /atlas/concepts/data-mesh-for-sap-landscapes/
     - /atlas/sap/development-patterns/anti-corruption-layer/
-    - /atlas/sap/development-patterns/delta-aware-merge/
+    - /atlas/sap/development-patterns/cap-event-handler/
     cta_variant: architecture-review
     cta_heading: Related SAP architecture material
     cta_copy: Related personal-lab material covers architecture boundaries, decision
@@ -4204,8 +4595,8 @@ entries:
     - /atlas/concepts/data-mesh-for-sap-landscapes/
     - /atlas/concepts/sap-extension-retain-rebuild-retire-framework/
     - /atlas/sap/development-patterns/anti-corruption-layer/
-    - /atlas/sap/development-patterns/delta-aware-merge/
-    - /atlas/sap/development-patterns/idempotent-consumer/
+    - /atlas/sap/development-patterns/cap-event-handler/
+    - /atlas/sap/development-patterns/cap-service-facade/
     cta_variant: architecture-review
     cta_heading: Related SAP architecture material
     cta_copy: Related personal-lab material covers architecture boundaries, decision
@@ -4227,8 +4618,8 @@ entries:
     - /atlas/concepts/data-mesh-for-sap-landscapes/
     - /atlas/concepts/sap-extension-retain-rebuild-retire-framework/
     - /atlas/sap/development-patterns/anti-corruption-layer/
-    - /atlas/sap/development-patterns/delta-aware-merge/
-    - /atlas/sap/development-patterns/idempotent-consumer/
+    - /atlas/sap/development-patterns/cap-event-handler/
+    - /atlas/sap/development-patterns/cap-service-facade/
     cta_variant: architecture-review
     cta_heading: Related SAP architecture material
     cta_copy: Related personal-lab material covers architecture boundaries, decision
@@ -4250,8 +4641,8 @@ entries:
     - /atlas/concepts/data-mesh-for-sap-landscapes/
     - /atlas/concepts/sap-extension-retain-rebuild-retire-framework/
     - /atlas/sap/development-patterns/anti-corruption-layer/
-    - /atlas/sap/development-patterns/delta-aware-merge/
-    - /atlas/sap/development-patterns/idempotent-consumer/
+    - /atlas/sap/development-patterns/cap-event-handler/
+    - /atlas/sap/development-patterns/cap-service-facade/
     cta_variant: architecture-review
     cta_heading: Related SAP architecture material
     cta_copy: Related personal-lab material covers architecture boundaries, decision
@@ -4273,8 +4664,8 @@ entries:
     - /atlas/concepts/data-mesh-for-sap-landscapes/
     - /atlas/concepts/sap-extension-retain-rebuild-retire-framework/
     - /atlas/sap/development-patterns/anti-corruption-layer/
-    - /atlas/sap/development-patterns/delta-aware-merge/
-    - /atlas/sap/development-patterns/idempotent-consumer/
+    - /atlas/sap/development-patterns/cap-event-handler/
+    - /atlas/sap/development-patterns/cap-service-facade/
     cta_variant: architecture-review
     cta_heading: Related SAP architecture material
     cta_copy: Related personal-lab material covers architecture boundaries, decision
@@ -4595,8 +4986,8 @@ entries:
     - /atlas/concepts/data-mesh-for-sap-landscapes/
     - /atlas/concepts/sap-extension-retain-rebuild-retire-framework/
     - /atlas/sap/development-patterns/anti-corruption-layer/
-    - /atlas/sap/development-patterns/delta-aware-merge/
-    - /atlas/sap/development-patterns/idempotent-consumer/
+    - /atlas/sap/development-patterns/cap-event-handler/
+    - /atlas/sap/development-patterns/cap-service-facade/
     cta_variant: architecture-review
     cta_heading: Related SAP architecture material
     cta_copy: Related personal-lab material covers architecture boundaries, decision
@@ -5401,7 +5792,7 @@ entries:
     - /atlas/concepts/data-mesh-for-sap-landscapes/
     - /atlas/concepts/sap-extension-retain-rebuild-retire-framework/
     - /atlas/sap/development-patterns/anti-corruption-layer/
-    - /atlas/sap/development-patterns/delta-aware-merge/
+    - /atlas/sap/development-patterns/cap-event-handler/
     cta_variant: architecture-review
     cta_heading: Related SAP architecture material
     cta_copy: Related personal-lab material covers architecture boundaries, decision
@@ -5516,7 +5907,7 @@ entries:
     - /atlas/concepts/data-mesh-for-sap-landscapes/
     - /atlas/concepts/sap-extension-retain-rebuild-retire-framework/
     - /atlas/sap/development-patterns/anti-corruption-layer/
-    - /atlas/sap/development-patterns/delta-aware-merge/
+    - /atlas/sap/development-patterns/cap-event-handler/
     cta_variant: architecture-review
     cta_heading: Related SAP architecture material
     cta_copy: Related personal-lab material covers architecture boundaries, decision

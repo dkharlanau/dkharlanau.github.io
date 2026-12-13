@@ -1,14 +1,18 @@
 ---
 layout: default
-title: "Decorator Pattern for ABAP, RAP and CAP | Implementation Guide"
-description: "Decorator programming pattern with an SAP case, interface/class contract, clear method responsibilities, code sketch, test checks and trade-offs."
+title: "Decorator Pattern for an ABAP Gateway | Design Guide"
+description: "Add tracing around an ABAP gateway while preserving its contract and defining telemetry failure behavior."
 permalink: /atlas/sap/development-patterns/decorator/
 author: "Dzmitryi Kharlanau"
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
-last_modified_at: 2026-11-17
+status: reviewed
+verified: true
+review_method: agent_source_review
+robots: index,follow
+sitemap: true
+last_modified_at: 2026-12-13
+last_reviewed: 2026-12-13
+level: 2
+search_intent: "How to use a decorator for ABAP service tracing"
 hide_global_cta: true
 tags: [sap, abap, rap, cap, design-patterns, software-architecture]
 related:
@@ -24,7 +28,7 @@ related:
 
 *GoF / structural* — **Add logging, metrics or policy around a service without rewriting it.**
 
-[← Return to the 153-pattern catalog](/atlas/sap/development-patterns/)
+[← Return to the pattern library](/atlas/sap/development-patterns/)
 
 ## The situation
 
@@ -53,16 +57,24 @@ ZCL_BP_APPLICATION_SERVICE
 
 READ(key):
   start timer
-  delegate READ(key)
-  record duration and outcome
-  return the original result or exception
+  try: result = delegate READ(key)
+  catch provider_error: remember provider_error
+  attempt permitted trace with duration and outcome
+  apply the agreed trace-failure policy
+  return result or propagate provider_error
 ```
 
 `Z*` objects and data types are illustrative placeholders; this is a pattern sketch, not a copy-paste production implementation. Confirm syntax, available released APIs and runtime contracts in your target system.
 
+## Decide what a trace failure means
+
+For optional performance telemetry, a common choice is to record a separate operational signal if possible while preserving the provider’s result or original exception. Test both a successful read and a provider failure when the trace sink also fails; otherwise the tracing exception can hide the original cause. Do not retry the underlying write merely because recording its trace failed.
+
+A legally required audit record can have a different failure policy. If the business requires a failed audit write to prevent an operation, document the changed contract and transaction boundary explicitly; do not promise that a wrapper always leaves outcomes unchanged. Avoid payloads and credentials in diagnostic records and apply the system’s retention and access controls.
+
 ## Short technical specification
 
-> Pattern: Decorator | Interface: ZIF_BP_GATEWAY | Wrapped service: immutable dependency | Extra behavior: redacted tracing | Errors: preserved | Transaction: unchanged.
+> Pattern: Decorator | Interface: ZIF_BP_GATEWAY | Wrapped service: immutable dependency | Extra behavior: redacted tracing | Errors: preserved | Transaction: depends on wrapped service and documented trace policy.
 
 **Where it fits:** ABAP: one wrapper per cross-cutting concern, injected around the gateway. RAP/CAP: keep framework transaction and error semantics intact; do not use a decorator as a secret second writer.
 
@@ -71,7 +83,7 @@ READ(key):
 ## Acceptance tests
 
 - [ ] The underlying call executes exactly once.
-- [ ] Exceptions propagate unchanged.
+- [ ] For optional telemetry, the provider’s original exception is preserved even if the trace sink fails.
 - [ ] Trace failures follow a documented policy.
 - [ ] Sensitive payload values are not logged.
 
@@ -84,6 +96,8 @@ Decorator adds behavior without changing the interface; Adapter changes the inte
 - [Decorator — Refactoring.Guru](https://refactoring.guru/design-patterns/decorator)
 - [SAP Clean ABAP — dependencies and testability](https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md)
 
-This independent educational example uses synthetic scenarios and does not claim official SAP endorsement. The page is pending editorial and release-specific review.
+This independent educational example uses synthetic scenarios and does not claim official SAP endorsement. The sketch is conceptual and has not been compiled or tested in an SAP runtime.
 
-[Back to the pattern library](/atlas/sap/development-patterns/)
+## Related guides
+
+[Adapter pattern](/atlas/sap/development-patterns/adapter/) · [Transaction boundaries](/atlas/sap/development-patterns/unit-of-work/) · [Back to the pattern library](/atlas/sap/development-patterns/)

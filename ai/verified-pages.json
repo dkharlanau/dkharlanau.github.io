@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 411,
+  "count": 428,
   "collections": [
     "_blog",
     "_glossary",
@@ -179,8 +179,8 @@
           "/atlas/concepts/data-mesh-for-sap-landscapes/",
           "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
           "/atlas/sap/development-patterns/anti-corruption-layer/",
-          "/atlas/sap/development-patterns/delta-aware-merge/",
-          "/atlas/sap/development-patterns/idempotent-consumer/"
+          "/atlas/sap/development-patterns/cap-event-handler/",
+          "/atlas/sap/development-patterns/cap-service-facade/"
         ],
         "cta_variant": "architecture-review",
         "cta_heading": "Related SAP architecture material",
@@ -2141,8 +2141,8 @@
           "/atlas/concepts/data-mesh-for-sap-landscapes/",
           "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
           "/atlas/sap/development-patterns/anti-corruption-layer/",
-          "/atlas/sap/development-patterns/delta-aware-merge/",
-          "/atlas/sap/development-patterns/idempotent-consumer/"
+          "/atlas/sap/development-patterns/cap-event-handler/",
+          "/atlas/sap/development-patterns/cap-service-facade/"
         ],
         "cta_variant": "architecture-review",
         "cta_heading": "Related SAP architecture material",
@@ -3484,7 +3484,7 @@
           "/atlas/concepts/data-federation/",
           "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
           "/atlas/sap/development-patterns/anti-corruption-layer/",
-          "/atlas/sap/development-patterns/delta-aware-merge/"
+          "/atlas/sap/development-patterns/cap-event-handler/"
         ],
         "cta_variant": "architecture-review",
         "cta_heading": "Related SAP architecture material",
@@ -3780,8 +3780,8 @@
           "/atlas/concepts/sap-transformation-recovery-framework/",
           "/atlas/concepts/data-mesh-for-sap-landscapes/",
           "/atlas/sap/development-patterns/anti-corruption-layer/",
-          "/atlas/sap/development-patterns/delta-aware-merge/",
-          "/atlas/sap/development-patterns/idempotent-consumer/"
+          "/atlas/sap/development-patterns/cap-event-handler/",
+          "/atlas/sap/development-patterns/cap-service-facade/"
         ],
         "cta_variant": "architecture-review",
         "cta_heading": "Related SAP architecture material",
@@ -7490,6 +7490,52 @@
       ]
     },
     {
+      "url": "https://dkharlanau.github.io/atlas/sap/development-patterns/adapter/",
+      "title": "Adapter Pattern in ABAP | Design Guide",
+      "description": "Design an ABAP adapter for incompatible customer-data interfaces, with transaction, authorization and testing considerations.",
+      "type": "atlas",
+      "section": "sap",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-13",
+      "last_modified_at": "2026-12-13",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap",
+        "abap",
+        "rap",
+        "cap",
+        "design-patterns",
+        "software-architecture"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-integration",
+        "expertise": [
+          "SAP integration diagnostics",
+          "AIF and IDoc monitoring",
+          "interface ownership"
+        ],
+        "problems": [
+          "recurring interface failures",
+          "unclear incident ownership",
+          "insufficient operational visibility"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/ai-operations/ai-ml-sidecars-for-sap/",
+          "/atlas/ai-operations/practical-ai-ml-for-sap-support/",
+          "/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/",
+          "/atlas/ai-tools/mcp-for-development-workflows/",
+          "/atlas/concepts/cdc-change-data-capture/"
+        ],
+        "cta_variant": "integration-monitoring",
+        "cta_heading": "Related SAP integration material",
+        "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
+        "placement": "layout"
+      }
+    },
+    {
       "url": "https://dkharlanau.github.io/atlas/sap/development-patterns/anti-corruption-layer/",
       "title": "Anti-Corruption Layer (ACL) | SAP Development Patterns",
       "description": "Translate legacy or external meanings once, before they reach core rules. Practical SAP ABAP, RAP, CAP architecture pattern.",
@@ -7523,9 +7569,187 @@
         "evidence_urls": [
           "/atlas/concepts/data-mesh-for-sap-landscapes/",
           "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
-          "/atlas/sap/development-patterns/delta-aware-merge/",
-          "/atlas/sap/development-patterns/idempotent-consumer/",
-          "/atlas/sap/development-patterns/retry-and-dead-letter/"
+          "/atlas/sap/development-patterns/cap-event-handler/",
+          "/atlas/sap/development-patterns/cap-service-facade/",
+          "/atlas/sap/development-patterns/decision-table/"
+        ],
+        "cta_variant": "architecture-review",
+        "cta_heading": "Related SAP architecture material",
+        "cta_copy": "Related personal-lab material covers architecture boundaries, decision trade-offs, clean-core choices, and transformation practice.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/sap/development-patterns/cap-event-handler/",
+      "title": "CAP Event Handler / Lifecycle Hook | SAP Development Patterns",
+      "description": "Choose CAP service event phases for validation, custom processing, and result handling in Node.js and Java.",
+      "type": "atlas",
+      "section": "sap",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-13",
+      "last_modified_at": "2026-12-13",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap",
+        "abap",
+        "software-architecture",
+        "design-patterns"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-architecture",
+        "expertise": [
+          "SAP architecture",
+          "integration boundaries",
+          "extension and transformation decisions"
+        ],
+        "problems": [
+          "fragmented architecture ownership",
+          "high change cost",
+          "unclear modernization boundaries"
+        ],
+        "service_url": "/labs/enterprise-context/integrations/",
+        "evidence_urls": [
+          "/atlas/concepts/data-mesh-for-sap-landscapes/",
+          "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
+          "/atlas/sap/development-patterns/anti-corruption-layer/",
+          "/atlas/sap/development-patterns/cap-service-facade/",
+          "/atlas/sap/development-patterns/decision-table/"
+        ],
+        "cta_variant": "architecture-review",
+        "cta_heading": "Related SAP architecture material",
+        "cta_copy": "Related personal-lab material covers architecture boundaries, decision trade-offs, clean-core choices, and transformation practice.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/sap/development-patterns/cap-service-facade/",
+      "title": "CAP Service Facade | SAP Development Patterns",
+      "description": "Expose a purpose-built service contract instead of publishing the database model verbatim. Practical SAP ABAP, RAP, CAP architecture pattern.",
+      "type": "atlas",
+      "section": "sap",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-13",
+      "last_modified_at": "2026-12-13",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap",
+        "abap",
+        "software-architecture",
+        "design-patterns"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-architecture",
+        "expertise": [
+          "SAP architecture",
+          "integration boundaries",
+          "extension and transformation decisions"
+        ],
+        "problems": [
+          "fragmented architecture ownership",
+          "high change cost",
+          "unclear modernization boundaries"
+        ],
+        "service_url": "/labs/enterprise-context/integrations/",
+        "evidence_urls": [
+          "/atlas/concepts/data-mesh-for-sap-landscapes/",
+          "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
+          "/atlas/sap/development-patterns/anti-corruption-layer/",
+          "/atlas/sap/development-patterns/cap-event-handler/",
+          "/atlas/sap/development-patterns/decision-table/"
+        ],
+        "cta_variant": "architecture-review",
+        "cta_heading": "Related SAP architecture material",
+        "cta_copy": "Related personal-lab material covers architecture boundaries, decision trade-offs, clean-core choices, and transformation practice.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/sap/development-patterns/decision-table/",
+      "title": "Decision Table / Rules as Data | SAP Development Patterns",
+      "description": "Use decision tables for governed business-rule combinations, with explicit hit policy, effective dates, review and tests.",
+      "type": "atlas",
+      "section": "sap",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-13",
+      "last_modified_at": "2026-12-13",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap",
+        "abap",
+        "software-architecture",
+        "design-patterns"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-architecture",
+        "expertise": [
+          "SAP architecture",
+          "integration boundaries",
+          "extension and transformation decisions"
+        ],
+        "problems": [
+          "fragmented architecture ownership",
+          "high change cost",
+          "unclear modernization boundaries"
+        ],
+        "service_url": "/labs/enterprise-context/integrations/",
+        "evidence_urls": [
+          "/atlas/concepts/data-mesh-for-sap-landscapes/",
+          "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
+          "/atlas/sap/development-patterns/anti-corruption-layer/",
+          "/atlas/sap/development-patterns/cap-event-handler/",
+          "/atlas/sap/development-patterns/cap-service-facade/"
+        ],
+        "cta_variant": "architecture-review",
+        "cta_heading": "Related SAP architecture material",
+        "cta_copy": "Related personal-lab material covers architecture boundaries, decision trade-offs, clean-core choices, and transformation practice.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/sap/development-patterns/decorator/",
+      "title": "Decorator Pattern for an ABAP Gateway | Design Guide",
+      "description": "Add tracing around an ABAP gateway while preserving its contract and defining telemetry failure behavior.",
+      "type": "atlas",
+      "section": "sap",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-13",
+      "last_modified_at": "2026-12-13",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap",
+        "abap",
+        "rap",
+        "cap",
+        "design-patterns",
+        "software-architecture"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-architecture",
+        "expertise": [
+          "SAP architecture",
+          "integration boundaries",
+          "extension and transformation decisions"
+        ],
+        "problems": [
+          "fragmented architecture ownership",
+          "high change cost",
+          "unclear modernization boundaries"
+        ],
+        "service_url": "/labs/enterprise-context/integrations/",
+        "evidence_urls": [
+          "/atlas/concepts/data-mesh-for-sap-landscapes/",
+          "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
+          "/atlas/sap/development-patterns/anti-corruption-layer/",
+          "/atlas/sap/development-patterns/cap-event-handler/",
+          "/atlas/sap/development-patterns/cap-service-facade/"
         ],
         "cta_variant": "architecture-review",
         "cta_heading": "Related SAP architecture material",
@@ -7568,8 +7792,98 @@
           "/atlas/concepts/data-mesh-for-sap-landscapes/",
           "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
           "/atlas/sap/development-patterns/anti-corruption-layer/",
-          "/atlas/sap/development-patterns/idempotent-consumer/",
-          "/atlas/sap/development-patterns/retry-and-dead-letter/"
+          "/atlas/sap/development-patterns/cap-event-handler/",
+          "/atlas/sap/development-patterns/cap-service-facade/"
+        ],
+        "cta_variant": "architecture-review",
+        "cta_heading": "Related SAP architecture material",
+        "cta_copy": "Related personal-lab material covers architecture boundaries, decision trade-offs, clean-core choices, and transformation practice.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/sap/development-patterns/design-review/",
+      "title": "Architecture Design Review — SAP Pattern Vocabulary",
+      "description": "A practical architecture decision record and discussion guide for SAP development and integration reviews.",
+      "type": "atlas",
+      "section": "sap",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-13",
+      "last_modified_at": "2026-12-13",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap",
+        "abap",
+        "software-architecture",
+        "design-patterns"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-integration",
+        "expertise": [
+          "SAP integration diagnostics",
+          "AIF and IDoc monitoring",
+          "interface ownership"
+        ],
+        "problems": [
+          "recurring interface failures",
+          "unclear incident ownership",
+          "insufficient operational visibility"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/ai-operations/ai-ml-sidecars-for-sap/",
+          "/atlas/ai-operations/practical-ai-ml-for-sap-support/",
+          "/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/",
+          "/atlas/ai-tools/mcp-for-development-workflows/",
+          "/atlas/concepts/cdc-change-data-capture/"
+        ],
+        "cta_variant": "integration-monitoring",
+        "cta_heading": "Related SAP integration material",
+        "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/sap/development-patterns/factory-method/",
+      "title": "Simple Factory and Factory Method in ABAP | Design Guide",
+      "description": "Choose and construct an ABAP command implementation safely, and distinguish a simple factory from Factory Method.",
+      "type": "atlas",
+      "section": "sap",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-13",
+      "last_modified_at": "2026-12-13",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap",
+        "abap",
+        "rap",
+        "cap",
+        "design-patterns",
+        "software-architecture"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-architecture",
+        "expertise": [
+          "SAP architecture",
+          "integration boundaries",
+          "extension and transformation decisions"
+        ],
+        "problems": [
+          "fragmented architecture ownership",
+          "high change cost",
+          "unclear modernization boundaries"
+        ],
+        "service_url": "/labs/enterprise-context/integrations/",
+        "evidence_urls": [
+          "/atlas/concepts/data-mesh-for-sap-landscapes/",
+          "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
+          "/atlas/sap/development-patterns/anti-corruption-layer/",
+          "/atlas/sap/development-patterns/cap-event-handler/",
+          "/atlas/sap/development-patterns/cap-service-facade/"
         ],
         "cta_variant": "architecture-review",
         "cta_heading": "Related SAP architecture material",
@@ -7612,12 +7926,144 @@
           "/atlas/concepts/data-mesh-for-sap-landscapes/",
           "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
           "/atlas/sap/development-patterns/anti-corruption-layer/",
-          "/atlas/sap/development-patterns/delta-aware-merge/",
-          "/atlas/sap/development-patterns/retry-and-dead-letter/"
+          "/atlas/sap/development-patterns/cap-event-handler/",
+          "/atlas/sap/development-patterns/cap-service-facade/"
         ],
         "cta_variant": "architecture-review",
         "cta_heading": "Related SAP architecture material",
         "cta_copy": "Related personal-lab material covers architecture boundaries, decision trade-offs, clean-core choices, and transformation practice.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/sap/development-patterns/managed-rap-business-object/",
+      "title": "Managed RAP Business Object | SAP Development Patterns",
+      "description": "Evaluate managed RAP for custom transactional data, including runtime-managed behavior, authorization and test boundaries.",
+      "type": "atlas",
+      "section": "sap",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-13",
+      "last_modified_at": "2026-12-13",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap",
+        "abap",
+        "software-architecture",
+        "design-patterns"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-architecture",
+        "expertise": [
+          "SAP architecture",
+          "integration boundaries",
+          "extension and transformation decisions"
+        ],
+        "problems": [
+          "fragmented architecture ownership",
+          "high change cost",
+          "unclear modernization boundaries"
+        ],
+        "service_url": "/labs/enterprise-context/integrations/",
+        "evidence_urls": [
+          "/atlas/concepts/data-mesh-for-sap-landscapes/",
+          "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
+          "/atlas/sap/development-patterns/anti-corruption-layer/",
+          "/atlas/sap/development-patterns/cap-event-handler/",
+          "/atlas/sap/development-patterns/cap-service-facade/"
+        ],
+        "cta_variant": "architecture-review",
+        "cta_heading": "Related SAP architecture material",
+        "cta_copy": "Related personal-lab material covers architecture boundaries, decision trade-offs, clean-core choices, and transformation practice.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/sap/development-patterns/released-api-boundary/",
+      "title": "Released API Boundary (Clean Core) | SAP Development Patterns",
+      "description": "Check ABAP API release state, contract and visibility for the target deployment before building an extension boundary.",
+      "type": "atlas",
+      "section": "sap",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-13",
+      "last_modified_at": "2026-12-13",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap",
+        "abap",
+        "software-architecture",
+        "design-patterns"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-integration",
+        "expertise": [
+          "SAP integration diagnostics",
+          "AIF and IDoc monitoring",
+          "interface ownership"
+        ],
+        "problems": [
+          "recurring interface failures",
+          "unclear incident ownership",
+          "insufficient operational visibility"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/ai-operations/ai-ml-sidecars-for-sap/",
+          "/atlas/ai-operations/practical-ai-ml-for-sap-support/",
+          "/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/",
+          "/atlas/ai-tools/mcp-for-development-workflows/",
+          "/atlas/concepts/cdc-change-data-capture/"
+        ],
+        "cta_variant": "integration-monitoring",
+        "cta_heading": "Related SAP integration material",
+        "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/sap/development-patterns/repository-and-dependency-injection/",
+      "title": "Repository + Dependency Injection | SAP Development Patterns",
+      "description": "Use injectable ABAP interfaces to isolate business rules from data and SAP API dependencies, while testing real adapters separately.",
+      "type": "atlas",
+      "section": "sap",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-13",
+      "last_modified_at": "2026-12-13",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap",
+        "abap",
+        "software-architecture",
+        "design-patterns"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-integration",
+        "expertise": [
+          "SAP integration diagnostics",
+          "AIF and IDoc monitoring",
+          "interface ownership"
+        ],
+        "problems": [
+          "recurring interface failures",
+          "unclear incident ownership",
+          "insufficient operational visibility"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/ai-operations/ai-ml-sidecars-for-sap/",
+          "/atlas/ai-operations/practical-ai-ml-for-sap-support/",
+          "/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/",
+          "/atlas/ai-tools/mcp-for-development-workflows/",
+          "/atlas/concepts/cdc-change-data-capture/"
+        ],
+        "cta_variant": "integration-monitoring",
+        "cta_heading": "Related SAP integration material",
+        "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
     },
@@ -7656,8 +8102,233 @@
           "/atlas/concepts/data-mesh-for-sap-landscapes/",
           "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
           "/atlas/sap/development-patterns/anti-corruption-layer/",
-          "/atlas/sap/development-patterns/delta-aware-merge/",
-          "/atlas/sap/development-patterns/idempotent-consumer/"
+          "/atlas/sap/development-patterns/cap-event-handler/",
+          "/atlas/sap/development-patterns/cap-service-facade/"
+        ],
+        "cta_variant": "architecture-review",
+        "cta_heading": "Related SAP architecture material",
+        "cta_copy": "Related personal-lab material covers architecture boundaries, decision trade-offs, clean-core choices, and transformation practice.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/sap/development-patterns/specification/",
+      "title": "Specification Pattern: An ABAP Eligibility Sketch",
+      "description": "A conceptual ABAP example of a reusable eligibility predicate, its caller responsibilities and test boundaries.",
+      "type": "atlas",
+      "section": "sap",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-13",
+      "last_modified_at": "2026-12-13",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap",
+        "abap",
+        "rap",
+        "cap",
+        "design-patterns",
+        "software-architecture"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-architecture",
+        "expertise": [
+          "SAP architecture",
+          "integration boundaries",
+          "extension and transformation decisions"
+        ],
+        "problems": [
+          "fragmented architecture ownership",
+          "high change cost",
+          "unclear modernization boundaries"
+        ],
+        "service_url": "/labs/enterprise-context/integrations/",
+        "evidence_urls": [
+          "/atlas/concepts/data-mesh-for-sap-landscapes/",
+          "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
+          "/atlas/sap/development-patterns/anti-corruption-layer/",
+          "/atlas/sap/development-patterns/cap-event-handler/",
+          "/atlas/sap/development-patterns/cap-service-facade/"
+        ],
+        "cta_variant": "architecture-review",
+        "cta_heading": "Related SAP architecture material",
+        "cta_copy": "Related personal-lab material covers architecture boundaries, decision trade-offs, clean-core choices, and transformation practice.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/sap/development-patterns/strategy-policy/",
+      "title": "Strategy / Policy Resolver | SAP Development Patterns",
+      "description": "Use ABAP interfaces and an explicit resolver to manage business-rule variations and test policy selection.",
+      "type": "atlas",
+      "section": "sap",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-13",
+      "last_modified_at": "2026-12-13",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap",
+        "abap",
+        "software-architecture",
+        "design-patterns"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-integration",
+        "expertise": [
+          "SAP integration diagnostics",
+          "AIF and IDoc monitoring",
+          "interface ownership"
+        ],
+        "problems": [
+          "recurring interface failures",
+          "unclear incident ownership",
+          "insufficient operational visibility"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/ai-operations/ai-ml-sidecars-for-sap/",
+          "/atlas/ai-operations/practical-ai-ml-for-sap-support/",
+          "/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/",
+          "/atlas/ai-tools/mcp-for-development-workflows/",
+          "/atlas/concepts/cdc-change-data-capture/"
+        ],
+        "cta_variant": "integration-monitoring",
+        "cta_heading": "Related SAP integration material",
+        "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/sap/development-patterns/test-data-builder/",
+      "title": "Test Data Builder for ABAP Unit | Design Guide",
+      "description": "Use synthetic defaults and explicit overrides to make ABAP Unit test cases easier to understand.",
+      "type": "atlas",
+      "section": "sap",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-13",
+      "last_modified_at": "2026-12-13",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap",
+        "abap",
+        "rap",
+        "cap",
+        "design-patterns",
+        "software-architecture"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-architecture",
+        "expertise": [
+          "SAP architecture",
+          "integration boundaries",
+          "extension and transformation decisions"
+        ],
+        "problems": [
+          "fragmented architecture ownership",
+          "high change cost",
+          "unclear modernization boundaries"
+        ],
+        "service_url": "/labs/enterprise-context/integrations/",
+        "evidence_urls": [
+          "/atlas/concepts/data-mesh-for-sap-landscapes/",
+          "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
+          "/atlas/sap/development-patterns/anti-corruption-layer/",
+          "/atlas/sap/development-patterns/cap-event-handler/",
+          "/atlas/sap/development-patterns/cap-service-facade/"
+        ],
+        "cta_variant": "architecture-review",
+        "cta_heading": "Related SAP architecture material",
+        "cta_copy": "Related personal-lab material covers architecture boundaries, decision trade-offs, clean-core choices, and transformation practice.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/sap/development-patterns/thin-entry-point/",
+      "title": "Thin Entry Point | SAP Development Patterns",
+      "description": "Separate ABAP enhancement entry points from reusable business rules while respecting framework transaction and message contracts.",
+      "type": "atlas",
+      "section": "sap",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-13",
+      "last_modified_at": "2026-12-13",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap",
+        "abap",
+        "software-architecture",
+        "design-patterns"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-architecture",
+        "expertise": [
+          "SAP architecture",
+          "integration boundaries",
+          "extension and transformation decisions"
+        ],
+        "problems": [
+          "fragmented architecture ownership",
+          "high change cost",
+          "unclear modernization boundaries"
+        ],
+        "service_url": "/labs/enterprise-context/integrations/",
+        "evidence_urls": [
+          "/atlas/concepts/data-mesh-for-sap-landscapes/",
+          "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
+          "/atlas/sap/development-patterns/anti-corruption-layer/",
+          "/atlas/sap/development-patterns/cap-event-handler/",
+          "/atlas/sap/development-patterns/cap-service-facade/"
+        ],
+        "cta_variant": "architecture-review",
+        "cta_heading": "Related SAP architecture material",
+        "cta_copy": "Related personal-lab material covers architecture boundaries, decision trade-offs, clean-core choices, and transformation practice.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/sap/development-patterns/thin-rap-handler/",
+      "title": "Thin RAP Validation Handler: ABAP Design Pattern",
+      "description": "Keep RAP validation handlers focused on framework duties while testing reusable business rules separately.",
+      "type": "atlas",
+      "section": "sap",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-13",
+      "last_modified_at": "2026-12-13",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap",
+        "abap",
+        "rap",
+        "design-patterns",
+        "software-architecture"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-architecture",
+        "expertise": [
+          "SAP architecture",
+          "integration boundaries",
+          "extension and transformation decisions"
+        ],
+        "problems": [
+          "fragmented architecture ownership",
+          "high change cost",
+          "unclear modernization boundaries"
+        ],
+        "service_url": "/labs/enterprise-context/integrations/",
+        "evidence_urls": [
+          "/atlas/concepts/data-mesh-for-sap-landscapes/",
+          "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
+          "/atlas/sap/development-patterns/anti-corruption-layer/",
+          "/atlas/sap/development-patterns/cap-event-handler/",
+          "/atlas/sap/development-patterns/cap-service-facade/"
         ],
         "cta_variant": "architecture-review",
         "cta_heading": "Related SAP architecture material",
@@ -7700,8 +8371,98 @@
           "/atlas/concepts/data-mesh-for-sap-landscapes/",
           "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
           "/atlas/sap/development-patterns/anti-corruption-layer/",
-          "/atlas/sap/development-patterns/delta-aware-merge/",
-          "/atlas/sap/development-patterns/idempotent-consumer/"
+          "/atlas/sap/development-patterns/cap-event-handler/",
+          "/atlas/sap/development-patterns/cap-service-facade/"
+        ],
+        "cta_variant": "architecture-review",
+        "cta_heading": "Related SAP architecture material",
+        "cta_copy": "Related personal-lab material covers architecture boundaries, decision trade-offs, clean-core choices, and transformation practice.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/sap/development-patterns/unit-of-work/",
+      "title": "Unit of Work and SAP Transaction Boundaries | Design Guide",
+      "description": "Understand local transaction ownership in classic ABAP, RAP and CAP, and where atomicity ends.",
+      "type": "atlas",
+      "section": "sap",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-13",
+      "last_modified_at": "2026-12-13",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap",
+        "abap",
+        "rap",
+        "cap",
+        "design-patterns",
+        "software-architecture"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-architecture",
+        "expertise": [
+          "SAP architecture",
+          "integration boundaries",
+          "extension and transformation decisions"
+        ],
+        "problems": [
+          "fragmented architecture ownership",
+          "high change cost",
+          "unclear modernization boundaries"
+        ],
+        "service_url": "/labs/enterprise-context/integrations/",
+        "evidence_urls": [
+          "/atlas/concepts/data-mesh-for-sap-landscapes/",
+          "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
+          "/atlas/sap/development-patterns/anti-corruption-layer/",
+          "/atlas/sap/development-patterns/cap-event-handler/",
+          "/atlas/sap/development-patterns/cap-service-facade/"
+        ],
+        "cta_variant": "architecture-review",
+        "cta_heading": "Related SAP architecture material",
+        "cta_copy": "Related personal-lab material covers architecture boundaries, decision trade-offs, clean-core choices, and transformation practice.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/sap/development-patterns/unmanaged-rap-facade/",
+      "title": "Unmanaged RAP Facade | SAP Development Patterns",
+      "description": "Evaluate an unmanaged RAP façade around existing ABAP business logic, including transaction, buffer and locking boundaries.",
+      "type": "atlas",
+      "section": "sap",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-13",
+      "last_modified_at": "2026-12-13",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap",
+        "abap",
+        "software-architecture",
+        "design-patterns"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-architecture",
+        "expertise": [
+          "SAP architecture",
+          "integration boundaries",
+          "extension and transformation decisions"
+        ],
+        "problems": [
+          "fragmented architecture ownership",
+          "high change cost",
+          "unclear modernization boundaries"
+        ],
+        "service_url": "/labs/enterprise-context/integrations/",
+        "evidence_urls": [
+          "/atlas/concepts/data-mesh-for-sap-landscapes/",
+          "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
+          "/atlas/sap/development-patterns/anti-corruption-layer/",
+          "/atlas/sap/development-patterns/cap-event-handler/",
+          "/atlas/sap/development-patterns/cap-service-facade/"
         ],
         "cta_variant": "architecture-review",
         "cta_heading": "Related SAP architecture material",
@@ -9910,7 +10671,7 @@
           "/atlas/concepts/sap-transformation-recovery-framework/",
           "/atlas/concepts/data-mesh-for-sap-landscapes/",
           "/atlas/sap/development-patterns/anti-corruption-layer/",
-          "/atlas/sap/development-patterns/delta-aware-merge/"
+          "/atlas/sap/development-patterns/cap-event-handler/"
         ],
         "cta_variant": "architecture-review",
         "cta_heading": "Related SAP architecture material",
@@ -10719,8 +11480,8 @@
           "/atlas/concepts/data-mesh-for-sap-landscapes/",
           "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
           "/atlas/sap/development-patterns/anti-corruption-layer/",
-          "/atlas/sap/development-patterns/delta-aware-merge/",
-          "/atlas/sap/development-patterns/idempotent-consumer/"
+          "/atlas/sap/development-patterns/cap-event-handler/",
+          "/atlas/sap/development-patterns/cap-service-facade/"
         ],
         "cta_variant": "architecture-review",
         "cta_heading": "Related SAP architecture material",
@@ -10758,8 +11519,8 @@
           "/atlas/concepts/data-mesh-for-sap-landscapes/",
           "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
           "/atlas/sap/development-patterns/anti-corruption-layer/",
-          "/atlas/sap/development-patterns/delta-aware-merge/",
-          "/atlas/sap/development-patterns/idempotent-consumer/"
+          "/atlas/sap/development-patterns/cap-event-handler/",
+          "/atlas/sap/development-patterns/cap-service-facade/"
         ],
         "cta_variant": "architecture-review",
         "cta_heading": "Related SAP architecture material",
@@ -10797,8 +11558,8 @@
           "/atlas/concepts/data-mesh-for-sap-landscapes/",
           "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
           "/atlas/sap/development-patterns/anti-corruption-layer/",
-          "/atlas/sap/development-patterns/delta-aware-merge/",
-          "/atlas/sap/development-patterns/idempotent-consumer/"
+          "/atlas/sap/development-patterns/cap-event-handler/",
+          "/atlas/sap/development-patterns/cap-service-facade/"
         ],
         "cta_variant": "architecture-review",
         "cta_heading": "Related SAP architecture material",
@@ -10836,8 +11597,8 @@
           "/atlas/concepts/data-mesh-for-sap-landscapes/",
           "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
           "/atlas/sap/development-patterns/anti-corruption-layer/",
-          "/atlas/sap/development-patterns/delta-aware-merge/",
-          "/atlas/sap/development-patterns/idempotent-consumer/"
+          "/atlas/sap/development-patterns/cap-event-handler/",
+          "/atlas/sap/development-patterns/cap-service-facade/"
         ],
         "cta_variant": "architecture-review",
         "cta_heading": "Related SAP architecture material",
@@ -11421,8 +12182,8 @@
           "/atlas/concepts/data-mesh-for-sap-landscapes/",
           "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
           "/atlas/sap/development-patterns/anti-corruption-layer/",
-          "/atlas/sap/development-patterns/delta-aware-merge/",
-          "/atlas/sap/development-patterns/idempotent-consumer/"
+          "/atlas/sap/development-patterns/cap-event-handler/",
+          "/atlas/sap/development-patterns/cap-service-facade/"
         ],
         "cta_variant": "architecture-review",
         "cta_heading": "Related SAP architecture material",
@@ -12904,7 +13665,7 @@
           "/atlas/concepts/data-mesh-for-sap-landscapes/",
           "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
           "/atlas/sap/development-patterns/anti-corruption-layer/",
-          "/atlas/sap/development-patterns/delta-aware-merge/"
+          "/atlas/sap/development-patterns/cap-event-handler/"
         ],
         "cta_variant": "architecture-review",
         "cta_heading": "Related SAP architecture material",
@@ -13099,7 +13860,7 @@
           "/atlas/concepts/data-mesh-for-sap-landscapes/",
           "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
           "/atlas/sap/development-patterns/anti-corruption-layer/",
-          "/atlas/sap/development-patterns/delta-aware-merge/"
+          "/atlas/sap/development-patterns/cap-event-handler/"
         ],
         "cta_variant": "architecture-review",
         "cta_heading": "Related SAP architecture material",

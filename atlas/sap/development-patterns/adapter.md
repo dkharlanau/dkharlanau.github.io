@@ -1,14 +1,18 @@
 ---
 layout: default
-title: "Adapter Pattern for ABAP, RAP and CAP | Implementation Guide"
-description: "Adapter programming pattern with an SAP case, interface/class contract, clear method responsibilities, code sketch, test checks and trade-offs."
+title: "Adapter Pattern in ABAP | Design Guide"
+description: "Design an ABAP adapter for incompatible customer-data interfaces, with transaction, authorization and testing considerations."
 permalink: /atlas/sap/development-patterns/adapter/
 author: "Dzmitryi Kharlanau"
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
-last_modified_at: 2026-11-17
+status: reviewed
+verified: true
+review_method: agent_source_review
+robots: index,follow
+sitemap: true
+last_modified_at: 2026-12-13
+last_reviewed: 2026-12-13
+level: 2
+search_intent: "How to use the adapter pattern with ABAP provider interfaces"
 hide_global_cta: true
 tags: [sap, abap, rap, cap, design-patterns, software-architecture]
 related:
@@ -24,7 +28,7 @@ related:
 
 *GoF / structural* — **Provide one business-facing interface over incompatible provider contracts.**
 
-[← Return to the 153-pattern catalog](/atlas/sap/development-patterns/)
+[← Return to the pattern library](/atlas/sap/development-patterns/)
 
 ## The situation
 
@@ -42,7 +46,7 @@ A service needs to read customer details. A legacy implementation exposes a func
 1. Specify the consumer's business-facing operation first.
 2. Translate source types, result codes and exceptions inside the adapter.
 3. Preserve authorization and transaction semantics; no hidden commits.
-4. Inject the adapter and test against a fake.
+4. Inject the adapter. Test application decisions with a fake, then test each actual provider contract and authorization separately.
 
 ## Illustrative implementation
 
@@ -60,11 +64,17 @@ ENDINTERFACE.
 
 `Z*` objects and data types are illustrative placeholders; this is a pattern sketch, not a copy-paste production implementation. Confirm syntax, available released APIs and runtime contracts in your target system.
 
+## Walk through one request
+
+Suppose the caller requests partner `P42`. The legacy provider returns a provider-specific not-found code; the adapter translates that into the gateway’s documented not-found outcome. A released provider might signal the same condition differently, but the caller sees the same contract. A denied read must remain distinguishable from a missing partner, without exposing sensitive provider details. These are illustrative decisions, not claims about a particular SAP API.
+
+If a provider uses internal commits or returns data with different meaning, an adapter cannot erase that difference safely. Document it, change the contract or choose another integration boundary. A local fake verifies caller behavior but cannot verify the real provider’s authorizations, availability or transaction behavior.
+
 ## Short technical specification
 
-> Pattern: Adapter | Port: ZIF_BP_GATEWAY | Provider: legacy FM OR released API | Input/Output: stable DTO | Failures: mapped explicitly | Transaction: provider-owned.
+> Pattern: Adapter | Port: ZIF_BP_GATEWAY | Provider: legacy FM OR released API | Input/Output: stable DTO | Failures: mapped explicitly | Transaction: explicitly agreed for each provider and caller.
 
-**Where it fits:** ABAP Cloud: a wrapper does not magically make an unreleased SAP object permitted. Verify released APIs and the deployment model. RAP: use EML for supported BO consumption rather than bypassing behavior with SQL.
+**Where it fits:** ABAP Cloud: a wrapper does not magically make an unreleased SAP object permitted. Verify released APIs and the deployment model. For a RAP business object, evaluate the supported consumption interface and its behavior and transaction rules rather than assuming direct table access is equivalent.
 
 **Where it fails:** Avoid Adapter if you can simply call an already stable, approved interface directly.
 
@@ -79,11 +89,15 @@ ENDINTERFACE.
 
 Adapter changes an interface. Decorator preserves the interface and adds behavior. Anti-Corruption Layer also translates meaning.
 
+## Related decisions
+
+Use the [anti-corruption layer](/atlas/sap/development-patterns/anti-corruption-layer/) when external concepts need translation as well as interface adaptation. For a service-oriented CAP example, see the [CAP service facade](/atlas/sap/development-patterns/cap-service-facade/).
+
 ## Sources and constraints
 
 - [Adapter — Refactoring.Guru](https://refactoring.guru/design-patterns/adapter)
-- [ABAP Cloud Development Model — SAP Help (released interface boundary)](https://help.sap.com/docs/abap-cloud/abap-cloud-background-concepts-and-overview/abap-cloud-development-model)
+- [ABAP Cloud Development Model — SAP Help (released interface boundary)](https://help.sap.com/docs/ABAP_PLATFORM_NEW/b5670aaaa2364a29935f40b16499972d/ef0301f6b908409c8e0802270a96a316.html)
 
-This independent educational example uses synthetic scenarios and does not claim official SAP endorsement. The page is pending editorial and release-specific review.
+This independent educational example uses synthetic scenarios and does not claim official SAP endorsement. The interface is conceptual and has not been compiled or tested in an SAP runtime; validate the target release and provider contract.
 
 [Back to the pattern library](/atlas/sap/development-patterns/)

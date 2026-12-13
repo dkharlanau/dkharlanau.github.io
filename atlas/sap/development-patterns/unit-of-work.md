@@ -1,14 +1,18 @@
 ---
 layout: default
-title: "Unit of Work Pattern for ABAP, RAP and CAP | Implementation Guide"
-description: "Unit of Work programming pattern with an SAP case, interface/class contract, clear method responsibilities, code sketch, test checks and trade-offs."
+title: "Unit of Work and SAP Transaction Boundaries | Design Guide"
+description: "Understand local transaction ownership in classic ABAP, RAP and CAP, and where atomicity ends."
 permalink: /atlas/sap/development-patterns/unit-of-work/
 author: "Dzmitryi Kharlanau"
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
-last_modified_at: 2026-11-17
+status: reviewed
+verified: true
+review_method: agent_source_review
+robots: index,follow
+sitemap: true
+last_modified_at: 2026-12-13
+last_reviewed: 2026-12-13
+level: 2
+search_intent: "How to define SAP transaction boundaries and unit of work"
 hide_global_cta: true
 tags: [sap, abap, rap, cap, design-patterns, software-architecture]
 related:
@@ -24,7 +28,7 @@ related:
 
 *PoEAA / transaction management* — **Coordinate one logical change set at its legitimate transaction boundary.**
 
-[← Return to the 153-pattern catalog](/atlas/sap/development-patterns/)
+[← Return to the pattern library](/atlas/sap/development-patterns/)
 
 ## The situation
 
@@ -60,6 +64,12 @@ Never put COMMIT WORK or COMMIT ENTITIES inside RAP handlers.
 
 `Z*` objects and data types are illustrative placeholders; this is a pattern sketch, not a copy-paste production implementation. Confirm syntax, available released APIs and runtime contracts in your target system.
 
+## A boundary to test
+
+Suppose an approval update and a local audit record must succeed together. First establish whether both writes actually participate in the same database transaction. Force the second write to fail in an integration test and check the persisted state after rollback. A mock-based unit test can check orchestration but cannot prove the database transaction or a remote system’s behavior.
+
+CAP Node.js documents automatic transaction handling for service requests, but also warns that synchronized nested transactions are not a distributed atomic transaction: one nested commit can succeed while another fails. For an external notification, consider a [transactional outbox](/atlas/sap/development-patterns/transactional-outbox/) and a recovery owner; delivery and downstream effects still need separate handling. Confirm the runtime, service configuration and specific APIs before promising atomicity.
+
 ## Short technical specification
 
 > Pattern: Unit of Work | Scope: one local transaction | Coordinator: named runtime owner | Failure atomicity: documented | RAP: no manual commit in handler | Cross-system: not atomic.
@@ -83,8 +93,11 @@ Unit of Work coordinates local state. Outbox protects event intent across public
 
 - [Unit of Work — Martin Fowler, Patterns of Enterprise Application Architecture](https://martinfowler.com/eaaCatalog/unitOfWork.html)
 - [RAP Business Object Contract — SAP Help](https://help.sap.com/docs/abap-cloud/abap-rap/rap-business-object-contract)
-- [RAP operations — SAP Help](https://help.sap.com/docs/abap-cloud/abap-rap/operations)
+- [Restrictions in RAP handlers and savers — SAP Help](https://help.sap.com/docs/abap-cloud/abap-keywords/restrictions-in-rap-handler-and-saver-methods)
+- [CAP Node.js transaction management — SAP CAP](https://cap.cloud.sap/docs/node.js/cds-tx)
 
-This independent educational example uses synthetic scenarios and does not claim official SAP endorsement. The page is pending editorial and release-specific review.
+This independent educational example uses synthetic scenarios and does not claim official SAP endorsement. The illustration has not been tested in an SAP runtime.
 
-[Back to the pattern library](/atlas/sap/development-patterns/)
+## Related guides
+
+[Transactional outbox](/atlas/sap/development-patterns/transactional-outbox/) · [Thin RAP validation handler](/atlas/sap/development-patterns/thin-rap-handler/) · [Back to the pattern library](/atlas/sap/development-patterns/)

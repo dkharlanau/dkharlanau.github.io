@@ -1,14 +1,19 @@
 ---
 layout: default
 title: "Repository + Dependency Injection | SAP Development Patterns"
-description: "Hide database and SAP API calls behind a testable boundary. Practical SAP ABAP, RAP, CAP architecture pattern."
+description: "Use injectable ABAP interfaces to isolate business rules from data and SAP API dependencies, while testing real adapters separately."
 permalink: /atlas/sap/development-patterns/repository-and-dependency-injection/
 author: "Dzmitryi Kharlanau"
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
-last_modified_at: 2026-11-17
+status: reviewed
+verified: true
+review_method: agent_source_review
+level: 2
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-13
+last_modified_at: 2026-12-13
+content_updated_at: 2026-12-13
+search_intent: "How do ABAP repositories and dependency injection make business rules testable?"
 hide_global_cta: true
 tags:
   - sap
@@ -30,7 +35,7 @@ tags:
   </header>
   <div class="note-body">
     <h2>The situation</h2>
-    <p>Domain code directly SELECTs KNA1, calls a function module and checks SY-SUBRC. Each unit test needs a real SAP record and becomes environment-dependent.</p>
+    <p>In a hypothetical legacy implementation, business logic reads a customer table and calls a function module directly. Tests that exercise the real dependencies may require particular system records and become environment-dependent. The appropriate source interface differs by release and extensibility model.</p>
     <h2>The mental model</h2>
     <pre><code>Application service → reader/writer interface → SAP adapter (DB, released API or BAPI)</code></pre>
     <p><strong>Use when:</strong> ABAP OO logic that reads persistence, SAP APIs, system time, authorization or external calls; unit-testable legacy refactoring.</p>
@@ -42,7 +47,7 @@ tags:
 <li>Preserve locking, authority and LUW ownership in the real adapter rather than hiding them from the design.</li>
 </ol>
     <h2>A small SAP example</h2>
-    <p>A customer eligibility rule needs business partner state. In production an adapter reads through an API appropriate to the deployment. During tests a fake returns 'active' or 'blocked' without accessing the database.</p>
+    <p>A hypothetical customer eligibility rule needs business partner state. In production an adapter reads through an API appropriate to the deployment. During tests a fake returns 'active' or 'blocked' without accessing the database. The fake tests the rule's response to those inputs; it does not prove that the real API uses those exact statuses or that the caller is authorized.</p>
     <p><strong>Implementation sketch</strong> — conceptual only. This is not a compiled SAP sample, an API availability guarantee, or a production-ready implementation.</p>
     <pre><code>DATA(service) = NEW zcl_eligibility_service(
   io_customer_reader = reader
@@ -54,8 +59,9 @@ tags:
     <h2>Trade-offs and failure modes</h2>
     <p><strong>Watch for:</strong> A repository that exposes raw SELECT options leaks the database model. A repository must protect, not disguise, the dependency.</p>
     <p><strong>Choose differently when:</strong> For a simple read-only RAP query with no business decision, a dedicated abstraction may add more complexity than value.</p>
+    <p>A wrapper does not make an unreleased API permissible in ABAP for Cloud Development. Check the object's release state and permitted use in the target system. Likewise, agree who owns locks, authorization and the logical unit of work; an injected adapter must follow its caller's framework contract rather than adding an independent commit.</p>
     <h2>Acceptance question</h2>
-    <p>Can we exercise success, missing record, authorization failure and stale data entirely in an ABAP Unit fixture?</p>
+    <p>Can a unit fixture exercise the rule's response to success, missing data and simulated failures? Separately, can an appropriate integration test verify the real adapter's authorization, data mapping and transaction behavior? A fake alone cannot establish those properties.</p>
     <h2>References and scope</h2>
     <p>These are independent architecture explanations. Vendor sources establish platform capabilities; the design recommendation is a synthesis that still requires release, security and transaction-boundary verification in your own landscape.</p>
     <ul><li><a href="https://help.sap.com/docs/ABAP_PLATFORM_NEW/ba879a6e2ea04d9bb94c7ccd7cdac446/e18eca61554345429f3a17e30955de8b.html">Managing Dependencies in ABAP Unit Testing — SAP Help</a></li>

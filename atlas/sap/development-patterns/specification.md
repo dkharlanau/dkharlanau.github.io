@@ -1,14 +1,18 @@
 ---
 layout: default
-title: "Specification Pattern for ABAP, RAP and CAP | Implementation Guide"
-description: "Specification programming pattern with an SAP case, interface/class contract, clear method responsibilities, code sketch, test checks and trade-offs."
+title: "Specification Pattern: An ABAP Eligibility Sketch"
+description: "A conceptual ABAP example of a reusable eligibility predicate, its caller responsibilities and test boundaries."
 permalink: /atlas/sap/development-patterns/specification/
 author: "Dzmitryi Kharlanau"
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
-last_modified_at: 2026-11-17
+status: reviewed
+verified: true
+review_method: agent_source_review
+level: 2
+robots: index,follow
+sitemap: true
+search_intent: "How to model a reusable eligibility rule with the specification pattern in ABAP"
+last_modified_at: 2026-12-13
+last_reviewed: 2026-12-13
 hide_global_cta: true
 tags: [sap, abap, rap, cap, design-patterns, software-architecture]
 related:
@@ -24,11 +28,11 @@ related:
 
 *DDD / behavioral decision* — **Turn a business eligibility rule into a reusable yes/no question.**
 
-[← Return to the 153-pattern catalog](/atlas/sap/development-patterns/)
+[← Return to the pattern library](/atlas/sap/development-patterns/)
 
 ## The situation
 
-A partner can be replicated only when it is active, not marked for deletion and has a permitted target organization. The same check is needed before inbound processing, in a RAP validation and in a background reconciliation job.
+In this hypothetical contract, a team considers a partner eligible for a particular handoff only when it is active, not marked for deletion and permitted for the target organization. The team wants to reuse that project-specific rule in more than one workflow. These flags and criteria are illustrative, not a general SAP replication rule.
 
 ## Classes and responsibilities
 
@@ -61,13 +65,15 @@ METHOD zif_bp_specification~is_satisfied_by.
 ENDMETHOD.
 ```
 
-`Z*` objects and data types are illustrative placeholders; this is a pattern sketch, not a copy-paste production implementation. Confirm syntax, available released APIs and runtime contracts in your target system.
+`Z*` objects and data types are illustrative placeholders; this is an uncompiled sketch, not a copy-paste production implementation. The excerpt checks only activity and deletion flags; a separate organization predicate and composition would still be required for the full hypothetical rule. Confirm syntax, available released APIs and runtime contracts in your target system.
+
+A boolean cannot distinguish an ineligible candidate from missing or stale input. The caller must validate the candidate first or use a richer result that records unknown data separately. A predicate is not an authorization check and does not guarantee that the underlying state remains unchanged before execution.
 
 ## Short technical specification
 
 > Pattern: Specification | Entry: normalized BP candidate | Interface: ZIF_BP_SPECIFICATION~IS_SATISFIED_BY | Side effects: none | Result: eligible/ineligible | Caller owns rejection message.
 
-**Where it fits:** ABAP: delegate to a class that can be tested by ABAP Unit. RAP: use the predicate from a validation or feature-control implementation, but report failure through RAP's own structures. CAP: invoke an equivalent pure function in a before handler.
+**Where it fits:** ABAP: delegate to a class that can be tested by ABAP Unit. RAP: use the predicate from a validation or feature-control implementation, but report failure through RAP's own structures. In CAP, a separate pure function may be called from an appropriate event handler; map its result according to that service’s validation and error contract.
 
 **Where it fails:** Avoid Specification when the 'rule' is actually an ordered update workflow. Use Command or a domain service for execution.
 
@@ -77,6 +83,7 @@ ENDMETHOD.
 - [ ] Changed status and deletion flag are independently covered.
 - [ ] AND/OR composition has a truth-table test.
 - [ ] No write or network call occurs in the predicate.
+- [ ] Missing inputs and changed state are handled explicitly by the caller.
 
 ## Distinguish it from similar patterns
 
@@ -84,9 +91,11 @@ Specification answers *may this happen?* Strategy answers *how?* Command perform
 
 ## Sources and constraints
 
-- [Patterns of Enterprise Application Architecture — Martin Fowler](https://martinfowler.com/eaaCatalog/)
+- [Specifications — Eric Evans and Martin Fowler](https://martinfowler.com/apsupp/spec.pdf)
 - [SAP Clean ABAP — writing testable business rules](https://github.com/SAP/styleguides/blob/main/clean-abap/CleanABAP.md)
 
-This independent educational example uses synthetic scenarios and does not claim official SAP endorsement. The page is pending editorial and release-specific review.
+This independent educational example uses synthetic scenarios and does not claim official SAP endorsement. The code is conceptual and has not been compiled or tested on SAP; verify the release and integration context.
 
-[Back to the pattern library](/atlas/sap/development-patterns/)
+## Related guides
+
+[Test data builder](/atlas/sap/development-patterns/test-data-builder/) · [Thin RAP validation handler](/atlas/sap/development-patterns/thin-rap-handler/) · [Back to the pattern library](/atlas/sap/development-patterns/)
