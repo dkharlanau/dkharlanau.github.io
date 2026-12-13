@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 368,
+  "count": 377,
   "collections": [
     "_blog",
     "_glossary",
@@ -352,7 +352,7 @@
           "/atlas/data-quality/master-data-governance-failure-modes/",
           "/atlas/data-quality/sap-master-data-quality/",
           "/atlas/diagnostics/sap-business-partner-replication-diagnostics/",
-          "/atlas/diagnostics/sap-customer-master-replication-diagnostics/"
+          "/atlas/diagnostics/sap-company-code-data-diagnostics/"
         ],
         "cta_variant": "master-data-replication",
         "cta_heading": "Related SAP master-data material",
@@ -1161,7 +1161,7 @@
           "/atlas/data-quality/master-data-governance-failure-modes/",
           "/atlas/data-quality/sap-master-data-quality/",
           "/atlas/diagnostics/sap-business-partner-replication-diagnostics/",
-          "/atlas/diagnostics/sap-customer-master-replication-diagnostics/"
+          "/atlas/diagnostics/sap-company-code-data-diagnostics/"
         ],
         "cta_variant": "master-data-replication",
         "cta_heading": "Related SAP master-data material",
@@ -1206,7 +1206,7 @@
           "/atlas/data-quality/master-data-governance-failure-modes/",
           "/atlas/data-quality/sap-master-data-quality/",
           "/atlas/diagnostics/sap-business-partner-replication-diagnostics/",
-          "/atlas/diagnostics/sap-customer-master-replication-diagnostics/"
+          "/atlas/diagnostics/sap-company-code-data-diagnostics/"
         ],
         "cta_variant": "master-data-replication",
         "cta_heading": "Related SAP master-data material",
@@ -1248,7 +1248,7 @@
           "/atlas/data-quality/master-data-governance-failure-modes/",
           "/atlas/data-quality/sap-master-data-quality/",
           "/atlas/diagnostics/sap-business-partner-replication-diagnostics/",
-          "/atlas/diagnostics/sap-customer-master-replication-diagnostics/"
+          "/atlas/diagnostics/sap-company-code-data-diagnostics/"
         ],
         "cta_variant": "master-data-replication",
         "cta_heading": "Related SAP master-data material",
@@ -2569,7 +2569,7 @@
           "/atlas/data-quality/master-data-governance-failure-modes/",
           "/atlas/data-quality/sap-master-data-quality/",
           "/atlas/diagnostics/sap-business-partner-replication-diagnostics/",
-          "/atlas/diagnostics/sap-customer-master-replication-diagnostics/"
+          "/atlas/diagnostics/sap-company-code-data-diagnostics/"
         ],
         "cta_variant": "master-data-replication",
         "cta_heading": "Related SAP master-data material",
@@ -4338,6 +4338,50 @@
       }
     },
     {
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-company-code-data-diagnostics/",
+      "title": "SAP Company Code Data Diagnostics",
+      "description": "A diagnostic frame for company code assignment failures affecting vendors, customers, and business partners in SAP.",
+      "type": "atlas",
+      "section": "diagnostics",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap-fi",
+        "organizational-data",
+        "master-data",
+        "diagnostics"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-master-data",
+        "expertise": [
+          "SAP master data",
+          "Business Partner and MDG",
+          "customer and supplier replication"
+        ],
+        "problems": [
+          "replication failures",
+          "data-quality drift",
+          "unclear ownership of master-data defects"
+        ],
+        "service_url": "/labs/enterprise-context/mdg/",
+        "evidence_urls": [
+          "/atlas/diagnostics/sap-organizational-data-diagnostics/",
+          "/atlas/diagnostics/sap-supplier-master-diagnostics/",
+          "/atlas/diagnostics/sap-business-partner-replication-diagnostics/",
+          "/atlas/diagnostics/sap-number-range-diagnostics/",
+          "/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/"
+        ],
+        "cta_variant": "master-data-replication",
+        "cta_heading": "Related SAP master-data material",
+        "cta_copy": "Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.",
+        "placement": "layout"
+      }
+    },
+    {
       "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-customer-master-replication-diagnostics/",
       "title": "SAP Customer Master Replication Diagnostics",
       "description": "A conservative diagnostic frame for customer master replication issues in SAP, covering BP, customer, and partner data flows.",
@@ -4416,8 +4460,8 @@
           "/atlas/diagnostics/sap-business-partner-replication-diagnostics/",
           "/atlas/diagnostics/sap-vendor-master-replication-diagnostics/",
           "/atlas/diagnostics/sap-customer-master-replication-diagnostics/",
-          "/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/",
-          "/atlas/data-quality/master-data-governance-failure-modes/"
+          "/atlas/diagnostics/sap-company-code-data-diagnostics/",
+          "/atlas/diagnostics/sap-supplier-master-diagnostics/"
         ],
         "cta_variant": "master-data-replication",
         "cta_heading": "Related SAP master-data material",
@@ -4888,6 +4932,95 @@
       }
     },
     {
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-master-data-activation-diagnostics/",
+      "title": "SAP Master Data Activation Diagnostics",
+      "description": "Trace SAP MDG activation failures through validation, snapshot conflicts, active data and downstream replication.",
+      "type": "atlas",
+      "section": "diagnostics",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap-mdg",
+        "master-data",
+        "activation",
+        "diagnostics"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-master-data",
+        "expertise": [
+          "SAP master data",
+          "Business Partner and MDG",
+          "customer and supplier replication"
+        ],
+        "problems": [
+          "replication failures",
+          "data-quality drift",
+          "unclear ownership of master-data defects"
+        ],
+        "service_url": "/labs/enterprise-context/mdg/",
+        "evidence_urls": [
+          "/atlas/diagnostics/sap-master-data-governance-workflow-diagnostics/",
+          "/atlas/diagnostics/sap-mdg-to-s4-replication-diagnostics/",
+          "/atlas/diagnostics/sap-number-range-diagnostics/",
+          "/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/",
+          "/atlas/data-quality/master-data-governance-failure-modes/"
+        ],
+        "cta_variant": "master-data-replication",
+        "cta_heading": "Related SAP master-data material",
+        "cta_copy": "Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-master-data-governance-workflow-diagnostics/",
+      "title": "SAP Master Data Governance Workflow Diagnostics",
+      "description": "A diagnostic frame for SAP MDG workflow failures: stuck change requests, approver routing, and validation errors.",
+      "type": "atlas",
+      "section": "diagnostics",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap-mdg",
+        "workflow",
+        "master-data",
+        "governance",
+        "diagnostics"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-master-data",
+        "expertise": [
+          "SAP master data",
+          "Business Partner and MDG",
+          "customer and supplier replication"
+        ],
+        "problems": [
+          "replication failures",
+          "data-quality drift",
+          "unclear ownership of master-data defects"
+        ],
+        "service_url": "/labs/enterprise-context/mdg/",
+        "evidence_urls": [
+          "/atlas/diagnostics/sap-workflow-diagnostics/",
+          "/atlas/diagnostics/sap-mdg-to-s4-replication-diagnostics/",
+          "/atlas/diagnostics/sap-master-data-activation-diagnostics/",
+          "/atlas/diagnostics/sap-number-range-diagnostics/",
+          "/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/"
+        ],
+        "cta_variant": "master-data-replication",
+        "cta_heading": "Related SAP master-data material",
+        "cta_copy": "Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.",
+        "placement": "layout"
+      }
+    },
+    {
       "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-material-document-diagnostics/",
       "title": "SAP Material Document Diagnostics",
       "description": "A practical way to diagnose SAP material-document issues by tracing the goods movement, reference, stock effect, accounting result, and later document chain.",
@@ -4928,6 +5061,51 @@
         "cta_variant": "diagnostic-review",
         "cta_heading": "Related SAP process material",
         "cta_copy": "Related personal-lab material covers SAP SD/MM diagnostics, document flow, logistics decisions, and practice scenarios.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-material-master-extension-diagnostics/",
+      "title": "SAP Material Master Extension Diagnostics",
+      "description": "Diagnose SAP material extension gaps by organizational scope, effective status and migration evidence before changing master data.",
+      "type": "atlas",
+      "section": "diagnostics",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "material-master",
+        "master-data",
+        "sap-mm",
+        "diagnostics",
+        "organizational-data"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-master-data",
+        "expertise": [
+          "SAP master data",
+          "Business Partner and MDG",
+          "customer and supplier replication"
+        ],
+        "problems": [
+          "replication failures",
+          "data-quality drift",
+          "unclear ownership of master-data defects"
+        ],
+        "service_url": "/labs/enterprise-context/mdg/",
+        "evidence_urls": [
+          "/atlas/diagnostics/sap-organizational-data-diagnostics/",
+          "/atlas/diagnostics/sap-number-range-diagnostics/",
+          "/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/",
+          "/atlas/data-quality/master-data-governance-failure-modes/",
+          "/atlas/data-quality/sap-master-data-quality/"
+        ],
+        "cta_variant": "master-data-replication",
+        "cta_heading": "Related SAP master-data material",
+        "cta_copy": "Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.",
         "placement": "layout"
       }
     },
@@ -5039,6 +5217,50 @@
       }
     },
     {
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-number-range-diagnostics/",
+      "title": "SAP Number Range Diagnostics",
+      "description": "A conservative diagnostic frame for number range issues in SAP document and master data creation.",
+      "type": "atlas",
+      "section": "diagnostics",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "master-data",
+        "sap-basis",
+        "diagnostics",
+        "number-ranges"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-master-data",
+        "expertise": [
+          "SAP master data",
+          "Business Partner and MDG",
+          "customer and supplier replication"
+        ],
+        "problems": [
+          "replication failures",
+          "data-quality drift",
+          "unclear ownership of master-data defects"
+        ],
+        "service_url": "/labs/enterprise-context/mdg/",
+        "evidence_urls": [
+          "/atlas/diagnostics/sap-master-data-activation-diagnostics/",
+          "/atlas/diagnostics/sap-business-partner-replication-diagnostics/",
+          "/atlas/diagnostics/sap-vendor-master-replication-diagnostics/",
+          "/atlas/diagnostics/sap-customer-master-replication-diagnostics/",
+          "/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/"
+        ],
+        "cta_variant": "master-data-replication",
+        "cta_heading": "Related SAP master-data material",
+        "cta_copy": "Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.",
+        "placement": "layout"
+      }
+    },
+    {
       "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-odata-service-diagnostics/",
       "title": "SAP Gateway OData errors — which log should you open?",
       "description": "Trace a failed OData operation from the HTTP response to /IWFND/ERROR_LOG and /IWBEP/ERROR_LOG, including an error inside a batch response.",
@@ -5078,6 +5300,50 @@
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-organizational-data-diagnostics/",
+      "title": "SAP Organizational Data Diagnostics",
+      "description": "A conservative diagnostic frame for organizational data assignment issues in SAP master data.",
+      "type": "atlas",
+      "section": "diagnostics",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "master-data",
+        "sap-mdg",
+        "diagnostics",
+        "organizational-data"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-master-data",
+        "expertise": [
+          "SAP master data",
+          "Business Partner and MDG",
+          "customer and supplier replication"
+        ],
+        "problems": [
+          "replication failures",
+          "data-quality drift",
+          "unclear ownership of master-data defects"
+        ],
+        "service_url": "/labs/enterprise-context/mdg/",
+        "evidence_urls": [
+          "/atlas/diagnostics/sap-company-code-data-diagnostics/",
+          "/atlas/diagnostics/sap-material-master-extension-diagnostics/",
+          "/atlas/diagnostics/sap-business-partner-replication-diagnostics/",
+          "/atlas/diagnostics/sap-vendor-master-replication-diagnostics/",
+          "/atlas/diagnostics/sap-customer-master-replication-diagnostics/"
+        ],
+        "cta_variant": "master-data-replication",
+        "cta_heading": "Related SAP master-data material",
+        "cta_copy": "Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.",
         "placement": "layout"
       }
     },
@@ -5205,6 +5471,50 @@
           "/atlas/diagnostics/sap-release-strategy-diagnostics/",
           "/atlas/diagnostics/sap-source-determination-diagnostics/",
           "/atlas/maps/procure-to-pay-map/",
+          "/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/"
+        ],
+        "cta_variant": "master-data-replication",
+        "cta_heading": "Related SAP master-data material",
+        "cta_copy": "Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-purchasing-organization-data-diagnostics/",
+      "title": "SAP Purchasing Organization Data Diagnostics",
+      "description": "Trace plant assignments and supplier purchasing data when an SAP procurement document fails or selects an unexpected source.",
+      "type": "atlas",
+      "section": "diagnostics",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap-mm",
+        "organizational-data",
+        "procurement",
+        "diagnostics"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-master-data",
+        "expertise": [
+          "SAP master data",
+          "Business Partner and MDG",
+          "customer and supplier replication"
+        ],
+        "problems": [
+          "replication failures",
+          "data-quality drift",
+          "unclear ownership of master-data defects"
+        ],
+        "service_url": "/labs/enterprise-context/mdg/",
+        "evidence_urls": [
+          "/atlas/diagnostics/sap-organizational-data-diagnostics/",
+          "/atlas/diagnostics/sap-supplier-master-diagnostics/",
+          "/atlas/diagnostics/sap-purchase-order-creation-diagnostics/",
+          "/atlas/diagnostics/sap-source-determination-diagnostics/",
           "/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/"
         ],
         "cta_variant": "master-data-replication",
@@ -5525,6 +5835,50 @@
       }
     },
     {
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-supplier-master-diagnostics/",
+      "title": "SAP Supplier Master Diagnostics",
+      "description": "A diagnostic frame for supplier master data failures that block procurement, payment, or replication in SAP.",
+      "type": "atlas",
+      "section": "diagnostics",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap-mm",
+        "master-data",
+        "supplier",
+        "diagnostics"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-master-data",
+        "expertise": [
+          "SAP master data",
+          "Business Partner and MDG",
+          "customer and supplier replication"
+        ],
+        "problems": [
+          "replication failures",
+          "data-quality drift",
+          "unclear ownership of master-data defects"
+        ],
+        "service_url": "/labs/enterprise-context/mdg/",
+        "evidence_urls": [
+          "/atlas/diagnostics/sap-company-code-data-diagnostics/",
+          "/atlas/diagnostics/sap-purchasing-organization-data-diagnostics/",
+          "/atlas/diagnostics/sap-vendor-master-replication-diagnostics/",
+          "/atlas/diagnostics/sap-business-partner-replication-diagnostics/",
+          "/atlas/diagnostics/sap-key-mapping-diagnostics/"
+        ],
+        "cta_variant": "master-data-replication",
+        "cta_heading": "Related SAP master-data material",
+        "cta_copy": "Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.",
+        "placement": "layout"
+      }
+    },
+    {
       "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-three-way-match-diagnostics/",
       "title": "SAP Three-Way Match Diagnostics",
       "description": "Diagnostic guide for three-way match failures between purchase order, goods receipt, and invoice verification in SAP.",
@@ -5693,6 +6047,49 @@
           "/atlas/diagnostics/sap-cvi-synchronization-diagnostics/",
           "/atlas/diagnostics/sap-key-mapping-diagnostics/",
           "/atlas/data-quality/sap-master-data-quality/",
+          "/atlas/data-quality/master-data-governance-failure-modes/"
+        ],
+        "cta_variant": "master-data-replication",
+        "cta_heading": "Related SAP master-data material",
+        "cta_copy": "Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-workflow-diagnostics/",
+      "title": "SAP Workflow Diagnostics",
+      "description": "Troubleshoot SAP Business Workflow work items in ERROR, STARTED, or In Process: SWIA, SWPC, SWPR, runtime checks, and safe MDG change request recovery.",
+      "type": "atlas",
+      "section": "diagnostics",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-12",
+      "last_modified_at": "2026-12-12",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "diagnostics",
+        "sap-ams",
+        "workflow"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-master-data",
+        "expertise": [
+          "SAP master data",
+          "Business Partner and MDG",
+          "customer and supplier replication"
+        ],
+        "problems": [
+          "replication failures",
+          "data-quality drift",
+          "unclear ownership of master-data defects"
+        ],
+        "service_url": "/labs/enterprise-context/mdg/",
+        "evidence_urls": [
+          "/atlas/diagnostics/sap-master-data-governance-workflow-diagnostics/",
+          "/atlas/diagnostics/sap-background-job-diagnostics/",
+          "/atlas/diagnostics/sap-application-log-diagnostics/",
+          "/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/",
           "/atlas/data-quality/master-data-governance-failure-modes/"
         ],
         "cta_variant": "master-data-replication",
@@ -9595,7 +9992,7 @@
           "/atlas/data-quality/master-data-governance-failure-modes/",
           "/atlas/data-quality/sap-master-data-quality/",
           "/atlas/diagnostics/sap-business-partner-replication-diagnostics/",
-          "/atlas/diagnostics/sap-customer-master-replication-diagnostics/"
+          "/atlas/diagnostics/sap-company-code-data-diagnostics/"
         ],
         "cta_variant": "master-data-replication",
         "cta_heading": "Related SAP master-data material",

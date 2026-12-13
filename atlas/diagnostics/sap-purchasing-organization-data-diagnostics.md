@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP Purchasing Organization Data Diagnostics"
-description: "A diagnostic frame for purchasing organization assignment failures that block procurement documents in SAP MM."
+description: "Trace plant assignments and supplier purchasing data when an SAP procurement document fails or selects an unexpected source."
 permalink: /atlas/diagnostics/sap-purchasing-organization-data-diagnostics/
 atlas_section: diagnostics
 domain: SAP AMS
@@ -9,10 +9,12 @@ subdomain: Organizational data
 concept_type: diagnostic guide
 sap_area: "MM organizational data"
 business_process: Procure to pay
-status: needs_verification
-verified: false
-level: 1
-last_reviewed: 2026-06-13
+status: reviewed
+verified: true
+review_method: agent_source_review
+level: 2
+last_reviewed: 2026-12-12
+last_modified_at: 2026-12-12
 author: Dzmitryi Kharlanau
 tags:
   - sap-mm
@@ -24,8 +26,8 @@ related:
   - /atlas/diagnostics/sap-supplier-master-diagnostics/
   - /atlas/diagnostics/sap-purchase-order-creation-diagnostics/
   - /atlas/diagnostics/sap-source-determination-diagnostics/
-robots: noindex,follow
-sitemap: false
+robots: index,follow
+sitemap: true
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -40,77 +42,58 @@ sitemap: false
   <header class="note-header">
     <p class="eyebrow">Atlas Diagnostic</p>
     <h1>SAP purchasing organization data diagnostics</h1>
-    <p class="note-subtitle">Fix purchasing organization assignment gaps that prevent PO creation, sourcing, or supplier processing.</p>
+    <p class="note-subtitle">Trace the plant, supplier and purchasing context before changing procurement configuration.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
   <div class="note-body">
-    <h2>Core idea</h2>
-    <p>Purchasing organization data links plants, suppliers, and procurement documents. A missing assignment between plant and purchasing organization, or between supplier and purchasing organization, blocks purchase order creation and source determination. The diagnostic goal is to find the missing organizational link.</p>
+    <p>A purchasing organization is a procurement responsibility, while a plant identifies where an item is needed or received. A supplier can have different purchasing data for different organizations. When a purchase order fails, check the specific plant, organization, supplier and creation path before changing configuration.</p>
+    <p>This is a diagnostic guide for SAP S/4HANA procurement. Transaction and table examples below refer to classic SAP GUI or underlying ERP data where available; use the corresponding authorized apps and configuration views in your deployment. Local extensions and process settings can change validation and defaults.</p>
 
-    <h2>Common symptoms</h2>
+    <h2>Start with the problem and failed step</h2>
     <ul>
-      <li>Purchase order cannot be created for a plant because no purchasing organization is determined.</li>
-      <li>Supplier is not found during source determination for a purchasing organization.</li>
-      <li>Purchase requisition cannot be converted to a PO due to organizational mismatch.</li>
-      <li>Contracts or scheduling agreements are not visible for a purchasing organization.</li>
-      <li>Supplier invoice fails because the purchasing organization on the PO is invalid.</li>
+      <li><strong>A PO cannot be saved:</strong> capture the exact message and item; compare the document's purchasing organization and the item's plant with the intended procurement arrangement.</li>
+      <li><strong>A supplier is not selected:</strong> distinguish a missing supplier purchasing-data extension from a source-determination issue. A maintained supplier is not automatically a valid source for every material, plant and date.</li>
+      <li><strong>A requisition cannot become a PO:</strong> record the conversion route, source and approval status. Do not assume that an organizational assignment is the cause.</li>
+      <li><strong>The expected contract is not offered:</strong> check the contract's scope and validity as well as the purchasing context. An absent result does not by itself establish which rule excluded it.</li>
     </ul>
 
-    <h2>Likely causes</h2>
-    <ul>
-      <li><strong>Plant not assigned to purchasing organization:</strong> the plant-purchasing org assignment is missing.</li>
-      <li><strong>Supplier not extended to purchasing organization:</strong> LFM1 view is missing.</li>
-      <li><strong>Purchasing group mismatch:</strong> purchasing group is not valid for the purchasing organization.</li>
-      <li><strong>Reference document wrong org:</strong> PR or contract references a different purchasing organization.</li>
-      <li><strong>Standard purchasing organization missing:</strong> plant has no standard purchasing organization defined.</li>
-    </ul>
+    <h2>Three relationships to separate</h2>
+    <p><strong>Plant and purchasing organization:</strong> a plant can be assigned to multiple purchasing organizations, and an organization can serve multiple plants. If an organization is assigned to a company code, SAP describes a restriction on which plants can be assigned. Compare the configured relationship with the failing item rather than assuming a one-to-one mapping.</p>
+    <p><strong>Supplier and purchasing organization:</strong> inspect the supplier's purchasing data for the organization used by the document. In S/4HANA, the supplier business partner role holds purchasing-level data; accounting data has a separate company-code context. A record in one context does not establish completeness or suitability in another.</p>
+    <p><strong>Purchasing group:</strong> this identifies buyer responsibility. SAP's organizational-unit guidance says the purchasing group is not assigned to other enterprise-structure units. A validation may still arise from local policy, authorization or custom logic; investigate the actual message rather than presuming a standard organization-to-group assignment.</p>
 
-    <h2>Where to check in SAP</h2>
-    <ul>
-      <li>OME7 / SPRO — assign plant to purchasing organization.</li>
-      <li>MK03 / XK03 — supplier purchasing organization view.</li>
-      <li>ME23N — purchase order organizational data.</li>
-      <li>ME54N — requisition release and conversion organization.</li>
-      <li>SE16 / T024E, T024W, T001W — purchasing org, plant, and assignment tables.</li>
-    </ul>
-
-    <h2>Key tables / transactions / objects</h2>
-    <ul>
-      <li><strong>T024E</strong> — purchasing organizations.</li>
-      <li><strong>T024W</strong> — plant to purchasing organization assignment.</li>
-      <li><strong>LFM1</strong> — supplier purchasing organization data.</li>
-      <li><strong>T024</strong> — purchasing groups.</li>
-      <li><strong>EKPO</strong> — PO items with purchasing organization reference.</li>
-    </ul>
-
-    <h2>Diagnostic workflow</h2>
+    <h2>A trace to reproduce</h2>
+    <p>Illustrative case: a requisition for plant P1 is converted using purchasing organization O2 and supplier S1. A similar purchase for P1 worked with O1. Capture the exact error, then compare the two paths:</p>
     <ol>
-      <li>Identify the plant and purchasing organization from the failing document.</li>
-      <li>Check T024W to confirm the plant is assigned to the purchasing organization.</li>
-      <li>Verify the supplier has an LFM1 view for the purchasing organization.</li>
-      <li>Check the purchasing group is valid for the purchasing organization.</li>
-      <li>Compare the purchasing organization on the reference document with the target document.</li>
-      <li>Correct the assignment or extend the master data as needed.</li>
+      <li>Record the PR item, material or service, plant, supplier if known, purchasing organization, date and the action that failed. Compare the working and failing document types and entry paths.</li>
+      <li>Ask the configuration owner whether P1 is assigned to O2 and whether the company-code relationship is appropriate. Do not add an assignment without checking the intended operating model and approval process.</li>
+      <li>Inspect S1's purchasing data for O2 and any relevant block or required fields. If a source must be determined, examine the eligible source and its validity separately.</li>
+      <li>Check source document, approvals, authorizations and any enhancement or integration identified by the message. A successful manual PO is useful comparison evidence, not proof that automatic conversion uses the same rules.</li>
+      <li>After an authorized correction, repeat the same path and confirm the resulting document and intended follow-on action. Record what changed and why.</li>
     </ol>
+    <p>Organization, supplier, source, or another validation could each explain the failure. The example does not assert that any particular one did.</p>
 
-    <h2>Typical fixes or next actions</h2>
+    <h2>Where to look</h2>
     <ul>
-      <li>Assign the plant to the correct purchasing organization.</li>
-      <li>Extend the supplier to the purchasing organization.</li>
-      <li>Update purchasing group on the document if it is invalid.</li>
-      <li>Recreate the reference document with the correct purchasing organization.</li>
+      <li>In a classic GUI deployment, ME53N displays a requisition and ME23N displays a purchase order. ME54N is a requisition release transaction, not a general conversion diagnostic; use it only when release is relevant. ME21N can create a PO where that path is available.</li>
+      <li>With appropriate access, the purchasing-document header <code>EKKO</code> contains purchasing organization <code>EKORG</code>; inspect the item separately for its plant. Do not look for the PO purchasing organization as an item field in <code>EKPO</code>.</li>
+      <li>Supplier purchasing data and plant assignments can be inspected through the system's supported master-data and configuration views. Technical tables such as <code>LFM1</code> and <code>T024W</code> may help an authorized analyst corroborate those views; access and available interfaces vary.</li>
     </ul>
+    <p>A standard purchasing organization can matter in specific determination processes. Its absence is not a universal explanation for a PO failure: establish whether the actual process uses it. Similarly, investigate an invoice error from its exact message and accounting or document context, not from an assumed invalid purchasing organization.</p>
 
-    <h2>Support takeaway</h2>
-    <p>Most purchasing organization errors are assignment gaps. Verify the plant-purchasing org link and the supplier-purchasing org extension before investigating configuration or code.</p>
+    <p>For a cross-process entry point, see <a href="/atlas/diagnostics/sap-supplier-master-diagnostics/">supplier master diagnostics</a>.</p>
 
-    <h2>Related diagnostics</h2>
+    <h2>Sources and further reading</h2>
     <ul>
-      <li><a href="/atlas/diagnostics/sap-organizational-data-diagnostics/">SAP Organizational Data Diagnostics</a></li>
-      <li><a href="/atlas/diagnostics/sap-supplier-master-diagnostics/">SAP Supplier Master Diagnostics</a></li>
-      <li><a href="/atlas/diagnostics/sap-purchase-order-creation-diagnostics/">SAP Purchase Order Creation Diagnostics</a></li>
+      <li><a href="https://learning.sap.com/courses/business-processes-in-sap-s-4hana-sourcing-procurement/identifying-the-organizational-units-in-procurement">SAP Learning: organizational units in procurement</a> — plant, company-code and purchasing-group relationships.</li>
+      <li><a href="https://learning.sap.com/courses/purchasing-in-sap-s-4hana/creating-business-partners">SAP Learning: creating business partners</a> — supplier data at purchasing-organization level.</li>
+      <li><a href="https://help.sap.com/docs/SAP_ERP_SPV/967e1c2a6a8c4183b7e07d28e7574445/787db65334e6b54ce10000000a174cb4.html">SAP Help: purchasing transactions, ERP 6.0 EHP8</a> — classic GUI transaction purposes.</li>
+      <li><a href="https://help.sap.com/docs/SUPPORT_CONTENT/sd/3362915361.html">SAP Help: vendor master data</a> — purchasing data in LFM1.</li>
+      <li><a href="https://help.sap.com/doc/e07d40f3ac0b4c4e856bb80f5d7995eb/9.0/en-US/erp_op90_21.pdf">SAP ERP and SAP Sourcing 9.0 integration guide</a> — plant and purchasing-organization mapping.</li>
+      <li><a href="https://help.sap.com/docs/BI_CONTENT_757/45e4eda3753c458ead20c81f77c55921/9d487053bbe77c1ee10000000a174cb4.html">SAP Help: purchasing data at header level</a> — header field mapping.</li>
     </ul>
+    <p>Continue with <a href="/atlas/diagnostics/sap-purchase-order-creation-diagnostics/">purchase-order creation</a>, <a href="/atlas/diagnostics/sap-source-determination-diagnostics/">source determination</a>, or <a href="/atlas/diagnostics/sap-purchase-requisition-diagnostics/">purchase-requisition diagnostics</a> according to the failed step.</p>
   </div>
 
   <aside class="atlas-meta-panel atlas-record">
@@ -118,7 +101,7 @@ sitemap: false
     <dl>
       <div><dt>Process</dt><dd>Procure to pay</dd></div>
       <div><dt>SAP area</dt><dd>MM organizational data</dd></div>
-      <div><dt>Reviewed</dt><dd>13 Jun 2026</dd></div>
+      <div><dt>Reviewed</dt><dd>12 Dec 2026</dd></div>
     </dl>
     </details>
   </aside>

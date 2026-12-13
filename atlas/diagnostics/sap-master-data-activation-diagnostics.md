@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP Master Data Activation Diagnostics"
-description: "Trace SAP MDG activation failures through validation, snapshot conflicts, active data and downstream replication with a safe AI evidence pilot."
+description: "Trace SAP MDG activation failures through validation, snapshot conflicts, active data and downstream replication."
 permalink: /atlas/diagnostics/sap-master-data-activation-diagnostics/
 atlas_section: diagnostics
 domain: SAP AMS
@@ -10,11 +10,12 @@ concept_type: diagnostic guide
 sap_area: "MDG activation"
 business_process: Master data governance
 search_intent: "Why an approved SAP MDG change request fails activation or leaves downstream BP data unchanged"
-status: needs_verification
-verified: false
-level: 1
-last_reviewed: 2026-06-13
-last_modified_at: 2026-11-19
+status: reviewed
+verified: true
+review_method: agent_source_review
+level: 2
+last_reviewed: 2026-12-12
+last_modified_at: 2026-12-12
 author: Dzmitryi Kharlanau
 tags:
   - sap-mdg
@@ -26,8 +27,8 @@ related:
   - /atlas/diagnostics/sap-mdg-to-s4-replication-diagnostics/
   - /atlas/diagnostics/sap-number-range-diagnostics/
   - /atlas/data-quality/sap-master-data-replication-patterns/
-robots: noindex,follow
-sitemap: false
+robots: index,follow
+sitemap: true
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -47,7 +48,7 @@ sitemap: false
   </header>
 
   <div class="note-body">
-    <h2>Approval is not activation, and activation is not replication</h2>
+    <h2>The problem: approval, activation and replication are separate</h2>
     <p>A change request (CR) can be approved while its Business Partner (BP) changes are still waiting to enter the active area. An active BP can also be correct in the governance system while a receiving system has not applied the change. Treating these as one failure can send support to the wrong team or trigger an unsafe retry.</p>
     <p>For the classic SAP MDG central governance pattern, proposed changes are held in staging while the CR is processed. After the configured checks and activation step, data becomes active. The active storage depends on the data model: a reuse active area is different from an MDG-managed active area. This is <strong>not</strong> the same process as MDG consolidation or mass processing, which has its own activation configuration.</p>
 
@@ -91,26 +92,13 @@ sitemap: false
     </ol>
     <p><strong>Completion check:</strong> record the final CR state, active object and field-level comparison, authorised decision, outbound evidence where applicable, and a target transaction-level check. A green workflow icon alone does not establish end-to-end success.</p>
 
-    <h2>Small AI experiment: group activation evidence, never activate data</h2>
-    <p>Run a <strong>10-working-day offline pilot</strong> using 40 synthetic or approved anonymised cases: 10 validation failures, 10 snapshot conflicts, 10 technical activation failures and 10 post-activation replication failures. A steward labels the real failure boundary and the best <em>next evidence check</em> for each case before testing. Keep ambiguous cases in a separate review bucket.</p>
-    <p><strong>Rule-based baseline:</strong> a fixed decision table uses CR state, validation/error category, active-record comparison, outbound-message presence and target inbound result. The AI assistant receives the same redacted evidence and returns only a category, supporting evidence IDs, missing evidence, and suggested next check. It cannot access SAP credentials, execute transactions, change workflow status, release locks or send messages.</p>
-    <div class="decision-table"><table>
-      <thead><tr><th>Measure</th><th>How to calculate it</th><th>Why it matters</th></tr></thead>
-      <tbody>
-        <tr><td>Correct next check</td><td>Cases where the suggested next check matches the steward label / 40</td><td>Compare AI against the fixed baseline on identical cases.</td></tr>
-        <tr><td>False escalation</td><td>Cases wrongly labelled "activation failed" when activation succeeded / all activation-success cases</td><td>Prevents needless CR rework and dangerous retries.</td></tr>
-        <tr><td>False reassurance</td><td>Cases wrongly labelled "activation succeeded" when activation failed / all activation-failure cases</td><td>Shows when the assistant misses an unresolved business control.</td></tr>
-        <tr><td>Reviewer time</td><td>Median minutes to reach an accepted next check, including AI correction time</td><td>Measures operational value, not response speed alone.</td></tr>
-      </tbody>
-    </table></div>
-    <p><strong>Decision and stop rule:</strong> a human steward approves every classification and corrective action. Stop the experiment immediately for invented evidence, an unauthorised data request, or any proposed SAP write. Also stop recommending the AI workflow if false reassurance exceeds 5% of activation-failure cases, or if it performs worse than the rules-only baseline on correct next checks. With 30 activation-failure cases in this sample, two false reassurances exceed 5%; small-sample results are feasibility signals, not production accuracy claims. Report the confusion matrix and all false positives, not only an average accuracy percentage.</p>
-
     <h2>Scope and direct SAP sources</h2>
-    <p>The following sources describe standard SAP mechanisms; they do not confirm which checks, roles, workflow patterns or interfaces are configured in any particular landscape. The failure matrix, synthetic case and pilot design above are proposed diagnostic practices, not SAP standard transactions or measured results. Source check: 19 November 2026. New editorial review: <strong>pending human approval</strong>. Author: Dzmitryi Kharlanau.</p>
+    <p>The following sources describe standard SAP mechanisms; they do not confirm which checks, roles, workflow patterns or interfaces are configured in any particular landscape. The failure matrix and synthetic case above are proposed diagnostic practices, not SAP standard transactions or measured results. Key sources checked 12 December 2026; check the installed product and workflow configuration before applying them.</p>
     <ul>
       <li><a href="https://help.sap.com/docs/SAP_MASTER_DATA_GOVERNANCE/47290796a40442b7b93576c41b134a4c/bba8f36b13d540bd9a0bee75fa126d35.html">SAP Help — Change Request Processing (MDG 8.0)</a>: staging, approval, final checks and active area in a typical central governance flow.</li>
       <li><a href="https://help.sap.com/docs/SAP_MASTER_DATA_GOVERNANCE/eed278f3d6714c4195f3a7fe2ece2364/cf9b0955b37e3d6ae10000000a44176d.html">SAP Help — Data Modeling (MDG-C 8.0)</a>: active-area persistence may use a reuse area or MDG-managed storage.</li>
-      <li><a href="https://help.sap.com/docs/SAP_ERP/5da58c0f41604ab38e667bbd10041a6d/a5461d541f645418e10000000a423f68.html">SAP Help — Process Pattern (classic rule-based workflow)</a>: snapshot-protected activation versus bypass and the outcome categories.</li>
+      <li><a href="https://help.sap.com/docs/SAP_ERP/5da58c0f41604ab38e667bbd10041a6d/a5461d541f645418e10000000a423f68.html">SAP Help — Process Pattern (classic rule-based workflow for custom objects)</a>: snapshot-protected activation versus bypass and the outcome categories.</li>
+      <li><a href="https://help.sap.com/doc/a03d2a256dbf4aa8aecbe68b16ef7c88/MDG90.SP15/en-US/loio8b4b2455e3f0ed14e10000000a4450e5_00046592.pdf">SAP Help — Master Data Governance for Business Partner, MDG 9.0 SP15</a>: BP activation patterns and snapshot bypass.</li>
       <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d52de87aa0d4fb6a90924720a5b0549/8b93d34214ec4131bbf3058d2a43eefa.html">SAP Help — Configure Change Request Settings (S/4HANA 2025 FPS01)</a>: standard CR statuses, including activation failure and approved-to-replicate.</li>
     </ul>
     <h2>Related diagnostics</h2>
@@ -126,7 +114,7 @@ sitemap: false
     <dl>
       <div><dt>Process</dt><dd>Master data governance</dd></div>
       <div><dt>SAP area</dt><dd>MDG activation</dd></div>
-      <div><dt>Reviewed</dt><dd>13 Jun 2026</dd></div>
+      <div><dt>Reviewed</dt><dd>12 Dec 2026</dd></div>
     </dl>
     </details>
   </aside>

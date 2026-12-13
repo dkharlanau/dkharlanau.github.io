@@ -3,7 +3,7 @@ layout: default
 title: "SAP Material Master Extension Diagnostics"
 description: "Diagnose SAP material extension gaps by organizational scope, effective status and migration evidence before changing master data."
 search_intent: "Diagnose missing SAP material master plant or distribution-chain extension after migration"
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-12
 permalink: /atlas/diagnostics/sap-material-master-extension-diagnostics/
 atlas_section: diagnostics
 domain: SAP AMS
@@ -11,13 +11,14 @@ subdomain: Master data and material master
 concept_type: diagnostic guide
 sap_area: "MM master data"
 business_process: Master data governance
-status: needs_verification
-verified: false
-last_reviewed: 2026-06-09
+status: reviewed
+verified: true
+last_reviewed: 2026-12-12
 author: Dzmitryi Kharlanau
-level: 1
-robots: noindex,follow
-sitemap: false
+review_method: agent_source_review
+level: 2
+robots: index,follow
+sitemap: true
 tags:
   - material-master
   - master-data
@@ -95,22 +96,19 @@ related:
       <li><strong>Leave the record unchanged:</strong> when the absence is approved, conditional, or not yet proven, document the exception or collect missing evidence. Ask the security, configuration or integration owner for help if the problem is outside material master data.</li>
     </ul>
 
-    <h2>Proposed AI experiment: review evidence, not material records</h2>
-    <p>Run a ten-working-day offline pilot using 40 synthetic or approved anonymized material/organization cases: 20 confirmed defects, 10 valid exceptions and 10 cases with insufficient evidence. Freeze the approved scope, mapping version, target extract, status rules and error log. A specialist labels the expected decision and first useful check before the comparison.</p>
-    <p><strong>Baseline:</strong> spreadsheet joins on the full organizational key, explicit scope and status rules, followed by consultant review. <strong>AI variant:</strong> the same deterministic checks, with an offline assistant grouping log messages and explaining each candidate using existing row IDs. It must distinguish confirmed gaps, expected absences and unknown cases. The reviewer accepts or rejects each suggestion; no SAP access, write-back or approval rights are provided.</p>
-    <p>Compare both methods on the same cases: correct next-check rate, defect precision and recall, false-positive count on the 10 valid exceptions, correct abstentions on the 10 unknown cases, and median reviewer time including verification. A proposed success threshold is at least 20% less review time with no increase in false positives or missed defects and no reduction in next-check accuracy or correct abstentions. Stop on an invented row reference, unsupported scope decision, sensitive-data disclosure or advice to bypass approval. The pilot has not been run; these are targets, not results.</p>
-
     <h2>Official sources and boundaries</h2>
     <ul>
       <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/bc6b9325fedd4344a84412b2195064fa/1bc030a8228d405fbea7016562fa85f1.html">SAP Help: Types of Checks Performed</a> — product master technical table references.</li>
+      <li><a href="https://help.sap.com/docs/SCMCSSLC/28656302ed964c8fa89038673b0fbdbb/a645450610c84480a0a40c2d72a7a1f1.html">SAP Help: Result Tab</a> — material, sales organization and distribution channel mapping to MVKE in the service-level monitor.</li>
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/f86dc2eb1f8b48c880a7607213104b27/ef55658ba2da485c8e28236ffad41d41.html">SAP Help: File Format for Data Import</a> — MARD storage-location keys in product data import.</li>
+      <li><a href="https://help.sap.com/docs/SUPPORT_CONTENT/ldm/3363506413.html">SAP Help: Material Valuation</a> — valuation type in MBEW.</li>
       <li><a href="https://help.sap.com/docs/SUPPORT_CONTENT/ldm/3363506423.html">SAP Help: Material Master transactions</a> — classic display, create and change transactions.</li>
       <li><a href="https://learning.sap.com/courses/business-processes-in-sap-s-4hana-sourcing-procurement/maintaining-material-master-data">SAP Learning: Maintaining Material Master Data</a> — extending an existing material versus changing existing views.</li>
       <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/f7fddfe4caca43dd967ac4c9ce6a70e4/b714c453f57eb44ce10000000a174cb4.html?locale=en-US&amp;state=PRODUCTION&amp;version=2023.latest">SAP Help: Interdependency of User Department and Organizational Levels</a> — S/4HANA 2023.</li>
       <li><a href="https://help.sap.com/docs/sap_s4hana_on-premise/bc6b9325fedd4344a84412b2195064fa/3415c453f57eb44ce10000000a174cb4-105.html">SAP Help: Material Statuses</a> — S/4HANA 2025 FPS02.</li>
       <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/91b21005dded4984bcccf4a69ae1300c/ac63bd534f22b44ce10000000a174cb4.html">SAP Help: Results of a Goods Receipt Posting</a> — conditional automatic storage-location creation.</li>
     </ul>
-    <p>Sources consulted on 3 December 2026. Screen availability, required fields, status codes, valuation structure and permitted extension paths depend on the edition, release and local configuration. The scope-based control and AI pilot are proposed methods, not standard SAP features. Author: Dzmitryi Kharlanau; new editorial and SAP review pending author approval.</p>
-    <p class="disclaimer">This is not official SAP documentation and not a replacement for system-specific analysis.</p>
+    <p>Sources checked on 12 December 2026. Screen availability, required fields, status codes, valuation structure and permitted extension paths depend on the edition, release and local configuration. The scope-based control is a proposed method, not a standard SAP feature. The example is synthetic.</p>
   </div>
 
   <aside class="atlas-meta-panel atlas-record">

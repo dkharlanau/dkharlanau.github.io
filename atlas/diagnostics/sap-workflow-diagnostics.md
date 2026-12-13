@@ -2,7 +2,7 @@
 layout: default
 title: "SAP Workflow Diagnostics"
 description: "Troubleshoot SAP Business Workflow work items in ERROR, STARTED, or In Process: SWIA, SWPC, SWPR, runtime checks, and safe MDG change request recovery."
-last_modified_at: 2026-11-03
+last_modified_at: 2026-12-12
 permalink: /atlas/diagnostics/sap-workflow-diagnostics/
 atlas_section: diagnostics
 domain: SAP AMS
@@ -10,19 +10,22 @@ subdomain: SAP operations
 concept_type: diagnostic guide
 sap_area: "Workflow (SWF_* )"
 business_process: Workflow operations
-status: needs_verification
-verified: false
-level: 1
+status: reviewed
+verified: true
+last_reviewed: 2026-12-12
+review_method: agent_source_review
+level: 2
 author: Dzmitryi Kharlanau
 tags:
   - diagnostics
   - sap-ams
   - workflow
 related:
+  - /atlas/diagnostics/sap-master-data-governance-workflow-diagnostics/
   - /atlas/diagnostics/sap-background-job-diagnostics/
   - /atlas/diagnostics/sap-application-log-diagnostics/
-robots: noindex,follow
-sitemap: false
+robots: index,follow
+sitemap: true
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -42,7 +45,7 @@ sitemap: false
   </header>
 
   <div class="note-body">
-    <h2>Core idea</h2>
+    <h2>The workflow problem</h2>
     <p>SAP Business Workflow routes approval and notification steps through tasks, agents, and deadlines. A workflow item can stall when an agent is missing, a rule fails, a background job is delayed, or a deadline passes without escalation. The diagnostic task is to locate the work item, read its error and agent determination logs, and decide whether the issue is organizational data, workflow definition, or runtime infrastructure.</p>
     <p>The workflow instance, its individual work items, and the underlying business object are three different states. A workflow can be <strong>STARTED</strong> while a background work item is shown as <strong>In Process</strong>; an MDG change request may have already changed business data. Do not infer one state from another. This guide is for classic SAP Business Workflow on ABAP systems, including applicable SAP MDG scenarios. Fiori flexible workflow administration and Cloud Public Edition have separate app actions and release-specific behavior.</p>
 
@@ -58,7 +61,7 @@ sitemap: false
 
     <h2>Likely causes</h2>
     <ul>
-      <li><strong>Missing or incorrect agent:</strong> the responsible role, position, or user is not assigned, is locked, or has an invalid email address.</li>
+      <li><strong>Missing or incorrect agent:</strong> the responsible role, position, or user is not assigned or is unavailable. An invalid email address is a notification-delivery issue and does not by itself prove agent determination failed.</li>
       <li><strong>Rule resolution failure:</strong> an agent rule based on org structure or responsibility returns no result or an unexpected result.</li>
       <li><strong>Background job delay:</strong> the workflow background job SWWDHEX or SWWERRE is not running or is backlogged.</li>
       <li><strong>Deadline configuration:</strong> the deadline expression points to a missing container element or uses an incorrect offset.</li>
@@ -84,6 +87,7 @@ sitemap: false
 
     <h2 id="workflow-recovery">Workflow error handling: SWIA, SWPC, or SWPR?</h2>
     <p><strong>Start with the exact status and the last successful checkpoint.</strong> A work item shown as <em>In Process</em> typically has the technical status <code>STARTED</code>; it is not automatically in <code>ERROR</code>. Distinguish the top-level workflow status from the status of its child background step. An In Process background step can be legitimately waiting for a terminating event or undergoing automatic retry after a temporary exception.</p>
+    <p>Scroll across the table to read the recovery decision and cautions.</p>
     <div class="table-scroll study-table" tabindex="0" role="region" aria-label="SAP workflow symptom to recovery transaction decision table">
       <table class="study-table__table">
         <thead><tr><th scope="col">Observed symptom</th><th scope="col">First tool</th><th scope="col">Decision and caution</th></tr></thead>
@@ -147,10 +151,13 @@ sitemap: false
       <li><strong>Avoid as shortcuts:</strong> manually complete or logically delete a background task, use Execute Without Check, restart a broad SWPR selection, or repeat MDG activation without reconciliation. Manually completing a work item does not execute its business method, and logical deletion does not roll back committed effects; re-execution may duplicate outbound messages or overwrite master data.</li>
     </ul>
 
+    <h2>Flexible workflow: the same word can mean a different action</h2>
+    <p>Do not transfer classic SWPR behavior directly to every flexible-workflow administration app. In SAP's documented Public Edition sales scenario, <em>Restart Workflow</em> cancels the old instance and starts a new one, whereas <em>Resume After Error</em> continues the existing instance from its failed step. Preconditions, available actions and effects depend on the application and release. Read the actual action description and reconcile business effects with the owner before choosing it. See <a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/a07cd1f4aaa7474780e2fc5f393bf2ba.html">SAP Help: Sales Workflow Troubleshooting</a>.</p>
+
     <h2>Official SAP references</h2>
     <ul>
       <li><a href="https://help.sap.com/docs/SAP_NETWEAVER_702/fe1eec266c551014a965feb5b6d5dade/4f257c69e85a18c3e10000000a421937-1202.html">SAP Help: Workflow Runtime Administration</a> — classic crash continuation and runtime tools.</li>
-      <li><a href="https://help.sap.com/docs/ABAP_PLATFORM_NEW/4400bdc8dd4648a5a2e5c1c8e05198d7/4f2564418bfb18c4e10000000a421937.html">SAP Help: Restarting Workflows After Errors</a> — how the error-restart report processes child work items.</li>
+      <li><a href="https://help.sap.com/docs/ABAP_PLATFORM_NEW/a602ff71a47c441bb3000504ec938fea/4f2564418bfb18c4e10000000a421937.html">SAP Help: Restarting Workflows After Errors</a> — how the error-restart report processes child work items.</li>
       <li><a href="https://help.sap.com/docs/ABAP_PLATFORM_NEW/a602ff71a47c441bb3000504ec938fea/4f2c69040428435ee10000000a421937.html">SAP Help: Changing Work Items</a> — manual administrative state changes and restart conditions.</li>
       <li><a href="https://help.sap.com/docs/ABAP_PLATFORM_BW4HANA/a602ff71a47c441bb3000504ec938fea/4f2c72f30428435ee10000000a421937.html">SAP Help: Status of a Background Work Item</a> — In Process may indicate a terminating-event wait or temporary exception.</li>
       <li><a href="https://help.sap.com/docs/ABAP_PLATFORM_NEW/a602ff71a47c441bb3000504ec938fea/4f2ca9fc03fe435fe10000000a421937.html">SAP Help: Error Handling of Background Work Items</a> — automatic retries and administrator notification behavior.</li>
@@ -159,7 +166,7 @@ sitemap: false
       <li><a href="https://userapps.support.sap.com/sap/support/knowledge/en/3227538">SAP KBA 3227538</a> — a post-system-copy In Process background-step symptom that may not appear in SWPC (full KBA may require SAP support access).</li>
       <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d52de87aa0d4fb6a90924720a5b0549/df79cc5284084a4ee10000000a423f68.html">SAP Help: MDG Rule-Based Workflow</a> — background user and activation considerations; details vary by release.</li>
     </ul>
-    <p>Sources consulted 3 November 2026. Commands and recovery actions must be checked against the installed SAP release and change-control process. This guide remains a noindex review candidate, not an SAP-certified procedure.</p>
+    <p>Sources rechecked 12 December 2026. Commands and recovery actions must be checked against the installed SAP release and change-control process. This is not an SAP-certified procedure.</p>
 
     <h2>What to capture first</h2>
     <p>Capture the workflow template, task number, work item ID, top-level workflow ID, affected business object key, current MDG change request status where applicable, expected and actual next step, precise timestamps, status history, background user, technical error text, and proof of whether the business method already committed. Record the affected scope and recovery approval in the incident, without exposing confidential identifiers on public pages.</p>

@@ -9,10 +9,12 @@ subdomain: Master data
 concept_type: diagnostic guide
 sap_area: "MM master data"
 business_process: Procure to pay
-status: needs_verification
-verified: false
-level: 1
-last_reviewed: 2026-06-13
+status: reviewed
+verified: true
+review_method: agent_source_review
+level: 2
+last_reviewed: 2026-12-12
+last_modified_at: 2026-12-12
 author: Dzmitryi Kharlanau
 tags:
   - sap-mm
@@ -20,13 +22,15 @@ tags:
   - supplier
   - diagnostics
 related:
+  - /atlas/diagnostics/sap-company-code-data-diagnostics/
+  - /atlas/diagnostics/sap-purchasing-organization-data-diagnostics/
   - /atlas/diagnostics/sap-vendor-master-replication-diagnostics/
   - /atlas/diagnostics/sap-customer-vendor-master-diagnostics/
   - /atlas/diagnostics/sap-business-partner-replication-diagnostics/
   - /atlas/diagnostics/sap-key-mapping-diagnostics/
   - /atlas/data-quality/sap-master-data-quality/
-robots: noindex,follow
-sitemap: false
+robots: index,follow
+sitemap: true
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -41,81 +45,46 @@ sitemap: false
   <header class="note-header">
     <p class="eyebrow">Atlas Diagnostic</p>
     <h1>SAP supplier master diagnostics</h1>
-    <p class="note-subtitle">Resolve supplier master failures that block purchase orders, goods receipts, invoices, or payments.</p>
+    <p class="note-subtitle">Find the first supplier-data boundary affecting purchasing, finance, or replication.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
   <div class="note-body">
-    <h2>Core idea</h2>
-    <p>Supplier master data supports procurement and accounts payable. A missing purchasing-organization view can prevent purchasing for that organization; payment eligibility depends on company-code data and payment controls. Use the exact error and affected process to identify the relevant view, role and system boundary.</p>
+    <p>For an initial comparison across sales, invoicing, payments and BP synchronization, see <a href="/atlas/diagnostics/sap-customer-vendor-master-diagnostics/">customer and vendor master diagnostics</a>.</p>
+    <p>When a supplier cannot be used, start with the failing process and organizational key. The same supplier may have general Business Partner data, purchasing data for one purchasing organization, and finance data for one or more company codes. Presence in one context does not prove readiness in another.</p>
+    <p>This guide is a first-pass diagnostic for supplier data in SAP S/4HANA. Required fields, blocking controls, apps, synchronization and replication paths depend on the deployment and configuration. A goods-receipt or payment error is not automatically a supplier-master defect.</p>
 
-    <h2>Common symptoms</h2>
+    <h2>Actions: choose the first check by problem</h2>
     <ul>
-      <li>Purchase order cannot be created because the supplier is not found or not extended.</li>
-      <li>Invoice posts but payment run excludes the supplier.</li>
-      <li>A goods receipt cannot be posted; inspect the exact message and purchase-order history before assigning the cause to supplier master data.</li>
-      <li>Supplier appears twice with different account groups or numbers.</li>
-      <li>Replicated supplier from MDG or another system is missing payment or tax data.</li>
+      <li><strong>Purchase order cannot use the supplier:</strong> record the exact message, supplier, purchasing organization and plant. Check the supplier's relevant purchasing data and any applicable block; if a source was not selected, investigate source determination separately.</li>
+      <li><strong>Supplier invoice cannot be posted:</strong> capture the company code and exact error, then compare the required company-code finance data and posting controls with the intended use.</li>
+      <li><strong>Supplier is absent from a payment proposal:</strong> inspect the proposal exception, open item and payment-run context with Accounts Payable. A missing payment method or bank data is only one of several possible causes.</li>
+      <li><strong>Supplier exists in one system but not another:</strong> identify source and target identifiers, expected organizational segments, and the actual synchronization or replication path. Check source, message or load evidence, and the target record before replay.</li>
+      <li><strong>Two records look similar:</strong> ask the data owner to compare legal identity, roles, mappings and downstream use. Different numbers alone do not prove a duplicate; do not merge records to clear a ticket.</li>
     </ul>
 
-    <h2>Likely causes</h2>
-    <ul>
-      <li><strong>Missing company-code view:</strong> supplier exists at general level but not for the company code.</li>
-      <li><strong>Missing purchasing organization view:</strong> supplier is not extended to the purchasing org.</li>
-      <li><strong>Posting block:</strong> supplier is centrally or locally blocked.</li>
-      <li><strong>Account group mismatch:</strong> wrong account group prevents the required partner function.</li>
-      <li><strong>Synchronization or distribution gap:</strong> identify whether local Business Partner-to-supplier synchronization or a cross-system replication path failed.</li>
-      <li><strong>Identity mapping gap:</strong> a source record may be associated with an unexpected target key.</li>
-    </ul>
-
-    <h2>Where to check in SAP</h2>
-    <ul>
-      <li>MK03 / XK03 — classic supplier display transactions where available; confirm the product and release before using them.</li>
-      <li>BP — Business Partner master with supplier role.</li>
-      <li>SE16 / LFA1, LFB1, LFM1 — supplier general, company-code, and purchasing-org data.</li>
-      <li>For local BP-to-customer or supplier synchronization, use the supported processing and postprocessing tools for the configured direction and release.</li>
-      <li>MDS_PPO2 — master-data synchronization postprocessing where configured; DRFLOG — DRF replication log where DRF is the actual distribution path.</li>
-    </ul>
-
-    <h2>Key tables / transactions / objects</h2>
-    <ul>
-      <li><strong>LFA1</strong> — supplier general data.</li>
-      <li><strong>LFB1</strong> — supplier company-code data.</li>
-      <li><strong>LFM1</strong> — supplier purchasing organization data.</li>
-      <li><strong>BUT000 / BUT020</strong> — Business Partner general data and address assignments, respectively.</li>
-    </ul>
-
-    <h2>Diagnostic workflow</h2>
+    <h2>Illustrative case: two organizational scopes</h2>
+    <p>In this synthetic example, supplier S1 can be selected for a PO in purchasing organization O1 but not O2. A payment question in company code C1 is raised at the same time. Capture both messages and treat them as separate paths.</p>
     <ol>
-      <li>Record the supplier number and the failing process: PO, GR, invoice, or payment.</li>
-      <li>Check whether the supplier and the required company-code or purchasing-organization data exist using supported, authorized tools for the release.</li>
-      <li>Verify the supplier is not blocked at general, company-code, or purchasing level.</li>
-      <li>If BP is used, check that the supplier role exists and is valid.</li>
-      <li>For replicated suppliers, review MDG replication logs for errors or stuck messages.</li>
-      <li>Investigate possible duplicates with the data steward; verify business identity and downstream references before choosing an approved remediation.</li>
+      <li>Confirm that O2 is intended to procure from S1. Compare the supplier's purchasing data and applicable block in O1 and O2, then verify the PO's plant, supplier and creation path. If source selection is the failure, inspect the expected source and its validity separately.</li>
+      <li>For C1, use the payment proposal or item evidence to identify the actual exclusion reason. Compare company-code finance settings only as the message and process require; protect bank information and preserve payment controls.</li>
+      <li>If O2 or C1 data should have arrived from another system, trace the approved scope and source-to-target identity before deciding that a segment is missing. Distinguish local Business Partner/customer-vendor integration from cross-system distribution.</li>
+      <li>The purchasing or finance owner approves any master-data correction. Retest the original path in an appropriate environment and check for existing documents or payments before any reprocessing.</li>
     </ol>
+    <p>In SAP's documented role model, <code>FLVN00</code> concerns supplier financial data at company-code level and <code>FLVN01</code> purchasing data at purchasing-organization level. Check the role and required organizational data in the target system; the role alone is not proof that every needed field is complete.</p>
 
-    <h2>Typical fixes or next actions</h2>
+    <h2>Synchronization is not the same as distribution</h2>
+    <p>Where configured and available, SAP documents <code>MDS_PPO2</code> for postprocessing problems in Business Partner/customer-vendor synchronization. <code>DRFLOG</code> is relevant to documented Data Replication Framework outbound implementations; other distribution paths use different evidence. Use supported display tools for the actual system and do not trigger a replay solely because the target looks incomplete.</p>
+    <p>For authorized analysts in systems exposing the classic supplier tables, <code>LFA1</code>, <code>LFB1</code> and <code>LFM1</code> represent general, company-code and purchasing-organization data respectively. A row does not prove business readiness. Use the deployment's supported Business Partner or supplier display and consider authorization when evidence is unavailable.</p>
+
+    <h2>Sources and related diagnostics</h2>
     <ul>
-      <li>Extend the supplier to the missing company code or purchasing organization.</li>
-      <li>Remove the posting block after confirming the business reason.</li>
-      <li>Investigate the role and account-group configuration with the master-data owner before making an approved correction.</li>
-      <li>For a confirmed synchronization or replication failure, choose the supported recovery for that specific path and check for existing target records before replay.</li>
-      <li>For a confirmed duplicate, involve the data owner and use the supported, approved remediation for the actual landscape.</li>
+      <li><a href="https://learning.sap.com/courses/exploring-cross-functional-customizing-in-sap-s-4hana-cloud-private-edition/defining-business-partner-settings_ac8473d2-c4ef-4c41-850c-206e6fad8476">SAP Learning: Business Partner settings</a> — supplier financial and purchasing roles in S/4HANA Cloud Private Edition.</li>
+      <li><a href="https://help.sap.com/docs/SUPPORT_CONTENT/sd/3362915361.html">SAP Help: vendor master data</a> — classic supplier-table scope.</li>
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/e52c8ee6197147ec97dfc2eb8c46a3ad/8a53674ab91f4f929d265d9b1de6f469.html">SAP Help: postprocessing office settings</a> — synchronization postprocessing.</li>
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/f132c385e0234fe68ae9ff35b2da178c/1926ff34f00249699f0cae052b8aaa2e.html">SAP Help: Data Replication Framework in Product Substitution</a> — DRF outbound log example; not a universal supplier interface.</li>
     </ul>
-
-    <h2>Support takeaway</h2>
-    <p>Identify the failing business step, organizational scope and last confirmed handoff before selecting a master-data or integration recovery.</p>
-
-    <p><strong>Scope:</strong> MDS_PPO2 concerns master-data synchronization, while DRFLOG records DRF distribution. See <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/e52c8ee6197147ec97dfc2eb8c46a3ad/8a53674ab91f4f929d265d9b1de6f469.html">SAP postprocessing documentation</a> and <a href="https://help.sap.com/docs/SUPPORT_CONTENT/carab/3362176074.html">SAP DRF overview</a>. Other claims on this working page remain under review.</p>
-
-    <h2>Related diagnostics</h2>
-    <ul>
-      <li><a href="/atlas/diagnostics/sap-vendor-master-replication-diagnostics/">SAP Vendor Master Replication Diagnostics</a></li>
-      <li><a href="/atlas/diagnostics/sap-business-partner-replication-diagnostics/">SAP Business Partner Replication Diagnostics</a></li>
-      <li><a href="/atlas/diagnostics/sap-key-mapping-diagnostics/">SAP Key Mapping Diagnostics</a></li>
-      <li><a href="/atlas/data-quality/sap-master-data-quality/">SAP Master Data Quality</a></li>
-    </ul>
+    <p>Continue with <a href="/atlas/diagnostics/sap-purchasing-organization-data-diagnostics/">purchasing-organization data</a>, <a href="/atlas/diagnostics/sap-company-code-data-diagnostics/">company-code data</a>, <a href="/atlas/diagnostics/sap-cvi-synchronization-diagnostics/">CVI synchronization</a> or <a href="/atlas/diagnostics/sap-vendor-master-replication-diagnostics/">supplier replication</a> according to the first failed boundary.</p>
   </div>
 
   <aside class="atlas-meta-panel atlas-record">

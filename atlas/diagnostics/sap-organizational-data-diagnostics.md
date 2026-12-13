@@ -9,9 +9,12 @@ subdomain: Master data and MDG
 concept_type: diagnostic guide
 sap_area: "Organizational data / master data"
 business_process: Master data governance
-status: needs_verification
-verified: false
-last_reviewed: 2026-06-05
+status: reviewed
+verified: true
+review_method: agent_source_review
+level: 2
+last_reviewed: 2026-12-12
+last_modified_at: 2026-12-12
 author: Dzmitryi Kharlanau
 
 tags:
@@ -20,12 +23,14 @@ tags:
   - diagnostics
   - organizational-data
 related:
+  - /atlas/diagnostics/sap-company-code-data-diagnostics/
+  - /atlas/diagnostics/sap-material-master-extension-diagnostics/
   - /atlas/diagnostics/sap-business-partner-replication-diagnostics/
   - /atlas/diagnostics/sap-vendor-master-replication-diagnostics/
   - /atlas/diagnostics/sap-customer-master-replication-diagnostics/
-  - /atlas/data-quality/sap-master-data-quality/
-robots: noindex,follow
-sitemap: false
+  - /atlas/diagnostics/sap-purchasing-organization-data-diagnostics/
+robots: index,follow
+sitemap: true
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -45,71 +50,39 @@ sitemap: false
   </header>
 
   <div class="note-body">
-    <h2>Core idea</h2>
-    <p>Organizational data in SAP determines where and how a master data object can be used — which company codes, plants, sales organizations, purchasing organizations, and distribution channels. When an object is missing an assignment, has the wrong one, or fails validation against organizational structure, the support goal is to identify whether the issue is in the organizational structure itself, the master data assignment, the replication filter, or the transaction's expectation.</p>
+    <p>A master record can exist and still lack the organizational data needed by a particular process. Start with the exact object, system and organizational key used by the failing step. Then distinguish a missing master-data view from a structural assignment, a replication problem and a transaction that is using an unexpected key.</p>
+    <p>This is a first-pass guide to SAP S/4HANA customer, supplier and material data. Examples are illustrative; the data required, interfaces and validation depend on the deployment, release and process.</p>
 
-    <h2>Common symptoms</h2>
+    <h2>Find the problem’s organizational level</h2>
     <ul>
-      <li>Transaction fails because the object is not assigned to the required company code, plant, or sales organization.</li>
-      <li>Master data was replicated but organizational assignments are missing in the target system.</li>
-      <li>Object exists in one organizational unit but users expect it in another.</li>
-      <li>Organizational assignment was changed but transactions still reference the old assignment.</li>
-      <li>New organizational unit was created but existing objects were not extended to it.</li>
+      <li><strong>Customer:</strong> compare the business partner and customer data in the relevant company code and sales area. A customer maintained for one sales area is not evidence of the required data in a different one.</li>
+      <li><strong>Supplier:</strong> compare company-code accounting data and purchasing data for the document's purchasing organization. These serve different purposes; inspect the one involved in the failed step.</li>
+      <li><strong>Material:</strong> check the required plant view separately from sales-organization and distribution-channel data. A material record existing at general level does not establish that every relevant organizational view has been maintained.</li>
     </ul>
+    <p>Organizational structure is a separate check. For example, a correct material plant view does not by itself establish that the plant is assigned appropriately for the sales process. Check the actual process and its configured relationships.</p>
 
-    <h2>Likely causes</h2>
-    <ul>
-      <li><strong>Missing assignment:</strong> the object was never extended to the required organizational unit.</li>
-      <li><strong>Replication filter:</strong> the replication model excluded the organizational unit from the target system.</li>
-      <li><strong>Organizational structure change:</strong> the organizational unit was moved, renamed, or deactivated after the assignment was made.</li>
-      <li><strong>Wrong assignment:</strong> the object was assigned to a different organizational unit than intended.</li>
-      <li><strong>Validation rule:</strong> the transaction or configuration requires additional organizational checks that the object does not meet.</li>
-    </ul>
-
-    <h2>Where to check in SAP</h2>
-    <ul>
-      <li>Object display transaction — check organizational assignments (e.g., XD03 for customer, XK03 for vendor, MM03 for material).</li>
-      <li>Replication log — check if organizational data was filtered during replication.</li>
-      <li>Organizational structure display — verify the organizational unit exists and is active.</li>
-      <li>Change documents — review when and how the organizational assignment was created or changed.</li>
-      <li>Custom validation reports — if available, check for organizational data completeness.</li>
-    </ul>
-
-    <h2>Key tables / transactions / objects</h2>
-    <ul>
-      <li><strong>KNB1 / KNVV</strong> — customer company code and sales area.</li>
-      <li><strong>LFB1 / LFM1</strong> — vendor company code and purchasing organization.</li>
-      <li><strong>MARC</strong> — material plant data.</li>
-      <li><strong>T001 / T001W</strong> — company codes and plants.</li>
-      <li><strong>TVKO / TVTW</strong> — sales organizations and distribution channels.</li>
-    </ul>
-
-    <h2>Diagnostic workflow</h2>
+    <h2>Compare the expected and actual context</h2>
+    <p>Illustrative example: a product is usable in plant A, but a sales order for plant B fails. Capture the order item, exact message, product, sales organization, distribution channel, division, plant and system. Then compare the product's relevant data in both plants and the sales context. If the application defaulted plant B unexpectedly, trace the default as well. Do not create a plant view or change an assignment until the intended use and ownership are confirmed.</p>
     <ol>
-      <li>Identify the object, the missing or wrong organizational unit, and the transaction that fails.</li>
-      <li>Check the object display for existing organizational assignments.</li>
-      <li>Verify the organizational unit exists and is active in the organizational structure.</li>
-      <li>Check the replication log if the object was replicated from another system.</li>
-      <li>Review change documents to understand when the assignment was created or modified.</li>
-      <li>Determine if the fix is to extend the object, correct the assignment, or update the transaction expectation.</li>
+      <li><strong>Locate the failure:</strong> identify the transaction or app, creation path, object and exact organizational key. Record the message and a timestamp.</li>
+      <li><strong>Check the relevant data:</strong> inspect the customer, supplier or material in that key, using an authorized display. Compare with a working case only after matching process and context.</li>
+      <li><strong>Check structure and document values:</strong> determine whether the expected organizational unit and relationships are configured, and whether the document is using the intended values.</li>
+      <li><strong>Trace a transfer only if relevant:</strong> compare source record, outbound selection and payload, transport status, and the actual target record. Identify the integration technology first; not every transfer uses the Data Replication Framework, and message success alone does not prove that every expected field or organizational slice is present.</li>
+      <li><strong>Choose a controlled correction:</strong> ask the master-data and process owners whether to extend data, correct a source document or investigate a configuration or integration rule. Retest the same process after the approved change.</li>
     </ol>
 
-    <h2>Typical fixes or next actions</h2>
+    <h2>Evidence, access and limitations</h2>
+    <p>Use the supported Business Partner or product display for your deployment; classic GUI and underlying tables may be available to authorized analysts, while cloud deployments can expose different apps and interfaces. Change history and integration logs can help establish what changed and where processing stopped, but availability and detail vary. A missing target view alone does not prove a replication filter caused it.</p>
+    <p>Keep the ticket specific: object and source/target identifiers, company code or full sales-area key or plant/purchasing organization as applicable, exact error, time, expected result, actual result, and source and target evidence. Avoid automatically changing replication filters, relaxing validation, or altering organizational structure in response to a single symptom.</p>
+
+    <h2>Sources and next steps</h2>
     <ul>
-      <li>Extend the object to the missing organizational unit if it should be valid there.</li>
-      <li>Correct the organizational assignment if it was created for the wrong unit.</li>
-      <li>Update the replication model to include the missing organizational unit.</li>
-      <li>If the organizational unit was deactivated, reactivate it or reassign the object to a valid unit.</li>
-      <li>Update transaction or configuration if the validation rule is too strict.</li>
+      <li><a href="https://learning.sap.com/courses/exploring-business-processes-for-supply-chain-execution-in-sap-s-4hana-cloud-private-edition/maintaining-materials-and-business-partners">SAP Learning: materials and business partners</a> — customer general, sales-area and company-code data.</li>
+      <li><a href="https://learning.sap.com/courses/executing-basic-erp-processes-with-sap-s-4hana/using-organizational-units-and-master-data-in-sap-s-4hana-sales">SAP Learning: organizational units and master data in sales</a> — material data for sales organization/distribution channel and plant.</li>
+      <li><a href="https://learning.sap.com/courses/establishing-core-supply-chain-processes-in-sap-s-4hana-cloud-public-edition/maintaining-business-partner-master-data_c2bba12f-25e4-4ebb-8fc7-590eab92c621">SAP Learning: business partner master data</a> — supplier company-code and purchasing-organization contexts.</li>
     </ul>
-
-    <h2>Support takeaway</h2>
-    <p>Organizational data issues are usually missing assignments or structure changes. A useful ticket should include: object number, object type, missing or wrong organizational unit, transaction that fails, error message, and whether the issue is new or related to a recent organizational change.</p>
-
-    <h2>Boundaries and non-goals</h2>
-    <p>This page is a diagnostic frame, not an organizational data configuration guide. It does not cover organizational structure design, replication model setup, or organizational unit creation. It does not replace SAP's organizational management documentation.</p>
-
-    <p class="disclaimer">This is not official SAP documentation and not a replacement for system-specific analysis.</p>
+    <p>For financial company-code data, see <a href="/atlas/diagnostics/sap-company-code-data-diagnostics/">company-code data diagnostics</a>.</p>
+    <p>Continue with <a href="/atlas/diagnostics/sap-purchasing-organization-data-diagnostics/">purchasing-organization diagnostics</a>, <a href="/atlas/diagnostics/sap-material-master-extension-diagnostics/">material extension diagnostics</a>, or <a href="/atlas/diagnostics/sap-business-partner-replication-diagnostics/">business-partner replication diagnostics</a> according to the evidence.</p>
   </div>
 
   <aside class="atlas-meta-panel atlas-record">
@@ -127,8 +100,8 @@ sitemap: false
       <li><a href="/atlas/diagnostics/sap-business-partner-replication-diagnostics/">SAP Business Partner Replication Diagnostics</a></li>
       <li><a href="/atlas/diagnostics/sap-vendor-master-replication-diagnostics/">SAP Vendor Master Replication Diagnostics</a></li>
       <li><a href="/atlas/diagnostics/sap-customer-master-replication-diagnostics/">SAP Customer Master Replication Diagnostics</a></li>
-      <li><a href="/atlas/diagnostics/sap-material-master-extension-diagnostics/">SAP Material Master Extension Diagnostics</a></li>
-      <li><a href="/atlas/data-quality/sap-master-data-quality/">SAP Master Data Quality</a></li>
+      <li><a href="/atlas/diagnostics/sap-purchasing-organization-data-diagnostics/">Purchasing Organization Data Diagnostics</a></li>
+
     </ul>
   </section>
 

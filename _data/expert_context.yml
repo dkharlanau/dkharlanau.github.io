@@ -180,7 +180,7 @@ entries:
     - /atlas/data-quality/master-data-governance-failure-modes/
     - /atlas/data-quality/sap-master-data-quality/
     - /atlas/diagnostics/sap-business-partner-replication-diagnostics/
-    - /atlas/diagnostics/sap-customer-master-replication-diagnostics/
+    - /atlas/diagnostics/sap-company-code-data-diagnostics/
     cta_variant: master-data-replication
     cta_heading: Related SAP master-data material
     cta_copy: Related personal-lab material covers master-data replication, governance,
@@ -922,6 +922,29 @@ entries:
     cta_copy: Related personal-lab material covers master-data replication, governance,
       ownership, controls, and diagnostic practice.
     placement: source
+  /atlas/diagnostics/sap-company-code-data-diagnostics/:
+    enabled: true
+    domain: sap-master-data
+    expertise:
+    - SAP master data
+    - Business Partner and MDG
+    - customer and supplier replication
+    problems:
+    - replication failures
+    - data-quality drift
+    - unclear ownership of master-data defects
+    service_url: /labs/enterprise-context/mdg/
+    evidence_urls:
+    - /atlas/diagnostics/sap-organizational-data-diagnostics/
+    - /atlas/diagnostics/sap-supplier-master-diagnostics/
+    - /atlas/diagnostics/sap-business-partner-replication-diagnostics/
+    - /atlas/diagnostics/sap-number-range-diagnostics/
+    - /atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/
+    cta_variant: master-data-replication
+    cta_heading: Related SAP master-data material
+    cta_copy: Related personal-lab material covers master-data replication, governance,
+      ownership, controls, and diagnostic practice.
+    placement: layout
   /atlas/diagnostics/sap-customer-master-replication-diagnostics/:
     enabled: true
     domain: sap-master-data
@@ -961,8 +984,8 @@ entries:
     - /atlas/diagnostics/sap-business-partner-replication-diagnostics/
     - /atlas/diagnostics/sap-vendor-master-replication-diagnostics/
     - /atlas/diagnostics/sap-customer-master-replication-diagnostics/
-    - /atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/
-    - /atlas/data-quality/master-data-governance-failure-modes/
+    - /atlas/diagnostics/sap-company-code-data-diagnostics/
+    - /atlas/diagnostics/sap-supplier-master-diagnostics/
     cta_variant: master-data-replication
     cta_heading: Related SAP master-data material
     cta_copy: Related personal-lab material covers master-data replication, governance,
@@ -1198,6 +1221,52 @@ entries:
     cta_copy: Related personal-lab material covers integration ownership, incident
       diagnostics, monitoring, recovery, and verification.
     placement: layout
+  /atlas/diagnostics/sap-master-data-activation-diagnostics/:
+    enabled: true
+    domain: sap-master-data
+    expertise:
+    - SAP master data
+    - Business Partner and MDG
+    - customer and supplier replication
+    problems:
+    - replication failures
+    - data-quality drift
+    - unclear ownership of master-data defects
+    service_url: /labs/enterprise-context/mdg/
+    evidence_urls:
+    - /atlas/diagnostics/sap-master-data-governance-workflow-diagnostics/
+    - /atlas/diagnostics/sap-mdg-to-s4-replication-diagnostics/
+    - /atlas/diagnostics/sap-number-range-diagnostics/
+    - /atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/
+    - /atlas/data-quality/master-data-governance-failure-modes/
+    cta_variant: master-data-replication
+    cta_heading: Related SAP master-data material
+    cta_copy: Related personal-lab material covers master-data replication, governance,
+      ownership, controls, and diagnostic practice.
+    placement: layout
+  /atlas/diagnostics/sap-master-data-governance-workflow-diagnostics/:
+    enabled: true
+    domain: sap-master-data
+    expertise:
+    - SAP master data
+    - Business Partner and MDG
+    - customer and supplier replication
+    problems:
+    - replication failures
+    - data-quality drift
+    - unclear ownership of master-data defects
+    service_url: /labs/enterprise-context/mdg/
+    evidence_urls:
+    - /atlas/diagnostics/sap-workflow-diagnostics/
+    - /atlas/diagnostics/sap-mdg-to-s4-replication-diagnostics/
+    - /atlas/diagnostics/sap-master-data-activation-diagnostics/
+    - /atlas/diagnostics/sap-number-range-diagnostics/
+    - /atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/
+    cta_variant: master-data-replication
+    cta_heading: Related SAP master-data material
+    cta_copy: Related personal-lab material covers master-data replication, governance,
+      ownership, controls, and diagnostic practice.
+    placement: layout
   /atlas/diagnostics/sap-material-document-diagnostics/:
     enabled: true
     domain: sap-process-operations
@@ -1220,6 +1289,29 @@ entries:
     cta_heading: Related SAP process material
     cta_copy: Related personal-lab material covers SAP SD/MM diagnostics, document
       flow, logistics decisions, and practice scenarios.
+    placement: layout
+  /atlas/diagnostics/sap-material-master-extension-diagnostics/:
+    enabled: true
+    domain: sap-master-data
+    expertise:
+    - SAP master data
+    - Business Partner and MDG
+    - customer and supplier replication
+    problems:
+    - replication failures
+    - data-quality drift
+    - unclear ownership of master-data defects
+    service_url: /labs/enterprise-context/mdg/
+    evidence_urls:
+    - /atlas/diagnostics/sap-organizational-data-diagnostics/
+    - /atlas/diagnostics/sap-number-range-diagnostics/
+    - /atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/
+    - /atlas/data-quality/master-data-governance-failure-modes/
+    - /atlas/data-quality/sap-master-data-quality/
+    cta_variant: master-data-replication
+    cta_heading: Related SAP master-data material
+    cta_copy: Related personal-lab material covers master-data replication, governance,
+      ownership, controls, and diagnostic practice.
     placement: layout
   /atlas/diagnostics/sap-mdg-to-s4-replication-diagnostics/:
     enabled: true
@@ -1267,6 +1359,29 @@ entries:
     cta_copy: Related personal-lab material covers SAP SD/MM diagnostics, document
       flow, logistics decisions, and practice scenarios.
     placement: layout
+  /atlas/diagnostics/sap-number-range-diagnostics/:
+    enabled: true
+    domain: sap-master-data
+    expertise:
+    - SAP master data
+    - Business Partner and MDG
+    - customer and supplier replication
+    problems:
+    - replication failures
+    - data-quality drift
+    - unclear ownership of master-data defects
+    service_url: /labs/enterprise-context/mdg/
+    evidence_urls:
+    - /atlas/diagnostics/sap-master-data-activation-diagnostics/
+    - /atlas/diagnostics/sap-business-partner-replication-diagnostics/
+    - /atlas/diagnostics/sap-vendor-master-replication-diagnostics/
+    - /atlas/diagnostics/sap-customer-master-replication-diagnostics/
+    - /atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/
+    cta_variant: master-data-replication
+    cta_heading: Related SAP master-data material
+    cta_copy: Related personal-lab material covers master-data replication, governance,
+      ownership, controls, and diagnostic practice.
+    placement: layout
   /atlas/diagnostics/sap-odata-service-diagnostics/:
     enabled: true
     domain: sap-integration
@@ -1289,6 +1404,29 @@ entries:
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
       diagnostics, monitoring, recovery, and verification.
+    placement: layout
+  /atlas/diagnostics/sap-organizational-data-diagnostics/:
+    enabled: true
+    domain: sap-master-data
+    expertise:
+    - SAP master data
+    - Business Partner and MDG
+    - customer and supplier replication
+    problems:
+    - replication failures
+    - data-quality drift
+    - unclear ownership of master-data defects
+    service_url: /labs/enterprise-context/mdg/
+    evidence_urls:
+    - /atlas/diagnostics/sap-company-code-data-diagnostics/
+    - /atlas/diagnostics/sap-material-master-extension-diagnostics/
+    - /atlas/diagnostics/sap-business-partner-replication-diagnostics/
+    - /atlas/diagnostics/sap-vendor-master-replication-diagnostics/
+    - /atlas/diagnostics/sap-customer-master-replication-diagnostics/
+    cta_variant: master-data-replication
+    cta_heading: Related SAP master-data material
+    cta_copy: Related personal-lab material covers master-data replication, governance,
+      ownership, controls, and diagnostic practice.
     placement: layout
   /atlas/diagnostics/sap-outbound-processing-diagnostics/:
     enabled: true
@@ -1353,6 +1491,29 @@ entries:
     - /atlas/diagnostics/sap-release-strategy-diagnostics/
     - /atlas/diagnostics/sap-source-determination-diagnostics/
     - /atlas/maps/procure-to-pay-map/
+    - /atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/
+    cta_variant: master-data-replication
+    cta_heading: Related SAP master-data material
+    cta_copy: Related personal-lab material covers master-data replication, governance,
+      ownership, controls, and diagnostic practice.
+    placement: layout
+  /atlas/diagnostics/sap-purchasing-organization-data-diagnostics/:
+    enabled: true
+    domain: sap-master-data
+    expertise:
+    - SAP master data
+    - Business Partner and MDG
+    - customer and supplier replication
+    problems:
+    - replication failures
+    - data-quality drift
+    - unclear ownership of master-data defects
+    service_url: /labs/enterprise-context/mdg/
+    evidence_urls:
+    - /atlas/diagnostics/sap-organizational-data-diagnostics/
+    - /atlas/diagnostics/sap-supplier-master-diagnostics/
+    - /atlas/diagnostics/sap-purchase-order-creation-diagnostics/
+    - /atlas/diagnostics/sap-source-determination-diagnostics/
     - /atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/
     cta_variant: master-data-replication
     cta_heading: Related SAP master-data material
@@ -1520,6 +1681,29 @@ entries:
     cta_copy: Related personal-lab material covers SAP SD/MM diagnostics, document
       flow, logistics decisions, and practice scenarios.
     placement: layout
+  /atlas/diagnostics/sap-supplier-master-diagnostics/:
+    enabled: true
+    domain: sap-master-data
+    expertise:
+    - SAP master data
+    - Business Partner and MDG
+    - customer and supplier replication
+    problems:
+    - replication failures
+    - data-quality drift
+    - unclear ownership of master-data defects
+    service_url: /labs/enterprise-context/mdg/
+    evidence_urls:
+    - /atlas/diagnostics/sap-company-code-data-diagnostics/
+    - /atlas/diagnostics/sap-purchasing-organization-data-diagnostics/
+    - /atlas/diagnostics/sap-vendor-master-replication-diagnostics/
+    - /atlas/diagnostics/sap-business-partner-replication-diagnostics/
+    - /atlas/diagnostics/sap-key-mapping-diagnostics/
+    cta_variant: master-data-replication
+    cta_heading: Related SAP master-data material
+    cta_copy: Related personal-lab material covers master-data replication, governance,
+      ownership, controls, and diagnostic practice.
+    placement: layout
   /atlas/diagnostics/sap-three-way-match-diagnostics/:
     enabled: true
     domain: sap-process-operations
@@ -1606,6 +1790,29 @@ entries:
     - /atlas/diagnostics/sap-cvi-synchronization-diagnostics/
     - /atlas/diagnostics/sap-key-mapping-diagnostics/
     - /atlas/data-quality/sap-master-data-quality/
+    - /atlas/data-quality/master-data-governance-failure-modes/
+    cta_variant: master-data-replication
+    cta_heading: Related SAP master-data material
+    cta_copy: Related personal-lab material covers master-data replication, governance,
+      ownership, controls, and diagnostic practice.
+    placement: layout
+  /atlas/diagnostics/sap-workflow-diagnostics/:
+    enabled: true
+    domain: sap-master-data
+    expertise:
+    - SAP master data
+    - Business Partner and MDG
+    - customer and supplier replication
+    problems:
+    - replication failures
+    - data-quality drift
+    - unclear ownership of master-data defects
+    service_url: /labs/enterprise-context/mdg/
+    evidence_urls:
+    - /atlas/diagnostics/sap-master-data-governance-workflow-diagnostics/
+    - /atlas/diagnostics/sap-background-job-diagnostics/
+    - /atlas/diagnostics/sap-application-log-diagnostics/
+    - /atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/
     - /atlas/data-quality/master-data-governance-failure-modes/
     cta_variant: master-data-replication
     cta_heading: Related SAP master-data material
@@ -1813,7 +2020,7 @@ entries:
     - /atlas/data-quality/master-data-governance-failure-modes/
     - /atlas/data-quality/sap-master-data-quality/
     - /atlas/diagnostics/sap-business-partner-replication-diagnostics/
-    - /atlas/diagnostics/sap-customer-master-replication-diagnostics/
+    - /atlas/diagnostics/sap-company-code-data-diagnostics/
     cta_variant: master-data-replication
     cta_heading: Related SAP master-data material
     cta_copy: Related personal-lab material covers master-data replication, governance,
@@ -2250,7 +2457,7 @@ entries:
     - /atlas/data-quality/master-data-governance-failure-modes/
     - /atlas/data-quality/sap-master-data-quality/
     - /atlas/diagnostics/sap-business-partner-replication-diagnostics/
-    - /atlas/diagnostics/sap-customer-master-replication-diagnostics/
+    - /atlas/diagnostics/sap-company-code-data-diagnostics/
     cta_variant: master-data-replication
     cta_heading: Related SAP master-data material
     cta_copy: Related personal-lab material covers master-data replication, governance,
@@ -2273,7 +2480,7 @@ entries:
     - /atlas/data-quality/master-data-governance-failure-modes/
     - /atlas/data-quality/sap-master-data-quality/
     - /atlas/diagnostics/sap-business-partner-replication-diagnostics/
-    - /atlas/diagnostics/sap-customer-master-replication-diagnostics/
+    - /atlas/diagnostics/sap-company-code-data-diagnostics/
     cta_variant: master-data-replication
     cta_heading: Related SAP master-data material
     cta_copy: Related personal-lab material covers master-data replication, governance,
@@ -2296,7 +2503,7 @@ entries:
     - /atlas/data-quality/master-data-governance-failure-modes/
     - /atlas/data-quality/sap-master-data-quality/
     - /atlas/diagnostics/sap-business-partner-replication-diagnostics/
-    - /atlas/diagnostics/sap-customer-master-replication-diagnostics/
+    - /atlas/diagnostics/sap-company-code-data-diagnostics/
     cta_variant: master-data-replication
     cta_heading: Related SAP master-data material
     cta_copy: Related personal-lab material covers master-data replication, governance,
@@ -3653,7 +3860,7 @@ entries:
     - /atlas/data-quality/master-data-governance-failure-modes/
     - /atlas/data-quality/sap-master-data-quality/
     - /atlas/diagnostics/sap-business-partner-replication-diagnostics/
-    - /atlas/diagnostics/sap-customer-master-replication-diagnostics/
+    - /atlas/diagnostics/sap-company-code-data-diagnostics/
     cta_variant: master-data-replication
     cta_heading: Related SAP master-data material
     cta_copy: Related personal-lab material covers master-data replication, governance,

@@ -67,7 +67,7 @@ last_modified_at: 2026-12-03
     <ol>
       <li><strong>Capture the failing document and item.</strong> Requisition or PO, material/service, plant, purchasing organization/group, supplier where known, account-assignment context, quantity, date, and exact message.</li>
       <li><strong>Identify the creation path.</strong> Manual entry, requisition conversion, planning, contract call-off, automatic creation, or another scenario.</li>
-      <li><strong>Check the supplier and purchasing context.</strong> Confirm the supplier/Business Partner is valid for the intended purchasing organization and not blocked for the relevant process.</li>
+      <li><strong>Check the supplier and purchasing context.</strong> Confirm the supplier/Business Partner is valid for the intended purchasing organization and not blocked for the relevant process. For an organizational mismatch, trace the <a href="/atlas/diagnostics/sap-purchasing-organization-data-diagnostics/">plant, purchasing organization, and supplier data</a>.</li>
       <li><strong>Check source determination only if sourcing is the failed step.</strong> A valid info record, source list, contract, quota arrangement, or other source is relevant when the process expects one. Do not turn every PO error into a sourcing problem.</li>
       <li><strong>Check organizational and account-assignment data.</strong> Plant, purchasing organization, company code relationship, delivery terms, account assignment, and other required data must describe one coherent transaction.</li>
       <li><strong>Separate approval from creation.</strong> A PO waiting for approval is not necessarily a failed PO. Confirm whether the workflow or release status matches the document’s value and business context.</li>

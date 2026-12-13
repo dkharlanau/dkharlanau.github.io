@@ -509,6 +509,13 @@
           "url_path": "/atlas/diagnostics/sap-business-partner-replication-diagnostics/"
         },
         {
+          "title": "SAP Company Code Data Diagnostics",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-company-code-data-diagnostics/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-company-code-data-diagnostics/"
+        },
+        {
           "title": "SAP Customer Master Replication Diagnostics",
           "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-customer-master-replication-diagnostics/",
           "content_type": "atlas",
@@ -523,11 +530,46 @@
           "url_path": "/atlas/diagnostics/sap-cvi-synchronization-diagnostics/"
         },
         {
+          "title": "SAP Master Data Activation Diagnostics",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-master-data-activation-diagnostics/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-master-data-activation-diagnostics/"
+        },
+        {
+          "title": "SAP Master Data Governance Workflow Diagnostics",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-master-data-governance-workflow-diagnostics/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-master-data-governance-workflow-diagnostics/"
+        },
+        {
+          "title": "SAP Material Master Extension Diagnostics",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-material-master-extension-diagnostics/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-material-master-extension-diagnostics/"
+        },
+        {
           "title": "SAP MDG to S/4HANA — why did DRF skip one receiver?",
           "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-mdg-to-s4-replication-diagnostics/",
           "content_type": "atlas",
           "verification_status": "reviewed",
           "url_path": "/atlas/diagnostics/sap-mdg-to-s4-replication-diagnostics/"
+        },
+        {
+          "title": "SAP Number Range Diagnostics",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-number-range-diagnostics/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-number-range-diagnostics/"
+        },
+        {
+          "title": "SAP Organizational Data Diagnostics",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-organizational-data-diagnostics/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-organizational-data-diagnostics/"
         },
         {
           "title": "SAP Purchase Order Creation Diagnostics",
@@ -544,11 +586,32 @@
           "url_path": "/atlas/diagnostics/sap-purchase-requisition-diagnostics/"
         },
         {
+          "title": "SAP Purchasing Organization Data Diagnostics",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-purchasing-organization-data-diagnostics/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-purchasing-organization-data-diagnostics/"
+        },
+        {
+          "title": "SAP Supplier Master Diagnostics",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-supplier-master-diagnostics/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-supplier-master-diagnostics/"
+        },
+        {
           "title": "SAP Vendor Master Replication Diagnostics",
           "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-vendor-master-replication-diagnostics/",
           "content_type": "atlas",
           "verification_status": "reviewed",
           "url_path": "/atlas/diagnostics/sap-vendor-master-replication-diagnostics/"
+        },
+        {
+          "title": "SAP Workflow Diagnostics",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-workflow-diagnostics/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-workflow-diagnostics/"
         },
         {
           "title": "Handling SAP master data exceptions",

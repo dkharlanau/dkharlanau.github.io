@@ -1027,7 +1027,7 @@ Related evidence:
 - https://dkharlanau.github.io/atlas/data-quality/master-data-governance-failure-modes/
 - https://dkharlanau.github.io/atlas/data-quality/sap-master-data-quality/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-business-partner-replication-diagnostics/
-- https://dkharlanau.github.io/atlas/diagnostics/sap-customer-master-replication-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-company-code-data-diagnostics/
 
 ==================================================
 
@@ -4911,6 +4911,91 @@ Related evidence:
 
 ==================================================
 
+PAGE: SAP Company Code Data Diagnostics
+URL: https://dkharlanau.github.io/atlas/diagnostics/sap-company-code-data-diagnostics/
+SECTION: diagnostics
+DOMAIN: SAP AMS
+TYPE: diagnostic guide
+SAP AREA: FI organizational data
+BUSINESS PROCESS: Cross-process master data
+TAGS: sap-fi, organizational-data, master-data, diagnostics
+REVIEWED: 2026-12-12
+----------------------------------------
+Home
+    Knowledge Atlas
+    Diagnostics
+    SAP Company Code Data Diagnostics
+
+
+
+    Atlas Diagnostic
+    SAP company code data diagnostics
+    Separate company-code master-data, posting, payment, and replication checks for customers and suppliers.
+
+
+
+
+    A business partner can have shared general data and distinct financial settings for each company code. If a supplier invoice cannot be posted, a customer is unavailable in a company code, or a payment is omitted, identify the exact business partner, company code and failed step before changing master data.
+    This guide covers first-pass diagnostics in SAP S/4HANA. The available apps, roles, financial controls and integration paths depend on the deployment and configuration. Company-code accounting data is distinct from purchasing-organization data and customer sales-area data.
+
+    Start with the problem
+
+      Posting fails: capture the exact message and document context. Check whether the intended customer or supplier and the required financial data exist for that company code. A missing or unsuitable reconciliation account is one possibility; do not assume every posting failure is a missing extension.
+      A payment is omitted: inspect the proposal or exception log and the specific open item, paying company code, selection parameters, payment method and relevant blocks. Bank and master-data checks depend on the method and process; avoid copying sensitive bank details into a ticket.
+      Target data is incomplete after transfer: compare the approved source scope, source record, message or load result and target company-code data. A successful transfer status alone does not establish that the needed segment is present.
+
+    SAP describes supplier reconciliation accounts, payment terms and payment methods among company-code settings, and customer company-code data can also carry reconciliation and payment settings. Which fields are required for a particular transaction depends on the process and configuration; a blank field is evidence to investigate, not automatically the cause.
+
+    Illustrative example: invoice versus payment
+    Assume supplier S1 is usable in company code C1, while an invoice in C2 gives a company-code-data error. Separately, another open item is absent from a C1 payment proposal. These are invented examples and do not imply one cause for both.
+
+      For C2, capture the supplier and BP identifiers, company code, posting date, document type and exact message. With authorized access, compare the intended supplier's finance role and company-code data with the business-approved scope. Confirm identity mapping before comparing records across systems.
+      If the required C2 data is absent, determine whether C2 was meant to use the supplier and whether a load, approval or integration step failed. If it is present, inspect the field and control named by the message with the finance owner.
+      For the separate payment issue, inspect the proposal exception and relevant item before changing supplier settings. SAP documents cases where payment method can come from the item or master data, subject to the run's settings; the applicable rules vary by process.
+      When cross-system transfer or customer/vendor integration is suspected, identify the actual integration and follow its source, log and target evidence. A BP role alone is not proof of a synchronized company-code segment. Do not trigger synchronization or replay until the owning team has established the failing step and recovery procedure.
+      After an approved correction, retest the original path in an appropriate environment and reconcile the result. Check duplicate and payment status before reprocessing a live financial document.
+
+
+    Evidence and limitations
+    Use the Business Partner and financial display applications available to the deployment and role. An authorized analyst in a system exposing classic ERP tables may use LFB1 or KNB1 as supporting supplier or customer company-code evidence; a row is not proof that all transaction-specific data is valid. A display failure can also reflect access restrictions.
+    Give the owner the document and item identifiers, system, company code, exact message, source/target evidence where relevant, and the expected versus actual result. Do not include full bank account details or propose relaxing payment and financial controls as a generic fix.
+
+    Sources and related diagnostics
+
+      SAP Learning: supplier master data for payables — company-code settings.
+      SAP Learning: extending a customer to additional company codes — shared BP data and company-specific settings.
+      SAP Help: table and field extensibility — customer and supplier company-code table context for S/4HANA 2023.
+      SAP Help: selection of the payment method by the payment program — classic ERP payment-method context.
+      SAP Help: Manage Automatic Payments FAQ — Public Edition examples of proposal and payment-method issues.
+
+    Continue with organizational-data diagnostics, CVI synchronization or customer replication according to the evidence. These are separate handoffs.
+
+
+
+    Article details
+
+      ProcessCross-process master data
+      SAP areaFI organizational data
+      Reviewed12 Dec 2026
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with Business Partner, customer and supplier data, replication diagnostics, and master-data governance. This guide focuses on the evidence needed to separate data, mapping, and ownership problems.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP MASTER-DATA MATERIAL
+Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.
+Related practice: https://dkharlanau.github.io/labs/enterprise-context/mdg/
+Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-organizational-data-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-supplier-master-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-business-partner-replication-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-number-range-diagnostics/
+- https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/
+
+==================================================
+
 PAGE: SAP Customer Master Replication Diagnostics
 URL: https://dkharlanau.github.io/atlas/diagnostics/sap-customer-master-replication-diagnostics/
 SECTION: diagnostics
@@ -5240,8 +5325,8 @@ Related evidence:
 - https://dkharlanau.github.io/atlas/diagnostics/sap-business-partner-replication-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-vendor-master-replication-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-customer-master-replication-diagnostics/
-- https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/
-- https://dkharlanau.github.io/atlas/data-quality/master-data-governance-failure-modes/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-company-code-data-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-supplier-master-diagnostics/
 
 ==================================================
 
@@ -6584,6 +6669,197 @@ Related evidence:
 
 ==================================================
 
+PAGE: SAP Master Data Activation Diagnostics
+URL: https://dkharlanau.github.io/atlas/diagnostics/sap-master-data-activation-diagnostics/
+SECTION: diagnostics
+DOMAIN: SAP AMS
+TYPE: diagnostic guide
+SAP AREA: MDG activation
+BUSINESS PROCESS: Master data governance
+TAGS: sap-mdg, master-data, activation, diagnostics
+REVIEWED: 2026-12-12
+----------------------------------------
+Home
+    Knowledge Atlas
+    Diagnostics
+    SAP Master Data Activation Diagnostics
+
+
+
+    Atlas Diagnostic
+    SAP master data activation diagnostics
+    Resolve activation failures that prevent approved master data from becoming active in SAP.
+
+
+
+
+    The problem: approval, activation and replication are separate
+    A change request (CR) can be approved while its Business Partner (BP) changes are still waiting to enter the active area. An active BP can also be correct in the governance system while a receiving system has not applied the change. Treating these as one failure can send support to the wrong team or trigger an unsafe retry.
+    For the classic SAP MDG central governance pattern, proposed changes are held in staging while the CR is processed. After the configured checks and activation step, data becomes active. The active storage depends on the data model: a reuse active area is different from an MDG-managed active area. This is not the same process as MDG consolidation or mass processing, which has its own activation configuration.
+
+    The business control: protect an approved change from stale data
+    Before activation, confirm that the approved CR still agrees with changes made to the active record while the CR was open. In SAP's documented classic rule-based workflow, the activation pattern can compare an earlier snapshot with current active data. If there is a conflicting change, activation can fail instead of overwriting it. A different process pattern can bypass that snapshot check and overwrite changes. Do not change to the bypass pattern as an incident workaround.
+    The check is especially important when a governed BP is also changed through a permitted local maintenance process or a migration. A conflict is a business decision about which value is correct, not only a technical error to clear.
+
+    Follow the evidence across four boundaries
+
+      CheckpointSource of truth for this checkEvidence and decision
+
+        1. Proposed changeCR staging data and its workflow historyWhat values were submitted and approved? Which check or workflow step ran? Capture the CR ID, timestamps, affected fields and validation messages.
+        2. Active master recordThe active area configured for this MDG data model; for BP, inspect the application object and relevant rolesDid activation finish? Compare active values with the approved CR and the earlier snapshot. If they differ, examine change history before assuming a partial write.
+        3. Outbound handoverConfigured replication model, outbound implementation and message/run historyWas the active change selected for this receiver and was an outbound message created? A missing message is not proof that activation failed.
+        4. Receiving applicationTarget inbound processing result and target BP, roles and organisational segmentsWas the message applied, and can the required business process use the record? An inbound success code alone is not the final business check.
+
+
+    Ownership rule: the configured system of record owns the governed value, the CR owns the proposed change until activation, and the receiving system provides evidence of its local operational state. A target record is not authority to silently rewrite the governed source.
+
+    Which cause does the evidence support?
+
+      What you observePossible causeDiscriminating check
+
+        CR is approved; activation step reports a validation errorRequired field, value, or configured rule fails at the final checkRead the exact CR validation/application message and the effective rule for this change type and object. Do not assume every check ran at submission.
+        CR activation fails after the active BP changed outside the CRSnapshot conflict in a workflow that enforces the checkCompare the CR snapshot, current active fields, their change history and the configured activation process pattern.
+        Activation has a technical error or lockApplication error, lock, authorisation or numbering issueCorrelate the CR/workflow log with the relevant application log; inspect lock, number range or authorisation evidence only when the error points there.
+        BP is active in MDG but missing or unusable downstreamReplication selection, transport, inbound mapping or missing target role/segmentTrace outbound message, receiving result and target application data. Move to the replication diagnostic; do not reopen a successful activation without evidence.
+
+
+    Useful tools depend on the installed release and workflow design. Begin with the CR details, validation result and workflow log. Use SLG1 for relevant application messages and SM12 only when a lock is indicated. Inspect numbering with the configured number-range object, not a generic instruction to extend an interval. MDS_PPO2 is not a universal activation monitor: CVI postprocessing and DRF/message monitoring are different responsibilities.
+
+    Synthetic incident: the approved value is no longer current
+    Illustration only — not a production incident. CR CR-DEMO-041 proposes changing a BP's delivery instruction from A to B. While the request awaits approval, an authorised local process changes the active value from A to C. The CR is then approved. In a classic MDG workflow configured to protect the snapshot, activation can stop because it would overwrite a newer change. The evidence is the proposed value B, the current active value C, and the recorded changes since the CR began.
+    The correct question is not "How do I force activation?" It is "Should the business keep B, C, or a revised value, and which authorised process must make that decision?" If the local change was unauthorised, investigate the governance path separately. This example assumes a snapshot-protected, reuse-area design; other models and workflow patterns must be checked in their own configuration.
+
+    Choose a repair that matches the failure
+
+      Resolve a real data or snapshot conflict. Ask the data owner to compare the approved proposal with the latest active change. Correct or restart the CR through the governed process and revalidate. Trade-off: slower resolution, but it protects newer legitimate changes.
+      Repair a repeated control defect. If the wrong validation point, permitted direct edits, or process pattern causes repeated conflicts, review the MDG rules, change-type workflow and authorised maintenance channels with the solution owner. Test the intended activation behaviour before changing configuration. Trade-off: wider impact and regression risk.
+      Repair only downstream delivery. When activation is proven successful, investigate DRF selection, communication channel, inbound processing, key mapping and application completeness. Reprocess only with message identity and duplicate/idempotency controls confirmed. Trade-off: a resend can multiply confusion if the target identity is already wrong.
+
+    Completion check: record the final CR state, active object and field-level comparison, authorised decision, outbound evidence where applicable, and a target transaction-level check. A green workflow icon alone does not establish end-to-end success.
+
+    Scope and direct SAP sources
+    The following sources describe standard SAP mechanisms; they do not confirm which checks, roles, workflow patterns or interfaces are configured in any particular landscape. The failure matrix and synthetic case above are proposed diagnostic practices, not SAP standard transactions or measured results. Key sources checked 12 December 2026; check the installed product and workflow configuration before applying them.
+
+      SAP Help — Change Request Processing (MDG 8.0): staging, approval, final checks and active area in a typical central governance flow.
+      SAP Help — Data Modeling (MDG-C 8.0): active-area persistence may use a reuse area or MDG-managed storage.
+      SAP Help — Process Pattern (classic rule-based workflow for custom objects): snapshot-protected activation versus bypass and the outcome categories.
+      SAP Help — Master Data Governance for Business Partner, MDG 9.0 SP15: BP activation patterns and snapshot bypass.
+      SAP Help — Configure Change Request Settings (S/4HANA 2025 FPS01): standard CR statuses, including activation failure and approved-to-replicate.
+
+    Related diagnostics
+
+      SAP Master Data Governance Workflow Diagnostics — if the CR did not reach activation.
+      SAP MDG to S/4 Replication Diagnostics — if the source is active but the target is not ready.
+      SAP Number Range Diagnostics — only when the error indicates number assignment.
+
+
+
+
+    Article details
+
+      ProcessMaster data governance
+      SAP areaMDG activation
+      Reviewed12 Dec 2026
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with Business Partner, customer and supplier data, replication diagnostics, and master-data governance. This guide focuses on the evidence needed to separate data, mapping, and ownership problems.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP MASTER-DATA MATERIAL
+Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.
+Related practice: https://dkharlanau.github.io/labs/enterprise-context/mdg/
+Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-master-data-governance-workflow-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-mdg-to-s4-replication-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-number-range-diagnostics/
+- https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/
+- https://dkharlanau.github.io/atlas/data-quality/master-data-governance-failure-modes/
+
+==================================================
+
+PAGE: SAP Master Data Governance Workflow Diagnostics
+URL: https://dkharlanau.github.io/atlas/diagnostics/sap-master-data-governance-workflow-diagnostics/
+SECTION: diagnostics
+DOMAIN: SAP AMS
+TYPE: diagnostic guide
+SAP AREA: MDG workflow
+BUSINESS PROCESS: Master data governance
+TAGS: sap-mdg, workflow, master-data, governance, diagnostics
+REVIEWED: 2026-12-12
+----------------------------------------
+Home
+    Knowledge Atlas
+    Diagnostics
+    SAP Master Data Governance Workflow Diagnostics
+
+
+
+    Atlas Diagnostic
+    SAP master data governance workflow diagnostics
+    Unblock MDG change requests by separating workflow, validation, approval, and activation failures.
+
+
+
+
+    A change request can wait for a person, fail validation, encounter a background error, or finish activation while a downstream receiver remains out of date. Capture the current request and work-item state before attempting recovery: a pending approval is not automatically a failed workflow.
+    This guide concerns classic SAP Master Data Governance central governance and SAP Business Workflow. The actual steps, validation, agent determination, applications and logs depend on the change-request type, data model and installed release. Some configured flows have no separate approval dialog; do not assume every request follows the same sequence.
+
+    Find the problem at the first incomplete boundary
+
+      Validation: read the request's validation messages and the effective data and rule context. A rule may be correct, the proposed data may be incomplete, or the rule configuration may need investigation; the error alone does not decide which.
+      Agent and work item: inspect the actual work-item type, status, timing and assigned or possible agents, then compare the result with the configured route. A person not seeing an item can involve routing, inbox selection, authorization or an item already being processed.
+      Background or activation: correlate the workflow step with its application messages and active-data outcome. Inspect a lock only if the evidence points to one. An approval decision does not independently prove that activation completed.
+      Replication: if the active source value is correct but the receiver is not, trace outbound selection, message processing and target state. Keep this separate from the workflow until evidence connects them.
+
+    In SAP's documented rule-based workflow, BRFplus decision tables can influence status, next step and expected agents. Check the configuration actually used by the request; do not assume every MDG workflow uses that template or that a rule change is the appropriate fix.
+
+    Illustrative trace: an unseen work item
+    In this synthetic case, CR-42 has waited longer than the agreed service target, and an expected reviewer cannot find it. Start with the request ID, change-request type, system and client, current status, last completed step, timestamps and expected reviewer. The wait alone does not establish a defect.
+
+      Open the authorized request and workflow history. Identify whether the next step is a dialog item, a background task or an error. SAP's documented workflow log can hide background steps by default, so use the appropriate view before concluding that no step exists.
+      If a dialog item exists, compare its status and assigned or possible agents with the expected routing, inbox context and authorization. If no agent was determined, the workflow owner can inspect the relevant rule inputs and route; do not manually forward an item without the approved procedure.
+      If validation or a background task failed, collect the exact message and request context. In SAP's ERP 6.0 EHP8 operations guide, change-request validation logs are accessible through SLG1 using object FMDM and subobject CREQUEST. Confirm the applicable logs and access in the target release.
+      For a confirmed activation failure, continue with the activation diagnostic; for active data missing in a receiver, use MDG-to-S/4 replication diagnostics.
+      Let the workflow or data owner approve a correction and recovery path. Recheck the request, work item and business result after recovery; a restarted task alone does not prove the requested master data is active or replicated.
+
+    If a lock is evidenced, an authorized administrator should determine its owner and whether an active session or pending update still needs it. SAP's lock-entry guidance describes checks before deleting an invalid lock. Never delete a lock just because a request is slow.
+
+    Sources, limitations and related reading
+
+      SAP Help: rule-based workflow for MDG Customer — decision tables, steps and agents.
+      SAP Help: MDG trace and log files — ERP 6.0 EHP8 validation, workflow and data-exchange logs.
+      SAP Help: workflow log — work-item details and background-step display in MDG 7.0.
+      SAP Help: MDG for Business Partner, 9.0 SP15 — example of a basic process without an approval dialog.
+
+    Capture only information needed for the support case, including request and work-item identifiers, status, timestamps, error and observed result. This page is a diagnostic frame, not authorization to change routing, bypass approval, delete locks or replay messages.
+
+
+
+    Article details
+
+      ProcessMaster data governance
+      SAP areaMDG workflow
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with Business Partner, customer and supplier data, replication diagnostics, and master-data governance. This guide focuses on the evidence needed to separate data, mapping, and ownership problems.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP MASTER-DATA MATERIAL
+Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.
+Related practice: https://dkharlanau.github.io/labs/enterprise-context/mdg/
+Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-workflow-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-mdg-to-s4-replication-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-master-data-activation-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-number-range-diagnostics/
+- https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/
+
+==================================================
+
 PAGE: SAP Material Document Diagnostics
 URL: https://dkharlanau.github.io/atlas/diagnostics/sap-material-document-diagnostics/
 SECTION: diagnostics
@@ -6689,6 +6965,127 @@ Related evidence:
 - https://dkharlanau.github.io/atlas/diagnostics/sap-stock-transfer-diagnostics/
 - https://dkharlanau.github.io/atlas/concepts/sap-stock-exists-not-promisable/
 - https://dkharlanau.github.io/atlas/concepts/store-receiving-sap-retail/
+
+==================================================
+
+PAGE: SAP Material Master Extension Diagnostics
+URL: https://dkharlanau.github.io/atlas/diagnostics/sap-material-master-extension-diagnostics/
+SECTION: diagnostics
+DOMAIN: SAP AMS
+TYPE: diagnostic guide
+SAP AREA: MM master data
+BUSINESS PROCESS: Master data governance
+TAGS: material-master, master-data, sap-mm, diagnostics, organizational-data
+REVIEWED: 2026-12-12
+----------------------------------------
+Home
+    Knowledge Atlas
+    Diagnostics
+    SAP Material Master Extension Diagnostics
+
+
+
+    Atlas Diagnostic
+    SAP material master extension diagnostics
+    A first-pass structure for finding why a material master cannot be extended to a new plant, sales organization, or view, or why a material is blocked for a business process.
+
+
+
+
+    The problem: a material exists but cannot be used
+    A material number in the target system does not prove that the material is ready for a new plant or sales channel. A migration may create basic data without the required organizational segments. A complete segment may still be blocked by a status or an unrelated process rule. Creating extra views or removing blocks without proving the cause can release a material into a process that the business has not approved.
+    Follow the chain: approved material scope and mapping → target organizational segments → effective material status → purchasing, planning or sales document → inventory or accounting outcome, where relevant. Check the first failed boundary, not just the material number.
+
+    Where to check: match the business requirement to the key
+    SAP documents department-specific organizational levels for material master data. The following are common S/4HANA on-premise technical references; use the appropriate authorized display or released read interface in your edition. A row alone does not prove that every required field or department view is complete.
+
+      ControlTarget evidenceWhat a gap may mean
+
+        Material identityMaterial number and basic data (MARA)Missing object or incorrect source-to-target key.
+        Plant readinessMaterial and plant (MARC), required purchasing or planning fieldsMissing plant extension or incomplete department data.
+        Sales readinessMaterial, sales organization and distribution channel (MVKE); delivering-plant data where requiredWrong distribution chain or missing plant data. Division is not an additional key of MVKE.
+        Storage readinessMaterial, plant and storage location (MARD)Missing record; may be expected when automatic creation is allowed at receipt.
+        Valuation readinessMaterial, configured valuation area and valuation type where applicable (MBEW)Missing accounting extension or valuation setup for the intended process.
+
+
+    Do not use stock quantity as a completeness test: a valid extension can have zero stock. SAP also allows storage-location data to be created at goods receipt if the plant and movement type permit it. Do not post a receipt just to test this configuration.
+
+    Diagnostic workflow
+
+      Define what should exist. Capture the material, failing document or load record, exact message, target organization, and process. The approved rollout or migration scope and mapping version define the expected keys and fields. The source system is evidence of original values, not automatically the authority for the target organization.
+      Read the target. In an authorized material display (for example MM03 on-premise), inspect the actual organizational keys and required view data. Distinguish an absent segment, an incomplete segment, and a failed read due to access restrictions. Compare like-for-like keys and record the extraction time.
+      Check restrictions. SAP considers plant-specific and cross-plant statuses together, and distribution-chain-specific and cross-distribution-chain statuses together. Check their effective dates and configured consequences for the failing activity, as well as relevant deletion flags. Do not infer the meaning of a local status code from its number.
+      Trace the cause. If a required segment is absent, inspect the approved mapping, actual load input and processing result. If it is present, inspect required fields, material type/view configuration and the exact process validation. If only accounting fails, check the valuation area and account determination with Finance; do not create more sales or plant segments as a substitute.
+      Prove the result. After an approved correction, compare the same expected and actual keys and fields again. Test the originally failing process in a controlled test environment, and confirm that intentionally excluded plants or channels remain unchanged.
+
+
+    Synthetic migration example: four rows, one confirmed gap
+    Material DEMO-42 is approved for procurement in plant P200. Sales through S100/10 is approved, but S100/20 is not. In this example, storage location L001 may be created automatically on the first permitted receipt. These are local assumptions, not SAP defaults.
+
+      Target scopeObserved stateControl result
+
+        P200 purchasingPlant record absent; approved mapping and failed load record availableConfirmed extension gap; investigate the first load error.
+        S100/10 salesRequired sales data presentPass for this segment, not proof of full sales readiness.
+        S100/20 salesSales segment absentOut of scope; do not propose an extension.
+        P200/L001 storageStorage record absent; automatic creation permitted for the planned receipt after plant extensionExpected absence under the stated policy, not a separate defect; the plant gap still blocks readiness.
+
+
+    A check that flags every absent row would raise three alerts, two of them false positives (precision 1/3). A scope-aware check raises one in this example. If the configuration or scope evidence is missing, classify the case as unknown rather than pass or fail.
+
+    Three controlled next actions
+
+      Repair the extension: when a required segment is truly absent, the material data owner approves the missing scope and corrects the mapping or load error. Use the supported extension process (for example Create Material Master/MM01 for existing-material extensions in classic SAP GUI), not direct table writes. Test the corrected record before a wider load.
+      Repair a field or restriction: when the segment exists, the responsible functional owner resolves the exact validation failure. Change a status only when the business owner confirms the restriction is no longer required; check both local and cross-organizational effects. Preserve intentionally blocked materials.
+      Leave the record unchanged: when the absence is approved, conditional, or not yet proven, document the exception or collect missing evidence. Ask the security, configuration or integration owner for help if the problem is outside material master data.
+
+
+    Official sources and boundaries
+
+      SAP Help: Types of Checks Performed — product master technical table references.
+      SAP Help: Result Tab — material, sales organization and distribution channel mapping to MVKE in the service-level monitor.
+      SAP Help: File Format for Data Import — MARD storage-location keys in product data import.
+      SAP Help: Material Valuation — valuation type in MBEW.
+      SAP Help: Material Master transactions — classic display, create and change transactions.
+      SAP Learning: Maintaining Material Master Data — extending an existing material versus changing existing views.
+      SAP Help: Interdependency of User Department and Organizational Levels — S/4HANA 2023.
+      SAP Help: Material Statuses — S/4HANA 2025 FPS02.
+      SAP Help: Results of a Goods Receipt Posting — conditional automatic storage-location creation.
+
+    Sources checked on 12 December 2026. Screen availability, required fields, status codes, valuation structure and permitted extension paths depend on the edition, release and local configuration. The scope-based control is a proposed method, not a standard SAP feature. The example is synthetic.
+
+
+
+    Article details
+
+      ProcessMaster data governance
+      SAP areaMM master data
+
+
+
+
+
+    Related Atlas Pages
+
+      SAP Organizational Data Diagnostics
+      SAP Number Range Diagnostics
+      SAP Master Data Duplicate Diagnostics
+      MM Procurement Overview
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with Business Partner, customer and supplier data, replication diagnostics, and master-data governance. This guide focuses on the evidence needed to separate data, mapping, and ownership problems.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP MASTER-DATA MATERIAL
+Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.
+Related practice: https://dkharlanau.github.io/labs/enterprise-context/mdg/
+Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-organizational-data-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-number-range-diagnostics/
+- https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/
+- https://dkharlanau.github.io/atlas/data-quality/master-data-governance-failure-modes/
+- https://dkharlanau.github.io/atlas/data-quality/sap-master-data-quality/
 
 ==================================================
 
@@ -6894,6 +7291,100 @@ Related evidence:
 
 ==================================================
 
+PAGE: SAP Number Range Diagnostics
+URL: https://dkharlanau.github.io/atlas/diagnostics/sap-number-range-diagnostics/
+SECTION: diagnostics
+DOMAIN: SAP AMS
+TYPE: diagnostic guide
+SAP AREA: Number ranges / document creation
+BUSINESS PROCESS: Master data governance
+TAGS: master-data, sap-basis, diagnostics, number-ranges
+REVIEWED: 2026-12-12
+----------------------------------------
+Home
+    Knowledge Atlas
+    Diagnostics
+    SAP Number Range Diagnostics
+
+
+
+    Atlas Diagnostic
+    SAP number range diagnostics
+    A first-pass structure for finding why a document or master data object cannot be created due to number range problems.
+
+
+
+
+    When SAP cannot create a document or master record because of numbering, identify the exact application, number-range object and interval before proposing a change. A missing number, a rejected external number and an exhausted interval are different observations; each needs different evidence.
+    This diagnostic uses SAP ABAP number-range concepts and examples from classic systems and S/4HANA Financial Accounting. Applications can select intervals differently, use subobjects or fiscal years, buffer numbers, or have their own legal and operational requirements. Available tools and access vary by deployment.
+
+    Start with the observed problem
+
+      Creation is rejected: record the exact message, business object, system and client, creation path, date, and the number supplied if external assignment was used. Establish the number-range object and selected interval from application evidence rather than guessing from a generic list.
+      An unexpected number appears: compare the configured assignment method and application selection with the expected object, grouping, subobject or year. First confirm that the expectation applies to this business object and system.
+      There are gaps: check the applicable numbering and legal controls before calling the gap a defect. SAP documents that main-memory buffering can produce gaps and non-chronological assignment; buffering is one possible explanation, not proof of why a particular number is missing.
+      Two systems show the same number: compare the complete business key, source-system identity and integration mapping. The same numeric value is not by itself a duplicate business record or proof that intervals are incorrectly configured.
+
+
+    Trace one failed request
+    In this synthetic example, an FI document for company code C1 and fiscal year Y1 is rejected with an interval-related message, while an apparently similar document worked in C2. Do not assume both company codes use the same interval or number status.
+
+      Capture the exact message, company code, fiscal year, document type and entry path. Ask the application owner which number-range object and interval the failing document actually selected. SAP documents that FI intervals can be company-code- and year-specific.
+      With authorized display access, inspect the relevant interval, assignment type and status in the correct system, client and applicable subobject or year. Compare the configured endpoints and warning with the application message. A number-range level must be interpreted in the context of buffering and the object's configuration.
+      If an external number was supplied, check it against the applicable external interval and the application's own duplicate checks. SAP's documented NUMBER_CHECK example checks interval membership, not whether the number was already used; do not assume that check alone proves uniqueness.
+      If a transport or deployment preceded the incident, compare the actual changes, target configuration and application impact with the platform owner. Object definitions, intervals, group assignments and operational number levels are different evidence; do not assume a transport should copy the source system's current counter.
+      Have the application, platform and, where necessary, finance or compliance owners agree a controlled correction. Assess other consumers and existing records before any interval, status, assignment-mode or buffer change. Retest the original creation path in an appropriate environment.
+
+
+    Read-only starting points and limitations
+    In classic ABAP systems, SAP documents number-range interval maintenance in SNUM and interval storage in NRIV; SNRO is also used for number-range objects in applicable systems. Use only authorized display functions and the application's own diagnostics. These transactions can also maintain configuration, so their availability is not permission to change it. Do not update number-range tables directly.
+    Reaching an endpoint does not have one universal outcome: number-range objects can have different rollover settings and application behavior. Likewise, deleting an interval, resetting a counter, switching internal/external assignment, or disabling buffering can affect other processes and audit requirements. None is a generic support repair.
+
+    Sources and related diagnostics
+
+      SAP Help: defining FI number ranges — company-code, year and assignment context in S/4HANA 2025 FPS01.
+      SAP Help: number-range intervals — internal/external intervals and the limit of the documented membership check.
+      SAP Help: main-memory buffering — buffered packages, gaps and ordering.
+      SAP Help: transports of number-range intervals — conflict checks in the zero-downtime update context.
+      SAP Help: editing number-range objects — buffering and rollover properties in ABAP development tools.
+
+    For a BP created in one system but missing or duplicated elsewhere, continue with Business Partner replication diagnostics. For an MDG request that fails during activation, use MDG activation diagnostics and investigate numbering only when the evidence points there.
+
+
+
+    Article details
+
+      ProcessMaster data governance
+      SAP areaNumber ranges / document creation
+
+
+
+
+
+    Related Atlas Pages
+
+      SAP Business Partner Replication Diagnostics
+      SAP Vendor Master Replication Diagnostics
+      SAP Customer Master Replication Diagnostics
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with Business Partner, customer and supplier data, replication diagnostics, and master-data governance. This guide focuses on the evidence needed to separate data, mapping, and ownership problems.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP MASTER-DATA MATERIAL
+Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.
+Related practice: https://dkharlanau.github.io/labs/enterprise-context/mdg/
+Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-master-data-activation-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-business-partner-replication-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-vendor-master-replication-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-customer-master-replication-diagnostics/
+- https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/
+
+==================================================
+
 PAGE: SAP Gateway OData errors — which log should you open?
 URL: https://dkharlanau.github.io/atlas/diagnostics/sap-odata-service-diagnostics/
 SECTION: diagnostics
@@ -6954,6 +7445,100 @@ Related evidence:
 - https://dkharlanau.github.io/atlas/diagnostics/sap-application-log-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/
 - https://dkharlanau.github.io/atlas/ai-operations/ai-ml-sidecars-for-sap/
+
+==================================================
+
+PAGE: SAP Organizational Data Diagnostics
+URL: https://dkharlanau.github.io/atlas/diagnostics/sap-organizational-data-diagnostics/
+SECTION: diagnostics
+DOMAIN: SAP AMS
+TYPE: diagnostic guide
+SAP AREA: Organizational data / master data
+BUSINESS PROCESS: Master data governance
+TAGS: master-data, sap-mdg, diagnostics, organizational-data
+REVIEWED: 2026-12-12
+----------------------------------------
+Home
+    Knowledge Atlas
+    Diagnostics
+    SAP Organizational Data Diagnostics
+
+
+
+    Atlas Diagnostic
+    SAP organizational data diagnostics
+    A first-pass structure for finding why a master data object is missing organizational assignments, has wrong ones, or fails validation.
+
+
+
+
+    A master record can exist and still lack the organizational data needed by a particular process. Start with the exact object, system and organizational key used by the failing step. Then distinguish a missing master-data view from a structural assignment, a replication problem and a transaction that is using an unexpected key.
+    This is a first-pass guide to SAP S/4HANA customer, supplier and material data. Examples are illustrative; the data required, interfaces and validation depend on the deployment, release and process.
+
+    Find the problem’s organizational level
+
+      Customer: compare the business partner and customer data in the relevant company code and sales area. A customer maintained for one sales area is not evidence of the required data in a different one.
+      Supplier: compare company-code accounting data and purchasing data for the document's purchasing organization. These serve different purposes; inspect the one involved in the failed step.
+      Material: check the required plant view separately from sales-organization and distribution-channel data. A material record existing at general level does not establish that every relevant organizational view has been maintained.
+
+    Organizational structure is a separate check. For example, a correct material plant view does not by itself establish that the plant is assigned appropriately for the sales process. Check the actual process and its configured relationships.
+
+    Compare the expected and actual context
+    Illustrative example: a product is usable in plant A, but a sales order for plant B fails. Capture the order item, exact message, product, sales organization, distribution channel, division, plant and system. Then compare the product's relevant data in both plants and the sales context. If the application defaulted plant B unexpectedly, trace the default as well. Do not create a plant view or change an assignment until the intended use and ownership are confirmed.
+
+      Locate the failure: identify the transaction or app, creation path, object and exact organizational key. Record the message and a timestamp.
+      Check the relevant data: inspect the customer, supplier or material in that key, using an authorized display. Compare with a working case only after matching process and context.
+      Check structure and document values: determine whether the expected organizational unit and relationships are configured, and whether the document is using the intended values.
+      Trace a transfer only if relevant: compare source record, outbound selection and payload, transport status, and the actual target record. Identify the integration technology first; not every transfer uses the Data Replication Framework, and message success alone does not prove that every expected field or organizational slice is present.
+      Choose a controlled correction: ask the master-data and process owners whether to extend data, correct a source document or investigate a configuration or integration rule. Retest the same process after the approved change.
+
+
+    Evidence, access and limitations
+    Use the supported Business Partner or product display for your deployment; classic GUI and underlying tables may be available to authorized analysts, while cloud deployments can expose different apps and interfaces. Change history and integration logs can help establish what changed and where processing stopped, but availability and detail vary. A missing target view alone does not prove a replication filter caused it.
+    Keep the ticket specific: object and source/target identifiers, company code or full sales-area key or plant/purchasing organization as applicable, exact error, time, expected result, actual result, and source and target evidence. Avoid automatically changing replication filters, relaxing validation, or altering organizational structure in response to a single symptom.
+
+    Sources and next steps
+
+      SAP Learning: materials and business partners — customer general, sales-area and company-code data.
+      SAP Learning: organizational units and master data in sales — material data for sales organization/distribution channel and plant.
+      SAP Learning: business partner master data — supplier company-code and purchasing-organization contexts.
+
+    For financial company-code data, see company-code data diagnostics.
+    Continue with purchasing-organization diagnostics, material extension diagnostics, or business-partner replication diagnostics according to the evidence.
+
+
+
+    Article details
+
+      ProcessMaster data governance
+      SAP areaOrganizational data / master data
+
+
+
+
+
+    Related Atlas Pages
+
+      SAP Business Partner Replication Diagnostics
+      SAP Vendor Master Replication Diagnostics
+      SAP Customer Master Replication Diagnostics
+      Purchasing Organization Data Diagnostics
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with Business Partner, customer and supplier data, replication diagnostics, and master-data governance. This guide focuses on the evidence needed to separate data, mapping, and ownership problems.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP MASTER-DATA MATERIAL
+Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.
+Related practice: https://dkharlanau.github.io/labs/enterprise-context/mdg/
+Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-company-code-data-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-material-master-extension-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-business-partner-replication-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-vendor-master-replication-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-customer-master-replication-diagnostics/
 
 ==================================================
 
@@ -7059,7 +7644,7 @@ Home
 
       Capture the failing document and item. Requisition or PO, material/service, plant, purchasing organization/group, supplier where known, account-assignment context, quantity, date, and exact message.
       Identify the creation path. Manual entry, requisition conversion, planning, contract call-off, automatic creation, or another scenario.
-      Check the supplier and purchasing context. Confirm the supplier/Business Partner is valid for the intended purchasing organization and not blocked for the relevant process.
+      Check the supplier and purchasing context. Confirm the supplier/Business Partner is valid for the intended purchasing organization and not blocked for the relevant process. For an organizational mismatch, trace the plant, purchasing organization, and supplier data.
       Check source determination only if sourcing is the failed step. A valid info record, source list, contract, quota arrangement, or other source is relevant when the process expects one. Do not turn every PO error into a sourcing problem.
       Check organizational and account-assignment data. Plant, purchasing organization, company code relationship, delivery terms, account assignment, and other required data must describe one coherent transaction.
       Separate approval from creation. A PO waiting for approval is not necessarily a failed PO. Confirm whether the workflow or release status matches the document’s value and business context.
@@ -7274,6 +7859,104 @@ Related evidence:
 - https://dkharlanau.github.io/atlas/diagnostics/sap-release-strategy-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-source-determination-diagnostics/
 - https://dkharlanau.github.io/atlas/maps/procure-to-pay-map/
+- https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/
+
+==================================================
+
+PAGE: SAP Purchasing Organization Data Diagnostics
+URL: https://dkharlanau.github.io/atlas/diagnostics/sap-purchasing-organization-data-diagnostics/
+SECTION: diagnostics
+DOMAIN: SAP AMS
+TYPE: diagnostic guide
+SAP AREA: MM organizational data
+BUSINESS PROCESS: Procure to pay
+TAGS: sap-mm, organizational-data, procurement, diagnostics
+REVIEWED: 2026-12-12
+----------------------------------------
+Home
+    Knowledge Atlas
+    Diagnostics
+    SAP Purchasing Organization Data Diagnostics
+
+
+
+    Atlas Diagnostic
+    SAP purchasing organization data diagnostics
+    Trace the plant, supplier and purchasing context before changing procurement configuration.
+
+
+
+
+    A purchasing organization is a procurement responsibility, while a plant identifies where an item is needed or received. A supplier can have different purchasing data for different organizations. When a purchase order fails, check the specific plant, organization, supplier and creation path before changing configuration.
+    This is a diagnostic guide for SAP S/4HANA procurement. Transaction and table examples below refer to classic SAP GUI or underlying ERP data where available; use the corresponding authorized apps and configuration views in your deployment. Local extensions and process settings can change validation and defaults.
+
+    Start with the problem and failed step
+
+      A PO cannot be saved: capture the exact message and item; compare the document's purchasing organization and the item's plant with the intended procurement arrangement.
+      A supplier is not selected: distinguish a missing supplier purchasing-data extension from a source-determination issue. A maintained supplier is not automatically a valid source for every material, plant and date.
+      A requisition cannot become a PO: record the conversion route, source and approval status. Do not assume that an organizational assignment is the cause.
+      The expected contract is not offered: check the contract's scope and validity as well as the purchasing context. An absent result does not by itself establish which rule excluded it.
+
+
+    Three relationships to separate
+    Plant and purchasing organization: a plant can be assigned to multiple purchasing organizations, and an organization can serve multiple plants. If an organization is assigned to a company code, SAP describes a restriction on which plants can be assigned. Compare the configured relationship with the failing item rather than assuming a one-to-one mapping.
+    Supplier and purchasing organization: inspect the supplier's purchasing data for the organization used by the document. In S/4HANA, the supplier business partner role holds purchasing-level data; accounting data has a separate company-code context. A record in one context does not establish completeness or suitability in another.
+    Purchasing group: this identifies buyer responsibility. SAP's organizational-unit guidance says the purchasing group is not assigned to other enterprise-structure units. A validation may still arise from local policy, authorization or custom logic; investigate the actual message rather than presuming a standard organization-to-group assignment.
+
+    A trace to reproduce
+    Illustrative case: a requisition for plant P1 is converted using purchasing organization O2 and supplier S1. A similar purchase for P1 worked with O1. Capture the exact error, then compare the two paths:
+
+      Record the PR item, material or service, plant, supplier if known, purchasing organization, date and the action that failed. Compare the working and failing document types and entry paths.
+      Ask the configuration owner whether P1 is assigned to O2 and whether the company-code relationship is appropriate. Do not add an assignment without checking the intended operating model and approval process.
+      Inspect S1's purchasing data for O2 and any relevant block or required fields. If a source must be determined, examine the eligible source and its validity separately.
+      Check source document, approvals, authorizations and any enhancement or integration identified by the message. A successful manual PO is useful comparison evidence, not proof that automatic conversion uses the same rules.
+      After an authorized correction, repeat the same path and confirm the resulting document and intended follow-on action. Record what changed and why.
+
+    Organization, supplier, source, or another validation could each explain the failure. The example does not assert that any particular one did.
+
+    Where to look
+
+      In a classic GUI deployment, ME53N displays a requisition and ME23N displays a purchase order. ME54N is a requisition release transaction, not a general conversion diagnostic; use it only when release is relevant. ME21N can create a PO where that path is available.
+      With appropriate access, the purchasing-document header EKKO contains purchasing organization EKORG; inspect the item separately for its plant. Do not look for the PO purchasing organization as an item field in EKPO.
+      Supplier purchasing data and plant assignments can be inspected through the system's supported master-data and configuration views. Technical tables such as LFM1 and T024W may help an authorized analyst corroborate those views; access and available interfaces vary.
+
+    A standard purchasing organization can matter in specific determination processes. Its absence is not a universal explanation for a PO failure: establish whether the actual process uses it. Similarly, investigate an invoice error from its exact message and accounting or document context, not from an assumed invalid purchasing organization.
+
+    For a cross-process entry point, see supplier master diagnostics.
+
+    Sources and further reading
+
+      SAP Learning: organizational units in procurement — plant, company-code and purchasing-group relationships.
+      SAP Learning: creating business partners — supplier data at purchasing-organization level.
+      SAP Help: purchasing transactions, ERP 6.0 EHP8 — classic GUI transaction purposes.
+      SAP Help: vendor master data — purchasing data in LFM1.
+      SAP ERP and SAP Sourcing 9.0 integration guide — plant and purchasing-organization mapping.
+      SAP Help: purchasing data at header level — header field mapping.
+
+    Continue with purchase-order creation, source determination, or purchase-requisition diagnostics according to the failed step.
+
+
+
+    Article details
+
+      ProcessProcure to pay
+      SAP areaMM organizational data
+      Reviewed12 Dec 2026
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with Business Partner, customer and supplier data, replication diagnostics, and master-data governance. This guide focuses on the evidence needed to separate data, mapping, and ownership problems.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP MASTER-DATA MATERIAL
+Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.
+Related practice: https://dkharlanau.github.io/labs/enterprise-context/mdg/
+Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-organizational-data-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-supplier-master-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-purchase-order-creation-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-source-determination-diagnostics/
 - https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/
 
 ==================================================
@@ -8141,6 +8824,91 @@ Related evidence:
 
 ==================================================
 
+PAGE: SAP Supplier Master Diagnostics
+URL: https://dkharlanau.github.io/atlas/diagnostics/sap-supplier-master-diagnostics/
+SECTION: diagnostics
+DOMAIN: SAP AMS
+TYPE: diagnostic guide
+SAP AREA: MM master data
+BUSINESS PROCESS: Procure to pay
+TAGS: sap-mm, master-data, supplier, diagnostics
+REVIEWED: 2026-12-12
+----------------------------------------
+Home
+    Knowledge Atlas
+    Diagnostics
+    SAP Supplier Master Diagnostics
+
+
+
+    Atlas Diagnostic
+    SAP supplier master diagnostics
+    Find the first supplier-data boundary affecting purchasing, finance, or replication.
+
+
+
+
+    For an initial comparison across sales, invoicing, payments and BP synchronization, see customer and vendor master diagnostics.
+    When a supplier cannot be used, start with the failing process and organizational key. The same supplier may have general Business Partner data, purchasing data for one purchasing organization, and finance data for one or more company codes. Presence in one context does not prove readiness in another.
+    This guide is a first-pass diagnostic for supplier data in SAP S/4HANA. Required fields, blocking controls, apps, synchronization and replication paths depend on the deployment and configuration. A goods-receipt or payment error is not automatically a supplier-master defect.
+
+    Actions: choose the first check by problem
+
+      Purchase order cannot use the supplier: record the exact message, supplier, purchasing organization and plant. Check the supplier's relevant purchasing data and any applicable block; if a source was not selected, investigate source determination separately.
+      Supplier invoice cannot be posted: capture the company code and exact error, then compare the required company-code finance data and posting controls with the intended use.
+      Supplier is absent from a payment proposal: inspect the proposal exception, open item and payment-run context with Accounts Payable. A missing payment method or bank data is only one of several possible causes.
+      Supplier exists in one system but not another: identify source and target identifiers, expected organizational segments, and the actual synchronization or replication path. Check source, message or load evidence, and the target record before replay.
+      Two records look similar: ask the data owner to compare legal identity, roles, mappings and downstream use. Different numbers alone do not prove a duplicate; do not merge records to clear a ticket.
+
+
+    Illustrative case: two organizational scopes
+    In this synthetic example, supplier S1 can be selected for a PO in purchasing organization O1 but not O2. A payment question in company code C1 is raised at the same time. Capture both messages and treat them as separate paths.
+
+      Confirm that O2 is intended to procure from S1. Compare the supplier's purchasing data and applicable block in O1 and O2, then verify the PO's plant, supplier and creation path. If source selection is the failure, inspect the expected source and its validity separately.
+      For C1, use the payment proposal or item evidence to identify the actual exclusion reason. Compare company-code finance settings only as the message and process require; protect bank information and preserve payment controls.
+      If O2 or C1 data should have arrived from another system, trace the approved scope and source-to-target identity before deciding that a segment is missing. Distinguish local Business Partner/customer-vendor integration from cross-system distribution.
+      The purchasing or finance owner approves any master-data correction. Retest the original path in an appropriate environment and check for existing documents or payments before any reprocessing.
+
+    In SAP's documented role model, FLVN00 concerns supplier financial data at company-code level and FLVN01 purchasing data at purchasing-organization level. Check the role and required organizational data in the target system; the role alone is not proof that every needed field is complete.
+
+    Synchronization is not the same as distribution
+    Where configured and available, SAP documents MDS_PPO2 for postprocessing problems in Business Partner/customer-vendor synchronization. DRFLOG is relevant to documented Data Replication Framework outbound implementations; other distribution paths use different evidence. Use supported display tools for the actual system and do not trigger a replay solely because the target looks incomplete.
+    For authorized analysts in systems exposing the classic supplier tables, LFA1, LFB1 and LFM1 represent general, company-code and purchasing-organization data respectively. A row does not prove business readiness. Use the deployment's supported Business Partner or supplier display and consider authorization when evidence is unavailable.
+
+    Sources and related diagnostics
+
+      SAP Learning: Business Partner settings — supplier financial and purchasing roles in S/4HANA Cloud Private Edition.
+      SAP Help: vendor master data — classic supplier-table scope.
+      SAP Help: postprocessing office settings — synchronization postprocessing.
+      SAP Help: Data Replication Framework in Product Substitution — DRF outbound log example; not a universal supplier interface.
+
+    Continue with purchasing-organization data, company-code data, CVI synchronization or supplier replication according to the first failed boundary.
+
+
+
+    Article details
+
+      ProcessProcure to pay
+      SAP areaMM master data
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with Business Partner, customer and supplier data, replication diagnostics, and master-data governance. This guide focuses on the evidence needed to separate data, mapping, and ownership problems.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP MASTER-DATA MATERIAL
+Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.
+Related practice: https://dkharlanau.github.io/labs/enterprise-context/mdg/
+Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-company-code-data-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-purchasing-organization-data-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-vendor-master-replication-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-business-partner-replication-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-key-mapping-diagnostics/
+
+==================================================
+
 PAGE: SAP Three-Way Match Diagnostics
 URL: https://dkharlanau.github.io/atlas/diagnostics/sap-three-way-match-diagnostics/
 SECTION: diagnostics
@@ -8581,6 +9349,192 @@ Related evidence:
 - https://dkharlanau.github.io/atlas/diagnostics/sap-cvi-synchronization-diagnostics/
 - https://dkharlanau.github.io/atlas/diagnostics/sap-key-mapping-diagnostics/
 - https://dkharlanau.github.io/atlas/data-quality/sap-master-data-quality/
+- https://dkharlanau.github.io/atlas/data-quality/master-data-governance-failure-modes/
+
+==================================================
+
+PAGE: SAP Workflow Diagnostics
+URL: https://dkharlanau.github.io/atlas/diagnostics/sap-workflow-diagnostics/
+SECTION: diagnostics
+DOMAIN: SAP AMS
+TYPE: diagnostic guide
+SAP AREA: Workflow (SWF_* )
+BUSINESS PROCESS: Workflow operations
+TAGS: diagnostics, sap-ams, workflow
+REVIEWED: 2026-12-12
+----------------------------------------
+Home
+    Knowledge Atlas
+    Diagnostics
+    SAP Workflow Diagnostics
+
+
+
+    Atlas Diagnostic
+    SAP workflow diagnostics
+    Find the work item, distinguish a runtime interruption from a task error, and recover safely with SWIA, SWPC, or SWPR.
+
+
+
+
+    The workflow problem
+    SAP Business Workflow routes approval and notification steps through tasks, agents, and deadlines. A workflow item can stall when an agent is missing, a rule fails, a background job is delayed, or a deadline passes without escalation. The diagnostic task is to locate the work item, read its error and agent determination logs, and decide whether the issue is organizational data, workflow definition, or runtime infrastructure.
+    The workflow instance, its individual work items, and the underlying business object are three different states. A workflow can be STARTED while a background work item is shown as In Process; an MDG change request may have already changed business data. Do not infer one state from another. This guide is for classic SAP Business Workflow on ABAP systems, including applicable SAP MDG scenarios. Fiori flexible workflow administration and Cloud Public Edition have separate app actions and release-specific behavior.
+
+    Common symptoms
+
+      A user cannot see an expected approval item in SBWP or My Inbox.
+      Work item status remains "ready" or "in process" for longer than the expected SLA.
+      Deadline monitoring sends missed-deadline notifications repeatedly.
+      Agent determination fails with "no agent found" or an empty recipient list.
+      Workflow notification emails are not delivered or contain broken links.
+      A completed workflow step does not trigger the next step.
+
+
+    Likely causes
+
+      Missing or incorrect agent: the responsible role, position, or user is not assigned or is unavailable. An invalid email address is a notification-delivery issue and does not by itself prove agent determination failed.
+      Rule resolution failure: an agent rule based on org structure or responsibility returns no result or an unexpected result.
+      Background job delay: the workflow background job SWWDHEX or SWWERRE is not running or is backlogged.
+      Deadline configuration: the deadline expression points to a missing container element or uses an incorrect offset.
+      Binding error: data passed between workflow steps does not match the expected container structure.
+      Workflow definition version mismatch: active work items reference an older version of the workflow.
+
+
+    Where to check in SAP
+
+      SWIA — workflow administration; inspect individual work items, technical logs, containers, and allowed administrative actions.
+      SWPC — continue a workflow after a runtime interruption or system crash, when its selection criteria apply.
+      SWPR — workflow restart after error, once the cause and existing business outcome are understood.
+      SWI1 — work item selection; find work items by task, status, creation date, or business object.
+      SWU3 — automatic workflow customizing; check runtime environment and consistency.
+      SWI2_DIAG — diagnosis of work items with errors or agent problems.
+      SBWP — shared workplace inbox; confirm what the user actually sees.
+      /IWFND/ERROR_LOG — for Fiori My Inbox errors triggered through Gateway.
+      SM58 — relevant transactional RFC units and workflow RFC errors; no entry is not proof of a completed step.
+      SM37 / ST22 / SM21 — workflow-related jobs, short dumps, and system log near the failure time.
+      SM12 — application locks if an MDG activation or background task is blocked.
+      SLG1 — process-specific application logs, when the relevant component writes them; choose the correct object and subobject.
+
+
+    Workflow error handling: SWIA, SWPC, or SWPR?
+    Start with the exact status and the last successful checkpoint. A work item shown as In Process typically has the technical status STARTED; it is not automatically in ERROR. Distinguish the top-level workflow status from the status of its child background step. An In Process background step can be legitimately waiting for a terminating event or undergoing automatic retry after a temporary exception.
+    Scroll across the table to read the recovery decision and cautions.
+
+
+        Observed symptomFirst toolDecision and caution
+
+          One work item shows ERROR.SWIA for technical log; SWPR for controlled recovery.Correct the cause and establish the original business outcome before restarting. SAP's error-restart report can also attempt to recreate the next item when no erroneous child item exists; that is not permission to restart blindly.
+          Top-level workflow stays STARTED after a system crash; the preceding step completed and no new step is open.SWIA to verify the gap; then SWPC if eligible.SAP describes SWPC as selecting workflows in STARTED status for longer than a day. Verify that the previous step completed and the expected successor is missing after interruption. Age or STARTED status alone does not justify continuation: check intentional waits, deadlines, events, and active processing.
+          A background work item is In Process for too long.SWIA, then SM58, ST22, SM21, SWU3.Determine whether the task is waiting for its terminating event, automatically retrying a temporary exception, or genuinely interrupted. Check retry history and pending tRFC processing. The workflow might not appear in SWPC; SWPC and SWPR are not universal fixes for an In Process task.
+          Dialog task is READY but the approver sees nothing.SWIA / SWI1 / SWI2_DIAG.Check actual agents, possible agents, substitutes, responsibility rules, and inbox service. Do not replay a business step to correct routing.
+          MDG approval finished, but activation or replication is missing.MDG change request log and application-specific logs, then SWIA.First establish whether activation already committed and whether replication is a separate failed stage. Avoid duplicate activation or outbound messages.
+
+
+
+
+    What each recovery transaction actually does
+
+      SWIA — Work Item Administration: locate a specific work item and inspect its technical history. Available actions depend on item type, state, authorizations, and release. Complete Manually changes the work item status; it is not evidence that the underlying business method was executed. Replacing, executing without an agent check, or logically deleting an item changes workflow behavior rather than safely resuming a crash-interrupted method. Logical deletion does not undo previously committed data, events, or notifications.
+      SWPC — Continue Workflow After System Crash: find qualifying top-level workflows that stopped progressing after a system interruption and continue their runtime processing. It does not guarantee recovery of every background task labeled In Process.
+      SWPR — Workflow Restart After Error: find and restart workflow instances affected by an error after correction. SAP documents that the report restarts an erroneous dialog/background work item, or may attempt to generate the next work item if none is in error. First inspect the error log, the proposed selection, business side effects, and any automatic retry still pending. Do not use the report's Restart Immediately option on an unreviewed selection.
+
+    Important exception: SAP KBA 3227538 describes a post-system-copy symptom where a background step stays In Process, tRFC appears successful, there is no short dump, and the top-level workflow cannot be found in SWPC. Absence from SWPC must trigger further diagnosis, not an arbitrary manual completion.
+    Automatic handling is not proof of failure: SAP documents automatic retry of background work items after certain temporary exceptions. It also documents administrator notifications when a background work item remains In Process beyond 30 minutes; such a notification does not necessarily mean the task failed. Check the modeled exception branch, retry counter and expected terminating event before any manual intervention.
+
+    Key tables / transactions / objects
+
+      SWWUSERWI — user-specific work item assignments.
+      SWWLOGHIST — history of work item runtime actions; prefer the technical workflow log for interpreting the sequence.
+      SWWWIHEAD — work item header data; use the supported workflow transactions for routine administration rather than changing database tables.
+      SWW_CONT — classic work item container values; SWW_CONTOB holds object references only. Verify table availability and semantics for the installed release; do not edit workflow tables directly.
+      Task TS* — standard workflow tasks referenced in the item.
+
+
+    Runbook: a work item remains In Process
+
+      Identify the real business state. Record the affected process and document or MDG change request key, current business status, exact work item ID, workflow instance ID, client, time, and expected next step.
+      Follow the technical workflow history. In SWIA or SWI1, open the workflow and technical log. Look at the chronological view, last completed work item, active background step, error details, and container references. Identify whether the step expects a terminating event or has a modeled temporary exception and retry counter. Do not assume that an In Process work item has executed its business method, or that it must have failed.
+      Check the business application. In MDG, open the change request workflow log and show background steps. Inspect validation/activation evidence and active master data before considering a restart; replication to a downstream system is a distinct checkpoint.
+      Find the runtime cause. Correlate timestamps in SM58, ST22, SM21, relevant SM37 jobs, and SWU3 workflow runtime setup. Check SM12 only if locks matter. Determine whether the task had a failing authorization, a dump, a waiting RFC, an unavailable system resource, a missing termination event, a temporary exception with scheduled retries, or a business validation failure. After system copy, verify the actual workflow RFC destinations and runtime user.
+      Choose the smallest supported action. For a verified error, correct the cause and consider SWPR only after ruling out an in-flight automatic retry and reconciling business effects. For an eligible top-level STARTED workflow with a missing next step after interruption, inspect SWPC. For a single In Process item with no confirmed error or interruption, investigate its event, retry, runtime and task implementation with the workflow/Basis owner before any SWIA administrative intervention.
+      Use one controlled recovery. Capture the work item and its status before and after; record operator, approval, action, and timestamp. Confirm there is no concurrent automated restart or outstanding RFC for this instance; otherwise coordinate with the workflow/Basis owner before acting. Avoid bulk selections, Restart Immediately, or parallel recovery paths without a tested and approved scope.
+      Verify both layers. The workflow must reach its expected next step or completion, and the MDG change request must show the intended validation/approval/activation result. Check for duplicate effects, incorrect master data, and unexpected downstream messages before closing the incident.
+
+
+    Synthetic MDG example: approval completed, background step stuck
+    A change request has completed approval. Its next background work item, for example a status-setting or activation-related task, remains In Process and no new dialog step appears. The request is still open. This is an illustrative case, not a recorded customer incident.
+
+      In the MDG change request workflow log, display background steps; then inspect the exact work item in SWIA.
+      Read the step history, termination-event design, automatic retries and runtime checks before deciding whether execution was interrupted, legitimately waiting, or completed without workflow acknowledgement.
+      Check relevant workflow runtime/RFC, application authorization, dump, lock, and activation evidence. The workflow background user and its required MDG authorizations are release-specific: examples include older WF-BATCH and newer SAP_WFRT; confirm the actual configured user rather than assuming either.
+      If the business data has already been activated, do not repeat activation as a diagnostic shortcut. If it has not, choose a supported recovery path based on the actual work item/workflow state and obtain the responsible owner's approval.
+      After recovery, compare the CR state, technical workflow log, activated objects, and any downstream replication evidence.
+
+
+      Practice decision: what if SWPC returns no workflow?
+      Do not conclude that SWPC is broken or that manual completion is safe. Confirm whether the top-level workflow meets SWPC's selection/age criteria; revisit the In Process background item in SWIA and the runtime evidence. SAP KBA 3227538 documents a scenario with no matching SWPC entry after a system copy. Escalate to the workflow/Basis owner with the technical work item, CR status, and supporting logs rather than creating a new approval or activation step by guesswork.
+
+
+    Safe actions and common traps
+
+      Safe first: read logs, resolve incorrect agents or authorizations, correct business validation, and confirm runtime setup. Forward a dialog work item only when the intended processor and governance rules allow it.
+      Recover only with evidence: restart an errored step, continue an interrupted workflow, or intervene through SWIA when the intended result and the existing business outcome have both been checked.
+      Avoid as shortcuts: manually complete or logically delete a background task, use Execute Without Check, restart a broad SWPR selection, or repeat MDG activation without reconciliation. Manually completing a work item does not execute its business method, and logical deletion does not roll back committed effects; re-execution may duplicate outbound messages or overwrite master data.
+
+
+    Flexible workflow: the same word can mean a different action
+    Do not transfer classic SWPR behavior directly to every flexible-workflow administration app. In SAP's documented Public Edition sales scenario, Restart Workflow cancels the old instance and starts a new one, whereas Resume After Error continues the existing instance from its failed step. Preconditions, available actions and effects depend on the application and release. Read the actual action description and reconcile business effects with the owner before choosing it. See SAP Help: Sales Workflow Troubleshooting.
+
+    Official SAP references
+
+      SAP Help: Workflow Runtime Administration — classic crash continuation and runtime tools.
+      SAP Help: Restarting Workflows After Errors — how the error-restart report processes child work items.
+      SAP Help: Changing Work Items — manual administrative state changes and restart conditions.
+      SAP Help: Status of a Background Work Item — In Process may indicate a terminating-event wait or temporary exception.
+      SAP Help: Error Handling of Background Work Items — automatic retries and administrator notification behavior.
+      SAP Help: Work Item History Data — SWWLOGHIST as the runtime history source.
+      SAP Help: MDG Workflow Log — display background steps and access the technical log.
+      SAP KBA 3227538 — a post-system-copy In Process background-step symptom that may not appear in SWPC (full KBA may require SAP support access).
+      SAP Help: MDG Rule-Based Workflow — background user and activation considerations; details vary by release.
+
+    Sources rechecked 12 December 2026. Commands and recovery actions must be checked against the installed SAP release and change-control process. This is not an SAP-certified procedure.
+
+    What to capture first
+    Capture the workflow template, task number, work item ID, top-level workflow ID, affected business object key, current MDG change request status where applicable, expected and actual next step, precise timestamps, status history, background user, technical error text, and proof of whether the business method already committed. Record the affected scope and recovery approval in the incident, without exposing confidential identifiers on public pages.
+
+    Escalation signals
+
+      Multiple work items are stuck across different templates at the same time.
+      Agent rules consistently return no agents for an entire org unit.
+      Workflow runtime jobs are failing with short dumps in ST22.
+      My Inbox is unavailable for many users and Gateway error logs show systemic failures.
+
+
+    Boundaries and non-goals
+    This page covers classic SAP Business Workflow troubleshooting. It is not a workflow design manual, a promise that every runtime error is recoverable through SWIA/SWPC/SWPR, or a replacement for release-specific SAP support instructions. Flexible workflow in SAP S/4HANA Cloud may expose recovery through Fiori administration instead. Custom task logic, MDG rule-based process design, BRFplus routing, and organizational-management redesign require their own investigation.
+
+
+
+    Article details
+
+      ProcessWorkflow operations
+      SAP areaWorkflow (SWF_* )
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with Business Partner, customer and supplier data, replication diagnostics, and master-data governance. This guide focuses on the evidence needed to separate data, mapping, and ownership problems.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP MASTER-DATA MATERIAL
+Related personal-lab material covers master-data replication, governance, ownership, controls, and diagnostic practice.
+Related practice: https://dkharlanau.github.io/labs/enterprise-context/mdg/
+Related evidence:
+- https://dkharlanau.github.io/atlas/diagnostics/sap-master-data-governance-workflow-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-background-job-diagnostics/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-application-log-diagnostics/
+- https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/
 - https://dkharlanau.github.io/atlas/data-quality/master-data-governance-failure-modes/
 
 ==================================================
@@ -9463,4 +10417,4 @@ Home
 
 ==================================================
 
-END OF MANIFEST — 87 verified pages included
+END OF MANIFEST — 96 verified pages included
