@@ -4,6 +4,8 @@
   <div class="agent-connection__actions">
     <button class="btn btn--secondary" type="button" data-copy-target="agent-context-prompt" data-copy-status="agent-copy-status">Copy agent prompt</button>
     {% if include.setup %}
+    <a href="/.well-known/agent-skills/skill-map.md" download>Download skill map (Markdown)</a>
+    <a href="/ai/skill-map.json">Skill catalog (JSON)</a>
     <a href="#machine-routes">Browse technical sources</a>
     {% else %}
     <a href="{{ '/machine/#agent-setup' | relative_url }}">Connection guide</a>
@@ -11,7 +13,7 @@
   </div>
   <details class="agent-connection__prompt">
     <summary>View the prompt</summary>
-    <pre id="agent-context-prompt">Use {{ site.url }}/llms.txt to find relevant public SAP and AI sources for my next question. Follow the linked pages, check their review status, and cite the source URLs. Distinguish reviewed knowledge from working material. If you cannot access a source, tell me and ask me to provide it.</pre>
+    <pre id="agent-context-prompt">{% if include.setup %}Use {{ site.url }}/.well-known/agent-skills/skill-map.md to select the smallest relevant workflow. Name the input you need and the expected output. {% endif %}Use {{ site.url }}/llms.txt to find relevant public SAP and AI sources for my next question. Follow the linked pages, check their review status, and cite the source URLs. Distinguish reviewed knowledge from working material. If you cannot access a source, tell me and ask me to provide it.</pre>
   </details>
   <p class="agent-connection__status" id="agent-copy-status" role="status" aria-live="polite"></p>
 </section>

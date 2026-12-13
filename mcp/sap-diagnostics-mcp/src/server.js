@@ -106,7 +106,40 @@ function buildIncidentArtifacts(args = {}) {
   };
 }
 
+// Lazy read keeps existing diagnostic tools usable with older data directories.
+function findSkills({ query = '', profile, limit = 5 }) {
+  const map = read('ai/skill-map.json');
+  const terms = [...new Set(String(query).toLowerCase().match(/[a-z0-9]+/g) || [])];
+  const count = Number.isInteger(limit) ? Math.max(1, Math.min(limit, 10)) : 5;
+  const names = profile && Object.hasOwn(map.profiles, profile) ? map.profiles[profile] : [];
+  const candidates = Object.values(map.skills).filter(skill => !profile || names.includes(skill.name));
+  const ranked = candidates.map(skill => {
+    const text = [skill.name, skill.title, skill.category, ...skill.tags, ...skill.outputs].join(' ').toLowerCase();
+    const tokens = new Set(text.match(/[a-z0-9]+/g));
+    const hits = terms.filter(term => tokens.has(term)).length;
+    return { skill, hits, exact: skill.name === query };
+  }).filter(row => terms.length ? row.hits : profile && !query)
+    .sort((a, b) => Number(b.exact) - Number(a.exact) || b.hits - a.hits || a.skill.name.localeCompare(b.skill.name));
+  return {
+    skills: ranked.slice(0, count).map(({ skill }) => skill),
+    limitation: 'Keyword matches suggest procedures. Inspect the skill and confirm scope before use.'
+  };
+}
+
+function workflow({ id }) {
+  const map = read('ai/skill-map.json');
+  const flow = map.workflows.find(entry => entry.id === id);
+  if (!flow) return { available: map.workflows.map(({ id, task }) => ({ id, task })) };
+  return {
+    ...flow,
+    steps: flow.skills.map(name => map.skills[name]),
+    limitation: 'Read-only plan. The caller supplies public or synthetic inputs. No tools have been executed.'
+  };
+}
+
 const toolDefinitions = [
+  ['find_agent_skills', 'Find portable skills by keyword or installation profile', { query: { type: 'string' }, profile: { type: 'string' }, limit: { type: 'integer', minimum: 1, maximum: 10 } }],
+  ['get_skill_workflow', 'List available workflows or get ordered steps and optional local MCP tools by ID', { id: { type: 'string' } }],
   ['search_diagnostics', 'Search reviewed Atlas diagnostics', { query: { type: 'string' }, limit: { type: 'integer' } }],
   ['get_diagnostic', 'Get a reviewed Atlas diagnostic by stable slug or URL', { id: { type: 'string' } }],
   ['find_related_topics', 'Find related verified Atlas topics', { id: { type: 'string' } }],
@@ -124,6 +157,8 @@ const toolDefinitions = [
 const listTools = () => toolDefinitions.map(([name, description, properties]) => ({ name, description, inputSchema: { type: 'object', properties } }));
 
 function call(name, args = {}) {
+  if (name === 'find_agent_skills') return findSkills(args);
+  if (name === 'get_skill_workflow') return workflow(args);
   if (name === 'search_diagnostics') return find(args.query || '', args.limit).map(diagnostic);
   if (name === 'get_diagnostic') { const entry = atlas.entries.find((item) => item.url.includes(`/${args.id}/`) || item.url === args.id); return entry ? diagnostic(entry) : null; }
   if (name === 'find_related_topics') { const entry = call('get_diagnostic', args); return entry ? entry.related_topics : []; }

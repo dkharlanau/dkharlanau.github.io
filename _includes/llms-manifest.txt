@@ -90,6 +90,8 @@ The Knowledge hub and Technology Radar are navigation and working routes with `n
 - Verified page inventory: https://dkharlanau.github.io/ai/verified-pages.json
 - Markdown cluster index: https://dkharlanau.github.io/ai/markdown-clusters.json
 - Full text pack: https://dkharlanau.github.io/llms-full.txt
+- Agent workflows and skill files: https://dkharlanau.github.io/.well-known/agent-skills/skill-map.md
+- Agent skill metadata: https://dkharlanau.github.io/ai/skill-map.json
 - Agent Skills catalog: https://dkharlanau.github.io/.well-known/agent-skills/index.json
 - Trust Center: https://dkharlanau.github.io/trust/
 - Crawler matrix: https://dkharlanau.github.io/crawler-matrix/crawlers.json

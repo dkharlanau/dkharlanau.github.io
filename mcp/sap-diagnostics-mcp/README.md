@@ -8,6 +8,16 @@ From this directory, run `npm install .` (there are no runtime dependencies), th
 
 `SAP_ATLAS_DATA_DIR` must point to a checkout containing `atlas/manifest.json`, `ai/atlas-compact-index.json`, `ai/rag/related.json`, and `ai/agent-tools.json`.
 
+## Skill routing
+
+With a current checkout, `get_skill_workflow` with no arguments lists public tasks.
+Pass `{"id":"idoc"}` for an ordered plan, expected output and optional tool names.
+For a narrower lookup use `find_agent_skills` with
+`{"query":"IDoc","profile":"sap-ams","limit":3}`. Exact skill IDs rank first.
+The resolver reads `ai/skill-map.json` locally. Each entry includes the repository
+path and SHA-256 of the instruction file. Neither call installs skills or runs steps.
+See [map maintenance](../../agent-skills/README.md#workflow-map).
+
 ## Tools
 
 `search_diagnostics`, `get_diagnostic`, `find_related_topics`, `get_evidence_checklist`, `get_tables_and_transactions`, `find_agent_tools`, `get_tool_risk_profile`, and `build_incident_brief` provide deterministic local retrieval. Responses preserve URLs, review state, limitations, and public evidence references.

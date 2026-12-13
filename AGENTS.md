@@ -72,7 +72,12 @@ python3 agent-skills/exporters/export_codex_skills.py --profile sap-ams
 python3 agent-skills/exporters/export_claude_skills.py --profile sap-ams
 ```
 
-Read `agent-skills/README.md` for full documentation.
+For a task, start with the [workflow map](.well-known/agent-skills/skill-map.md).
+For an update, use the [refresh commands](agent-skills/README.md#workflow-map).
+Edit the skill source, profile or `agent-skills/workflows.yml` and regenerate
+the map and hashes with `python3 agent-skills/exporters/skill_map.py`.
+To take the instructions and both local MCP servers into a separate project,
+use `python3 scripts/pack_agent_workspace.py ../sap-workspace.zip` after validation.
 
 ## Atlas Purpose
 

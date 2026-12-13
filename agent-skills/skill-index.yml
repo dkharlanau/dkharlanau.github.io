@@ -360,7 +360,7 @@ skills:
   - name: sap-lead-assessment-drill
     title: SAP Lead Assessment Drill
     category: assessment
-    source_page: triz/drill/index.html
+    source_page: triz/drill.md
     path: agent-skills/skills/sap-lead-assessment-drill/SKILL.md
     outputs:
       - Assessment Evaluation

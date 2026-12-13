@@ -10,6 +10,9 @@ on:
       - '_config.yml'
       - '_data/**'
       - '_includes/**'
+      - '.well-known/agent-skills/**'
+      - 'agent-skills/**'
+      - 'mcp/**'
       - 'agent-tools/**'
       - 'ai/**'
       - 'assets/**'
@@ -126,10 +129,14 @@ jobs:
           source: ./
           destination: ./_site
 
+      - name: Check hidden files and agent discovery before packaging
+        run: python3 scripts/check_agent_discovery.py _site
+
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./_site
+          include-hidden-files: true
 
   deploy:
     runs-on: ubuntu-latest

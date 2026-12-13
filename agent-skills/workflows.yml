@@ -1,0 +1,46 @@
+# Ordered skill chains. Tool calls are optional, local and read-only.
+- id: idoc
+  task: Trace an IDoc that reached a port but has no matching business document
+  input: Direction, last observed status, expected document and sanitized timestamps
+  skills: [sap-idoc-diagnostics, sap-evidence-collection, interface-ownership]
+  server: sap-diagnostics-mcp
+  tools: [search_diagnostics, get_diagnostic, get_evidence_checklist]
+  result: Identify the last proven handoff, missing evidence and owner. Stop before retry.
+- id: replication
+  task: Find where a business partner update stopped between MDG and a receiver
+  input: Object type, source and target roles, expected change and observed mismatch
+  skills: [sap-bp-replication, sap-mdg-lineage-analysis, data-reconciliation]
+  server: sap-diagnostics-mcp
+  tools: [search_diagnostics, find_related_topics]
+  result: Trace the field across systems and name the receiver check that would disprove the hypothesis.
+- id: migration
+  task: Review a migration before cutover
+  input: Synthetic source and target totals, exclusions, cutoff time and acceptance criteria
+  skills: [data-migration-validation, delta-cutoff-control, data-reconciliation, cutover-hypercare-control]
+  result: Record the unexplained delta, decision owner and checks needed before release.
+- id: architecture
+  task: Choose an integration design and document the tradeoffs
+  input: Alternatives, consumers, constraints, failure modes and expected recovery time
+  skills: [integration-contract-change-review, solution-option-evaluation, architecture-decision-record]
+  result: Compare alternatives against constraints and specify a test that could reverse the decision.
+- id: incident
+  task: Practice incident triage and draft a handover
+  input: One synthetic Incident Lab case and public evidence labels
+  skills: [sap-incident-triage, root-cause-analysis, operational-knowledge-capture]
+  server: sap-diagnostics-mcp
+  tools: [list_incident_cases, get_incident_case, build_incident_artifacts]
+  result: Separate observations, possible causes and missing checks. Leave approval to a human owner.
+- id: evaluation
+  task: Evaluate an AI assistant for SAP support
+  input: Proposed permissions, allowed data, test cases and candidate responses
+  skills: [ai-agent-authority-design, ai-evaluation-guardrail-testing, agent-skill-evaluation]
+  server: sap-diagnostics-mcp
+  tools: [get_incident_case, evaluate_incident_response]
+  result: Report counterexamples, evidence gaps and actions requiring approval. Phrase matches alone cannot establish safety.
+- id: assessment
+  task: Rehearse a Lead assessment and challenge the answer
+  input: Track, difficulty and a short proposed answer to a public case
+  skills: [sap-lead-assessment-drill, decision-facilitation]
+  server: sap-assessment-mcp
+  tools: [list_assessment_tracks, search_assessment_cases, build_practice_set]
+  result: Explain one reasoning gap and repeat the exercise with a changed assumption.

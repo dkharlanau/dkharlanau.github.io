@@ -164,3 +164,46 @@ If you need to update an exported skill:
 ## License and limitations
 
 These skills are public working interpretations of enterprise practices. They are not official framework documentation. Every skill includes a verification status and limitations section. Use them as structured starting points, not as authoritative substitutes.
+
+## Workflow map
+
+Start with the [Markdown map](../.well-known/agent-skills/skill-map.md) to choose
+a task by its expected output. A web agent can open a linked instruction file.
+An offline agent can read the same path from [the JSON catalog](../ai/skill-map.json)
+and check the SHA-256 against the file in its checkout. Fetch the adjacent
+`references/` only when the skill calls for them. Public files on the moving
+`main` branch can change. Use the matching checkout if a checksum differs.
+
+For example, to investigate a synthetic IDoc handoff, pass `{"id":"idoc"}` to
+`get_skill_workflow` on [SAP Diagnostics MCP](../mcp/sap-diagnostics-mcp/README.md).
+Read the listed steps and use the optional tools on the named server. The assessment
+route uses [SAP Assessment MCP](../mcp/sap-assessment-mcp/README.md). A workflow
+without a server works with the files alone. Keep production data out of examples.
+
+### Refresh after changing a skill, profile, tool or workflow
+
+Edit the canonical skill and its index entry or profile. Edit `workflows.yml` only
+for changes to the ordered tasks. From the repository root with Python, PyYAML and
+Node.js 20+ installed, run
+
+```sh
+python3 agent-skills/exporters/validate_agent_skills.py
+python3 agent-skills/exporters/skill_map.py
+python3 agent-skills/exporters/skill_map.py --check
+npm --prefix mcp/sap-diagnostics-mcp test
+npm --prefix mcp/sap-assessment-mcp test
+```
+
+Review changes to the Markdown map, JSON catalog and discovery checksums together.
+The generator reads both local tool lists over stdio. CI checks references and drift.
+After Jekyll builds, `python3 scripts/check_agent_discovery.py _site` verifies the
+downloaded bytes and rejects unrelated hidden files before packaging.
+
+### Use the skills in another project
+
+After the checks above, run `python3 scripts/pack_agent_workspace.py ../sap-workspace.zip`
+from the repository root. Use a new output path for each snapshot. Extract the archive
+into a separate folder and open `SKILL-MAP.md`. The archive contains the instructions,
+profiles, references, both read-only MCP servers, their public runtime data and tests.
+Only add the servers you need to your client. The included `START.md` explains the
+local paths. Rebuild the snapshot from this repository to pick up changes.

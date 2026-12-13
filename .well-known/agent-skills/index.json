@@ -21,6 +21,13 @@
       "description": "Route narrow questions through the AI hub, discovery map, and LLM manifest to the best source page.",
       "url": "https://dkharlanau.github.io/.well-known/agent-skills/topic-routing.md",
       "sha256": "675c5cd50f3607f8c610f47e8db2eb84208ea4bb67c0f9b6ca24de5e91efaacd"
+    },
+    {
+      "name": "Agent Skill Map",
+      "type": "discovery",
+      "description": "Choose a task, reusable skills and optional local MCP tools.",
+      "url": "https://dkharlanau.github.io/.well-known/agent-skills/skill-map.md",
+      "sha256": "6074b845e5f1be3f9ef9a4289e3a1556ec346fc829f16e87f6b6789f70f211ad"
     }
   ]
 }

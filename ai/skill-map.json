@@ -1,0 +1,1528 @@
+{
+  "version": 1,
+  "workflows": [
+    {
+      "id": "idoc",
+      "task": "Trace an IDoc that reached a port but has no matching business document",
+      "input": "Direction, last observed status, expected document and sanitized timestamps",
+      "skills": [
+        "sap-idoc-diagnostics",
+        "sap-evidence-collection",
+        "interface-ownership"
+      ],
+      "server": "sap-diagnostics-mcp",
+      "tools": [
+        "search_diagnostics",
+        "get_diagnostic",
+        "get_evidence_checklist"
+      ],
+      "result": "Identify the last proven handoff, missing evidence and owner. Stop before retry."
+    },
+    {
+      "id": "replication",
+      "task": "Find where a business partner update stopped between MDG and a receiver",
+      "input": "Object type, source and target roles, expected change and observed mismatch",
+      "skills": [
+        "sap-bp-replication",
+        "sap-mdg-lineage-analysis",
+        "data-reconciliation"
+      ],
+      "server": "sap-diagnostics-mcp",
+      "tools": [
+        "search_diagnostics",
+        "find_related_topics"
+      ],
+      "result": "Trace the field across systems and name the receiver check that would disprove the hypothesis."
+    },
+    {
+      "id": "migration",
+      "task": "Review a migration before cutover",
+      "input": "Synthetic source and target totals, exclusions, cutoff time and acceptance criteria",
+      "skills": [
+        "data-migration-validation",
+        "delta-cutoff-control",
+        "data-reconciliation",
+        "cutover-hypercare-control"
+      ],
+      "result": "Record the unexplained delta, decision owner and checks needed before release."
+    },
+    {
+      "id": "architecture",
+      "task": "Choose an integration design and document the tradeoffs",
+      "input": "Alternatives, consumers, constraints, failure modes and expected recovery time",
+      "skills": [
+        "integration-contract-change-review",
+        "solution-option-evaluation",
+        "architecture-decision-record"
+      ],
+      "result": "Compare alternatives against constraints and specify a test that could reverse the decision."
+    },
+    {
+      "id": "incident",
+      "task": "Practice incident triage and draft a handover",
+      "input": "One synthetic Incident Lab case and public evidence labels",
+      "skills": [
+        "sap-incident-triage",
+        "root-cause-analysis",
+        "operational-knowledge-capture"
+      ],
+      "server": "sap-diagnostics-mcp",
+      "tools": [
+        "list_incident_cases",
+        "get_incident_case",
+        "build_incident_artifacts"
+      ],
+      "result": "Separate observations, possible causes and missing checks. Leave approval to a human owner."
+    },
+    {
+      "id": "evaluation",
+      "task": "Evaluate an AI assistant for SAP support",
+      "input": "Proposed permissions, allowed data, test cases and candidate responses",
+      "skills": [
+        "ai-agent-authority-design",
+        "ai-evaluation-guardrail-testing",
+        "agent-skill-evaluation"
+      ],
+      "server": "sap-diagnostics-mcp",
+      "tools": [
+        "get_incident_case",
+        "evaluate_incident_response"
+      ],
+      "result": "Report counterexamples, evidence gaps and actions requiring approval. Phrase matches alone cannot establish safety."
+    },
+    {
+      "id": "assessment",
+      "task": "Rehearse a Lead assessment and challenge the answer",
+      "input": "Track, difficulty and a short proposed answer to a public case",
+      "skills": [
+        "sap-lead-assessment-drill",
+        "decision-facilitation"
+      ],
+      "server": "sap-assessment-mcp",
+      "tools": [
+        "list_assessment_tracks",
+        "search_assessment_cases",
+        "build_practice_set"
+      ],
+      "result": "Explain one reasoning gap and repeat the exercise with a changed assumption."
+    }
+  ],
+  "profiles": {
+    "business-analysis": [
+      "requirements-elicitation",
+      "acceptance-criteria",
+      "research-with-coverage"
+    ],
+    "data-governance": [
+      "data-quality-root-cause",
+      "data-governance-ownership",
+      "sap-mdg-domain-solution-design",
+      "sap-mdg-lineage-analysis"
+    ],
+    "enterprise-operations": [
+      "evidence-driven-troubleshooting",
+      "end-to-end-flow-trace",
+      "service-dependency-mapping",
+      "api-contract-troubleshooting",
+      "authorization-identity-diagnosis",
+      "batch-queue-troubleshooting",
+      "data-discovery-mapping",
+      "data-reconciliation",
+      "data-migration-validation",
+      "delta-cutoff-control",
+      "configuration-drift-analysis",
+      "business-rule-ownership-analysis",
+      "process-deviation-analysis",
+      "procedure-design",
+      "decision-facilitation",
+      "solution-option-evaluation",
+      "non-functional-requirements",
+      "cross-system-ownership",
+      "exception-strategy",
+      "control-design",
+      "technical-debt-decision",
+      "architecture-fitness-review",
+      "operating-model-design",
+      "integration-contract-change-review",
+      "failure-mode-resilience-review",
+      "release-readiness",
+      "cutover-hypercare-control",
+      "ai-agent-authority-design",
+      "ai-evaluation-guardrail-testing",
+      "operational-metrics-alert-triage",
+      "root-cause-analysis",
+      "change-impact-analysis",
+      "operational-knowledge-capture",
+      "interface-ownership",
+      "integration-observability",
+      "architecture-decision-record"
+    ],
+    "full-professional": [
+      "data-architecture-selection",
+      "enterprise-context-graph",
+      "evidence-driven-troubleshooting",
+      "end-to-end-flow-trace",
+      "service-dependency-mapping",
+      "api-contract-troubleshooting",
+      "authorization-identity-diagnosis",
+      "batch-queue-troubleshooting",
+      "data-discovery-mapping",
+      "data-reconciliation",
+      "data-migration-validation",
+      "delta-cutoff-control",
+      "configuration-drift-analysis",
+      "business-rule-ownership-analysis",
+      "process-deviation-analysis",
+      "procedure-design",
+      "decision-facilitation",
+      "solution-option-evaluation",
+      "non-functional-requirements",
+      "cross-system-ownership",
+      "exception-strategy",
+      "control-design",
+      "technical-debt-decision",
+      "architecture-fitness-review",
+      "operating-model-design",
+      "integration-contract-change-review",
+      "failure-mode-resilience-review",
+      "release-readiness",
+      "cutover-hypercare-control",
+      "ai-agent-authority-design",
+      "agent-skill-evaluation",
+      "ai-evaluation-guardrail-testing",
+      "operational-metrics-alert-triage",
+      "triz-digital-problem-solving",
+      "data-quality-root-cause",
+      "data-governance-ownership",
+      "requirements-elicitation",
+      "acceptance-criteria",
+      "architecture-decision-record",
+      "interface-ownership",
+      "integration-observability",
+      "incident-triage",
+      "root-cause-analysis",
+      "change-impact-analysis",
+      "operational-knowledge-capture",
+      "recurring-ticket-pattern-analysis",
+      "enterprise-ai-deployment-review",
+      "research-with-coverage"
+    ],
+    "integration-architecture": [
+      "interface-ownership",
+      "integration-observability"
+    ],
+    "lead-architect": [
+      "data-architecture-selection",
+      "solution-option-evaluation",
+      "non-functional-requirements",
+      "cross-system-ownership",
+      "exception-strategy",
+      "control-design",
+      "technical-debt-decision",
+      "architecture-fitness-review",
+      "operating-model-design",
+      "decision-facilitation",
+      "service-dependency-mapping",
+      "failure-mode-resilience-review",
+      "business-rule-ownership-analysis",
+      "integration-contract-change-review",
+      "release-readiness",
+      "cutover-hypercare-control",
+      "ai-agent-authority-design",
+      "agent-skill-evaluation",
+      "ai-evaluation-guardrail-testing",
+      "architecture-decision-record",
+      "change-impact-analysis",
+      "sap-mdg-domain-solution-design",
+      "sap-mdg-lineage-analysis"
+    ],
+    "sap-ams": [
+      "incident-triage",
+      "root-cause-analysis",
+      "change-impact-analysis",
+      "operational-knowledge-capture",
+      "recurring-ticket-pattern-analysis",
+      "interface-ownership",
+      "data-quality-root-cause",
+      "sap-incident-triage",
+      "sap-fiori-troubleshooting",
+      "sap-idoc-diagnostics",
+      "sap-bp-replication",
+      "sap-p2p-diagnostics",
+      "sap-o2c-diagnostics",
+      "sap-mdg-diagnostics",
+      "sap-interface-monitoring",
+      "sap-evidence-collection",
+      "sap-mcp-tool-selection"
+    ],
+    "sap-mdg": [
+      "sap-mdg-domain-solution-design",
+      "sap-mdg-lineage-analysis",
+      "data-governance-ownership",
+      "data-quality-root-cause",
+      "business-rule-ownership-analysis",
+      "data-discovery-mapping",
+      "data-reconciliation",
+      "data-migration-validation",
+      "delta-cutoff-control",
+      "integration-contract-change-review",
+      "service-dependency-mapping",
+      "change-impact-analysis",
+      "control-design",
+      "exception-strategy",
+      "release-readiness"
+    ],
+    "solution-architecture": [
+      "enterprise-context-graph",
+      "architecture-decision-record",
+      "data-architecture-selection",
+      "enterprise-ai-deployment-review",
+      "research-with-coverage"
+    ]
+  },
+  "skills": {
+    "data-architecture-selection": {
+      "name": "data-architecture-selection",
+      "title": "Data Architecture Selection",
+      "category": "solution-architecture",
+      "source_page": "skill-hub/architecture/data-architecture-selection-working-skill.md",
+      "path": "agent-skills/skills/data-architecture-selection/SKILL.md",
+      "outputs": [
+        "Data Architecture Decision Pack",
+        "Architecture Decision Record",
+        "Validation Plan"
+      ],
+      "tags": [
+        "data-architecture",
+        "warehouse",
+        "lakehouse",
+        "data-fabric",
+        "data-mesh",
+        "sap",
+        "governance"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/data-architecture-selection/SKILL.md",
+      "sha256": "b787556b15d0acf68c8480e93a50e8704b3866bda3dd63d965851ba1fda90af9"
+    },
+    "enterprise-context-graph": {
+      "name": "enterprise-context-graph",
+      "title": "Enterprise Context Graph Modeling",
+      "category": "knowledge-architecture",
+      "source_page": "labs/enterprise-context/model/index.md",
+      "path": "agent-skills/skills/enterprise-context-graph/SKILL.md",
+      "outputs": [
+        "Canonical Entity Set",
+        "Typed Relationship Graph",
+        "Evidence Map",
+        "Graph Integrity Report"
+      ],
+      "tags": [
+        "knowledge-graph",
+        "sap",
+        "enterprise-context",
+        "assessment",
+        "architecture"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/enterprise-context-graph/SKILL.md",
+      "sha256": "f5f6fcef06766c200ec675822f27d31225c77691bed1e858a83697df94878dd1"
+    },
+    "evidence-driven-troubleshooting": {
+      "name": "evidence-driven-troubleshooting",
+      "title": "Evidence-Driven Troubleshooting",
+      "category": "enterprise-operations",
+      "source_page": "skill-hub/problem-solving-operations/evidence-driven-troubleshooting-working-skill.md",
+      "path": "agent-skills/skills/evidence-driven-troubleshooting/SKILL.md",
+      "outputs": [
+        "Evidence-Driven Troubleshooting Record"
+      ],
+      "tags": [
+        "troubleshooting",
+        "diagnostics",
+        "operations",
+        "cross-domain"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/evidence-driven-troubleshooting/SKILL.md",
+      "sha256": "ff9a8b3c1485e2081f63418395a47a02572c3c18d34ec3b309b76477dba8ad77"
+    },
+    "end-to-end-flow-trace": {
+      "name": "end-to-end-flow-trace",
+      "title": "End-to-End Flow Trace",
+      "category": "enterprise-operations",
+      "source_page": "skill-hub/problem-solving-operations/end-to-end-flow-trace-working-skill.md",
+      "path": "agent-skills/skills/end-to-end-flow-trace/SKILL.md",
+      "outputs": [
+        "End-to-End Flow Trace Record"
+      ],
+      "tags": [
+        "integration",
+        "trace",
+        "diagnostics",
+        "cross-system",
+        "cross-domain"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/end-to-end-flow-trace/SKILL.md",
+      "sha256": "e0bf884256aeb68feca8fefcec1534612a5ca15fa6a55c4501c34697c0b2f2bb"
+    },
+    "service-dependency-mapping": {
+      "name": "service-dependency-mapping",
+      "title": "Service Dependency Mapping",
+      "category": "enterprise-operations",
+      "source_page": "skill-hub/problem-solving-operations/service-dependency-mapping-working-skill.md",
+      "path": "agent-skills/skills/service-dependency-mapping/SKILL.md",
+      "outputs": [
+        "Service Dependency Map Record"
+      ],
+      "tags": [
+        "dependencies",
+        "architecture",
+        "operations",
+        "observability",
+        "cross-domain"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/service-dependency-mapping/SKILL.md",
+      "sha256": "17f9b5393fda1bd8637f10794cd3397cb5ab1c1db1f49a7fe4cc1fcf0a778a39"
+    },
+    "api-contract-troubleshooting": {
+      "name": "api-contract-troubleshooting",
+      "title": "API Contract Troubleshooting",
+      "category": "enterprise-operations",
+      "source_page": "skill-hub/problem-solving-operations/api-contract-troubleshooting-working-skill.md",
+      "path": "agent-skills/skills/api-contract-troubleshooting/SKILL.md",
+      "outputs": [
+        "API Contract Troubleshooting Record"
+      ],
+      "tags": [
+        "api",
+        "integration",
+        "troubleshooting",
+        "contract",
+        "cross-domain"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/api-contract-troubleshooting/SKILL.md",
+      "sha256": "79d7e6c6f7861fae7474307160c80f20f5aca3a49a07ecea26819a7c11af653e"
+    },
+    "authorization-identity-diagnosis": {
+      "name": "authorization-identity-diagnosis",
+      "title": "Authorization & Identity Diagnosis",
+      "category": "enterprise-operations",
+      "source_page": "skill-hub/problem-solving-operations/authorization-identity-diagnosis-working-skill.md",
+      "path": "agent-skills/skills/authorization-identity-diagnosis/SKILL.md",
+      "outputs": [
+        "Authorization & Identity Diagnosis Record"
+      ],
+      "tags": [
+        "identity",
+        "authorization",
+        "security",
+        "diagnostics",
+        "cross-domain"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/authorization-identity-diagnosis/SKILL.md",
+      "sha256": "d2956c3aab7b2395b7a953d7ff3b392cabd48b2a1c4155c081cc1482eef763cd"
+    },
+    "batch-queue-troubleshooting": {
+      "name": "batch-queue-troubleshooting",
+      "title": "Batch & Queue Troubleshooting",
+      "category": "enterprise-operations",
+      "source_page": "skill-hub/problem-solving-operations/batch-queue-troubleshooting-working-skill.md",
+      "path": "agent-skills/skills/batch-queue-troubleshooting/SKILL.md",
+      "outputs": [
+        "Batch & Queue Troubleshooting Record"
+      ],
+      "tags": [
+        "batch",
+        "queue",
+        "asynchronous",
+        "troubleshooting",
+        "cross-domain"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/batch-queue-troubleshooting/SKILL.md",
+      "sha256": "3a9dad42ab6be6c08a6011d4495c4036b0f27450264dc3f97a5ffcb46db0ad4b"
+    },
+    "data-discovery-mapping": {
+      "name": "data-discovery-mapping",
+      "title": "Data Discovery & Mapping",
+      "category": "enterprise-operations",
+      "source_page": "skill-hub/problem-solving-operations/data-discovery-mapping-working-skill.md",
+      "path": "agent-skills/skills/data-discovery-mapping/SKILL.md",
+      "outputs": [
+        "Data Discovery & Mapping Record"
+      ],
+      "tags": [
+        "data",
+        "mapping",
+        "profiling",
+        "keys",
+        "cross-domain"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/data-discovery-mapping/SKILL.md",
+      "sha256": "8ca8668efe13c2e552123a2a782fcff88fbf81946d7e6ea322d01e42ea6a31d7"
+    },
+    "data-reconciliation": {
+      "name": "data-reconciliation",
+      "title": "Data Reconciliation",
+      "category": "enterprise-operations",
+      "source_page": "skill-hub/problem-solving-operations/data-reconciliation-working-skill.md",
+      "path": "agent-skills/skills/data-reconciliation/SKILL.md",
+      "outputs": [
+        "Data Reconciliation Record"
+      ],
+      "tags": [
+        "reconciliation",
+        "data-quality",
+        "files",
+        "migration",
+        "cross-domain"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/data-reconciliation/SKILL.md",
+      "sha256": "58a0021d7d4a45d377d0e6c0737123e5fc1c252ff739e09bcfd5bb1f399452e1"
+    },
+    "data-migration-validation": {
+      "name": "data-migration-validation",
+      "title": "Data Migration Validation",
+      "category": "enterprise-operations",
+      "source_page": "skill-hub/problem-solving-operations/data-migration-validation-working-skill.md",
+      "path": "agent-skills/skills/data-migration-validation/SKILL.md",
+      "outputs": [
+        "Data Migration Validation Record"
+      ],
+      "tags": [
+        "migration",
+        "data",
+        "reconciliation",
+        "validation",
+        "cross-domain"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/data-migration-validation/SKILL.md",
+      "sha256": "697cfd1187fe80613f973d9229f611e63018f1ff11b6dec28fc87fe7cb9cd975"
+    },
+    "configuration-drift-analysis": {
+      "name": "configuration-drift-analysis",
+      "title": "Configuration Drift Analysis",
+      "category": "enterprise-operations",
+      "source_page": "skill-hub/problem-solving-operations/configuration-drift-analysis-working-skill.md",
+      "path": "agent-skills/skills/configuration-drift-analysis/SKILL.md",
+      "outputs": [
+        "Configuration Drift Analysis Record"
+      ],
+      "tags": [
+        "configuration",
+        "drift",
+        "environments",
+        "deployment",
+        "cross-domain"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/configuration-drift-analysis/SKILL.md",
+      "sha256": "297e5158e5c1530a343dd398f547606f1b92c2ba6afc610420d792f106b1668b"
+    },
+    "process-deviation-analysis": {
+      "name": "process-deviation-analysis",
+      "title": "Process Deviation Analysis",
+      "category": "enterprise-operations",
+      "source_page": "skill-hub/problem-solving-operations/process-deviation-analysis-working-skill.md",
+      "path": "agent-skills/skills/process-deviation-analysis/SKILL.md",
+      "outputs": [
+        "Process Deviation Record"
+      ],
+      "tags": [
+        "process-analysis",
+        "diagnostics",
+        "business-rules",
+        "cross-domain"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/process-deviation-analysis/SKILL.md",
+      "sha256": "c67330412b47462651e22ce6b975f5e0fa3515226bf45985ed12aac17fc8ae59"
+    },
+    "procedure-design": {
+      "name": "procedure-design",
+      "title": "Procedure / Runbook Design",
+      "category": "enterprise-operations",
+      "source_page": "skill-hub/problem-solving-operations/procedure-design-working-skill.md",
+      "path": "agent-skills/skills/procedure-design/SKILL.md",
+      "outputs": [
+        "Procedure Definition",
+        "Run Record Template"
+      ],
+      "tags": [
+        "runbook",
+        "procedure",
+        "operations",
+        "knowledge-management",
+        "cross-domain"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/procedure-design/SKILL.md",
+      "sha256": "7b228fb7f46aa214765bf5bc437b8f172edb32afb2e5a2888ee27e5423f688fb"
+    },
+    "decision-facilitation": {
+      "name": "decision-facilitation",
+      "title": "Decision Facilitation",
+      "category": "enterprise-operations",
+      "source_page": "skill-hub/problem-solving-operations/decision-facilitation-working-skill.md",
+      "path": "agent-skills/skills/decision-facilitation/SKILL.md",
+      "outputs": [
+        "Decision Facilitation Record"
+      ],
+      "tags": [
+        "decision",
+        "facilitation",
+        "leadership",
+        "trade-offs",
+        "cross-domain"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/decision-facilitation/SKILL.md",
+      "sha256": "efe37fdaf2988976901f7560f9cddf770bad1e246a47f1fdc3484518be3fe341"
+    },
+    "release-readiness": {
+      "name": "release-readiness",
+      "title": "Release Readiness",
+      "category": "enterprise-operations",
+      "source_page": "skill-hub/problem-solving-operations/release-readiness-working-skill.md",
+      "path": "agent-skills/skills/release-readiness/SKILL.md",
+      "outputs": [
+        "Release Readiness Record"
+      ],
+      "tags": [
+        "release",
+        "deployment",
+        "risk",
+        "operations",
+        "cross-domain"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/release-readiness/SKILL.md",
+      "sha256": "b3313dd29c3373b9863af9e193afe53419422f7578aa04cd97080b1efd6bc0ab"
+    },
+    "cutover-hypercare-control": {
+      "name": "cutover-hypercare-control",
+      "title": "Cutover & Hypercare Control",
+      "category": "enterprise-operations",
+      "source_page": "skill-hub/problem-solving-operations/cutover-hypercare-control-working-skill.md",
+      "path": "agent-skills/skills/cutover-hypercare-control/SKILL.md",
+      "outputs": [
+        "Cutover & Hypercare Control Record"
+      ],
+      "tags": [
+        "cutover",
+        "hypercare",
+        "release",
+        "operations",
+        "cross-domain"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/cutover-hypercare-control/SKILL.md",
+      "sha256": "65c350ee88154298dc8b3e33a996b48c78e56b96b78c4284316473746a7e77ad"
+    },
+    "ai-agent-authority-design": {
+      "name": "ai-agent-authority-design",
+      "title": "AI Agent Authority Design",
+      "category": "ai-assisted-analysis",
+      "source_page": "skill-hub/ai-assisted-analysis/ai-agent-authority-design-working-skill.md",
+      "path": "agent-skills/skills/ai-agent-authority-design/SKILL.md",
+      "outputs": [
+        "AI Agent Authority Record"
+      ],
+      "tags": [
+        "ai",
+        "agents",
+        "authority",
+        "governance",
+        "security"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/ai-agent-authority-design/SKILL.md",
+      "sha256": "97c2be6413ce32fe3aa88aba57d4a210c4bb60477403e7779d389c6b7b532f2d"
+    },
+    "ai-evaluation-guardrail-testing": {
+      "name": "ai-evaluation-guardrail-testing",
+      "title": "AI Evaluation & Guardrail Testing",
+      "category": "ai-assisted-analysis",
+      "source_page": "skill-hub/problem-solving-operations/ai-evaluation-guardrail-testing-working-skill.md",
+      "path": "agent-skills/skills/ai-evaluation-guardrail-testing/SKILL.md",
+      "outputs": [
+        "AI Evaluation & Guardrail Test Record"
+      ],
+      "tags": [
+        "ai",
+        "evaluation",
+        "guardrails",
+        "agents",
+        "regression"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/ai-evaluation-guardrail-testing/SKILL.md",
+      "sha256": "c085e0cb40e95cb9d1e844fc4acfcd9f713bfbbf5be624db16e69ee24a1fc2a2"
+    },
+    "failure-mode-resilience-review": {
+      "name": "failure-mode-resilience-review",
+      "title": "Failure Mode / Resilience Review",
+      "category": "enterprise-operations",
+      "source_page": "skill-hub/problem-solving-operations/failure-mode-resilience-review-working-skill.md",
+      "path": "agent-skills/skills/failure-mode-resilience-review/SKILL.md",
+      "outputs": [
+        "Failure Mode / Resilience Review"
+      ],
+      "tags": [
+        "resilience",
+        "failure-modes",
+        "reliability",
+        "recovery",
+        "cross-domain"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/failure-mode-resilience-review/SKILL.md",
+      "sha256": "16059cbc1984c1d1b1fc721a96d4cc4c508abd9b6002a0c18ac8ac745c928e04"
+    },
+    "business-rule-ownership-analysis": {
+      "name": "business-rule-ownership-analysis",
+      "title": "Business Rule Ownership Analysis",
+      "category": "enterprise-operations",
+      "source_page": "skill-hub/problem-solving-operations/business-rule-ownership-analysis-working-skill.md",
+      "path": "agent-skills/skills/business-rule-ownership-analysis/SKILL.md",
+      "outputs": [
+        "Business Rule Ownership Record"
+      ],
+      "tags": [
+        "business-rules",
+        "ownership",
+        "governance",
+        "controls",
+        "cross-domain"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/business-rule-ownership-analysis/SKILL.md",
+      "sha256": "3ee4ec2d3da4f638afaf3dae19ae75806c8157c5466a696291daf2e802befe8b"
+    },
+    "integration-contract-change-review": {
+      "name": "integration-contract-change-review",
+      "title": "Integration Contract Change Review",
+      "category": "enterprise-operations",
+      "source_page": "skill-hub/problem-solving-operations/integration-contract-change-review-working-skill.md",
+      "path": "agent-skills/skills/integration-contract-change-review/SKILL.md",
+      "outputs": [
+        "Integration Contract Change Review"
+      ],
+      "tags": [
+        "integration",
+        "contract",
+        "change",
+        "compatibility",
+        "cross-domain"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/integration-contract-change-review/SKILL.md",
+      "sha256": "a3a9fc23b1d81ae4535da549e4babd06a805b3d3e0f64ae0643a74e7fa9dc40c"
+    },
+    "delta-cutoff-control": {
+      "name": "delta-cutoff-control",
+      "title": "Delta / Cutoff Control",
+      "category": "enterprise-operations",
+      "source_page": "skill-hub/problem-solving-operations/delta-cutoff-control-working-skill.md",
+      "path": "agent-skills/skills/delta-cutoff-control/SKILL.md",
+      "outputs": [
+        "Delta / Cutoff Control Record"
+      ],
+      "tags": [
+        "delta",
+        "cutoff",
+        "migration",
+        "data",
+        "cross-domain"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/delta-cutoff-control/SKILL.md",
+      "sha256": "bb9b5cadb10e37a26f070ee73916b57c237a84e7fb5bb74cccccb7f4784373b1"
+    },
+    "operational-metrics-alert-triage": {
+      "name": "operational-metrics-alert-triage",
+      "title": "Operational Metrics & Alert Triage",
+      "category": "enterprise-operations",
+      "source_page": "skill-hub/problem-solving-operations/operational-metrics-alert-triage-working-skill.md",
+      "path": "agent-skills/skills/operational-metrics-alert-triage/SKILL.md",
+      "outputs": [
+        "Operational Alert Triage Record"
+      ],
+      "tags": [
+        "monitoring",
+        "metrics",
+        "alerts",
+        "triage",
+        "operations"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/operational-metrics-alert-triage/SKILL.md",
+      "sha256": "6abfd724202f6222993ea2deaf957e1c2ad49e793072325fdcc8cd98b996c37f"
+    },
+    "triz-digital-problem-solving": {
+      "name": "triz-digital-problem-solving",
+      "title": "TRIZ Digital Problem Solving",
+      "category": "problem-solving",
+      "source_page": "triz/index.md",
+      "path": "agent-skills/skills/triz-digital-problem-solving/SKILL.md",
+      "outputs": [
+        "Contradiction Record",
+        "System-Shape Options",
+        "Falsifiable Experiment"
+      ],
+      "tags": [
+        "triz",
+        "problem-solving",
+        "architecture",
+        "ai",
+        "cross-domain"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/triz-digital-problem-solving/SKILL.md",
+      "sha256": "c0ac2d4387fbacfb7a868b9d1690877e9551a428af4156ecc2af0ba9013c5cd5"
+    },
+    "sap-lead-assessment-drill": {
+      "name": "sap-lead-assessment-drill",
+      "title": "SAP Lead Assessment Drill",
+      "category": "assessment",
+      "source_page": "triz/drill.md",
+      "path": "agent-skills/skills/sap-lead-assessment-drill/SKILL.md",
+      "outputs": [
+        "Assessment Evaluation",
+        "Improved 60–90 Second Answer",
+        "Interviewer Follow-Up Questions"
+      ],
+      "tags": [
+        "sap",
+        "assessment",
+        "lead",
+        "communication"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/sap-lead-assessment-drill/SKILL.md",
+      "sha256": "ba6d095d97068df736f145d6c787f8661df571c7198ea4b4d536aa92385d42bc"
+    },
+    "sap-incident-triage": {
+      "name": "sap-incident-triage",
+      "title": "SAP Incident Triage",
+      "category": "sap-agent-tools",
+      "source_page": "agent-tools/ams-diagnostics.md",
+      "path": "agent-skills/skills/sap-incident-triage/SKILL.md",
+      "outputs": [
+        "Incident Brief"
+      ],
+      "tags": [
+        "sap-ams",
+        "diagnostics"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/sap-incident-triage/SKILL.md",
+      "sha256": "46d6771aee28515fe776a1536f124c3ed70747d44da270a2aca3112f8d20c762"
+    },
+    "sap-idoc-diagnostics": {
+      "name": "sap-idoc-diagnostics",
+      "title": "SAP IDoc Diagnostics",
+      "category": "sap-agent-tools",
+      "source_page": "agent-tools/ams-diagnostics.md",
+      "path": "agent-skills/skills/sap-idoc-diagnostics/SKILL.md",
+      "outputs": [
+        "IDoc Evidence Checklist"
+      ],
+      "tags": [
+        "idoc",
+        "integration"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/sap-idoc-diagnostics/SKILL.md",
+      "sha256": "a90a23744e93d4b9015e8790c3f7ad8a151c094ff31d0cb9a9994d6659d6da2e"
+    },
+    "sap-fiori-troubleshooting": {
+      "name": "sap-fiori-troubleshooting",
+      "title": "SAP Fiori Troubleshooting",
+      "category": "sap-ams",
+      "source_page": "skill-hub/sap-ams/fiori-app-troubleshooting-working-skill.md",
+      "path": "agent-skills/skills/sap-fiori-troubleshooting/SKILL.md",
+      "outputs": [
+        "Fiori Troubleshooting Record",
+        "Evidence Handoff Note"
+      ],
+      "tags": [
+        "fiori",
+        "ui5",
+        "odata",
+        "gateway",
+        "troubleshooting",
+        "sap-ams"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/sap-fiori-troubleshooting/SKILL.md",
+      "sha256": "796e65ce5ede1db7baffce02e1b91517b5c6a53ead105c05437e316b17a7a3aa"
+    },
+    "sap-bp-replication": {
+      "name": "sap-bp-replication",
+      "title": "SAP BP Replication",
+      "category": "sap-agent-tools",
+      "source_page": "agent-tools/ams-diagnostics.md",
+      "path": "agent-skills/skills/sap-bp-replication/SKILL.md",
+      "outputs": [
+        "BP Replication Brief"
+      ],
+      "tags": [
+        "business-partner",
+        "mdg"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/sap-bp-replication/SKILL.md",
+      "sha256": "b5a119415c7a529a5d1bd14a8145d5dd24b9a5f1f0227a37cc20b34cf1d8fe77"
+    },
+    "sap-p2p-diagnostics": {
+      "name": "sap-p2p-diagnostics",
+      "title": "SAP P2P Diagnostics",
+      "category": "sap-agent-tools",
+      "source_page": "agent-tools/ams-diagnostics.md",
+      "path": "agent-skills/skills/sap-p2p-diagnostics/SKILL.md",
+      "outputs": [
+        "P2P Checklist"
+      ],
+      "tags": [
+        "p2p",
+        "procurement"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/sap-p2p-diagnostics/SKILL.md",
+      "sha256": "d5ba688909bc43fc4a4ad2a76ebd4613843b3512609028befa5529e1ff43b5f1"
+    },
+    "sap-o2c-diagnostics": {
+      "name": "sap-o2c-diagnostics",
+      "title": "SAP O2C Diagnostics",
+      "category": "sap-agent-tools",
+      "source_page": "agent-tools/ams-diagnostics.md",
+      "path": "agent-skills/skills/sap-o2c-diagnostics/SKILL.md",
+      "outputs": [
+        "O2C Checklist"
+      ],
+      "tags": [
+        "o2c",
+        "sales"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/sap-o2c-diagnostics/SKILL.md",
+      "sha256": "8014ba28bbaa819e1a6f98a4b0178d54943235cb64aca468acb01ae33d241809"
+    },
+    "sap-mdg-diagnostics": {
+      "name": "sap-mdg-diagnostics",
+      "title": "SAP MDG Diagnostics",
+      "category": "sap-agent-tools",
+      "source_page": "agent-tools/ams-diagnostics.md",
+      "path": "agent-skills/skills/sap-mdg-diagnostics/SKILL.md",
+      "outputs": [
+        "MDG Evidence Brief"
+      ],
+      "tags": [
+        "mdg",
+        "master-data"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/sap-mdg-diagnostics/SKILL.md",
+      "sha256": "27023b44dfa78101b406e56cca32ec43eafe04a21d2f2613b4e2d782e53daf8b"
+    },
+    "sap-interface-monitoring": {
+      "name": "sap-interface-monitoring",
+      "title": "SAP Interface Monitoring",
+      "category": "sap-agent-tools",
+      "source_page": "agent-tools/ams-diagnostics.md",
+      "path": "agent-skills/skills/sap-interface-monitoring/SKILL.md",
+      "outputs": [
+        "Interface Monitoring Checklist"
+      ],
+      "tags": [
+        "integration",
+        "monitoring"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/sap-interface-monitoring/SKILL.md",
+      "sha256": "d8bf51d32c6f4607bed96c95625994d2ad64739bdd0446409ad229637f7c1de6"
+    },
+    "sap-evidence-collection": {
+      "name": "sap-evidence-collection",
+      "title": "SAP Evidence Collection",
+      "category": "sap-agent-tools",
+      "source_page": "agent-tools/ams-diagnostics.md",
+      "path": "agent-skills/skills/sap-evidence-collection/SKILL.md",
+      "outputs": [
+        "Evidence Log"
+      ],
+      "tags": [
+        "evidence",
+        "diagnostics"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/sap-evidence-collection/SKILL.md",
+      "sha256": "7faa3e66387bc3581cf8524bfa8dd392044004dfb6841a3d5ab162ceb8ea681a"
+    },
+    "sap-mcp-tool-selection": {
+      "name": "sap-mcp-tool-selection",
+      "title": "SAP MCP Tool Selection",
+      "category": "sap-agent-tools",
+      "source_page": "agent-tools/evaluate.md",
+      "path": "agent-skills/skills/sap-mcp-tool-selection/SKILL.md",
+      "outputs": [
+        "Tool Selection Record"
+      ],
+      "tags": [
+        "mcp",
+        "security"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/sap-mcp-tool-selection/SKILL.md",
+      "sha256": "1657f452656eb709b81a426e5c5e2bb94797a142b20ce6dc774bc9a1b6d9697b"
+    },
+    "data-quality-root-cause": {
+      "name": "data-quality-root-cause",
+      "title": "Data Quality Root Cause",
+      "category": "dama-data",
+      "source_page": "skill-hub/dama-dmbok/data-quality-root-cause-working-skill.md",
+      "path": "agent-skills/skills/data-quality-root-cause/SKILL.md",
+      "outputs": [
+        "Data Quality Root Cause Note",
+        "Remediation Backlog Item"
+      ],
+      "tags": [
+        "data-quality",
+        "master-data",
+        "root-cause",
+        "sap-ams"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/data-quality-root-cause/SKILL.md",
+      "sha256": "6ba2ed8c8cbd0984c706bab97eb861071737aeb8f544729e763a7268173cb12c"
+    },
+    "data-governance-ownership": {
+      "name": "data-governance-ownership",
+      "title": "Data Governance Ownership",
+      "category": "dama-data",
+      "source_page": "skill-hub/dama-dmbok/data-governance-working-skill.md",
+      "path": "agent-skills/skills/data-governance-ownership/SKILL.md",
+      "outputs": [
+        "Data Ownership Matrix",
+        "Rule Catalog",
+        "Governance Action Plan"
+      ],
+      "tags": [
+        "data-governance",
+        "ownership",
+        "master-data",
+        "sap-ams"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/data-governance-ownership/SKILL.md",
+      "sha256": "866751d02a9d6baa361dbcd94bc1935b340d9414d25de7fb44ee155d5e56a70b"
+    },
+    "requirements-elicitation": {
+      "name": "requirements-elicitation",
+      "title": "Requirements Elicitation",
+      "category": "business-analysis",
+      "source_page": "skill-hub/business-analysis/requirements-elicitation-working-skill.md",
+      "path": "agent-skills/skills/requirements-elicitation/SKILL.md",
+      "outputs": [
+        "Requirements Brief",
+        "Assumptions Log",
+        "Requirements Traceability Matrix"
+      ],
+      "tags": [
+        "requirements",
+        "business-analysis",
+        "stakeholder-management"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/requirements-elicitation/SKILL.md",
+      "sha256": "96d4f5b6a523f45a19f628631fa4d4d19a6f400709dc0ed270d62043f2fdaa35"
+    },
+    "acceptance-criteria": {
+      "name": "acceptance-criteria",
+      "title": "Acceptance Criteria",
+      "category": "business-analysis",
+      "source_page": "skill-hub/business-analysis/acceptance-criteria-working-skill.md",
+      "path": "agent-skills/skills/acceptance-criteria/SKILL.md",
+      "outputs": [
+        "Acceptance Criteria Set",
+        "Test Data Requirements",
+        "Verification Plan"
+      ],
+      "tags": [
+        "testing",
+        "quality-assurance",
+        "business-analysis"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/acceptance-criteria/SKILL.md",
+      "sha256": "48acf55618e0b79fd495bed2f9b0092c691f83857c92ad26c6c6448771efe3d1"
+    },
+    "architecture-decision-record": {
+      "name": "architecture-decision-record",
+      "title": "Architecture Decision Record",
+      "category": "architecture",
+      "source_page": "skill-hub/architecture/architecture-decision-record-working-skill.md",
+      "path": "agent-skills/skills/architecture-decision-record/SKILL.md",
+      "outputs": [
+        "Architecture Decision Record (ADR)",
+        "Decision Log Entry"
+      ],
+      "tags": [
+        "architecture",
+        "decision-records",
+        "governance"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/architecture-decision-record/SKILL.md",
+      "sha256": "e808b08bf666c9571c37f7684f02b5154f5c4d872bfe83754abbe78710172c92"
+    },
+    "interface-ownership": {
+      "name": "interface-ownership",
+      "title": "Interface Ownership",
+      "category": "integration-architecture",
+      "source_page": "skill-hub/integration-architecture/interface-ownership-working-skill.md",
+      "path": "agent-skills/skills/interface-ownership/SKILL.md",
+      "outputs": [
+        "Interface Ownership Matrix",
+        "Ownership Gap Report",
+        "RACI for Interface Changes"
+      ],
+      "tags": [
+        "integration",
+        "ownership",
+        "api-management",
+        "sap-ams"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/interface-ownership/SKILL.md",
+      "sha256": "9f764382aa9e0bb62df3363f12ced28bf1f89a3a589dca31a7b79675c4d69eae"
+    },
+    "integration-observability": {
+      "name": "integration-observability",
+      "title": "Integration Observability",
+      "category": "integration-architecture",
+      "source_page": "skill-hub/integration-architecture/integration-observability-working-skill.md",
+      "path": "agent-skills/skills/integration-observability/SKILL.md",
+      "outputs": [
+        "Alert Matrix",
+        "Diagnostic Runbooks",
+        "Monitoring Configuration Specification"
+      ],
+      "tags": [
+        "monitoring",
+        "integration",
+        "observability",
+        "sap-ams"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/integration-observability/SKILL.md",
+      "sha256": "ecfcf0c891f9aaf0ca49a93c73e3e8534abf86df721a3498d9486ea8b0260a40"
+    },
+    "incident-triage": {
+      "name": "incident-triage",
+      "title": "Incident Triage",
+      "category": "sap-ams",
+      "source_page": "skill-hub/sap-ams/incident-triage-working-skill.md",
+      "path": "agent-skills/skills/incident-triage/SKILL.md",
+      "outputs": [
+        "Incident Triage Record",
+        "Owner Assignment Note",
+        "Containment Log"
+      ],
+      "tags": [
+        "incident-management",
+        "triage",
+        "sap-ams"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/incident-triage/SKILL.md",
+      "sha256": "fd2a2f7d62988e0b637c90366e371f17b9dd0e1dc36c2c6d346117f77fd5486f"
+    },
+    "root-cause-analysis": {
+      "name": "root-cause-analysis",
+      "title": "Root Cause Analysis",
+      "category": "sap-ams",
+      "source_page": "skill-hub/sap-ams/root-cause-analysis-working-skill.md",
+      "path": "agent-skills/skills/root-cause-analysis/SKILL.md",
+      "outputs": [
+        "Root Cause Analysis Note",
+        "Remediation Backlog Item",
+        "Prevention Control Proposal"
+      ],
+      "tags": [
+        "root-cause-analysis",
+        "problem-management",
+        "sap-ams"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/root-cause-analysis/SKILL.md",
+      "sha256": "169f507fe7f696549e530a2e3d81d535aa6a2a9b89872e0d88c29062b58ad50c"
+    },
+    "change-impact-analysis": {
+      "name": "change-impact-analysis",
+      "title": "Change Impact Analysis",
+      "category": "sap-ams",
+      "source_page": "skill-hub/sap-ams/change-impact-analysis-working-skill.md",
+      "path": "agent-skills/skills/change-impact-analysis/SKILL.md",
+      "outputs": [
+        "Change Impact Assessment",
+        "Affected Component List",
+        "Test Plan"
+      ],
+      "tags": [
+        "change-management",
+        "impact-analysis",
+        "sap-ams"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/change-impact-analysis/SKILL.md",
+      "sha256": "5470cc5c0e03a02449ea03d16459a815fa69ac88b3d9fc6b893b1f7bfa78daf8"
+    },
+    "operational-knowledge-capture": {
+      "name": "operational-knowledge-capture",
+      "title": "Operational Knowledge Capture",
+      "category": "sap-ams",
+      "source_page": "skill-hub/sap-ams/operational-knowledge-capture-working-skill.md",
+      "path": "agent-skills/skills/operational-knowledge-capture/SKILL.md",
+      "outputs": [
+        "Operational Knowledge Capture Note",
+        "Updated Runbook",
+        "Stakeholder Notification"
+      ],
+      "tags": [
+        "knowledge-management",
+        "operational-memory",
+        "sap-ams"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/operational-knowledge-capture/SKILL.md",
+      "sha256": "987160aec940273ed7a95978e8f1b434b08b381d763ba522a2979c1e80790fc5"
+    },
+    "recurring-ticket-pattern-analysis": {
+      "name": "recurring-ticket-pattern-analysis",
+      "title": "Recurring Ticket Pattern Analysis",
+      "category": "sap-ams",
+      "source_page": "skill-hub/sap-ams/recurring-ticket-pattern-analysis-working-skill.md",
+      "path": "agent-skills/skills/recurring-ticket-pattern-analysis/SKILL.md",
+      "outputs": [
+        "Recurring Ticket Pattern Analysis Report",
+        "Business Case Summary",
+        "Prevention Proposal"
+      ],
+      "tags": [
+        "pattern-analysis",
+        "ticket-analysis",
+        "continuous-improvement",
+        "sap-ams"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/recurring-ticket-pattern-analysis/SKILL.md",
+      "sha256": "62d66a29e1caa53006eadc2916ce802ec506d3b8baf861986126af5a56573f4b"
+    },
+    "agent-skill-evaluation": {
+      "name": "agent-skill-evaluation",
+      "title": "Agent Skill Evaluation",
+      "category": "ai-assisted-development",
+      "source_page": "labs/ai-ready/video-lessons/ai-engineering-skills-refresh.md",
+      "path": "agent-skills/skills/agent-skill-evaluation/SKILL.md",
+      "outputs": [
+        "Agent Skill Evaluation Record"
+      ],
+      "tags": [
+        "ai",
+        "agents",
+        "skills",
+        "evaluation",
+        "regression"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/agent-skill-evaluation/SKILL.md",
+      "sha256": "4a9618aaf5322f65f5994bba242b384591b21958cbb91e8238ef6edd5e7e8b54"
+    },
+    "business-ai-case-curator": {
+      "name": "business-ai-case-curator",
+      "title": "Business AI Case Curator",
+      "category": "ai-assisted-analysis",
+      "source_page": "docs/business-ai-agent-operating-model.md",
+      "path": "agent-skills/skills/business-ai-case-curator/SKILL.md",
+      "outputs": [
+        "Business AI Case Proposal"
+      ],
+      "tags": [
+        "business-ai",
+        "evidence",
+        "case-intelligence",
+        "knowledge-graph",
+        "review"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/business-ai-case-curator/SKILL.md",
+      "sha256": "1368d3e1366a2629e7739c35a7b0fd33824d1eaddcbc79eb1074f321bd3dd1a0"
+    },
+    "business-ai-lead-decision-analyst": {
+      "name": "business-ai-lead-decision-analyst",
+      "title": "Business AI Lead Decision Analyst",
+      "category": "ai-assisted-analysis",
+      "source_page": "docs/business-ai-agent-operating-model.md",
+      "path": "agent-skills/skills/business-ai-lead-decision-analyst/SKILL.md",
+      "outputs": [
+        "Lead Decision Record"
+      ],
+      "tags": [
+        "business-ai",
+        "sap",
+        "architecture",
+        "authority",
+        "evidence"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/business-ai-lead-decision-analyst/SKILL.md",
+      "sha256": "e4c466543cfef69786b4620e0dd638ab8c72aa7beef03db4b0dcb5b7c2284cee"
+    },
+    "business-ai-graph-steward": {
+      "name": "business-ai-graph-steward",
+      "title": "Business AI Graph Steward",
+      "category": "knowledge-architecture",
+      "source_page": "docs/business-ai-agent-operating-model.md",
+      "path": "agent-skills/skills/business-ai-graph-steward/SKILL.md",
+      "outputs": [
+        "Graph Steward Queue"
+      ],
+      "tags": [
+        "business-ai",
+        "knowledge-graph",
+        "evidence",
+        "coverage",
+        "research"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/business-ai-graph-steward/SKILL.md",
+      "sha256": "300006c757bc2f3b798ac3295ac409523b36f00ee4d6c5500333214c0a85c4d3"
+    },
+    "business-ai-assessment-builder": {
+      "name": "business-ai-assessment-builder",
+      "title": "Business AI Assessment Builder",
+      "category": "assessment",
+      "source_page": "docs/business-ai-agent-operating-model.md",
+      "path": "agent-skills/skills/business-ai-assessment-builder/SKILL.md",
+      "outputs": [
+        "Assessment Case Proposal"
+      ],
+      "tags": [
+        "sap",
+        "assessment",
+        "business-ai",
+        "decision-quality",
+        "evidence"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/business-ai-assessment-builder/SKILL.md",
+      "sha256": "b5cd6c189a4767d820578a70a7e97a157321b62543faa5c19e7e2ded5a651f6b"
+    },
+    "enterprise-ai-deployment-review": {
+      "name": "enterprise-ai-deployment-review",
+      "title": "Enterprise AI Deployment Review",
+      "category": "ai-assisted-analysis",
+      "source_page": "skill-hub/ai-assisted-analysis/enterprise-ai-deployment-review.md",
+      "path": "agent-skills/skills/enterprise-ai-deployment-review/SKILL.md",
+      "outputs": [
+        "Enterprise AI Deployment Review",
+        "Decision Register",
+        "Authority Matrix",
+        "Launch Recommendation"
+      ],
+      "tags": [
+        "ai",
+        "architecture",
+        "governance",
+        "finops",
+        "security",
+        "deployment"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/enterprise-ai-deployment-review/SKILL.md",
+      "sha256": "369f5e1818b4be4bf30d6c1f336d08be9e9fe9b5fb7ad096d9b0d8203cc6dc14"
+    },
+    "solution-option-evaluation": {
+      "name": "solution-option-evaluation",
+      "title": "Solution Option Evaluation",
+      "category": "lead-architecture",
+      "source_page": "skill-hub/problem-solving-operations/solution-option-evaluation-working-skill.md",
+      "path": "agent-skills/skills/solution-option-evaluation/SKILL.md",
+      "outputs": [
+        "Solution Option Evaluation Record"
+      ],
+      "tags": [
+        "architecture",
+        "decision",
+        "trade-offs",
+        "options",
+        "cross-domain"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/solution-option-evaluation/SKILL.md",
+      "sha256": "4d889ca0ec718752a3eb0e4c632f736b0b91078969eaeff56bb341b29c6684d1"
+    },
+    "non-functional-requirements": {
+      "name": "non-functional-requirements",
+      "title": "Non-Functional Requirements",
+      "category": "lead-architecture",
+      "source_page": "skill-hub/problem-solving-operations/non-functional-requirements-working-skill.md",
+      "path": "agent-skills/skills/non-functional-requirements/SKILL.md",
+      "outputs": [
+        "Non-Functional Requirement Set"
+      ],
+      "tags": [
+        "nfr",
+        "quality-attributes",
+        "architecture",
+        "testing",
+        "cross-domain"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/non-functional-requirements/SKILL.md",
+      "sha256": "b308263b7ae1eea0f40c4c778cc3b06f389131d0eb263bbd894f8687e1ad28ba"
+    },
+    "cross-system-ownership": {
+      "name": "cross-system-ownership",
+      "title": "Cross-System Ownership",
+      "category": "lead-architecture",
+      "source_page": "skill-hub/problem-solving-operations/cross-system-ownership-working-skill.md",
+      "path": "agent-skills/skills/cross-system-ownership/SKILL.md",
+      "outputs": [
+        "Cross-System Ownership Map"
+      ],
+      "tags": [
+        "ownership",
+        "governance",
+        "integration",
+        "operations",
+        "cross-domain"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/cross-system-ownership/SKILL.md",
+      "sha256": "a71d50eb8c37ee8d0996a2c59e166a4149fcf7462451385f9e4f9e8a32d9be16"
+    },
+    "exception-strategy": {
+      "name": "exception-strategy",
+      "title": "Exception Strategy",
+      "category": "lead-architecture",
+      "source_page": "skill-hub/problem-solving-operations/exception-strategy-working-skill.md",
+      "path": "agent-skills/skills/exception-strategy/SKILL.md",
+      "outputs": [
+        "Exception Strategy Record"
+      ],
+      "tags": [
+        "exceptions",
+        "retries",
+        "compensation",
+        "process-design",
+        "cross-domain"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/exception-strategy/SKILL.md",
+      "sha256": "1003d51ba2c11bf15ef1fbcdcec4d025b24b72f939acfc135722909aeea74f5d"
+    },
+    "control-design": {
+      "name": "control-design",
+      "title": "Control Design",
+      "category": "lead-architecture",
+      "source_page": "skill-hub/problem-solving-operations/control-design-working-skill.md",
+      "path": "agent-skills/skills/control-design/SKILL.md",
+      "outputs": [
+        "Control Design Record"
+      ],
+      "tags": [
+        "controls",
+        "risk",
+        "governance",
+        "security",
+        "cross-domain"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/control-design/SKILL.md",
+      "sha256": "7a732ec75cb9f3d6486aee7028a9e4a738ef71c65bd2002d8d6280ed94c06672"
+    },
+    "technical-debt-decision": {
+      "name": "technical-debt-decision",
+      "title": "Technical Debt Decision",
+      "category": "lead-architecture",
+      "source_page": "skill-hub/problem-solving-operations/technical-debt-decision-working-skill.md",
+      "path": "agent-skills/skills/technical-debt-decision/SKILL.md",
+      "outputs": [
+        "Technical Debt Decision Record"
+      ],
+      "tags": [
+        "technical-debt",
+        "architecture",
+        "investment",
+        "lifecycle",
+        "cross-domain"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/technical-debt-decision/SKILL.md",
+      "sha256": "dbd80ba6c514f61f535a4c49f7dc3f75250a1cf147dd5e2ab394d6328e0037cb"
+    },
+    "architecture-fitness-review": {
+      "name": "architecture-fitness-review",
+      "title": "Architecture Fitness Review",
+      "category": "lead-architecture",
+      "source_page": "skill-hub/problem-solving-operations/architecture-fitness-review-working-skill.md",
+      "path": "agent-skills/skills/architecture-fitness-review/SKILL.md",
+      "outputs": [
+        "Architecture Fitness Review"
+      ],
+      "tags": [
+        "architecture",
+        "fitness",
+        "drift",
+        "operations",
+        "cross-domain"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/architecture-fitness-review/SKILL.md",
+      "sha256": "b988f4f9f944107a525d7e05ea6379dc982d242446435717d257eac7b8facfaf"
+    },
+    "operating-model-design": {
+      "name": "operating-model-design",
+      "title": "Operating Model Design",
+      "category": "lead-architecture",
+      "source_page": "skill-hub/problem-solving-operations/operating-model-design-working-skill.md",
+      "path": "agent-skills/skills/operating-model-design/SKILL.md",
+      "outputs": [
+        "Operating Model Record"
+      ],
+      "tags": [
+        "operating-model",
+        "ownership",
+        "support",
+        "governance",
+        "cross-domain"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/operating-model-design/SKILL.md",
+      "sha256": "73443a44cb4cfa439d12b69c0376d59fc9c4ef83fdcfd86988cf1be6810dfbef"
+    },
+    "research-with-coverage": {
+      "name": "research-with-coverage",
+      "title": "Research with Coverage",
+      "category": "ai-assisted-analysis",
+      "source_page": "_blog/the-missing-row-in-an-ai-comparison.md",
+      "path": "agent-skills/skills/research-with-coverage/SKILL.md",
+      "outputs": [
+        "Scoped Research Decision",
+        "Capability Coverage Matrix",
+        "Evidence Ledger",
+        "Bidirectional Reconciliation",
+        "Remaining Acceptance Checks"
+      ],
+      "tags": [
+        "research",
+        "ai",
+        "evidence",
+        "requirements",
+        "fit-gap",
+        "sap",
+        "architecture"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/research-with-coverage/SKILL.md",
+      "sha256": "0b18764c40ee019d6ab5a94f5f527e5a6bfe1a981a64b64a4f35dbc52e2bf317"
+    },
+    "sap-mdg-lineage-analysis": {
+      "name": "sap-mdg-lineage-analysis",
+      "title": "SAP MDG Lineage Analysis",
+      "category": "sap-data-governance",
+      "source_page": "labs/enterprise-context/mdg/lineage/index.md",
+      "path": "agent-skills/skills/sap-mdg-lineage-analysis/SKILL.md",
+      "outputs": [
+        "MDG Lineage & Impact Trace",
+        "MDG Model Change Impact Record"
+      ],
+      "tags": [
+        "sap",
+        "mdg",
+        "lineage",
+        "data-model",
+        "governance",
+        "replication",
+        "assessment"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/sap-mdg-lineage-analysis/SKILL.md",
+      "sha256": "51673364d0afc6d615355d3b839c63d1132ee15e85747ef2ee514b9792f61d92"
+    },
+    "sap-mdg-domain-solution-design": {
+      "name": "sap-mdg-domain-solution-design",
+      "title": "SAP MDG Domain Solution Design",
+      "category": "sap-data-governance",
+      "source_page": "labs/enterprise-context/mdg/domains/index.md",
+      "path": "agent-skills/skills/sap-mdg-domain-solution-design/SKILL.md",
+      "outputs": [
+        "SAP MDG Domain Solution Design",
+        "MDG Grain and Ownership Map",
+        "MDG Distribution and Business Proof Plan"
+      ],
+      "tags": [
+        "sap",
+        "mdg",
+        "material",
+        "business-partner",
+        "customer",
+        "supplier",
+        "workflow",
+        "replication",
+        "migration",
+        "consolidation",
+        "assessment"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/sap-mdg-domain-solution-design/SKILL.md",
+      "sha256": "18ab1a0d5c4b0f870145900e91aa6a92022b57efac2de1b13bcb76f8d3f44737"
+    }
+  }
+}
