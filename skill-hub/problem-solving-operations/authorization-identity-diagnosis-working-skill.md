@@ -4,11 +4,13 @@ layout: default
 title: "Authorization & Identity Diagnosis — Working Skill"
 description: "A cross-domain method for separating authentication, identity propagation, role assignment, policy, object access, and business authorization failures."
 permalink: /skill-hub/problem-solving-operations/authorization-identity-diagnosis-working-skill/
-last_modified_at: 2026-08-16
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+last_modified_at: 2026-12-13
+last_reviewed: 2026-12-13
+review_method: agent_source_review
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/skill-hub/">Skill Hub</a></li><li><a href="/skill-hub/problem-solving-operations/">Problem Solving &amp; Operations</a></li><li aria-current="page">Authorization &amp; Identity Diagnosis</li></ol></nav>
@@ -46,9 +48,17 @@ sitemap: false
 <li><strong>Check action-level access.</strong> Read, create, approve, change, delete, export, and execute can have different rules.</li>
 <li><strong>Compare a known-good case.</strong> Compare effective roles, claims, resource scope, object state, and route. Do not compare job titles.</li>
 <li><strong>Check recent changes and cache.</strong> A correct role assignment may not yet be effective everywhere, but do not use cache clearing as the first diagnostic step.</li>
-<li><strong>Apply least change.</strong> Correct the smallest proven gap. Avoid broad roles or wildcard permissions as a shortcut.</li>
-<li><strong>Validate.</strong> Repeat the original action and verify that unintended extra access was not introduced.</li>
+<li><strong>Evaluate the rule.</strong> A denial may be correct; compare the requested action with the approved access policy before proposing a change.</li>
+<li><strong>Apply least change.</strong> If a gap is confirmed, follow the approved change and security review process. Avoid broad roles or wildcard permissions as a shortcut.</li>
+<li><strong>Validate.</strong> Use authorised test identities and safe resources to check the intended action and relevant denials; a few checks cannot prove that no unintended access exists anywhere.</li>
 </ol>
+
+<h2>Example: same role, different company</h2>
+<p>In a fictional approval workflow, two users can sign in and open the application, but only one can approve an invoice. The role names match; the failing request concerns a different company. Check the effective identity, resource, action, company scope, and policy decision at the target. The difference may be an incorrect assignment, a stale session, or the intended restriction. The security and business owners decide whether the user should have that scope before any access is changed.</p>
+<p>After an approved correction, test the intended company and action using authorised test data, and check that a representative out-of-scope company remains denied. Record the evidence and limits of those tests, rather than treating one successful approval as proof of the whole access model.</p>
+
+<h2>Protect diagnostic evidence</h2>
+<p>Use authorised audit and diagnostic tools. Capture only the claims, policy results and identifiers needed for the investigation; do not paste access tokens, passwords, session cookies or unnecessary personal data into tickets. A decoded token payload is not proof that its signature, audience, expiry, or authorisation was validated by the target.</p>
 
 <h2>Decision rules</h2>
 <ul>
@@ -79,5 +89,8 @@ sitemap: false
 <li><a href="/skill-hub/problem-solving-operations/api-contract-troubleshooting-working-skill/">API Contract Troubleshooting</a></li>
 <li><a href="/skill-hub/sap-ams/fiori-app-troubleshooting-working-skill/">SAP Fiori App Troubleshooting</a></li>
 <li><a href="/skill-hub/sap-ams/change-impact-analysis-working-skill/">Change Impact Analysis</a></li>
+<li><a href="/atlas/diagnostics/sap-authorization-diagnostics/">SAP Authorization and Role Diagnostics</a></li>
 </ul>
+<h2>References</h2>
+<p>The OWASP <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html">Authorization Cheat Sheet</a> discusses least privilege and object-level checks; its <a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html">logging guidance</a> covers sensitive evidence. Apply the target system's security controls and approval procedures.</p>
 </article>

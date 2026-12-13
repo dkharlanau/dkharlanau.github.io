@@ -9689,6 +9689,89 @@ Related evidence:
 
 ==================================================
 
+PAGE: SAP Process Audit
+URL: https://dkharlanau.github.io/atlas/diagnostics/sap-process-audit/
+SECTION: diagnostics
+DOMAIN: SAP operations
+TYPE: diagnostic guide
+SAP AREA: Cross-process audit
+BUSINESS PROCESS: Order to cash
+TAGS: diagnostics, order-to-cash, procure-to-pay, integration
+REVIEWED: 2026-12-13
+----------------------------------------
+Home
+    Knowledge Atlas
+    Diagnostics
+    SAP Process Audit
+
+
+
+    Knowledge Atlas
+    SAP process audit
+    Define the case, check the evidence, and turn recurring process breaks into testable findings.
+
+
+
+
+    Define the process problem before collecting data
+    A useful process review starts with a decision the business needs to make: for example, which purchase-order items wait longest between receipt and invoice posting, or where sales orders stop before billing. Define the process boundaries, business owner, systems, population, time window and unit of analysis. An order header, an order item and a delivery are different cases; mixing them can inflate both counts and elapsed time.
+    This is an operational diagnostic, not an assurance opinion or a substitute for a formal financial or compliance audit.
+
+    Build an evidence trail
+
+      Map the expected path. With process owners, sketch the normal and legitimate alternative routes, including cancellations, returns, partial receipts and manual approvals. Use the order-to-cash and procure-to-pay maps as starting points, then adapt them to the actual landscape.
+      Define the case and events. Specify the key joining documents across systems, event meaning, timestamp source and time zone, and how partial or repeated events are represented. SAP Signavio's documented event-log format requires a case ID, activity and end timestamp for each event; those fields alone do not establish complete or accurate coverage. See SAP Help: Data File Types.
+      Reconcile coverage. Compare extracted case and event counts with source totals for the same filters and cutoff. Check missing identifiers, duplicate events, time-zone conversions and open cases at the end of the window. Sample cases back to the original documents and ask owners about manual steps that produce no event.
+      Investigate a variance. Group cases by process stage, document type or integration path, then inspect examples and counterexamples. A long gap between recorded events can include weekends, batching or an unobserved manual step; it is not proof of a system defect or a failed control.
+      Prioritize with an owner. Record the affected population and frequency, business consequence, evidence quality, owner, proposed action and a way to validate it. Distinguish a measured amount from an estimate; avoid calling the value of all delayed orders lost revenue without finance evidence.
+
+
+    Example: a measured handoff
+    In a constructed sample of 100 completed PO items, 20 have more than five elapsed calendar days between the first recorded goods receipt and invoice posting. That is 20% of this defined completed-item sample, not a rate for all purchasing. Before calling it a delay caused by SAP, inspect receipt and invoice dates, partial deliveries, supplier invoice arrival and legitimate payment terms. Open items are excluded from this particular measure and require a separate aging view.
+    For a comparison after a change, use the same case definition and window length, report sample sizes and incomplete data, and account for seasonality or policy changes. A before-and-after difference is useful evidence but does not by itself prove causation.
+
+    Deliver a finding that can be acted on
+    A concise finding states the observed pattern, population and cutoff; a representative document trail; the control or expectation used for comparison; an alternative explanation; and an accountable owner. Agree the next investigation or change, then remeasure the same outcome. When an interface is involved, trace sender, transport, receiver and business result rather than counting technical errors as lost transactions. See interface monitoring diagnostics.
+    Process mining can reveal recorded paths, but it depends on available and correctly modeled event data. SAP's process-mining overview explains the event-log basis. Protect personal, supplier and financial data under the organization's access and retention rules.
+    This is not official SAP documentation and not a replacement for system-specific analysis.
+
+
+
+    Article details
+
+      DomainSAP operations
+      Typediagnostic guide
+      Reviewed2026-12-13
+
+
+
+
+
+    Related pages
+
+      Order to Cash Map
+      Procure to Pay Map
+      SAP Master Data Quality
+      SAP Sales Order Block Diagnosis
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP INTEGRATION MATERIAL
+Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.
+Related practice: https://dkharlanau.github.io/atlas/diagnostics/
+Related evidence:
+- https://dkharlanau.github.io/atlas/maps/procure-to-pay-map/
+- https://dkharlanau.github.io/atlas/data-quality/sap-master-data-quality/
+- https://dkharlanau.github.io/atlas/diagnostics/sap-sales-order-block-diagnosis/
+- https://dkharlanau.github.io/atlas/ai-operations/ai-ml-sidecars-for-sap/
+- https://dkharlanau.github.io/atlas/ai-operations/practical-ai-ml-for-sap-support/
+
+==================================================
+
 PAGE: SAP Purchase Order Creation Diagnostics
 URL: https://dkharlanau.github.io/atlas/diagnostics/sap-purchase-order-creation-diagnostics/
 SECTION: diagnostics
@@ -13444,4 +13527,4 @@ Related evidence:
 
 ==================================================
 
-END OF MANIFEST — 129 verified pages included
+END OF MANIFEST — 130 verified pages included

@@ -4,19 +4,22 @@ layout: default
 title: "Evidence-Driven Troubleshooting — Working Skill"
 description: "A product-neutral troubleshooting method for reproducing failures, isolating the first failing layer, testing hypotheses, changing safely, and validating recovery."
 permalink: /skill-hub/problem-solving-operations/evidence-driven-troubleshooting-working-skill/
-last_modified_at: 2026-08-16
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+last_modified_at: 2026-12-13
+last_reviewed: 2026-12-13
+review_method: agent_source_review
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/skill-hub/">Skill Hub</a></li><li><a href="/skill-hub/problem-solving-operations/">Problem Solving &amp; Operations</a></li><li aria-current="page">Evidence-Driven Troubleshooting</li></ol></nav>
 
 <article class="section note-detail atlas-page">
 <p class="eyebrow">Working skill / Troubleshooting</p>
-<h1>Find the first failing layer before changing the system.</h1>
+<h1>Use evidence to narrow the failure.</h1>
 <p class="lead">Use this method when something does not work and the failing component is not yet known. It applies to enterprise applications, SaaS, APIs, background jobs, cloud services, files, and integration flows.</p>
+<p>During an active incident, follow the incident process and reduce impact promptly. An authorised mitigation may be appropriate before the cause is known; record the action and preserve useful evidence where feasible.</p>
 
 <h2>Use when</h2>
 <ul><li>A user reports an error but the responsible component is unclear.</li><li>The same workflow succeeds for one user, object, environment, or time period and fails for another.</li><li>A recent deployment, configuration change, data load, or dependency change may be related.</li><li>The team is already trying random fixes without a stable evidence set.</li></ul>
@@ -27,16 +30,20 @@ sitemap: false
 <h2>Workflow</h2>
 <ol>
 <li><strong>State the symptom.</strong> Write one sentence that can be tested.</li>
-<li><strong>Reproduce or verify.</strong> Do not diagnose a memory of an error.</li>
-<li><strong>Capture evidence before changes.</strong> Save timestamps, identifiers, request IDs, screenshots, logs, payloads, status, and relevant configuration.</li>
+<li><strong>Reproduce or verify.</strong> Use existing evidence or a safe test; do not repeat a production action if it could create harm or duplicate effects.</li>
+<li><strong>Capture evidence where feasible.</strong> Record relevant timestamps, identifiers, status and configuration. Minimise sensitive data and exclude credentials; urgent mitigation need not wait for a complete evidence set.</li>
 <li><strong>Build the path.</strong> List the layers involved from trigger to business result.</li>
 <li><strong>Find the first divergence.</strong> Compare failing and known-good cases and locate the earliest layer where they differ.</li>
 <li><strong>Create small hypotheses.</strong> Each hypothesis must have a test that can reject it.</li>
-<li><strong>Test one variable at a time.</strong> Record the result. Keep or reject the hypothesis.</li>
+<li><strong>Test a hypothesis.</strong> Where feasible, isolate one variable in a safe environment. Record supporting, contradicting or inconclusive evidence; a difference alone is not proof of cause.</li>
 <li><strong>Choose the smallest safe action.</strong> Prefer reversible containment before permanent change.</li>
 <li><strong>Validate end to end.</strong> Technical green status is not enough. Confirm the expected business result.</li>
 <li><strong>Decide what comes next.</strong> Close, perform RCA, create a change, improve monitoring, or create a reusable procedure.</li>
 </ol>
+
+<h2>Example: an order confirmation is missing</h2>
+<p>In a fictional incident, the order service reports success but the customer has no confirmation. A known-good order crossed the same integration route; the affected order has a send record but no matching receipt in the available target log. This is the first observed evidence gap, not proof that the target rejected it. Check identifier mapping, retention and the target state with its owner before selecting a cause.</p>
+<p>If customers are being affected, the incident owner may choose an approved workaround while investigation continues. Before resending, establish whether the target already completed the action and assess duplicate effects. Validate recovery against the agreed business outcome, not only a green component status.</p>
 
 <h2>Diagnostic layers</h2>
 <p>Use the layers that fit the system. Do not force every incident through every layer.</p>
@@ -56,8 +63,10 @@ sitemap: false
 <p>Produce an <strong>Evidence-Driven Troubleshooting Record</strong> with symptom, scope, timeline, failing path, evidence, hypotheses, tests, isolated layer, action, risk, validation, and next skill.</p>
 
 <h2>Quality gates</h2>
-<ul><li>The symptom is testable.</li><li>Evidence was captured before material changes.</li><li>A known-good comparison was used when available.</li><li>At least one hypothesis was explicitly rejected.</li><li>The isolated layer explains the observed evidence.</li><li>The final validation checks the business result, not only a technical status.</li></ul>
+<ul><li>The symptom and impact are described.</li><li>Available evidence and any urgent mitigation are recorded.</li><li>A known-good comparison was used when available and appropriate.</li><li>Hypotheses and their results, including inconclusive tests, are recorded.</li><li>Unknown boundaries and limitations remain explicit.</li><li>The final validation checks the business result, not only a technical status.</li></ul>
 
 <h2>Related skills</h2>
 <ul><li><a href="/skill-hub/problem-solving-operations/data-reconciliation-working-skill/">Data Reconciliation</a></li><li><a href="/skill-hub/problem-solving-operations/process-deviation-analysis-working-skill/">Process Deviation Analysis</a></li><li><a href="/skill-hub/sap-ams/root-cause-analysis-working-skill/">Root Cause Analysis</a></li><li><a href="/skill-hub/problem-solving-operations/procedure-design-working-skill/">Procedure / Runbook Design</a></li><li><a href="/skill-hub/sap-ams/fiori-app-troubleshooting-working-skill/">SAP Fiori adapter example</a></li></ul>
+<h2>Further reading</h2>
+<p>The Google SRE Workbook's <a href="https://sre.google/workbook/incident-response/">incident response chapter</a> discusses mitigating impact while investigation continues. This is a general method; use the incident and evidence-handling procedures for the system involved.</p>
 </article>

@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 440,
+  "count": 454,
   "collections": [
     "_blog",
     "_glossary",
@@ -6369,6 +6369,50 @@
         "cta_variant": "ams-improvement",
         "cta_heading": "Related SAP operations material",
         "cta_copy": "Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-process-audit/",
+      "title": "SAP Process Audit",
+      "description": "A structured diagnostic frame for auditing SAP order-to-cash, procure-to-pay, and integration breakpoints before they become repeat incidents.",
+      "type": "atlas",
+      "section": "diagnostics",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-13",
+      "last_modified_at": "2026-12-13",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "diagnostics",
+        "order-to-cash",
+        "procure-to-pay",
+        "integration"
+      ],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-integration",
+        "expertise": [
+          "SAP integration diagnostics",
+          "AIF and IDoc monitoring",
+          "interface ownership"
+        ],
+        "problems": [
+          "recurring interface failures",
+          "unclear incident ownership",
+          "insufficient operational visibility"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/maps/procure-to-pay-map/",
+          "/atlas/data-quality/sap-master-data-quality/",
+          "/atlas/diagnostics/sap-sales-order-block-diagnosis/",
+          "/atlas/ai-operations/ai-ml-sidecars-for-sap/",
+          "/atlas/ai-operations/practical-ai-ml-for-sap-support/"
+        ],
+        "cta_variant": "integration-monitoring",
+        "cta_heading": "Related SAP integration material",
+        "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
         "placement": "layout"
       }
     },
@@ -13132,6 +13176,201 @@
       "tags": []
     },
     {
+      "url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/api-contract-troubleshooting-working-skill/",
+      "title": "API Contract Troubleshooting — Working Skill",
+      "description": "A cross-domain method for finding API failures across request shape, authentication, routing, schema, business rules, response handling, and consumer expectations.",
+      "type": "skill-hub",
+      "section": "problem-solving-operations",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-13",
+      "last_modified_at": "2026-12-13",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-integration",
+        "expertise": [
+          "SAP integration diagnostics",
+          "AIF and IDoc monitoring",
+          "interface ownership"
+        ],
+        "problems": [
+          "recurring interface failures",
+          "unclear incident ownership",
+          "insufficient operational visibility"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/ai-operations/ai-ml-sidecars-for-sap/",
+          "/atlas/ai-operations/practical-ai-ml-for-sap-support/",
+          "/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/",
+          "/atlas/ai-tools/mcp-for-development-workflows/",
+          "/atlas/concepts/cdc-change-data-capture/"
+        ],
+        "cta_variant": "integration-monitoring",
+        "cta_heading": "Related SAP integration material",
+        "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/architecture-fitness-review-working-skill/",
+      "title": "Architecture Fitness Review — Working Skill",
+      "description": "Check whether an architecture still satisfies its intended outcomes, quality attributes, boundaries, controls, and operating assumptions after real change.",
+      "type": "skill-hub",
+      "section": "problem-solving-operations",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-13",
+      "last_modified_at": "2026-12-13",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-architecture",
+        "expertise": [
+          "SAP architecture",
+          "integration boundaries",
+          "extension and transformation decisions"
+        ],
+        "problems": [
+          "fragmented architecture ownership",
+          "high change cost",
+          "unclear modernization boundaries"
+        ],
+        "service_url": "/labs/enterprise-context/integrations/",
+        "evidence_urls": [
+          "/atlas/concepts/data-mesh-for-sap-landscapes/",
+          "/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
+          "/atlas/sap/development-patterns/anti-corruption-layer/",
+          "/atlas/sap/development-patterns/cap-event-handler/",
+          "/atlas/sap/development-patterns/cap-service-facade/"
+        ],
+        "cta_variant": "architecture-review",
+        "cta_heading": "Related SAP architecture material",
+        "cta_copy": "Related personal-lab material covers architecture boundaries, decision trade-offs, clean-core choices, and transformation practice.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/authorization-identity-diagnosis-working-skill/",
+      "title": "Authorization & Identity Diagnosis — Working Skill",
+      "description": "A cross-domain method for separating authentication, identity propagation, role assignment, policy, object access, and business authorization failures.",
+      "type": "skill-hub",
+      "section": "problem-solving-operations",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-13",
+      "last_modified_at": "2026-12-13",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [],
+      "expert_context": {
+        "enabled": true,
+        "domain": "enterprise-operations",
+        "expertise": [
+          "enterprise analysis",
+          "delivery control",
+          "AI-assisted work documentation"
+        ],
+        "problems": [
+          "unclear requirements",
+          "weak handovers",
+          "unreviewed delivery decisions"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/skill-hub/business-analysis/acceptance-criteria-working-skill/",
+          "/skill-hub/business-analysis/assumption-constraint-mapping-working-skill/",
+          "/skill-hub/business-analysis/business-rules-discovery-working-skill/",
+          "/skill-hub/business-analysis/gap-analysis-working-skill/",
+          "/skill-hub/business-analysis/process-analysis-working-skill/"
+        ],
+        "cta_variant": "focused-implementation",
+        "cta_heading": "Related enterprise-engineering material",
+        "cta_copy": "Related personal-lab material covers enterprise analysis, documentation, delivery controls, and AI-assisted working methods.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/batch-queue-troubleshooting-working-skill/",
+      "title": "Batch & Queue Troubleshooting — Working Skill",
+      "description": "A cross-domain method for diagnosing scheduled jobs, queues, asynchronous workers, retries, stuck messages, duplicate processing, and delayed execution.",
+      "type": "skill-hub",
+      "section": "problem-solving-operations",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-13",
+      "last_modified_at": "2026-12-13",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [],
+      "expert_context": {
+        "enabled": true,
+        "domain": "enterprise-operations",
+        "expertise": [
+          "enterprise analysis",
+          "delivery control",
+          "AI-assisted work documentation"
+        ],
+        "problems": [
+          "unclear requirements",
+          "weak handovers",
+          "unreviewed delivery decisions"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/skill-hub/business-analysis/acceptance-criteria-working-skill/",
+          "/skill-hub/business-analysis/assumption-constraint-mapping-working-skill/",
+          "/skill-hub/business-analysis/business-rules-discovery-working-skill/",
+          "/skill-hub/business-analysis/gap-analysis-working-skill/",
+          "/skill-hub/business-analysis/process-analysis-working-skill/"
+        ],
+        "cta_variant": "focused-implementation",
+        "cta_heading": "Related enterprise-engineering material",
+        "cta_copy": "Related personal-lab material covers enterprise analysis, documentation, delivery controls, and AI-assisted working methods.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/configuration-drift-analysis-working-skill/",
+      "title": "Configuration Drift Analysis — Working Skill",
+      "description": "A cross-domain method for explaining why environments or systems behave differently by comparing effective configuration, version, feature state, dependencies, and deployment history.",
+      "type": "skill-hub",
+      "section": "problem-solving-operations",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-13",
+      "last_modified_at": "2026-12-13",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [],
+      "expert_context": {
+        "enabled": true,
+        "domain": "enterprise-operations",
+        "expertise": [
+          "enterprise analysis",
+          "delivery control",
+          "AI-assisted work documentation"
+        ],
+        "problems": [
+          "unclear requirements",
+          "weak handovers",
+          "unreviewed delivery decisions"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/skill-hub/business-analysis/acceptance-criteria-working-skill/",
+          "/skill-hub/business-analysis/assumption-constraint-mapping-working-skill/",
+          "/skill-hub/business-analysis/business-rules-discovery-working-skill/",
+          "/skill-hub/business-analysis/gap-analysis-working-skill/",
+          "/skill-hub/business-analysis/process-analysis-working-skill/"
+        ],
+        "cta_variant": "focused-implementation",
+        "cta_heading": "Related enterprise-engineering material",
+        "cta_copy": "Related personal-lab material covers enterprise analysis, documentation, delivery controls, and AI-assisted working methods.",
+        "placement": "layout"
+      }
+    },
+    {
       "url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/control-design-working-skill/",
       "title": "Control Design — Working Skill",
       "description": "Design preventive, detective, corrective, and compensating controls around important business and technical risks.",
@@ -13366,6 +13605,45 @@
       }
     },
     {
+      "url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/decision-facilitation-working-skill/",
+      "title": "Decision Facilitation — Working Skill",
+      "description": "A cross-domain method for turning an ambiguous enterprise discussion into a clear decision with options, evidence, trade-offs, assumptions, owners, and follow-up actions.",
+      "type": "skill-hub",
+      "section": "problem-solving-operations",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-13",
+      "last_modified_at": "2026-12-13",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [],
+      "expert_context": {
+        "enabled": true,
+        "domain": "enterprise-operations",
+        "expertise": [
+          "enterprise analysis",
+          "delivery control",
+          "AI-assisted work documentation"
+        ],
+        "problems": [
+          "unclear requirements",
+          "weak handovers",
+          "unreviewed delivery decisions"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/skill-hub/business-analysis/acceptance-criteria-working-skill/",
+          "/skill-hub/business-analysis/assumption-constraint-mapping-working-skill/",
+          "/skill-hub/business-analysis/business-rules-discovery-working-skill/",
+          "/skill-hub/business-analysis/gap-analysis-working-skill/",
+          "/skill-hub/business-analysis/process-analysis-working-skill/"
+        ],
+        "cta_variant": "focused-implementation",
+        "cta_heading": "Related enterprise-engineering material",
+        "cta_copy": "Related personal-lab material covers enterprise analysis, documentation, delivery controls, and AI-assisted working methods.",
+        "placement": "layout"
+      }
+    },
+    {
       "url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/delta-cutoff-control-working-skill/",
       "title": "Why a delta load can miss a late commit",
       "description": "Trace a row that falls between two successful delta loads. Test a timestamp watermark, handle a late commit and decide when a replay is safe.",
@@ -13401,6 +13679,84 @@
         "cta_variant": "diagnostic-review",
         "cta_heading": "Related SAP process material",
         "cta_copy": "Related personal-lab material covers SAP SD/MM diagnostics, document flow, logistics decisions, and practice scenarios.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/end-to-end-flow-trace-working-skill/",
+      "title": "End-to-End Flow Trace — Working Skill",
+      "description": "A cross-domain method for tracing one business object or message through several systems, interfaces, queues, transformations, and process steps.",
+      "type": "skill-hub",
+      "section": "problem-solving-operations",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-13",
+      "last_modified_at": "2026-12-13",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-integration",
+        "expertise": [
+          "SAP integration diagnostics",
+          "AIF and IDoc monitoring",
+          "interface ownership"
+        ],
+        "problems": [
+          "recurring interface failures",
+          "unclear incident ownership",
+          "insufficient operational visibility"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/ai-operations/ai-ml-sidecars-for-sap/",
+          "/atlas/ai-operations/practical-ai-ml-for-sap-support/",
+          "/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/",
+          "/atlas/ai-tools/mcp-for-development-workflows/",
+          "/atlas/concepts/cdc-change-data-capture/"
+        ],
+        "cta_variant": "integration-monitoring",
+        "cta_heading": "Related SAP integration material",
+        "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/evidence-driven-troubleshooting-working-skill/",
+      "title": "Evidence-Driven Troubleshooting — Working Skill",
+      "description": "A product-neutral troubleshooting method for reproducing failures, isolating the first failing layer, testing hypotheses, changing safely, and validating recovery.",
+      "type": "skill-hub",
+      "section": "problem-solving-operations",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-13",
+      "last_modified_at": "2026-12-13",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [],
+      "expert_context": {
+        "enabled": true,
+        "domain": "enterprise-operations",
+        "expertise": [
+          "enterprise analysis",
+          "delivery control",
+          "AI-assisted work documentation"
+        ],
+        "problems": [
+          "unclear requirements",
+          "weak handovers",
+          "unreviewed delivery decisions"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/skill-hub/business-analysis/acceptance-criteria-working-skill/",
+          "/skill-hub/business-analysis/assumption-constraint-mapping-working-skill/",
+          "/skill-hub/business-analysis/business-rules-discovery-working-skill/",
+          "/skill-hub/business-analysis/gap-analysis-working-skill/",
+          "/skill-hub/business-analysis/process-analysis-working-skill/"
+        ],
+        "cta_variant": "focused-implementation",
+        "cta_heading": "Related enterprise-engineering material",
+        "cta_copy": "Related personal-lab material covers enterprise analysis, documentation, delivery controls, and AI-assisted working methods.",
         "placement": "layout"
       }
     },
@@ -13444,9 +13800,126 @@
       }
     },
     {
+      "url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/failure-mode-resilience-review-working-skill/",
+      "title": "Failure Mode / Resilience Review — Working Skill",
+      "description": "A cross-domain method to identify failure modes, detection gaps, containment, recovery, and resilience tests before production incidents expose them.",
+      "type": "skill-hub",
+      "section": "problem-solving-operations",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-13",
+      "last_modified_at": "2026-12-13",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-ams",
+        "expertise": [
+          "SAP AMS operations",
+          "incident diagnostics",
+          "operational knowledge"
+        ],
+        "problems": [
+          "recurring incidents",
+          "weak support ownership",
+          "knowledge loss during handover"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/concepts/sap-ams-cost-reduction-framework/",
+          "/atlas/diagnostics/sap-application-log-diagnostics/",
+          "/atlas/diagnostics/sap-authorization-diagnostics/",
+          "/atlas/diagnostics/sap-background-job-diagnostics/",
+          "/atlas/diagnostics/sap-incident-triage-diagnostics/"
+        ],
+        "cta_variant": "ams-improvement",
+        "cta_heading": "Related SAP operations material",
+        "cta_copy": "Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.",
+        "placement": "layout"
+      }
+    },
+    {
       "url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/integration-contract-change-review-working-skill/",
       "title": "Integration Contract Change Review — Working Skill",
       "description": "A practical method to review API, message, event, and file contract changes across producers, consumers, semantics, rollout, compatibility, and recovery.",
+      "type": "skill-hub",
+      "section": "problem-solving-operations",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-13",
+      "last_modified_at": "2026-12-13",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-integration",
+        "expertise": [
+          "SAP integration diagnostics",
+          "AIF and IDoc monitoring",
+          "interface ownership"
+        ],
+        "problems": [
+          "recurring interface failures",
+          "unclear incident ownership",
+          "insufficient operational visibility"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/ai-operations/ai-ml-sidecars-for-sap/",
+          "/atlas/ai-operations/practical-ai-ml-for-sap-support/",
+          "/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/",
+          "/atlas/ai-tools/mcp-for-development-workflows/",
+          "/atlas/concepts/cdc-change-data-capture/"
+        ],
+        "cta_variant": "integration-monitoring",
+        "cta_heading": "Related SAP integration material",
+        "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/operating-model-design-working-skill/",
+      "title": "Operating Model Design — Working Skill",
+      "description": "Design how a solution is owned, monitored, changed, supported, governed, and improved after delivery.",
+      "type": "skill-hub",
+      "section": "problem-solving-operations",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-13",
+      "last_modified_at": "2026-12-13",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [],
+      "expert_context": {
+        "enabled": true,
+        "domain": "sap-ams",
+        "expertise": [
+          "SAP AMS operations",
+          "incident diagnostics",
+          "operational knowledge"
+        ],
+        "problems": [
+          "recurring incidents",
+          "weak support ownership",
+          "knowledge loss during handover"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/atlas/concepts/sap-ams-cost-reduction-framework/",
+          "/atlas/diagnostics/sap-application-log-diagnostics/",
+          "/atlas/diagnostics/sap-authorization-diagnostics/",
+          "/atlas/diagnostics/sap-background-job-diagnostics/",
+          "/atlas/diagnostics/sap-incident-triage-diagnostics/"
+        ],
+        "cta_variant": "ams-improvement",
+        "cta_heading": "Related SAP operations material",
+        "cta_copy": "Related personal-lab material covers recurring incidents, ownership, diagnostics, operational knowledge, and improvement hypotheses.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/operational-metrics-alert-triage-working-skill/",
+      "title": "Operational Metrics & Alert Triage — Working Skill",
+      "description": "A practical method to turn technical alerts into business-impact triage, identify useful signals, reduce noise, assign ownership, and improve monitoring after each incident.",
       "type": "skill-hub",
       "section": "problem-solving-operations",
       "status": "reviewed",
@@ -13557,6 +14030,84 @@
         "cta_variant": "integration-monitoring",
         "cta_heading": "Related SAP integration material",
         "cta_copy": "Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/solution-option-evaluation-working-skill/",
+      "title": "Solution Option Evaluation — Working Skill",
+      "description": "Compare materially different solution options against outcomes, constraints, quality attributes, risk, reversibility, and operating cost before selecting a direction.",
+      "type": "skill-hub",
+      "section": "problem-solving-operations",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-13",
+      "last_modified_at": "2026-12-13",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [],
+      "expert_context": {
+        "enabled": true,
+        "domain": "enterprise-operations",
+        "expertise": [
+          "enterprise analysis",
+          "delivery control",
+          "AI-assisted work documentation"
+        ],
+        "problems": [
+          "unclear requirements",
+          "weak handovers",
+          "unreviewed delivery decisions"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/skill-hub/business-analysis/acceptance-criteria-working-skill/",
+          "/skill-hub/business-analysis/assumption-constraint-mapping-working-skill/",
+          "/skill-hub/business-analysis/business-rules-discovery-working-skill/",
+          "/skill-hub/business-analysis/gap-analysis-working-skill/",
+          "/skill-hub/business-analysis/process-analysis-working-skill/"
+        ],
+        "cta_variant": "focused-implementation",
+        "cta_heading": "Related enterprise-engineering material",
+        "cta_copy": "Related personal-lab material covers enterprise analysis, documentation, delivery controls, and AI-assisted working methods.",
+        "placement": "layout"
+      }
+    },
+    {
+      "url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/technical-debt-decision-working-skill/",
+      "title": "Technical Debt Decision — Working Skill",
+      "description": "Decide when technical debt should be accepted, contained, paid down, or removed based on business impact, change frequency, risk, and future cost.",
+      "type": "skill-hub",
+      "section": "problem-solving-operations",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-13",
+      "last_modified_at": "2026-12-13",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [],
+      "expert_context": {
+        "enabled": true,
+        "domain": "enterprise-operations",
+        "expertise": [
+          "enterprise analysis",
+          "delivery control",
+          "AI-assisted work documentation"
+        ],
+        "problems": [
+          "unclear requirements",
+          "weak handovers",
+          "unreviewed delivery decisions"
+        ],
+        "service_url": "/atlas/diagnostics/",
+        "evidence_urls": [
+          "/skill-hub/business-analysis/acceptance-criteria-working-skill/",
+          "/skill-hub/business-analysis/assumption-constraint-mapping-working-skill/",
+          "/skill-hub/business-analysis/business-rules-discovery-working-skill/",
+          "/skill-hub/business-analysis/gap-analysis-working-skill/",
+          "/skill-hub/business-analysis/process-analysis-working-skill/"
+        ],
+        "cta_variant": "focused-implementation",
+        "cta_heading": "Related enterprise-engineering material",
+        "cta_copy": "Related personal-lab material covers enterprise analysis, documentation, delivery controls, and AI-assisted working methods.",
         "placement": "layout"
       }
     },

@@ -10,9 +10,12 @@ subdomain: Process diagnostics
 concept_type: diagnostic guide
 sap_area: Cross-process audit
 business_process: Order to cash
-status: needs_verification
-verified: false
-last_reviewed: 2026-06-05
+status: reviewed
+verified: true
+review_method: agent_source_review
+level: 2
+last_reviewed: 2026-12-13
+last_modified_at: 2026-12-13
 author: Dzmitryi Kharlanau
 
 tags:
@@ -25,8 +28,8 @@ related:
   - /atlas/maps/procure-to-pay-map/
   - /atlas/data-quality/sap-master-data-quality/
   - /atlas/diagnostics/sap-sales-order-block-diagnosis/
-robots: noindex,follow
-sitemap: false
+robots: index,follow
+sitemap: true
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -41,51 +44,32 @@ sitemap: false
   <header class="note-header">
     <p class="eyebrow">Knowledge Atlas</p>
     <h1>SAP process audit</h1>
-    <p class="note-subtitle">Trace where value leaks across order-to-cash, procure-to-pay, and integration layers before it becomes incident noise.</p>
+    <p class="note-subtitle">Define the case, check the evidence, and turn recurring process breaks into testable findings.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
   <div class="note-body">
-    <h2>Core idea</h2>
-    <p>A process audit is not a compliance checkbox. It is a structured way to find where the operating chain breaks, which controls are missing, and how repeat incidents cluster around specific process stages or integration partners. The goal is to turn findings into a measurable remediation pipeline, not a one-time report.</p>
+    <h2>Define the process problem before collecting data</h2>
+    <p>A useful process review starts with a decision the business needs to make: for example, which purchase-order items wait longest between receipt and invoice posting, or where sales orders stop before billing. Define the process boundaries, business owner, systems, population, time window and unit of analysis. An order header, an order item and a delivery are different cases; mixing them can inflate both counts and elapsed time.</p>
+    <p>This is an operational diagnostic, not an assurance opinion or a substitute for a formal financial or compliance audit.</p>
 
-    <h2>Audit focus areas</h2>
+    <h2>Build an evidence trail</h2>
+    <ol>
+      <li><strong>Map the expected path.</strong> With process owners, sketch the normal and legitimate alternative routes, including cancellations, returns, partial receipts and manual approvals. Use the <a href="/atlas/maps/order-to-cash-map/">order-to-cash</a> and <a href="/atlas/maps/procure-to-pay-map/">procure-to-pay</a> maps as starting points, then adapt them to the actual landscape.</li>
+      <li><strong>Define the case and events.</strong> Specify the key joining documents across systems, event meaning, timestamp source and time zone, and how partial or repeated events are represented. SAP Signavio's documented event-log format requires a case ID, activity and end timestamp for each event; those fields alone do not establish complete or accurate coverage. See <a href="https://help.sap.com/docs/signavio-process-intelligence/user-guide/data-file-types">SAP Help: Data File Types</a>.</li>
+      <li><strong>Reconcile coverage.</strong> Compare extracted case and event counts with source totals for the same filters and cutoff. Check missing identifiers, duplicate events, time-zone conversions and open cases at the end of the window. Sample cases back to the original documents and ask owners about manual steps that produce no event.</li>
+      <li><strong>Investigate a variance.</strong> Group cases by process stage, document type or integration path, then inspect examples and counterexamples. A long gap between recorded events can include weekends, batching or an unobserved manual step; it is not proof of a system defect or a failed control.</li>
+      <li><strong>Prioritize with an owner.</strong> Record the affected population and frequency, business consequence, evidence quality, owner, proposed action and a way to validate it. Distinguish a measured amount from an estimate; avoid calling the value of all delayed orders lost revenue without finance evidence.</li>
+    </ol>
 
-    <h3>Order-to-Cash</h3>
-    <ul>
-      <li>Analyze fulfilment stages from intake to billing: ATP, pricing, delivery creation, goods issue, billing completion.</li>
-      <li>Inspect backlog drivers: blocked deliveries, incomplete billing documents, IDoc rejections, credit holds.</li>
-      <li>Map incident history to specific process steps and quantify revenue impact.</li>
-      <li>Evaluate extension footprint for clean-core alignment and documentation.</li>
-    </ul>
+    <h2>Example: a measured handoff</h2>
+    <p>In a constructed sample of 100 completed PO items, 20 have more than five elapsed calendar days between the first recorded goods receipt and invoice posting. That is 20% of this defined completed-item sample, not a rate for all purchasing. Before calling it a delay caused by SAP, inspect receipt and invoice dates, partial deliveries, supplier invoice arrival and legitimate payment terms. Open items are excluded from this particular measure and require a separate aging view.</p>
+    <p>For a comparison after a change, use the same case definition and window length, report sample sizes and incomplete data, and account for seasonality or policy changes. A before-and-after difference is useful evidence but does not by itself prove causation.</p>
 
-    <h3>Procure-to-Pay</h3>
-    <ul>
-      <li>Review sourcing, purchase order automation, goods receipt, invoice verification, and payment release.</li>
-      <li>Identify manual interventions: parked invoices, GR/IR imbalances, unplanned delivery costs.</li>
-      <li>Check vendor master governance, approval workflow design, and segregation of duties risks.</li>
-    </ul>
-
-    <h3>Integration and custom developments</h3>
-    <ul>
-      <li>Inventory interfaces across IDoc, AIF, PI/PO, Integration Suite, APIs, and event mesh.</li>
-      <li>Assess logging, monitoring, replay, and idempotency patterns.</li>
-      <li>Evaluate custom code quality, transport hygiene, and test coverage for high-change components.</li>
-    </ul>
-
-    <h2>Diagnostic toolkit</h2>
-    <ul>
-      <li><strong>Process mining and logs</strong> — trace actual process flows through SAP application logs, CDS views, and change documents.</li>
-      <li><strong>KEDB and incident clustering</strong> — group repeat issues by process stage, integration partner, or plant.</li>
-      <li><strong>Code review matrix</strong> — catalogue enhancements, extensions, and wrappers with portability scoring.</li>
-      <li><strong>Control heatmap</strong> — visualise gaps, manual overrides, and compliance breakpoints.</li>
-      <li><strong>Observability scan</strong> — measure alert coverage, runbook quality, and MTTR trends.</li>
-    </ul>
-
-    <h2>Support takeaway</h2>
-    <p>Process audits fail when they produce a report that no one acts on. A useful audit delivers a prioritised backlog with severity, owner, and remediation options, then pairs with delivery teams to embed guardrails and prevention metrics. Measure outcomes in repeat-incident reduction and lead-time improvement, not report thickness.</p>
-
-    <p><em>This is not official SAP documentation and not a replacement for system-specific analysis.</em></p>
+    <h2>Deliver a finding that can be acted on</h2>
+    <p>A concise finding states the observed pattern, population and cutoff; a representative document trail; the control or expectation used for comparison; an alternative explanation; and an accountable owner. Agree the next investigation or change, then remeasure the same outcome. When an interface is involved, trace sender, transport, receiver and business result rather than counting technical errors as lost transactions. See <a href="/atlas/diagnostics/sap-interface-monitoring-diagnostics/">interface monitoring diagnostics</a>.</p>
+    <p>Process mining can reveal recorded paths, but it depends on available and correctly modeled event data. SAP's <a href="https://learning.sap.com/courses/analyzing-business-processes-with-sap-signavio-solutions/process-mining-basics_cd52b077-a6f7-4f88-a3a9-12205e21868b">process-mining overview</a> explains the event-log basis. Protect personal, supplier and financial data under the organization's access and retention rules.</p>
+    <p class="disclaimer">This is not official SAP documentation and not a replacement for system-specific analysis.</p>
   </div>
 
   <aside class="atlas-meta-panel atlas-record">
@@ -93,7 +77,7 @@ sitemap: false
     <dl>
       <div><dt>Domain</dt><dd>SAP operations</dd></div>
       <div><dt>Type</dt><dd>diagnostic guide</dd></div>
-      <div><dt>Reviewed</dt><dd>2026-06-05</dd></div>
+      <div><dt>Reviewed</dt><dd>2026-12-13</dd></div>
     </dl>
     </details>
   </aside>

@@ -4,11 +4,13 @@ layout: default
 title: "Failure Mode / Resilience Review — Working Skill"
 description: "A cross-domain method to identify failure modes, detection gaps, containment, recovery, and resilience tests before production incidents expose them."
 permalink: /skill-hub/problem-solving-operations/failure-mode-resilience-review-working-skill/
-last_modified_at: 2026-08-16
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+last_modified_at: 2026-12-13
+last_reviewed: 2026-12-13
+review_method: agent_source_review
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/skill-hub/">Skill Hub</a></li><li><a href="/skill-hub/problem-solving-operations/">Problem Solving &amp; Operations</a></li><li aria-current="page">Failure Mode / Resilience Review</li></ol></nav>
@@ -69,6 +71,13 @@ sitemap: false
 </section>
 
 <section class="section">
+  <header class="section-heading"><h2>Example: a timeout after an order request</h2></header>
+  <p>In an illustrative integration, the sender times out while asking a partner to create an order. The partner may have created the order even though the sender received no response. The business effect could be a missing confirmation or a duplicate order; the first diagnostic need is to establish the target state using a shared business key or agreed request identifier.</p>
+  <p>For this failure mode, define who can query the target, when an unresolved case becomes an exception, and how to reconcile it. Retry only when the interface contract and its idempotency behavior make that safe; a timeout alone does not prove that the original action failed. Record the remaining risk if the partner cannot provide a reliable way to check or deduplicate.</p>
+  <p>A controlled test could simulate a response being lost after the target accepts a synthetic order. Agree the test environment, expected state, observer, stop conditions and cleanup first. Check both the technical response and the number of business orders created. A simulated test does not prove behavior under every production failure or load condition.</p>
+</section>
+
+<section class="section">
   <header class="section-heading"><h2>Working template</h2></header>
   <pre><code>Failure Mode / Resilience Review
 
@@ -115,5 +124,11 @@ Residual risk:
     <li><a href="/skill-hub/problem-solving-operations/end-to-end-flow-trace-working-skill/">End-to-End Flow Trace</a></li>
     <li><a href="/skill-hub/problem-solving-operations/release-readiness-working-skill/">Release Readiness</a></li>
     <li><a href="/skill-hub/problem-solving-operations/cutover-hypercare-control-working-skill/">Cutover &amp; Hypercare Control</a></li>
+    <li><a href="/skill-hub/decision-validation/requirements-review-checklist-working-skill/">Requirements Review Checklist</a></li>
   </ul>
+</section>
+
+<section class="section">
+  <header class="section-heading"><h2>Further reading</h2></header>
+  <p>This page is a practical review method, not a claim to reproduce a formal failure-analysis standard. For distributed-system examples, see the Amazon Builders' Library on <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">safe retries and idempotent APIs</a> and Microsoft's guidance on <a href="https://learn.microsoft.com/en-us/azure/well-architected/reliability/reliability-test">reliability testing</a>, including scoped experiments and recovery safeguards. Apply these ideas to the actual system and its operating constraints.</p>
 </section>

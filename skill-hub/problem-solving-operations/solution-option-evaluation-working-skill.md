@@ -4,41 +4,50 @@ layout: default
 title: "Solution Option Evaluation — Working Skill"
 description: "Compare materially different solution options against outcomes, constraints, quality attributes, risk, reversibility, and operating cost before selecting a direction."
 permalink: /skill-hub/problem-solving-operations/solution-option-evaluation-working-skill/
-last_modified_at: 2026-08-16
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+last_modified_at: 2026-12-13
+last_reviewed: 2026-12-13
+review_method: agent_source_review
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
 ---
 
 # Solution Option Evaluation
 
-A Lead should not turn the first plausible idea into the architecture. The job is to make the choice visible.
+Architects, product owners and delivery teams can use this method to make an important choice visible before committing to a solution.
 
 ## When to use it
 Use this skill when a team has several technical or process directions, when a vendor is being selected too early, or when a proposal sounds attractive but its trade-offs are still hidden.
 
-## Working method
+## Evaluation steps
 1. State the business outcome and the decision to make.
 2. Separate hard constraints from preferences and assumptions.
 3. Define evaluation criteria before scoring options: capability fit, data fit, integration fit, security, operability, resilience, cost, delivery effort, reversibility, and organizational fit.
-4. Create materially different options. Two products implementing the same system shape are not two architectures.
+4. Create materially different options and, where relevant, include the current approach as a baseline. Two products using the same system shape may still differ in cost or operations, but do not represent two distinct architectures.
 5. Record benefits, disadvantages, dependencies, failure modes, migration impact, and operational tax for every option.
 6. Use evidence where possible. Mark estimates and assumptions explicitly.
 7. Identify irreversible or expensive commitments.
-8. Compare options with weighted criteria only when the weights are justified.
+8. If using weighted criteria, explain the weights and test whether plausible changes to scores or assumptions change the ranking.
 9. Record the preferred option, rejected options, decision owner, evidence gaps, and conditions that could reverse the decision.
 
 ## Decision rules
 Do not hide a veto condition inside a weighted score. A legal, security, or mandatory business constraint can disqualify an option regardless of its average score. Avoid false precision: a score of 4.2 is not knowledge if the evidence is weak.
 
-## Output
-The result is a **Solution Option Evaluation Record** with decision context, criteria, options, evidence, trade-offs, recommendation, confidence, and reversal triggers.
+## Example: improving an integration
+A team can keep its current scheduled file exchange, improve its monitoring, or introduce an event-driven interface. Suppose a business requirement allows a four-hour delay, while the existing exchange runs every hour. An event-driven design may reduce latency but adds delivery, replay and monitoring responsibilities. Compare the cost and failure handling of each option against the agreed requirement; if the allowed delay later falls to minutes, revisit the decision. This is a hypothetical example, not a recommendation for every integration.
+
+## Next action and output
+Use this site's **Solution Option Evaluation Record** as a working format: decision and owner; baseline and alternatives; non-negotiable constraints; evidence and assumptions; comparable benefits, costs and risks; recommendation; unresolved questions; and a date or trigger for review. A decision can remain open when the evidence does not separate the options.
+
+The UK government's [multi-criteria appraisal guidance](https://www.gov.uk/government/publications/green-book-supplementary-guidance-multi-criteria-decision-analysis/use-of-multi-criteria-decision-analysis-in-options-appraisal-of-economic-cases) explains sensitivity testing in public-sector economic appraisal. The working method here adapts that principle for solution decisions; it does not claim to implement the government's full appraisal process.
 
 ## Lead signal
 A strong answer explains why an option wins, what it costs, what risk remains, and what would make the team reconsider. A weak answer names a technology and then invents reasons after the fact.
 
 ## Related skills
+- [Option Comparison Matrix](/skill-hub/decision-validation/option-comparison-matrix-working-skill/) — a tool for making scoring assumptions explicit.
+- [Assumption and Constraint Mapping](/skill-hub/business-analysis/assumption-constraint-mapping-working-skill/) — separate facts, assumptions and vetoes.
 - [Non-Functional Requirements](/skill-hub/problem-solving-operations/non-functional-requirements-working-skill/)
 - [Decision Facilitation](/skill-hub/problem-solving-operations/decision-facilitation-working-skill/)
 - [Architecture Decision Record](/skill-hub/architecture/architecture-decision-record-working-skill/)

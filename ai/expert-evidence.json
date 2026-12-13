@@ -229,6 +229,13 @@
           "url_path": "/atlas/diagnostics/sap-output-message-control-diagnostics/"
         },
         {
+          "title": "SAP Process Audit",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-process-audit/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-process-audit/"
+        },
+        {
           "title": "SAP qRFC and tRFC Troubleshooting: SMQ1, SMQ2 and SM58",
           "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-qrfc-trfc-diagnostics/",
           "content_type": "atlas",
@@ -572,6 +579,13 @@
           "url_path": "/skill-hub/integration-architecture/interface-ownership-working-skill/"
         },
         {
+          "title": "API Contract Troubleshooting — Working Skill",
+          "canonical_url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/api-contract-troubleshooting-working-skill/",
+          "content_type": "skill-hub",
+          "verification_status": "reviewed",
+          "url_path": "/skill-hub/problem-solving-operations/api-contract-troubleshooting-working-skill/"
+        },
+        {
           "title": "Cross-System Ownership — Working Skill",
           "canonical_url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/cross-system-ownership-working-skill/",
           "content_type": "skill-hub",
@@ -586,11 +600,25 @@
           "url_path": "/skill-hub/problem-solving-operations/cutover-hypercare-control-working-skill/"
         },
         {
+          "title": "End-to-End Flow Trace — Working Skill",
+          "canonical_url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/end-to-end-flow-trace-working-skill/",
+          "content_type": "skill-hub",
+          "verification_status": "reviewed",
+          "url_path": "/skill-hub/problem-solving-operations/end-to-end-flow-trace-working-skill/"
+        },
+        {
           "title": "Integration Contract Change Review — Working Skill",
           "canonical_url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/integration-contract-change-review-working-skill/",
           "content_type": "skill-hub",
           "verification_status": "reviewed",
           "url_path": "/skill-hub/problem-solving-operations/integration-contract-change-review-working-skill/"
+        },
+        {
+          "title": "Operational Metrics & Alert Triage — Working Skill",
+          "canonical_url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/operational-metrics-alert-triage-working-skill/",
+          "content_type": "skill-hub",
+          "verification_status": "reviewed",
+          "url_path": "/skill-hub/problem-solving-operations/operational-metrics-alert-triage-working-skill/"
         },
         {
           "title": "Service Dependency Mapping — Working Skill",
@@ -941,6 +969,20 @@
           "content_type": "scenarios",
           "verification_status": "reviewed",
           "url_path": "/scenarios/sap-support-costs-growing-without-ticket-growth/"
+        },
+        {
+          "title": "Failure Mode / Resilience Review — Working Skill",
+          "canonical_url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/failure-mode-resilience-review-working-skill/",
+          "content_type": "skill-hub",
+          "verification_status": "reviewed",
+          "url_path": "/skill-hub/problem-solving-operations/failure-mode-resilience-review-working-skill/"
+        },
+        {
+          "title": "Operating Model Design — Working Skill",
+          "canonical_url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/operating-model-design-working-skill/",
+          "content_type": "skill-hub",
+          "verification_status": "reviewed",
+          "url_path": "/skill-hub/problem-solving-operations/operating-model-design-working-skill/"
         },
         {
           "title": "Delivery Checklist Management Working Skill",
@@ -1566,6 +1608,13 @@
           "url_path": "/skill-hub/dama-dmbok/data-lineage-working-skill/"
         },
         {
+          "title": "Architecture Fitness Review — Working Skill",
+          "canonical_url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/architecture-fitness-review-working-skill/",
+          "content_type": "skill-hub",
+          "verification_status": "reviewed",
+          "url_path": "/skill-hub/problem-solving-operations/architecture-fitness-review-working-skill/"
+        },
+        {
           "title": "Data Migration Validation — Working Skill",
           "canonical_url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/data-migration-validation-working-skill/",
           "content_type": "skill-hub",
@@ -1986,6 +2035,27 @@
           "url_path": "/skill-hub/decision-validation/trade-off-analysis-working-skill/"
         },
         {
+          "title": "Authorization & Identity Diagnosis — Working Skill",
+          "canonical_url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/authorization-identity-diagnosis-working-skill/",
+          "content_type": "skill-hub",
+          "verification_status": "reviewed",
+          "url_path": "/skill-hub/problem-solving-operations/authorization-identity-diagnosis-working-skill/"
+        },
+        {
+          "title": "Batch & Queue Troubleshooting — Working Skill",
+          "canonical_url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/batch-queue-troubleshooting-working-skill/",
+          "content_type": "skill-hub",
+          "verification_status": "reviewed",
+          "url_path": "/skill-hub/problem-solving-operations/batch-queue-troubleshooting-working-skill/"
+        },
+        {
+          "title": "Configuration Drift Analysis — Working Skill",
+          "canonical_url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/configuration-drift-analysis-working-skill/",
+          "content_type": "skill-hub",
+          "verification_status": "reviewed",
+          "url_path": "/skill-hub/problem-solving-operations/configuration-drift-analysis-working-skill/"
+        },
+        {
           "title": "Control Design — Working Skill",
           "canonical_url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/control-design-working-skill/",
           "content_type": "skill-hub",
@@ -2007,6 +2077,20 @@
           "url_path": "/skill-hub/problem-solving-operations/data-reconciliation-working-skill/"
         },
         {
+          "title": "Decision Facilitation — Working Skill",
+          "canonical_url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/decision-facilitation-working-skill/",
+          "content_type": "skill-hub",
+          "verification_status": "reviewed",
+          "url_path": "/skill-hub/problem-solving-operations/decision-facilitation-working-skill/"
+        },
+        {
+          "title": "Evidence-Driven Troubleshooting — Working Skill",
+          "canonical_url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/evidence-driven-troubleshooting-working-skill/",
+          "content_type": "skill-hub",
+          "verification_status": "reviewed",
+          "url_path": "/skill-hub/problem-solving-operations/evidence-driven-troubleshooting-working-skill/"
+        },
+        {
           "title": "Exception Strategy — Working Skill",
           "canonical_url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/exception-strategy-working-skill/",
           "content_type": "skill-hub",
@@ -2019,6 +2103,20 @@
           "content_type": "skill-hub",
           "verification_status": "reviewed",
           "url_path": "/skill-hub/problem-solving-operations/release-readiness-working-skill/"
+        },
+        {
+          "title": "Solution Option Evaluation — Working Skill",
+          "canonical_url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/solution-option-evaluation-working-skill/",
+          "content_type": "skill-hub",
+          "verification_status": "reviewed",
+          "url_path": "/skill-hub/problem-solving-operations/solution-option-evaluation-working-skill/"
+        },
+        {
+          "title": "Technical Debt Decision — Working Skill",
+          "canonical_url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/technical-debt-decision-working-skill/",
+          "content_type": "skill-hub",
+          "verification_status": "reviewed",
+          "url_path": "/skill-hub/problem-solving-operations/technical-debt-decision-working-skill/"
         },
         {
           "title": "Blocker Escalation Working Skill",

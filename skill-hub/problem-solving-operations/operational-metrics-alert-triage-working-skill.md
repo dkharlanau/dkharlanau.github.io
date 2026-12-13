@@ -4,11 +4,13 @@ layout: default
 title: "Operational Metrics & Alert Triage — Working Skill"
 description: "A practical method to turn technical alerts into business-impact triage, identify useful signals, reduce noise, assign ownership, and improve monitoring after each incident."
 permalink: /skill-hub/problem-solving-operations/operational-metrics-alert-triage-working-skill/
-last_modified_at: 2026-08-16
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+last_modified_at: 2026-12-13
+last_reviewed: 2026-12-13
+review_method: agent_source_review
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/skill-hub/">Skill Hub</a></li><li><a href="/skill-hub/problem-solving-operations/">Problem Solving &amp; Operations</a></li><li aria-current="page">Operational Metrics &amp; Alert Triage</li></ol></nav>
@@ -38,7 +40,7 @@ sitemap: false
 <section class="section">
   <header class="section-heading"><h2>Method</h2></header>
   <ol>
-    <li><strong>Validate the signal.</strong> Confirm that the alert reflects a real condition and not stale, duplicated, or broken monitoring.</li>
+    <li><strong>Validate the signal.</strong> Check the condition, time window and telemetry freshness. Treat missing evidence as unknown, and follow the incident response process while investigating possible impact.</li>
     <li><strong>Translate to business impact.</strong> Identify affected users, documents, messages, orders, interfaces, jobs, or data outcomes.</li>
     <li><strong>Define scope.</strong> One tenant, user, region, interface, queue, service, business object, or broad system impact.</li>
     <li><strong>Correlate signals.</strong> Compare related metrics, logs, traces, queues, deployments, configuration changes, and business exceptions.</li>
@@ -49,6 +51,17 @@ sitemap: false
     <li><strong>Tune monitoring.</strong> Adjust threshold, aggregation, suppression, deduplication, runbook link, owner, or business signal after evidence.</li>
     <li><strong>Close the loop.</strong> Record whether the alert now detects the intended failure with useful context.</li>
   </ol>
+</section>
+
+<section class="section">
+  <header class="section-heading"><h2>Example: a growing confirmation backlog</h2></header>
+  <p>In a fictional order service, a queue-depth alert fires after a deployment. Queue depth alone does not establish customer impact: check the age of the oldest unprocessed item, arrival and completion rates, affected order identifiers, and whether confirmations are reaching customers. A rising count during a planned batch may be expected; old items beyond the agreed delivery window may need escalation even when the count is small.</p>
+  <p>If the queue metric has stopped arriving, the correct conclusion is that the signal is unavailable, not that the backlog is zero. Check telemetry freshness and use an independent source where possible. Route the issue to the operational owner and the monitoring owner as appropriate; do not suppress the alert until the failure mode and coverage are understood.</p>
+</section>
+
+<section class="section">
+  <header class="section-heading"><h2>Make a tuning decision reviewable</h2></header>
+  <p>Record the incident or observed noise, the old and proposed condition, expected detection delay, missed-detection risk, owner and review date. Test the change against representative normal and failure data where feasible, and monitor the result after rollout. Thresholds, windows and missing-data behavior depend on the workload and monitoring system; an alert closing is not by itself proof of recovery.</p>
 </section>
 
 <section class="section">
@@ -115,5 +128,11 @@ Owner:
     <li><a href="/skill-hub/problem-solving-operations/end-to-end-flow-trace-working-skill/">End-to-End Flow Trace</a></li>
     <li><a href="/skill-hub/problem-solving-operations/failure-mode-resilience-review-working-skill/">Failure Mode / Resilience Review</a></li>
     <li><a href="/skill-hub/sap-ams/incident-triage-working-skill/">Incident Triage</a></li>
+    <li><a href="/atlas/diagnostics/sap-incident-triage-diagnostics/">SAP Incident Triage Diagnostics</a></li>
   </ul>
+</section>
+
+<section class="section">
+  <header class="section-heading"><h2>Further reading</h2></header>
+  <p>The Google SRE Workbook discusses <a href="https://sre.google/workbook/alerting-on-slos/">actionable alerts on service objectives</a>. Google Cloud documents <a href="https://docs.cloud.google.com/monitoring/alerts/concepts-indepth">missing-data behavior in its monitoring service</a>; check the corresponding behavior in your own tool before applying a policy.</p>
 </section>
