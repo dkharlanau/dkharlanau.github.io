@@ -521,11 +521,11 @@ entries:
     - unclear authorization and escalation boundaries
     service_url: /labs/business-ai/
     evidence_urls:
+    - /atlas/diagnostics/sap-mrp-exception-diagnostics/
     - /atlas/concepts/sap-atp-is-not-inventory/
     - /atlas/automation/rule-based-automation-vs-ai/
     - /atlas/ai-operations/ai-agent-for-sap-support/
     - /atlas/ai-operations/ai-ready-process-documentation/
-    - /atlas/ai-operations/authorization-aware-ai-for-sap/
     cta_variant: ai-readiness
     cta_heading: Related SAP AI material
     cta_copy: Related personal-lab material covers AI evidence, authorization boundaries,
@@ -663,7 +663,7 @@ entries:
     - /atlas/concepts/order-to-cash/
     - /atlas/concepts/store-receiving-sap-retail/
     - /atlas/diagnostics/sap-account-assignment-diagnostics/
-    - /atlas/diagnostics/sap-consignment-procurement-diagnostics/
+    - /atlas/diagnostics/sap-batch-determination-diagnostics/
     cta_variant: diagnostic-review
     cta_heading: Related SAP process material
     cta_copy: Related personal-lab material covers SAP SD/MM diagnostics, document
@@ -708,8 +708,8 @@ entries:
     - /atlas/concepts/sap-stock-exists-not-promisable/
     - /atlas/data-quality/sap-master-data-quality/
     - /atlas/diagnostics/sap-account-assignment-diagnostics/
+    - /atlas/diagnostics/sap-batch-determination-diagnostics/
     - /atlas/diagnostics/sap-consignment-procurement-diagnostics/
-    - /atlas/diagnostics/sap-goods-receipt-diagnostics/
     cta_variant: diagnostic-review
     cta_heading: Related SAP process material
     cta_copy: Related personal-lab material covers SAP SD/MM diagnostics, document
@@ -899,6 +899,29 @@ entries:
     cta_copy: Related personal-lab material covers recurring incidents, ownership,
       diagnostics, operational knowledge, and improvement hypotheses.
     placement: layout
+  /atlas/diagnostics/sap-batch-determination-diagnostics/:
+    enabled: true
+    domain: sap-process-operations
+    expertise:
+    - SAP SD/MM process diagnostics
+    - logistics operations
+    - document-flow analysis
+    problems:
+    - process blocks
+    - master-data and configuration ambiguity
+    - cross-team diagnostic delays
+    service_url: /atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/
+    evidence_urls:
+    - /atlas/diagnostics/sap-movement-types-diagnostics/
+    - /atlas/diagnostics/sap-stock-transfer-diagnostics/
+    - /atlas/diagnostics/sap-material-document-diagnostics/
+    - /atlas/diagnostics/sap-physical-inventory-diagnostics/
+    - /atlas/concepts/sap-stock-exists-not-promisable/
+    cta_variant: diagnostic-review
+    cta_heading: Related SAP process material
+    cta_copy: Related personal-lab material covers SAP SD/MM diagnostics, document
+      flow, logistics decisions, and practice scenarios.
+    placement: layout
   /atlas/diagnostics/sap-btp-cloud-integration-diagnostics/:
     enabled: true
     domain: sap-integration
@@ -1059,6 +1082,29 @@ entries:
     cta_heading: Related SAP master-data material
     cta_copy: Related personal-lab material covers master-data replication, governance,
       ownership, controls, and diagnostic practice.
+    placement: layout
+  /atlas/diagnostics/sap-delivery-processing-diagnostics/:
+    enabled: true
+    domain: sap-process-operations
+    expertise:
+    - SAP SD/MM process diagnostics
+    - logistics operations
+    - document-flow analysis
+    problems:
+    - process blocks
+    - master-data and configuration ambiguity
+    - cross-team diagnostic delays
+    service_url: /atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/
+    evidence_urls:
+    - /atlas/diagnostics/sap-movement-types-diagnostics/
+    - /atlas/diagnostics/sap-batch-determination-diagnostics/
+    - /atlas/concepts/sap-stock-exists-not-promisable/
+    - /atlas/concepts/store-receiving-sap-retail/
+    - /atlas/diagnostics/sap-account-assignment-diagnostics/
+    cta_variant: diagnostic-review
+    cta_heading: Related SAP process material
+    cta_copy: Related personal-lab material covers SAP SD/MM diagnostics, document
+      flow, logistics decisions, and practice scenarios.
     placement: layout
   /atlas/diagnostics/sap-gl-account-master-diagnostics/:
     enabled: true
@@ -1244,6 +1290,29 @@ entries:
     cta_copy: Related personal-lab material covers integration ownership, incident
       diagnostics, monitoring, recovery, and verification.
     placement: source
+  /atlas/diagnostics/sap-inventory-posting-diagnostics/:
+    enabled: true
+    domain: sap-process-operations
+    expertise:
+    - SAP SD/MM process diagnostics
+    - logistics operations
+    - document-flow analysis
+    problems:
+    - process blocks
+    - master-data and configuration ambiguity
+    - cross-team diagnostic delays
+    service_url: /atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/
+    evidence_urls:
+    - /atlas/diagnostics/sap-movement-types-diagnostics/
+    - /atlas/diagnostics/sap-material-document-diagnostics/
+    - /atlas/diagnostics/sap-goods-receipt-diagnostics/
+    - /atlas/diagnostics/sap-stock-transfer-diagnostics/
+    - /atlas/diagnostics/sap-physical-inventory-diagnostics/
+    cta_variant: diagnostic-review
+    cta_heading: Related SAP process material
+    cta_copy: Related personal-lab material covers SAP SD/MM diagnostics, document
+      flow, logistics decisions, and practice scenarios.
+    placement: layout
   /atlas/diagnostics/sap-invoice-verification-diagnostics/:
     enabled: true
     domain: sap-process-operations
@@ -1372,11 +1441,11 @@ entries:
     - cross-team diagnostic delays
     service_url: /atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/
     evidence_urls:
+    - /atlas/diagnostics/sap-batch-determination-diagnostics/
+    - /atlas/diagnostics/sap-delivery-processing-diagnostics/
+    - /atlas/diagnostics/sap-inventory-posting-diagnostics/
     - /atlas/diagnostics/sap-movement-types-diagnostics/
     - /atlas/diagnostics/sap-goods-receipt-diagnostics/
-    - /atlas/diagnostics/sap-stock-transfer-diagnostics/
-    - /atlas/concepts/sap-stock-exists-not-promisable/
-    - /atlas/concepts/store-receiving-sap-retail/
     cta_variant: diagnostic-review
     cta_heading: Related SAP process material
     cta_copy: Related personal-lab material covers SAP SD/MM diagnostics, document
@@ -1444,8 +1513,31 @@ entries:
     - /atlas/diagnostics/sap-goods-receipt-diagnostics/
     - /atlas/diagnostics/sap-material-document-diagnostics/
     - /atlas/diagnostics/sap-stock-transfer-diagnostics/
+    - /atlas/diagnostics/sap-reservation-diagnostics/
     - /atlas/concepts/sap-stock-exists-not-promisable/
-    - /atlas/concepts/store-receiving-sap-retail/
+    cta_variant: diagnostic-review
+    cta_heading: Related SAP process material
+    cta_copy: Related personal-lab material covers SAP SD/MM diagnostics, document
+      flow, logistics decisions, and practice scenarios.
+    placement: layout
+  /atlas/diagnostics/sap-mrp-exception-diagnostics/:
+    enabled: true
+    domain: sap-process-operations
+    expertise:
+    - SAP SD/MM process diagnostics
+    - logistics operations
+    - document-flow analysis
+    problems:
+    - process blocks
+    - master-data and configuration ambiguity
+    - cross-team diagnostic delays
+    service_url: /atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/
+    evidence_urls:
+    - /atlas/diagnostics/sap-purchase-requisition-diagnostics/
+    - /atlas/diagnostics/sap-purchase-order-creation-diagnostics/
+    - /atlas/diagnostics/sap-reservation-diagnostics/
+    - /atlas/diagnostics/sap-stock-transfer-diagnostics/
+    - /atlas/concepts/sap-stock-exists-not-promisable/
     cta_variant: diagnostic-review
     cta_heading: Related SAP process material
     cta_copy: Related personal-lab material covers SAP SD/MM diagnostics, document
@@ -1542,6 +1634,29 @@ entries:
     cta_heading: Related SAP integration material
     cta_copy: Related personal-lab material covers integration ownership, incident
       diagnostics, monitoring, recovery, and verification.
+    placement: layout
+  /atlas/diagnostics/sap-physical-inventory-diagnostics/:
+    enabled: true
+    domain: sap-process-operations
+    expertise:
+    - SAP SD/MM process diagnostics
+    - logistics operations
+    - document-flow analysis
+    problems:
+    - process blocks
+    - master-data and configuration ambiguity
+    - cross-team diagnostic delays
+    service_url: /atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/
+    evidence_urls:
+    - /atlas/diagnostics/sap-material-document-diagnostics/
+    - /atlas/diagnostics/sap-movement-types-diagnostics/
+    - /atlas/diagnostics/sap-goods-receipt-diagnostics/
+    - /atlas/concepts/sap-stock-exists-not-promisable/
+    - /atlas/concepts/store-receiving-sap-retail/
+    cta_variant: diagnostic-review
+    cta_heading: Related SAP process material
+    cta_copy: Related personal-lab material covers SAP SD/MM diagnostics, document
+      flow, logistics decisions, and practice scenarios.
     placement: layout
   /atlas/diagnostics/sap-purchase-order-creation-diagnostics/:
     enabled: true
@@ -1658,6 +1773,29 @@ entries:
     cta_copy: Related personal-lab material covers SAP SD/MM diagnostics, document
       flow, logistics decisions, and practice scenarios.
     placement: layout
+  /atlas/diagnostics/sap-reservation-diagnostics/:
+    enabled: true
+    domain: sap-process-operations
+    expertise:
+    - SAP SD/MM process diagnostics
+    - logistics operations
+    - document-flow analysis
+    problems:
+    - process blocks
+    - master-data and configuration ambiguity
+    - cross-team diagnostic delays
+    service_url: /atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/
+    evidence_urls:
+    - /atlas/diagnostics/sap-mrp-exception-diagnostics/
+    - /atlas/diagnostics/sap-material-document-diagnostics/
+    - /atlas/diagnostics/sap-movement-types-diagnostics/
+    - /atlas/diagnostics/sap-goods-receipt-diagnostics/
+    - /atlas/concepts/sap-stock-exists-not-promisable/
+    cta_variant: diagnostic-review
+    cta_heading: Related SAP process material
+    cta_copy: Related personal-lab material covers SAP SD/MM diagnostics, document
+      flow, logistics decisions, and practice scenarios.
+    placement: layout
   /atlas/diagnostics/sap-rfc-destination-diagnostics/:
     enabled: true
     domain: sap-integration
@@ -1698,7 +1836,7 @@ entries:
     - /atlas/concepts/sap-stock-exists-not-promisable/
     - /atlas/concepts/store-receiving-sap-retail/
     - /atlas/diagnostics/sap-account-assignment-diagnostics/
-    - /atlas/diagnostics/sap-consignment-procurement-diagnostics/
+    - /atlas/diagnostics/sap-batch-determination-diagnostics/
     cta_variant: diagnostic-review
     cta_heading: Related SAP process material
     cta_copy: Related personal-lab material covers SAP SD/MM diagnostics, document
@@ -1813,7 +1951,7 @@ entries:
     - /atlas/diagnostics/sap-material-document-diagnostics/
     - /atlas/diagnostics/sap-goods-receipt-diagnostics/
     - /atlas/concepts/sap-stock-exists-not-promisable/
-    - /atlas/concepts/store-receiving-sap-retail/
+    - /atlas/diagnostics/sap-mrp-exception-diagnostics/
     cta_variant: diagnostic-review
     cta_heading: Related SAP process material
     cta_copy: Related personal-lab material covers SAP SD/MM diagnostics, document
@@ -2433,8 +2571,8 @@ entries:
     - /atlas/concepts/sap-stock-exists-not-promisable/
     - /atlas/concepts/store-receiving-sap-retail/
     - /atlas/diagnostics/sap-account-assignment-diagnostics/
+    - /atlas/diagnostics/sap-batch-determination-diagnostics/
     - /atlas/diagnostics/sap-consignment-procurement-diagnostics/
-    - /atlas/diagnostics/sap-goods-receipt-diagnostics/
     cta_variant: diagnostic-review
     cta_heading: Related SAP process material
     cta_copy: Related personal-lab material covers SAP SD/MM diagnostics, document
@@ -2456,8 +2594,8 @@ entries:
     - /atlas/concepts/sap-stock-exists-not-promisable/
     - /atlas/concepts/store-receiving-sap-retail/
     - /atlas/diagnostics/sap-account-assignment-diagnostics/
+    - /atlas/diagnostics/sap-batch-determination-diagnostics/
     - /atlas/diagnostics/sap-consignment-procurement-diagnostics/
-    - /atlas/diagnostics/sap-goods-receipt-diagnostics/
     cta_variant: diagnostic-review
     cta_heading: Related SAP process material
     cta_copy: Related personal-lab material covers SAP SD/MM diagnostics, document
@@ -2479,8 +2617,8 @@ entries:
     - /atlas/concepts/sap-stock-exists-not-promisable/
     - /atlas/concepts/store-receiving-sap-retail/
     - /atlas/diagnostics/sap-account-assignment-diagnostics/
+    - /atlas/diagnostics/sap-batch-determination-diagnostics/
     - /atlas/diagnostics/sap-consignment-procurement-diagnostics/
-    - /atlas/diagnostics/sap-goods-receipt-diagnostics/
     cta_variant: diagnostic-review
     cta_heading: Related SAP process material
     cta_copy: Related personal-lab material covers SAP SD/MM diagnostics, document
@@ -2755,8 +2893,8 @@ entries:
     - /atlas/concepts/sap-stock-exists-not-promisable/
     - /atlas/concepts/store-receiving-sap-retail/
     - /atlas/diagnostics/sap-account-assignment-diagnostics/
+    - /atlas/diagnostics/sap-batch-determination-diagnostics/
     - /atlas/diagnostics/sap-consignment-procurement-diagnostics/
-    - /atlas/diagnostics/sap-goods-receipt-diagnostics/
     cta_variant: diagnostic-review
     cta_heading: Related SAP process material
     cta_copy: Related personal-lab material covers SAP SD/MM diagnostics, document
@@ -2893,8 +3031,8 @@ entries:
     - /atlas/concepts/sap-stock-exists-not-promisable/
     - /atlas/concepts/store-receiving-sap-retail/
     - /atlas/diagnostics/sap-account-assignment-diagnostics/
+    - /atlas/diagnostics/sap-batch-determination-diagnostics/
     - /atlas/diagnostics/sap-consignment-procurement-diagnostics/
-    - /atlas/diagnostics/sap-goods-receipt-diagnostics/
     cta_variant: diagnostic-review
     cta_heading: Related SAP process material
     cta_copy: Related personal-lab material covers SAP SD/MM diagnostics, document
@@ -4112,8 +4250,8 @@ entries:
     - /atlas/concepts/sap-stock-exists-not-promisable/
     - /atlas/concepts/store-receiving-sap-retail/
     - /atlas/diagnostics/sap-account-assignment-diagnostics/
+    - /atlas/diagnostics/sap-batch-determination-diagnostics/
     - /atlas/diagnostics/sap-consignment-procurement-diagnostics/
-    - /atlas/diagnostics/sap-goods-receipt-diagnostics/
     cta_variant: diagnostic-review
     cta_heading: Related SAP process material
     cta_copy: Related personal-lab material covers SAP SD/MM diagnostics, document
@@ -4572,8 +4710,8 @@ entries:
     - /atlas/concepts/sap-stock-exists-not-promisable/
     - /atlas/concepts/store-receiving-sap-retail/
     - /atlas/diagnostics/sap-account-assignment-diagnostics/
+    - /atlas/diagnostics/sap-batch-determination-diagnostics/
     - /atlas/diagnostics/sap-consignment-procurement-diagnostics/
-    - /atlas/diagnostics/sap-goods-receipt-diagnostics/
     cta_variant: diagnostic-review
     cta_heading: Related SAP process material
     cta_copy: Related personal-lab material covers SAP SD/MM diagnostics, document
@@ -4641,8 +4779,8 @@ entries:
     - /atlas/concepts/sap-stock-exists-not-promisable/
     - /atlas/concepts/store-receiving-sap-retail/
     - /atlas/diagnostics/sap-account-assignment-diagnostics/
+    - /atlas/diagnostics/sap-batch-determination-diagnostics/
     - /atlas/diagnostics/sap-consignment-procurement-diagnostics/
-    - /atlas/diagnostics/sap-goods-receipt-diagnostics/
     cta_variant: diagnostic-review
     cta_heading: Related SAP process material
     cta_copy: Related personal-lab material covers SAP SD/MM diagnostics, document
@@ -5170,8 +5308,8 @@ entries:
     - /atlas/concepts/sap-stock-exists-not-promisable/
     - /atlas/concepts/store-receiving-sap-retail/
     - /atlas/diagnostics/sap-account-assignment-diagnostics/
+    - /atlas/diagnostics/sap-batch-determination-diagnostics/
     - /atlas/diagnostics/sap-consignment-procurement-diagnostics/
-    - /atlas/diagnostics/sap-goods-receipt-diagnostics/
     cta_variant: diagnostic-review
     cta_heading: Related SAP process material
     cta_copy: Related personal-lab material covers SAP SD/MM diagnostics, document

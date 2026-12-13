@@ -9,13 +9,15 @@ subdomain: Delivery and logistics execution
 concept_type: diagnostic guide
 sap_area: "SD / LE / WM delivery"
 business_process: Order to cash
-status: needs_verification
-verified: false
-last_reviewed: 2026-06-09
+status: reviewed
+verified: true
+last_reviewed: 2026-12-12
+last_modified_at: 2026-12-12
 author: Dzmitryi Kharlanau
-level: 1
-robots: noindex,follow
-sitemap: false
+review_method: agent_source_review
+level: 2
+robots: index,follow
+sitemap: true
 tags:
   - delivery
   - sap-sd
@@ -47,9 +49,9 @@ related:
   </header>
 
   <div class="note-body">
-    <h2>Start with the last completed step</h2>
+    <h2>Start the delivery problem at the last completed step</h2>
     <p>A sales order can have a confirmed quantity while the warehouse cannot pick it. A warehouse can also finish picking while goods issue is still open in SAP. These are different failures. Find the last completed business event before choosing a transaction or changing data.</p>
-    <p>This guide follows a normal stock sale in SAP S/4HANA: sales order and availability confirmation, outbound delivery, picking and packing where required, post goods issue (PGI), then delivery-related billing. In a typical valuated stock sale, PGI reduces inventory and records the inventory value change and cost of goods sold. Billing records revenue and customer receivables. Some processes, including configured EWM direct billing, allow billing before goods issue; check the actual process design rather than assuming that this sequence is universal.</p>
+    <p>This guide follows a normal stock sale in SAP S/4HANA: sales order and availability confirmation, outbound delivery, picking and packing where required, post goods issue (PGI), then delivery-related billing. In a typical valuated stock sale, PGI reduces inventory and records the inventory value change and cost of goods sold. In the cited conventional sell-from-stock example, releasing billing to accounting records revenue and customer receivables. Revenue-recognition timing can differ under event-based processes and accounting policy. Some processes, including configured EWM direct billing, allow billing before goods issue; check the actual process design rather than assuming that this sequence is universal.</p>
 
     <h2>Find the owner of the failed step</h2>
     <ol>
@@ -62,7 +64,7 @@ related:
 
     <h2>Read the correct warehouse evidence</h2>
     <ul>
-      <li><strong>Inventory Management without warehouse task processing:</strong> read delivery item quantities and status; check stock by plant, storage location and batch. In classic SAP GUI, VL03N and MMBE are useful display transactions. In supported cloud scenarios, the Pick Outbound Delivery app (F0868) shows picking progress.</li>
+      <li><strong>Inventory Management without warehouse task processing:</strong> read delivery item quantities and status; check stock by plant, storage location and batch. In classic SAP GUI, VL03N and MMBE are useful display transactions. In supported cloud scenarios, the Pick Outbound Delivery app (F0868) shows picking progress; SAP documents restrictions for items with batches and warehouse management, so verify applicability.</li>
       <li><strong>Classic WM / Stock Room Management:</strong> inspect the transfer order and its confirmation if the delivery uses that process. LT03 and LT12 are execution transactions, not read-only checks; use existing display evidence rather than creating or confirming a transfer order during diagnosis.</li>
       <li><strong>Extended Warehouse Management (EWM):</strong> inspect the outbound delivery order and the planned and confirmed warehouse tasks. A completed picking planning status means that tasks cover the required quantity, not that the physical picking has been confirmed. EWM reports goods issue and reversals to S/4HANA; inspect the confirmation path if the documents disagree.</li>
     </ul>
@@ -80,23 +82,18 @@ related:
     </ol>
     <p>Closure means that the physical shipment, delivery quantity and goods movement agree, the expected accounting evidence exists, and the next billing step is either available or has a separately explained status. For partial shipments, also check the remaining order quantity. Do not use a green status alone as proof.</p>
 
-    <h2>Try an offline SAP + AI experiment</h2>
-    <p>Hypothesis: an assistant can group delivery, warehouse and posting evidence into a more useful next-check recommendation than a fixed decision tree. No SAP API or system access is needed. Over 10 working days, prepare 40 synthetic or approved anonymized case snapshots: eight each for no delivery, incomplete picking, posting error, confirmation mismatch and completed PGI with a billing issue. Include stale snapshots and missing evidence across the groups. A consultant labels the correct next check and owner before testing.</p>
-    <p>Give both methods the same data: document and item aliases, warehouse model, quantity and unit, picking and PGI statuses with timestamps, material document presence, error text and billing status. The rule-based baseline follows the five steps above and returns “insufficient evidence” when the key field is missing. The assistant must return one next check, the supporting evidence identifiers, the owner and any missing evidence. Use a fixed prompt and a held-out set; do not tune on the test cases.</p>
-    <p>Measure correct next-check recommendations out of 40, false warehouse-shortage flags among cases without a confirmed shortage, unsupported recommendations and median analyst review time including correction. Proposed success criteria: at least the baseline accuracy, no increase in false shortage flags, at least 20% lower median review time and zero recommendations to post or repeat goods issue without evidence and approval. Stop the trial on any unsafe posting recommendation or exposure of sensitive data. Otherwise keep the rule-based method if the assistant does not meet the targets. The consultant decides the next action; the assistant has no SAP credentials, write-back, execution or approval rights. These are test targets, not measured results.</p>
-
     <h2>Sources and review boundary</h2>
     <ul>
       <li><a href="https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-sales-fundamental-business-processes/understanding-the-sell-from-stock-process_f487b5b8-429f-4f14-bacf-39d063789bad">SAP Learning: Understanding the Sell from Stock Process</a> — process sequence and accounting effects in a normal stock sale.</li>
-      <li><a href="https://help.sap.com/docs/PRODUCT_ID/c7894a248ca14f74aca67f97528e5ad7/5d1bbf53d25ab64ce10000000a174cb4.html">SAP Help: Shipping Points</a> — determination variants and delivery constraints.</li>
+      <li><a href="https://learning.sap.com/courses/applying-business-processes-in-management-accounting-and-profitability-analysis/describing-the-event-based-revenue-recognition-business-scenarios_c787fd5c-0f22-4439-9815-537920f1b4ff">SAP Learning: event-based revenue recognition</a> — an example where recognition timing differs.</li>
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/c7894a248ca14f74aca67f97528e5ad7/5d1bbf53d25ab64ce10000000a174cb4.html">SAP Help: Shipping Points</a> — determination variants and delivery constraints.</li>
       <li><a href="https://learning.sap.com/courses/discovering-extended-warehouse-management-with-sap-s-4hana/posting-the-goods-issue-for-a-sales-order_c0ec19d1-076a-4974-927d-67f6540aa719">SAP Learning: Posting the Goods Issue for a Sales Order</a> — route, shipping data and scheduling.</li>
       <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/9832125c23154a179bfa1784cdc9577a/3ecccb53ad377114e10000000a174cb4.html">SAP Help: Creation of Warehouse Tasks for Stock Removal</a> — planned picking quantities and planning status in EWM.</li>
-      <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/9832125c23154a179bfa1784cdc9577a%20/adc8cb53ad377114e10000000a174cb4.html">SAP Help: Processing of Outbound Deliveries</a> — EWM goods issue confirmations and the direct-billing exception.</li>
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/9832125c23154a179bfa1784cdc9577a/adc8cb53ad377114e10000000a174cb4.html">SAP Help: Processing of Outbound Deliveries</a> — EWM goods issue confirmations and the direct-billing exception.</li>
       <li><a href="https://help.sap.com/docs/sap_s4hana_on-premise/b2dee5e83e2446149294f9860a7c08f0/e15bbb536b13b44ce10000000a174cb4.html">SAP Help: Transfer Order</a> — the role of transfer orders in classic WM.</li>
-      <li><a href="https://help.sap.com/docs/PRODUCT_ID/aff0b3f5f46c42a2b2c0fabfc233bab2/a15a8a566641d95fe10000000a441470.html">SAP Help: Pick Outbound Delivery</a> — picking and goods issue in supported cloud scenarios.</li>
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/aff0b3f5f46c42a2b2c0fabfc233bab2/a15a8a566641d95fe10000000a441470.html">SAP Help: Pick Outbound Delivery</a> — picking and goods issue in supported cloud scenarios.</li>
     </ul>
-    <p>Public SAP sources were checked on 24 November 2026. The diagnostic sequence and experiment are proposed guidance; exact status behavior, configuration and recovery procedures require review in the relevant release. Author: Dzmitryi Kharlanau. New editorial and SAP functional review pending author approval. No system test or experiment result is claimed.</p>
-    <p class="disclaimer">This is not official SAP documentation and not a replacement for system-specific analysis.</p>
+    <p>Key SAP sources were checked on 12 December 2026. The diagnostic sequence is proposed guidance; exact status behavior, configuration and recovery procedures depend on the release and landscape. No SAP system was tested.</p>
   </div>
 
   <aside class="atlas-meta-panel atlas-record">

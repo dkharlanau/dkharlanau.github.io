@@ -9,13 +9,15 @@ subdomain: Planning and MRP
 concept_type: diagnostic guide
 sap_area: "MM / PP MRP"
 business_process: Material requirements planning
-status: needs_verification
-verified: false
-last_reviewed: 2026-06-09
+status: reviewed
+verified: true
+last_reviewed: 2026-12-12
+last_modified_at: 2026-12-12
 author: Dzmitryi Kharlanau
-level: 1
-robots: noindex,follow
-sitemap: false
+review_method: agent_source_review
+level: 2
+robots: index,follow
+sitemap: true
 tags:
   - mrp
   - sap-mm
@@ -41,89 +43,30 @@ related:
   <header class="note-header">
     <p class="eyebrow">Atlas Diagnostic</p>
     <h1>SAP MRP exception diagnostics</h1>
-    <p class="note-subtitle">A first-pass structure for finding why MRP produces exception messages, why planned orders or purchase requisitions are not created, or why a material appears overstocked or short.</p>
+    <p class="note-subtitle">Investigate an exception against the material, planning scope, supply and demand that produced it.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
   <div class="note-body">
-    <h2>Core idea</h2>
-    <p>MRP in SAP calculates material requirements based on demand, supply, lot size, and planning parameters. Exception messages indicate where the plan deviates from the target stock level or where action is required. When MRP produces unexpected results — no planned order, excessive order quantity, or incorrect timing — the issue is usually in the material master planning data, batch size, procurement type, or BOM/routing data. The diagnostic task is to map the exception message to the planning parameter that caused it.</p>
+    <h2>Read the planning problem in context</h2>
+    <p>An MRP exception highlights a planning situation that may need attention. Capture the complete message, the MRP element it belongs to, its dates and quantities, and the planning run or view in which it appeared. It is a prompt to investigate, not proof that the material master is wrong. SAP notes that exception messages are associated with individual planning elements and that only the most important may be retained when several apply. See <a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/af9ef57f504840d2b81be8667206d485/0798b6535fe6b74ce10000000a174cb4.html">SAP Help: Creation of Exception Messages</a>.</p>
 
-    <h2>Common symptoms</h2>
-    <ul>
-      <li>MRP exception message 07, 10, or 20: material is short, but no planned order or PR was created.</li>
-      <li>MRP exception message 01, 02, or 03: new planned order or PR created, but quantity or date seems wrong.</li>
-      <li>MRP exception message 25 or 30: excess stock or order start date in the past.</li>
-      <li>MRP list (MD05) shows no exceptions, but the material is clearly out of stock.</li>
-      <li>Planned order exists but cannot be converted to a production order or purchase requisition.</li>
-      <li>MRP run completes with errors for specific materials or plants.</li>
-      <li>Procurement proposal is created with a vendor or plant that is incorrect or blocked.</li>
-    </ul>
+    <h2>Why a shortage may not create a new proposal</h2>
+    <p>First inspect existing receipts and requirements in date order. In SAP's documented rescheduling check, MRP can suggest bringing a suitable existing firm receipt forward instead of creating a new proposal. The eligible receipts, horizon and tolerances depend on configuration. Exception 10 is one example of a bring-forward proposal in that documented process; check the actual message and release rather than treating a number as a universal diagnosis. See <a href="https://help.sap.com/docs/SUPPORT_CONTENT/mrp/3138697863.html">SAP's rescheduling explanation</a>.</p>
+    <p>For example, suppose demand for 40 units is due on June 10 and a firmed receipt of 40 is due June 14. If the applicable rescheduling check includes that receipt, the plan may request an earlier date rather than create another order. The planner must confirm whether the supplier or production team can actually bring it forward. This is an illustrative scenario, not a recorded case.</p>
 
-    <h2>Likely causes</h2>
-    <ul>
-      <li><strong>MRP type misconfiguration:</strong> the material has MRP type ND (no planning), PD (MRP), or VB (manual reorder point) that does not match the business process.</li>
-      <li><strong>Lot size setting:</strong> lot size EX (lot-for-lot), FX (fixed lot size), or WB (weekly lot size) produces quantities that do not match demand patterns.</li>
-      <li><strong>Procurement type mismatch:</strong> procurement type E (in-house production) vs. F (external procurement) determines whether MRP creates a planned order or a purchase requisition.</li>
-      <li><strong>BOM or routing issue:</strong> for in-house production, missing or incorrect BOM/routing stops planned order creation or causes quantity errors.</li>
-      <li><strong>Planning time fence:</strong> the requirement date falls within the planning time fence, so MRP does not create a proposal.</li>
-      <li><strong>Batch input or selection issue:</strong> the MRP run was executed with a variant that excluded the material or plant.</li>
-      <li><strong>Special procurement type:</strong> consignment, subcontracting, or pipeline material requires a special procurement type that is missing or incorrect.</li>
-    </ul>
-
-    <h2>Where to check in SAP</h2>
-    <ul>
-      <li><strong>MD04 / MD05 / MD06 / MD07</strong> — MRP list and stock/requirements list; check exception messages and planning results.</li>
-      <li><strong>MD61 / MD62 / MD63</strong> — planned independent requirements; verify demand inputs to MRP.</li>
-      <li><strong>MD02 / MD03</strong> — single-item MRP run; execute interactively to see live error messages.</li>
-      <li><strong>MM03</strong> — material master, MRP views (1, 2, 3, 4); check MRP type, lot size, procurement type, planning time fence, safety stock.</li>
-      <li><strong>CS03</strong> — BOM display; verify component assignment and quantities for in-house production.</li>
-      <li><strong>CA03</strong> — routing display; verify operation sequences and work centers.</li>
-      <li><strong>ME53N</strong> — purchase requisition details if MRP created a PR.</li>
-      <li><strong>MD14 / MD15</strong> — planned order details; check conversion status and error messages.</li>
-    </ul>
-
-    <h2>Key tables / transactions / objects</h2>
-    <ul>
-      <li><strong>MARC</strong> — plant-specific material data (MRP type, lot size, procurement type, special procurement).</li>
-      <li><strong>MDKP / MDVM / MDVL</strong> — MRP header and item data for planned orders and purchase requisitions.</li>
-      <li><strong>RESB</strong> — reservation/dependent requirements from BOM explosion.</li>
-      <li><strong>PLAF</strong> — planned orders.</li>
-      <li><strong>EBAN</strong> — purchase requisitions created by MRP.</li>
-      <li><strong>T438A / T438B</strong> — MRP exception message definitions and groupings.</li>
-      <li><strong>STKO / STPO</strong> — BOM header and items.</li>
-    </ul>
-
-    <h2>Diagnostic workflow</h2>
+    <h2>Investigation actions</h2>
     <ol>
-      <li>Identify the material, plant, and MRP area from the exception message or user report.</li>
-      <li>Check MD04/MD05 for the exception message text and the supply/demand situation.</li>
-      <li>Verify the material master MRP views in MM03: MRP type, lot size, procurement type, safety stock, reorder point.</li>
-      <li>If the material is in-house produced, check CS03 for BOM validity and CA03 for routing validity.</li>
-      <li>Check if the requirement date falls within the planning time fence (MRP view 3).</li>
-      <li>Run MD02 for the single material to capture any live error messages during planning.</li>
-      <li>Check MD14/ME53N for existing planned orders or PRs that may be blocking new proposals.</li>
-      <li>Verify the MRP run variant and selection criteria if the issue affects multiple materials.</li>
+      <li><strong>Set the scope.</strong> Record material, plant, MRP area, planning date, message, element number and expected result. Check whether the screen is the current stock/requirements view or a saved planning result. Availability of MRP lists depends on the planning method and settings; <a href="https://learning.sap.com/courses/consumption-based-planning-and-forecasting-in-sap-cloud-erp/planning-selected-materials-interactively">SAP's MRP Live lesson</a> describes use of the current view.</li>
+      <li><strong>Reconcile the timeline.</strong> Compare opening stock, relevant requirements and existing receipts by date and quantity. Identify firmed elements, filters and the specific planning scope. If the requirement is absent, trace its originating document and planning relevance before adjusting material settings.</li>
+      <li><strong>Examine the planning inputs.</strong> Review the relevant MRP type, lot-sizing procedure, procurement and special procurement settings, lead times and planning time fence. Establish the applicable planning procedure and firming settings before concluding that a time fence prevented a proposal. For manufactured items, investigate BOM validity when component requirements are missing; do not assume a missing routing always prevents a planned order.</li>
+      <li><strong>Check the proposal type and selection.</strong> External procurement does not necessarily mean an immediate purchase requisition. In applicable classic planning, creation indicators can request planned orders, requisitions, or requisitions within the opening period. Check the run settings and any applicable planning controls alongside the material data. <a href="https://help.sap.com/docs/SAP_ERP_SPV/66326f67e0e1416d83c0fdfa4060189d/4098b6535fe6b74ce10000000a174cb4.html?locale=en-US&amp;state=PRODUCTION&amp;version=6.18.22">SAP's creation-indicator documentation</a> gives the options.</li>
+      <li><strong>Inspect the run evidence.</strong> When multiple materials are affected, compare the selected plant, MRP area, run type, job log and any processing errors. If a new planning run is needed for diagnosis, coordinate it with the planner: a productive run can change proposals. Preserve the original evidence first.</li>
     </ol>
 
-    <h2>Typical fixes or next actions</h2>
-    <ul>
-      <li>Change the MRP type from ND to PD or VB if the material should be planned.</li>
-      <li>Adjust the lot size or rounding value to better match demand and supply constraints.</li>
-      <li>Correct the procurement type (E vs. F) or special procurement type in the material master.</li>
-      <li>Update or create the BOM and routing for in-house production materials.</li>
-      <li>Reduce the planning time fence if urgent requirements are being excluded.</li>
-      <li>Convert planned orders to production orders (CO40) or purchase requisitions (ME59N) as appropriate.</li>
-      <li>Escalate to the planning or production team if the issue is demand forecast accuracy or capacity constraints.</li>
-    </ul>
-
-    <h2>Support takeaway</h2>
-    <p>MRP exceptions are planning parameter issues, not system bugs. A useful ticket should include: material number, plant, MRP area, exception message number, expected versus actual planning result, and confirmation that the material master MRP views are maintained.</p>
-
-    <h2>Boundaries and non-goals</h2>
-    <p>This page is a diagnostic frame, not an MRP configuration guide. It does not cover capacity planning, S&OP, IBP integration, or detailed BOM/routing design. It does not replace SAP's MRP documentation.</p>
-
-    <p class="disclaimer">This is not official SAP documentation and not a replacement for system-specific analysis.</p>
+    <h2>From proposal to procurement</h2>
+    <p>A planned order and a purchase requisition are different planning documents. For external procurement, a planned order can be converted to a requisition; Purchasing can then create a purchase order from the requisition. Conversion and approval depend on the process and system setup. ME59N concerns automatic purchase-order creation from requisitions, not conversion of a planned order into a requisition. See <a href="https://help.sap.com/docs/SAP_ERP/85d3fce10e264972a0155c8b46ecf93b/76bbb853dcfcb44ce10000000a174cb4.html">SAP's planned-order conversion guidance</a> and <a href="https://help.sap.com/docs/SUPPORT_CONTENT/spmm/3362167730.html">ME59N troubleshooting</a>.</p>
+    <p>Useful evidence includes the message text, date and element; a dated stock/requirements snapshot; planning-run parameters and log; relevant material settings; and the expected business outcome. Coordinate changes to planning settings, dates or orders with the responsible planner and purchasing or production team. See also <a href="/atlas/diagnostics/sap-purchase-requisition-diagnostics/">purchase requisition diagnostics</a> and <a href="/atlas/diagnostics/sap-reservation-diagnostics/">reservation diagnostics</a>.</p>
   </div>
 
   <aside class="atlas-meta-panel atlas-record">

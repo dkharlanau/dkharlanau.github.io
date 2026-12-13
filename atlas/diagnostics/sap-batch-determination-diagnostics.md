@@ -9,14 +9,15 @@ subdomain: Inventory and batch management
 concept_type: diagnostic guide
 sap_area: "MM / SD / WM batch management"
 business_process: Inventory management
-status: needs_verification
-verified: false
-last_modified_at: 2026-09-24
-last_reviewed: 2026-09-24
+status: reviewed
+verified: true
+last_modified_at: 2026-12-12
+last_reviewed: 2026-12-12
 author: Dzmitryi Kharlanau
-level: 1
-robots: noindex,follow
-sitemap: false
+review_method: agent_source_review
+level: 2
+robots: index,follow
+sitemap: true
 tags:
   - batch-management
   - sap-mm
@@ -48,7 +49,7 @@ related:
   </header>
 
   <div class="note-body">
-    <p>“No batch found” sounds like a stock problem, but stock is only one stage of batch determination. SAP first has to find the relevant search strategy for the business transaction. That strategy defines how batches are selected, how the result is sorted, and, where batch split is allowed, how quantities are proposed.</p>
+    <p>“No batch found” sounds like a stock problem, but stock is only one stage of batch determination. In SAP’s documented strategy-based flow, the system first finds a search procedure and strategy for the business transaction. That strategy supplies selection, sorting and quantity-proposal settings; individual applications can obtain selection criteria from other sources.</p>
 
     <p>A useful diagnosis therefore follows the same order as the determination process. Start from the exact document and step that requested a batch. Then ask whether SAP found the intended strategy, whether the expected batch satisfied its selection criteria, whether usable quantity remained available, and whether the sort and quantity rules produced the expected result.</p>
 
@@ -56,7 +57,7 @@ related:
       <strong>Working rule:</strong> do not start by changing classification or creating a broader strategy. First identify the strategy SAP actually used and the first stage where the expected batch dropped out.
     </aside>
 
-    <h2>The process has five different decisions</h2>
+    <h2>Five decisions in the batch-selection problem</h2>
     <ol>
       <li><strong>Trigger and search procedure.</strong> The business transaction must call batch determination with a search procedure that is relevant for that context.</li>
       <li><strong>Search strategy.</strong> SAP evaluates the strategy types in the procedure and adopts the first valid search strategy.</li>
@@ -65,7 +66,7 @@ related:
       <li><strong>Quantity proposal.</strong> If the process allows several batches, quantity-proposal and batch-split rules determine how the required quantity is distributed.</li>
     </ol>
 
-    <p>SAP documents this sequence explicitly for current S/4HANA batch determination. It is useful because each symptom points to a different layer. A missing strategy is not repaired by changing batch characteristics; a correct candidate list in the wrong order is not a stock problem.</p>
+    <p>SAP documents this sequence for its strategy-based batch-determination flow. Application-specific processing can differ: for example, in production and process orders selection criteria can come from other sources while the strategy still supplies other batch-determination rules. It is useful because each symptom points to a different layer. A missing strategy is not repaired by changing batch characteristics; a correct candidate list in the wrong order is not a stock problem.</p>
 
     <h2>Start from the application that requested the batch</h2>
     <p>Batch determination is used in several logistics processes, but the trigger is not universal. Inventory Management can determine batches for goods issues, stock transfers, and transfer postings. Production can determine component batches. Sales and Distribution can determine batches during sales processing or delivery processing. Classic Warehouse Management can also perform its own batch determination.</p>
@@ -82,7 +83,7 @@ related:
     <p>Where an online determination screen is available, strategy information is especially valuable: it shows which strategy matched and the values behind that match. A working comparison case can quickly reveal whether the difference is a plant, customer, movement, document context, or another key field.</p>
 
     <h2>If the strategy is correct, follow candidate selection</h2>
-    <p>The selection class tells SAP which batch characteristics matter for this search. The expected batch must have values compatible with those criteria. A characteristic can exist on the batch and still be irrelevant if it is not part of the selection logic used by the strategy.</p>
+    <p>In the documented strategy-based flow, the selection class identifies the batch characteristics used for that search. The expected batch must have values compatible with those criteria. A characteristic can exist on the batch and still be irrelevant if it is not part of the selection logic used by the strategy.</p>
 
     <p>Shelf life is a good example. An expiration date does not automatically mean that every expired or near-expiry batch is always excluded by one global rule. Current SAP batch determination supports dynamic remaining-shelf-life criteria through standard characteristics, and expiration-related values can also participate in batch classification and sorting. The result therefore depends on the configured selection and check logic for the process.</p>
 
@@ -103,6 +104,10 @@ related:
 
     <p>When the selected batch numbers look right but quantities do not, stop changing selection criteria. Inspect the quantity proposal, allowed split behaviour, the available quantity of each candidate, and the application-specific document rules.</p>
 
+    <h2>Illustrative case: stock exists but a batch is absent</h2>
+    <p>Assume a delivery needs 10 units and batch B1 shows stock in the relevant plant, but automatic determination proposes B2. This is a synthetic example. First confirm where determination runs and the exact document, quantity, date and strategy used. Compare B1's relevant characteristic values and availability with the selection criteria and the batch that was proposed. If B1 survives selection and availability but appears later than expected, inspect the applicable sort rule; if it is not selected at all, sorting cannot explain its absence.</p>
+    <p>Do not change classification, availability reservations or the strategy merely to make the example pass. The stock, quality and process owners decide which evidence and correction are appropriate for the actual system.</p>
+
     <h2>A practical incident path</h2>
     <ol>
       <li><strong>Capture the exact business step.</strong> Record the document, item, material, plant/storage context, required quantity, and expected batch behaviour.</li>
@@ -116,9 +121,12 @@ related:
 
     <p>This sequence also makes support notes more useful. Instead of “batch determination is wrong,” the ticket can state something testable: the expected search strategy was not found, batch X failed selection characteristic Y, batch X was selected but unavailable, or the candidate list was correct and the sort sequence produced the disputed order.</p>
 
+    <p>If the question is a count difference rather than batch selection, use <a href="/atlas/diagnostics/sap-physical-inventory-diagnostics/">physical inventory diagnostics</a>.</p>
+
     <h2>Source references</h2>
     <ul>
       <li>SAP S/4HANA 2025 FPS01 — <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/49d0972a760b4646918ce9fddb034d64/0dfeb753128eb44ce10000000a174cb4.html">Batch Determination</a>.</li>
+      <li>SAP Help — <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/4eb099dbc8a6435c9b36a854a7e05522/34feb753128eb44ce10000000a174cb4.html">Batch Determination for Process and Production Orders</a> — application-specific sources of selection criteria.</li>
       <li>SAP S/4HANA 2025 FPS01 — <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/4eb099dbc8a6435c9b36a854a7e05522/16feb753128eb44ce10000000a174cb4.html">Definition of a Batch Search Strategy</a>.</li>
       <li>SAP S/4HANA 2025 FPS01 — <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/4eb099dbc8a6435c9b36a854a7e05522/9d6c49f60a1840959a70a852f5db168f.html">Definition of a Batch Sort Sequence</a>.</li>
       <li>SAP S/4HANA 2025 FPS01 — <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/91b21005dded4984bcccf4a69ae1300c/fc62bd534f22b44ce10000000a174cb4.html">Stocks in the Material Master Record</a>.</li>

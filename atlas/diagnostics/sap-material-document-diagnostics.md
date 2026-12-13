@@ -21,6 +21,9 @@ tags:
   - diagnostics
   - inventory-management
 related:
+  - /atlas/diagnostics/sap-batch-determination-diagnostics/
+  - /atlas/diagnostics/sap-delivery-processing-diagnostics/
+  - /atlas/diagnostics/sap-inventory-posting-diagnostics/
   - /atlas/diagnostics/sap-movement-types-diagnostics/
   - /atlas/diagnostics/sap-goods-receipt-diagnostics/
   - /atlas/diagnostics/sap-stock-transfer-diagnostics/
@@ -72,6 +75,10 @@ last_modified_at: 2026-12-03
       <li><strong>Read the surrounding document chain.</strong> PO history, delivery, reservation, production order, physical inventory, quality, or other reference may explain why reversal or follow-on processing behaves as it does.</li>
       <li><strong>Choose correction only after the chain is understood.</strong> Reversal, return, transfer, or another approved correction must preserve the real business history.</li>
     </ol>
+
+    <p>For the surrounding process, see <a href="/atlas/diagnostics/sap-inventory-posting-diagnostics/">inventory posting failures</a>, <a href="/atlas/diagnostics/sap-physical-inventory-diagnostics/">physical inventory differences</a>, or <a href="/atlas/diagnostics/sap-reservation-diagnostics/">reservation diagnostics</a>.</p>
+
+    <p>For an outbound shipment, trace <a href="/atlas/diagnostics/sap-delivery-processing-diagnostics/">delivery processing and goods issue</a>; if batch selection is the first failure, use <a href="/atlas/diagnostics/sap-batch-determination-diagnostics/">batch determination diagnostics</a>.</p>
 
     <h2>“Missing document” needs proof</h2>
     <p>Users sometimes remember clicking Post when the transaction actually returned an error, warning, timeout, or lost session. Before assuming database or update failure, check whether stock, PO history, or the reference document changed and whether a success message or document number was recorded.</p>

@@ -1335,6 +1335,13 @@
           "url_path": "/atlas/diagnostics/sap-account-assignment-diagnostics/"
         },
         {
+          "title": "SAP Batch Determination Diagnostics",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-batch-determination-diagnostics/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-batch-determination-diagnostics/"
+        },
+        {
           "title": "SAP Consignment Procurement Diagnostics",
           "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-consignment-procurement-diagnostics/",
           "content_type": "atlas",
@@ -1342,11 +1349,25 @@
           "url_path": "/atlas/diagnostics/sap-consignment-procurement-diagnostics/"
         },
         {
+          "title": "SAP Delivery Processing Diagnostics",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-delivery-processing-diagnostics/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-delivery-processing-diagnostics/"
+        },
+        {
           "title": "SAP Goods Receipt Diagnostics",
           "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-goods-receipt-diagnostics/",
           "content_type": "atlas",
           "verification_status": "reviewed",
           "url_path": "/atlas/diagnostics/sap-goods-receipt-diagnostics/"
+        },
+        {
+          "title": "SAP Inventory Posting Diagnostics",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-inventory-posting-diagnostics/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-inventory-posting-diagnostics/"
         },
         {
           "title": "SAP Invoice Verification Diagnostics",
@@ -1370,11 +1391,32 @@
           "url_path": "/atlas/diagnostics/sap-movement-types-diagnostics/"
         },
         {
+          "title": "SAP MRP Exception Diagnostics",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-mrp-exception-diagnostics/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-mrp-exception-diagnostics/"
+        },
+        {
+          "title": "SAP Physical Inventory Diagnostics",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-physical-inventory-diagnostics/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-physical-inventory-diagnostics/"
+        },
+        {
           "title": "SAP Release Strategy Diagnostics",
           "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-release-strategy-diagnostics/",
           "content_type": "atlas",
           "verification_status": "reviewed",
           "url_path": "/atlas/diagnostics/sap-release-strategy-diagnostics/"
+        },
+        {
+          "title": "SAP Reservation Diagnostics",
+          "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-reservation-diagnostics/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/diagnostics/sap-reservation-diagnostics/"
         },
         {
           "title": "SAP RFQ and Quota Arrangement Diagnostics",

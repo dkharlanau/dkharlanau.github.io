@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/rag/related.json",
   "description": "Static related-content graph for reviewed, verified, indexable Atlas pages. Generated from frontmatter 'related' fields for agent navigation and controlled RAG ingestion.",
   "eligibility_policy": "source and target are verified, reviewed, indexable, and sitemap-enabled",
-  "count": 360,
+  "count": 390,
   "broken_link_count": 0,
   "edges": [
     {
@@ -1763,6 +1763,26 @@
         "sap-ibp",
         "aatp"
       ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-mrp-exception-diagnostics/",
+      "target_title": "SAP MRP Exception Diagnostics",
+      "target_file": "atlas/diagnostics/sap-mrp-exception-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/automation/sap-planning-exception-automation/",
+      "source_title": "SAP Planning Exception Automation — Recommendations, Controls, and Human Commitment",
+      "source_section": "automation",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "planning",
+        "exception-management",
+        "automation",
+        "human-in-the-loop",
+        "sap-ibp",
+        "aatp"
+      ],
       "target_url": "https://dkharlanau.github.io/atlas/concepts/sap-atp-is-not-inventory/",
       "target_title": "SAP ATP Is Not Inventory",
       "target_file": "atlas/concepts/sap-atp-is-not-inventory.md",
@@ -2811,6 +2831,86 @@
       "valid": true
     },
     {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-batch-determination-diagnostics/",
+      "source_title": "SAP Batch Determination Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "batch-management",
+        "sap-mm",
+        "sap-sd",
+        "sap-wm",
+        "diagnostics",
+        "inventory"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-movement-types-diagnostics/",
+      "target_title": "SAP Movement Types Diagnostics",
+      "target_file": "atlas/diagnostics/sap-movement-types-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-batch-determination-diagnostics/",
+      "source_title": "SAP Batch Determination Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "batch-management",
+        "sap-mm",
+        "sap-sd",
+        "sap-wm",
+        "diagnostics",
+        "inventory"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-stock-transfer-diagnostics/",
+      "target_title": "SAP Stock Transfer Diagnostics",
+      "target_file": "atlas/diagnostics/sap-stock-transfer-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-batch-determination-diagnostics/",
+      "source_title": "SAP Batch Determination Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "batch-management",
+        "sap-mm",
+        "sap-sd",
+        "sap-wm",
+        "diagnostics",
+        "inventory"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-material-document-diagnostics/",
+      "target_title": "SAP Material Document Diagnostics",
+      "target_file": "atlas/diagnostics/sap-material-document-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-batch-determination-diagnostics/",
+      "source_title": "SAP Batch Determination Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "batch-management",
+        "sap-mm",
+        "sap-sd",
+        "sap-wm",
+        "diagnostics",
+        "inventory"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-physical-inventory-diagnostics/",
+      "target_title": "SAP Physical Inventory Diagnostics",
+      "target_file": "atlas/diagnostics/sap-physical-inventory-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
       "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/",
       "source_title": "SAP Cloud Integration shows Completed. Where is the document?",
       "source_section": "diagnostics",
@@ -3331,6 +3431,46 @@
       "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-supplier-master-diagnostics/",
       "target_title": "SAP Supplier Master Diagnostics",
       "target_file": "atlas/diagnostics/sap-supplier-master-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-delivery-processing-diagnostics/",
+      "source_title": "SAP Delivery Processing Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "delivery",
+        "sap-sd",
+        "sap-le",
+        "sap-wm",
+        "diagnostics",
+        "order-to-cash"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-movement-types-diagnostics/",
+      "target_title": "SAP Movement Types Diagnostics",
+      "target_file": "atlas/diagnostics/sap-movement-types-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-delivery-processing-diagnostics/",
+      "source_title": "SAP Delivery Processing Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "delivery",
+        "sap-sd",
+        "sap-le",
+        "sap-wm",
+        "diagnostics",
+        "order-to-cash"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-batch-determination-diagnostics/",
+      "target_title": "SAP Batch Determination Diagnostics",
+      "target_file": "atlas/diagnostics/sap-batch-determination-diagnostics.md",
       "relation_source": "frontmatter",
       "valid": true
     },
@@ -4011,6 +4151,96 @@
       "valid": true
     },
     {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-inventory-posting-diagnostics/",
+      "source_title": "SAP Inventory Posting Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "sap-mm",
+        "inventory-management",
+        "diagnostics",
+        "postings"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-movement-types-diagnostics/",
+      "target_title": "SAP Movement Types Diagnostics",
+      "target_file": "atlas/diagnostics/sap-movement-types-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-inventory-posting-diagnostics/",
+      "source_title": "SAP Inventory Posting Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "sap-mm",
+        "inventory-management",
+        "diagnostics",
+        "postings"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-material-document-diagnostics/",
+      "target_title": "SAP Material Document Diagnostics",
+      "target_file": "atlas/diagnostics/sap-material-document-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-inventory-posting-diagnostics/",
+      "source_title": "SAP Inventory Posting Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "sap-mm",
+        "inventory-management",
+        "diagnostics",
+        "postings"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-goods-receipt-diagnostics/",
+      "target_title": "SAP Goods Receipt Diagnostics",
+      "target_file": "atlas/diagnostics/sap-goods-receipt-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-inventory-posting-diagnostics/",
+      "source_title": "SAP Inventory Posting Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "sap-mm",
+        "inventory-management",
+        "diagnostics",
+        "postings"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-stock-transfer-diagnostics/",
+      "target_title": "SAP Stock Transfer Diagnostics",
+      "target_file": "atlas/diagnostics/sap-stock-transfer-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-inventory-posting-diagnostics/",
+      "source_title": "SAP Inventory Posting Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "sap-mm",
+        "inventory-management",
+        "diagnostics",
+        "postings"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-physical-inventory-diagnostics/",
+      "target_title": "SAP Physical Inventory Diagnostics",
+      "target_file": "atlas/diagnostics/sap-physical-inventory-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
       "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-invoice-verification-diagnostics/",
       "source_title": "SAP Invoice Verification Diagnostics",
       "source_section": "diagnostics",
@@ -4389,6 +4619,60 @@
         "diagnostics",
         "inventory-management"
       ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-batch-determination-diagnostics/",
+      "target_title": "SAP Batch Determination Diagnostics",
+      "target_file": "atlas/diagnostics/sap-batch-determination-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-material-document-diagnostics/",
+      "source_title": "SAP Material Document Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "procure-to-pay",
+        "sap-mm",
+        "diagnostics",
+        "inventory-management"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-delivery-processing-diagnostics/",
+      "target_title": "SAP Delivery Processing Diagnostics",
+      "target_file": "atlas/diagnostics/sap-delivery-processing-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-material-document-diagnostics/",
+      "source_title": "SAP Material Document Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "procure-to-pay",
+        "sap-mm",
+        "diagnostics",
+        "inventory-management"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-inventory-posting-diagnostics/",
+      "target_title": "SAP Inventory Posting Diagnostics",
+      "target_file": "atlas/diagnostics/sap-inventory-posting-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-material-document-diagnostics/",
+      "source_title": "SAP Material Document Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "procure-to-pay",
+        "sap-mm",
+        "diagnostics",
+        "inventory-management"
+      ],
       "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-movement-types-diagnostics/",
       "target_title": "SAP Movement Types Diagnostics",
       "target_file": "atlas/diagnostics/sap-movement-types-diagnostics.md",
@@ -4428,6 +4712,42 @@
       "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-stock-transfer-diagnostics/",
       "target_title": "SAP Stock Transfer Diagnostics",
       "target_file": "atlas/diagnostics/sap-stock-transfer-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-material-document-diagnostics/",
+      "source_title": "SAP Material Document Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "procure-to-pay",
+        "sap-mm",
+        "diagnostics",
+        "inventory-management"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-physical-inventory-diagnostics/",
+      "target_title": "SAP Physical Inventory Diagnostics",
+      "target_file": "atlas/diagnostics/sap-physical-inventory-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-material-document-diagnostics/",
+      "source_title": "SAP Material Document Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "procure-to-pay",
+        "sap-mm",
+        "diagnostics",
+        "inventory-management"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-reservation-diagnostics/",
+      "target_title": "SAP Reservation Diagnostics",
+      "target_file": "atlas/diagnostics/sap-reservation-diagnostics.md",
       "relation_source": "frontmatter",
       "valid": true
     },
@@ -4588,6 +4908,100 @@
         "sap-mm",
         "diagnostics",
         "inventory-management"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-stock-transfer-diagnostics/",
+      "target_title": "SAP Stock Transfer Diagnostics",
+      "target_file": "atlas/diagnostics/sap-stock-transfer-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-movement-types-diagnostics/",
+      "source_title": "SAP Movement Types Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "procure-to-pay",
+        "sap-mm",
+        "diagnostics",
+        "inventory-management"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-reservation-diagnostics/",
+      "target_title": "SAP Reservation Diagnostics",
+      "target_file": "atlas/diagnostics/sap-reservation-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-mrp-exception-diagnostics/",
+      "source_title": "SAP MRP Exception Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "mrp",
+        "sap-mm",
+        "sap-pp",
+        "planning",
+        "diagnostics"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-purchase-requisition-diagnostics/",
+      "target_title": "SAP Purchase Requisition Diagnostics",
+      "target_file": "atlas/diagnostics/sap-purchase-requisition-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-mrp-exception-diagnostics/",
+      "source_title": "SAP MRP Exception Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "mrp",
+        "sap-mm",
+        "sap-pp",
+        "planning",
+        "diagnostics"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-purchase-order-creation-diagnostics/",
+      "target_title": "SAP Purchase Order Creation Diagnostics",
+      "target_file": "atlas/diagnostics/sap-purchase-order-creation-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-mrp-exception-diagnostics/",
+      "source_title": "SAP MRP Exception Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "mrp",
+        "sap-mm",
+        "sap-pp",
+        "planning",
+        "diagnostics"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-reservation-diagnostics/",
+      "target_title": "SAP Reservation Diagnostics",
+      "target_file": "atlas/diagnostics/sap-reservation-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-mrp-exception-diagnostics/",
+      "source_title": "SAP MRP Exception Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "mrp",
+        "sap-mm",
+        "sap-pp",
+        "planning",
+        "diagnostics"
       ],
       "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-stock-transfer-diagnostics/",
       "target_title": "SAP Stock Transfer Diagnostics",
@@ -4930,6 +5344,60 @@
       "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-inbound-processing-diagnostics/",
       "target_title": "SAP Inbound Processing Diagnostics",
       "target_file": "atlas/diagnostics/sap-inbound-processing-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-physical-inventory-diagnostics/",
+      "source_title": "SAP Physical Inventory Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "procure-to-pay",
+        "sap-mm",
+        "diagnostics",
+        "inventory-management"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-material-document-diagnostics/",
+      "target_title": "SAP Material Document Diagnostics",
+      "target_file": "atlas/diagnostics/sap-material-document-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-physical-inventory-diagnostics/",
+      "source_title": "SAP Physical Inventory Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "procure-to-pay",
+        "sap-mm",
+        "diagnostics",
+        "inventory-management"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-movement-types-diagnostics/",
+      "target_title": "SAP Movement Types Diagnostics",
+      "target_file": "atlas/diagnostics/sap-movement-types-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-physical-inventory-diagnostics/",
+      "source_title": "SAP Physical Inventory Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "procure-to-pay",
+        "sap-mm",
+        "diagnostics",
+        "inventory-management"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-goods-receipt-diagnostics/",
+      "target_title": "SAP Goods Receipt Diagnostics",
+      "target_file": "atlas/diagnostics/sap-goods-receipt-diagnostics.md",
       "relation_source": "frontmatter",
       "valid": true
     },
@@ -5308,6 +5776,78 @@
       "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-purchase-requisition-diagnostics/",
       "target_title": "SAP Purchase Requisition Diagnostics",
       "target_file": "atlas/diagnostics/sap-purchase-requisition-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-reservation-diagnostics/",
+      "source_title": "SAP Reservation Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "procure-to-pay",
+        "sap-mm",
+        "diagnostics",
+        "inventory-management"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-mrp-exception-diagnostics/",
+      "target_title": "SAP MRP Exception Diagnostics",
+      "target_file": "atlas/diagnostics/sap-mrp-exception-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-reservation-diagnostics/",
+      "source_title": "SAP Reservation Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "procure-to-pay",
+        "sap-mm",
+        "diagnostics",
+        "inventory-management"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-material-document-diagnostics/",
+      "target_title": "SAP Material Document Diagnostics",
+      "target_file": "atlas/diagnostics/sap-material-document-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-reservation-diagnostics/",
+      "source_title": "SAP Reservation Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "procure-to-pay",
+        "sap-mm",
+        "diagnostics",
+        "inventory-management"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-movement-types-diagnostics/",
+      "target_title": "SAP Movement Types Diagnostics",
+      "target_file": "atlas/diagnostics/sap-movement-types-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-reservation-diagnostics/",
+      "source_title": "SAP Reservation Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "procure-to-pay",
+        "sap-mm",
+        "diagnostics",
+        "inventory-management"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-goods-receipt-diagnostics/",
+      "target_title": "SAP Goods Receipt Diagnostics",
+      "target_file": "atlas/diagnostics/sap-goods-receipt-diagnostics.md",
       "relation_source": "frontmatter",
       "valid": true
     },
@@ -5693,6 +6233,24 @@
       "target_url": "https://dkharlanau.github.io/atlas/concepts/sap-stock-exists-not-promisable/",
       "target_title": "SAP Stock Exists but Is Not Promisable",
       "target_file": "atlas/concepts/sap-stock-exists-not-promisable.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-stock-transfer-diagnostics/",
+      "source_title": "SAP Stock Transfer Diagnostics",
+      "source_section": "diagnostics",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "procure-to-pay",
+        "sap-mm",
+        "diagnostics",
+        "inventory-management"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-mrp-exception-diagnostics/",
+      "target_title": "SAP MRP Exception Diagnostics",
+      "target_file": "atlas/diagnostics/sap-mrp-exception-diagnostics.md",
       "relation_source": "frontmatter",
       "valid": true
     },

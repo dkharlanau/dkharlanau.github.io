@@ -3,9 +3,9 @@
   "schema_version": "1.0",
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
-    "enabled": 233,
+    "enabled": 239,
     "excluded": 152,
-    "deferred": 656
+    "deferred": 650
   },
   "entries": [
     {
@@ -1440,13 +1440,13 @@
       "source_file": "atlas/diagnostics/sap-batch-determination-diagnostics.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-batch-determination-diagnostics/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
       "title": "SAP Batch Determination Diagnostics",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "expert_domain": "sap-process-operations",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/diagnostics/sap-billing-block-analysis.md",
@@ -1644,13 +1644,13 @@
       "source_file": "atlas/diagnostics/sap-delivery-processing-diagnostics.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-delivery-processing-diagnostics/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
       "title": "SAP Delivery Processing Diagnostics",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "expert_domain": "sap-process-operations",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/diagnostics/sap-edi-procurement-diagnostics.md",
@@ -1800,13 +1800,13 @@
       "source_file": "atlas/diagnostics/sap-inventory-posting-diagnostics.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-inventory-posting-diagnostics/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
       "title": "SAP Inventory Posting Diagnostics",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "expert_domain": "sap-process-operations",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/diagnostics/sap-invoice-split-analysis.md",
@@ -1968,13 +1968,13 @@
       "source_file": "atlas/diagnostics/sap-mrp-exception-diagnostics.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-mrp-exception-diagnostics/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
       "title": "SAP MRP Exception Diagnostics",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "expert_domain": "sap-process-operations",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/diagnostics/sap-number-range-diagnostics.md",
@@ -2052,13 +2052,13 @@
       "source_file": "atlas/diagnostics/sap-physical-inventory-diagnostics.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-physical-inventory-diagnostics/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
       "title": "SAP Physical Inventory Diagnostics",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "expert_domain": "sap-process-operations",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/diagnostics/sap-plant-maintenance-order-diagnostics.md",
@@ -2196,13 +2196,13 @@
       "source_file": "atlas/diagnostics/sap-reservation-diagnostics.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-reservation-diagnostics/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
       "title": "SAP Reservation Diagnostics",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "expert_domain": "sap-process-operations",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/diagnostics/sap-rest-api-diagnostics.md",

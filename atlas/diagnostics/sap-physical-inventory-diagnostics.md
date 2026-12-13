@@ -9,9 +9,12 @@ subdomain: Inventory management
 concept_type: diagnostic guide
 sap_area: "MM inventory management"
 business_process: Inventory / Logistics
-status: needs_verification
-verified: false
-last_reviewed: 2026-06-05
+status: reviewed
+verified: true
+review_method: agent_source_review
+level: 2
+last_reviewed: 2026-12-12
+last_modified_at: 2026-12-12
 author: Dzmitryi Kharlanau
 
 tags:
@@ -23,8 +26,8 @@ related:
   - /atlas/diagnostics/sap-material-document-diagnostics/
   - /atlas/diagnostics/sap-movement-types-diagnostics/
   - /atlas/diagnostics/sap-goods-receipt-diagnostics/
-robots: noindex,follow
-sitemap: false
+robots: index,follow
+sitemap: true
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -44,70 +47,42 @@ sitemap: false
   </header>
 
   <div class="note-body">
-    <h2>Core idea</h2>
-    <p>Physical inventory reconciles system stock with actual stock on hand. When counts do not match, differences cannot be posted, or adjustments create unexpected accounting entries, the support goal is to identify whether the issue is in the count document, the difference list, the posting period, or the stock status at the time of count.</p>
+    <p>A physical count difference is a comparison between an observed quantity and the book quantity relevant to the inventory document. Before explaining a discrepancy, confirm the exact material, plant, storage location, stock category, unit and batch or special-stock context where applicable. A current stock display is not automatically the book quantity used for an earlier count.</p>
+    <p>This guide addresses physical inventory in SAP S/4HANA Inventory Management. Warehouse-managed counts, valuation, period controls and available apps depend on the deployment and process. It is a diagnostic frame, not an instruction to post adjustments.</p>
 
-    <h2>Common symptoms</h2>
+    <h2>Separate the observed problem</h2>
     <ul>
-      <li>MI20 difference list shows items that cannot be cleared or posted.</li>
-      <li>Physical count quantity differs significantly from system stock without obvious reason.</li>
-      <li>Inventory difference posting fails due to period closure or authorization.</li>
-      <li>Count document was created for wrong storage location or material.</li>
-      <li>Adjustment posted to wrong GL account or cost center.</li>
+      <li><strong>Count differs from book quantity:</strong> compare the count document, count time, relevant book quantity, unit and stock scope. Then examine movements and counting evidence; a difference is not proof of a bad count.</li>
+      <li><strong>Difference cannot be posted:</strong> capture the exact message and document/item status. Period, authorization, tolerance and master-data controls are possible branches; the error and process determine which applies.</li>
+      <li><strong>Accounting result looks wrong:</strong> identify the material and accounting documents produced by the actual posting and compare the account-determination evidence with the approved process. A quantity difference alone does not identify the account or its owner.</li>
+      <li><strong>The count was for the wrong scope:</strong> compare material, location, stock and any batch or special-stock identifiers with the approved inventory plan before changing or replacing a document.</li>
     </ul>
 
-    <h2>Likely causes</h2>
-    <ul>
-      <li><strong>Movement during count:</strong> goods were received or issued after the count was entered but before the difference was posted.</li>
-      <li><strong>Wrong count document:</strong> the physical inventory document was created for the wrong plant, storage location, or batch.</li>
-      <li><strong>Period closed:</strong> the posting period for inventory differences is closed in MM or FI.</li>
-      <li><strong>Stock status mismatch:</strong> the count included restricted or blocked stock that the system treats separately.</li>
-      <li><strong>Authorization issue:</strong> the user lacks authorization to post inventory differences for the material or plant.</li>
-    </ul>
+    <h2>Understand book quantity and timing</h2>
+    <p>SAP documents a freeze-book-inventory option that keeps the book quantity relevant to an inventory document from changing with later movements. It does not mean that current stock itself is frozen. Whether and when the feature can be used depends on the application and configuration; record the actual document setting and relevant times.</p>
+    <p>In this synthetic example, the relevant frozen book quantity is 50 units and the count is 47. Assuming current stock was also 50 and there were no other movements, a later receipt of 5 makes the current stock view show 55, but the documented frozen comparison remains 50 versus 47. The apparent 8-unit difference between the current view and the earlier count is not, by itself, the inventory difference. Confirm the real document's settings and movement history rather than assuming this example applies.</p>
 
-    <h2>Where to check in SAP</h2>
-    <ul>
-      <li>MI20 — difference list for the physical inventory document.</li>
-      <li>MI20N — physical inventory document display.</li>
-      <li>MB52 — stock overview at the time of count versus current stock.</li>
-      <li>MB51 — material documents between count entry and difference posting.</li>
-      <li>MMRV — posting period status.</li>
-    </ul>
-
-    <h2>Key tables / transactions / objects</h2>
-    <ul>
-      <li><strong>IKPF / ISEG</strong> — physical inventory document header and items.</li>
-      <li><strong>MARD</strong> — storage location stock.</li>
-      <li><strong>MKPF / MSEG</strong> — material documents.</li>
-      <li><strong>BKPF / BSEG</strong> — accounting documents for inventory adjustments.</li>
-    </ul>
-
-    <h2>Diagnostic workflow</h2>
+    <h2>Trace the evidence before correction</h2>
     <ol>
-      <li>Identify the physical inventory document number and the material with the difference.</li>
-      <li>Check MI20 for the difference quantity and any blocking reason.</li>
-      <li>Verify the count document was created for the correct plant, storage location, and batch.</li>
-      <li>Check MB51 for any movements between count entry and difference posting.</li>
-      <li>Verify the posting period is open in both MM and FI.</li>
-      <li>Check the stock status (unrestricted, restricted, blocked) at the time of count.</li>
+      <li>Capture inventory document and item, material, organizational and stock keys, count and entry times, counted quantity and unit, book quantity used, and the exact error or result.</li>
+      <li>Inspect the document status and whether book inventory was frozen or adjusted for relevant movements. Compare movement records and timestamps against the actual count procedure, including entries with different posting and entry dates.</li>
+      <li>Have the inventory owner investigate unexplained differences. A recount may be appropriate under the count procedure; a movement alone does not prove that a recount is necessary or that the original count is wrong.</li>
+      <li>For a failed posting, route the exact message to the relevant inventory, finance or security owner. Do not open periods, select a different posting date, bypass tolerance or post a live adjustment merely to clear the error.</li>
+      <li>After an approved correction or posting, reconcile the physical inventory document and any resulting material or accounting documents that are expected for that scenario. A zero difference or a non-valuated case may have different follow-on evidence.</li>
     </ol>
 
-    <h2>Typical fixes or next actions</h2>
+    <h2>Tools and boundaries</h2>
+    <p>In the documented classic GUI role, <code>MI03</code> displays a physical inventory document and <code>MI20</code> lists differences. Availability and authorizations vary. Stock and material-document reports can help reconstruct movements, but a present-day stock overview does not establish historical book stock without additional evidence. Use the supported physical-inventory app for the deployment.</p>
+    <p>Keep the count record, source snapshot or freeze evidence, relevant movements, approval and final result together. Do not change stock status or accounting settings to force a count to match.</p>
+
+    <h2>Sources and related diagnostics</h2>
     <ul>
-      <li>Recount the material if movements occurred during the count process.</li>
-      <li>Open the posting period temporarily if authorized, or post in the current period.</li>
-      <li>Correct the count document if it was created for the wrong location or batch.</li>
-      <li>Post the difference with documented approval and business justification.</li>
-      <li>Investigate large unexplained differences as potential process or control issues.</li>
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/8a57feade137489098f59374c06f1e0e/4407b753128eb44ce10000000a174cb4.html">SAP Help: Physical Inventory role</a> — classic transaction purposes.</li>
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/91b21005dded4984bcccf4a69ae1300c/4561bd534f22b44ce10000000a174cb4.html">SAP Help: freezing the book inventory balance</a> — S/4HANA on-premise timing example and configuration boundary.</li>
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/91b21005dded4984bcccf4a69ae1300c/5161bd534f22b44ce10000000a174cb4.html">SAP Help: posting inventory differences</a> — physical-inventory posting paths and resulting documents.</li>
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/32da8359c8ee4e8b8e8c5e15cacba5aa/24177b5796d40322e10000000a44147b.html">SAP Help: Manage Physical Inventory Documents</a> — cloud app and authorization-dependent display.</li>
     </ul>
-
-    <h2>Support takeaway</h2>
-    <p>Physical inventory issues are usually process timing or count accuracy problems. A useful ticket should include: inventory document number, material, plant, storage location, system stock, physical count, difference, and any movements that occurred during the count.</p>
-
-    <h2>Boundaries and non-goals</h2>
-    <p>This page is a diagnostic frame, not a physical inventory configuration guide. It does not cover cycle counting setup, WM inventory procedures, or RFID integration. It does not replace SAP's inventory management documentation.</p>
-
-    <p class="disclaimer">This is not official SAP documentation and not a replacement for system-specific analysis.</p>
+    <p>Continue with <a href="/atlas/diagnostics/sap-material-document-diagnostics/">material-document diagnostics</a> for the movement history and <a href="/atlas/diagnostics/sap-movement-types-diagnostics/">movement-type diagnostics</a> when the posting evidence points there.</p>
   </div>
 
   <aside class="atlas-meta-panel atlas-record">

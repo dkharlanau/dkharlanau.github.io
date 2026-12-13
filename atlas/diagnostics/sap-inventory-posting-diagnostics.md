@@ -9,10 +9,12 @@ subdomain: Inventory management
 concept_type: diagnostic guide
 sap_area: "MM inventory management"
 business_process: Inventory management
-status: needs_verification
-verified: false
-level: 1
-last_reviewed: 2026-06-13
+status: reviewed
+verified: true
+review_method: agent_source_review
+level: 2
+last_reviewed: 2026-12-12
+last_modified_at: 2026-12-12
 author: Dzmitryi Kharlanau
 tags:
   - sap-mm
@@ -25,8 +27,8 @@ related:
   - /atlas/diagnostics/sap-goods-receipt-diagnostics/
   - /atlas/diagnostics/sap-stock-transfer-diagnostics/
   - /atlas/diagnostics/sap-physical-inventory-diagnostics/
-robots: noindex,follow
-sitemap: false
+robots: index,follow
+sitemap: true
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -46,77 +48,24 @@ sitemap: false
   </header>
 
   <div class="note-body">
-    <h2>Core idea</h2>
-    <p>An inventory posting fails when the movement type, stock quantity, valuation, or authorization context does not match the current system state. Most failures are not random; they point to a missing prerequisite such as unrestricted stock, correct storage location, valid valuation area, or plant/company-code assignment.</p>
+    <h2>Preserve the posting problem</h2>
+    <p>A goods movement can fail for different reasons, including unavailable stock, invalid references, valuation, period controls or authorization. Capture the full message and its number, attempted action, posting date, material, plant, storage location, stock category, quantity, unit and relevant reference. Include batch, serial number or special stock where applicable. Confirm whether a material document was actually created before retrying: a failed attempt that did not post cannot be reconstructed from a material-document list alone.</p>
 
-    <h2>Common symptoms</h2>
-    <ul>
-      <li>Posting returns an error about insufficient stock or negative inventory.</li>
-      <li>Movement type is not allowed for the material or storage location.</li>
-      <li>Valuation class or account determination is missing.</li>
-      <li>Posting date is in a closed posting period.</li>
-      <li>Physical quantity exists but the system shows a different stock type.</li>
-      <li>Reservation or batch status blocks the movement.</li>
-    </ul>
-
-    <h2>Likely causes</h2>
-    <ul>
-      <li><strong>Wrong movement type:</strong> the selected movement type does not fit the business process or the material type.</li>
-      <li><strong>Stock type mismatch:</strong> required stock is unrestricted but the available quantity is in quality inspection or blocked.</li>
-      <li><strong>Valuation missing:</strong> material is not extended to the valuation area or valuation class is not maintained.</li>
-      <li><strong>Posting period closed:</strong> MM period is closed for the posting date.</li>
-      <li><strong>Authorization gap:</strong> user lacks the activity or plant authorization for the movement.</li>
-      <li><strong>Batch or serial number issue:</strong> batch status, shelf-life date, or serial number does not allow the movement.</li>
-    </ul>
-
-    <h2>Where to check in SAP</h2>
-    <ul>
-      <li>MB51 — material document overview to compare successful and failed movements.</li>
-      <li>MMBE — stock overview across hierarchy to see stock type and availability.</li>
-      <li>MB52 — warehouse stock list for storage-location level quantities.</li>
-      <li>MM03 / accounting and plant views — valuation class and account determination.</li>
-      <li>MMPV / MMRV — posting period status.</li>
-      <li>SU53 — authorization check trace after a failed posting attempt.</li>
-    </ul>
-
-    <h2>Key tables / transactions / objects</h2>
-    <ul>
-      <li><strong>MARD</strong> — storage-location stock.</li>
-      <li><strong>MKPF / MSEG</strong> — material document header and items.</li>
-      <li><strong>MBEW</strong> — material valuation.</li>
-      <li><strong>T156</strong> — movement type attributes.</li>
-      <li><strong>T001W</strong> — plants.</li>
-    </ul>
-
-    <h2>Diagnostic workflow</h2>
+    <h2>Follow the error to its evidence</h2>
     <ol>
-      <li>Record the exact error message and the movement type used.</li>
-      <li>Check MMBE or MB52 for available stock by plant, storage location, and stock type.</li>
-      <li>Verify the posting date is in an open MM period.</li>
-      <li>Confirm the material is extended to the plant and valuation area.</li>
-      <li>Check movement type configuration for allowed transactions and account posting keys.</li>
-      <li>If the error is authorization-related, review SU53 and request role adjustment if justified.</li>
+      <li><strong>Insufficient stock:</strong> compare the requested issue with stock for the same material, plant, location, stock type and, where relevant, batch or supplier. A plant total can include quantities that the attempted movement cannot use. Reconcile physical movements and recent posted documents before proposing a correction. Negative stock is configuration- and process-dependent; do not enable it just to suppress the error. <a href="https://help.sap.com/docs/SUPPORT_CONTENT/spmm/3362168395.html">SAP's negative-stock explanation</a> describes its purpose and prerequisites.</li>
+      <li><strong>Period or date:</strong> identify the company code, posting date and exact MM or FI message, then have the responsible period owner inspect the applicable controls. MMPV is a period-closing procedure that advances the material period, not a read-only status check. Prior-period posting also depends on settings. A different posting date or period change requires business and finance approval; neither is a generic troubleshooting step. See <a href="https://help.sap.com/docs/s4hana-best-practices/create-new-open-mm-posting-period-bnz-e6bb56cc6e51c3b42d4cf76e831ab93f/34db1ac6a1494cd691d3decbe42cbb5b.html?version=2408">SAP's MM period-close procedure</a>.</li>
+      <li><strong>Valuation or account determination:</strong> capture the full account-related message and identify the material, valuation area, movement and relevant configuration. Inspect the material valuation data and account determination together with the MM/FI owner. A maintained valuation class alone does not prove that the required account mapping exists.</li>
+      <li><strong>Authorization or reference:</strong> compare the attempted operation, plant and user with the error and an authorized trace where available. Check whether the referenced order, reservation or delivery permits the movement. A failed authorization check does not automatically justify a broader role.</li>
     </ol>
 
-    <h2>Typical fixes or next actions</h2>
-    <ul>
-      <li>Post to the correct storage location or use the movement type that matches the stock type.</li>
-      <li>Transfer stock from quality inspection to unrestricted if the business approves.</li>
-      <li>Open the posting period or repost to an allowed period.</li>
-      <li>Complete material master extension and valuation class assignment.</li>
-      <li>Document any manual correction with business justification and reference number.</li>
-    </ul>
+    <h2>Example: stock exists, but not for this issue</h2>
+    <p>A user tries to issue 15 units from location A. The stock overview shows 10 units of unrestricted stock at A and 20 at location B. The plant total is 30, but it does not establish that 15 are available for this posting at A. Check the actual stock and process before an authorized transfer or other correction. This is a constructed example and assumes no other restrictions or concurrent movements.</p>
 
-    <h2>Support takeaway</h2>
-    <p>Inventory posting failures usually expose a mismatch between physical expectation and system stock state. Before retrying, confirm: material, plant, storage location, stock type, movement type, posting period, and valuation area.</p>
-
-    <h2>Related diagnostics</h2>
-    <ul>
-      <li><a href="/atlas/diagnostics/sap-movement-types-diagnostics/">SAP Movement Types Diagnostics</a></li>
-      <li><a href="/atlas/diagnostics/sap-material-document-diagnostics/">SAP Material Document Diagnostics</a></li>
-      <li><a href="/atlas/diagnostics/sap-goods-receipt-diagnostics/">SAP Goods Receipt Diagnostics</a></li>
-      <li><a href="/atlas/diagnostics/sap-stock-transfer-diagnostics/">SAP Stock Transfer Diagnostics</a></li>
-    </ul>
+    <h2>Choose the next check, not a blanket fix</h2>
+    <p>Use a stock overview such as MMBE or an equivalent app for the relevant scope, and a material-document display or list for movements that actually posted. Compare a successful document only when its process and context are comparable. A failed interface or background posting may instead leave an application-specific log or reprocessing record; check the actual processing path.</p>
+    <p>Changing stock category, releasing quality stock, reposting or reversing a document requires confirmation of the physical situation, document chain and responsible owner. See <a href="/atlas/diagnostics/sap-material-document-diagnostics/">material document diagnostics</a>, <a href="/atlas/diagnostics/sap-stock-transfer-diagnostics/">stock transfer diagnostics</a>, and <a href="/atlas/diagnostics/sap-physical-inventory-diagnostics/">physical inventory diagnostics</a> for those distinct investigations.</p>
+    <p>This guide is not a substitute for system-specific MM, quality or finance review. SAP transaction and app availability varies by edition and authorization.</p>
   </div>
 
   <aside class="atlas-meta-panel atlas-record">
@@ -124,7 +73,7 @@ sitemap: false
     <dl>
       <div><dt>Process</dt><dd>Inventory management</dd></div>
       <div><dt>SAP area</dt><dd>MM inventory management</dd></div>
-      <div><dt>Reviewed</dt><dd>13 Jun 2026</dd></div>
+      <div><dt>Reviewed</dt><dd>12 Dec 2026</dd></div>
     </dl>
     </details>
   </aside>
