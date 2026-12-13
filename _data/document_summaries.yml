@@ -1,0 +1,10 @@
+# Jekyll also publishes plain repository documents and generated Markdown.
+# Keep their source formats intact. Explicit front matter takes precedence.
+/CITATION/: "How to cite Dzmitryi Kharlanau’s technical articles, profile and datasets, with a sample citation and guidance on reuse."
+/SECURITY/: "How to report an issue with this site, its datasets or local agent tools, including what to keep out of a public report."
+/datasets/documentation-research/v1/: "Explore a synthetic experiment on preserving rules in shorter documents and detecting changes across twelve example contracts."
+/datasets/documentation-research/v1/authoring-template/: "Record one rule or procedure with its purpose, owner, evidence, unresolved questions and review status using this template."
+/datasets/documentation-research/v1/results/: "Compare how three formats preserve declared facts and handle change in a synthetic experiment on documentation contracts."
+/datasets/triz-digital-framework/practice-template-pack/: "Use TRIZ workshop templates to frame digital systems problems, separate evidence from assumptions and examine design contradictions."
+/frameworks/living-documentation/generated/tool-card/: "Check which fields a synthetic SAP order upload needs before route investigation, with command examples and expected inputs."
+/products/VALIDATION/: "Review the criteria for independent validation of portfolio tools, including participant selection, representative inputs and reproducible evidence."

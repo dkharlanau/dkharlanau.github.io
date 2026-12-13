@@ -9,7 +9,10 @@ sitemap: false
   "updated_at": {{ site.time | date_to_xmlschema | jsonify }},
   "items": [
     {% assign knowledge_pages = site.pages | concat: site.blog | where_exp: "item", "item.ai_sidecar" | sort: "url" %}
+    {% assign emitted = false %}
     {% for item in knowledge_pages %}
+    {% if item.robots contains 'noindex' or item.sitemap == false %}{% continue %}{% endif %}
+    {% if emitted %},{% endif %}{% assign emitted = true %}
     {
       "url": {{ item.url | absolute_url | jsonify }},
       "title": {{ item.title | jsonify }},
@@ -18,7 +21,7 @@ sitemap: false
       "search_intent": {{ item.search_intent | jsonify }},
       "last_reviewed": {{ item.last_reviewed | date_to_xmlschema | jsonify }},
       "sidecar": {{ item.ai_sidecar | absolute_url | jsonify }}
-    }{% unless forloop.last %},{% endunless %}
+    }
     {% endfor %}
   ]
 }

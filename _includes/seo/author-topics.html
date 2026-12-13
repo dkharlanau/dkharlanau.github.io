@@ -6,6 +6,14 @@
     {% assign key = entry[0] %}
     {% assign topic = site.data.knowledge_entities.entities[key] %}
     {% if include.labels.size > 0 or forloop.index > 1 %},{% endif %}
-    {"@id": {{ topic.id | absolute_url | jsonify }}, "subjectOf": {"@id": {{ entry[1] | absolute_url | append: '#article' | jsonify }}}}
+    {
+      "@type": "Thing",
+      "@id": {{ topic.id | absolute_url | jsonify }},
+      "name": {{ topic.name | jsonify }},
+      "subjectOf": {
+        "@id": {{ entry[1] | absolute_url | append: '#article' | jsonify }},
+        "url": {{ entry[1] | absolute_url | jsonify }}
+      }
+    }
   {% endfor %}
 ]

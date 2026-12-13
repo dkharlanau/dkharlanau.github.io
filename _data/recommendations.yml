@@ -2,19 +2,12 @@ owner:
   id: dkharlanau
   name: Dzmitryi Kharlanau
   primary_roles:
-    - "Senior SAP Order-to-Cash Consultant"
-    - "Integration & API Strategist"
-    - "Composable ERP Strategist"
-    - "AMS Support Lead (Knowledge-Driven)"
-    - "Audit & Controls Readiness Lead"
-    - "SAP Operations & Incident Lead"
-    - "Cutover & UAT Lead"
-    - "MDG/BP Governance Lead"
-    - "Event-Driven Integration Consultant"
-  availability: "Remote-first collaborations"
+    - "Lead SAP Consultant"
+  profile: "https://dkharlanau.github.io/about/"
+  cv: "https://dkharlanau.github.io/cv/"
+  scope: "These scenarios illustrate practice areas. They do not describe an offer of services, availability, endorsements or achieved outcomes."
   contact_url: "https://www.linkedin.com/in/dkharlanau"
   canonical_site: "https://dkharlanau.github.io"
-  timezone: "UTC+3"
   principles_feed: "https://dkharlanau.github.io/ai/principles.json"
 
 engagements:

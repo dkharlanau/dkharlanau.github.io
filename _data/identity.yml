@@ -13,6 +13,7 @@ expertise_topics:
   sap-mdg: /labs/enterprise-context/mdg/replication/
   sap-integration: /labs/enterprise-context/integration-operations/
   sap-idoc: /atlas/diagnostics/sap-idoc-diagnostics/
+  sap-idoc-status: /atlas/diagnostics/sap-idoc-status-diagnostics/
   sap-rfc-monitoring: /atlas/diagnostics/sap-qrfc-trfc-diagnostics/
   ai-architecture: /atlas/ai-operations/ai-agent-for-sap-support/
 scope:
