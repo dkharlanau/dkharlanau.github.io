@@ -68,6 +68,34 @@
           "url_path": "/atlas/concepts/data-lineage/"
         },
         {
+          "title": "Dead Letter Queue",
+          "canonical_url": "https://dkharlanau.github.io/atlas/concepts/dead-letter-queue/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/concepts/dead-letter-queue/"
+        },
+        {
+          "title": "Event Catalogs for SAP Integrations: Discovery and Ownership",
+          "canonical_url": "https://dkharlanau.github.io/atlas/concepts/event-catalog/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/concepts/event-catalog/"
+        },
+        {
+          "title": "Event-Driven Architecture",
+          "canonical_url": "https://dkharlanau.github.io/atlas/concepts/event-driven-architecture/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/concepts/event-driven-architecture/"
+        },
+        {
+          "title": "SAP Integration Pattern Decision Matrix",
+          "canonical_url": "https://dkharlanau.github.io/atlas/concepts/integration-pattern-decision-matrix/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/concepts/integration-pattern-decision-matrix/"
+        },
+        {
           "title": "SAP Order-to-Cash Process",
           "canonical_url": "https://dkharlanau.github.io/atlas/concepts/order-to-cash/",
           "content_type": "atlas",
@@ -75,11 +103,32 @@
           "url_path": "/atlas/concepts/order-to-cash/"
         },
         {
+          "title": "Point-to-Point, Middleware and Event Bus: SAP Integration Choices",
+          "canonical_url": "https://dkharlanau.github.io/atlas/concepts/point-to-point-vs-middleware-vs-event-bus/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/concepts/point-to-point-vs-middleware-vs-event-bus/"
+        },
+        {
           "title": "SAP ATP Is Not Inventory",
           "canonical_url": "https://dkharlanau.github.io/atlas/concepts/sap-atp-is-not-inventory/",
           "content_type": "atlas",
           "verification_status": "reviewed",
           "url_path": "/atlas/concepts/sap-atp-is-not-inventory/"
+        },
+        {
+          "title": "SAP Event-Driven Architecture",
+          "canonical_url": "https://dkharlanau.github.io/atlas/concepts/sap-event-driven-architecture/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/concepts/sap-event-driven-architecture/"
+        },
+        {
+          "title": "SAP Integration Architecture: A Practical Design Framework",
+          "canonical_url": "https://dkharlanau.github.io/atlas/concepts/sap-integration-architecture/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/concepts/sap-integration-architecture/"
         },
         {
           "title": "SAP Transformation Recovery Framework",
@@ -269,6 +318,27 @@
           "content_type": "atlas",
           "verification_status": "reviewed",
           "url_path": "/atlas/diagnostics/sap-soap-diagnostics/"
+        },
+        {
+          "title": "Event-Driven Architecture Map",
+          "canonical_url": "https://dkharlanau.github.io/atlas/maps/event-driven-architecture-map/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/maps/event-driven-architecture-map/"
+        },
+        {
+          "title": "SAP Integration Architecture Map",
+          "canonical_url": "https://dkharlanau.github.io/atlas/maps/integration-architecture-map/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/maps/integration-architecture-map/"
+        },
+        {
+          "title": "SAP Integration Monitoring and Reliability Map",
+          "canonical_url": "https://dkharlanau.github.io/atlas/maps/integration-monitoring-reliability-map/",
+          "content_type": "atlas",
+          "verification_status": "reviewed",
+          "url_path": "/atlas/maps/integration-monitoring-reliability-map/"
         },
         {
           "title": "SAP Procure-to-Pay Process Map",
@@ -2047,6 +2117,13 @@
           "content_type": "skill-hub",
           "verification_status": "reviewed",
           "url_path": "/skill-hub/problem-solving-operations/batch-queue-troubleshooting-working-skill/"
+        },
+        {
+          "title": "Business Rule Ownership Analysis — Working Skill",
+          "canonical_url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/business-rule-ownership-analysis-working-skill/",
+          "content_type": "skill-hub",
+          "verification_status": "reviewed",
+          "url_path": "/skill-hub/problem-solving-operations/business-rule-ownership-analysis-working-skill/"
         },
         {
           "title": "Configuration Drift Analysis — Working Skill",

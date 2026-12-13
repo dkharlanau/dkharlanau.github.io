@@ -1,116 +1,115 @@
 ---
 layout: default
-title: "Retry and Error Handling"
-description: "Retry and error handling patterns ensure transient failures (network timeouts, temporary unavailability) are recovered automatically while permanent failures."
-tags:
-  - concept
-  - sap-integration
-  - ai-operations
-  - integration
-  - data-architecture
+title: "Retry Policies for SAP Integrations: Limits and Recovery"
+description: "Choose when and where an SAP integration should retry, how to bound attempts, and what to do when another attempt is unsafe or exhausted."
+tags: [concept, sap-integration, reliability, integration]
 permalink: /atlas/concepts/retry-and-error-handling/
 parent: Concepts
-robots: noindex, follow
-sitemap: false
-verified: false
+robots: index,follow
+sitemap: true
+status: reviewed
+verified: true
+review_method: agent_source_review
+search_intent: "How should I choose a bounded retry policy for an SAP integration across the sender, middleware and receiver?"
+atlas_section: concepts
+domain: SAP integration
+subdomain: Integration reliability
+concept_type: design guide
+sap_area: Integration Suite
+business_process: Cross-system integration
+level: 2
+expert_context:
+  enabled: false
+last_reviewed: '2026-12-13'
+last_modified_at: '2026-12-13'
+content_updated_at: '2026-12-13'
 related:
-  - /atlas/maps/integration-monitoring-reliability-map/
   - /atlas/concepts/idempotency/
+  - /atlas/concepts/synchronous-vs-asynchronous-integration/
   - /atlas/concepts/dead-letter-queue/
-  - /atlas/concepts/integration-ownership-model/
+  - /atlas/diagnostics/sap-integration-error-handling-diagnostics/
   - /atlas/sap/sap-integration-suite/
-  - /atlas/sap/sap-btp/
-  - /atlas/sap/business-events/
+  - /atlas/sap/integration-monitoring/
+source_links:
+  - title: "SAP Integration Suite: Apply the Retry Pattern"
+    url: https://help.sap.com/docs/integration-suite/isuite-integrations-and-apis/apply-retry-pattern
+  - title: "SAP Integration Suite: Configure the JMS Sender Adapter"
+    url: https://help.sap.com/docs/integration-suite/sap-integration-suite/configure-jms-sender-adapter?locale=en-US
+  - title: "SAP Cloud Integration: Configure the OData V2 Receiver Adapter"
+    url: https://help.sap.com/docs/cloud-integration/sap-cloud-integration/configure-odata-v2-receiver-adapter?locale=en-US
+  - title: "SAP Integration Suite: Retry Pattern in Sender Applications"
+    url: https://help.sap.com/docs/integration-suite/sap-integration-suite/retry-mechanism-and-connectivity-behavior?locale=en-US
+  - title: "AWS Builders' Library: Timeouts, retries, and backoff with jitter"
+    url: https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/
+  - title: "RFC 9110: Idempotent Methods"
+    url: https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2
 ---
 
+# Retry policies for SAP integrations: limits and recovery
 
-# Retry and Error Handling
+Retries change when the same operation is attempted. They do not correct bad data, grant authorization, or reveal whether a timed-out write already committed. Decide three things before configuring them: which failures qualify, which component owns another attempt, and how the flow ends when attempts stop.
 
-> **Status**: Skeleton — under review.  
-> **Scope**: Retry policies, circuit breakers, and error handling for SAP integrations.
+## Decide whether another attempt is justified
 
-## What it is
+Do not classify an error from its HTTP status or middleware label alone. Read the API or message contract and identify the failed checkpoint. A validation response is not automatically transient; sending the same invalid request before correcting its payload or process state usually repeats the failure. Repeating an authentication request with unchanged credentials is also unlikely to help; refresh or correct the credential first, then follow the service's documented behavior. A throttling or availability response may permit a later attempt, but its retry instructions and the caller's remaining time still apply.
 
-Retry and error handling patterns ensure transient failures (network timeouts, temporary unavailability) are recovered automatically while permanent failures (bad requests, authentication errors) fail fast. Circuit breakers prevent cascading overload.
+The harder case is an uncertain outcome. A timeout means the caller did not receive the expected response in time. The receiver may still have completed the change. Before automatically repeating a create, posting, or other consequential write, establish that the operation is repeat-safe through the receiver's contract or reconcile its business outcome. HTTP method semantics are useful evidence, but they do not replace checking the particular API's side effects. See [idempotency for SAP integrations](/atlas/concepts/idempotency/) for request identity and duplicate-effect controls.
 
-## When to use it
+## Put the retry in one deliberate place
 
-- Cloud Integration iFlows calling external APIs
-- Event consumers processing messages from Event Mesh
-- IDoc reprocessing after temporary partner system outage
-- OData calls from Fiori apps or external consumers
+An integration can retry at the application, middleware, adapter, queue, or receiver. Decide which layer owns automatic retries for each failure boundary. If several nested layers retry independently, attempts multiply: two layers allowing three retries each can produce up to 16 calls to the final receiver (four attempts at each layer), depending on where failures occur. This makes load, timing, and support records harder to reason about. Keep a single retry owner where the design allows it, and document any additional layer that performs retries for a different failure boundary.
 
-## When not to use it
+SAP Integration Suite has several distinct mechanisms; there is no single Cloud Integration retry setting that describes them all:
 
-- Permanent errors (400 Bad Request, 401 Unauthorized) should not be retried
-- Financial postings where duplicate risk from retry exceeds manual recovery cost
-- Real-time user-facing paths where retry latency degrades experience
+| Mechanism | What it is suited to | Product-specific boundary to check |
+|---|---|---|
+| [Sender application calling a synchronous flow](https://help.sap.com/docs/integration-suite/sap-integration-suite/retry-mechanism-and-connectivity-behavior?locale=en-US) | Retrying a failed call from the client when the interface contract permits it | Each retry consumes time and runtime while the synchronous flow is active. Keep all attempts within the caller's end-to-end deadline. SAP's guidance here concerns HTTP calls from sender applications into Cloud Integration. |
+| [Cloud Integration JMS queue](https://help.sap.com/docs/integration-suite/sap-integration-suite/configure-jms-sender-adapter?locale=en-US) | Persisting work and processing it asynchronously after the sender has handed it off | The JMS sender channel supports retry intervals, exponential backoff and a maximum interval. The channel itself does not stop after a configured retry count. For non-exclusive queues, a flow can use the `SAPJMSRetries` header to implement explicit handling. Verify the adapter version, queue access type and runtime profile. |
+| [OData V2 Receiver adapter](https://help.sap.com/docs/cloud-integration/sap-cloud-integration/configure-odata-v2-receiver-adapter?locale=en-US) | Retrying selected downstream HTTP failures within an integration flow | Its Retry tab supports retries on exceptions and, when `Retry on Error Response` is enabled, selected HTTP status codes. SAP scopes that error-response option to software version 7.18.xx in Neo or 8.x in Cloud Foundry. The documented maximum is three retry attempts and a 60-second interval; if the target returns `Retry-After`, it overrides adapter values. Check the tenant's release and adapter documentation before relying on those controls. |
 
-## SAP landscape fit
+For JMS, access type also affects recovery: SAP documents exclusive processing as sequential, with a failing message able to block later messages; non-exclusive processing permits parallel consumers but does not guarantee message order. SAP also documents Data Store based retry designs. Choose the mechanism by the required response, persistence, quality of service and recovery ownership; do not infer that one adapter's controls apply to another. The [SAP retry-pattern guide](https://help.sap.com/docs/integration-suite/isuite-integrations-and-apis/apply-retry-pattern) compares these design options.
 
-- **Cloud Integration**: Built-in retry with exponential backoff; configurable max retries and interval
-- **Event Mesh**: Consumer retry with DLQ after max attempts
-- **IDoc**: Manual reprocess via BD87; status 51 requires correction before retry
-- **OData**: Gateway timeout handling; client-side retry with idempotency key
+## Bound attempts by time and load
 
-## Design decisions
+For a synchronous call, the useful limit is not just a retry count. The initial attempt, each timeout and every wait must fit within the time the caller can wait. A policy that retries after the caller has abandoned the request may keep consuming capacity without improving the user outcome. When the work can outlast that deadline, consider an asynchronous contract with a clear acceptance response, a way to retrieve the eventual result, and an owner for aged or failed work. The [synchronous and asynchronous integration guide](/atlas/concepts/synchronous-vs-asynchronous-integration/) explains what each acknowledgement proves.
 
-| Pattern | Behavior | SAP Fit |
-|---------|----------|---------|
-| Exponential backoff | Double wait interval between retries (100ms → 200ms → 400ms) | Cloud Integration, custom consumers |
-| Jitter | Add random variance to prevent thundering herd | High-volume consumers, Kafka |
-| Circuit breaker | Open after threshold failures; fast-fail for cooldown period | External API calls, BTP CAP |
-| Retry budget | Limit retry traffic to ≤10% of total | Google SRE pattern; custom implementation |
-| DLQ | Route failed messages after max retries for manual inspection | Event Mesh, SQS, Kafka |
+For repeated calls to a remote system, exponential backoff can spread attempts over a longer interval; random jitter helps prevent many clients from retrying together after the same outage. Both are ways to manage load, not universal numbers to copy. Set the delay range and attempt limit from the service contract, business deadline, expected outage behavior and downstream capacity. Stop or reduce retries when evidence points to overload, because additional traffic can delay recovery. SAP's JMS adapter, for example, exposes its own interval and maximum-interval controls; do not assume it implements jitter unless the applicable product documentation says so.
 
-## Operational failure modes
+## Define the exhausted state before launch
 
-- Uncapped exponential backoff → 64s → 128s → 256s delays; always set max ceiling (30-60s)
-- Retrying non-idempotent POST → duplicate side effects
-- Circuit breaker too sensitive → unnecessary fast-fails during brief blips
-- Missing DLQ → poison messages block entire queue
+When automatic attempts end, retain enough information to make the next action safe: the original business or message reference, attempt count, latest error, time in the retry path, next owner and any evidence about the receiver's outcome. For asynchronous work, monitor message age and backlog as well as retry counts; a stable queue depth can hide old messages if processing is stalled.
 
-## Monitoring/support model
+Choose an explicit terminal route: surface a failure to the caller, hold the item for an owner, or move it to a configured dead-message/dead-letter mechanism. A queue does not repair its message, and broker features differ. The [dead-letter queue guide](/atlas/concepts/dead-letter-queue/) describes those distinctions. Before a person or job replays an exhausted item, correct the cause, check whether earlier processing produced a business effect, and preserve any ordering requirement. For an incident on a live interface, follow the [SAP integration error-handling diagnostic](/atlas/diagnostics/sap-integration-error-handling-diagnostics/).
 
-- Track retry rate, DLQ depth, and circuit breaker state
-- Monitor API error rate by status code (5xx vs 4xx)
-- Alert on DLQ growth and message age
-- Log correlation IDs for end-to-end traceability
+## Example: a create request times out
 
-## Ownership model
+**Synthetic scenario.** A procurement application sends a request to create an order. The receiver commits the order, but the response is lost. The application retries, and an HTTP receiver adapter also has retries configured. A second create can now be issued before anyone knows whether the first one completed.
 
-- **Consumer domain**: owns retry logic, idempotency, and DLQ processing
-- **Producer domain**: owns error response clarity and status code correctness
-- **Platform team**: owns circuit breaker configuration and broker health
+The policy should first identify the receiver's idempotency or business-reference contract. Then assign ownership for retries at each boundary, and decide what the sender sees if the result remains uncertain. If no contract makes another create safe, stop automatic replay and reconcile the order at the receiver. Adding a longer delay would not resolve the uncertainty; adding another retry layer could repeat the action again.
 
-## AMS incident patterns
+## What to observe
 
-- iFlow repeatedly fails with 503 → check backend health and circuit breaker state
-- Event consumer lag grows → verify retry loop is not stuck on poison message
-- IDoc status 51 after retry → fix application error before reprocess
-- OAuth 401 after token refresh → check clock skew and certificate validity
+Record the original request or message identity separately from the individual attempt, including the retry owner and the reason for each attempt. Track retries relative to original work, total processing time, queue age and terminal outcomes. These measures help distinguish successful recovery from a policy that is generating more load or postponing visible failures.
 
-## AI/agent opportunity
+## Related guides
 
-- Classify errors as transient vs permanent from status code and payload patterns
-- Recommend optimal retry parameters from historical success rates
-- Auto-generate DLQ processing runbooks from error type distributions
-- Predict circuit breaker trips from latency trend analysis
+- [Integration ownership (working draft)](/atlas/concepts/integration-ownership-model/) — explore decisions and recovery handoffs.
 
-## Related Atlas pages
+- [Idempotency in SAP integrations](/atlas/concepts/idempotency/) — define when repeating a write can avoid duplicate business effects.
+- [Synchronous and asynchronous integration](/atlas/concepts/synchronous-vs-asynchronous-integration/) — choose whether the caller waits or retrieves an outcome later.
+- [Dead-letter queues](/atlas/concepts/dead-letter-queue/) — understand where supported asynchronous designs hold exhausted messages.
+- [SAP integration error-handling diagnostics](/atlas/diagnostics/sap-integration-error-handling-diagnostics/) — investigate and recover one live failed or uncertain operation.
 
-- [Idempotency](/atlas/concepts/idempotency/)
-- [Dead Letter Queue](/atlas/concepts/dead-letter-queue/)
-- [Integration Monitoring and Reliability Map](/atlas/maps/integration-monitoring-reliability-map/)
-- [SAP Integration Suite](/atlas/sap/sap-integration-suite/)
+## Sources and review limits
 
-## Source references
+- [SAP: Apply the Retry Pattern](https://help.sap.com/docs/integration-suite/isuite-integrations-and-apis/apply-retry-pattern)
+- [SAP: Configure the JMS Sender Adapter](https://help.sap.com/docs/integration-suite/sap-integration-suite/configure-jms-sender-adapter?locale=en-US)
+- [SAP: Configure the OData V2 Receiver Adapter](https://help.sap.com/docs/cloud-integration/sap-cloud-integration/configure-odata-v2-receiver-adapter?locale=en-US)
+- [SAP: Retry Pattern in Sender Applications](https://help.sap.com/docs/integration-suite/sap-integration-suite/retry-mechanism-and-connectivity-behavior?locale=en-US)
+- [AWS Builders' Library: Timeouts, retries, and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
+- [RFC 9110: Idempotent Methods](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2)
 
-- [SAP Integration Suite documentation](https://help.sap.com/docs/integration-suite)
-- [SAP Event Mesh documentation](https://help.sap.com/docs/event-mesh)
+An AI agent reviewed the claims against these linked sources on 12 December 2026. The order example is hypothetical; no live SAP tenant, adapter or business API was tested. Retry controls depend on the product, release, service plan, adapter configuration and interface contract.
 
-## Verification limitations
-
-- Content is synthesized from public SAP documentation and SRE practice.
-- Retry behavior varies by SAP product and configuration.
-- No private implementation details are included.
+{% include atlas/author-block.html %}
+{% include atlas/disclaimer.html %}

@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/rag/related.json",
   "description": "Static related-content graph for reviewed, verified, indexable Atlas pages. Generated from frontmatter 'related' fields for agent navigation and controlled RAG ingestion.",
   "eligibility_policy": "source and target are verified, reviewed, indexable, and sitemap-enabled",
-  "count": 459,
+  "count": 542,
   "broken_link_count": 0,
   "edges": [
     {
@@ -2074,6 +2074,139 @@
       "valid": true
     },
     {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/dead-letter-queue/",
+      "source_title": "Dead Letter Queue",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-sd",
+        "ai-operations",
+        "integration",
+        "data-architecture"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/maps/integration-monitoring-reliability-map/",
+      "target_title": "SAP Integration Monitoring and Reliability Map",
+      "target_file": "atlas/maps/integration-monitoring-reliability-map.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/dead-letter-queue/",
+      "source_title": "Dead Letter Queue",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-sd",
+        "ai-operations",
+        "integration",
+        "data-architecture"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/idempotency/",
+      "target_title": "Idempotency in SAP Integrations: Safe Retries and Duplicate Effects",
+      "target_file": "atlas/concepts/idempotency.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/dead-letter-queue/",
+      "source_title": "Dead Letter Queue",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-sd",
+        "ai-operations",
+        "integration",
+        "data-architecture"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/retry-and-error-handling/",
+      "target_title": "Retry Policies for SAP Integrations: Limits and Recovery",
+      "target_file": "atlas/concepts/retry-and-error-handling.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/dead-letter-queue/",
+      "source_title": "Dead Letter Queue",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-sd",
+        "ai-operations",
+        "integration",
+        "data-architecture"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/event-driven-architecture/",
+      "target_title": "Event-Driven Architecture",
+      "target_file": "atlas/concepts/event-driven-architecture.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/dead-letter-queue/",
+      "source_title": "Dead Letter Queue",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-sd",
+        "ai-operations",
+        "integration",
+        "data-architecture"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/sap-event-driven-architecture/",
+      "target_title": "SAP Event-Driven Architecture",
+      "target_file": "atlas/concepts/sap-event-driven-architecture.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/dead-letter-queue/",
+      "source_title": "Dead Letter Queue",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-sd",
+        "ai-operations",
+        "integration",
+        "data-architecture"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/sap/sap-integration-suite/",
+      "target_title": "SAP Integration Suite: Cloud Integration, APIs and Events",
+      "target_file": "atlas/sap/sap-integration-suite.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/dead-letter-queue/",
+      "source_title": "Dead Letter Queue",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-sd",
+        "ai-operations",
+        "integration",
+        "data-architecture"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/sap/business-events/",
+      "target_title": "SAP Business Events: From Object Change to Consumer",
+      "target_file": "atlas/sap/business-events.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
       "source_url": "https://dkharlanau.github.io/atlas/concepts/enterprise-ai-around-sap-decision-framework/",
       "source_title": "AI in Business Decision Framework for SAP Operations",
       "source_section": "concepts",
@@ -2154,6 +2287,96 @@
       "valid": true
     },
     {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/event-catalog/",
+      "source_title": "Event Catalogs for SAP Integrations: Discovery and Ownership",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-integration",
+        "event-driven",
+        "governance"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/event-contracts/",
+      "target_title": "Event Contracts for SAP Integrations: Payloads, Versions and Consumers",
+      "target_file": "atlas/concepts/event-contracts.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/event-catalog/",
+      "source_title": "Event Catalogs for SAP Integrations: Discovery and Ownership",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-integration",
+        "event-driven",
+        "governance"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/event-driven-architecture/",
+      "target_title": "Event-Driven Architecture",
+      "target_file": "atlas/concepts/event-driven-architecture.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/event-catalog/",
+      "source_title": "Event Catalogs for SAP Integrations: Discovery and Ownership",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-integration",
+        "event-driven",
+        "governance"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/sap-event-driven-architecture/",
+      "target_title": "SAP Event-Driven Architecture",
+      "target_file": "atlas/concepts/sap-event-driven-architecture.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/event-catalog/",
+      "source_title": "Event Catalogs for SAP Integrations: Discovery and Ownership",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-integration",
+        "event-driven",
+        "governance"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/maps/event-driven-architecture-map/",
+      "target_title": "Event-Driven Architecture Map",
+      "target_file": "atlas/maps/event-driven-architecture-map.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/event-catalog/",
+      "source_title": "Event Catalogs for SAP Integrations: Discovery and Ownership",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-integration",
+        "event-driven",
+        "governance"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/sap/business-events/",
+      "target_title": "SAP Business Events: From Object Change to Consumer",
+      "target_file": "atlas/sap/business-events.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
       "source_url": "https://dkharlanau.github.io/atlas/concepts/event-contracts/",
       "source_title": "Event Contracts for SAP Integrations: Payloads, Versions and Consumers",
       "source_section": "concepts",
@@ -2208,6 +2431,195 @@
       "valid": true
     },
     {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/event-driven-architecture/",
+      "source_title": "Event-Driven Architecture",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-mm",
+        "sap-wm",
+        "sap-s4hana",
+        "sap-integration",
+        "ai-operations",
+        "automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/maps/event-driven-architecture-map/",
+      "target_title": "Event-Driven Architecture Map",
+      "target_file": "atlas/maps/event-driven-architecture-map.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/event-driven-architecture/",
+      "source_title": "Event-Driven Architecture",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-mm",
+        "sap-wm",
+        "sap-s4hana",
+        "sap-integration",
+        "ai-operations",
+        "automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/sap-event-driven-architecture/",
+      "target_title": "SAP Event-Driven Architecture",
+      "target_file": "atlas/concepts/sap-event-driven-architecture.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/event-driven-architecture/",
+      "source_title": "Event-Driven Architecture",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-mm",
+        "sap-wm",
+        "sap-s4hana",
+        "sap-integration",
+        "ai-operations",
+        "automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/event-contracts/",
+      "target_title": "Event Contracts for SAP Integrations: Payloads, Versions and Consumers",
+      "target_file": "atlas/concepts/event-contracts.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/event-driven-architecture/",
+      "source_title": "Event-Driven Architecture",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-mm",
+        "sap-wm",
+        "sap-s4hana",
+        "sap-integration",
+        "ai-operations",
+        "automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/event-catalog/",
+      "target_title": "Event Catalogs for SAP Integrations: Discovery and Ownership",
+      "target_file": "atlas/concepts/event-catalog.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/event-driven-architecture/",
+      "source_title": "Event-Driven Architecture",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-mm",
+        "sap-wm",
+        "sap-s4hana",
+        "sap-integration",
+        "ai-operations",
+        "automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/idempotency/",
+      "target_title": "Idempotency in SAP Integrations: Safe Retries and Duplicate Effects",
+      "target_file": "atlas/concepts/idempotency.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/event-driven-architecture/",
+      "source_title": "Event-Driven Architecture",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-mm",
+        "sap-wm",
+        "sap-s4hana",
+        "sap-integration",
+        "ai-operations",
+        "automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/retry-and-error-handling/",
+      "target_title": "Retry Policies for SAP Integrations: Limits and Recovery",
+      "target_file": "atlas/concepts/retry-and-error-handling.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/event-driven-architecture/",
+      "source_title": "Event-Driven Architecture",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-mm",
+        "sap-wm",
+        "sap-s4hana",
+        "sap-integration",
+        "ai-operations",
+        "automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/dead-letter-queue/",
+      "target_title": "Dead Letter Queue",
+      "target_file": "atlas/concepts/dead-letter-queue.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/event-driven-architecture/",
+      "source_title": "Event-Driven Architecture",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-mm",
+        "sap-wm",
+        "sap-s4hana",
+        "sap-integration",
+        "ai-operations",
+        "automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/sap/business-events/",
+      "target_title": "SAP Business Events: From Object Change to Consumer",
+      "target_file": "atlas/sap/business-events.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/event-driven-architecture/",
+      "source_title": "Event-Driven Architecture",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-mm",
+        "sap-wm",
+        "sap-s4hana",
+        "sap-integration",
+        "ai-operations",
+        "automation"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/sap/sap-integration-suite/",
+      "target_title": "SAP Integration Suite: Cloud Integration, APIs and Events",
+      "target_file": "atlas/sap/sap-integration-suite.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
       "source_url": "https://dkharlanau.github.io/atlas/concepts/idempotency/",
       "source_title": "Idempotency in SAP Integrations: Safe Retries and Duplicate Effects",
       "source_section": "concepts",
@@ -2258,6 +2670,101 @@
       "target_url": "https://dkharlanau.github.io/atlas/sap/integration-monitoring/",
       "target_title": "SAP Cloud Integration Monitoring and Correlation",
       "target_file": "atlas/sap/integration-monitoring.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/integration-pattern-decision-matrix/",
+      "source_title": "SAP Integration Pattern Decision Matrix",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-integration",
+        "architecture",
+        "reliability",
+        "data-architecture"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/point-to-point-vs-middleware-vs-event-bus/",
+      "target_title": "Point-to-Point, Middleware and Event Bus: SAP Integration Choices",
+      "target_file": "atlas/concepts/point-to-point-vs-middleware-vs-event-bus.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/integration-pattern-decision-matrix/",
+      "source_title": "SAP Integration Pattern Decision Matrix",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-integration",
+        "architecture",
+        "reliability",
+        "data-architecture"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/synchronous-vs-asynchronous-integration/",
+      "target_title": "Synchronous vs asynchronous integration",
+      "target_file": "atlas/concepts/synchronous-vs-asynchronous-integration.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/integration-pattern-decision-matrix/",
+      "source_title": "SAP Integration Pattern Decision Matrix",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-integration",
+        "architecture",
+        "reliability",
+        "data-architecture"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/event-driven-architecture/",
+      "target_title": "Event-Driven Architecture",
+      "target_file": "atlas/concepts/event-driven-architecture.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/integration-pattern-decision-matrix/",
+      "source_title": "SAP Integration Pattern Decision Matrix",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-integration",
+        "architecture",
+        "reliability",
+        "data-architecture"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/data-federation/",
+      "target_title": "Data Federation",
+      "target_file": "atlas/concepts/data-federation.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/integration-pattern-decision-matrix/",
+      "source_title": "SAP Integration Pattern Decision Matrix",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-integration",
+        "architecture",
+        "reliability",
+        "data-architecture"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/retry-and-error-handling/",
+      "target_title": "Retry Policies for SAP Integrations: Limits and Recovery",
+      "target_file": "atlas/concepts/retry-and-error-handling.md",
       "relation_source": "frontmatter",
       "valid": true
     },
@@ -2338,6 +2845,209 @@
       "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-business-partner-replication-diagnostics/",
       "target_title": "SAP Business Partner Replication Diagnostics",
       "target_file": "atlas/diagnostics/sap-business-partner-replication-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/point-to-point-vs-middleware-vs-event-bus/",
+      "source_title": "Point-to-Point, Middleware and Event Bus: SAP Integration Choices",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-integration",
+        "architecture",
+        "reliability",
+        "event-driven"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/synchronous-vs-asynchronous-integration/",
+      "target_title": "Synchronous vs asynchronous integration",
+      "target_file": "atlas/concepts/synchronous-vs-asynchronous-integration.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/point-to-point-vs-middleware-vs-event-bus/",
+      "source_title": "Point-to-Point, Middleware and Event Bus: SAP Integration Choices",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-integration",
+        "architecture",
+        "reliability",
+        "event-driven"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/event-driven-architecture/",
+      "target_title": "Event-Driven Architecture",
+      "target_file": "atlas/concepts/event-driven-architecture.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/point-to-point-vs-middleware-vs-event-bus/",
+      "source_title": "Point-to-Point, Middleware and Event Bus: SAP Integration Choices",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-integration",
+        "architecture",
+        "reliability",
+        "event-driven"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/retry-and-error-handling/",
+      "target_title": "Retry Policies for SAP Integrations: Limits and Recovery",
+      "target_file": "atlas/concepts/retry-and-error-handling.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/point-to-point-vs-middleware-vs-event-bus/",
+      "source_title": "Point-to-Point, Middleware and Event Bus: SAP Integration Choices",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-integration",
+        "architecture",
+        "reliability",
+        "event-driven"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/sap/sap-integration-suite/",
+      "target_title": "SAP Integration Suite: Cloud Integration, APIs and Events",
+      "target_file": "atlas/sap/sap-integration-suite.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/point-to-point-vs-middleware-vs-event-bus/",
+      "source_title": "Point-to-Point, Middleware and Event Bus: SAP Integration Choices",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-integration",
+        "architecture",
+        "reliability",
+        "event-driven"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/maps/event-driven-architecture-map/",
+      "target_title": "Event-Driven Architecture Map",
+      "target_file": "atlas/maps/event-driven-architecture-map.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/retry-and-error-handling/",
+      "source_title": "Retry Policies for SAP Integrations: Limits and Recovery",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-integration",
+        "reliability",
+        "integration"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/idempotency/",
+      "target_title": "Idempotency in SAP Integrations: Safe Retries and Duplicate Effects",
+      "target_file": "atlas/concepts/idempotency.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/retry-and-error-handling/",
+      "source_title": "Retry Policies for SAP Integrations: Limits and Recovery",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-integration",
+        "reliability",
+        "integration"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/synchronous-vs-asynchronous-integration/",
+      "target_title": "Synchronous vs asynchronous integration",
+      "target_file": "atlas/concepts/synchronous-vs-asynchronous-integration.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/retry-and-error-handling/",
+      "source_title": "Retry Policies for SAP Integrations: Limits and Recovery",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-integration",
+        "reliability",
+        "integration"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/dead-letter-queue/",
+      "target_title": "Dead Letter Queue",
+      "target_file": "atlas/concepts/dead-letter-queue.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/retry-and-error-handling/",
+      "source_title": "Retry Policies for SAP Integrations: Limits and Recovery",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-integration",
+        "reliability",
+        "integration"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-integration-error-handling-diagnostics/",
+      "target_title": "SAP Integration Error Handling Diagnostics",
+      "target_file": "atlas/diagnostics/sap-integration-error-handling-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/retry-and-error-handling/",
+      "source_title": "Retry Policies for SAP Integrations: Limits and Recovery",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-integration",
+        "reliability",
+        "integration"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/sap/sap-integration-suite/",
+      "target_title": "SAP Integration Suite: Cloud Integration, APIs and Events",
+      "target_file": "atlas/sap/sap-integration-suite.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/retry-and-error-handling/",
+      "source_title": "Retry Policies for SAP Integrations: Limits and Recovery",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-integration",
+        "reliability",
+        "integration"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/sap/integration-monitoring/",
+      "target_title": "SAP Cloud Integration Monitoring and Correlation",
+      "target_file": "atlas/sap/integration-monitoring.md",
       "relation_source": "frontmatter",
       "valid": true
     },
@@ -2429,6 +3139,195 @@
       "valid": true
     },
     {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/sap-event-driven-architecture/",
+      "source_title": "SAP Event-Driven Architecture",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-basis",
+        "sap-wm",
+        "sap-btp",
+        "sap-s4hana",
+        "sap-integration",
+        "data-quality"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/maps/event-driven-architecture-map/",
+      "target_title": "Event-Driven Architecture Map",
+      "target_file": "atlas/maps/event-driven-architecture-map.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/sap-event-driven-architecture/",
+      "source_title": "SAP Event-Driven Architecture",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-basis",
+        "sap-wm",
+        "sap-btp",
+        "sap-s4hana",
+        "sap-integration",
+        "data-quality"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/event-driven-architecture/",
+      "target_title": "Event-Driven Architecture",
+      "target_file": "atlas/concepts/event-driven-architecture.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/sap-event-driven-architecture/",
+      "source_title": "SAP Event-Driven Architecture",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-basis",
+        "sap-wm",
+        "sap-btp",
+        "sap-s4hana",
+        "sap-integration",
+        "data-quality"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/event-contracts/",
+      "target_title": "Event Contracts for SAP Integrations: Payloads, Versions and Consumers",
+      "target_file": "atlas/concepts/event-contracts.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/sap-event-driven-architecture/",
+      "source_title": "SAP Event-Driven Architecture",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-basis",
+        "sap-wm",
+        "sap-btp",
+        "sap-s4hana",
+        "sap-integration",
+        "data-quality"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/event-catalog/",
+      "target_title": "Event Catalogs for SAP Integrations: Discovery and Ownership",
+      "target_file": "atlas/concepts/event-catalog.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/sap-event-driven-architecture/",
+      "source_title": "SAP Event-Driven Architecture",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-basis",
+        "sap-wm",
+        "sap-btp",
+        "sap-s4hana",
+        "sap-integration",
+        "data-quality"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/idempotency/",
+      "target_title": "Idempotency in SAP Integrations: Safe Retries and Duplicate Effects",
+      "target_file": "atlas/concepts/idempotency.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/sap-event-driven-architecture/",
+      "source_title": "SAP Event-Driven Architecture",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-basis",
+        "sap-wm",
+        "sap-btp",
+        "sap-s4hana",
+        "sap-integration",
+        "data-quality"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/retry-and-error-handling/",
+      "target_title": "Retry Policies for SAP Integrations: Limits and Recovery",
+      "target_file": "atlas/concepts/retry-and-error-handling.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/sap-event-driven-architecture/",
+      "source_title": "SAP Event-Driven Architecture",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-basis",
+        "sap-wm",
+        "sap-btp",
+        "sap-s4hana",
+        "sap-integration",
+        "data-quality"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/dead-letter-queue/",
+      "target_title": "Dead Letter Queue",
+      "target_file": "atlas/concepts/dead-letter-queue.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/sap-event-driven-architecture/",
+      "source_title": "SAP Event-Driven Architecture",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-basis",
+        "sap-wm",
+        "sap-btp",
+        "sap-s4hana",
+        "sap-integration",
+        "data-quality"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/sap/business-events/",
+      "target_title": "SAP Business Events: From Object Change to Consumer",
+      "target_file": "atlas/sap/business-events.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/sap-event-driven-architecture/",
+      "source_title": "SAP Event-Driven Architecture",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-basis",
+        "sap-wm",
+        "sap-btp",
+        "sap-s4hana",
+        "sap-integration",
+        "data-quality"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/sap/sap-integration-suite/",
+      "target_title": "SAP Integration Suite: Cloud Integration, APIs and Events",
+      "target_file": "atlas/sap/sap-integration-suite.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
       "source_url": "https://dkharlanau.github.io/atlas/concepts/sap-extension-retain-rebuild-retire-framework/",
       "source_title": "SAP Extension Retain, Rebuild, or Retire Framework",
       "source_section": "concepts",
@@ -2443,6 +3342,106 @@
       "target_url": "https://dkharlanau.github.io/atlas/concepts/sap-transformation-recovery-framework/",
       "target_title": "SAP Transformation Recovery Framework",
       "target_file": "atlas/concepts/sap-transformation-recovery-framework.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/sap-integration-architecture/",
+      "source_title": "SAP Integration Architecture: A Practical Design Framework",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-btp",
+        "sap-s4hana",
+        "sap-integration",
+        "architecture",
+        "reliability"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/integration-pattern-decision-matrix/",
+      "target_title": "SAP Integration Pattern Decision Matrix",
+      "target_file": "atlas/concepts/integration-pattern-decision-matrix.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/sap-integration-architecture/",
+      "source_title": "SAP Integration Architecture: A Practical Design Framework",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-btp",
+        "sap-s4hana",
+        "sap-integration",
+        "architecture",
+        "reliability"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/point-to-point-vs-middleware-vs-event-bus/",
+      "target_title": "Point-to-Point, Middleware and Event Bus: SAP Integration Choices",
+      "target_file": "atlas/concepts/point-to-point-vs-middleware-vs-event-bus.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/sap-integration-architecture/",
+      "source_title": "SAP Integration Architecture: A Practical Design Framework",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-btp",
+        "sap-s4hana",
+        "sap-integration",
+        "architecture",
+        "reliability"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/event-contracts/",
+      "target_title": "Event Contracts for SAP Integrations: Payloads, Versions and Consumers",
+      "target_file": "atlas/concepts/event-contracts.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/sap-integration-architecture/",
+      "source_title": "SAP Integration Architecture: A Practical Design Framework",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-btp",
+        "sap-s4hana",
+        "sap-integration",
+        "architecture",
+        "reliability"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/maps/integration-monitoring-reliability-map/",
+      "target_title": "SAP Integration Monitoring and Reliability Map",
+      "target_file": "atlas/maps/integration-monitoring-reliability-map.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/concepts/sap-integration-architecture/",
+      "source_title": "SAP Integration Architecture: A Practical Design Framework",
+      "source_section": "concepts",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "concept",
+        "sap-btp",
+        "sap-s4hana",
+        "sap-integration",
+        "architecture",
+        "reliability"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/sap/sap-integration-suite/",
+      "target_title": "SAP Integration Suite: Cloud Integration, APIs and Events",
+      "target_file": "atlas/sap/sap-integration-suite.md",
       "relation_source": "frontmatter",
       "valid": true
     },
@@ -7943,6 +8942,531 @@
       "valid": true
     },
     {
+      "source_url": "https://dkharlanau.github.io/atlas/maps/event-driven-architecture-map/",
+      "source_title": "Event-Driven Architecture Map",
+      "source_section": "maps",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "landscape-map",
+        "sap-btp",
+        "sap-s4hana",
+        "sap-integration",
+        "data-quality",
+        "ai-operations",
+        "integration"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/event-driven-architecture/",
+      "target_title": "Event-Driven Architecture",
+      "target_file": "atlas/concepts/event-driven-architecture.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/maps/event-driven-architecture-map/",
+      "source_title": "Event-Driven Architecture Map",
+      "source_section": "maps",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "landscape-map",
+        "sap-btp",
+        "sap-s4hana",
+        "sap-integration",
+        "data-quality",
+        "ai-operations",
+        "integration"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/sap-event-driven-architecture/",
+      "target_title": "SAP Event-Driven Architecture",
+      "target_file": "atlas/concepts/sap-event-driven-architecture.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/maps/event-driven-architecture-map/",
+      "source_title": "Event-Driven Architecture Map",
+      "source_section": "maps",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "landscape-map",
+        "sap-btp",
+        "sap-s4hana",
+        "sap-integration",
+        "data-quality",
+        "ai-operations",
+        "integration"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/event-contracts/",
+      "target_title": "Event Contracts for SAP Integrations: Payloads, Versions and Consumers",
+      "target_file": "atlas/concepts/event-contracts.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/maps/event-driven-architecture-map/",
+      "source_title": "Event-Driven Architecture Map",
+      "source_section": "maps",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "landscape-map",
+        "sap-btp",
+        "sap-s4hana",
+        "sap-integration",
+        "data-quality",
+        "ai-operations",
+        "integration"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/event-catalog/",
+      "target_title": "Event Catalogs for SAP Integrations: Discovery and Ownership",
+      "target_file": "atlas/concepts/event-catalog.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/maps/event-driven-architecture-map/",
+      "source_title": "Event-Driven Architecture Map",
+      "source_section": "maps",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "landscape-map",
+        "sap-btp",
+        "sap-s4hana",
+        "sap-integration",
+        "data-quality",
+        "ai-operations",
+        "integration"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/idempotency/",
+      "target_title": "Idempotency in SAP Integrations: Safe Retries and Duplicate Effects",
+      "target_file": "atlas/concepts/idempotency.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/maps/event-driven-architecture-map/",
+      "source_title": "Event-Driven Architecture Map",
+      "source_section": "maps",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "landscape-map",
+        "sap-btp",
+        "sap-s4hana",
+        "sap-integration",
+        "data-quality",
+        "ai-operations",
+        "integration"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/retry-and-error-handling/",
+      "target_title": "Retry Policies for SAP Integrations: Limits and Recovery",
+      "target_file": "atlas/concepts/retry-and-error-handling.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/maps/event-driven-architecture-map/",
+      "source_title": "Event-Driven Architecture Map",
+      "source_section": "maps",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "landscape-map",
+        "sap-btp",
+        "sap-s4hana",
+        "sap-integration",
+        "data-quality",
+        "ai-operations",
+        "integration"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/dead-letter-queue/",
+      "target_title": "Dead Letter Queue",
+      "target_file": "atlas/concepts/dead-letter-queue.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/maps/event-driven-architecture-map/",
+      "source_title": "Event-Driven Architecture Map",
+      "source_section": "maps",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "landscape-map",
+        "sap-btp",
+        "sap-s4hana",
+        "sap-integration",
+        "data-quality",
+        "ai-operations",
+        "integration"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/sap/sap-integration-suite/",
+      "target_title": "SAP Integration Suite: Cloud Integration, APIs and Events",
+      "target_file": "atlas/sap/sap-integration-suite.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/maps/event-driven-architecture-map/",
+      "source_title": "Event-Driven Architecture Map",
+      "source_section": "maps",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "landscape-map",
+        "sap-btp",
+        "sap-s4hana",
+        "sap-integration",
+        "data-quality",
+        "ai-operations",
+        "integration"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/sap/business-events/",
+      "target_title": "SAP Business Events: From Object Change to Consumer",
+      "target_file": "atlas/sap/business-events.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/maps/event-driven-architecture-map/",
+      "source_title": "Event-Driven Architecture Map",
+      "source_section": "maps",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "landscape-map",
+        "sap-btp",
+        "sap-s4hana",
+        "sap-integration",
+        "data-quality",
+        "ai-operations",
+        "integration"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/sap/cloud-connector/",
+      "target_title": "SAP Cloud Connector: Routing, Access and High Availability",
+      "target_file": "atlas/sap/cloud-connector.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/maps/event-driven-architecture-map/",
+      "source_title": "Event-Driven Architecture Map",
+      "source_section": "maps",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "landscape-map",
+        "sap-btp",
+        "sap-s4hana",
+        "sap-integration",
+        "data-quality",
+        "ai-operations",
+        "integration"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/sap/integration-monitoring/",
+      "target_title": "SAP Cloud Integration Monitoring and Correlation",
+      "target_file": "atlas/sap/integration-monitoring.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/maps/integration-architecture-map/",
+      "source_title": "SAP Integration Architecture Map",
+      "source_section": "maps",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "landscape-map",
+        "sap-btp",
+        "sap-s4hana",
+        "sap-integration",
+        "architecture",
+        "reliability"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/sap-integration-architecture/",
+      "target_title": "SAP Integration Architecture: A Practical Design Framework",
+      "target_file": "atlas/concepts/sap-integration-architecture.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/maps/integration-architecture-map/",
+      "source_title": "SAP Integration Architecture Map",
+      "source_section": "maps",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "landscape-map",
+        "sap-btp",
+        "sap-s4hana",
+        "sap-integration",
+        "architecture",
+        "reliability"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/integration-pattern-decision-matrix/",
+      "target_title": "SAP Integration Pattern Decision Matrix",
+      "target_file": "atlas/concepts/integration-pattern-decision-matrix.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/maps/integration-architecture-map/",
+      "source_title": "SAP Integration Architecture Map",
+      "source_section": "maps",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "landscape-map",
+        "sap-btp",
+        "sap-s4hana",
+        "sap-integration",
+        "architecture",
+        "reliability"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/synchronous-vs-asynchronous-integration/",
+      "target_title": "Synchronous vs asynchronous integration",
+      "target_file": "atlas/concepts/synchronous-vs-asynchronous-integration.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/maps/integration-architecture-map/",
+      "source_title": "SAP Integration Architecture Map",
+      "source_section": "maps",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "landscape-map",
+        "sap-btp",
+        "sap-s4hana",
+        "sap-integration",
+        "architecture",
+        "reliability"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/point-to-point-vs-middleware-vs-event-bus/",
+      "target_title": "Point-to-Point, Middleware and Event Bus: SAP Integration Choices",
+      "target_file": "atlas/concepts/point-to-point-vs-middleware-vs-event-bus.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/maps/integration-architecture-map/",
+      "source_title": "SAP Integration Architecture Map",
+      "source_section": "maps",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "landscape-map",
+        "sap-btp",
+        "sap-s4hana",
+        "sap-integration",
+        "architecture",
+        "reliability"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/event-contracts/",
+      "target_title": "Event Contracts for SAP Integrations: Payloads, Versions and Consumers",
+      "target_file": "atlas/concepts/event-contracts.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/maps/integration-architecture-map/",
+      "source_title": "SAP Integration Architecture Map",
+      "source_section": "maps",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "landscape-map",
+        "sap-btp",
+        "sap-s4hana",
+        "sap-integration",
+        "architecture",
+        "reliability"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/maps/event-driven-architecture-map/",
+      "target_title": "Event-Driven Architecture Map",
+      "target_file": "atlas/maps/event-driven-architecture-map.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/maps/integration-architecture-map/",
+      "source_title": "SAP Integration Architecture Map",
+      "source_section": "maps",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "landscape-map",
+        "sap-btp",
+        "sap-s4hana",
+        "sap-integration",
+        "architecture",
+        "reliability"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/maps/integration-monitoring-reliability-map/",
+      "target_title": "SAP Integration Monitoring and Reliability Map",
+      "target_file": "atlas/maps/integration-monitoring-reliability-map.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/maps/integration-architecture-map/",
+      "source_title": "SAP Integration Architecture Map",
+      "source_section": "maps",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "landscape-map",
+        "sap-btp",
+        "sap-s4hana",
+        "sap-integration",
+        "architecture",
+        "reliability"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/sap/sap-integration-suite/",
+      "target_title": "SAP Integration Suite: Cloud Integration, APIs and Events",
+      "target_file": "atlas/sap/sap-integration-suite.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/maps/integration-architecture-map/",
+      "source_title": "SAP Integration Architecture Map",
+      "source_section": "maps",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "landscape-map",
+        "sap-btp",
+        "sap-s4hana",
+        "sap-integration",
+        "architecture",
+        "reliability"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/sap/business-events/",
+      "target_title": "SAP Business Events: From Object Change to Consumer",
+      "target_file": "atlas/sap/business-events.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/maps/integration-monitoring-reliability-map/",
+      "source_title": "SAP Integration Monitoring and Reliability Map",
+      "source_section": "maps",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "landscape-map",
+        "sap-integration",
+        "diagnostics",
+        "reliability",
+        "operations"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/idempotency/",
+      "target_title": "Idempotency in SAP Integrations: Safe Retries and Duplicate Effects",
+      "target_file": "atlas/concepts/idempotency.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/maps/integration-monitoring-reliability-map/",
+      "source_title": "SAP Integration Monitoring and Reliability Map",
+      "source_section": "maps",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "landscape-map",
+        "sap-integration",
+        "diagnostics",
+        "reliability",
+        "operations"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/retry-and-error-handling/",
+      "target_title": "Retry Policies for SAP Integrations: Limits and Recovery",
+      "target_file": "atlas/concepts/retry-and-error-handling.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/maps/integration-monitoring-reliability-map/",
+      "source_title": "SAP Integration Monitoring and Reliability Map",
+      "source_section": "maps",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "landscape-map",
+        "sap-integration",
+        "diagnostics",
+        "reliability",
+        "operations"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/dead-letter-queue/",
+      "target_title": "Dead Letter Queue",
+      "target_file": "atlas/concepts/dead-letter-queue.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/maps/integration-monitoring-reliability-map/",
+      "source_title": "SAP Integration Monitoring and Reliability Map",
+      "source_section": "maps",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "landscape-map",
+        "sap-integration",
+        "diagnostics",
+        "reliability",
+        "operations"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/sap/sap-integration-suite/",
+      "target_title": "SAP Integration Suite: Cloud Integration, APIs and Events",
+      "target_file": "atlas/sap/sap-integration-suite.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/maps/integration-monitoring-reliability-map/",
+      "source_title": "SAP Integration Monitoring and Reliability Map",
+      "source_section": "maps",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "landscape-map",
+        "sap-integration",
+        "diagnostics",
+        "reliability",
+        "operations"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/sap/business-events/",
+      "target_title": "SAP Business Events: From Object Change to Consumer",
+      "target_file": "atlas/sap/business-events.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/maps/integration-monitoring-reliability-map/",
+      "source_title": "SAP Integration Monitoring and Reliability Map",
+      "source_section": "maps",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "landscape-map",
+        "sap-integration",
+        "diagnostics",
+        "reliability",
+        "operations"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-integration-error-handling-diagnostics/",
+      "target_title": "SAP Integration Error Handling Diagnostics",
+      "target_file": "atlas/diagnostics/sap-integration-error-handling-diagnostics.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
       "source_url": "https://dkharlanau.github.io/atlas/maps/procure-to-pay-map/",
       "source_title": "SAP Procure-to-Pay Process Map",
       "source_section": "maps",
@@ -8320,6 +9844,57 @@
         "middleware",
         "integration"
       ],
+      "target_url": "https://dkharlanau.github.io/atlas/maps/integration-architecture-map/",
+      "target_title": "SAP Integration Architecture Map",
+      "target_file": "atlas/maps/integration-architecture-map.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/sap/sap-integration-suite/",
+      "source_title": "SAP Integration Suite: Cloud Integration, APIs and Events",
+      "source_section": "sap",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "sap-integration-suite",
+        "middleware",
+        "integration"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/maps/event-driven-architecture-map/",
+      "target_title": "Event-Driven Architecture Map",
+      "target_file": "atlas/maps/event-driven-architecture-map.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/sap/sap-integration-suite/",
+      "source_title": "SAP Integration Suite: Cloud Integration, APIs and Events",
+      "source_section": "sap",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "sap-integration-suite",
+        "middleware",
+        "integration"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/maps/integration-monitoring-reliability-map/",
+      "target_title": "SAP Integration Monitoring and Reliability Map",
+      "target_file": "atlas/maps/integration-monitoring-reliability-map.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/sap/sap-integration-suite/",
+      "source_title": "SAP Integration Suite: Cloud Integration, APIs and Events",
+      "source_section": "sap",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "sap-integration-suite",
+        "middleware",
+        "integration"
+      ],
       "target_url": "https://dkharlanau.github.io/atlas/sap/business-events/",
       "target_title": "SAP Business Events: From Object Change to Consumer",
       "target_file": "atlas/sap/business-events.md",
@@ -8340,6 +9915,57 @@
       "target_url": "https://dkharlanau.github.io/atlas/sap/idoc/",
       "target_title": "SAP IDoc Explained: Structure, Message Types and Processing",
       "target_file": "atlas/sap/idoc.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/sap/sap-integration-suite/",
+      "source_title": "SAP Integration Suite: Cloud Integration, APIs and Events",
+      "source_section": "sap",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "sap-integration-suite",
+        "middleware",
+        "integration"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/sap-integration-architecture/",
+      "target_title": "SAP Integration Architecture: A Practical Design Framework",
+      "target_file": "atlas/concepts/sap-integration-architecture.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/sap/sap-integration-suite/",
+      "source_title": "SAP Integration Suite: Cloud Integration, APIs and Events",
+      "source_section": "sap",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "sap-integration-suite",
+        "middleware",
+        "integration"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/integration-pattern-decision-matrix/",
+      "target_title": "SAP Integration Pattern Decision Matrix",
+      "target_file": "atlas/concepts/integration-pattern-decision-matrix.md",
+      "relation_source": "frontmatter",
+      "valid": true
+    },
+    {
+      "source_url": "https://dkharlanau.github.io/atlas/sap/sap-integration-suite/",
+      "source_title": "SAP Integration Suite: Cloud Integration, APIs and Events",
+      "source_section": "sap",
+      "source_status": "reviewed",
+      "source_verified": true,
+      "source_tags": [
+        "sap-integration-suite",
+        "middleware",
+        "integration"
+      ],
+      "target_url": "https://dkharlanau.github.io/atlas/concepts/sap-event-driven-architecture/",
+      "target_title": "SAP Event-Driven Architecture",
+      "target_file": "atlas/concepts/sap-event-driven-architecture.md",
       "relation_source": "frontmatter",
       "valid": true
     },

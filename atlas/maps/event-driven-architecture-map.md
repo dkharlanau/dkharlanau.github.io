@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Event-Driven Architecture Map"
-description: "A practical map of event-driven architecture in SAP landscapes, connecting business events, channels, brokers, subscriptions, consumers, reliability controls, and business outcomes."
+description: "Trace SAP event-driven integrations from business change through channels, consumers and outcomes."
 tags:
   - landscape-map
   - sap-btp
@@ -13,11 +13,17 @@ tags:
 permalink: /atlas/maps/event-driven-architecture-map/
 nav_order: 11
 parent: Maps
-robots: noindex, follow
-sitemap: false
-verified: false
-last_reviewed: 2026-09-24
-last_modified_at: 2026-09-24
+robots: index,follow
+sitemap: true
+atlas_section: maps
+level: 2
+status: reviewed
+verified: true
+review_method: agent_source_review
+last_reviewed: 2026-12-13
+last_modified_at: 2026-12-13
+content_updated_at: 2026-12-13
+search_intent: "How do I locate the failure boundary in an SAP event-driven integration?"
 related:
   - /atlas/concepts/event-driven-architecture/
   - /atlas/concepts/sap-event-driven-architecture/
@@ -39,7 +45,6 @@ related:
 
 # Event-Driven Architecture Map
 
-> **Status**: Under review.  
 > **Scope**: The event path from SAP business change to downstream business outcome.
 
 This map is for one practical job: locating responsibility in an event-driven flow. Instead of treating “event integration” as one box, follow the event through the boundaries that can fail independently.
@@ -72,7 +77,7 @@ A consumer receives the message according to the delivery semantics of the selec
 ↓
 
 **6. Consumer processing**  
-The application interprets the event. It may act directly on the payload or use an [OData](/atlas/sap/odata/) or [REST API](/atlas/sap/rest-apis/) to retrieve current authoritative state.
+The application interprets the event. It may act directly on the payload or use an OData or REST API to retrieve current authoritative state. That later read may represent a newer state than the change that triggered the event.
 
 ↓
 
@@ -81,7 +86,7 @@ The consumer creates or changes something that matters: a workflow starts, a dow
 
 ## Read the map in both directions
 
-For support, move forward from the last proven fact. If the source committed a change but no event exists, stay at the producer. If the event left the producer but no consumer has it, move to the broker. If the consumer received it but the business object is wrong, leave broker diagnostics and inspect application processing.
+For support, move forward from the last proven fact. If the source committed a change but publication is not established, investigate the producer and its channel. If the event left the producer but no consumer has it, investigate broker routing and delivery. If the consumer received it but the business object is wrong, inspect application processing and the target. An empty monitor is not proof that no event existed: check its retention window and whether the relevant channel and time range are visible.
 
 For change impact, move backward from the consumer. Ask which event contract it relies on, which topic or queue delivers that event, which producer owns the event, and which business change creates it. That path shows where a seemingly small producer change can affect downstream behavior.
 
@@ -106,11 +111,11 @@ The table is deliberately strict. Most event incidents take longer when evidence
 
 **The queue grows while the source continues normally.** The producer and broker may be healthy. Focus on consumer availability, throughput, acknowledgement behavior, and downstream latency.
 
-**The consumer reports success, but the business result is missing.** Reconcile the target object or transaction. Message consumption proves that application code received the event; it does not prove that downstream business validation accepted the requested change.
+**The consumer reports success, but the business result is missing.** Reconcile the target object or transaction. Evidence that the consumer received or acknowledged a message does not prove that downstream business validation accepted the requested change.
 
 **The same business effect happens twice.** Establish whether the message was redelivered or whether two different events represented the same business state. Then inspect [idempotency](/atlas/concepts/idempotency/) at the consumer rather than assuming the broker must suppress every repeat.
 
-**The consumer needs fields that the event does not contain.** Decide whether the event is a notification contract. If it is, retrieve current state from the authoritative interface instead of expanding every event by default.
+**The consumer needs fields that the event does not contain.** Decide whether the event is a notification contract. A current-state API may be sufficient; if the process needs the historical version associated with the event, check whether a versioned interface or event payload can supply it.
 
 ## SAP product placement
 
@@ -120,8 +125,8 @@ Cloud Integration can also participate when transformation or orchestration is r
 
 ## Contract and reliability links
 
-- [Event-Driven Architecture](/atlas/concepts/event-driven-architecture/) — the coordination model and its consistency trade-offs.
-- [SAP Event-Driven Architecture](/atlas/concepts/sap-event-driven-architecture/) — SAP-specific event publication and consumption path.
+- [Event-Driven Architecture](/atlas/concepts/event-driven-architecture/) — explore coordination and consistency trade-offs.
+- [SAP Event-Driven Architecture](/atlas/concepts/sap-event-driven-architecture/) — trace SAP event publication and consumption.
 - [Event Contracts](/atlas/concepts/event-contracts/) — event meaning, payload, and compatibility.
 - [Idempotency](/atlas/concepts/idempotency/) — safe repeated processing.
 - [Retry and Error Handling](/atlas/concepts/retry-and-error-handling/) — recovery without uncontrolled duplication.
@@ -131,7 +136,8 @@ Cloud Integration can also participate when transformation or orchestration is r
 ## Source references
 
 - SAP Help Portal — [Business Events on SAP Business Accelerator Hub](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/8308e6d301d54584a33cd04a9861bc52/8cbf952e55364254be2da77aa1342aa5.html)
-- SAP Help Portal — [Maintain Outbound Event Topics](https://help.sap.com/docs/abap-cloud/abap-integration-connectivity/maintain-outbound-event-topics)
+- SAP Help Portal — [Maintaining Outbound Event Topics](https://help.sap.com/docs/abap-cloud/abap-integration-connectivity/maintaining-outbound-event-topics)
+- SAP Help Portal — [Monitor Event Queues](https://help.sap.com/docs/abap-cloud/abap-integration-connectivity/monitor-event-queues)
 - SAP Help Portal — [What Is SAP Event Mesh?](https://help.sap.com/docs/event-mesh/event-mesh/set-up-sap-event-mesh-in-btp-cockpit)
 - SAP Integration Architecture Guide — [Use SAP Integration Suite to Explore EDA in the Enterprise](https://help.sap.com/docs/sap-btp-guidance-framework/integration-architecture-guide/use-sap-integration-suite-to-explore-eda-in-enterprise)
 - CloudEvents — [Specification and project documentation](https://cloudevents.io/)

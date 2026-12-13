@@ -2908,6 +2908,100 @@ Exact validation, matching, and monitoring options depend on the master-data dom
 
 ==================================================
 
+PAGE: Dead Letter Queue
+URL: https://dkharlanau.github.io/atlas/concepts/dead-letter-queue/
+SECTION: concepts
+DOMAIN:
+TYPE:
+SAP AREA:
+BUSINESS PROCESS:
+TAGS: concept, sap-sd, ai-operations, integration, data-architecture
+REVIEWED: 2026-12-13
+----------------------------------------
+# Dead Letter Queue
+
+> **Scope**: Dead-letter and dead-message queue patterns for SAP messaging integrations.
+
+A dead-letter queue is a holding area for messages that the normal consumer path cannot process safely. The exact name and trigger vary by broker. The SAP Event Mesh queue documentation cited below uses the term **dead message queue**; other platforms commonly use **dead-letter queue (DLQ)**. Availability and behavior depend on the selected service and configuration.
+
+The important idea is not the label. Isolating a message can stop repeated attempts from consuming capacity, but it does not automatically preserve business ordering or guarantee that other traffic continues. Those effects depend on the queue and consumer design.
+
+## Retry and dead-letter handling solve different problems
+
+A retry is appropriate when failure may be temporary: a receiver is unavailable, a network call times out, or a dependent service is overloaded. A dead-message queue is for the point where the broker or integration design decides that normal redelivery should stop.
+
+That boundary must be explicit. If every error is retried forever, one bad message can waste capacity or repeatedly block ordered processing. If messages are moved aside too quickly, temporary outages become manual incidents.
+
+There is no useful universal rule such as “retry three times.” The right policy depends on business urgency, expected outage duration, message ordering, idempotency, and the broker's own delivery semantics.
+
+## SAP Event Mesh
+
+In the documented Event Mesh queue configuration, a queue can be configured with a **Max Redelivery Count** and a **Dead Message Queue**. Unacknowledged messages that reach the configured redelivery limit or queue time-to-live can be moved to the configured dead message queue. SAP documents that a redelivery count of zero has a special meaning: attempts continue until the message reaches the queue's time-to-live. Without a configured dead message queue, expired or exhausted messages can be purged. Verify the settings and available capacity in the actual service before relying on recovery.
+
+This is a broker-level mechanism. It does not repair the message and it does not tell us why processing failed. Operations still need the original message, delivery information, correlation identifiers where available, and the consumer-side error that caused the rejection or missing acknowledgement.
+
+A practical support sequence is therefore:
+
+1. identify whether the failure is transient or deterministic;
+2. inspect the consumer error and message content without changing production data;
+3. fix the consumer, configuration, authorization, or payload problem;
+4. confirm that replay is safe, especially if the consumer may already have produced a side effect;
+5. redeliver or recreate the message using the mechanism supported by the broker and application.
+
+The idempotency check in step four is critical. A message can look “failed” from the broker's point of view even when a downstream system completed part of the work before the acknowledgement was lost.
+
+## Cloud Integration JMS is a different case
+
+SAP Cloud Integration also has a setting named **Dead-Letter Queue** in the JMS sender adapter, but it should not be treated as a general-purpose business-error DLQ. SAP documents that, for a non-exclusive JMS sender, this option marks a message as blocked after an out-of-memory failure and two further failed retries. It is a worker-node protection mechanism, not a general business-error queue. SAP explicitly notes that this mechanism does not handle normal integration errors in the same way.
+
+For ordinary temporary processing failures, the JMS retry pattern keeps the message in queue storage and retries it according to the configured interval, exponential backoff, and maximum retry interval. This is why we need to distinguish the Event Mesh dead-message-queue pattern from Cloud Integration's special JMS dead-letter setting even though the names sound similar.
+
+## What good operations look like
+
+A DLQ is useful only if somebody owns it. We want monitoring for message count and age, enough retained context to diagnose the failure, and a documented decision for replay versus discard. The queue should not become a second backlog that everyone assumes another team is watching.
+
+For a production integration, ownership normally sits with the team responsible for the consuming process, while the messaging platform team maintains broker configuration and observability. The producer still owns payload correctness and contract changes. These boundaries are more useful than a generic “integration team owns everything” model.
+
+A growing DLQ is a symptom, not a KPI to optimize in isolation. We check what changed before the growth started: a deployment, schema change, authorization change, receiver outage, or new payload pattern. The goal is to remove the cause, then recover messages safely.
+
+## Related Atlas pages
+
+- [Retry and Error Handling](/atlas/concepts/retry-and-error-handling/)
+- [Idempotency](/atlas/concepts/idempotency/)
+- [SAP Integration Error Handling Diagnostics](/atlas/diagnostics/sap-integration-error-handling-diagnostics/)
+- [Event-Driven Architecture Map](/atlas/maps/event-driven-architecture-map/)
+- [Event-Driven Architecture](/atlas/concepts/event-driven-architecture/)
+- [Integration Monitoring and Reliability Map](/atlas/maps/integration-monitoring-reliability-map/)
+
+## Source references
+
+- SAP Help Portal — [Create a Queue in SAP Event Mesh](https://help.sap.com/docs/integration-suite/sap-integration-suite/create-queue)
+- SAP Help Portal — [Queues and Queue Subscriptions](https://help.sap.com/docs/integration-suite/sap-integration-suite/queues-and-queue-subscriptions)
+- SAP Help Portal — [Apply the Retry Pattern with JMS Queue](https://help.sap.com/docs/integration-suite/sap-integration-suite/apply-retry-pattern-with-jms-queue)
+- SAP Help Portal — [Configure the JMS Sender Adapter](https://help.sap.com/docs/integration-suite/sap-integration-suite/configure-jms-sender-adapter)
+
+## Verification limitations
+
+Dead-letter behavior depends on the broker, adapter, retry configuration, acknowledgement model, and product edition. This page deliberately avoids assuming that SAP Event Mesh, Advanced Event Mesh, Cloud Integration JMS, and third-party brokers implement one identical DLQ mechanism.
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP INTEGRATION MATERIAL
+Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.
+Related practice: https://dkharlanau.github.io/atlas/diagnostics/
+Related evidence:
+- https://dkharlanau.github.io/atlas/maps/integration-monitoring-reliability-map/
+- https://dkharlanau.github.io/atlas/concepts/event-driven-architecture/
+- https://dkharlanau.github.io/atlas/concepts/sap-event-driven-architecture/
+- https://dkharlanau.github.io/atlas/ai-operations/ai-ml-sidecars-for-sap/
+- https://dkharlanau.github.io/atlas/ai-operations/practical-ai-ml-for-sap-support/
+
+==================================================
+
 PAGE: AI in Business Decision Framework for SAP Operations
 URL: https://dkharlanau.github.io/atlas/concepts/enterprise-ai-around-sap-decision-framework/
 SECTION: concepts
@@ -3042,6 +3136,88 @@ Related evidence:
 
 ==================================================
 
+PAGE: Event Catalogs for SAP Integrations: Discovery and Ownership
+URL: https://dkharlanau.github.io/atlas/concepts/event-catalog/
+SECTION: concepts
+DOMAIN:
+TYPE:
+SAP AREA:
+BUSINESS PROCESS:
+TAGS: concept, sap-integration, event-driven, governance
+REVIEWED: 2026-12-13
+----------------------------------------
+# Event catalogs for SAP integrations: discovery and ownership
+
+An event catalog helps a team find an event and decide whether it is suitable to consume. A useful entry says what occurred, who publishes it, which contract applies and whom to contact when that contract changes. The catalog may be a product, a generated site or a maintained register; a centralized tool is not a prerequisite for documenting these decisions.
+
+A catalog is evidence of a declared interface, not proof that the event is enabled in a particular tenant, currently flowing, or safe for a given business process. Verify the deployed configuration and the producer's actual contract before subscribing.
+
+## Catalog, contract, registry and broker answer different questions
+
+| Component | Question it helps answer | What it does not establish by itself |
+|---|---|---|
+| Event catalog | What events can I discover, and who owns the description? | That the published inventory includes every live producer or consumer. |
+| Event contract | What does this event mean, and what may consumers rely on? | That every message was delivered or processed correctly. |
+| Schema registry | Which schemas and compatibility rules are registered for an implementation? | That a structurally valid payload expresses the intended business meaning. |
+| Broker or messaging service | How are messages routed and delivered under this configuration? | That a catalog entry is current or the downstream business action succeeded. |
+
+These capabilities can be combined in one product or split among several. [AsyncAPI](https://www.asyncapi.com/docs/concepts/asyncapi-document) describes message-driven interfaces in a machine-readable document; it does not itself route messages. A registry can check schema compatibility where configured. For example, [Confluent's Schema Registry documentation](https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html) describes compatibility settings for schema evolution; whether actual messages are validated depends on the relevant producer, broker and consumer configuration.
+
+## What to put in an entry
+
+Start with the questions a new consumer must answer before writing code:
+
+- **Meaning and trigger:** the business occurrence, not just the topic or technical object name.
+- **Producer and owner:** the source system, accountable team and a contact or support route.
+- **Identity and version:** event type, schema or contract version, and where to find the current definition.
+- **Payload and data use:** identifiers, field meanings, sensitivity and whether a follow-up API read is expected.
+- **Delivery boundary:** documented channel and any relevant ordering, retry or retention assumptions, linked to the actual service configuration rather than presented as universal promises.
+- **Lifecycle:** whether the interface is proposed, active or being retired, with an owner and migration information where applicable.
+- **Evidence and freshness:** source of the metadata, last confirmation date and links to the deployed interface or operations documentation.
+
+Known consumers are helpful for change impact, but an incomplete list must be labelled as such. An absent subscriber in a register does not prove nobody depends on the event. Agree how consumers are identified, how entries are updated, and who resolves discrepancies between documentation and runtime evidence.
+
+## SAP discovery is not the same as local enablement
+
+SAP's [S/4HANA business-event documentation](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/8308e6d301d54584a33cd04a9861bc52/8cbf952e55364254be2da77aa1342aa5.html) describes an event source's catalog and its event payload schemas. The [SAP Business Accelerator Hub](https://help.sap.com/docs/business-accelerator-hub/sap-business-accelerator-hub/discover-and-explore-sap-business-accelerator-hub) exposes event objects and packages for discovery. Use those descriptions to identify candidates, then check the actual product edition, release, event availability, authorization and channel configuration.
+
+SAP also documents discovery and publication of shared events from an Advanced Event Mesh business system to Integration Suite's Developer Hub. That is a particular [discovery workflow](https://help.sap.com/docs/integration-suite/sap-integration-suite/discover-and-publish-events-from-advanced-event-mesh-in-developer-hub), not evidence that every broker topic or private event appears automatically in a single enterprise catalog.
+
+## Example: a new invoice consumer
+
+In this hypothetical case, an analytics team finds a supplier-invoice posted event. The catalog points to the event's publisher, version and SAP payload definition. The team confirms the event exists in its S/4HANA release, checks the outbound channel and subscription with their owners, and learns that the event identifies the invoice rather than supplying every field needed for analysis. They agree how to retrieve additional data and what happens if the invoice changes before that read.
+
+Before a producer changes the event, the owner checks the contract, known consumers and migration plan. A schema comparison can identify some structural differences; it cannot decide whether a renamed field still has the same business meaning or whether an unregistered consumer will break. Record that uncertainty and follow up with the teams that own the flow.
+
+## Related guides
+
+- [Event contracts](/atlas/concepts/event-contracts/) — define meaning, payload and compatibility.
+- [SAP business events](/atlas/sap/business-events/) — follow a business change to a consumer.
+- [Event-driven architecture map](/atlas/maps/event-driven-architecture-map/) — locate publication, broker and consumer boundaries.
+- [Change data capture](/atlas/concepts/cdc-change-data-capture/) — distinguish data replication from a business notification.
+
+## Scope, sources and review limits
+
+An AI agent reviewed this guide against the linked SAP, AsyncAPI and Confluent documentation on 12 December 2026. The invoice scenario is hypothetical; no catalog, subscription, schema registry or SAP tenant was tested. Capabilities, permissions and event availability depend on the selected products and releases. The batch's proposed search opportunity was a hypothesis; no query data was provided.
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP INTEGRATION MATERIAL
+Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.
+Related practice: https://dkharlanau.github.io/atlas/diagnostics/
+Related evidence:
+- https://dkharlanau.github.io/atlas/concepts/event-driven-architecture/
+- https://dkharlanau.github.io/atlas/concepts/sap-event-driven-architecture/
+- https://dkharlanau.github.io/atlas/maps/event-driven-architecture-map/
+- https://dkharlanau.github.io/atlas/ai-operations/ai-ml-sidecars-for-sap/
+- https://dkharlanau.github.io/atlas/ai-operations/practical-ai-ml-for-sap-support/
+
+==================================================
+
 PAGE: Event Contracts for SAP Integrations: Payloads, Versions and Consumers
 URL: https://dkharlanau.github.io/atlas/concepts/event-contracts/
 SECTION: concepts
@@ -3088,6 +3264,8 @@ For a failed consumer, identify the event, source and version; check the consume
 
 ## Related guides
 
+- [Event catalogs](/atlas/concepts/event-catalog/) — find contract owners, lifecycle information and discovery limits.
+
 - [SAP Integration Suite](/atlas/sap/sap-integration-suite/) — understand the available integration capabilities.
 - [Synchronous and asynchronous integration](/atlas/concepts/synchronous-vs-asynchronous-integration/) — distinguish a response from an eventual outcome.
 - [Integration error handling diagnostics](/atlas/diagnostics/sap-integration-error-handling-diagnostics/) — collect evidence before a retry.
@@ -3100,6 +3278,147 @@ For a failed consumer, identify the event, source and version; check the consume
 - [Confluent: Schema Evolution](https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html)
 
 An AI agent reviewed the guide against the linked sources on 10 December 2026. The delivery example is hypothetical; no SAP event channel, consumer or schema registry was tested. Verify release-specific contracts and delivery behavior in the actual landscape.
+
+==================================================
+
+PAGE: Event-Driven Architecture
+URL: https://dkharlanau.github.io/atlas/concepts/event-driven-architecture/
+SECTION: concepts
+DOMAIN:
+TYPE:
+SAP AREA:
+BUSINESS PROCESS:
+TAGS: concept, sap-mm, sap-wm, sap-s4hana, sap-integration, ai-operations, automation
+REVIEWED: 2026-12-13
+----------------------------------------
+# Event-Driven Architecture
+
+> **Scope**: Event-driven patterns, contracts, and operational concerns for enterprise landscapes.
+
+Event-driven architecture (EDA) lets a producer publish a fact about a change without waiting for every interested consumer to complete its reaction. A sales order can change in the source system, an event can announce that change, and several consumers can react independently.
+
+EDA does **not** replace synchronous APIs. Most enterprise landscapes need both. A synchronous request is useful when the caller needs an immediate answer before it can continue. An event is useful when something has already happened and other systems may react afterward.
+
+## An event is a fact, not a remote procedure call
+
+It helps to separate three message intentions:
+
+- a **query** asks for information;
+- a **command** asks another component to perform an action;
+- an **event** states that something happened.
+
+The distinction changes the coupling between systems. If an order application calls five downstream systems before it can commit an order, its runtime depends on all five. If it commits the order and then publishes an event, downstream consumers can process the change on their own timelines.
+
+That freedom has a cost: the producer and consumers are no longer guaranteed to hold the same state at the same moment.
+
+There is also a failure gap in that simplified sequence: the order may commit but publication may fail. If the application controls its database, a transactional outbox is one possible design: record the business change and an outgoing event record in the same database transaction, then publish the record separately. The publisher still needs monitoring and retry, and consumers still need to handle duplicates. An outbox is not automatically available in every product and does not by itself guarantee exactly-once business outcomes. [AWS describes the dual-write problem and this pattern](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html).
+
+## Follow the event through the whole path
+
+A useful event flow is more than producer → broker → consumer:
+
+**Business change → event creation → publication → broker or messaging service → subscription or queue → consumer processing → downstream business state**
+
+Each boundary can succeed while a later one fails. A producer can publish successfully while a consumer is offline. A broker can deliver a message while the consumer rejects the payload. The consumer can finish technically while its business update is rejected by the target system.
+
+This is why “the event was sent” is weak evidence. For an important flow, we need to know what state was committed at each boundary.
+
+## One flow contains several contracts
+
+An event-driven design usually depends on three different contracts.
+
+The **business contract** explains what the event means. It identifies the event type, business object, identifiers, important payload fields, and any versioning rules. A name such as `OrderChanged` is not enough if consumers cannot tell which change it represents or what they may safely infer from it.
+
+The **delivery contract** belongs to the messaging technology and configuration. It covers routing, acknowledgements, retries, ordering, retention, replay, and failure handling. These properties are not universal features of “EDA”; they depend on the broker, protocol, service plan, topology, and consumer design.
+
+The **processing contract** belongs to the consumer. It defines what the consumer does, how it handles repeated or delayed messages, how it correlates the event with business data, and how it proves the final result.
+
+Keeping these contracts separate prevents a common design error: treating a reliable broker as proof that the business process is reliable.
+
+## Decide how much state belongs in the event
+
+Not every event needs the full business object. Two common shapes are useful:
+
+**Event notification.** The event carries enough information to identify what changed. The consumer retrieves current state from an API or another authoritative source when it needs more detail. This keeps the event small and leaves the source of truth in one place, but it adds a follow-up dependency.
+
+That later read may return a newer version than the one that caused the notification. For example, an order may be changed twice before the first notification is processed. If the consumer must reconstruct each change rather than act on the latest state, the contract needs suitable versioned history or state in the event; an ordinary current-state read is insufficient.
+
+**Event-carried state.** The event includes the state that consumers need for their reaction. This can reduce follow-up reads and preserve the state as it was when the event was emitted, but the contract becomes larger and harder to evolve.
+
+Neither shape is automatically better. The right choice depends on what the consumer must know, whether historical state matters, payload sensitivity, volume, and the cost of another read.
+
+Event sourcing is a separate architectural decision. In event sourcing, the event log itself represents the authoritative history from which state can be rebuilt. A system can use ordinary business events without using event sourcing at all.
+
+## Asynchrony changes consistency and recovery
+
+Once processing is asynchronous, temporary inconsistency is normal. The source may have committed a change while a consumer is still waiting, retrying, or offline. Architecture must therefore answer two questions that synchronous designs can often hide: **how stale may the consumer be, and how will we recover when it falls behind?**
+
+Duplicate delivery, delayed delivery, and ordering also need explicit treatment when the chosen transport can produce them. A consumer should be able to recognize whether repeating work is safe, whether it needs an idempotency key or state comparison, and what to do with a message that cannot be processed automatically.
+
+A dead-letter queue can isolate failed messages in systems that provide one, but it is not a recovery strategy by itself. Someone or something still needs to classify the failure, correct the cause, and decide whether replay is safe.
+
+## When EDA is a good fit
+
+EDA is useful when several independent consumers need to react to the same business occurrence, when the producer should not know all of those consumers, or when the reaction can happen after the source transaction commits. It is also useful when absorbing short differences in processing speed is better than holding the producer open.
+
+A synchronous call is usually clearer when the source needs an immediate decision before it can continue—for example, a blocking validation or calculation that belongs inside the transaction. Batch integration may also be the simpler choice when timeliness is not important and a scheduled transfer already meets the business requirement.
+
+The choice is therefore not “modern events versus old APIs.” It is a question of timing, ownership, failure isolation, and consistency.
+
+## A SAP example: notification first, state second
+
+SAP business events illustrate the distinction well. SAP S/4HANA can publish events that notify consumers that a business object changed. The event contract can contain identifiers and selected data rather than a complete copy of the object. The consumer may then use an API to retrieve the current state that it needs.
+
+For example, SAP documents supplier-invoice events whose payload identifies the supplier invoice and fiscal year. A consumer that needs invoice items, amounts, or approval context must obtain that information from an appropriate business interface rather than assuming the event contains the full invoice.
+
+This pattern can be effective because the event answers **when should I react?** while the API answers **what is the current authoritative state?** The two interfaces solve different problems.
+
+## Standards help at different layers
+
+[CloudEvents](https://cloudevents.io/) standardizes common event metadata such as an event identifier, source, type, and specification version. It does not define the business meaning of an order or invoice event.
+
+[AsyncAPI](https://www.asyncapi.com/docs/concepts/asyncapi-document) can describe asynchronous interfaces, including channels, operations, and messages. The document becomes part of the communication contract between senders and receivers, but it does not replace business ownership or runtime monitoring.
+
+[OpenTelemetry messaging semantic conventions](https://opentelemetry.io/docs/specs/semconv/messaging/) provide a common vocabulary for messaging telemetry. Those messaging conventions are still marked as development, so implementations should verify the conventions and instrumentation version they actually use.
+
+## Related Atlas pages
+
+- [SAP Event-Driven Architecture](/atlas/concepts/sap-event-driven-architecture/)
+- [Event Contracts](/atlas/concepts/event-contracts/)
+- [Idempotency](/atlas/concepts/idempotency/)
+- [Retry and Error Handling](/atlas/concepts/retry-and-error-handling/)
+- [Dead Letter Queue](/atlas/concepts/dead-letter-queue/)
+- [Business Events](/atlas/sap/business-events/)
+- [Event-Driven Architecture Map](/atlas/maps/event-driven-architecture-map/)
+
+## Source references
+
+- CloudEvents — [Specification and project documentation](https://cloudevents.io/)
+- AsyncAPI Initiative — [AsyncAPI document concepts](https://www.asyncapi.com/docs/concepts/asyncapi-document)
+- OpenTelemetry — [Semantic conventions for messaging systems](https://opentelemetry.io/docs/specs/semconv/messaging/)
+- SAP Help Portal — [Business Events on SAP Business Accelerator Hub](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/8308e6d301d54584a33cd04a9861bc52/8cbf952e55364254be2da77aa1342aa5.html)
+- SAP Help Portal — [Supplier Invoice Events](https://help.sap.com/docs/SAP_S4HANA_CLOUD/bb9f1469daf04bd894ab2167f8132a1a/3f383669990a4957b0b58eae7d8b67b4.html)
+- AWS Prescriptive Guidance — [Transactional outbox pattern](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
+
+## Verification limitations
+
+Delivery guarantees, ordering, replay, retention, payload size, and operational controls depend on the selected broker and configuration. Product-specific behavior should be verified for the target landscape rather than inferred from the general EDA pattern.
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP INTEGRATION MATERIAL
+Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.
+Related practice: https://dkharlanau.github.io/atlas/diagnostics/
+Related evidence:
+- https://dkharlanau.github.io/atlas/maps/event-driven-architecture-map/
+- https://dkharlanau.github.io/atlas/concepts/sap-event-driven-architecture/
+- https://dkharlanau.github.io/atlas/concepts/event-catalog/
+- https://dkharlanau.github.io/atlas/concepts/dead-letter-queue/
+- https://dkharlanau.github.io/atlas/ai-operations/ai-ml-sidecars-for-sap/
 
 ==================================================
 
@@ -3147,6 +3466,9 @@ An OData `ETag` with `If-Match` provides a conditional update based on the curre
 
 ## Related guides
 
+- [Retry policies](/atlas/concepts/retry-and-error-handling/) — assign retry ownership and bound attempts across SAP integration layers.
+- [Dead-letter queues](/atlas/concepts/dead-letter-queue/) — understand recovery boundaries before replay.
+
 - [Integration error handling diagnostics](/atlas/diagnostics/sap-integration-error-handling-diagnostics/) — decide whether a specific failed request is safe to retry.
 - [Synchronous and asynchronous integration](/atlas/concepts/synchronous-vs-asynchronous-integration/) — distinguish a response from the eventual business outcome.
 - [Cloud Integration monitoring](/atlas/sap/integration-monitoring/) — find and correlate runtime evidence.
@@ -3160,6 +3482,76 @@ An OData `ETag` with `If-Match` provides a conditional update based on the curre
 - [RFC 9110: idempotent methods](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2)
 
 An AI agent reviewed this guide against the linked sources on 10 December 2026. The scenario is hypothetical; no live SAP system or API implementation was tested. Product settings, endpoint contracts and recovery windows must be checked in the actual landscape.
+
+==================================================
+
+PAGE: SAP Integration Pattern Decision Matrix
+URL: https://dkharlanau.github.io/atlas/concepts/integration-pattern-decision-matrix/
+SECTION: concepts
+DOMAIN:
+TYPE:
+SAP AREA:
+BUSINESS PROCESS:
+TAGS: concept, sap-integration, architecture, reliability, data-architecture
+REVIEWED: 2026-12-13
+----------------------------------------
+# SAP integration pattern decision matrix
+
+Choose an integration pattern from the business outcome and its failure conditions, not from a protocol's reputation for being fast or reliable. A single process can use a synchronous API for a decision, an event for later notification and replication for analytics. The candidates below describe interactions; REST, OData, SOAP and IDoc are interface technologies or formats that can appear within a broader design.
+
+## Compare candidates against the requirement
+
+| Candidate | Consider it when | Evidence and recovery questions |
+|---|---|---|
+| **Request and response** | The caller needs a result before proceeding, and a supported operation exists. | What does the response prove? What happens after a timeout if a write may have committed? |
+| **Asynchronous business document** | The parties can exchange a business document and handle its result later. | Which acknowledgement and application status confirm receipt and business processing? Who corrects and reprocesses failures? |
+| **Business event** | A business occurrence should notify one or more consumers that can react independently. | What does the event mean and contain? How are missed, duplicate or delayed messages handled? |
+| **Scheduled file exchange** | A time-windowed transfer meets the business deadline and both parties can operate the file contract. | How are completeness, duplicate files, late arrivals and partial processing detected and reconciled? |
+| **Data replication** | A consumer needs a maintained data copy for analytics or another supported use. | Are initial load, changes, deletions, lag and restart behavior supported for this source and target? |
+| **Federated access** | A consumer can query a supported remote source within its availability and workload limits. | Which queries are pushed down, who pays the source workload and what happens during source maintenance? |
+
+No row implies a universal latency, availability or delivery guarantee. Compare the actual service configuration, data volume, business deadline and measured workload. SAP's [integration styles guidance](https://help.sap.com/docs/SAP_INTEGRATION_SUITE/51ab953548be4459bfe8539ecaeee98d/integration-styles-and-integration-use-case-patterns) distinguishes process, data, analytics and other integration needs rather than reducing every choice to one interface technology.
+
+## Apply the matrix to one decision
+
+In this hypothetical case, an order-entry application needs to know whether an order can be accepted before the user continues. A supported request-response operation is a candidate; test its authorization, response time, error semantics and uncertain-write recovery. A later order-changed event can inform fulfillment or analytics, but it does not by itself answer the earlier blocking question.
+
+A reporting team may also need order history in a data platform. A supported replication path or federated query may fit depending on freshness, source load, historical requirements and availability. The [data federation guide](/atlas/concepts/data-federation/) and [change-data-capture guide](/atlas/concepts/cdc-change-data-capture/) explain those separate decisions. The team should verify the source and target capabilities rather than assume that every connector propagates every change or deletion.
+
+## Check the boundaries, not just the message type
+
+- **A technical response is not always the business outcome.** Agree what receipt, validation and final persistence mean for this interface. For IDoc/ALE, SAP documents asynchronous dispatch and status records in the [ALE overview](https://help.sap.com/docs/SUPPORT_CONTENT/home/3361892619.html); confirm the relevant sender and receiver statuses for the scenario.
+- **A retry can repeat a business effect.** If the receiver committed before the response was lost, another create request may duplicate work. Define request identity, reconciliation and a retry owner before automation. See [idempotency](/atlas/concepts/idempotency/) and [retry policies](/atlas/concepts/retry-and-error-handling/).
+- **An event is a notification contract.** SAP describes S/4HANA business events as notifications and documents their payload schemas in its [business-event guide](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/8308e6d301d54584a33cd04a9861bc52/8cbf952e55364254be2da77aa1342aa5.html). Check the actual event and release; do not assume its payload contains a full business object.
+- **A file schedule is part of the contract.** SAP Cloud Integration's [SFTP sender adapter](https://help.sap.com/docs/cloud-integration/sap-cloud-integration/configure-sftp-sender-adapter) can poll on a schedule. The teams still need agreement on file readiness, completeness and recovery.
+
+## Record the decision
+
+For each interface, write down the business outcome, candidate pattern, source and target, timing and consistency requirement, contract owner, supported product capabilities, monitoring evidence and recovery owner. Note any rejected option and the requirement it could not meet. Revisit the decision when consumer count, data volume, source support or the business deadline changes.
+
+The [topology comparison](/atlas/concepts/point-to-point-vs-middleware-vs-event-bus/) explains when direct connections, middleware and brokers can be combined. The [integration ownership working draft](/atlas/concepts/integration-ownership-model/) explores how to assign the operational decisions.
+
+For an end-to-end design record, see the [SAP integration architecture guide](/atlas/concepts/sap-integration-architecture/).
+
+## Scope, sources and review limits
+
+An AI agent reviewed this matrix against the linked SAP documentation on 12 December 2026. The order scenario is hypothetical; no interface, performance benchmark, SAP tenant or business process was tested. Actual product capabilities, timing and reliability depend on the deployment and contract. Batch triage supplied no search-query data.
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP INTEGRATION MATERIAL
+Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.
+Related practice: https://dkharlanau.github.io/atlas/diagnostics/
+Related evidence:
+- https://dkharlanau.github.io/atlas/concepts/point-to-point-vs-middleware-vs-event-bus/
+- https://dkharlanau.github.io/atlas/concepts/event-driven-architecture/
+- https://dkharlanau.github.io/atlas/concepts/data-federation/
+- https://dkharlanau.github.io/atlas/ai-operations/ai-ml-sidecars-for-sap/
+- https://dkharlanau.github.io/atlas/ai-operations/practical-ai-ml-for-sap-support/
 
 ==================================================
 
@@ -3306,6 +3698,83 @@ Related evidence:
 
 ==================================================
 
+PAGE: Point-to-Point, Middleware and Event Bus: SAP Integration Choices
+URL: https://dkharlanau.github.io/atlas/concepts/point-to-point-vs-middleware-vs-event-bus/
+SECTION: concepts
+DOMAIN:
+TYPE:
+SAP AREA:
+BUSINESS PROCESS:
+TAGS: concept, sap-integration, architecture, reliability, event-driven
+REVIEWED: 2026-12-13
+----------------------------------------
+# Point-to-point, middleware and event bus: SAP integration choices
+
+A direct connection, an integration flow and an event broker solve different parts of an integration problem. They are not mutually exclusive: a consumer can receive an event from a broker, pass it through middleware for mapping, and call a target API. Decide first what the business process needs, then choose which components have a useful job.
+
+## Compare the responsibilities
+
+| Approach | Where it can fit | Work that remains |
+|---|---|---|
+| **Direct connection** | A consumer calls a supported source or target interface without a separate mediation layer. | The parties still need a contract, authentication, change coordination, monitoring and recovery. |
+| **Middleware or mediation** | A separate flow performs mapping, routing, protocol adaptation or orchestration. | Someone must own its logic, capacity, deployment and end-to-end incident handoffs. |
+| **Event broker** | A producer publishes occurrences for interested consumers to process independently. | Agree the event meaning and delivery behavior; consumers still need safe duplicate handling and recovery. |
+
+A direct interface is not automatically fragile, and a middleware platform is not automatically a single point of failure or a guarantee of governance. Likewise, publishing to a broker decouples some runtime interactions but does not eliminate semantic, security or operational dependencies. Availability and scale depend on the actual topology, service limits and operations.
+
+## Decide the interaction before the product
+
+1. **Does the caller need an answer now?** A synchronous request can fit a decision required before the caller continues. If work can finish later, an asynchronous contract may be appropriate; define how the final result is observed. See [synchronous and asynchronous integration](/atlas/concepts/synchronous-vs-asynchronous-integration/).
+2. **What is being communicated?** A command requests an action; an event reports that something happened. A consumer that needs to change an order may need a supported transactional interface even if it learned about the order through an event.
+3. **Is mediation useful?** Add a flow when it owns a real transformation, routing, partner or orchestration requirement. SAP describes adapters, mapping and routing as parts of a [Cloud Integration flow](https://help.sap.com/docs/cloud-integration/sap-cloud-integration/elements-of-integration-flow). Those capabilities do not prove that every interface needs a flow.
+4. **How is failure recovered?** Define timeouts, duplicate effects, ordering, retention and replay against the selected components. A successful broker publication does not prove the consumer's business action succeeded. See [retry policies](/atlas/concepts/retry-and-error-handling/) and [idempotency](/atlas/concepts/idempotency/).
+5. **Who operates the path?** Name the producer, consumer, integration and platform decision owners, including on-call coverage and evidence for the final outcome. The [ownership working draft](/atlas/concepts/integration-ownership-model/) offers questions for that discussion and remains under review.
+
+## A worked choice: order validation and later updates
+
+In this hypothetical landscape, a sales application needs an immediate response before accepting an order. A direct supported API or a mediated synchronous call may satisfy that requirement; choose based on the required transformation, security, operational ownership and measured latency. An event reporting a later change cannot by itself supply the blocking decision.
+
+After the order is accepted, fulfillment and analytics may need to react on different schedules. An event can notify them without making the original caller wait for both. One consumer may need a mapping flow, while another reads the event directly. Agree what the notification means, how a missed or duplicate message is handled, and how each consumer verifies its own result. If a consumer must retrieve current source state, that later read may return a newer version than the one that caused the event.
+
+More consumers increase the coordination problem, but the number of logical contracts, physical connections and failure points depends on the actual design. A simple connection-count formula does not establish total cost or reliability.
+
+## SAP components in context
+
+[SAP Event Mesh](https://help.sap.com/docs/SAP_EM/bf82e6b26456494cbdd197057c09979f/df532e8735eb4322b00bfc7e42f84e8d.html) supports asynchronous event communication. [SAP Cloud Integration](https://help.sap.com/docs/integration-suite/sap-integration-suite/ci) supports message-based integration flows across cloud and on-premise landscapes. For supported SAP BTP-to-on-premise scenarios, [Cloud Connector](https://help.sap.com/docs/connectivity/sap-btp-connectivity-cf/cloud-connector-faq) provides a controlled connectivity path; it is not itself an event broker or a substitute for the application contract.
+
+Check the exact service, adapter, release, network path and entitlement before selecting a design. A broker is not automatically an event store or an audit trail, and a retained message is not proof of a compliant audit record.
+
+## Related guides
+
+- [Integration pattern decision matrix](/atlas/concepts/integration-pattern-decision-matrix/) — compare business needs and recovery evidence.
+
+- [Event-driven architecture](/atlas/concepts/event-driven-architecture/) — explore contracts and consistency trade-offs.
+- [Event architecture map](/atlas/maps/event-driven-architecture-map/) — locate publication and consumer boundaries.
+- [Integration monitoring map](/atlas/maps/integration-monitoring-reliability-map/) — connect technical evidence to business outcome.
+- [SAP Integration Suite](/atlas/sap/sap-integration-suite/) — capabilities and operational scope.
+
+## Sources and review limits
+
+An AI agent reviewed this comparison against the linked SAP documentation on 12 December 2026. The order example is hypothetical; no interface, broker, latency or production topology was tested. Batch triage did not include search-query data. Product capabilities and delivery guarantees depend on the selected release, service and configuration.
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP INTEGRATION MATERIAL
+Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.
+Related practice: https://dkharlanau.github.io/atlas/diagnostics/
+Related evidence:
+- https://dkharlanau.github.io/atlas/concepts/event-driven-architecture/
+- https://dkharlanau.github.io/atlas/maps/event-driven-architecture-map/
+- https://dkharlanau.github.io/atlas/ai-operations/ai-ml-sidecars-for-sap/
+- https://dkharlanau.github.io/atlas/ai-operations/practical-ai-ml-for-sap-support/
+- https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+
+==================================================
+
 PAGE: REST, OData, SOAP, IDoc and events in SAP integrations
 URL: https://dkharlanau.github.io/atlas/concepts/rest-vs-odata-vs-soap-vs-idoc-vs-events/
 SECTION: concepts
@@ -3359,6 +3828,84 @@ For help deciding whether the caller needs an immediate response, use the [synch
 - [Fielding REST architecture](https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm)
 
 An AI agent reviewed the claims against the linked sources on 10 December 2026. The examples are synthetic and no live SAP system was tested. Supported interfaces and recovery behavior vary by product, release and configuration.
+
+==================================================
+
+PAGE: Retry Policies for SAP Integrations: Limits and Recovery
+URL: https://dkharlanau.github.io/atlas/concepts/retry-and-error-handling/
+SECTION: concepts
+DOMAIN: SAP integration
+TYPE: design guide
+SAP AREA: Integration Suite
+BUSINESS PROCESS: Cross-system integration
+TAGS: concept, sap-integration, reliability, integration
+REVIEWED: 2026-12-13
+----------------------------------------
+# Retry policies for SAP integrations: limits and recovery
+
+Retries change when the same operation is attempted. They do not correct bad data, grant authorization, or reveal whether a timed-out write already committed. Decide three things before configuring them: which failures qualify, which component owns another attempt, and how the flow ends when attempts stop.
+
+## Decide whether another attempt is justified
+
+Do not classify an error from its HTTP status or middleware label alone. Read the API or message contract and identify the failed checkpoint. A validation response is not automatically transient; sending the same invalid request before correcting its payload or process state usually repeats the failure. Repeating an authentication request with unchanged credentials is also unlikely to help; refresh or correct the credential first, then follow the service's documented behavior. A throttling or availability response may permit a later attempt, but its retry instructions and the caller's remaining time still apply.
+
+The harder case is an uncertain outcome. A timeout means the caller did not receive the expected response in time. The receiver may still have completed the change. Before automatically repeating a create, posting, or other consequential write, establish that the operation is repeat-safe through the receiver's contract or reconcile its business outcome. HTTP method semantics are useful evidence, but they do not replace checking the particular API's side effects. See [idempotency for SAP integrations](/atlas/concepts/idempotency/) for request identity and duplicate-effect controls.
+
+## Put the retry in one deliberate place
+
+An integration can retry at the application, middleware, adapter, queue, or receiver. Decide which layer owns automatic retries for each failure boundary. If several nested layers retry independently, attempts multiply: two layers allowing three retries each can produce up to 16 calls to the final receiver (four attempts at each layer), depending on where failures occur. This makes load, timing, and support records harder to reason about. Keep a single retry owner where the design allows it, and document any additional layer that performs retries for a different failure boundary.
+
+SAP Integration Suite has several distinct mechanisms; there is no single Cloud Integration retry setting that describes them all:
+
+| Mechanism | What it is suited to | Product-specific boundary to check |
+|---|---|---|
+| [Sender application calling a synchronous flow](https://help.sap.com/docs/integration-suite/sap-integration-suite/retry-mechanism-and-connectivity-behavior?locale=en-US) | Retrying a failed call from the client when the interface contract permits it | Each retry consumes time and runtime while the synchronous flow is active. Keep all attempts within the caller's end-to-end deadline. SAP's guidance here concerns HTTP calls from sender applications into Cloud Integration. |
+| [Cloud Integration JMS queue](https://help.sap.com/docs/integration-suite/sap-integration-suite/configure-jms-sender-adapter?locale=en-US) | Persisting work and processing it asynchronously after the sender has handed it off | The JMS sender channel supports retry intervals, exponential backoff and a maximum interval. The channel itself does not stop after a configured retry count. For non-exclusive queues, a flow can use the `SAPJMSRetries` header to implement explicit handling. Verify the adapter version, queue access type and runtime profile. |
+| [OData V2 Receiver adapter](https://help.sap.com/docs/cloud-integration/sap-cloud-integration/configure-odata-v2-receiver-adapter?locale=en-US) | Retrying selected downstream HTTP failures within an integration flow | Its Retry tab supports retries on exceptions and, when `Retry on Error Response` is enabled, selected HTTP status codes. SAP scopes that error-response option to software version 7.18.xx in Neo or 8.x in Cloud Foundry. The documented maximum is three retry attempts and a 60-second interval; if the target returns `Retry-After`, it overrides adapter values. Check the tenant's release and adapter documentation before relying on those controls. |
+
+For JMS, access type also affects recovery: SAP documents exclusive processing as sequential, with a failing message able to block later messages; non-exclusive processing permits parallel consumers but does not guarantee message order. SAP also documents Data Store based retry designs. Choose the mechanism by the required response, persistence, quality of service and recovery ownership; do not infer that one adapter's controls apply to another. The [SAP retry-pattern guide](https://help.sap.com/docs/integration-suite/isuite-integrations-and-apis/apply-retry-pattern) compares these design options.
+
+## Bound attempts by time and load
+
+For a synchronous call, the useful limit is not just a retry count. The initial attempt, each timeout and every wait must fit within the time the caller can wait. A policy that retries after the caller has abandoned the request may keep consuming capacity without improving the user outcome. When the work can outlast that deadline, consider an asynchronous contract with a clear acceptance response, a way to retrieve the eventual result, and an owner for aged or failed work. The [synchronous and asynchronous integration guide](/atlas/concepts/synchronous-vs-asynchronous-integration/) explains what each acknowledgement proves.
+
+For repeated calls to a remote system, exponential backoff can spread attempts over a longer interval; random jitter helps prevent many clients from retrying together after the same outage. Both are ways to manage load, not universal numbers to copy. Set the delay range and attempt limit from the service contract, business deadline, expected outage behavior and downstream capacity. Stop or reduce retries when evidence points to overload, because additional traffic can delay recovery. SAP's JMS adapter, for example, exposes its own interval and maximum-interval controls; do not assume it implements jitter unless the applicable product documentation says so.
+
+## Define the exhausted state before launch
+
+When automatic attempts end, retain enough information to make the next action safe: the original business or message reference, attempt count, latest error, time in the retry path, next owner and any evidence about the receiver's outcome. For asynchronous work, monitor message age and backlog as well as retry counts; a stable queue depth can hide old messages if processing is stalled.
+
+Choose an explicit terminal route: surface a failure to the caller, hold the item for an owner, or move it to a configured dead-message/dead-letter mechanism. A queue does not repair its message, and broker features differ. The [dead-letter queue guide](/atlas/concepts/dead-letter-queue/) describes those distinctions. Before a person or job replays an exhausted item, correct the cause, check whether earlier processing produced a business effect, and preserve any ordering requirement. For an incident on a live interface, follow the [SAP integration error-handling diagnostic](/atlas/diagnostics/sap-integration-error-handling-diagnostics/).
+
+## Example: a create request times out
+
+**Synthetic scenario.** A procurement application sends a request to create an order. The receiver commits the order, but the response is lost. The application retries, and an HTTP receiver adapter also has retries configured. A second create can now be issued before anyone knows whether the first one completed.
+
+The policy should first identify the receiver's idempotency or business-reference contract. Then assign ownership for retries at each boundary, and decide what the sender sees if the result remains uncertain. If no contract makes another create safe, stop automatic replay and reconcile the order at the receiver. Adding a longer delay would not resolve the uncertainty; adding another retry layer could repeat the action again.
+
+## What to observe
+
+Record the original request or message identity separately from the individual attempt, including the retry owner and the reason for each attempt. Track retries relative to original work, total processing time, queue age and terminal outcomes. These measures help distinguish successful recovery from a policy that is generating more load or postponing visible failures.
+
+## Related guides
+
+- [Integration ownership (working draft)](/atlas/concepts/integration-ownership-model/) — explore decisions and recovery handoffs.
+
+- [Idempotency in SAP integrations](/atlas/concepts/idempotency/) — define when repeating a write can avoid duplicate business effects.
+- [Synchronous and asynchronous integration](/atlas/concepts/synchronous-vs-asynchronous-integration/) — choose whether the caller waits or retrieves an outcome later.
+- [Dead-letter queues](/atlas/concepts/dead-letter-queue/) — understand where supported asynchronous designs hold exhausted messages.
+- [SAP integration error-handling diagnostics](/atlas/diagnostics/sap-integration-error-handling-diagnostics/) — investigate and recover one live failed or uncertain operation.
+
+## Sources and review limits
+
+- [SAP: Apply the Retry Pattern](https://help.sap.com/docs/integration-suite/isuite-integrations-and-apis/apply-retry-pattern)
+- [SAP: Configure the JMS Sender Adapter](https://help.sap.com/docs/integration-suite/sap-integration-suite/configure-jms-sender-adapter?locale=en-US)
+- [SAP: Configure the OData V2 Receiver Adapter](https://help.sap.com/docs/cloud-integration/sap-cloud-integration/configure-odata-v2-receiver-adapter?locale=en-US)
+- [SAP: Retry Pattern in Sender Applications](https://help.sap.com/docs/integration-suite/sap-integration-suite/retry-mechanism-and-connectivity-behavior?locale=en-US)
+- [AWS Builders' Library: Timeouts, retries, and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
+- [RFC 9110: Idempotent Methods](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2)
+
+An AI agent reviewed the claims against these linked sources on 12 December 2026. The order example is hypothetical; no live SAP tenant, adapter or business API was tested. Retry controls depend on the product, release, service plan, adapter configuration and interface contract.
 
 ==================================================
 
@@ -3687,6 +4234,132 @@ Related evidence:
 
 ==================================================
 
+PAGE: SAP Event-Driven Architecture
+URL: https://dkharlanau.github.io/atlas/concepts/sap-event-driven-architecture/
+SECTION: concepts
+DOMAIN:
+TYPE:
+SAP AREA:
+BUSINESS PROCESS:
+TAGS: concept, sap-basis, sap-wm, sap-btp, sap-s4hana, sap-integration, data-quality
+REVIEWED: 2026-12-13
+----------------------------------------
+# SAP Event-Driven Architecture
+
+> **Scope**: SAP-specific event publication, brokering, consumption, and operational boundaries.
+
+SAP event-driven architecture is easier to understand as a chain of responsibilities than as a list of products:
+
+**SAP business change → business event → outbound event channel and topic → event broker → subscription or queue → consumer → optional API read → downstream business action**
+
+No single component owns that whole path. SAP S/4HANA can produce the business event. Enterprise Event Enablement provides the technical channel for event exchange in supported ABAP scenarios. An event broker distributes messages. The consumer decides how to react and remains responsible for its own business result.
+
+## The business event is the notification contract
+
+SAP describes business events as notifications that a business object has changed. In current SAP S/4HANA documentation, these events use CloudEvents 1.0 metadata, including mandatory attributes such as `id`, `source`, `specversion`, and `type`. The business payload is event-specific.
+
+That payload may be intentionally small. SAP's current Supplier Invoice events, for example, identify a posted or reversed invoice by supplier-invoice number and fiscal year. A consumer that needs invoice items or other current business data has to obtain it through an appropriate business interface.
+
+This gives the architecture two distinct contracts. The event tells the consumer **that it should react**. An API or another authoritative interface can tell it **what the business object looks like now**. Combining those two ideas into one “event integration” contract makes designs harder to reason about.
+
+## Enterprise Event Enablement connects the ABAP event source to the messaging layer
+
+For supported ABAP scenarios, Enterprise Event Enablement manages channels and event-topic bindings used to publish or consume events. Current SAP documentation allows outbound topics to be bound to channels for integration with SAP Integration Suite, Event Mesh, and SAP Integration Suite, Advanced Event Mesh.
+
+An outbound topic binding is therefore part of the runtime path, not merely documentation. If the business event exists but the relevant topic is not bound to the active channel, the broker cannot receive that event through that path. For the SAP Event Mesh scenario described in SAP's documentation, the topic space and messaging-client rules also need to match; a binding alone does not prove that publication will succeed.
+
+SAP's Event Monitor also exposes inbound and outbound events by channel, topic, and processing status in supported ABAP-platform scenarios. That evidence belongs to the producer/channel boundary. It should not be confused with evidence that a broker routed the message or that the consumer completed its business action. The monitor is not necessarily a permanent audit trail: SAP's cross-product documentation describes cleanup of acknowledged entries, so check retention in the relevant release before relying on it to investigate older incidents.
+
+## The broker decouples publication from consumption
+
+SAP Event Mesh provides asynchronous event communication between producers and consumers. Queues and topic subscriptions allow a producer to publish without calling every consumer directly. Consumers can therefore be added or changed without turning the original S/4HANA transaction into a chain of synchronous calls.
+
+SAP also offers event capabilities within SAP Integration Suite, including Advanced Event Mesh. Current SAP architecture guidance positions the Event Mesh capability of Integration Suite as a way to start with smaller-volume EDA scenarios and transition or bridge to Advanced Event Mesh as requirements grow.
+
+That is architecture guidance, not a universal sizing formula. Entitlements, regions, protocols, topology, throughput, retention, replay, and operational requirements must be checked for the actual service and contract. Avoid choosing a broker from an old payload-limit comparison copied from another release.
+
+## A successful publish is not a successful business process
+
+Consider a side-by-side service that reacts to a posted supplier invoice:
+
+1. SAP S/4HANA posts the invoice and raises the relevant business event.
+2. The configured outbound topic allows that event onto the event channel.
+3. The broker routes the message to the consumer's queue or subscription.
+4. The consumer reads the invoice identifiers from the event.
+5. If it needs more context, it retrieves the current invoice through an approved API.
+6. The consumer performs its own calculation or downstream update.
+7. The downstream system confirms the final business state.
+
+Evidence for each of steps 1–3 can establish the corresponding part of the transport path; configuration or a green broker status alone cannot establish that the particular invoice reached the consumer. Even confirmed delivery does not prove step 6 or 7. Correlate the specific event and invoice identifiers across the available logs, then check the downstream business result.
+
+## Consumer design carries most of the business risk
+
+The consumer should know what one event type permits it to conclude, which source remains authoritative, and what happens if the same event is observed more than once. It also needs a rule for stale state. By the time the consumer follows the event with an API read, the source object may already have changed again.
+
+For some use cases, reading the latest state is exactly what we want. For others, the consumer needs the state associated with the event time. That requirement should drive the event contract and data design rather than being discovered after production incidents.
+
+Authorization is another separate boundary. Receiving an event does not automatically grant the consumer permission to call an S/4HANA API or execute a business action. Broker access, API authentication, application authorization, and business validation remain distinct controls.
+
+## Diagnose the first unproven boundary
+
+When an SAP event flow fails, start with the last fact that is actually proven:
+
+- **No business event was raised:** stay with the source business object and event availability.
+- **The event exists but is not published from the ABAP channel:** inspect channel configuration, outbound topic bindings, and producer-side event monitoring.
+- **The producer published it but the consumer did not receive it:** move to broker routing, subscriptions or queues, and consumer connectivity.
+- **The consumer received it but could not process it:** inspect the consumer contract, payload handling, authorization, and any follow-up API call.
+- **The consumer processed it but the business result is wrong:** leave transport diagnostics and reconcile the final business object or transaction.
+
+This sequence avoids the common mistake of restarting a consumer or replaying a message before we know whether an earlier attempt already changed business state.
+
+## Event integration still needs explicit reliability decisions
+
+Retry, ordering, duplicate delivery, acknowledgement behavior, retention, and replay depend on the selected event service and configuration. SAP's products expose concrete controls for these concerns, but the settings and guarantees are not interchangeable across every event channel.
+
+The consumer should therefore be designed against the actual delivery contract. If redelivery is possible, make repeated processing safe. If order is not guaranteed for the business key, avoid logic that assumes it. If replay is available, define when replay is safe and how the resulting business effects are reconciled.
+
+## Related Atlas pages
+
+- [Event-Driven Architecture](/atlas/concepts/event-driven-architecture/)
+- [Event Contracts](/atlas/concepts/event-contracts/)
+- [Idempotency](/atlas/concepts/idempotency/)
+- [Retry and Error Handling](/atlas/concepts/retry-and-error-handling/)
+- [Business Events](/atlas/sap/business-events/)
+- [SAP Integration Suite](/atlas/sap/sap-integration-suite/)
+- [Event-Driven Architecture Map](/atlas/maps/event-driven-architecture-map/)
+
+## Source references
+
+- SAP Help Portal — [Business Events on SAP Business Accelerator Hub](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/8308e6d301d54584a33cd04a9861bc52/8cbf952e55364254be2da77aa1342aa5.html)
+- SAP Help Portal — [Maintaining Outbound Event Topics](https://help.sap.com/docs/abap-cloud/abap-integration-connectivity/maintaining-outbound-event-topics)
+- SAP Help Portal — [Monitor Event Queues](https://help.sap.com/docs/ABAP_PLATFORM_NEW/d28ccbeac239408eb37cd06d3de41ef6/f4ef32b8507241f78dbaefa8f0bf5119.html)
+- SAP Help Portal — [Monitor Event Queues, ABAP cross-product](https://help.sap.com/docs/abap-cloud/abap-integration-connectivity/monitor-event-queues)
+- SAP Help Portal — [What Is SAP Event Mesh?](https://help.sap.com/docs/event-mesh/event-mesh/set-up-sap-event-mesh-in-btp-cockpit)
+- SAP Integration Architecture Guide — [Use SAP Integration Suite to Explore EDA in the Enterprise](https://help.sap.com/docs/sap-btp-guidance-framework/integration-architecture-guide/use-sap-integration-suite-to-explore-eda-in-enterprise)
+- SAP Help Portal — [Supplier Invoice Events](https://help.sap.com/docs/SAP_S4HANA_CLOUD/bb9f1469daf04bd894ab2167f8132a1a/3f383669990a4957b0b58eae7d8b67b4.html)
+
+## Verification limitations
+
+Available business events, event payloads, channel configuration, broker capabilities, delivery behavior, service plans, and monitoring tools vary by SAP product and release. Verify the event catalog and service documentation for the target landscape before turning these architecture boundaries into implementation assumptions.
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP INTEGRATION MATERIAL
+Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.
+Related practice: https://dkharlanau.github.io/atlas/diagnostics/
+Related evidence:
+- https://dkharlanau.github.io/atlas/maps/event-driven-architecture-map/
+- https://dkharlanau.github.io/atlas/concepts/event-driven-architecture/
+- https://dkharlanau.github.io/atlas/concepts/event-catalog/
+- https://dkharlanau.github.io/atlas/concepts/dead-letter-queue/
+- https://dkharlanau.github.io/atlas/ai-operations/ai-ml-sidecars-for-sap/
+
+==================================================
+
 PAGE: SAP Extension Retain, Rebuild, or Retire Framework
 URL: https://dkharlanau.github.io/atlas/concepts/sap-extension-retain-rebuild-retire-framework/
 SECTION: concepts
@@ -3808,6 +4481,85 @@ Related evidence:
 - https://dkharlanau.github.io/atlas/sap/development-patterns/anti-corruption-layer/
 - https://dkharlanau.github.io/atlas/sap/development-patterns/cap-event-handler/
 - https://dkharlanau.github.io/atlas/sap/development-patterns/cap-service-facade/
+
+==================================================
+
+PAGE: SAP Integration Architecture: A Practical Design Framework
+URL: https://dkharlanau.github.io/atlas/concepts/sap-integration-architecture/
+SECTION: concepts
+DOMAIN:
+TYPE:
+SAP AREA:
+BUSINESS PROCESS:
+TAGS: concept, sap-btp, sap-s4hana, sap-integration, architecture, reliability
+REVIEWED: 2026-12-13
+----------------------------------------
+# SAP integration architecture: a practical design framework
+
+SAP integration architecture describes how a business process crosses system boundaries and how those boundaries are secured, operated and changed. It applies to a direct call between two systems as much as to a landscape with middleware and event brokers. The architecture decision is not simply which product to buy: it is what each participant promises and what happens when part of the process fails.
+
+SAP's [Integration Solution Advisory Methodology](https://help.sap.com/docs/sap-btp-guidance-framework/integration-architecture-guide/sap-integration-solution-advisory-methodology) separates integration requirements and use-case patterns from technology selection, and includes governance and organization. The framework below is an independent practical guide for documenting one flow.
+
+## Start with the business boundary
+
+Describe the initiating business action, authoritative source, intended receiver outcome and deadline. Identify whether the caller needs a decision before continuing or whether another system may react later. A sales order accepted in one system, for example, is not automatically an order created in a fulfillment system.
+
+Then check the supported interface for the **actual** SAP product, edition and release. A familiar object name does not prove that an API, event, IDoc or field is released or available in a particular tenant. Check its version, authorization and communication prerequisites in the applicable documentation and catalog.
+
+## Record six decisions for each flow
+
+| Boundary | Decision to record | Evidence or question |
+|---|---|---|
+| **Business outcome** | Which system owns each state, and when must it be correct? | A process owner, business reference and deadline. |
+| **Interaction and contract** | Is this a request, document exchange, event notification or data-access requirement? | Supported interface, schema, meaning, version and compatibility rules. |
+| **Connectivity and security** | How do the participants reach and authenticate one another? | Network path, trust configuration, authorization and credential owner. |
+| **Mediation** | Is mapping, routing or orchestration needed between the parties? | Defined logic, deployment owner and its operational dependencies. |
+| **Reliability** | What happens on timeout, duplication, delay or partial success? | Retry owner, idempotency or reconciliation approach and recovery decision. |
+| **Operations and change** | Who monitors, responds, approves changes and verifies the outcome? | Correlation identifiers, support hours, escalation and a tested handoff. |
+
+Use the [integration decision matrix](/atlas/concepts/integration-pattern-decision-matrix/) to compare interaction candidates and the [topology guide](/atlas/concepts/point-to-point-vs-middleware-vs-event-bus/) to decide where direct connections, flows and brokers belong. These decisions can be combined; one interface can use an event broker and a mediation flow.
+
+## Place SAP capabilities in the actual path
+
+[SAP Cloud Integration](https://help.sap.com/docs/integration-suite/sap-integration-suite/ci) supports message-based flows across cloud and on-premise landscapes. SAP documents mapping and routing as possible [integration-flow steps](https://help.sap.com/docs/cloud-integration/sap-cloud-integration/elements-of-integration-flow). [SAP Event Mesh](https://help.sap.com/docs/SAP_EM/bf82e6b26456494cbdd197057c09979f/df532e8735eb4322b00bfc7e42f84e8d.html) supports asynchronous event communication; the chosen service and configuration determine its delivery behavior.
+
+For supported SAP BTP-to-on-premise paths, [Cloud Connector](https://help.sap.com/docs/connectivity/sap-btp-connectivity-cf/cloud-connector-faq) acts as a reverse-invoke connectivity component. An outage affects flows that depend on that connector and its configured path, not necessarily every hybrid integration in the organization. Network connectivity alone does not establish application authorization or business success.
+
+Do not assume one authentication mechanism, SAP service or protocol is the default for every landscape. Check the target's supported security configuration, the identity to be propagated, the trust boundary and the organization's operating requirements.
+
+## Example: an order crossing a system boundary
+
+In this hypothetical flow, an order application asks an SAP system to create an order, then a warehouse system needs to act on the result. The design must specify which response confirms creation, how the request is correlated with the SAP document, and what happens if the response is lost after a commit. If an event later notifies the warehouse, define its meaning, how the warehouse obtains any missing current data, and how it handles duplicate or delayed delivery.
+
+A middleware flow may translate or route the message when that work is needed; it does not remove the need to verify the target order. Before replaying an uncertain create, use the agreed [idempotency](/atlas/concepts/idempotency/) and [retry policy](/atlas/concepts/retry-and-error-handling/) approach. The [monitoring map](/atlas/maps/integration-monitoring-reliability-map/) traces evidence from source to business outcome.
+
+## Make the design reviewable
+
+A short integration record should name the business owner, producer and consumers; interaction and contract version; network and security path; failure and recovery behavior; monitoring and support contacts; and how an incompatible change is approved. Test the path with a normal case, an invalid message, an unavailable dependency and an uncertain outcome where appropriate. Record what the test did and did not prove.
+
+A useful architecture can be simple. A direct supported interface with clear ownership and recovery may be sufficient; a more complex flow is justified when its additional capabilities address an identified requirement. The [ownership working draft](/atlas/concepts/integration-ownership-model/) helps make those responsibilities explicit.
+
+For a navigation view of these decisions, see the [integration architecture map](/atlas/maps/integration-architecture-map/).
+
+## Sources and review limits
+
+An AI agent reviewed this guide against the linked SAP documentation on 12 December 2026. The order scenario is hypothetical; no SAP tenant, security configuration, interface or recovery test was run. Capabilities, interfaces, service plans and authorization requirements vary by product and release. Batch triage supplied no search-query data.
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP INTEGRATION MATERIAL
+Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.
+Related practice: https://dkharlanau.github.io/atlas/diagnostics/
+Related evidence:
+- https://dkharlanau.github.io/atlas/concepts/integration-pattern-decision-matrix/
+- https://dkharlanau.github.io/atlas/concepts/point-to-point-vs-middleware-vs-event-bus/
+- https://dkharlanau.github.io/atlas/maps/integration-monitoring-reliability-map/
+- https://dkharlanau.github.io/atlas/ai-operations/ai-ml-sidecars-for-sap/
+- https://dkharlanau.github.io/atlas/ai-operations/practical-ai-ml-for-sap-support/
 
 ==================================================
 
@@ -12345,6 +13097,276 @@ Related evidence:
 
 ==================================================
 
+PAGE: Event-Driven Architecture Map
+URL: https://dkharlanau.github.io/atlas/maps/event-driven-architecture-map/
+SECTION: maps
+DOMAIN:
+TYPE:
+SAP AREA:
+BUSINESS PROCESS:
+TAGS: landscape-map, sap-btp, sap-s4hana, sap-integration, data-quality, ai-operations, integration
+REVIEWED: 2026-12-13
+----------------------------------------
+# Event-Driven Architecture Map
+
+> **Scope**: The event path from SAP business change to downstream business outcome.
+
+This map is for one practical job: locating responsibility in an event-driven flow. Instead of treating “event integration” as one box, follow the event through the boundaries that can fail independently.
+
+## The event path
+
+**1. Business change**
+A source application changes business state: an order is created, an invoice is posted, a master-data object changes.
+
+↓
+
+**2. Event definition**
+The producer emits an event with a defined type, identity, and payload. The [event contract](/atlas/concepts/event-contracts/) explains what consumers may infer from it.
+
+↓
+
+**3. Publication channel**
+The event is allowed onto an outbound channel or equivalent publication path. In supported SAP S/4HANA and ABAP scenarios, Enterprise Event Enablement manages channels and topic bindings.
+
+↓
+
+**4. Broker and routing**
+An event broker accepts the message and routes it according to topics, queues, subscriptions, and access rules. [Business Events](/atlas/sap/business-events/) define the business notification on the SAP side; SAP Event Mesh is one SAP messaging option, and SAP Integration Suite provides additional event capabilities.
+
+↓
+
+**5. Consumer delivery**
+A consumer receives the message according to the delivery semantics of the selected broker and subscription. This is where retry, acknowledgement, duplicate delivery, ordering, retention, and dead-letter behavior become concrete configuration questions rather than generic EDA concepts.
+
+↓
+
+**6. Consumer processing**
+The application interprets the event. It may act directly on the payload or use an OData or REST API to retrieve current authoritative state. That later read may represent a newer state than the change that triggered the event.
+
+↓
+
+**7. Business outcome**
+The consumer creates or changes something that matters: a workflow starts, a downstream object changes, a notification is recorded, or another business process advances. This final state is separate from successful message delivery.
+
+## Read the map in both directions
+
+For support, move forward from the last proven fact. If the source committed a change but publication is not established, investigate the producer and its channel. If the event left the producer but no consumer has it, investigate broker routing and delivery. If the consumer received it but the business object is wrong, inspect application processing and the target. An empty monitor is not proof that no event existed: check its retention window and whether the relevant channel and time range are visible.
+
+For change impact, move backward from the consumer. Ask which event contract it relies on, which topic or queue delivers that event, which producer owns the event, and which business change creates it. That path shows where a seemingly small producer change can affect downstream behavior.
+
+## What each layer owns
+
+| Layer | Owns | Does not prove |
+|---|---|---|
+| Business application | The committed business change and event trigger | That the event reached a broker |
+| Event definition | Meaning, identifiers, payload, version | Delivery or consumer success |
+| Publication channel | Which events can leave through the configured path | Broker routing or final business state |
+| Broker | Routing, buffering, subscription/queue behavior available in that service | Correct consumer logic |
+| Consumer | Interpretation, deduplication/state checks, follow-up calls | That its downstream update succeeded unless it verifies it |
+| Target business system | Final validation and persisted business state | Why an upstream message was delayed or duplicated |
+
+The table is deliberately strict. Most event incidents take longer when evidence from one row is used to make claims about another.
+
+## Use the symptom to choose the next boundary
+
+**The source object changed, but no event is visible.** Confirm that the event exists for that object and scenario, then inspect the source event mechanism. Do not start with broker queues when there is no evidence that publication began.
+
+**The producer shows a published event, but the expected queue or subscription is empty.** Compare the actual event type and topic with broker routing and access rules. A valid event can still have no matching route.
+
+**The queue grows while the source continues normally.** The producer and broker may be healthy. Focus on consumer availability, throughput, acknowledgement behavior, and downstream latency.
+
+**The consumer reports success, but the business result is missing.** Reconcile the target object or transaction. Evidence that the consumer received or acknowledged a message does not prove that downstream business validation accepted the requested change.
+
+**The same business effect happens twice.** Establish whether the message was redelivered or whether two different events represented the same business state. Then inspect [idempotency](/atlas/concepts/idempotency/) at the consumer rather than assuming the broker must suppress every repeat.
+
+**The consumer needs fields that the event does not contain.** Decide whether the event is a notification contract. A current-state API may be sufficient; if the process needs the historical version associated with the event, check whether a versioned interface or event payload can supply it.
+
+## SAP product placement
+
+In an SAP S/4HANA event flow, the business application owns the business change. Business Event Handling and Enterprise Event Enablement provide event and channel capabilities for supported scenarios. SAP Event Mesh or event capabilities in SAP Integration Suite can provide the messaging layer. Consumer applications may run on SAP BTP or elsewhere and may use SAP APIs for follow-up reads or business actions.
+
+Cloud Integration can also participate when transformation or orchestration is required, but an event-driven design does not require every message to pass through an integration flow. Add that layer when it performs a real integration job, not merely to make the architecture diagram look complete.
+
+## Contract and reliability links
+
+- [Event-Driven Architecture](/atlas/concepts/event-driven-architecture/) — explore coordination and consistency trade-offs.
+- [SAP Event-Driven Architecture](/atlas/concepts/sap-event-driven-architecture/) — trace SAP event publication and consumption.
+- [Event Contracts](/atlas/concepts/event-contracts/) — event meaning, payload, and compatibility.
+- [Idempotency](/atlas/concepts/idempotency/) — safe repeated processing.
+- [Retry and Error Handling](/atlas/concepts/retry-and-error-handling/) — recovery without uncontrolled duplication.
+- [Dead Letter Queue](/atlas/concepts/dead-letter-queue/) — isolation of messages that cannot be processed automatically.
+- [Integration Monitoring and Reliability Map](/atlas/maps/integration-monitoring-reliability-map/) — operational evidence across integration layers.
+
+## Source references
+
+- SAP Help Portal — [Business Events on SAP Business Accelerator Hub](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/8308e6d301d54584a33cd04a9861bc52/8cbf952e55364254be2da77aa1342aa5.html)
+- SAP Help Portal — [Maintaining Outbound Event Topics](https://help.sap.com/docs/abap-cloud/abap-integration-connectivity/maintaining-outbound-event-topics)
+- SAP Help Portal — [Monitor Event Queues](https://help.sap.com/docs/abap-cloud/abap-integration-connectivity/monitor-event-queues)
+- SAP Help Portal — [What Is SAP Event Mesh?](https://help.sap.com/docs/event-mesh/event-mesh/set-up-sap-event-mesh-in-btp-cockpit)
+- SAP Integration Architecture Guide — [Use SAP Integration Suite to Explore EDA in the Enterprise](https://help.sap.com/docs/sap-btp-guidance-framework/integration-architecture-guide/use-sap-integration-suite-to-explore-eda-in-enterprise)
+- CloudEvents — [Specification and project documentation](https://cloudevents.io/)
+- AsyncAPI Initiative — [AsyncAPI document concepts](https://www.asyncapi.com/docs/concepts/asyncapi-document)
+
+## Verification limitations
+
+This map describes responsibilities and investigation boundaries, not one mandatory SAP topology. Event availability, channel configuration, broker capabilities, delivery semantics, and API behavior vary by SAP product, release, service plan, and landscape design.
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP INTEGRATION MATERIAL
+Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.
+Related practice: https://dkharlanau.github.io/atlas/diagnostics/
+Related evidence:
+- https://dkharlanau.github.io/atlas/concepts/event-driven-architecture/
+- https://dkharlanau.github.io/atlas/concepts/sap-event-driven-architecture/
+- https://dkharlanau.github.io/atlas/concepts/event-catalog/
+- https://dkharlanau.github.io/atlas/concepts/dead-letter-queue/
+- https://dkharlanau.github.io/atlas/ai-operations/ai-ml-sidecars-for-sap/
+
+==================================================
+
+PAGE: SAP Integration Architecture Map
+URL: https://dkharlanau.github.io/atlas/maps/integration-architecture-map/
+SECTION: maps
+DOMAIN:
+TYPE:
+SAP AREA:
+BUSINESS PROCESS:
+TAGS: landscape-map, sap-btp, sap-s4hana, sap-integration, architecture, reliability
+REVIEWED: 2026-12-13
+----------------------------------------
+# SAP integration architecture map
+
+Use this map to move from a business need to an integration design, then follow the evidence when it fails. A protocol, platform or broker is only one part of the path. The parties still need a shared contract, a supported connection, an owner and a way to verify the business outcome.
+
+**Business action → interaction and contract → connection and processing → receiver → business result**
+
+The path may contain a direct call, a mediation flow, a broker, a file transfer or a combination. [SAP integration architecture](/atlas/concepts/sap-integration-architecture/) explains the decisions to record for one flow.
+
+## Choose the next question
+
+| Question | Why it matters | Where to go |
+|---|---|---|
+| Does the caller need a decision now, or can work finish later? | Timing determines what an acknowledgement must mean. | [Synchronous versus asynchronous integration](/atlas/concepts/synchronous-vs-asynchronous-integration/) |
+| Is the need a business operation, notification or data-access path? | A notification does not automatically perform an operation or provide a full dataset. | [Integration pattern decision matrix](/atlas/concepts/integration-pattern-decision-matrix/) |
+| Is mediation, routing or a broker needed? | These are composable responsibilities, not competing labels for every design. | [Direct connections, middleware and event buses](/atlas/concepts/point-to-point-vs-middleware-vs-event-bus/) |
+| What can each party rely on? | A field, event or version needs agreed meaning and change rules. | [API contracts](/atlas/concepts/api-contracts/) and [event contracts](/atlas/concepts/event-contracts/) |
+| Who owns a change or an incident? | The alert recipient may not own the source, platform or receiver. | [Integration ownership working draft](/atlas/concepts/integration-ownership-model/) |
+| Which boundary failed? | A transport status does not prove the final business state. | [Integration monitoring and reliability map](/atlas/maps/integration-monitoring-reliability-map/) |
+
+## Follow an example in both directions
+
+In this hypothetical process, a sales application sends a create-order request to an SAP system. The design specifies the supported operation, required authorization, timeout and how the caller will reconcile an uncertain result. After an order exists, an event can notify fulfillment; a consumer may retrieve additional current data through a separate supported interface.
+
+For an incident, start with the business reference and follow the actual request and event path to the receiving record. For a change, work backwards from known consumers to the contract, producer and responsible team. Neither a green middleware log nor an empty consumer list proves the entire process is complete or unaffected. The [event architecture map](/atlas/maps/event-driven-architecture-map/) traces the event-specific boundaries.
+
+## Place SAP capabilities without assuming a topology
+
+SAP's [integration methodology](https://help.sap.com/docs/integration-suite/sap-integration-suite/sap-integration-solution-advisory-methodology) starts with integration domains and use-case requirements before mapping them to technologies. SAP Cloud Integration can provide processing such as mapping and routing; SAP Event Mesh supports asynchronous event communication; Cloud Connector can provide a controlled path for supported SAP BTP-to-on-premise calls. These capabilities do not establish that every flow requires all three.
+
+Check product edition, release, service plan, available interface and security prerequisites for the actual landscape. For a SOAP-specific contract and fault path, see [SOAP in SAP integrations (working draft)](/atlas/sap/soap/); for an event source, see [SAP business events](/atlas/sap/business-events/). The [Integration Suite guide](/atlas/sap/sap-integration-suite/) provides platform context.
+
+## Sources and review limits
+
+- SAP Help — [Integration Solution Advisory Methodology](https://help.sap.com/docs/integration-suite/sap-integration-suite/sap-integration-solution-advisory-methodology).
+- SAP Help — [Elements of an Integration Flow](https://help.sap.com/docs/cloud-integration/sap-cloud-integration/elements-of-integration-flow).
+- SAP Help — [What Is SAP Event Mesh?](https://help.sap.com/docs/SAP_EM/bf82e6b26456494cbdd197057c09979f/df532e8735eb4322b00bfc7e42f84e8d.html).
+- SAP Help — [Cloud Connector FAQ](https://help.sap.com/docs/connectivity/sap-btp-connectivity-cf/cloud-connector-faq).
+
+An AI agent reviewed this map against these sources on 12 December 2026. The order example is hypothetical; no interface, tenant or operational path was tested. Batch triage supplied no search-query data. The linked guides should be used with product- and release-specific documentation.
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP INTEGRATION MATERIAL
+Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.
+Related practice: https://dkharlanau.github.io/atlas/diagnostics/
+Related evidence:
+- https://dkharlanau.github.io/atlas/concepts/sap-integration-architecture/
+- https://dkharlanau.github.io/atlas/concepts/integration-pattern-decision-matrix/
+- https://dkharlanau.github.io/atlas/concepts/point-to-point-vs-middleware-vs-event-bus/
+- https://dkharlanau.github.io/atlas/maps/event-driven-architecture-map/
+- https://dkharlanau.github.io/atlas/maps/integration-monitoring-reliability-map/
+
+==================================================
+
+PAGE: SAP Integration Monitoring and Reliability Map
+URL: https://dkharlanau.github.io/atlas/maps/integration-monitoring-reliability-map/
+SECTION: maps
+DOMAIN:
+TYPE:
+SAP AREA:
+BUSINESS PROCESS:
+TAGS: landscape-map, sap-integration, diagnostics, reliability, operations
+REVIEWED: 2026-12-13
+----------------------------------------
+# SAP integration monitoring and reliability map
+
+Use this map to locate the first **unproven boundary** in an integration, not to infer the final business result from one green or red status. Start with a business reference and time window, then connect the source record, processing evidence and receiver outcome using identifiers available in the actual landscape.
+
+**Source business change → publication or request → integration processing → broker or transport → receiver processing → persisted business outcome**
+
+Some integrations have a different order or omit a broker. Draw the actual path first, identify who owns each boundary, and record which evidence is available and how long it is retained. The [integration ownership working draft](/atlas/concepts/integration-ownership-model/) explores how to define the handoffs; it remains under review.
+
+## Read signals in context
+
+| What is observed | What it supports | What to investigate next |
+|---|---|---|
+| The source business record changed | The source transaction reached that state. | Whether the relevant interface or event was generated and made available. |
+| The middleware shows a failed or retrying message | Processing encountered a reported issue or retry state. | The failed step, retry history, configured log level and receiver evidence. |
+| A queue grows or a dead-message queue contains items | Work is waiting or has been isolated under that service's rules. | Message age, consumer health, cause and whether any side effect already occurred. |
+| Transport or flow processing completed | The observed technical path reached its documented success state. | Whether the receiver accepted and persisted the intended business result. |
+| The receiver shows the expected object | The business state exists at the checked boundary. | Whether it is complete, correct and linked to the original request. |
+
+A queue count alone does not show which business deadline is threatened; a completed flow does not establish every downstream validation. The [incident diagnostic](/atlas/diagnostics/sap-integration-error-handling-diagnostics/) goes deeper into collecting evidence for one failed flow.
+
+## Treat log status as evidence with limits
+
+SAP Cloud Integration's [message processing log](https://help.sap.com/docs/integration-suite/sap-integration-suite/b32f8cda16034a8390ccaea98f8f68b1.html) can show processing runs and errors. Its [message-status documentation](https://help.sap.com/docs/cloud-integration/sap-cloud-integration/message-status) defines statuses for that runtime; do not apply those definitions to every SAP monitor.
+
+Log configuration also changes what can be seen. SAP documents that at the `Error` log level a final successful retry may not be recorded, so an overall log can remain in a retry or failed state even after successful delivery. Check the applicable [log-level behavior](https://help.sap.com/docs/cloud-integration/sap-cloud-integration/setting-log-levels), retention and receiver record before concluding that another attempt is required. Trace data can contain sensitive content; follow the interface's access and logging rules.
+
+## Choose recovery only after checking the effect
+
+For a hypothetical order timeout, find the source reference and processing run, then ask the receiver owner whether an order was created or is still being processed. If the outcome is uncertain, use the interface's agreed idempotency and reconciliation method before another write. A dead-message queue isolates certain failed messages under its configured rules; it does not make replay safe on its own.
+
+- [Retry policies](/atlas/concepts/retry-and-error-handling/) — choose where retries belong and how to bound them.
+- [Idempotency](/atlas/concepts/idempotency/) — understand duplicate-effect protection.
+- [Dead-message queues](/atlas/concepts/dead-letter-queue/) — distinguish SAP Event Mesh and Cloud Integration JMS behavior.
+- [Alerting diagnostics](/atlas/diagnostics/sap-alerting-diagnostics/) — investigate a missing alert or notification.
+- [Event-driven architecture map](/atlas/maps/event-driven-architecture-map/) — trace publication, delivery and consumption.
+
+After recovery, verify the intended business state and record the correlation evidence. Assign any permanent fix to the team that can change the relevant contract, mapping, receiver or platform setting; the team receiving the alert need not own every part.
+
+## Sources and review limits
+
+An AI agent reviewed this map against the linked SAP documentation on 12 December 2026. The timeout scenario is hypothetical; no tenant, message or business transaction was tested. Product behavior, logging, retention, authorization and recovery options depend on the service and configuration. Batch triage did not include search-query data.
+
+EXPERT CONTEXT:
+This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
+Professional website: https://dkharlanau.github.io/
+Profile and experience: https://dkharlanau.github.io/about/
+LinkedIn: https://www.linkedin.com/in/dkharlanau/
+
+RELATED SAP INTEGRATION MATERIAL
+Related personal-lab material covers integration ownership, incident diagnostics, monitoring, recovery, and verification.
+Related practice: https://dkharlanau.github.io/atlas/diagnostics/
+Related evidence:
+- https://dkharlanau.github.io/atlas/concepts/dead-letter-queue/
+- https://dkharlanau.github.io/atlas/ai-operations/ai-ml-sidecars-for-sap/
+- https://dkharlanau.github.io/atlas/ai-operations/practical-ai-ml-for-sap-support/
+- https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
+- https://dkharlanau.github.io/atlas/ai-tools/mcp-for-development-workflows/
+
+==================================================
+
 PAGE: SAP Procure-to-Pay Process Map
 URL: https://dkharlanau.github.io/atlas/maps/procure-to-pay-map/
 SECTION: maps
@@ -13527,4 +14549,4 @@ Related evidence:
 
 ==================================================
 
-END OF MANIFEST — 130 verified pages included
+END OF MANIFEST — 141 verified pages included

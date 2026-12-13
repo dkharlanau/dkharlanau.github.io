@@ -1,115 +1,75 @@
 ---
 layout: default
-title: "Point-to-Point vs Middleware vs Event Bus"
-description: "Three integration topologies with different coupling, scalability, and operational characteristics. Point-to-point is direct system-to-system connection."
-tags:
-  - concept
-  - sap-s4hana
-  - sap-integration
-  - data-quality
-  - ai-operations
-  - integration
-  - data-architecture
+title: "Point-to-Point, Middleware and Event Bus: SAP Integration Choices"
+description: "Compare direct connections, mediation and event brokers by timing, transformation, ownership and recovery in SAP integration designs."
+tags: [concept, sap-integration, architecture, reliability, event-driven]
 permalink: /atlas/concepts/point-to-point-vs-middleware-vs-event-bus/
 parent: Concepts
-robots: noindex, follow
-sitemap: false
-verified: false
+robots: index,follow
+sitemap: true
+atlas_section: concepts
+level: 2
+status: reviewed
+verified: true
+review_method: agent_source_review
+last_reviewed: 2026-12-13
+last_modified_at: 2026-12-13
+content_updated_at: 2026-12-13
+search_intent: "When should an SAP integration use a direct connection, middleware or an event broker?"
 related:
-  - /atlas/maps/integration-architecture-map/
-  - /atlas/maps/event-driven-architecture-map/
-  - /atlas/concepts/sap-integration-architecture/
-  - /atlas/concepts/integration-pattern-decision-matrix/
   - /atlas/concepts/synchronous-vs-asynchronous-integration/
   - /atlas/concepts/event-driven-architecture/
+  - /atlas/concepts/integration-ownership-model/
+  - /atlas/concepts/retry-and-error-handling/
   - /atlas/sap/sap-integration-suite/
+  - /atlas/maps/event-driven-architecture-map/
 ---
 
+# Point-to-point, middleware and event bus: SAP integration choices
 
-# Point-to-Point vs Middleware vs Event Bus
+A direct connection, an integration flow and an event broker solve different parts of an integration problem. They are not mutually exclusive: a consumer can receive an event from a broker, pass it through middleware for mapping, and call a target API. Decide first what the business process needs, then choose which components have a useful job.
 
-> **Status**: Skeleton — under review.  
-> **Scope**: Topology comparison for SAP integration architecture.
+## Compare the responsibilities
 
-## What it is
+| Approach | Where it can fit | Work that remains |
+|---|---|---|
+| **Direct connection** | A consumer calls a supported source or target interface without a separate mediation layer. | The parties still need a contract, authentication, change coordination, monitoring and recovery. |
+| **Middleware or mediation** | A separate flow performs mapping, routing, protocol adaptation or orchestration. | Someone must own its logic, capacity, deployment and end-to-end incident handoffs. |
+| **Event broker** | A producer publishes occurrences for interested consumers to process independently. | Agree the event meaning and delivery behavior; consumers still need safe duplicate handling and recovery. |
 
-Three integration topologies with different coupling, scalability, and operational characteristics. Point-to-point is direct system-to-system connection. Middleware introduces a central integration layer. Event bus uses pub/sub brokers for maximum decoupling.
+A direct interface is not automatically fragile, and a middleware platform is not automatically a single point of failure or a guarantee of governance. Likewise, publishing to a broker decouples some runtime interactions but does not eliminate semantic, security or operational dependencies. Availability and scale depend on the actual topology, service limits and operations.
 
-## Comparison
+## Decide the interaction before the product
 
-| Dimension | Point-to-Point | Middleware (iPaaS) | Event Bus |
-|-----------|---------------|---------------------|-----------|
-| **Topology** | Direct connection | Central hub with adapters | Pub/sub broker with topics |
-| **Coupling** | Tight (N×M connections) | Medium (N+M adapters) | Loose (producer unaware of consumers) |
-| **Scalability** | Poor (connection explosion) | Good (hub scales horizontally) | Excellent (consumer groups scale) |
-| **Governance** | Weak (hidden dependencies) | Strong (central monitoring) | Medium (topic governance needed) |
-| **SAP examples** | Direct RFC, custom proxy | SAP Integration Suite, PI/PO | SAP Event Mesh, Kafka, Advanced Event Mesh |
-| **Best for** | Simple, stable, low-volume pairs | Complex transformations, protocol bridging | Multi-consumer real-time updates |
-| **Risk** | Hidden dependency graph, upgrade cascade | Hub becomes single point of failure | Topic sprawl, schema drift, consumer lag |
+1. **Does the caller need an answer now?** A synchronous request can fit a decision required before the caller continues. If work can finish later, an asynchronous contract may be appropriate; define how the final result is observed. See [synchronous and asynchronous integration](/atlas/concepts/synchronous-vs-asynchronous-integration/).
+2. **What is being communicated?** A command requests an action; an event reports that something happened. A consumer that needs to change an order may need a supported transactional interface even if it learned about the order through an event.
+3. **Is mediation useful?** Add a flow when it owns a real transformation, routing, partner or orchestration requirement. SAP describes adapters, mapping and routing as parts of a [Cloud Integration flow](https://help.sap.com/docs/cloud-integration/sap-cloud-integration/elements-of-integration-flow). Those capabilities do not prove that every interface needs a flow.
+4. **How is failure recovered?** Define timeouts, duplicate effects, ordering, retention and replay against the selected components. A successful broker publication does not prove the consumer's business action succeeded. See [retry policies](/atlas/concepts/retry-and-error-handling/) and [idempotency](/atlas/concepts/idempotency/).
+5. **Who operates the path?** Name the producer, consumer, integration and platform decision owners, including on-call coverage and evidence for the final outcome. The [ownership working draft](/atlas/concepts/integration-ownership-model/) offers questions for that discussion and remains under review.
 
-## When to use point-to-point
+## A worked choice: order validation and later updates
 
-- Two stable systems with simple, high-frequency, low-latency requirements
-- Temporary migration bridges with known sunset dates
-- Scenarios where middleware operational overhead is unjustified
+In this hypothetical landscape, a sales application needs an immediate response before accepting an order. A direct supported API or a mediated synchronous call may satisfy that requirement; choose based on the required transformation, security, operational ownership and measured latency. An event reporting a later change cannot by itself supply the blocking decision.
 
-## When to use middleware
+After the order is accepted, fulfillment and analytics may need to react on different schedules. An event can notify them without making the original caller wait for both. One consumer may need a mapping flow, while another reads the event directly. Agree what the notification means, how a missed or duplicate message is handled, and how each consumer verifies its own result. If a consumer must retrieve current source state, that later read may return a newer version than the one that caused the event.
 
-- Protocol transformation required (e.g., REST to IDoc, EDI to XML)
-- Complex routing, mapping, or enrichment logic
-- Centralized monitoring, retry, and error handling required
-- SAP Integration Suite already licensed and operational
+More consumers increase the coordination problem, but the number of logical contracts, physical connections and failure points depends on the actual design. A simple connection-count formula does not establish total cost or reliability.
 
-## When to use event bus
+## SAP components in context
 
-- Multiple independent consumers need the same business event
-- Real-time decoupling between operational and analytical systems
-- Event sourcing or audit trail requirements
-- Cloud-native architecture with microservices or sidecars
+[SAP Event Mesh](https://help.sap.com/docs/SAP_EM/bf82e6b26456494cbdd197057c09979f/df532e8735eb4322b00bfc7e42f84e8d.html) supports asynchronous event communication. [SAP Cloud Integration](https://help.sap.com/docs/integration-suite/sap-integration-suite/ci) supports message-based integration flows across cloud and on-premise landscapes. For supported SAP BTP-to-on-premise scenarios, [Cloud Connector](https://help.sap.com/docs/connectivity/sap-btp-connectivity-cf/cloud-connector-faq) provides a controlled connectivity path; it is not itself an event broker or a substitute for the application contract.
 
-## SAP landscape fit
+Check the exact service, adapter, release, network path and entitlement before selecting a design. A broker is not automatically an event store or an audit trail, and a retained message is not proof of a compliant audit record.
 
-- **SAP PI/PO → Integration Suite**: Middleware migration path
-- **SAP Event Mesh / Advanced Event Mesh**: Managed event bus on BTP
-- **Cloud Connector**: Enables point-to-point hybrid connectivity
-- **CAP messaging**: Native event bus abstraction for application events
+## Related guides
 
-## Design decisions
+- [Integration pattern decision matrix](/atlas/concepts/integration-pattern-decision-matrix/) — compare business needs and recovery evidence.
 
-| Scenario | Topology | Rationale |
-|----------|----------|-----------|
-| S/4HANA → single WMS | Point-to-point (OData/RFC) | Simple, stable, low overhead |
-| S/4HANA → 5 consumers (WMS, CRM, analytics, e-commerce, planning) | Event bus | Avoid 5×N connection explosion |
-| EDI X12 → S/4HANA IDoc | Middleware (Integration Suite TPM) | Protocol transformation, partner management |
-| Legacy SOAP → new REST consumers | Middleware (API Management) | Protocol bridging, rate limiting, security |
+- [Event-driven architecture](/atlas/concepts/event-driven-architecture/) — explore contracts and consistency trade-offs.
+- [Event architecture map](/atlas/maps/event-driven-architecture-map/) — locate publication and consumer boundaries.
+- [Integration monitoring map](/atlas/maps/integration-monitoring-reliability-map/) — connect technical evidence to business outcome.
+- [SAP Integration Suite](/atlas/sap/sap-integration-suite/) — capabilities and operational scope.
 
-## Operational failure modes
+## Sources and review limits
 
-- **Point-to-point**: Upgrade on one side breaks the other; dependency graph is invisible
-- **Middleware**: Hub outage stops all traffic; adapter memory leaks; mapping errors
-- **Event bus**: Topic misconfiguration causes broadcast storms; consumer group rebalance loops; retention expiry loses events
-
-## AI/agent opportunity
-
-- Discover hidden point-to-point connections from network and log analysis
-- Recommend middleware vs event bus based on consumer count and latency requirements
-- Predict topic sprawl from naming convention analysis
-- Auto-generate adapter configurations from metadata
-
-## Related Atlas pages
-
-- [Integration Pattern Decision Matrix](/atlas/concepts/integration-pattern-decision-matrix/)
-- [Synchronous vs Asynchronous Integration](/atlas/concepts/synchronous-vs-asynchronous-integration/)
-- [Event-Driven Architecture](/atlas/concepts/event-driven-architecture/)
-- [SAP Integration Suite](/atlas/sap/sap-integration-suite/)
-
-## Source references
-
-- [SAP Integration Suite documentation](https://help.sap.com/docs/integration-suite)
-- [SAP Event Mesh documentation](https://help.sap.com/docs/event-mesh)
-
-## Verification limitations
-
-- Content is synthesized from public SAP documentation and architecture practice.
-- Topology choice depends on organizational maturity and licensing.
-- No private implementation details are included.
+An AI agent reviewed this comparison against the linked SAP documentation on 12 December 2026. The order example is hypothetical; no interface, broker, latency or production topology was tested. Batch triage did not include search-query data. Product capabilities and delivery guarantees depend on the selected release, service and configuration.

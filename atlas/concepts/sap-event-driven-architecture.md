@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP Event-Driven Architecture"
-description: "SAP event-driven architecture explained through S/4HANA business events, Enterprise Event Enablement, event brokers, subscriptions, consumers, and follow-up business APIs."
+description: "Trace SAP business events through channels, brokers, consumers and follow-up APIs."
 tags:
   - concept
   - sap-basis
@@ -12,11 +12,17 @@ tags:
   - data-quality
 permalink: /atlas/concepts/sap-event-driven-architecture/
 parent: Concepts
-robots: noindex, follow
-sitemap: false
-verified: false
-last_reviewed: 2026-09-24
-last_modified_at: 2026-09-24
+robots: index,follow
+sitemap: true
+atlas_section: concepts
+level: 2
+status: reviewed
+verified: true
+review_method: agent_source_review
+last_reviewed: 2026-12-13
+last_modified_at: 2026-12-13
+content_updated_at: 2026-12-13
+search_intent: "How do SAP S/4HANA business events reach consumers, and where can the flow fail?"
 related:
   - /atlas/maps/event-driven-architecture-map/
   - /atlas/concepts/event-driven-architecture/
@@ -31,7 +37,6 @@ related:
 
 # SAP Event-Driven Architecture
 
-> **Status**: Under review.  
 > **Scope**: SAP-specific event publication, brokering, consumption, and operational boundaries.
 
 SAP event-driven architecture is easier to understand as a chain of responsibilities than as a list of products:
@@ -52,9 +57,9 @@ This gives the architecture two distinct contracts. The event tells the consumer
 
 For supported ABAP scenarios, Enterprise Event Enablement manages channels and event-topic bindings used to publish or consume events. Current SAP documentation allows outbound topics to be bound to channels for integration with SAP Integration Suite, Event Mesh, and SAP Integration Suite, Advanced Event Mesh.
 
-An outbound topic binding is therefore part of the runtime path, not merely documentation. If the business event exists but the relevant topic is not bound to the active channel, the broker cannot receive that event through that path.
+An outbound topic binding is therefore part of the runtime path, not merely documentation. If the business event exists but the relevant topic is not bound to the active channel, the broker cannot receive that event through that path. For the SAP Event Mesh scenario described in SAP's documentation, the topic space and messaging-client rules also need to match; a binding alone does not prove that publication will succeed.
 
-SAP's Event Monitor also exposes inbound and outbound events by channel, topic, and processing status in supported ABAP-platform scenarios. That evidence belongs to the producer/channel boundary. It should not be confused with evidence that a broker routed the message or that the consumer completed its business action.
+SAP's Event Monitor also exposes inbound and outbound events by channel, topic, and processing status in supported ABAP-platform scenarios. That evidence belongs to the producer/channel boundary. It should not be confused with evidence that a broker routed the message or that the consumer completed its business action. The monitor is not necessarily a permanent audit trail: SAP's cross-product documentation describes cleanup of acknowledged entries, so check retention in the relevant release before relying on it to investigate older incidents.
 
 ## The broker decouples publication from consumption
 
@@ -76,7 +81,7 @@ Consider a side-by-side service that reacts to a posted supplier invoice:
 6. The consumer performs its own calculation or downstream update.
 7. The downstream system confirms the final business state.
 
-Steps 1–3 prove event transport. They do not prove step 6 or 7. This distinction matters in support: a green broker status can coexist with a failed business outcome.
+Evidence for each of steps 1–3 can establish the corresponding part of the transport path; configuration or a green broker status alone cannot establish that the particular invoice reached the consumer. Even confirmed delivery does not prove step 6 or 7. Correlate the specific event and invoice identifiers across the available logs, then check the downstream business result.
 
 ## Consumer design carries most of the business risk
 
@@ -117,8 +122,9 @@ The consumer should therefore be designed against the actual delivery contract. 
 ## Source references
 
 - SAP Help Portal — [Business Events on SAP Business Accelerator Hub](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/8308e6d301d54584a33cd04a9861bc52/8cbf952e55364254be2da77aa1342aa5.html)
-- SAP Help Portal — [Maintain Outbound Event Topics](https://help.sap.com/docs/abap-cloud/abap-integration-connectivity/maintain-outbound-event-topics)
+- SAP Help Portal — [Maintaining Outbound Event Topics](https://help.sap.com/docs/abap-cloud/abap-integration-connectivity/maintaining-outbound-event-topics)
 - SAP Help Portal — [Monitor Event Queues](https://help.sap.com/docs/ABAP_PLATFORM_NEW/d28ccbeac239408eb37cd06d3de41ef6/f4ef32b8507241f78dbaefa8f0bf5119.html)
+- SAP Help Portal — [Monitor Event Queues, ABAP cross-product](https://help.sap.com/docs/abap-cloud/abap-integration-connectivity/monitor-event-queues)
 - SAP Help Portal — [What Is SAP Event Mesh?](https://help.sap.com/docs/event-mesh/event-mesh/set-up-sap-event-mesh-in-btp-cockpit)
 - SAP Integration Architecture Guide — [Use SAP Integration Suite to Explore EDA in the Enterprise](https://help.sap.com/docs/sap-btp-guidance-framework/integration-architecture-guide/use-sap-integration-suite-to-explore-eda-in-enterprise)
 - SAP Help Portal — [Supplier Invoice Events](https://help.sap.com/docs/SAP_S4HANA_CLOUD/bb9f1469daf04bd894ab2167f8132a1a/3f383669990a4957b0b58eae7d8b67b4.html)

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Event-Driven Architecture"
-description: "Event-driven architecture coordinates systems through asynchronous facts about business changes, while keeping event semantics, delivery guarantees, and consumer behavior explicit."
+description: "Understand event-driven architecture, delivery contracts, consistency and recovery in enterprise systems."
 tags:
   - concept
   - sap-mm
@@ -12,11 +12,17 @@ tags:
   - automation
 permalink: /atlas/concepts/event-driven-architecture/
 parent: Concepts
-robots: noindex, follow
-sitemap: false
-verified: false
-last_reviewed: 2026-09-24
-last_modified_at: 2026-09-24
+robots: index,follow
+sitemap: true
+atlas_section: concepts
+level: 2
+status: reviewed
+verified: true
+review_method: agent_source_review
+last_reviewed: 2026-12-13
+last_modified_at: 2026-12-13
+content_updated_at: 2026-12-13
+search_intent: "What is event-driven architecture and how do delivery, consistency and recovery work?"
 related:
   - /atlas/maps/event-driven-architecture-map/
   - /atlas/concepts/sap-event-driven-architecture/
@@ -31,7 +37,6 @@ related:
 
 # Event-Driven Architecture
 
-> **Status**: Under review.  
 > **Scope**: Event-driven patterns, contracts, and operational concerns for enterprise landscapes.
 
 Event-driven architecture (EDA) lets a producer publish a fact about a change without waiting for every interested consumer to complete its reaction. A sales order can change in the source system, an event can announce that change, and several consumers can react independently.
@@ -49,6 +54,8 @@ It helps to separate three message intentions:
 The distinction changes the coupling between systems. If an order application calls five downstream systems before it can commit an order, its runtime depends on all five. If it commits the order and then publishes an event, downstream consumers can process the change on their own timelines.
 
 That freedom has a cost: the producer and consumers are no longer guaranteed to hold the same state at the same moment.
+
+There is also a failure gap in that simplified sequence: the order may commit but publication may fail. If the application controls its database, a transactional outbox is one possible design: record the business change and an outgoing event record in the same database transaction, then publish the record separately. The publisher still needs monitoring and retry, and consumers still need to handle duplicates. An outbox is not automatically available in every product and does not by itself guarantee exactly-once business outcomes. [AWS describes the dual-write problem and this pattern](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html).
 
 ## Follow the event through the whole path
 
@@ -77,6 +84,8 @@ Keeping these contracts separate prevents a common design error: treating a reli
 Not every event needs the full business object. Two common shapes are useful:
 
 **Event notification.** The event carries enough information to identify what changed. The consumer retrieves current state from an API or another authoritative source when it needs more detail. This keeps the event small and leaves the source of truth in one place, but it adds a follow-up dependency.
+
+That later read may return a newer version than the one that caused the notification. For example, an order may be changed twice before the first notification is processed. If the consumer must reconstruct each change rather than act on the latest state, the contract needs suitable versioned history or state in the event; an ordinary current-state read is insufficient.
 
 **Event-carried state.** The event includes the state that consumers need for their reaction. This can reduce follow-up reads and preserve the state as it was when the event was emitted, but the contract becomes larger and harder to evolve.
 
@@ -133,6 +142,7 @@ This pattern can be effective because the event answers **when should I react?**
 - OpenTelemetry — [Semantic conventions for messaging systems](https://opentelemetry.io/docs/specs/semconv/messaging/)
 - SAP Help Portal — [Business Events on SAP Business Accelerator Hub](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/8308e6d301d54584a33cd04a9861bc52/8cbf952e55364254be2da77aa1342aa5.html)
 - SAP Help Portal — [Supplier Invoice Events](https://help.sap.com/docs/SAP_S4HANA_CLOUD/bb9f1469daf04bd894ab2167f8132a1a/3f383669990a4957b0b58eae7d8b67b4.html)
+- AWS Prescriptive Guidance — [Transactional outbox pattern](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
 
 ## Verification limitations
 

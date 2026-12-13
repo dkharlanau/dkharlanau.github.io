@@ -4,11 +4,13 @@ layout: default
 title: "Business Rule Ownership Analysis — Working Skill"
 description: "A practical method to identify important business rules, their source, owner, enforcement points, exceptions, conflicts, and change path across enterprise systems."
 permalink: /skill-hub/problem-solving-operations/business-rule-ownership-analysis-working-skill/
-last_modified_at: 2026-08-16
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+last_modified_at: 2026-12-13
+last_reviewed: 2026-12-13
+review_method: agent_source_review
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/skill-hub/">Skill Hub</a></li><li><a href="/skill-hub/problem-solving-operations/">Problem Solving &amp; Operations</a></li><li aria-current="page">Business Rule Ownership Analysis</li></ol></nav>
@@ -41,7 +43,7 @@ sitemap: false
   <ol>
     <li><strong>State the rule in business language.</strong> Write the decision or constraint without system jargon first.</li>
     <li><strong>Define scope.</strong> Product, company, country, customer, supplier, process step, channel, document type, or other relevant context.</li>
-    <li><strong>Find the source.</strong> Policy, contract, regulation, process design, master data standard, approved decision, or historical configuration.</li>
+    <li><strong>Find the source.</strong> Look for policy, contract, regulation, process design, master data standard, or an approved decision. Historical configuration shows current or past behavior; it is not automatically authority for the rule.</li>
     <li><strong>Name the business owner.</strong> This is the person or role allowed to decide what the rule should mean. It is not automatically the application team that configures it.</li>
     <li><strong>Map enforcement points.</strong> UI validation, workflow, configuration, pricing logic, master data, integration mapping, code, API policy, batch logic, manual control, or reporting check.</li>
     <li><strong>Find duplicates and conflicts.</strong> The same rule may be implemented differently in multiple systems. Record where outcomes diverge.</li>
@@ -50,6 +52,17 @@ sitemap: false
     <li><strong>Define the change path.</strong> Who requests, approves, implements, tests, deploys, and communicates a rule change?</li>
     <li><strong>Assign lifecycle control.</strong> Rules should have review triggers such as regulation change, product launch, process redesign, or repeated incidents.</li>
   </ol>
+</section>
+
+<section class="section">
+  <header class="section-heading"><h2>Example: an order approval threshold</h2></header>
+  <p>In a fictional company, a purchasing policy requires an additional approval above an agreed order-value threshold. The purchasing owner decides the policy and scope; an application team maintains the workflow; the data owner is responsible for the currency and amount inputs; and a control owner reviews exceptions. These responsibilities can be held by different roles in another organisation.</p>
+  <p>The web channel and an integration both create orders, but only the web channel checks the threshold. Capture the evidence and ask the owner whether the policy applies to both channels before changing either implementation. Test values just below, at and above the threshold, including the specified currency and date. Record how an authorised exception is approved, expires and appears in the audit trail. A missing policy answer is an open question, not permission to copy the web behavior everywhere.</p>
+</section>
+
+<section class="section">
+  <header class="section-heading"><h2>When rules overlap</h2></header>
+  <p>Write a small decision table with input conditions, outcome, source and owner for each rule. Ask what should happen when two conditions match or none matches, then test those cases across each enforcement point. A decision table helps expose ambiguity; it does not decide policy or establish that an implementation conforms to it.</p>
 </section>
 
 <section class="section">
@@ -101,7 +114,7 @@ Open questions:
   <ul>
     <li>The rule is understandable without opening a configuration screen.</li>
     <li>A business owner is named separately from technical implementers.</li>
-    <li>Every enforcement point is visible.</li>
+    <li>Known enforcement points are recorded and gaps in discovery are explicit.</li>
     <li>Exceptions and overrides are explicit.</li>
     <li>Conflicting implementations are not hidden under one generic rule name.</li>
     <li>The change path includes testing and downstream impact.</li>
@@ -115,5 +128,11 @@ Open questions:
     <li><a href="/skill-hub/problem-solving-operations/configuration-drift-analysis-working-skill/">Configuration Drift Analysis</a></li>
     <li><a href="/skill-hub/dama-dmbok/data-governance-working-skill/">Data Governance Ownership</a></li>
     <li><a href="/skill-hub/sap-ams/change-impact-analysis-working-skill/">Change Impact Analysis</a></li>
+    <li><a href="/skill-hub/business-analysis/business-rules-discovery-working-skill/">Business Rules Discovery</a></li>
   </ul>
+</section>
+
+<section class="section">
+  <header class="section-heading"><h2>Further reading</h2></header>
+  <p>The Object Management Group's <a href="https://www.omg.org/dmn/">Decision Model and Notation overview</a> describes a formal way to specify decisions and business rules. The worksheet here is an independent ownership method; using it does not require DMN or claim formal conformance.</p>
 </section>

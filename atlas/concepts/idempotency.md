@@ -74,6 +74,9 @@ An OData `ETag` with `If-Match` provides a conditional update based on the curre
 
 ## Related guides
 
+- [Retry policies](/atlas/concepts/retry-and-error-handling/) — assign retry ownership and bound attempts across SAP integration layers.
+- [Dead-letter queues](/atlas/concepts/dead-letter-queue/) — understand recovery boundaries before replay.
+
 - [Integration error handling diagnostics](/atlas/diagnostics/sap-integration-error-handling-diagnostics/) — decide whether a specific failed request is safe to retry.
 - [Synchronous and asynchronous integration](/atlas/concepts/synchronous-vs-asynchronous-integration/) — distinguish a response from the eventual business outcome.
 - [Cloud Integration monitoring](/atlas/sap/integration-monitoring/) — find and correlate runtime evidence.

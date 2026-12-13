@@ -1,118 +1,79 @@
 ---
 layout: default
-title: "Event Catalog"
-description: "An event catalog is a centralized discoverability layer that documents every event type, its schema, ownership, producers, consumers, and lifecycle status."
-tags:
-  - concept
-  - sap-s4hana
-  - sap-integration
-  - data-quality
-  - ai-operations
-  - integration
-  - data-architecture
+title: "Event Catalogs for SAP Integrations: Discovery and Ownership"
+description: "Use an event catalog to find event contracts, owners and lifecycle decisions, and distinguish discovery from schema checks and message delivery."
+tags: [concept, sap-integration, event-driven, governance]
 permalink: /atlas/concepts/event-catalog/
 parent: Concepts
-robots: noindex, follow
-sitemap: false
-verified: false
+robots: index,follow
+sitemap: true
+atlas_section: concepts
+level: 2
+status: reviewed
+verified: true
+review_method: agent_source_review
+last_reviewed: 2026-12-13
+last_modified_at: 2026-12-13
+content_updated_at: 2026-12-13
+search_intent: "How do event catalogs help discover SAP business events and manage their ownership?"
 related:
-  - /atlas/maps/event-driven-architecture-map/
   - /atlas/concepts/event-contracts/
   - /atlas/concepts/event-driven-architecture/
   - /atlas/concepts/sap-event-driven-architecture/
+  - /atlas/maps/event-driven-architecture-map/
   - /atlas/sap/business-events/
-  - /atlas/sap/sap-integration-suite/
 ---
 
+# Event catalogs for SAP integrations: discovery and ownership
 
-# Event Catalog
+An event catalog helps a team find an event and decide whether it is suitable to consume. A useful entry says what occurred, who publishes it, which contract applies and whom to contact when that contract changes. The catalog may be a product, a generated site or a maintained register; a centralized tool is not a prerequisite for documenting these decisions.
 
-> **Status**: Skeleton — under review.  
-> **Scope**: Event discoverability, schema registry, and governance for SAP landscapes.
+A catalog is evidence of a declared interface, not proof that the event is enabled in a particular tenant, currently flowing, or safe for a given business process. Verify the deployed configuration and the producer's actual contract before subscribing.
 
-## What it is
+## Catalog, contract, registry and broker answer different questions
 
-An event catalog is a centralized discoverability layer that documents every event type, its schema, ownership, producers, consumers, and lifecycle status. It connects to schema registries and AsyncAPI specifications for machine-readable contracts.
+| Component | Question it helps answer | What it does not establish by itself |
+|---|---|---|
+| Event catalog | What events can I discover, and who owns the description? | That the published inventory includes every live producer or consumer. |
+| Event contract | What does this event mean, and what may consumers rely on? | That every message was delivered or processed correctly. |
+| Schema registry | Which schemas and compatibility rules are registered for an implementation? | That a structurally valid payload expresses the intended business meaning. |
+| Broker or messaging service | How are messages routed and delivered under this configuration? | That a catalog entry is current or the downstream business action succeeded. |
 
-## When to use it
+These capabilities can be combined in one product or split among several. [AsyncAPI](https://www.asyncapi.com/docs/concepts/asyncapi-document) describes message-driven interfaces in a machine-readable document; it does not itself route messages. A registry can check schema compatibility where configured. For example, [Confluent's Schema Registry documentation](https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html) describes compatibility settings for schema evolution; whether actual messages are validated depends on the relevant producer, broker and consumer configuration.
 
-- Managing 50+ event types across multiple SAP and non-SAP domains
-- Onboarding new consumers to existing event streams
-- Enforcing naming conventions and schema governance
-- Tracking event lifecycle (draft, stable, deprecated, retired)
+## What to put in an entry
 
-## When not to use it
+Start with the questions a new consumer must answer before writing code:
 
-- Fewer than 10 event types with stable schemas and single consumers
-- Rapid prototyping where event contracts are still evolving
-- Organizations without dedicated integration governance capacity
+- **Meaning and trigger:** the business occurrence, not just the topic or technical object name.
+- **Producer and owner:** the source system, accountable team and a contact or support route.
+- **Identity and version:** event type, schema or contract version, and where to find the current definition.
+- **Payload and data use:** identifiers, field meanings, sensitivity and whether a follow-up API read is expected.
+- **Delivery boundary:** documented channel and any relevant ordering, retry or retention assumptions, linked to the actual service configuration rather than presented as universal promises.
+- **Lifecycle:** whether the interface is proposed, active or being retired, with an owner and migration information where applicable.
+- **Evidence and freshness:** source of the metadata, last confirmation date and links to the deployed interface or operations documentation.
 
-## SAP landscape fit
+Known consumers are helpful for change impact, but an incomplete list must be labelled as such. An absent subscriber in a register does not prove nobody depends on the event. Agree how consumers are identified, how entries are updated, and who resolves discrepancies between documentation and runtime evidence.
 
-- **SAP API Business Hub**: Discover S/4HANA Business Events with AsyncAPI specs
-- **SAP Integration Suite, Advanced Event Mesh**: Event Portal 2.0 for topic management and discovery
-- **EventCatalog (open source)**: Self-hosted option with AsyncAPI and visual diagrams
-- **Confluent Schema Registry**: Runtime schema validation for Kafka-based landscapes
+## SAP discovery is not the same as local enablement
 
-## Design decisions
+SAP's [S/4HANA business-event documentation](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/8308e6d301d54584a33cd04a9861bc52/8cbf952e55364254be2da77aa1342aa5.html) describes an event source's catalog and its event payload schemas. The [SAP Business Accelerator Hub](https://help.sap.com/docs/business-accelerator-hub/sap-business-accelerator-hub/discover-and-explore-sap-business-accelerator-hub) exposes event objects and packages for discovery. Use those descriptions to identify candidates, then check the actual product edition, release, event availability, authorization and channel configuration.
 
-| Component | Recommendation |
-|-----------|---------------|
-| Naming | `domain.subdomain.eventName` (e.g., `sales.order.created`) |
-| Schema | AsyncAPI spec + JSON Schema payload |
-| Ownership | Assigned team per event type with contact and SLA |
-| Lifecycle | Draft → Stable → Deprecated → Retired with sunset dates |
-| Discovery | Search by domain, producer, consumer, or schema field |
+SAP also documents discovery and publication of shared events from an Advanced Event Mesh business system to Integration Suite's Developer Hub. That is a particular [discovery workflow](https://help.sap.com/docs/integration-suite/sap-integration-suite/discover-and-publish-events-from-advanced-event-mesh-in-developer-hub), not evidence that every broker topic or private event appears automatically in a single enterprise catalog.
 
-## Operational failure modes
+## Example: a new invoice consumer
 
-- Catalog drifts out of sync with code → manual documentation abandoned
-- Competing catalogs per business unit → fragmented discoverability
-- Schema registry validates structure but misses semantic meaning
-- Event ownership unclear → no one approves schema changes
+In this hypothetical case, an analytics team finds a supplier-invoice posted event. The catalog points to the event's publisher, version and SAP payload definition. The team confirms the event exists in its S/4HANA release, checks the outbound channel and subscription with their owners, and learns that the event identifies the invoice rather than supplying every field needed for analysis. They agree how to retrieve additional data and what happens if the invoice changes before that read.
 
-## Monitoring/support model
+Before a producer changes the event, the owner checks the contract, known consumers and migration plan. A schema comparison can identify some structural differences; it cannot decide whether a renamed field still has the same business meaning or whether an unregistered consumer will break. Record that uncertainty and follow up with the teams that own the flow.
 
-- Automated catalog updates from CI/CD pipeline (AsyncAPI spec commits)
-- Regular audit for orphaned events (no active producers or consumers)
-- Governance review for new event types and breaking changes
-- Integration with API Business Hub for SAP-native event discovery
+## Related guides
 
-## Ownership model
+- [Event contracts](/atlas/concepts/event-contracts/) — define meaning, payload and compatibility.
+- [SAP business events](/atlas/sap/business-events/) — follow a business change to a consumer.
+- [Event-driven architecture map](/atlas/maps/event-driven-architecture-map/) — locate publication, broker and consumer boundaries.
+- [Change data capture](/atlas/concepts/cdc-change-data-capture/) — distinguish data replication from a business notification.
 
-- **Integration governance team**: owns catalog platform, naming standards, and lifecycle policy
-- **Event producer domains**: own event metadata, schema, and documentation accuracy
-- **Consumer domains**: own subscription registration and consumer version tracking
+## Scope, sources and review limits
 
-## AMS incident patterns
-
-- Consumer cannot find event schema → verify catalog sync and AsyncAPI spec availability
-- Event type collision → enforce naming convention and domain prefix
-- Deprecated event still consumed → track consumer migration and sunset enforcement
-- Schema change breaks consumer → use catalog to notify registered consumers
-
-## AI/agent opportunity
-
-- Auto-generate catalog entries from S/4HANA Business Event metadata
-- Detect orphaned events from log and subscription analysis
-- Suggest event naming from domain taxonomy and existing patterns
-- Generate consumer onboarding docs from catalog metadata
-
-## Related Atlas pages
-
-- [Event Contracts](/atlas/concepts/event-contracts/)
-- [Event-Driven Architecture](/atlas/concepts/event-driven-architecture/)
-- [SAP Event-Driven Architecture](/atlas/concepts/sap-event-driven-architecture/)
-- [Business Events](/atlas/sap/business-events/)
-
-## Source references
-
-- [EventCatalog](https://www.eventcatalog.dev)
-- [AsyncAPI Specification](https://www.asyncapi.com)
-- [SAP API Business Hub](https://api.sap.com)
-
-## Verification limitations
-
-- Event catalog tooling in SAP landscapes is evolving.
-- Content is synthesized from open source and SAP documentation.
-- No private implementation details are included.
+An AI agent reviewed this guide against the linked SAP, AsyncAPI and Confluent documentation on 12 December 2026. The invoice scenario is hypothetical; no catalog, subscription, schema registry or SAP tenant was tested. Capabilities, permissions and event availability depend on the selected products and releases. The batch's proposed search opportunity was a hypothesis; no query data was provided.

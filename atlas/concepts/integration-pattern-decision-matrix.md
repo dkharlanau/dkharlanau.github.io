@@ -1,82 +1,68 @@
 ---
 layout: default
-title: "Integration Pattern Decision Matrix"
-description: "A decision matrix comparing integration styles across latency, coupling, reliability, monitoring, ownership, SAP fit, and failure modes."
-tags:
-  - concept
-  - sap-sd
-  - sap-mm
-  - sap-basis
-  - sap-wm
-  - sap-s4hana
-  - sap-datasphere
+title: "SAP Integration Pattern Decision Matrix"
+description: "Compare request-response, document exchange, events, files and replication by business need, evidence and recovery responsibilities."
+tags: [concept, sap-integration, architecture, reliability, data-architecture]
 permalink: /atlas/concepts/integration-pattern-decision-matrix/
 parent: Concepts
-robots: noindex, follow
-sitemap: false
-verified: false
+robots: index,follow
+sitemap: true
+atlas_section: concepts
+level: 2
+status: reviewed
+verified: true
+review_method: agent_source_review
+last_reviewed: 2026-12-13
+last_modified_at: 2026-12-13
+content_updated_at: 2026-12-13
+search_intent: "How do I choose an SAP integration pattern for a business requirement?"
 related:
-  - /atlas/maps/integration-architecture-map/
-  - /atlas/concepts/sap-integration-architecture/
-  - /atlas/concepts/rest-vs-odata-vs-soap-vs-idoc-vs-events/
-  - /atlas/concepts/synchronous-vs-asynchronous-integration/
   - /atlas/concepts/point-to-point-vs-middleware-vs-event-bus/
-  - /atlas/sap/sap-integration-suite/
-  - /atlas/sap/odata/
-  - /atlas/sap/idoc/
-  - /atlas/sap/business-events/
+  - /atlas/concepts/synchronous-vs-asynchronous-integration/
+  - /atlas/concepts/event-driven-architecture/
+  - /atlas/concepts/data-federation/
+  - /atlas/concepts/retry-and-error-handling/
+  - /atlas/concepts/integration-ownership-model/
 ---
 
+# SAP integration pattern decision matrix
 
-# Integration Pattern Decision Matrix
+Choose an integration pattern from the business outcome and its failure conditions, not from a protocol's reputation for being fast or reliable. A single process can use a synchronous API for a decision, an event for later notification and replication for analytics. The candidates below describe interactions; REST, OData, SOAP and IDoc are interface technologies or formats that can appear within a broader design.
 
-> **Status**: Skeleton — under review.  
-> **Scope**: Decision framework for selecting integration styles in SAP landscapes.
+## Compare candidates against the requirement
 
-## What it is
+| Candidate | Consider it when | Evidence and recovery questions |
+|---|---|---|
+| **Request and response** | The caller needs a result before proceeding, and a supported operation exists. | What does the response prove? What happens after a timeout if a write may have committed? |
+| **Asynchronous business document** | The parties can exchange a business document and handle its result later. | Which acknowledgement and application status confirm receipt and business processing? Who corrects and reprocesses failures? |
+| **Business event** | A business occurrence should notify one or more consumers that can react independently. | What does the event mean and contain? How are missed, duplicate or delayed messages handled? |
+| **Scheduled file exchange** | A time-windowed transfer meets the business deadline and both parties can operate the file contract. | How are completeness, duplicate files, late arrivals and partial processing detected and reconciled? |
+| **Data replication** | A consumer needs a maintained data copy for analytics or another supported use. | Are initial load, changes, deletions, lag and restart behavior supported for this source and target? |
+| **Federated access** | A consumer can query a supported remote source within its availability and workload limits. | Which queries are pushed down, who pays the source workload and what happens during source maintenance? |
 
-A decision matrix comparing integration styles across latency, coupling, reliability, monitoring, ownership, SAP fit, and failure modes. Use this to justify protocol and pattern choices during architecture reviews.
+No row implies a universal latency, availability or delivery guarantee. Compare the actual service configuration, data volume, business deadline and measured workload. SAP's [integration styles guidance](https://help.sap.com/docs/SAP_INTEGRATION_SUITE/51ab953548be4459bfe8539ecaeee98d/integration-styles-and-integration-use-case-patterns) distinguishes process, data, analytics and other integration needs rather than reducing every choice to one interface technology.
 
-## Integration style decision matrix
+## Apply the matrix to one decision
 
-| Style | Latency | Coupling | Reliability | Monitoring | Ownership | SAP Fit | Failure Modes |
-|-------|---------|----------|-------------|------------|-----------|---------|---------------|
-| **REST** | Low | Tight (consumer knows endpoint) | Medium (retry needed) | HTTP status, logs | API provider | Excellent (S/4HANA Cloud, CAP) | 503/504 backend unavailable, timeout |
-| **OData** | Low | Tight (schema contract) | Medium (metadata-driven) | Gateway traces, metrics | CDS/RAP owner | Excellent (native S/4HANA) | Metadata mismatch, authorization errors |
-| **SOAP** | Low-Medium | Tight (WSDL contract) | Medium | SOAMANAGER logs | Enterprise Services owner | Legacy (still supported) | WSDL drift, WS-Security expiry |
-| **IDoc/ALE** | Medium-High | Loose (queue-based) | High (status tracking) | WE02/WE05/BD87 | Basis/Integration team | Strong (on-premise, ECC legacy) | Partner profile errors, status 51/02 |
-| **EDI** | High | Loose (file/queue exchange) | High (acknowledgments) | IDoc + TPM status | B2B integration team | Strong (Trading Partner Mgmt) | Standard variant mismatches, separator errors |
-| **Events** | Near-realtime | Very loose (pub/sub) | High (broker durability) | Broker metrics, consumer lag | Event producer domain | Growing (S/4HANA Cloud, BTP) | Silent loss, consumer lag, schema drift |
-| **Batch/File** | High | Very loose | Medium (file integrity) | File size, checksum, schedule | Data engineering team | Universal | File corruption, schedule drift, disk space |
-| **Data Replication** | Near-realtime to batch | Loose (CDC-based) | High (SLT/DI reliability) | Replication latency, row counts | Data platform team | Strong (SLT, Datasphere) | Source schema change breaks replication, lag spikes |
+In this hypothetical case, an order-entry application needs to know whether an order can be accepted before the user continues. A supported request-response operation is a candidate; test its authorization, response time, error semantics and uncertain-write recovery. A later order-changed event can inform fulfillment or analytics, but it does not by itself answer the earlier blocking question.
 
-## When to use which
+A reporting team may also need order history in a data platform. A supported replication path or federated query may fit depending on freshness, source load, historical requirements and availability. The [data federation guide](/atlas/concepts/data-federation/) and [change-data-capture guide](/atlas/concepts/cdc-change-data-capture/) explain those separate decisions. The team should verify the source and target capabilities rather than assume that every connector propagates every change or deletion.
 
-| Scenario | Recommended Style | Rationale |
-|----------|-----------------|-----------|
-| Fiori app reads sales order | OData | Native S/4HANA exposure, metadata-rich, Fiori-optimized |
-| Third-party e-commerce creates order | REST/OData | Standard HTTP, easy client libraries, API Business Hub discoverability |
-| ERP-to-ERP material master sync | IDoc/ALE or Events | Reliable, auditable, handles high volume |
-| B2B supplier invoice | EDI (X12/EDIFACT) | Industry standard, acknowledgment support, TPM mapping |
-| Real-time inventory update to WMS | Events (Business Events) | Decoupled, low latency, multiple consumers |
-| Monthly financial consolidation | Batch/File or Replication | Predictable schedule, high volume, checksum validation |
-| Analytics data warehouse load | Data Replication (CDC) | Incremental, low source impact, Datasphere-native |
+## Check the boundaries, not just the message type
 
-## Related Atlas pages
+- **A technical response is not always the business outcome.** Agree what receipt, validation and final persistence mean for this interface. For IDoc/ALE, SAP documents asynchronous dispatch and status records in the [ALE overview](https://help.sap.com/docs/SUPPORT_CONTENT/home/3361892619.html); confirm the relevant sender and receiver statuses for the scenario.
+- **A retry can repeat a business effect.** If the receiver committed before the response was lost, another create request may duplicate work. Define request identity, reconciliation and a retry owner before automation. See [idempotency](/atlas/concepts/idempotency/) and [retry policies](/atlas/concepts/retry-and-error-handling/).
+- **An event is a notification contract.** SAP describes S/4HANA business events as notifications and documents their payload schemas in its [business-event guide](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/8308e6d301d54584a33cd04a9861bc52/8cbf952e55364254be2da77aa1342aa5.html). Check the actual event and release; do not assume its payload contains a full business object.
+- **A file schedule is part of the contract.** SAP Cloud Integration's [SFTP sender adapter](https://help.sap.com/docs/cloud-integration/sap-cloud-integration/configure-sftp-sender-adapter) can poll on a schedule. The teams still need agreement on file readiness, completeness and recovery.
 
-- [SAP Integration Architecture](/atlas/concepts/sap-integration-architecture/)
-- [REST vs OData vs SOAP vs IDoc vs Events](/atlas/concepts/rest-vs-odata-vs-soap-vs-idoc-vs-events/)
-- [Synchronous vs Asynchronous Integration](/atlas/concepts/synchronous-vs-asynchronous-integration/)
-- [Point-to-Point vs Middleware vs Event Bus](/atlas/concepts/point-to-point-vs-middleware-vs-event-bus/)
-- [SAP Integration Suite](/atlas/sap/sap-integration-suite/)
+## Record the decision
 
-## Source references
+For each interface, write down the business outcome, candidate pattern, source and target, timing and consistency requirement, contract owner, supported product capabilities, monitoring evidence and recovery owner. Note any rejected option and the requirement it could not meet. Revisit the decision when consumer count, data volume, source support or the business deadline changes.
 
-- [SAP Integration Suite documentation](https://help.sap.com/docs/integration-suite)
-- [SAP API Business Hub](https://api.sap.com)
+The [topology comparison](/atlas/concepts/point-to-point-vs-middleware-vs-event-bus/) explains when direct connections, middleware and brokers can be combined. The [integration ownership working draft](/atlas/concepts/integration-ownership-model/) explores how to assign the operational decisions.
 
-## Verification limitations
+For an end-to-end design record, see the [SAP integration architecture guide](/atlas/concepts/sap-integration-architecture/).
 
-- Matrix is directional; actual performance depends on network, payload size, and system load.
-- Content is synthesized from public SAP documentation and architecture practice.
-- No private benchmarking data is included.
+## Scope, sources and review limits
+
+An AI agent reviewed this matrix against the linked SAP documentation on 12 December 2026. The order scenario is hypothetical; no interface, performance benchmark, SAP tenant or business process was tested. Actual product capabilities, timing and reliability depend on the deployment and contract. Batch triage supplied no search-query data.

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Dead Letter Queue"
-description: "A dead-letter or dead-message queue isolates messages that cannot be processed normally so they can be investigated without blocking healthy traffic."
+description: "Compare SAP Event Mesh dead-message queues with Cloud Integration JMS dead-letter handling, including retry limits and safe recovery."
 tags:
   - concept
   - sap-sd
@@ -10,10 +10,17 @@ tags:
   - data-architecture
 permalink: /atlas/concepts/dead-letter-queue/
 parent: Concepts
-robots: noindex, follow
-sitemap: false
-verified: false
-last_reviewed: 2026-09-23
+robots: index,follow
+sitemap: true
+atlas_section: concepts
+level: 2
+status: reviewed
+verified: true
+review_method: agent_source_review
+last_reviewed: 2026-12-13
+last_modified_at: 2026-12-13
+content_updated_at: 2026-12-13
+search_intent: "How do SAP Event Mesh dead message queues differ from Cloud Integration JMS dead-letter handling?"
 related:
   - /atlas/maps/integration-monitoring-reliability-map/
   - /atlas/concepts/idempotency/
@@ -26,12 +33,11 @@ related:
 
 # Dead Letter Queue
 
-> **Status**: Under review.  
 > **Scope**: Dead-letter and dead-message queue patterns for SAP messaging integrations.
 
 A dead-letter queue is a holding area for messages that the normal consumer path cannot process safely. The exact name and trigger vary by broker. The SAP Event Mesh queue documentation cited below uses the term **dead message queue**; other platforms commonly use **dead-letter queue (DLQ)**. Availability and behavior depend on the selected service and configuration.
 
-The important idea is not the label. A failed message should stop cycling through the normal path when further automatic redelivery is unlikely to help, while healthy messages continue to move.
+The important idea is not the label. Isolating a message can stop repeated attempts from consuming capacity, but it does not automatically preserve business ordering or guarantee that other traffic continues. Those effects depend on the queue and consumer design.
 
 ## Retry and dead-letter handling solve different problems
 
@@ -43,7 +49,7 @@ There is no useful universal rule such as “retry three times.” The right pol
 
 ## SAP Event Mesh
 
-In the documented Event Mesh queue configuration, a queue can be configured with a **Max Redelivery Count** and a **Dead Message Queue**. When a message reaches the configured redelivery limit, Event Mesh can move the undelivered message to that dead message queue instead of purging it. A message can also move there when it reaches the queue's maximum time-to-live, if a dead message queue is configured.
+In the documented Event Mesh queue configuration, a queue can be configured with a **Max Redelivery Count** and a **Dead Message Queue**. Unacknowledged messages that reach the configured redelivery limit or queue time-to-live can be moved to the configured dead message queue. SAP documents that a redelivery count of zero has a special meaning: attempts continue until the message reaches the queue's time-to-live. Without a configured dead message queue, expired or exhausted messages can be purged. Verify the settings and available capacity in the actual service before relying on recovery.
 
 This is a broker-level mechanism. It does not repair the message and it does not tell us why processing failed. Operations still need the original message, delivery information, correlation identifiers where available, and the consumer-side error that caused the rejection or missing acknowledgement.
 
@@ -75,6 +81,8 @@ A growing DLQ is a symptom, not a KPI to optimize in isolation. We check what ch
 
 - [Retry and Error Handling](/atlas/concepts/retry-and-error-handling/)
 - [Idempotency](/atlas/concepts/idempotency/)
+- [SAP Integration Error Handling Diagnostics](/atlas/diagnostics/sap-integration-error-handling-diagnostics/)
+- [Event-Driven Architecture Map](/atlas/maps/event-driven-architecture-map/)
 - [Event-Driven Architecture](/atlas/concepts/event-driven-architecture/)
 - [Integration Monitoring and Reliability Map](/atlas/maps/integration-monitoring-reliability-map/)
 

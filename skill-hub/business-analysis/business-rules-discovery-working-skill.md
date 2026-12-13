@@ -280,6 +280,7 @@ status: draft | reviewed | approved
       <li><a href="/skill-hub/business-analysis/process-analysis-working-skill/">Process Analysis Working Skill</a></li>
       <li><a href="/skill-hub/business-analysis/acceptance-criteria-working-skill/">Acceptance Criteria Working Skill</a></li>
       <li><a href="/skill-hub/dama-dmbok/data-governance-working-skill/">Data Governance Working Skill</a></li>
+      <li><a href="/skill-hub/problem-solving-operations/business-rule-ownership-analysis-working-skill/">Business Rule Ownership Analysis</a> — identify who can change a rule and where it is enforced.</li>
     </ul>
   </section>
 

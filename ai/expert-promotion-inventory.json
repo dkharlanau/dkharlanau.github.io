@@ -3,9 +3,9 @@
   "schema_version": "1.0",
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
-    "enabled": 302,
-    "excluded": 152,
-    "deferred": 587
+    "enabled": 313,
+    "excluded": 153,
+    "deferred": 575
   },
   "entries": [
     {
@@ -900,13 +900,13 @@
       "source_file": "atlas/concepts/dead-letter-queue.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/concepts/dead-letter-queue/",
-      "indexable": false,
-      "verified": false,
-      "status": "",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
       "title": "Dead Letter Queue",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "expert_domain": "sap-integration",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/concepts/enterprise-ai-around-sap-decision-framework.md",
@@ -924,13 +924,13 @@
       "source_file": "atlas/concepts/event-catalog.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/concepts/event-catalog/",
-      "indexable": false,
-      "verified": false,
-      "status": "",
-      "title": "Event Catalog",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Event Catalogs for SAP Integrations: Discovery and Ownership",
+      "expert_domain": "sap-integration",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/concepts/event-contracts.md",
@@ -948,13 +948,13 @@
       "source_file": "atlas/concepts/event-driven-architecture.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/concepts/event-driven-architecture/",
-      "indexable": false,
-      "verified": false,
-      "status": "",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
       "title": "Event-Driven Architecture",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "expert_domain": "sap-integration",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/concepts/idempotency.md",
@@ -984,13 +984,13 @@
       "source_file": "atlas/concepts/integration-pattern-decision-matrix.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/concepts/integration-pattern-decision-matrix/",
-      "indexable": false,
-      "verified": false,
-      "status": "",
-      "title": "Integration Pattern Decision Matrix",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "SAP Integration Pattern Decision Matrix",
+      "expert_domain": "sap-integration",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/concepts/knowledge-graph-for-sap-operations.md",
@@ -1020,13 +1020,13 @@
       "source_file": "atlas/concepts/point-to-point-vs-middleware-vs-event-bus.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/concepts/point-to-point-vs-middleware-vs-event-bus/",
-      "indexable": false,
-      "verified": false,
-      "status": "",
-      "title": "Point-to-Point vs Middleware vs Event Bus",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Point-to-Point, Middleware and Event Bus: SAP Integration Choices",
+      "expert_domain": "sap-integration",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/concepts/rest-vs-odata-vs-soap-vs-idoc-vs-events.md",
@@ -1044,13 +1044,13 @@
       "source_file": "atlas/concepts/retry-and-error-handling.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/concepts/retry-and-error-handling/",
-      "indexable": false,
-      "verified": false,
-      "status": "",
-      "title": "Retry and Error Handling",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Retry Policies for SAP Integrations: Limits and Recovery",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },
     {
       "source_file": "atlas/concepts/s3-dbt-analytics-explained.md",
@@ -1116,13 +1116,13 @@
       "source_file": "atlas/concepts/sap-event-driven-architecture.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/concepts/sap-event-driven-architecture/",
-      "indexable": false,
-      "verified": false,
-      "status": "",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
       "title": "SAP Event-Driven Architecture",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "expert_domain": "sap-integration",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/concepts/sap-extension-retain-rebuild-retire-framework.md",
@@ -1152,13 +1152,13 @@
       "source_file": "atlas/concepts/sap-integration-architecture.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/concepts/sap-integration-architecture/",
-      "indexable": false,
-      "verified": false,
-      "status": "",
-      "title": "SAP Integration Architecture",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "SAP Integration Architecture: A Practical Design Framework",
+      "expert_domain": "sap-integration",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/concepts/sap-stock-exists-not-promisable.md",
@@ -2676,37 +2676,37 @@
       "source_file": "atlas/maps/event-driven-architecture-map.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/maps/event-driven-architecture-map/",
-      "indexable": false,
-      "verified": false,
-      "status": "",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
       "title": "Event-Driven Architecture Map",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "expert_domain": "sap-integration",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/maps/integration-architecture-map.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/maps/integration-architecture-map/",
-      "indexable": false,
-      "verified": false,
-      "status": "",
-      "title": "Integration Architecture Map",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "SAP Integration Architecture Map",
+      "expert_domain": "sap-integration",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/maps/integration-monitoring-reliability-map.md",
       "content_type": "atlas",
       "canonical_url": "https://dkharlanau.github.io/atlas/maps/integration-monitoring-reliability-map/",
-      "indexable": false,
-      "verified": false,
-      "status": "",
-      "title": "Integration Monitoring and Reliability Map",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "SAP Integration Monitoring and Reliability Map",
+      "expert_domain": "sap-integration",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "atlas/maps/operations-observability-landscape-map.md",
@@ -11448,13 +11448,13 @@
       "source_file": "skill-hub/problem-solving-operations/business-rule-ownership-analysis-working-skill.md",
       "content_type": "skill-hub",
       "canonical_url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/business-rule-ownership-analysis-working-skill/",
-      "indexable": false,
-      "verified": false,
-      "status": "needs_verification",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
       "title": "Business Rule Ownership Analysis — Working Skill",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "expert_domain": "enterprise-operations",
+      "decision": "enabled",
+      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },
     {
       "source_file": "skill-hub/problem-solving-operations/configuration-drift-analysis-working-skill.md",

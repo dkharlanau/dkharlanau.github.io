@@ -74,6 +74,8 @@ For a failed consumer, identify the event, source and version; check the consume
 
 ## Related guides
 
+- [Event catalogs](/atlas/concepts/event-catalog/) — find contract owners, lifecycle information and discovery limits.
+
 - [SAP Integration Suite](/atlas/sap/sap-integration-suite/) — understand the available integration capabilities.
 - [Synchronous and asynchronous integration](/atlas/concepts/synchronous-vs-asynchronous-integration/) — distinguish a response from an eventual outcome.
 - [Integration error handling diagnostics](/atlas/diagnostics/sap-integration-error-handling-diagnostics/) — collect evidence before a retry.
