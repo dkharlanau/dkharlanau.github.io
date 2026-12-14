@@ -76,6 +76,8 @@ What I find useful about this example is that the error list was accurate at 09:
 
 With that evidence I would retain M1’s history, link the replacement and the correction in the incident, and ask the owner to document the disposition under the local procedure. If M2 belonged to another customer, the case reopens. First establish whether A17 still has an outstanding effect. If it does, agree a recovery that preserves A18 before selecting an eligible message for reprocessing.
 
+[Try the same decision with two systems that disagree](/learn/packs/bp-mdg-replication/#case-4). Keep the timestamps and current value fixed. What would you do if the receiving team owned the field? What if the source owned it? Write down the evidence that would change your decision before opening the worked answer.
+
 ## Which identifier would you keep?
 
 I tried a small test with the [customer interface contract](https://github.com/dkharlanau/interface-as-code/blob/2531b5d370460e76dc1587caf2759e541336dbb0/examples/sap-mdg-to-s4-customer/interface.yaml) in Interface as Code. The contract names the customer as its idempotency key. That looks quite reasonable to me for locating the record to update. Now give the same field a second job. Ask a receiver to discard every key it has already processed.

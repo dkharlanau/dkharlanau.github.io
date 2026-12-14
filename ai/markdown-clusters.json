@@ -41294,7 +41294,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7255,
+        "body_characters": 7574,
         "heading_count": 6,
         "headings": [
           "The house number went back to 14",
@@ -41304,7 +41304,7 @@
           "The cost of waiting for a missing change",
           "Evidence and limitations"
         ],
-        "internal_link_count": 4,
+        "internal_link_count": 5,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
