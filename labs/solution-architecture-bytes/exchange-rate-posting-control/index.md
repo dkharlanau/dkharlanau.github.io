@@ -9,7 +9,7 @@ status: needs_verification
 verified: false
 robots: noindex,follow
 sitemap: false
-last_modified_at: 2026-12-13
+last_modified_at: 2026-12-14
 search_intent: "SAP S/4HANA Cloud Public Edition enforce exchange rate deviation tolerance during posting"
 career_impact: mapped
 career_skills: [lead-decision, integration-cleancore, delivery-testing]
@@ -38,7 +38,7 @@ In discovery I would ask finance, treasury and integration owners:
 - Are parked documents grandfathered when the rule changes? What happens if a rate changes after approval?
 - Which existing interfaces and month-end jobs would stop if the new rule rejected documents?
 
-## Four implementation routes
+## Four implementation routes and trade-offs
 
 **Standard configuration.** Start by inspecting the reported company-code tolerance in the actual release. If a warning and an auditable detective control meet the signed requirement, this is the least invasive route. Test it separately in each posting channel. Do not equate the configured percentage with a mandatory block.
 
@@ -48,7 +48,7 @@ In discovery I would ask finance, treasury and integration owners:
 
 **Change the process.** If manual rates are rarely justified, consider removing unnecessary manual-entry paths through supported authorization or process configuration, supplying approved rates centrally and handling exceptions with existing finance controls. This reduces the decision surface but can be inappropriate for contractual rates or local accounting obligations. Confirm availability of restrictions in each channel; hiding a UI field is not a security boundary.
 
-My decision rule is to choose the smallest route that enforces the approved policy at every authorized commitment point. Prefer native configuration for warning-only requirements, and released local validation for a hard block if its inputs and channel coverage are proven. Add a shared policy service only for a genuine multi-system governance need; reject a design with an uncontrolled direct posting route.
+The central trade-off is between the coverage of the control and the cost of introducing another execution dependency. A local validation offers stronger control at the accounting boundary if every in-scope channel reaches it; a shared policy service reduces duplicated policy management but introduces a network dependency and requires a final local gate. My decision rule is to choose the smallest route that enforces the approved policy at every authorized commitment point. Prefer native configuration for warning-only requirements, and released local validation for a hard block if its inputs and channel coverage are proven. Add a shared policy service only for a genuine multi-system governance need; reject a design with an uncontrolled direct posting route.
 
 ## Ownership and integration contract
 
