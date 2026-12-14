@@ -9,7 +9,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-13
+last_modified_at: 2026-12-14
 last_reviewed: 2026-12-11
 review_method: "Agent review of dated public search-indexed SAP Community question excerpts, SAP primary documentation and original RFP pages; no implementation verification."
 search_intent: "Real enterprise architecture business requirements and SAP implementation solution options"
@@ -264,6 +264,30 @@ Task 74; patterns P01, P07, P12, P15, P17, P18.
 **Decision and first proof:** Group membership is not sufficient proof of authority over a business object. Test two organizations with identically named groups, a multi-organization user, a delegated admin changing membership outside their scope and a revoked entitlement with a previously issued token. Check server-side resource authorization. Validate the [Keycloak release documentation](https://github.com/keycloak/keycloak/blob/main/docs/documentation/release_notes/topics/26_7_0.adoc) against the deployed version rather than assuming the main branch is the installed feature set.
 
 Task 75; patterns P04, P14, P17, P18.
+
+
+## Research cycle — 14 December 2026
+
+<h3 id="br-030">BR-030 · Allocate only batches that meet a customer's freshness promise</h3>
+
+**Source:** [SAP Community, 29 March 2026](https://community.sap.com/t5/enterprise-resource-planning-q-a/batch-determination-enhancement-with-shelf-life-freshness-control-75/qaq-p/14360897), indexed question and follow-ups. Selected domestic channels require 75% remaining shelf life at order entry, configurable by policy; other channels retain FIFO. A BP channel field is proposed but its availability is reported as problematic. Unknown: contractual reference date, binding allocation, final warehouse check and released key availability.
+
+**Options and first proof:** SAP standard percentage characteristic LOBM_RLZ_PROZ and search strategies, delivery-time selection, or released extension/external allocation where a gap is established. Compare batches that qualify today but expire too soon for the promised delivery; test competing orders and manual substitution. [SAP Help: search strategies](https://help.sap.com/docs/SAP_S4HANA_CLOUD/2bba750d1e124e1ea2a039bb1cd9b6c5/16feb753128eb44ce10000000a174cb4.html?locale=en-US&state=PRODUCTION&version=2608.500). [Detailed architecture study](/labs/solution-architecture-bytes/batch-freshness-policy/). Task 76; patterns P01, P09, P14, P17.
+
+<h3 id="br-031">BR-031 · Reuse a new delivery address without creating duplicate ship-to identities</h3>
+
+**Source:** [SAP Community, 6 March 2026](https://community.sap.com/t5/enterprise-resource-planning-q-a/auto-create-ship-to-party-while-creating-the-sales-order/qaq-p/14342999), indexed question. The requester wants sales order entry to detect an existing address or create and assign a new ship-to to the sold-to. Unknown: edition, customer identity rules, recurring versus one-off addresses, tax, credit, partner determination and approval requirements.
+
+**Options and first proof:** Prefer document-specific address for one-off needs where supported; assess [standard multiple-address handling in Public Edition](https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/9494ae375ef74a2a962388b96a086393.html) for several locations of the same legal entity; use governed BP/MDG intake for a genuinely separate partner identity. The documented multiple-address feature has prerequisites and downstream impact: [KBA 3464731](https://userapps.support.sap.com/sap/support/knowledge/en/3464731) reports activation-related billing splits. Test two concurrent orders with slightly different spellings, different legal entities sharing an address, expired addresses and delivery/billing propagation. Do not make address-string equality the identity rule. Task 77; patterns P01, P09, P13, P14.
+
+<h3 id="br-032">BR-032 · Prove custody of physical records through scanning, storage and disposal</h3>
+
+**Source:** [Public procurement notice 390_27, 24 September 2026, lots 2–4](https://www.sell2wales.gov.wales/search/show/search_view.aspx?ID=SEP660858&catID=), directly inspected. A procurement framework covers physical collection and storage, digitization, electronic storage, retrieval and secure destruction, including a higher-security service variant. It does not prescribe the software architecture. Unknown: document volumes, retention schedules, chain-of-custody SLAs, legal holds, evidence format and supplier interfaces; detailed tender pack not accessed.
+
+**Options and first proof:** Existing ECM/records management plus a provider custody register; integrated records platform with physical inventory; or a federated adapter where providers retain custody data. Assign physical container/record and digital representation separate IDs; reconcile manifest, scan quality, retrieval and destruction authorization. Legal hold and dual approval are proposed safeguards, not quoted tender conditions. Test a missing box, duplicated scan, hold arriving before disposal and destruction certificate mismatch. ERP/DMS references alone do not prove physical custody. This extends the [65,000-user ECM study](/labs/solution-architecture-bytes/enterprise-document-management/) without assuming the same buyer or scale. Task 78; patterns P10, P14, P17, P18, P19.
+
+Evidence status: public procurement notice directly read; SAP requests available through search-indexed text, not direct page access. Product references describe candidate standard behavior; no production or tenant verification. All designs are proposals, not reported implementation outcomes.
+
 
 ## Product references for the first checks
 
