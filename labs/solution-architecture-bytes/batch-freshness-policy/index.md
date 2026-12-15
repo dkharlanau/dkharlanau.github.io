@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "SAP batch determination: freshness is a customer promise, not a sort rule"
+title: "SAP batch determination: freshness as a customer promise"
 description: "Design customer-specific minimum remaining shelf life in S/4HANA Cloud, distinguish batch eligibility from FIFO and test the order-to-delivery boundary."
 permalink: /labs/solution-architecture-bytes/batch-freshness-policy/
 author: "Dzmitryi Kharlanau"
@@ -9,7 +9,7 @@ status: needs_verification
 verified: false
 robots: noindex,follow
 sitemap: false
-last_modified_at: 2026-12-14
+last_modified_at: 2026-12-15
 search_intent: "SAP S/4HANA Cloud Public Edition batch determination minimum remaining shelf life percentage by customer"
 career_impact: mapped
 career_skills: [lead-decision, integration-cleancore, delivery-testing]
@@ -18,7 +18,7 @@ hide_global_cta: true
 structured_data:
   type: TechArticle
 ---
-# SAP batch determination: freshness is a customer promise, not a sort rule
+# SAP batch determination: freshness as a customer promise
 
 A warehouse has enough stock for an order, but the stock is not necessarily suitable for that customer. The distinction matters when different customers accept different remaining shelf lives.
 

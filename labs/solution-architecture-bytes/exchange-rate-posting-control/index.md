@@ -9,7 +9,7 @@ status: needs_verification
 verified: false
 robots: noindex,follow
 sitemap: false
-last_modified_at: 2026-12-14
+last_modified_at: 2026-12-15
 search_intent: "SAP S/4HANA Cloud Public Edition enforce exchange rate deviation tolerance during posting"
 career_impact: mapped
 career_skills: [lead-decision, integration-cleancore, delivery-testing]
@@ -38,7 +38,7 @@ In discovery I would ask finance, treasury and integration owners:
 - Are parked documents grandfathered when the rule changes? What happens if a rate changes after approval?
 - Which existing interfaces and month-end jobs would stop if the new rule rejected documents?
 
-## Four implementation routes and trade-offs
+## Implementation options and tradeoffs
 
 **Standard configuration.** Start by inspecting the reported company-code tolerance in the actual release. If a warning and an auditable detective control meet the signed requirement, this is the least invasive route. Test it separately in each posting channel. Do not equate the configured percentage with a mandatory block.
 

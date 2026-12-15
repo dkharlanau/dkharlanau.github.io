@@ -9,7 +9,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-14
+last_modified_at: 2026-12-15
 last_reviewed: 2026-12-11
 review_method: "Agent review of dated public search-indexed SAP Community question excerpts, SAP primary documentation and original RFP pages; no implementation verification."
 search_intent: "Real enterprise architecture business requirements and SAP implementation solution options"
@@ -287,6 +287,35 @@ Task 75; patterns P04, P14, P17, P18.
 **Options and first proof:** Existing ECM/records management plus a provider custody register; integrated records platform with physical inventory; or a federated adapter where providers retain custody data. Assign physical container/record and digital representation separate IDs; reconcile manifest, scan quality, retrieval and destruction authorization. Legal hold and dual approval are proposed safeguards, not quoted tender conditions. Test a missing box, duplicated scan, hold arriving before disposal and destruction certificate mismatch. ERP/DMS references alone do not prove physical custody. This extends the [65,000-user ECM study](/labs/solution-architecture-bytes/enterprise-document-management/) without assuming the same buyer or scale. Task 78; patterns P10, P14, P17, P18, P19.
 
 Evidence status: public procurement notice directly read; SAP requests available through search-indexed text, not direct page access. Product references describe candidate standard behavior; no production or tenant verification. All designs are proposals, not reported implementation outcomes.
+
+
+## Research cycle — 15 December 2026
+
+<h3 id="br-033">BR-033 · Track reusable packaging by dispatch and process its return safely</h3>
+
+**Source:** [SAP Community, 28 August 2026](https://community.sap.com/t5/enterprise-resource-planning-q-a/automatic-returnable-packaging-material-and-its-return-process-tracking-in/qaq-p/14474667), indexed question; direct page unavailable. A Public Edition user reports a need to see issued and outstanding packaging quantities per customer and dispatch reference, and initiate a receipt for the return from that context. A custom screen is requested, but is not a proven necessity. Unknown: custody versus ownership, deposits, interchangeable packaging, return allocation rule, losses, volumes and exact released write interfaces.
+
+**Options and first proof:** Start with standard Returnables Processing (BDW), assess existing stock and document flow, and compare SAP Returnable Packaging Management (RPM) for account and partner reconciliation with a narrow allocation extension or non-SAP pool platform. [SAP Help: standard process scope](https://help.sap.com/docs/SAP_S4HANA_CLOUD/1e9ba004e0504506a135afda960e9495/5d867592753c465aadb81115de672f91.html?locale=en-US&state=PRODUCTION&version=2602.500) and [RPM process overview](https://help.sap.com/docs/SAP%20RETURN%20PACK%20MGMT%20OD/a1d606cd0d5740aaba0b9c17052ee478/21bab4bf602042e5b51b7d4d3e862d03.html) establish candidates, not full dispatch-level fit. Test partial return, one physical receipt covering two dispatches, and replay after a lost response. [Detailed architecture study](/labs/solution-architecture-bytes/returnable-packaging-reconciliation/). Task 79; patterns P01, P07, P09, P14, P17.
+
+<h3 id="br-034">BR-034 · Let independent customer extensions activate at different approval speeds</h3>
+
+**Source:** [SAP Community, 10 October 2018](https://community.sap.com/t5/technology-blog-posts-by-sap/sap-mdg-speed-up-your-customer-maintenance-with-parallel-change-requests-in/ba-p/13370380/page/2), indexed SAP-authored project account, not a new customer request from 2026. It reports that national approval timelines differed, and one multi-organization change request delayed activation until all approvals finished. The account describes scoped parallel change requests as the chosen approach and notes overlapping tax entities. Unknown: target edition, current entity scope, dependency rules, replication granularity and actual throughput.
+
+**Options and first proof:** Compare one change request with parallel workflow branches against separate standard parallel change requests for existing customers. [SAP MDG how-to catalog](https://pages.community.sap.com/topics/master-data-governance/how-to) lists parallel-request and snapshot-difference guidance. An external workflow cannot remove a shared activation constraint by itself. Test two sales areas with disjoint entities, then overlapping tax classification and rejection. Confirm one activation does not overwrite the other's changes and dependent receiving systems can use partial extensions. Separate this from duplicate BP creation (task 19). Task 80; patterns P01, P09, P13, P14, P17.
+
+<h3 id="br-035">BR-035 · Search documents by combinations of classification tags</h3>
+
+**Source:** [Nextcloud server issue 4851](https://github.com/nextcloud/server/issues/4851), opened 13 May 2017; directly inspected, with organizational use cases reported in comments in September and October 2025. Users request intersection, union and exclusion of document tags to support classification across folder structures. Unknown: corpus size, access model, query latency, metadata governance, version and indexing requirements. This is an open-source requirement signal, not a procurement award.
+
+**Options and first proof:** Verify native metadata search in the deployed version, then compare a permission-aware index or dedicated ECM if compound filtering is a hard gap. Evaluate exclusion relative to the user's authorized document universe, not the entire repository; permission changes must invalidate or recheck results, snippets and facets. Test conflicting tags, missing metadata, shared documents and revocation during index lag. For the broader platform decision see the [65,000-user ECM study](/labs/solution-architecture-bytes/enterprise-document-management/). Task 81; patterns P01, P06, P10, P18.
+
+<h3 id="br-036">BR-036 · Preserve per-file work semantics during migration to asset-triggered scheduling</h3>
+
+**Source:** [Apache Airflow issue 55956](https://github.com/apache/airflow/issues/55956), opened 22 September 2025, directly inspected. Migration from queue-driven workflows motivated limiting events consumed in a run. A 31 July 2026 comment describes a backfill producer and a downstream pipeline accepting one file per run. A 9 November 2026 comment reports a fix in 3.4.0; this is a reported release claim, not independently verified. Unknown: deployed version, ordering, retry granularity, event retention, concurrency and per-file SLA.
+
+**Options and first proof:** Verify scheduler support in the target release, consider a mapped task per file if a grouped run is acceptable, or use a durable queue and bounded workers where isolation and replay require it. Do not equate one event, one run and one successful effect. Generate a burst of distinct files and duplicates, interrupt workers after a downstream write, then reconcile each file ID and version. A sleep in the producer is not a delivery guarantee. Task 82; patterns P05, P07, P08, P15, P17.
+
+Evidence checked 15 December 2026: two indexed SAP discussions (direct access unavailable), SAP primary documentation, and two directly inspected public issue threads. These are reported requirements; no customer implementation or product capacity was independently tested. The architecture choices and proposed tests are original design work.
 
 
 ## Product references for the first checks
