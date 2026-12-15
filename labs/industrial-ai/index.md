@@ -71,6 +71,8 @@ Try this on paper with three lists. The traveler records 1 through 10. The bench
 
 [Lab 04 — When a machine sends the same event twice](/labs/industrial-ai/event-replay/) gives you a station log, a lost reply and an order change. Use Python and SQLite to recover the count after a restart, then explain which pieces still need evidence.
 
+[Practice extension — Four inspections, two good boxes](/labs/industrial-ai/order-balance/) follows rework, scrap, material issues and finished-product receipts through one synthetic order. Run the Python reconciliation before trying a display-only SAP exercise. Working lesson, review pending.
+
 The course is designed for an enterprise consultant or developer with little electronics experience. Allow roughly 16–24 weeks of part-time work. Progress depends on the evidence of skills, not the number of pages read.
 
 ## One workshop, many engineering questions
