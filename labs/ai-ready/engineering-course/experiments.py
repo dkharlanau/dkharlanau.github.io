@@ -1,5 +1,6 @@
 """Change one assumption at a time. Standard library, synthetic observations only."""
 import argparse
+import re
 from collections import Counter
 
 from receiving import CASES, POLICY, check_note, run
@@ -14,16 +15,19 @@ def retrieve(query, slots):
         (rule + "b", "dock", True, owner),
         ("Q3", "other", True, "Tray T6 must go to a different line."),
     ]
-    terms = set(query.lower().split())
-    scored = [(len(terms.intersection(text.lower().split())), key, text)
+    def words(value):
+        return set(re.findall("[a-z0-9]+", value.lower()))
+
+    terms = words(query)
+    scored = [(len(terms.intersection(words(text))), key, text)
               for key, area, active, text in items if area == "dock" and active]
     ranked = sorted(scored, key=lambda item: (-item[0], item[1]))
     return [(key, text) for score, key, text in ranked[:slots] if score > 0]
 
 
-def search():
+def search(query="tray T6 count quality"):
     for slots in (1, 2):
-        context = retrieve("tray T6 count quality", slots)
+        context = retrieve(query, slots)
         print("Slots", slots, context)
         print("Both clauses present", {key for key, _ in context} == {"Q2a", "Q2b"})
 
@@ -101,8 +105,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("experiment", choices=[*tasks, "investigate"])
     parser.add_argument("--incident", choices=INCIDENTS, default="A")
+    parser.add_argument("--query", default="tray T6 count quality")
     args = parser.parse_args()
     if args.experiment == "investigate":
         play(args.incident)
+    elif args.experiment == "search":
+        search(args.query)
     else:
         tasks[args.experiment]()

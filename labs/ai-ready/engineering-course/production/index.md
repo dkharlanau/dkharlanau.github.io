@@ -83,6 +83,12 @@ The workflow routes all ten examples as expected. The proposal agrees on **six o
 
 We put both errors into the script on purpose. The result shows whether the check caught them. It tells us nothing about how often a live model would make those errors. To evaluate a real model, save the model and prompt versions, run each case more than once, keep separate unseen examples and ask reviewers to assess the actual usefulness of the message. [A guide to agent evaluations](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) explains why the actions taken also matter.
 
+### Decide which number belongs in the pilot report
+
+I’d put two fractions on the board. **6/8** measures agreement on requests that reached the proposal check. **2/2** measures how many of the deliberately incorrect proposals the check caught. Both are true. They answer different questions.
+
+Now pretend the team removes the check to save time. Mark a cross next to the two affected rows in the output, `hold` and `qa-down`. One has an explicit hold. The other has no current answer. Both would be sent to the planner as if cleared. When someone asks whether the check is worth keeping, show those two handovers. The sample was designed to expose these errors, so don’t use 2/8 to forecast the factory’s incident rate.
+
 ### Challenge the model output yourself
 {: #can-the-finding-survive-a-rejected-model-response}
 
@@ -156,6 +162,19 @@ A **trace** connects the steps of a single run. In the hold case, a support anal
 3. Quality returned a hold for T6. Rule Q2 kept the count at 100.
 4. The proposed template P1 disagreed. The application rejected it and showed the fixed handover.
 
+### Make a trace you can read over the phone
+
+Take a blank sheet. Give this run the reference **H17**. Write one line for each step, keeping the same reference on all four. I’d start with this simplified example.
+
+~~~text
+H17   01   access      plant A   read allowed
+H17   02   receipt     S6        R62 covers T6 × 20
+H17   03   inspection  T6        revision 7, hold
+H17   04   draft       P1        rejected, display Q2
+~~~
+
+Start a second run **H18** when the operator asks again at 08:48. Which values change? S6 and R62 stay. The trace ID changes because this is a new question. The inspection now reads revision 8, released. A matching P1 proposal can pass. Searching only by S6 mixes both conversations. Searching only by H18 hides the earlier hold. I want support to be able to do both searches.
+
 A **metric** summarizes many runs, such as the number of blocked proposals per shift. A trace explains one of them. Retain only the references and permitted fields needed for diagnosis. Agree who can read them and for how long.
 
 <details class="study-review">
@@ -215,9 +234,21 @@ Now change one fact at a time. Quality corrects the reference. Before the planne
   <p>The sensor lab assumes an active receipt. Add an explicit posting state, check it before counting and require a current recheck before the planner acts. An unknown state also needs investigation.</p>
 </details>
 
+### Hand the requirement to another analyst
+
+Return to the [spreadsheet from lesson 3](../foundations/#build-your-first-version-in-a-spreadsheet). Start a new row for motors. Use M4 in A3 and M3 in B3, `released` in C3, 20 in E3 and `active` in F3. Give column F the heading **Receipt state**.
+
+~~~text
+=IF(AND(A3="M4",B3=A3,C3="released",E3=20,F3="active"),80,60)
+~~~
+
+Paste that into D3. You should get **60**. Correct B3 to M4 and you get **80**. Change F3 to `reversed` and you’re back to **60**. Delete F3. You still get 60, but your note to receiving should now ask for the missing status. A blank cell proves no reversal.
+
+My handover would include the sheet and one sentence about its limits. “We assume three other totes are already clear and only one is in dispute.” If two totes can change during the same shift, this formula has to go. Ask for one row per tote and sum the eligible quantities after checking for duplicates.
+
 ### Optional Python challenge · Implement the missing check
 
-In a copy of [receiving.py](../receiving.py), add `active: bool = True` to `Scene`. Add the following row inside `CASES`. This recreates the motor problem using the existing sensor quantities.
+Duplicate the extracted **ai-engineering** folder and open a terminal in the copy. Open [receiving.py](../receiving.py) from that folder in a plain text editor. Find `class Scene:`, the list of fields for one test situation. Put `active: bool = True` directly below `request: str = "read"` with the same four spaces at the start. This adds a yes/no field and keeps existing examples active by default. Find `CASES = (` and paste the next line below it, aligned with the other rows. Keep the trailing comma. Save the file. We’re reproducing the motor problem using the original sensor quantities.
 
 ~~~python
 Scene("reversed", "Receipt was reversed", "INVESTIGATE", active=False),
@@ -227,7 +258,7 @@ Run `python3 receiving.py --test`. You should see `reversed` under both failures
 
 <details class="study-review">
   <summary>Check the repair and its limits</summary>
-  <p>Inside <code>decide()</code>, after checking the receipt and before reading Quality, add the following guard.</p>
+  <p>Find <code>reads.append("quality(T6)")</code> inside <code>decide()</code>. Insert these lines immediately above it. Indent the first with four spaces and the second with eight. Save the file.</p>
   <pre><code>if scene.active is not True:
     return "INVESTIGATE", reads, "Confirm the current posting state."</code></pre>
   <p>Run the test again. Expect eleven cases, no failed routes and twelve reads. Run <code>python3 receiving.py reversed</code>. It should show 100 sensors and one read. Require the real integration to supply the field explicitly. The default is for the old fixtures only.</p>

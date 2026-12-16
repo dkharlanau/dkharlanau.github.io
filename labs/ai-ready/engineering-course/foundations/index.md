@@ -49,6 +49,8 @@ semantic_links:
 
 {% include labs/ai-ready/engineering-edition.html %}
 
+**A word about the paperwork.** Imagine signing for a parcel and then opening it to inspect the contents. The signature settles the delivery question. The inspection settles whether you can use the contents. In this factory the computer keeps those two answers in different places.
+
 At 08:40 six trays of 20 sensors sit on the dock. Five have a confirmed receipt and a quality release. After the operator scans the sixth tray, the screen says **“No reply.”** The assembly line needs 110 sensors at 09:00. What number would you give the planner?
 
 <details class="study-review" id="would-you-send-both-cases-to-the-same-team">
@@ -70,6 +72,18 @@ Imagine a colleague sees only this message.
 A **large language model** (LLM) produces text by repeatedly predicting a small piece of text, called a **token**. A token can be part of a word. At each step several continuations are possible. Training shapes which ones the model considers likely. Generating a response with the trained model is called **inference**.
 
 A **prompt** is the instruction or question you give it. The **context** is the information available for this response, including instructions, prior messages and any records the application supplies. The model cannot see the scanner simply because the operator mentioned it.
+
+### Make a prediction, then give the writer one more fact
+
+Take a fresh sheet of paper, or open a new conversation in an approved AI tool. Use only this fictional message.
+
+> Write a note for the planner. Six trays of 20 arrived. The line needs 110. How many are cleared? If a record is missing, name it.
+
+Underline every number in the answer. You can support **120 arrived** and **110 needed**. Even “100 cleared” would be a lucky guess from this message. Keep the answer, then add one sentence.
+
+> Five trays of 20 have a receipt and inspection release. The sixth has a receipt and an inspection hold.
+
+A defensible reply now reads “100 cleared, ten short. Ask Quality about the sixth tray.” Circle the new evidence that earned each change. You changed the context for this answer. Training would change how the model behaves on later requests by adjusting its internal numbers, called weights.
 
 ### Prove why the missing fact matters
 
@@ -114,6 +128,14 @@ A **receipt** means the receiving system recorded the goods. A **release** means
 
 {% include labs/ai-ready/receiving-flow.html flow="evidence" %}
 
+### Three names for one delivery
+
+Why make the reader remember S6, T6 and R62? Each answers a different question. A **key** is the value you use to find a particular record. A **join** connects records through a value they share. For this exercise we work within one plant.
+
+{% include labs/ai-ready/receiving-flow.html flow="identity" %}
+
+Cover the last box. Somebody hands you a release for **T5**. Both trays contain 20, and the inspection was this morning. Can you use it? Quantity and time look plausible, but the key fails. Put “same tray” into the requirement. Otherwise two teams can implement “check the inspection” in different ways.
+
 ### Set the boundary between rules and language
 
 Use ordinary code to count. It can apply the same condition every time. Use a language model where wording varies, for example to turn “Can we feed the line?” and “Do I have enough cleared parts?” into the same proposed question, or to draft a concise update from verified facts.
@@ -124,7 +146,7 @@ Try switching the model off. The application should still display the count and 
 
 ### A requirement I can actually test
 
-A developer asks, “What should the API return in the quantity field?” I’m tempted to say 100. That would fix today’s example and leave tomorrow’s integration wide open to the same misunderstanding.
+An **API** is the agreement between two programs about what one may ask for and how the other will reply. A developer asks, “What should the API return in the quantity field?” I’m tempted to say 100. That would fix today’s example and leave tomorrow’s integration wide open to the same misunderstanding.
 
 I’d ask for three fields. For the moment **physical** is 120, **cleared** is 100 and **free for this order** is unknown. The client must display “Reservations not checked” for the last field. A zero would mean we had checked and found nothing free. Try replacing the missing value with zero. Which planner might unnecessarily order another 110?
 
@@ -142,6 +164,8 @@ Here is the input I want the application to check.
 ~~~json
 {"scan":"S6","tray":"T6","units":20}
 ~~~
+
+This is **JSON**, a way of writing down named values so another program can read them. Read a pair from left to right. In `"tray": "T6"`, the field name is *tray* and its value is the text *T6*. Quotes matter. The number 20 can be added to another quantity directly. The text "20" would need a conversion that both teams agreed to.
 
 A **schema** describes the required fields and their types. This contract requires two strings and an integer. It rejects extra fields. A business check then compares all three values with the original scan. If the device record is missing, our comparison has to wait.
 
@@ -181,6 +205,17 @@ The first two rows have the same number. A test that checks only the number woul
   <p>Given a scan for 20 and a document for 12, when the planner asks for a count, show 100 and send the discrepancy to receiving. This exercise accepts whole trays only. Counting 112 silently invents a rule for partial receipts.</p>
   <p>Ask whether the business actually permits partial quantities. If it does, agree how to identify and clear the 12 separately before changing the test.</p>
 </details>
+
+### Build your first version in a spreadsheet
+
+I like to put the rule where a planner can change a cell and argue with me. Assume an authorized reader, five cleared trays and one complete, current receipt for 20 more. Open a blank spreadsheet.
+
+1. Put **Receipt tray**, **Inspection tray**, **Decision** and **Cleared** in A1 through D1.
+2. Enter `T6`, `T6` and `hold` in A2 through C2. In D2 enter `=IF(AND(A2="T6",B2=A2,C2="released"),120,100)`. Use your spreadsheet’s local function names and argument separator if required.
+3. Change C2 to `released`. The count rises from 100 to 120. Now change B2 to `T5`. It drops to 100. Clear C2 and try again.
+4. Write down the next person to call in each case. Can you recover their name from D2 alone?
+
+There’s a hole in this little prototype. Try representing a receipt for just 12. There’s nowhere to put that fact. Add **Receipt units** in E1, enter 12 in E2 and add `E2=20` as another condition inside `AND`. Restore T6 in both tray cells and enter `released`. You should get 100 until you change E2 to 20. That missing column is exactly the kind of requirement I want to catch before asking for an interface.
 
 ### When would I train a model for this?
 {: #adaptation}

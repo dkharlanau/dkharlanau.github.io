@@ -1,0 +1,16 @@
+{% assign hold = site.data.labs.receiving_drill.scenes | where: "case", "hold" | first %}
+<div class="ae-search" hidden>
+  <label><strong>Search the dock procedure</strong>
+    <input type="text" value="tray T6 count quality" maxlength="100" autocomplete="off" spellcheck="false">
+  </label>
+  <label>Passages the writer can see
+    <select><option value="1">One</option><option value="2">Two</option></select>
+  </label>
+  <p>Only current dock rules enter the search. Each distinct matching word earns one point. The lower ID wins a tie.</p>
+  <ol>
+    <li><strong>Q2a</strong> <span>{{ hold.limit | escape }}</span><small></small></li>
+    <li><strong>Q2b</strong> <span>{{ hold.owner | escape }}</span><small></small></li>
+  </ol>
+  <div role="status" aria-atomic="true"></div>
+  <button type="button">Restore the original search</button>
+</div>

@@ -63,6 +63,15 @@ At 08:48 the screen shows 120 parts cleared for use. Two minutes later, the line
 </div>
 
 <div class="ae-reading" markdown="1">
+## Your first ten minutes
+{: #first-run}
+
+Open a blank page and draw three columns. Call them **what I saw**, **what I can conclude** and **what I still need**. At 08:48 I’d write “T6 released, revision 8” in the first column, “120 cleared” in the second and “reservations for other orders” in the third. Now switch the [clock](#shift) to 08:50. Which entries would you cross out?
+
+Keep that page. In [chapter 1](./foundations/) you’ll turn it into a rule. In [chapter 2](./connected-systems/#search-desk) you’ll build the evidence for a reply. In [chapter 3](./reliable-systems/#checkpoint) you’ll discover why yesterday’s perfectly good answer can be wrong today. In [chapter 4](./production/#lesson-12) you’ll have to defend your rule on another line.
+
+For a first pass, follow the numbered questions and try each chapter’s cases. You can leave the technology links and commands for the second pass. All the numbers you need are on the page. The [worksheet](/assets/downloads/ai-engineering-worksheet.txt) gives you space to record your decisions.
+
 ## Why I start with a warehouse
 {: #how-to-learn}
 
@@ -124,11 +133,21 @@ Use the [workshop sheet](/assets/downloads/ai-engineering-worksheet.txt) to reco
 
 <a download href="/assets/downloads/ai-engineering-receiving.zip">Download the receiving lab (ZIP)</a>. Extract it and open a terminal in the **ai-engineering** folder. Use Python 3.10 or later. On Windows you can substitute `py` for `python3`. There are no additional packages, accounts or network calls.
 
+### Your first run from the download
+
+Find **receiving.py** in the extracted folder next to **README.txt**. On a Mac, open Terminal, type `cd` followed by a space, drag that folder into the window and press Return. In Windows File Explorer, open that folder, type `powershell` in the address bar and press Enter. Run `python3 --version` on a Mac or `py --version` on Windows.
+
+Run the lines below **one at a time**. The first asks the program to replay an inspection hold. The second changes only the inspection outcome. The third produces a longer report you’ll use a section at a time.
+
 ~~~bash
 python3 receiving.py hold
 python3 receiving.py clear
 python3 shift.py
 ~~~
+
+If the first line says it can’t open the file, type `ls`. You should see **receiving.py** in the list. If you see just a folder called **ai-engineering**, type `cd ai-engineering` first. If there’s no Python command or the version is older than 3.10, continue with the [browser exercise](./foundations/#practice).
+
+**Read the first answer from the bottom up.** Find `owner` to see who acts next. Find `eligible` for the number you can defend. Look at `observations` for the evidence. The square brackets contain a list in the order the program read it. The words `WAIT_QA` mean “wait for Quality”. No one has actually been contacted.
 
 Compare the first two reports. The receipt stays R62. Changing only the quality result moves the count from 100 to 120. Find the line in [the decision function](./receiving.py) that makes this happen. The third command runs the four experiments in [shift.py](./shift.py). Compare the last number in each row of the review.
 
@@ -145,7 +164,9 @@ Expect ten decisions, no failed routes and eleven simulated reads in the first r
 ## What changed
 {: #updates}
 
-**16 December 2026** · I rebuilt the course around a problem on the receiving dock. The four chapters now share one design problem, ten browser cases and a second assembly line for the final review. The new shift replay lets you compare three Quality decisions. The project review shows how a stock figure can be counted twice. The technology guide connects each lesson to a test. The model outputs and ranked lists are examples. The code merges rankings, saves and reloads a checkpoint in SQLite and compares the routes.
+**16 December 2026** · The beginner walkthrough adds a record map, an editable search experiment and a timeline of the operator’s screen. You can now test your own search terms in the downloaded lab with `--query`.
+
+I rebuilt the course around a problem on the receiving dock. The four chapters now share one design problem, ten browser cases and a second assembly line for the final review. The new shift replay lets you compare three Quality decisions. The project review shows how a stock figure can be counted twice. The technology guide connects each lesson to a test. The model outputs and ranked lists are examples. The code merges rankings, saves and reloads a checkpoint in SQLite and compares the routes.
 
 **12 December 2026** · The [earlier syllabus and exercises](https://github.com/dkharlanau/dkharlanau.github.io/tree/56db4f916dddc6d6e849802e22a9753921e95a04/labs/ai-ready/engineering-course) brought together the first offline pack. I’ve kept those separate [protocol experiments](/assets/downloads/ai-engineering-offline.zip) for readers who want to examine streaming, cancellations and evaluation in detail. They use a different example.
 

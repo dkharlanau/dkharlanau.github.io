@@ -23,11 +23,13 @@ def test_receiving_workshops():
         text = (COURSE / chapter / "index.md").read_text()
         assert text.count("receiving-drill.html") == 1
         cases.extend(re.search(r'receiving-drill.html cases="([^"]+)"', text)[1].split(","))
-        flow = re.search(r'receiving-flow.html flow="([^"]+)"', text)[1]
-        used_flows.append(flow)
-        nodes = flows[flow]["nodes"]
-        assert len({node["id"] for node in nodes}) == len(nodes) >= 2
-        assert all(node["owner"] and node["label"] and node["subtitle"] for node in nodes)
+        diagrams = re.findall(r'receiving-flow.html flow="([^"]+)"', text)
+        assert diagrams
+        for flow in diagrams:
+            used_flows.append(flow)
+            nodes = flows[flow]["nodes"]
+            assert len({node["id"] for node in nodes}) == len(nodes) >= 2
+            assert all(node["owner"] and node["label"] and node["subtitle"] for node in nodes)
         anchors.extend(re.findall(r"{: #lesson-(\d+)}", text))
     assert anchors == [f"{i:02d}" for i in range(1, 13)]
     assert sorted(used_flows) == sorted(flows)
@@ -53,6 +55,10 @@ def test_receiving_pack_and_capstone(tmp_path):
     for row in scenes:
         assert json.loads(run("receiving.py", row["case"])) == row
     assert "Both clauses present False" in run("experiments.py", "search")
+    for query, ids in [("quality", ["Q2b"]), ("count.", ["Q2a"]), ("quarantine", []),
+                       ("Quality quality, COUNT", ["Q2a", "Q2b"])]:
+        output = run("experiments.py", "search", "--query", query)
+        assert re.findall("Q2[ab]", output.split("Slots 2")[1]) == ids
     assert "CONFLICT S6" in run("experiments.py", "replay")
     assert "'FALLBACK': 2" in run("experiments.py", "compare")
 

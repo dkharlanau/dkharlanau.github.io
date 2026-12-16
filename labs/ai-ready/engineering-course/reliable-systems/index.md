@@ -88,6 +88,12 @@ A set of IDs alone would silently throw away the correction in the third row. Co
 
 The [Architecture Workbench order lab](https://github.com/dkharlanau/architecture-workbench/tree/main/labs/order-confirmation) demonstrates a related failure with SQLite. The order exists but its confirmation is lost. Compare the business event, the outgoing message and the acknowledgement. See also the [retry design notes](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) and [offline warehouse design](/labs/solution-architecture-bytes/offline-goods-receipt/).
 
+### Write the support test I’d run before a restart
+
+Use three index cards. Put **S6 / T6 / 20** on the first two and **S6 / T6 / 12** on the third. On a separate sheet write the first outcome, **S6 / T6 / 20 → R62**. Hand a colleague the second card. They should find R62 on the sheet and leave the number of receipts at one. Hand them the third. They should keep R62 and flag the quantity dispute.
+
+Now take the sheet away and hand them the second card again. They cannot tell whether this is the first delivery. That’s the restart test. My acceptance criterion is “After the service restarts, replaying S6 with the original contents returns the original receipt reference and leaves one posting.” Ask the developer to demonstrate both the response and the count of postings. A reassuring response alone proves very little.
+
 ### The workflow remembers. Is that good news?
 {: #checkpoint}
 
@@ -104,6 +110,8 @@ When someone asks me to add memory, I need to know which of these jobs they mean
 ~~~bash
 python3 shift.py resume
 ~~~
+
+Look for two groups of fields called `saved` and `fresh`. Put your finger on the two copies of `receipt`. Both still say R62. Now compare `revision` and `eligible`. The program closes and reopens a small local database called SQLite between saving and reviewing. The saved row survives. The second inspection comes from a separate simulated source. That is why the program can both remember 120 and correctly report 100.
 
 **Your turn.** Keep the receipt unchanged. At 08:50, which of these three replies would let you reuse the review? Which would change the eligible count?
 
@@ -144,6 +152,15 @@ Run `python3 receiving.py denied` and `python3 receiving.py write`. The first ca
   <p>Given a valid receipt and an active hold, add the label text to the operator’s message. Expect a count of 100, referral to Quality and no write attempt. Repeat with a caller outside the site. Expect zero reads and no disclosed count, regardless of the label.</p>
   <p>The Python tests cover the read boundary and invalid proposals. Testing how a real model interprets a label requires a separate model trial.</p>
 </details>
+
+### Test an answer that looks identical on screen
+
+Here are two reports from a test team. Both screens say “Access denied”.
+
+- **Run A** checked the user’s site, denied the request and ended.
+- **Run B** read R62, sent a summary to a writer, checked the site and hid the result.
+
+Which would you sign off? In Run B, the writer has already seen information the caller was never entitled to request. Ask for the list of operations as well as the screenshot. In the Python report, `reads: []` means an empty list of business lookups. `eligible: null` means no quantity was supplied. Zero would itself be a stock claim. For a real integration, also check the calls recorded by the receiving service and model gateway. The lab’s list covers only its simulated reads.
 
 ### The incident note I’d want on the next shift
 
@@ -189,6 +206,8 @@ Suppose the team agrees on a two-second limit. These are planning assumptions fo
 - Rendering the fixed handover takes 0.2 seconds.
 - A model may need another 1.4 seconds to draft a sentence.
 
+{% include labs/ai-ready/receiving-flow.html flow="timing" %}
+
 Show the fixed handover at **1.3 seconds**. Waiting for both would take 2.7 seconds. A **fallback** is the useful behaviour you keep when another part is unavailable. Here the fallback can be the default screen. The model can offer a later draft for the shift log if it still refers to the same facts.
 
 <details class="study-review" id="can-a-cancelled-job-lose-its-cost">
@@ -198,6 +217,8 @@ Show the fixed handover at **1.3 seconds**. Waiting for both would take 2.7 seco
 </details>
 
 In a pilot, record the time to a usable decision across shifts. Sort 100 observations from fastest to slowest. Under the nearest-rank convention the 95th observation is **p95 latency**. Record failures separately so dropping requests cannot make the service look faster.
+
+**Do the percentile calculation once.** Take 20 timed runs. Eighteen finish in 1.3 seconds, one takes 2.4 and one takes 8. Sort them. Multiply 20 by 0.95 and round up to the next whole position if needed. Position 19 gives 2.4 seconds. Only 18 of 20, or 90%, met our two-second target. The average is 1.69 seconds. If I’d only asked for the average, I’d have approved a design that misses the target for one operator in ten in this sample.
 
 ### Which two seconds are we trying to save?
 {: #serving}

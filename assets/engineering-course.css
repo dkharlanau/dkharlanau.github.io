@@ -116,3 +116,27 @@
   #content .ae-contents, .ae-replay fieldset { display: none; }
   #content .ae-reader, #content .ae-opening { display: block; }
 }
+#content .ae-search {
+  margin-block: var(--space-5);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+.ae-search label, .ae-search small { display: block; }
+.ae-search :is(input,select,button) {
+  display: block;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  min-height: 44px;
+  max-width: 100%;
+  border: 1px solid var(--color-text-muted);
+  border-radius: var(--radius-md);
+  margin: .35rem 0 1rem;
+  padding: .5rem .75rem;
+}
+.ae-search input { width: 100%; }
+.ae-search small { color: var(--color-accent-hover); font-weight: 600; }
+.ae-search [role=status] { border-left: 3px solid var(--color-accent); padding-left: 1rem; }
+.ae-search button { cursor: pointer; margin: 1rem 0 0; }

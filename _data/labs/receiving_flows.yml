@@ -31,3 +31,26 @@ pilot:
     - {id: rules, label: "Verified decision", owner: "Rule code", subtitle: "Compute count and owner. Build a usable handover before requesting any generated text."}
     - {id: model, label: "Optional wording", owner: "Language model", subtitle: "Propose a template from the approved choices. A timeout or disagreement leaves the fixed handover in place."}
     - {id: signoff, label: "Allocation review", owner: "Planner", subtitle: "Check live demand and reservations before committing anything. Keep the decision separate from the draft."}
+identity:
+  title: "How I join three records without trusting the screen text"
+  kind: data-flow
+  nodes:
+    - {id: scan, label: "Start with S6", owner: "Scan log", subtitle: "S6 names the operation. Read its tray T6 and quantity 20. Keep both for comparison."}
+    - {id: receipt, label: "Find S6 on R62", owner: "Receipt register", subtitle: "S6 links the two records. R62 names the resulting document. Check T6 and 20 again."}
+    - {id: quality, label: "Look up T6", owner: "Inspection register", subtitle: "Use the tray ID within this plant. At 08:45 the latest decision is revision 7, hold. R62 stays valid."}
+retrieval:
+  title: "Trace a single sentence back to its evidence"
+  kind: data-flow
+  nodes:
+    - {id: filter, label: "Filter", owner: "Application", subtitle: "Remove the retired Q1 and the other site's Q3. A perfect word match cannot bring them back."}
+    - {id: score, label: "Rank", owner: "Search", subtitle: "Give the two allowed passages a score. Keep passages with at least one match."}
+    - {id: select, label: "Select", owner: "Application", subtitle: "Copy as many passages as fit into the prompt. Record the IDs that actually went in."}
+    - {id: write, label: "Draft", owner: "You or a model", subtitle: "Read only the selected text. Underline the words supporting each instruction in your handover."}
+timing:
+  title: "What can the operator see as the clock runs?"
+  kind: process
+  nodes:
+    - {id: receipt, label: "0.6 s", owner: "Receipt found", subtitle: "The document matches. Clearance is still unknown."}
+    - {id: inspection, label: "1.1 s", owner: "Quality replied", subtitle: "T6 is on hold. The count is now known."}
+    - {id: screen, label: "1.3 s", owner: "First usable screen", subtitle: "100 cleared. Ask Quality. We have 0.7 seconds left before the agreed limit."}
+    - {id: draft, label: "2.7 s", owner: "Draft arrives", subtitle: "Too late for the first screen. Keep the verified result. Recheck the revision before using the draft elsewhere."}

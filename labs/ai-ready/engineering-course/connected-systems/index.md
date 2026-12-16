@@ -59,18 +59,26 @@ There are two kinds of evidence here. The receiving system can tell us whether i
 
 **Retrieval** means looking up information for the task at hand. In **retrieval-augmented generation** (RAG), the application puts retrieved material into the model's context to help it draft a response. This gives the model something specific to work from. The application still needs to check that the source applies and the answer follows it.
 
+### From a question to a grounded answer
+
+I find it easier to understand RAG by playing the writer. Your colleague has a binder of procedures. You get a slip of paper with two extracts from it. You can write a beautiful reply and still miss a vital instruction if your colleague picked the wrong pages.
+
+{% include labs/ai-ready/receiving-flow.html flow="retrieval" %}
+
+For this run, the stock check already established the hold. Your job is narrower. **What do we do with those 20, and who can change the decision?** Search the procedure for the instructions. A procedure by itself cannot tell you the current status of a particular tray.
+
 ### Find the missing instruction
 {: #where-did-the-second-clause-disappear}
 
-Imagine these search results for a tray awaiting clearance. The team has split the procedure into small passages, often called **chunks**.
+Start with the catalogue before filtering. Q1 is shown so we can test whether the filter removes it. The team has split the procedure into small passages, often called **chunks**.
 
-<div class="table-scroll study-table study-table--compact" tabindex="0" role="region" aria-label="Three passages returned by a policy search">
+<div class="table-scroll study-table study-table--compact" tabindex="0" role="region" aria-label="Three dock passages before the version check">
   <table class="study-table__table">
     <thead><tr><th scope="col">Passage</th><th scope="col">Status</th><th scope="col">Instruction</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Q1</th><td>Retired</td><td>Count the tray on receipt.</td></tr>
-      <tr><th scope="row">Q2a</th><td>Current</td><td>Keep the tray out of the count.</td></tr>
-      <tr><th scope="row">Q2b</th><td>Current</td><td>Quality must confirm release for this tray.</td></tr>
+      <tr><th scope="row">Q1</th><td>Retired</td><td>Count the tray once a receipt exists.</td></tr>
+      <tr><th scope="row">Q2a</th><td>Current</td><td>Keep T6 out of the count.</td></tr>
+      <tr><th scope="row">Q2b</th><td>Current</td><td>Quality must confirm release for T6.</td></tr>
     </tbody>
   </table>
 </div>
@@ -83,9 +91,25 @@ Suppose the model has room for just one passage. This constraint forces a choice
   <p>In this small system, the application already knows the rule ID. Fetch both approved clauses together. Use a search experiment when the question is open-ended or the catalogue is too large to map by hand.</p>
 </details>
 
-**Try it.** Run `python3 experiments.py search` in the [offline lab](../#start-today). With one slot you get a relevant hit and half the required evidence. Two slots recover both clauses. In [experiments.py](../experiments.py), replace the query with `quality`. Only Q2b matches. Even ten slots would still miss the counting rule.
+### Run the search yourself
+{: #search-desk}
+
+The lab uses the actual wording of our two approved extracts. Start with `tray T6 count quality`. Predict the winner before looking at the scores. Change one setting at a time.
+
+{% include labs/ai-ready/receiving-search.html %}
+
+1. **Keep one slot.** Q2a says “Keep T6 out of the count.” It matches *T6* and *count*. Q2b says “Quality must confirm release for T6.” It matches *Quality* and *T6*. The tie goes to Q2a. Neither sentence contains *tray*.
+2. **Allow two slots.** Now you can write “Exclude T6 until Quality confirms its release.” Point to the source for each half of your sentence.
+3. **Replace the search with** `quality`. The counting instruction disappears even with two slots. This time the problem arose before the writer’s space limit.
+4. **Try** `quarantine`. A human might hear a synonym for “hold”. Our word matcher returns nothing. Keep this query as a test for a future search engine.
+
+In the [downloaded lab](../#start-today), run `python3 experiments.py search --query "quality"`. Then try `--query "count quality"`. Each command prints the one-slot and two-slot results. The browser and Python both ignore punctuation in this English example. You supply the final sentence, so you can test retrieval without a model.
+
+**Now build the prompt.** Start a fresh page. Copy just the passages marked *Included* under the question “What happens to T6 and who must act?” Add “Use only these extracts. Say which part you cannot answer. Cite the passage ID after each claim.” Answer it yourself or pass it to an approved model. If both passages reached the writer and the owner is still missing, you’ve isolated a writing failure.
 
 The lab matches words. A **vector** is an ordered list of numbers. A text **embedding** represents a piece of text as numbers so a search engine can compare meaning, for example “quarantine” and “on hold”. Similarity alone cannot establish which policy is current. Filter by access, site and version first. See [how RAG works](https://aws.amazon.com/what-is/retrieval-augmented-generation/) and [data and retrieval](/labs/ai-ready/data-rag/).
+
+**Draw a tiny vector.** Give a sheet of paper three columns called *T6*, *count* and *quality*. Write 1 for a word that occurs and 0 for a word that doesn’t. Q2a becomes `[1, 1, 0]` and Q2b becomes `[1, 0, 1]`. The query *quality* becomes `[0, 0, 1]`. Multiply corresponding entries and add them. You get 0 for Q2a and 1 for Q2b. That sum is a **dot product**. Here it counts shared words. A learned embedding uses features learned from examples, so its columns usually have no simple labels. Test whether it finds the right clause for *quarantine* before buying the extra complexity.
 
 ### Why I want to see the third search result
 {: #hybrid}
@@ -158,6 +182,22 @@ Ask the developer to point to the field that says “released”. There isn’t 
 
 Treat 08:42 as local shift time in this example. For a real interface include the date, time zone, site and unit of measure in the contract. Otherwise two warehouses can send the same perfectly valid fields and mean different things.
 
+### Finish the second half of the interface
+
+Fold the page just below the receipt response. Write the next request on paper. Which value should travel to the inspection register? Here’s my proposed contract for a reader already authorized for plant A.
+
+~~~json
+{"operation":"get_quality","tray_id":"T6"}
+~~~
+
+~~~json
+{"tray_id":"T6","decision":"hold","revision":7,"observed_at":"08:45"}
+~~~
+
+I read that last field as “when we checked”. A **revision** is the source’s version of the decision. Two reads at different times can return revision 7. A new revision means we must review the saved answer again. Change only the returned tray to T5. The application should reject the mismatch even if the service says the request succeeded. Record that as a test for the integration team.
+
+In the lab, `receipt(S6)` and `quality(T6)` are shorthand for these two reads. Python supplies the results from examples in memory. To replace them with real services, ask the owners for one sample reply each, agree on the shared identifiers and replay the mismatch before trying a model.
+
 ### What exactly are we giving the assistant?
 {: #skill}
 
@@ -225,7 +265,11 @@ python3 experiments.py investigate --incident B
 
 Try `device` then `ledger` on both. Why does B finish `UNRESOLVED`? A ledger search with no rows tells you nothing about a local queue. Try `device` then `queue` on B. Try repeating a tool or requesting `post`. The harness blocks both.
 
-**Optional model trial.** Give a model the fictional question, tool descriptions and two-read limit. Ask for one tool name at a time. Manually enter its choice and give it only the returned observation. Keep the answers above out of the prompt. Record which tool it chose after the first result and whether it stopped with enough evidence.
+**Try a model in the loop.** Start incident B in the terminal. In a fresh conversation with an approved model, paste this fictional task.
+
+> Investigate why scan S6 has no confirmation. You may request two different reads. “device” shows send history, “ledger” checks receiving, and “queue” looks for waiting messages. Reply with one tool name only. I will supply observations. When you have enough evidence or reach two reads, say “stop” and give one supported finding and one remaining uncertainty.
+
+Enter the first tool name at the terminal prompt. Copy only the observation back to the model. Repeat once. If it asks for an unavailable tool, record that request and stop. Compare its finding with the program’s outcome. You just performed the application’s job of passing a request out and returning the result. The model never had access to your machine.
 
 A two-branch rule can also solve both examples. If it performs as well as the model, keep the rule. The experiment shows what a planner does and how to test one. It gives no evidence yet that a model is the cheaper or more reliable planner.
 
