@@ -31524,7 +31524,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 24842,
+        "body_characters": 26138,
         "heading_count": 16,
         "headings": [
           "4. A document can answer the wrong question",
@@ -31534,6 +31534,7 @@
           "Why I want to see the third search result",
           "5. Define the smallest useful tool",
           "Write a tool contract",
+          "What happens when the tool list changes?",
           "Read the call as a conversation",
           "Finish the second half of the interface",
           "What fits on the next screen?",
@@ -31541,8 +31542,7 @@
           "6. Who chooses the next step?",
           "Harness engineering at the receiving desk",
           "Try to make the assistant take one step too many",
-          "Play the part of the agent",
-          "What work is there for a second agent?"
+          "Play the part of the agent"
         ],
         "internal_link_count": 7,
         "decision": "ready",
@@ -31636,7 +31636,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 16161,
+        "body_characters": 16903,
         "heading_count": 16,
         "headings": [
           "Your first ten minutes",
@@ -31651,10 +31651,10 @@
           "Your first run from the download",
           "Check your copy",
           "Course update history",
+          "Which tools survive a session update?",
           "Did the job run twice?",
           "Does the green sticker belong to T6?",
-          "Can a correct quantity hide an expired approval?",
-          "Where did the second instruction go?"
+          "Can a correct quantity hide an expired approval?"
         ],
         "internal_link_count": 9,
         "decision": "ready",
