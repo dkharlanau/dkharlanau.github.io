@@ -64,7 +64,7 @@ This is where industrial design becomes interesting to me: the shape is not a wr
 
 In this lesson, we will learn to look at objects as a designer would, before opening a CAD tool or buying a sensor. The result will be a small design brief, three sketches and a decision about which physical form to test next.
 
-## Read a product in three layers
+## Read a product in context: three layers
 
 Pick a mouse, a remote control or a lamp from your desk. Look at it from your usual working position, then pick it up.
 
@@ -92,7 +92,7 @@ The Open University's introductory design material covers composition, including
 
 Dieter Rams's work, discussed by Vitsœ, is a useful reminder that clarity and restraint are connected to usefulness. My interpretation is not to copy a product's appearance, but to ask whether each detail earns its place.
 
-## One need, three different objects
+## One need, three forms and their constraints
 
 Consider Bloom, our proposed screenless desk companion. The initial design hypothesis is that a quiet visual cue could help a person notice a sustained change in their seated position without adding another screen. It is not a medical posture assessment.
 
@@ -111,7 +111,7 @@ None is automatically better. Suppose a user moves their keyboard or adds a seco
 
 The Design Council's Double Diamond separates investigation of the problem from exploration of solutions. Here, the cardboard models are a way to avoid committing to one form before understanding the desk environment.
 
-## Studio exercise: change the shape, keep the function
+## Studio exercise: five steps from sketch to model
 
 You need paper, a pencil, a ruler, card or scrap packaging and tape. No electronics or 3D printer are needed.
 
