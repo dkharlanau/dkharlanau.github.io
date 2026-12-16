@@ -28,6 +28,7 @@ related:
   - /labs/
   - /labs/industrial-ai/
   - /labs/ai-ready/evals-reliability/
+  - /labs/from-electronics-to-product/design-foundations/
 source_links:
   - title: "Google AI Edge — Pose Landmarker"
     url: https://developers.google.com/edge/mediapipe/solutions/vision/pose_landmarker
@@ -48,6 +49,9 @@ semantic_links:
   - type: "related_topic"
     title: "AI Ready — Evals and Reliability"
     url: "/labs/ai-ready/evals-reliability/"
+  - type: "related_topic"
+    title: "Design fundamentals: learning to see a physical product"
+    url: "/labs/from-electronics-to-product/design-foundations/"
 # ai-discovery-managed:end
 ---
 # From Electronics to Product
@@ -57,6 +61,27 @@ semantic_links:
 A blinking LED is a good first electronics experiment. But when does a circuit become a product? I want to explore the decisions between those two points: what a sensor can actually tell us, how a physical object should respond, and whether someone would want to keep using it after the novelty wears off.
 
 As an enterprise architect learning electronics, I find the physical constraints particularly interesting. A misleading sensor reading, a noisy motor, a badly placed camera or an enclosure that cannot be repaired can undermine an otherwise good software design. This lab is a place to study those constraints through small, practical builds.
+
+## Physical Product Design course
+
+I want to turn this lab into a progressive studio course, not a collection of unrelated electronics tutorials. We will study physical products from first principles and apply each idea to the same small project. Start with pencil, paper and cardboard; introduce electronics, CAD and fabrication when they answer a concrete question.
+
+**[Start Lesson 1 — Design fundamentals: learning to see a physical product](/labs/from-electronics-to-product/design-foundations/)**
+
+The course roadmap below shows the release order. Only lessons with a link are available; the other topics are planned, not completed lessons. Each lesson will combine an explanation, a visual example, a home exercise and a tangible result for a design notebook.
+
+1. **[Design Fundamentals](/labs/from-electronics-to-product/design-foundations/)** — analyze form, function, proportion and visual hierarchy; compare three cardboard silhouettes.
+2. **Design Thinking & TRIZ** — observe a problem, define a requirement, resolve contradictions and explore alternatives; produce a design brief.
+3. **Industrial Design** — shape a device around its environment and components; produce an annotated concept sketch.
+4. **Human Factors** — study reach, visibility, comfort, privacy and understandable controls; run a simple usability walkthrough.
+5. **CMF Design** — compare color, materials and finishes; create physical surface samples and a material decision.
+6. **Physical Interaction** — communicate through light, sound, touch or motion without depending on a screen; test a cue with a manual prototype.
+7. **Kinetic Design** — reason about pivots, linkages, leverage, friction and safe motion; build a cardboard mechanism.
+8. **Parametric Design** — learn CAD dimensions, constraints, component clearances and iteration; model a small enclosure.
+9. **Product Engineering** — connect electronics, firmware and sensing to the physical interface; build a minimal functional prototype and test its failures.
+10. **Manufacturing** — evaluate 3D printing, assembly, tolerances, maintenance, cost and repeatability; document a manufacturable revision and its tests.
+
+The final goal is a functional prototype supported by a design record. No professional certification or completed hardware is claimed. For additional foundation study, the [Open University Design course](https://www.open.edu/openlearn/science-maths-technology/design-innovation/design/content-section-0) offers free learning and a statement of participation; the [MIT Product Design and Development course](https://ocw.mit.edu/courses/15-783j-product-design-and-development-spring-2006/) is freely accessible without a certificate.
 
 ## The first project: Bloom
 
@@ -91,9 +116,9 @@ The design alternatives test a different question from the sensor: what should t
 
 Balance is my first mechanical candidate: it needs only one pivot and a lightweight moving part. Iris is attractive, but more blades introduce alignment and friction problems. A fixed light strip remains the baseline; moving parts have to demonstrate a benefit rather than simply look interesting.
 
-## Learning path
+## Engineering build sequence
 
-This is a proposed programme, not a completed set of tested lessons. Each stage ends with evidence that determines whether to continue.
+The build sequence complements the design course with electronics and firmware practice. It is a proposed programme, not a completed set of tested lessons. Each stage ends with evidence that determines whether to continue.
 
 1. **From a problem to a requirement.** Define the user, situation, useful action and a success criterion. Reject features that do not change the outcome.
 2. **Electronics from first principles.** Understand voltage, current, resistance, power, GPIO, buttons and low-voltage circuits. Build and measure a small light circuit before connecting more components.

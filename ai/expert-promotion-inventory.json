@@ -4,7 +4,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
     "enabled": 307,
-    "excluded": 191,
+    "excluded": 192,
     "deferred": 575
   },
   "entries": [
@@ -9101,6 +9101,18 @@
       "status": "reviewed",
       "title": "From Electronics to Product",
       "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/from-electronics-to-product/design-foundations/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/design-foundations/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Design fundamentals: learning to see a physical product",
+      "expert_domain": "sap-ams",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },

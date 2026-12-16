@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 498,
+  "count": 499,
   "collections": [
     "_blog",
     "_glossary",
@@ -10891,6 +10891,24 @@
         "industrial-design",
         "edge-ai",
         "product-engineering"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/from-electronics-to-product/design-foundations/",
+      "title": "Design fundamentals: learning to see a physical product",
+      "description": "Learn form, function, proportions, visual hierarchy and interaction through a hands-on cardboard design exercise for a screenless desk device.",
+      "type": "labs",
+      "section": "from-electronics-to-product",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "physical-product-engineering",
+        "industrial-design",
+        "design-fundamentals",
+        "prototyping"
       ]
     },
     {
