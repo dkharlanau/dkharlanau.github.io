@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/solution-architecture-bytes/joule-retail-launch/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/joule-retail-launch/",
+  "title": "A Joule skill for a retail launch across SAP and a store portal",
+  "description": "Explore a read-only Joule Studio skill with CAP on BTP, SAP S/4HANA and a store portal. Check stock, listing status and late evidence before a retail launch.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-16",
+    "last_modified_at": "2026-12-16",
+    "evidence_review_mode": "Agent review of the public evidence and product scope. The scenario and size are illustrative. No client delivery or tenant test is claimed.",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-16",
+    "last_reviewed_at": "2026-12-16",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-16"
+  },
+  "search": {
+    "intent": "A Joule skill for a retail launch across SAP and a store portal architecture, alternatives, risks and pilot size",
+    "canonical": "https://dkharlanau.github.io/labs/solution-architecture-bytes/joule-retail-launch/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "sap-architecture-decisions",
+    "id": "https://dkharlanau.github.io/entities/#sap-architecture-decisions",
+    "name": "SAP Architecture Decisions",
+    "type": "Thing",
+    "description": "Authored decision models that connect SAP domain evidence to explicit defaults, trade-offs, exceptions, and recovery ownership.",
+    "same_as": []
+  },
+  "mentions": [
+    "sap-s4hana",
+    "sap-integration"
+  ],
+  "tags": [
+    "enterprise-architecture",
+    "integration",
+    "sap-s4hana",
+    "solution-design"
+  ],
+  "relationships": [
+    {
+      "type": "parent_context",
+      "title": "Solution Architecture Bytes — enterprise solution studies",
+      "url": "/labs/solution-architecture-bytes/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Using Joule for leave requests in SAP SuccessFactors",
+      "url": "/labs/solution-architecture-bytes/joule-time-off/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Can a Power BI stock report keep up with SAP transfers?",
+      "url": "/labs/solution-architecture-bytes/stock-analytics/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SAP · LC Waikiki and a custom Joule Studio experience",
+      "url": "https://news.sap.com/2026/05/future-enterprise-autonomous/"
+    },
+    {
+      "title": "SAP Help · Skill and agent projects in Joule Studio, classic edition",
+      "url": "https://help.sap.com/docs/joule-studio-classic/joule-studio-classic-edition/create-joule-studio-classic-edition-project?locale=en-US"
+    },
+    {
+      "title": "SAP Help · Encapsulating an API in an action project",
+      "url": "https://help.sap.com/docs/joule-studio-classic/joule-studio-classic-edition/create-action-project"
+    },
+    {
+      "title": "SAP CAP · Service integration",
+      "url": "https://cap.cloud.sap/docs/guides/integration/"
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

@@ -1,0 +1,2128 @@
+joule-retail-launch:
+  flow:
+    version: 1
+    kind: system-flow
+    direction: right
+    title: J7 · One question and two independent reads
+    groups:
+    - id: stage1
+      label: Joule
+      kind: lane
+      order: 1
+    - id: stage2
+      label: Skill and API action
+      kind: lane
+      order: 2
+    - id: stage3
+      label: CAP service on SAP BTP
+      kind: lane
+      order: 3
+    - id: stage4
+      label: SAP S/4HANA + Store portal
+      kind: lane
+      order: 4
+    nodes:
+    - id: joule
+      group: stage1
+      type: system
+      owner: SAP
+      label: Joule
+      subtitle: Friday launch in the North
+      description: The assistant provides the conversation.
+    - id: skill
+      group: stage2
+      type: system
+      owner: Custom
+      label: Skill and API action
+      subtitle: Launch J7, North
+      description: Joule Studio provides skill and action editors.
+    - id: cap
+      group: stage3
+      type: system
+      owner: Custom
+      label: CAP service on SAP BTP
+      subtitle: Check access and apply the rule
+      description: SAP supplies the CAP framework and BTP hosting and connectivity options.
+    - id: erp
+      group: stage4
+      type: system
+      owner: SAP
+      label: SAP S/4HANA
+      subtitle: Read listing and allocation
+      description: In this example SAP holds the listing and confirmed allocation.
+    - id: portal
+      group: stage4
+      type: system
+      owner: Customer
+      label: Store portal
+      subtitle: Read display sign-off
+      description: Store operations already records who approved the display and when.
+    edges:
+    - from: joule
+      to: skill
+      type: data
+      label: The buyer’s question, resolved to launch J7 and region North
+    - from: skill
+      to: cap
+      type: data
+      label: One authenticated readiness request for J7
+    - from: cap
+      to: erp
+      type: data
+      label: Read the released listing and allocation by article and store
+    - from: cap
+      to: portal
+      type: data
+      label: Read the display decision and its timestamp for the same stores
+  work:
+    joule: Enable the skill for the pilot group. Ask for a date and region when the question is ambiguous.
+    skill: Define the task, map its inputs to one read operation and format the result.
+    cap: Build the readiness service. Configure destinations and caller identity. Check every store against
+      the buyer’s scope.
+    erp: Prove both reads in the target release. Map the store, article, unit and business date.
+    portal: Map store IDs and timestamps. Flag missing or expired evidence and link to its owner.
+joule-time-off:
+  flow:
+    version: 1
+    kind: system-flow
+    direction: right
+    title: One employee · the existing leave process
+    groups:
+    - id: stage1
+      label: Joule
+      kind: lane
+      order: 1
+    - id: stage2
+      label: SuccessFactors Time Off
+      kind: lane
+      order: 2
+    - id: stage3
+      label: Line manager
+      kind: lane
+      order: 3
+    nodes:
+    - id: joule
+      group: stage1
+      type: system
+      owner: SAP
+      label: Joule
+      subtitle: Request for a specific date
+      description: Joule offers Time Management tasks in supported SuccessFactors setups.
+    - id: time
+      group: stage2
+      type: system
+      owner: SAP
+      label: SuccessFactors Time Off
+      subtitle: Check schedule and record leave
+      description: Time Off holds the employee’s schedule, balances and absence records.
+    - id: manager
+      group: stage3
+      type: role
+      owner: People
+      label: Line manager
+      subtitle: Pending request for review
+      description: The existing manager workflow handles the decision.
+    edges:
+    - from: joule
+      to: time
+      type: data
+      label: An explicit absence request for the resolved workday
+    - from: time
+      to: manager
+      type: data
+      label: One recorded request for the assigned approver
+  work:
+    joule: Verify the enabled task, language and user permissions. Keep the existing form as a fallback.
+    time: Configure the absence type and approval route. Test both work schedules and the date shown to the
+      employee.
+    manager: Check delegation and show the employee where to find the saved status after reconnecting.
+price-file-check:
+  flow:
+    version: 1
+    kind: system-flow
+    direction: right
+    title: The file stays on the laptop
+    groups:
+    - id: stage1
+      label: Analyst’s CSV
+      kind: lane
+      order: 1
+    - id: stage2
+      label: Local HTML checker
+      kind: lane
+      order: 2
+    - id: stage3
+      label: Price owner
+      kind: lane
+      order: 3
+    - id: stage4
+      label: Manage Prices
+      kind: lane
+      order: 4
+    nodes:
+    - id: csv
+      group: stage1
+      type: system
+      owner: Customer
+      label: Analyst’s CSV
+      subtitle: Selected price rows
+      description: A browser can read a file selected by the user.
+    - id: checker
+      group: stage2
+      type: system
+      owner: Custom
+      label: Local HTML checker
+      subtitle: Validate and compare periods
+      description: The browser supplies JavaScript and local file access.
+    - id: review
+      group: stage3
+      type: role
+      owner: People
+      label: Price owner
+      subtitle: Exception report
+      description: The signed agreement determines the valid price.
+    - id: sap
+      group: stage4
+      type: system
+      owner: SAP
+      label: Manage Prices
+      subtitle: Manual follow-up only
+      description: SAP provides price maintenance for supported sales scenarios.
+    edges:
+    - from: csv
+      to: checker
+      type: data
+      label: The six columns read in memory
+    - from: checker
+      to: review
+      type: data
+      label: A text report identifying the conflicting source lines
+    - from: review
+      to: sap
+      type: data
+      label: A separate manual check using approved prices and the SAP template
+  work:
+    csv: Agree the six columns and the meaning of both dates. Preserve leading zeros in account IDs.
+    checker: Implement the rules, group the keys and export a text report. The example is a single file.
+    review: Review both source lines and correct the approved file.
+    sap: Use the release-specific template and compare existing records. The checker has no SAP connection.
+desktop-dispatch:
+  flow:
+    version: 1
+    kind: system-flow
+    direction: right
+    title: An attended action on a Windows workstation
+    groups:
+    - id: stage1
+      label: SAP delivery
+      kind: lane
+      order: 1
+    - id: stage2
+      label: Attended automation
+      kind: lane
+      order: 2
+    - id: stage3
+      label: Carrier portal
+      kind: lane
+      order: 3
+    nodes:
+    - id: delivery
+      group: stage1
+      type: system
+      owner: SAP
+      label: SAP delivery
+      subtitle: Released export D81
+      description: The delivery supplies the shipment reference and quantities.
+    - id: bot
+      group: stage2
+      type: system
+      owner: Custom
+      label: Attended automation
+      subtitle: Fill and compare the form
+      description: SAP Build Process Automation and Desktop Agent provide the attended runtime.
+    - id: carrier
+      group: stage3
+      type: system
+      owner: Third party
+      label: Carrier portal
+      subtitle: Clerk submits two cartons
+      description: The carrier accepts bookings and issues its own reference.
+    edges:
+    - from: delivery
+      to: bot
+      type: data
+      label: A released delivery export for the selected workstation
+    - from: bot
+      to: carrier
+      type: data
+      label: The clerk reviews the completed form and submits it once
+  work:
+    delivery: Agree the approved export and units. Decide who may work this queue.
+    bot: Build the Windows steps, field comparisons and protected local journal. Pause before submission.
+    carrier: Verify lookup by shipper reference, selector stability and reprint rights with this carrier.
+local-document-review:
+  flow:
+    version: 1
+    kind: system-flow
+    direction: right
+    title: Two collections feeding one local review
+    groups:
+    - id: stage1
+      label: Microsoft Purview + Local extracts
+      kind: lane
+      order: 1
+    - id: stage2
+      label: Python and SQLite
+      kind: lane
+      order: 2
+    - id: stage3
+      label: Case reviewer
+      kind: lane
+      order: 3
+    nodes:
+    - id: purview
+      group: stage1
+      type: system
+      owner: Third party
+      label: Microsoft Purview
+      subtitle: 42 collected items
+      description: The existing search covers the approved Microsoft 365 locations.
+    - id: files
+      group: stage1
+      type: system
+      owner: Customer
+      label: Local extracts
+      subtitle: Five approved files
+      description: An SAP export or a local copy may sit outside the original collection.
+    - id: review
+      group: stage2
+      type: system
+      owner: Custom
+      label: Python and SQLite
+      subtitle: Match content, retain origins
+      description: SQLite provides storage. Presidio can suggest sensitive spans.
+    - id: owner
+      group: stage3
+      type: role
+      owner: People
+      label: Case reviewer
+      subtitle: Decisions by occurrence
+      description: The existing records process assigns a reviewer and release authority.
+    edges:
+    - from: purview
+      to: review
+      type: data
+      label: A collection manifest with 42 origins
+    - from: files
+      to: review
+      type: data
+      label: Five local files selected by an authorised reviewer
+    - from: review
+      to: owner
+      type: data
+      label: Proposed edits with original references and unresolved items
+  work:
+    purview: Export only the authorised case set with an identifier for each origin.
+    files: Record the source and approval for each extract. Leave the SAP system untouched.
+    review: Build the per-case queue, content fingerprints, source links and parser failure states.
+    owner: Return decisions and evidence to the case. Confirm local disposal with the records owner.
+archive-digitisation:
+  flow:
+    version: 1
+    kind: system-flow
+    direction: right
+    title: Local matching with a separate approval step
+    groups:
+    - id: stage1
+      label: Tesseract OCR + S/4HANA equipment
+      kind: lane
+      order: 1
+    - id: stage2
+      label: Local review station
+      kind: lane
+      order: 2
+    - id: stage3
+      label: Plant archive
+      kind: lane
+      order: 3
+    nodes:
+    - id: ocr
+      group: stage1
+      type: system
+      owner: Third party
+      label: Tesseract OCR
+      subtitle: Text and page coordinates
+      description: The OCR engine can return recognised words and their positions.
+    - id: sap
+      group: stage1
+      type: system
+      owner: SAP
+      label: S/4HANA equipment
+      subtitle: Approved equipment extract
+      description: The asset register provides equipment identifiers and master records.
+    - id: index
+      group: stage2
+      type: system
+      owner: Custom
+      label: Local review station
+      subtitle: Compare candidates in SQLite
+      description: A local database can hold the search index.
+    - id: archive
+      group: stage3
+      type: system
+      owner: Customer
+      label: Plant archive
+      subtitle: Approved links and open exceptions
+      description: The plant retains the source cards and assigns the asset steward.
+    edges:
+    - from: ocr
+      to: index
+      type: data
+      label: Recognised tokens with page positions
+    - from: sap
+      to: index
+      type: data
+      label: Candidate machine IDs and installation evidence
+    - from: index
+      to: archive
+      type: data
+      label: Approved page links and a queue of ambiguous matches
+  work:
+    ocr: Capture the original scan, rotation and batch position. Retain coordinates for the original crop.
+    sap: Arrange a dated extract and identify a separate history source if installation dates are missing.
+    index: Build links between original crops, candidate assets and the reviewer’s evidence. Preserve unresolved
+      pages.
+    archive: Agree how to correct a link and who can search the archive. No automatic SAP update is planned.
+offline-mobile-operations:
+  work:
+    mdk:
+      supplied: SAP Mobile Development Kit provides the client framework.
+      project: Design the receiving screen, unit checks, submission ID and pending state.
+    sync:
+      supplied: SAP supplies the offline synchronisation mechanism.
+      project: Define the permitted worklist and a separate download for recent results. Handle failed requests.
+    cap:
+      supplied: CAP supplies the service framework. BTP provides runtime and connectivity options.
+      project: Build a durable submission record, authorisation checks and a worker that reconciles uncertain
+        postings.
+    sap:
+      supplied: Inventory Management owns goods movement checks and posting.
+      project: Prove the supported receipt operation and how to find its outcome after a lost response.
+b2b-order-portal:
+  flow:
+    version: 1
+    kind: system-flow
+    direction: right
+    title: D17 · Two calls with different consequences
+    groups:
+    - id: stage1
+      label: Commerce Cloud
+      kind: lane
+      order: 1
+    - id: stage2
+      label: Order submission
+      kind: lane
+      order: 2
+    - id: stage3
+      label: Sales simulation + Sales order
+      kind: lane
+      order: 3
+    nodes:
+    - id: shop
+      group: stage1
+      type: system
+      owner: SAP
+      label: Commerce Cloud
+      subtitle: Approved quote Q8
+      description: The storefront supports B2B roles and approval flows in the relevant setup.
+    - id: gate
+      group: stage2
+      type: system
+      owner: Custom
+      label: Order submission
+      subtitle: Compare before committing
+      description: The current integration may already track order requests.
+    - id: simulate
+      group: stage3
+      type: system
+      owner: SAP
+      label: Sales simulation
+      subtitle: Check current terms
+      description: The simulation API offers a way to evaluate a proposed order.
+    - id: order
+      group: stage3
+      type: system
+      owner: SAP
+      label: Sales order
+      subtitle: Create after consent
+      description: S/4HANA accepts or rejects the submitted order.
+    edges:
+    - from: shop
+      to: gate
+      type: data
+      label: The quote version, approved total and buyer context
+    - from: gate
+      to: simulate
+      type: data
+      label: The basket for a fresh pricing check
+    - from: gate
+      to: order
+      type: data
+      label: The approved order request, only after reconciling any change
+  work:
+    shop: Configure accounts, ship-to permissions and limits. Carry the approved quote version and expiry into
+      checkout.
+    gate: Persist D17, compare terms and capture renewed consent. Reuse an existing order log if it survives
+      a timeout.
+    simulate: Check unit, currency, conditions and expiry. Establish how long a result can be relied on.
+    order: Test enforcement of the agreed terms at creation and recovery of the SAP number by reference.
+supplier-collaboration:
+  flow:
+    version: 1
+    kind: system-flow
+    direction: right
+    title: PO 81 · Two routes into one purchasing decision
+    groups:
+    - id: stage1
+      label: Business Network + Partner EDI
+      kind: lane
+      order: 1
+    - id: stage2
+      label: Line history
+      kind: lane
+      order: 2
+    - id: stage3
+      label: S/4HANA Purchasing
+      kind: lane
+      order: 3
+    nodes:
+    - id: network
+      group: stage1
+      type: system
+      owner: SAP
+      label: Business Network
+      subtitle: Confirmation or ship notice
+      description: The network supports trading relationships and document rules.
+    - id: edi
+      group: stage1
+      type: system
+      owner: Third party
+      label: Partner EDI
+      subtitle: Revised schedule lines
+      description: The supplier already sends structured messages.
+    - id: match
+      group: stage2
+      type: system
+      owner: Custom
+      label: Line history
+      subtitle: Match order, item and revision
+      description: Existing middleware may retain message history.
+    - id: po
+      group: stage3
+      type: system
+      owner: SAP
+      label: S/4HANA Purchasing
+      subtitle: Reviewed schedule
+      description: SAP owns the purchase order and the recorded receiving transactions.
+    edges:
+    - from: network
+      to: match
+      type: data
+      label: A supplier response with item and revision
+    - from: edi
+      to: match
+      type: data
+      label: The same business references from the partner message
+    - from: match
+      to: po
+      type: data
+      label: The reviewed schedule split against PO 81
+  work:
+    network: Agree which changes the buyer permits and which require review.
+    edi: Map partner units, date meanings and item references. Keep the original message.
+    match: Correlate both channels and flag stale revisions. Add persistent history only for gaps in the existing
+      record.
+    po: Configure confirmation handling. Let Purchasing accept the split and make open quantities visible to
+      Receiving.
+transport-network:
+  flow:
+    version: 1
+    kind: system-flow
+    direction: right
+    title: B71 · Shipper-led planning and carrier acceptance
+    groups:
+    - id: stage1
+      label: S/4HANA deliveries
+      kind: lane
+      order: 1
+    - id: stage2
+      label: Transportation Management
+      kind: lane
+      order: 2
+    - id: stage3
+      label: Booking exchange
+      kind: lane
+      order: 3
+    - id: stage4
+      label: Logistics provider
+      kind: lane
+      order: 4
+    nodes:
+    - id: deliveries
+      group: stage1
+      type: system
+      owner: SAP
+      label: S/4HANA deliveries
+      subtitle: A12 and B19
+      description: The shipping documents identify the goods and locations.
+    - id: tm
+      group: stage2
+      type: system
+      owner: SAP
+      label: Transportation Management
+      subtitle: Consolidate the two deliveries
+      description: SAP TM supports transport planning and freight documents.
+    - id: exchange
+      group: stage3
+      type: system
+      owner: Custom
+      label: Booking exchange
+      subtitle: B71, amendment 2
+      description: A supported booking interface may cover the selected scenario.
+    - id: provider
+      group: stage4
+      type: system
+      owner: Third party
+      label: Logistics provider
+      subtitle: Capacity and revised window
+      description: The provider confirms capacity and quotes changes.
+    edges:
+    - from: deliveries
+      to: tm
+      type: data
+      label: Delivery references and planned readiness times
+    - from: tm
+      to: exchange
+      type: data
+      label: The consolidated booking and its current amendment
+    - from: exchange
+      to: provider
+      type: data
+      label: Proposed loading window with the provider’s response linked to B71
+  work:
+    deliveries: Agree when each plant is ready and how a changed date reaches planning.
+    tm: Configure the planning responsibility and transport scenario. Confirm the document type with the provider.
+    exchange: Map acceptance, changes and event identities. Add a reference for the charge if the exchange
+      loses the amendment number.
+    provider: Agree how the revised window returns to TM and how the plants acknowledge it.
+returns-and-repair:
+  flow:
+    version: 1
+    kind: system-flow
+    direction: right
+    title: C14 · Follow each serial to its own outcome
+    groups:
+    - id: stage1
+      label: Depot intake
+      kind: lane
+      order: 1
+    - id: stage2
+      label: Inspection desk
+      kind: lane
+      order: 2
+    - id: stage3
+      label: Customer returns + In-house repair
+      kind: lane
+      order: 3
+    nodes:
+    - id: intake
+      group: stage1
+      type: system
+      owner: Customer
+      label: Depot intake
+      subtitle: Crate and two serials
+      description: The depot already records physical custody.
+    - id: triage
+      group: stage2
+      type: role
+      owner: People
+      label: Inspection desk
+      subtitle: Choose a path per unit
+      description: An inspector owns the condition assessment.
+    - id: credit
+      group: stage3
+      type: system
+      owner: SAP
+      label: Customer returns
+      subtitle: P21 for refund review
+      description: The returns process supports follow-up decisions.
+    - id: repair
+      group: stage3
+      type: system
+      owner: SAP
+      label: In-house repair
+      subtitle: P22 for quotation
+      description: The repair process supports a quotation.
+    edges:
+    - from: intake
+      to: triage
+      type: data
+      label: The intake record and physical identity of each pump
+    - from: triage
+      to: credit
+      type: data
+      label: The inspected unit eligible for a refund
+    - from: triage
+      to: repair
+      type: data
+      label: The separate unit requiring diagnosis and a quote
+  work:
+    intake: Give unreadable labels a temporary ID and hold the unit until inspection resolves it.
+    triage: Record the link between serial, customer and inspection. Test existing SAP references before building
+      a separate register.
+    credit: Configure the permitted refund path. Require evidence for P21 before releasing its credit.
+    repair: Link the repair object to P22. Wait for the customer’s decision on this specific unit.
+field-service-billing:
+  flow:
+    version: 1
+    kind: system-flow
+    direction: right
+    title: S88 · Return approved work to the service order
+    groups:
+    - id: stage1
+      label: Field Service Management
+      kind: lane
+      order: 1
+    - id: stage2
+      label: Cloud Integration
+      kind: lane
+      order: 2
+    - id: stage3
+      label: S/4HANA Service
+      kind: lane
+      order: 3
+    nodes:
+    - id: fsm
+      group: stage1
+      type: system
+      owner: SAP
+      label: Field Service Management
+      subtitle: Visit effort and parts
+      description: The field application captures service work against assigned activities.
+    - id: integration
+      group: stage2
+      type: system
+      owner: SAP
+      label: Cloud Integration
+      subtitle: Map approved lines
+      description: SAP supplies integration content for supported service scenarios.
+    - id: service
+      group: stage3
+      type: system
+      owner: SAP
+      label: S/4HANA Service
+      subtitle: Confirmed labour for S88
+      description: The service order and billing process hold the commercial record.
+    edges:
+    - from: fsm
+      to: integration
+      type: data
+      label: Approved effort and material lines per visit
+    - from: integration
+      to: service
+      type: data
+      label: Mapped service confirmations with the original visit and revision
+  work:
+    fsm: Configure technician access, visit identifiers and approval of actual work.
+    integration: Verify the content version. Preserve visit, line and revision across the mapping. Add a replay
+      check if those keys are lost.
+    service: Check contract rules and the treatment of corrected confirmations. Hold unverified parts for stores
+      review.
+production-execution:
+  flow:
+    version: 1
+    kind: system-flow
+    direction: right
+    title: One production order · the confirmation path
+    groups:
+    - id: stage1
+      label: Digital Manufacturing + Shift log
+      kind: lane
+      order: 1
+    - id: stage2
+      label: Shift supervisor
+      kind: lane
+      order: 2
+    - id: stage3
+      label: S/4HANA Production
+      kind: lane
+      order: 3
+    nodes:
+    - id: dm
+      group: stage1
+      type: system
+      owner: SAP
+      label: Digital Manufacturing
+      subtitle: Recorded yield and scrap
+      description: SAP Digital Manufacturing supports order execution and confirmation integration.
+    - id: log
+      group: stage1
+      type: system
+      owner: Customer
+      label: Shift log
+      subtitle: Approved fallback counts
+      description: The plant controls the continuation procedure.
+    - id: reconcile
+      group: stage2
+      type: role
+      owner: People
+      label: Shift supervisor
+      subtitle: Check confirmation evidence
+      description: SAP monitoring and order history provide different evidence.
+    - id: erp
+      group: stage3
+      type: system
+      owner: SAP
+      label: S/4HANA Production
+      subtitle: Verified totals and corrections
+      description: The order records accepted production confirmations.
+    edges:
+    - from: dm
+      to: reconcile
+      type: data
+      label: The recorded operation and its confirmation reference
+    - from: log
+      to: reconcile
+      type: data
+      label: The separately identified fallback counts
+    - from: reconcile
+      to: erp
+      type: data
+      label: Verified corrections with supporting confirmation references
+  work:
+    dm: Verify the routing version, operation and posting unit. Agree what the plant can record during an outage.
+    log: Give each fallback entry a reference and an accountable supervisor. Reconcile it before re-entry.
+    reconcile: Match local counts to the submitted confirmations. Build an exception report only if existing
+      views cannot be joined.
+    erp: Check the release-specific handling of yield, scrap and reversals. Require a separate consumption
+      check.
+partner-onboarding:
+  flow:
+    version: 1
+    kind: system-flow
+    direction: right
+    title: R16 · An existing identity becomes usable for purchasing
+    groups:
+    - id: stage1
+      label: Procurement
+      kind: lane
+      order: 1
+    - id: stage2
+      label: SAP MDG
+      kind: lane
+      order: 2
+    - id: stage3
+      label: S/4HANA Purchasing
+      kind: lane
+      order: 3
+    nodes:
+    - id: request
+      group: stage1
+      type: role
+      owner: People
+      label: Procurement
+      subtitle: Evidence for R16
+      description: The requester knows the intended relationship.
+    - id: mdg
+      group: stage2
+      type: system
+      owner: SAP
+      label: SAP MDG
+      subtitle: Review and extend BP 72
+      description: Business Partner governance supports duplicate checks, change requests and review.
+    - id: target
+      group: stage3
+      type: system
+      owner: SAP
+      label: S/4HANA Purchasing
+      subtitle: Target role and organisation
+      description: The target holds the operational partner and purchasing data.
+    edges:
+    - from: request
+      to: mdg
+      type: data
+      label: Legal identity evidence and the proposed purchasing scope
+    - from: mdg
+      to: target
+      type: data
+      label: Approved partner changes for the target organisation
+  work:
+    request: Collect the legal identifiers and purchasing scope. Keep bank changes on the separate approval
+      route.
+    mdg: Tune matching and assign role approvals. Test an existing customer taking on a supplier role.
+    target: Map organisational codes and check the receiving record. Show readiness separately if the hub cannot
+      report it.
+electronic-invoicing:
+  flow:
+    version: 1
+    kind: system-flow
+    direction: right
+    title: Invoice 184 · Business identity and transmission evidence
+    groups:
+    - id: stage1
+      label: S/4HANA Billing
+      kind: lane
+      order: 1
+    - id: stage2
+      label: SAP DRC
+      kind: lane
+      order: 2
+    - id: stage3
+      label: Access point
+      kind: lane
+      order: 3
+    - id: stage4
+      label: Buyer system
+      kind: lane
+      order: 4
+    nodes:
+    - id: billing
+      group: stage1
+      type: system
+      owner: SAP
+      label: S/4HANA Billing
+      subtitle: Invoice 184
+      description: Billing holds the original document and amount.
+    - id: drc
+      group: stage2
+      type: system
+      owner: SAP
+      label: SAP DRC
+      subtitle: Prepare the electronic document
+      description: Document and Reporting Compliance supports specific country and integration scenarios.
+    - id: provider
+      group: stage3
+      type: system
+      owner: Third party
+      label: Access point
+      subtitle: Attempt A1 or A2
+      description: The selected provider handles network delivery and returns technical evidence.
+    - id: buyer
+      group: stage4
+      type: system
+      owner: Third party
+      label: Buyer system
+      subtitle: Recipient response if available
+      description: The recipient controls its internal processing.
+    edges:
+    - from: billing
+      to: drc
+      type: data
+      label: Billing identity, recipient and amounts
+    - from: drc
+      to: provider
+      type: data
+      label: The validated electronic document with its attempt reference
+    - from: provider
+      to: buyer
+      type: data
+      label: The routed document, with business response tracked separately
+  work:
+    billing: Agree the billing reference and who may correct the underlying data.
+    drc: Verify the supported edition and profile. Configure sender and recipient identifiers with the local
+      lead.
+    provider: Retain the attempt ID, status and original rejection. Map the provider’s response to the document.
+    buyer: Agree which responses are actually returned. Keep unanswered items visible to Finance.
+invoice-intake:
+  flow:
+    version: 1
+    kind: system-flow
+    direction: right
+    title: Two channels · one invoice review
+    groups:
+    - id: stage1
+      label: Supplier mailbox + Structured channel
+      kind: lane
+      order: 1
+    - id: stage2
+      label: AP matching queue
+      kind: lane
+      order: 2
+    - id: stage3
+      label: Invoice Verification
+      kind: lane
+      order: 3
+    nodes:
+    - id: pdf
+      group: stage1
+      type: system
+      owner: Customer
+      label: Supplier mailbox
+      subtitle: PDF and arrival time
+      description: The mailbox supplies the original attachment.
+    - id: structured
+      group: stage1
+      type: system
+      owner: Third party
+      label: Structured channel
+      subtitle: Invoice fields and message ID
+      description: The supplier supplies a machine-readable document.
+    - id: desk
+      group: stage2
+      type: system
+      owner: Custom
+      label: AP matching queue
+      subtitle: One candidate with two sources
+      description: Existing invoice worklists may already support investigation.
+    - id: verify
+      group: stage3
+      type: system
+      owner: SAP
+      label: Invoice Verification
+      subtitle: PO, receipt and billed quantity
+      description: SAP applies the configured verification and blocking rules.
+    edges:
+    - from: pdf
+      to: desk
+      type: data
+      label: An indexed PDF and its original reference
+    - from: structured
+      to: desk
+      type: data
+      label: Structured invoice fields and channel receipt
+    - from: desk
+      to: verify
+      type: data
+      label: One reviewed candidate with the purchase order reference
+  work:
+    pdf: Record its origin. Start with manual entry and test SAP Document AI separately on approved samples.
+    structured: Map vendor, reference, currency and units. Keep differences between the two versions.
+    desk: Check duplicate handling across both channels. Add a cross-reference only where current tools lose
+      the second source.
+    verify: Verify tolerances in this company code. Assign receipt differences to Receiving and reserve release
+      for authorised staff.
+cutover-and-history:
+  flow:
+    version: 1
+    kind: system-flow
+    direction: right
+    title: One snapshot · two destinations
+    groups:
+    - id: stage1
+      label: Legacy sales
+      kind: lane
+      order: 1
+    - id: stage2
+      label: Migration crosswalk
+      kind: lane
+      order: 2
+    - id: stage3
+      label: Migration Cockpit + Read-only archive
+      kind: lane
+      order: 3
+    nodes:
+    - id: legacy
+      group: stage1
+      type: system
+      owner: Customer
+      label: Legacy sales
+      subtitle: Snapshot T1 and later changes
+      description: The source holds old keys, status and open quantities.
+    - id: split
+      group: stage2
+      type: system
+      owner: Custom
+      label: Migration crosswalk
+      subtitle: Classify and reconcile
+      description: The project already has an agreed scope and mapping rules.
+    - id: target
+      group: stage3
+      type: system
+      owner: SAP
+      label: Migration Cockpit
+      subtitle: 40 eligible open orders
+      description: SAP supplies migration objects and staging options for supported releases.
+    - id: archive
+      group: stage3
+      type: system
+      owner: Customer
+      label: Read-only archive
+      subtitle: 20 closed orders
+      description: The retained history holds original documents.
+    edges:
+    - from: legacy
+      to: split
+      type: data
+      label: Source keys, state and changes since T1
+    - from: split
+      to: target
+      type: data
+      label: Mapped partners followed by eligible order lines
+    - from: split
+      to: archive
+      type: data
+      label: Retained documents indexed under old and new customer keys
+  work:
+    legacy: Freeze a reproducible extract. Assign every post-cutoff change to a named owner.
+    split: Implement the eligibility checks, key pairs and exception list. Hold partially processed orders
+      outside this rehearsal.
+    target: Prove object coverage and partner prerequisites. Read the accepted lines back from S/4HANA.
+    archive: Add a lookup from the new customer ID, preserve old references and verify access independently.
+integration-support:
+  flow:
+    version: 1
+    kind: system-flow
+    direction: right
+    title: From technical events to business evidence
+    groups:
+    - id: stage1
+      label: SAP Cloud ALM + SAP order records
+      kind: lane
+      order: 1
+    - id: stage2
+      label: Correlation service
+      kind: lane
+      order: 2
+    - id: stage3
+      label: ITSM queue
+      kind: lane
+      order: 3
+    nodes:
+    - id: alm
+      group: stage1
+      type: system
+      owner: SAP
+      label: SAP Cloud ALM
+      subtitle: 63 alert events
+      description: Monitoring exposes events for connected, supported scenarios.
+    - id: erp
+      group: stage1
+      type: system
+      owner: SAP
+      label: SAP order records
+      subtitle: Document lookup
+      description: The target holds accepted orders and their references.
+    - id: join
+      group: stage2
+      type: system
+      owner: Custom
+      label: Correlation service
+      subtitle: Group into 12 orders
+      description: The service desk already stores incidents and procedures.
+    - id: itsm
+      group: stage3
+      type: system
+      owner: Customer
+      label: ITSM queue
+      subtitle: One unresolved outcome
+      description: The on-call team owns recovery and escalation.
+    edges:
+    - from: alm
+      to: join
+      type: data
+      label: Monitoring events linked to the affected interface
+    - from: erp
+      to: join
+      type: data
+      label: Permitted order evidence with a lookup timestamp
+    - from: join
+      to: itsm
+      type: data
+      label: A case with order references, relevant instructions and unresolved states
+  work:
+    alm: Select the two interfaces, retain original event IDs and check which business keys are actually available.
+    erp: Arrange an authorised read. Distinguish a failed lookup from a confirmed rejection.
+    join: Link alerts to orders and retrieve permitted, current instructions. Keep an evidence link for each
+      reported state.
+    itsm: Route the rejected order to Sales. Keep the uncertain order on hold and exclude automatic replay.
+supply-planning:
+  flow:
+    version: 1
+    kind: system-flow
+    direction: right
+    title: P7 · Release one approved version to two plants
+    groups:
+    - id: stage1
+      label: SAP IBP
+      kind: lane
+      order: 1
+    - id: stage2
+      label: Cloud Integration
+      kind: lane
+      order: 2
+    - id: stage3
+      label: Plant A in S/4HANA + Plant B in S/4HANA
+      kind: lane
+      order: 3
+    nodes:
+    - id: ibp
+      group: stage1
+      type: system
+      owner: SAP
+      label: SAP IBP
+      subtitle: Version 3 of the forecast
+      description: The planning area supports scenario comparisons.
+    - id: flow
+      group: stage2
+      type: system
+      owner: SAP
+      label: Cloud Integration
+      subtitle: Map week, plant and unit
+      description: SAP documents integration content for supported IBP and S/4HANA scenarios.
+    - id: a
+      group: stage3
+      type: system
+      owner: SAP
+      label: Plant A in S/4HANA
+      subtitle: 1,300 packs of demand
+      description: The receiving system holds planned requirements.
+    - id: b
+      group: stage3
+      type: system
+      owner: SAP
+      label: Plant B in S/4HANA
+      subtitle: 200 packs of demand
+      description: The same planning process covers the second plant in this pilot.
+    edges:
+    - from: ibp
+      to: flow
+      type: data
+      label: The approved weekly demand version
+    - from: flow
+      to: a
+      type: data
+      label: The 1,300-pack requirement for plant A
+    - from: flow
+      to: b
+      type: data
+      label: The 200-pack requirement for plant B
+  work:
+    ibp: Keep the uplift separate, identify the approved version and record the 300-pack gap before the second
+      plant helps.
+    flow: Check the released content and version handling. Add a reconciliation by release if the plants update
+      independently.
+    a: Verify the reduction from 1,500 and check consumption under the planning strategy.
+    b: Match the same week and material. Reconcile both plant totals before restarting the planning run.
+workforce-access:
+  flow:
+    version: 1
+    kind: system-flow
+    direction: right
+    title: A transfer has separate identity and authorisation paths
+    groups:
+    - id: stage1
+      label: Employee Central
+      kind: lane
+      order: 1
+    - id: stage2
+      label: Access coordinator
+      kind: lane
+      order: 2
+    - id: stage3
+      label: Microsoft Entra ID + SAP Access Control
+      kind: lane
+      order: 3
+    nodes:
+    - id: hr
+      group: stage1
+      type: system
+      owner: SAP
+      label: Employee Central
+      subtitle: Effective assignment date
+      description: HR owns the dated employment record.
+    - id: coord
+      group: stage2
+      type: role
+      owner: People
+      label: Access coordinator
+      subtitle: Plan the change window
+      description: The organisation already has owners for outstanding work and role decisions.
+    - id: directory
+      group: stage3
+      type: system
+      owner: Third party
+      label: Microsoft Entra ID
+      subtitle: Identity attributes
+      description: Supported provisioning integrations can update directory attributes.
+    - id: access
+      group: stage3
+      type: system
+      owner: SAP
+      label: SAP Access Control
+      subtitle: Role request and review
+      description: Access Control supports access requests and risk analysis in configured landscapes.
+    edges:
+    - from: hr
+      to: coord
+      type: data
+      label: A dated change associated with a stable person ID
+    - from: coord
+      to: directory
+      type: data
+      label: The attribute change to check in the directory
+    - from: coord
+      to: access
+      type: data
+      label: The revocation and grant requests to verify in SAP
+  work:
+    hr: Agree handling for future transfers, cancellations and corrections to the effective date.
+    coord: Tie both changes to one transfer. Move open approvals and record evidence of revocation before a
+      conflicting grant.
+    directory: Map the stable person key and check timing. Test cancellation against the existing connector.
+    access: Check role removal in the connected SAP system and test the actual transaction with an approved
+      test identity.
+service-handover:
+  flow:
+    version: 1
+    kind: system-flow
+    direction: right
+    title: Three conversations attached to one shortage
+    groups:
+    - id: stage1
+      label: Contact centre + Portal and email
+      kind: lane
+      order: 1
+    - id: stage2
+      label: SAP Service Cloud V2
+      kind: lane
+      order: 2
+    - id: stage3
+      label: S/4HANA fulfilment
+      kind: lane
+      order: 3
+    nodes:
+    - id: phone
+      group: stage1
+      type: system
+      owner: Third party
+      label: Contact centre
+      subtitle: Call ID and verified handover
+      description: The telephony service tracks calls and transfers.
+    - id: digital
+      group: stage1
+      type: system
+      owner: Customer
+      label: Portal and email
+      subtitle: Chat ID or message reference
+      description: The business already receives digital contacts.
+    - id: case
+      group: stage2
+      type: system
+      owner: SAP
+      label: SAP Service Cloud V2
+      subtitle: Review case C41
+      description: Service Cloud provides the case workspace in this design.
+    - id: delivery
+      group: stage3
+      type: system
+      owner: SAP
+      label: S/4HANA fulfilment
+      subtitle: Check order 810, item 20
+      description: The ERP system holds the order and delivery records.
+    edges:
+    - from: phone
+      to: case
+      type: data
+      label: A verified call and handover reference
+    - from: digital
+      to: case
+      type: data
+      label: The chat or email reference with its account context
+    - from: case
+      to: delivery
+      type: data
+      label: A delivery lookup and a link to the selected remedy
+  work:
+    phone: Check the supported CTI integration and pass a case reference only after verifying the caller.
+    digital: Preserve each original and match the account, delivery line and issue before suggesting a case.
+    case: Configure queues and interaction links. Add a lookup for earlier remedies if the standard view lacks
+      that evidence.
+    delivery: Verify the live delivery and record one authorised remedy reference. Check the supported read
+      path separately from replication.
+service-assistant:
+  flow:
+    version: 1
+    kind: system-flow
+    direction: right
+    title: Day 19 · A service that can explain its answer
+    groups:
+    - id: stage1
+      label: S/4HANA Sales + Azure AI Search
+      kind: lane
+      order: 1
+    - id: stage2
+      label: CAP service on SAP BTP
+      kind: lane
+      order: 2
+    - id: stage3
+      label: Adviser panel
+      kind: lane
+      order: 3
+    nodes:
+    - id: sap
+      group: stage1
+      type: system
+      owner: SAP
+      label: S/4HANA Sales
+      subtitle: Authorised order line
+      description: SAP holds the order and sold-to relationship.
+    - id: search
+      group: stage1
+      type: system
+      owner: Third party
+      label: Azure AI Search
+      subtitle: Permitted policy passages
+      description: The search service supports filtering against indexed metadata.
+    - id: cap
+      group: stage2
+      type: system
+      owner: Custom
+      label: CAP service on SAP BTP
+      subtitle: Resolve revision and count days
+      description: CAP provides the application framework. BTP hosts the proposed service.
+    - id: adviser
+      group: stage3
+      type: system
+      owner: Custom
+      label: Adviser panel
+      subtitle: Evidence and open questions
+      description: The service team already has a case screen.
+    edges:
+    - from: sap
+      to: cap
+      type: data
+      label: The permitted order item and contract reference
+    - from: search
+      to: cap
+      type: data
+      label: Passages filtered to the authorised dealer and revision
+    - from: cap
+      to: adviser
+      type: data
+      label: A cited clause and elapsed time, or the missing evidence
+  work:
+    sap: Verify access to the order item. Find the accepted contract reference or flag its absence.
+    search: Index approved revisions and filter by dealer and version using the verified session. Check the
+      policy register for authority.
+    cap: Check dealer identity, obtain the accepted revision, calculate elapsed days and withhold unsupported
+      answers.
+    adviser: Show the order line, clause, date calculation and links. Leave the final decision with the adviser.
+engineering-drawings:
+  flow:
+    version: 1
+    kind: system-flow
+    direction: right
+    title: M62 · Trace a drawing from release to issue
+    groups:
+    - id: stage1
+      label: Engineering vault
+      kind: lane
+      order: 1
+    - id: stage2
+      label: S/4HANA DMS
+      kind: lane
+      order: 2
+    - id: stage3
+      label: Issue record
+      kind: lane
+      order: 3
+    - id: stage4
+      label: Work coordinator
+      kind: lane
+      order: 4
+    nodes:
+    - id: vault
+      group: stage1
+      type: system
+      owner: Customer
+      label: Engineering vault
+      subtitle: Released revision and scope
+      description: Engineering controls the approved file and change description.
+    - id: dms
+      group: stage2
+      type: system
+      owner: SAP
+      label: S/4HANA DMS
+      subtitle: Document version and object link
+      description: Document management supports versioned records, status and links to SAP objects.
+    - id: issue
+      group: stage3
+      type: system
+      owner: Custom
+      label: Issue record
+      subtitle: Order M62, E17 and C
+      description: A work package may already preserve its issued contents.
+    - id: owner
+      group: stage4
+      type: role
+      owner: People
+      label: Work coordinator
+      subtitle: Review affected packages
+      description: The plant decides whether to retain, withdraw or reissue the package.
+    edges:
+    - from: vault
+      to: dms
+      type: data
+      label: The approved file with version and affected variants
+    - from: dms
+      to: issue
+      type: data
+      label: A fixed document version linked to the work package
+    - from: issue
+      to: owner
+      type: data
+      label: The original issue and any later withdrawal or replacement
+  work:
+    vault: Transmit the exact version and the affected equipment variants. Agree how withdrawals are communicated.
+    dms: Configure the document type, status sequence and permitted links. Verify the link selects the correct
+      version.
+    issue: Capture recipient, issue time and revision. Add a register only if the package cannot reproduce
+      them after a change.
+    owner: Verify the installed variant and record the response to revision D with its reason.
+payroll-to-finance:
+  flow:
+    version: 1
+    kind: system-flow
+    direction: right
+    title: R8 · Reconcile the period and the cost centres
+    groups:
+    - id: stage1
+      label: HCM Payroll
+      kind: lane
+      order: 1
+    - id: stage2
+      label: Posting to Accounting
+      kind: lane
+      order: 2
+    - id: stage3
+      label: S/4HANA Finance
+      kind: lane
+      order: 3
+    - id: stage4
+      label: Controller
+      kind: lane
+      order: 4
+    nodes:
+    - id: payroll
+      group: stage1
+      type: system
+      owner: SAP
+      label: HCM Payroll
+      subtitle: Corrected run and period
+      description: Payroll calculates the result using the applicable HR data.
+    - id: posting
+      group: stage2
+      type: system
+      owner: SAP
+      label: Posting to Accounting
+      subtitle: Signed allocation lines
+      description: The supported posting process creates accounting information from payroll results.
+    - id: finance
+      group: stage3
+      type: system
+      owner: SAP
+      label: S/4HANA Finance
+      subtitle: Accounting document
+      description: The ledger holds accepted accounting lines.
+    - id: control
+      group: stage4
+      type: role
+      owner: People
+      label: Controller
+      subtitle: Aggregate comparison
+      description: Finance already owns the cost-centre review.
+    edges:
+    - from: payroll
+      to: posting
+      type: data
+      label: Posting data from the approved payroll calculation
+    - from: posting
+      to: finance
+      type: data
+      label: Accounting entries linked to R8 and the affected period
+    - from: finance
+      to: control
+      type: data
+      label: Cost-centre movements with no employee-level results
+  work:
+    payroll: Use synthetic records and verify the effective date with Payroll. Restrict individual results
+      to authorised staff.
+    posting: Check symbolic account mapping, cost assignment and run references. Reconcile an uncertain posting
+      before restarting.
+    finance: Check the document against the run and period. Review both cost centres in the same currency.
+    control: Add a restricted variance report only if current views cannot explain the reallocation without
+      payroll detail.
+stock-analytics:
+  flow:
+    version: 1
+    kind: system-flow
+    direction: right
+    title: T8 · Align the two sides of a transfer
+    groups:
+    - id: stage1
+      label: S/4HANA warehouse + Contract packer
+      kind: lane
+      order: 1
+    - id: stage2
+      label: Matching in Fabric
+      kind: lane
+      order: 2
+    - id: stage3
+      label: Power BI
+      kind: lane
+      order: 3
+    nodes:
+    - id: sap
+      group: stage1
+      type: system
+      owner: SAP
+      label: S/4HANA warehouse
+      subtitle: Dispatch of 40 from A
+      description: SAP supplies the recorded movement and source reference.
+    - id: packer
+      group: stage1
+      type: system
+      owner: Third party
+      label: Contract packer
+      subtitle: Receipt file from B
+      description: The partner owns its receipt count.
+    - id: fabric
+      group: stage2
+      type: system
+      owner: Custom
+      label: Matching in Fabric
+      subtitle: Match both sides of T8
+      description: Microsoft Fabric provides the data platform and ingestion options.
+    - id: report
+      group: stage3
+      type: system
+      owner: Third party
+      label: Power BI
+      subtitle: Publish one aligned version
+      description: Power BI supplies the reporting and semantic model tools.
+    edges:
+    - from: sap
+      to: fabric
+      type: data
+      label: Dispatch movements with batch completion evidence
+    - from: packer
+      to: fabric
+      type: data
+      label: Receipts and later corrections with transfer references
+    - from: fabric
+      to: report
+      type: data
+      label: A reconciled version, common cutoff and disputed quantity
+  work:
+    sap: Verify the extraction path, movement unit, reversal handling and time of the last complete batch.
+    packer: Agree the transfer reference and how corrected files supersede earlier counts.
+    fabric: Build the transfer matching, late-file controls and versioned balances. Retain the source batch
+      IDs.
+    report: Configure partner visibility and display unresolved quantities separately. Test the partner account.
+condition-monitoring:
+  flow:
+    version: 1
+    kind: system-flow
+    direction: right
+    title: P4 · Resolve the installation at measurement time
+    groups:
+    - id: stage1
+      label: Plant historian + Equipment history
+      kind: lane
+      order: 1
+    - id: stage2
+      label: Asset lookup
+      kind: lane
+      order: 2
+    - id: stage3
+      label: SAP APM
+      kind: lane
+      order: 3
+    - id: stage4
+      label: S/4HANA Maintenance
+      kind: lane
+      order: 4
+    nodes:
+    - id: history
+      group: stage1
+      type: system
+      owner: Customer
+      label: Plant historian
+      subtitle: P4 at 08:55
+      description: The historian preserves measurement time, value and quality.
+    - id: register
+      group: stage1
+      type: system
+      owner: SAP
+      label: Equipment history
+      subtitle: E17 replaced at 09:00
+      description: The plant uses SAP equipment records for its assets.
+    - id: resolve
+      group: stage2
+      type: system
+      owner: Custom
+      label: Asset lookup
+      subtitle: Resolve by tag and time
+      description: The two sources contain different parts of the identity.
+    - id: apm
+      group: stage3
+      type: system
+      owner: SAP
+      label: SAP APM
+      subtitle: Eight readings for E17
+      description: Asset Performance Management supports indicator monitoring in the configured setup.
+    - id: maintenance
+      group: stage4
+      type: system
+      owner: SAP
+      label: S/4HANA Maintenance
+      subtitle: One reviewed notification
+      description: The maintenance system records accepted notifications and findings.
+    edges:
+    - from: history
+      to: resolve
+      type: data
+      label: The eight readings with quality and event times
+    - from: register
+      to: resolve
+      type: data
+      label: Installation intervals for the same measurement point
+    - from: resolve
+      to: apm
+      type: data
+      label: Measurements associated with the verified equipment
+    - from: apm
+      to: maintenance
+      type: data
+      label: A reviewed request for a maintenance notification
+  work:
+    history: Agree the clock convention, tag identity and batch replay rules with the plant.
+    register: Confirm that the installation history has enough precision to resolve the swap. Hold ambiguous
+      intervals.
+    resolve: Match each timestamp to one installation. Preserve the mapping version and original reading IDs
+      for investigation.
+    apm: Check the supported rule and notification integration. Group related readings and ask Maintenance
+      to review existing work.
+    maintenance: Verify the notification reference before a retry. Return the finding to the monitoring owner.
+catalogue-stream:
+  flow:
+    version: 1
+    kind: system-flow
+    direction: right
+    title: P42 · The publication path
+    groups:
+    - id: stage1
+      label: PostgreSQL
+      kind: lane
+      order: 1
+    - id: stage2
+      label: Debezium and Kafka
+      kind: lane
+      order: 2
+    - id: stage3
+      label: Index writer
+      kind: lane
+      order: 3
+    - id: stage4
+      label: OpenSearch
+      kind: lane
+      order: 4
+    nodes:
+    - id: db
+      group: stage1
+      type: system
+      owner: Customer
+      label: PostgreSQL
+      subtitle: Listing and outbox
+      description: The catalogue already owns product status and database transactions.
+    - id: cdc
+      group: stage2
+      type: system
+      owner: Third party
+      label: Debezium and Kafka
+      subtitle: Committed changes
+      description: The connector reads changes and the broker carries keyed records.
+    - id: writer
+      group: stage3
+      type: system
+      owner: Custom
+      label: Index writer
+      subtitle: Apply revision 18
+      description: The search API accepts external versions.
+    - id: index
+      group: stage4
+      type: system
+      owner: Third party
+      label: OpenSearch
+      subtitle: Hidden listing
+      description: The index serves search documents and filters.
+    edges:
+    - from: db
+      to: cdc
+      type: data
+      label: Committed outbox row with merchant and revision
+    - from: cdc
+      to: writer
+      type: data
+      label: A keyed event that may arrive again
+    - from: writer
+      to: index
+      type: data
+      label: A versioned document with visible set to false
+  work:
+    db: Write the event with the edit. Assign a monotonic revision per merchant and listing.
+    cdc: Configure the outbox route, retention, partition key and lag alarms.
+    writer: Map the key and revision. Classify stale writes separately from errors that need a retry.
+    index: Retain the hidden marker through replay. Exclude it from public results and enforce visibility
+      again at checkout.
+meeting-actions:
+  flow:
+    version: 1
+    kind: system-flow
+    direction: right
+    title: One workstation · no task system credentials
+    groups:
+    - id: stage1
+      label: Local recording
+      kind: lane
+      order: 1
+    - id: stage2
+      label: whisper.cpp
+      kind: lane
+      order: 2
+    - id: stage3
+      label: Ollama
+      kind: lane
+      order: 3
+    - id: stage4
+      label: Review notebook
+      kind: lane
+      order: 4
+    nodes:
+    - id: audio
+      group: stage1
+      type: system
+      owner: Customer
+      label: Local recording
+      subtitle: Approved test audio
+      description: The chair supplies a permitted recording and meeting date.
+    - id: asr
+      group: stage2
+      type: system
+      owner: Third party
+      label: whisper.cpp
+      subtitle: Timed transcript
+      description: The speech engine can run on the device.
+    - id: extract
+      group: stage3
+      type: system
+      owner: Third party
+      label: Ollama
+      subtitle: Structured candidates
+      description: The local runtime accepts a response schema with compatible models.
+    - id: desk
+      group: stage4
+      type: system
+      owner: Custom
+      label: Review notebook
+      subtitle: SQLite and audio replay
+      description: SQLite stores local data. The chair still owns the minutes.
+    edges:
+    - from: audio
+      to: asr
+      type: data
+      label: Audio from a file selected for this meeting
+    - from: asr
+      to: extract
+      type: data
+      label: Timestamped text with stable segment numbers
+    - from: extract
+      to: desk
+      type: data
+      label: Candidate fields linked to the words used as evidence
+  work:
+    audio: Choose a local folder and agree retention for originals, transcripts and backups.
+    asr: Select a model that fits the laptop. Keep segment IDs and test names, interruptions and numbers.
+    extract: Request action, owner, due date, evidence IDs and uncertainty. Allow empty fields.
+    desk: Validate segment references, play adjacent audio and export only reviewed rows.
+subscription-access:
+  flow:
+    version: 1
+    kind: system-flow
+    direction: right
+    title: Workspace W7 · refresh the feature set
+    groups:
+    - id: stage1
+      label: Stripe Billing
+      kind: lane
+      order: 1
+    - id: stage2
+      label: Amazon SQS
+      kind: lane
+      order: 2
+    - id: stage3
+      label: Lambda worker
+      kind: lane
+      order: 3
+    - id: stage4
+      label: Workspace API
+      kind: lane
+      order: 4
+    nodes:
+    - id: billing
+      group: stage1
+      type: system
+      owner: Third party
+      label: Stripe Billing
+      subtitle: Feature change
+      description: Stripe exposes entitlements and related notifications.
+    - id: queue
+      group: stage2
+      type: system
+      owner: Third party
+      label: Amazon SQS
+      subtitle: Refresh request
+      description: A managed queue buffers deliveries for a Lambda consumer.
+    - id: worker
+      group: stage3
+      type: system
+      owner: Custom
+      label: Lambda worker
+      subtitle: Fetch current features
+      description: Lambda runs the handler and DynamoDB supports conditional writes.
+    - id: app
+      group: stage4
+      type: system
+      owner: Customer
+      label: Workspace API
+      subtitle: Check export permission
+      description: The application already knows workspace members and roles.
+    edges:
+    - from: billing
+      to: queue
+      type: data
+      label: Verified customer reference and event identity via the receiving endpoint
+    - from: queue
+      to: worker
+      type: data
+      label: A batch of refresh requests that may contain a retry
+    - from: worker
+      to: app
+      type: data
+      label: A complete versioned snapshot by workspace, read by the application
+  work:
+    billing: Map products to features and bind the test customer to W7. Keep the signed request available
+      for verification.
+    queue: Configure retry limits, failed-message handling and an alarm for the oldest pending refresh.
+    worker: Read the full current list. Commit only if the local revision is unchanged. Reread after a conflict.
+    app: Combine membership with a fresh entitlement snapshot at the export endpoint. Show the last check
+      to support.
+ticket-routing:
+  flow:
+    version: 1
+    kind: system-flow
+    direction: right
+    title: T91 · recommend a queue, preserve the original
+    groups:
+    - id: stage1
+      label: Jira Service Management
+      kind: lane
+      order: 1
+    - id: stage2
+      label: Routing service
+      kind: lane
+      order: 2
+    - id: stage3
+      label: Dispatch rules
+      kind: lane
+      order: 3
+    - id: stage4
+      label: Dispatcher
+      kind: lane
+      order: 4
+    nodes:
+    - id: desk
+      group: stage1
+      type: system
+      owner: Customer
+      label: Jira Service Management
+      subtitle: New message T91
+      description: The service desk retains the request, assignment and history.
+    - id: model
+      group: stage2
+      type: system
+      owner: Custom
+      label: Routing service
+      subtitle: Rank candidate queues
+      description: SetFit and scikit-learn supply alternative classification tools.
+    - id: policy
+      group: stage3
+      type: system
+      owner: Custom
+      label: Dispatch rules
+      subtitle: Decide when to abstain
+      description: The team already owns routing priorities and escalation rules.
+    - id: agent
+      group: stage4
+      type: role
+      owner: People
+      label: Dispatcher
+      subtitle: Confirm the first owner
+      description: The dispatcher can assign a ticket and involve a second team.
+    edges:
+    - from: desk
+      to: model
+      type: data
+      label: Initial text and ticket ID with unnecessary personal fields removed
+    - from: model
+      to: policy
+      type: data
+      label: Two proposed labels and a model version, with no write authority
+    - from: policy
+      to: agent
+      type: data
+      label: A suggestion and the reason for manual review
+  work:
+    desk: Provide a permitted copy of the initial message and a stable ticket ID. Exclude later replies from
+      inference.
+    model: Train on agreed examples. Store model version, language, candidate queues and uncertainty against
+      T91.
+    policy: Route uncertain or mixed messages to a reviewer. Evaluate thresholds independently for each language.
+    agent: Show the original message and candidates. Capture the reason for any change before updating the
+      queue.
+trip-recovery:
+  flow:
+    version: 1
+    kind: system-flow
+    direction: right
+    title: Trip T61 · A request can outlive the worker
+    groups:
+    - id: stage1
+      label: Travel desk
+      kind: lane
+      order: 1
+    - id: stage2
+      label: Temporal workflow
+      kind: lane
+      order: 2
+    - id: stage3
+      label: Suppliers
+      kind: lane
+      order: 3
+    nodes:
+    - id: desk
+      group: stage1
+      type: system
+      owner: Customer
+      label: Travel desk
+      subtitle: Accepted itinerary B
+      description: The existing case system retains the traveller’s selection.
+    - id: flow
+      group: stage2
+      type: system
+      owner: Custom
+      label: Temporal workflow
+      subtitle: Track each booking
+      description: Temporal persists workflow progress and schedules activities.
+    - id: hotel
+      group: stage3
+      type: system
+      owner: Third party
+      label: Hotel API
+      subtitle: Room H8
+      description: The test partner confirms a room and supplies a cancellation deadline.
+    - id: flight
+      group: stage3
+      type: system
+      owner: Third party
+      label: Airline API
+      subtitle: Lookup by T61-B
+      description: The test airline offers a booking reference lookup.
+    edges:
+    - from: desk
+      to: flow
+      type: data
+      label: The accepted itinerary version and fare limit for T61
+    - from: flow
+      to: hotel
+      type: data
+      label: A room request and later an explicit cancellation only if permitted
+    - from: flow
+      to: flight
+      type: data
+      label: The selected flight with a stable operation key followed by a status lookup
+  work:
+    desk: Store the accepted terms against T61 in PostgreSQL. Give the desk a manual hold control.
+    flow: Write Python activities with stable references, a deadline and a path for an operator decision.
+    hotel: Save its local deadline and time zone. Treat cancellation as a separate operation with its own
+      receipt.
+    flight: Recover an accepted flight before any retry. Require a positive result before exchanging the old
+      itinerary.
+visual-inspection:
+  flow:
+    version: 1
+    kind: system-flow
+    direction: right
+    title: Camera C2 · observe and record, with no machine control
+    groups:
+    - id: stage1
+      label: Inputs
+      kind: lane
+      order: 1
+    - id: stage2
+      label: OpenVINO runner
+      kind: lane
+      order: 2
+    - id: stage3
+      label: Quality reviewer
+      kind: lane
+      order: 3
+    nodes:
+    - id: camera
+      group: stage1
+      type: system
+      owner: Customer
+      label: Camera station
+      subtitle: Carton and image ID
+      description: The line provides a camera, trigger and batch reference.
+    - id: model
+      group: stage1
+      type: system
+      owner: Third party
+      label: Anomalib model
+      subtitle: Versioned PatchCore export
+      description: Anomalib provides training and deployment tools.
+    - id: edge
+      group: stage2
+      type: system
+      owner: Custom
+      label: OpenVINO runner
+      subtitle: Score a local image
+      description: OpenVINO provides the inference runtime on supported hardware.
+    - id: review
+      group: stage3
+      type: role
+      owner: People
+      label: Quality reviewer
+      subtitle: Inspect the evidence
+      description: The quality team already owns product disposition.
+    edges:
+    - from: camera
+      to: edge
+      type: data
+      label: Original image and trigger identity from camera C2
+    - from: model
+      to: edge
+      type: data
+      label: Tested model artefact with the exact input preparation settings
+    - from: edge
+      to: review
+      type: data
+      label: Image reference, highlighted region, score and model version for review
+  work:
+    camera: Measure exposure and missing frames. Keep the original image for a disputed result.
+    model: Train on approved good samples. Freeze the crop, score threshold and export settings together.
+    edge: Join each score to its frame, batch and model version. Record an unavailable result if inference
+      misses its deadline.
+    review: Review exceptions and a blind sample of accepted images. Classify lighting problems separately
+      from packaging defects.

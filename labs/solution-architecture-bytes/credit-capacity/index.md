@@ -43,7 +43,7 @@ entity_mentions:
   - "sap-sales"
 semantic_links:
   - type: "related_topic"
-    title: "Solution Architecture Bytes — SAP S/4HANA design studies"
+    title: "Solution Architecture Bytes — enterprise solution studies"
     url: "/labs/solution-architecture-bytes/"
   - type: "related_topic"
     title: "Set up credit checks in SAP S/4HANA"

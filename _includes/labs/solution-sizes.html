@@ -1,0 +1,6 @@
+<div class="study-size-scale">
+  {% for level in site.data.labs.solution_architecture.sizes %}
+    <div><strong>{{ level[0] }} · {{ level[1].label }}</strong><span>{{ level[1].detail }}</span></div>
+  {% endfor %}
+</div>
+<p>These sizes describe the pilot’s complexity. Rollout and optional experiments sit outside it. <a href="{{ '/labs/solution-architecture-bytes/solution-navigator/#estimate-method' | relative_url }}">See how a change of scope changes the size</a></p>

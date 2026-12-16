@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/solution-architecture-bytes/ticket-routing/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/ticket-routing/",
+  "title": "Routing multilingual support tickets with SetFit and Jira",
+  "description": "Compare rules, classifiers and manual dispatch on multilingual support requests. Measure handoffs and misrouted messages by language.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-16",
+    "last_modified_at": "2026-12-16",
+    "evidence_review_mode": "Agent review of public sources and the proposed design. The scenario and pilot size are illustrative. No implementation or measured result is claimed.",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-16",
+    "last_reviewed_at": "2026-12-16",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-16"
+  },
+  "search": {
+    "intent": "Routing multilingual support tickets with SetFit and Jira architecture, alternatives, failure tests and pilot size",
+    "canonical": "https://dkharlanau.github.io/labs/solution-architecture-bytes/ticket-routing/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "ai-architecture",
+    "id": "https://dkharlanau.github.io/entities/#ai-architecture",
+    "name": "Practical AI Architecture",
+    "type": "Thing",
+    "description": "RAG, tools, MCP, agents, evals, security and deployment patterns for practical AI systems.",
+    "same_as": []
+  },
+  "mentions": [
+    "business-ai"
+  ],
+  "tags": [
+    "ai",
+    "business-ai",
+    "enterprise-architecture",
+    "solution-design"
+  ],
+  "relationships": [
+    {
+      "type": "parent_context",
+      "title": "Solution Architecture Bytes — enterprise solution studies",
+      "url": "/labs/solution-architecture-bytes/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Local meeting notes with whisper.cpp and Ollama",
+      "url": "/labs/solution-architecture-bytes/meeting-actions/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Visual inspection on an industrial PC with Anomalib and OpenVINO",
+      "url": "/labs/solution-architecture-bytes/visual-inspection/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "AWS · Email support with Jira Service Management",
+      "url": "https://aws.amazon.com/blogs/machine-learning/automate-customer-support-with-amazon-bedrock-langgraph-and-mistral-models/"
+    },
+    {
+      "title": "Hugging Face · SetFit",
+      "url": "https://huggingface.co/docs/setfit/index"
+    },
+    {
+      "title": "scikit-learn · Text classification with sparse features",
+      "url": "https://scikit-learn.org/stable/auto_examples/text/plot_document_classification_20newsgroups.html"
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/solution-architecture-bytes/field-service-billing/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/field-service-billing/",
+  "title": "From field service dispatch to billing in SAP S/4HANA",
+  "description": "Trace two field visits through SAP Field Service Management, Cloud Integration and S/4HANA. Scope a pilot for actual work, corrections and billing.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-16",
+    "last_modified_at": "2026-12-16",
+    "evidence_review_mode": "Agent editorial review of linked product scope and illustrative decisions. No customer deployment, delivery metrics or tenant tests are claimed.",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-16",
+    "last_reviewed_at": "2026-12-16",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-16"
+  },
+  "search": {
+    "intent": "From field service dispatch to billing in SAP S/4HANA architecture, pilot size and delivery risks",
+    "canonical": "https://dkharlanau.github.io/labs/solution-architecture-bytes/field-service-billing/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "sap-architecture-decisions",
+    "id": "https://dkharlanau.github.io/entities/#sap-architecture-decisions",
+    "name": "SAP Architecture Decisions",
+    "type": "Thing",
+    "description": "Authored decision models that connect SAP domain evidence to explicit defaults, trade-offs, exceptions, and recovery ownership.",
+    "same_as": []
+  },
+  "mentions": [
+    "sap-s4hana"
+  ],
+  "tags": [
+    "enterprise-architecture",
+    "sap-s4hana",
+    "solution-design"
+  ],
+  "relationships": [
+    {
+      "type": "parent_context",
+      "title": "Solution Architecture Bytes — enterprise solution studies",
+      "url": "/labs/solution-architecture-bytes/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Offline mobile operations around SAP S/4HANA",
+      "url": "/labs/solution-architecture-bytes/offline-mobile-operations/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Customer returns and in-house repair in SAP S/4HANA",
+      "url": "/labs/solution-architecture-bytes/returns-and-repair/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Integration with SAP Field Service Management",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD/6ef7f849fed34f95adfc449f29835255/eb4920859bdd4f4ab8581bfe366ab2d3.html"
+    },
+    {
+      "title": "Billing of Service Transactions",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD/adbae5bcd5994f159bf2847a11397b61/6dbc27b83bff4dcc9dac0631df46b226.html"
+    },
+    {
+      "title": "United Utilities, field service planning requirement",
+      "url": "https://www.find-tender.service.gov.uk/Notice/078893-2025/PDF#page=1"
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

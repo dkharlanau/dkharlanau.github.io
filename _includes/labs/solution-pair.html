@@ -1,0 +1,16 @@
+{% assign cases = site.data.labs.solution_architecture.proposals %}
+{% for path in site.data.labs.solution_architecture.reading_paths %}
+  {% if path.first == include.slug or path.second == include.slug %}
+    {% assign other = path.first %}
+    {% if path.first == include.slug %}{% assign other = path.second %}{% endif %}
+    {% assign paired = cases | where: 'slug', other | first %}
+<nav class="study-pair" aria-label="Paired reading">
+  <span>Read the other side</span>
+  <h2>{{ path.title | escape }}</h2>
+  <p>{{ path.focus | escape }}</p>
+  <a href="{{ series | append: paired.slug | append: '/' | relative_url }}" data-open-same-tab="true">{{ paired.title | escape }} <span aria-hidden="true">→</span></a>
+  <a href="{{ series | append: '?view=paths#proposals' | relative_url }}" data-open-same-tab="true">All reading paths</a>
+</nav>
+  {% break %}
+  {% endif %}
+{% endfor %}

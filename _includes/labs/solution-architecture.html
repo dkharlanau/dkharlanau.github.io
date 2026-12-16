@@ -1,0 +1,53 @@
+{% assign architecture_slug = page.url | split: '/' | last %}
+{% assign design = site.data.labs.solution_architecture.architecture[architecture_slug] %}
+{% assign diagram = design.flow | default: site.data.labs.solution_architecture.offline_mobile %}
+<div class="study-architecture">
+  {% if design.flow %}
+  <figure data-vwb-kind="{{ diagram.kind }}" aria-labelledby="architecture-caption">
+    <figcaption id="architecture-caption">{{ diagram.title | escape }}</figcaption>
+    <div class="study-architecture__route">
+      {% for stage in diagram.groups %}
+        {% assign members = diagram.nodes | where: 'group', stage.id %}
+        <div class="study-architecture__stage">
+          {% for component in members %}
+          <a class="study-architecture__node" href="#part-{{ component.id }}" data-owner="{{ component.owner | escape }}" data-open-same-tab="true">
+            <small>{{ component.owner | escape }}</small>
+            <strong>{{ component.label | escape }}</strong>
+            <span>{{ component.subtitle | escape }}</span>
+          </a>
+          {% endfor %}
+        </div>
+        {% unless forloop.last %}
+          <svg viewBox="0 0 28 16" width="28" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 8h25m-7-7 7 7-7 7"/></svg>
+        {% endunless %}
+      {% endfor %}
+    </div>
+    <details>
+      <summary>What crosses each connection?</summary>
+      <ol>
+        {% for link in diagram.edges %}
+          {% assign origin = diagram.nodes | where: 'id', link.from | first %}
+          {% assign target = diagram.nodes | where: 'id', link.to | first %}
+          <li><strong>{{ origin.label | escape }} → {{ target.label | escape }}</strong> · {{ link.label | escape }}</li>
+        {% endfor %}
+      </ol>
+    </details>
+  </figure>
+  {% endif %}
+  <h3 id="project-work">What exists and what we would build</h3>
+  <div class="table-scroll study-table study-table--stacked" tabindex="0" role="region" aria-labelledby="project-work">
+    <table class="study-table__table" role="table">
+      <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Component</th><th role="columnheader" scope="col">Already available</th><th role="columnheader" scope="col">Our project work</th></tr></thead>
+      <tbody role="rowgroup">
+        {% for part in diagram.nodes %}
+          {% assign task = design.work[part.id] %}
+          <tr id="part-{{ part.id }}" role="row" tabindex="-1">
+            <th scope="row" role="rowheader">{{ part.label | escape }}</th>
+            <td role="cell" data-label="Already available">{{ task.supplied | default: part.description | escape }}</td>
+            <td role="cell" data-label="Our project work">{{ task.project | default: task | escape }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>

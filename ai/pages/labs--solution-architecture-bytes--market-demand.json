@@ -13,35 +13,36 @@
   "publication": {
     "status": "reviewed",
     "verified": true,
-    "last_reviewed": "2026-12-11",
-    "last_modified_at": "2026-12-12",
+    "last_reviewed": "2026-12-16",
+    "last_modified_at": "2026-12-16",
     "evidence_review_mode": null,
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-12",
-    "last_reviewed_at": "2026-12-11",
+    "content_updated_at": "2026-12-16",
+    "last_reviewed_at": "2026-12-16",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-12"
+    "significant_lastmod": "2026-12-16"
   },
   "search": {
-    "intent": "Current enterprise SAP architecture project demand real RFP requirements and implementation examples",
+    "intent": "Enterprise integration, AI and SAP architecture demand, RFP requirements and project examples",
     "canonical": "https://dkharlanau.github.io/labs/solution-architecture-bytes/market-demand/",
     "robots": "index,follow"
   },
   "primary_entity": {
-    "key": "sap-s4hana",
-    "id": "https://dkharlanau.github.io/entities/#sap-s4hana",
-    "name": "SAP S/4HANA",
-    "type": "SoftwareApplication",
-    "description": "Enterprise ERP platform used as the primary SAP application context in this knowledge base.",
-    "same_as": [
-      "https://www.sap.com/products/erp/s4hana.html"
-    ]
+    "key": "solution-architecture",
+    "id": "https://dkharlanau.github.io/entities/#solution-architecture",
+    "name": "Solution Architecture",
+    "type": "Thing",
+    "description": "Design decisions for enterprise applications, integration, data and AI across cloud and local systems.",
+    "same_as": []
   },
   "mentions": [
-    "sap-integration"
+    "sap-s4hana",
+    "sap-integration",
+    "business-ai"
   ],
   "tags": [
+    "business-ai",
     "enterprise-architecture",
     "integration",
     "sap-s4hana",
@@ -50,18 +51,13 @@
   "relationships": [
     {
       "type": "same_domain",
-      "title": "SAP solution design navigator — choose an implementation approach",
+      "title": "Enterprise solution design navigator",
       "url": "/labs/solution-architecture-bytes/solution-navigator/"
     },
     {
       "type": "parent_context",
-      "title": "Solution Architecture Bytes — SAP S/4HANA design studies",
+      "title": "Solution Architecture Bytes — enterprise solution studies",
       "url": "/labs/solution-architecture-bytes/"
-    },
-    {
-      "type": "same_domain",
-      "title": "Business Request Radar — enterprise architecture problems and options",
-      "url": "/labs/solution-architecture-bytes/business-requests/"
     },
     {
       "type": "parent_context",
@@ -69,14 +65,19 @@
       "url": "/labs/"
     },
     {
-      "type": "same_domain",
-      "title": "Document management for 65,000 users: architecture and sizing",
-      "url": "/labs/solution-architecture-bytes/enterprise-document-management/"
+      "type": "related_topic",
+      "title": "Business Request Radar — enterprise architecture problems and options",
+      "url": "/labs/solution-architecture-bytes/business-requests/"
     },
     {
-      "type": "same_domain",
-      "title": "From a goods movement to an FI posting",
-      "url": "/labs/enterprise-context/finance-logistics/"
+      "type": "related_topic",
+      "title": "From a supplier PDF to an ERP transaction",
+      "url": "/labs/business-ai/document-to-erp-ai/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Controlling access to ERP tools for AI agents",
+      "url": "/labs/business-ai/erp-agent-gateway/"
     }
   ],
   "sources": [],

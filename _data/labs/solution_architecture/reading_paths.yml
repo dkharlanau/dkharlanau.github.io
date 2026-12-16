@@ -1,0 +1,74 @@
+- title: Can a late event undo a decision?
+  focus: A seller withdraws a listing and a subscriber loses a feature. Decide when to trust the revision
+    on an event and when to fetch current state.
+  first: catalogue-stream
+  second: subscription-access
+- title: What should the model leave undecided?
+  focus: Listen for a correction in a meeting, then read a ticket that needs two teams. Compare the evidence
+    a reviewer needs before assigning either task.
+  first: meeting-actions
+  second: ticket-routing
+- title: When should an operator take over?
+  focus: A hotel deadline approaches while an airline stays silent. A new lamp floods a quality desk with
+    alerts. Work out how much time each team has to act.
+  first: trip-recovery
+  second: visual-inspection
+- title: When does Joule need a custom skill?
+  focus: Try an employee leave request using existing capabilities, then design a retail question that needs
+    three separate facts and a custom service.
+  first: joule-time-off
+  second: joule-retail-launch
+- title: How far should a desktop tool go?
+  focus: Check a price file on a disconnected PC. Then watch a clerk hand a delivery to a carrier portal.
+    Find the point at which a retry can change a real transaction.
+  first: price-file-check
+  second: desktop-dispatch
+- title: Can a reviewer reconstruct the original?
+  focus: Find a disputed character on a scanned card, then account for identical documents in two places.
+    Decide what evidence must stay with every copy.
+  first: archive-digitisation
+  second: local-document-review
+- title: Can the shift keep working offline?
+  focus: Follow a pallet across a loading dock, then a production order across a shift change. Decide what the next team can count on while SAP is unreachable.
+  first: offline-mobile-operations
+  second: production-execution
+- title: When does a promise become binding?
+  focus: An approved price changes at checkout. A supplier revises a delivery date. Look for the version each party actually agreed to.
+  first: b2b-order-portal
+  second: supplier-collaboration
+- title: Did the invoice arrive twice?
+  focus: Sit with the sender, then with the buyer. Find the evidence that connects a transmission receipt to a single payable invoice.
+  first: electronic-invoicing
+  second: invoice-intake
+- title: Who pays for the part that came back?
+  focus: Start in the technician’s van and finish at the repair bench. Trace the evidence for charging a customer or issuing a credit.
+  first: field-service-billing
+  second: returns-and-repair
+- title: Which customer record survives a move?
+  focus: Create a business partner in one company and look up an old order after migration. Test which identifiers and access rights still work.
+  first: partner-onboarding
+  second: cutover-and-history
+- title: Who can act on a late message?
+  focus: A shipment changes after booking. The night shift gets a flood of alerts. Trace the handoff between the planner and the person authorised to retry.
+  first: transport-network
+  second: integration-support
+- title: How much can the network deliver?
+  focus: Start with a promotion that exceeds packing capacity. Then ask whether the extra cartons on a partner
+    dashboard are real before you offer them to Sales.
+  first: supply-planning
+  second: stock-analytics
+- title: Can the adviser pick up where the customer left off?
+  focus: Recover a dropped call, then draft a reply about a return. Identify which facts come from the customer,
+    the order and the terms accepted at checkout.
+  first: service-handover
+  second: service-assistant
+- title: When does a transfer take effect?
+  focus: A buyer moves to Finance. Remove an old approval role and correct a payroll allocation. See why HR,
+    access and accounting can each need a different date.
+  first: workforce-access
+  second: payroll-to-finance
+- title: Which machine was actually there?
+  focus: Follow a late sensor reading to the old motor. Then find the drawing the crew received before a retrofit.
+    In both cases, a correct answer depends on time.
+  first: condition-monitoring
+  second: engineering-drawings

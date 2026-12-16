@@ -1,207 +1,144 @@
 ---
 layout: default
-title: "SAP solution design navigator — choose an implementation approach"
-description: "Choose SAP standard, RAP, CAP, integration, workflow or external software by business constraints, ownership, failure risks and practical proof."
+title: Enterprise solution design navigator
+description: Frame enterprise workshops around business outcomes, system ownership, viable options and evidence
+  for a solution decision.
 permalink: /labs/solution-architecture-bytes/solution-navigator/
-author: "Dzmitryi Kharlanau"
+author: Dzmitryi Kharlanau
 content_model: architecture
 status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-12
-last_reviewed: 2026-12-11
-review_method: "Agent editorial review of decision method, synthetic value example and transfer exercises; product fit remains conditional on release and target-system evidence."
-search_intent: "How to choose SAP standard RAP CAP BTP integration workflow or external solution architecture"
+last_modified_at: '2026-12-16'
+last_reviewed: '2026-12-16'
+review_method: Agent editorial review of the decision method and illustrative enterprise scenarios.
+search_intent: Enterprise integration, AI and SAP solution architecture workshop decisions
 career_impact: mapped
-career_skills: [integration-cleancore, integration-patterns, lead-decision]
-tags: [enterprise-architecture, sap-s4hana, solution-design, integration]
+career_skills:
+- integration-cleancore
+- integration-patterns
+- lead-decision
+tags:
+- enterprise-architecture
+- business-ai
+- sap-s4hana
+- solution-design
+- integration
 hide_global_cta: true
 structured_data:
   type: TechArticle
 # ai-discovery-managed:start
-primary_topic: "sap-s4hana"
+primary_topic: "solution-architecture"
 ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--solution-navigator.json"
 entity_mentions:
+  - "business-ai"
+  - "sap-s4hana"
   - "sap-integration"
 semantic_links:
   - type: "same_domain"
     title: "Enterprise architecture market demand — public RFPs and real projects"
     url: "/labs/solution-architecture-bytes/market-demand/"
   - type: "parent_context"
-    title: "Solution Architecture Bytes — SAP S/4HANA design studies"
+    title: "Solution Architecture Bytes — enterprise solution studies"
     url: "/labs/solution-architecture-bytes/"
-  - type: "same_domain"
-    title: "Business Request Radar — enterprise architecture problems and options"
-    url: "/labs/solution-architecture-bytes/business-requests/"
   - type: "parent_context"
     title: "SAP and AI learning labs"
     url: "/labs/"
-  - type: "same_domain"
-    title: "Document management for 65,000 users: architecture and sizing"
-    url: "/labs/solution-architecture-bytes/enterprise-document-management/"
-  - type: "same_domain"
-    title: "From a goods movement to an FI posting"
-    url: "/labs/enterprise-context/finance-logistics/"
+  - type: "related_topic"
+    title: "Business Request Radar — enterprise architecture problems and options"
+    url: "/labs/solution-architecture-bytes/business-requests/"
+  - type: "related_topic"
+    title: "From a supplier PDF to an ERP transaction"
+    url: "/labs/business-ai/document-to-erp-ai/"
+  - type: "related_topic"
+    title: "Controlling access to ERP tools for AI agents"
+    url: "/labs/business-ai/erp-agent-gateway/"
 # ai-discovery-managed:end
 ---
-# SAP solution design navigator — choose an implementation approach
-{: #a-solution-navigator-for-enterprise-design-discussions}
+# Enterprise solution design navigator
 
-A customer describes a slow process, an Excel file that has become critical, or an approval that keeps going to the wrong person. I use this page to turn that request into a short design brief: the outcome, viable alternatives, an owner and the first test. We can do useful architecture work before we have delivered that exact solution, provided we make the limits of our evidence clear.
+A workshop request may arrive as “we need a mobile app” or “we need a B2B portal”. Before choosing a platform, I would ask which business action the current landscape cannot support and where the outcome becomes binding.
 
-## Try the recommendation without the product name
+Use the [solution studies](/labs/solution-architecture-bytes/) to compare complete designs. The navigator helps turn the discussion into a decision that another team can challenge.
 
-“We will use an event” tells me very little. I would write “The partner may display a block status up to five minutes old. Order acceptance still checks the responsible system. If the check fails, record the request as pending.” Now a reviewer can dispute the five minutes, the authority or the fallback.
+## Start with the business journey
 
-Change the requirement. The partner must prove every block and unblock during the day. Two identical snapshots can hide a transition. I would reopen the choice and ask for retained change evidence. Take this version to the [selective replication study](/labs/solution-architecture-bytes/selective-bp-replication/) and specify the smallest failing test.
+For a B2B order portal, map the buyer organisation, price agreement, quote, order acceptance, fulfilment and invoice. The buyer may approve a purchase before the seller accepts it. Establish which system owns each state and who can resolve a disagreement.
 
-## Turn the request into a decision
+For an [offline mobile application](/labs/solution-architecture-bytes/offline-mobile-operations/), map the physical task, local capture, server acceptance and SAP posting. Ask whether work may proceed while disconnected. That answer determines whether a pending submission is sufficient or an online confirmation is mandatory.
 
-Consider a **synthetic practice request**: “Send our partner only the customer block changes.” The wording already suggests a solution. I would first establish the problem behind it.
+## Compare two sides of a decision
 
-1. **Name the outcome.** Does the partner need the current block within five minutes, or every block and unblock in order? Is the cost unwanted partner messages, SAP reads or middleware executions? Write one observable result.
-2. **Find the non-negotiable conditions.** Record the edition and release, data scope, security rules, approved platforms and maximum delay. Mark unavailable facts as unknown. “Prefer events” is a preference; “preserve every committed transition” is a requirement.
-3. **Assign ownership.** Who owns the block, customer-key mapping, delivery acknowledgement and unresolved exceptions? A customer record in two systems does not imply that both may change it.
-4. **Compare a small set of routes.** Check a released source filter first, then reuse the existing integration with state comparison. Consider events or polling if they meet the contract. Do not build a new platform merely to reduce one receiver's traffic.
-5. **Try to break the recommendation.** Set, clear and restore a block; delay an event; lose the receiver's response. Check the required business result. An ordinary successful message cannot settle those questions.
-6. **Make a conditional recommendation.** State what fits, what remains unproven and what result would change the choice. Give the next test an owner. A known mandatory failure removes an option from this scope unless an accepted workaround closes the gap.
+I would put two process owners in the room and ask them to work through the same event independently. Compare the answers before showing either diagram.
 
-The [selective BP replication case](/labs/solution-architecture-bytes/selective-bp-replication/) develops the data flow, acknowledgement and recovery model. Its proposed design must still be tested against the actual source and receiver contracts.
+- **How fresh is the decision?** Compare a [withdrawn product](/labs/solution-architecture-bytes/catalogue-stream/) with a [cancelled subscription](/labs/solution-architecture-bytes/subscription-access/). Give both teams an older event and ask which record can overrule it.
+- **Who accepts the assignment?** Play back the correction in [meeting notes](/labs/solution-architecture-bytes/meeting-actions/), then route a [mixed support ticket](/labs/solution-architecture-bytes/ticket-routing/). Ask when the system should leave the owner blank.
+- **How long can we wait?** Give the [travel desk](/labs/solution-architecture-bytes/trip-recovery/) a hotel deadline and the [inspection team](/labs/solution-architecture-bytes/visual-inspection/) a backlog of flagged cartons. Work out when human review stops being a viable fallback.
+- **Who can make a promise?** Compare a distributor’s approval in the [B2B portal](/labs/solution-architecture-bytes/b2b-order-portal/) with a changed date in [supplier collaboration](/labs/solution-architecture-bytes/supplier-collaboration/). Mark the point at which each side can rely on the other’s answer.
+- **Can the shift finish?** Lose the connection during [warehouse receiving](/labs/solution-architecture-bytes/offline-mobile-operations/) and during [shop floor execution](/labs/solution-architecture-bytes/production-execution/). Which physical actions can safely continue?
+- **What counts as delivery?** Trace a sender’s [electronic invoice](/labs/solution-architecture-bytes/electronic-invoicing/) into the recipient’s [AP intake queue](/labs/solution-architecture-bytes/invoice-intake/). Locate the first check that can recognise a second copy.
+- **Where did the spare part go?** Follow it from a [field visit](/labs/solution-architecture-bytes/field-service-billing/) to a [repair depot](/labs/solution-architecture-bytes/returns-and-repair/). Identify who can still correct a charge.
+- **Which identity survives a move?** Take an approved [business partner](/labs/solution-architecture-bytes/partner-onboarding/) through [cutover and archive retrieval](/labs/solution-architecture-bytes/cutover-and-history/). Prove the new key still finds the old invoice.
+- **Who can act at night?** Bring a missed [transport booking](/labs/solution-architecture-bytes/transport-network/) to the [integration support desk](/labs/solution-architecture-bytes/integration-support/). Give the analyst just the references available during an outage.
 
-## Choose the first route to investigate
+## Choose the boundary
 
-<div class="table-scroll study-table" tabindex="0" role="region" aria-label="Business needs and candidate implementation routes">
-<table class="study-table__table">
-<thead><tr><th scope="col">Requirement</th><th scope="col">First route</th><th scope="col">Alternative and trade-off</th><th scope="col">First proof</th></tr></thead>
-<tbody>
-<tr><th scope="row">Change a screen or field</th><td>Standard configuration or supported key-user extension</td><td>Developer extension for missing business logic; more lifecycle work</td><td>Demonstrate roles and released extension points</td></tr>
-<tr><th scope="row">New ERP transaction or worklist</th><td>Standard app; evaluate on-stack RAP and Fiori</td><td>Side-by-side app for independent data or lifecycle; remote consistency cost</td><td>Confirm released business object and write contract</td></tr>
-<tr><th scope="row">Partner portal</th><td>Existing approved product</td><td>CAP or another backend with an API facade; identity and operating work</td><td>Prove partner isolation and authorized writes</td></tr>
-<tr><th scope="row">Work without a network</th><td>Standard mobile capability; assess connectivity improvement</td><td>MDK/Mobile Services or native offline stack; synchronization complexity</td><td>Disconnect, capture, reconnect, revalidate and recover</td></tr>
-<tr><th scope="row">Exchange data</th><td>Supported interface and approved integration platform</td><td>Another platform if a gap remains; extra support responsibility</td><td>Show valid mapping, recovery and ownership</td></tr>
-<tr><th scope="row">Notify several applications</th><td>Released events plus approved broker</td><td>Polling when delay is acceptable; intermediate states may be lost</td><td>Test duplicate, missing and late messages</td></tr>
-<tr><th scope="row">Route approvals</th><td>Standard workflow and responsibility data</td><td>Released agent logic or BPM; duplicated policy and bypass risk</td><td>Test forbidden actions through API and UI</td></tr>
-<tr><th scope="row">Process millions of records</th><td>Standard batch and mass processing</td><td>Staging plus bounded workers; locks and recovery become explicit work</td><td>Measure throughput, contention and restart</td></tr>
-<tr><th scope="row">Manage external documents</th><td>Existing ECM or supported attachments</td><td>Content service with stable references; retention and access obligations</td><td>Check permissions, broken links and restoration</td></tr>
-<tr><th scope="row">Interpret documents or evidence</th><td>Rules and extraction baseline</td><td>AI assistance with validation and review; evaluation and operating cost</td><td>Test representative, missing-evidence and unsafe-input cases</td></tr>
-</tbody>
-</table>
-</div>
+| Business need | First route to investigate | What could change the choice |
+|---|---|---|
+| Search freshness | Test queries on the catalogue database | Load or ranking needs may justify a separate index with replay and reconciliation |
+| Support routing | Compare keyword rules with a human dispatcher | Try a classifier if labelled examples cover each language and mixed requests |
+| Visual inspection | Fix lighting and check a known label position | Try anomaly detection when normal variation defeats the optical rule |
+| B2B sales | Existing commerce platform and supported ERP integration | A narrow partner workflow may justify a separate CAP service |
+| Offline work | Standard mobile or warehouse capability, then MDK and Mobile Services | A hard real-time commitment rules out offline finalisation |
+| Supplier collaboration | Existing network or EDI agreement | Portal-only suppliers may need a separately operated channel |
+| Transport planning | Shipper TM or provider-owned planning | Contractual responsibility for routing and charges determines the boundary |
 
-These are investigation routes, not confirmed product capabilities for every installation. RAP and CAP are development models; choosing one does not provide a workflow, broker or document repository by itself. Verify edition, release, scope, licensing and supported APIs. SAP's [integration methodology](https://help.sap.com/docs/integration-suite/sap-integration-suite/sap-integration-solution-advisory-methodology), [CAP documentation](https://cap.cloud.sap/docs/) and [RAP documentation](https://help.sap.com/docs/abap-cloud/abap-rap/abap-restful-application-programming-model?source=redirect) are starting points for those checks.
+A failure in the response path can leave an order outcome uncertain. Include a recovery owner and a reconciliation test in the decision brief. The [CAP integration guide](https://cap.cloud.sap/docs/guides/integration/) describes service integration options. A CAP application can own custom process state and expose services. It still needs an identity model, supported remote interfaces and an operating team. Verify target edition, release, entitlements, security and integration contracts before treating an option as available.
 
-## Five gates before recommending a solution
+## How I size a pilot
+{: #estimate-method}
 
-**Process fit.** Demonstrate the nearest standard process with a negative case. Missing functionality, wrong master data, wrong configuration and poor usability need different fixes.
+I start with one question. If the pilot goes wrong on Friday, who has to be in the room to put things right?
 
-**Ownership.** Identify the authoritative owner of each object, attribute and state transition. A portal may own a draft while ERP owns the posted order. Include responsibility for correcting exceptions after go-live.
+| Size | What has to work | Example |
+|---|---|---|
+| S | One team can test a standalone tool or existing feature | [Check a local price file](/labs/solution-architecture-bytes/price-file-check/) |
+| M | One handoff follows an existing interface or approval path | [Review an invoice before posting](/labs/solution-architecture-bytes/invoice-intake/) |
+| L | Several teams must reconcile records or permissions across systems | [Recover an offline receipt](/labs/solution-architecture-bytes/offline-mobile-operations/#estimate) |
+| XL | Several organisations or a cutover team must rehearse recovery together | [Reverse a carrier booking](/labs/solution-architecture-bytes/transport-network/) |
 
-**Consistency and latency.** Distinguish an authoritative answer, an accepted request and a projection that may lag. Current-state polling cannot reconstruct a short-lived state that changed again before the read.
+I use the smallest size that covers the hardest required handoff. The size applies to the stated pilot. Rollout, subscriptions and optional experiments need their own decisions.
 
-**Contract and access.** Confirm the released API or extension, field semantics, identity boundary and actual authorization. Test the action that must be denied as well as the action that should succeed.
+### How the same request changes size
 
-**Operability.** Define retry safety, reconciliation, retention, monitoring, deployment and rollback. Identify who can replay a failed request and how they know whether it already took effect.
+A sales analyst can compare a price file with itself on a laptop. That is **S**. Add a read-only lookup through an existing SAP interface and I would call it **M**. Let the tool update prices while a storefront still has open quotes and it becomes **L**. Require independent dealers to switch price lists together with a coordinated rollback and we have **XL**.
 
-A high average score cannot compensate for a failed mandatory gate. An attractive document platform that cannot meet a required residency condition is not eligible for that design. An unknown mandatory capability remains an open decision; it does not count as half a pass. Rank cost, usability and development effort only among options that can meet the required outcome.
-
-## Keep evidence separate from confidence
-
-For each important claim, record both **capability status** and **evidence**. “Documented” says where a claim comes from; it does not mean the feature has been enabled or tested in our system.
-
-<div class="table-scroll study-table" tabindex="0" role="region" aria-label="Capability claims and their evidence boundaries">
-<table class="study-table__table">
-<thead><tr><th scope="col">Record</th><th scope="col">What it allows us to say</th><th scope="col">What still needs checking</th></tr></thead>
-<tbody>
-<tr><th scope="row">Supported in documentation</th><td>A named source describes the scoped behavior</td><td>Release, configuration, roles and actual data</td></tr>
-<tr><th scope="row">Observed in a local experiment</th><td>The published synthetic input produced the recorded output</td><td>SAP contracts, real concurrency and operational behavior</td></tr>
-<tr><th scope="row">Partial or workaround</th><td>Only part of the requirement is covered directly</td><td>Whether the extra step meets acceptance criteria at an acceptable cost</td></tr>
-<tr><th scope="row">Unknown or conflicting</th><td>The current evidence does not settle the claim</td><td>A named source or test that can change the decision</td></tr>
-</tbody>
-</table>
-</div>
-
-A missing section in one screen does not establish a product-wide limitation. A rejected action in a defined role may still be enough to reject that particular setup for the required task. Keep the tested scope with the conclusion.
-
-## Check whether the improvement is worth building
-
-I would ask for the current workload before estimating an automation. Here is a **synthetic calculation**, not measured customer savings.
-
-Assume 1,000 cases per month, six minutes of manual work per case and a proposed two-minute assisted process. The gross capacity released would be `1,000 × (6 − 2) / 60 = 66.7 hours/month`. Subtract an assumed 12 hours of exception review and eight hours of operation: **46.7 hours/month of possible net capacity**.
-
-If only 60% of cases can use the new process, the same assumptions give `600 × 4 / 60 − 12 − 8 = 20 hours/month`. That difference may change the choice between a small rule-based improvement and a custom application. Released time becomes a financial benefit only if the organization can use it; it is not automatically a salary saving. Implementation, subscriptions, training and transition effort still need separate estimates.
-
-Measure the baseline, eligible share, remaining review time, errors and operating effort during the pilot. If the result does not improve the agreed outcome, revise the scope or stop. Some work is justified by a mandatory control rather than time saved; state that reason explicitly.
+A larger file alone might change none of this. I would test the volume, document who can stop the change and bring one failed transaction to the workshop. If nobody can demonstrate recovery, leave that risk open before agreeing the next step.
 
 ## Copy a decision brief
 
-Fill this in before drawing the architecture. One clear sentence per field is enough to expose most missing decisions.
-
 ```text
-Request and source:
-Business outcome, baseline and acceptance threshold:
-In-scope objects, organizational levels and exclusions:
-System edition/release and mandatory constraints:
-Owners: business state / mapping / execution / exceptions:
-Options: standard / existing-platform extension / different route:
-Evidence for each mandatory capability: source or test; open gaps:
-Recommendation and the condition that would reverse it:
-Smallest falsifying test: data, action, expected result, owner:
-Effort range, recurring costs and assumptions:
-Next decision: proceed / revise / stop; evidence required:
+Business outcome and baseline:
+Pilot size and reason:
+Scope, actors and process boundaries:
+Existing systems and authoritative owners:
+Mandatory constraints and unknowns:
+Options and their operating costs:
+Proposed choice and reason:
+Condition that would reverse the choice:
+Pilot scenario, expected result and owner:
+Rollout and support responsibilities:
 ```
 
-This brief is a working architecture decision record (ADR). Attach payload examples or test results when they explain a decision. Avoid filling it with product descriptions that apply equally to every option.
+## Challenge the proposed solution
 
-## Build one small thing and defend the result
+Change one assumption. Suppose the warehouse must confirm stock immediately during a network outage. A device cannot establish a shared current stock balance while disconnected. Reconsider the process permission to move goods, connectivity and the scope of offline capture.
 
-These are proposed practice tasks. The linked cases state which experiments have actually been run. Use synthetic data and keep the first implementation separate from a production integration.
+For a portal, change the contract so a quoted price remains binding until the end of the next business day. Identify who owns that promise, how expiry is enforced and what happens when fulfilment changes. A cached price alone cannot establish the agreement.
 
-- **[Offline goods receipt](/labs/solution-architecture-bytes/offline-goods-receipt/):** begin with one receipt intent and one retry. Lose the acknowledgement after the simulated posting. The proof goal is one business effect and a recoverable result. Then explain what changes when two devices submit different intents for the same delivery.
-- **[Selective BP replication](/labs/solution-architecture-bytes/selective-bp-replication/):** compare latest-state synchronization with every-transition delivery. The proof goal is a trace showing which states the receiver actually sees. Change the requirement to preserve a brief block; decide which design must change.
-- **[Invoice approval and identity](/labs/solution-architecture-bytes/approval-routing-and-identity/):** create a small responsibility matrix with a missing owner, delegation and self-approval. The proof goal is a decision table with an explicit exception route. Challenge it with a direct API call that avoids the visible workflow.
-- **[Migration reconciliation](/labs/solution-architecture-bytes/migration-reconciliation/):** compare two synthetic extracts with equal row counts but different business content. The proof goal is a reproducible exception report and a decision on whether the scoped comparison can proceed to business review. Then remove the organizational level from a key and explain why the comparison becomes unsafe.
+## Explain the recommendation
 
-- **[Credit capacity](/labs/solution-architecture-bytes/credit-capacity/):** let two sales channels independently see EUR 30,000 available and each request EUR 20,000. Run the local counterexample. The proof goal is one shared capacity invariant, not merely two successful responses. Then change the policy to permit a documented override.
+A useful workshop summary names the business outcome, the proposed system boundary, the strongest alternative and the evidence needed to proceed. Include the cost of onboarding, operating integrations and resolving exceptions. Estimate benefits against the current workload and validate them in a limited pilot.
 
-For a larger follow-up, the [transport demand case](/labs/solution-architecture-bytes/transport-demand-integration/) adds grouping, corrections and an external planning owner. Choose it after you can explain the smaller recovery experiment.
-
-## Change one assumption before defending the design
-
-I find counterexamples more useful than long lists of technologies. A recommendation that works under one condition may become the wrong design under another. Use these short exercises to identify the boundary that changed, not just a different product.
-
-{% capture decision_drills %}
-| Starting recommendation | New business condition | What you must reconsider |
-|---|---|---|
-| Offline receipt capture | The warehouse must update unrestricted stock immediately | Whether an offline request can count as a confirmed posting; identify the safe operational fallback. |
-| Selective BP replication | A compliance system needs every intermediate block and unblock | Current-state reconciliation versus ordered, durable transitions; determine what the source can actually publish. |
-| Enterprise document platform | External suppliers upload records that internal users must not see by default | Tenant/object isolation, ownership, retention and permission revocation; prove denied access across search and download. |
-| Shared credit authority | A second ERP must issue binding confirmations during an outage | Whether a hard shared limit is still achievable; investigate provisional acceptance, allocated local capacity or a proven reservation contract. |
-| Migration reconciliation | Source and target values match, but open orders cannot be processed | The acceptance boundary: master-data correctness versus end-to-end business execution. |
-{% endcapture %}
-<div class="table-scroll study-table" tabindex="0" role="region" aria-label="Architecture counterfactual exercises">
-{{ decision_drills | markdownify | replace: '<table>', '<table class="study-table__table">' }}
-</div>
-
-For each change, give a 60-second answer with three elements: the original assumption that no longer holds, the smallest viable design adjustment, and the evidence that would justify accepting it. Avoid redesigning the entire landscape when one responsibility or contract can change.
-
-## Explain the recommendation in 30 seconds
-
-**Practice before opening the answer.** A synthetic customer needs the latest block within five minutes, already has a DRF feed, and has not yet proved receiver retry behavior. Recommend a starting point, name the main risk and request one useful test.
-
-<details>
-<summary>Compare with a suggested answer</summary>
-<p>I would first reuse the existing feed and compare the relevant block value before sending an update. This fits the current-state requirement and avoids adding another transport platform. The main risk is an uncertain result when the receiver applies a change but its response is lost. I would test that failure and confirm a safe retry or reconciliation path before approving the design. If every transition becomes mandatory, we must revisit the source change contract.</p>
-</details>
-
-A useful answer connects the business requirement to a choice, a limitation and a next action. For a two-minute version, add ownership, the strongest alternative and what would reverse the recommendation.
-
-## Continue with a real request
-
-- [Market demand and current projects](/labs/solution-architecture-bytes/market-demand/) — public requirements and reported implementations, with evidence limits.
-- [Business Request Radar](/labs/solution-architecture-bytes/business-requests/) — sourced problems and competing approaches.
-- [Task catalog](/labs/solution-architecture-bytes/tasks/) — find a similar recurring requirement.
-- [Pattern catalog](/labs/solution-architecture-bytes/patterns/) — inspect the reusable mechanism, benefits and disadvantages.
-- [SAP development architecture](/labs/enterprise-context/development/) and [enterprise integration patterns](/labs/enterprise-context/integrations/) — follow the relevant technical boundary.
-
-The selection method and exercises are independent design guidance. The [Azure architecture pattern catalog](https://learn.microsoft.com/azure/architecture/patterns) provides additional pattern definitions; it does not establish the fit of a candidate in an uninspected landscape.
+The [pattern library](/labs/solution-architecture-bytes/patterns/) and [task catalog](/labs/solution-architecture-bytes/tasks/) support technical investigation. The [Business Request Radar](/labs/solution-architecture-bytes/business-requests/) and [market register](/labs/solution-architecture-bytes/market-demand/) distinguish public requests from proposed designs.

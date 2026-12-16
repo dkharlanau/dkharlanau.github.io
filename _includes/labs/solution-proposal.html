@@ -1,0 +1,44 @@
+{% assign brief = include.proposal %}
+<section class="proposal" aria-label="Workshop proposal" data-study="{{ brief.slug }}">
+ <h2 id="options">Where I would challenge the design</h2>
+  <dl>
+    <dt>Another route</dt><dd>{{ brief.alternative | escape }}</dd>
+    <dt>What to optimise first</dt><dd>{{ brief.optimise | escape }}</dd>
+    <dt>{% if brief.track == "ai" %}How to evaluate the AI{% else %}Optional AI experiment{% endif %}</dt><dd>{{ brief.ai | escape }}</dd>
+  </dl>
+   <h2 id="pilot-scope">What I would put in the pilot</h2>
+  <p>{{ brief.scope | escape }}</p>
+  <dl>
+    <dt>Technology</dt><dd>{{ brief.platform | escape }}</dd>
+    <dt>People to involve</dt><dd>{{ brief.team | escape }}</dd>
+    <dt>Outside this pilot</dt><dd>{{ brief.exclude | escape }}</dd>
+    <dt>First rollout</dt><dd>{{ brief.upgrade | escape }}</dd>
+  </dl>
+  <h3>What to bring to discovery</h3>
+  <p>{{ brief.sizing | escape }}</p>
+  {% assign level = site.data.labs.solution_architecture.sizes[brief.pilot_size] %}
+  <h2 id="estimate">Pilot size · {{ brief.pilot_size }}</h2>
+  <div class="proposal__size">
+    <h3>{{ level.label }}</h3>
+    <p>{{ brief.size_reason | escape }}</p>
+    <details class="study-size-key">
+      <summary>Compare the four sizes</summary>
+      {% include labs/solution-sizes.html %}
+    </details>
+  </div>
+  <h3>What the team should deliver</h3>
+  <dl class="proposal__work">
+    <dt>Discovery</dt><dd>{{ brief.deliverables.discovery | escape }}</dd>
+    <dt>Build</dt><dd>{{ brief.deliverables.build | escape }}</dd>
+    <dt>Integration</dt><dd>{{ brief.deliverables.integration | escape }}</dd>
+    <dt>Acceptance</dt><dd>{{ brief.deliverables.testing | escape }}</dd>
+  </dl>
+  <button class="proposal__download" type="button" hidden>Download workshop brief <span aria-hidden="true">↓</span></button>
+  <h2 id="decision">The decision after the pilot</h2>
+  <p><strong>Evidence to proceed.</strong> {{ brief.pass | escape }}</p>
+  <p><strong>Reason to pause.</strong> {{ brief.stop | escape }}</p>
+  <nav class="proposal__next" aria-label="Continue researching">
+    <a href="{{ series | append: '#proposals' | relative_url }}" data-open-same-tab="true">All studies</a>
+    <a href="{{ series | append: 'solution-navigator/' | relative_url }}" data-open-same-tab="true">Workshop guide <span aria-hidden="true">→</span></a>
+  </nav>
+</section>

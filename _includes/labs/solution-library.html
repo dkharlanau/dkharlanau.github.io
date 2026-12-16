@@ -1,0 +1,112 @@
+{% assign proposals = site.data.labs.solution_architecture.proposals %}
+{% assign domains = proposals | map: 'domain' | uniq %}
+<section class="solution-library" id="proposals" aria-labelledby="studies-title">
+  <h2 id="studies-title" class="visually-hidden">Solution studies and reading paths</h2>
+  <div class="solution-library__bar">
+    <div class="solution-library__views" role="group" aria-label="Show in the library" hidden>
+      <button type="button" data-view="studies" aria-pressed="true">All studies</button>
+      <button type="button" data-view="research" aria-pressed="false">Research</button>
+      <button type="button" data-view="paths" aria-pressed="false"><span class="study-paths__prefix">Reading </span><span class="study-paths__label">paths</span></button>
+      <button type="button" data-view="saved" aria-pressed="false">Saved<span data-saved-count></span></button>
+    </div>
+    <span role="status">{{ proposals.size }} studies</span>
+  </div>
+  <div class="solution-library__tracks" hidden>
+    <div role="group" aria-label="Platform">
+      <button type="button" aria-pressed="true" data-track="">All platforms</button>
+      <button type="button" aria-pressed="false" data-track="independent">Cross-platform</button>
+      <button type="button" aria-pressed="false" data-track="sap">SAP</button>
+    </div>
+    <div role="group" aria-label="Topic">
+      <button type="button" aria-pressed="true" data-topic="">All topics</button>
+      <button type="button" aria-pressed="false" data-topic="integration">Integration</button>
+      <button type="button" aria-pressed="false" data-topic="ai">AI</button>
+      <button type="button" aria-pressed="false" data-topic="application">Apps</button>
+    </div>
+  </div>
+  <div class="solution-library__tools" hidden>
+    <label class="solution-library__search"><span>Search studies</span><input type="search" placeholder="Search studies or technologies" autocomplete="off"></label>
+    <label><span>Business area</span><select name="area">
+      <option value="">All areas</option>
+      {% for domain in domains %}<option>{{ domain | escape }}</option>{% endfor %}
+    </select></label>
+    <label><span>Filter by pilot size</span><select name="size">
+      <option value="">All sizes</option>
+      {% for level in site.data.labs.solution_architecture.sizes %}<option value="{{ level[0] }}">Size {{ level[0] }}</option>{% endfor %}
+    </select></label>
+    <label><span>Sort studies</span><select name="sort"><option value="index">Study order</option><option value="low">Smallest first</option><option value="high">Largest first</option></select></label>
+  </div>
+  <details class="study-size-key">
+    <summary>How I size a pilot</summary>
+    {% include labs/solution-sizes.html %}
+  </details>
+  <p class="solution-library__saved" hidden>Only this browser keeps your list. Select Saved on a study to remove it.</p>
+  <div class="solution-library__grid">
+    {% for item in proposals %}
+    {% assign url = page.url | append: item.slug | append: '/' | relative_url %}
+    {% capture terms %}{% for node in site.data.labs.solution_architecture.architecture[item.slug].flow.nodes %}{{ node.label }} {% endfor %}{% for term in site.data.labs.solution_architecture.reading[item.slug].terms %}{{ term[0] }} {{ term[1] }} {% endfor %}{% endcapture %}
+    <article data-slug="{{ item.slug }}" data-platform="{{ item.ecosystem }}" data-focus="{{ item.track }}" data-size="{{ item.pilot_size }}" data-domain="{{ item.domain | escape }}" data-search="{{ item.alternative | append: ' ' | append: item.team | append: ' ' | append: item.scope | append: ' ' | append: terms | escape }}">
+      <div class="solution-library__meta">
+        {% include labs/solution-symbol.html slug=item.slug %}
+        <span>{{ item.domain | escape }}</span>
+        {% include labs/solution-save.html item=item %}
+      </div>
+      <h3><a href="{{ url }}" data-open-same-tab="true">{{ item.title | escape }}</a></h3>
+      <p>{{ item.question | escape }}</p>
+      <small>{{ item.platform | escape }}</small>
+      <footer>
+        <a href="{{ url }}" data-open-same-tab="true" aria-label="Read the {{ item.title | escape }} study">Read study <span aria-hidden="true">→</span></a>
+        <a class="solution-library__size" href="{{ url }}#estimate" aria-label="{{ item.title | escape }} pilot size {{ item.pilot_size }}" data-open-same-tab="true">Pilot <b>{{ item.pilot_size }}</b></a>
+      </footer>
+    </article>
+    {% endfor %}
+  </div>
+  <p class="solution-library__empty" hidden><span></span> <button type="button">Clear filters</button></p>
+  {% assign research = site.pages | where: 'layout', 'solution-study' | where_exp: 'study', 'study.market_signal' | sort: 'market_signal.date' | reverse %}
+  <section class="study-paths study-research" id="market-signals" aria-labelledby="research-title">
+    <h3 id="research-title">What prompted these studies</h3>
+    <p>I use tenders, project accounts, technical demonstrations and product announcements to find a decision worth testing. The questions and proposed designs are mine. <a href="{{ page.url | append: 'market-demand/' | relative_url }}">How I weigh the evidence</a></p>
+    <div class="study-paths__list">
+      {% for study in research %}
+        {% assign signal = study.market_signal %}
+        {% assign study_slug = study.url | split: '/' | last %}
+        {% assign item = proposals | where: 'slug', study_slug | first %}
+        <article>
+          <div>
+            <div class="study-research__date"><time datetime="{{ signal.date }}">{{ signal.date | date: '%d %b %Y' }}</time> · {{ signal.kind | escape }}</div>
+            <h4>{{ signal.organisation | escape }}</h4>
+            <p>{{ signal.finding | escape }}</p>
+            <a href="{{ study.source_links.first.url | escape }}">Read the source<span class="visually-hidden"> for {{ item.title | escape }}</span> <span aria-hidden="true">↗</span></a>
+          </div>
+          <div>
+            <p>{{ signal.question | escape }}</p>
+            <a href="{{ study.url | relative_url }}" data-open-same-tab="true">{{ item.title | escape }} <span aria-hidden="true">→</span></a>
+            <small>{{ item.platform | escape }} · Pilot size {{ item.pilot_size }}</small>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+  <section class="study-paths" id="reading-paths" aria-label="Reading paths">
+    <h3>Read two cases together</h3>
+    <p>I like to put two teams in the same room and ask them where a decision changes hands. Pick a question and follow it through both studies.</p>
+    <div class="study-paths__list">
+      {% for path in site.data.labs.solution_architecture.reading_paths %}
+      {% assign first_case = proposals | where: 'slug', path.first | first %}
+      {% assign second_case = proposals | where: 'slug', path.second | first %}
+      <article>
+        <div>
+          <h4>{{ path.title | escape }}</h4>
+          <p>{{ path.focus | escape }}</p>
+        </div>
+        <ol>
+          <li><a href="{{ page.url | append: first_case.slug | append: '/' | relative_url }}" data-open-same-tab="true">{{ first_case.title | escape }}</a></li>
+          <li><a href="{{ page.url | append: second_case.slug | append: '/' | relative_url }}" data-open-same-tab="true">{{ second_case.title | escape }}</a></li>
+        </ol>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+</section>
+<script src="{{ '/assets/solution-reading.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/solution-library.js' | relative_url }}" defer></script>

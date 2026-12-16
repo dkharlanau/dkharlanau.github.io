@@ -23,12 +23,12 @@ structured_data:
 primary_topic: "sap-s4hana"
 ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--tasks.json"
 semantic_links:
-  - type: "parent_context"
-    title: "Solution Architecture Bytes — SAP S/4HANA design studies"
-    url: "/labs/solution-architecture-bytes/"
   - type: "same_domain"
     title: "20 enterprise solution architecture patterns for SAP projects"
     url: "/labs/solution-architecture-bytes/patterns/"
+  - type: "parent_context"
+    title: "Solution Architecture Bytes — enterprise solution studies"
+    url: "/labs/solution-architecture-bytes/"
   - type: "integrates_with"
     title: "Transport demand integration: SAP S/4HANA and external TMS"
     url: "/labs/solution-architecture-bytes/transport-demand-integration/"
@@ -46,15 +46,9 @@ semantic_links:
 # SAP and enterprise architecture: practical task catalog
 {: #enterprise-architecture-tasks}
 
-Most design conversations begin with a sentence that does not mention a programming model: “We need a faster way to receive goods,” or “Our suppliers keep sending the same message.” I want a reference that helps me move from that sentence to two or three defensible options, even when I have not implemented that exact scenario before.
+This catalog is a technical reference for the broader [enterprise solution studies](/labs/solution-architecture-bytes/). Begin with the business journey and the systems that own it. Use the tasks below to investigate a specific capability after the scope is agreed.
 
-This is a catalog of recurring requirement types and investigations inspired by real business requests. The initial 40 tasks are synthetic. Individually sourced requests identify what is known and what is assumed. This is not a ranking of market frequency or a list of completed projects. Product names below are candidates for investigation, not a promise of feature availability. For each task, confirm the S/4HANA edition, release, business scope, entitlements, released interfaces and existing platform before making a recommendation.
-
-## Two requests that sound like the same credit problem
-
-For task 26, the order is blocked and nobody can tell who may release it. Ask for one held document, the actual credit decision and the responsible reviewer. An authorized release and a denied attempt by an operator are useful tests.
-
-For [task 63](/labs/solution-architecture-bytes/business-requests/#br-017), two subsidiaries can each pass and still consume more than the group limit. Start with the account hierarchy and exposure contributions. A faster approval workflow will never see an order that should have stopped in the first place. I would use [the same two orders](/labs/solution-architecture-bytes/credit-capacity/) to test both designs.
+The tasks are illustrative. Individually sourced requests identify what is known and what is assumed. Product names are candidates for investigation. Confirm the S/4HANA edition, release, business scope, entitlements and supported interfaces in the target landscape.
 
 ## How to use the catalog
 

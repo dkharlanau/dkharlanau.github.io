@@ -11,7 +11,7 @@ robots: index,follow
 sitemap: true
 last_modified_at: 2026-12-12
 last_reviewed: 2026-12-11
-review_method: "Agent review of SAP customer story and official TM integration documentation; proposed contract, estimate and test plan are illustrative."
+review_method: "Agent review of SAP customer story and official TM integration documentation; proposed contract, pilot scope and test plan are illustrative."
 search_intent: "SAP S/4HANA external TMS integration transport demand consolidation clean core architecture"
 career_impact: mapped
 career_skills: [logistics-tm, integration-patterns, integration-recovery]
@@ -26,7 +26,7 @@ entity_mentions:
   - "sap-tm"
 semantic_links:
   - type: "parent_context"
-    title: "Solution Architecture Bytes — SAP S/4HANA design studies"
+    title: "Solution Architecture Bytes — enterprise solution studies"
     url: "/labs/solution-architecture-bytes/"
   - type: "same_domain"
     title: "Offline warehouse goods receipt with SAP S/4HANA: MDK, CAP or RAP?"
@@ -140,7 +140,7 @@ For a group already assigned to a truck, do not blindly update or delete it. Agr
 
 ## Workload and acceptance
 
-Use the reported shipment figure as a scale reference only; a shipment is not a demand event. For a synthetic pilot, assume 30,000 source changes in a two-hour planning window: about 4.2 changes/second on average. A tenfold burst is about 42/second. The actual API demand depends on read amplification, batching, message sizes, and target rate limits. Measure both systems; the arithmetic is not a throughput claim.
+Use the reported shipment figure as a scale reference only; a shipment is not a demand event. For a synthetic pilot, assume 30,000 source changes in a planning window of 7,200 seconds: about 4.2 changes/second on average. A tenfold burst is about 42/second. The actual API demand depends on read amplification, batching, message sizes, and target rate limits. Measure both systems; the arithmetic is not a throughput claim.
 
 | Test | Required outcome |
 |---|---|
@@ -155,21 +155,12 @@ Use the reported shipment figure as a scale reference only; a shipment is not a 
 
 The first experiment can use a synthetic set of ten order items, including one missing conversion, one duplicate, one cancellation and a destination change. Compare a clean recomputation with incremental results. Then test the real supported API and target upsert/correction behavior in a permitted sandbox. No execution or load test has been performed for this study.
 
-## Illustrative pilot delivery effort
+## Pilot size
+{: #illustrative-pilot-delivery-effort}
 
-Assume one plant family, one transport system, available API access and a known approved integration runtime.
+The proposed custom pilot is **L**. One plant family and one transport system share a demand revision, but the projection, units, target adapter and recovery status must agree. I would require a planner to reconstruct one change from the source line to the corrected target demand.
 
-| Work package | Person-days |
-|---|---:|
-| Fit-to-standard, ownership and integration contract | 4–7 |
-| Data quality, unit conversions and mapping | 4–8 |
-| Demand projection and grouping logic | 6–12 |
-| Target adapter and durable recovery | 5–10 |
-| Planner visibility and operational monitoring | 4–8 |
-| Security, failure tests, reconciliation and handover | 6–10 |
-| Total | 29–55 |
-
-These are planning assumptions for a limited custom pilot, not the effort of the reported multi-plant project. A standard fit may need less; a global rollout, multiple modes, new data platform, licensing, advanced optimization and operational change require separate estimates.
+If the pilot includes a binding carrier booking, I would move it to **XL**. The carrier must participate in the cancellation rehearsal. The [transport network study](/labs/solution-architecture-bytes/transport-network/) follows that wider decision. These sizes describe my examples, independently of the reported project.
 
 ## Sources and further study
 

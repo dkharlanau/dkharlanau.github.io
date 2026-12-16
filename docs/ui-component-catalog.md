@@ -65,6 +65,10 @@ Markup contract:
 Use semantic th elements. Wide tables scroll horizontally. Do not add a second
 route-local table skin on top of this component. For compact lookups such as Business Partner roles, add .study-table--compact to the wrapper. Its code, purpose and scope columns can wrap within a phone viewport.
 
+For longer comparisons, opt into `.study-table--stacked`. Keep native row and
+column headers, explicit table roles for the block layout and a matching
+`data-label` on every data cell. A narrow viewport shows one row at a time.
+
 Reference implementation:
 /labs/enterprise-context/master-data/#high-leverage-fields
 
@@ -441,3 +445,81 @@ The text gives both quantity and consequence for each time. Without scripting
 the first observation and the link to the comparison remain available.
 
 Reference implementation for the [shift and syllabus](/labs/ai-ready/engineering-course/).
+
+## solution-study
+
+Candidate for Solution Architecture Bytes. The `solution-study` layout puts a
+four-level breadcrumb above a reading column. List short section labels and
+existing heading IDs in `study_sections`. Keep the article in Markdown with
+one H1. The index stays in the margin on wide screens. Below 64rem it uses a
+native contents disclosure. All links work without JavaScript, which adds
+the current section and closes the narrow menu after a jump.
+
+Use `solution-architecture.html` for a component diagram with named connections
+and the corresponding responsibility table. The Visual Workbench system-flow
+uses adjacent stages and parallel endpoints. Keep each component ID in sync
+with its project work. For the mobile receipt study reuse the existing
+two-way flow and add only the table. The workshop brief reads the same markup.
+
+Use `solution-byline.html` for the dated byline and a short glossary. Reading
+time is an approximation based on 200 words per minute of visible study text.
+Place `solution-choice.html` after the process trace. Each choice uses a
+native disclosure and explains the circumstances that justify that action.
+The paired study link follows the pilot. Keep the glossary, prompt and
+responses under the study slug in `reading.yml`.
+
+Reference implementation:
+/labs/solution-architecture-bytes/offline-mobile-operations/
+
+## mobile-flow
+
+Candidate for a two-way warehouse integration. Use the Visual Workbench
+`system-flow` contract in `_data/labs/solution_architecture/offline_mobile.json`.
+The projection groups the two BTP services, keeps node positions stable on
+wide screens and follows the chosen direction in document order. Nodes use
+the subtitle for the outbound action and the description for the return.
+The native radio group selects the view, and each disclosure lists the
+actual edges and transferred data. Phones stack nodes in transfer order.
+
+Reference implementation:
+/labs/solution-architecture-bytes/offline-mobile-operations/#a-candidate-btp-architecture
+
+## solution-library
+
+Candidate for Solution Architecture Bytes. The collection reads the proposal
+list from `_data/labs/solution_architecture/proposals.yml` in editorial order.
+Use the study directory name as the slug. Provide an icon in
+`_includes/labs/solution-symbol.html`. Each entry links to the article and
+its pilot size. Search, business area and size filters enhance the full
+static list. Sorting follows the order in `sizes.yml`.
+
+The Research view lists only studies with a dated `market_signal` in their
+front matter. Put the original public source first in `source_links`. Keep
+the source type, organisation, publication date and finding separate from the
+architect’s question. Pilot size and technology come from the proposal.
+The research links, paths and studies are readable without JavaScript.
+
+Each study belongs to one question in `reading_paths.yml`. Provide two
+distinct case slugs in reading order. The library and end-of-study navigation
+reuse the same pairing. Both data files live beside `proposals.yml`.
+The paths are also ordinary links when scripts are disabled. The saved view
+reads only explicitly selected slugs under `dk.solution-architecture.saved.v1`.
+Removing the last saved study removes the key. A storage error leaves
+selection available on the current page with an explanatory message.
+
+Reference implementation:
+/labs/solution-architecture-bytes/
+
+## solution-proposal
+
+Candidate for solution studies. Match the proposal slug to the last part of
+the page URL. Choose a `pilot_size` from `sizes.yml` based on the decision
+and handoffs in scope. Write a case-specific `size_reason` and include the
+four deliverables in `proposals.yml`. The size describes relative complexity
+and excludes rollout and optional experiments. Both views use
+`solution-sizes.html`. Keep the original `#estimate` anchor for saved links.
+The Markdown brief includes the pilot, criteria, size key and decision exercise.
+
+
+Reference implementation:
+/labs/solution-architecture-bytes/production-execution/#estimate

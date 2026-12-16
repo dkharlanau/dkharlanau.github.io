@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/solution-architecture-bytes/integration-support/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/integration-support/",
+  "title": "SAP integration support with a read-only AI assistant",
+  "description": "Connect SAP Cloud ALM events to a service desk. Scope a rules-first pilot and test a restricted AI assistant against approved recovery procedures.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-16",
+    "last_modified_at": "2026-12-16",
+    "evidence_review_mode": "Agent editorial review of linked product scope and illustrative decisions. No customer deployment, delivery metrics or tenant tests are claimed.",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-16",
+    "last_reviewed_at": "2026-12-16",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-16"
+  },
+  "search": {
+    "intent": "SAP integration support with a read-only AI assistant architecture, pilot size and delivery risks",
+    "canonical": "https://dkharlanau.github.io/labs/solution-architecture-bytes/integration-support/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "sap-architecture-decisions",
+    "id": "https://dkharlanau.github.io/entities/#sap-architecture-decisions",
+    "name": "SAP Architecture Decisions",
+    "type": "Thing",
+    "description": "Authored decision models that connect SAP domain evidence to explicit defaults, trade-offs, exceptions, and recovery ownership.",
+    "same_as": []
+  },
+  "mentions": [
+    "sap-s4hana"
+  ],
+  "tags": [
+    "enterprise-architecture",
+    "sap-s4hana",
+    "solution-design"
+  ],
+  "relationships": [
+    {
+      "type": "parent_context",
+      "title": "Solution Architecture Bytes — enterprise solution studies",
+      "url": "/labs/solution-architecture-bytes/"
+    },
+    {
+      "type": "related_topic",
+      "title": "SAP IDoc status 51 after a resend. Is it safe to reprocess?",
+      "url": "/labs/solution-architecture-bytes/idoc-reprocessing/"
+    },
+    {
+      "type": "related_topic",
+      "title": "SAP invoice approval: routing, identity and four-eyes control",
+      "url": "/labs/solution-architecture-bytes/approval-routing-and-identity/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SAP Cloud ALM events and actions",
+      "url": "https://help.sap.com/docs/cloud-alm/applicationhelp/configuring-events"
+    },
+    {
+      "title": "Contextualized Retrieval Using Metadata and Vector Search",
+      "url": "https://help.sap.com/docs/sap-ai-core/generative-ai/contextualized-retrieval-using-metadata-and-vector-search"
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/solution-architecture-bytes/price-file-check/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/price-file-check/",
+  "title": "Check a sales price file on a PC before it reaches SAP",
+  "description": "Try a local CSV checker for overlapping price dates. See where a desktop tool should hand control to SAP S/4HANA and the pricing team.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-16",
+    "last_modified_at": "2026-12-16",
+    "evidence_review_mode": "Agent review of the public evidence and product scope. The scenario and size are illustrative. No client delivery or tenant test is claimed.",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-16",
+    "last_reviewed_at": "2026-12-16",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-16"
+  },
+  "search": {
+    "intent": "Check a sales price file on a PC before it reaches SAP architecture, alternatives, risks and pilot size",
+    "canonical": "https://dkharlanau.github.io/labs/solution-architecture-bytes/price-file-check/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "sap-architecture-decisions",
+    "id": "https://dkharlanau.github.io/entities/#sap-architecture-decisions",
+    "name": "SAP Architecture Decisions",
+    "type": "Thing",
+    "description": "Authored decision models that connect SAP domain evidence to explicit defaults, trade-offs, exceptions, and recovery ownership.",
+    "same_as": []
+  },
+  "mentions": [
+    "sap-s4hana",
+    "sap-integration"
+  ],
+  "tags": [
+    "enterprise-architecture",
+    "integration",
+    "sap-s4hana",
+    "solution-design"
+  ],
+  "relationships": [
+    {
+      "type": "parent_context",
+      "title": "Solution Architecture Bytes — enterprise solution studies",
+      "url": "/labs/solution-architecture-bytes/"
+    },
+    {
+      "type": "related_topic",
+      "title": "An attended Windows robot for a carrier portal without an API",
+      "url": "/labs/solution-architecture-bytes/desktop-dispatch/"
+    },
+    {
+      "type": "related_topic",
+      "title": "B2B order portal connected to SAP S/4HANA",
+      "url": "/labs/solution-architecture-bytes/b2b-order-portal/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Department for Education · Offline FIS release guide",
+      "url": "https://www.gov.uk/government/publications/check-how-accurate-your-ilr-data-is-with-fis/fis-release-guide-2025-to-2026"
+    },
+    {
+      "title": "SAP Help · Manage Prices – Sales, F4111",
+      "url": "https://help.sap.com/docs/r/a376cd9ea00d476b96f18dea1247e6a5/latest/en-US/b2a4b6024aa54e30af5a523ff62f43bc.html"
+    },
+    {
+      "title": "MDN · Using files from web applications",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/File_API/Using_files_from_web_applications"
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

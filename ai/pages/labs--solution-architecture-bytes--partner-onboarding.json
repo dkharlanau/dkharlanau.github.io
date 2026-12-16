@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/solution-architecture-bytes/partner-onboarding/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/partner-onboarding/",
+  "title": "Business partner onboarding with SAP MDG and S/4HANA",
+  "description": "Decide when to create or extend a business partner across company codes. Design an SAP MDG approval, distribution and duplicate-review pilot.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-16",
+    "last_modified_at": "2026-12-16",
+    "evidence_review_mode": "Agent editorial review of linked product scope and illustrative decisions. No customer deployment, delivery metrics or tenant tests are claimed.",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-16",
+    "last_reviewed_at": "2026-12-16",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-16"
+  },
+  "search": {
+    "intent": "Business partner onboarding with SAP MDG and S/4HANA architecture, pilot size and delivery risks",
+    "canonical": "https://dkharlanau.github.io/labs/solution-architecture-bytes/partner-onboarding/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "sap-architecture-decisions",
+    "id": "https://dkharlanau.github.io/entities/#sap-architecture-decisions",
+    "name": "SAP Architecture Decisions",
+    "type": "Thing",
+    "description": "Authored decision models that connect SAP domain evidence to explicit defaults, trade-offs, exceptions, and recovery ownership.",
+    "same_as": []
+  },
+  "mentions": [
+    "sap-s4hana"
+  ],
+  "tags": [
+    "enterprise-architecture",
+    "sap-s4hana",
+    "solution-design"
+  ],
+  "relationships": [
+    {
+      "type": "parent_context",
+      "title": "Solution Architecture Bytes — enterprise solution studies",
+      "url": "/labs/solution-architecture-bytes/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Selective BP replication: send only the customer block change",
+      "url": "/labs/solution-architecture-bytes/selective-bp-replication/"
+    },
+    {
+      "type": "related_topic",
+      "title": "SAP invoice approval: routing, identity and four-eyes control",
+      "url": "/labs/solution-architecture-bytes/approval-routing-and-identity/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Creating a Business Partner",
+      "url": "https://help.sap.com/docs/SAP_MASTER_DATA_GOVERNANCE/1b769cd8013643adac309014c812427e/0883ee50b351bb7ee10000000a445394.html?locale=en-US&state=PRODUCTION&version=MDG70.latest"
+    },
+    {
+      "title": "Duplicate Check",
+      "url": "https://help.sap.com/docs/SAP_MASTER_DATA_GOVERNANCE/1b769cd8013643adac309014c812427e/4d523f354bf74b049cfd5f59aa56aac4.html?locale=en-US&state=PRODUCTION&version=MDG70.latest"
+    },
+    {
+      "title": "Changing a Business Partner",
+      "url": "https://help.sap.com/docs/SAP_MASTER_DATA_GOVERNANCE/1b769cd8013643adac309014c812427e/9bd6ed5024226766e10000000a445394.html"
+    },
+    {
+      "title": "National Wealth Fund, due diligence RFI",
+      "url": "https://www.find-tender.service.gov.uk/Notice/021149-2026/PDF#page=2"
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

@@ -35,7 +35,7 @@ semantic_links:
     title: "Migration reconciliation: prove the load before cutover"
     url: "/labs/solution-architecture-bytes/migration-reconciliation/"
   - type: "parent_context"
-    title: "Solution Architecture Bytes — SAP S/4HANA design studies"
+    title: "Solution Architecture Bytes — enterprise solution studies"
     url: "/labs/solution-architecture-bytes/"
   - type: "related_topic"
     title: "Business Partner in SAP S/4HANA"
@@ -164,21 +164,12 @@ Do not silently treat a missing JSON property as an unblock. Do not send unrelat
 
 Illustrative sizing: 100,000 BP changes per day with 500 actual block changes implies a theoretical 200:1 ratio between broad notifications and relevant transitions. Filtering downstream can reduce partner traffic, but it cannot eliminate all upstream notifications or reads. Measure source/API calls, queue age, partner updates, error rate and divergence under real data; the numbers are assumptions, not measured traffic.
 
-## Implementation recipe and estimate
+## Size the replication pilot
+{: #implementation-recipe-and-estimate}
 
-Assume one source, one partner, one field, existing integration platform, permitted test tenant and latest-state contract. Ranges are illustrative person-days.
+For one field, one receiver and an existing interface, a supported native filter is **M**. Prove the mapping against real sample payloads, establish the baseline and reconcile a changed block with the receiver.
 
-| Work | Person-days |
-|---|---:|
-| Contract, release and sample-payload validation | 2–4 |
-| Baseline and source/partner key mapping | 2–4 |
-| DRF reuse or event/read adapter | 3–6 |
-| Durable comparison, delivery and retry logic | 4–8 |
-| Authorization, monitoring and reconciliation | 3–6 |
-| Failure tests, deployment and handover | 4–7 |
-| Total | 18–35 |
-
-A supported native filter alone may require much less work; a new field-history capability, missing APIs, additional receivers or platform onboarding can increase it substantially. Calendar time and service subscriptions are separate.
+I would move to **L** if the team needs a durable comparison service. It has to remember the delivered value, recover from a lost reply and explain a discrepancy across systems. Test permissions, replay and reconciliation before adding another receiver.
 
 ## Transfer the decision
 

@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/solution-architecture-bytes/transport-network/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/transport-network/",
+  "title": "Transport network integration with SAP S/4HANA",
+  "description": "Design transport planning across two plants and one logistics provider. Scope booking changes, milestone recovery and freight charge review in SAP TM.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-16",
+    "last_modified_at": "2026-12-16",
+    "evidence_review_mode": "Agent editorial review of linked product scope and illustrative decisions. No customer deployment, delivery metrics or tenant tests are claimed.",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-16",
+    "last_reviewed_at": "2026-12-16",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-16"
+  },
+  "search": {
+    "intent": "Transport network integration with SAP S/4HANA architecture, pilot size and delivery risks",
+    "canonical": "https://dkharlanau.github.io/labs/solution-architecture-bytes/transport-network/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "sap-architecture-decisions",
+    "id": "https://dkharlanau.github.io/entities/#sap-architecture-decisions",
+    "name": "SAP Architecture Decisions",
+    "type": "Thing",
+    "description": "Authored decision models that connect SAP domain evidence to explicit defaults, trade-offs, exceptions, and recovery ownership.",
+    "same_as": []
+  },
+  "mentions": [
+    "sap-s4hana"
+  ],
+  "tags": [
+    "enterprise-architecture",
+    "sap-s4hana",
+    "solution-design"
+  ],
+  "relationships": [
+    {
+      "type": "parent_context",
+      "title": "Solution Architecture Bytes — enterprise solution studies",
+      "url": "/labs/solution-architecture-bytes/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Transport demand integration: SAP S/4HANA and external TMS",
+      "url": "/labs/solution-architecture-bytes/transport-demand-integration/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Supplier collaboration across a procurement network",
+      "url": "/labs/solution-architecture-bytes/supplier-collaboration/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Transportation Management (TM)",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/6486beeb38114fdc94261ef2829d5b03.html"
+    },
+    {
+      "title": "Transportation Management – LSP Freight Booking Integration (SAP_COM_0813)",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD/61e246f4b34c4e1790d8b7651c0b40a8/1f1b6d96c5eb455b9f3161ff1e17f90a.html"
+    },
+    {
+      "title": "Freight Order Management",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/e3dc5400c1cc41d1bc0ae0e7fd9aa5a2/ff8bbbea9bd0421b9f833793d8d52b3d.html?locale=en-US&state=PRODUCTION&version=2025.002"
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

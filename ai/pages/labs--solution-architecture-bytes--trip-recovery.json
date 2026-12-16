@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/solution-architecture-bytes/trip-recovery/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/trip-recovery/",
+  "title": "Rebooking a disrupted trip with Temporal and Python",
+  "description": "Trace a disrupted trip through Temporal and two partner APIs. Decide when a timeout requires investigation and when a confirmed booking can be reversed.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-16",
+    "last_modified_at": "2026-12-16",
+    "evidence_review_mode": "Agent review of public sources and the proposed design. The scenario and pilot size are illustrative. No implementation or measured result is claimed.",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-16",
+    "last_reviewed_at": "2026-12-16",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-16"
+  },
+  "search": {
+    "intent": "Rebooking a disrupted trip with Temporal and Python architecture, alternatives, failure tests and pilot size",
+    "canonical": "https://dkharlanau.github.io/labs/solution-architecture-bytes/trip-recovery/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "solution-architecture",
+    "id": "https://dkharlanau.github.io/entities/#solution-architecture",
+    "name": "Solution Architecture",
+    "type": "Thing",
+    "description": "Design decisions for enterprise applications, integration, data and AI across cloud and local systems.",
+    "same_as": []
+  },
+  "mentions": [],
+  "tags": [
+    "distributed-systems",
+    "enterprise-architecture",
+    "solution-design",
+    "workflow"
+  ],
+  "relationships": [
+    {
+      "type": "parent_context",
+      "title": "Solution Architecture Bytes — enterprise solution studies",
+      "url": "/labs/solution-architecture-bytes/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Subscription access with Stripe Entitlements and AWS Lambda",
+      "url": "/labs/solution-architecture-bytes/subscription-access/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Keeping marketplace search current with Kafka and OpenSearch",
+      "url": "/labs/solution-architecture-bytes/catalogue-stream/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Temporal · Recovering from a disrupted trip",
+      "url": "https://temporal.io/blog/who-needs-workflows-when-you-have-agents"
+    },
+    {
+      "title": "Learn Temporal · Trip booking in Python",
+      "url": "https://learn.temporal.io/tutorials/python/trip-booking-app/"
+    },
+    {
+      "title": "Temporal · Activity idempotency and retries",
+      "url": "https://temporal.io/blog/idempotency-and-durable-execution"
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

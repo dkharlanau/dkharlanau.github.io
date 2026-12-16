@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://dkharlanau.github.io/assets/downloads/price-file-check.html">
+<meta property="og:url" content="https://dkharlanau.github.io/assets/downloads/price-file-check.html">
+<meta name="robots" content="noindex,nofollow">
+<title>Offline price file checker · Solution Architecture Bytes</title>
+<meta name="description" content="Find overlapping sales prices by customer, product and currency in a teaching CSV. Run the check in a desktop browser without sending the file to a server.">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{font:17px/1.55 system-ui,sans-serif;color:#1a2433;background:#fff;margin:0}
+main,header,footer{width:min(100% - 2.5rem,65rem);margin:auto}
+header,footer,.row{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;justify-content:space-between}
+header,footer{padding:1.25rem 0;border-bottom:1px solid #d9dfe8;font-size:.92rem}
+header strong,a{color:#104acc}
+.skip:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+nav{display:flex;gap:1.1rem;flex-wrap:wrap}
+h1,h2{font:600 clamp(2.1rem,5vw,3.6rem)/1.08 Georgia,serif;letter-spacing:-.038em;margin:2.6rem 0 1rem}
+h2{font-size:1.65rem;margin:0 0 .6rem}
+p{max-width:65ch;margin:.4rem 0 1rem}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:2rem;margin:2rem 0}
+aside{background:#f3f6fa;border-top:3px solid #365bc6;padding:1.25rem}
+aside[data-result="hold"]{background:#fffbf2;border-color:#a55a00}
+aside[data-result="clear"]{background:#f0faf6;border-color:#007452}
+button,textarea{font:inherit;border:1px solid #adbaca;border-radius:.35rem;background:white;color:inherit;padding:.55rem .8rem}
+button,summary{font-weight:550;font-size:.95rem;cursor:pointer;color:#1647b4;min-height:2.75rem}
+button:hover{background:#e7efff}
+button.primary{background:#1647b4;color:#fff;border-color:#1647b4}
+button.primary:hover{background:#0e3385}
+textarea{font:15px/1.7 ui-monospace,monospace;width:100%;resize:vertical;min-height:12rem;margin:.8rem 0;padding:.85rem;white-space:pre;overflow:auto}
+:focus-visible{outline:3px solid #356eee;outline-offset:3px}
+small,footer{color:#4d5e72;font-size:.9rem}
+details{border-block:1px solid #d9dfe8;padding-top:.8rem}
+summary{width:fit-content}
+ul{padding-left:1.25rem;overflow-wrap:anywhere}
+li{margin-bottom:.6rem}
+footer{border:0;gap:1rem}
+@media(max-width:50rem){.grid{grid-template-columns:1fr;gap:1.2rem}h1{margin-top:1.6rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the exercise</a>
+<header><strong>Solution Architecture Bytes</strong><nav aria-label="Exercise"><a href="#csv">Price rows</a><a href="#result">Result</a><a href="#format">File format</a></nav></header>
+<main id="main">
+<h1>Check a price file</h1>
+<p>Which price applies on 30 June? In the sample, two rows claim the same day. Change the start date on line 3 to <strong>2027-07-01</strong> and run the check again.</p>
+<div class="grid">
+<section aria-label="Price file">
+  <div class="row"><label for="csv"><strong>Price rows · CSV</strong></label><button id="open">Open CSV file</button><input type="file" id="file" accept=".csv,text/csv" hidden></div>
+  <textarea id="csv" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="privacy">customer,product,currency,from,to,price
+C01,P17,EUR,2027-06-01,2027-06-30,24.50
+C01,P17,EUR,2027-06-30,2027-08-31,26.00
+C02,P17,EUR,2027-06-01,2027-08-31,23.00</textarea>
+  <div class="row"><button class="primary" id="check">Check rows</button><button id="example">Reset example</button><button id="clear">Clear</button></div>
+  <p id="privacy"><small>Use sample data. This page checks the text locally. It makes no network requests, writes no browser storage and cannot change your file or SAP records.</small></p>
+</section>
+<aside id="result" aria-labelledby="title">
+  <div role="status" aria-live="polite" aria-atomic="true">
+    <h2 id="title">Ready to check</h2>
+    <p id="note">Enable JavaScript to run this offline exercise.</p>
+  </div>
+  <ul id="problems"></ul>
+  <button id="save" hidden>Save text report</button>
+</aside>
+</div>
+<details id="format">
+<summary>File format and limits</summary>
+<p>Use a UTF-8 file with the header shown, one record per line, up to 5,000 records and 1 MiB. Use commas, no embedded line breaks and no commas inside values. A field may be enclosed in double quotes. Internal blank lines are invalid.</p>
+<p>Use upper-case letters, digits, dots, underscores or hyphens for identifiers and three upper-case letters for the currency. Prices must be positive with up to two decimal places. Use YYYY-MM-DD for inclusive dates.</p>
+<p>The check compares one sales organisation, unit and condition type. For each later row, it flags one overlapping earlier period for the same customer, product and currency. It does not look up SAP conditions or decide which price is correct.</p>
+</details>
+</main>
+<footer><span>Dzmitryi Kharlanau</span><span>Rule set 1.0 · Verify approved prices in SAP</span></footer>
+<script>
+'use strict';
+const get = id => document.getElementById(id);
+const csv = get('csv');
+const sample = csv.defaultValue;
+const maximum = 1024 * 1024;
+const header = sample.split('\n')[0];
+let revision = 0;
+let report = '';
+
+function fields(line) {
+  const parts = line.split(',').map(value => value.trim().replace(/^"([^"]*)"$/, '$1'));
+  return parts.length === 6 && parts.every(v => v && !v.includes('"')) ? parts : null;
+}
+
+function dateOK(value) {
+  if (!/^[1-9]\d{3}-\d{2}-\d{2}$/.test(value)) return false;
+  const d = new Date(value + 'T00:00:00Z');
+  return Number.isFinite(d.getTime()) && d.toISOString().slice(0,10) === value;
+}
+
+function validate(text) {
+  if (text.length > maximum || new TextEncoder().encode(text).length > maximum) {
+    return ['The input is larger than 1 MiB.'];
+  }
+  const lines = text.replace(/^\uFEFF/, '').replace(/[\r\n]+$/, '').split(/\r\n?|\n/);
+  if (fields(lines[0])?.join(',') !== header) return ['Use the six columns in the example order.'];
+  if (lines.length < 2 || lines.length > 5001) return ['Provide between 1 and 5,000 data rows.'];
+  const errors = [];
+  const groups = new Map();
+  for (let i = 1; i < lines.length; i++) {
+    const row = fields(lines[i]);
+    const line = i + 1;
+    if (!row) { errors.push('Line ' + line + ' needs six non-empty fields.'); continue; }
+    const [customer, product, currency, from, to, price] = row;
+    const idOK = value => /^[A-Z0-9_.-]{1,64}$/.test(value);
+    if (!idOK(customer) || !idOK(product) || !/^[A-Z]{3}$/.test(currency)) {
+      errors.push('Line ' + line + ' has an invalid identifier or currency.');
+      continue;
+    }
+    if (!dateOK(from) || !dateOK(to) || from > to) {
+      errors.push('Line ' + line + ' has an invalid or reversed date range.');
+      continue;
+    }
+    if (!/^\d+(\.\d{1,2})?$/.test(price) || !(Number(price) > 0) || !Number.isFinite(Number(price))) {
+      errors.push('Line ' + line + ' needs a positive price with up to two decimal places.');
+    }
+    const key = [customer, product, currency].join(' / ');
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push({line, from, to});
+  }
+  for (const [key, periods] of groups) {
+    periods.sort((a,b) => a.from.localeCompare(b.from) || a.line - b.line);
+    let latest;
+    for (const row of periods) {
+      if (latest && row.from <= latest.to) {
+        errors.push(key + ' · Lines ' + latest.line + ' and ' + row.line + ' overlap on ' + row.from + '.');
+      }
+      if (!latest || row.to > latest.to) latest = row;
+    }
+  }
+  return errors;
+}
+
+function display(title, note, state = '', errors = []) {
+  get('result').dataset.result = state;
+  get('title').textContent = title;
+  get('note').textContent = note;
+  get('problems').replaceChildren();
+  for (const line of errors.slice(0, 12)) {
+    const item = document.createElement('li');
+    item.textContent = line;
+    get('problems').append(item);
+  }
+  if (errors.length > 12) get('problems').append('See the report for the full list.');
+  get('save').hidden = !state;
+  report = state ? ['Price file check · Rule set 1.0',title,note,...errors,'Local file only. No SAP validation.'].join('\n') : '';
+}
+
+function run() {
+  revision++;
+  const errors = validate(csv.value);
+  if (errors.length) {
+    display('Review required', errors.length + (errors.length === 1 ? ' issue found.' : ' issues found.') + ' Check the source before importing.', 'hold', errors);
+  } else {
+    display('Local checks passed', 'No conflict found in these rows. Verify existing SAP prices and the signed agreement separately.', 'clear');
+  }
+}
+csv.addEventListener('input', () => { revision++; display('Changed', 'Run the check to update the result.'); });
+get('check').onclick = run;
+get('example').onclick = () => { csv.value = sample; run(); };
+get('clear').onclick = () => { revision++; csv.value = ''; display('Ready', 'Open a file or paste CSV with a header.'); csv.focus(); };
+get('open').onclick = () => get('file').click();
+get('file').onchange = async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  event.target.value = '';
+  const loading = ++revision;
+  csv.value = '';
+  display('Reading file', 'Checking the selected CSV on this device.');
+  if (file.size > maximum) return display('File too large', 'Choose a file up to 1 MiB.');
+  try {
+    const text = new TextDecoder('utf-8', {fatal:true}).decode(await file.arrayBuffer());
+    if (loading !== revision) return;
+    csv.value = text;
+    run();
+  } catch {
+    if (loading === revision) display('Cannot read file', 'Choose a UTF-8 CSV file and try again.');
+  }
+};
+get('save').onclick = () => {
+  if (!report) return;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([report + '\n'], {type:'text/plain;charset=utf-8'}));
+  a.download = 'price-check.txt';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+};
+run();
+</script>
+</body>
+</html>

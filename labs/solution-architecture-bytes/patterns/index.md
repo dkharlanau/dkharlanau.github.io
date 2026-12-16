@@ -23,12 +23,12 @@ structured_data:
 primary_topic: "sap-s4hana"
 ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--patterns.json"
 semantic_links:
-  - type: "parent_context"
-    title: "Solution Architecture Bytes — SAP S/4HANA design studies"
-    url: "/labs/solution-architecture-bytes/"
   - type: "same_domain"
     title: "SAP and enterprise architecture: practical task catalog"
     url: "/labs/solution-architecture-bytes/tasks/"
+  - type: "parent_context"
+    title: "Solution Architecture Bytes — enterprise solution studies"
+    url: "/labs/solution-architecture-bytes/"
   - type: "integrates_with"
     title: "Transport demand integration: SAP S/4HANA and external TMS"
     url: "/labs/solution-architecture-bytes/transport-demand-integration/"
@@ -52,11 +52,11 @@ I use the following pattern vocabulary to prepare design discussions. Some entri
 
 Start with the [business task catalog](/labs/solution-architecture-bytes/tasks/) when the customer describes a requirement. This page focuses on system-level decisions, not ABAP class design; for programming-level patterns, see the [SAP Development Pattern Library](/atlas/sap/development-patterns/).
 
-## Which pattern protects the last EUR 30,000?
+## How the patterns support a solution
 
-Use [idempotent intake](#p07) on a EUR 20,000 order. Send the request twice under the same identity. One commitment is correct. Now send two valid orders under different identities against EUR 30,000 of remaining credit. Both pass the duplicate check.
+A [B2B order portal](/labs/solution-architecture-bytes/b2b-order-portal/) needs account isolation, a clear price authority and a recoverable order submission. An [offline mobile application](/labs/solution-architecture-bytes/offline-mobile-operations/) adds local data, synchronisation and conflict handling. The same pattern can serve different business needs, and its cost depends on the surrounding process.
 
-I would ask which record both transactions have to change. A version check on each order protects two unrelated records. A conditional update on shared capacity can detect the collision if every writer participates and the losing writer reevaluates the rule. That is where [optimistic concurrency](#p09) and [data ownership](#p14) meet. Try the [two-channel credit experiment](/labs/solution-architecture-bytes/credit-capacity/) before choosing a mechanism.
+Use the catalog to explain a design boundary within a complete solution. The [credit capacity study](/labs/solution-architecture-bytes/credit-capacity/) shows why duplicate control and shared capacity require separate checks.
 
 ## Choosing before implementing
 
@@ -342,7 +342,7 @@ Use this short format in a design meeting:
 - Viable options, benefits and failure boundaries.
 - Proposed decision and the reason it fits.
 - Smallest test that could disprove the decision.
-- Remaining unknowns, effort range and operating owner.
+- Remaining unknowns, pilot size and operating owner.
 
 An example skill is **architecture pattern selection**: given a new task, name the relevant patterns, defend why a simpler option does not meet the requirement, and specify how to prove that the selected design works. This skill grows from solving tasks; memorizing pattern names is not enough.
 

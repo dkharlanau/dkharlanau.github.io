@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/solution-architecture-bytes/b2b-order-portal/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/b2b-order-portal/",
+  "title": "B2B order portal connected to SAP S/4HANA",
+  "description": "Design a distributor portal with contract prices, buyer approvals and real SAP order references. Scope a pilot and test a lost checkout reply.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-16",
+    "last_modified_at": "2026-12-16",
+    "evidence_review_mode": "Agent editorial review of linked product scope and illustrative decisions. No customer deployment, delivery metrics or tenant tests are claimed.",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-16",
+    "last_reviewed_at": "2026-12-16",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-16"
+  },
+  "search": {
+    "intent": "B2B order portal connected to SAP S/4HANA architecture, pilot size and delivery risks",
+    "canonical": "https://dkharlanau.github.io/labs/solution-architecture-bytes/b2b-order-portal/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "sap-architecture-decisions",
+    "id": "https://dkharlanau.github.io/entities/#sap-architecture-decisions",
+    "name": "SAP Architecture Decisions",
+    "type": "Thing",
+    "description": "Authored decision models that connect SAP domain evidence to explicit defaults, trade-offs, exceptions, and recovery ownership.",
+    "same_as": []
+  },
+  "mentions": [
+    "sap-s4hana"
+  ],
+  "tags": [
+    "enterprise-architecture",
+    "sap-s4hana",
+    "solution-design"
+  ],
+  "relationships": [
+    {
+      "type": "parent_context",
+      "title": "Solution Architecture Bytes — enterprise solution studies",
+      "url": "/labs/solution-architecture-bytes/"
+    },
+    {
+      "type": "related_topic",
+      "title": "SAP credit management: who owns the available credit?",
+      "url": "/labs/solution-architecture-bytes/credit-capacity/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Supplier collaboration across a procurement network",
+      "url": "/labs/solution-architecture-bytes/supplier-collaboration/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Composable storefront user roles",
+      "url": "https://help.sap.com/docs/SAP_COMMERCE_COMPOSABLE_STOREFRONT/d1ca9a1517f847a5b57b4e08400807c1/21f67311643240c29f88ee781227289b.html"
+    },
+    {
+      "title": "B2B Checkout and Order Process",
+      "url": "https://help.sap.com/docs/SAP_COMMERCE_CLOUD_PUBLIC_CLOUD/7e47d40a176d48ba914b50957d003804/8ac2500f8669101493e69e1392b970fd.html?locale=en-us"
+    },
+    {
+      "title": "Sales Order - Simulate (A2X, OData V2)",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD/03c04db2a7434731b7fe21dca77440da/b64937ce2692427594ee794ad033b8b3.html?locale=en-US&state=PRODUCTION&version=2608.500"
+    },
+    {
+      "title": "Operations for Sales Order (A2X, OData V2)",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD/03c04db2a7434731b7fe21dca77440da/17f4a94ed364458ba96b399d43fd1779.html"
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

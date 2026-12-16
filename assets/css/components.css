@@ -895,6 +895,29 @@ a.external-link::after {
 .study-table.study-table--compact > .study-table__table tbody tr:nth-child(even) > * { background: transparent; }
 .study-table.study-table--compact > .study-table__table tr:last-child > * { border-bottom: 1px solid var(--color-border); }
 
+/* Long comparison rows can stack when every cell carries its column label. */
+.study-table--stacked > .study-table__table { min-width: 0; }
+.study-table--stacked > .study-table__table tbody :is(td, th) { padding: .8rem; line-height: 1.5; }
+@media (max-width: 40rem) {
+  .study-table--stacked > .study-table__table,
+  .study-table--stacked > .study-table__table :is(tbody, tr, td, th) { display: block; }
+  .study-table--stacked thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  .study-table--stacked > .study-table__table tbody tr > :is(td, th) {
+    border: 0;
+    padding: .75rem 1rem;
+    overflow-wrap: anywhere;
+    background: var(--color-bg);
+  }
+  .study-table--stacked > .study-table__table tbody tr > th { background: var(--color-surface); }
+  .study-table--stacked td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-text);
+  }
+}
+
 /* Reading tables: wrap short comparisons and signal wider scrollable tables. */
 :is(.journal-article .note-body, body[data-page^="/labs/enterprise-context/mdg/"] #content) > .reading-table-hint {
   margin: 1.1rem 0 .35rem;

@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/solution-architecture-bytes/service-assistant/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/service-assistant/",
+  "title": "An AI assistant for dealer questions about SAP orders",
+  "description": "Scope a dealer assistant with SAP CAP, S/4HANA and Azure AI Search. Separate policy versions from order facts and test access before drafting replies.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-16",
+    "last_modified_at": "2026-12-16",
+    "evidence_review_mode": "Agent review of the public evidence and product scope. The scenario and size are illustrative. No client delivery or tenant test is claimed.",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-16",
+    "last_reviewed_at": "2026-12-16",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-16"
+  },
+  "search": {
+    "intent": "An AI assistant for dealer questions about SAP orders architecture, alternatives, risks and pilot size",
+    "canonical": "https://dkharlanau.github.io/labs/solution-architecture-bytes/service-assistant/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "sap-architecture-decisions",
+    "id": "https://dkharlanau.github.io/entities/#sap-architecture-decisions",
+    "name": "SAP Architecture Decisions",
+    "type": "Thing",
+    "description": "Authored decision models that connect SAP domain evidence to explicit defaults, trade-offs, exceptions, and recovery ownership.",
+    "same_as": []
+  },
+  "mentions": [
+    "sap-s4hana",
+    "sap-integration"
+  ],
+  "tags": [
+    "enterprise-architecture",
+    "integration",
+    "sap-s4hana",
+    "solution-design"
+  ],
+  "relationships": [
+    {
+      "type": "parent_context",
+      "title": "Solution Architecture Bytes — enterprise solution studies",
+      "url": "/labs/solution-architecture-bytes/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Keeping a customer case intact across chat, email and SAP",
+      "url": "/labs/solution-architecture-bytes/service-handover/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Customer returns and in-house repair in SAP S/4HANA",
+      "url": "/labs/solution-architecture-bytes/returns-and-repair/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "UK Department for Business and Trade · AI chatbot transparency record",
+      "url": "https://www.gov.uk/algorithmic-transparency-records/dbt-ai-chatbot"
+    },
+    {
+      "title": "Microsoft · Security filters in Azure AI Search",
+      "url": "https://learn.microsoft.com/azure/search/search-security-trimming-for-azure-search"
+    },
+    {
+      "title": "SAP S/4HANA Cloud Public Edition · Sales Order A2X, OData V4",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD/03c04db2a7434731b7fe21dca77440da/10ec8998a151440795e797cb098321bb.html?locale=en-US&version=2608.500"
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

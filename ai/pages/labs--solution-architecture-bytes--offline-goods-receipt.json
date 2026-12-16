@@ -3,7 +3,7 @@
   "id": "https://dkharlanau.github.io/labs/solution-architecture-bytes/offline-goods-receipt/#knowledge",
   "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/offline-goods-receipt/",
   "title": "Offline warehouse goods receipt with SAP S/4HANA: MDK, CAP or RAP?",
-  "description": "Design offline goods receipt for SAP S/4HANA: compare MDK, CAP, RAP and standard IM/EWM, with recovery risks, security and effort estimates.",
+  "description": "Design offline goods receipt for SAP S/4HANA: compare MDK, CAP, RAP and standard IM/EWM, with recovery risks, security and pilot sizes.",
   "language": "en",
   "author": {
     "id": "https://dkharlanau.github.io/#dkharlanau",
@@ -52,11 +52,6 @@
   ],
   "relationships": [
     {
-      "type": "parent_context",
-      "title": "Solution Architecture Bytes — SAP S/4HANA design studies",
-      "url": "/labs/solution-architecture-bytes/"
-    },
-    {
       "type": "integrates_with",
       "title": "Transport demand integration: SAP S/4HANA and external TMS",
       "url": "/labs/solution-architecture-bytes/transport-demand-integration/"
@@ -65,6 +60,11 @@
       "type": "parent_context",
       "title": "SAP and AI learning labs",
       "url": "/labs/"
+    },
+    {
+      "type": "parent_context",
+      "title": "Solution Architecture Bytes — enterprise solution studies",
+      "url": "/labs/solution-architecture-bytes/"
     },
     {
       "type": "same_domain",

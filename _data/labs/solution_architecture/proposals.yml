@@ -1,0 +1,1091 @@
+- slug: catalogue-stream
+  ecosystem: independent
+  track: integration
+  title: Search after a product withdrawal
+  pilot_size: L
+  domain: Commerce
+  question: Can an old event put a withdrawn product back on sale?
+  platform: PostgreSQL · Debezium · Kafka · OpenSearch
+  scope: One seller group, 10,000 synthetic listings, two index generations and a checkout test endpoint.
+  exclude: Ranking changes, marketplace payments and a production cluster migration.
+  team: Catalogue owner, database engineer, streaming team, search engineer and checkout lead.
+  size_reason: A database change, separate consumers and a sales check must agree on identity through a rebuild.
+    A single database search would remove two handoffs.
+  sizing: Bring the last bulk edit, the oldest restorable snapshot and the current maximum replay age.
+  upgrade: Roll one merchant at a time and retain the previous read alias until both visibility checks agree.
+  alternative: Try indexed PostgreSQL queries if one database can serve the filters and load. A managed change
+    feed is another option when the team cannot operate Kafka.
+  optimise: Batch by merchant and compare lag at the slowest partition before adding consumers.
+  ai: Test semantic reranking only on visible results. Compare product discovery on held-out queries and count
+    forbidden returns.
+  pass: Both indexes hide P42 after replay, and a saved browser tab cannot order it.
+  stop: Pause on a lost source revision, a cross-merchant collision or a purchase after withdrawal.
+  deliverables:
+    discovery: Trace one withdrawal
+    build: Outbox and version guard
+    integration: Rebuild with replay
+    testing: Old tab and stale event tests
+- slug: meeting-actions
+  ecosystem: independent
+  track: ai
+  title: Meeting notes on a laptop
+  pilot_size: S
+  domain: Operations
+  question: Can a local AI turn a meeting into tasks without inventing owners?
+  platform: whisper.cpp · Ollama · SQLite
+  scope: One managed laptop, twelve scripted meetings, two reviewers and local Markdown export.
+  exclude: Live recording, speaker identification, calendar writes and automatic ticket creation.
+  team: Project chair, desktop engineer and two reviewers.
+  size_reason: One team can run the entire test locally with approved samples. A shared task integration would
+    introduce another owner.
+  sizing: Bring a target laptop, three contested action lists, languages, model permissions and a retention
+    decision.
+  upgrade: Package pinned model versions and test a second laptop with less memory before distributing the
+    tool.
+  alternative: Try a timestamped transcript with manual bookmarks. Consider a managed meeting assistant only
+    if recording policy and review controls allow it.
+  optimise: Transcribe once and rerun extraction only on corrected segments with their surrounding context.
+  ai: Compare two local extraction models on unseen meetings. Count invented assignees separately from spelling
+    errors.
+  pass: Every exported task has accepted evidence, and both corrections and an interrupted run survive review.
+  stop: Stop if a suggestion becomes an assigned task without approval or the tool requires an unexpected
+    network call.
+  deliverables:
+    discovery: Script the disputes
+    build: Local notebook and replay
+    integration: Connect both local runtimes
+    testing: Blind review against manual notes
+- slug: subscription-access
+  ecosystem: independent
+  track: integration
+  title: Subscription access after cancellation
+  pilot_size: M
+  domain: Finance
+  question: Can a delayed Stripe event restore a cancelled feature?
+  platform: Stripe Entitlements · Amazon SQS · AWS Lambda · DynamoDB
+  scope: One test customer per workspace, three plans, one paid export endpoint and a simulated outage.
+  exclude: Collecting money, refunds, tax calculations and shared billing across workspaces.
+  team: Subscription owner, application engineer, platform operator and support lead.
+  size_reason: One product team owns the existing access service and consumes a single billing relationship.
+    Shared plans across workspaces would change that boundary.
+  sizing: Bring plan mappings, access rules during an outage and examples of delayed deliveries.
+  upgrade: Compare snapshots in observation mode first. Enable enforcement for one plan and retain the previous
+    decision record.
+  alternative: Start with direct entitlement reads for a low-volume service. A database job queue can replace
+    SQS where the application already operates one.
+  optimise: Combine pending refresh requests for the same workspace. Measure provider reads, stale decisions
+    and queue age together.
+  ai: Draft a support explanation from verified timestamps only. Compare with a fixed template and give the
+    model no permission to change access.
+  pass: Old and duplicated events leave W7 without export. A partial read never appears as a complete empty
+    set.
+  stop: Pause if two tenants share a mapping, a late write restores export or the server relies on a hidden
+    button.
+  deliverables:
+    discovery: Agree the stale-data rule
+    build: Refresh worker and access check
+    integration: Test billing events and queue
+    testing: Competing workers and missing pages
+- slug: ticket-routing
+  ecosystem: independent
+  track: ai
+  title: Multilingual ticket routing
+  pilot_size: M
+  domain: Data & support
+  question: Which support team should receive a message with two problems?
+  platform: SetFit · Sentence Transformers · scikit-learn · Jira Service Management
+  scope: Three queues, two languages, 600 de-identified conversations and one recommendation panel in a test
+    service desk.
+  exclude: Automatic replies, live assignment, employee scoring and sentiment-based priority.
+  team: Dispatch supervisor, two bilingual reviewers, service desk administrator and ML engineer.
+  size_reason: One existing queue system receives a reversible suggestion. Automatic reassignment and linked
+    write operations would require a wider test.
+  sizing: Bring first messages, transfer histories and examples where two labels were both plausible.
+  upgrade: Run a blind shadow comparison for one queue and publish language-specific results before extending
+    suggestions.
+  alternative: Keep manual dispatch for rare queues. Compare built-in triage in the existing help desk before
+    hosting a classifier.
+  optimise: Review the disagreements first. Shorten the label list when two teams always take the same initial
+    action.
+  ai: Compare SetFit against rules and a linear baseline on the next month of tickets. Score mixed messages
+    separately and keep assignment with the dispatcher.
+  pass: Both languages reduce avoidable transfers at an agreed review volume without losing either issue in
+    T91.
+  stop: Stop if a future reply leaks into a test input, a new category is forced into a known queue or one
+    language deteriorates.
+  deliverables:
+    discovery: Define a useful first action
+    build: Train two competing baselines
+    integration: Read-only service desk panel
+    testing: Time split and mixed-message replay
+- slug: trip-recovery
+  ecosystem: independent
+  track: integration
+  title: Rebooking a disrupted trip
+  pilot_size: XL
+  domain: Operations
+  question: What should a travel platform do when the new flight is uncertain but the hotel is confirmed?
+  platform: Temporal · Python · Partner APIs · PostgreSQL
+  scope: One route, one airline sandbox, one hotel sandbox, two fare changes and a staffed exception queue.
+  exclude: Real charges, ticket issuance, automatic acceptance of penalties and production customer records.
+  team: Travel operations, two partner contacts, workflow engineer and customer service lead.
+  size_reason: Two independent suppliers must rehearse lookup and reversal against different deadlines. A
+    single operator cannot undo both actions.
+  sizing: Bring partner contracts, reference retention rules, time zones, cancellation receipts and an example
+    of a disputed rebooking.
+  upgrade: Add one supplier only after its timeout and cancellation cases pass with a second operator on duty.
+  alternative: Use a PostgreSQL worklist with explicit states and reminders for a low-volume manual desk.
+    Compare it with a managed workflow service on restart behaviour.
+  optimise: Tune lookup delays against the closest commercial deadline and supplier limits. Count repeated
+    partner calls per completed trip.
+  ai: Compare generated itinerary summaries with fixed summaries. Require the traveller to approve exact terms
+    and keep supplier actions outside the model.
+  pass: A lost response and a worker restart produce one confirmed replacement or a visible hold with the
+    original ticket protected.
+  stop: Stop if a retry creates a second seat or an expired cancellation window appears reversible.
+  deliverables:
+    discovery: Map partner terms
+    build: Python workflow and timers
+    integration: Two sandbox adapters
+    testing: Lost booking and cancellation replies
+- slug: visual-inspection
+  ecosystem: independent
+  track: ai
+  title: Visual inspection at the edge
+  pilot_size: M
+  domain: Operations
+  question: Can a packaging line catch a missing label when the lighting changes?
+  platform: Anomalib · PatchCore · OpenVINO · Industrial PC
+  scope: One camera, one carton family, an industrial PC and two lamps. Use a 20-carton diagnostic set followed
+    by separate blinded batches.
+  exclude: Automatic rejection, machine control, new production hardware procurement and release certification.
+  team: Quality owner, camera technician, edge engineer and independent reviewer.
+  size_reason: One camera feeds a local review process. Adding a physical reject mechanism would require a
+    separate engineering decision.
+  sizing: Bring examples of good and disputed cartons, camera settings, line rate and the current review workload.
+  upgrade: Repeat on a second shift and confirm the previous artefact can be restored before adding another
+    camera.
+  alternative: Compare better lighting, a fixed-region rule and a commercial inspection package on the same
+    blind lots.
+  optimise: Measure missed frames and end-to-end latency on the actual PC. Crop only after checking the most
+    extreme valid label position.
+  ai: Compare PatchCore with the optical baseline by defect type. Record false referrals per thousand good
+    cartons and every missed defect.
+  pass: Quality can reconstruct each result and the candidate improves on the baseline across agreed blind
+    batches within review capacity.
+  stop: Pause for a missing frame counted as good, a missed critical test case or a lighting change that overwhelms
+    the reviewer.
+  deliverables:
+    discovery: Define defect classes
+    build: Version the edge runner
+    integration: Join frame and batch
+    testing: Blind lots and lamp change
+- slug: joule-retail-launch
+  ecosystem: sap
+  track: ai
+  title: Joule for store launches
+  pilot_size: L
+  size_reason: The buyer, SAP data owner and store portal team must agree on completeness and recover independently
+    from stale data. A single SAP report would narrow the pilot.
+  domain: Commerce
+  question: Can a buyer ask Joule which stores are ready and get a defensible answer when one source goes
+    quiet?
+  platform: Joule Studio · CAP on BTP · S/4HANA
+  scope: One collection, one region, twelve stores, two user roles and three evidence fields. Provide one
+    read-only skill and a report to compare it with.
+  exclude: Stock reallocation, supplier messages, new portal development and automatic release of the campaign.
+  team: Buyer, regional manager, SAP sales analyst, CAP engineer, portal owner and Joule administrator.
+  upgrade: Add a second region after checking identity separation and tracing a portal outage with the support
+    desk. Version the rule alongside the report.
+  alternative: Start with a filtered Fiori list if buyers repeat the same check. Add a custom skill when they
+    frequently change the question or need a direct link to the exception.
+  optimise: Batch reads for the authorised stores. Compare source calls and late rows against one lookup per
+    store. Recheck access on every request.
+  ai: Compare a generated explanation with the three deterministic counts. Score omissions and wrong owners
+    on withheld launches. Keep quantities and readiness decisions in the service.
+  pass: The buyer sees ten ready stores, one shortage and one unknown. A user in another region sees none
+    of the twelve. A link opens only an authorised transaction.
+  stop: Stop if an incomplete result can look complete, or if a destination can read more stores than the
+    service can reliably scope.
+  deliverables:
+    discovery: Define ready with Buying
+    build: One skill and a comparison report
+    integration: Authorised SAP and portal reads
+    testing: Partial result and region tests
+  sizing: Bring one disputed launch, its listing report, stock allocations, portal timestamps and the current
+    route to an owner. Check the tenant’s Joule release and API access first.
+- slug: joule-time-off
+  ecosystem: sap
+  track: ai
+  title: Leave requests with Joule
+  pilot_size: M
+  size_reason: The pilot relies on an established manager approval path. Integrating a separate live shift
+    scheduler would introduce another owner and increase complexity.
+  domain: Operations
+  question: Can an employee ask about leave, submit it once and explain the difference between pending and
+    approved?
+  platform: Joule · SAP SuccessFactors · Time Off
+  scope: One enabled tenant, one absence type, two schedules and an existing approval workflow. Compare Joule
+    with the ordinary form using test accounts.
+  exclude: Payroll transfer, new entitlement rules, third-party rota integration and autonomous approval.
+  team: HR service owner, time administrator, manager, employee testers and SuccessFactors administrator.
+  upgrade: Expand by language and schedule only when HR can reproduce ambiguous requests and coach staff on
+    checking the saved result.
+  alternative: Improve the standard self-service form and link it from the employee portal. A separate custom
+    Joule skill is worthwhile only for a proven gap outside the standard flow.
+  optimise: Separate policy enquiries from personal transactions in the evaluation. Measure correct outcomes,
+    repeat contacts and unnecessary submissions for both channels.
+  ai: Evaluate approved policy answers against a small set of questions with regional exceptions. Check citations
+    and abstentions. Never infer personal entitlement or approve an absence from policy text.
+  pass: An enquiry creates no request. An explicit request is recorded once. Employees on both schedules can
+    identify the date and next approver or explain why no absence is needed.
+  stop: Limit the pilot to enquiry and navigation if participants confuse a saved request with an approval
+    or if one account can view another employee’s balance.
+  deliverables:
+    discovery: Intent and schedule matrix
+    build: Enabled conversation and fallback form
+    integration: Existing permissions and approval route
+    testing: Lost confirmation and changed roster
+  sizing: Ask for anonymised service desk questions, the absence type configuration and the two schedules.
+    Check which capabilities are available in the actual language and tenant.
+- slug: price-file-check
+  ecosystem: sap
+  track: application
+  title: Offline price file checker
+  pilot_size: S
+  size_reason: One analyst checks a local file. The pilot has no live SAP connection and cannot change a price.
+    A current-record lookup would move it to M.
+  domain: Commerce
+  question: Can a pricing analyst catch a one-day conflict in a spreadsheet before it reaches SAP?
+  platform: Local HTML · CSV · SAP Manage Prices
+  scope: One rule set, one customer price format, one browser file and a synthetic price list. The desktop
+    tool checks required values, dates, amounts and overlaps.
+  exclude: Live conditions, tax, discounts, source workbook macros, automatic conversion into SAP templates
+    and posting.
+  team: Pricing owner, sales analyst, SAP pricing specialist and desktop engineer.
+  upgrade: Package the approved version for managed PCs, test browser policies and document how to withdraw
+    a faulty version. Keep final validation with Pricing.
+  alternative: Stay with SAP template checks if the team already finds conflicts early enough. A Power Query
+    workbook can work for users who maintain a single governed source file.
+  optimise: Sort periods within each pricing key and track the latest end date. Compare findings with a manually
+    marked sample containing nested intervals and leading zeros.
+  ai: Use a model only to suggest mappings for unfamiliar column headings on a synthetic sample. Compare with
+    an alias list. The owner confirms mappings and deterministic rules decide conflicts.
+  pass: The example reports the shared date for C01, leaves C02 alone and passes after an authorised correction.
+    A missing field, impossible date or malformed row stops a clean result.
+  stop: Stop if the real key contains additional fields that distinguish legitimate rows. Agree the key and
+    the permitted file format before using customer data.
+  deliverables:
+    discovery: Define key and inclusive dates
+    build: Offline file and example
+    integration: Manual handoff to the SAP template
+    testing: Boundary, duplicate and malformed cases
+  sizing: Collect synthetic examples of valid exceptions and the SAP template. Ask who maintains column names
+    and which accounts can have several simultaneous prices.
+- slug: desktop-dispatch
+  ecosystem: sap
+  track: integration
+  title: Dispatch desk automation
+  pilot_size: M
+  size_reason: One clerk supervises a single portal handoff and can recover a booking using the existing lookup.
+    Parallel desks would need shared ownership and a larger pilot.
+  domain: Supply chain
+  question: Can a Windows assistant fill the carrier portal while keeping a clerk in control of booking and
+    recovery?
+  platform: SAP Build Process Automation · Desktop Agent · Windows
+  scope: One managed Windows PC, one carrier sandbox, one service and one assigned dispatch queue. Use a released
+    SAP delivery export and a manual final confirmation.
+  exclude: Unattended scheduling, parallel workstations, bypassing portal controls, buying postage and automatic
+    goods issue.
+  team: Dispatch clerk, transport lead, desktop administrator, SAP Build developer and carrier support contact.
+  upgrade: Add release monitoring, a test consignment, a manual fallback and a support rota. Establish shared
+    ownership before onboarding other desks.
+  alternative: Prefer the carrier’s supported API or batch import when available. Compare Power Automate for
+    desktop if the client already operates a managed Windows automation service.
+  optimise: Measure corrected fields, failed sessions and duplicate consignments alongside key strokes avoided.
+    Remove unstable fields from automation first.
+  ai: Classify redacted portal messages for the operator and compare with a fixed list of errors. An unknown
+    response remains on hold. A model cannot choose a shipping service or retry a booking.
+  pass: A changed unit stops the form. Losing the reply and requesting a reprint still leave one booking.
+    Another user cannot open the original clerk’s local journal.
+  stop: Pause if the carrier cannot confirm bookings by a stable reference, prohibits automation or changes
+    the page without a test route.
+  deliverables:
+    discovery: Permission and field contract
+    build: Attended form and review step
+    integration: Delivery handoff and booking lookup
+    testing: Changed default and lost response
+  sizing: Bring a redacted delivery export, carrier terms, recent portal changes and the recovery procedure
+    for a lost label. Count manual exceptions and support calls per dispatch cycle.
+- slug: local-document-review
+  ecosystem: sap
+  track: ai
+  title: Local document review
+  pilot_size: M
+  size_reason: One authorised folder feeds an established review process. A new enterprise collection service
+    or multiple evidence owners would expand the boundary.
+  domain: Data & support
+  question: Can reviewers account for approved local exports and flag sensitive text while preserving the
+    source of every copy?
+  platform: Desktop Python · SQLite · Presidio · Purview
+  scope: One managed PC, one reviewer and one case owner. Test 47 synthetic occurrences in approved plain-text
+    form and a separate batch with an unreadable item.
+  exclude: Unrestricted device scanning, email collection, native spreadsheets, PDF redaction, legal assessment
+    and external release.
+  team: Records owner, case reviewer, SAP service analyst, endpoint administrator and Python developer.
+  upgrade: Package the model and recognisers locally. Validate access and temporary-file cleanup with the
+    endpoint team, then rehearse returning the manifest to the case owner.
+  alternative: Extend existing Purview collection and review where coverage permits. A supervised manual checklist
+    is viable for a few files. Avoid adding a second permanent archive.
+  optimise: Use exact content matches to prioritise review. Track missing sources, unsupported formats and
+    reviewer corrections before reporting any reduction in effort.
+  ai: Compare local entity detection with fixed identifier rules on a labelled holdout. Inspect missed references,
+    especially initials and unusual names. A second reviewer checks the final copy before release.
+  pass: The reviewer explains 47 origins and 45 distinct contents. A corrupt item appears as unresolved, originals
+    stay unchanged and the case owner can reconstruct every decision.
+  stop: Stop if the endpoint cannot confine the working set, if a source disappears during deduplication or
+    if anyone can export unchecked suggestions as a final response.
+  deliverables:
+    discovery: Collection boundary and source list
+    build: Local manifest and review queue
+    integration: Approved import and return of decisions
+    testing: Unreadable files and duplicate contexts
+  sizing: Ask for a synthetic mix of formats, the approved handover process and the endpoint policy. Establish
+    who owns exceptions and how working copies are removed.
+- slug: archive-digitisation
+  ecosystem: sap
+  track: ai
+  title: Local archive digitisation
+  pilot_size: M
+  size_reason: The local station uses an approved equipment extract and hands reviewed matches to one steward.
+    Posting to live maintenance records would add another recovery boundary.
+  domain: Operations
+  question: Can a plant turn paper inspections into a searchable local archive without attaching a card to
+    the wrong machine?
+  platform: Tesseract OCR · SQLite · SAP equipment export
+  scope: One desktop scanner, one printed card layout, one dated extract and 200 synthetic pages. Produce
+    an index, review queue and approved link file.
+  exclude: Handwriting recognition, automated changes to SAP, destruction of originals, full archive migration
+    and multi-site search.
+  team: Archive supervisor, maintenance planner, equipment steward, desktop developer and independent reviewer.
+  upgrade: Package the engine and language files for managed PCs. Establish batch custody, access and backup
+    rules. Validate a new layout separately before including it.
+  alternative: For clean, barcoded forms, compare barcode capture and manual verification with OCR. An existing
+    document platform may already supply a suitable review queue.
+  optimise: Read only the target regions for a stable form. Compare missed fields and false links with full-page
+    recognition on rotated and low-contrast scans.
+  ai: Try a local layout model on a held-out set of changed forms. Compare field accuracy and review burden
+    against fixed regions. Keep ambiguous links in human review regardless of confidence.
+  pass: A second reviewer can open the correct original crop for every accepted test link. Similar identifiers
+    stay unresolved without independent support. A restart accounts for missing and repeated pages.
+  stop: Stop if the coordinates no longer match the source after rotation, if approval lacks an accountable
+    reviewer or if a page can vanish silently after restart.
+  deliverables:
+    discovery: Sample and identity rules
+    build: Scan index and crop review
+    integration: Dated equipment lookup and handoff
+    testing: Rotation, duplicate and interruption
+  sizing: Sample the oldest and newest boxes. Count distinct layouts, handwritten corrections and gaps in
+    installation history. Check available local storage and operator permissions.
+- slug: offline-mobile-operations
+  ecosystem: sap
+  track: integration
+  pilot_size: L
+  size_reason: "The scanner, CAP and SAP can each remember a different outcome. A supervisor must be able to reconcile all three after a restart."
+  title: Offline warehouse app
+  domain: Operations
+  question: Can a crew keep receiving goods through a Wi-Fi outage without counting the same pallet twice?
+  platform: SAP MDK · Mobile Services · CAP on BTP · S/4HANA
+  scope: One Inventory Management site, two managed scanners, one shift and one partial receipt flow. Include
+    a small CAP submission register and a supervisor view.
+  exclude: Picking, EWM, shared devices and a second operating system require a fresh scope review. Device procurement
+    and radio coverage work sit with the site.
+  team: Receiving lead, SAP inventory consultant, MDK developer, CAP engineer and device administrator.
+  upgrade: Commission the managed device pool for one dock, test credential renewal and remote wipe, then train
+    both shifts on pending receipts and manual reconciliation.
+  alternative: Test the site's existing warehouse client in the dead zone first. If it handles the required offline
+    decisions safely, keep it. A native SDK becomes attractive for specialised scanner hardware, at the cost of
+    a second release pipeline.
+  optimise: Restrict downloads to the assigned dock and shift. Compare first sync duration, battery use and pending
+    receipts per shift with the full worklist. Check what happens to reassigned tasks.
+  ai: Give a supervisor a suggested exception category from redacted sync errors and stock references. Compare
+    routing time with a plain error-code table. A misrouted receipt stays pending. Only the supervisor may reconcile
+    it.
+  pass: Replay the same submission after a device restart and a lost SAP reply. Pass only if the inventory lead
+    finds one document for 36 cartons and can explain the 12 still open.
+  stop: Pause if support cannot match a pending submission to a material document with sufficient certainty. Fund
+    a lookup or a manual hold procedure before adding devices.
+  deliverables:
+    discovery: Dock walkthrough and offline movement rules
+    build: MDK task list, local save and pending view
+    integration: CAP submission register and receipt lookup
+    testing: Restart, duplicate scan and a lost reply
+  sizing: Ask for one shift’s receipt log, the device policy and a map of dead zones. Count manual corrections
+    and minutes per reconciled pallet. Size the next site separately if it uses EWM. Include mobile subscriptions,
+    device support and queue cover in the running cost.
+- slug: b2b-order-portal
+  ecosystem: sap
+  track: integration
+  pilot_size: L
+  size_reason: "The storefront owns approval and SAP accepts the order. Both distributors must remain isolated while a price change crosses that boundary."
+  title: B2B order portal
+  domain: Commerce
+  question: Can two distributors order the same part at different contract prices and trust what the seller accepted?
+  platform: SAP Commerce Cloud · S/4HANA Sales APIs
+  scope: One existing storefront, one sales organisation, two distributors, one currency and 30 contracted products.
+    Include a buyer approval and a price change at checkout.
+  exclude: A new commerce installation, country tax design, payments and historical order migration need separate
+    work. Assume federated buyer identity is available.
+  team: Sales operations lead, commerce developer, SAP SD consultant, identity engineer and distributor testers.
+  upgrade: Harden account enrolment, reconcile live order status and load-test checkout. Release to the two distributors
+    with a staffed sales exception queue.
+  alternative: For buyers that already send clean orders from procurement, price an EDI connection per partner.
+    A small CAP application on BTP fits a narrow quote approval gap if the client can maintain account isolation.
+  optimise: Cache the assortment per contract and recheck terms at submission. Compare ERP calls per accepted
+    order and price discrepancies with recalculating every page view.
+  ai: Turn emailed parts lists into draft carts using the signed-in buyer’s permitted catalogue. Score exact product
+    and unit matches against manual entry on held-out lists. Require a buyer to confirm every substitution. The
+    model has no order API.
+  pass: Both distributors can trace an approved order to its SAP number. Cross-account reads and writes fail,
+    a changed price asks for renewed consent and a lost reply produces one order.
+  stop: Stop if submitted orders cannot be distinguished from accepted quotes or if the seller cannot recover
+    by a stable reference. Resolve that contract with Sales before adding products.
+  deliverables:
+    discovery: Buyer rights and price validity matrix
+    build: Contract assortment and quote approval
+    integration: Sales simulation, submission and status lookup
+    testing: Expired terms and cross-account requests
+  sizing: Bring a week of buyer orders with their original quotes. Count orders that could have gone through unchanged.
+    A second pricing authority needs another reconciliation design. Include catalogue maintenance and account
+    support in the comparison.
+- slug: supplier-collaboration
+  ecosystem: sap
+  track: integration
+  pilot_size: XL
+  size_reason: "Two suppliers use different channels. Rolling back an agreed date requires the buyer and the affected supplier to reconcile their own records."
+  title: Supplier collaboration
+  domain: Supply chain
+  question: Which delivery date can a plant use when a supplier changes a commitment after the order was revised?
+  platform: SAP Business Network · EDI · S/4HANA Purchasing
+  scope: One buying organisation, one receiving site and two suppliers. Reuse one live EDI mapping and one existing
+    network account. Cover confirmations, revisions and shipment notices.
+  exclude: New gateway procurement, invoice automation, supplier master cleanup and mass enrolment sit outside
+    this wave.
+  team: Purchasing lead, network administrator, EDI engineer, MM consultant and two supplier contacts.
+  upgrade: Deploy both routes for the two suppliers. Set up acknowledgement monitoring, practise a partner outage
+    and train Purchasing and Receiving on the same revision history.
+  alternative: Keep EDI for predictable, high-volume suppliers. If smaller suppliers cannot use the network, cost
+    a CAP review portal including user offboarding before accepting a bespoke channel.
+  optimise: Classify date changes by impact on the next production run. Compare buyer touches per line and missed
+    shortages with reviewing every change at the same priority.
+  ai: Suggest the affected order line from free-text supplier replies. Test wrong-line assignments against exact
+    reference matching. The buyer verifies every proposal and the planning date changes only through the normal
+    approval flow.
+  pass: An old confirmation cannot replace the accepted date. Procurement can show the revision it accepted and
+    Receiving can identify the shipment against the correct line on both channels.
+  stop: Hold onboarding if either partner reuses revision numbers without a traceable history. Agree identifiers
+    and a dispute process before connecting more suppliers.
+  deliverables:
+    discovery: Supplier segments and tolerance rules
+    build: Split schedules and buyer review
+    integration: One EDI map and one network document route
+    testing: Late revision and duplicate notice
+  sizing: Collect sample messages and the partner onboarding checklist. Measure the share of lines still disputed
+    at the planning cutoff. A new partner format adds mapping and certification work. Ask who pays network and
+    gateway fees.
+- slug: transport-network
+  ecosystem: sap
+  track: integration
+  pilot_size: XL
+  size_reason: "The carrier can commit capacity before either plant sees the answer. Cancelling a booking requires a joint rehearsal with the provider."
+  title: Transport network
+  domain: Supply chain
+  question: When two plants share a booking, who can change the load and approve the extra freight charge?
+  platform: SAP Transportation Management · LSP integration · S/4HANA
+  scope: Two plants, one consolidation lane, one logistics service provider and one rate agreement. Include booking,
+    amendment, milestones and a manual charge comparison.
+  exclude: No global tendering, route optimisation engine or automatic freight settlement. Assume a licensed planning
+    system and an available provider endpoint.
+  team: Transport planner, TM consultant, integration engineer, warehouse coordinators and freight auditor.
+  upgrade: Move one lane into production with a provider cutover, after-shift monitoring and a documented freight
+    dispute process for the first billing cycle.
+  alternative: Keep the provider’s TMS as planner if the provider controls consolidation. Exchange demand and
+    agreed milestones. A shipper-owned SAP TM design needs operational staff who can actually change the plan.
+  optimise: Subscribe to changes on active bookings and reconcile missing milestones periodically. Compare message
+    volume and delay in detecting a missed pickup with polling all shipments.
+  ai: Rank at-risk bookings from planned times, prior transit intervals and actual milestones. Compare warning
+    lead time and false alarms with a fixed late threshold. Dispatch decides whether to rebook.
+  pass: A delayed pickup event cannot reopen a delivered load. The auditor traces the extra charge to the accepted
+    amendment and both warehouses receive the same loading window.
+  stop: If the provider cannot tie an amendment and its fee to a booking revision, hold automatic updates and
+    keep charge review manual.
+  deliverables:
+    discovery: Lane contract and change authority
+    build: Consolidation and amendment workflow
+    integration: Booking replies and milestone mapping
+    testing: Missed cutoff and a repeated fee
+  sizing: Ask for a disputed invoice, the agreed rate card and the carrier’s amendment messages. Count minutes
+    per resolved discrepancy. Another transport mode needs its own document test. Allow for provider fees and
+    after-shift coverage.
+- slug: returns-and-repair
+  ecosystem: sap
+  track: application
+  pilot_size: L
+  size_reason: "The depot must connect a serial number and inspection to a repair charge or credit and recover if a decision changes."
+  title: Returns and repair depot
+  domain: Commerce
+  question: A customer sends back two identical pumps. How do we credit one and repair the other?
+  platform: S/4HANA Customer Returns · In-House Repair
+  scope: One depot, one serialised product family, one credit path and one paid repair path. A clerk links the
+    returns inspection to the repair intake in the pilot.
+  exclude: Warranty adjudication, spare parts planning, loan units and courier labels are separate decisions.
+    Assume usable serial history.
+  team: Depot lead, SD and service consultants, quality inspector, finance controller and integration tester.
+  upgrade: Set release rights for credits, introduce a daily unmatched-serial report and shadow one live returns
+    queue through the first finance close.
+  alternative: Stay with standard returns if every accepted unit becomes a refund or exchange. For an outsourced
+    workshop keep the repair record there and contract for serial-level quote and completion evidence.
+  optimise: Scan the serial once at intake and carry it to inspection. Compare missing links and minutes per unit
+    with rekeying at the bench. Retain an exception lane for unreadable plates.
+  ai: Classify customer descriptions into suggested inspection queues using redacted notes. Compare wrong-queue
+    rates with routing by product family. Inspectors retain responsibility for diagnosis and disposition.
+  pass: Swap the two labels and replay the inspection. The depot must quarantine the mismatch and Finance must
+    show one authorised credit and one distinct repair quote.
+  stop: If the depot loses serial identity between intake and inspection, fix physical segregation and labels
+    before funding customer self-service.
+  deliverables:
+    discovery: Serial custody and refund policy
+    build: Intake, inspection and quote handoff
+    integration: Returns, repair and credit references
+    testing: Swapped labels and declined repair
+  sizing: Bring examples of returns without a readable plate. Time intake and count units still unassigned at
+    day end. If warranty checks require a manufacturer portal, size that dependency separately. Include label
+    supplies and daily exception handling.
+- slug: field-service-billing
+  ecosystem: sap
+  track: integration
+  pilot_size: L
+  size_reason: "Dispatch, the technician and Billing have to agree on one job even when a completed visit is reopened."
+  title: Field service to billing
+  domain: Operations
+  question: A technician finishes a visit and comes back with an unused part. What should the customer pay for?
+  platform: SAP Field Service Management · Cloud Integration · S/4HANA Service
+  scope: One service region, three technicians and a time-and-materials contract. Cover a repeat visit, labour,
+    one stocked part and billing review.
+  exclude: Exclude geocoding, vehicle replenishment, payroll, fixed-price contracts and a new mobile fleet. Assume
+    technician and material IDs are mapped.
+  team: Dispatcher, service manager, FSM consultant, integration engineer and billing specialist.
+  upgrade: Enable one dispatch team, reconcile outstanding visits at cutover and staff a billing review queue
+    through the first invoice cycle.
+  alternative: If dispatch is simple, prototype confirmation directly in S/4HANA Service. Keep a mature third-party
+    scheduler if it returns visit-level actuals and supports corrections after approval.
+  optimise: Move missing time and unit checks to visit close. Compare rejected confirmations per 100 visits and
+    time to bill with a nightly back-office check.
+  ai: Draft a service summary from approved work notes and confirmed parts. Count unsupported statements and editing
+    minutes against a fixed template. The technician approves the text and the model cannot change chargeable
+    items.
+  pass: Reopen a visit, correct a part and resend the same effort twice. Billing must trace one approved labour
+    quantity and no charge for the unused part.
+  stop: Pause rollout if a correction after release overwrites invoiced evidence. Finance needs a documented reversal
+    or adjustment route first.
+  deliverables:
+    discovery: Charge rules and visit permissions
+    build: Dispatch, completion and correction screens
+    integration: Work, effort and part mappings
+    testing: Repeat visit and post-release correction
+  sizing: Use three disputed invoices to reconstruct chargeable time. Measure visit-to-bill delay and reissued
+    invoices. A second contract type changes the billing tests. Compare recurring dispatcher and technician licences
+    with the current service desk cost.
+- slug: production-execution
+  ecosystem: sap
+  track: integration
+  pilot_size: L
+  size_reason: "The line and SAP must reconcile stock consumption, yield and scrap across a shift change. The pilot stays within one plant."
+  title: Shop floor execution
+  domain: Operations
+  question: Can a plant close an order when one line keeps producing through an integration outage?
+  platform: SAP Digital Manufacturing · S/4HANA Production Planning
+  scope: One plant, one line, one product, two operations and one shift. Compare order release, yield, scrap and
+    a corrected confirmation during a link outage.
+  exclude: Machine control, PLC changes, recipe redesign, batch genealogy and multi-plant templates require separate
+    plans.
+  team: Production supervisor, SAP PP consultant, MES engineer, interface developer and plant support lead.
+  upgrade: Qualify the production connection on one line, reconcile work in progress at handover and provide shift
+    support with a tested rollback to supervised entry.
+  alternative: Extend a working plant MES when local routing and equipment connections dominate. Use direct SAP
+    confirmations if the shop only needs end-of-shift totals and can tolerate delayed visibility.
+  optimise: Measure queue age and confirmations per order. Batch noncritical telemetry outside the posting route
+    and verify that the oldest unconfirmed operation stays within the shift handover limit.
+  ai: Group recurring rejects by error text and routing version for a support engineer. Compare diagnosis time
+    and missed critical rejects with an error-code report. Keep control signals, scrap decisions and reposting
+    out of scope.
+  pass: Replay the interrupted shift. The supervisor ties 94 good pieces and six scrap to the order once, can
+    explain every correction and can block closure on an unresolved difference.
+  stop: Do not enable automatic confirmation if a single backflush can be triggered by two systems. Select the
+    posting owner and rehearse reversal before go-live.
+  deliverables:
+    discovery: Routing, posting and outage authority
+    build: Line worklist and shift reconciliation
+    integration: Order transfer and confirmation tracking
+    testing: Offline shift and a routing change
+  sizing: Bring a routing change and the previous shift’s consumption report. Count orders still open at shift
+    handover. A line with automatic backflush requires a separate posting rehearsal. Include plant support cover
+    and MES subscription costs.
+- slug: partner-onboarding
+  ecosystem: sap
+  track: application
+  pilot_size: L
+  size_reason: "The hub can approve a partner before the receiving system accepts it. Two company codes need independent evidence of readiness."
+  title: Business partner onboarding
+  domain: Supply chain
+  question: A supplier is already a customer in another company code. Who can extend the record without creating
+    a duplicate?
+  platform: SAP Master Data Governance · Business Partner · S/4HANA
+  scope: One existing MDG hub, two company codes, one supplier role and one receiving system. Include new, extend,
+    reject and resubmit decisions.
+  exclude: Bulk cleansing, external registry subscriptions, bank verification services and historical merges need
+    a separate owner and plan.
+  team: Data steward, procurement specialist, MDG consultant, security analyst and replication engineer.
+  upgrade: Prepare inbox cover, role separation and downstream reconciliation. Start with one purchasing team
+    and review exceptions daily with the steward.
+  alternative: For a single system with few changes, benchmark a controlled local BP workflow first. A shared
+    MDG hub earns its operating cost when data rules and distribution span company boundaries.
+  optimise: Check required fields and candidate matches at intake. Compare returned requests per accepted record
+    with checking at final approval. Track false duplicate decisions separately.
+  ai: Rank likely matches from permitted name and address fields. Compare missed duplicates and false merges with
+    deterministic matching on an adjudicated sample. A steward decides. Exclude bank data and keep the model read-only.
+  pass: Two near-identical requests produce one justified identity decision. An unauthorised role extension fails
+    and a missing target acknowledgement remains visible to the steward.
+  stop: Stop if no one can decide whether two legal entities may share a record. Document the identity policy
+    with Finance and Procurement first.
+  deliverables:
+    discovery: Legal entity and role decision rules
+    build: Steward inbox and extension approval
+    integration: Target mapping and readiness checks
+    testing: Lookalikes, failed mapping and access
+  sizing: Ask the steward for disputed matches and the current replication backlog. Time the interval from request
+    to first usable PO. Each additional target adds a reconciliation obligation. Budget for stewardship and data
+    provider charges.
+- slug: electronic-invoicing
+  ecosystem: sap
+  track: integration
+  pilot_size: XL
+  size_reason: "A correction has to survive the issuer, the provider and the recipient. Rehearsing that chain requires external participation."
+  title: Electronic invoicing
+  domain: Finance
+  question: An invoice left SAP, but the buyer rejected the file. Which record tells Finance what to correct?
+  platform: SAP Document and Reporting Compliance · Peppol · S/4HANA
+  scope: One sending entity, one validated country profile, two test recipients, one invoice type and its credit
+    note. Assume a test access point and a local tax lead.
+  exclude: Legal advice, certification, additional mandates, archive procurement and a new access point contract
+    are excluded. Confirm current rules locally.
+  team: Billing owner, tax specialist, DRC consultant, integration engineer and recipient testers.
+  upgrade: Move one entity and the two recipients to production, reconcile the first invoice run and rehearse
+    certificate renewal and rejection handling.
+  alternative: Compare an existing accredited service provider with SAP DRC using the same rejected document.
+    Price per-document charges, country coverage and access to original responses before choosing.
+  optimise: Validate participant identifiers at customer setup. Compare first-pass delivery and rejection handling
+    time with correcting them during invoicing. Track missing acknowledgements separately.
+  ai: Explain validation codes using the approved profile and a redacted example. Compare time to a correct diagnosis
+    with a rule lookup. The tax lead verifies advice and approves changes outside the assistant.
+  pass: The billing analyst can trace a rejected file, correct the agreed field and show the accepted transmission
+    alongside the original. A credit note links to the intended invoice.
+  stop: Hold production if the applicable profile or correction procedure is disputed, or if the provider cannot
+    supply auditable transport evidence.
+  deliverables:
+    discovery: Country scope and correction policy
+    build: Validation and rejection worklist
+    integration: Provider submission and response linkage
+    testing: Wrong participant and uncertain delivery
+  sizing: Obtain the agreed profile, anonymised invoices and actual rejection files. Measure successful first
+    submissions and unacknowledged attempts. A clearance mandate requires a separate design. Compare transaction
+    charges and release testing for each provider.
+- slug: invoice-intake
+  ecosystem: sap
+  track: ai
+  pilot_size: M
+  size_reason: "One review queue checks proposed matches against existing SAP records. A clerk can stop an incorrect proposal before posting."
+  title: Supplier invoice intake
+  domain: Finance
+  question: Can Accounts Payable clear a mixed inbox without paying twice for the same delivery?
+  platform: S/4HANA Invoice Verification · PDF intake · SAP Document AI trial
+  scope: One company code, three suppliers, 100 historical PO invoices and one AP review queue. Start with manual
+    indexing and structured imports. Evaluate extraction separately.
+  exclude: Non-PO approval, tax determination, payment runs, archive replacement and supplier bank maintenance
+    are out of scope.
+  team: AP supervisor, MM consultant, intake developer, records owner and receiving clerk.
+  upgrade: Route the three suppliers into the live inbox, reconcile the legacy mailbox and train reviewers to
+    handle duplicates and receipt differences before the first close.
+  alternative: Prefer structured invoices where the supplier can provide them. Compare an existing capture service
+    or a fixed template for stable PDFs with a model for varied layouts.
+  optimise: Split structured files before extraction and check duplicates across both routes. Measure reviewer
+    minutes per cleared invoice and the age of genuine receipt exceptions.
+  ai: Run SAP Document AI on held-out PDFs by supplier and layout. Compare exact matches for invoice number, currency
+    and total with keyed entry and templates. Require review on disagreements and forbid autonomous release.
+  pass: A PDF and its structured copy produce one payable candidate. A missing receipt stays visible to Receiving.
+    The AP lead traces every sampled field to the source.
+  stop: Pause straight-through handling if any duplicate reaches payment eligibility or if Finance cannot reconstruct
+    how a variance was released.
+  deliverables:
+    discovery: Inbox sample and release permissions
+    build: Review queue and candidate matching
+    integration: Structured import and PO receipt checks
+    testing: Two formats and a missing receipt
+  sizing: Collect original files and resolver time by supplier. Separate keying minutes from time spent waiting
+    for goods. If most invoices arrive without orders, rescope around approval. Price capture per page and ongoing
+    layout changes.
+- slug: cutover-and-history
+  ecosystem: sap
+  track: application
+  pilot_size: XL
+  size_reason: "The migration moves ownership of open orders while keeping past orders accessible. Reversing that decision needs a coordinated freeze and reconciliation."
+  title: Cutover and legacy history
+  domain: Data & support
+  question: What must move into S/4HANA so the first shift can ship and Finance can still explain last year’s
+    orders?
+  platform: S/4HANA Migration Cockpit · Staging tables · Read-only archive
+  scope: One company code, 100 business partners, 40 eligible open sales orders and 20 archived closed orders.
+    Rehearse two mock loads into a prepared sandbox.
+  exclude: This slice excludes a full ERP conversion, production balances, partially processed orders, retention
+    advice and legacy system decommissioning.
+  team: Cutover lead, sales process owner, data engineer, migration consultant and records custodian.
+  upgrade: Rehearse the freeze and fallback, migrate the approved object subset for one business unit in a wider
+    release, and support first-day order checks and history access.
+  alternative: For an in-place system conversion, reassess the need for object migration. For a new implementation
+    compare supported direct transfer with staging where source mappings require review.
+  optimise: Load dependencies first and quarantine invalid references before the freeze. Compare repeat rejects
+    and time to reconcile between both rehearsals. Keep the same control totals in each.
+  ai: Group redacted reject messages and suggest the matching mapping rule with its source. Compare analyst minutes
+    and wrong assignments with a simple dictionary. Only the data owner approves corrections.
+  pass: All in-scope orders reconcile by key, currency and open quantity. Sales can find a closed order from the
+    target reference and a restricted user cannot open the archive.
+  stop: Delay the wave if a source change can bypass the freeze or the fallback has no tested owner. A high row
+    count cannot compensate for an unexplained open item.
+  deliverables:
+    discovery: Eligibility list and freeze responsibilities
+    build: Key translation and history lookup
+    integration: Staging loads and archive access
+    testing: Two loads with changed source orders
+  sizing: Request object counts by status, sample rejects and the shortest approved freeze. Measure elapsed load
+    and reconciliation time separately from labour. A shorter freeze may require a delta strategy. Price read-only
+    hosting and periodic access checks.
+- slug: integration-support
+  ecosystem: sap
+  track: integration
+  pilot_size: M
+  size_reason: "The service desk receives read-only context through a single monitored handoff. Engineers retain responsibility for recovery."
+  title: Integration support desk
+  domain: Data & support
+  question: Can the night shift explain which customer orders are affected before anyone retries a failed interface?
+  platform: SAP Cloud ALM · ITSM · SAP AI Core trial
+  scope: Two monitored order interfaces, one support queue, ten approved procedures and 40 redacted incidents.
+    Reuse the current service desk and monitoring tenant.
+  exclude: No autonomous recovery, production write tools, unrestricted ticket ingestion or replacement of the
+    ITSM platform.
+  team: Service desk lead, integration engineer, monitoring administrator, knowledge owner and security reviewer.
+  upgrade: Connect the two live alert streams, test on-call escalation and revocation of knowledge access, then
+    shadow the first week of handovers.
+  alternative: If monitoring already links to a precise procedure, use an ITSM rule and keep search simple. Evaluate
+    grounded retrieval only for incidents that require multiple approved sources.
+  optimise: Correlate repeated alerts by interface and business reference within a bounded window. Compare tickets
+    per incident and missed separate failures with creating a ticket for each event.
+  ai: Retrieve permitted passages and draft a cited handover using SAP AI Core or an approved equivalent. Compare
+    correct next actions and unsupported claims with literal search. A human signs off. The assistant has no retry
+    access.
+  pass: In a blind replay the analyst identifies the affected orders, cites a current procedure and escalates
+    an unknown outcome. Access tests reveal no restricted text or titles.
+  stop: Stop the assistant trial on any access leak or fabricated recovery instruction. Keep deterministic alert
+    routing available even if the knowledge service is down.
+  deliverables:
+    discovery: Incident sample and escalation rights
+    build: Ticket routing and procedure links
+    integration: Two event feeds and restricted lookups
+    testing: Blind replay and access revocation
+  sizing: Bring a week of alerts linked to their actual incidents. Time the first correct action and count unnecessary
+    retries. If business keys are unavailable, price telemetry changes first. Allow for monitoring, knowledge
+    review and model consumption.
+- slug: supply-planning
+  ecosystem: sap
+  track: integration
+  pilot_size: L
+  size_reason: "A release changes demand at two plants. The planning team needs to detect and repair a partial transfer before the next run."
+  title: Demand and supply planning
+  domain: Supply chain
+  question: How should two plants split a promotion when demand exceeds their packing capacity?
+  platform: SAP IBP · Cloud Integration · S/4HANA
+  scope: One product family with 12 materials, two plants, one weekly calendar and two promotion cycles. Reuse
+    an IBP planning area and a test connection to S/4HANA Cloud Public Edition.
+  exclude: Finite shop scheduling, new planning area design, retailer feeds and automated order release need
+    separate scope.
+  team: Demand planner, plant scheduler, IBP modeller, production planning consultant and integration engineer.
+  upgrade: Run two weekly cycles alongside the current plan. Agree the release window with both plants, assign
+    an exception owner and rehearse restoring the last approved allocation.
+  alternative: Keep the existing S/4HANA demand programme with a signed allocation sheet if there is one planner
+    and little scenario work. A company already using Kinaxis could test the same release contract there before
+    adding IBP.
+  optimise: Replan changed products first. Compare time to a feasible decision and unresolved units at cutoff
+    with a full planning cycle. Include shared packing capacity in both runs.
+  ai: Backtest promotional uplift against a seasonal baseline using only information available on each forecast
+    date. Separate stockout weeks and compare bias and missed demand. Sales signs every override.
+  pass: After the split, both plants show 1,500 units in total, 100 remain uncovered and a repeat transfer
+    leaves those figures unchanged. A firm order consumes the expected share under the agreed strategy.
+  stop: Pause if the team cannot agree whether the outbound figure represents demand or authorised supply.
+    Reopen the planning contract before adding materials.
+  deliverables:
+    discovery: Calendar and decision rights
+    build: Promotion scenario and exception list
+    integration: Approved version transfer and readback
+    testing: Split failure, rerun and consumption
+  sizing: Ask for the last eight weekly plans, promotion calendars and a log of capacity changes. Count manual
+    reallocations and missed cutoffs. Add modelling effort for shared components and budget for planning subscriptions
+    and weekly support.
+- slug: workforce-access
+  ecosystem: sap
+  track: integration
+  pilot_size: L
+  size_reason: "HR, the directory and the SAP administrator have to verify removal as well as approval, including a transfer that is cancelled."
+  title: Employee access transfers
+  domain: Data & support
+  question: Can HR move a buyer into Accounts Payable while preserving outstanding work and removing conflicting
+    SAP roles?
+  platform: SuccessFactors · Entra ID · SAP Access Control
+  scope: One company code, two departments, one connected SAP target and six agreed roles. Use 12 synthetic
+    transfers in a test directory with existing provisioning and risk rules.
+  exclude: A new identity platform, redesign of all roles, emergency access and dual-employment policy are
+    separate projects.
+  team: HR data owner, purchasing and finance managers, identity engineer, SAP role administrator and controls
+    reviewer.
+  upgrade: Reconcile active assignments, run transfers with the service desk for two weekly cycles and document
+    cover for failed removals and late cancellations.
+  alternative: If SailPoint already governs application roles, keep one approval process there and prove target
+    reconciliation. At very low volume a controlled service request with independent readback can be cheaper
+    than a new connector.
+  optimise: Group changes by effective date and target. Measure the duration of excess access, time without essential
+    duties and tickets reopened after reconciliation. Review both sides of the gap.
+  ai: Suggest a plain-language explanation of conflicting role descriptions for reviewers. Compare accuracy
+    and review time against the existing role catalogue. The model cannot approve, grant or remove permissions.
+  pass: An independent reviewer sees the old approval blocked, its work reassigned and the new role active
+    only after approval. A failed removal and a cancellation each produce a traceable response.
+  stop: Do not automate a grant if HR assignments cannot be linked to target accounts or the team cannot verify
+    the effective privilege after removal.
+  deliverables:
+    discovery: Responsibility matrix and effective times
+    build: Mover workflow and deputy routing
+    integration: HR mapping and SAP role readback
+    testing: Failed removal and cancelled transfer
+  sizing: Sample monthly moves and count concurrent assignments, manual role grants and target systems. Check
+    connector licences, staffing at effective times and the cost of periodic access reviews.
+- slug: service-handover
+  ecosystem: sap
+  track: integration
+  pilot_size: L
+  size_reason: "Phone, email and chat must point to one complaint. A service adviser and fulfilment need to recover the same decision after a dropped call."
+  title: Contact centre handover
+  domain: Commerce
+  question: Can an adviser recover a dropped call and two emails without sending a second replacement?
+  platform: CCaaS · SAP Service Cloud Version 2 · S/4HANA
+  scope: One service queue, a digital handover, one voice queue and two mailboxes. Assume a working telephony
+    tenant, verified portal identity and a supported order connection.
+  exclude: Telephony procurement, number migration, call recording rollout, additional languages and automatic
+    fulfilment are separate decisions.
+  team: Service manager, two advisers, contact centre engineer, Service Cloud consultant, integration developer
+    and SAP fulfilment lead.
+  upgrade: Cut over one shift with a staffed fallback queue. Rehearse routing back to the previous desk, review
+    transcript permissions and check open cases at shift end.
+  alternative: Extend the current CRM if it already owns complaint history. A contact centre desktop with
+    a read-only SAP panel may be enough for one queue. Cost the extra licences and routing support before
+    introducing a second CRM.
+  optimise: Load order context after account verification and fetch transcript detail on request. Track repeat
+    questions, wrong-case attachments and time to the first useful action.
+  ai: Draft a handover note from the permitted transcript with links to the original sentences. Compare missing
+    and invented commitments with a fixed form. The adviser edits the note before saving and authorises no
+    shipment from a summary.
+  pass: Drop the call after case creation. Reconnect, attach the matching email and keep the separate damage
+    claim open. The supervisor can account for every interaction and exactly one shortage remedy.
+  stop: Pause if callers from different accounts can retrieve the same transcript or if losing the transfer
+    leaves a case with no responsible queue.
+  deliverables:
+    discovery: Journey map and minimum handover fields
+    build: Routing rules and adviser panel
+    integration: Case lookup and sales order context
+    testing: Dropped calls and distinct claims
+  sizing: Sample a week of repeat contacts. Count mailbox rules, handoffs and time spent re-identifying orders.
+    Price concurrent seats, voice traffic, transcript storage and after-shift queue support.
+- slug: service-assistant
+  ecosystem: sap
+  track: ai
+  pilot_size: L
+  size_reason: "An answer combines private order access, accepted terms and permitted guidance. A revoked permission must reach every lookup."
+  title: Dealer support assistant
+  domain: Commerce
+  question: Can a service adviser answer a dealer’s return question using the policy that applied when the
+    order was placed?
+  platform: CAP on BTP · Azure AI Search · S/4HANA
+  scope: Two dealer accounts, one language, 20 approved articles, one sales order read service and a contract
+    revision lookup. The pilot delivers a searchable evidence panel and deterministic time check.
+  exclude: The generation trial is a separate decision. Customer-facing chat, automatic decisions, contract
+    digitisation and return posting are excluded.
+  team: Dealer service lead, policy editor, CAP developer, search engineer, SAP sales consultant and access
+    reviewer.
+  upgrade: Launch with five advisers, appoint a policy publisher, configure stale-content alerts and rehearse
+    withdrawing a revision from results and saved references.
+  alternative: Use the service platform’s existing knowledge base and a direct order link if article versions
+    and account permissions already work there. A small dated rule table may resolve most deadline questions.
+  optimise: Retrieve by contract revision before running a broad search. Measure lookup latency, unsupported
+    answers and adviser handling time. Cache public text by revision and keep customer data out of shared
+    caches.
+  ai: Compare drafted and manual replies on the same 60 held-out questions. Include 20 revoked, ambiguous
+    or missing-evidence examples. Score unsupported claims, missed handovers and editing time. Reject any
+    disclosure across accounts. The adviser sends the reply.
+  pass: The desk finds the May terms on day 19, withholds a decision when evidence is absent and reveals no
+    private facts to the second dealer. Reviewers can reconstruct each answer from the cited revision.
+  stop: Pause if the order cannot be linked to accepted terms or a withdrawn permission survives in a cached
+    answer. Keep manual contract review available.
+  deliverables:
+    discovery: Question set and evidence owners
+    build: Version lookup and evidence panel
+    integration: Dealer scope and SAP order read
+    testing: Revocation, missing terms and isolation
+  sizing: Count the questions that need a private lookup. Ask editors how they retire a policy. Price search
+    capacity, content maintenance, model usage if selected and monthly review of disputed answers.
+- slug: engineering-drawings
+  ecosystem: sap
+  track: integration
+  pilot_size: L
+  size_reason: "The vault and maintenance orders keep different histories. Engineering and the crew must be able to trace a withdrawal together."
+  title: Engineering drawing control
+  domain: Operations
+  question: Can a maintenance planner find the exact drawing issued before a change and identify which open
+    jobs need review?
+  platform: Engineering vault · SAP DMS · S/4HANA
+  scope: One plant, one controlled drawing type, two equipment variants, 50 drawings and ten test orders.
+    Reuse an approved vault and a configured SAP S/4HANA document type.
+  exclude: CAD authoring, scanning legacy archives, a new records retention policy and replacement of the
+    engineering vault are excluded.
+  team: Document controller, maintenance planner, engineering approver, SAP DMS consultant and vault integration
+    developer.
+  upgrade: Reconcile the first equipment family, train planners on withdrawals and rehearse the fallback with
+    the vault unavailable. Audit the first issued packages.
+  alternative: Use SAP DMS alone if Engineering can manage originals and releases there. If a PLM system already
+    governs applicability, link to its immutable versions and avoid a second approval workflow.
+  optimise: Index equipment references and revision metadata locally. Retrieve files only on authorised request.
+    Compare lookup time and wrong-version selections with a full file mirror.
+  ai: Extract drawing numbers and candidate equipment tags from title blocks. Test similar identifiers and
+    handwritten revisions against a labelled sample. A document controller approves every link. The model
+    cannot release a revision.
+  pass: Find the original C issued for M62 after D is released. Identify a retrofitted machine, keep the unmodified
+    variant separate and trace the response to a withdrawal.
+  stop: Pause if the vault exposes only a moving latest-file link or if equipment applicability has no accountable
+    approver. Resolve version retention before bulk linking.
+  deliverables:
+    discovery: Ownership and applicability rules
+    build: Release status and issue history
+    integration: Versioned vault lookup and object links
+    testing: Revision, replacement and withdrawal
+  sizing: Sample drawings by source system and equipment family. Count duplicate tags, files without a revision
+    and orders already open. Include vault API charges, archival storage and ongoing metadata review.
+- slug: payroll-to-finance
+  ecosystem: sap
+  track: integration
+  pilot_size: L
+  size_reason: "Two teams have to reconcile a retroactive correction in different periods without exposing individual payroll data."
+  title: Payroll to Finance
+  domain: Finance
+  question: Can Finance reconcile a backdated employee transfer when the company total and the employee payment
+    both stay the same?
+  platform: SAP HCM Payroll · S/4HANA Finance
+  scope: An existing supported SAP payroll-to-accounting route, one company code and currency, two cost centres
+    and two simulated periods. Use synthetic payroll results including a late correction.
+  exclude: Country payroll configuration, employment advice, bank disbursement, tax calculation and historical
+    migration are outside the exercise.
+  team: Payroll lead, HR administrator, SAP payroll and finance consultants, controller and test coordinator.
+  upgrade: Run two parallel closes, have Payroll and Finance sign separate control reports and practise a
+    rejected journal with the period owner available.
+  alternative: For outsourced payroll, compare the provider’s controlled journal export and an existing finance
+    import with the SAP posting route. Require references back to the approved payroll version in either design.
+  optimise: Run the aggregate tie-out first, then drill into changed cost centres inside an authorised review
+    area. Compare time to identify a wrong allocation with full manual spreadsheet review.
+  ai: Draft a short exception narrative from approved aggregate differences. Compare numeric errors and review
+    time with a deterministic template. Exclude employee records and small groups that identify individuals.
+    The controller approves the explanation.
+  pass: Reviewers find the €800 allocation despite zero net change, reconcile the period correction once after
+    a lost reply and demonstrate that the finance viewer cannot open individual payroll results.
+  stop: Pause if payroll versions cannot be matched to journals, or the close procedure has no owner for corrections
+    after cutoff. Do not use a manual balancing entry to conceal the difference.
+  deliverables:
+    discovery: Period rules and control dimensions
+    build: Allocation comparison and exception review
+    integration: Run references and restricted summaries
+    testing: Closed period, lost reply and access tests
+  sizing: Bring two anonymised close packs and count retroactive changes, posting variants and rejected allocations.
+    Budget for each additional payroll provider, currency and recurring close support window.
+- slug: stock-analytics
+  ecosystem: sap
+  track: integration
+  pilot_size: L
+  size_reason: "SAP and the packer report at different times. Both feed owners must prove the common cutoff before the analyst publishes a balance."
+  title: Network stock dashboard
+  domain: Data & support
+  question: How do you keep stock visible across warehouses when a partner reports a receipt before SAP exports
+    the dispatch?
+  platform: Microsoft Fabric · Power BI · S/4HANA
+  scope: One SAP warehouse, one contract packer, one transfer type and 30 days of movements. Use a licensed
+    Fabric capacity, a Power BI workspace and an approved SAP read path.
+  exclude: A real-time order promise service, warehouse writeback, new extraction licences and redesign of
+    the partner system are outside the pilot.
+  team: Inventory controller, partner analyst, SAP data owner, Fabric engineer and Power BI modeller.
+  upgrade: Schedule both feeds, restrict site views, test the support alert for a missed file and publish
+    a runbook for republishing a corrected day.
+  alternative: If both locations post directly into one SAP system, test embedded analytics first. An existing
+    SAP Datasphere model is worth extending when the team already maintains the stock semantics there.
+  optimise: Recompute only open or corrected transfers. Compare capacity use, minutes behind source and daily
+    control totals against a full rebuild. Periodically replay an older correction.
+  ai: Group unexplained differences by likely cause and suggest where to look. Compare time to a correct diagnosis
+    against a rule based on missing files. An analyst approves each explanation and keeps quantities unchanged.
+  pass: A late batch never publishes 140. The correction leaves 60 at A, 38 at B and two disputed. The analyst
+    can reproduce the earlier published balance and a partner cannot see the other site’s detail.
+  stop: Hold the combined view if the partner cannot supply a stable line reference or a reliable completeness
+    time. Keep the source views separate until the contract changes.
+  deliverables:
+    discovery: Ownership and stock definitions
+    build: Versioned balance model and report
+    integration: SAP feed, partner file and site access
+    testing: Late dispatch and corrected receipt
+  sizing: Profile daily files for missing keys, corrections and arrival times. Agree how stale a figure may
+    be at each planning meeting. Price gateway support, storage retention and compute at peak refresh frequency.
+- slug: condition-monitoring
+  ecosystem: sap
+  track: ai
+  pilot_size: L
+  size_reason: "The historian, installation records and SAP notification each describe a different moment. A late reading tests all three."
+  title: Condition-based maintenance
+  domain: Operations
+  question: How can a plant use sensor history to plan maintenance when equipment moves between stations?
+  platform: Historian · SAP APM · S/4HANA Maintenance
+  scope: One packaging line with ten monitored assets, one indicator family and a month of replayable measurements.
+    Use an existing historian, an APM test tenant and a connected maintenance system.
+  exclude: Sensor installation, industrial control changes, shutdown decisions, a production prediction model
+    and continuous staffing require separate work.
+  team: Reliability engineer, plant data specialist, SAP maintenance planner, APM consultant and integration
+    developer.
+  upgrade: Run beside the current inspection process. Confirm who covers the review queue, reconcile open
+    notifications, test delayed uploads and review findings with the repair team.
+  alternative: Use the historian’s own event review and a manual SAP notification if one team already owns
+    both. Price APM when several sites need a common indicator history and work follow-up.
+  optimise: Send qualified summaries and references to raw windows. Compare data volume and review time with
+    a full feed. Replay short events to check what aggregation hides.
+  ai: Rank historical episodes for human review using prior inspection outcomes. Compare useful findings at
+    the same daily review capacity against the current rule. Include missed cases from maintenance logs. The
+    model cannot dispatch work or control equipment.
+  pass: The late batch stays with E17. Replaying it leaves a single investigation. The reviewer can trace
+    the notification through to the finding and an ambiguous swap stays unassigned.
+  stop: Pause if asset history or clocks cannot support an unambiguous match. Resolve station-level ownership
+    before training a model on mislabelled histories.
+  deliverables:
+    discovery: Installation history and review rules
+    build: Indicator view and episode grouping
+    integration: Historian feed and notification lookup
+    testing: Swap, late batch and replay
+  sizing: Profile tag counts, sampling intervals, missing readings and inspection history. Ask how many episodes
+    an engineer can review per shift. Include ingestion, retention and notification support in the operating
+    budget.

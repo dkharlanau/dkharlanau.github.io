@@ -1,0 +1,13 @@
+{% assign slug = page.url | split: '/' | last %}
+{% assign lesson = site.data.labs.solution_architecture.reading[slug] %}
+<aside class="study-choice" id="decision-point" aria-labelledby="case-prompt">
+  <span>Your decision</span>
+  <h3 id="case-prompt">{{ lesson.prompt | escape }}</h3>
+  <p>Choose a response to see how I’d weigh it.</p>
+  {% for choice in lesson.choices %}
+  <details>
+    <summary>{{ choice.label | escape }}</summary>
+    <p>{{ choice.note | escape }}</p>
+  </details>
+  {% endfor %}
+</aside>

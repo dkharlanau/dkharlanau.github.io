@@ -1,0 +1,43 @@
+---
+layout: default
+---
+{% assign series = '/labs/solution-architecture-bytes/' %}
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="{{ '/' | relative_url }}">Home</a></li>
+    <li><a href="{{ '/labs/' | relative_url }}">Labs</a></li>
+    <li><a href="{{ series | relative_url }}">Solution Architecture Bytes</a></li>
+    <li aria-current="page">{{ page.breadcrumb_label | default: page.title | escape }}</li>
+  </ol>
+</nav>
+{% assign study_slug = page.url | split: '/' | last %}
+{% assign proposal = site.data.labs.solution_architecture.proposals | where: 'slug', study_slug | first %}
+<div class="solution-study">
+  <nav class="solution-study__nav" aria-label="In this study">
+    <details>
+      <summary>In this study</summary>
+      <ol>
+        {% for entry in page.study_sections %}
+        {% if proposal and entry.id == 'study-title' %}
+        <li class="solution-study__workshop"><a href="#options">Options and AI</a></li>
+        <li><a href="#pilot-scope">Pilot scope</a></li>
+        <li><a href="#estimate">Pilot size</a></li>
+        <li><a href="#decision">Go or pause</a></li>
+        {% endif %}
+        <li><a href="#{{ entry.id | escape }}">{{ entry.label | escape }}</a></li>
+        {% if entry.exercise %}<li><a href="#decision-point">Your decision</a></li>{% endif %}
+        {% endfor %}
+      </ol>
+      <a class="solution-study__top" href="#content">Back to top <span aria-hidden="true">↑</span></a>
+    </details>
+  </nav>
+  <article class="solution-study__body">
+    {{ content }}
+    {% if proposal %}
+      {% include labs/solution-proposal.html proposal=proposal %}
+      {% include labs/solution-pair.html slug=study_slug %}
+    {% endif %}
+  </article>
+</div>
+<script src="{{ '/assets/solution-reading.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/solution-study.js' | relative_url }}" defer></script>

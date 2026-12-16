@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/solution-architecture-bytes/invoice-intake/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/invoice-intake/",
+  "title": "Supplier invoice intake and matching in SAP S/4HANA",
+  "description": "Plan an accounts payable intake pilot for PDFs and structured invoices. Compare extraction with manual entry and test duplicate and receipt exceptions.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-16",
+    "last_modified_at": "2026-12-16",
+    "evidence_review_mode": "Agent editorial review of linked product scope and illustrative decisions. No customer deployment, delivery metrics or tenant tests are claimed.",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-16",
+    "last_reviewed_at": "2026-12-16",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-16"
+  },
+  "search": {
+    "intent": "Supplier invoice intake and matching in SAP S/4HANA architecture, pilot size and delivery risks",
+    "canonical": "https://dkharlanau.github.io/labs/solution-architecture-bytes/invoice-intake/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "sap-architecture-decisions",
+    "id": "https://dkharlanau.github.io/entities/#sap-architecture-decisions",
+    "name": "SAP Architecture Decisions",
+    "type": "Thing",
+    "description": "Authored decision models that connect SAP domain evidence to explicit defaults, trade-offs, exceptions, and recovery ownership.",
+    "same_as": []
+  },
+  "mentions": [
+    "sap-s4hana"
+  ],
+  "tags": [
+    "enterprise-architecture",
+    "sap-s4hana",
+    "solution-design"
+  ],
+  "relationships": [
+    {
+      "type": "parent_context",
+      "title": "Solution Architecture Bytes — enterprise solution studies",
+      "url": "/labs/solution-architecture-bytes/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Electronic invoicing from SAP S/4HANA through Peppol",
+      "url": "/labs/solution-architecture-bytes/electronic-invoicing/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Offline warehouse goods receipt with SAP S/4HANA: MDK, CAP or RAP?",
+      "url": "/labs/solution-architecture-bytes/offline-goods-receipt/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Blocking Invoices",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/af9ef57f504840d2b81be8667206d485/7870b6531de6b64ce10000000a174cb4.html"
+    },
+    {
+      "title": "What Is SAP Document AI?",
+      "url": "https://help.sap.com/docs/document-information-extraction/document-information-extraction/using-key-features-of-sap-document-ai-workspace"
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

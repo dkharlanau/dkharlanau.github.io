@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 460,
+  "count": 492,
   "collections": [
     "_blog",
     "_glossary",
@@ -11034,16 +11034,18 @@
     },
     {
       "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/",
-      "title": "Solution Architecture Bytes — SAP S/4HANA design studies",
-      "description": "Study SAP S/4HANA credit limits, offline receipts, migration and integration. Compare options and test the failure that changes the design.",
+      "title": "Solution Architecture Bytes — enterprise solution studies",
+      "description": "Explore enterprise integration and AI through Kafka, Temporal, local models, computer vision and SAP. Compare design diagrams, pilot sizes and failure tests.",
       "type": "labs",
       "section": "solution-architecture-bytes",
       "status": "reviewed",
       "verified": true,
-      "last_reviewed": "2026-12-11",
-      "last_modified_at": "2026-12-12",
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
       "author": "Dzmitryi Kharlanau",
       "tags": [
+        "ai",
+        "business-ai",
         "sap-s4hana",
         "solution-architecture",
         "sap-btp",
@@ -11071,6 +11073,41 @@
       ]
     },
     {
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/archive-digitisation/",
+      "title": "From scanned inspection cards to an SAP equipment history",
+      "description": "Build a local OCR review station with Tesseract and SQLite. Match scanned cards to an SAP equipment extract and keep the page behind each accepted field.",
+      "type": "labs",
+      "section": "solution-architecture-bytes",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design",
+        "integration"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/b2b-order-portal/",
+      "title": "B2B order portal connected to SAP S/4HANA",
+      "description": "Design a distributor portal with contract prices, buyer approvals and real SAP order references. Scope a pilot and test a lost checkout reply.",
+      "type": "labs",
+      "section": "solution-architecture-bytes",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design"
+      ]
+    },
+    {
       "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/business-requests/",
       "title": "Business Request Radar — enterprise architecture problems and options",
       "description": "Explore real public enterprise requirements, practical implementation alternatives, trade-offs and first tests for SAP and non-SAP solutions.",
@@ -11086,6 +11123,42 @@
         "business-requirements",
         "sap-s4hana",
         "solution-design"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/catalogue-stream/",
+      "title": "Keeping marketplace search current with Kafka and OpenSearch",
+      "description": "A seller withdraws a listing while search is catching up. Trace the database change, event delivery, index rebuild and final checkout decision.",
+      "type": "labs",
+      "section": "solution-architecture-bytes",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "enterprise-architecture",
+        "solution-design",
+        "distributed-systems",
+        "event-driven"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/condition-monitoring/",
+      "title": "From a sensor alert to an SAP maintenance decision",
+      "description": "Design a condition monitoring pilot with SAP Asset Performance Management and S/4HANA. Test equipment swaps, delayed readings and maintenance follow-up.",
+      "type": "labs",
+      "section": "solution-architecture-bytes",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design",
+        "integration"
       ]
     },
     {
@@ -11105,6 +11178,76 @@
         "sales",
         "fi-ar",
         "solution-architecture"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/cutover-and-history/",
+      "title": "SAP S/4HANA cutover and access to legacy orders",
+      "description": "Plan two trial migrations for open orders and retained history. Scope SAP migration cockpit work and define reconciliation, fallback and go-live criteria.",
+      "type": "labs",
+      "section": "solution-architecture-bytes",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/desktop-dispatch/",
+      "title": "An attended Windows robot for a carrier portal without an API",
+      "description": "Use SAP Build Process Automation and Desktop Agent on Windows to prepare carrier bookings from SAP deliveries and handle missing confirmations.",
+      "type": "labs",
+      "section": "solution-architecture-bytes",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design",
+        "integration"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/electronic-invoicing/",
+      "title": "Electronic invoicing from SAP S/4HANA through Peppol",
+      "description": "Design a one-country pilot for SAP Document and Reporting Compliance and Peppol. Trace rejected invoices, correction responsibilities and transport evidence.",
+      "type": "labs",
+      "section": "solution-architecture-bytes",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/engineering-drawings/",
+      "title": "Which drawing belongs on an SAP maintenance order?",
+      "description": "Design a controlled engineering repository around SAP S/4HANA Document Management. Trace equipment links, drawing revisions and work already in progress.",
+      "type": "labs",
+      "section": "solution-architecture-bytes",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design",
+        "integration"
       ]
     },
     {
@@ -11128,6 +11271,23 @@
       ]
     },
     {
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/field-service-billing/",
+      "title": "From field service dispatch to billing in SAP S/4HANA",
+      "description": "Trace two field visits through SAP Field Service Management, Cloud Integration and S/4HANA. Scope a pilot for actual work, corrections and billing.",
+      "type": "labs",
+      "section": "solution-architecture-bytes",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design"
+      ]
+    },
+    {
       "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/idoc-reprocessing/",
       "title": "SAP IDoc status 51 after a resend. Is it safe to reprocess?",
       "description": "Should you use BD87 after a replacement IDoc posts? Trace three deliveries and test how a duplicate check can lose a valid correction.",
@@ -11147,6 +11307,94 @@
       ]
     },
     {
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/integration-support/",
+      "title": "SAP integration support with a read-only AI assistant",
+      "description": "Connect SAP Cloud ALM events to a service desk. Scope a rules-first pilot and test a restricted AI assistant against approved recovery procedures.",
+      "type": "labs",
+      "section": "solution-architecture-bytes",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/invoice-intake/",
+      "title": "Supplier invoice intake and matching in SAP S/4HANA",
+      "description": "Plan an accounts payable intake pilot for PDFs and structured invoices. Compare extraction with manual entry and test duplicate and receipt exceptions.",
+      "type": "labs",
+      "section": "solution-architecture-bytes",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/joule-retail-launch/",
+      "title": "A Joule skill for a retail launch across SAP and a store portal",
+      "description": "Explore a read-only Joule Studio skill with CAP on BTP, SAP S/4HANA and a store portal. Check stock, listing status and late evidence before a retail launch.",
+      "type": "labs",
+      "section": "solution-architecture-bytes",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design",
+        "integration"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/joule-time-off/",
+      "title": "Using Joule for leave requests in SAP SuccessFactors",
+      "description": "Test SAP SuccessFactors Time Off with Joule. Distinguish policy questions, balances and leave requests. Keep approvals in the existing workflow.",
+      "type": "labs",
+      "section": "solution-architecture-bytes",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design",
+        "integration"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/local-document-review/",
+      "title": "A desktop review queue for files outside Microsoft 365",
+      "description": "Design a local review workflow for approved text exports from SAP and desktop folders. Compare Purview coverage, Presidio suggestions and human review.",
+      "type": "labs",
+      "section": "solution-architecture-bytes",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design",
+        "integration"
+      ]
+    },
+    {
       "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/market-demand/",
       "title": "Enterprise architecture market demand — public RFPs and real projects",
       "description": "Research current enterprise needs from public procurement and project reports; compare implementation routes, constraints, risks and first tests.",
@@ -11154,14 +11402,33 @@
       "section": "solution-architecture-bytes",
       "status": "reviewed",
       "verified": true,
-      "last_reviewed": "2026-12-11",
-      "last_modified_at": "2026-12-12",
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "enterprise-architecture",
         "sap-s4hana",
         "solution-design",
-        "integration"
+        "integration",
+        "business-ai"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/meeting-actions/",
+      "title": "Local meeting notes with whisper.cpp and Ollama",
+      "description": "Turn a recording into a reviewable action list on one laptop. Compare local speech recognition, structured extraction and human approval against manual notes.",
+      "type": "labs",
+      "section": "solution-architecture-bytes",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "enterprise-architecture",
+        "solution-design",
+        "ai",
+        "business-ai"
       ]
     },
     {
@@ -11186,7 +11453,7 @@
     {
       "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/offline-goods-receipt/",
       "title": "Offline warehouse goods receipt with SAP S/4HANA: MDK, CAP or RAP?",
-      "description": "Design offline goods receipt for SAP S/4HANA: compare MDK, CAP, RAP and standard IM/EWM, with recovery risks, security and effort estimates.",
+      "description": "Design offline goods receipt for SAP S/4HANA: compare MDK, CAP, RAP and standard IM/EWM, with recovery risks, security and pilot sizes.",
       "type": "labs",
       "section": "solution-architecture-bytes",
       "status": "reviewed",
@@ -11207,6 +11474,40 @@
       ]
     },
     {
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/offline-mobile-operations/",
+      "title": "Offline mobile operations around SAP S/4HANA",
+      "description": "Design an offline warehouse application using MDK, Mobile Services, CAP and S/4HANA, with ownership, synchronisation and recovery decisions.",
+      "type": "labs",
+      "section": "solution-architecture-bytes",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/partner-onboarding/",
+      "title": "Business partner onboarding with SAP MDG and S/4HANA",
+      "description": "Decide when to create or extend a business partner across company codes. Design an SAP MDG approval, distribution and duplicate-review pilot.",
+      "type": "labs",
+      "section": "solution-architecture-bytes",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design"
+      ]
+    },
+    {
       "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/patterns/",
       "title": "20 enterprise solution architecture patterns for SAP projects",
       "description": "Choose reusable architecture patterns by problem, implementation steps, benefits, drawbacks and failure tests in SAP-connected enterprise solutions.",
@@ -11223,6 +11524,76 @@
         "integration-patterns",
         "clean-core",
         "reliability"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/payroll-to-finance/",
+      "title": "Connecting SAP payroll to Finance through a late transfer",
+      "description": "Scope an SAP payroll and S/4HANA Finance integration. Test a retroactive cost centre change, reconcile the posting run and protect employee detail.",
+      "type": "labs",
+      "section": "solution-architecture-bytes",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design",
+        "integration"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/price-file-check/",
+      "title": "Check a sales price file on a PC before it reaches SAP",
+      "description": "Try a local CSV checker for overlapping price dates. See where a desktop tool should hand control to SAP S/4HANA and the pricing team.",
+      "type": "labs",
+      "section": "solution-architecture-bytes",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design",
+        "integration"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/production-execution/",
+      "title": "Shop floor execution with SAP Digital Manufacturing",
+      "description": "Plan a one-line MES pilot with SAP Digital Manufacturing and S/4HANA. Test production confirmations, scrap, shift handover and recovery after an outage.",
+      "type": "labs",
+      "section": "solution-architecture-bytes",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/returns-and-repair/",
+      "title": "Customer returns and in-house repair in SAP S/4HANA",
+      "description": "Follow two serialised products through inspection, credit and paid repair. Compare depot options and scope an SAP returns and service pilot.",
+      "type": "labs",
+      "section": "solution-architecture-bytes",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design"
       ]
     },
     {
@@ -11246,15 +11617,123 @@
       ]
     },
     {
-      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/solution-navigator/",
-      "title": "SAP solution design navigator — choose an implementation approach",
-      "description": "Choose SAP standard, RAP, CAP, integration, workflow or external software by business constraints, ownership, failure risks and practical proof.",
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/service-assistant/",
+      "title": "An AI assistant for dealer questions about SAP orders",
+      "description": "Scope a dealer assistant with SAP CAP, S/4HANA and Azure AI Search. Separate policy versions from order facts and test access before drafting replies.",
       "type": "labs",
       "section": "solution-architecture-bytes",
       "status": "reviewed",
       "verified": true,
-      "last_reviewed": "2026-12-11",
-      "last_modified_at": "2026-12-12",
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design",
+        "integration"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/service-handover/",
+      "title": "Keeping a customer case intact across chat, email and SAP",
+      "description": "Design a contact centre around SAP Service Cloud Version 2 and S/4HANA. Test chat handover, repeated emails, case ownership and order changes.",
+      "type": "labs",
+      "section": "solution-architecture-bytes",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design",
+        "integration"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/solution-navigator/",
+      "title": "Enterprise solution design navigator",
+      "description": "Frame enterprise workshops around business outcomes, system ownership, viable options and evidence for a solution decision.",
+      "type": "labs",
+      "section": "solution-architecture-bytes",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "enterprise-architecture",
+        "business-ai",
+        "sap-s4hana",
+        "solution-design",
+        "integration"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/stock-analytics/",
+      "title": "Can a Power BI stock report keep up with SAP transfers?",
+      "description": "Plan an inventory reporting platform with Microsoft Fabric, Power BI and SAP S/4HANA. Trace a transfer through mismatched refreshes and a failed data load.",
+      "type": "labs",
+      "section": "solution-architecture-bytes",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design",
+        "integration"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/subscription-access/",
+      "title": "Subscription access with Stripe Entitlements and AWS Lambda",
+      "description": "Design a subscription access service that handles late Stripe events, duplicate deliveries and partial failures without reopening a cancelled feature.",
+      "type": "labs",
+      "section": "solution-architecture-bytes",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "enterprise-architecture",
+        "solution-design",
+        "distributed-systems",
+        "event-driven"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/supplier-collaboration/",
+      "title": "Supplier collaboration across a procurement network",
+      "description": "Connect purchase orders, supplier confirmations and shipment notices across SAP Business Network and EDI. Scope a two-supplier pilot and test stale revisions.",
+      "type": "labs",
+      "section": "solution-architecture-bytes",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/supply-planning/",
+      "title": "From a promotion forecast in SAP IBP to a plant plan",
+      "description": "Design an SAP IBP and S/4HANA planning pilot. Follow a promotion through demand review, a packing constraint and the release of planned requirements.",
+      "type": "labs",
+      "section": "solution-architecture-bytes",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "enterprise-architecture",
@@ -11283,6 +11762,24 @@
       ]
     },
     {
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/ticket-routing/",
+      "title": "Routing multilingual support tickets with SetFit and Jira",
+      "description": "Compare rules, classifiers and manual dispatch on multilingual support requests. Measure handoffs and misrouted messages by language.",
+      "type": "labs",
+      "section": "solution-architecture-bytes",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "enterprise-architecture",
+        "solution-design",
+        "ai",
+        "business-ai"
+      ]
+    },
+    {
       "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/transport-demand-integration/",
       "title": "Transport demand integration: SAP S/4HANA and external TMS",
       "description": "Design clean-core transport demand consolidation with SAP TM, BTP or an external integration platform; compare batching, events and recovery.",
@@ -11299,6 +11796,77 @@
         "tms",
         "sap-btp",
         "clean-core"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/transport-network/",
+      "title": "Transport network integration with SAP S/4HANA",
+      "description": "Design transport planning across two plants and one logistics provider. Scope booking changes, milestone recovery and freight charge review in SAP TM.",
+      "type": "labs",
+      "section": "solution-architecture-bytes",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/trip-recovery/",
+      "title": "Rebooking a disrupted trip with Temporal and Python",
+      "description": "Trace a disrupted trip through Temporal and two partner APIs. Decide when a timeout requires investigation and when a confirmed booking can be reversed.",
+      "type": "labs",
+      "section": "solution-architecture-bytes",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "enterprise-architecture",
+        "solution-design",
+        "distributed-systems",
+        "workflow"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/visual-inspection/",
+      "title": "Visual inspection on an industrial PC with Anomalib and OpenVINO",
+      "description": "Run an image anomaly detector in observation mode on a packaging line. Separate missed defects from lighting changes and measure the operator review workload.",
+      "type": "labs",
+      "section": "solution-architecture-bytes",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "enterprise-architecture",
+        "solution-design",
+        "ai",
+        "business-ai"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/workforce-access/",
+      "title": "When a job changes, who removes the old SAP access?",
+      "description": "Trace an employee transfer across SAP SuccessFactors, Microsoft Entra ID and SAP Access Control. Design the approvals, removal evidence and recovery path.",
+      "type": "labs",
+      "section": "solution-architecture-bytes",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design",
+        "integration"
       ]
     },
     {

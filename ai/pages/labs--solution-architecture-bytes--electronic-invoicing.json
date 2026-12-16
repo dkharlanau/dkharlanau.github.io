@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/solution-architecture-bytes/electronic-invoicing/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/electronic-invoicing/",
+  "title": "Electronic invoicing from SAP S/4HANA through Peppol",
+  "description": "Design a one-country pilot for SAP Document and Reporting Compliance and Peppol. Trace rejected invoices, correction responsibilities and transport evidence.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-16",
+    "last_modified_at": "2026-12-16",
+    "evidence_review_mode": "Agent editorial review of linked product scope and illustrative decisions. No customer deployment, delivery metrics or tenant tests are claimed.",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-16",
+    "last_reviewed_at": "2026-12-16",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-16"
+  },
+  "search": {
+    "intent": "Electronic invoicing from SAP S/4HANA through Peppol architecture, pilot size and delivery risks",
+    "canonical": "https://dkharlanau.github.io/labs/solution-architecture-bytes/electronic-invoicing/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "sap-architecture-decisions",
+    "id": "https://dkharlanau.github.io/entities/#sap-architecture-decisions",
+    "name": "SAP Architecture Decisions",
+    "type": "Thing",
+    "description": "Authored decision models that connect SAP domain evidence to explicit defaults, trade-offs, exceptions, and recovery ownership.",
+    "same_as": []
+  },
+  "mentions": [
+    "sap-s4hana"
+  ],
+  "tags": [
+    "enterprise-architecture",
+    "sap-s4hana",
+    "solution-design"
+  ],
+  "relationships": [
+    {
+      "type": "parent_context",
+      "title": "Solution Architecture Bytes — enterprise solution studies",
+      "url": "/labs/solution-architecture-bytes/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Supplier invoice intake and matching in SAP S/4HANA",
+      "url": "/labs/solution-architecture-bytes/invoice-intake/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Document management for 65,000 users: architecture and sizing",
+      "url": "/labs/solution-architecture-bytes/enterprise-document-management/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Submitting Electronic Customer Invoices Using SAP Document and Reporting Compliance, Cloud Edition",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD/b8c08e0197454541a11f8d46ef1ab96e/c2d4698378514b6b88d8b17c8c17b178.html?locale=en-US"
+    },
+    {
+      "title": "Peppol BIS Billing",
+      "url": "https://docs.peppol.eu/poacc/billing/3.0/2026-Q4/bis/"
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

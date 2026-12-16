@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "kind": "system-flow",
+  "direction": "right",
+  "title": "Goods receipt · Inventory Management",
+  "description": "An operator submits a count. The app can confirm a receipt once SAP has posted it and the document reference reaches the device.",
+  "groups": [
+    {"id": "device", "label": "Warehouse", "kind": "lane", "order": 1},
+    {"id": "btp", "label": "SAP BTP", "kind": "lane", "order": 2},
+    {"id": "erp", "label": "Inventory", "kind": "lane", "order": 3}
+  ],
+  "nodes": [
+    {"id": "mdk", "type": "system", "group": "device", "label": "MDK app", "subtitle": "Save the count offline", "description": "Show the receipt as confirmed"},
+    {"id": "sync", "type": "system", "group": "btp", "label": "Mobile Services", "subtitle": "Upload queued changes", "description": "Download the new status"},
+    {"id": "cap", "type": "system", "group": "btp", "label": "CAP service", "subtitle": "Check the task and submit", "description": "Match the document to the scan"},
+    {"id": "sap", "type": "system", "group": "erp", "label": "S/4HANA", "subtitle": "Post the goods receipt", "description": "Return document number and year"}
+  ],
+  "edges": [
+    {"from": "mdk", "to": "sync", "type": "data", "label": "Offline OData upload", "note": "The handset sends the saved count with its original submission ID."},
+    {"from": "sync", "to": "cap", "type": "data", "label": "Submission with a stable ID", "note": "The service receives the count, unit, task reference and version the operator saw."},
+    {"from": "cap", "to": "sap", "type": "data", "label": "Goods receipt request", "note": "A background worker uses a supported API after checking the current purchase order item."},
+    {"from": "sap", "to": "cap", "type": "data", "label": "Material document number and year", "note": "These identify the posting in this Inventory Management example."},
+    {"from": "cap", "to": "sync", "type": "data", "label": "Updated submission", "note": "The service makes the recorded outcome available to the authorised operator."},
+    {"from": "sync", "to": "mdk", "type": "data", "label": "Offline OData download", "note": "The app refreshes the existing submission, even if the task has left the worklist."}
+  ],
+  "views": [
+    {"id": "upload", "title": "Send the scan", "direction": "right", "description": "The handset can say “Saved on device” immediately. The receipt stays pending until SAP confirms it."},
+    {"id": "result", "title": "Return the result", "direction": "left", "description": "The next download brings the confirmed status and document reference to the operator."}
+  ]
+}

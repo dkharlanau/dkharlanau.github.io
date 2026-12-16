@@ -11,7 +11,7 @@ robots: index,follow
 sitemap: true
 last_modified_at: 2026-12-12
 last_reviewed: 2026-12-11
-review_method: "Agent review of indexed public requirements and SAP invoice-workflow documentation; proposed cross-system controls and estimates remain untested."
+review_method: "Agent review of indexed public requirements and SAP invoice-workflow documentation; proposed cross-system controls and pilot sizes remain untested."
 search_intent: "SAP S/4HANA supplier invoice approval WBS workflow dynamic approver original initiator four eyes"
 career_impact: mapped
 career_skills: [lead-decision, integration-development, ai-security]
@@ -24,7 +24,7 @@ primary_topic: "sap-s4hana"
 ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--approval-routing-and-identity.json"
 semantic_links:
   - type: "parent_context"
-    title: "Solution Architecture Bytes — SAP S/4HANA design studies"
+    title: "Solution Architecture Bytes — enterprise solution studies"
     url: "/labs/solution-architecture-bytes/"
   - type: "parent_context"
     title: "SAP and AI learning labs"
@@ -167,21 +167,17 @@ For split account assignments, decide whether all responsible parties, one autho
 
 The policy can be exercised locally with a simple decision table, but the actual invoice workflow, field propagation, authorization and accounting effects require a permitted ERP sandbox and the relevant Ariba integration. Do not claim compliance from a successful simulation.
 
-## Illustrative delivery plan
+## Pilot size
+{: #illustrative-delivery-plan}
 
-Assume an existing workflow environment, one invoice scenario, one company-code family and available test data. Estimates are person-days, not historical measurements.
+I would start with one invoice scenario, a single company-code family and existing test data.
 
-| Work package | Standard WBS routing | Custom identity and rule design |
-|---|---:|---:|
-| Discovery and control-policy agreement | 2–3 | 3–5 |
-| Standard fit and identity-contract proof | 2–4 | 4–7 |
-| Responsibility and workflow configuration | 3–5 | 3–6 |
-| Released extension, mapping and error handling | 0 | 6–12 |
-| Security and negative tests | 3–5 | 5–9 |
-| Deployment, runbook and handover | 2–3 | 3–5 |
-| Total | 12–20 | 24–44 |
+| Route | Size | Evidence I would ask for |
+|---|---|---|
+| Existing workflow and responsibility rules | M | Show the original submitter, a different approver and a rejected self-approval under substitution. |
+| External submission with a released SAP extension | L | Trace the submitter across the interface. Reject a missing identity and replay an interrupted approval without changing the actor. |
 
-Separate any external workflow platform, licensing, tenant onboarding, source connector change and large-scale responsibility-data cleansing from this estimate. Do not assume either option meets the requirement until the proof passes.
+If a new workflow platform or a responsibility-data cleanup is necessary, scope that separately before selecting a route.
 
 ## The reusable lesson
 

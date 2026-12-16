@@ -1,0 +1,17 @@
+{% assign slug = page.url | split: '/' | last %}
+{% assign catalogue = site.data.labs.solution_architecture %}
+{% assign current = catalogue.proposals | where: 'slug', slug | first %}
+{% assign lesson = catalogue.reading[slug] %}
+<div class="study-intro">
+  <p class="journal-byline"><a href="{{ '/about/' | relative_url }}">{{ page.author }}</a> <span>Independent study</span> <time datetime="{{ page.last_reviewed }}">{{ page.last_reviewed | date: "%d %B %Y" }}</time> <span data-reading-time hidden></span></p>
+  <div class="study-intro__actions">
+    {% include labs/solution-save.html item=current %}
+    <a href="#estimate">Pilot size · {{ current.pilot_size }}</a>
+  </div>
+  <details class="study-intro__terms">
+    <summary>Terms in this case</summary>
+    <dl>
+      {% for term in lesson.terms %}<dt>{{ term[0] | escape }}</dt><dd>{{ term[1] | escape }}</dd>{% endfor %}
+    </dl>
+  </details>
+</div>

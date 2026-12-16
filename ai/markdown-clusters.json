@@ -6,11 +6,11 @@
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1075,
-    "indexable_pages": 674,
-    "reviewed_retrieval_pages": 460,
+    "markdown_pages": 1107,
+    "indexable_pages": 706,
+    "reviewed_retrieval_pages": 492,
     "routing_pages": 7,
-    "ready_pages": 667,
+    "ready_pages": 699,
     "needs_metadata": 1,
     "needs_depth": 6,
     "deferred_pages": 401
@@ -251,10 +251,10 @@
     {
       "id": "sap-integration",
       "label": "SAP integration and interoperability",
-      "page_count": 259,
-      "indexable_count": 159,
-      "retrieval_count": 141,
-      "ready_count": 155,
+      "page_count": 277,
+      "indexable_count": 177,
+      "retrieval_count": 159,
+      "ready_count": 173,
       "urls": [
         "https://dkharlanau.github.io/blog/build-a-sap-aif-fiori-mass-validation-workbench/",
         "https://dkharlanau.github.io/blog/centralized-or-federated-sap-integration-architecture-how-to-divide/",
@@ -451,15 +451,33 @@
         "https://dkharlanau.github.io/labs/interview-readiness/roadmap/",
         "https://dkharlanau.github.io/labs/interview-readiness/today/",
         "https://dkharlanau.github.io/labs/solution-architecture-bytes/approval-routing-and-identity/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/archive-digitisation/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/condition-monitoring/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/desktop-dispatch/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/engineering-drawings/",
         "https://dkharlanau.github.io/labs/solution-architecture-bytes/enterprise-document-management/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/field-service-billing/",
         "https://dkharlanau.github.io/labs/solution-architecture-bytes/idoc-reprocessing/",
         "https://dkharlanau.github.io/labs/solution-architecture-bytes/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/integration-support/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/joule-retail-launch/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/joule-time-off/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/local-document-review/",
         "https://dkharlanau.github.io/labs/solution-architecture-bytes/market-demand/",
         "https://dkharlanau.github.io/labs/solution-architecture-bytes/patterns/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/payroll-to-finance/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/price-file-check/",
         "https://dkharlanau.github.io/labs/solution-architecture-bytes/selective-bp-replication/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/service-assistant/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/service-handover/",
         "https://dkharlanau.github.io/labs/solution-architecture-bytes/solution-navigator/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/stock-analytics/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/supply-planning/",
         "https://dkharlanau.github.io/labs/solution-architecture-bytes/tasks/",
         "https://dkharlanau.github.io/labs/solution-architecture-bytes/transport-demand-integration/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/transport-network/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/trip-recovery/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/workforce-access/",
         "https://dkharlanau.github.io/labs/templates/",
         "https://dkharlanau.github.io/labs/tool-roadmap/",
         "https://dkharlanau.github.io/news/",
@@ -515,10 +533,10 @@
     {
       "id": "sap-master-data",
       "label": "SAP master data and governance",
-      "page_count": 128,
-      "indexable_count": 73,
-      "retrieval_count": 57,
-      "ready_count": 71,
+      "page_count": 129,
+      "indexable_count": 74,
+      "retrieval_count": 58,
+      "ready_count": 72,
       "urls": [
         "https://dkharlanau.github.io/blog/how-to-automate-sap-master-data-exception-handling-without-automating/",
         "https://dkharlanau.github.io/blog/how-to-build-ai-workflows-around-sap-without-creating-a-second/",
@@ -631,6 +649,7 @@
         "https://dkharlanau.github.io/labs/enterprise-context/procurement/suppliers/readiness/",
         "https://dkharlanau.github.io/labs/incident-diagnostics/",
         "https://dkharlanau.github.io/labs/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/partner-onboarding/",
         "https://dkharlanau.github.io/learn/packs/bp-mdg-replication/",
         "https://dkharlanau.github.io/news/",
         "https://dkharlanau.github.io/research/notes/mdg-replication-ai-pilot/",
@@ -651,10 +670,10 @@
     {
       "id": "sap-process-operations",
       "label": "SAP process and logistics operations",
-      "page_count": 144,
-      "indexable_count": 76,
-      "retrieval_count": 66,
-      "ready_count": 72,
+      "page_count": 147,
+      "indexable_count": 79,
+      "retrieval_count": 69,
+      "ready_count": 75,
       "urls": [
         "https://dkharlanau.github.io/blog/how-to-reduce-logistics-costs-in-sap-without-moving-the-problem/",
         "https://dkharlanau.github.io/blog/how-to-reduce-transportation-costs-without-destroying-delivery/",
@@ -786,7 +805,10 @@
         "https://dkharlanau.github.io/labs/interview-readiness/questions/",
         "https://dkharlanau.github.io/labs/interview-readiness/roadmap/",
         "https://dkharlanau.github.io/labs/interview-readiness/today/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/joule-retail-launch/",
         "https://dkharlanau.github.io/labs/solution-architecture-bytes/offline-goods-receipt/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/price-file-check/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/transport-network/",
         "https://dkharlanau.github.io/learn/",
         "https://dkharlanau.github.io/notes/",
         "https://dkharlanau.github.io/research/collaborate/",
@@ -805,10 +827,10 @@
     {
       "id": "ai-agents",
       "label": "AI agents, MCP, and agent workflows",
-      "page_count": 153,
-      "indexable_count": 88,
-      "retrieval_count": 53,
-      "ready_count": 88,
+      "page_count": 154,
+      "indexable_count": 89,
+      "retrieval_count": 54,
+      "ready_count": 89,
       "urls": [
         "https://dkharlanau.github.io/blog/enterprise-ai-deployment-decision-map/",
         "https://dkharlanau.github.io/blog/documentation-should-explain-less-prove-more/",
@@ -941,6 +963,7 @@
         "https://dkharlanau.github.io/labs/business-ai/routing/",
         "https://dkharlanau.github.io/labs/business-ai/technologies/",
         "https://dkharlanau.github.io/labs/enterprise-context/business-ai/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/desktop-dispatch/",
         "https://dkharlanau.github.io/learn/",
         "https://dkharlanau.github.io/machine/assessment/",
         "https://dkharlanau.github.io/machine/",
@@ -1849,10 +1872,10 @@
     {
       "id": "pages",
       "label": "Public site pages",
-      "page_count": 99,
-      "indexable_count": 38,
-      "retrieval_count": 23,
-      "ready_count": 37,
+      "page_count": 112,
+      "indexable_count": 51,
+      "retrieval_count": 36,
+      "ready_count": 50,
       "urls": [
         "https://dkharlanau.github.io/atlas/glossary/available-to-promise/",
         "https://dkharlanau.github.io/atlas/glossary/clean-core/",
@@ -1931,9 +1954,22 @@
         "https://dkharlanau.github.io/labs/interview-readiness/learning-science/",
         "https://dkharlanau.github.io/labs/interview-readiness/progress/",
         "https://dkharlanau.github.io/labs/interview-readiness/stories/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/b2b-order-portal/",
         "https://dkharlanau.github.io/labs/solution-architecture-bytes/business-requests/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/catalogue-stream/",
         "https://dkharlanau.github.io/labs/solution-architecture-bytes/credit-capacity/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/cutover-and-history/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/electronic-invoicing/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/invoice-intake/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/meeting-actions/",
         "https://dkharlanau.github.io/labs/solution-architecture-bytes/migration-reconciliation/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/offline-mobile-operations/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/production-execution/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/returns-and-repair/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/subscription-access/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/supplier-collaboration/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/ticket-routing/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/visual-inspection/",
         "https://dkharlanau.github.io/labs/templates/sap-lead-assessment-prep/",
         "https://dkharlanau.github.io/legal/accessibility/",
         "https://dkharlanau.github.io/legal/ai-crawler-policy/",
@@ -40216,7 +40252,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 4199,
+        "body_characters": 4189,
         "heading_count": 3,
         "headings": [
           "Lab workspaces",
@@ -41097,7 +41133,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 13220,
+        "body_characters": 13009,
         "heading_count": 11,
         "headings": [
           "Who should approve an invoice when the creator is a technical user?",
@@ -41108,11 +41144,105 @@
           "Design A: separate transport identity from business identity",
           "Design B: keep workflow structure stable and responsibilities variable",
           "Risks and required tests",
-          "Illustrative delivery plan",
+          "Pilot size",
           "The reusable lesson",
           "Sources"
         ],
         "internal_link_count": 3,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/archive-digitisation/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/archive-digitisation/",
+      "title": "From scanned inspection cards to an SAP equipment history",
+      "description": "Build a local OCR review station with Tesseract and SQLite. Match scanned cards to an SAP equipment extract and keep the page behind each accepted field.",
+      "content_type": "labs",
+      "section": "solution-architecture-bytes",
+      "clusters": [
+        "sap-integration"
+      ],
+      "primary_cluster": "sap-integration",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design",
+        "integration"
+      ],
+      "related_urls": [
+        "/labs/solution-architecture-bytes/local-document-review/",
+        "/labs/solution-architecture-bytes/engineering-drawings/"
+      ],
+      "permalink": "/labs/solution-architecture-bytes/archive-digitisation/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3522,
+        "heading_count": 4,
+        "headings": [
+          "Give the reviewer the original pixels",
+          "How do we connect a scan to equipment?",
+          "Both readings pass the lookup",
+          "What would make me stop the batch?"
+        ],
+        "internal_link_count": 0,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/b2b-order-portal/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/b2b-order-portal/",
+      "title": "B2B order portal connected to SAP S/4HANA",
+      "description": "Design a distributor portal with contract prices, buyer approvals and real SAP order references. Scope a pilot and test a lost checkout reply.",
+      "content_type": "labs",
+      "section": "solution-architecture-bytes",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design"
+      ],
+      "related_urls": [
+        "/labs/solution-architecture-bytes/credit-capacity/",
+        "/labs/solution-architecture-bytes/supplier-collaboration/"
+      ],
+      "permalink": "/labs/solution-architecture-bytes/b2b-order-portal/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 4018,
+        "heading_count": 5,
+        "headings": [
+          "Define the commercial boundary",
+          "What binds the approval to the order?",
+          "Choose the application boundary",
+          "Handle the order lifecycle",
+          "Prove the design with a buyer"
+        ],
+        "internal_link_count": 1,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -41177,6 +41307,100 @@
       }
     },
     {
+      "source_file": "labs/solution-architecture-bytes/catalogue-stream/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/catalogue-stream/",
+      "title": "Keeping marketplace search current with Kafka and OpenSearch",
+      "description": "A seller withdraws a listing while search is catching up. Trace the database change, event delivery, index rebuild and final checkout decision.",
+      "content_type": "labs",
+      "section": "solution-architecture-bytes",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [
+        "enterprise-architecture",
+        "solution-design",
+        "distributed-systems",
+        "event-driven"
+      ],
+      "related_urls": [
+        "/labs/solution-architecture-bytes/subscription-access/",
+        "/labs/solution-architecture-bytes/trip-recovery/"
+      ],
+      "permalink": "/labs/solution-architecture-bytes/catalogue-stream/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3096,
+        "heading_count": 4,
+        "headings": [
+          "Two writes that belong together",
+          "What happens between a seller edit and a search hit?",
+          "Rebuild the index while a withdrawal is in flight",
+          "The number I would put beside search latency"
+        ],
+        "internal_link_count": 0,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/condition-monitoring/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/condition-monitoring/",
+      "title": "From a sensor alert to an SAP maintenance decision",
+      "description": "Design a condition monitoring pilot with SAP Asset Performance Management and S/4HANA. Test equipment swaps, delayed readings and maintenance follow-up.",
+      "content_type": "labs",
+      "section": "solution-architecture-bytes",
+      "clusters": [
+        "sap-integration"
+      ],
+      "primary_cluster": "sap-integration",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design",
+        "integration"
+      ],
+      "related_urls": [
+        "/labs/solution-architecture-bytes/engineering-drawings/",
+        "/labs/solution-architecture-bytes/production-execution/"
+      ],
+      "permalink": "/labs/solution-architecture-bytes/condition-monitoring/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3918,
+        "heading_count": 4,
+        "headings": [
+          "The sensor stays. The motor moves.",
+          "Which motor generated the readings?",
+          "Eight readings can describe one event",
+          "What did the inspection find?"
+        ],
+        "internal_link_count": 0,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
       "source_file": "labs/solution-architecture-bytes/credit-capacity/index.md",
       "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/credit-capacity/",
       "title": "SAP credit management: who owns the available credit?",
@@ -41232,6 +41456,193 @@
       }
     },
     {
+      "source_file": "labs/solution-architecture-bytes/cutover-and-history/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/cutover-and-history/",
+      "title": "SAP S/4HANA cutover and access to legacy orders",
+      "description": "Plan two trial migrations for open orders and retained history. Scope SAP migration cockpit work and define reconciliation, fallback and go-live criteria.",
+      "content_type": "labs",
+      "section": "solution-architecture-bytes",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design"
+      ],
+      "related_urls": [
+        "/labs/solution-architecture-bytes/migration-reconciliation/",
+        "/labs/solution-architecture-bytes/selective-bp-replication/"
+      ],
+      "permalink": "/labs/solution-architecture-bytes/cutover-and-history/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3526,
+        "heading_count": 4,
+        "headings": [
+          "What has to be live on Monday?",
+          "Which records get a new SAP identity?",
+          "Rehearse a small cutover",
+          "Who can call off the move?"
+        ],
+        "internal_link_count": 3,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/desktop-dispatch/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/desktop-dispatch/",
+      "title": "An attended Windows robot for a carrier portal without an API",
+      "description": "Use SAP Build Process Automation and Desktop Agent on Windows to prepare carrier bookings from SAP deliveries and handle missing confirmations.",
+      "content_type": "labs",
+      "section": "solution-architecture-bytes",
+      "clusters": [
+        "ai-agents",
+        "sap-integration"
+      ],
+      "primary_cluster": "ai-agents",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design",
+        "integration"
+      ],
+      "related_urls": [
+        "/labs/solution-architecture-bytes/price-file-check/",
+        "/labs/solution-architecture-bytes/transport-network/"
+      ],
+      "permalink": "/labs/solution-architecture-bytes/desktop-dispatch/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3504,
+        "heading_count": 4,
+        "headings": [
+          "What actually runs on the PC?",
+          "Who has the right to book the truck?",
+          "The label is missing. Is the booking missing too?",
+          "A successful click can be an expensive failure"
+        ],
+        "internal_link_count": 0,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/electronic-invoicing/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/electronic-invoicing/",
+      "title": "Electronic invoicing from SAP S/4HANA through Peppol",
+      "description": "Design a one-country pilot for SAP Document and Reporting Compliance and Peppol. Trace rejected invoices, correction responsibilities and transport evidence.",
+      "content_type": "labs",
+      "section": "solution-architecture-bytes",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design"
+      ],
+      "related_urls": [
+        "/labs/solution-architecture-bytes/invoice-intake/",
+        "/labs/solution-architecture-bytes/enterprise-document-management/"
+      ],
+      "permalink": "/labs/solution-architecture-bytes/electronic-invoicing/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3487,
+        "heading_count": 4,
+        "headings": [
+          "What evidence does Finance need?",
+          "What did the recipient actually receive?",
+          "Trace a rejected invoice",
+          "Would I roll this out to a second country?"
+        ],
+        "internal_link_count": 1,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/engineering-drawings/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/engineering-drawings/",
+      "title": "Which drawing belongs on an SAP maintenance order?",
+      "description": "Design a controlled engineering repository around SAP S/4HANA Document Management. Trace equipment links, drawing revisions and work already in progress.",
+      "content_type": "labs",
+      "section": "solution-architecture-bytes",
+      "clusters": [
+        "sap-integration"
+      ],
+      "primary_cluster": "sap-integration",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design",
+        "integration"
+      ],
+      "related_urls": [
+        "/labs/solution-architecture-bytes/condition-monitoring/",
+        "/labs/solution-architecture-bytes/enterprise-document-management/"
+      ],
+      "permalink": "/labs/solution-architecture-bytes/engineering-drawings/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3781,
+        "heading_count": 4,
+        "headings": [
+          "What does “latest” mean on a work order?",
+          "Which revision left the document system?",
+          "What changed between 08:00 and noon?",
+          "A perfect tagging score can hide the wrong drawing"
+        ],
+        "internal_link_count": 0,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
       "source_file": "labs/solution-architecture-bytes/enterprise-document-management/index.md",
       "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/enterprise-document-management/",
       "title": "Document management for 65,000 users: architecture and sizing",
@@ -41261,7 +41672,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 18662,
+        "body_characters": 18295,
         "heading_count": 12,
         "headings": [
           "First decide what the system must do",
@@ -41273,11 +41684,57 @@
           "How SAP integration could work",
           "Security is part of capacity",
           "A practical proof before a 65,000-user rollout",
-          "Estimate the first decision, not the whole program",
+          "Size the evaluation",
           "What I would take into the next design meeting",
           "References"
         ],
-        "internal_link_count": 9,
+        "internal_link_count": 10,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/field-service-billing/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/field-service-billing/",
+      "title": "From field service dispatch to billing in SAP S/4HANA",
+      "description": "Trace two field visits through SAP Field Service Management, Cloud Integration and S/4HANA. Scope a pilot for actual work, corrections and billing.",
+      "content_type": "labs",
+      "section": "solution-architecture-bytes",
+      "clusters": [
+        "sap-integration"
+      ],
+      "primary_cluster": "sap-integration",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design"
+      ],
+      "related_urls": [
+        "/labs/solution-architecture-bytes/offline-mobile-operations/",
+        "/labs/solution-architecture-bytes/returns-and-repair/"
+      ],
+      "permalink": "/labs/solution-architecture-bytes/field-service-billing/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3388,
+        "heading_count": 4,
+        "headings": [
+          "What counts as a completed job?",
+          "Which visit lines belong on the bill?",
+          "Follow the van and the invoice",
+          "The part comes back on Monday"
+        ],
+        "internal_link_count": 0,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -41340,8 +41797,8 @@
     {
       "source_file": "labs/solution-architecture-bytes/index.md",
       "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/",
-      "title": "Solution Architecture Bytes — SAP S/4HANA design studies",
-      "description": "Study SAP S/4HANA credit limits, offline receipts, migration and integration. Compare options and test the failure that changes the design.",
+      "title": "Solution Architecture Bytes — enterprise solution studies",
+      "description": "Explore enterprise integration and AI through Kafka, Temporal, local models, computer vision and SAP. Compare design diagrams, pilot sizes and failure tests.",
       "content_type": "labs",
       "section": "solution-architecture-bytes",
       "clusters": [
@@ -41349,6 +41806,8 @@
       ],
       "primary_cluster": "sap-integration",
       "tags": [
+        "ai",
+        "business-ai",
         "sap-s4hana",
         "solution-architecture",
         "sap-btp",
@@ -41366,18 +41825,248 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 9580,
-        "heading_count": 7,
+        "body_characters": 4007,
+        "heading_count": 3,
         "headings": [
-          "What do you need to do?",
-          "Choose a case by the decision it teaches",
-          "Use a case actively",
-          "What the evidence means",
-          "What I would build next",
-          "How a study earns its place",
-          "Related learning and source starting points"
+          "What I’m researching next",
+          "Technical studies behind the decisions",
+          "Take a design into a workshop"
         ],
-        "internal_link_count": 23,
+        "internal_link_count": 25,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/integration-support/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/integration-support/",
+      "title": "SAP integration support with a read-only AI assistant",
+      "description": "Connect SAP Cloud ALM events to a service desk. Scope a rules-first pilot and test a restricted AI assistant against approved recovery procedures.",
+      "content_type": "labs",
+      "section": "solution-architecture-bytes",
+      "clusters": [
+        "sap-integration"
+      ],
+      "primary_cluster": "sap-integration",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design"
+      ],
+      "related_urls": [
+        "/labs/solution-architecture-bytes/idoc-reprocessing/",
+        "/labs/solution-architecture-bytes/approval-routing-and-identity/"
+      ],
+      "permalink": "/labs/solution-architecture-bytes/integration-support/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3473,
+        "heading_count": 4,
+        "headings": [
+          "Would a better alert be enough?",
+          "What can support infer from an alert?",
+          "Trace one incident through the desk",
+          "How I would try to break the assistant"
+        ],
+        "internal_link_count": 1,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/invoice-intake/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/invoice-intake/",
+      "title": "Supplier invoice intake and matching in SAP S/4HANA",
+      "description": "Plan an accounts payable intake pilot for PDFs and structured invoices. Compare extraction with manual entry and test duplicate and receipt exceptions.",
+      "content_type": "labs",
+      "section": "solution-architecture-bytes",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design"
+      ],
+      "related_urls": [
+        "/labs/solution-architecture-bytes/electronic-invoicing/",
+        "/labs/solution-architecture-bytes/offline-goods-receipt/"
+      ],
+      "permalink": "/labs/solution-architecture-bytes/invoice-intake/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3305,
+        "heading_count": 4,
+        "headings": [
+          "What problem is hidden in the inbox?",
+          "Can two arrivals represent one liability?",
+          "One delivery and two files",
+          "Would I pay for extraction?"
+        ],
+        "internal_link_count": 1,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/joule-retail-launch/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/joule-retail-launch/",
+      "title": "A Joule skill for a retail launch across SAP and a store portal",
+      "description": "Explore a read-only Joule Studio skill with CAP on BTP, SAP S/4HANA and a store portal. Check stock, listing status and late evidence before a retail launch.",
+      "content_type": "labs",
+      "section": "solution-architecture-bytes",
+      "clusters": [
+        "sap-integration",
+        "sap-process-operations"
+      ],
+      "primary_cluster": "sap-integration",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design",
+        "integration"
+      ],
+      "related_urls": [
+        "/labs/solution-architecture-bytes/joule-time-off/",
+        "/labs/solution-architecture-bytes/stock-analytics/"
+      ],
+      "permalink": "/labs/solution-architecture-bytes/joule-retail-launch/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 4901,
+        "heading_count": 4,
+        "headings": [
+          "Twelve stores, ten ready and two quite different problems",
+          "What I would connect to Joule",
+          "Follow a single request",
+          "Would I trust a shorter list?"
+        ],
+        "internal_link_count": 0,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/joule-time-off/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/joule-time-off/",
+      "title": "Using Joule for leave requests in SAP SuccessFactors",
+      "description": "Test SAP SuccessFactors Time Off with Joule. Distinguish policy questions, balances and leave requests. Keep approvals in the existing workflow.",
+      "content_type": "labs",
+      "section": "solution-architecture-bytes",
+      "clusters": [
+        "sap-integration"
+      ],
+      "primary_cluster": "sap-integration",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design",
+        "integration"
+      ],
+      "related_urls": [
+        "/labs/solution-architecture-bytes/joule-retail-launch/",
+        "/labs/solution-architecture-bytes/workforce-access/"
+      ],
+      "permalink": "/labs/solution-architecture-bytes/joule-time-off/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3495,
+        "heading_count": 4,
+        "headings": [
+          "Friday is a poor test until you pick the employee",
+          "Where does the request become real?",
+          "I would put the request reference on the test sheet",
+          "The first metric I would show HR"
+        ],
+        "internal_link_count": 0,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/local-document-review/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/local-document-review/",
+      "title": "A desktop review queue for files outside Microsoft 365",
+      "description": "Design a local review workflow for approved text exports from SAP and desktop folders. Compare Purview coverage, Presidio suggestions and human review.",
+      "content_type": "labs",
+      "section": "solution-architecture-bytes",
+      "clusters": [
+        "sap-integration"
+      ],
+      "primary_cluster": "sap-integration",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design",
+        "integration"
+      ],
+      "related_urls": [
+        "/labs/solution-architecture-bytes/archive-digitisation/",
+        "/labs/solution-architecture-bytes/enterprise-document-management/"
+      ],
+      "permalink": "/labs/solution-architecture-bytes/local-document-review/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3545,
+        "heading_count": 4,
+        "headings": [
+          "Start with a list of places searched",
+          "How do we preserve the origin of a copy?",
+          "The copy and the original answer different questions",
+          "Give the reviewer a deliberately unreadable file"
+        ],
+        "internal_link_count": 0,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -41400,7 +42089,8 @@
         "enterprise-architecture",
         "sap-s4hana",
         "solution-design",
-        "integration"
+        "integration",
+        "business-ai"
       ],
       "related_urls": [],
       "permalink": "/labs/solution-architecture-bytes/market-demand/",
@@ -41413,11 +42103,14 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 12883,
-        "heading_count": 12,
+        "body_characters": 17392,
+        "heading_count": 15,
         "headings": [
+          "Where integration and AI merit a pilot",
+          "When I would choose Joule, desktop automation or a local tool",
+          "Four more questions from the 16 December 2026 review",
           "What can a buyer’s requirement prove?",
-          "What to cover first",
+          "Earlier evidence reviewed on 11 December 2026",
           "MD-001 · Replace legacy ERP without replacing every connected system",
           "MD-002 · Build an authoritative asset register from physical inspections",
           "MD-003 · Integrate warehouse execution with automated equipment",
@@ -41429,7 +42122,54 @@
           "MD-009 · Reconcile the data without losing historical access",
           "Research discipline"
         ],
-        "internal_link_count": 7,
+        "internal_link_count": 29,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/meeting-actions/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/meeting-actions/",
+      "title": "Local meeting notes with whisper.cpp and Ollama",
+      "description": "Turn a recording into a reviewable action list on one laptop. Compare local speech recognition, structured extraction and human approval against manual notes.",
+      "content_type": "labs",
+      "section": "solution-architecture-bytes",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [
+        "enterprise-architecture",
+        "solution-design",
+        "ai",
+        "business-ai"
+      ],
+      "related_urls": [
+        "/labs/solution-architecture-bytes/ticket-routing/",
+        "/labs/solution-architecture-bytes/visual-inspection/"
+      ],
+      "permalink": "/labs/solution-architecture-bytes/meeting-actions/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3162,
+        "heading_count": 4,
+        "headings": [
+          "Start with the minutes people would dispute",
+          "A recording, two models and one local file",
+          "What happens to Maya’s task?",
+          "When I would remove the second model"
+        ],
+        "internal_link_count": 0,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -41466,7 +42206,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 20768,
+        "body_characters": 20571,
         "heading_count": 11,
         "headings": [
           "A requirement buyers actually put in writing",
@@ -41493,7 +42233,7 @@
       "source_file": "labs/solution-architecture-bytes/offline-goods-receipt/index.md",
       "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/offline-goods-receipt/",
       "title": "Offline warehouse goods receipt with SAP S/4HANA: MDK, CAP or RAP?",
-      "description": "Design offline goods receipt for SAP S/4HANA: compare MDK, CAP, RAP and standard IM/EWM, with recovery risks, security and effort estimates.",
+      "description": "Design offline goods receipt for SAP S/4HANA: compare MDK, CAP, RAP and standard IM/EWM, with recovery risks, security and pilot sizes.",
       "content_type": "labs",
       "section": "solution-architecture-bytes",
       "clusters": [
@@ -41522,7 +42262,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 24725,
+        "body_characters": 23945,
         "heading_count": 14,
         "headings": [
           "1. The business requirement",
@@ -41532,7 +42272,7 @@
           "5. Online/offline sequence and the hardest failure",
           "What if two scanners have different request IDs?",
           "6. Identity, security and integration",
-          "7. Implementation effort",
+          "7. Pilot size",
           "8. Risk register and testing",
           "9. Hands-on work: simulate the hard part before provisioning BTP",
           "10. The AI question",
@@ -41540,7 +42280,103 @@
           "Sources",
           "Continue learning"
         ],
-        "internal_link_count": 8,
+        "internal_link_count": 10,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/offline-mobile-operations/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/offline-mobile-operations/",
+      "title": "Offline mobile operations around SAP S/4HANA",
+      "description": "Design an offline warehouse application using MDK, Mobile Services, CAP and S/4HANA, with ownership, synchronisation and recovery decisions.",
+      "content_type": "labs",
+      "section": "solution-architecture-bytes",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design"
+      ],
+      "related_urls": [
+        "/labs/solution-architecture-bytes/offline-goods-receipt/",
+        "/labs/solution-architecture-bytes/b2b-order-portal/"
+      ],
+      "permalink": "/labs/solution-architecture-bytes/offline-mobile-operations/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 11205,
+        "heading_count": 8,
+        "headings": [
+          "How the app connects to S/4HANA",
+          "What we add to the SAP mobile stack",
+          "What can the warehouse do offline?",
+          "Would I build a CAP service?",
+          "Follow the 36 cartons",
+          "What if the reply never arrives?",
+          "The pilot I would run",
+          "What would change my decision?"
+        ],
+        "internal_link_count": 3,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/partner-onboarding/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/partner-onboarding/",
+      "title": "Business partner onboarding with SAP MDG and S/4HANA",
+      "description": "Decide when to create or extend a business partner across company codes. Design an SAP MDG approval, distribution and duplicate-review pilot.",
+      "content_type": "labs",
+      "section": "solution-architecture-bytes",
+      "clusters": [
+        "sap-master-data"
+      ],
+      "primary_cluster": "sap-master-data",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design"
+      ],
+      "related_urls": [
+        "/labs/solution-architecture-bytes/selective-bp-replication/",
+        "/labs/solution-architecture-bytes/approval-routing-and-identity/"
+      ],
+      "permalink": "/labs/solution-architecture-bytes/partner-onboarding/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3545,
+        "heading_count": 4,
+        "headings": [
+          "One supplier or two legal entities?",
+          "What survives the approval in MDG?",
+          "Where the request can stop",
+          "What if approval succeeds only at the hub?"
+        ],
+        "internal_link_count": 1,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -41577,10 +42413,10 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 20179,
+        "body_characters": 20096,
         "heading_count": 16,
         "headings": [
-          "Which pattern protects the last EUR 30,000?",
+          "How the patterns support a solution",
           "Choosing before implementing",
           "Pattern catalog",
           "P01 — Standard-first fit",
@@ -41597,7 +42433,194 @@
           "P12 — Stage, validate, execute",
           "P13 — Human-in-the-loop workflow"
         ],
-        "internal_link_count": 7,
+        "internal_link_count": 9,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/payroll-to-finance/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/payroll-to-finance/",
+      "title": "Connecting SAP payroll to Finance through a late transfer",
+      "description": "Scope an SAP payroll and S/4HANA Finance integration. Test a retroactive cost centre change, reconcile the posting run and protect employee detail.",
+      "content_type": "labs",
+      "section": "solution-architecture-bytes",
+      "clusters": [
+        "sap-integration"
+      ],
+      "primary_cluster": "sap-integration",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design",
+        "integration"
+      ],
+      "related_urls": [
+        "/labs/solution-architecture-bytes/workforce-access/",
+        "/labs/solution-architecture-bytes/migration-reconciliation/"
+      ],
+      "permalink": "/labs/solution-architecture-bytes/payroll-to-finance/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3774,
+        "heading_count": 4,
+        "headings": [
+          "Ask for a second reconciliation",
+          "Where can a zero balance hide an error?",
+          "Follow the correction into the ledger",
+          "Close the period before the rehearsal"
+        ],
+        "internal_link_count": 0,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/price-file-check/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/price-file-check/",
+      "title": "Check a sales price file on a PC before it reaches SAP",
+      "description": "Try a local CSV checker for overlapping price dates. See where a desktop tool should hand control to SAP S/4HANA and the pricing team.",
+      "content_type": "labs",
+      "section": "solution-architecture-bytes",
+      "clusters": [
+        "sap-integration",
+        "sap-process-operations"
+      ],
+      "primary_cluster": "sap-integration",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design",
+        "integration"
+      ],
+      "related_urls": [
+        "/labs/solution-architecture-bytes/desktop-dispatch/",
+        "/labs/solution-architecture-bytes/b2b-order-portal/"
+      ],
+      "permalink": "/labs/solution-architecture-bytes/price-file-check/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3384,
+        "heading_count": 4,
+        "headings": [
+          "Find the one day both prices claim",
+          "How much can a browser prove?",
+          "Where the desktop check ends",
+          "What I would put on every PC"
+        ],
+        "internal_link_count": 2,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/production-execution/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/production-execution/",
+      "title": "Shop floor execution with SAP Digital Manufacturing",
+      "description": "Plan a one-line MES pilot with SAP Digital Manufacturing and S/4HANA. Test production confirmations, scrap, shift handover and recovery after an outage.",
+      "content_type": "labs",
+      "section": "solution-architecture-bytes",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design"
+      ],
+      "related_urls": [
+        "/labs/solution-architecture-bytes/idoc-reprocessing/",
+        "/labs/solution-architecture-bytes/offline-mobile-operations/"
+      ],
+      "permalink": "/labs/solution-architecture-bytes/production-execution/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3321,
+        "heading_count": 4,
+        "headings": [
+          "Who can release the next operation?",
+          "Which record lets a supervisor close the shift?",
+          "Follow a shift of 100 pieces",
+          "The last confirmation is missing"
+        ],
+        "internal_link_count": 0,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/returns-and-repair/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/returns-and-repair/",
+      "title": "Customer returns and in-house repair in SAP S/4HANA",
+      "description": "Follow two serialised products through inspection, credit and paid repair. Compare depot options and scope an SAP returns and service pilot.",
+      "content_type": "labs",
+      "section": "solution-architecture-bytes",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design"
+      ],
+      "related_urls": [
+        "/labs/solution-architecture-bytes/field-service-billing/",
+        "/labs/solution-architecture-bytes/enterprise-document-management/"
+      ],
+      "permalink": "/labs/solution-architecture-bytes/returns-and-repair/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3290,
+        "heading_count": 4,
+        "headings": [
+          "Which pump belongs to whom?",
+          "Where a shared intake splits in two",
+          "Two paths through the depot",
+          "When the labels move"
+        ],
+        "internal_link_count": 0,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -41635,7 +42658,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 13564,
+        "body_characters": 13304,
         "heading_count": 11,
         "headings": [
           "Can you prove that a customer was blocked for two minutes?",
@@ -41646,7 +42669,7 @@
           "Do not confuse the last value seen with the last value delivered",
           "Ownership during recovery",
           "Verification matrix",
-          "Implementation recipe and estimate",
+          "Size the replication pilot",
           "Transfer the decision",
           "Sources"
         ],
@@ -41659,10 +42682,10 @@
       }
     },
     {
-      "source_file": "labs/solution-architecture-bytes/solution-navigator/index.md",
-      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/solution-navigator/",
-      "title": "SAP solution design navigator — choose an implementation approach",
-      "description": "Choose SAP standard, RAP, CAP, integration, workflow or external software by business constraints, ownership, failure risks and practical proof.",
+      "source_file": "labs/solution-architecture-bytes/service-assistant/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/service-assistant/",
+      "title": "An AI assistant for dealer questions about SAP orders",
+      "description": "Scope a dealer assistant with SAP CAP, S/4HANA and Azure AI Search. Separate policy versions from order facts and test access before drafting replies.",
       "content_type": "labs",
       "section": "solution-architecture-bytes",
       "clusters": [
@@ -41671,6 +42694,101 @@
       "primary_cluster": "sap-integration",
       "tags": [
         "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design",
+        "integration"
+      ],
+      "related_urls": [
+        "/labs/solution-architecture-bytes/service-handover/",
+        "/labs/solution-architecture-bytes/returns-and-repair/"
+      ],
+      "permalink": "/labs/solution-architecture-bytes/service-assistant/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3884,
+        "heading_count": 4,
+        "headings": [
+          "A rule has a version. An order has an owner.",
+          "Who chooses the applicable policy?",
+          "Day 19 of a 30-day window",
+          "The most revealing question is identical"
+        ],
+        "internal_link_count": 0,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/service-handover/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/service-handover/",
+      "title": "Keeping a customer case intact across chat, email and SAP",
+      "description": "Design a contact centre around SAP Service Cloud Version 2 and S/4HANA. Test chat handover, repeated emails, case ownership and order changes.",
+      "content_type": "labs",
+      "section": "solution-architecture-bytes",
+      "clusters": [
+        "sap-integration"
+      ],
+      "primary_cluster": "sap-integration",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design",
+        "integration"
+      ],
+      "related_urls": [
+        "/labs/solution-architecture-bytes/service-assistant/",
+        "/labs/solution-architecture-bytes/b2b-order-portal/"
+      ],
+      "permalink": "/labs/solution-architecture-bytes/service-handover/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3767,
+        "heading_count": 4,
+        "headings": [
+          "What would I put on the adviser’s screen?",
+          "What should survive a dropped call?",
+          "One missing delivery, three conversations",
+          "The second email may be the important one"
+        ],
+        "internal_link_count": 0,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/solution-navigator/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/solution-navigator/",
+      "title": "Enterprise solution design navigator",
+      "description": "Frame enterprise workshops around business outcomes, system ownership, viable options and evidence for a solution decision.",
+      "content_type": "labs",
+      "section": "solution-architecture-bytes",
+      "clusters": [
+        "sap-integration"
+      ],
+      "primary_cluster": "sap-integration",
+      "tags": [
+        "enterprise-architecture",
+        "business-ai",
         "sap-s4hana",
         "solution-design",
         "integration"
@@ -41686,22 +42804,207 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 16397,
-        "heading_count": 11,
+        "body_characters": 8717,
+        "heading_count": 8,
         "headings": [
-          "Try the recommendation without the product name",
-          "Turn the request into a decision",
-          "Choose the first route to investigate",
-          "Five gates before recommending a solution",
-          "Keep evidence separate from confidence",
-          "Check whether the improvement is worth building",
+          "Start with the business journey",
+          "Compare two sides of a decision",
+          "Choose the boundary",
+          "How I size a pilot",
+          "How the same request changes size",
           "Copy a decision brief",
-          "Build one small thing and defend the result",
-          "Change one assumption before defending the design",
-          "Explain the recommendation in 30 seconds",
-          "Continue with a real request"
+          "Challenge the proposed solution",
+          "Explain the recommendation"
         ],
-        "internal_link_count": 14,
+        "internal_link_count": 28,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/stock-analytics/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/stock-analytics/",
+      "title": "Can a Power BI stock report keep up with SAP transfers?",
+      "description": "Plan an inventory reporting platform with Microsoft Fabric, Power BI and SAP S/4HANA. Trace a transfer through mismatched refreshes and a failed data load.",
+      "content_type": "labs",
+      "section": "solution-architecture-bytes",
+      "clusters": [
+        "sap-integration"
+      ],
+      "primary_cluster": "sap-integration",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design",
+        "integration"
+      ],
+      "related_urls": [
+        "/labs/solution-architecture-bytes/supply-planning/",
+        "/labs/solution-architecture-bytes/migration-reconciliation/"
+      ],
+      "permalink": "/labs/solution-architecture-bytes/stock-analytics/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3837,
+        "heading_count": 4,
+        "headings": [
+          "Draw the journey before choosing the refresh rate",
+          "Which balance is safe to publish?",
+          "Where 140 comes from",
+          "What if only 38 arrive?"
+        ],
+        "internal_link_count": 0,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/subscription-access/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/subscription-access/",
+      "title": "Subscription access with Stripe Entitlements and AWS Lambda",
+      "description": "Design a subscription access service that handles late Stripe events, duplicate deliveries and partial failures without reopening a cancelled feature.",
+      "content_type": "labs",
+      "section": "solution-architecture-bytes",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [
+        "enterprise-architecture",
+        "solution-design",
+        "distributed-systems",
+        "event-driven"
+      ],
+      "related_urls": [
+        "/labs/solution-architecture-bytes/catalogue-stream/",
+        "/labs/solution-architecture-bytes/trip-recovery/"
+      ],
+      "permalink": "/labs/solution-architecture-bytes/subscription-access/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 2953,
+        "heading_count": 4,
+        "headings": [
+          "Give the billing event a smaller job",
+          "Where would I store the answer?",
+          "Replay a renewal after the feature ends",
+          "When “empty” is a dangerous answer"
+        ],
+        "internal_link_count": 0,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/supplier-collaboration/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/supplier-collaboration/",
+      "title": "Supplier collaboration across a procurement network",
+      "description": "Connect purchase orders, supplier confirmations and shipment notices across SAP Business Network and EDI. Scope a two-supplier pilot and test stale revisions.",
+      "content_type": "labs",
+      "section": "solution-architecture-bytes",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design"
+      ],
+      "related_urls": [
+        "/labs/solution-architecture-bytes/selective-bp-replication/",
+        "/labs/solution-architecture-bytes/transport-network/"
+      ],
+      "permalink": "/labs/solution-architecture-bytes/supplier-collaboration/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3770,
+        "heading_count": 5,
+        "headings": [
+          "What the buyer actually needs",
+          "Where the two supplier channels meet",
+          "Compare the routes",
+          "Design the response loop",
+          "Pilot with two supplier types"
+        ],
+        "internal_link_count": 0,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/supply-planning/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/supply-planning/",
+      "title": "From a promotion forecast in SAP IBP to a plant plan",
+      "description": "Design an SAP IBP and S/4HANA planning pilot. Follow a promotion through demand review, a packing constraint and the release of planned requirements.",
+      "content_type": "labs",
+      "section": "solution-architecture-bytes",
+      "clusters": [
+        "sap-integration"
+      ],
+      "primary_cluster": "sap-integration",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design",
+        "integration"
+      ],
+      "related_urls": [
+        "/labs/solution-architecture-bytes/stock-analytics/",
+        "/labs/solution-architecture-bytes/supplier-collaboration/"
+      ],
+      "permalink": "/labs/solution-architecture-bytes/supply-planning/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3592,
+        "heading_count": 4,
+        "headings": [
+          "The price of making the numbers agree",
+          "Which quantity crosses into S/4HANA?",
+          "One promotion, two plants and one release",
+          "A second plant offers 200 packs"
+        ],
+        "internal_link_count": 0,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -41738,10 +43041,9 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 37528,
-        "heading_count": 14,
+        "body_characters": 36476,
+        "heading_count": 13,
         "headings": [
-          "Two requests that sound like the same credit problem",
           "How to use the catalog",
           "Mobile and warehouse",
           "Sales, customers and pricing",
@@ -41756,7 +43058,54 @@
           "What to record when expanding a task",
           "References and next steps"
         ],
-        "internal_link_count": 262,
+        "internal_link_count": 261,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/ticket-routing/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/ticket-routing/",
+      "title": "Routing multilingual support tickets with SetFit and Jira",
+      "description": "Compare rules, classifiers and manual dispatch on multilingual support requests. Measure handoffs and misrouted messages by language.",
+      "content_type": "labs",
+      "section": "solution-architecture-bytes",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [
+        "enterprise-architecture",
+        "solution-design",
+        "ai",
+        "business-ai"
+      ],
+      "related_urls": [
+        "/labs/solution-architecture-bytes/meeting-actions/",
+        "/labs/solution-architecture-bytes/visual-inspection/"
+      ],
+      "permalink": "/labs/solution-architecture-bytes/ticket-routing/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3093,
+        "heading_count": 4,
+        "headings": [
+          "The last queue is an unreliable training label",
+          "Where a classifier fits in the service desk",
+          "Follow the customer through both desks",
+          "The chart I would show the service owner"
+        ],
+        "internal_link_count": 0,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -41793,7 +43142,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 11664,
+        "body_characters": 11513,
         "heading_count": 10,
         "headings": [
           "Where did the four pallets go?",
@@ -41804,10 +43153,199 @@
           "Batch or event?",
           "How to implement the independent demand contract",
           "Workload and acceptance",
-          "Illustrative pilot delivery effort",
+          "Pilot size",
           "Sources and further study"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/transport-network/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/transport-network/",
+      "title": "Transport network integration with SAP S/4HANA",
+      "description": "Design transport planning across two plants and one logistics provider. Scope booking changes, milestone recovery and freight charge review in SAP TM.",
+      "content_type": "labs",
+      "section": "solution-architecture-bytes",
+      "clusters": [
+        "sap-integration",
+        "sap-process-operations"
+      ],
+      "primary_cluster": "sap-integration",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design"
+      ],
+      "related_urls": [
+        "/labs/solution-architecture-bytes/transport-demand-integration/",
+        "/labs/solution-architecture-bytes/supplier-collaboration/"
+      ],
+      "permalink": "/labs/solution-architecture-bytes/transport-network/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3969,
+        "heading_count": 5,
+        "headings": [
+          "Establish who plans the journey",
+          "Who can change the loading window?",
+          "Compare ownership models",
+          "Design for delayed and conflicting updates",
+          "Prove a limited lane"
+        ],
+        "internal_link_count": 2,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/trip-recovery/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/trip-recovery/",
+      "title": "Rebooking a disrupted trip with Temporal and Python",
+      "description": "Trace a disrupted trip through Temporal and two partner APIs. Decide when a timeout requires investigation and when a confirmed booking can be reversed.",
+      "content_type": "labs",
+      "section": "solution-architecture-bytes",
+      "clusters": [
+        "sap-integration"
+      ],
+      "primary_cluster": "sap-integration",
+      "tags": [
+        "enterprise-architecture",
+        "solution-design",
+        "distributed-systems",
+        "workflow"
+      ],
+      "related_urls": [
+        "/labs/solution-architecture-bytes/subscription-access/",
+        "/labs/solution-architecture-bytes/catalogue-stream/"
+      ],
+      "permalink": "/labs/solution-architecture-bytes/trip-recovery/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3117,
+        "heading_count": 4,
+        "headings": [
+          "Start with the operator’s authority",
+          "One workflow and two independent booking records",
+          "Fifteen minutes before free cancellation ends",
+          "A cancellation is a second commitment"
+        ],
+        "internal_link_count": 0,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/visual-inspection/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/visual-inspection/",
+      "title": "Visual inspection on an industrial PC with Anomalib and OpenVINO",
+      "description": "Run an image anomaly detector in observation mode on a packaging line. Separate missed defects from lighting changes and measure the operator review workload.",
+      "content_type": "labs",
+      "section": "solution-architecture-bytes",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [
+        "enterprise-architecture",
+        "solution-design",
+        "ai",
+        "business-ai"
+      ],
+      "related_urls": [
+        "/labs/solution-architecture-bytes/ticket-routing/",
+        "/labs/solution-architecture-bytes/meeting-actions/"
+      ],
+      "permalink": "/labs/solution-architecture-bytes/visual-inspection/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3259,
+        "heading_count": 4,
+        "headings": [
+          "The cheapest model may be a better lamp",
+          "What stays beside the line?",
+          "The 20 cartons I would inspect first",
+          "Count the queue the model creates"
+        ],
+        "internal_link_count": 0,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/workforce-access/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/workforce-access/",
+      "title": "When a job changes, who removes the old SAP access?",
+      "description": "Trace an employee transfer across SAP SuccessFactors, Microsoft Entra ID and SAP Access Control. Design the approvals, removal evidence and recovery path.",
+      "content_type": "labs",
+      "section": "solution-architecture-bytes",
+      "clusters": [
+        "sap-integration"
+      ],
+      "primary_cluster": "sap-integration",
+      "tags": [
+        "enterprise-architecture",
+        "sap-s4hana",
+        "solution-design",
+        "integration"
+      ],
+      "related_urls": [
+        "/labs/solution-architecture-bytes/payroll-to-finance/",
+        "/labs/solution-architecture-bytes/approval-routing-and-identity/"
+      ],
+      "permalink": "/labs/solution-architecture-bytes/workforce-access/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3640,
+        "heading_count": 4,
+        "headings": [
+          "Give the transfer three dates",
+          "Who verifies the old privilege has gone?",
+          "A Monday with fewer permissions",
+          "HR cancels the transfer on Tuesday"
+        ],
+        "internal_link_count": 0,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,

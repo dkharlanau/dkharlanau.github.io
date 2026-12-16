@@ -1,0 +1,12 @@
+S:
+  label: Standalone
+  detail: One team can test a local tool or an existing feature without a new live connection.
+M:
+  label: Connected
+  detail: One controlled handoff uses an established interface or approval process with a clear way back.
+L:
+  label: Cross-system
+  detail: Several teams must reconcile state, permissions or failures across systems before the pilot can pass.
+XL:
+  label: Coordinated change
+  detail: Independent organisations or a cutover must be rehearsed together. One team cannot reverse the change alone.

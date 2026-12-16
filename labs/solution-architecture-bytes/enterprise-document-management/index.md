@@ -26,21 +26,21 @@ semantic_links:
   - type: "parent_context"
     title: "SAP and AI learning labs"
     url: "/labs/"
-  - type: "parent_context"
-    title: "Solution Architecture Bytes — SAP S/4HANA design studies"
-    url: "/labs/solution-architecture-bytes/"
   - type: "same_domain"
     title: "Business Request Radar — enterprise architecture problems and options"
     url: "/labs/solution-architecture-bytes/business-requests/"
   - type: "same_domain"
-    title: "Enterprise architecture market demand — public RFPs and real projects"
-    url: "/labs/solution-architecture-bytes/market-demand/"
-  - type: "same_domain"
-    title: "SAP solution design navigator — choose an implementation approach"
-    url: "/labs/solution-architecture-bytes/solution-navigator/"
-  - type: "same_domain"
     title: "From a goods movement to an FI posting"
     url: "/labs/enterprise-context/finance-logistics/"
+  - type: "same_domain"
+    title: "SAP logistics capabilities across the supply chain"
+    url: "/labs/enterprise-context/logistics-capabilities/"
+  - type: "same_domain"
+    title: "Batch master data in SAP S/4HANA"
+    url: "/labs/enterprise-context/master-data/batch-master/"
+  - type: "same_domain"
+    title: "SAP Equipment and Serial Numbers: When Is Equipment Required?"
+    url: "/labs/enterprise-context/master-data/equipment/"
 # ai-discovery-managed:end
 ---
 # Document management for 65,000 users: architecture and sizing
@@ -171,20 +171,12 @@ Start with a representative, authorized test environment; for managed SaaS, agre
 
 A useful initial acceptance target might be p95 under two seconds for small metadata operations at the agreed normal peak, with different budgets for search, large files and asynchronous approvals. This is a proposed target, not measured product performance. Agree actual SLOs with the business. Run ramp, steady-state, burst and soak tests, including background indexing and normal security checks.
 
-## Estimate the first decision, not the whole program
+## Size the evaluation
+{: #estimate-the-first-decision-not-the-whole-program}
 
-For a small discovery and evaluation team with access to the environment and test tooling, I would reserve these illustrative person-day ranges:
+I would call the evaluation **L** on the [pilot scale](/labs/solution-architecture-bytes/solution-navigator/#estimate-method). It needs two candidate routes, one representative SAP workflow and the same permission, load and recovery tests for both. I would include a migration sample so the shortlist reflects what happens to old versions.
 
-| Work package | Person-days |
-|---|---:|
-| Process, security, compliance and workload discovery | 8–15 |
-| Product fit, integration and licensing shortlist | 8–15 |
-| Prototype two candidate routes and one representative workflow | 15–30 |
-| Load model, migration sample, failure and security tests | 15–30 |
-| ADR, cost assumptions and phased rollout proposal | 5–10 |
-| Total evaluation effort | 51–100 |
-
-This excludes procurement waiting, vendor infrastructure lead times, full migration, production rollout, training, legal assessment and ongoing support. It is not a delivery estimate for 65,000 users. Build a five-year TCO model covering license units, workflow/action entitlements, storage growth, HA/DR, search, integration, support, migration, upgrades and exit. Do not calculate elapsed delivery time by simply dividing person-days by team size.
+Switching all departments with a coordinated fallback would move the project to **XL**. For that decision, compare five-year costs for licensing, storage growth, recovery, search, integration, support, upgrades and exit. Keep the production rollout outside the evaluation.
 
 If the company already has an approved ECM or Microsoft 365 and ordinary collaboration is the dominant need, I would investigate reuse first. If controlled records and SAP-centric business content dominate, I would compare established ECM products and native SAP integration. If an eligible regional on-premise solution is mandatory, change the shortlist accordingly. Custom development is the exception, not a default response to the large number.
 

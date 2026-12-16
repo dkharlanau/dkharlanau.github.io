@@ -47,24 +47,9 @@
   ],
   "relationships": [
     {
-      "type": "same_domain",
-      "title": "Enterprise architecture market demand — public RFPs and real projects",
-      "url": "/labs/solution-architecture-bytes/market-demand/"
-    },
-    {
-      "type": "same_domain",
-      "title": "SAP solution design navigator — choose an implementation approach",
-      "url": "/labs/solution-architecture-bytes/solution-navigator/"
-    },
-    {
       "type": "parent_context",
       "title": "SAP and AI learning labs",
       "url": "/labs/"
-    },
-    {
-      "type": "parent_context",
-      "title": "Solution Architecture Bytes — SAP S/4HANA design studies",
-      "url": "/labs/solution-architecture-bytes/"
     },
     {
       "type": "same_domain",
@@ -75,6 +60,21 @@
       "type": "same_domain",
       "title": "From a goods movement to an FI posting",
       "url": "/labs/enterprise-context/finance-logistics/"
+    },
+    {
+      "type": "same_domain",
+      "title": "SAP logistics capabilities across the supply chain",
+      "url": "/labs/enterprise-context/logistics-capabilities/"
+    },
+    {
+      "type": "same_domain",
+      "title": "Batch master data in SAP S/4HANA",
+      "url": "/labs/enterprise-context/master-data/batch-master/"
+    },
+    {
+      "type": "same_domain",
+      "title": "SAP Equipment and Serial Numbers: When Is Equipment Required?",
+      "url": "/labs/enterprise-context/master-data/equipment/"
     }
   ],
   "sources": [],

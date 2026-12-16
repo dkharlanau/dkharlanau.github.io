@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Offline warehouse goods receipt with SAP S/4HANA: MDK, CAP or RAP?"
-description: "Design offline goods receipt for SAP S/4HANA: compare MDK, CAP, RAP and standard IM/EWM, with recovery risks, security and effort estimates."
+description: "Design offline goods receipt for SAP S/4HANA: compare MDK, CAP, RAP and standard IM/EWM, with recovery risks, security and pilot sizes."
 permalink: /labs/solution-architecture-bytes/offline-goods-receipt/
 author: "Dzmitryi Kharlanau"
 content_model: architecture
@@ -11,7 +11,7 @@ robots: index,follow
 sitemap: true
 last_modified_at: 2026-12-12
 last_reviewed: 2026-12-11
-review_method: "Agent source and editorial review of SAP Mobile Services, MDK, CAP, RAP, Material Document API and EWM documentation. Architecture and estimates are illustrative; no SAP or physical-device test claimed."
+review_method: "Agent source and editorial review of SAP Mobile Services, MDK, CAP, RAP, Material Document API and EWM documentation. Architecture and pilot sizes are illustrative; no SAP or physical-device test claimed."
 search_intent: "SAP S/4HANA offline warehouse barcode scanning goods receipt app architecture and implementation"
 career_impact: mapped
 career_skills: [logistics-inventory, integration-development, integration-recovery]
@@ -23,15 +23,15 @@ structured_data:
 primary_topic: "sap-s4hana"
 ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--offline-goods-receipt.json"
 semantic_links:
-  - type: "parent_context"
-    title: "Solution Architecture Bytes — SAP S/4HANA design studies"
-    url: "/labs/solution-architecture-bytes/"
   - type: "integrates_with"
     title: "Transport demand integration: SAP S/4HANA and external TMS"
     url: "/labs/solution-architecture-bytes/transport-demand-integration/"
   - type: "parent_context"
     title: "SAP and AI learning labs"
     url: "/labs/"
+  - type: "parent_context"
+    title: "Solution Architecture Bytes — enterprise solution studies"
+    url: "/labs/solution-architecture-bytes/"
   - type: "same_domain"
     title: "From a goods movement to an FI posting"
     url: "/labs/enterprise-context/finance-logistics/"
@@ -52,7 +52,7 @@ The answer matters because inventory, purchasing, financial postings and the nex
 
 **The short answer:** check standard warehouse functionality first. If genuine disconnected operation is required and standard functionality does not meet it, SAP Mobile Services with Mobile Development Kit (MDK) is a credible mobile option. Use a transaction service with explicit recovery behavior, which may be a CAP application on BTP or a suitable RAP service. Keep S/4HANA responsible for the business posting. A scan saved on a device is an intention, not a posted material document.
 
-This is an independent design study, not a customer implementation. SAP product capabilities below are linked to primary documentation checked on 11 December 2026. The proposed architecture, requirements and person-day estimates are my study assumptions; test them against the actual release, scope and team.
+This is an independent design study, not a customer implementation. SAP product capabilities below are linked to primary documentation checked on 11 December 2026. The proposed architecture, requirements and pilot sizes are my study assumptions; test them against the actual release, scope and team.
 
 ## 1. The business requirement
 
@@ -208,32 +208,20 @@ This is a design exercise beyond the local replay test. Try reversing the questi
 - **Integration Suite:** add it if enterprise policy, mapping, routing or monitoring warrants another layer. A simple synchronous CAP-to-SAP API call does not automatically require middleware.
 - **Operations:** log correlation ID, state transition, retry class, SAP document reference and sanitized error. Monitor queue age, rejected count, unknown outcomes and confirmed receipt reconciliation. Do not put sensitive payloads or tokens in logs.
 
-## 7. Implementation effort
+## 7. Pilot size
+{: #7-implementation-effort}
 
-These are planning ranges in **person-days**, not benchmarks or elapsed calendar time. Assume one site, one process, existing SAP and identity environments, experienced delivery staff and no complex HU/serial/batch flows. Standard fit and access checks come first. Licenses, infrastructure subscriptions, security approval waiting time, business UAT scheduling, rollout waves and support contracts are separate.
+Assume one receiving site, one process, managed devices and a working identity service. Check standard fit first. I would classify the smallest useful pilot by the [handoffs it has to prove](/labs/solution-architecture-bytes/solution-navigator/#estimate-method).
 
-| Option | Illustrative pilot effort | Main assumption |
-|---|---:|---|
-| Standard process fit/configuration | 8–15 | Existing product and device/network fit |
-| Online Fiori/RAP extension | 25–45 | No disconnected transaction requirement |
-| MDK + existing compatible OData service | 30–55 | Service already supports needed business and recovery behavior |
-| MDK + Mobile Services + CAP | 45–80 | Custom durable intake and exception UI, one ERP adapter |
-| Non-SAP mobile/PWA + custom service | 55–100 | Offline, device behavior and identity engineered by team |
+| Option | Size | Main assumption |
+|---|---|---|
+| Existing warehouse client | S | The existing offline behaviour already meets the requirement. |
+| Online Fiori or RAP extension | M | Receiving can wait for a connection. |
+| MDK with a compatible service | M | One established handoff already handles recovery. |
+| MDK, Mobile Services and CAP | L | The app and ERP need a durable submission register and a supervisor view. |
+| Custom mobile client and service | L | The team owns offline state, device behaviour, identity and posting recovery. |
 
-A work breakdown for the MDK + CAP pilot:
-
-| Work package | Person-days |
-|---|---:|
-| Discovery, fit-to-standard and acceptance criteria | 4–7 |
-| Architecture, identity and API proof | 5–8 |
-| Mobile data model, scanning, offline UX | 9–16 |
-| CAP service, persistence, SAP adapter | 9–16 |
-| Error handling, reconciliation, supervisor UI | 7–12 |
-| Integration, security, device and failure testing | 8–15 |
-| Deployment, runbook, handover | 3–6 |
-| **Total** | **45–80** |
-
-A small team may share work in parallel, but the API proof and access dependencies are on the critical path. Do not divide effort by team size and call the result a reliable calendar estimate. Add contingency based on API gaps, test access and unknown recovery behavior. At 60 person-days, two full-time engineers have a theoretical 30 working-day capacity baseline, not a promise of completion in six weeks.
+For the [MDK and CAP pilot](/labs/solution-architecture-bytes/offline-mobile-operations/) I would prove API access, scanning, local persistence, posting and supervisor recovery as one sequence. Repeat the test with a lost reply before expanding the device pool.
 
 Recurring costs include BTP runtime, Mobile Services, database, monitoring, device management, ERP API entitlements and ongoing support; obtain regional plan and consumption figures separately. Compare with the cost of fixing Wi-Fi or adopting an existing warehouse solution.
 

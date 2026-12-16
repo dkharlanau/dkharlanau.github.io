@@ -101,6 +101,9 @@
   <link rel="stylesheet" href="{{ '/assets/engineering-course.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
   <script defer src="{{ '/assets/engineering-course.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   {% endif %}
+  {% if page.layout == 'solution-study' or page.url == '/labs/solution-architecture-bytes/' %}
+  <link rel="stylesheet" href="{{ '/assets/css/solution-study.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
+  {% endif %}
   {% if page.output_control_page %}
   <link rel="stylesheet" href="{{ '/assets/output-control-page.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
   {% endif %}

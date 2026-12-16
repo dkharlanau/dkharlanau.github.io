@@ -48,14 +48,14 @@
   ],
   "relationships": [
     {
-      "type": "parent_context",
-      "title": "Solution Architecture Bytes — SAP S/4HANA design studies",
-      "url": "/labs/solution-architecture-bytes/"
-    },
-    {
       "type": "same_domain",
       "title": "20 enterprise solution architecture patterns for SAP projects",
       "url": "/labs/solution-architecture-bytes/patterns/"
+    },
+    {
+      "type": "parent_context",
+      "title": "Solution Architecture Bytes — enterprise solution studies",
+      "url": "/labs/solution-architecture-bytes/"
     },
     {
       "type": "integrates_with",

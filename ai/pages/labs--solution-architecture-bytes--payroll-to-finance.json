@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/solution-architecture-bytes/payroll-to-finance/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/payroll-to-finance/",
+  "title": "Connecting SAP payroll to Finance through a late transfer",
+  "description": "Scope an SAP payroll and S/4HANA Finance integration. Test a retroactive cost centre change, reconcile the posting run and protect employee detail.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-16",
+    "last_modified_at": "2026-12-16",
+    "evidence_review_mode": "Agent review of the public evidence and product scope. The scenario and size are illustrative. No client delivery or tenant test is claimed.",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-16",
+    "last_reviewed_at": "2026-12-16",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-16"
+  },
+  "search": {
+    "intent": "Connecting SAP payroll to Finance through a late transfer architecture, alternatives, risks and pilot size",
+    "canonical": "https://dkharlanau.github.io/labs/solution-architecture-bytes/payroll-to-finance/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "sap-architecture-decisions",
+    "id": "https://dkharlanau.github.io/entities/#sap-architecture-decisions",
+    "name": "SAP Architecture Decisions",
+    "type": "Thing",
+    "description": "Authored decision models that connect SAP domain evidence to explicit defaults, trade-offs, exceptions, and recovery ownership.",
+    "same_as": []
+  },
+  "mentions": [
+    "sap-s4hana",
+    "sap-integration"
+  ],
+  "tags": [
+    "enterprise-architecture",
+    "integration",
+    "sap-s4hana",
+    "solution-design"
+  ],
+  "relationships": [
+    {
+      "type": "parent_context",
+      "title": "Solution Architecture Bytes — enterprise solution studies",
+      "url": "/labs/solution-architecture-bytes/"
+    },
+    {
+      "type": "related_topic",
+      "title": "When a job changes, who removes the old SAP access?",
+      "url": "/labs/solution-architecture-bytes/workforce-access/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Migration reconciliation: prove the load before cutover",
+      "url": "/labs/solution-architecture-bytes/migration-reconciliation/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tai Tarian · Integrated HR, Payroll and Finance contract award",
+      "url": "https://www.find-tender.service.gov.uk/Notice/015735-2026"
+    },
+    {
+      "title": "SAP S/4HANA · Technical sequence of posting payroll to Accounting",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/749809c7d9fa45109f25cadf78827f31/b118dd5321e8424de10000000a174cb4.html"
+    },
+    {
+      "title": "SAP ERP HCM EHP7 · Example of posting retroactive accounting data",
+      "url": "https://help.sap.com/docs/ERP_HCM/8fb375a863b64f54beb41d4b699c3c2d/c618dd5321e8424de10000000a174cb4.html"
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

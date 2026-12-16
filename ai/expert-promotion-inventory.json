@@ -4,7 +4,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
     "enabled": 307,
-    "excluded": 153,
+    "excluded": 185,
     "deferred": 575
   },
   "entries": [
@@ -9363,7 +9363,7 @@
       "indexable": true,
       "verified": true,
       "status": "reviewed",
-      "title": "Solution Architecture Bytes — SAP S/4HANA design studies",
+      "title": "Solution Architecture Bytes — enterprise solution studies",
       "expert_domain": "sap-integration",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
@@ -9381,6 +9381,30 @@
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },
     {
+      "source_file": "labs/solution-architecture-bytes/archive-digitisation/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/archive-digitisation/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "From scanned inspection cards to an SAP equipment history",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/b2b-order-portal/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/b2b-order-portal/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "B2B order portal connected to SAP S/4HANA",
+      "expert_domain": "sap-architecture",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
       "source_file": "labs/solution-architecture-bytes/business-requests/index.md",
       "content_type": "labs",
       "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/business-requests/",
@@ -9393,6 +9417,30 @@
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },
     {
+      "source_file": "labs/solution-architecture-bytes/catalogue-stream/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/catalogue-stream/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Keeping marketplace search current with Kafka and OpenSearch",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/condition-monitoring/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/condition-monitoring/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "From a sensor alert to an SAP maintenance decision",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
       "source_file": "labs/solution-architecture-bytes/credit-capacity/index.md",
       "content_type": "labs",
       "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/credit-capacity/",
@@ -9400,6 +9448,54 @@
       "verified": true,
       "status": "reviewed",
       "title": "SAP credit management: who owns the available credit?",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/cutover-and-history/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/cutover-and-history/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "SAP S/4HANA cutover and access to legacy orders",
+      "expert_domain": "sap-architecture",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/desktop-dispatch/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/desktop-dispatch/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "An attended Windows robot for a carrier portal without an API",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/electronic-invoicing/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/electronic-invoicing/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Electronic invoicing from SAP S/4HANA through Peppol",
+      "expert_domain": "sap-architecture",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/engineering-drawings/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/engineering-drawings/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Which drawing belongs on an SAP maintenance order?",
       "expert_domain": "sap-integration",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
@@ -9417,6 +9513,18 @@
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },
     {
+      "source_file": "labs/solution-architecture-bytes/field-service-billing/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/field-service-billing/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "From field service dispatch to billing in SAP S/4HANA",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
       "source_file": "labs/solution-architecture-bytes/idoc-reprocessing/index.md",
       "content_type": "labs",
       "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/idoc-reprocessing/",
@@ -9424,6 +9532,66 @@
       "verified": true,
       "status": "reviewed",
       "title": "SAP IDoc status 51 after a resend. Is it safe to reprocess?",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/integration-support/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/integration-support/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "SAP integration support with a read-only AI assistant",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/invoice-intake/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/invoice-intake/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Supplier invoice intake and matching in SAP S/4HANA",
+      "expert_domain": "sap-master-data",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/joule-retail-launch/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/joule-retail-launch/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "A Joule skill for a retail launch across SAP and a store portal",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/joule-time-off/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/joule-time-off/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Using Joule for leave requests in SAP SuccessFactors",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/local-document-review/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/local-document-review/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "A desktop review queue for files outside Microsoft 365",
       "expert_domain": "sap-integration",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
@@ -9437,6 +9605,18 @@
       "status": "reviewed",
       "title": "Enterprise architecture market demand — public RFPs and real projects",
       "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/meeting-actions/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/meeting-actions/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Local meeting notes with whisper.cpp and Ollama",
+      "expert_domain": "sap-architecture",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },
@@ -9465,6 +9645,30 @@
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },
     {
+      "source_file": "labs/solution-architecture-bytes/offline-mobile-operations/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/offline-mobile-operations/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Offline mobile operations around SAP S/4HANA",
+      "expert_domain": "sap-architecture",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/partner-onboarding/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/partner-onboarding/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Business partner onboarding with SAP MDG and S/4HANA",
+      "expert_domain": "sap-master-data",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
       "source_file": "labs/solution-architecture-bytes/patterns/index.md",
       "content_type": "labs",
       "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/patterns/",
@@ -9473,6 +9677,54 @@
       "status": "reviewed",
       "title": "20 enterprise solution architecture patterns for SAP projects",
       "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/payroll-to-finance/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/payroll-to-finance/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Connecting SAP payroll to Finance through a late transfer",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/price-file-check/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/price-file-check/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Check a sales price file on a PC before it reaches SAP",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/production-execution/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/production-execution/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Shop floor execution with SAP Digital Manufacturing",
+      "expert_domain": "sap-architecture",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/returns-and-repair/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/returns-and-repair/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Customer returns and in-house repair in SAP S/4HANA",
+      "expert_domain": "sap-architecture",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },
@@ -9489,13 +9741,85 @@
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },
     {
+      "source_file": "labs/solution-architecture-bytes/service-assistant/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/service-assistant/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "An AI assistant for dealer questions about SAP orders",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/service-handover/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/service-handover/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Keeping a customer case intact across chat, email and SAP",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
       "source_file": "labs/solution-architecture-bytes/solution-navigator/index.md",
       "content_type": "labs",
       "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/solution-navigator/",
       "indexable": true,
       "verified": true,
       "status": "reviewed",
-      "title": "SAP solution design navigator — choose an implementation approach",
+      "title": "Enterprise solution design navigator",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/stock-analytics/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/stock-analytics/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Can a Power BI stock report keep up with SAP transfers?",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/subscription-access/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/subscription-access/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Subscription access with Stripe Entitlements and AWS Lambda",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/supplier-collaboration/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/supplier-collaboration/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Supplier collaboration across a procurement network",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/supply-planning/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/supply-planning/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "From a promotion forecast in SAP IBP to a plant plan",
       "expert_domain": "sap-integration",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
@@ -9513,6 +9837,18 @@
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },
     {
+      "source_file": "labs/solution-architecture-bytes/ticket-routing/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/ticket-routing/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Routing multilingual support tickets with SetFit and Jira",
+      "expert_domain": "sap-architecture",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
       "source_file": "labs/solution-architecture-bytes/transport-demand-integration/index.md",
       "content_type": "labs",
       "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/transport-demand-integration/",
@@ -9520,6 +9856,54 @@
       "verified": true,
       "status": "reviewed",
       "title": "Transport demand integration: SAP S/4HANA and external TMS",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/transport-network/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/transport-network/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Transport network integration with SAP S/4HANA",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/trip-recovery/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/trip-recovery/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Rebooking a disrupted trip with Temporal and Python",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/visual-inspection/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/visual-inspection/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Visual inspection on an industrial PC with Anomalib and OpenVINO",
+      "expert_domain": "sap-architecture",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/workforce-access/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/workforce-access/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "When a job changes, who removes the old SAP access?",
       "expert_domain": "sap-integration",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."

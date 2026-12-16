@@ -3,6 +3,230 @@ updated_at: "2026-08-19"
 policy: "Explicit relations are curated business/architecture links. Generated similarity links are only fallback navigation."
 
 routes:
+  /labs/solution-architecture-bytes/visual-inspection/:
+    - type: parent_context
+      to: /labs/solution-architecture-bytes/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/ticket-routing/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/meeting-actions/
+  /labs/solution-architecture-bytes/trip-recovery/:
+    - type: parent_context
+      to: /labs/solution-architecture-bytes/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/subscription-access/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/catalogue-stream/
+  /labs/solution-architecture-bytes/ticket-routing/:
+    - type: parent_context
+      to: /labs/solution-architecture-bytes/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/meeting-actions/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/visual-inspection/
+  /labs/solution-architecture-bytes/subscription-access/:
+    - type: parent_context
+      to: /labs/solution-architecture-bytes/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/catalogue-stream/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/trip-recovery/
+  /labs/solution-architecture-bytes/meeting-actions/:
+    - type: parent_context
+      to: /labs/solution-architecture-bytes/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/ticket-routing/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/visual-inspection/
+  /labs/solution-architecture-bytes/catalogue-stream/:
+    - type: parent_context
+      to: /labs/solution-architecture-bytes/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/subscription-access/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/trip-recovery/
+  /labs/solution-architecture-bytes/archive-digitisation/:
+    - type: parent_context
+      to: /labs/solution-architecture-bytes/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/local-document-review/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/engineering-drawings/
+  /labs/solution-architecture-bytes/local-document-review/:
+    - type: parent_context
+      to: /labs/solution-architecture-bytes/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/archive-digitisation/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/enterprise-document-management/
+  /labs/solution-architecture-bytes/desktop-dispatch/:
+    - type: parent_context
+      to: /labs/solution-architecture-bytes/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/price-file-check/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/transport-network/
+  /labs/solution-architecture-bytes/price-file-check/:
+    - type: parent_context
+      to: /labs/solution-architecture-bytes/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/desktop-dispatch/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/b2b-order-portal/
+  /labs/solution-architecture-bytes/joule-time-off/:
+    - type: parent_context
+      to: /labs/solution-architecture-bytes/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/joule-retail-launch/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/workforce-access/
+  /labs/solution-architecture-bytes/joule-retail-launch/:
+    - type: parent_context
+      to: /labs/solution-architecture-bytes/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/joule-time-off/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/stock-analytics/
+  /labs/solution-architecture-bytes/condition-monitoring/:
+    - type: parent_context
+      to: /labs/solution-architecture-bytes/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/engineering-drawings/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/production-execution/
+  /labs/solution-architecture-bytes/stock-analytics/:
+    - type: parent_context
+      to: /labs/solution-architecture-bytes/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/supply-planning/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/migration-reconciliation/
+  /labs/solution-architecture-bytes/payroll-to-finance/:
+    - type: parent_context
+      to: /labs/solution-architecture-bytes/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/workforce-access/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/migration-reconciliation/
+  /labs/solution-architecture-bytes/engineering-drawings/:
+    - type: parent_context
+      to: /labs/solution-architecture-bytes/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/condition-monitoring/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/enterprise-document-management/
+  /labs/solution-architecture-bytes/service-assistant/:
+    - type: parent_context
+      to: /labs/solution-architecture-bytes/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/service-handover/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/returns-and-repair/
+  /labs/solution-architecture-bytes/service-handover/:
+    - type: parent_context
+      to: /labs/solution-architecture-bytes/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/service-assistant/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/b2b-order-portal/
+  /labs/solution-architecture-bytes/workforce-access/:
+    - type: parent_context
+      to: /labs/solution-architecture-bytes/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/payroll-to-finance/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/approval-routing-and-identity/
+  /labs/solution-architecture-bytes/supply-planning/:
+    - type: parent_context
+      to: /labs/solution-architecture-bytes/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/stock-analytics/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/supplier-collaboration/
+  /labs/solution-architecture-bytes/integration-support/:
+    - type: parent_context
+      to: /labs/solution-architecture-bytes/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/idoc-reprocessing/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/approval-routing-and-identity/
+  /labs/solution-architecture-bytes/cutover-and-history/:
+    - type: parent_context
+      to: /labs/solution-architecture-bytes/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/migration-reconciliation/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/selective-bp-replication/
+  /labs/solution-architecture-bytes/invoice-intake/:
+    - type: parent_context
+      to: /labs/solution-architecture-bytes/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/electronic-invoicing/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/offline-goods-receipt/
+  /labs/solution-architecture-bytes/electronic-invoicing/:
+    - type: parent_context
+      to: /labs/solution-architecture-bytes/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/invoice-intake/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/enterprise-document-management/
+  /labs/solution-architecture-bytes/partner-onboarding/:
+    - type: parent_context
+      to: /labs/solution-architecture-bytes/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/selective-bp-replication/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/approval-routing-and-identity/
+  /labs/solution-architecture-bytes/production-execution/:
+    - type: parent_context
+      to: /labs/solution-architecture-bytes/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/idoc-reprocessing/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/offline-mobile-operations/
+  /labs/solution-architecture-bytes/field-service-billing/:
+    - type: parent_context
+      to: /labs/solution-architecture-bytes/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/offline-mobile-operations/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/returns-and-repair/
+  /labs/solution-architecture-bytes/returns-and-repair/:
+    - type: parent_context
+      to: /labs/solution-architecture-bytes/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/field-service-billing/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/enterprise-document-management/
+  /labs/solution-architecture-bytes/offline-mobile-operations/:
+    - type: parent_context
+      to: /labs/solution-architecture-bytes/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/offline-goods-receipt/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/b2b-order-portal/
+  /labs/solution-architecture-bytes/b2b-order-portal/:
+    - type: parent_context
+      to: /labs/solution-architecture-bytes/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/credit-capacity/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/supplier-collaboration/
+  /labs/solution-architecture-bytes/supplier-collaboration/:
+    - type: parent_context
+      to: /labs/solution-architecture-bytes/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/selective-bp-replication/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/transport-network/
+  /labs/solution-architecture-bytes/transport-network/:
+    - type: parent_context
+      to: /labs/solution-architecture-bytes/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/transport-demand-integration/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/supplier-collaboration/
   /labs/solution-architecture-bytes/approval-routing-and-identity/:
     - type: parent_context
       to: /labs/solution-architecture-bytes/

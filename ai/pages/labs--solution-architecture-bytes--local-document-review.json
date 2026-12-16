@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/solution-architecture-bytes/local-document-review/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/local-document-review/",
+  "title": "A desktop review queue for files outside Microsoft 365",
+  "description": "Design a local review workflow for approved text exports from SAP and desktop folders. Compare Purview coverage, Presidio suggestions and human review.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-16",
+    "last_modified_at": "2026-12-16",
+    "evidence_review_mode": "Agent review of the public evidence and product scope. The scenario and size are illustrative. No client delivery or tenant test is claimed.",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-16",
+    "last_reviewed_at": "2026-12-16",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-16"
+  },
+  "search": {
+    "intent": "A desktop review queue for files outside Microsoft 365 architecture, alternatives, risks and pilot size",
+    "canonical": "https://dkharlanau.github.io/labs/solution-architecture-bytes/local-document-review/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "sap-architecture-decisions",
+    "id": "https://dkharlanau.github.io/entities/#sap-architecture-decisions",
+    "name": "SAP Architecture Decisions",
+    "type": "Thing",
+    "description": "Authored decision models that connect SAP domain evidence to explicit defaults, trade-offs, exceptions, and recovery ownership.",
+    "same_as": []
+  },
+  "mentions": [
+    "sap-s4hana",
+    "sap-integration"
+  ],
+  "tags": [
+    "enterprise-architecture",
+    "integration",
+    "sap-s4hana",
+    "solution-design"
+  ],
+  "relationships": [
+    {
+      "type": "parent_context",
+      "title": "Solution Architecture Bytes — enterprise solution studies",
+      "url": "/labs/solution-architecture-bytes/"
+    },
+    {
+      "type": "related_topic",
+      "title": "From scanned inspection cards to an SAP equipment history",
+      "url": "/labs/solution-architecture-bytes/archive-digitisation/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Document management for 65,000 users: architecture and sizing",
+      "url": "/labs/solution-architecture-bytes/enterprise-document-management/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Local Government Association · Microsoft Purview at Newham Council",
+      "url": "https://www.local.gov.uk/case-studies/microsoft-purview-improving-information-governance-investigations-and-subject-access"
+    },
+    {
+      "title": "Presidio · Detection, masking and limitations",
+      "url": "https://github.com/data-privacy-stack/presidio"
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

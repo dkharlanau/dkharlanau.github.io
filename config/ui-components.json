@@ -92,7 +92,8 @@
       "selectors": [
         ".table-scroll.study-table",
         ".study-table__table",
-        ".study-table--compact"
+        ".study-table--compact",
+        ".study-table--stacked"
       ],
       "source_files": [
         "assets/css/components.css"
@@ -991,6 +992,174 @@
         }
       ],
       "documentation_anchor": "engineering-reader"
+    },
+    {
+      "id": "solution-study",
+      "title": "Solution study reader",
+      "status": "candidate",
+      "scope": "Solution Architecture Bytes",
+      "intent": "Navigate an architecture study while keeping its decision and pilot in reading order.",
+      "selectors": [
+        ".solution-study",
+        ".solution-study__nav",
+        ".study-intro",
+        ".study-choice",
+        ".study-architecture",
+        ".study-pair"
+      ],
+      "source_files": [
+        "_layouts/solution-study.html",
+        "assets/css/solution-study.css",
+        "assets/solution-study.js",
+        "_data/labs/solution_architecture/reading.yml",
+        "_data/labs/solution_architecture/reading_paths.yml",
+        "_includes/labs/solution-save.html",
+        "assets/solution-reading.js",
+        "_includes/labs/solution-byline.html",
+        "_includes/labs/solution-choice.html",
+        "_includes/labs/solution-architecture.html",
+        "_data/labs/solution_architecture/architecture.yml",
+        "_includes/labs/solution-pair.html"
+      ],
+      "use_when": [
+        "The study has several named sections and a practical decision to revisit."
+      ],
+      "avoid_when": [
+        "The page is a directory or a short technical note."
+      ],
+      "accessibility": [
+        "Use a breadcrumb list, a labelled navigation landmark and native section links. The links work without scripts.",
+        "Native disclosures explain terms and alternatives independently. Study saves are voluntary and local to one browser."
+      ],
+      "responsive": [
+        "Use a sticky margin index from 64rem. On smaller screens the contents collapse into a disclosure."
+      ],
+      "documentation_anchor": "solution-study",
+      "examples": [
+        {
+          "route": "/labs/solution-architecture-bytes/offline-mobile-operations/",
+          "source_file": "labs/solution-architecture-bytes/offline-mobile-operations/index.md"
+        }
+      ]
+    },
+    {
+      "id": "mobile-flow",
+      "title": "Offline mobile system flow",
+      "status": "candidate",
+      "scope": "Solution Architecture Bytes",
+      "intent": "Follow a submission and its confirmation in opposite directions across the same ownership boundaries.",
+      "selectors": [
+        ".mobile-flow",
+        ".mobile-flow__path"
+      ],
+      "source_files": [
+        "_includes/labs/offline-mobile-flow.html",
+        "_data/labs/solution_architecture/offline_mobile.json",
+        "assets/css/solution-study.css"
+      ],
+      "use_when": [
+        "The return path explains why the mobile user can trust a business result."
+      ],
+      "avoid_when": [
+        "The process branches or a single ordered list already explains the handoffs."
+      ],
+      "accessibility": [
+        "Native radios choose a labelled view. The text names each handoff in reading order. Arrows and icons are decorative."
+      ],
+      "responsive": [
+        "Keep the two BTP components together and stack systems in transfer order below a 40rem figure width."
+      ],
+      "documentation_anchor": "mobile-flow",
+      "examples": [
+        {
+          "route": "/labs/solution-architecture-bytes/offline-mobile-operations/",
+          "source_file": "labs/solution-architecture-bytes/offline-mobile-operations/index.md"
+        }
+      ]
+    },
+    {
+      "id": "solution-library",
+      "title": "Enterprise proposal index",
+      "status": "candidate",
+      "scope": "Solution Architecture Bytes",
+      "intent": "Find a study by area or technology, trace a public source to a proposed design, read a pair or revisit saved cases.",
+      "selectors": [
+        ".solution-library",
+        ".solution-library__grid",
+        ".study-paths",
+        ".study-research",
+        ".study-save"
+      ],
+      "source_files": [
+        "_data/labs/solution_architecture/proposals.yml",
+        "_data/labs/solution_architecture/sizes.yml",
+        "_includes/labs/solution-sizes.html",
+        "assets/css/solution-study.css",
+        "_includes/labs/solution-library.html",
+        "_includes/labs/solution-symbol.html",
+        "assets/solution-library.js",
+        "_data/labs/solution_architecture/reading.yml",
+        "_data/labs/solution_architecture/reading_paths.yml",
+        "_includes/labs/solution-save.html",
+        "assets/solution-reading.js"
+      ],
+      "use_when": [
+        "Each article has its own pilot scope and evidence."
+      ],
+      "avoid_when": [
+        "A short technical reference list needs only links."
+      ],
+      "accessibility": [
+        "All studies and pilot sizes are links without JavaScript. Toggle buttons expose their states and a live count reports matches."
+      ],
+      "responsive": [
+        "Three columns narrow to two then one. On narrow screens the business areas become a select."
+      ],
+      "documentation_anchor": "solution-library",
+      "examples": [
+        {
+          "route": "/labs/solution-architecture-bytes/",
+          "source_file": "labs/solution-architecture-bytes/index.md"
+        }
+      ]
+    },
+    {
+      "id": "solution-proposal",
+      "title": "Pilot scope and decision",
+      "status": "candidate",
+      "scope": "Solution Architecture Bytes",
+      "intent": "Describe pilot complexity separately from rollout and optional experiments.",
+      "selectors": [
+        ".proposal",
+        ".proposal__size"
+      ],
+      "source_files": [
+        "_data/labs/solution_architecture/proposals.yml",
+        "_data/labs/solution_architecture/sizes.yml",
+        "_includes/labs/solution-sizes.html",
+        "assets/css/solution-study.css",
+        "_includes/labs/solution-proposal.html",
+        "assets/solution-study.js"
+      ],
+      "use_when": [
+        "The reader needs scope, relative size, alternatives and tests to take into a client meeting."
+      ],
+      "avoid_when": [
+        "No evidence or bounded scope exists to support a size."
+      ],
+      "accessibility": [
+        "Present pilot size, rationale and deliverables as text even without scripts."
+      ],
+      "responsive": [
+        "Stack the deliverables and size guide on narrow screens."
+      ],
+      "documentation_anchor": "solution-proposal",
+      "examples": [
+        {
+          "route": "/labs/solution-architecture-bytes/production-execution/",
+          "source_file": "labs/solution-architecture-bytes/production-execution/index.md"
+        }
+      ]
     }
   ]
 }

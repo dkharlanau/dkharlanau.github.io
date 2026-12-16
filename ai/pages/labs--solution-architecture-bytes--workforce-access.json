@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/solution-architecture-bytes/workforce-access/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/workforce-access/",
+  "title": "When a job changes, who removes the old SAP access?",
+  "description": "Trace an employee transfer across SAP SuccessFactors, Microsoft Entra ID and SAP Access Control. Design the approvals, removal evidence and recovery path.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-16",
+    "last_modified_at": "2026-12-16",
+    "evidence_review_mode": "Agent review of the public evidence and product scope. The scenario and size are illustrative. No client delivery or tenant test is claimed.",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-16",
+    "last_reviewed_at": "2026-12-16",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-16"
+  },
+  "search": {
+    "intent": "Employee transfer and SAP role removal with SuccessFactors, Microsoft Entra ID and SAP Access Control",
+    "canonical": "https://dkharlanau.github.io/labs/solution-architecture-bytes/workforce-access/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "sap-architecture-decisions",
+    "id": "https://dkharlanau.github.io/entities/#sap-architecture-decisions",
+    "name": "SAP Architecture Decisions",
+    "type": "Thing",
+    "description": "Authored decision models that connect SAP domain evidence to explicit defaults, trade-offs, exceptions, and recovery ownership.",
+    "same_as": []
+  },
+  "mentions": [
+    "sap-s4hana",
+    "sap-integration"
+  ],
+  "tags": [
+    "enterprise-architecture",
+    "integration",
+    "sap-s4hana",
+    "solution-design"
+  ],
+  "relationships": [
+    {
+      "type": "parent_context",
+      "title": "Solution Architecture Bytes — enterprise solution studies",
+      "url": "/labs/solution-architecture-bytes/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Connecting SAP payroll to Finance through a late transfer",
+      "url": "/labs/solution-architecture-bytes/payroll-to-finance/"
+    },
+    {
+      "type": "related_topic",
+      "title": "SAP invoice approval: routing, identity and four-eyes control",
+      "url": "/labs/solution-architecture-bytes/approval-routing-and-identity/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "UMass Amherst · Lead Identity and Access Management Engineer",
+      "url": "https://careers.umass.edu/jobs/lead-identity-access-management-engineer-amherst-massachusetts-united-states"
+    },
+    {
+      "title": "Microsoft · Entra ID and SuccessFactors integration reference",
+      "url": "https://learn.microsoft.com/entra/identity/app-provisioning/sap-successfactors-integration-reference"
+    },
+    {
+      "title": "SAP Access Control · Creating access requests and simulating risk",
+      "url": "https://help.sap.com/docs/SAP_GRC_ACCESS_CONTROL_FOR_SAP_HANA/089bf50e6c264e93830372ea870f0681/4e83783b3bc5086ce10000000a421bc1.html"
+    },
+    {
+      "title": "UNC Greensboro · Identity lifecycle and governance programme",
+      "url": "https://its.uncg.edu/tech-initiatives/identity-and-access-management/"
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

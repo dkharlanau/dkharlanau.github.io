@@ -7,37 +7,37 @@
   "summary": {
     "skills": 43,
     "tracks": 6,
-    "lab_pages": 364,
-    "mapped": 173,
+    "lab_pages": 396,
+    "mapped": 205,
     "excluded": 4,
     "needs_decision": 187,
-    "decision_coverage_percent": 48.6
+    "decision_coverage_percent": 52.8
   },
   "track_stats": {
     "sales": {
       "label": "Sales & O2C",
       "skills": 7,
-      "lab_routes": 15
+      "lab_routes": 20
     },
     "logistics": {
       "label": "Procurement & Logistics",
       "skills": 7,
-      "lab_routes": 32
+      "lab_routes": 39
     },
     "integration": {
       "label": "Integration & Architecture",
       "skills": 7,
-      "lab_routes": 13
+      "lab_routes": 24
     },
     "ai": {
       "label": "AI & Data",
       "skills": 8,
-      "lab_routes": 7
+      "lab_routes": 14
     },
     "delivery": {
       "label": "Delivery & Operations",
       "skills": 7,
-      "lab_routes": 5
+      "lab_routes": 7
     },
     "leadership": {
       "label": "Lead & Consulting",
@@ -78,20 +78,21 @@
           ]
         },
         {
+          "skill_id": "integration-patterns",
+          "score": 3,
+          "matched_terms": [
+            "guide",
+            "operations",
+            "practical"
+          ]
+        },
+        {
           "skill_id": "integration-recovery",
           "score": 3,
           "matched_terms": [
             "guide",
             "operations",
             "production"
-          ]
-        },
-        {
-          "skill_id": "ai-readiness",
-          "score": 2,
-          "matched_terms": [
-            "ready",
-            "reliability"
           ]
         }
       ]
@@ -219,19 +220,20 @@
       "reason": "",
       "suggested_skills": [
         {
+          "skill_id": "integration-patterns",
+          "score": 3,
+          "matched_terms": [
+            "guide",
+            "practical",
+            "search"
+          ]
+        },
+        {
           "skill_id": "ai-retrieval",
           "score": 2,
           "matched_terms": [
             "ready",
             "retrieval"
-          ]
-        },
-        {
-          "skill_id": "integration-patterns",
-          "score": 2,
-          "matched_terms": [
-            "guide",
-            "practical"
           ]
         },
         {
@@ -606,18 +608,19 @@
           ]
         },
         {
+          "skill_id": "ai-evaluation",
+          "score": 2,
+          "matched_terms": [
+            "notes",
+            "ready"
+          ]
+        },
+        {
           "skill_id": "integration-recovery",
           "score": 2,
           "matched_terms": [
             "integration",
             "transport"
-          ]
-        },
-        {
-          "skill_id": "ai-evaluation",
-          "score": 1,
-          "matched_terms": [
-            "ready"
           ]
         }
       ]
@@ -718,6 +721,15 @@
       "reason": "",
       "suggested_skills": [
         {
+          "skill_id": "ai-data-governance",
+          "score": 3,
+          "matched_terms": [
+            "document",
+            "evidence",
+            "retrieval"
+          ]
+        },
+        {
           "skill_id": "delivery-testing",
           "score": 3,
           "matched_terms": [
@@ -734,15 +746,6 @@
             "practice",
             "when"
           ]
-        },
-        {
-          "skill_id": "lead-answer",
-          "score": 3,
-          "matched_terms": [
-            "changes",
-            "evidence",
-            "when"
-          ]
         }
       ]
     },
@@ -755,6 +758,16 @@
       "skills": [],
       "reason": "",
       "suggested_skills": [
+        {
+          "skill_id": "ai-retrieval",
+          "score": 4,
+          "matched_terms": [
+            "assistant",
+            "model",
+            "ready",
+            "retrieval"
+          ]
+        },
         {
           "skill_id": "ai-evaluation",
           "score": 3,
@@ -771,15 +784,6 @@
             "evals",
             "model",
             "ready"
-          ]
-        },
-        {
-          "skill_id": "ai-retrieval",
-          "score": 3,
-          "matched_terms": [
-            "model",
-            "ready",
-            "retrieval"
           ]
         }
       ]
@@ -803,20 +807,21 @@
           ]
         },
         {
+          "skill_id": "ai-retrieval",
+          "score": 3,
+          "matched_terms": [
+            "assistant",
+            "ready",
+            "retrieval"
+          ]
+        },
+        {
           "skill_id": "integration-recovery",
           "score": 3,
           "matched_terms": [
             "idempotency",
             "operations",
             "practice"
-          ]
-        },
-        {
-          "skill_id": "ai-retrieval",
-          "score": 2,
-          "matched_terms": [
-            "ready",
-            "retrieval"
           ]
         }
       ]
@@ -2063,17 +2068,17 @@
           ]
         },
         {
-          "skill_id": "delivery-cicd",
+          "skill_id": "ai-data-governance",
           "score": 1,
           "matched_terms": [
             "review"
           ]
         },
         {
-          "skill_id": "delivery-lifecycle",
+          "skill_id": "delivery-cicd",
           "score": 1,
           "matched_terms": [
-            "assessment"
+            "review"
           ]
         }
       ]
@@ -2212,6 +2217,15 @@
       "reason": "",
       "suggested_skills": [
         {
+          "skill_id": "integration-patterns",
+          "score": 3,
+          "matched_terms": [
+            "business",
+            "integration",
+            "supplier"
+          ]
+        },
+        {
           "skill_id": "integration-recovery",
           "score": 3,
           "matched_terms": [
@@ -2227,15 +2241,6 @@
             "business",
             "controls",
             "erp"
-          ]
-        },
-        {
-          "skill_id": "sales-o2c",
-          "score": 3,
-          "matched_terms": [
-            "business",
-            "documents",
-            "transaction"
           ]
         }
       ]
@@ -2308,11 +2313,12 @@
           ]
         },
         {
-          "skill_id": "ai-data-governance",
-          "score": 2,
+          "skill_id": "integration-ownership",
+          "score": 3,
           "matched_terms": [
             "access",
-            "data"
+            "data",
+            "integration"
           ]
         }
       ]
@@ -2474,8 +2480,9 @@
       "suggested_skills": [
         {
           "skill_id": "ai-data-governance",
-          "score": 3,
+          "score": 4,
           "matched_terms": [
+            "document",
             "evidence",
             "quality",
             "safety"
@@ -2565,11 +2572,11 @@
           ]
         },
         {
-          "skill_id": "ai-evaluation",
+          "skill_id": "ai-data-governance",
           "score": 2,
           "matched_terms": [
-            "agent",
-            "evaluation"
+            "access",
+            "document"
           ]
         }
       ]
@@ -2822,12 +2829,12 @@
           ]
         },
         {
-          "skill_id": "delivery-memory",
+          "skill_id": "ai-data-governance",
           "score": 3,
           "matched_terms": [
-            "delivery",
             "evidence",
-            "one"
+            "governance",
+            "review"
           ]
         }
       ]
@@ -2851,19 +2858,20 @@
           ]
         },
         {
+          "skill_id": "logistics-master-data",
+          "score": 3,
+          "matched_terms": [
+            "controls",
+            "engineering",
+            "process"
+          ]
+        },
+        {
           "skill_id": "agent-skill-evaluation",
           "score": 2,
           "matched_terms": [
             "discovery",
             "engineering"
-          ]
-        },
-        {
-          "skill_id": "ai-readiness",
-          "score": 2,
-          "matched_terms": [
-            "controls",
-            "process"
           ]
         }
       ]
@@ -3128,11 +3136,12 @@
       "suggested_skills": [
         {
           "skill_id": "ai-agents-mcp",
-          "score": 3,
+          "score": 4,
           "matched_terms": [
             "agents",
             "architecture",
-            "governance"
+            "governance",
+            "joule"
           ]
         },
         {
@@ -4071,10 +4080,11 @@
           ]
         },
         {
-          "skill_id": "integration-deployment",
-          "score": 3,
+          "skill_id": "logistics-mdg",
+          "score": 4,
           "matched_terms": [
             "business",
+            "data",
             "decisions",
             "ownership"
           ]
@@ -4110,17 +4120,17 @@
           ]
         },
         {
+          "skill_id": "integration-recovery",
+          "score": 1,
+          "matched_terms": [
+            "automation"
+          ]
+        },
+        {
           "skill_id": "logistics-ewm",
           "score": 1,
           "matched_terms": [
             "ewm"
-          ]
-        },
-        {
-          "skill_id": "sales-o2c",
-          "score": 1,
-          "matched_terms": [
-            "index"
           ]
         }
       ]
@@ -4487,7 +4497,7 @@
       "suggested_skills": [
         {
           "skill_id": "sales-o2c",
-          "score": 8,
+          "score": 9,
           "matched_terms": [
             "business",
             "customer",
@@ -5278,17 +5288,17 @@
           ]
         },
         {
-          "skill_id": "logistics-master-data",
+          "skill_id": "integration-patterns",
           "score": 1,
           "matched_terms": [
             "product"
           ]
         },
         {
-          "skill_id": "logistics-mdg",
+          "skill_id": "logistics-master-data",
           "score": 1,
           "matched_terms": [
-            "master-data"
+            "product"
           ]
         }
       ]
@@ -5537,11 +5547,12 @@
           ]
         },
         {
-          "skill_id": "ai-agents-mcp",
-          "score": 2,
+          "skill_id": "logistics-mdg",
+          "score": 3,
           "matched_terms": [
-            "architecture",
-            "what"
+            "business",
+            "mdg",
+            "replication"
           ]
         }
       ]
@@ -5581,8 +5592,9 @@
       "suggested_skills": [
         {
           "skill_id": "logistics-mdg",
-          "score": 5,
+          "score": 6,
           "matched_terms": [
+            "business",
             "data",
             "downstream",
             "master-data",
@@ -5711,21 +5723,23 @@
           ]
         },
         {
-          "skill_id": "integration-observability",
-          "score": 3,
-          "matched_terms": [
-            "business",
-            "ownership",
-            "technical"
-          ]
-        },
-        {
           "skill_id": "integration-patterns",
-          "score": 3,
+          "score": 4,
           "matched_terms": [
             "business",
             "partner",
-            "practical"
+            "practical",
+            "supplier"
+          ]
+        },
+        {
+          "skill_id": "logistics-mdg",
+          "score": 4,
+          "matched_terms": [
+            "business",
+            "mdg",
+            "ownership",
+            "partner"
           ]
         }
       ]
@@ -5765,6 +5779,18 @@
       "reason": "",
       "suggested_skills": [
         {
+          "skill_id": "logistics-mdg",
+          "score": 6,
+          "matched_terms": [
+            "business",
+            "downstream",
+            "master-data",
+            "mdg",
+            "ownership",
+            "process"
+          ]
+        },
+        {
           "skill_id": "integration-observability",
           "score": 5,
           "matched_terms": [
@@ -5773,17 +5799,6 @@
             "process",
             "proof",
             "technical"
-          ]
-        },
-        {
-          "skill_id": "logistics-mdg",
-          "score": 5,
-          "matched_terms": [
-            "downstream",
-            "master-data",
-            "mdg",
-            "ownership",
-            "process"
           ]
         },
         {
@@ -5865,17 +5880,17 @@
           ]
         },
         {
+          "skill_id": "ai-evaluation",
+          "score": 1,
+          "matched_terms": [
+            "routing"
+          ]
+        },
+        {
           "skill_id": "integration-deployment",
           "score": 1,
           "matched_terms": [
             "decisions"
-          ]
-        },
-        {
-          "skill_id": "integration-patterns",
-          "score": 1,
-          "matched_terms": [
-            "practical"
           ]
         }
       ]
@@ -5937,11 +5952,12 @@
           ]
         },
         {
-          "skill_id": "delivery-testing",
-          "score": 3,
+          "skill_id": "logistics-mdg",
+          "score": 4,
           "matched_terms": [
             "business",
-            "failure",
+            "master-data",
+            "mdg",
             "process"
           ]
         }
@@ -6012,30 +6028,33 @@
       "suggested_skills": [
         {
           "skill_id": "integration-patterns",
-          "score": 4,
+          "score": 5,
           "matched_terms": [
             "business",
             "idoc",
             "integration",
+            "partner",
+            "supplier"
+          ]
+        },
+        {
+          "skill_id": "logistics-mdg",
+          "score": 5,
+          "matched_terms": [
+            "business",
+            "downstream",
+            "master-data",
+            "mdg",
             "partner"
           ]
         },
         {
-          "skill_id": "integration-recovery",
+          "skill_id": "integration-observability",
           "score": 3,
           "matched_terms": [
             "business",
             "integration",
-            "partner"
-          ]
-        },
-        {
-          "skill_id": "logistics-master-data",
-          "score": 3,
-          "matched_terms": [
-            "business",
-            "material",
-            "partner"
+            "proof"
           ]
         }
       ]
@@ -6051,8 +6070,9 @@
       "suggested_skills": [
         {
           "skill_id": "logistics-mdg",
-          "score": 4,
+          "score": 5,
           "matched_terms": [
+            "business",
             "downstream",
             "master-data",
             "mdg",
@@ -6152,12 +6172,13 @@
         },
         {
           "skill_id": "logistics-p2p",
-          "score": 4,
+          "score": 5,
           "matched_terms": [
             "data",
             "finance",
             "master",
-            "material"
+            "material",
+            "supplier"
           ]
         }
       ]
@@ -6221,6 +6242,18 @@
           ]
         },
         {
+          "skill_id": "logistics-mdg",
+          "score": 6,
+          "matched_terms": [
+            "business",
+            "data",
+            "mdg",
+            "ownership",
+            "partner",
+            "process"
+          ]
+        },
+        {
           "skill_id": "logistics-p2p",
           "score": 5,
           "matched_terms": [
@@ -6229,16 +6262,6 @@
             "ownership",
             "process",
             "procurement"
-          ]
-        },
-        {
-          "skill_id": "ai-readiness",
-          "score": 4,
-          "matched_terms": [
-            "boundary",
-            "business",
-            "data",
-            "process"
           ]
         }
       ]
@@ -6704,7 +6727,7 @@
           ]
         },
         {
-          "skill_id": "integration-recovery",
+          "skill_id": "integration-patterns",
           "score": 1,
           "matched_terms": [
             "operations"
@@ -6880,12 +6903,13 @@
       "suggested_skills": [
         {
           "skill_id": "logistics-p2p",
-          "score": 4,
+          "score": 5,
           "matched_terms": [
             "invoice",
             "procurement",
             "purchasing",
-            "receipt"
+            "receipt",
+            "supplier"
           ]
         },
         {
@@ -6898,11 +6922,11 @@
           ]
         },
         {
-          "skill_id": "sales-shipping",
+          "skill_id": "sales-o2c",
           "score": 2,
           "matched_terms": [
-            "order",
-            "trace"
+            "index",
+            "order"
           ]
         }
       ]
@@ -7410,6 +7434,13 @@
       "skills": [],
       "reason": "",
       "suggested_skills": [
+        {
+          "skill_id": "integration-ownership",
+          "score": 1,
+          "matched_terms": [
+            "planning"
+          ]
+        },
         {
           "skill_id": "logistics-tm",
           "score": 1,
@@ -7959,6 +7990,31 @@
       "reason": ""
     },
     {
+      "source_file": "labs/solution-architecture-bytes/archive-digitisation/index.md",
+      "route": "/labs/solution-architecture-bytes/archive-digitisation/",
+      "title": "From scanned inspection cards to an SAP equipment history",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "ai-evaluation",
+        "logistics-master-data"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/b2b-order-portal/index.md",
+      "route": "/labs/solution-architecture-bytes/b2b-order-portal/",
+      "title": "B2B order portal connected to SAP S/4HANA",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "integration-patterns",
+        "lead-decision",
+        "sales-o2c"
+      ],
+      "reason": ""
+    },
+    {
       "source_file": "labs/solution-architecture-bytes/business-requests/index.md",
       "route": "/labs/solution-architecture-bytes/business-requests/",
       "title": "Business Request Radar — enterprise architecture problems and options",
@@ -7968,6 +8024,31 @@
         "integration-cleancore",
         "integration-patterns",
         "lead-decision"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/catalogue-stream/index.md",
+      "route": "/labs/solution-architecture-bytes/catalogue-stream/",
+      "title": "Keeping marketplace search current with Kafka and OpenSearch",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "integration-patterns",
+        "integration-recovery"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/condition-monitoring/index.md",
+      "route": "/labs/solution-architecture-bytes/condition-monitoring/",
+      "title": "From a sensor alert to an SAP maintenance decision",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "integration-observability",
+        "integration-recovery",
+        "logistics-master-data"
       ],
       "reason": ""
     },
@@ -7985,6 +8066,58 @@
       "reason": ""
     },
     {
+      "source_file": "labs/solution-architecture-bytes/cutover-and-history/index.md",
+      "route": "/labs/solution-architecture-bytes/cutover-and-history/",
+      "title": "SAP S/4HANA cutover and access to legacy orders",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "delivery-release",
+        "lead-readiness",
+        "logistics-master-data"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/desktop-dispatch/index.md",
+      "route": "/labs/solution-architecture-bytes/desktop-dispatch/",
+      "title": "An attended Windows robot for a carrier portal without an API",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "delivery-ams",
+        "integration-recovery",
+        "logistics-tm"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/electronic-invoicing/index.md",
+      "route": "/labs/solution-architecture-bytes/electronic-invoicing/",
+      "title": "Electronic invoicing from SAP S/4HANA through Peppol",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "integration-observability",
+        "lead-evidence",
+        "sales-billing"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/engineering-drawings/index.md",
+      "route": "/labs/solution-architecture-bytes/engineering-drawings/",
+      "title": "Which drawing belongs on an SAP maintenance order?",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "delivery-release",
+        "integration-ownership",
+        "logistics-master-data"
+      ],
+      "reason": ""
+    },
+    {
       "source_file": "labs/solution-architecture-bytes/enterprise-document-management/index.md",
       "route": "/labs/solution-architecture-bytes/enterprise-document-management/",
       "title": "Document management for 65,000 users: architecture and sizing",
@@ -7994,6 +8127,19 @@
         "delivery-testing",
         "integration-development",
         "lead-decision"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/field-service-billing/index.md",
+      "route": "/labs/solution-architecture-bytes/field-service-billing/",
+      "title": "From field service dispatch to billing in SAP S/4HANA",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "integration-patterns",
+        "integration-recovery",
+        "sales-billing"
       ],
       "reason": ""
     },
@@ -8013,11 +8159,74 @@
     {
       "source_file": "labs/solution-architecture-bytes/index.md",
       "route": "/labs/solution-architecture-bytes/",
-      "title": "Solution Architecture Bytes — SAP S/4HANA design studies",
+      "title": "Solution Architecture Bytes — enterprise solution studies",
       "state": "excluded",
       "career_impact": "none",
       "skills": [],
       "reason": "Navigation and study method; individual architecture cases map to career skills."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/integration-support/index.md",
+      "route": "/labs/solution-architecture-bytes/integration-support/",
+      "title": "SAP integration support with a read-only AI assistant",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "ai-retrieval",
+        "ai-security",
+        "integration-observability"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/invoice-intake/index.md",
+      "route": "/labs/solution-architecture-bytes/invoice-intake/",
+      "title": "Supplier invoice intake and matching in SAP S/4HANA",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "ai-evaluation",
+        "integration-ownership",
+        "logistics-p2p"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/joule-retail-launch/index.md",
+      "route": "/labs/solution-architecture-bytes/joule-retail-launch/",
+      "title": "A Joule skill for a retail launch across SAP and a store portal",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "ai-agents-mcp",
+        "ai-evaluation",
+        "integration-ownership"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/joule-time-off/index.md",
+      "route": "/labs/solution-architecture-bytes/joule-time-off/",
+      "title": "Using Joule for leave requests in SAP SuccessFactors",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "ai-evaluation",
+        "integration-ownership"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/local-document-review/index.md",
+      "route": "/labs/solution-architecture-bytes/local-document-review/",
+      "title": "A desktop review queue for files outside Microsoft 365",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "ai-data-governance",
+        "ai-evaluation"
+      ],
+      "reason": ""
     },
     {
       "source_file": "labs/solution-architecture-bytes/market-demand/index.md",
@@ -8029,6 +8238,18 @@
         "integration-patterns",
         "lead-decision",
         "logistics-production-quality"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/meeting-actions/index.md",
+      "route": "/labs/solution-architecture-bytes/meeting-actions/",
+      "title": "Local meeting notes with whisper.cpp and Ollama",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "ai-data-governance",
+        "ai-evaluation"
       ],
       "reason": ""
     },
@@ -8059,6 +8280,32 @@
       "reason": ""
     },
     {
+      "source_file": "labs/solution-architecture-bytes/offline-mobile-operations/index.md",
+      "route": "/labs/solution-architecture-bytes/offline-mobile-operations/",
+      "title": "Offline mobile operations around SAP S/4HANA",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "integration-patterns",
+        "integration-recovery",
+        "logistics-inventory"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/partner-onboarding/index.md",
+      "route": "/labs/solution-architecture-bytes/partner-onboarding/",
+      "title": "Business partner onboarding with SAP MDG and S/4HANA",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "integration-ownership",
+        "lead-stakeholders",
+        "logistics-mdg"
+      ],
+      "reason": ""
+    },
+    {
       "source_file": "labs/solution-architecture-bytes/patterns/index.md",
       "route": "/labs/solution-architecture-bytes/patterns/",
       "title": "20 enterprise solution architecture patterns for SAP projects",
@@ -8068,6 +8315,57 @@
         "integration-patterns",
         "integration-recovery",
         "lead-decision"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/payroll-to-finance/index.md",
+      "route": "/labs/solution-architecture-bytes/payroll-to-finance/",
+      "title": "Connecting SAP payroll to Finance through a late transfer",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "delivery-testing",
+        "integration-ownership",
+        "integration-recovery"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/price-file-check/index.md",
+      "route": "/labs/solution-architecture-bytes/price-file-check/",
+      "title": "Check a sales price file on a PC before it reaches SAP",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "delivery-testing",
+        "sales-pricing"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/production-execution/index.md",
+      "route": "/labs/solution-architecture-bytes/production-execution/",
+      "title": "Shop floor execution with SAP Digital Manufacturing",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "integration-observability",
+        "integration-recovery",
+        "logistics-production-quality"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/returns-and-repair/index.md",
+      "route": "/labs/solution-architecture-bytes/returns-and-repair/",
+      "title": "Customer returns and in-house repair in SAP S/4HANA",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "lead-decision",
+        "logistics-production-quality",
+        "sales-o2c"
       ],
       "reason": ""
     },
@@ -8085,15 +8383,91 @@
       "reason": ""
     },
     {
+      "source_file": "labs/solution-architecture-bytes/service-assistant/index.md",
+      "route": "/labs/solution-architecture-bytes/service-assistant/",
+      "title": "An AI assistant for dealer questions about SAP orders",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "ai-evaluation",
+        "ai-retrieval",
+        "ai-security"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/service-handover/index.md",
+      "route": "/labs/solution-architecture-bytes/service-handover/",
+      "title": "Keeping a customer case intact across chat, email and SAP",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "integration-ownership",
+        "integration-patterns",
+        "sales-o2c"
+      ],
+      "reason": ""
+    },
+    {
       "source_file": "labs/solution-architecture-bytes/solution-navigator/index.md",
       "route": "/labs/solution-architecture-bytes/solution-navigator/",
-      "title": "SAP solution design navigator — choose an implementation approach",
+      "title": "Enterprise solution design navigator",
       "state": "mapped",
       "career_impact": "mapped",
       "skills": [
         "integration-cleancore",
         "integration-patterns",
         "lead-decision"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/stock-analytics/index.md",
+      "route": "/labs/solution-architecture-bytes/stock-analytics/",
+      "title": "Can a Power BI stock report keep up with SAP transfers?",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "integration-observability",
+        "logistics-inventory"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/subscription-access/index.md",
+      "route": "/labs/solution-architecture-bytes/subscription-access/",
+      "title": "Subscription access with Stripe Entitlements and AWS Lambda",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "integration-observability",
+        "integration-recovery"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/supplier-collaboration/index.md",
+      "route": "/labs/solution-architecture-bytes/supplier-collaboration/",
+      "title": "Supplier collaboration across a procurement network",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "integration-patterns",
+        "lead-decision",
+        "logistics-p2p"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/supply-planning/index.md",
+      "route": "/labs/solution-architecture-bytes/supply-planning/",
+      "title": "From a promotion forecast in SAP IBP to a plant plan",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "integration-ownership",
+        "lead-decision",
+        "logistics-inventory"
       ],
       "reason": ""
     },
@@ -8111,6 +8485,18 @@
       "reason": ""
     },
     {
+      "source_file": "labs/solution-architecture-bytes/ticket-routing/index.md",
+      "route": "/labs/solution-architecture-bytes/ticket-routing/",
+      "title": "Routing multilingual support tickets with SetFit and Jira",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "ai-business-value",
+        "ai-evaluation"
+      ],
+      "reason": ""
+    },
+    {
       "source_file": "labs/solution-architecture-bytes/transport-demand-integration/index.md",
       "route": "/labs/solution-architecture-bytes/transport-demand-integration/",
       "title": "Transport demand integration: SAP S/4HANA and external TMS",
@@ -8120,6 +8506,57 @@
         "integration-patterns",
         "integration-recovery",
         "logistics-tm"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/transport-network/index.md",
+      "route": "/labs/solution-architecture-bytes/transport-network/",
+      "title": "Transport network integration with SAP S/4HANA",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "integration-patterns",
+        "lead-decision",
+        "logistics-inventory",
+        "logistics-tm"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/trip-recovery/index.md",
+      "route": "/labs/solution-architecture-bytes/trip-recovery/",
+      "title": "Rebooking a disrupted trip with Temporal and Python",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "integration-ownership",
+        "integration-recovery"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/visual-inspection/index.md",
+      "route": "/labs/solution-architecture-bytes/visual-inspection/",
+      "title": "Visual inspection on an industrial PC with Anomalib and OpenVINO",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "ai-evaluation",
+        "ai-readiness"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/workforce-access/index.md",
+      "route": "/labs/solution-architecture-bytes/workforce-access/",
+      "title": "When a job changes, who removes the old SAP access?",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "delivery-testing",
+        "integration-ownership",
+        "lead-stakeholders"
       ],
       "reason": ""
     },

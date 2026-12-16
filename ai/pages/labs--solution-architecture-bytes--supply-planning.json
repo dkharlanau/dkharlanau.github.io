@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/solution-architecture-bytes/supply-planning/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/supply-planning/",
+  "title": "From a promotion forecast in SAP IBP to a plant plan",
+  "description": "Design an SAP IBP and S/4HANA planning pilot. Follow a promotion through demand review, a packing constraint and the release of planned requirements.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-16",
+    "last_modified_at": "2026-12-16",
+    "evidence_review_mode": "Agent review of the public evidence and product scope. The scenario and size are illustrative. No client delivery or tenant test is claimed.",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-16",
+    "last_reviewed_at": "2026-12-16",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-16"
+  },
+  "search": {
+    "intent": "From a promotion forecast in SAP IBP to a plant plan architecture, alternatives, risks and pilot size",
+    "canonical": "https://dkharlanau.github.io/labs/solution-architecture-bytes/supply-planning/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "sap-architecture-decisions",
+    "id": "https://dkharlanau.github.io/entities/#sap-architecture-decisions",
+    "name": "SAP Architecture Decisions",
+    "type": "Thing",
+    "description": "Authored decision models that connect SAP domain evidence to explicit defaults, trade-offs, exceptions, and recovery ownership.",
+    "same_as": []
+  },
+  "mentions": [
+    "sap-s4hana",
+    "sap-integration"
+  ],
+  "tags": [
+    "enterprise-architecture",
+    "integration",
+    "sap-s4hana",
+    "solution-design"
+  ],
+  "relationships": [
+    {
+      "type": "parent_context",
+      "title": "Solution Architecture Bytes — enterprise solution studies",
+      "url": "/labs/solution-architecture-bytes/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Can a Power BI stock report keep up with SAP transfers?",
+      "url": "/labs/solution-architecture-bytes/stock-analytics/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Supplier collaboration across a procurement network",
+      "url": "/labs/solution-architecture-bytes/supplier-collaboration/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Unilever · Integrated Planner, Cambodia and Laos",
+      "url": "https://careers.unilever.com/en/job/phnom-penh/integrated-planner/34155/103636711072"
+    },
+    {
+      "title": "SAP IBP · What-if analyses",
+      "url": "https://help.sap.com/docs/SAP_INTEGRATED_BUSINESS_PLANNING/252c83bbf8184915a56d4cdd0917ef06/aa7171c1f43b4060aeaf57183c648282.html"
+    },
+    {
+      "title": "SAP IBP 2611 · Integration with S/4HANA Cloud Public Edition",
+      "url": "https://help.sap.com/docs/SAP_INTEGRATED_BUSINESS_PLANNING/da797ae2bf6246d58abd417f24915d55/1a7b8b7f4cec41b080abe5ab219ded15.html?locale=en-US&state=PRODUCTION&version=2611"
+    },
+    {
+      "title": "NHS Blood and Transplant · Supply chain planning market engagement",
+      "url": "https://www.find-tender.service.gov.uk/Notice/076276-2025"
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

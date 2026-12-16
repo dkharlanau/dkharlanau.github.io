@@ -1,0 +1,6 @@
+---
+layout: null
+permalink: /labs/solution-architecture-bytes/offline-mobile-operations/flow.json
+sitemap: false
+---
+{{ site.data.labs.solution_architecture.offline_mobile | jsonify }}

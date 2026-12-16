@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/solution-architecture-bytes/engineering-drawings/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/engineering-drawings/",
+  "title": "Which drawing belongs on an SAP maintenance order?",
+  "description": "Design a controlled engineering repository around SAP S/4HANA Document Management. Trace equipment links, drawing revisions and work already in progress.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-16",
+    "last_modified_at": "2026-12-16",
+    "evidence_review_mode": "Agent review of the public evidence and product scope. The scenario and size are illustrative. No client delivery or tenant test is claimed.",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-16",
+    "last_reviewed_at": "2026-12-16",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-16"
+  },
+  "search": {
+    "intent": "Engineering document control with SAP S/4HANA maintenance orders and drawing revision history",
+    "canonical": "https://dkharlanau.github.io/labs/solution-architecture-bytes/engineering-drawings/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "sap-architecture-decisions",
+    "id": "https://dkharlanau.github.io/entities/#sap-architecture-decisions",
+    "name": "SAP Architecture Decisions",
+    "type": "Thing",
+    "description": "Authored decision models that connect SAP domain evidence to explicit defaults, trade-offs, exceptions, and recovery ownership.",
+    "same_as": []
+  },
+  "mentions": [
+    "sap-s4hana",
+    "sap-integration"
+  ],
+  "tags": [
+    "enterprise-architecture",
+    "integration",
+    "sap-s4hana",
+    "solution-design"
+  ],
+  "relationships": [
+    {
+      "type": "parent_context",
+      "title": "Solution Architecture Bytes — enterprise solution studies",
+      "url": "/labs/solution-architecture-bytes/"
+    },
+    {
+      "type": "related_topic",
+      "title": "From a sensor alert to an SAP maintenance decision",
+      "url": "/labs/solution-architecture-bytes/condition-monitoring/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Document management for 65,000 users: architecture and sizing",
+      "url": "/labs/solution-architecture-bytes/enterprise-document-management/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cadent · Statutory Technical Asset Repository tender",
+      "url": "https://www.find-tender.service.gov.uk/Notice/018626-2026"
+    },
+    {
+      "title": "SAP S/4HANA Document Management · Status and history",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/1317b7d3a93c4763a041b49532666fd7/212a1f53cd069354e10000000a4450e5.html"
+    },
+    {
+      "title": "SAP S/4HANA Document Management · Object links and new versions",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/1317b7d3a93c4763a041b49532666fd7/5b34dd52fd04bf66e10000000a441470.html"
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

@@ -69,6 +69,8 @@ skills:
     interview_signal: You can connect customer demand, sales documents, logistics execution, billing, and accounting impact.
     capabilities: [know, diagnose, design, lead]
     sources:
+      - {kind: lab, label: "Returns and repair depot", href: /labs/solution-architecture-bytes/returns-and-repair/}
+      - {kind: lab, label: "B2B order portal", href: /labs/solution-architecture-bytes/b2b-order-portal/}
       - {kind: lab, label: Sales Processes, href: /labs/enterprise-context/sales-processes/}
       - {kind: lab, label: SAP Organizational Structure, href: /labs/enterprise-context/organizational-structure/}
       - {kind: lab, label: Sales Fiori App Index, href: /labs/enterprise-context/sales-fiori-apps/}
@@ -84,6 +86,7 @@ skills:
     interview_signal: You can explain condition technique without turning the answer into a configuration dump.
     capabilities: [know, diagnose, design]
     sources:
+      - {kind: lab, label: "Offline price file checker", href: /labs/solution-architecture-bytes/price-file-check/}
       - {kind: lab, label: Pricing, href: /labs/enterprise-context/pricing/}
       - {kind: lab, label: Condition Contract Management, href: /labs/enterprise-context/condition-contract-management/}
   - id: sales-atp
@@ -112,6 +115,8 @@ skills:
     interview_signal: You can diagnose why billing did not happen even when logistics execution succeeded.
     capabilities: [know, diagnose, design]
     sources:
+      - {kind: lab, label: "Electronic invoicing", href: /labs/solution-architecture-bytes/electronic-invoicing/}
+      - {kind: lab, label: "Field service to billing", href: /labs/solution-architecture-bytes/field-service-billing/}
       - {kind: lab, label: Billing, href: /labs/enterprise-context/billing/}
   - id: sales-credit
     track: sales
@@ -141,6 +146,7 @@ skills:
     interview_signal: You can show where purchasing decisions depend on master data, inventory, finance, and suppliers.
     capabilities: [know, diagnose, design, lead]
     sources:
+      - {kind: lab, label: "Supplier invoice intake", href: /labs/solution-architecture-bytes/invoice-intake/}
       - {kind: lab, label: Procurement, href: /labs/enterprise-context/procurement/}
       - {kind: lab, label: MRP 2 Procurement Controls, href: /labs/enterprise-context/procurement/mrp2-procurement-controls/}
       - {kind: lab, label: Material Valuation, href: /labs/enterprise-context/procurement/material-valuation/}
@@ -159,6 +165,7 @@ skills:
     interview_signal: You can investigate why stock exists but cannot be used by the business process.
     capabilities: [know, diagnose, design]
     sources:
+      - {kind: lab, label: "Transport network integration", href: /labs/solution-architecture-bytes/transport-network/}
       - {kind: lab, label: Inventory Management, href: /labs/enterprise-context/inventory-management/}
       - {kind: lab, label: Material Valuation, href: /labs/enterprise-context/procurement/material-valuation/}
       - {kind: lab, label: Kanban Statuses and Signals, href: /labs/enterprise-context/kanban/statuses-signals/}
@@ -171,6 +178,9 @@ skills:
     interview_signal: You connect material settings and governance choices to concrete process behaviour.
     capabilities: [know, diagnose, design]
     sources:
+      - {kind: lab, label: "Local archive digitisation", href: /labs/solution-architecture-bytes/archive-digitisation/}
+      - {kind: lab, label: "Condition-based maintenance", href: /labs/solution-architecture-bytes/condition-monitoring/}
+      - {kind: lab, label: "Engineering drawing control", href: /labs/solution-architecture-bytes/engineering-drawings/}
       - {kind: lab, label: ERP Diagnostic Practice, href: /labs/erp-diagnostic-practice/}
       - {kind: lab, label: Material Behaviour, href: /labs/enterprise-context/material-behavior/}
       - {kind: lab, label: Master Data, href: /labs/enterprise-context/master-data/}
@@ -206,6 +216,7 @@ skills:
     interview_signal: You know enough outside MM and SD to find the real owner of a blocked process.
     capabilities: [know, diagnose]
     sources:
+      - {kind: lab, label: "Shop floor execution", href: /labs/solution-architecture-bytes/production-execution/}
       - {kind: lab, label: Production, href: /labs/enterprise-context/production/}
       - {kind: lab, label: "From Sensor to Enterprise", href: /labs/industrial-ai/}
       - {kind: lab, label: "Which order owns the last part?", href: /labs/industrial-ai/order-handover/}
@@ -223,6 +234,7 @@ skills:
     interview_signal: You can discuss data quality as an operating model, not just a master-data tool.
     capabilities: [know, diagnose, design, lead]
     sources:
+      - {kind: lab, label: "Business partner onboarding", href: /labs/solution-architecture-bytes/partner-onboarding/}
       - {kind: lab, label: MDG, href: /labs/enterprise-context/mdg/}
       - {kind: lab, label: Data Governance, href: /labs/enterprise-context/data-governance/}
 
@@ -234,6 +246,10 @@ skills:
     interview_signal: You can explain why a pattern fits the process instead of choosing a technology by habit.
     capabilities: [know, design, lead]
     sources:
+      - {kind: lab, label: "Search after a product withdrawal", href: /labs/solution-architecture-bytes/catalogue-stream/}
+      - {kind: lab, label: "Contact centre handover", href: /labs/solution-architecture-bytes/service-handover/}
+      - {kind: lab, label: "Offline mobile operations", href: /labs/solution-architecture-bytes/offline-mobile-operations/}
+      - {kind: lab, label: "Supplier collaboration", href: /labs/solution-architecture-bytes/supplier-collaboration/}
       - {kind: lab, label: Integrations, href: /labs/enterprise-context/integrations/}
       - {kind: lab, label: Kafka Practical Lab, href: /labs/enterprise-context/integrations/kafka/}
       - {kind: lab, label: RabbitMQ Practical Lab, href: /labs/enterprise-context/integrations/rabbitmq/}
@@ -247,6 +263,9 @@ skills:
     interview_signal: You can design for failure instead of treating transport success as business success.
     capabilities: [diagnose, design, lead]
     sources:
+      - {kind: lab, label: "Rebooking a disrupted trip", href: /labs/solution-architecture-bytes/trip-recovery/}
+      - {kind: lab, label: "Subscription access after cancellation", href: /labs/solution-architecture-bytes/subscription-access/}
+      - {kind: lab, label: "Dispatch desk automation", href: /labs/solution-architecture-bytes/desktop-dispatch/}
       - {kind: lab, label: ERP Diagnostic Practice, href: /labs/erp-diagnostic-practice/}
       - {kind: lab, label: Kafka Replay and Idempotency, href: /labs/enterprise-context/integrations/kafka/}
       - {kind: lab, label: "Who owns the production truth?", href: /labs/industrial-ai/production-truth/}
@@ -291,6 +310,8 @@ skills:
     interview_signal: You connect monitoring evidence to process outcome, SLA, recovery, and ownership.
     capabilities: [diagnose, design, lead]
     sources:
+      - {kind: lab, label: "Network stock dashboard", href: /labs/solution-architecture-bytes/stock-analytics/}
+      - {kind: lab, label: "Integration support desk", href: /labs/solution-architecture-bytes/integration-support/}
       - {kind: lab, label: End-to-End Analytics, href: /labs/enterprise-context/end-to-end-analytics/}
       - {kind: lab, label: Kafka Consumer Lag and Business Proof, href: /labs/enterprise-context/integrations/kafka/}
       - {kind: lab, label: RabbitMQ Queue Monitoring, href: /labs/enterprise-context/integrations/rabbitmq/}
@@ -302,6 +323,8 @@ skills:
     interview_signal: You can stop the common situation where every component is green but nobody owns the failure.
     capabilities: [design, lead]
     sources:
+      - {kind: lab, label: "Employee access transfers", href: /labs/solution-architecture-bytes/workforce-access/}
+      - {kind: lab, label: "Demand and supply planning", href: /labs/solution-architecture-bytes/supply-planning/}
       - {kind: lab, label: Logistics Capabilities, href: /labs/enterprise-context/logistics-capabilities/}
       - {kind: lab, label: Broker Decision and Ownership, href: /labs/enterprise-context/integrations/event-brokers/}
       - {kind: assessment, label: Architecture Board, href: /labs/assessment/board/}
@@ -333,6 +356,7 @@ skills:
     interview_signal: You can diagnose a wrong answer without blaming the model first.
     capabilities: [know, diagnose, design]
     sources:
+      - {kind: lab, label: "Dealer support assistant", href: /labs/solution-architecture-bytes/service-assistant/}
       - {kind: lab, label: Prompt and Context, href: /labs/ai-ready/engineering/prompt-context/}
       - {kind: lab, label: AI Ready, href: /labs/ai-ready/}
   - id: ai-agents-mcp
@@ -343,6 +367,7 @@ skills:
     interview_signal: You explain what MCP enables and what governance problems it does not solve.
     capabilities: [know, design, lead]
     sources:
+      - {kind: lab, label: "Joule for store launches", href: /labs/solution-architecture-bytes/joule-retail-launch/}
       - {kind: lab, label: Agent Architecture, href: /labs/ai-ready/agent-architecture/}
       - {kind: machine, label: Machine Layer, href: /machine/}
       - {kind: lab, label: AI Ready, href: /labs/ai-ready/}
@@ -354,6 +379,10 @@ skills:
     interview_signal: You can define task-level metrics, failure classes, test sets, and release criteria.
     capabilities: [diagnose, design, lead]
     sources:
+      - {kind: lab, label: "Visual inspection at the edge", href: /labs/solution-architecture-bytes/visual-inspection/}
+      - {kind: lab, label: "Multilingual ticket routing", href: /labs/solution-architecture-bytes/ticket-routing/}
+      - {kind: lab, label: "Meeting notes on a laptop", href: /labs/solution-architecture-bytes/meeting-actions/}
+      - {kind: lab, label: "Leave requests with Joule", href: /labs/solution-architecture-bytes/joule-time-off/}
       - {kind: lab, label: Agent Architecture, href: /labs/ai-ready/agent-architecture/}
       - {kind: lab, label: Prompt and Context, href: /labs/ai-ready/engineering/prompt-context/}
       - {kind: lab, label: Evals and Reliability, href: /labs/ai-ready/evals-reliability/}
@@ -386,6 +415,7 @@ skills:
     interview_signal: You connect AI quality to lineage, access, freshness, master data, and evidence.
     capabilities: [know, diagnose, design, lead]
     sources:
+      - {kind: lab, label: "Local document review", href: /labs/solution-architecture-bytes/local-document-review/}
       - {kind: lab, label: Data Governance, href: /labs/enterprise-context/data-governance/}
 
   - id: delivery-lifecycle
@@ -405,6 +435,7 @@ skills:
     interview_signal: You can design risk-based testing with business outcomes and failure paths.
     capabilities: [diagnose, design, lead]
     sources:
+      - {kind: lab, label: "Payroll to Finance", href: /labs/solution-architecture-bytes/payroll-to-finance/}
       - {kind: lab, label: When a button lies, href: /labs/industrial-ai/local-lab/}
       - {kind: lab, label: ERP Diagnostic Practice, href: /labs/erp-diagnostic-practice/}
       - {kind: assessment, label: Evidence Coverage, href: /labs/assessment/evidence-coverage/}
@@ -425,6 +456,7 @@ skills:
     interview_signal: You can discuss release risk, dependencies, cutover, rollback, and communication.
     capabilities: [design, lead]
     sources:
+      - {kind: lab, label: "Cutover and legacy history", href: /labs/solution-architecture-bytes/cutover-and-history/}
       - {kind: assessment, label: Core Boundaries, href: /labs/assessment/core-boundaries/}
   - id: delivery-ams
     track: delivery

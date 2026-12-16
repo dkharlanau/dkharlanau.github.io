@@ -35,7 +35,7 @@ semantic_links:
     title: "Selective BP replication: send only the customer block change"
     url: "/labs/solution-architecture-bytes/selective-bp-replication/"
   - type: "parent_context"
-    title: "Solution Architecture Bytes — SAP S/4HANA design studies"
+    title: "Solution Architecture Bytes — enterprise solution studies"
     url: "/labs/solution-architecture-bytes/"
   - type: "same_domain"
     title: "Experience platforms in an SAP landscape"
@@ -198,19 +198,19 @@ This extension needs a mapping step outside the flat-file example. Write the [re
 The first project should answer whether we can produce trustworthy evidence for one object family across repeated runs. Start with an approved extract and the existing loading mechanism. Expand only after the controls and operating owner are clear.
 
 {% capture pilot_plan %}
-| Work package | Deliverable and acceptance proof | Illustrative effort |
-|---|---|---|
-| Scope and business contract | Object, organization, lifecycle, identity, mandatory criteria and named owners approved | 2–3 person-days |
-| Extract and mapping proof | Reproducible selection, stable keys, documented cutoff and mappings; inspect excluded rows | 2–4 person-days |
-| Comparison and exceptions | Versioned controls; missing, unexpected, duplicate and wrong-value cases reach the right owner | 3–5 person-days |
-| Recovery and access | Interrupted run is visible; rerun is traceable; comparison cannot perform unauthorized correction | 2–4 person-days |
-| Business acceptance rehearsal | Corrected data works in representative processes; evidence and unresolved gaps reviewed | 2–4 person-days |
+| Work package | Deliverable and acceptance proof |
+|---|---|
+| Scope and business contract | Object, organization, lifecycle, identity, mandatory criteria and named owners approved |
+| Extract and mapping proof | Reproducible selection, stable keys, documented cutoff and mappings; inspect excluded rows |
+| Comparison and exceptions | Versioned controls; missing, unexpected, duplicate and wrong-value cases reach the right owner |
+| Recovery and access | Interrupted run is visible; rerun is traceable; comparison cannot perform unauthorized correction |
+| Business acceptance rehearsal | Corrected data works in representative processes; evidence and unresolved gaps reviewed |
 {% endcapture %}
 <div class="table-scroll study-table" tabindex="0" role="region" aria-label="Illustrative reconciliation pilot work packages">
 {{ pilot_plan | markdownify | replace: '<table>', '<table class="study-table__table">' }}
 </div>
 
-The total is **11–20 person-days under those assumptions**, not measured delivery effort. It excludes a full migration, new platform procurement, inaccessible source systems, history conversion and major cleansing. Estimate those separately after discovery. Calendar time also depends on access and business review availability.
+I would size this as **M** for one approved extract and one comparison against the existing load. A coordinated cutover across active systems would be **XL**. Keep platform procurement, conversion of history and major cleansing outside this pilot.
 
 Measure the time to produce and explain a repeatable evidence package, the age of unresolved exceptions, and the number of unexplained critical differences. A high percentage of matching rows is useful context, but cannot waive an agreed mandatory criterion.
 

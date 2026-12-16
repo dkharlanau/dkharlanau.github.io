@@ -1,0 +1,410 @@
+offline-mobile-operations:
+  terms:
+    MDK: SAP Mobile Development Kit. Here it runs the scanning app and keeps assigned work available on the device.
+    BTP: SAP Business Technology Platform. In this design it hosts the services between the scanner and S/4HANA.
+    CAP: SAP Cloud Application Programming Model. I use it to build the service that remembers which scan led to which receipt.
+    Material document: The SAP record of the goods movement. Its number and year let the supervisor find the posted receipt.
+  prompt: The scanner still says “pending”. What would you ask the operator to do?
+  choices:
+    - label: Scan the pallet again
+      note: A fresh scan could create a new submission for the same 36 cartons. I would allow a recount if the physical quantity is disputed, with a supervisor linking the correction to the first count.
+    - label: Look up the original submission
+      note: I would start with S17. If it points to a material document, refresh the device. If the outcome remains unclear, keep the pallet on hold and ask the supervisor to reconcile it.
+b2b-order-portal:
+  terms:
+    Sold-to account: The customer placing the order. The account determines which contract the seller should check.
+    Ship-to location: The site receiving the goods. A buyer may have access to only some of the customer’s sites.
+    Order simulation: A preview of how SAP would calculate a proposed order. The seller still has to accept an order.
+  prompt: The new total is €510. What should the buyer see next?
+  choices:
+    - label: Ask for a fresh approval
+      note: That is my choice when approval covered €480. Keep the approved version and let the buyer compare the two prices before committing another €30.
+    - label: Honour the original €480
+      note: I would take this route if the seller guaranteed quote Q8 through checkout. The team must be able to show the guarantee and apply its terms when it creates the order.
+supplier-collaboration:
+  terms:
+    EDI: Electronic data interchange. The two companies exchange structured documents through an agreed message format.
+    PO revision: A particular version of a purchase order. The number tells Purchasing which request the supplier answered.
+    Shipment notice: The supplier’s account of what it shipped. Receiving still has to check the delivery.
+  prompt: The plant now wants 80 bearings. Can the planner use the earlier promise of 60 plus 40?
+  choices:
+    - label: Keep 60 and reduce the second delivery to 20
+      note: The arithmetic works. The supplier might already have packed both loads. I would allow this only under an agreed split rule that the supplier can also see.
+    - label: Ask the buyer to resolve the revision
+      note: I would show the old split beside the request for 80. The buyer can ask for a revised commitment while the planner keeps the Friday shortage visible.
+transport-network:
+  terms:
+    LSP: Logistics service provider. Here the provider books capacity and confirms changes to the shipper.
+    SAP TM: SAP Transportation Management. In this example the shipper uses it to consolidate deliveries and plan the movement.
+    Milestone: A dated transport event such as a pickup. The time it happened can differ from when the message reached SAP.
+  prompt: A pickup message arrives after the delivery message. Would you reopen the shipment?
+  choices:
+    - label: Keep the delivery and check the event time
+      note: I would compare the booking revision, stop and actual event time. An earlier pickup can fill a gap in the history without changing the current delivery state.
+    - label: Reopen the movement for the planner
+      note: A new movement under a revised booking may deserve that review. I would ask the planner to confirm the reference first. Arrival order alone gives too little evidence.
+returns-and-repair:
+  terms:
+    Serial number: The identity of one physical pump. Two pumps of the same model can have different owners and outcomes.
+    Disposition: The inspector’s decision about what happens to the unit next, such as return to stock or repair assessment.
+    Repair quote: The price and terms offered to the customer before the depot begins chargeable work.
+  prompt: The crate matches the return, but the serial plate disagrees with the intake label. Can Finance release the credit?
+  choices:
+    - label: Use the original crate reference
+      note: C14 tells me which shipment arrived. It contains two units with different financial outcomes. A credit tied only to C14 could follow the pump that leaves after a repair.
+    - label: Hold the unit for a second check
+      note: I would keep the first scan and ask a second person to match the physical plate, inspection and customer record. The corrected link gives Finance a reason to release the right credit.
+field-service-billing:
+  terms:
+    FSM: SAP Field Service Management. Dispatch uses it to assign the visit and collect what the technician did.
+    Actuals: The time and materials reported for a visit. The customer’s contract determines which of them are chargeable.
+    Billing release: The decision to pass approved service items into billing.
+  prompt: A second 75-minute entry arrives for V2. Is the customer now paying for 195 minutes?
+  choices:
+    - label: Match the visit, line and revision
+      note: I would expect 120 minutes for both visits if the line is a repeat. A changed revision deserves review because it may correct the original time.
+    - label: Add another 75 minutes
+      note: That could be right for a second technician with a distinct approved effort line. I would first ask dispatch who attended. Two messages alone cannot establish a second person’s time.
+production-execution:
+  terms:
+    MES: Manufacturing execution system. It records work as it happens on the line and sends production results to ERP.
+    Yield: The good pieces produced. The six rejected pieces in this shift are recorded separately as scrap.
+    Backflush: Automatic posting of component consumption when production is confirmed. A duplicate confirmation can affect the component balance.
+  prompt: The line has 94 good pieces and SAP shows 80. Should the operator post 14 more?
+  choices:
+    - label: Send a correcting quantity of 14
+      note: I would do that only after confirming the original posting failed and the component movements were reconciled. Otherwise the pending message could still add another 14.
+    - label: Match the operation to its posting first
+      note: I would find the last confirmed run, compare yield and scrap, then check component consumption. The handover can show 94 counted and 80 confirmed while the difference is investigated.
+partner-onboarding:
+  terms:
+    BP: Business partner. One legal entity can have several relationships with the company, including customer and supplier.
+    MDG: SAP Master Data Governance. Here a steward reviews the request and routes it for approval.
+    Company code: The accounting unit for which Finance needs the relevant partner data.
+  prompt: The hub approved BP 72, but Purchasing cannot order. Would you open a new request?
+  choices:
+    - label: Trace the approved extension into company B
+      note: I would start with R16 and inspect the target mapping. If the role is missing at the receiver, repair that distribution step while preserving the steward’s decision.
+    - label: Create a local supplier to meet the deadline
+      note: A local record could give the same entity two payment identities. I would use an emergency route only with a named owner, a link to BP 72 and a plan to remove the temporary exception.
+electronic-invoicing:
+  terms:
+    DRC: SAP Document and Reporting Compliance. Here it handles electronic documents connected to SAP billing.
+    Peppol: The network used for structured document exchange in this example. The recipient identifier tells the sender where to route the invoice.
+    Access point: The provider connecting a participant to the network. Its response tells us which transmission step it handled.
+  prompt: The provider logged attempt A1. The buyer sees no invoice. Would you send A2 now?
+  choices:
+    - label: Send another copy to avoid delay
+      note: I would only resend after a confirmed rejection and an agreed correction. If the first copy was delivered, a second valid invoice could enter the buyer’s queue.
+    - label: Identify exactly what A1 acknowledged
+      note: I would match the provider response to the invoice, participant and attempt. If it proves only submission, ask for delivery evidence before deciding whether a retry makes sense.
+invoice-intake:
+  terms:
+    AP: Accounts payable. This team reviews supplier invoices and follows up on differences before payment.
+    PO: Purchase order. It records the quantities and terms the buyer agreed with the supplier.
+    Payment block: A control preventing payment while a discrepancy is unresolved.
+  prompt: Both files agree on 50 cases. Which check would you make first?
+  choices:
+    - label: Link both copies to one obligation
+      note: I would preserve both originals under one review item, then ask Receiving about the five missing cases. That separates the duplicate risk from the quantity dispute.
+    - label: Compare the extracted fields again
+      note: A second extraction helps if the amounts differ. Here both files already agree. Even a perfect reading of 50 cannot prove that the warehouse received all 50.
+cutover-and-history:
+  terms:
+    Cutover: The controlled switch from the old operating system to the new one, including the point when users stop changing the source.
+    Staging: A temporary area for preparing data and checking mappings before the target load.
+    Reconciliation: Matching individual records and totals between source and target to explain every difference.
+  prompt: Both test loads have the same value and order count. Can the release lead sign off?
+  choices:
+    - label: Approve the matching totals
+      note: The checks tell me that value and volume balance. They can still hide a cancelled order replaced by another order of equal value. A warehouse could ship to the wrong buyer on Monday.
+    - label: Reconcile the changed order keys
+      note: I would trace the cancellation and replacement separately, then ask Sales to find the remaining open quantities and a closed order through the new customer reference.
+integration-support:
+  terms:
+    SAP Cloud ALM: The monitoring service in this example. Its events start the investigation.
+    ITSM: IT service management. The service desk records responsibility, evidence and decisions in an incident ticket.
+    Grounded retrieval: Supplying an assistant with relevant, permitted source passages so the analyst can inspect the basis for its answer.
+  prompt: The assistant finds an old guide that says “retry”. One order still has no confirmed outcome. What can the analyst do?
+  choices:
+    - label: Escalate with the original order reference
+      note: I would preserve the evidence, look for the SAP document and ask the application owner to resolve the uncertain outcome. The old guide should also go back to its owner for review.
+    - label: Follow the guide and retry the order
+      note: I would need a current procedure that applies to this failure and evidence that a repeat cannot duplicate the order. Finding a familiar phrase in an old ticket gives me neither.
+supply-planning:
+  terms:
+    IBP: SAP Integrated Business Planning for Supply Chain. The planners compare demand, supply and alternatives
+      here.
+    PIR: A planned independent requirement records expected demand for a material and date.
+    MRP: Material requirements planning calculates what to procure or produce from demand, supply and planning
+      rules.
+    Forecast consumption: A sales order can reduce the remaining forecast requirement according to the chosen
+      strategy.
+  prompt: The planner can send only one quantity for this material and week. Which one would you release?
+  choices:
+  - label: Send the demand of 1,500
+    note: I would choose this for a forecast input to MRP. Keep the 300 visible and prevent automatic release
+      of an infeasible proposal.
+  - label: Send the feasible 1,200
+    note: This would suit an interface carrying an approved production schedule. I would preserve the original
+      forecast and ask who can promise the missing quantity.
+workforce-access:
+  terms:
+    JML: Joiner, mover and leaver processes. A mover keeps a working identity while responsibilities change.
+    IGA: Identity governance and administration covers requests, approvals, provisioning and review.
+    Entra ID: The directory in this example. Department membership is one input into the access process.
+    Segregation of duties: A rule that prevents an individual from controlling conflicting steps of a transaction.
+  prompt: The new manager needs the employee today. The old role removal is still unconfirmed. What would
+    you offer?
+  choices:
+  - label: Hold the conflicting grant
+    note: I would route today’s invoices to an approved deputy. Support can then verify the old role without
+      creating an overlap.
+  - label: Offer limited read access
+    note: If there is a separately approved inquiry role, test its actual scope and expiry. The employee can
+      learn the queue while the deputy processes invoices.
+service-handover:
+  terms:
+    CCaaS: Contact centre as a service. The platform routes calls and digital conversations to advisers.
+    Interaction: One call, email or chat. Several can belong to a single complaint.
+    Case: The record of the promise to investigate or resolve a particular issue.
+    Replication: A copy of selected SAP data in the service workspace. Check when it was last updated.
+  prompt: A matching order number appears in the email queue while the buyer is on the phone. Would you combine
+    the records?
+  choices:
+  - label: Attach it to C41 after verification
+    note: I would check the sender’s account, delivery, line and complaint. Preserve the email as another
+      interaction so a later dispute can be reconstructed.
+  - label: Open a linked case
+    note: I would choose this when the email describes damage as well as the shortage. Each claim gets an
+      owner. The adviser can still see why the two belong together.
+service-assistant:
+  terms:
+    CAP: SAP Cloud Application Programming Model. Here it provides the server-side checks and read-only calls.
+    RAG: Retrieval-augmented generation. The model drafts from passages the application has already selected.
+    Grounding: Each factual statement in a reply can be traced to a permitted record or passage.
+    Abstention: The assistant leaves a question open because a required fact is missing.
+  prompt: The May text is missing from the search index. The June article is available. What answer can the
+    desk give?
+  choices:
+  - label: Retrieve the signed revision directly
+    note: I would use the approved archive if the adviser has access and the revision matches the order. Record
+      the search gap for the content owner.
+  - label: Explain the current general policy
+    note: This can help with a future purchase. For order 810 I would explicitly leave eligibility open and
+      transfer the case with the missing revision identified.
+engineering-drawings:
+  terms:
+    DMS: Document Management System. SAP holds the document record and its links in this design.
+    Document info record: The SAP record identifying a document, part and version and their associated metadata.
+    Applicability: The equipment variants and dates for which Engineering has authorised a revision.
+    Functional location: A position in a plant that can remain the same while the installed machine changes.
+  prompt: Revision D is released. Should the system replace C on every open order?
+  choices:
+  - label: Flag the affected orders for review
+    note: I would begin here. Identify the installed variant and ask Engineering to decide. Retain the issue
+      record even if a replacement is required.
+  - label: Withdraw every open copy
+    note: This makes sense when Engineering explicitly withdraws C for all equipment. Use a controlled recall
+      with acknowledgement and a record of who is still waiting for a replacement.
+payroll-to-finance:
+  terms:
+    Cost centre: The organisational unit that carries an expense in this example.
+    Retroactive accounting: Payroll recalculates an earlier period after a relevant input changes.
+    Posting run: The payroll process that evaluates results and prepares accounting documents.
+    Posting period: The accounting period that can receive the journal. It may differ from the period being
+      corrected.
+  prompt: The ledger agrees with the payroll total. The department split is still wrong. What can the controller
+    sign?
+  choices:
+  - label: Accept the total and flag the allocation
+    note: I would record a narrow control result. Payroll agrees in aggregate. The departmental exception
+      remains open with a named owner and correction date.
+  - label: Hold the full reconciliation
+    note: I would do this when the close checklist requires correct departmental figures before sign-off.
+      Identify the affected accounts and escalate to the controller.
+stock-analytics:
+  terms:
+    Fabric: Microsoft’s data platform. Here it collects SAP and partner data for a shared report.
+    Cutoff: The latest instant through which every required source can account for its movements.
+    Direct Lake: A Power BI storage mode that reads Delta tables in OneLake.
+    Framing: The step that establishes which version of each table the model can read.
+  prompt: The receipt has arrived. The dispatch extract is 90 minutes late. What do you show?
+  choices:
+  - label: Keep the previous network balance
+    note: My default for the planning meeting. Show the actual cutoff and mark the delayed feed. The last
+      complete figure can be useful if people know its age.
+  - label: Show the receipt immediately
+    note: Receiving can use a live event panel with the source and time attached. Keep that observation separate
+      from the reconciled network total.
+condition-monitoring:
+  terms:
+    Historian: The system that stores time-stamped measurements from the plant.
+    APM: SAP Asset Performance Management. Here an engineer reviews a selected indicator and related alerts.
+    Event time: When the reading was taken. Arrival time tells us when the integration received it.
+    Notification: An SAP record of a maintenance need. A planner still decides what work to authorise.
+  prompt: The station now shows E22. Where would you send the 08:55 readings?
+  choices:
+  - label: Associate them with E17
+    note: I would do this if the clocks agree and the installation history has one valid match. Preserve the
+      old station reference for the investigation.
+  - label: Hold them against the station
+    note: If the swap time is approximate or the sensor measures a shared environment, keep the observation
+      at P4 until the reliability engineer can resolve its meaning.
+joule-retail-launch:
+  terms:
+    Joule skill: A defined task exposed through Joule. Here it asks one service for a readiness report.
+    CAP: SAP Cloud Application Programming Model. In this example the custom service enforces the business
+      rule.
+    BTP: SAP Business Technology Platform hosts the proposed service.
+    Cutoff: The latest time by which the team needs current evidence for the launch.
+  prompt: Store 09 signed off last week. Its current feed is missing. Should Joule count it as ready?
+  choices:
+  - label: Show the last sign-off as context
+    note: I would show the timestamp and leave 09 unknown. A buyer can follow up without treating yesterday’s
+      evidence as current.
+  - label: Carry forward a valid sign-off
+    note: I would allow this if the signed record explicitly covers J7 through Friday and remains verifiable.
+      Change the service rule for every channel, including Fiori.
+joule-time-off:
+  terms:
+    Employee Central: The employee and time records used by the service centre.
+    Time Off: The SuccessFactors process for absences and balances.
+    Intent: The action the employee wants, such as asking about a date or submitting leave.
+  prompt: The chat closed just after the employee submitted Friday. What should happen on reopening?
+  choices:
+  - label: Check the request list
+    note: I would look up the date, absence type and recorded state first. If a request exists, show it and
+      its status.
+  - label: Offer a fresh form
+    note: I would offer that only after the owner confirms that no request was recorded. If the result is
+      unknown, keep the question open with HR.
+price-file-check:
+  terms:
+    CSV: A comma-separated text file. This example requires the six named columns in the displayed order.
+    Validity period: The first and last dates a price applies. Both dates count here.
+    Condition record: A pricing record used by SAP. The demo represents only a small subset of the fields
+      that can affect pricing.
+  prompt: The new price is signed for 30 June. How would you remove the overlap?
+  choices:
+  - label: End the old price on 29 June
+    note: I would choose this if the agreement supersedes the old price on the 30th. Confirm any effect on
+      existing quotes before publishing.
+  - label: Move the new start to 1 July
+    note: That fixes the file while changing the agreement. I would require a corrected commercial instruction
+      first. A passing check cannot authorise the change.
+desktop-dispatch:
+  terms:
+    RPA: Robotic process automation uses an application interface to perform defined steps.
+    Attended mode: The operator starts and supervises the automation in a desktop session.
+    Selector: A description of the control to find on the screen. Finding a control does not validate its
+      business meaning.
+  prompt: The carrier finds booking B7 but its printer queue is empty. Which action would you allow?
+  choices:
+  - label: Reprint B7
+    note: I would check the service and parcels against D81 and reuse the existing booking. A missing print
+      job does not justify another consignment.
+  - label: Cancel and replace
+    note: If the carrier confirms an incorrect service, record cancellation first. Only then should an authorised
+      clerk make a replacement and retain both references.
+local-document-review:
+  terms:
+    Purview: The Microsoft platform used for the initial organisational search in the source example.
+    Manifest: The list of submitted items, origins and processing outcomes for one review.
+    Presidio: An open-source toolkit that can flag potential personal information in text.
+    Digest: A content fingerprint used here to find exact copies for verification.
+  prompt: Two exports contain identical text. Can the reviewer discard the second reference?
+  choices:
+  - label: Review the shared content once
+    note: I would reuse the text assessment when the review rules agree. Keep the source references and verify
+      the context of each occurrence.
+  - label: Review the occurrences separately
+    note: I would do this if the source context, permissions or case scope differ. The digest establishes
+      a match on content alone.
+archive-digitisation:
+  terms:
+    OCR: Optical character recognition converts the image of text into candidate characters.
+    Deskewing: Rotating a tilted scan so the text lines run horizontally.
+    Bounding box: Coordinates of a recognised word on the processed page.
+    SQLite: A database stored in a local file. Here it holds the review queue and page references.
+  prompt: The printed number has two valid readings. The current location matches E170. Would you attach the
+    card?
+  choices:
+  - label: Hold the link and index the text
+    note: I would preserve the card and ask for installation history. Today’s location may describe a replacement
+      that arrived after the inspection.
+  - label: Accept E170 with a second identifier
+    note: I would accept it if an independently verified serial number and the historical installation match
+      the card. Record both facts so another reviewer can reproduce the decision.
+catalogue-stream:
+  terms:
+    Outbox: A row committed with the business edit for later publication.
+    External version: A source revision sent with an index write so the search engine can reject stale data.
+  prompt: The new index returns the right count but P42 is visible. Switch traffic?
+  choices:
+  - label: Switch on the count
+    note: A different missing item can hide the extra listing. Compare identifiers, revisions and visibility
+      before switching.
+  - label: Keep the existing index
+    note: Find the replay gap and check P42 against the catalogue. Keep checkout validation active on both
+      paths.
+meeting-actions:
+  terms:
+    Segment ID: A reference to an interval in this recording. It lets the chair hear the words behind an action.
+    Structured output: A constrained response shape. The contents still need to be checked against the audio.
+  prompt: The model fills in Arun’s name but nobody accepted the task. What should the export show?
+  choices:
+  - label: Publish the owner
+    note: A named colleague can be the subject of a suggestion. The field looks complete while the decision
+      is still open.
+  - label: Keep an open question
+    note: Link both segments. The chair can ask Arun and confirm the action separately without discarding
+      Maya’s review.
+subscription-access:
+  terms:
+    Entitlement: A purchased feature available to a customer. A user still needs permission inside the workspace.
+    Conditional write: An update accepted only when the stored revision still matches what the worker read.
+  prompt: An older worker has a valid feature list and a failed write. Should it retry that same list?
+  choices:
+  - label: Force the update
+    note: It would replace the newer decision with an older observation. A valid response can go stale in
+      memory.
+  - label: Read both states again
+    note: Start with the current revision and fetch the complete feature set again. Check the direct export
+      request as well as the button.
+ticket-routing:
+  terms:
+    Abstention: A deliberate choice to leave assignment to a dispatcher.
+    Label leakage: Information from a later decision accidentally appears in the training or test input.
+  prompt: A new model routes more messages but doubles wrong assignments in one language. Expand it?
+  choices:
+  - label: Use the combined average
+    note: The largest queue can mask the extra transfers. The affected team needs its own figures and example
+      errors.
+  - label: Hold that language for review
+    note: Keep the current path for that group and compare its labels, training coverage and thresholds before
+      another trial.
+trip-recovery:
+  terms:
+    Compensation: A separate business action that offsets an earlier booking under the partner’s terms.
+    Activity key: A stable reference for one intended operation that the supplier can recognise after a retry.
+  prompt: The airline lookup is still inconclusive at 17:50. What happens next?
+  choices:
+  - label: Cancel everything
+    note: One booking may be valid and the original ticket may still be valuable. A blanket reversal assumes
+      rights the desk may lack.
+  - label: Escalate before the cutoff
+    note: Show H8, the uncertain flight and the existing itinerary together. Record what the operator chooses
+      and verify the partner receipts.
+visual-inspection:
+  terms:
+    Anomaly score: A measure of how unusual an image looks to the fitted model. It is not a defect probability.
+    Observation mode: The new detector records suggestions while the existing inspection process remains in
+      charge.
+  prompt: The new lamp doubles the review queue. Raise the threshold immediately?
+  choices:
+  - label: Raise the threshold
+    note: The queue could shrink while more missing labels pass. Recheck known defects under both lamps first.
+  - label: Test the optics and the model separately
+    note: Replay the same cartons under both conditions. Check the crop and exposure before changing a versioned
+      threshold.

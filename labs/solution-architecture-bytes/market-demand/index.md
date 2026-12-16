@@ -9,48 +9,88 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-12
-last_reviewed: 2026-12-11
-review_method: "Agent review of original public procurement pages, RFP and dated vendor or partner project reports; no independent performance verification."
-search_intent: "Current enterprise SAP architecture project demand real RFP requirements and implementation examples"
+last_modified_at: 2026-12-16
+last_reviewed: 2026-12-16
+review_method: "Agent review of the December research links. The earlier nine records retain their 11 December review and reported outcomes remain unverified."
+search_intent: "Enterprise integration, AI and SAP architecture demand, RFP requirements and project examples"
 career_impact: mapped
 career_skills: [lead-decision, integration-patterns, logistics-production-quality]
-tags: [enterprise-architecture, sap-s4hana, solution-design, integration]
+tags: [enterprise-architecture, sap-s4hana, solution-design, integration, business-ai]
 hide_global_cta: true
 structured_data:
   type: TechArticle
 # ai-discovery-managed:start
-primary_topic: "sap-s4hana"
+primary_topic: "solution-architecture"
 ai_sidecar: "/ai/pages/labs--solution-architecture-bytes--market-demand.json"
 entity_mentions:
+  - "sap-s4hana"
   - "sap-integration"
+  - "business-ai"
 semantic_links:
   - type: "same_domain"
-    title: "SAP solution design navigator — choose an implementation approach"
+    title: "Enterprise solution design navigator"
     url: "/labs/solution-architecture-bytes/solution-navigator/"
   - type: "parent_context"
-    title: "Solution Architecture Bytes — SAP S/4HANA design studies"
+    title: "Solution Architecture Bytes — enterprise solution studies"
     url: "/labs/solution-architecture-bytes/"
-  - type: "same_domain"
-    title: "Business Request Radar — enterprise architecture problems and options"
-    url: "/labs/solution-architecture-bytes/business-requests/"
   - type: "parent_context"
     title: "SAP and AI learning labs"
     url: "/labs/"
-  - type: "same_domain"
-    title: "Document management for 65,000 users: architecture and sizing"
-    url: "/labs/solution-architecture-bytes/enterprise-document-management/"
-  - type: "same_domain"
-    title: "From a goods movement to an FI posting"
-    url: "/labs/enterprise-context/finance-logistics/"
+  - type: "related_topic"
+    title: "Business Request Radar — enterprise architecture problems and options"
+    url: "/labs/solution-architecture-bytes/business-requests/"
+  - type: "related_topic"
+    title: "From a supplier PDF to an ERP transaction"
+    url: "/labs/business-ai/document-to-erp-ai/"
+  - type: "related_topic"
+    title: "Controlling access to ERP tools for AI agents"
+    url: "/labs/business-ai/erp-agent-gateway/"
 # ai-discovery-managed:end
 ---
 # Enterprise architecture market demand — public RFPs and real projects
 {: #market-demand-what-companies-are-trying-to-solve}
 
-I want this library to follow actual enterprise work, not just technology announcements. A tender can tell me what a buyer requires. A customer story can show that someone chose an implementation route. A community question can reveal a gap, but not necessarily a funded project.
+A hiring brief tells me which decisions someone is expected to make. A tender tells me what an organisation wants to buy. A report can describe what happened after deployment. I keep those claims separate when choosing a case.
 
-The nine signals below were reviewed on 11 December 2026. They are a small selected sample, not a statistically representative market survey. I distinguish the source's claims from my proposed architectures. Project reports by vendors and partners are not independent audits.
+## Where integration and AI merit a pilot
+{: #integration-and-ai}
+
+I use a published example to find a question I can test with a different team. Before recommending a purchase, I would ask for a sample from that team’s own process.
+
+| Public starting point | Proposed study | What I would ask the team to bring |
+|---|---|---|
+| Amplitude’s search synchronisation account | [Product withdrawal and replay](/labs/solution-architecture-bytes/catalogue-stream/) | The same item in the catalogue, search and checkout after a withdrawal |
+| Stripe’s entitlements announcement | [Subscription access](/labs/solution-architecture-bytes/subscription-access/) | A cancellation and the last successful use of the feature |
+| Temporal’s travel example | [Rebooking after a timeout](/labs/solution-architecture-bytes/trip-recovery/) | The partner’s actual cancellation terms and status lookup |
+| UK government trial of Minute | [Local meeting notes](/labs/solution-architecture-bytes/meeting-actions/) | A scripted reversal and the minutes a chair would approve |
+| AWS support demonstration | [Multilingual dispatch](/labs/solution-architecture-bytes/ticket-routing/) | A redacted case that passed through three teams |
+| MVTec’s inspection challenge | [Factory inspection](/labs/solution-architecture-bytes/visual-inspection/) | The same packaging under two lighting conditions |
+
+Each study links to its source. The [research view](/labs/solution-architecture-bytes/#market-signals) separates what the source reported from the question I would take to a workshop.
+
+## When I would choose Joule, desktop automation or a local tool
+{: #joule-and-desktop}
+
+I would start by finding the person who can make the decision and the last place a mistake can be undone. These six studies draw on one retailer reported twice by SAP, public-sector accounts and technical documentation. The retail launch, carrier and workshop files are my examples.
+
+| The business problem | First design to test | What changes my choice |
+|---|---|---|
+| Employee needs an HR transaction | [Joule with SuccessFactors](/labs/solution-architecture-bytes/joule-time-off/) | Use a form if people cannot tell an enquiry from a submission. |
+| A buyer needs facts from several systems | [Custom Joule skill and CAP](/labs/solution-architecture-bytes/joule-retail-launch/) | A report may win if the question is always the same. |
+| An analyst wants to catch a bad file before upload | [A local browser tool](/labs/solution-architecture-bytes/price-file-check/) | A check against live records needs a governed integration. |
+| A partner offers only a portal | [Attended Windows automation](/labs/solution-architecture-bytes/desktop-dispatch/) | Prefer a supported import or API when available. |
+| Old paper cards need a searchable index | [Local OCR and a review queue](/labs/solution-architecture-bytes/archive-digitisation/) | Missing equipment history makes an automatic link unreliable. |
+| A search may have missed files on a laptop | [Controlled local document review](/labs/solution-architecture-bytes/local-document-review/) | Reuse existing search if it covers the approved scope. |
+
+## Four more questions from the 16 December 2026 review
+{: #december-review}
+
+The [dated research list](/labs/solution-architecture-bytes/?view=research#market-signals) links each observation to its original source. These are selected examples, drawn from employer publications, UK procurement and a government disclosure. Two roles at the same company count as one employer. I would need a broader sample to rank technology demand.
+
+- **Can a planner act on the figures?** Compare the [forecast released to SAP](/labs/solution-architecture-bytes/supply-planning/) with a [stock report assembled at different times](/labs/solution-architecture-bytes/stock-analytics/). Ask for a promotion calendar and the late partner files before choosing the refresh target.
+- **What follows a customer across channels?** Start with a [dropped conversation](/labs/solution-architecture-bytes/service-handover/), then test a [dealer assistant](/labs/solution-architecture-bytes/service-assistant/) against the policy the customer accepted. The cheapest useful result may be a better adviser screen.
+- **Which date makes a transfer effective?** [Employee access](/labs/solution-architecture-bytes/workforce-access/) and [payroll posting](/labs/solution-architecture-bytes/payroll-to-finance/) use the same HR event differently. Ask both teams to reverse a late change.
+- **What belonged to the machine at the time?** Match a [delayed reading](/labs/solution-architecture-bytes/condition-monitoring/) and a [released drawing](/labs/solution-architecture-bytes/engineering-drawings/) to one equipment history. A correct current record may still give the wrong historical answer.
 
 ## What can a buyer’s requirement prove?
 
@@ -58,7 +98,7 @@ Read [MD-008](#md-008) twice. On the first pass, copy the requirement for a repe
 
 My proposed test is to run the same historical batch twice, then correct one source row and run it again. Reconcile the unchanged population and the single correction separately. That is how I would turn the request into an [acceptance test](/labs/solution-architecture-bytes/migration-reconciliation/). It is my interpretation, with no claim about the buyer’s implementation.
 
-## What to cover first
+## Earlier evidence reviewed on 11 December 2026
 
 | Signal | Evidence | Architecture need |
 |---|---|---|

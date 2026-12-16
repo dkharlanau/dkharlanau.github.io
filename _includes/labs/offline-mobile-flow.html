@@ -1,0 +1,68 @@
+{% assign flow = site.data.labs.solution_architecture.offline_mobile %}
+<figure class="mobile-flow" data-vwb-kind="{{ flow.kind }}" aria-labelledby="flow-title">
+  <figcaption>
+    <span id="flow-title">{{ flow.title | escape }}</span>
+    <fieldset>
+      <legend class="visually-hidden">Choose a direction for the receipt diagram</legend>
+      <div class="mobile-flow__switch">
+        {% for view in flow.views %}
+        <label>
+          <input type="radio" name="receipt-direction" value="{{ view.id }}" {% if forloop.first %}checked{% endif %}>
+          <span>{{ view.title | escape }}</span>
+        </label>
+        {% endfor %}
+      </div>
+    </fieldset>
+  </figcaption>
+  {% for view in flow.views %}
+    {% assign nodes = flow.nodes %}
+    {% assign lanes = flow.groups %}
+    {% if view.direction == 'left' %}
+      {% assign nodes = nodes | reverse %}
+      {% assign lanes = lanes | reverse %}
+    {% endif %}
+    {% assign next_index = 0 %}
+    {% capture transfers %}{% endcapture %}
+    <div class="mobile-flow__view mobile-flow__view--{{ view.id }}" data-direction="{{ view.direction }}">
+      <div class="mobile-flow__path">
+        {% for lane in lanes %}
+        <div class="mobile-flow__lane" data-lane="{{ lane.id }}">
+          <strong>{{ lane.label | escape }}</strong>
+          {% assign members = nodes | where: 'group', lane.id %}
+          {% for node in members %}
+          <div class="mobile-flow__node" data-node="{{ node.id }}">
+            <svg width="36" height="36" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              {% case node.id %}
+              {% when 'mdk' %}
+                <rect x="7" y="2" width="18" height="28" rx="3"/><path d="M13 5h6M15 27h2M11 12v8m3-8v8m4-8v8m3-8v8M5 16h22"/>
+              {% when 'sync' %}
+                <path d="M8 23a6 6 0 0 1-1-12 9 9 0 0 1 17.5 1A5.6 5.6 0 0 1 25 23M12 27V15m-4 4 4-4 4 4m4-3v12m-4-4 4 4 4-4"/>
+              {% when 'cap' %}
+                <path d="m16 2 13 7-13 7L3 9zM3 16l13 7 13-7M3 23l13 7 13-7"/>
+              {% when 'sap' %}
+                <ellipse cx="16" cy="7" rx="11" ry="4.5"/><path d="M5 7v18c0 6 22 6 22 0V7M5 16c0 6 22 6 22 0"/>
+              {% endcase %}
+            </svg>
+            <b>{{ node.label | escape }}</b>
+            <span>{% if view.direction == 'left' %}{{ node.description | escape }}{% else %}{{ node.subtitle | escape }}{% endif %}</span>
+            {% assign next_index = next_index | plus: 1 %}
+            {% assign next_node = nodes[next_index] %}
+            {% if next_node %}
+              {% assign edge = flow.edges | where: 'from', node.id | where: 'to', next_node.id | first %}
+              <svg class="mobile-flow__arrow" viewBox="0 0 36 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 6h34m-6-5 6 5-6 5"/></svg>
+              {% capture transfers %}{{ transfers }}<li><strong>{{ node.label | escape }} → {{ next_node.label | escape }}</strong> {{ edge.label | escape }}. {{ edge.note | escape }}</li>{% endcapture %}
+            {% endif %}
+          </div>
+          {% endfor %}
+        </div>
+        {% endfor %}
+      </div>
+      <p>{{ view.description | escape }}</p>
+      <details>
+        <summary>What crosses each boundary?</summary>
+        <ol>{{ transfers }}</ol>
+        <p>Explore the <a href="{{ page.url | append: 'flow.json' | relative_url }}">diagram data (JSON)</a> and the <a href="https://github.com/dkharlanau/visual-workbench">Visual Workbench model</a>.</p>
+      </details>
+    </div>
+  {% endfor %}
+</figure>

@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/solution-architecture-bytes/subscription-access/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/subscription-access/",
+  "title": "Subscription access with Stripe Entitlements and AWS Lambda",
+  "description": "Design a subscription access service that handles late Stripe events, duplicate deliveries and partial failures without reopening a cancelled feature.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-16",
+    "last_modified_at": "2026-12-16",
+    "evidence_review_mode": "Agent review of public sources and the proposed design. The scenario and pilot size are illustrative. No implementation or measured result is claimed.",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-16",
+    "last_reviewed_at": "2026-12-16",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-16"
+  },
+  "search": {
+    "intent": "Subscription access with Stripe Entitlements and AWS Lambda architecture, alternatives, failure tests and pilot size",
+    "canonical": "https://dkharlanau.github.io/labs/solution-architecture-bytes/subscription-access/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "solution-architecture",
+    "id": "https://dkharlanau.github.io/entities/#solution-architecture",
+    "name": "Solution Architecture",
+    "type": "Thing",
+    "description": "Design decisions for enterprise applications, integration, data and AI across cloud and local systems.",
+    "same_as": []
+  },
+  "mentions": [],
+  "tags": [
+    "distributed-systems",
+    "enterprise-architecture",
+    "event-driven",
+    "solution-design"
+  ],
+  "relationships": [
+    {
+      "type": "parent_context",
+      "title": "Solution Architecture Bytes — enterprise solution studies",
+      "url": "/labs/solution-architecture-bytes/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Keeping marketplace search current with Kafka and OpenSearch",
+      "url": "/labs/solution-architecture-bytes/catalogue-stream/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Rebooking a disrupted trip with Temporal and Python",
+      "url": "/labs/solution-architecture-bytes/trip-recovery/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Stripe Sessions · Feature entitlements",
+      "url": "https://stripe.com/blog/biggest-updates-sessions-2024"
+    },
+    {
+      "title": "Stripe · Webhook delivery",
+      "url": "https://docs.stripe.com/webhooks"
+    },
+    {
+      "title": "Stripe · Active entitlements",
+      "url": "https://docs.stripe.com/billing/entitlements"
+    },
+    {
+      "title": "AWS · Lambda with Amazon SQS",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html"
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

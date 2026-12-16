@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/solution-architecture-bytes/#knowledge",
   "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/",
-  "title": "Solution Architecture Bytes — SAP S/4HANA design studies",
-  "description": "Study SAP S/4HANA credit limits, offline receipts, migration and integration. Compare options and test the failure that changes the design.",
+  "title": "Solution Architecture Bytes — enterprise solution studies",
+  "description": "Explore enterprise integration and AI through Kafka, Temporal, local models, computer vision and SAP. Compare design diagrams, pilot sizes and failure tests.",
   "language": "en",
   "author": {
     "id": "https://dkharlanau.github.io/#dkharlanau",
@@ -13,35 +13,38 @@
   "publication": {
     "status": "reviewed",
     "verified": true,
-    "last_reviewed": "2026-12-11",
-    "last_modified_at": "2026-12-12",
+    "last_reviewed": "2026-12-16",
+    "last_modified_at": "2026-12-16",
     "evidence_review_mode": null,
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-12",
-    "last_reviewed_at": "2026-12-11",
+    "content_updated_at": "2026-12-16",
+    "last_reviewed_at": "2026-12-16",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-12"
+    "significant_lastmod": "2026-12-16"
   },
   "search": {
-    "intent": "SAP S/4HANA solution architecture case studies and practical implementation examples",
+    "intent": "Enterprise solution architecture studies for integration, applied AI, local applications, cloud services and SAP",
     "canonical": "https://dkharlanau.github.io/labs/solution-architecture-bytes/",
     "robots": "index,follow"
   },
   "primary_entity": {
-    "key": "sap-s4hana",
-    "id": "https://dkharlanau.github.io/entities/#sap-s4hana",
-    "name": "SAP S/4HANA",
-    "type": "SoftwareApplication",
-    "description": "Enterprise ERP platform used as the primary SAP application context in this knowledge base.",
-    "same_as": [
-      "https://www.sap.com/products/erp/s4hana.html"
-    ]
+    "key": "solution-architecture",
+    "id": "https://dkharlanau.github.io/entities/#solution-architecture",
+    "name": "Solution Architecture",
+    "type": "Thing",
+    "description": "Design decisions for enterprise applications, integration, data and AI across cloud and local systems.",
+    "same_as": []
   },
   "mentions": [
+    "ai-architecture",
+    "business-ai",
+    "sap-s4hana",
     "sap-integration"
   ],
   "tags": [
+    "ai",
+    "business-ai",
     "clean-core",
     "integration",
     "sap-btp",
@@ -49,6 +52,16 @@
     "solution-architecture"
   ],
   "relationships": [
+    {
+      "type": "deep_dive",
+      "title": "Enterprise architecture market demand — public RFPs and real projects",
+      "url": "/labs/solution-architecture-bytes/market-demand/"
+    },
+    {
+      "type": "deep_dive",
+      "title": "Enterprise solution design navigator",
+      "url": "/labs/solution-architecture-bytes/solution-navigator/"
+    },
     {
       "type": "deep_dive",
       "title": "20 enterprise solution architecture patterns for SAP projects",
@@ -66,18 +79,8 @@
     },
     {
       "type": "deep_dive",
-      "title": "Enterprise architecture market demand — public RFPs and real projects",
-      "url": "/labs/solution-architecture-bytes/market-demand/"
-    },
-    {
-      "type": "deep_dive",
       "title": "Offline warehouse goods receipt with SAP S/4HANA: MDK, CAP or RAP?",
       "url": "/labs/solution-architecture-bytes/offline-goods-receipt/"
-    },
-    {
-      "type": "deep_dive",
-      "title": "SAP solution design navigator — choose an implementation approach",
-      "url": "/labs/solution-architecture-bytes/solution-navigator/"
     }
   ],
   "sources": [],
