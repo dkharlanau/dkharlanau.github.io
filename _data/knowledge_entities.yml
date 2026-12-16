@@ -230,6 +230,11 @@ entities:
     name: Enterprise Business AI
     type: Thing
     description: Enterprise AI patterns, technologies, controls and evidence across business processes.
+  physical-product-engineering:
+    id: /entities/#physical-product-engineering
+    name: Physical Product Engineering
+    type: Thing
+    description: Practical design, embedded electronics, sensing, tangible interfaces, mechanical prototyping and local AI for useful physical devices.
   ai-architecture:
     id: /entities/#ai-architecture
     name: Practical AI Architecture

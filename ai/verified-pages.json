@@ -1,11 +1,11 @@
 {
   "schema": "dkharlanau.site.verified_pages",
   "schema_version": "2.0",
-  "generated_at": "2026-12-13T00:00:00Z",
+  "generated_at": "2026-12-16T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 466,
+  "count": 467,
   "collections": [
     "_blog",
     "_glossary",
@@ -10875,6 +10875,25 @@
       ]
     },
     {
+      "url": "https://dkharlanau.github.io/labs/from-electronics-to-product/",
+      "title": "From Electronics to Product",
+      "description": "A practical design lab for building useful physical devices with Arduino, ESP32, sensors, kinetic interfaces, 3D-printed enclosures and local AI.",
+      "type": "labs",
+      "section": "from-electronics-to-product",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "electronics",
+        "embedded-systems",
+        "industrial-design",
+        "edge-ai",
+        "product-engineering"
+      ]
+    },
+    {
       "url": "https://dkharlanau.github.io/labs/",
       "title": "SAP and AI learning labs",
       "description": "Explore practical SAP and AI labs on logistics, master data, integration and AI engineering. Open a worked diagnosis, a technical guide or a lesson.",
@@ -10883,7 +10902,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-10-01",
-      "last_modified_at": "2026-12-11",
+      "last_modified_at": "2026-12-16",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "sap",

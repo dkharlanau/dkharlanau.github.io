@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/from-electronics-to-product/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/from-electronics-to-product/",
+  "title": "From Electronics to Product",
+  "description": "A practical design lab for building useful physical devices with Arduino, ESP32, sensors, kinetic interfaces, 3D-printed enclosures and local AI.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-16",
+    "last_modified_at": "2026-12-16",
+    "evidence_review_mode": "Agent editorial review of the proposed learning programme, public technical references and evidence boundaries. No hardware construction, model accuracy or user outcomes are claimed.",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-16",
+    "last_reviewed_at": "2026-12-16",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-16"
+  },
+  "search": {
+    "intent": "How to turn an Arduino or ESP32 electronics prototype into a useful physical product",
+    "canonical": "https://dkharlanau.github.io/labs/from-electronics-to-product/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "physical-product-engineering",
+    "id": "https://dkharlanau.github.io/entities/#physical-product-engineering",
+    "name": "Physical Product Engineering",
+    "type": "Thing",
+    "description": "Practical design, embedded electronics, sensing, tangible interfaces, mechanical prototyping and local AI for useful physical devices.",
+    "same_as": []
+  },
+  "mentions": [],
+  "tags": [
+    "edge-ai",
+    "electronics",
+    "embedded-systems",
+    "industrial-design",
+    "product-engineering"
+  ],
+  "relationships": [
+    {
+      "type": "related_topic",
+      "title": "SAP and AI learning labs",
+      "url": "/labs/"
+    },
+    {
+      "type": "related_topic",
+      "title": "From Sensor to Enterprise — SAP, ESP32 and the Shop Floor",
+      "url": "/labs/industrial-ai/"
+    },
+    {
+      "type": "related_topic",
+      "title": "AI Ready — Evals and Reliability",
+      "url": "/labs/ai-ready/evals-reliability/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Google AI Edge — Pose Landmarker",
+      "url": "https://developers.google.com/edge/mediapipe/solutions/vision/pose_landmarker"
+    },
+    {
+      "title": "Espressif — Arduino ESP32 GPIO API",
+      "url": "https://docs.espressif.com/projects/arduino-esp32/en/latest/api/gpio.html"
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

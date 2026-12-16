@@ -1,16 +1,16 @@
 {
   "schema": "dkharlanau.markdown_clusters",
   "schema_version": "1.0",
-  "generated_at": "2026-12-13T00:00:00Z",
+  "generated_at": "2026-12-16T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/ai/markdown-clusters.json",
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1081,
-    "indexable_pages": 680,
-    "reviewed_retrieval_pages": 466,
+    "markdown_pages": 1082,
+    "indexable_pages": 681,
+    "reviewed_retrieval_pages": 467,
     "routing_pages": 7,
-    "ready_pages": 673,
+    "ready_pages": 674,
     "needs_metadata": 1,
     "needs_depth": 6,
     "deferred_pages": 401
@@ -268,10 +268,10 @@
     {
       "id": "sap-integration",
       "label": "SAP integration and interoperability",
-      "page_count": 261,
-      "indexable_count": 161,
-      "retrieval_count": 143,
-      "ready_count": 157,
+      "page_count": 262,
+      "indexable_count": 162,
+      "retrieval_count": 144,
+      "ready_count": 158,
       "urls": [
         "https://dkharlanau.github.io/blog/build-a-sap-aif-fiori-mass-validation-workbench/",
         "https://dkharlanau.github.io/blog/centralized-or-federated-sap-integration-architecture-how-to-divide/",
@@ -453,6 +453,7 @@
         "https://dkharlanau.github.io/labs/enterprise-context/procurement/tax-code-determination/",
         "https://dkharlanau.github.io/labs/enterprise-context/release-readiness/",
         "https://dkharlanau.github.io/labs/enterprise-context/testing/",
+        "https://dkharlanau.github.io/labs/from-electronics-to-product/",
         "https://dkharlanau.github.io/labs/incident-diagnostics/",
         "https://dkharlanau.github.io/labs/",
         "https://dkharlanau.github.io/labs/industrial-ai/event-replay/",
@@ -40110,6 +40111,57 @@
       }
     },
     {
+      "source_file": "labs/from-electronics-to-product/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/",
+      "title": "From Electronics to Product",
+      "description": "A practical design lab for building useful physical devices with Arduino, ESP32, sensors, kinetic interfaces, 3D-printed enclosures and local AI.",
+      "content_type": "labs",
+      "section": "from-electronics-to-product",
+      "clusters": [
+        "sap-integration"
+      ],
+      "primary_cluster": "sap-integration",
+      "tags": [
+        "electronics",
+        "embedded-systems",
+        "industrial-design",
+        "edge-ai",
+        "product-engineering"
+      ],
+      "related_urls": [
+        "/labs/",
+        "/labs/industrial-ai/",
+        "/labs/ai-ready/evals-reliability/"
+      ],
+      "permalink": "/labs/from-electronics-to-product/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 8027,
+        "heading_count": 6,
+        "headings": [
+          "The first project: Bloom",
+          "Prototype before the enclosure",
+          "Design is part of the interface",
+          "Learning path",
+          "A first design exercise",
+          "Evidence and next steps"
+        ],
+        "internal_link_count": 5,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
       "source_file": "labs/incident-diagnostics/index.md",
       "canonical_url": "https://dkharlanau.github.io/labs/incident-diagnostics/",
       "title": "SAP Incident Diagnostics — Evidence to Incident Brief and RCA",
@@ -40191,14 +40243,14 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 4039,
+        "body_characters": 4199,
         "heading_count": 3,
         "headings": [
           "Lab workspaces",
           "SAP process areas",
           "Related frameworks"
         ],
-        "internal_link_count": 27,
+        "internal_link_count": 28,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
