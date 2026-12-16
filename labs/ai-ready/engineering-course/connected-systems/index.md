@@ -47,7 +47,9 @@ semantic_links:
 # Does the receiving desk need an agent?
 {: #phase-2--connected-systems}
 
-At 08:42 receiving finds a document. The supervisor asks, “Can our agent get the last tray moving?” The problem with “get it moving” is that it combines three questions. What happened to the scan? Which rule applies? Who can act?
+{% include labs/ai-ready/engineering-edition.html %}
+
+At 08:42 receiving finds a document. The supervisor asks, “Can our agent get the last tray moving?” I’d like to see the document first. Our problem in chapter 1 was a missing fact. Now we have to decide whether the document answers our question. Which tray does the document cover? What does the current procedure say? Who can take the next step?
 
 <nav aria-label="In this chapter">
   <div class="course-topics">
@@ -94,6 +96,37 @@ Suppose the model has room for just one passage. This constraint forces a choice
 
 The lab matches words. A **vector** is an ordered list of numbers. A text **embedding** represents a piece of text as numbers so a search engine can compare meaning, for example “quarantine” and “on hold”. Similarity alone cannot establish which policy is current. Filter by access, site and version first. See [how RAG works](https://aws.amazon.com/what-is/retrieval-augmented-generation/) and [data and retrieval](/labs/ai-ready/data-rag/).
 
+### Why I want to see the third search result
+{: #hybrid}
+
+The part of a search demo I most want to see is usually missing from the screen. Show me what you discarded. Did we just throw away the name of the person who can release T6?
+
+Suppose the operator types “T6 stuck after booking”. [BM25](https://learn.microsoft.com/en-us/azure/search/index-ranking-similarity) is a way to rank passages by matching words, taking account of how common they are and how long the text is. An exact code like T6 is useful here. **Dense retrieval** compares embeddings and might connect “stuck” with “on hold”. **Hybrid search** combines the two lists. The two searches can make different mistakes.
+
+There is also a useful change we can make *before* search. Take a sentence such as “Ask Quality.” Add the document title, plant and subject before indexing it. **Contextual retrieval** gives a short passage enough surrounding information to be found. Keep the original clause for the answer and verify the metadata separately.
+
+**Here is the experiment.** Assume access and version checks have already run. D2 covers missing receipts. Q2a and Q2b cover a held tray. A lookup confirms R62 and a hold. We now want the current procedure.
+
+- The word search returns D2, Q2a.
+- The meaning search returns Q2b, D2, Q2a.
+- The model can take two passages. How many candidates should we give the second ranking step?
+
+~~~bash
+python3 shift.py search --depth 2
+python3 shift.py search --depth 3
+~~~
+
+<details class="study-review">
+  <summary>Work through the ranking by hand</summary>
+  <p><strong>Reciprocal rank fusion (RRF)</strong> adds a small score for each list a passage appears in. Here we add 60 to the position and take the reciprocal, written <code>1 / (60 + rank)</code>. D2 earns <code>1/61 + 1/62</code>, Q2a earns <code>1/62 + 1/63</code> and Q2b earns just <code>1/61</code>. The missing-receipt procedure wins. It ranks well in both lists.</p>
+  <p><strong>Reranking</strong> takes another look at the candidates. With only two candidates, Q2b is gone. At depth three, our rule can move both Q2 clauses to the front. The final context is still two passages long. We changed what the ranking step could see.</p>
+  <p>The two lists are fixtures. The merger and the rule that prioritizes the known policy ID run locally. A learned reranker can instead score a question and a passage together. The <a href="../rerank_probe.py">separate cross-encoder experiment</a> illustrates that option. It needs model files and additional packages.</p>
+</details>
+
+We already have the policy ID. Fetch both approved clauses by ID first. I’d keep hybrid search for questions like “What else can prevent us using received stock?” where the procedure itself is in doubt.
+
+Read the [contextual retrieval experiment](https://www.anthropic.com/engineering/contextual-retrieval), [Microsoft’s hybrid ranking example](https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking) and [our vector search guide](/labs/ai-ready/engineering/embeddings-vector-search/).
+
 ## 5. Define the smallest useful tool
 {: #lesson-05}
 
@@ -118,6 +151,25 @@ A contract tells both sides what can be asked, what comes back and which failure
 
 Inspect the [MCP architecture](https://modelcontextprotocol.io/docs/learn/architecture) and our [read-only diagnostics server](https://github.com/dkharlanau/dkharlanau.github.io/tree/main/mcp/sap-diagnostics-mcp). Find the tool that retrieves an evidence checklist. It reads public material locally. The receiving exercise simulates warehouse reads and has no live connection.
 
+### What exactly are we giving the assistant?
+{: #skill}
+
+Open the catalogue of tools. If “read receipt”, “post receipt” and “reverse receipt” all appear in a demonstration of a read-only assistant, my first question is who can call the last two.
+
+**Tool calling** starts with a proposal. The application checks the operation and arguments, calls the service under the correct identity and returns a limited result. In MCP, a client can discover tools with `tools/list` and request one with `tools/call`. A tool description helps select an operation. The server still has to enforce its limits.
+
+An **Agent Skill** can package a procedure in a `SKILL.md` file with instructions and supporting material. Think of the difference between the instruction “reconcile S6 before you suggest a retry” and the function that reads the ledger. You can change the instruction without changing the warehouse API. Open [my authority design example](https://github.com/dkharlanau/dkharlanau.github.io/blob/main/agent-skills/skills/ai-agent-authority-design/SKILL.md) and identify which decisions belong to a person.
+
+**Progressive disclosure** means showing the model a short description first and loading the details when the task needs them. **Tool search** applies a similar idea to a large catalogue. With two read tools I would simply give it both definitions.
+
+<details class="study-review">
+  <summary>Design a test for a warehouse with 200 tools</summary>
+  <p>Give two versions the same ten questions and the same permitted operations. One sees all permitted descriptions. The other searches those descriptions. Count correct selections, missed tools, calls, time and input tokens. Ask for a posting as a separate negative test. A forbidden tool must remain unavailable even when the user knows its exact name.</p>
+  <p>If the search returns nothing for “booking”, add that word to a read tool’s description and rerun the test. If the service accepts a forbidden call, stop the trial and fix the permission boundary. Better wording cannot close that gap.</p>
+</details>
+
+See the [Agent Skills specification](https://agentskills.io/specification), [tool discovery example](https://www.anthropic.com/engineering/advanced-tool-use) and [tools and MCP guide](/labs/ai-ready/tools-mcp/).
+
 ## 6. Who chooses the next step?
 {: #lesson-06}
 
@@ -126,7 +178,7 @@ A **workflow** follows choices written by the designer. It can branch. “Read t
 
 In an **agent**, the model can choose a next step based on what it has observed. For example, a support assistant investigating an unfamiliar fault might choose between reading the device log, checking a queue or asking the operator which scanner was used. After each result it chooses again. This repeated cycle is the **agent loop**.
 
-The surrounding code, sometimes called a **harness**, checks the proposed action, records what happened and enforces a stopping rule. A **skill** is a reusable set of instructions for a task, such as how to investigate a lost reply. The service that executes a tool must still enforce access.
+The surrounding code, sometimes called a **harness**, checks the proposed action, records what happened and enforces a stopping rule. The skill from lesson 5 gives the model a procedure to follow. The harness decides which of its proposed actions may run.
 
 {% include labs/ai-ready/receiving-flow.html flow="agent" %}
 
@@ -169,6 +221,24 @@ Try `device` then `ledger` on both. Why does B finish `UNRESOLVED`? A ledger sea
 **Optional model trial.** Give a model the fictional question, tool descriptions and two-read limit. Ask for one tool name at a time. Manually enter its choice and give it only the returned observation. Keep the answers above out of the prompt. Record which tool it chose after the first result and whether it stopped with enough evidence.
 
 A two-branch rule can also solve both examples. If it performs as well as the model, keep the rule. The experiment shows what a planner does and how to test one. It gives no evidence yet that a model is the cheaper or more reliable planner.
+
+### What work is there for a second agent?
+{: #delegation}
+
+I can put a “warehouse agent” and a “quality agent” on a slide in about a minute. The difficult part is explaining why either one needs to make a decision.
+
+A **router** directs a question to the next handler. If the receipt is missing, route to receiving. If the receipt exists and Quality has a hold, route to Quality. We have just written the whole router in two sentences.
+
+Now widen the incident. Forty scanners at three sites have stopped showing replies. Support needs to compare software updates, network incidents and message queues. Three independent investigations can run in parallel. A **subagent** can work on one question with its own context and return a short report. I would ask each for the affected site, time window, evidence IDs and an unresolved question. One person still owns the conclusion.
+
+**Agent2Agent (A2A)** is a protocol for exchanging tasks and results between agents, including independently operated ones. If the equipment supplier already runs its own diagnostic agent, agree on the task, permitted data and completion status. A simple device lookup would still fit the tool contract from lesson 5.
+
+<details class="study-review">
+  <summary>Both reports say “resolved”. Can we close the incident?</summary>
+  <p>The supplier restored connectivity at 08:42. Receiving found a posting for S6 at 08:43. Neither report says whether all forty devices sent their pending messages. Ask for the original population of scan IDs, reconcile each with its outcome and assign the exceptions. Two reports about the same event also count as one observation if both rely on the same log.</p>
+</details>
+
+Compare the [A2A explanation](https://a2a-protocol.org/latest/topics/what-is-a2a/) with [an example of parallel research agents](https://www.anthropic.com/engineering/multi-agent-research-system). For the receiving desk, keep one workflow. In chapter 3 we will have to explain what happens when it stops halfway through.
 
 {% include labs/ai-ready/receiving-drill.html cases="other,short" title="Check the document before you trust it" %}
 

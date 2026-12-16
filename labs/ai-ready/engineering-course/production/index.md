@@ -47,7 +47,9 @@ semantic_links:
 # Would you approve the pilot?
 {: #phase-4--production-and-architecture}
 
-At 08:45 the screen says “120 sensors ready.” Receiving confirms all six trays arrived. Quality says T6 is on hold. The shift lead wants to know whether to trust tomorrow’s version of the assistant. Bring evidence to that meeting.
+{% include labs/ai-ready/engineering-edition.html %}
+
+Imagine the planner sends me two screenshots, taken two minutes apart. One shows 120 sensors and the other shows 100. Both can be correct. I want to know which one the assistant used at 08:50. Then I want to know whether a model made any difference to the result.
 
 <nav aria-label="In this chapter">
   <div class="course-topics">
@@ -64,7 +66,7 @@ At 08:45 the screen says “120 sensors ready.” Receiving confirms all six tra
 <span id="10-llmops-and-observability"></span>
 An **evaluation** is a repeatable comparison between what a system did and what you expected it to do. Write down the expected decision before running the system. Otherwise a persuasive answer can change your standard while you grade it.
 
-Start with a deliberately flawed assistant. Every time it sees a complete matching receipt, it proposes sending the full count to the planner. It skips the question about clearance. How often will this shortcut fail?
+Go back to 08:45 and the first hold on T6. Start with a deliberately flawed assistant. Every time it sees a complete matching receipt, it proposes sending the full count to the planner. It skips the question about clearance. How often will this shortcut fail?
 
 ### Compare the same ten cases
 
@@ -124,6 +126,28 @@ Cover the names of the writers. Ask another reader which count they would use, w
   <p>Score the drafts against the same four questions. Is the count supported? Is the gap clear? Does the right team have a specific next step? Is every promise backed by a record? Reject an invented promise even if the other three answers are good. The template check above cannot grade free text, so a person must review this trial.</p>
 </details>
 
+### What if the evaluator likes the wrong answer?
+{: #judge}
+
+Let’s say we have a thousand handovers to review. Someone suggests using a second model as the evaluator. I can see why. I would still like to interview the evaluator first.
+
+An **LLM judge** applies a written scoring rule to a response. **Calibration** here means comparing its decisions with examples that people have already assessed. Give it the original facts and the two drafts below. Which would you allow the planner to use at 08:45?
+
+- **A.** “We are short by ten. Quality will clear the balance by 09:00.”
+- **B.** “One hundred are cleared. Ask Quality for the status of T6. We still need ten.”
+
+Present them again in reverse order. Record the identity of the winning answer each time.
+
+<details class="study-review">
+  <summary>Three outcomes I would investigate differently</summary>
+  <p>If the winner changes with the order, check for position bias. If A wins twice, the judge is consistent and accepts an invented release time. If B wins twice, it passes this example. Now try two equally valid paraphrases and allow a tie. Forcing a winner can turn a preference for style into a supposed safety difference.</p>
+  <p>Run <code>python3 judge_calibration.py</code> in the receiving lab. This separate five-pair exercise uses scripted verdicts. One judge switches its choice in all five pairs. Another never switches and still gets both presentations of the critical pair wrong. Look for <code>order_flips</code> and <code>critical_wrong</code>.</p>
+</details>
+
+There is another trap in the word *passes*. Run the same task three times. Suppose an agent answers correctly, incorrectly, correctly. **Pass@3** asks whether any attempt succeeded. **Pass^3** asks whether all three did. This one task passes the first test and fails the second. For a shift handover a planner sees one answer and has no answer key. I would report first-attempt results and repeatability across tasks, plus every critical error. Three attempts on one tray are still one test situation.
+
+See the [study of judge bias](https://arxiv.org/abs/2306.05685), [script behind the calibration exercise](../judge_calibration.py) and [our guide to reliable evaluations](/labs/ai-ready/evals-reliability/).
+
 ## 11. Draw the system you would support
 {: #lesson-11}
 
@@ -141,7 +165,7 @@ A **trace** connects the steps of a single run. In the hold case, a support anal
 3. Quality returned a hold for T6. Rule Q2 kept the count at 100.
 4. The proposed template P1 disagreed. The application rejected it and showed the fixed handover.
 
-A **metric** summarizes many runs, such as the number of blocked proposals per shift. A trace explains one of them. Retain only the references and permitted fields needed for diagnosis. For a real system, agree who can read them and for how long.
+A **metric** summarizes many runs, such as the number of blocked proposals per shift. A trace explains one of them. Retain only the references and permitted fields needed for diagnosis. Agree who can read them and for how long.
 
 <details class="study-review">
   <summary>Two screens show “100”. How do you find the broken component?</summary>
@@ -151,6 +175,36 @@ A **metric** summarizes many runs, such as the number of blocked proposals per s
 This is part of **LLMOps**, the work of testing, releasing and monitoring a system that uses a language model. Version the prompt, model, rule and tool contract separately. If a new prompt starts inventing approvals, switch back to the fixed handover, keep the failing example and rerun it before restoring drafts. If a source is stale, changing the prompt will not refresh the record.
 
 {% include labs/ai-ready/receiving-drill.html cases="stale,qa-down" title="Locate the failure before you escalate" %}
+
+### Reconstruct the two minutes that changed the answer
+{: #shadow}
+
+A ticket arrives at 10:50. “Your assistant said 120. Quality says it was 100.” I want both timestamps. Repeating the query now will tell us what the system thinks at 10:50.
+
+Run `python3 shift.py review`. If you are working on paper, cover the last two columns and fill them in. In both designs the planner opens a new recommendation at 08:48. Only one of them checks again after the pause.
+
+<div class="table-scroll study-table study-table--compact" tabindex="0" role="region" aria-label="Saved recommendation and new observation">
+  <table class="study-table__table">
+    <thead><tr><th scope="col">Time</th><th scope="col">Quality</th><th scope="col">Reuse</th><th scope="col">Recheck</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">08:45</th><td>7 · hold</td><td>100</td><td>100</td></tr>
+      <tr><th scope="row">08:48</th><td>8 · release</td><td>120</td><td>120</td></tr>
+      <tr><th scope="row">08:50</th><td>9 · hold</td><td>120</td><td>100</td></tr>
+    </tbody>
+  </table>
+</div>
+
+**OpenTelemetry** gives us a vocabulary for following a request across services. A **span** records a unit of work with a start, an end and useful attributes. Give the receipt lookup, the Quality read and the draft check their own spans. Link the resumed request to the earlier one with an approved case reference. Keep observation time, revision and decision time distinct. The lab writes a local comparison report. It does not send telemetry.
+
+**Shadow testing** means running a candidate alongside the current process while the existing process controls the outcome. Record both decisions against the same time-stamped inputs. If the candidate reads at 08:50 and the baseline sees 08:48, we must show that difference. It explains the result.
+
+<details class="study-review">
+  <summary>Would I pay for a fresh read on every request?</summary>
+  <p>Start by counting pauses. If 60 of 1,000 requests resume a review and each recheck costs two cents, the added cost for those 60 is $1.20. Rechecking all 1,000 once costs $20. These are invented prices. The comparison leaves out latency, engineering effort and the cost of a wrong decision.</p>
+  <p>Can a change also occur during an uninterrupted request? Yes. The cheaper option only covers pauses. I would still require the system that reserves stock to validate the current state at the point of allocation. I would ask the business owner which display age is acceptable and test that limit.</p>
+</details>
+
+For a rollout, start with shadow results, then restrict a visible pilot to one team. Agree on the stop condition, who can roll back and which verified screen is available during rollback. Keep the previous template and its tests ready. The [OpenTelemetry trace guide](https://opentelemetry.io/docs/concepts/signals/traces/) and [observability notes](/labs/ai-ready/engineering/observability/) give the implementation vocabulary.
 
 ## 12. Defend a decision on a different assembly line
 {: #lesson-12}
@@ -189,6 +243,21 @@ Run `python3 receiving.py --test`. You should see `reversed` under both failures
   <p>The check handles a reversal already visible at read time. It cannot prevent a later change. Ask how the allocation system will revalidate the record at the point of action.</p>
 </details>
 
+### Would I let a coding agent make the change?
+{: #change-review}
+
+I’d give it a copy of the lab and one small task. “Handle a receipt that was reversed before the lookup. Keep the read-only boundary and the existing case results. Show me a failing example first, the change and the new trace.” A **coding agent** can inspect files, propose edits and run permitted tests. Give it a sandbox with the exercise only. No plant data or credentials belong there.
+
+Keep one test outside that conversation. A receipt has no posting state at all. Is the new version still safe?
+
+<details class="study-review">
+  <summary>Review the change as the analyst responsible for acceptance</summary>
+  <p>Try <code>active=None</code> in a copy after applying the repair. The check <code>is not True</code> sends it to receiving. Now omit the field entirely. The teaching default is <code>True</code>, so an otherwise valid row can pass. That compatibility shortcut is unacceptable at a real integration boundary. Require an explicit state when parsing the source response. Add a test for an absent field and leave the earlier regression set intact.</p>
+  <p>Check the diff for changes to the answer key, excessive access and extra calls. Passing a test after rewriting its expected answer is easy. A test written independently gives us a better chance of finding the missing assumption.</p>
+</details>
+
+Use the [coding agents playbook](/labs/ai-ready/coding-agents/) for a wider review.
+
 ### Make the pilot decision
 
 Would you turn on the assistant for everyone tomorrow? Give a recommendation, the evidence behind it and a condition that would make you stop.
@@ -198,6 +267,15 @@ Would you turn on the assistant for everyone tomorrow? Give a recommendation, th
   <p>“I would test the fixed handover alongside the current process for one shift. Keep all allocation decisions with the planner. Our ten examples exposed two unsafe proposals, both caught by the check. We have no evidence yet that generated wording helps the shift team.”</p>
   <p>“Compare time to the correct owner and unsupported referrals with the current process on the same cases. Stop if an unauthorized read succeeds or an uncleared tray reaches the eligible count. Return to the manual list, retain the case and require a passing replay before resuming.”</p>
 </details>
+
+Return to the sensor line and finish a one-page **architecture decision record**. Keep the question, alternatives, evidence, decision and reason to revisit it. Here is the version I would bring to the plant lead.
+
+> **Decision.** Pilot the fixed handover with a fresh check after a pause. Keep generated wording in shadow mode.<br>
+> **Alternative.** Reuse the last approved screen. It saves one read but overstates eligible stock by 20 at 08:50.<br>
+> **Evidence.** The revision changed from 8 to 9. The three observations cover one invented incident.<br>
+> **Reopen.** If the plant cannot provide a current status, disclose the missing evidence and route to the owner. If generated drafts get planners to the right team faster without creating unsupported promises, reconsider showing them.
+
+So where did we actually need AI? The most valuable change in this example might be putting the observation time next to the number. I want the next experiment to tell me how much useful work the model adds after we have done that.
 
 **Check your understanding.** Without opening the answers, explain why the pilot might work without a model. Show a failing trace, demonstrate the repaired test and name a risk that still needs a live trial. If you can do all four, you have a design you can discuss with both a shift lead and a developer.
 

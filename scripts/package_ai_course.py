@@ -49,7 +49,16 @@ python3 experiments.py investigate --incident A
 python3 experiments.py search
 python3 experiments.py replay
 python3 experiments.py compare
-python3 -m unittest -v test_receiving
+python3 shift.py intake
+python3 shift.py search --depth 2
+python3 shift.py search --depth 3
+python3 shift.py resume
+python3 shift.py review
+python3 judge_calibration.py
+python3 -m unittest -v test_receiving test_shift
+
+shift.py uses a temporary SQLite file, discarded at the end of each run.
+judge_calibration.py is a separate five-pair comparison using scripted verdicts.
 
 The tool names and model responses are simulated. No inventory is changed.
 Change a single observation in receiving.py and predict which tests will fail.
@@ -73,7 +82,10 @@ def outputs():
     # Keep the earlier protocol experiments available at their original URL.
     core = runpy.run_path(str(COURSE / "check_course.py"))["INPUTS"]
     yield ARCHIVE, package(GUIDE, {name: COURSE / name for name in (*core, *EXERCISES)})
-    files = {name: COURSE / name for name in ("receiving.py", "experiments.py", "test_receiving.py")}
+    files = {name: COURSE / name for name in (
+        "receiving.py", "experiments.py", "test_receiving.py",
+        "shift.py", "test_shift.py", "judge_calibration.py",
+    )}
     files["worksheet.txt"] = ARCHIVE.with_name("ai-engineering-worksheet.txt")
     yield ARCHIVE.with_name("ai-engineering-receiving.zip"), package(SHIFT_GUIDE, files)
 

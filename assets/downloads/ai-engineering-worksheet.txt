@@ -1,4 +1,5 @@
 AI ENGINEERING  /  RECEIVING DESK
+Dzmitryi Kharlanau  /  Updated 16 December 2026
 https://dkharlanau.github.io/labs/ai-ready/engineering-course/
 Use invented data. Keep your answers on your own device.
 
@@ -47,6 +48,27 @@ For every claim, name one observation that would change your answer.
     one uncertainty, a stop condition and the person who will act next.
     __________________________________________________________________
 
+ONE DESIGN RECORD  /  S6 AT 08:50
+Keep this page. Update it as you work through the four chapters.
+01-03  How far can the label take you? Try units as text, then tray T5.
+       What field would you refuse to infer? __________________________
+04-06  Keep two clauses. Word ranking D2, Q2a. Meaning ranking Q2b, D2,
+       Q2a. Which candidate is lost at depth two? _____________________
+07-09  Quality held T6 at 08:45 (v7), released it at 08:48 (v8), then
+       corrected it to hold at 08:50 (v9). What survives a pause?
+       Saved fact __________ New check __________ Review owner ________
+10-12  Compare reuse and recheck on those three observations.
+       Reuse _____ / _____ / _____   Recheck _____ / _____ / _____
+       Which difference can you attribute to a model? ________________
+       What would change your recommendation? ________________________
+
+OPTIONAL LAB
+python3 shift.py intake
+python3 shift.py search --depth 2
+python3 shift.py search --depth 3
+python3 shift.py resume
+python3 shift.py review
+
 TRANSFER CASE  /  MOTOR ASSEMBLY
 Demand is 75 motors. Three totes of 20 are confirmed and cleared. A fourth
 tote of 20 has a current receipt. The release names a different tote.
@@ -54,7 +76,13 @@ Quality corrects the release. Later, receiving reverses the fourth receipt.
 Give the count at all three stages. Which new input would the program need?
 
 CHECK AFTER WRITING
-First count 60 motors, a gap of 15. Ask Quality to check the tote ID.
+S6. Reject text under the strict contract and reconcile T5. Even a perfect
+label proves no posting. At depth two Q2b is missing. Resume with the saved
+scan reference and ask Quality for the current revision. Reuse gives
+100 / 120 / 120. Recheck gives 100 / 120 / 100. Those twenty units come
+from stale evidence. Neither version used a live model.
+
+Motors. First count 60 motors, a gap of 15. Ask Quality to check the tote ID.
 With the corrected release, count 80 and let the planner check reservations.
 After the reversal, count 60 again. Ask receiving for the current state.
 The sensor lab assumes an active receipt. Require a current posting state

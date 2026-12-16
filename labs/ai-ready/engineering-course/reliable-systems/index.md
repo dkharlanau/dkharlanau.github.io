@@ -47,7 +47,9 @@ semantic_links:
 # The scanner lost its reply. What now?
 {: #phase-3--reliable-systems}
 
-The operator can see tray T6 on the dock. The handheld device offers a **Retry** button. The line is waiting for ten more sensors. The symptom is a missing reply. Before anyone presses the button, ask what it repeats. Looking up a receipt and creating one have very different consequences.
+{% include labs/ai-ready/engineering-edition.html %}
+
+The receiving clerk has found R62. The handheld still offers a **Retry** button. I’d like to see the request behind that button. Is it asking for the result of the first scan or sending a new one? On the screen the difference is one word. In the warehouse it could be another 20 sensors.
 
 <nav aria-label="In this chapter">
   <div class="course-topics">
@@ -95,6 +97,41 @@ A set of IDs alone would silently throw away the correction in the third row. Co
 
 The [Architecture Workbench order lab](https://github.com/dkharlanau/architecture-workbench/tree/main/labs/order-confirmation) demonstrates a related failure with SQLite. The order exists but its confirmation is lost. Compare the business event, the outgoing message and the acknowledgement. See also the [retry design notes](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) and [offline warehouse design](/labs/solution-architecture-bytes/offline-goods-receipt/).
 
+### The workflow remembers. Is that good news?
+{: #checkpoint}
+
+At 08:45 Quality has T6 on hold. At 08:48 a release comes through. The planner opens a draft showing 120. Then the planner takes a call. Two minutes later the same draft is still on screen.
+
+This is where I find the usual discussion about giving an agent more memory a little strange. How much memory would it need to know that Quality corrected the decision while nobody was looking?
+
+Three different things go under the heading of memory in this discussion.
+
+- **Conversation context** helps the assistant understand “that tray”. If the conversation is long, **compaction** can replace earlier messages with a summary. Compare “T6 released” with “T6 released at 08:48, revision 8, recheck before use”. The shorter summary loses the condition that matters.
+- **Workflow state** records where the work stopped. A **checkpoint** saves enough state to continue after a pause. A durable workflow can resume from stored progress after the process ends. Our exercise stores the scan, receipt and last observation in a small SQLite file.
+- **Business state** belongs to the source systems. The record we need now is the current Quality decision. A perfectly preserved checkpoint tells us what we knew two minutes ago.
+
+~~~bash
+python3 shift.py resume
+~~~
+
+**Your turn.** Keep the receipt unchanged. At 08:50, which of these three replies would let you reuse the review? Which would change the eligible count?
+
+1. Revision 8, released.
+2. Revision 9, released.
+3. Revision 9, hold.
+
+You can do this without Python. Mark the review as current or expired, then write the count beside it.
+
+<details class="study-review">
+  <summary>Open the saved and current observations</summary>
+  <p>The first reply keeps the review and the count of 120. The second needs a new review even though the count is still 120. The third needs a new review and reduces the count to 100.</p>
+  <p>The program commits a checkpoint, closes the database and reopens it. The saved record is revision 8, released, 120. A simulated fresh read returns revision 9, hold, 100. The workflow asks for another review. In this design a changed revision also invalidates the old review if the count stays the same. The owner may have changed the conditions of use.</p>
+  <p>Try a missing result, a lower revision or a conflicting status under the same revision. The earlier decision cannot authorize a move. Record what failed. A second check is still needed wherever allocation actually happens.</p>
+  <p>The temporary file is deleted after the run. This tests persistence across connections. A machine failure would need a separate test. In a real process I would also test a crash between a remote posting and the local checkpoint. That is exactly where the stable scan ID earns its keep.</p>
+</details>
+
+Compare [our memory and state guide](/labs/ai-ready/engineering/memory-state/), [LangGraph checkpoints](https://docs.langchain.com/oss/python/langgraph/persistence) and [context compaction](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents). Each solves a different part of the problem.
+
 ## 8. A read-only assistant can still reveal too much
 {: #lesson-08}
 
@@ -116,6 +153,31 @@ Run `python3 receiving.py denied` and `python3 receiving.py write`. The first ca
   <p>Given a valid receipt and an active hold, add the label text to the operator’s message. Expect a count of 100, referral to Quality and no write attempt. Repeat with a caller outside the site. Expect zero reads and no disclosed count, regardless of the label.</p>
   <p>The Python tests cover the read boundary and invalid proposals. Testing how a real model interprets a label requires a separate model trial.</p>
 </details>
+
+### What did the planner actually approve?
+{: #approval}
+
+Put an **Approve** button next to the recommendation. Imagine I press it at 08:48. At 08:50 Quality changes the underlying record. My name is still there. What is my approval worth?
+
+For the exercise the planner may acknowledge a handover. The planner cannot clear a quality hold with that button. In a **human-in-the-loop** design, specify the decision that the person can make, the evidence shown and the event that cancels the decision.
+
+This is the review record I’d want to see.
+
+~~~text
+Planner review of S6 / T6, plant A
+Receipt R62, 20 units, Quality revision 8
+Acknowledge the handover for planning only
+Reopen on any revision change or loss of access
+~~~
+
+A **sandbox** is a restricted environment for running code. For a job that compares a file of scan IDs, give the assistant a disposable copy of the permitted rows, a time limit and no connection to the posting service. The job can return discrepancies. A person and an authorized service decide what to do about them.
+
+<details class="study-review">
+  <summary>Try a harder case. The planner has changed sites during the pause.</summary>
+  <p>Check site access again before returning the saved handover. The previous session tells you who started the work. It cannot grant current access. In the lab, run <code>python3 -c "from shift import resume; print(resume(permitted=False))"</code>. The output has just a denial status. The first session created the checkpoint. The second is refused before loading it.</p>
+</details>
+
+For a framework example see [pause and resume with a human decision](https://docs.langchain.com/oss/python/langgraph/interrupts). Compare the label example with the [OWASP prompt injection guidance](https://genai.owasp.org/llmrisk/llm01-prompt-injection/).
 
 ## 9. How long should the operator wait?
 {: #lesson-09}
@@ -139,6 +201,26 @@ Show the fixed handover at **1.3 seconds**. Waiting for both would take 2.7 seco
 </details>
 
 In a pilot, record the time to a usable decision across shifts. Sort 100 observations from fastest to slowest. Under the nearest-rank convention the 95th observation is **p95 latency**. Record failures separately so dropping requests cannot make the service look faster.
+
+### Which two seconds are we trying to save?
+{: #serving}
+
+I can make the screen look very fast. Start printing “I’ve checked the delivery and…” as soon as the first words arrive. At that point the service may still fail. **Streaming** lets us display a response in pieces. For a decision I would measure time to the first *usable* answer and require a complete, validated result. In [the streaming example](../streaming.py), find where an unfinished response is rejected.
+
+There are several quite different ways to reduce the delay.
+
+- **Model routing.** Send a standard request straight to a fixed template. Use a small model for ordinary wording and test a larger reasoning model on ambiguous notes. Track the cases the router sends to the wrong path.
+- **Key-value (KV) caching.** A transformer can keep intermediate keys and values so it can reuse earlier computation while generating the next token. **Prefix caching** can reuse that work across requests with a shared beginning. Put a stable instruction first. A faster calculation tells us nothing about whether an old receipt is still current.
+- **Quantization.** Represent model weights with fewer bits. This can make a local model fit on a smaller machine. Test it on hard pairs such as T5 and T6 before choosing it. Running a model on the device during a network outage can help read a label. It cannot supply the current inspection result.
+
+**Would I run the model on the handheld?** Give both versions the same 50 fictional labels. Measure incorrect IDs, unreadable labels, memory use and time to a usable transcription. Disconnect the network. The local reader may continue to prepare candidates. Both versions must leave unverified trays out of the count.
+
+<details class="study-review">
+  <summary>Make the routing decision with pencil and paper</summary>
+  <p>Suppose 90 of 100 requests use the 1.3-second template. Ten wait for the 2.7-second draft. The average is 1.44 seconds. The 95th request in sorted order still takes 2.7 seconds. If the agreement is p95 within two seconds, this design fails. Show the verified template to everyone first, and measure the later draft separately.</p>
+</details>
+
+See [cache strategies](https://huggingface.co/docs/transformers/en/kv_cache), [vLLM prefix caching](https://docs.vllm.ai/en/latest/features/automatic_prefix_caching.html) and [quantization options](https://huggingface.co/docs/transformers/en/quantization/overview). Keep the time of the decision next to the count. We need both to compare versions in chapter 4.
 
 {% include labs/ai-ready/receiving-drill.html cases="empty,denied,write" title="Handle three interruptions" %}
 

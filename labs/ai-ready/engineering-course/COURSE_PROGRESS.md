@@ -7,7 +7,7 @@ status: needs_verification
 verified: false
 robots: noindex,follow
 sitemap: false
-last_modified_at: 2026-12-12
+last_modified_at: 2026-12-16
 hide_global_cta: true
 tags: [ai, engineering, learning, evaluation]
 career_impact: none
@@ -19,6 +19,14 @@ career_reason: "Editorial development register; competencies and evidence belong
 # Development and mastery register
 
 This is the single editorial backlog for the course. It records what is ready to try, what is still missing, and what evidence is required before calling a lesson complete. It does **not** represent learner progress or a certification.
+
+## Receiving course · 16 December 2026
+
+The [current syllabus](/labs/ai-ready/engineering-course/#where-this-course-fits) joins twelve lessons to a manufacturing case. The [current ZIP](/assets/downloads/ai-engineering-receiving.zip) contains ten routing cases and four experiments. The final decision changes when Quality corrects its release. The release exercise deliberately exposes the limits of a default value for missing posting states.
+
+Run `python3 -m unittest -v test_receiving test_shift` inside the extracted folder. The SQLite exercise persists one checkpoint across two connections. It uses synthetic observations and discards the temporary file. The exercises and the scripted evaluator give no evidence of live model performance or independent learner mastery.
+
+Next I want a comparison of planner handovers on unfamiliar notes, with timestamps and a separate record of unsupported promises. Earlier entries below refer to previous course versions and their own dates and test conditions.
 
 ## Offline exercise pack — 12 December 2026
 

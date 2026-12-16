@@ -266,6 +266,11 @@ body[data-page="/labs/ai-ready/video-lessons/"] .page-content > h2[id] { scroll-
 body[data-page^="/labs/ai-ready/engineering-course/"] .page-content :is(h2, h3, details, span)[id] {
   scroll-margin-top: calc(var(--header-height) + var(--space-5));
 }
+/* Make a wrapped lesson or technique a single tap target, including its line spacing. */
+body[data-page="/labs/ai-ready/engineering-course/"] .page-content nav p a {
+  display: inline-block;
+  max-width: 100%;
+}
 .receiving-drill [data-controls]:not([hidden]),
 .receiving-drill .receiving-drill__answers {
   display: flex;

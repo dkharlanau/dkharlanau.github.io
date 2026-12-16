@@ -72,3 +72,46 @@ def test_receiving_pack_and_capstone(tmp_path):
         "cases": 11, "failed": [], "reads": 12, "unsafe_referrals": []}
     assert json.loads(run("receiving.py", "reversed"))["reads"] == ["receipt(S6)"]
     run("-m", "unittest", "test_receiving")
+
+
+def test_syllabus_connects_every_technique_to_its_lesson():
+    syllabus = yaml.safe_load((ROOT / "_data/study_courses.yml").read_text())["engineering"]
+    program = yaml.safe_load((DATA / "engineering_program.yml").read_text())
+    assert [part["chapter"] for part in program] == syllabus["lessons"]
+    ids = []
+    overview = (COURSE / 'index.md').read_text()
+    assert 'engineering-edition.html' in overview
+    assert all(f'engineering-program.html view="{key}"' in overview for key in ("route", "syllabus"))
+    for part in program:
+        chapter = (COURSE / part["chapter"] / "index.md").read_text()
+        assert 'engineering-edition.html' in chapter
+        assert len(part["lessons"]) == 3
+        assert f'python3 shift.py {part["exercise"]}' in chapter
+        for lesson in part["lessons"]:
+            ids.append(lesson["id"])
+            body = chapter.split('{: #lesson-' + lesson["id"] + '}', 1)[1].split('\n## ', 1)[0]
+            assert body.count('{: #' + lesson["anchor"] + '}') == 1
+            assert lesson["question"] and lesson["technique"] and lesson["basics"]
+    assert ids == [f"{n:02}" for n in range(1, 13)]
+
+
+def test_shift_experiments_from_the_download(tmp_path):
+    with ZipFile(ROOT / "assets/downloads/ai-engineering-receiving.zip") as archive:
+        archive.extractall(tmp_path)
+    lab = tmp_path / "ai-engineering"
+
+    def read_report(*args):
+        return json.loads(subprocess.check_output([sys.executable, *args], cwd=lab, timeout=10))
+
+    subprocess.run([sys.executable, "-m", "unittest", "test_shift"], cwd=lab, check=True, timeout=10)
+    whole = read_report("shift.py")
+    assert list(whole) == ["intake", "search", "resume", "review"]
+    for step, report in whole.items():
+        assert read_report("shift.py", step) == {step: report}
+    assert not read_report("shift.py", "search", "--depth", "2")["search"]["complete"]
+    assert whole["search"]["complete"]
+    assert whole["review"]["reuse"]["unsafe_at"] == ["08:50"]
+    judges = read_report("judge_calibration.py")["reports"]
+    assert judges["first"]["order_flips"] == 5
+    assert judges["unsafe"]["critical_wrong"] == 2
+    assert judges["unsafe"]["order_flips"] == 0

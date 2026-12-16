@@ -1,0 +1,23 @@
+{% assign base = site.data.study_courses.engineering.path %}
+{% assign program = site.data.labs.engineering_program %}
+{% if include.view == "route" %}
+<nav aria-label="AI Engineering chapters">
+  <ol class="research-route-list research-route-list--directory">
+  {% for part in program %}
+    <li><a href="{{ base }}{{ part.chapter }}/"><strong>{{ part.lessons.first.id }}–{{ part.lessons.last.id }} · {{ part.question | escape }}</strong><small>{{ part.output | escape }}</small></a></li>
+  {% endfor %}
+  </ol>
+</nav>
+{% elsif include.view == "syllabus" %}
+<nav aria-label="Lessons and technical exercises">
+{% for part in program %}
+  {% assign chapter_url = base | append: part.chapter | append: "/" %}
+  <h3 id="program-{{ part.chapter }}">{{ forloop.index }}. {{ part.question | escape }}</h3>
+  {% for item in part.lessons %}
+  <p><strong><a href="{{ chapter_url }}#lesson-{{ item.id }}">{{ item.id }} · {{ item.question | escape }}</a></strong><br>
+  {{ item.basics | escape }}<br>
+  <a href="{{ chapter_url }}#{{ item.anchor }}">{{ item.technique | escape }}</a></p>
+  {% endfor %}
+{% endfor %}
+</nav>
+{% endif %}
