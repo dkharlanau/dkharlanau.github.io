@@ -166,6 +166,19 @@ A contract tells both sides what can be asked, what comes back and which failure
 
 Inspect the [MCP architecture](https://modelcontextprotocol.io/docs/learn/architecture) and our [read-only diagnostics server](https://github.com/dkharlanau/dkharlanau.github.io/tree/main/mcp/sap-diagnostics-mcp). Find the tool that retrieves an evidence checklist. It reads public material locally. The receiving exercise simulates warehouse reads and has no live connection.
 
+### What happens when the tool list changes?
+{: #replace-tools}
+
+The [OpenAI API change log](https://developers.openai.com/api/docs/changelog/) describes an October 30 session update that replaces the full tool list. For function tools and MCP servers the change takes effect on the next model call. Built-in tools change by the next turn. Check the current documentation before relying on those timings in a deployment.
+
+Suppose our receiving assistant starts with `get_receipt` and `get_quality`. We want to remove access to Quality while support investigates a permissions issue. The session update contains only `get_quality` by mistake. Which tool can the next model call see? Which one should the service authorize?
+
+<details class="study-review">
+  <summary>Check the replacement and repair the test</summary>
+  <p>The replacement list contains only get_quality. The receipt lookup disappears. If Quality access was revoked, the service must refuse that call even if the model still proposes it. Send the complete intended list, get_receipt, and verify both the visible tools and the server’s permissions.</p>
+  <p>Test a paused session too. Resume after revocation and attempt the old call. Expect a refusal without Quality data. Then ask for a receipt and confirm the remaining lookup works. Keep the permission decision at the service boundary.</p>
+</details>
+
 ### Read the call as a conversation
 
 The operator says, “It went through this time.” The model proposes a lookup. Here is what the application might receive and what the warehouse might send back. This small example leaves out the transport details.

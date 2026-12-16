@@ -179,6 +179,15 @@ Expect ten decisions, no failed routes and eleven simulated reads in the first r
 
 Coming back to the course? Pick a question you haven’t tried yet. The dates below show when I changed the course. Each entry links to the evidence and the exercise.
 
+### Which tools survive a session update?
+{: #update-2026-12-16-tool-replacement .ae-update}
+
+**16 December 2026** · The [OpenAI API change log](https://developers.openai.com/api/docs/changelog/) describes a session update that replaces the entire tool list. I wanted to see what happens when a receiving assistant loses access during a pause.
+
+**Why it matters.** An incomplete replacement can remove the receipt lookup while leaving a revoked Quality tool visible. I added a worked test that checks the next model call and the service’s permission decision separately.
+
+**Try it.** [Repair the tool list in lesson 5](./connected-systems/#replace-tools). Predict which lookup remains, then test the resumed session after access is revoked.
+
 ### Did the job run twice?
 {: #update-2026-12-16-reconnect .ae-update}
 
