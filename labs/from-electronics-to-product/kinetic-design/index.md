@@ -63,7 +63,7 @@ semantic_links:
 
 I find moving objects interesting because the movement itself can be an interface. A small beam changing its angle, two surfaces revealing a gap or a translucent shell changing its shape can represent a change of state without a numerical display. I do not want to build a robot with eyes just because the kit contains a servo. I want a movement that has a purpose.
 
-The first Bloom design sketches include several ways to achieve this. A central question is how few mechanical constraints and moving parts we need to communicate one useful state.
+In the context of a quiet desk, the first Bloom design sketches include several ways to achieve this. A central question is how few mechanical constraints and moving parts we need to communicate one useful state.
 
 ## Four movement principles
 
@@ -78,7 +78,7 @@ For my first experiment I would choose Balance: a very light paper beam on a cen
 
 ## Understand why the motor needs torque
 
-A force applied at some distance from a pivot produces a turning effect. Its torque magnitude equals the force multiplied by the perpendicular distance from the pivot to the line of action of that force. If a perpendicular force of 0.5 N acts with a 0.04 m moment arm, the resulting torque is 0.02 N·m. This is an illustrative calculation, not a motor specification.
+A force applied at some distance from a pivot produces a turning effect. Its torque magnitude equals the force multiplied by the perpendicular distance from the pivot to the line of action of that force. If a perpendicular force of 0.5 N acts with a 0.04 m moment arm, the resulting torque is 0.02 N·m. This numerical example is illustrative, not a motor specification.
 
 <figure>
   <img src="/assets/img/from-electronics-to-product/pivot-torque.webp" width="1200" height="760" loading="lazy" alt="A tilted beam on a pivot with a downward force near its right end. The horizontal perpendicular distance from the pivot to the line of action is the moment arm r.">

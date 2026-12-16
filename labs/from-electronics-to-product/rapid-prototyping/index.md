@@ -64,11 +64,11 @@ semantic_links:
 
 # Rapid prototyping: build the question, not the final device
 
-As a beginner in physical prototyping, I would rather make three rough cardboard models than spend an evening refining a CAD surface before knowing where the camera should be. A prototype is useful when it answers a specific question. The closer it looks to a finished product, the easier it becomes to forget which questions it has not answered.
+As a beginner in physical prototyping, I would rather make three rough cardboard models than spend an evening refining a CAD surface before knowing where the camera should be. A prototype is useful when it answers a specific question about the design problem. The closer it looks to a finished product, the easier it becomes to forget which questions it has not answered.
 
-Bloom is a good candidate for this approach because its sensing, light, form and mechanism can be investigated independently. I do not need a pose-estimation model to see whether a paper mock-up occupies too much space. Nor do I need a complete enclosure to discover if a mounting hole has the wrong clearance.
+In the context of Bloom, its sensing, light, form and mechanism can be investigated independently. I do not need a pose-estimation model to see whether a paper mock-up occupies too much space. Nor do I need a complete enclosure to discover if a mounting hole has the wrong clearance.
 
-## Four levels of prototypes
+## Four prototype steps, each with a different question
 
 A paper silhouette or folded cardboard enclosure tests shape, position and sightlines. A functional breadboard tests circuitry and firmware with the enclosure absent. A mechanical coupon tests one feature, such as a screw mount or sliding joint. An integrated prototype combines those decisions and reveals interactions, such as a cable interfering with a mechanism or a bright point becoming visible through a gap.
 
@@ -88,7 +88,7 @@ Even though the CAD dimensions are exact, the result of additive manufacturing d
   <figcaption>Original illustrated coupon plan. The proposed total clearance values of 0.2, 0.4 and 0.6 mm are experimental inputs, not universal recommendations. Gaps are exaggerated for readability. <a href="/assets/img/from-electronics-to-product/fit-coupon.webp">Open full-size image</a>.</figcaption>
 </figure>
 
-The coupon compares three proposed total clearances of 0.2, 0.4 and 0.6 mm for a nominal 10 mm tab. Make the tab and slots with the same printer, material, settings and intended orientation for a fair first comparison. Measure what actually came out, noting whether each candidate inserts freely, sticks or has excessive play. If the part needs repeatable removal, test several cycles. If the orientation or material changes, repeat the relevant test. A snug fit once does not guarantee long-term reliability.
+This fit-test example compares three proposed total clearances of 0.2, 0.4 and 0.6 mm for a nominal 10 mm tab. Make the tab and slots with the same printer, material, settings and intended orientation for a fair first comparison. Measure what actually came out, noting whether each candidate inserts freely, sticks or has excessive play. If the part needs repeatable removal, test several cycles. If the orientation or material changes, repeat the relevant test. A snug fit once does not guarantee long-term reliability.
 
 ## Record a test before building a revision
 

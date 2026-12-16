@@ -89,13 +89,13 @@ A tall tower makes it easier to raise the sensor, but its mass distribution and 
 
 Dieter Rams's approach to usefulness, clarity and care for detail is a useful reference. I interpret it as a reminder to remove unnecessary decisions for the user, rather than copying the appearance of a famous product.
 
-## A small studio experiment
+## A small studio experiment: three steps
 
-Make three non-electronic paper mock-ups with an identical footprint limit. Mark the imaginary camera, power connection and light outlet. Put each beside the screen and move the keyboard, chair and coffee cup as you normally would. Record which positions block the camera, which controls are reachable, and which shape tips easily when lightly touched.
+Start with three non-electronic paper mock-ups with an identical footprint limit. For example, give the same hypothetical 100 × 100 mm desk space to each form. Mark the imaginary camera, power connection and light outlet. Put each beside the screen and move the keyboard, chair and coffee cup as you normally would. Record which positions block the camera, which controls are reachable, and which shape tips easily when lightly touched.
 
 Change one condition: an external display is added on the other side of the desk. Does the original winner still work? This is a cheap way to reveal whether the design depends on a specific room layout.
 
-The output should be one chosen form, two rejected alternatives and the evidence behind that choice. I would keep photos and measurements with the project rather than treating a polished rendering as evidence of usability.
+As the next step, choose one form, document two rejected alternatives and keep the evidence behind that choice. I would keep photos and measurements with the project rather than treating a polished rendering as evidence of usability.
 
 **Next:** [Color, materials and finish](/labs/from-electronics-to-product/cmf-design/) — how a surface becomes part of the interface.
 

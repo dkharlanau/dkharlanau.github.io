@@ -63,9 +63,9 @@ semantic_links:
 
 # Tangible interaction: when a product does not need a screen
 
-Most desktop applications compete for the same resource: my attention. A notification can interrupt a complex task even when the information itself would be useful. This is one reason I want to explore physical computing. A small object might convey a simple state at the edge of my attention, without opening another dashboard.
+The problem with many desktop applications is that they compete for the same resource: my attention. A notification can interrupt a complex task even when the information itself would be useful. This is one reason I want to explore physical computing. A small object might convey a simple state at the edge of my attention, without opening another dashboard.
 
-At MIT, Hiroshi Ishii and Brygg Ullmer described both graspable physical interfaces and ambient displays. For Bloom, I find the distinction useful. Turning a tangible control is an intentional input; a subtle change of light is an ambient output. Neither requires a menu.
+At MIT, Hiroshi Ishii and Brygg Ullmer described both graspable physical interfaces and ambient displays. In the context of Bloom, I find the distinction useful. Turning a tangible control is an intentional input; a subtle change of light is an ambient output. Neither requires a menu.
 
 ## Give states meaning before choosing actuators
 
@@ -76,7 +76,7 @@ I would define only a few states initially. Quiet means that the device has no c
   <figcaption>Original state sketches for a candidate mechanism. The pause mark would need a real visible or tactile control; the physical states have not been implemented or tested. <a href="/assets/img/from-electronics-to-product/ambient-states.webp">Open full-size image</a>.</figcaption>
 </figure>
 
-A fixed light can be enough for the first version. A tilted beam is an alternative, not an accessory that must be added. It costs physical space, introduces moving parts and may make noise. The design earns that complexity only if the resulting cue is more understandable or less disruptive.
+A fixed light can be enough for the first version. A tilted beam is an alternative, not an accessory that must be added. It introduces physical constraints: more space, moving parts and potential noise. The design earns that complexity only if the resulting cue is more understandable or less disruptive.
 
 The pause function should be explicit and easy to operate. I would keep the proposed camera shutter separate from the software's pause state, and make the actual monitoring status observable. An unpowered or failed device should never falsely indicate that it is collecting usable observations. These are requirements for implementation, not claims about the concept.
 
@@ -90,9 +90,9 @@ I would avoid rapid flashing, loud alarms and complex sequences to communicate o
 
 A pose-estimation application may return body landmarks. That is an observation with uncertainty, not a medical judgment. A local state machine defines what persistence, confidence, cooldown and manual override mean. Arduino or another actuator controller then renders the chosen state. This separation lets me replace an observation method without redesigning the physical housing or every feedback rule.
 
-## Experiment without a camera
+## A first example: test the interaction without a camera
 
-Ask someone to trigger quiet, notice and pause manually while you perform a normal desk task. Do not tell the participant when the changes will occur. Compare a fixed light with the paper-beam version. Record cues noticed, incorrect interpretations, interruptions and whether the pause is discoverable. This is a small formative exercise, not a representative user study. If the light performs just as well, I would postpone the motor.
+Ask someone to trigger quiet, notice and pause manually while you perform a normal desk task. Do not tell the participant when the changes will occur. Compare a fixed light with the paper-beam version. Record cues noticed, incorrect interpretations, interruptions and whether the pause is discoverable. This is a small formative exercise, not a representative user study. For the next step, compare the observations against the fixed-light baseline. If the light performs just as well, I would postpone the motor.
 
 **Next:** [Kinetic design](/labs/from-electronics-to-product/kinetic-design/) — giving a physical state controlled movement.
 

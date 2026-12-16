@@ -67,7 +67,7 @@ semantic_links:
 
 There is a moment when a prototype stops being an experiment with one owner. Someone else must be able to understand it, assemble it, test it and eventually repair it. That is where I see an interesting link between enterprise engineering and physical products. A system that depends on undocumented knowledge is difficult to operate; a device that can only be assembled by its original builder has a similar problem.
 
-For Bloom, I want the early enclosure to be serviceable. If an inexpensive sensor needs replacing, I do not want to destroy its housing. It should be clear where the board goes, how it is held, where the cable exits and how to reach the privacy control.
+In the context of a desktop device that I may change repeatedly, I want the early enclosure to be serviceable. If an inexpensive sensor needs replacing, I do not want to destroy its housing. It should be clear where the board goes, how it is held, where the cable exits and how to reach the privacy control.
 
 ## A small assembly architecture
 
@@ -90,7 +90,7 @@ I do not know what production volume Bloom would justify. I would start with a s
 
 NASA's Systems Engineering Handbook makes an important distinction: verification concerns whether a system meets its specified requirements, while validation concerns whether it accomplishes the intended purpose in its environment. I would apply the same distinction to a small desktop device.
 
-A cover that fits, a connector that accepts its cable, a working pause control and a correctly rendered feedback state are candidate verification checks. Whether I can work comfortably with the device without unwanted interruptions is a separate validation question. The device could pass every firmware test and still have little practical value. A successful prototype also does not establish regulatory compliance, electrical safety or reliable production.
+For example, checking that the cover fits, the connector accepts its cable, the pause control works and the feedback state renders correctly can verify specific requirements. Whether I can work comfortably with the device without unwanted interruptions is a separate validation question. The device could pass every firmware test and still have little practical value. A successful prototype also does not establish regulatory compliance, electrical safety or reliable production.
 
 ## A small handover test
 

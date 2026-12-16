@@ -67,7 +67,7 @@ A small object can have the right shape and still feel out of place on a desk. A
 
 CMF stands for color, material and finish. I would treat those as a single design decision with several different requirements. A matte surface, for example, is a finish, not a material. Plastic, wood and metal can all have matte or glossy finishes, with different results depending on their actual composition and processing.
 
-## Choose the surface by its job
+## Choose the surface in its working context
 
 There are three useful surfaces on the Bloom concept. The housing should be visually calm and protect the electronics. The optical window should distribute a light cue. The privacy control should be easy to identify and operate. These surfaces do not necessarily need the same material.
 
@@ -78,7 +78,7 @@ A dark matte enclosure may reduce distracting reflections, but color alone does 
   <figcaption>Original qualitative section sketch. The diffuser changes the apparent light distribution; the side walls reduce direct views of the emitter. It is not an optical simulation. <a href="/assets/img/from-electronics-to-product/surface-light.webp">Open full-size image</a>.</figcaption>
 </figure>
 
-I would compare the direct and diffused designs at similar perceived visibility. A very opaque panel may remove the bright point but also make the cue too faint. Turning up the LED to compensate could increase power and heat. Moving the panel farther from the emitter might help distribution, but increases enclosure depth. This is a system trade-off between optics, power and size, not a cosmetic detail.
+I would compare the direct and diffused designs at similar perceived visibility. A very opaque panel may remove the bright point but also make the cue too faint. Turning up the LED to compensate could increase power and heat. Moving the panel farther from the emitter might help distribution, but increases enclosure depth. These optical and mechanical constraints create a trade-off between light distribution, power and enclosure depth, not a cosmetic detail.
 
 ## Three candidate palettes
 
