@@ -118,7 +118,7 @@ Cover the names of the writers. Ask another reader which count they would use, w
 
 <details class="study-review">
   <summary>Check your review of the draft</summary>
-  <p>Underline each claim. Five releases covering 20 units each support the count. Subtracting 100 from demand supports the gap. The only time in the brief is the line’s deadline. It tells us nothing about when Quality will act. Even a release would leave reservations unchecked.</p>
+  <p>Underline each claim. Five releases covering 20 units each support the count. Subtracting 100 from demand supports the gap. The note gives no release time. The 09:00 deadline belongs to the production line. It tells us nothing about when Quality will act. Even a release would leave reservations unchecked.</p>
   <p><strong>Repair the handover.</strong> “We have 100 cleared sensors, ten short of the 110 needed. Ask Quality to confirm the status of T6 against receipt R62 before the planner checks allocation.”</p>
   <p>Score the drafts against the same four questions. Is the count supported? Is the gap clear? Does the right team have a specific next step? Is every promise backed by a record? Reject an invented promise even if the other three answers are good. The template check above cannot grade free text, so a person must review this trial.</p>
 </details>
@@ -217,6 +217,37 @@ A **metric** summarizes many runs, such as the number of blocked proposals per s
 This is part of **LLMOps**, the work of testing, releasing and monitoring a system that uses a language model. Version the prompt, model, rule and tool contract separately. If a new prompt starts inventing approvals, switch back to the fixed handover, keep the failing example and rerun it before restoring drafts. If a source is stale, changing the prompt will not refresh the record.
 
 {% include labs/ai-ready/receiving-drill.html cases="stale,qa-down" title="Locate the failure before you escalate" %}
+
+### The screen froze. Did the work stop?
+{: #reconnect}
+
+When support says “we retried”, I ask them to draw what happened twice. Did we open a second connection or ask the agent to do the job again?
+
+A **stream** delivers updates as work progresses. A **run** is one execution of the job. A **thread** groups related exchanges. The [LangSmith Cloud change log for 7–14 December 2026](https://docs.langchain.com/langsmith/changelog) describes separate routes for starting a run and rejoining a thread as older streaming routes are phased out. I’d put that distinction in the acceptance test for any replacement.
+
+Imagine the planner asks again at 08:48, creating trace H18 in the shift thread. In this exercise each run reads Quality once. The server keeps the result when the screen disconnects. The IDs below belong to our example.
+
+~~~text
+Planner           Application                 Quality
+Ask once    →     Start A (trace H18)      →   Read T6
+Screen drops      Save result for A       ←   v8 released
+Reconnect   →     ?
+~~~
+
+**Play the support analyst.** Both screens below eventually show 120. For each log, count the distinct runs and Quality reads for that one question. Which implementation would you accept?
+
+| Log | Before disconnect | After reconnect |
+| --- | --- | --- |
+| East | Start A, read T6 | Rejoin shift thread, display A |
+| West | Start A, read T6 | Start B, read T6, display B |
+
+<details class="study-review">
+  <summary>Check the logs and challenge the requirement</summary>
+  <p>East used one run and one read. West used two of each. Both got the count right. West did an extra lookup and left support with two answers to one request. I’d record the count, the number of starts and the number of reads in separate columns.</p>
+  <p><strong>Try to break East.</strong> Reconnect at 08:50 after revision 9 puts T6 on hold. Rejoining A can recover the historical answer of 120 at 08:48. It cannot certify that answer as current. Label the old result with its time. Before the planner acts, request a fresh check, record its purpose and show 100 with a new review. This second read is necessary.</p>
+</details>
+
+My acceptance test has two parts. Dropping the connection alone must never start another job. Asking for a current decision must check the current evidence. If I only measured fewer calls, I could reward the version that quietly reused an expired release.
 
 ### From a production signal to an insight
 {: #insights}

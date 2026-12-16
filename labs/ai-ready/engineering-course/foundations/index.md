@@ -179,6 +179,29 @@ A **schema** describes the required fields and their types. This contract requir
 
 Compare the [JSON Schema object rules](https://json-schema.org/understanding-json-schema/reference/object) with [the Python check](../shift.py). For the model side, see [image and text inputs](https://huggingface.co/docs/transformers/en/tasks/image_text_to_text) and the [structured output guide](/labs/ai-ready/engineering/structured-output/).
 
+### Would a video settle the argument?
+{: #video-evidence}
+
+At 08:45 someone sends me a clip called *T6 released*. I’d turn the sound off first. Try this with the fictional shot list below. The times are positions in the clip. You don’t need a camera or a model.
+
+| Position | Picture | Sound |
+| --- | --- | --- |
+| 00:02 | A label reads T6, 20 sensors | A scanner beeps |
+| 00:05 | The camera pans past a pallet | “That one is clear.” |
+| 00:08 | A green sticker fills the frame. The tray ID is out of shot. | Silence |
+
+Write down which tray has a green sticker. Now read the sound column. Did you change your answer? What did the speaker point at?
+
+A video model can help you inspect a short interval again. For example, the [11 December 2026 OpenAI release notes](https://developers.openai.com/api/docs/changelog/) describe a tool called `video_read` that can revisit frames and audio. Here’s the instruction I’d give it.
+
+> Find a frame showing the sticker and a legible tray ID together. Give the time and transcribe the ID. If you can’t find one, say “unlinked”. Quote the spoken claim separately.
+
+<details class="study-review">
+  <summary>Compare your evidence with mine</summary>
+  <p>I recorded “T6, 20 at 00:02” and “green sticker, tray unknown at 00:08”. The word “that” has no clear referent. A caption joining the two shots into “T6 cleared” invents a connection.</p>
+  <p><strong>Change one frame.</strong> Suppose 00:08 now shows T6 next to the sticker. I’d correct the photo record and still count 100. Receipt R62 covers the tray, but Quality revision 7 says hold. Ask Quality to reconcile the discrepancy. A current release for T6 would change the count. A sharper image alone cannot do that.</p>
+</details>
+
 ## 3. Turn a vague request into an acceptance test
 {: #lesson-03}
 

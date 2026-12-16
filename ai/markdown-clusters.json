@@ -31545,8 +31545,8 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 16797,
-        "heading_count": 13,
+        "body_characters": 18435,
+        "heading_count": 14,
         "headings": [
           "1. Why does a model give a convincing wrong answer?",
           "Make a prediction, then give the writer one more fact",
@@ -31557,6 +31557,7 @@
           "Set the boundary between rules and language",
           "A requirement I can actually test",
           "Could we just photograph the label?",
+          "Would a video settle the argument?",
           "3. Turn a vague request into an acceptance test",
           "Build your first version in a spreadsheet",
           "When would I train a model for this?",
@@ -31599,7 +31600,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 12203,
+        "body_characters": 12775,
         "heading_count": 12,
         "headings": [
           "Your first ten minutes",
@@ -31652,7 +31653,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 25944,
+        "body_characters": 28281,
         "heading_count": 16,
         "headings": [
           "10. Test what a bad answer would cause",
@@ -31665,12 +31666,12 @@
           "11. Draw the system you would support",
           "Follow one request through the boxes",
           "Make a trace you can read over the phone",
+          "The screen froze. Did the work stop?",
           "From a production signal to an insight",
           "Reconstruct the two minutes that changed the answer",
           "12. Defend a decision on a different assembly line",
           "Hand the requirement to another analyst",
-          "Optional Python challenge · Implement the missing check",
-          "Would I let a coding agent make the change?"
+          "Optional Python challenge · Implement the missing check"
         ],
         "internal_link_count": 5,
         "decision": "ready",

@@ -69,6 +69,18 @@ python3 shift.py search --depth 3
 python3 shift.py resume
 python3 shift.py review
 
+TWO EXTRA TESTS  /  SENSOR CASE
+02  Video at 08:45. At 00:02 the label says T6, 20. At 00:05 someone says
+    "That one is clear." At 00:08 a green sticker appears without an ID.
+    R62 matches T6. Quality v7 says hold. Which two observations can you
+    link? Add T6 to the last frame. What changes in the count and why?
+    __________________________________________________________________
+11  At 08:48 a planner asks once. Both systems start A and read v8, released.
+    After the screen drops, East rejoins and displays A. West starts B and
+    reads v8 again. Both display 120. Count starts and reads for each.
+    Reconnect at 08:50 under v9, hold. When is a fresh read justified?
+    __________________________________________________________________
+
 TRANSFER CASE  /  MOTOR ASSEMBLY
 Demand is 75 motors. Three totes of 20 are confirmed and cleared. A fourth
 tote of 20 has a current receipt. The release names a different tote.
@@ -81,6 +93,11 @@ label proves no posting. At depth two Q2b is missing. Resume with the saved
 scan reference and ask Quality for the current revision. Reuse gives
 100 / 120 / 120. Recheck gives 100 / 120 / 100. Those twenty units come
 from stale evidence. Neither version used a live model.
+
+Video. The ID and quantity appear together. Only the edited frame links
+the sticker to T6. Both versions leave 100 cleared under v7.
+Reconnect. East 1 start, 1 read. West 2 starts, 2 reads. Recover A as
+history. To decide now, check Quality again. Under v9 count 100.
 
 Motors. First count 60 motors, a gap of 15. Ask Quality to check the tote ID.
 With the corrected release, count 80 and let the planner check reservations.
