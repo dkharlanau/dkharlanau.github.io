@@ -174,20 +174,73 @@ python3 -m unittest -v test_receiving test_shift
 
 Expect ten decisions, no failed routes and eleven simulated reads in the first report. The tests check the decisions and the steps behind them, including the state that survives closing and reopening the database. In lesson 12 you’ll deliberately break a test and repair it.
 
-## What changed
+## Course update history
 {: #updates}
 
-**16 December 2026** · Two new worksheet exercises ask what a [video can prove](./foundations/#video-evidence) and how to [reconnect to a running job](./production/#reconnect). Try each one again after changing a single fact.
+Coming back to the course? Pick a question you haven’t tried yet. The dates below show when I changed the course. Each entry links to the evidence and the exercise.
 
-**16 December 2026** · I added a [market review](#market-signals), a hands-on harness comparison and a [trace investigation](./production/#insights). The new lab holds the proposed action constant across six cases. It tests the application’s controls. It gives no estimate of model quality.
+### Did the job run twice?
+{: #update-2026-12-16-reconnect .ae-update}
 
-The beginner walkthrough adds a record map, an editable search experiment and a timeline of the operator’s screen. You can now test your own search terms in the downloaded lab with `--query`.
+**16 December 2026** · [LangSmith’s December streaming changes](https://docs.langchain.com/langsmith/changelog) raised a question I’d ask during a migration. When the screen reconnects, does it pick up the existing job or start another one? A [role on SAP’s evaluation team](https://jobs.sap.com/en/jobs/744000165752938/senior-machine-learning-engineer-sap-ai-foundation-ai-evaluation-services/) makes a useful distinction between tool use and task success.
 
-I rebuilt the course around a problem on the receiving dock. The four chapters now share one design problem, ten browser cases and a second assembly line for the final review. The new shift replay lets you compare three Quality decisions. The project review shows how a stock figure can be counted twice. The technology guide connects each lesson to a test. The model outputs and ranked lists are examples. The code merges rankings, saves and reloads a checkpoint in SQLite and compares the routes.
+**Why it matters.** Two planners can both see 120 while one application has paid for a second lookup. I added a sequence diagram and two logs that let you catch the difference.
 
-**12 December 2026** · The [earlier syllabus and exercises](https://github.com/dkharlanau/dkharlanau.github.io/tree/56db4f916dddc6d6e849802e22a9753921e95a04/labs/ai-ready/engineering-course) brought together the first offline pack. I’ve kept those separate [protocol experiments](/assets/downloads/ai-engineering-offline.zip) for readers who want to examine streaming, cancellations and evaluation in detail. They use a different example.
+**Try it.** [Compare East and West in lesson 11](./production/#reconnect). Count the reads. Then move the clock to 08:50 and explain why another read is now worth making.
 
-**4 December 2026** · The [earlier course](https://github.com/dkharlanau/dkharlanau.github.io/tree/9f2d9694943fdf8dbee0b05c4baab780e0ed4dde/labs/ai-ready/engineering-course) distinguished checking every case in a small rule table from testing how a model handles unfamiliar language. That distinction still matters in [lesson 10](./production/#lesson-10).
+### Does the green sticker belong to T6?
+{: #update-2026-12-16-video .ae-update}
+
+**16 December 2026** · The [11 December OpenAI release notes](https://developers.openai.com/api/docs/changelog/) describe a tool that can revisit video frames and audio. I wanted to see what evidence I’d need before accepting a caption.
+
+**Why it matters.** A voice says “that one” while the camera moves. A model might join the first tray it saw to the last sticker it saw. I added a three-shot transcript and a worksheet question you can answer without a model.
+
+**Try it.** [Read the pictures first in lesson 2](./foundations/#video-evidence). Add the sound, then put the tray ID in the last frame. Which claim can you now defend?
+
+### Can a correct quantity hide an expired approval?
+{: #update-2026-12-16-harness .ae-update}
+
+**16 December 2026** · In the [market review](#market-signals) I found teams asking engineers to catch regressions and measure what changes for the user. That made me look again at a test that only checked the total.
+
+**Why it matters.** Quality can renew a release without changing the count. A check on quantity alone would carry the earlier acknowledgement forward. I added six alternative endings and three ways for the application to check the same proposal.
+
+**Try it.** [Compare the controls in lesson 10](./production/#gate-review). Find the failure that survives the quantity check, then [turn it into a pilot measure](./production/#insights).
+
+### Where did the second instruction go?
+{: #update-2026-12-16-retrieval .ae-update}
+
+**16 December 2026** · In the [beginner walkthrough](https://github.com/dkharlanau/dkharlanau.github.io/commit/f63abd44), I could explain why the tray was held using one passage. I still needed a second passage to name the person who could release it.
+
+**Why it matters.** The missing sentence might have disappeared during search or when the application chose what to send the model. I added a record map, an editable search and a screen timeline so you can locate the mistake.
+
+**Try it.** [Run the search in lesson 4](./connected-systems/#search-desk). Change the words you search for and check whether both current clauses reach the writer.
+
+### How can twenty sensors disappear in two minutes?
+{: #update-2026-12-16-shift .ae-update}
+
+**16 December 2026** · When I [rebuilt the course around one shift](https://github.com/dkharlanau/dkharlanau.github.io/commit/1609d71b), I found three meanings of “available” in the same conversation. Receiving, Quality and the planner each had a different question.
+
+**Why it matters.** A receipt can be perfectly correct while the planner is still ten units short. I connected the four chapters through a shift replay, ten practice cases and a final challenge on a motor assembly line.
+
+**Try it.** [Switch between 08:48 and 08:50](#shift). Name the record that changed. Then [test your rule on motors](./production/#lesson-12).
+
+### What survives a cancelled request?
+{: #update-2026-12-12-offline .ae-update}
+
+**12 December 2026** · The [earlier syllabus](https://github.com/dkharlanau/dkharlanau.github.io/tree/56db4f916dddc6d6e849802e22a9753921e95a04/labs/ai-ready/engineering-course) included experiments in streaming and cancellation. I packaged them for offline use.
+
+**Why it matters.** Closing a screen tells you very little about what the service recorded. A local experiment lets you inspect the events in order.
+
+**Try it.** [Download the original protocol lab](/assets/downloads/ai-engineering-offline.zip). Follow its README and run `cancellation_receipt.py`. This earlier lab uses a separate example.
+
+### What does a passing test actually prove?
+{: #update-2026-12-04-evaluation .ae-update}
+
+**4 December 2026** · In the [earlier course](https://github.com/dkharlanau/dkharlanau.github.io/tree/9f2d9694943fdf8dbee0b05c4baab780e0ed4dde/labs/ai-ready/engineering-course) I separated two questions. Did we check every row of a rule table? How well does the model handle a sentence we haven’t seen before?
+
+**Why it matters.** You can finish the first test and still have no evidence for the second. I carried that distinction into the comparison of scripted proposals and a writing experiment.
+
+**Try it.** [Score the ten cases in lesson 10](./production/#lesson-10). Explain why only eight belong in the score for draft quality.
 
 **What I still want to test.** Give the same receiving notes to two groups of planners. One gets the fixed handover, the other gets a draft written with a model. Which group reaches the right person sooner? How often does either group mistake a deadline for a release? The lab cannot answer that for them.
 

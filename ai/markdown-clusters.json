@@ -31600,8 +31600,8 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 12775,
-        "heading_count": 12,
+        "body_characters": 16161,
+        "heading_count": 16,
         "headings": [
           "Your first ten minutes",
           "Why I start with a warehouse",
@@ -31614,7 +31614,11 @@
           "Try the optional Python lab",
           "Your first run from the download",
           "Check your copy",
-          "What changed"
+          "Course update history",
+          "Did the job run twice?",
+          "Does the green sticker belong to T6?",
+          "Can a correct quantity hide an expired approval?",
+          "Where did the second instruction go?"
         ],
         "internal_link_count": 9,
         "decision": "ready",
