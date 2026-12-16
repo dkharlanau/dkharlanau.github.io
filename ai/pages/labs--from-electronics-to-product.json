@@ -59,6 +59,11 @@
       "type": "related_topic",
       "title": "AI Ready — Evals and Reliability",
       "url": "/labs/ai-ready/evals-reliability/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Design fundamentals: learning to see a physical product",
+      "url": "/labs/from-electronics-to-product/design-foundations/"
     }
   ],
   "sources": [

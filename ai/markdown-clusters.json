@@ -6,11 +6,11 @@
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1113,
-    "indexable_pages": 712,
-    "reviewed_retrieval_pages": 498,
+    "markdown_pages": 1114,
+    "indexable_pages": 713,
+    "reviewed_retrieval_pages": 499,
     "routing_pages": 7,
-    "ready_pages": 705,
+    "ready_pages": 706,
     "needs_metadata": 1,
     "needs_depth": 6,
     "deferred_pages": 401
@@ -1874,10 +1874,10 @@
     {
       "id": "pages",
       "label": "Public site pages",
-      "page_count": 116,
-      "indexable_count": 55,
-      "retrieval_count": 40,
-      "ready_count": 54,
+      "page_count": 117,
+      "indexable_count": 56,
+      "retrieval_count": 41,
+      "ready_count": 55,
       "urls": [
         "https://dkharlanau.github.io/atlas/glossary/available-to-promise/",
         "https://dkharlanau.github.io/atlas/glossary/clean-core/",
@@ -1948,6 +1948,7 @@
         "https://dkharlanau.github.io/labs/enterprise-context/procurement/suppliers/automatic-payments/",
         "https://dkharlanau.github.io/labs/enterprise-context/procurement/suppliers/bank-clearing/",
         "https://dkharlanau.github.io/labs/enterprise-context/procurement/suppliers/rejections-recovery/",
+        "https://dkharlanau.github.io/labs/from-electronics-to-product/design-foundations/",
         "https://dkharlanau.github.io/labs/industrial-ai/",
         "https://dkharlanau.github.io/labs/industrial-ai/local-lab/",
         "https://dkharlanau.github.io/labs/industrial-ai/order-handover/",
@@ -40126,6 +40127,56 @@
       }
     },
     {
+      "source_file": "labs/from-electronics-to-product/design-foundations/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/design-foundations/",
+      "title": "Design fundamentals: learning to see a physical product",
+      "description": "Learn form, function, proportions, visual hierarchy and interaction through a hands-on cardboard design exercise for a screenless desk device.",
+      "content_type": "labs",
+      "section": "from-electronics-to-product",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [
+        "physical-product-engineering",
+        "industrial-design",
+        "design-fundamentals",
+        "prototyping"
+      ],
+      "related_urls": [
+        "/labs/from-electronics-to-product/",
+        "/labs/industrial-ai/",
+        "/labs/ai-ready/evals-reliability/"
+      ],
+      "permalink": "/labs/from-electronics-to-product/design-foundations/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 9228,
+        "heading_count": 6,
+        "headings": [
+          "Read a product in context: three layers",
+          "Learn the visual vocabulary",
+          "One need, three forms and their constraints",
+          "Studio exercise: five steps from sketch to model",
+          "Before you move on",
+          "References and further learning"
+        ],
+        "internal_link_count": 5,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
       "source_file": "labs/from-electronics-to-product/index.md",
       "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/",
       "title": "From Electronics to Product",
@@ -40146,7 +40197,8 @@
       "related_urls": [
         "/labs/",
         "/labs/industrial-ai/",
-        "/labs/ai-ready/evals-reliability/"
+        "/labs/ai-ready/evals-reliability/",
+        "/labs/from-electronics-to-product/design-foundations/"
       ],
       "permalink": "/labs/from-electronics-to-product/",
       "status": "reviewed",
@@ -40158,17 +40210,18 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8027,
-        "heading_count": 6,
+        "body_characters": 10822,
+        "heading_count": 7,
         "headings": [
+          "Physical Product Design course",
           "The first project: Bloom",
           "Prototype before the enclosure",
           "Design is part of the interface",
-          "Learning path",
+          "Engineering build sequence",
           "A first design exercise",
           "Evidence and next steps"
         ],
-        "internal_link_count": 5,
+        "internal_link_count": 7,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
