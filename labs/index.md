@@ -9,7 +9,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-11
+last_modified_at: 2026-12-16
 hide_global_cta: true
 tags:
   - sap
@@ -63,6 +63,7 @@ semantic_links:
       <li><a href="/labs/enterprise-context/" data-open-same-tab="true"><strong>SAP Enterprise</strong><small>Follow a sales order, purchase order or material through the systems and teams that handle it.</small></a></li>
       <li><a href="/labs/solution-architecture-bytes/" data-open-same-tab="true"><strong>Solution Architecture Bytes</strong><small>Compare SAP and non-SAP implementation options, estimate effort, and test architecture failure modes with synthetic data.</small></a></li>
       <li><a href="/labs/industrial-ai/" data-open-same-tab="true"><strong>From Sensor to Enterprise</strong><small>Count parts with an ESP32, investigate a shift handover and decide what belongs on a production order.</small></a></li>
+      <li><a href="/labs/from-electronics-to-product/" data-open-same-tab="true"><strong>From Electronics to Product</strong><small>Design useful physical devices from Arduino circuits and cardboard prototypes to kinetic enclosures, 3D printing and local AI.</small></a></li>
       <li><a href="/labs/ai-ready/" data-open-same-tab="true"><strong>AI Ready Architecture</strong><small>Data, retrieval, MCP, tools, agents, evaluations, security, deployment, and production boundaries.</small></a></li>
       <li><a href="/labs/business-ai/" data-open-same-tab="true"><strong>Business AI</strong><small>Study where AI helped in a business process, where it failed and how to check the outcome.</small></a></li>
       <li><a href="/labs/enterprise-assurance/" data-open-same-tab="true"><strong>Enterprise Assurance</strong><small>ISO management systems, ISAE and SOC reports, cloud and industry schemes, vendor evidence, control scope, and practical due diligence.</small></a></li>

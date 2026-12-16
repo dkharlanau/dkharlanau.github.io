@@ -7,11 +7,11 @@
   "summary": {
     "skills": 43,
     "tracks": 6,
-    "lab_pages": 363,
-    "mapped": 172,
+    "lab_pages": 364,
+    "mapped": 173,
     "excluded": 4,
     "needs_decision": 187,
-    "decision_coverage_percent": 48.5
+    "decision_coverage_percent": 48.6
   },
   "track_stats": {
     "sales": {
@@ -7436,6 +7436,19 @@
         "delivery-testing",
         "integration-recovery",
         "logistics-master-data"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/from-electronics-to-product/index.md",
+      "route": "/labs/from-electronics-to-product/",
+      "title": "From Electronics to Product",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "ai-evaluation",
+        "delivery-lifecycle",
+        "delivery-testing"
       ],
       "reason": ""
     },
