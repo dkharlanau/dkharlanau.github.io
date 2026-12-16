@@ -94,7 +94,7 @@ level: 2
 
     <h3>Would a second request help?</h3>
     <p>Suppose the receiving team finds a saved order at 10:02 while the caller still shows a wait. Ask for the order reference and match it to the original request. If they match, investigate the missing reply. If the receiver can only say “we have an order for that customer”, the outcome is still open.</p>
-    <p>In the <a href="/skill-hub/sap-architecture-course/integration/">lost-response exercise</a>, try recovering the order without its SAP number. For a queued change, add a second test. Can the <a href="/labs/solution-architecture-bytes/idoc-reprocessing/">earlier message overwrite a later correction</a> if someone sends it again outside the queue?</p>
+    <p>Try recovering the order without its SAP number. For a queued change, add a second test. Can the <a href="/labs/solution-architecture-bytes/idoc-reprocessing/">earlier message overwrite a later correction</a> if someone sends it again outside the queue?</p>
 
     <h2>Where to check in SAP</h2>
     <ul>

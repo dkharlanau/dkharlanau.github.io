@@ -90,7 +90,7 @@ For SAP work, the workspace should receive **synthetic data by default**. Produc
 
 Suppose a worker sends an order, saves the returned order number and then records the job as complete. Kill it after it saves the number. Recovery looks easy. The next worker can look up the order.
 
-Move the interruption back one line. SAP has accepted the order and the worker loses the reply before saving anything. A restart now has a job ID and no order number. I would ask the team to recover it using a [reference assigned before the send](/skill-hub/sap-architecture-course/integration/). If the only available lookup requires the missing number, we have just found the most useful test in the platform review.
+Move the interruption back one line. SAP has accepted the order and the worker loses the reply before saving anything. A restart now has a job ID and no order number. I would ask the team to recover it using a reference assigned before the send. If the only available lookup requires the missing number, we have just found the most useful test in the platform review.
 
 ## 45-minute tabletop test
 

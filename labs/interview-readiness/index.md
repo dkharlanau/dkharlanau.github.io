@@ -97,12 +97,10 @@ semantic_links:
       <article class="ir-card">
         <p class="ir-kicker">01 / Business problem</p><h3>What did we promise?</h3>
         <p>Ask Sales to read back the message. “Request received” leaves room for review. “Credit confirmed” commits the company under this scenario.</p>
-        <p><a class="ir-link" href="/skill-hub/sap-architecture-course/">SAP Architect Field Course</a></p>
       </article>
       <article class="ir-card">
         <p class="ir-kicker">02 / Process</p><h3>Where might the order be?</h3>
         <p>Draw the last two steps. SAP may have saved the order before the response disappeared. Which reference survives a second click?</p>
-        <p><a class="ir-link" href="/skill-hub/sap-architecture-course/integration/">Trace a lost response</a></p>
       </article>
       <article class="ir-card">
         <p class="ir-kicker">03 / Decision</p><h3>Can support safely retry?</h3>

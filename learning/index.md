@@ -24,7 +24,6 @@ hide_global_cta: true
     <h2 id="learning-start-title">What do you want to practise?</h2>
     <ul class="learn-routes">
       <li><a href="/labs/solution-architecture-bytes/"><strong>Solve one case in Solution Architecture Bytes</strong><span>A warehouse scanner lost its reply. Decide what you would check before retrying the goods receipt.</span></a></li>
-      <li><a href="/skill-hub/sap-architecture-course/"><strong>Work through the SAP Architect Field Course</strong><span>Two orders compete for one credit limit. Follow the same case from the business rule to the release decision.</span></a></li>
       <li><a href="/labs/ai-ready/practice/"><strong>Run an AI Engineering experiment</strong><span>Run a small Python project, change one constraint, and compare the results before you add complexity.</span></a></li>
     </ul>
   </section>

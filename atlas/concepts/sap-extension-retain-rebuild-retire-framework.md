@@ -93,7 +93,7 @@ sitemap: true
     <h3>Would you retire half an extension?</h3>
     <p>Suppose a sales portal calculates available credit and also keeps the reference used to find an order after a timeout. The project demonstrates that the configured SAP check can replace the calculation. Which part can we switch off?</p>
     <p>I would retire the calculation once both sales channels pass the same control tests. I would keep the lookup until support can find every order in the agreed recovery window, including those placed before cutover. Removing the table on Friday can make Monday’s retry the most expensive order of the week.</p>
-    <p>Test that decision with the <a href="/labs/solution-architecture-bytes/credit-capacity/">shared credit limit experiment</a>. Then use the <a href="/skill-hub/sap-architecture-course/extensions-and-automation/">extension placement lesson</a> to decide where the remaining lookup belongs. Give the lookup a retirement condition of its own.</p>
+    <p>Test that decision with the <a href="/labs/solution-architecture-bytes/credit-capacity/">shared credit limit experiment</a>. Then decide where the remaining lookup belongs. Give the lookup a retirement condition of its own.</p>
 
     <h2>Architecture and organisational implications</h2>
     <p>An extension decision is not complete until someone owns the capability, the data consequences, the integration consequences, and the run-state support model. A technically clean rebuild on BTP can still make the operating landscape worse if it adds another runtime with no owner, weak monitoring, and unclear retirement rules.</p>

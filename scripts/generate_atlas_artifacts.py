@@ -476,7 +476,6 @@ def _derive_section(rel_path, fm):
 
 MARKDOWN_CLUSTER_LABELS = {
     "ai": "AI routing and machine-readable pages",
-    "sap-architecture-course": "SAP Architect Field Course",
     "sap-ams": "SAP AMS and operations",
     "sap-integration": "SAP integration and interoperability",
     "sap-master-data": "SAP master data and governance",
@@ -521,8 +520,6 @@ def _markdown_cluster_ids(rel_path, fm):
 
     if normalized.startswith("ai/") or fm.get("intent_id"):
         add("ai")
-    if "sap-architecture-course" in normalized or fm.get("sap_architecture_course"):
-        add("sap-architecture-course")
     if normalized.startswith("skill-hub/"):
         add("skill-hub")
     if normalized.startswith("atlas/"):

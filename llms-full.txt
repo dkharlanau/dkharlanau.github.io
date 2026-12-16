@@ -4428,7 +4428,7 @@ Home
     Would you retire half an extension?
     Suppose a sales portal calculates available credit and also keeps the reference used to find an order after a timeout. The project demonstrates that the configured SAP check can replace the calculation. Which part can we switch off?
     I would retire the calculation once both sales channels pass the same control tests. I would keep the lookup until support can find every order in the agreed recovery window, including those placed before cutover. Removing the table on Friday can make Monday’s retry the most expensive order of the week.
-    Test that decision with the shared credit limit experiment. Then use the extension placement lesson to decide where the remaining lookup belongs. Give the lookup a retirement condition of its own.
+    Test that decision with the shared credit limit experiment. Then decide where the remaining lookup belongs. Give the lookup a retirement condition of its own.
 
     Architecture and organisational implications
     An extension decision is not complete until someone owns the capability, the data consequences, the integration consequences, and the run-state support model. A technically clean rebuild on BTP can still make the operating landscape worse if it adds another runtime with no owner, weak monitoring, and unclear retirement rules.
@@ -11028,7 +11028,7 @@ Home
 
     Would a second request help?
     Suppose the receiving team finds a saved order at 10:02 while the caller still shows a wait. Ask for the order reference and match it to the original request. If they match, investigate the missing reply. If the receiver can only say “we have an order for that customer”, the outcome is still open.
-    In the lost-response exercise, try recovering the order without its SAP number. For a queued change, add a second test. Can the earlier message overwrite a later correction if someone sends it again outside the queue?
+    Try recovering the order without its SAP number. For a queued change, add a second test. Can the earlier message overwrite a later correction if someone sends it again outside the queue?
 
     Where to check in SAP
 

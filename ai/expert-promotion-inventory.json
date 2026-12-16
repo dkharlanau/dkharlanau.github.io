@@ -3,8 +3,8 @@
   "schema_version": "1.0",
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
-    "enabled": 313,
-    "excluded": 154,
+    "enabled": 307,
+    "excluded": 153,
     "deferred": 575
   },
   "entries": [
@@ -11957,90 +11957,6 @@
       "status": "reviewed",
       "title": "Root Cause Analysis — Working Skill",
       "expert_domain": "sap-ams",
-      "decision": "enabled",
-      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
-    },
-    {
-      "source_file": "skill-hub/sap-architecture-course/index.md",
-      "content_type": "skill-hub",
-      "canonical_url": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/",
-      "indexable": true,
-      "verified": true,
-      "status": "reviewed",
-      "title": "SAP Architect Field Course",
-      "expert_domain": "sap-integration",
-      "decision": "excluded",
-      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
-    },
-    {
-      "source_file": "skill-hub/sap-architecture-course/architecture-room.md",
-      "content_type": "skill-hub",
-      "canonical_url": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/architecture-room/",
-      "indexable": true,
-      "verified": true,
-      "status": "reviewed",
-      "title": "Would you release this SAP order portal?",
-      "expert_domain": "sap-architecture",
-      "decision": "enabled",
-      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
-    },
-    {
-      "source_file": "skill-hub/sap-architecture-course/data-and-intelligence.md",
-      "content_type": "skill-hub",
-      "canonical_url": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/data-and-intelligence/",
-      "indexable": true,
-      "verified": true,
-      "status": "reviewed",
-      "title": "Which credit balance can the portal show?",
-      "expert_domain": "sap-architecture",
-      "decision": "enabled",
-      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
-    },
-    {
-      "source_file": "skill-hub/sap-architecture-course/extensions-and-automation.md",
-      "content_type": "skill-hub",
-      "canonical_url": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/extensions-and-automation/",
-      "indexable": true,
-      "verified": true,
-      "status": "reviewed",
-      "title": "Where should an SAP extension make a decision?",
-      "expert_domain": "sap-integration",
-      "decision": "enabled",
-      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
-    },
-    {
-      "source_file": "skill-hub/sap-architecture-course/integration.md",
-      "content_type": "skill-hub",
-      "canonical_url": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/integration/",
-      "indexable": true,
-      "verified": true,
-      "status": "reviewed",
-      "title": "Can I retry an SAP order after a timeout?",
-      "expert_domain": "sap-integration",
-      "decision": "enabled",
-      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
-    },
-    {
-      "source_file": "skill-hub/sap-architecture-course/operations-security-resilience.md",
-      "content_type": "skill-hub",
-      "canonical_url": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/operations-security-resilience/",
-      "indexable": true,
-      "verified": true,
-      "status": "reviewed",
-      "title": "How do you recover an order without releasing it?",
-      "expert_domain": "sap-architecture",
-      "decision": "enabled",
-      "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
-    },
-    {
-      "source_file": "skill-hub/sap-architecture-course/system-mindset.md",
-      "content_type": "skill-hub",
-      "canonical_url": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/system-mindset/",
-      "indexable": true,
-      "verified": true,
-      "status": "reviewed",
-      "title": "Who can promise the last EUR 30,000?",
-      "expert_domain": "sap-architecture",
       "decision": "enabled",
       "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
     },

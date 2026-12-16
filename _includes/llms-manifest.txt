@@ -40,7 +40,6 @@ Use this route for SAP concepts, diagnostics, decision cards, interview preparat
 Useful entry points:
 
 - Knowledge: https://dkharlanau.github.io/knowledge/
-- [SAP Architect Field Course](https://dkharlanau.github.io/skill-hub/sap-architecture-course/) follows one shared credit limit through six architecture decisions.
 - [Solution Architecture Bytes](https://dkharlanau.github.io/labs/solution-architecture-bytes/) compares SAP implementation options and the tests that distinguish them.
 - Interview Readiness: https://dkharlanau.github.io/labs/interview-readiness/
 - Reviewed Decision Cards: https://dkharlanau.github.io/labs/enterprise-context/decisions/

@@ -230,7 +230,7 @@ def infer_content_model(rel_path: str, fm: dict[str, Any]) -> tuple[str, bool]:
         return "dataset", True
     if path.startswith(("agent-tools/", "mcp/")):
         return "tool", True
-    if "sap-architecture-course" in path or path.startswith("skill-hub/architecture/"):
+    if path.startswith("skill-hub/architecture/"):
         return "architecture", True
     if path.startswith(("research/", "_radar/")):
         return "research", True

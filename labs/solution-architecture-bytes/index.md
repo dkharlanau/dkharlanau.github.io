@@ -54,7 +54,7 @@ semantic_links:
 2. **The second order is genuine.** A different order ID is correct. Both orders still compete for [one customer's credit](/labs/solution-architecture-bytes/credit-capacity/). Deduplication alone lets both through.
 3. **The comparison found a missing partner.** Check the [selection and cutoff](/labs/solution-architecture-bytes/migration-reconciliation/). A reload can create a record that was deliberately excluded.
 
-I use these cases to practise the part of solution architecture that rarely fits on a slide. Name the business action, show where it becomes binding and bring a test that could change the recommendation. The [SAP Architect Field Course](/skill-hub/sap-architecture-course/) takes the credit case through six decisions, from the wording on a portal to the evidence for release.
+I use these cases to practise the part of solution architecture that rarely fits on a slide. Name the business action, show where it becomes binding and bring a test that could change the recommendation.
 
 ## What do you need to do?
 

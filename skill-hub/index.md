@@ -147,10 +147,6 @@ verified: true
       <p>Capability mapping, solution architecture review, architecture decision records, non-functional requirements, system context mapping.</p>
     </div>
     <div class="topic-card">
-      <h3><a href="/skill-hub/sap-architecture-course/">SAP Architect Field Course</a></h3>
-      <p>Two orders compete for one credit limit. Work through six decisions and write an interface contract, recovery plan and release recommendation.</p>
-    </div>
-    <div class="topic-card">
       <h3><a href="/skill-hub/integration-architecture/">Integration Architecture</a></h3>
       <p>API integration, event-driven architecture, data mesh, interface ownership, integration observability, error handling.</p>
     </div>

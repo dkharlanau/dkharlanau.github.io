@@ -56,7 +56,7 @@ The interesting distinction is between selecting a business object, detecting a 
 
 At 14:00 the partner sees no block. At 14:01 Sales sets one. At 14:03 Sales removes it. A poll at 14:05 reads exactly what the partner saw at 14:00. For a current directory that may be a perfectly good result.
 
-Now add an order accepted at 14:02. An event history could help reconstruct the incident, but even a complete history delivered at 14:05 comes too late to prevent the order. If the block must stop acceptance, I would move that check to the [binding decision](/skill-hub/sap-architecture-course/system-mindset/) and test the outage behavior there. This one timestamp changes the integration requirement.
+Now add an order accepted at 14:02. An event history could help reconstruct the incident, but even a complete history delivered at 14:05 comes too late to prevent the order. If the block must stop acceptance, I would move that check to the binding decision and test the outage behavior there. This one timestamp changes the integration requirement.
 
 ## The reported business need
 

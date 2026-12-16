@@ -6,11 +6,11 @@
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1082,
-    "indexable_pages": 681,
-    "reviewed_retrieval_pages": 467,
+    "markdown_pages": 1075,
+    "indexable_pages": 674,
+    "reviewed_retrieval_pages": 460,
     "routing_pages": 7,
-    "ready_pages": 674,
+    "ready_pages": 667,
     "needs_metadata": 1,
     "needs_depth": 6,
     "deferred_pages": 401
@@ -34,23 +34,6 @@
         "https://dkharlanau.github.io/ai/practical-ai-for-sap-support/",
         "https://dkharlanau.github.io/ai/publications/",
         "https://dkharlanau.github.io/ai/sap-ams-improvement/"
-      ]
-    },
-    {
-      "id": "sap-architecture-course",
-      "label": "SAP Architect Field Course",
-      "page_count": 7,
-      "indexable_count": 7,
-      "retrieval_count": 7,
-      "ready_count": 7,
-      "urls": [
-        "https://dkharlanau.github.io/skill-hub/sap-architecture-course/architecture-room/",
-        "https://dkharlanau.github.io/skill-hub/sap-architecture-course/data-and-intelligence/",
-        "https://dkharlanau.github.io/skill-hub/sap-architecture-course/extensions-and-automation/",
-        "https://dkharlanau.github.io/skill-hub/sap-architecture-course/",
-        "https://dkharlanau.github.io/skill-hub/sap-architecture-course/integration/",
-        "https://dkharlanau.github.io/skill-hub/sap-architecture-course/operations-security-resilience/",
-        "https://dkharlanau.github.io/skill-hub/sap-architecture-course/system-mindset/"
       ]
     },
     {
@@ -268,10 +251,10 @@
     {
       "id": "sap-integration",
       "label": "SAP integration and interoperability",
-      "page_count": 262,
-      "indexable_count": 162,
-      "retrieval_count": 144,
-      "ready_count": 158,
+      "page_count": 260,
+      "indexable_count": 160,
+      "retrieval_count": 142,
+      "ready_count": 156,
       "urls": [
         "https://dkharlanau.github.io/blog/build-a-sap-aif-fiori-mass-validation-workbench/",
         "https://dkharlanau.github.io/blog/centralized-or-federated-sap-integration-architecture-how-to-divide/",
@@ -519,8 +502,6 @@
         "https://dkharlanau.github.io/skill-hub/problem-solving-operations/integration-contract-change-review-working-skill/",
         "https://dkharlanau.github.io/skill-hub/problem-solving-operations/service-dependency-mapping-working-skill/",
         "https://dkharlanau.github.io/skill-hub/sap-ams/change-impact-analysis-working-skill/",
-        "https://dkharlanau.github.io/skill-hub/sap-architecture-course/",
-        "https://dkharlanau.github.io/skill-hub/sap-architecture-course/integration/",
         "https://dkharlanau.github.io/skill-hub/systems-analysis/",
         "https://dkharlanau.github.io/skill-hub/systems-analysis/interface-requirement-analysis-working-skill/",
         "https://dkharlanau.github.io/triz/cases/",
@@ -1300,10 +1281,10 @@
     {
       "id": "skill-hub",
       "label": "Skill Hub",
-      "page_count": 146,
-      "indexable_count": 134,
-      "retrieval_count": 134,
-      "ready_count": 134,
+      "page_count": 139,
+      "indexable_count": 127,
+      "retrieval_count": 127,
+      "ready_count": 127,
       "urls": [
         "https://dkharlanau.github.io/skill-hub/agent-usage-guide/",
         "https://dkharlanau.github.io/skill-hub/ai-assisted-analysis/ai-accountability-working-skill/",
@@ -1420,13 +1401,6 @@
         "https://dkharlanau.github.io/skill-hub/sap-ams/operational-knowledge-capture-working-skill/",
         "https://dkharlanau.github.io/skill-hub/sap-ams/recurring-ticket-pattern-analysis-working-skill/",
         "https://dkharlanau.github.io/skill-hub/sap-ams/root-cause-analysis-working-skill/",
-        "https://dkharlanau.github.io/skill-hub/sap-architecture-course/architecture-room/",
-        "https://dkharlanau.github.io/skill-hub/sap-architecture-course/data-and-intelligence/",
-        "https://dkharlanau.github.io/skill-hub/sap-architecture-course/extensions-and-automation/",
-        "https://dkharlanau.github.io/skill-hub/sap-architecture-course/",
-        "https://dkharlanau.github.io/skill-hub/sap-architecture-course/integration/",
-        "https://dkharlanau.github.io/skill-hub/sap-architecture-course/operations-security-resilience/",
-        "https://dkharlanau.github.io/skill-hub/sap-architecture-course/system-mindset/",
         "https://dkharlanau.github.io/skill-hub/skill-page-template/",
         "https://dkharlanau.github.io/skill-hub/skill-template-contract/",
         "https://dkharlanau.github.io/skill-hub/systems-analysis/",
@@ -10949,7 +10923,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6219,
+        "body_characters": 6181,
         "heading_count": 11,
         "headings": [
           "Core idea",
@@ -10964,7 +10938,7 @@
           "Expected decision outputs",
           "Related pages"
         ],
-        "internal_link_count": 8,
+        "internal_link_count": 7,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -15662,7 +15636,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 13969,
+        "body_characters": 13938,
         "heading_count": 16,
         "headings": [
           "What does qRFC add to tRFC?",
@@ -15682,7 +15656,7 @@
           "Official references",
           "Boundaries and non-goals"
         ],
-        "internal_link_count": 19,
+        "internal_link_count": 18,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -33241,7 +33215,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 5057,
+        "body_characters": 5006,
         "heading_count": 5,
         "headings": [
           "Separate three layers",
@@ -33250,7 +33224,7 @@
           "Stop the worker one line earlier",
           "45-minute tabletop test"
         ],
-        "internal_link_count": 4,
+        "internal_link_count": 3,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -40760,12 +40734,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 5443,
+        "body_characters": 5378,
         "heading_count": 1,
         "headings": [
           "“The order timed out. Can we send it again?”"
         ],
-        "internal_link_count": 24,
+        "internal_link_count": 22,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -41124,7 +41098,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 13342,
+        "body_characters": 13220,
         "heading_count": 11,
         "headings": [
           "Who should approve an invoice when the creator is a technical user?",
@@ -41139,7 +41113,7 @@
           "The reusable lesson",
           "Sources"
         ],
-        "internal_link_count": 4,
+        "internal_link_count": 3,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -41236,7 +41210,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 18318,
+        "body_characters": 18152,
         "heading_count": 10,
         "headings": [
           "Find the point where a promise becomes binding",
@@ -41250,7 +41224,7 @@
           "A question to take into a workshop",
           "Source register"
         ],
-        "internal_link_count": 6,
+        "internal_link_count": 5,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -41346,7 +41320,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7574,
+        "body_characters": 7517,
         "heading_count": 6,
         "headings": [
           "The house number went back to 14",
@@ -41356,7 +41330,7 @@
           "The cost of waiting for a missing change",
           "Evidence and limitations"
         ],
-        "internal_link_count": 5,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -41393,7 +41367,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 9753,
+        "body_characters": 9580,
         "heading_count": 7,
         "headings": [
           "What do you need to do?",
@@ -41404,7 +41378,7 @@
           "How a study earns its place",
           "Related learning and source starting points"
         ],
-        "internal_link_count": 24,
+        "internal_link_count": 23,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -41662,7 +41636,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 13618,
+        "body_characters": 13564,
         "heading_count": 11,
         "headings": [
           "Can you prove that a customer was blocked for two minutes?",
@@ -41677,7 +41651,7 @@
           "Transfer the decision",
           "Sources"
         ],
-        "internal_link_count": 4,
+        "internal_link_count": 3,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -42014,7 +41988,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 1609,
+        "body_characters": 1450,
         "heading_count": 4,
         "headings": [
           "What do you want to practise?",
@@ -42022,7 +41996,7 @@
           "SAP practice",
           "Practice packs"
         ],
-        "internal_link_count": 8,
+        "internal_link_count": 7,
         "decision": "deferred",
         "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
         "indexable": false,
@@ -47869,7 +47843,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3779,
+        "body_characters": 3738,
         "heading_count": 11,
         "headings": [
           "Data Architecture Selection",
@@ -47884,7 +47858,7 @@
           "How the skills connect",
           "Status and limitations"
         ],
-        "internal_link_count": 11,
+        "internal_link_count": 10,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -49604,7 +49578,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 11110,
+        "body_characters": 10918,
         "heading_count": 16,
         "headings": [
           "What Skill Hub is",
@@ -49622,9 +49596,9 @@
           "AI-Assisted Analysis",
           "AI-Assisted Development",
           "Architecture",
-          "SAP Architect Field Course"
+          "Integration Architecture"
         ],
-        "internal_link_count": 109,
+        "internal_link_count": 108,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -52199,329 +52173,6 @@
           "Defect classification"
         ],
         "internal_link_count": 14,
-        "decision": "ready",
-        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
-        "indexable": true,
-        "reviewed_retrieval_eligible": true,
-        "routing_eligible": false
-      }
-    },
-    {
-      "source_file": "skill-hub/sap-architecture-course/architecture-room.md",
-      "canonical_url": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/architecture-room/",
-      "title": "Would you release this SAP order portal?",
-      "description": "Write an SAP architecture decision record for an order portal. Defend a limited release and identify the evidence that would change its scope.",
-      "content_type": "skill-hub",
-      "section": "sap-architecture-course",
-      "clusters": [
-        "sap-architecture-course",
-        "skill-hub"
-      ],
-      "primary_cluster": "sap-architecture-course",
-      "tags": [],
-      "related_urls": [
-        "/skill-hub/sap-architecture-course/operations-security-resilience/",
-        "/skill-hub/sap-architecture-course/",
-        "/labs/solution-architecture-bytes/credit-capacity/",
-        "/labs/solution-architecture-bytes/solution-navigator/"
-      ],
-      "permalink": "/skill-hub/sap-architecture-course/architecture-room/",
-      "status": "reviewed",
-      "verified": true,
-      "sitemap": true,
-      "readiness": {
-        "title_present": true,
-        "description_present": true,
-        "permalink_present": true,
-        "h1_present": true,
-        "substantive": true,
-        "body_characters": 3821,
-        "heading_count": 5,
-        "headings": [
-          "Put three pieces of evidence on the table",
-          "The decision I would circulate",
-          "Architecture room decision sheet",
-          "Change one condition",
-          "Sources and limits"
-        ],
-        "internal_link_count": 5,
-        "decision": "ready",
-        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
-        "indexable": true,
-        "reviewed_retrieval_eligible": true,
-        "routing_eligible": false
-      }
-    },
-    {
-      "source_file": "skill-hub/sap-architecture-course/data-and-intelligence.md",
-      "canonical_url": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/data-and-intelligence/",
-      "title": "Which credit balance can the portal show?",
-      "description": "Build a credit balance contract for an SAP portal. Trace payer, credit segment, time and missing evidence before a dashboard or an AI assistant explains a hold.",
-      "content_type": "skill-hub",
-      "section": "sap-architecture-course",
-      "clusters": [
-        "sap-architecture-course",
-        "skill-hub"
-      ],
-      "primary_cluster": "sap-architecture-course",
-      "tags": [],
-      "related_urls": [
-        "/skill-hub/sap-architecture-course/integration/",
-        "/skill-hub/sap-architecture-course/extensions-and-automation/",
-        "/labs/solution-architecture-bytes/credit-capacity/",
-        "/labs/ai-ready/engineering-course/foundations/"
-      ],
-      "permalink": "/skill-hub/sap-architecture-course/data-and-intelligence/",
-      "status": "reviewed",
-      "verified": true,
-      "sitemap": true,
-      "readiness": {
-        "title_present": true,
-        "description_present": true,
-        "permalink_present": true,
-        "h1_present": true,
-        "substantive": true,
-        "body_characters": 3470,
-        "heading_count": 5,
-        "headings": [
-          "Two correct screens, one bad answer",
-          "What may the assistant say?",
-          "Data product sketch",
-          "Change one condition",
-          "Sources and limits"
-        ],
-        "internal_link_count": 5,
-        "decision": "ready",
-        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
-        "indexable": true,
-        "reviewed_retrieval_eligible": true,
-        "routing_eligible": false
-      }
-    },
-    {
-      "source_file": "skill-hub/sap-architecture-course/extensions-and-automation.md",
-      "canonical_url": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/extensions-and-automation/",
-      "title": "Where should an SAP extension make a decision?",
-      "description": "Decide what belongs in SAP and what belongs in a portal extension. Test a proposed credit rule against a second sales channel and a missed notification.",
-      "content_type": "skill-hub",
-      "section": "sap-architecture-course",
-      "clusters": [
-        "sap-architecture-course",
-        "skill-hub"
-      ],
-      "primary_cluster": "sap-architecture-course",
-      "tags": [],
-      "related_urls": [
-        "/skill-hub/sap-architecture-course/data-and-intelligence/",
-        "/skill-hub/sap-architecture-course/operations-security-resilience/",
-        "/labs/solution-architecture-bytes/credit-capacity/",
-        "/labs/solution-architecture-bytes/selective-bp-replication/"
-      ],
-      "permalink": "/skill-hub/sap-architecture-course/extensions-and-automation/",
-      "status": "reviewed",
-      "verified": true,
-      "sitemap": true,
-      "readiness": {
-        "title_present": true,
-        "description_present": true,
-        "permalink_present": true,
-        "h1_present": true,
-        "substantive": true,
-        "body_characters": 3592,
-        "heading_count": 5,
-        "headings": [
-          "One small request from Sales",
-          "Turn the extension off",
-          "Extension placement note",
-          "Change one condition",
-          "Sources and limits"
-        ],
-        "internal_link_count": 5,
-        "decision": "ready",
-        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
-        "indexable": true,
-        "reviewed_retrieval_eligible": true,
-        "routing_eligible": false
-      }
-    },
-    {
-      "source_file": "skill-hub/sap-architecture-course/index.md",
-      "canonical_url": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/",
-      "title": "SAP Architect Field Course",
-      "description": "Work through six SAP architecture decisions on one shared credit limit. Write an interface contract, recovery plan and release decision with worked examples.",
-      "content_type": "skill-hub",
-      "section": "sap-architecture-course",
-      "clusters": [
-        "sap-architecture-course",
-        "skill-hub",
-        "sap-integration"
-      ],
-      "primary_cluster": "sap-architecture-course",
-      "tags": [],
-      "related_urls": [
-        "/skill-hub/sap-architecture-course/system-mindset/",
-        "/skill-hub/sap-architecture-course/integration/",
-        "/labs/solution-architecture-bytes/credit-capacity/",
-        "/skill-hub/sap-architecture-course/architecture-room/"
-      ],
-      "permalink": "/skill-hub/sap-architecture-course/",
-      "status": "reviewed",
-      "verified": true,
-      "sitemap": true,
-      "readiness": {
-        "title_present": true,
-        "description_present": true,
-        "permalink_present": true,
-        "h1_present": true,
-        "substantive": true,
-        "body_characters": 3128,
-        "heading_count": 4,
-        "headings": [
-          "EUR 30,000 left.Who gets it?",
-          "From the customer’s email to a release decision",
-          "How to check your work",
-          "Sources and limits"
-        ],
-        "internal_link_count": 11,
-        "decision": "ready",
-        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
-        "indexable": true,
-        "reviewed_retrieval_eligible": true,
-        "routing_eligible": false
-      }
-    },
-    {
-      "source_file": "skill-hub/sap-architecture-course/integration.md",
-      "canonical_url": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/integration/",
-      "title": "Can I retry an SAP order after a timeout?",
-      "description": "Design a safe retry for an SAP order whose reply was lost. Distinguish an HTTP acknowledgement, a committed order and a new credit decision.",
-      "content_type": "skill-hub",
-      "section": "sap-architecture-course",
-      "clusters": [
-        "sap-architecture-course",
-        "skill-hub",
-        "sap-integration"
-      ],
-      "primary_cluster": "sap-architecture-course",
-      "tags": [],
-      "related_urls": [
-        "/skill-hub/sap-architecture-course/system-mindset/",
-        "/skill-hub/sap-architecture-course/data-and-intelligence/",
-        "/labs/solution-architecture-bytes/credit-capacity/",
-        "/labs/solution-architecture-bytes/offline-goods-receipt/"
-      ],
-      "permalink": "/skill-hub/sap-architecture-course/integration/",
-      "status": "reviewed",
-      "verified": true,
-      "sitemap": true,
-      "readiness": {
-        "title_present": true,
-        "description_present": true,
-        "permalink_present": true,
-        "h1_present": true,
-        "substantive": true,
-        "body_characters": 4080,
-        "heading_count": 6,
-        "headings": [
-          "The response that never arrived",
-          "What does repeating B mean?",
-          "Interface contract card",
-          "Change one condition",
-          "Try to break your duplicate rule",
-          "Sources and limits"
-        ],
-        "internal_link_count": 6,
-        "decision": "ready",
-        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
-        "indexable": true,
-        "reviewed_retrieval_eligible": true,
-        "routing_eligible": false
-      }
-    },
-    {
-      "source_file": "skill-hub/sap-architecture-course/operations-security-resilience.md",
-      "canonical_url": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/operations-security-resilience/",
-      "title": "How do you recover an order without releasing it?",
-      "description": "Design an SAP order recovery runbook. Separate missing replies from credit holds, limit retry traffic and prove that support cannot accidentally approve credit.",
-      "content_type": "skill-hub",
-      "section": "sap-architecture-course",
-      "clusters": [
-        "sap-architecture-course",
-        "skill-hub"
-      ],
-      "primary_cluster": "sap-architecture-course",
-      "tags": [],
-      "related_urls": [
-        "/skill-hub/sap-architecture-course/extensions-and-automation/",
-        "/skill-hub/sap-architecture-course/architecture-room/",
-        "/labs/solution-architecture-bytes/credit-capacity/",
-        "/labs/solution-architecture-bytes/approval-routing-and-identity/"
-      ],
-      "permalink": "/skill-hub/sap-architecture-course/operations-security-resilience/",
-      "status": "reviewed",
-      "verified": true,
-      "sitemap": true,
-      "readiness": {
-        "title_present": true,
-        "description_present": true,
-        "permalink_present": true,
-        "h1_present": true,
-        "substantive": true,
-        "body_characters": 3647,
-        "heading_count": 5,
-        "headings": [
-          "The queue says twelve. How many orders do we have?",
-          "Give support the smallest useful action",
-          "Operational readiness card",
-          "Change one condition",
-          "Sources and limits"
-        ],
-        "internal_link_count": 5,
-        "decision": "ready",
-        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
-        "indexable": true,
-        "reviewed_retrieval_eligible": true,
-        "routing_eligible": false
-      }
-    },
-    {
-      "source_file": "skill-hub/sap-architecture-course/system-mindset.md",
-      "canonical_url": "https://dkharlanau.github.io/skill-hub/sap-architecture-course/system-mindset/",
-      "title": "Who can promise the last EUR 30,000?",
-      "description": "Draw the boundary for an SAP credit decision. Work through two concurrent orders, a shared limit and a case where separate channel budgets are safe.",
-      "content_type": "skill-hub",
-      "section": "sap-architecture-course",
-      "clusters": [
-        "sap-architecture-course",
-        "skill-hub"
-      ],
-      "primary_cluster": "sap-architecture-course",
-      "tags": [],
-      "related_urls": [
-        "/skill-hub/sap-architecture-course/",
-        "/skill-hub/sap-architecture-course/integration/",
-        "/labs/solution-architecture-bytes/credit-capacity/"
-      ],
-      "permalink": "/skill-hub/sap-architecture-course/system-mindset/",
-      "status": "reviewed",
-      "verified": true,
-      "sitemap": true,
-      "readiness": {
-        "title_present": true,
-        "description_present": true,
-        "permalink_present": true,
-        "h1_present": true,
-        "substantive": true,
-        "body_characters": 3427,
-        "heading_count": 5,
-        "headings": [
-          "Received or confirmed?",
-          "Draw the boundary around the shared decision",
-          "Your first architecture card",
-          "Change one condition",
-          "Sources and limits"
-        ],
-        "internal_link_count": 5,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,

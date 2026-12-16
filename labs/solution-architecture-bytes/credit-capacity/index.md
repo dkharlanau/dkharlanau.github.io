@@ -188,8 +188,6 @@ Assume Finance confirms a EUR 10,000 reduction in exposure. There is now exactly
 
 A business can choose automatic reassessment on payment. In that design I want a confirmed exposure change as the trigger, an authorized rule and an audit record. I would be uncomfortable with a process where only customers with unreliable connections get a second credit decision.
 
-Try the [six-lesson SAP architecture exercise](/skill-hub/sap-architecture-course/) to turn this into an interface contract, support procedure and release decision.
-
 The code deliberately represents a decision as one indivisible step; it does not implement distributed locking, a persistent ledger, currency conversion, reservation expiry, financial postings or the actual SAP credit algorithm. Its purpose is to expose the invariant. A production design must prove that the chosen system really enforces it.
 
 I would run the following additional tests in a permitted SAP sandbox before signing off:

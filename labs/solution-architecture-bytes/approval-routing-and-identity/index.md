@@ -59,7 +59,7 @@ These problems have something in common: they are not primarily about drawing a 
 
 I would ask for two audit trails. The first should show who submitted this invoice. The second should show how the approver was selected at the time of the decision. A current list of WBS owners cannot reconstruct either one.
 
-Try a role change between those two events. Anna submits on Monday. On Tuesday she becomes the substitute for the original approver. On Wednesday the workflow resolves the substitute. Even if every assignment is valid, the same person is on both sides. Under a four-eyes policy, I would require a different eligible approver or a controlled exception. Save the original actor, the resolved actor and the version of the routing rule. Compare this with [support recovering a credit hold](/skill-hub/sap-architecture-course/operations-security-resilience/).
+Try a role change between those two events. Anna submits on Monday. On Tuesday she becomes the substitute for the original approver. On Wednesday the workflow resolves the substitute. Even if every assignment is valid, the same person is on both sides. Under a four-eyes policy, I would require a different eligible approver or a controlled exception. Save the original actor, the resolved actor and the version of the routing rule.
 
 ## Two reported requirements
 

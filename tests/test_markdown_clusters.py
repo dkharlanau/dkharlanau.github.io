@@ -19,7 +19,7 @@ def test_markdown_cluster_index_has_expected_shape_and_coverage():
     assert artifact["summary"]["markdown_pages"] == len(artifact["entries"])
     assert artifact["summary"]["markdown_pages"] >= 690
     cluster_ids = {cluster["id"] for cluster in artifact["clusters"]}
-    assert {"ai", "sap-architecture-course", "sap-ams", "datasets", "agent-tools"} <= cluster_ids
+    assert {"ai", "sap-ams", "datasets", "agent-tools"} <= cluster_ids
 
 
 def test_cluster_entries_are_canonical_and_private_safe():
@@ -40,22 +40,6 @@ def test_excluded_pages_are_never_retrieval_candidates():
     entries = [e for e in _artifact()["entries"] if not e["readiness"]["indexable"]]
     assert entries
     assert all(e["readiness"]["reviewed_retrieval_eligible"] is False for e in entries)
-
-
-def test_reviewed_sap_course_has_one_syllabus_and_six_retrievable_lessons():
-    artifact = _artifact()
-    course_entries = [
-        entry for entry in artifact["entries"]
-        if "sap-architecture-course" in entry["clusters"]
-    ]
-    assert len(course_entries) == 7
-    for entry in course_entries:
-        assert entry["status"] == "reviewed" and entry["verified"] is True
-        assert entry["sitemap"] is True
-        assert entry["readiness"]["indexable"] is True
-        assert entry["readiness"]["reviewed_retrieval_eligible"] is True
-        assert entry["readiness"]["substantive"] is True
-        assert len(entry["related_urls"]) >= 2
 
 
 def test_ai_intent_pages_are_routing_candidates_without_bypassing_review_policy():

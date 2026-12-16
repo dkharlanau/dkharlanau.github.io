@@ -1,12 +1,3 @@
-architect:
-  path: /skill-hub/sap-architecture-course/
-  lessons:
-    - system-mindset
-    - integration
-    - data-and-intelligence
-    - extensions-and-automation
-    - operations-security-resilience
-    - architecture-room
 engineering:
   path: /labs/ai-ready/engineering-course/
   lessons:

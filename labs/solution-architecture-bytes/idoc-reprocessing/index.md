@@ -103,7 +103,7 @@ For a current-address replica I would consider a version check scoped to the cus
 
 If every transition triggers work, discarding A17 can lose an obligation. I would pay the cost of keeping the sequence, investigating gaps and reconciling the effects. The design question is the same in [selective business partner replication](/labs/solution-architecture-bytes/selective-bp-replication/). Does the consumer need today's value or every change that led to it?
 
-Try the same argument with a [machine event after a shift change](/labs/industrial-ai/event-replay/). A second reading could be a retry or a second part. On the [interface contract card](/skill-hub/sap-architecture-course/integration/), give identification, ordering and recovery their own acceptance tests.
+Try the same argument with a [machine event after a shift change](/labs/industrial-ai/event-replay/). A second reading could be a retry or a second part. Give identification, ordering and recovery their own acceptance tests in the interface contract.
 
 ### The cost of waiting for a missing change
 

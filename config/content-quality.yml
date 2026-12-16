@@ -44,7 +44,7 @@ content_models:
     paths: ["atlas/", "skill-hub/", "_blog/", "_notes/"]
     required_signals: [problem, context, steps, constraints, next_action]
   architecture:
-    paths: ["skill-hub/architecture/", "skill-hub/sap-architecture-course/", "atlas/ai-tools/"]
+    paths: ["skill-hub/architecture/", "atlas/ai-tools/"]
     required_signals: [requirements, flow, security, failure_handling, tradeoffs, ownership, limitations]
   research:
     paths: ["research/", "_radar/"]

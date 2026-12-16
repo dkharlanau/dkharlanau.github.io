@@ -740,7 +740,7 @@ def study_courses():
 
 
 @pytest.mark.parametrize("key, count", [
-    ("architect", 6), ("engineering", 4), ("industrial", 4), ("videos", 22),
+    ("engineering", 4), ("industrial", 4), ("videos", 22),
 ])
 def test_course_parts_match_the_visible_syllabus_and_link_back(key, count):
     site = _require_site()
@@ -773,10 +773,6 @@ def test_course_parts_match_the_visible_syllabus_and_link_back(key, count):
         assert {"@id": course_id} in lesson["isPartOf"]
         assert part["position"] == lesson["position"] == position
         assert lesson["learningResourceType"] == "Lesson"
-        if key == "architect":
-            assert lesson["citation"]
-            for source in lesson["citation"]:
-                assert source["url"] in html.unescape(lesson_html)
 
 
 def test_public_courses_and_credit_study_are_discoverable():
@@ -804,3 +800,12 @@ def test_public_courses_and_credit_study_are_discoverable():
         assert record["publication"]["verified"] is True
     for course in courses.values():
         assert base + course["path"] in manifest
+
+
+def test_removed_sap_architect_course_is_absent_from_public_discovery():
+    site = _require_site()
+    route = "/skill-hub/sap-architecture-course/"
+    assert not (site / route.strip("/")).exists()
+    assert not (site / "assets/downloads/sap-architect-workbook.txt").exists()
+    for path in ("search/index.html", "sitemap-pages.xml", "llms.txt", "ai/page-knowledge-index.json"):
+        assert route not in (site / path).read_text()

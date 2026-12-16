@@ -141,9 +141,6 @@ normalize_whitespace %}
 <link rel="stylesheet" href="{{ '/assets/portfolio-map.css' | relative_url }}?v={{ asset_version }}" />
 {% endif %}
 {% comment %} Shared canvas patterns remain in the product-system layer to keep route loading stable. {% endcomment %}
-{% if page.sap_architecture_course %}
-<link rel="stylesheet" href="{{ '/assets/sap-architect-course.css' | relative_url }}?v={{ asset_version }}" />
-{% endif %}
 {% if page.url == '/blog/' %}
 <link rel="stylesheet" href="{{ '/assets/blog-list.css' | relative_url }}?v={{ asset_version }}" />
 {% endif %}
