@@ -104,6 +104,13 @@ def test_shift_experiments_from_the_download(tmp_path):
         return json.loads(subprocess.check_output([sys.executable, *args], cwd=lab, timeout=10))
 
     subprocess.run([sys.executable, "-m", "unittest", "test_shift"], cwd=lab, check=True, timeout=10)
+    # The time selector on the course page must agree with the downloaded simulation.
+    snapshots = read_report("-c", "import json, shift; print(json.dumps("
+                            "[shift.snapshot(row) for row in shift.OBSERVATIONS]))")
+    history = json.loads((DATA / "receiving_drill.json").read_text())["history"]
+    assert history == [{k: row[k] for k in ("time", "revision", "quality", "eligible")}
+                       for row in snapshots]
+    assert [row["eligible"] for row in history] == [100, 120, 100]
     whole = read_report("shift.py")
     assert list(whole) == ["intake", "search", "resume", "review"]
     for step, report in whole.items():

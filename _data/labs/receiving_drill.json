@@ -164,5 +164,25 @@
       "limit": "Keep T6 out of the count.",
       "owner": "Quality must confirm release for T6."
     }
+  ],
+  "history": [
+    {
+      "time": "08:45",
+      "revision": 7,
+      "quality": "hold",
+      "eligible": 100
+    },
+    {
+      "time": "08:48",
+      "revision": 8,
+      "quality": "released",
+      "eligible": 120
+    },
+    {
+      "time": "08:50",
+      "revision": 9,
+      "quality": "hold",
+      "eligible": 100
+    }
   ]
 }

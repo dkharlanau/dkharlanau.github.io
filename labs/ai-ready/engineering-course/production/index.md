@@ -42,7 +42,7 @@ semantic_links:
     url: "/labs/ai-ready/engineering-course/reliable-systems/"
 # ai-discovery-managed:end
 ---
-[AI Engineering](/labs/ai-ready/engineering-course/) · Chapter 4 of 4
+<p class="ae-caption"><a href="/labs/ai-ready/engineering-course/">AI Engineering</a> · Chapter 4 of 4</p>
 
 # Would you approve the pilot?
 {: #phase-4--production-and-architecture}
@@ -50,15 +50,6 @@ semantic_links:
 {% include labs/ai-ready/engineering-edition.html %}
 
 Imagine the planner sends me two screenshots, taken two minutes apart. One shows 120 sensors and the other shows 100. Both can be correct. I want to know which one the assistant used at 08:50. Then I want to know whether a model made any difference to the result.
-
-<nav aria-label="In this chapter">
-  <div class="course-topics">
-    <a href="#lesson-10">10. Evaluation</a>
-    <a href="#lesson-11">11. Architecture</a>
-    <a href="#lesson-12">12. Final case</a>
-    <a href="#practice">Try two failures</a>
-  </div>
-</nav>
 
 ## 10. Test what a bad answer would cause
 {: #lesson-10}
@@ -278,5 +269,9 @@ Return to the sensor line and finish a one-page **architecture decision record**
 So where did we actually need AI? The most valuable change in this example might be putting the observation time next to the number. I want the next experiment to tell me how much useful work the model adds after we have done that.
 
 **Check your understanding.** Without opening the answers, explain why the pilot might work without a model. Show a failing trace, demonstrate the repaired test and name a risk that still needs a live trial. If you can do all four, you have a design you can discuss with both a shift lead and a developer.
+
+### One question for your own project
+
+Which commitment could someone make after reading your answer? For a sales order, a reservation can change the answer even after Quality releases a tray. [Work through the shipping example](../#project-review) and decide what you would add to the interface. If you’d like to compare approaches, [describe a fictional example to me on LinkedIn]({{ site.data.identity.profiles.linkedin }}).
 
 [Download the workshop sheet](/assets/downloads/ai-engineering-worksheet.txt) · [Previous · Recovery](../reliable-systems/) · [Return to the course map](../#one-system-twelve-decisions)

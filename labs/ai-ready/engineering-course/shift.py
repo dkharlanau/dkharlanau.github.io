@@ -9,7 +9,7 @@ from pathlib import Path
 import sqlite3
 from tempfile import TemporaryDirectory
 
-from receiving import POLICY, Scene, run
+from receiving import OBSERVATIONS, POLICY, Scene, run
 
 
 # The event is trusted. A label reader only offers a candidate transcription.
@@ -51,7 +51,6 @@ def search(depth=3):
 
 
 # Version numbers come from Quality. The receipt stays R62 throughout this run.
-OBSERVATIONS = [("08:45", 7, "hold"), ("08:48", 8, "released"), ("08:50", 9, "hold")]
 
 
 def snapshot(observation):

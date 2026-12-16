@@ -952,6 +952,45 @@
         }
       ],
       "documentation_anchor": "receiving-drill"
+    },
+    {
+      "id": "engineering-reader",
+      "title": "AI Engineering reader and shift replay",
+      "status": "candidate",
+      "scope": "AI Engineering course",
+      "intent": "Navigate a lesson from its decision, compare the observations from the receiving lab and open a project example.",
+      "selectors": [
+        ".ae-replay",
+        ".ae-program",
+        ".ae-contents",
+        ".ae-reader"
+      ],
+      "source_files": [
+        "_includes/labs/ai-ready/engineering-program.html",
+        "_includes/labs/ai-ready/engineering-replay.html",
+        "_includes/labs/ai-ready/engineering-edition.html",
+        "assets/engineering-course.css",
+        "assets/engineering-course.js"
+      ],
+      "use_when": [
+        "Studying the receiving case or comparing Quality revisions."
+      ],
+      "avoid_when": [
+        "Rendering other studies without a matching replay dataset."
+      ],
+      "accessibility": [
+        "Native radios and fieldset, visible focus, live text for a selected revision, static comparison without JavaScript."
+      ],
+      "responsive": [
+        "Single-column reading and a collapsible outline below 920 pixels, persistent navigation on wide screens."
+      ],
+      "examples": [
+        {
+          "route": "/labs/ai-ready/engineering-course/",
+          "source_file": "labs/ai-ready/engineering-course/index.md"
+        }
+      ],
+      "documentation_anchor": "engineering-reader"
     }
   ]
 }

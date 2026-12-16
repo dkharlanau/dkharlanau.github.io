@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "AI Engineering for Consultants and Systems Analysts"
-description: "Learn to design and test a read-only AI assistant for a factory receiving dock. Solve 12 practical lessons, replay ten cases and defend a pilot decision."
+description: "Design an AI assistant for a factory. Follow one stock decision through RAG, tool calls, agent workflows and evaluation in 12 lessons with a working lab."
 permalink: /labs/ai-ready/engineering-course/
 status: reviewed
 verified: true
@@ -42,55 +42,82 @@ semantic_links:
     url: "/labs/ai-ready/engineering-course/reliable-systems/"
 # ai-discovery-managed:end
 ---
+<div class="ae-opening" markdown="1">
+<div class="ae-intro" markdown="1">
+<p class="ae-caption">Factory logistics · 12 lessons</p>
+
 # AI Engineering for consultants and systems analysts
 {: #ai-engineering-from-first-principles-to-production}
 
 {% include labs/ai-ready/engineering-edition.html %}
 
-At 08:40 the warehouse counts 120 sensors. Quality has cleared 100. The line needs 110 by 09:00. The scanner lost its connection after the last tray.
+At 08:48 the screen shows 120 parts cleared for use. Two minutes later, the line is ten short. Nobody has moved a single box.
 
-**Which number would you put in the assistant’s answer?**
+**What changed, and how would you prove it?**
 
-My first question to the planner is, “What are you going to do with this number?” If you are looking for a missing box, I’ll tell you 120. If you are deciding whether to start the line, we have a problem.
-
-<p><a class="btn btn--primary" href="/labs/ai-ready/engineering-course/foundations/">Start with the sixth tray</a></p>
-
-## Four chapters, one shift
-{: #one-system-twelve-decisions}
+<p class="ae-start"><a class="btn btn--primary" href="/labs/ai-ready/engineering-course/foundations/">Start with the sixth tray <span aria-hidden="true">→</span></a></p>
 
 {% include labs/ai-ready/engineering-program.html view="route" %}
+</div>
+{% include labs/ai-ready/engineering-replay.html %}
+</div>
 
-## Why I’m writing this course
+<div class="ae-reading" markdown="1">
+## Why I start with a warehouse
 {: #how-to-learn}
 
-I come to AI engineering from SAP and systems analysis. When someone says the material is *available*, I want to see the document, the stock status and the demand we are looking at. Then I’ll ask when the report was refreshed. Here, those two minutes make a difference.
+Ask three people whether the sensors are available. The warehouse operator will count the boxes. Quality will check the inspection result. The planner wants to know whether another order has already taken the parts.
 
-With AI I have a few more questions. What did we actually show the model? Why did it call this tool? If we take the model out, which part of the solution gets worse?
+I work in SAP and systems analysis. The word I’d underline in that meeting is *available*. Give me a perfectly accurate model and I still have to decide which of those three questions I’ve asked it.
 
-I’m learning this too. A few lines of code can count these sensors. What I want to find out is whether a model can spot a misunderstanding before the line stops. The operator says “available” and means “on the dock”. The planner hears “available” and assumes “cleared for my order”. Can the assistant catch that and ask a useful question?
+### Where does AI earn its place?
 
-**How to use the course.** Take one chapter at a time. Try the case first. Make a prediction, change one fact and explain to a colleague why your answer changed. Use the [workshop sheet](/assets/downloads/ai-engineering-worksheet.txt) to keep one design record through the four chapters. I’ve put my answers after the questions.
+“Sixth tray went through. Still waiting on Quality.” Read that aloud. What went through? The scan, the receipt, or the inspection?
 
-You can do this in the browser. The [Python lab](#start-today) is optional. The plant, system responses, shift times and policies are fictional. There is one important constraint on the assistant’s scope. It may read records and draft a handover. Only the planner can allocate the parts.
+I’d give a language model the first draft of the follow-up question. I’d give the warehouse system the job of finding the receipt. And I’d let a few lines of code count the sensors. You can [run those lines](#start-today) and check every number on this page.
 
-## The 12 lessons and their technologies
+I’m still learning where the model earns its keep. If the operator always needs the same two checks, a button labelled *Check receipt and release* might save more time. In [lesson 6](./connected-systems/#lesson-06) we change the request and see when it would help to let an agent choose the next step.
+
+**Try it.** Select 08:48 and 08:50 in the [shift replay](#shift). The receipt stays the same. Find the record that changed, then decide whether you can promise the line all 110 sensors. [See the full comparison](./production/#shadow).
+
+The factory and its records are fictional. Work in your browser without an AI account, or use the [Python lab](#start-today) to inspect the logic. We set the scope before connecting any tools. The assistant can read and explain. Allocation is outside its authority. That boundary stays in place through all four chapters.
+</div>
+
+<span id="one-system-twelve-decisions"></span>
+## Four chapters, one shift
 {: #where-this-course-fits}
 
-The numbered questions open the lessons. The link below each one takes you to a technique and the problem I would use to test it. For a first reading, follow the chapters in order. For a design review, jump to a specific question.
+<p class="ae-guide">Open a numbered question for the lesson. The link beneath it goes straight to the technical exercise.</p>
 
 {% include labs/ai-ready/engineering-program.html view="syllabus" %}
 
-## Follow one decision through the system
-{: #shift}
+<div class="ae-reading" markdown="1">
+## How I would review your project
+{: #project-review}
 
-At 08:45 Quality puts the sixth tray on hold. At 08:48 it releases the tray. The planner opens the recommendation, takes a call and comes back at 08:50. In those two minutes Quality has changed its decision.
+“Can we have an agent that tells us whether we can ship?” is a reasonable starting point. My first request would be for one ordinary example and one where two people disagreed. Walk me through the last decision before the disagreement.
 
-You can give the planner an accurate description of 08:48 and still create a problem at 08:50. Find the first point in your design where you could catch it.
+Suppose the sales team sees 120 units in a report. A customer asks for 110. We’ve already checked the receipt and the release. Then somebody mentions an earlier order for 30.
 
-1. [Read the label](./foundations/#label). What can a photo establish?
-2. [Find the procedure](./connected-systems/#hybrid). Can an excellent search result still omit the owner?
-3. [Resume the paused review](./reliable-systems/#checkpoint). Which observation expired?
-4. [Compare the two runs](./production/#shadow). Would you pay for one more read?
+<details class="study-review">
+  <summary>Would you promise the customer 110?</summary>
+  <p>If all 120 are cleared and 30 are reserved exclusively for that earlier order, only 90 remain. We are 20 short. That conclusion depends on the reservation applying to this stock, location and date. If the original report already deducted those 30, subtracting them again creates an imaginary shortage.</p>
+  <p>I’d ask for the report definition and the reservation reference before touching the prompt. Our receiving lab deliberately stops at clearance. Reusing its number as a shipping promise would be a design error.</p>
+</details>
+
+### What I’d put in the design review
+
+- **One decision in business language.** “May we promise 110 units from this location for Friday?” Name who can make that promise.
+- **A map of the evidence.** For each figure, record its source, unit, timestamp and deductions already included. Reconcile one order by hand.
+- **A test that could change the design.** Add a reservation while the screen is open. If the assistant repeats the old figure, check the refresh rule before changing models.
+
+This is where I can help a project team. We can turn a broad request into a testable requirement, review what the agent may access and decide whether a pilot is worth running. My [ERP pilot design guide](/services/enterprise-ai-pilot-design/) and [agent gateway example](/labs/business-ai/erp-agent-gateway/) show how I approach those decisions.
+
+**Want to compare a case?** [Get in touch on LinkedIn]({{ site.data.identity.profiles.linkedin }}). A fictional example is enough. Tell me what the user asked, which two records disagree and what someone might do with the answer. Leave out customer data and internal screenshots.
+
+### Take the exercise to work
+
+Use the [workshop sheet](/assets/downloads/ai-engineering-worksheet.txt) to record one decision as you work through the course. Follow the [label](./foundations/#label), [policy search](./connected-systems/#hybrid), [paused review](./reliable-systems/#checkpoint) and [final comparison](./production/#shadow). Then try the motor assembly case without the answer key.
 
 ## Try the optional Python lab
 {: #start-today}
@@ -118,7 +145,7 @@ Expect ten decisions, no failed routes and eleven simulated reads in the first r
 ## What changed
 {: #updates}
 
-**16 December 2026** · I rebuilt the course around the receiving dock. The four chapters now share one design problem, ten browser cases and a second assembly line for the final review. This edition adds a technology guide and four experiments on label capture, retrieval, saved state and evaluation. The model outputs and ranked lists are examples. The code merges rankings, saves and reloads a checkpoint in SQLite and compares the routes.
+**16 December 2026** · I rebuilt the course around a problem on the receiving dock. The four chapters now share one design problem, ten browser cases and a second assembly line for the final review. The new shift replay lets you compare three Quality decisions. The project review shows how a stock figure can be counted twice. The technology guide connects each lesson to a test. The model outputs and ranked lists are examples. The code merges rankings, saves and reloads a checkpoint in SQLite and compares the routes.
 
 **12 December 2026** · The [earlier syllabus and exercises](https://github.com/dkharlanau/dkharlanau.github.io/tree/56db4f916dddc6d6e849802e22a9753921e95a04/labs/ai-ready/engineering-course) brought together the first offline pack. I’ve kept those separate [protocol experiments](/assets/downloads/ai-engineering-offline.zip) for readers who want to examine streaming, cancellations and evaluation in detail. They use a different example.
 
@@ -127,3 +154,5 @@ Expect ten decisions, no failed routes and eleven simulated reads in the first r
 **What I still want to test.** Give the same receiving notes to two groups of planners. One gets the fixed handover, the other gets a draft written with a model. Which group reaches the right person sooner? How often does either group mistake a deadline for a release? The lab cannot answer that for them.
 
 [Engineering handbook](/labs/ai-ready/engineering/) · [Course sources on GitHub](https://github.com/dkharlanau/dkharlanau.github.io/tree/main/labs/ai-ready/engineering-course) · [Video lessons](/labs/ai-ready/video-lessons/)
+
+</div>

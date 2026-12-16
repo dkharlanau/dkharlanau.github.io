@@ -1,80 +1,96 @@
 # In the same order as the four chapter URLs in study_courses.yml.
 - chapter: foundations
+  short: Evidence and models
   question: What can the assistant prove?
   output: Agree on the number the planner may use. Write one rule and three tests.
   exercise: intake
   lessons:
     - id: "01"
+      label: The model
       question: Could a better prompt settle the count?
       basics: Tokens, inference, context and temperature
       technique: Attention, few-shot prompts and reasoning budgets
       anchor: model-choice
     - id: "02"
+      label: The system
       question: Which system owns each fact?
       basics: System boundaries and evidence
       technique: OCR, vision models and JSON Schema
       anchor: label
     - id: "03"
+      label: Acceptance tests
       question: Which mistake would pass our test?
       basics: Acceptance criteria and counterexamples
       technique: Test sets, fine-tuning and LoRA
       anchor: adaptation
 - chapter: connected-systems
+  short: Tools and agents
   question: Does this need an agent?
   output: Connect the rule to the right records. Give the assistant two reads and a stopping condition.
   exercise: search
   lessons:
     - id: "04"
+      label: Retrieval
       question: Did we lose the rule during search or afterwards?
       basics: RAG, chunks, vectors and embeddings
       technique: Contextual retrieval, BM25, hybrid search, rank fusion and reranking
       anchor: hybrid
     - id: "05"
+      label: Tools and MCP
       question: What is the smallest useful permission?
       basics: APIs, tool calling and MCP
       technique: Agent Skills, tool search and progressive disclosure
       anchor: skill
     - id: "06"
+      label: Agent decisions
       question: Who chooses the second read?
       basics: Workflows, agent loops and harnesses
       technique: Routing, subagents and Agent2Agent (A2A)
       anchor: delegation
 - chapter: reliable-systems
+  short: Reliability
   question: What happens when a device fails?
   output: Recover the original scan. Work out what the assistant may reuse after a pause.
   exercise: resume
   lessons:
     - id: "07"
+      label: Recovery
       question: Was the receipt lost or just the reply?
       basics: Timeouts, retries, idempotency and conflicts
       technique: Checkpoints, durable workflows, memory and context compaction
       anchor: checkpoint
     - id: "08"
+      label: Access and approval
       question: Does approval still apply when a record changes?
       basics: Authorization, least privilege and prompt injection
       technique: Human review, sandboxing and approval scope
       anchor: approval
     - id: "09"
+      label: Latency
       question: What must appear before the operator walks away?
       basics: Latency, p95 and fallbacks
       technique: Streaming, KV caching, quantization and model routing
       anchor: serving
 - chapter: production
+  short: Pilot and evaluation
   question: Would you approve the pilot?
   output: Compare two versions on the same shift. Defend a release decision on a different assembly line.
   exercise: review
   lessons:
     - id: "10"
+      label: Evaluation
       question: Can the evaluator spot a confident mistake?
       basics: Evals, structured outputs and baselines
       technique: LLM judges, calibration and repeated trials
       anchor: judge
     - id: "11"
+      label: Architecture
       question: Could support explain the answer two hours later?
       basics: Architecture, traces, metrics and LLMOps
       technique: OpenTelemetry, shadow testing, cost and rollback
       anchor: shadow
     - id: "12"
+      label: Final case
       question: What breaks when we move the design to another line?
       basics: Transfer, regression tests and pilot decisions
       technique: Coding agents, independent tests and decision records

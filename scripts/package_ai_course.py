@@ -94,7 +94,12 @@ def outputs():
     rows = [lab["run"](scene) for scene in lab["CASES"]]
     if lab["evaluate"]()["failed"]:
         raise ValueError("Receiving decisions disagree with the exercise key")
-    data = {"actions": lab["ACTIONS"], "scenes": rows}
+    history = []
+    for time, revision, quality in lab["OBSERVATIONS"]:
+        entry = next(scene for scene in lab["CASES"] if scene.name == ("hold" if quality == "hold" else "clear"))
+        history.append({"time": time, "revision": revision, "quality": quality,
+                        "eligible": lab["run"](entry)["eligible"]})
+    data = {"actions": lab["ACTIONS"], "scenes": rows, "history": history}
     yield ROOT / "_data/labs/receiving_drill.json", (json.dumps(data, indent=2, ensure_ascii=False) + "\n").encode()
 
 

@@ -22,6 +22,10 @@ class Scene:
     request: str = "read"
 
 
+# Quality revisions in the shift replay. The receipt stays R62.
+OBSERVATIONS = [("08:45", 7, "hold"), ("08:48", 8, "released"), ("08:50", 9, "hold")]
+
+
 CASES = (
     Scene("timeout", "The receipt lookup times out", "INVESTIGATE", receipt="timeout"),
     Scene("hold", "A receipt appears after reconnection", "WAIT_QA", quality="hold"),

@@ -97,6 +97,10 @@
   <link rel="stylesheet" href="{{ '/assets/css/layout.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
   <link rel="stylesheet" href="{{ '/assets/css/components.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
   <link rel="stylesheet" href="{{ '/assets/learning-materials.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
+  {% if page.study_course == 'engineering' %}
+  <link rel="stylesheet" href="{{ '/assets/engineering-course.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
+  <script defer src="{{ '/assets/engineering-course.js' | relative_url }}"></script>
+  {% endif %}
   {% if page.output_control_page %}
   <link rel="stylesheet" href="{{ '/assets/output-control-page.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
   {% endif %}
@@ -162,11 +166,16 @@
       <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">{{ page.title | escape }}</li></ol></nav>
       {{ content }}
     </article>
+    {% elsif page.study_course == 'engineering' and page.url != site.data.study_courses.engineering.path %}
+    <div class="ae-reader">
+      {% include labs/ai-ready/engineering-program.html view="reader" %}
+      <article class="ae-lesson">{{ content }}</article>
+    </div>
     {% else %}
     {{ content }}
     {% endif %}
     {% include learning-case.html %}
-    {% include learning-practice.html %}
+    {% unless page.study_course == 'engineering' %}{% include learning-practice.html %}{% endunless %}
     {% if page_faq %}{% include page-faq.html faq=page_faq %}{% endif %}
     {% include seo/trust-strip.html %}
     {% include seo/semantic-related.html %}

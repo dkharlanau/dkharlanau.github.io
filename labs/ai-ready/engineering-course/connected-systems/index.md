@@ -42,7 +42,7 @@ semantic_links:
     url: "/labs/ai-ready/engineering-course/reliable-systems/"
 # ai-discovery-managed:end
 ---
-[AI Engineering](/labs/ai-ready/engineering-course/) · Chapter 2 of 4
+<p class="ae-caption"><a href="/labs/ai-ready/engineering-course/">AI Engineering</a> · Chapter 2 of 4</p>
 
 # Does the receiving desk need an agent?
 {: #phase-2--connected-systems}
@@ -50,15 +50,6 @@ semantic_links:
 {% include labs/ai-ready/engineering-edition.html %}
 
 At 08:42 receiving finds a document. The supervisor asks, “Can our agent get the last tray moving?” I’d like to see the document first. Our problem in chapter 1 was a missing fact. Now we have to decide whether the document answers our question. Which tray does the document cover? What does the current procedure say? Who can take the next step?
-
-<nav aria-label="In this chapter">
-  <div class="course-topics">
-    <a href="#lesson-04">4. Retrieval</a>
-    <a href="#lesson-05">5. Tools and MCP</a>
-    <a href="#lesson-06">6. Agents</a>
-    <a href="#practice">Try two cases</a>
-  </div>
-</nav>
 
 ## 4. A document can answer the wrong question
 {: #lesson-04}
@@ -131,7 +122,7 @@ Read the [contextual retrieval experiment](https://www.anthropic.com/engineering
 {: #lesson-05}
 
 <span id="5-tools-mcp-and-skills--a-tool-is-not-an-authorization"></span>
-An **API** is an agreed way for software to request something from another system. A **tool** is one operation the assistant can propose, such as looking up a receipt. The application can implement that tool by calling an API or reading a local file.
+An **application programming interface** (API) is an agreed way for software to request something from another system. A **tool** is one operation the assistant can propose, such as looking up a receipt. The application can implement that tool by calling an API or reading a local file.
 
 **Model Context Protocol** (MCP) gives an AI application and a server a common way to describe and call tools. A client in the application asks the server what it offers and sends a named request. The warehouse service still owns the meaning of “received” and must check the caller's rights.
 
@@ -150,6 +141,22 @@ A contract tells both sides what can be asked, what comes back and which failure
 </details>
 
 Inspect the [MCP architecture](https://modelcontextprotocol.io/docs/learn/architecture) and our [read-only diagnostics server](https://github.com/dkharlanau/dkharlanau.github.io/tree/main/mcp/sap-diagnostics-mcp). Find the tool that retrieves an evidence checklist. It reads public material locally. The receiving exercise simulates warehouse reads and has no live connection.
+
+### Read the call as a conversation
+
+The operator says, “It went through this time.” The model proposes a lookup. Here is what the application might receive and what the warehouse might send back. This small example leaves out the transport details.
+
+~~~json
+{"tool":"get_receipt","arguments":{"scan_id":"S6"}}
+~~~
+
+~~~json
+{"receipt":"R62","scan_id":"S6","tray":"T6","units":20,"state":"active","observed_at":"08:42"}
+~~~
+
+Ask the developer to point to the field that says “released”. There isn’t one. We can now justify a second call to Quality. If a tool called `get_available_stock` had returned just `120`, how would you discover that the second call never happened?
+
+Treat 08:42 as local shift time in this example. For a real interface include the date, time zone, site and unit of measure in the contract. Otherwise two warehouses can send the same perfectly valid fields and mean different things.
 
 ### What exactly are we giving the assistant?
 {: #skill}

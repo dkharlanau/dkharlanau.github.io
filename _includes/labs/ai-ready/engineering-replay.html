@@ -1,0 +1,31 @@
+{% assign frames = site.data.labs.receiving_drill.history %}
+<figure class="ae-replay" aria-labelledby="shift">
+  <figcaption id="shift">Can we start the line at 09:00?</figcaption>
+  <p>Six trays of 20 sensors. The line needs 110.</p>
+  <fieldset hidden>
+    <legend>Choose a time to replay the shift</legend>
+    <div class="ae-times">
+      {% for frame in frames %}
+      <label><input type="radio" name="shift-time" value="{{ frame.time }}"{% if forloop.first %} checked{% endif %}><span>{{ frame.time }}</span></label>
+      {% endfor %}
+    </div>
+  </fieldset>
+  <div class="ae-trays" aria-hidden="true">
+    {% for n in (1..6) %}
+    <div><div class="ae-bin">{% for cell in (1..20) %}<i></i>{% endfor %}</div><span>T{{ n }}</span></div>
+    {% endfor %}
+  </div>
+  <div aria-live="polite" aria-atomic="true">
+    {% for frame in frames %}
+    <div data-moment="{{ frame.time }}" data-result="{{ frame.quality }}"{% unless forloop.first %} hidden{% endunless %}>
+      <div class="ae-totals"><strong>{{ frame.eligible }} cleared</strong><span>{% if frame.eligible < 110 %}{{ 110 | minus: frame.eligible }} short{% else %}{{ frame.eligible | minus: 110 }} above demand{% endif %}</span></div>
+      <p><b>{{ frame.time }} · Revision {{ frame.revision }}.</b>
+      {% case frame.revision %}{% when 7 %}Quality has put T6 on hold. The receipt proves all 120 arrived.
+      {% when 8 %}Quality releases T6. The planner still needs to check reservations.
+      {% when 9 %}Quality corrects the release. The screen saved at 08:48 overstates the count by 20.
+      {% endcase %}</p>
+    </div>
+    {% endfor %}
+  </div>
+  <a href="{{ site.data.study_courses.engineering.path }}production/#shadow">Compare the three decisions <span aria-hidden="true">→</span></a>
+</figure>

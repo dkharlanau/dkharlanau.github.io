@@ -42,7 +42,7 @@ semantic_links:
     url: "/labs/ai-ready/engineering-course/reliable-systems/"
 # ai-discovery-managed:end
 ---
-[AI Engineering](/labs/ai-ready/engineering-course/) · Chapter 1 of 4
+<p class="ae-caption"><a href="/labs/ai-ready/engineering-course/">AI Engineering</a> · Chapter 1 of 4</p>
 
 # What can the assistant prove?
 {: #phase-1--foundations}
@@ -56,15 +56,6 @@ At 08:40 six trays of 20 sensors sit on the dock. Five have a confirmed receipt 
   <p>“I can account for 100 cleared sensors. We are ten short of the plan. The sixth tray is here, but I still need its receipt and inspection result. I’ll ask receiving to look up the original scan.”</p>
   <p>There are 120 physical units. The last 20 could already be posted. The missing reply leaves that question open. No one has approved a second posting.</p>
 </details>
-
-<nav aria-label="In this chapter">
-  <div class="course-topics">
-    <a href="#lesson-01">1. The model</a>
-    <a href="#lesson-02">2. The system</a>
-    <a href="#lesson-03">3. The tests</a>
-    <a href="#practice">Try three cases</a>
-  </div>
-</nav>
 
 ## 1. Why does a model give a convincing wrong answer?
 {: #lesson-01}
@@ -130,6 +121,14 @@ Use ordinary code to count. It can apply the same condition every time. Use a la
 Try switching the model off. The application should still display the count and responsible team. If a fixed sentence works just as well, keep it. To justify a model, show that people understand the handover better or spend less time writing it without making more mistakes.
 
 **Available to whom?** Do we mean physically present, recorded, cleared or free after reservations? A sensor can meet the first three conditions and already belong to another order. Our lab stops at clearance. It has no reservation records.
+
+### A requirement I can actually test
+
+A developer asks, “What should the API return in the quantity field?” I’m tempted to say 100. That would fix today’s example and leave tomorrow’s integration wide open to the same misunderstanding.
+
+I’d ask for three fields. For the moment **physical** is 120, **cleared** is 100 and **free for this order** is unknown. The client must display “Reservations not checked” for the last field. A zero would mean we had checked and found nothing free. Try replacing the missing value with zero. Which planner might unnecessarily order another 110?
+
+This is the first design decision I want written down. A number needs a meaning and an observation time. An absent number needs a reason. [Try the reservation problem](../#project-review) when you want to test the difference.
 
 ### Could we just photograph the label?
 {: #label}

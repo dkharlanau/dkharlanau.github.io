@@ -424,3 +424,20 @@ No input is sent or saved.
 
 Reference implementation:
 /labs/ai-ready/engineering-course/foundations/#practice
+
+## engineering-reader
+
+Status: candidate.
+
+The AI Engineering syllabus and reading outline both use the four chapters in
+`_data/labs/engineering_program.yml`. The lesson link opens the question and
+the second link opens a technique in the same lesson. Desktop navigation stays
+beside the text. On narrow screens a disclosure keeps the headings visible.
+
+The opening figure replays the Quality revisions used by the Python lab.
+Six trays of twenty sensors remain in place while the last tray changes status.
+Run `python3 scripts/package_ai_course.py` to update its observations.
+The text gives both quantity and consequence for each time. Without scripting
+the first observation and the link to the comparison remain available.
+
+Reference implementation for the [shift and syllabus](/labs/ai-ready/engineering-course/).

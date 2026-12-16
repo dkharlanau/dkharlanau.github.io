@@ -1,4 +1,2 @@
 {% assign home = site.data.study_courses.engineering.path %}
-{% assign stamp = page.last_modified_at %}
-<p><small>{% if page.url == home %}{{ site.author.name | escape }} · {% endif %}Updated <time datetime="{{ stamp | date: '%Y-%m-%d' }}">{{ stamp | date: "%-d %B %Y" }}</time><br>
-<a href="{{ home }}#where-this-course-fits">Syllabus and techniques</a> · <a href="{{ home }}#updates">What&nbsp;changed</a></small></p>
+<p class="ae-byline"><a href="/about/">{{ site.author.name | escape }}</a> <span>Updated <time datetime="{{ page.last_modified_at | date: '%Y-%m-%d' }}">{{ page.last_modified_at | date: "%-d %B %Y" }}</time></span> <a href="{{ home }}#updates">What changed</a></p>

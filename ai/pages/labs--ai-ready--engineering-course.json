@@ -3,7 +3,7 @@
   "id": "https://dkharlanau.github.io/labs/ai-ready/engineering-course/#knowledge",
   "url": "https://dkharlanau.github.io/labs/ai-ready/engineering-course/",
   "title": "AI Engineering for Consultants and Systems Analysts",
-  "description": "Learn to design and test a read-only AI assistant for a factory receiving dock. Solve 12 practical lessons, replay ten cases and defend a pilot decision.",
+  "description": "Design an AI assistant for a factory. Follow one stock decision through RAG, tool calls, agent workflows and evaluation in 12 lessons with a working lab.",
   "language": "en",
   "author": {
     "id": "https://dkharlanau.github.io/#dkharlanau",

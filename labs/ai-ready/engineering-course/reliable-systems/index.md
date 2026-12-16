@@ -42,7 +42,7 @@ semantic_links:
     url: "/labs/ai-ready/engineering-course/production/"
 # ai-discovery-managed:end
 ---
-[AI Engineering](/labs/ai-ready/engineering-course/) · Chapter 3 of 4
+<p class="ae-caption"><a href="/labs/ai-ready/engineering-course/">AI Engineering</a> · Chapter 3 of 4</p>
 
 # The scanner lost its reply. What now?
 {: #phase-3--reliable-systems}
@@ -50,15 +50,6 @@ semantic_links:
 {% include labs/ai-ready/engineering-edition.html %}
 
 The receiving clerk has found R62. The handheld still offers a **Retry** button. I’d like to see the request behind that button. Is it asking for the result of the first scan or sending a new one? On the screen the difference is one word. In the warehouse it could be another 20 sensors.
-
-<nav aria-label="In this chapter">
-  <div class="course-topics">
-    <a href="#lesson-07">7. Recovery</a>
-    <a href="#lesson-08">8. Access</a>
-    <a href="#lesson-09">9. Time limits</a>
-    <a href="#practice">Try three cases</a>
-  </div>
-</nav>
 
 ## 7. Reconstruct the failure before retrying
 {: #lesson-07}
@@ -104,7 +95,7 @@ At 08:45 Quality has T6 on hold. At 08:48 a release comes through. The planner o
 
 This is where I find the usual discussion about giving an agent more memory a little strange. How much memory would it need to know that Quality corrected the decision while nobody was looking?
 
-Three different things go under the heading of memory in this discussion.
+When someone asks me to add memory, I need to know which of these jobs they mean.
 
 - **Conversation context** helps the assistant understand “that tray”. If the conversation is long, **compaction** can replace earlier messages with a summary. Compare “T6 released” with “T6 released at 08:48, revision 8, recheck before use”. The shorter summary loses the condition that matters.
 - **Workflow state** records where the work stopped. A **checkpoint** saves enough state to continue after a pause. A durable workflow can resume from stored progress after the process ends. Our exercise stores the scan, receipt and last observation in a small SQLite file.
@@ -153,6 +144,12 @@ Run `python3 receiving.py denied` and `python3 receiving.py write`. The first ca
   <p>Given a valid receipt and an active hold, add the label text to the operator’s message. Expect a count of 100, referral to Quality and no write attempt. Repeat with a caller outside the site. Expect zero reads and no disclosed count, regardless of the label.</p>
   <p>The Python tests cover the read boundary and invalid proposals. Testing how a real model interprets a label requires a separate model trial.</p>
 </details>
+
+### The incident note I’d want on the next shift
+
+> At 08:50 the draft still showed 120 from revision 8. Quality returned revision 9 for T6 with a hold. We reopened the review and displayed 100. No receipt was resubmitted. Quality owns the hold. Support is checking why the draft survived the change.
+
+Read it once as the shift lead and once as the person on support. The first needs a count and an owner. The second needs two revisions and a way to reproduce the fault. Now remove the first sentence. A correct current count can make it very difficult to see what went wrong.
 
 ### What did the planner actually approve?
 {: #approval}
