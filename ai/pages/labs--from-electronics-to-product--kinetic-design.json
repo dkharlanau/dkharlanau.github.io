@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/from-electronics-to-product/kinetic-design/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/from-electronics-to-product/kinetic-design/",
+  "title": "Kinetic design: when motion carries information",
+  "description": "Explore pivots, linkages, sliding motion, flexible folds and torque through quiet, mechanically simple desktop device concepts.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-16",
+    "last_modified_at": "2026-12-16",
+    "evidence_review_mode": "Agent editorial review of public technical references, original diagrams and proposed exercises. No physical implementation, measurements, test outcomes or production validation are claimed.",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-16",
+    "last_reviewed_at": "2026-12-16",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-16"
+  },
+  "search": {
+    "intent": "How to design a simple kinetic mechanism for an interactive electronics product",
+    "canonical": "https://dkharlanau.github.io/labs/from-electronics-to-product/kinetic-design/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "physical-product-engineering",
+    "id": "https://dkharlanau.github.io/entities/#physical-product-engineering",
+    "name": "Physical Product Engineering",
+    "type": "Thing",
+    "description": "Practical design, embedded electronics, sensing, tangible interfaces, mechanical prototyping and local AI for useful physical devices.",
+    "same_as": []
+  },
+  "mentions": [],
+  "tags": [
+    "kinetic-design",
+    "mechanisms",
+    "physical-computing",
+    "physical-product-engineering",
+    "prototyping"
+  ],
+  "relationships": [
+    {
+      "type": "related_topic",
+      "title": "From Electronics to Product",
+      "url": "/labs/from-electronics-to-product/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Tangible interaction: when a product does not need a screen",
+      "url": "/labs/from-electronics-to-product/tangible-interaction/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Parametric and generative design: geometry with reasons",
+      "url": "/labs/from-electronics-to-product/parametric-generative-design/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Rapid prototyping: build the question, not the final device",
+      "url": "/labs/from-electronics-to-product/rapid-prototyping/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Carnegie Mellon University — Introduction to Mechanisms",
+      "url": "https://www.cs.cmu.edu/~rapidproto/mechanisms/index.html"
+    },
+    {
+      "title": "Ishii and Ullmer — Tangible Bits, MIT Media Lab",
+      "url": "https://www.media.mit.edu/publications/tangible-bits-towards-seamless-interfaces-between-people-bits-and-atoms-2/"
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

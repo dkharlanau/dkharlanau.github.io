@@ -479,6 +479,7 @@ MARKDOWN_CLUSTER_LABELS = {
     "sap-architecture-course": "SAP Architect Field Course",
     "sap-ams": "SAP AMS and operations",
     "sap-integration": "SAP integration and interoperability",
+    "physical-product-engineering": "Physical product engineering and industrial design",
     "sap-master-data": "SAP master data and governance",
     "sap-process-operations": "SAP process and logistics operations",
     "ai-agents": "AI agents, MCP, and agent workflows",
@@ -506,6 +507,10 @@ def _markdown_cluster_ids(rel_path, fm):
     without duplicating page content.
     """
     normalized = rel_path.lower()
+    # These are physical product interfaces, not SAP integration interfaces.
+    # A canonical Lab route owns the cluster even when generic words overlap.
+    if normalized.startswith("labs/from-electronics-to-product/"):
+        return ["physical-product-engineering"]
     signal_text = " ".join(
         str(fm.get(key, "")) for key in (
             "title", "description", "domain", "subdomain", "sap_area",

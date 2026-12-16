@@ -7,11 +7,11 @@
   "summary": {
     "skills": 43,
     "tracks": 6,
-    "lab_pages": 364,
-    "mapped": 173,
+    "lab_pages": 371,
+    "mapped": 180,
     "excluded": 4,
     "needs_decision": 187,
-    "decision_coverage_percent": 48.6
+    "decision_coverage_percent": 49.6
   },
   "track_stats": {
     "sales": {
@@ -7440,6 +7440,31 @@
       "reason": ""
     },
     {
+      "source_file": "labs/from-electronics-to-product/cmf-design/index.md",
+      "route": "/labs/from-electronics-to-product/cmf-design/",
+      "title": "CMF design: the material is part of the interface",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "delivery-testing",
+        "lead-decision"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/from-electronics-to-product/design-for-manufacture/index.md",
+      "route": "/labs/from-electronics-to-product/design-for-manufacture/",
+      "title": "Design for manufacture: can the next person build it?",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "delivery-lifecycle",
+        "delivery-testing",
+        "lead-decision"
+      ],
+      "reason": ""
+    },
+    {
       "source_file": "labs/from-electronics-to-product/index.md",
       "route": "/labs/from-electronics-to-product/",
       "title": "From Electronics to Product",
@@ -7448,6 +7473,66 @@
       "skills": [
         "ai-evaluation",
         "delivery-lifecycle",
+        "delivery-testing"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/from-electronics-to-product/industrial-design/index.md",
+      "route": "/labs/from-electronics-to-product/industrial-design/",
+      "title": "Industrial design: a useful object before a beautiful object",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "delivery-lifecycle",
+        "lead-decision"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/from-electronics-to-product/kinetic-design/index.md",
+      "route": "/labs/from-electronics-to-product/kinetic-design/",
+      "title": "Kinetic design: when motion carries information",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "delivery-testing",
+        "lead-decision"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/from-electronics-to-product/parametric-generative-design/index.md",
+      "route": "/labs/from-electronics-to-product/parametric-generative-design/",
+      "title": "Parametric and generative design: geometry with reasons",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "delivery-testing",
+        "lead-decision"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/from-electronics-to-product/rapid-prototyping/index.md",
+      "route": "/labs/from-electronics-to-product/rapid-prototyping/",
+      "title": "Rapid prototyping: build the question, not the final device",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "delivery-lifecycle",
+        "delivery-testing"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/from-electronics-to-product/tangible-interaction/index.md",
+      "route": "/labs/from-electronics-to-product/tangible-interaction/",
+      "title": "Tangible interaction: when a product does not need a screen",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "ai-evaluation",
         "delivery-testing"
       ],
       "reason": ""

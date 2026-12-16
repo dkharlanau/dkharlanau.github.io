@@ -59,6 +59,21 @@
       "type": "related_topic",
       "title": "AI Ready — Evals and Reliability",
       "url": "/labs/ai-ready/evals-reliability/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Industrial design: a useful object before a beautiful object",
+      "url": "/labs/from-electronics-to-product/industrial-design/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Parametric and generative design: geometry with reasons",
+      "url": "/labs/from-electronics-to-product/parametric-generative-design/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Design for manufacture: can the next person build it?",
+      "url": "/labs/from-electronics-to-product/design-for-manufacture/"
     }
   ],
   "sources": [

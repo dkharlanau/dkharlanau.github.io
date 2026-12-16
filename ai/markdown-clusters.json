@@ -6,11 +6,11 @@
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1082,
-    "indexable_pages": 681,
-    "reviewed_retrieval_pages": 467,
+    "markdown_pages": 1089,
+    "indexable_pages": 688,
+    "reviewed_retrieval_pages": 474,
     "routing_pages": 7,
-    "ready_pages": 674,
+    "ready_pages": 681,
     "needs_metadata": 1,
     "needs_depth": 6,
     "deferred_pages": 401
@@ -268,10 +268,10 @@
     {
       "id": "sap-integration",
       "label": "SAP integration and interoperability",
-      "page_count": 262,
-      "indexable_count": 162,
-      "retrieval_count": 144,
-      "ready_count": 158,
+      "page_count": 261,
+      "indexable_count": 161,
+      "retrieval_count": 143,
+      "ready_count": 157,
       "urls": [
         "https://dkharlanau.github.io/blog/build-a-sap-aif-fiori-mass-validation-workbench/",
         "https://dkharlanau.github.io/blog/centralized-or-federated-sap-integration-architecture-how-to-divide/",
@@ -453,7 +453,6 @@
         "https://dkharlanau.github.io/labs/enterprise-context/procurement/tax-code-determination/",
         "https://dkharlanau.github.io/labs/enterprise-context/release-readiness/",
         "https://dkharlanau.github.io/labs/enterprise-context/testing/",
-        "https://dkharlanau.github.io/labs/from-electronics-to-product/",
         "https://dkharlanau.github.io/labs/incident-diagnostics/",
         "https://dkharlanau.github.io/labs/",
         "https://dkharlanau.github.io/labs/industrial-ai/event-replay/",
@@ -530,6 +529,24 @@
         "https://dkharlanau.github.io/triz/patterns/",
         "https://dkharlanau.github.io/triz/templates/",
         "https://dkharlanau.github.io/triz/workbench/"
+      ]
+    },
+    {
+      "id": "physical-product-engineering",
+      "label": "Physical product engineering and industrial design",
+      "page_count": 8,
+      "indexable_count": 8,
+      "retrieval_count": 8,
+      "ready_count": 8,
+      "urls": [
+        "https://dkharlanau.github.io/labs/from-electronics-to-product/cmf-design/",
+        "https://dkharlanau.github.io/labs/from-electronics-to-product/design-for-manufacture/",
+        "https://dkharlanau.github.io/labs/from-electronics-to-product/",
+        "https://dkharlanau.github.io/labs/from-electronics-to-product/industrial-design/",
+        "https://dkharlanau.github.io/labs/from-electronics-to-product/kinetic-design/",
+        "https://dkharlanau.github.io/labs/from-electronics-to-product/parametric-generative-design/",
+        "https://dkharlanau.github.io/labs/from-electronics-to-product/rapid-prototyping/",
+        "https://dkharlanau.github.io/labs/from-electronics-to-product/tangible-interaction/"
       ]
     },
     {
@@ -40111,6 +40128,107 @@
       }
     },
     {
+      "source_file": "labs/from-electronics-to-product/cmf-design/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/cmf-design/",
+      "title": "CMF design: the material is part of the interface",
+      "description": "Compare color, material, surface finish and light diffusion using swatches and low-cost experiments before specifying a physical product.",
+      "content_type": "labs",
+      "section": "from-electronics-to-product",
+      "clusters": [
+        "physical-product-engineering"
+      ],
+      "primary_cluster": "physical-product-engineering",
+      "tags": [
+        "physical-product-engineering",
+        "cmf-design",
+        "industrial-design",
+        "materials",
+        "light"
+      ],
+      "related_urls": [
+        "/labs/from-electronics-to-product/",
+        "/labs/from-electronics-to-product/industrial-design/",
+        "/labs/from-electronics-to-product/tangible-interaction/",
+        "/labs/from-electronics-to-product/design-for-manufacture/"
+      ],
+      "permalink": "/labs/from-electronics-to-product/cmf-design/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 4472,
+        "heading_count": 4,
+        "headings": [
+          "Choose the surface by its job",
+          "Three candidate palettes",
+          "Make a physical swatch book",
+          "References"
+        ],
+        "internal_link_count": 3,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/from-electronics-to-product/design-for-manufacture/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/design-for-manufacture/",
+      "title": "Design for manufacture: can the next person build it?",
+      "description": "Design serviceable enclosures, assembly sequences and validation gates for repeatable physical products without premature production tooling.",
+      "content_type": "labs",
+      "section": "from-electronics-to-product",
+      "clusters": [
+        "physical-product-engineering"
+      ],
+      "primary_cluster": "physical-product-engineering",
+      "tags": [
+        "physical-product-engineering",
+        "design-for-manufacture",
+        "assembly",
+        "repairability",
+        "product-engineering"
+      ],
+      "related_urls": [
+        "/labs/from-electronics-to-product/",
+        "/labs/from-electronics-to-product/rapid-prototyping/",
+        "/labs/from-electronics-to-product/parametric-generative-design/",
+        "/labs/from-electronics-to-product/industrial-design/"
+      ],
+      "permalink": "/labs/from-electronics-to-product/design-for-manufacture/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 4984,
+        "heading_count": 5,
+        "headings": [
+          "A small assembly architecture",
+          "Think about production volume without pretending to know it",
+          "Verification and validation are different",
+          "A small handover test",
+          "References"
+        ],
+        "internal_link_count": 3,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
       "source_file": "labs/from-electronics-to-product/index.md",
       "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/",
       "title": "From Electronics to Product",
@@ -40118,9 +40236,9 @@
       "content_type": "labs",
       "section": "from-electronics-to-product",
       "clusters": [
-        "sap-integration"
+        "physical-product-engineering"
       ],
-      "primary_cluster": "sap-integration",
+      "primary_cluster": "physical-product-engineering",
       "tags": [
         "electronics",
         "embedded-systems",
@@ -40131,7 +40249,10 @@
       "related_urls": [
         "/labs/",
         "/labs/industrial-ai/",
-        "/labs/ai-ready/evals-reliability/"
+        "/labs/ai-ready/evals-reliability/",
+        "/labs/from-electronics-to-product/industrial-design/",
+        "/labs/from-electronics-to-product/parametric-generative-design/",
+        "/labs/from-electronics-to-product/design-for-manufacture/"
       ],
       "permalink": "/labs/from-electronics-to-product/",
       "status": "reviewed",
@@ -40143,17 +40264,268 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8027,
-        "heading_count": 6,
+        "body_characters": 9488,
+        "heading_count": 7,
         "headings": [
           "The first project: Bloom",
           "Prototype before the enclosure",
           "Design is part of the interface",
+          "Industrial design & physical computing",
           "Learning path",
           "A first design exercise",
           "Evidence and next steps"
         ],
-        "internal_link_count": 5,
+        "internal_link_count": 12,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/from-electronics-to-product/industrial-design/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/industrial-design/",
+      "title": "Industrial design: a useful object before a beautiful object",
+      "description": "Learn how function, context, proportions and product semantics turn an electronics prototype into an object people can understand and use.",
+      "content_type": "labs",
+      "section": "from-electronics-to-product",
+      "clusters": [
+        "physical-product-engineering"
+      ],
+      "primary_cluster": "physical-product-engineering",
+      "tags": [
+        "physical-product-engineering",
+        "industrial-design",
+        "ergonomics",
+        "product-design"
+      ],
+      "related_urls": [
+        "/labs/from-electronics-to-product/",
+        "/labs/from-electronics-to-product/cmf-design/",
+        "/labs/from-electronics-to-product/tangible-interaction/",
+        "/labs/from-electronics-to-product/rapid-prototyping/"
+      ],
+      "permalink": "/labs/from-electronics-to-product/industrial-design/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 4695,
+        "heading_count": 4,
+        "headings": [
+          "First, define the object in its environment",
+          "Five practical principles",
+          "A small studio experiment",
+          "References"
+        ],
+        "internal_link_count": 3,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/from-electronics-to-product/kinetic-design/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/kinetic-design/",
+      "title": "Kinetic design: when motion carries information",
+      "description": "Explore pivots, linkages, sliding motion, flexible folds and torque through quiet, mechanically simple desktop device concepts.",
+      "content_type": "labs",
+      "section": "from-electronics-to-product",
+      "clusters": [
+        "physical-product-engineering"
+      ],
+      "primary_cluster": "physical-product-engineering",
+      "tags": [
+        "physical-product-engineering",
+        "kinetic-design",
+        "mechanisms",
+        "prototyping",
+        "physical-computing"
+      ],
+      "related_urls": [
+        "/labs/from-electronics-to-product/",
+        "/labs/from-electronics-to-product/tangible-interaction/",
+        "/labs/from-electronics-to-product/parametric-generative-design/",
+        "/labs/from-electronics-to-product/rapid-prototyping/"
+      ],
+      "permalink": "/labs/from-electronics-to-product/kinetic-design/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 4406,
+        "heading_count": 4,
+        "headings": [
+          "Four movement principles",
+          "Understand why the motor needs torque",
+          "Design the limits before designing the motion",
+          "References"
+        ],
+        "internal_link_count": 4,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/from-electronics-to-product/parametric-generative-design/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/parametric-generative-design/",
+      "title": "Parametric and generative design: geometry with reasons",
+      "description": "Distinguish parameter-driven CAD, procedural variation and engineering generative optimization, with enclosure fit and bracket examples.",
+      "content_type": "labs",
+      "section": "from-electronics-to-product",
+      "clusters": [
+        "physical-product-engineering"
+      ],
+      "primary_cluster": "physical-product-engineering",
+      "tags": [
+        "physical-product-engineering",
+        "parametric-design",
+        "generative-design",
+        "cad",
+        "design-optimization"
+      ],
+      "related_urls": [
+        "/labs/from-electronics-to-product/",
+        "/labs/from-electronics-to-product/kinetic-design/",
+        "/labs/from-electronics-to-product/rapid-prototyping/",
+        "/labs/from-electronics-to-product/design-for-manufacture/"
+      ],
+      "permalink": "/labs/from-electronics-to-product/parametric-generative-design/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 4680,
+        "heading_count": 4,
+        "headings": [
+          "Parametric design is explicit dependency management",
+          "There are several meanings of generative design",
+          "A first CAD experiment",
+          "References"
+        ],
+        "internal_link_count": 3,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/from-electronics-to-product/rapid-prototyping/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/rapid-prototyping/",
+      "title": "Rapid prototyping: build the question, not the final device",
+      "description": "Plan deliberately small cardboard, CAD and 3D-print experiments for ergonomics, fit, optical behavior and assembly.",
+      "content_type": "labs",
+      "section": "from-electronics-to-product",
+      "clusters": [
+        "physical-product-engineering"
+      ],
+      "primary_cluster": "physical-product-engineering",
+      "tags": [
+        "physical-product-engineering",
+        "rapid-prototyping",
+        "cardboard",
+        "3d-printing",
+        "cad"
+      ],
+      "related_urls": [
+        "/labs/from-electronics-to-product/",
+        "/labs/from-electronics-to-product/industrial-design/",
+        "/labs/from-electronics-to-product/cmf-design/",
+        "/labs/from-electronics-to-product/design-for-manufacture/"
+      ],
+      "permalink": "/labs/from-electronics-to-product/rapid-prototyping/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 4290,
+        "heading_count": 4,
+        "headings": [
+          "Four levels of prototypes",
+          "A printer is not a guarantee of fit",
+          "Record a test before building a revision",
+          "References"
+        ],
+        "internal_link_count": 4,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/from-electronics-to-product/tangible-interaction/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/tangible-interaction/",
+      "title": "Tangible interaction: when a product does not need a screen",
+      "description": "Design and evaluate quiet physical feedback using a light, movement and manual controls instead of another screen notification.",
+      "content_type": "labs",
+      "section": "from-electronics-to-product",
+      "clusters": [
+        "physical-product-engineering"
+      ],
+      "primary_cluster": "physical-product-engineering",
+      "tags": [
+        "physical-product-engineering",
+        "ambient-interface",
+        "tangible-interaction",
+        "interaction-design",
+        "embedded-systems"
+      ],
+      "related_urls": [
+        "/labs/from-electronics-to-product/",
+        "/labs/from-electronics-to-product/cmf-design/",
+        "/labs/from-electronics-to-product/kinetic-design/",
+        "/labs/from-electronics-to-product/industrial-design/"
+      ],
+      "permalink": "/labs/from-electronics-to-product/tangible-interaction/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 4336,
+        "heading_count": 5,
+        "headings": [
+          "Give states meaning before choosing actuators",
+          "Do not make color the only language",
+          "Separate observation from decision",
+          "Experiment without a camera",
+          "References"
+        ],
+        "internal_link_count": 3,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,

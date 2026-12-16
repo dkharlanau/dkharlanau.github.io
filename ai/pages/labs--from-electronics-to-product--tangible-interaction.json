@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/from-electronics-to-product/tangible-interaction/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/from-electronics-to-product/tangible-interaction/",
+  "title": "Tangible interaction: when a product does not need a screen",
+  "description": "Design and evaluate quiet physical feedback using a light, movement and manual controls instead of another screen notification.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-16",
+    "last_modified_at": "2026-12-16",
+    "evidence_review_mode": "Agent editorial review of public technical references, original diagrams and proposed exercises. No physical implementation, measurements, test outcomes or production validation are claimed.",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-16",
+    "last_reviewed_at": "2026-12-16",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-16"
+  },
+  "search": {
+    "intent": "How to design a screenless ambient physical interface with clear device states",
+    "canonical": "https://dkharlanau.github.io/labs/from-electronics-to-product/tangible-interaction/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "physical-product-engineering",
+    "id": "https://dkharlanau.github.io/entities/#physical-product-engineering",
+    "name": "Physical Product Engineering",
+    "type": "Thing",
+    "description": "Practical design, embedded electronics, sensing, tangible interfaces, mechanical prototyping and local AI for useful physical devices.",
+    "same_as": []
+  },
+  "mentions": [],
+  "tags": [
+    "ambient-interface",
+    "embedded-systems",
+    "interaction-design",
+    "physical-product-engineering",
+    "tangible-interaction"
+  ],
+  "relationships": [
+    {
+      "type": "related_topic",
+      "title": "From Electronics to Product",
+      "url": "/labs/from-electronics-to-product/"
+    },
+    {
+      "type": "related_topic",
+      "title": "CMF design: the material is part of the interface",
+      "url": "/labs/from-electronics-to-product/cmf-design/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Kinetic design: when motion carries information",
+      "url": "/labs/from-electronics-to-product/kinetic-design/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Industrial design: a useful object before a beautiful object",
+      "url": "/labs/from-electronics-to-product/industrial-design/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ishii and Ullmer — Tangible Bits, MIT Media Lab",
+      "url": "https://www.media.mit.edu/publications/tangible-bits-towards-seamless-interfaces-between-people-bits-and-atoms-2/"
+    },
+    {
+      "title": "W3C — Understanding Use of Color",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color"
+    },
+    {
+      "title": "Google AI Edge — Pose Landmarker",
+      "url": "https://developers.google.com/edge/mediapipe/solutions/vision/pose_landmarker"
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

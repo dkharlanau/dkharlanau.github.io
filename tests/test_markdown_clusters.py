@@ -68,3 +68,14 @@ def test_ai_intent_pages_are_routing_candidates_without_bypassing_review_policy(
     assert len(intent_entries) == 7
     assert all(entry["readiness"]["routing_eligible"] for entry in intent_entries)
     assert all(not entry["readiness"]["reviewed_retrieval_eligible"] for entry in intent_entries)
+
+
+def test_physical_product_lab_has_its_own_cluster():
+    artifact = _artifact()
+    entries = [entry for entry in artifact["entries"]
+               if entry["source_file"].startswith("labs/from-electronics-to-product/")]
+    assert len(entries) >= 8
+    assert all(entry["primary_cluster"] == "physical-product-engineering" for entry in entries)
+    assert all("sap-integration" not in entry["clusters"] for entry in entries)
+    cluster = next(c for c in artifact["clusters"] if c["id"] == "physical-product-engineering")
+    assert cluster["page_count"] == len(entries)

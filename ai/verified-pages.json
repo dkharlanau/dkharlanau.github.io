@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 467,
+  "count": 474,
   "collections": [
     "_blog",
     "_glossary",
@@ -10891,6 +10891,138 @@
         "industrial-design",
         "edge-ai",
         "product-engineering"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/from-electronics-to-product/cmf-design/",
+      "title": "CMF design: the material is part of the interface",
+      "description": "Compare color, material, surface finish and light diffusion using swatches and low-cost experiments before specifying a physical product.",
+      "type": "labs",
+      "section": "from-electronics-to-product",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "physical-product-engineering",
+        "cmf-design",
+        "industrial-design",
+        "materials",
+        "light"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/from-electronics-to-product/design-for-manufacture/",
+      "title": "Design for manufacture: can the next person build it?",
+      "description": "Design serviceable enclosures, assembly sequences and validation gates for repeatable physical products without premature production tooling.",
+      "type": "labs",
+      "section": "from-electronics-to-product",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "physical-product-engineering",
+        "design-for-manufacture",
+        "assembly",
+        "repairability",
+        "product-engineering"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/from-electronics-to-product/industrial-design/",
+      "title": "Industrial design: a useful object before a beautiful object",
+      "description": "Learn how function, context, proportions and product semantics turn an electronics prototype into an object people can understand and use.",
+      "type": "labs",
+      "section": "from-electronics-to-product",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "physical-product-engineering",
+        "industrial-design",
+        "ergonomics",
+        "product-design"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/from-electronics-to-product/kinetic-design/",
+      "title": "Kinetic design: when motion carries information",
+      "description": "Explore pivots, linkages, sliding motion, flexible folds and torque through quiet, mechanically simple desktop device concepts.",
+      "type": "labs",
+      "section": "from-electronics-to-product",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "physical-product-engineering",
+        "kinetic-design",
+        "mechanisms",
+        "prototyping",
+        "physical-computing"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/from-electronics-to-product/parametric-generative-design/",
+      "title": "Parametric and generative design: geometry with reasons",
+      "description": "Distinguish parameter-driven CAD, procedural variation and engineering generative optimization, with enclosure fit and bracket examples.",
+      "type": "labs",
+      "section": "from-electronics-to-product",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "physical-product-engineering",
+        "parametric-design",
+        "generative-design",
+        "cad",
+        "design-optimization"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/from-electronics-to-product/rapid-prototyping/",
+      "title": "Rapid prototyping: build the question, not the final device",
+      "description": "Plan deliberately small cardboard, CAD and 3D-print experiments for ergonomics, fit, optical behavior and assembly.",
+      "type": "labs",
+      "section": "from-electronics-to-product",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "physical-product-engineering",
+        "rapid-prototyping",
+        "cardboard",
+        "3d-printing",
+        "cad"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/from-electronics-to-product/tangible-interaction/",
+      "title": "Tangible interaction: when a product does not need a screen",
+      "description": "Design and evaluate quiet physical feedback using a light, movement and manual controls instead of another screen notification.",
+      "type": "labs",
+      "section": "from-electronics-to-product",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "physical-product-engineering",
+        "ambient-interface",
+        "tangible-interaction",
+        "interaction-design",
+        "embedded-systems"
       ]
     },
     {

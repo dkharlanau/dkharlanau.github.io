@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/from-electronics-to-product/design-for-manufacture/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/from-electronics-to-product/design-for-manufacture/",
+  "title": "Design for manufacture: can the next person build it?",
+  "description": "Design serviceable enclosures, assembly sequences and validation gates for repeatable physical products without premature production tooling.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-16",
+    "last_modified_at": "2026-12-16",
+    "evidence_review_mode": "Agent editorial review of public technical references, original diagrams and proposed exercises. No physical implementation, measurements, test outcomes or production validation are claimed.",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-16",
+    "last_reviewed_at": "2026-12-16",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-16"
+  },
+  "search": {
+    "intent": "How to design an electronics enclosure for manufacture assembly and repair",
+    "canonical": "https://dkharlanau.github.io/labs/from-electronics-to-product/design-for-manufacture/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "physical-product-engineering",
+    "id": "https://dkharlanau.github.io/entities/#physical-product-engineering",
+    "name": "Physical Product Engineering",
+    "type": "Thing",
+    "description": "Practical design, embedded electronics, sensing, tangible interfaces, mechanical prototyping and local AI for useful physical devices.",
+    "same_as": []
+  },
+  "mentions": [],
+  "tags": [
+    "assembly",
+    "design-for-manufacture",
+    "physical-product-engineering",
+    "product-engineering",
+    "repairability"
+  ],
+  "relationships": [
+    {
+      "type": "related_topic",
+      "title": "From Electronics to Product",
+      "url": "/labs/from-electronics-to-product/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Rapid prototyping: build the question, not the final device",
+      "url": "/labs/from-electronics-to-product/rapid-prototyping/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Parametric and generative design: geometry with reasons",
+      "url": "/labs/from-electronics-to-product/parametric-generative-design/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Industrial design: a useful object before a beautiful object",
+      "url": "/labs/from-electronics-to-product/industrial-design/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Protolabs — How to Design for Assembly",
+      "url": "https://www.protolabs.com/resources/design-tips/how-to-design-for-assembly/"
+    },
+    {
+      "title": "NASA — Systems Engineering Handbook",
+      "url": "https://science.nasa.gov/wp-content/uploads/2023/04/nasa_systems_engineering_handbook_0.pdf"
+    },
+    {
+      "title": "Prusa Knowledge Base — Modeling with 3D printing in mind",
+      "url": "https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135"
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

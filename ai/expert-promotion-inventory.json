@@ -4,7 +4,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
     "enabled": 313,
-    "excluded": 154,
+    "excluded": 161,
     "deferred": 575
   },
   "entries": [
@@ -9100,6 +9100,90 @@
       "verified": true,
       "status": "reviewed",
       "title": "From Electronics to Product",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/from-electronics-to-product/cmf-design/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/cmf-design/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "CMF design: the material is part of the interface",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/from-electronics-to-product/design-for-manufacture/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/design-for-manufacture/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Design for manufacture: can the next person build it?",
+      "expert_domain": "sap-ams",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/from-electronics-to-product/industrial-design/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/industrial-design/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Industrial design: a useful object before a beautiful object",
+      "expert_domain": "sap-ams",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/from-electronics-to-product/kinetic-design/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/kinetic-design/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Kinetic design: when motion carries information",
+      "expert_domain": "sap-ams",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/from-electronics-to-product/parametric-generative-design/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/parametric-generative-design/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Parametric and generative design: geometry with reasons",
+      "expert_domain": "sap-ams",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/from-electronics-to-product/rapid-prototyping/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/rapid-prototyping/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Rapid prototyping: build the question, not the final device",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/from-electronics-to-product/tangible-interaction/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/tangible-interaction/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Tangible interaction: when a product does not need a screen",
       "expert_domain": "sap-integration",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."

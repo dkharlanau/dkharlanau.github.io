@@ -28,6 +28,9 @@ related:
   - /labs/
   - /labs/industrial-ai/
   - /labs/ai-ready/evals-reliability/
+  - /labs/from-electronics-to-product/industrial-design/
+  - /labs/from-electronics-to-product/parametric-generative-design/
+  - /labs/from-electronics-to-product/design-for-manufacture/
 source_links:
   - title: "Google AI Edge — Pose Landmarker"
     url: https://developers.google.com/edge/mediapipe/solutions/vision/pose_landmarker
@@ -48,6 +51,15 @@ semantic_links:
   - type: "related_topic"
     title: "AI Ready — Evals and Reliability"
     url: "/labs/ai-ready/evals-reliability/"
+  - type: "related_topic"
+    title: "Industrial design: a useful object before a beautiful object"
+    url: "/labs/from-electronics-to-product/industrial-design/"
+  - type: "related_topic"
+    title: "Parametric and generative design: geometry with reasons"
+    url: "/labs/from-electronics-to-product/parametric-generative-design/"
+  - type: "related_topic"
+    title: "Design for manufacture: can the next person build it?"
+    url: "/labs/from-electronics-to-product/design-for-manufacture/"
 # ai-discovery-managed:end
 ---
 # From Electronics to Product
@@ -90,6 +102,20 @@ The design alternatives test a different question from the sensor: what should t
 - **Fold:** a translucent folded shell changes shape or light diffusion. Study material stiffness, repeated folding and attachment points.
 
 Balance is my first mechanical candidate: it needs only one pivot and a lightweight moving part. Iris is attractive, but more blades introduce alignment and friction problems. A fixed light strip remains the baseline; moving parts have to demonstrate a benefit rather than simply look interesting.
+
+## Industrial design & physical computing
+
+I want to study the design of physical objects alongside electronics. These articles follow the same proposed Bloom device, from the question of form to the constraints of assembly. Every article has a specific design decision, an original teaching diagram and a small experiment. The illustrations are conceptual and the experiments are proposed, not reported results.
+
+<ul class="research-route-list research-route-list--directory" role="list">
+  <li><a href="/labs/from-electronics-to-product/industrial-design/" data-open-same-tab="true"><strong>Industrial design: a useful object before a beautiful object</strong><small>Compare proportions, camera placement, stability and controls with three paper forms.</small></a></li>
+  <li><a href="/labs/from-electronics-to-product/cmf-design/" data-open-same-tab="true"><strong>CMF design: the material is part of the interface</strong><small>Explore color, material, surface finish and the trade-offs of a diffused light cue.</small></a></li>
+  <li><a href="/labs/from-electronics-to-product/tangible-interaction/" data-open-same-tab="true"><strong>Tangible interaction: when a product does not need a screen</strong><small>Define physical states, distinguish them without relying on color alone, and test interruption.</small></a></li>
+  <li><a href="/labs/from-electronics-to-product/kinetic-design/" data-open-same-tab="true"><strong>Kinetic design: when motion carries information</strong><small>Compare pivots, sliders, linkages and folds. Start with a simple torque model and a manual mechanism.</small></a></li>
+  <li><a href="/labs/from-electronics-to-product/parametric-generative-design/" data-open-same-tab="true"><strong>Parametric and generative design: geometry with reasons</strong><small>Separate named dimensions, procedural forms and constrained engineering optimization.</small></a></li>
+  <li><a href="/labs/from-electronics-to-product/rapid-prototyping/" data-open-same-tab="true"><strong>Rapid prototyping: build the question, not the final device</strong><small>Use cardboard, breadboards and printed fit coupons to reduce uncertainty in small steps.</small></a></li>
+  <li><a href="/labs/from-electronics-to-product/design-for-manufacture/" data-open-same-tab="true"><strong>Design for manufacture: can the next person build it?</strong><small>Plan assemblies, service access, verification and validation instead of treating a prototype as a product.</small></a></li>
+</ul>
 
 ## Learning path
 
