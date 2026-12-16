@@ -191,7 +191,7 @@ The target contains three rows. 10A is blocked, 10B is open, 20 is open. A row-c
 <p>Now remove the approval for the split. Stop before computing a match rate. Without that decision, generating the expected set from the observed target would let the load define its own acceptance test.</p>
 </details>
 
-This extension needs a mapping step outside the flat-file example. Write the [reconciliation control](/skill-hub/problem-solving-operations/data-reconciliation-working-skill/) and carry the same distinction into [AI Engineering](/labs/ai-ready/engineering-course/foundations/). What would a model be allowed to say if the mapping was unavailable?
+This extension needs a mapping step outside the flat-file example. Write the [reconciliation control](/skill-hub/problem-solving-operations/data-reconciliation-working-skill/) and carry the same distinction into [AI Engineering](/labs/ai-ready/engineering-course/foundations/). In the receiving exercise, what can the assistant claim if a scan cannot be linked to the right tray?
 
 ## Turn the study into a small implementation project
 

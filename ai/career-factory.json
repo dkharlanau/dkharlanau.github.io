@@ -457,7 +457,7 @@
     {
       "source_file": "labs/ai-ready/engineering-course/connected-systems/index.md",
       "route": "/labs/ai-ready/engineering-course/connected-systems/",
-      "title": "AI Engineering 04–06 — Connected Systems",
+      "title": "AI Engineering 04–06 · Does the receiving desk need an agent?",
       "state": "mapped",
       "career_impact": "mapped",
       "skills": [
@@ -470,7 +470,7 @@
     {
       "source_file": "labs/ai-ready/engineering-course/foundations/index.md",
       "route": "/labs/ai-ready/engineering-course/foundations/",
-      "title": "AI Engineering 01–03 — Foundations",
+      "title": "AI Engineering 01–03 · What can the assistant prove?",
       "state": "mapped",
       "career_impact": "mapped",
       "skills": [
@@ -482,7 +482,7 @@
     {
       "source_file": "labs/ai-ready/engineering-course/index.md",
       "route": "/labs/ai-ready/engineering-course/",
-      "title": "AI Engineering — From First Principles to Production",
+      "title": "AI Engineering for Consultants and Systems Analysts",
       "state": "mapped",
       "career_impact": "mapped",
       "skills": [
@@ -495,7 +495,7 @@
     {
       "source_file": "labs/ai-ready/engineering-course/production/index.md",
       "route": "/labs/ai-ready/engineering-course/production/",
-      "title": "AI Engineering 10–12 — Production and Capstone",
+      "title": "AI Engineering 10–12 · Would you approve the pilot?",
       "state": "mapped",
       "career_impact": "mapped",
       "skills": [
@@ -508,7 +508,7 @@
     {
       "source_file": "labs/ai-ready/engineering-course/reliable-systems/index.md",
       "route": "/labs/ai-ready/engineering-course/reliable-systems/",
-      "title": "AI Engineering 07–09 — Reliable Systems",
+      "title": "AI Engineering 07–09 · The scanner lost its reply. What now?",
       "state": "mapped",
       "career_impact": "mapped",
       "skills": [

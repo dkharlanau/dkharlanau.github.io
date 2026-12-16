@@ -7059,8 +7059,8 @@
       "indexable": true,
       "verified": true,
       "status": "reviewed",
-      "title": "AI Engineering — From First Principles to Production",
-      "expert_domain": "ai-sap-operations",
+      "title": "AI Engineering for Consultants and Systems Analysts",
+      "expert_domain": "sap-ams",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },
@@ -7071,7 +7071,7 @@
       "indexable": true,
       "verified": true,
       "status": "reviewed",
-      "title": "AI Engineering 04–06 — Connected Systems",
+      "title": "AI Engineering 04–06 · Does the receiving desk need an agent?",
       "expert_domain": "ai-sap-operations",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
@@ -7083,7 +7083,7 @@
       "indexable": true,
       "verified": true,
       "status": "reviewed",
-      "title": "AI Engineering 01–03 — Foundations",
+      "title": "AI Engineering 01–03 · What can the assistant prove?",
       "expert_domain": "sap-ams",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
@@ -7095,8 +7095,8 @@
       "indexable": true,
       "verified": true,
       "status": "reviewed",
-      "title": "AI Engineering 10–12 — Production and Capstone",
-      "expert_domain": "sap-integration",
+      "title": "AI Engineering 10–12 · Would you approve the pilot?",
+      "expert_domain": "sap-ams",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },
@@ -7119,7 +7119,7 @@
       "indexable": true,
       "verified": true,
       "status": "reviewed",
-      "title": "AI Engineering 07–09 — Reliable Systems",
+      "title": "AI Engineering 07–09 · The scanner lost its reply. What now?",
       "expert_domain": "sap-ams",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."

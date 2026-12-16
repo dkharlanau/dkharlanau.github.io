@@ -25,19 +25,19 @@ semantic_links:
     title: "AI Engineering video lessons for SAP teams"
     url: "/labs/ai-ready/video-lessons/"
   - type: "deep_dive"
-    title: "AI Engineering — From First Principles to Production"
+    title: "AI Engineering for Consultants and Systems Analysts"
     url: "/labs/ai-ready/engineering-course/"
   - type: "deep_dive"
-    title: "AI Engineering 04–06 — Connected Systems"
+    title: "AI Engineering 04–06 · Does the receiving desk need an agent?"
     url: "/labs/ai-ready/engineering-course/connected-systems/"
   - type: "deep_dive"
-    title: "AI Engineering 01–03 — Foundations"
+    title: "AI Engineering 01–03 · What can the assistant prove?"
     url: "/labs/ai-ready/engineering-course/foundations/"
   - type: "deep_dive"
-    title: "AI Engineering 10–12 — Production and Capstone"
+    title: "AI Engineering 10–12 · Would you approve the pilot?"
     url: "/labs/ai-ready/engineering-course/production/"
   - type: "deep_dive"
-    title: "AI Engineering 07–09 — Reliable Systems"
+    title: "AI Engineering 07–09 · The scanner lost its reply. What now?"
     url: "/labs/ai-ready/engineering-course/reliable-systems/"
 # ai-discovery-managed:end
 ---
@@ -76,7 +76,7 @@ semantic_links:
 
   <section class="research-canvas__boundary" data-reveal>
     <span class="material-symbols-outlined" aria-hidden="true">school</span>
-    <div><p><strong>Learn AI engineering from first principles:</strong> a twelve-week practical course with a single synthetic project, Python starter, evaluation exercises, MCP, agent loops, harness design and a capstone. Working course draft.</p>
+    <div><p><strong>Can the assembly line start at 09:00?</strong> A scanner lost its connection. Design a read-only assistant, check its evidence and defend a pilot decision in 12 lessons for consultants and systems analysts. Start in the browser or run the optional Python lab.</p>
       <a href="/labs/ai-ready/engineering-course/">Start the AI Engineering course <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a></div>
   </section>
 

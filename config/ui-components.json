@@ -917,6 +917,41 @@
         }
       ],
       "documentation_anchor": "atlas-process-map"
+    },
+    {
+      "id": "receiving-drill",
+      "title": "Receiving decision exercise",
+      "status": "candidate",
+      "scope": "AI Engineering chapters",
+      "intent": "Compare an eligible quantity and a proposed action with the evidence for one synthetic scan.",
+      "selectors": [
+        ".receiving-drill",
+        ".receiving-drill__answers"
+      ],
+      "source_files": [
+        "_includes/labs/ai-ready/receiving-drill.html",
+        "assets/receiving-drill.js",
+        "assets/css/layout.css"
+      ],
+      "use_when": [
+        "Replaying the receiving lab with independent quantity and routing decisions."
+      ],
+      "avoid_when": [
+        "Presenting a document or collecting operational data."
+      ],
+      "accessibility": [
+        "Labelled native controls, polite feedback and worked answers without JavaScript."
+      ],
+      "responsive": [
+        "Keep full case text outside the controls and wrap the inputs on narrow screens."
+      ],
+      "examples": [
+        {
+          "route": "/labs/ai-ready/engineering-course/foundations/",
+          "source_file": "labs/ai-ready/engineering-course/foundations/index.md"
+        }
+      ],
+      "documentation_anchor": "receiving-drill"
     }
   ]
 }

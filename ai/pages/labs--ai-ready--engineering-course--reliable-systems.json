@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/ai-ready/engineering-course/reliable-systems/#knowledge",
   "url": "https://dkharlanau.github.io/labs/ai-ready/engineering-course/reliable-systems/",
-  "title": "AI Engineering 07–09 — Reliable Systems",
-  "description": "Design recovery after uncertain tool outcomes, enforce authorization boundaries, and measure how serving choices affect inference latency.",
+  "title": "AI Engineering 07–09 · The scanner lost its reply. What now?",
+  "description": "Trace a lost warehouse receipt, test duplicate scans and define access checks and time limits for a read-only AI assistant.",
   "language": "en",
   "author": {
     "id": "https://dkharlanau.github.io/#dkharlanau",
@@ -13,18 +13,18 @@
   "publication": {
     "status": "reviewed",
     "verified": true,
-    "last_reviewed": "2026-12-10",
-    "last_modified_at": "2026-12-12",
-    "evidence_review_mode": "owner_review_and_agent_sample",
+    "last_reviewed": "2026-12-16",
+    "last_modified_at": "2026-12-16",
+    "evidence_review_mode": "agent_review_and_synthetic_tests",
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-12",
-    "last_reviewed_at": "2026-12-10",
+    "content_updated_at": "2026-12-16",
+    "last_reviewed_at": "2026-12-16",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-12"
+    "significant_lastmod": "2026-12-16"
   },
   "search": {
-    "intent": "design recovery authorization and inference-serving boundaries for AI systems",
+    "intent": "design timeout recovery, access checks and latency limits for a warehouse AI assistant",
     "canonical": "https://dkharlanau.github.io/labs/ai-ready/engineering-course/reliable-systems/",
     "robots": "index,follow"
   },
@@ -57,22 +57,22 @@
     },
     {
       "type": "parent_context",
-      "title": "AI Engineering — From First Principles to Production",
+      "title": "AI Engineering for Consultants and Systems Analysts",
       "url": "/labs/ai-ready/engineering-course/"
     },
     {
       "type": "same_domain",
-      "title": "AI Engineering 04–06 — Connected Systems",
+      "title": "AI Engineering 04–06 · Does the receiving desk need an agent?",
       "url": "/labs/ai-ready/engineering-course/connected-systems/"
     },
     {
       "type": "same_domain",
-      "title": "AI Engineering 01–03 — Foundations",
+      "title": "AI Engineering 01–03 · What can the assistant prove?",
       "url": "/labs/ai-ready/engineering-course/foundations/"
     },
     {
       "type": "same_domain",
-      "title": "AI Engineering 10–12 — Production and Capstone",
+      "title": "AI Engineering 10–12 · Would you approve the pilot?",
       "url": "/labs/ai-ready/engineering-course/production/"
     }
   ],

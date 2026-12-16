@@ -234,7 +234,7 @@ verified: true
     <li><a href="/skill-hub/ai-assisted-analysis/business-problem-to-backlog-working-skill/">Business Problem to Backlog</a></li>
   </ol>
 
-  <p>Try the <a href="/labs/ai-ready/engineering-course/">AI Engineering course</a> with one question in mind. A partner is missing from the target report. What would you need to see before asking the migration team to reload it?</p>
+  <p>Try the <a href="/labs/ai-ready/engineering-course/">AI Engineering course</a> with one question in mind. A scanner lost its connection. What would prove that the last tray can go to the assembly line?</p>
 
   <h3>Data Governance / DAMA path</h3>
   <ol>

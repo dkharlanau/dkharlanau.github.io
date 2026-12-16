@@ -263,6 +263,24 @@ body[data-page="/labs/ai-ready/video-lessons/"] .page-content { width: min(calc(
 body[data-page="/labs/ai-ready/video-lessons/"] .page-content > h1 { margin-block: var(--space-5) var(--space-3); font: 600 clamp(2rem, 4vw, 2.9rem)/1.12 var(--font-serif); }
 body[data-page="/labs/ai-ready/video-lessons/"] .page-content > p { max-width: 68ch; }
 body[data-page="/labs/ai-ready/video-lessons/"] .page-content > h2[id] { scroll-margin-top: calc(var(--header-height) + var(--space-5)); }
+body[data-page^="/labs/ai-ready/engineering-course/"] .page-content :is(h2, h3, details, span)[id] {
+  scroll-margin-top: calc(var(--header-height) + var(--space-5));
+}
+.receiving-drill [data-controls]:not([hidden]),
+.receiving-drill .receiving-drill__answers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+}
+.receiving-drill .receiving-drill__answers { margin-block-end: var(--space-4); }
+.receiving-drill .receiving-drill__answers label { display: grid; gap: var(--space-1); min-width: 0; }
+.receiving-drill [data-scene] h3 { margin-block: var(--space-4) var(--space-2); }
+.receiving-drill [role="status"]:not(:empty) {
+  margin-block: var(--space-4);
+  padding-inline-start: var(--space-4);
+  border-inline-start: 2px solid var(--color-accent);
+}
 .course-topics { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); margin-block: var(--space-4) var(--space-5); padding-block: var(--space-2); border-block: 1px solid var(--color-border); }
 .course-topics a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-md); }
 

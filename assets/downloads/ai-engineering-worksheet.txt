@@ -1,0 +1,69 @@
+AI ENGINEERING  /  RECEIVING DESK
+https://dkharlanau.github.io/labs/ai-ready/engineering-course/
+Use invented data. Keep your answers on your own device.
+
+FACILITATOR'S BRIEF
+At 08:40 five trays of 20 sensors have a current receipt and quality release.
+The scanner lost its connection after sending S6 for tray T6. At 09:00 the
+line needs 110. No other stock is in this exercise. The assistant can read
+approved records and prepare a handover. Only the planner allocates parts.
+
+Do each step twice. Use the sensor case first. Then use the new case below.
+For every claim, name one observation that would change your answer.
+
+1  DEFINE THE DECISION
+01  In one sentence, what question can we answer? Who acts on the answer?
+    __________________________________________________________________
+02  Draw the path from scan through receipt and clearance to the planner.
+    What is trusted at each step? Which activity would work without AI?
+    __________________________________________________________________
+03  Complete a test. Given ______ when ______ then ______ even if ______.
+    How many matching units can you prove? What is the gap to demand?
+    __________________________________________________________________
+
+2  CONNECT THE EVIDENCE
+04  Which two clauses must the reader see? How will you catch an old rule?
+    __________________________________________________________________
+05  Name a read tool, its allowed input, its response and a refusal case.
+    __________________________________________________________________
+06  Write the next allowed read for each result. What ends the loop?
+    __________________________________________________________________
+
+3  HANDLE EXCEPTIONS
+07  Identify the stable event key. Distinguish a replay from a conflict.
+    __________________________________________________________________
+08  Give one example of a denied request. Which calls must be absent?
+    __________________________________________________________________
+09  Define a time limit. Show the useful answer if the model is late.
+    __________________________________________________________________
+
+4  DEFEND A PILOT
+10  Compare the rule alone with a proposed explanation. Count unsupported
+    referrals, withheld explanations and requests excluded before inference.
+    __________________________________________________________________
+11  Who owns each source? How will you join evidence and reject old data?
+    __________________________________________________________________
+12  Write your 60-second decision. State the result, two pieces of evidence,
+    one uncertainty, a stop condition and the person who will act next.
+    __________________________________________________________________
+
+TRANSFER CASE  /  MOTOR ASSEMBLY
+Demand is 75 motors. Three totes of 20 are confirmed and cleared. A fourth
+tote of 20 has a current receipt. The release names a different tote.
+Quality corrects the release. Later, receiving reverses the fourth receipt.
+Give the count at all three stages. Which new input would the program need?
+
+CHECK AFTER WRITING
+First count 60 motors, a gap of 15. Ask Quality to check the tote ID.
+With the corrected release, count 80 and let the planner check reservations.
+After the reversal, count 60 again. Ask receiving for the current state.
+The sensor lab assumes an active receipt. Require a current posting state
+and test a reversal after the first read.
+
+WORKED HANDOVER  /  HOLD
+At 08:45 I can support 100 of the 110 required sensors. R62 covers S6,
+tray T6, quantity 20. Quality reports a hold on T6. Keep the receipt,
+exclude its units and ask Quality for a current decision. The planner
+needs another ten or a revised start. Do not resubmit the scan. If the
+assistant counts the held units, disable its recommendation and use the
+manual list until the failing case and the regression set pass.

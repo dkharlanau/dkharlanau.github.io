@@ -403,3 +403,24 @@ source order and reserve the connector for sequential relationships.
 
 Reference implementation:
 /atlas/maps/procure-to-pay-map/
+
+The AI Engineering chapters project the ordered steps in
+`_data/labs/receiving_flows.yml` through `labs/ai-ready/receiving-flow.html`.
+Each figure follows a single run. Alternative outcomes belong in the exercise.
+
+## receiving-drill
+
+Status: candidate.
+
+Use this exercise for the AI Engineering receiving case. One decision has two
+independent answers, the count a caller may see and the next action. Generate
+the examples from the Python lab with `python3 scripts/package_ai_course.py`.
+Each chapter uses the relevant case IDs in reading order.
+
+Keep the full observation outside the select. Short labelled controls wrap on
+phones, and a polite status message explains the reasoning in text. Without
+JavaScript, each example has a native disclosure with its worked answer.
+No input is sent or saved.
+
+Reference implementation:
+/labs/ai-ready/engineering-course/foundations/#practice

@@ -3082,7 +3082,7 @@ Home
     Which outage should stop the pilot?
     Take a migration assistant that compares two authorized records and writes a support note. Turn off the model after the comparison. I still want the discrepancy in the worklist, with the two values and their timestamps. The explanation can wait.
     Now turn off the target read instead. If the assistant still reports a mismatch, I would stop the pilot. Operations would be sending the migration team a repair request for a fact nobody had established.
-    I would count unsupported repair requests separately from missing explanations. A single availability figure hides the cost of getting those two failures confused. The AI Engineering course provides the offline fixtures. Try the production exercise and decide which failure belongs in each count.
+    I would count unsupported repair requests separately from missing explanations. A single availability figure hides the cost of getting those two failures confused. Try the same distinction at a receiving dock in the AI Engineering pilot review. Which matters more for the count, a missing receipt or a missing explanation?
 
     Decision outputs
 

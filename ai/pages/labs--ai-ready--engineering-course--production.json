@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/ai-ready/engineering-course/production/#knowledge",
   "url": "https://dkharlanau.github.io/labs/ai-ready/engineering-course/production/",
-  "title": "AI Engineering 10–12 — Production and Capstone",
-  "description": "Evaluate release readiness, design read-only enterprise integration, and defend a complete AI architecture with independent evidence.",
+  "title": "AI Engineering 10–12 · Would you approve the pilot?",
+  "description": "Evaluate a factory assistant against ten cases. Draw the system, explain two failures and defend a pilot decision on a new assembly problem.",
   "language": "en",
   "author": {
     "id": "https://dkharlanau.github.io/#dkharlanau",
@@ -13,18 +13,18 @@
   "publication": {
     "status": "reviewed",
     "verified": true,
-    "last_reviewed": "2026-12-10",
-    "last_modified_at": "2026-12-12",
-    "evidence_review_mode": "owner_review_and_agent_sample",
+    "last_reviewed": "2026-12-16",
+    "last_modified_at": "2026-12-16",
+    "evidence_review_mode": "agent_review_and_synthetic_tests",
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-12",
-    "last_reviewed_at": "2026-12-10",
+    "content_updated_at": "2026-12-16",
+    "last_reviewed_at": "2026-12-16",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-12"
+    "significant_lastmod": "2026-12-16"
   },
   "search": {
-    "intent": "evaluate AI release readiness and enterprise integration boundaries",
+    "intent": "evaluate a factory AI assistant and defend an architecture and pilot decision",
     "canonical": "https://dkharlanau.github.io/labs/ai-ready/engineering-course/production/",
     "robots": "index,follow"
   },
@@ -57,22 +57,22 @@
     },
     {
       "type": "parent_context",
-      "title": "AI Engineering — From First Principles to Production",
+      "title": "AI Engineering for Consultants and Systems Analysts",
       "url": "/labs/ai-ready/engineering-course/"
     },
     {
       "type": "same_domain",
-      "title": "AI Engineering 04–06 — Connected Systems",
+      "title": "AI Engineering 04–06 · Does the receiving desk need an agent?",
       "url": "/labs/ai-ready/engineering-course/connected-systems/"
     },
     {
       "type": "same_domain",
-      "title": "AI Engineering 01–03 — Foundations",
+      "title": "AI Engineering 01–03 · What can the assistant prove?",
       "url": "/labs/ai-ready/engineering-course/foundations/"
     },
     {
       "type": "same_domain",
-      "title": "AI Engineering 07–09 — Reliable Systems",
+      "title": "AI Engineering 07–09 · The scanner lost its reply. What now?",
       "url": "/labs/ai-ready/engineering-course/reliable-systems/"
     }
   ],

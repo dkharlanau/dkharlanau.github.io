@@ -104,7 +104,7 @@ sitemap: true
     <h3>Which outage should stop the pilot?</h3>
     <p>Take a migration assistant that compares two authorized records and writes a support note. Turn off the model after the comparison. I still want the discrepancy in the worklist, with the two values and their timestamps. The explanation can wait.</p>
     <p>Now turn off the target read instead. If the assistant still reports a mismatch, I would stop the pilot. Operations would be sending the migration team a repair request for a fact nobody had established.</p>
-    <p>I would count unsupported repair requests separately from missing explanations. A single availability figure hides the cost of getting those two failures confused. The <a href="/labs/ai-ready/engineering-course/">AI Engineering course</a> provides the offline fixtures. Try the <a href="/labs/ai-ready/engineering-course/production/">production exercise</a> and decide which failure belongs in each count.</p>
+    <p>I would count unsupported repair requests separately from missing explanations. A single availability figure hides the cost of getting those two failures confused. Try the same distinction at a receiving dock in the <a href="/labs/ai-ready/engineering-course/production/">AI Engineering pilot review</a>. Which matters more for the count, a missing receipt or a missing explanation?</p>
 
     <h2>Decision outputs</h2>
     <ul>

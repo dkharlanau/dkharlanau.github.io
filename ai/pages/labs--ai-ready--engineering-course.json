@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/ai-ready/engineering-course/#knowledge",
   "url": "https://dkharlanau.github.io/labs/ai-ready/engineering-course/",
-  "title": "AI Engineering — From First Principles to Production",
-  "description": "Build a read-only ERP migration assistant in Python. Test retrieval, MCP, agent recovery and release decisions in a twelve-week AI engineering course.",
+  "title": "AI Engineering for Consultants and Systems Analysts",
+  "description": "Learn to design and test a read-only AI assistant for a factory receiving dock. Solve 12 practical lessons, replay ten cases and defend a pilot decision.",
   "language": "en",
   "author": {
     "id": "https://dkharlanau.github.io/#dkharlanau",
@@ -13,18 +13,18 @@
   "publication": {
     "status": "reviewed",
     "verified": true,
-    "last_reviewed": "2026-12-10",
-    "last_modified_at": "2026-12-12",
-    "evidence_review_mode": "owner_review_and_agent_sample",
+    "last_reviewed": "2026-12-16",
+    "last_modified_at": "2026-12-16",
+    "evidence_review_mode": "agent_review_and_synthetic_tests",
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-12",
-    "last_reviewed_at": "2026-12-10",
+    "content_updated_at": "2026-12-16",
+    "last_reviewed_at": "2026-12-16",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-12"
+    "significant_lastmod": "2026-12-16"
   },
   "search": {
-    "intent": "practical AI engineering course from model fundamentals to deployment",
+    "intent": "practical AI engineering for consultants and systems analysts using a manufacturing case",
     "canonical": "https://dkharlanau.github.io/labs/ai-ready/engineering-course/",
     "robots": "index,follow"
   },
@@ -57,22 +57,22 @@
     },
     {
       "type": "deep_dive",
-      "title": "AI Engineering 04–06 — Connected Systems",
+      "title": "AI Engineering 04–06 · Does the receiving desk need an agent?",
       "url": "/labs/ai-ready/engineering-course/connected-systems/"
     },
     {
       "type": "deep_dive",
-      "title": "AI Engineering 01–03 — Foundations",
+      "title": "AI Engineering 01–03 · What can the assistant prove?",
       "url": "/labs/ai-ready/engineering-course/foundations/"
     },
     {
       "type": "deep_dive",
-      "title": "AI Engineering 10–12 — Production and Capstone",
+      "title": "AI Engineering 10–12 · Would you approve the pilot?",
       "url": "/labs/ai-ready/engineering-course/production/"
     },
     {
       "type": "deep_dive",
-      "title": "AI Engineering 07–09 — Reliable Systems",
+      "title": "AI Engineering 07–09 · The scanner lost its reply. What now?",
       "url": "/labs/ai-ready/engineering-course/reliable-systems/"
     }
   ],

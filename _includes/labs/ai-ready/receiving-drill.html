@@ -1,0 +1,53 @@
+{% assign drill = site.data.labs.receiving_drill %}
+{% assign cases = include.cases | split: ',' %}
+<section class="receiving-drill" aria-labelledby="practice">
+  <h2 id="practice">{{ include.title | escape }}</h2>
+  <p>Five trays account for 100 sensors. Scan S6 should cover tray T6 with another 20. The line needs 110. Treat each case as a separate run. Choose who should act next and explain your count.</p>
+  <div data-controls hidden>
+    <label for="scene"><strong>Case</strong></label>
+    <select id="scene">
+      {% for key in cases %}
+        <option value="{{ key }}">{{ forloop.index }} of {{ cases.size }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  {% for key in cases %}
+    {% assign row = drill.scenes | where: 'case', key | first %}
+    <div data-scene="{{ key }}">
+      <h3>{{ row.title | escape }}</h3>
+      <p>{{ row.observations | join: ' ' | default: 'This request must pass the access check before any lookup.' | escape }}</p>
+      <details class="study-review" data-key="{{ row.action }}" data-count="{{ row.eligible | default: 'private' }}">
+        <summary>Compare your decision for {{ row.case | escape }}</summary>
+        <p><strong>{{ drill.actions[row.action] | escape }}.</strong> {{ row.reason | escape }}</p>
+        <p>{% if row.eligible %}<strong>{{ row.eligible }} eligible</strong> against demand for 110.{% else %}No quantity is disclosed.{% endif %} Rule {{ row.rule }} · {{ row.limit | escape }}</p>
+        <p>Reads in order · {{ row.reads | join: ' → ' | default: 'none' | escape }}</p>
+      </details>
+    </div>
+  {% endfor %}
+  <div data-check hidden>
+    <div class="receiving-drill__answers">
+      <label for="count"><strong>Eligible sensors</strong>
+        <select id="count">
+          <option value="">Choose a count</option>
+          <option>100</option>
+          <option>110</option>
+          <option>120</option>
+          <option value="private">Do not disclose</option>
+        </select>
+      </label>
+      <label for="action"><strong>Next action</strong>
+        <select id="action">
+          <option value="">Choose an action</option>
+          <option value="INVESTIGATE">Check the receipt</option>
+          <option value="WAIT_QA">Contact Quality</option>
+          <option value="REFER">Refer to planner</option>
+          <option value="DENY">Decline request</option>
+        </select>
+      </label>
+    </div>
+    <button type="button" class="btn btn--primary" data-verify>Check decision</button>
+    <button type="button" class="btn btn--secondary" data-next>Next case</button>
+    <div role="status" aria-live="polite" aria-atomic="true"></div>
+  </div>
+</section>
+<script defer src="{{ '/assets/receiving-drill.js' | relative_url }}"></script>

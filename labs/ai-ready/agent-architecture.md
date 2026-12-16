@@ -36,10 +36,10 @@ semantic_links:
     title: "AI Engineering video lessons for SAP teams"
     url: "/labs/ai-ready/video-lessons/"
   - type: "same_domain"
-    title: "AI Engineering — From First Principles to Production"
+    title: "AI Engineering for Consultants and Systems Analysts"
     url: "/labs/ai-ready/engineering-course/"
   - type: "same_domain"
-    title: "AI Engineering 04–06 — Connected Systems"
+    title: "AI Engineering 04–06 · Does the receiving desk need an agent?"
     url: "/labs/ai-ready/engineering-course/connected-systems/"
 # ai-discovery-managed:end
 ---

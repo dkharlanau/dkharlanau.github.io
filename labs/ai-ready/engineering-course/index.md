@@ -1,15 +1,15 @@
 ---
 layout: default
-title: "AI Engineering — From First Principles to Production"
-description: "Build a read-only ERP migration assistant in Python. Test retrieval, MCP, agent recovery and release decisions in a twelve-week AI engineering course."
+title: "AI Engineering for Consultants and Systems Analysts"
+description: "Learn to design and test a read-only AI assistant for a factory receiving dock. Solve 12 practical lessons, replay ten cases and defend a pilot decision."
 permalink: /labs/ai-ready/engineering-course/
 status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_reviewed: 2026-12-10
-evidence_review_mode: owner_review_and_agent_sample
-last_modified_at: 2026-12-12
+last_reviewed: 2026-12-16
+evidence_review_mode: agent_review_and_synthetic_tests
+last_modified_at: 2026-12-16
 study_course: engineering
 hide_global_cta: true
 tags: [ai, engineering, learning, agents, evals]
@@ -20,7 +20,7 @@ structured_data:
   type: TechArticle
 primary_topic: "ai-architecture"
 ai_sidecar: "/ai/pages/labs--ai-ready--engineering-course.json"
-search_intent: "practical AI engineering course from model fundamentals to deployment"
+search_intent: "practical AI engineering for consultants and systems analysts using a manufacturing case"
 semantic_links:
   - type: "parent_context"
     title: "AI engineering and architecture"
@@ -29,97 +29,79 @@ semantic_links:
     title: "AI Agent for SAP Support"
     url: "/atlas/ai-operations/ai-agent-for-sap-support/"
   - type: "deep_dive"
-    title: "AI Engineering 04–06 — Connected Systems"
+    title: "AI Engineering 04–06 · Does the receiving desk need an agent?"
     url: "/labs/ai-ready/engineering-course/connected-systems/"
   - type: "deep_dive"
-    title: "AI Engineering 01–03 — Foundations"
+    title: "AI Engineering 01–03 · What can the assistant prove?"
     url: "/labs/ai-ready/engineering-course/foundations/"
   - type: "deep_dive"
-    title: "AI Engineering 10–12 — Production and Capstone"
+    title: "AI Engineering 10–12 · Would you approve the pilot?"
     url: "/labs/ai-ready/engineering-course/production/"
   - type: "deep_dive"
-    title: "AI Engineering 07–09 — Reliable Systems"
+    title: "AI Engineering 07–09 · The scanner lost its reply. What now?"
     url: "/labs/ai-ready/engineering-course/reliable-systems/"
 # ai-discovery-managed:end
 ---
-[AI Ready](/labs/ai-ready/) / [AI Engineering Course](/labs/ai-ready/engineering-course/)
-
-# AI Engineering — From First Principles to Production
+# AI Engineering for consultants and systems analysts
 {: #ai-engineering-from-first-principles-to-production}
 
-A migration lead asks for the list of business partners to reload. Your assistant returns 18 mismatches. Six came from a target system that stopped answering halfway through the run. How many records would you send back?
+At 08:40 a scanner loses Wi-Fi on the receiving dock. Six trays of sensors are in front of you. The assembly line needs 110 sensors by 09:00. A supervisor asks, **“Can I promise the line all 110?”**
 
-I would hold the list. The problem starts with treating a failed read as a fact about a partner. Twelve is a useful lead. I still need to see which keys we compared, at what time and under whose access. Those are the questions we will turn into executable checks.
+Your goal is to design an assistant that can show the evidence, explain a shortfall and name the person who can resolve it. You can work through all 12 lessons in your browser without coding or an AI account.
 
-You will build a read-only assistant for fictional business partners. Start with Python and a terminal. You can do the core exercises without a model or an API key. The optional model experiments give you a way to measure what a model actually adds.
+<p><a class="btn btn--primary" href="/labs/ai-ready/engineering-course/foundations/">Start with the sixth tray</a></p>
 
-**12 weeks · suggested 4–6 hours per week · self-paced · English B2.** Basic Python is enough to begin.
+## Four chapters, one shift
+{: #one-system-twelve-decisions}
 
-[Download the offline exercises (ZIP)](/assets/downloads/ai-engineering-offline.zip) · [Run the checks](#reproduce-the-course-before-changing-it) · [Start with two missing values](/labs/ai-ready/engineering-course/foundations/)
+<nav aria-label="AI Engineering chapters">
+  <ol class="research-route-list research-route-list--directory">
+    <li><a href="/labs/ai-ready/engineering-course/foundations/"><strong>01–03 · What can the assistant prove?</strong><small>Separate the model from the system. Write a requirement and three acceptance tests.</small></a></li>
+    <li><a href="/labs/ai-ready/engineering-course/connected-systems/"><strong>04–06 · Does this need an agent?</strong><small>Find the right policy, define a tool and decide who chooses the next step.</small></a></li>
+    <li><a href="/labs/ai-ready/engineering-course/reliable-systems/"><strong>07–09 · What happens when a device fails?</strong><small>Reconstruct a lost reply, prevent a duplicate and agree on a fallback.</small></a></li>
+    <li><a href="/labs/ai-ready/engineering-course/production/"><strong>10–12 · Would you approve the pilot?</strong><small>Test a flawed assistant, draw the system and defend a decision on a new production case.</small></a></li>
+  </ol>
+</nav>
 
-## One system, twelve decisions
+## How to study
+{: #how-to-learn}
 
-Keep two columns in your notes. In the first, write what the application can prove from authorized reads. In the second, write what the model proposed. By week twelve you should be able to reject a fluent explanation and still keep a valid business finding.
+Use the <a download href="/assets/downloads/ai-engineering-worksheet.txt">workshop sheet and worked example (TXT)</a>. Write a prediction before you open an answer. Change one fact, then explain why your decision changes or stays the same.
 
-| Phase | Study and build | Evidence of learning |
-| --- | --- | --- |
-| [01 — Foundations](/labs/ai-ready/engineering-course/foundations/) | 1. Inference; 2. First application; 3. Evals | Run the lab, observe real model output if available, build a test report |
-| [02 — Connected systems](/labs/ai-ready/engineering-course/connected-systems/) | 4. RAG and context; 5. MCP and skills; 6. Agent loops | Retrieval tests, a narrow tool interface, bounded execution |
-| [03 — Reliable systems](/labs/ai-ready/engineering-course/reliable-systems/) | 7. Harness; 8. Security; 9. Inference engineering | Recovery test, negative authorization test, local measurement |
-| [04 — Production and architecture](/labs/ai-ready/engineering-course/production/) | 10. LLMOps; 11. Enterprise architecture; 12. Capstone | Release gate, architecture decision and a reproducible demonstration |
+**Consultants** can take the workshop questions, process map and pilot decision into a design discussion. Start by asking the supervisor what “available” means. Does it include stock still waiting for inspection?
 
-## Start today
+**Systems analysts** can turn each answer into a field, a rule and a test. Start with the record that proves a tray passed inspection. What happens when the record names the wrong tray?
 
-Use the extracted folder or download [lab.py](./lab.py) alone. Run this first example with Python 3.10 or later. It uses scripted responses.
+The plant, times, quantities and policies are invented. The key constraint is that the assistant can read records but cannot move stock. The exercises simulate possible model outputs so you can test the surrounding system. They do not measure a live model or describe a universal warehouse rule.
 
-~~~bash
-python3 lab.py --self-test
-python3 lab.py --mode baseline --gate
-python3 lab.py --gate
-~~~
+## Find a concept while you work
+{: #where-this-course-fits}
 
-The middle command should exit with code 1. Run the commands individually. Compare C04 across the two reports and find the evidence for the target value. Which answer would cause a bad reload?
+- [Language model, prompt and context](./foundations/#lesson-01) · [AI system](./foundations/#lesson-02) · [Acceptance test](./foundations/#lesson-03)
+- [Retrieval and RAG](./connected-systems/#lesson-04) · [Tools, APIs and MCP](./connected-systems/#lesson-05) · [Workflow and agent](./connected-systems/#lesson-06)
+- [Timeout and idempotency](./reliable-systems/#lesson-07) · [Authorization](./reliable-systems/#lesson-08) · [Latency and fallback](./reliable-systems/#lesson-09)
+- [Evaluation and traces](./production/#lesson-10) · [Architecture and monitoring](./production/#lesson-11) · [Pilot review](./production/#lesson-12)
 
-For module 2, run `python3 application.py --self-test` in the same folder. The [application](./application.py) uses a loopback HTTP server to test what crosses the response boundary.
+## Try the optional Python lab
+{: #start-today}
 
-<details>
-<summary>Optional experiments with a model or an MCP client</summary>
-<p>With a trusted local Ollama installation, run <code>ollama list</code> and substitute an installed name in <code>python3 lab.py --ollama YOUR_INSTALLED_MODEL --gate</code>. Use fictional data. This adapter has not been verified with a live model.</p>
-<ul>
-  <li>The <a href="./foundations/#162-optional-deep-dive-watch-a-pretrained-model-reuse-its-kv-cache">pretrained CPU experiment</a> examines reuse of a prompt prefix.</li>
-  <li>In a separate <a href="./foundations/#244-optional-experiment-a-closed-stream-is-not-a-cancelled-model">loopback experiment</a> the client closed after one ID. The server generated three. The client could not establish terminal usage.</li>
-  <li>In the <a href="./foundations/#38-optional-experiment-valid-output-wrong-business-decision">paired diagnostic</a>, clearer instructions fixed the format. Four of six business decisions were still wrong.</li>
-  <li><a href="/labs/ai-ready/engineering-course/connected-systems/">Module 5</a> covers local stdio interoperability with the Python MCP SDK. Remote identity, full protocol conformance and an SAP integration remain outside that test.</li>
-</ul>
-</details>
-
-## Reproduce the course before changing it
-
-Extract the [offline exercises](/assets/downloads/ai-engineering-offline.zip). Open the `ai-engineering` directory. The core runner uses 22 input files. Five additional files support the phase exercises. Review the [source](https://github.com/dkharlanau/dkharlanau.github.io/tree/main/labs/ai-ready/engineering-course) before running local processes. The HTTP fixtures need loopback access.
+<a download href="/assets/downloads/ai-engineering-receiving.zip">Download the receiving lab (ZIP)</a>. Extract it, open a terminal in the **ai-engineering** folder and run the commands below one at a time. Use Python 3.10 or later. On Windows you can substitute `py` for `python3`. The exercises use only the standard library and work offline.
 
 ~~~bash
-python3 check_course.py --self-test
-python3 check_course.py --timeout 60 > course-report.json
+python3 receiving.py hold
+python3 receiving.py clear
 ~~~
 
-The 12 December 2026 offline run on Python 3.12.14 passed **14 checker self-tests and 44 core checks**. Twelve checks expect a program to exit with code 1. Open the report before celebrating a green gate.
+Compare the two reports. The receipt stays R62. Changing only the quality result moves the count from 100 to 120. Can you find the line in [the decision function](./receiving.py) that makes this happen?
 
-Try `python3 lab.py --mode baseline --gate`. The weak mock gets two of eight cases right. The course checker expects that rejection and checks the report fields too. A crashed script can return the same exit code. It cannot supply the expected evidence.
+### Check your copy
+{: #reproduce-the-course-before-changing-it}
 
-Try the opposite mistake. A capstone report declares 20 results and supplies 21 rows. A reviewer who inspects only positions 1 to 20 can approve a report containing a surprise. Find `ArrayLength(20)` in [check_course.py](./check_course.py). In a disposable copy remove the length check from `observed_fields`, predict which self-test will fail and run it again.
+~~~bash
+python3 receiving.py --test
+python3 -m unittest -v test_receiving
+~~~
 
-The runner records file hashes and compares them after execution. The timeout applies per subprocess. The checks exercise known fixtures. They cannot establish model quality, authenticate a report or certify a deployment. The three additional phase experiments run separately. Optional model and SDK exercises have their own setup in the lessons.
+The first command compares ten decisions to the answer key. Expect an empty list of failures and 11 simulated reads. The second runs seven tests that also check access, tool order, evidence and how a wrong proposal is rejected. Change something in a disposable copy and get a test to fail before you trust it.
 
-## How to learn
-
-Each module starts with a failure, explains the smallest useful mental model, then asks you to change one thing and observe the result. Keep a lab journal with the hypothesis, input and version, result, failure, decision and next experiment. Do not let a coding agent do every exercise for you: predict the result first, inspect what it changes, and explain the outcome without reading the code.
-
-Use these self-assessment levels: **Not started → Can explain → Can implement → Can test → Can defend.** A lesson is complete only when you can transfer the idea to a changed scenario. Keep your progress in your own journal; the static website does not yet store course progress.
-
-## Where this course fits
-
-Use the existing [architecture map](/labs/ai-ready/#architecture-map) as the reference library. The [video curriculum](/labs/ai-ready/video-lessons/) adds current talks and alternative designs; it is not a prerequisite. The existing [Business AI glossary](/labs/business-ai/glossary/) helps with enterprise vocabulary. The course adds a connected sequence of experiments rather than copying those pages.
-
-[Start module 1 →](/labs/ai-ready/engineering-course/foundations/)
-
-**Status:** a working educational course. Its examples and limitations are described in each module. It is independent material, not SAP or vendor certification.
+For deeper study, see the [source files on GitHub](https://github.com/dkharlanau/dkharlanau.github.io/tree/main/labs/ai-ready/engineering-course), [architecture map](/labs/ai-ready/#architecture-map) and [video lessons](/labs/ai-ready/video-lessons/). The download contains everything needed for this case. Older protocol and model experiments remain in the repository as separate technical references.

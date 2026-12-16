@@ -110,7 +110,7 @@ semantic_links:
       <article class="ir-card">
         <p class="ir-kicker">04 / Evidence</p><h3>What if the lookup times out too?</h3>
         <p>The attempted read failed. The order may still exist. Tell the interviewer what evidence would let you move from “unknown” to “safe to resubmit”.</p>
-        <p><a class="ir-link" href="/labs/ai-ready/engineering-course/foundations/">Compare two missing reads</a></p>
+        <p><a class="ir-link" href="/labs/ai-ready/engineering-course/foundations/">Compare two outcomes of a lost scanner reply</a></p>
       </article>
       <article class="ir-card">
         <p class="ir-kicker">05 / Control</p><h3>Finance has just received payment. Now what?</h3>

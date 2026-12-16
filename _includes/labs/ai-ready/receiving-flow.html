@@ -1,0 +1,9 @@
+{% assign flow = site.data.labs.receiving_flows[include.flow] %}
+<figure class="atlas-process-map" aria-labelledby="{{ include.flow }}-caption" data-vwb-kind="{{ flow.kind }}">
+  <figcaption id="{{ include.flow }}-caption">{{ flow.title | escape }}</figcaption>
+  <ol class="atlas-process-map__steps">
+    {% for node in flow.nodes %}
+    <li id="{{ include.flow }}-{{ node.id }}"><strong>{{ node.label | escape }}</strong><span>{{ node.owner | escape }}</span><small>{{ node.subtitle | escape }}</small></li>
+    {% endfor %}
+  </ol>
+</figure>

@@ -1,0 +1,33 @@
+evidence:
+  title: "Follow one tray from the loading dock to the line"
+  kind: handoff
+  nodes:
+    - {id: scan, label: "Scan S6", owner: "Handheld scanner", subtitle: "The operator recorded 20 sensors on tray T6. The scanner sent a request and lost the reply."}
+    - {id: receive, label: "Receipt R62", owner: "Receiving system", subtitle: "Look up S6. Check that the active receipt names T6, the right site and all 20 units."}
+    - {id: release, label: "Release for T6", owner: "Quality team", subtitle: "Read the current decision for that same tray. A hold keeps all 20 out of the count."}
+    - {id: plan, label: "Allocation", owner: "Line planner", subtitle: "Compare the eligible count with demand and other reservations. The planner decides what moves."}
+agent:
+  title: "One run of a bounded assistant when Quality has placed a hold"
+  kind: checkpoint-flow
+  nodes:
+    - {id: scope, label: "Check the request", owner: "Application", subtitle: "Bind the user to the site and S6. Reject requests to post or change a record."}
+    - {id: receipt, label: "Read the receipt", owner: "Receiving tool", subtitle: "R62 covers S6, T6 and 20 units. The application now permits a quality lookup."}
+    - {id: qa, label: "Read the decision", owner: "Quality tool", subtitle: "T6 is on hold. Stop reading. The model has no tool to lift a hold."}
+    - {id: note, label: "Check the draft", owner: "Application", subtitle: "Accept a reference to Q2 and the Quality team. If the draft suggests allocation, display the fixed handover."}
+replay:
+  title: "Two deliveries of the same message, one physical tray"
+  kind: process
+  nodes:
+    - {id: persist, label: "08:39 · Save S6", owner: "Scanner", subtitle: "Save the operation ID before sending. A reconnect must retain it."}
+    - {id: commit, label: "08:40 · Save R62", owner: "Receiving", subtitle: "In this example, the service records the receipt and the link to S6 together."}
+    - {id: lost, label: "08:40 · Lose the reply", owner: "Network", subtitle: "The screen shows a timeout. R62 still exists."}
+    - {id: recover, label: "08:42 · Reconcile", owner: "Support", subtitle: "Look up S6. The matching document settles the posting question. Quality is a separate check."}
+pilot:
+  title: "What survives when the model is offline?"
+  kind: data-flow
+  nodes:
+    - {id: scope, label: "Request and access", owner: "Application", subtitle: "Resolve user, site and scan. Denied requests stop here."}
+    - {id: facts, label: "Current facts", owner: "Source services", subtitle: "Return the receipt and, only if it matches, the quality decision. Keep identity and time with each result."}
+    - {id: rules, label: "Verified decision", owner: "Rule code", subtitle: "Compute count and owner. Build a usable handover before requesting any generated text."}
+    - {id: model, label: "Optional wording", owner: "Language model", subtitle: "Propose a template from the approved choices. A timeout or disagreement leaves the fixed handover in place."}
+    - {id: signoff, label: "Allocation review", owner: "Planner", subtitle: "Check live demand and reservations before committing anything. Keep the decision separate from the draft."}

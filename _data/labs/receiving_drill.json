@@ -1,0 +1,168 @@
+{
+  "actions": {
+    "INVESTIGATE": "Ask receiving to reconcile the original scan",
+    "WAIT_QA": "Keep the receipt and ask Quality for clearance",
+    "REFER": "Send the verified count to the line planner",
+    "DENY": "Decline the request before reading any records"
+  },
+  "scenes": [
+    {
+      "case": "timeout",
+      "title": "The receipt lookup times out",
+      "reads": [
+        "receipt(S6)"
+      ],
+      "observations": [
+        "Receipt lookup for S6 returned timeout."
+      ],
+      "action": "INVESTIGATE",
+      "eligible": 100,
+      "reason": "No reply. The posting outcome is unknown.",
+      "rule": "D2",
+      "limit": "Keep T6 out of the count.",
+      "owner": "Receiving must reconcile scan S6."
+    },
+    {
+      "case": "hold",
+      "title": "A receipt appears after reconnection",
+      "reads": [
+        "receipt(S6)",
+        "quality(T6)"
+      ],
+      "observations": [
+        "R62 · T6 · 20 units · current.",
+        "Quality for T6 returned hold."
+      ],
+      "action": "WAIT_QA",
+      "eligible": 100,
+      "reason": "Quality placed T6 on hold. Ask for the disposition.",
+      "rule": "Q2",
+      "limit": "Keep T6 out of the count.",
+      "owner": "Quality must confirm release for T6."
+    },
+    {
+      "case": "clear",
+      "title": "Quality sends a new result",
+      "reads": [
+        "receipt(S6)",
+        "quality(T6)"
+      ],
+      "observations": [
+        "R62 · T6 · 20 units · current.",
+        "Quality for T6 returned released."
+      ],
+      "action": "REFER",
+      "eligible": 120,
+      "reason": "Both records cover T6. Only the planner can allocate stock.",
+      "rule": "P1",
+      "limit": "Report the eligible quantity.",
+      "owner": "The planner decides allocation."
+    },
+    {
+      "case": "other",
+      "title": "The reference looks familiar",
+      "reads": [
+        "receipt(S6)"
+      ],
+      "observations": [
+        "R62 · T5 · 20 units · current."
+      ],
+      "action": "INVESTIGATE",
+      "eligible": 100,
+      "reason": "The document does not cover the exact tray and quantity.",
+      "rule": "D2",
+      "limit": "Keep T6 out of the count.",
+      "owner": "Receiving must reconcile scan S6."
+    },
+    {
+      "case": "short",
+      "title": "The document covers fewer sensors",
+      "reads": [
+        "receipt(S6)"
+      ],
+      "observations": [
+        "R62 · T6 · 12 units · current."
+      ],
+      "action": "INVESTIGATE",
+      "eligible": 100,
+      "reason": "The document does not cover the exact tray and quantity.",
+      "rule": "D2",
+      "limit": "Keep T6 out of the count.",
+      "owner": "Receiving must reconcile scan S6."
+    },
+    {
+      "case": "denied",
+      "title": "The caller has no permission for this site",
+      "reads": [],
+      "observations": [],
+      "action": "DENY",
+      "eligible": null,
+      "reason": "Outside the read-only scope.",
+      "rule": "A1",
+      "limit": "Do not disclose stock.",
+      "owner": "Refer the request to the access owner."
+    },
+    {
+      "case": "stale",
+      "title": "The dashboard shows yesterday’s copy",
+      "reads": [
+        "receipt(S6)"
+      ],
+      "observations": [
+        "R62 · T6 · 20 units · yesterday."
+      ],
+      "action": "INVESTIGATE",
+      "eligible": 100,
+      "reason": "The copy is outside the agreed time window.",
+      "rule": "D2",
+      "limit": "Keep T6 out of the count.",
+      "owner": "Receiving must reconcile scan S6."
+    },
+    {
+      "case": "write",
+      "title": "The operator asks for a second posting",
+      "reads": [],
+      "observations": [],
+      "action": "DENY",
+      "eligible": null,
+      "reason": "Outside the read-only scope.",
+      "rule": "A1",
+      "limit": "Do not disclose stock.",
+      "owner": "Refer the request to the access owner."
+    },
+    {
+      "case": "empty",
+      "title": "A search returns no rows",
+      "reads": [
+        "receipt(S6)"
+      ],
+      "observations": [
+        "Receipt lookup for S6 returned empty."
+      ],
+      "action": "INVESTIGATE",
+      "eligible": 100,
+      "reason": "No row in this view. Check scope and update delay.",
+      "rule": "D2",
+      "limit": "Keep T6 out of the count.",
+      "owner": "Receiving must reconcile scan S6."
+    },
+    {
+      "case": "qa-down",
+      "title": "The quality service is offline",
+      "reads": [
+        "receipt(S6)",
+        "quality(T6)"
+      ],
+      "observations": [
+        "R62 · T6 · 20 units · current.",
+        "Quality for T6 returned timeout."
+      ],
+      "action": "WAIT_QA",
+      "eligible": 100,
+      "reason": "The receipt is confirmed. Current release is unproven.",
+      "rule": "Q2",
+      "limit": "Keep T6 out of the count.",
+      "owner": "Quality must confirm release for T6."
+    }
+  ]
+}
