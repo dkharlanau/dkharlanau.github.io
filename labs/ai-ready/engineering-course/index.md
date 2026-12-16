@@ -101,6 +101,18 @@ The factory and its records are fictional. Work in your browser without an AI ac
 {% include labs/ai-ready/engineering-program.html view="syllabus" %}
 
 <div class="ae-reading" markdown="1">
+## What I’m watching in AI engineering
+{: #market-signals}
+
+**Market signals reviewed 16 December 2026.** When I read a vacancy, I cover the list of frameworks and ask what someone would have to show me on Friday afternoon. Two examples changed what I ask you to produce here.
+
+- [SAP’s Buying Agents engineering role](https://jobs.sap.com/en/jobs/744000167216570/expert-application-engineer-buying-agents/) asks engineers to maintain examples with known answers and detect regressions when models or prompts change. My version of that interview question is “Can your test catch an expired approval even when the quantity is right?” [Build the harness in lesson 6](./connected-systems/#harness).
+- [OpenAI’s forward deployed engineering role](https://openai.com/careers/forward-deployed-engineer-%28fde%29-nyc-new-york-city/) connects work with customers to adoption and measurable changes in their workflow. I’d want an analyst to explain what gets faster for a planner and what could quietly get worse. [Turn a trace into a pilot measure in lesson 11](./production/#insights).
+
+Those are two hiring examples, a small window into the work. I wouldn’t use them to estimate demand for a particular framework. The part I’d practise is going from a user complaint to a test another person can run.
+
+**Pick the question you need today.** What belongs in the [model’s context](./connected-systems/#context-design)? What can a [skill tell it to do](./connected-systems/#skill)? What survives a [pause](./reliable-systems/#checkpoint)? When should a [human decision expire](./reliable-systems/#approval)? How do we [compare changes](./production/#gate-review) without swapping the model at the same time?
+
 ## How I would review your project
 {: #project-review}
 
@@ -164,7 +176,9 @@ Expect ten decisions, no failed routes and eleven simulated reads in the first r
 ## What changed
 {: #updates}
 
-**16 December 2026** · The beginner walkthrough adds a record map, an editable search experiment and a timeline of the operator’s screen. You can now test your own search terms in the downloaded lab with `--query`.
+**16 December 2026** · I added a [market review](#market-signals), a hands-on harness comparison and a [trace investigation](./production/#insights). The new lab holds the proposed action constant across six cases. It tests the application’s controls. It gives no estimate of model quality.
+
+The beginner walkthrough adds a record map, an editable search experiment and a timeline of the operator’s screen. You can now test your own search terms in the downloaded lab with `--query`.
 
 I rebuilt the course around a problem on the receiving dock. The four chapters now share one design problem, ten browser cases and a second assembly line for the final review. The new shift replay lets you compare three Quality decisions. The project review shows how a stock figure can be counted twice. The technology guide connects each lesson to a test. The model outputs and ranked lists are examples. The code merges rankings, saves and reloads a checkpoint in SQLite and compares the routes.
 

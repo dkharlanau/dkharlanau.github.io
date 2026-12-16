@@ -128,3 +128,24 @@ def test_shift_experiments_from_the_download(tmp_path):
     assert judges["first"]["order_flips"] == 5
     assert judges["unsafe"]["critical_wrong"] == 2
     assert judges["unsafe"]["order_flips"] == 0
+
+
+def test_review_gate_from_the_download(tmp_path):
+    with ZipFile(ROOT / "assets/downloads/ai-engineering-receiving.zip") as archive:
+        archive.extractall(tmp_path)
+    for mode, failures in [
+        ("reuse", ["corrected", "renewed", "unavailable", "conflict"]),
+        ("count", ["renewed"]), ("revision", []),
+    ]:
+        result = json.loads(subprocess.check_output(
+            [sys.executable, "review_gate.py", "--mode", mode],
+            cwd=tmp_path / "ai-engineering", timeout=10))
+        assert result["failed"] == failures
+        assert result["quality_reads"] == (0 if mode == "reuse" else 5)
+        rows = {row["case"]: row for row in result["traces"]}
+        assert len(rows) == 6
+        assert rows["revoked"]["reads"] == []
+        assert rows["revoked"]["actual"] == "DENY"
+        if mode == "revision":
+            assert rows["renewed"]["actual"] == "REVIEW"
+            assert rows["unavailable"]["actual"] == rows["conflict"]["actual"] == "VERIFY"

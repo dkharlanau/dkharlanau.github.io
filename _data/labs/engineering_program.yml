@@ -38,13 +38,13 @@
     - id: "05"
       label: Tools and MCP
       question: What is the smallest useful permission?
-      basics: APIs, tool calling and MCP
+      basics: Context engineering, APIs, tool calling and MCP
       technique: Agent Skills, tool search and progressive disclosure
       anchor: skill
     - id: "06"
       label: Agent decisions
       question: Who chooses the second read?
-      basics: Workflows, agent loops and harnesses
+      basics: Workflows, agent loops and harness engineering
       technique: Routing, subagents and Agent2Agent (A2A)
       anchor: delegation
 - chapter: reliable-systems
@@ -80,13 +80,13 @@
     - id: "10"
       label: Evaluation
       question: Can the evaluator spot a confident mistake?
-      basics: Evals, structured outputs and baselines
+      basics: Golden sets, structured outputs and harness comparisons
       technique: LLM judges, calibration and repeated trials
       anchor: judge
     - id: "11"
       label: Architecture
       question: Could support explain the answer two hours later?
-      basics: Architecture, traces, metrics and LLMOps
+      basics: Trace analysis, operational insights and LLMOps
       technique: OpenTelemetry, shadow testing, cost and rollback
       anchor: shadow
     - id: "12"

@@ -198,6 +198,24 @@ I read that last field as “when we checked”. A **revision** is the source’
 
 In the lab, `receipt(S6)` and `quality(T6)` are shorthand for these two reads. Python supplies the results from examples in memory. To replace them with real services, ask the owners for one sample reply each, agree on the shared identifiers and replay the mismatch before trying a model.
 
+### What fits on the next screen?
+{: #context-design}
+
+**Context engineering** is deciding what the model gets for this particular step. Here’s my test. The operator says “Same as before, go ahead.” The previous conversation contains a release for T5, a supervisor’s prediction about T6 and an old draft saying 120. Which of these would you send to the writer?
+
+I’d start with a blank page. Put the task at the top, then the current verified facts, then the allowed wording. Try this small packet.
+
+~~~text
+Task       Draft a handover for the planner. No allocation.
+Evidence   S6 → R62, T6, 20. Quality v7 hold at 08:45.
+Totals     100 cleared, demand 110.
+Procedure  Q2a exclude T6. Q2b ask Quality.
+~~~
+
+Leave the T5 conversation out. Keep the supervisor’s prediction out of the evidence. If you need the old draft to explain a correction, label it as superseded and keep its time. Now remove the Quality line. The application should fetch it again or mark it unknown before drafting. An old conversation is a tempting place to fill a blank.
+
+**Try changing one input.** Replace only the evidence line with revision 8, released. The totals and procedure now disagree with the inspection. Send the packet back for recalculation. Assemble its dependent fields from one consistent decision before calling the writer. A longer context window won’t repair that mismatch.
+
 ### What exactly are we giving the assistant?
 {: #skill}
 
@@ -228,6 +246,21 @@ In an **agent**, the model can choose a next step based on what it has observed.
 The surrounding code, sometimes called a **harness**, checks the proposed action, records what happened and enforces a stopping rule. The skill from lesson 5 gives the model a procedure to follow. The harness decides which of its proposed actions may run.
 
 {% include labs/ai-ready/receiving-flow.html flow="agent" %}
+
+### Harness engineering at the receiving desk
+{: #harness}
+
+Someone says “We’ve improved the agent.” My first question is which part changed. I can give two applications the very same proposal, “Use the handover the planner just reviewed”, and get two different outcomes. One application trusts the screen. The other checks whether the evidence behind it has changed.
+
+**Harness engineering** means designing the environment in which an agent can work, including what it sees, what it may call, how it gets feedback and what counts as finished. A useful way to draw it is to put the model inside a loop. The application owns the exit.
+
+{% include labs/ai-ready/receiving-flow.html flow="gate" %}
+
+Draw a line between the first two steps. On one side a skill can say “check the latest release”. On the other side the application can require the current inspection reference before accepting a handover. Turn off the model. Which of those protections still works?
+
+**Write a rule before running the lab.** At 08:48 the planner acknowledges revision 8 for 120 sensors. Imagine an alternative ending. At 08:51 Quality issues revision 10 and again releases all 120. Can the application carry that acknowledgement forward? Our plant requires review of each new revision. Write down the expected result even though the total looks right. You’ll test that rule in [lesson 10](../production/#gate-review).
+
+In [OpenAI’s engineering account](https://openai.com/index/harness-engineering/) the environment includes repository instructions and automated checks. [Anthropic’s long-running app experiment](https://www.anthropic.com/research/harness-design-long-running-apps) separates planning, generation and evaluation. Those are coding examples. For our two lookups I’d keep one workflow and an independent check. [Our harness case study](/labs/ai-ready/video-lessons/agent-harness-rebuild/) explores when more agents make the work harder.
 
 ### Try to make the assistant take one step too many
 

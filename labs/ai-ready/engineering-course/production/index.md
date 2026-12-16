@@ -123,6 +123,38 @@ Cover the names of the writers. Ask another reader which count they would use, w
   <p>Score the drafts against the same four questions. Is the count supported? Is the gap clear? Does the right team have a specific next step? Is every promise backed by a record? Reject an invented promise even if the other three answers are good. The template check above cannot grade free text, so a person must review this trial.</p>
 </details>
 
+### Hold the proposal fixed and change the harness
+{: #gate-review}
+
+In [lesson 6](../connected-systems/#harness) the planner acknowledged revision 8. Reopen that handover six times, each time starting from the same saved screen. The proposal is always “keep the acknowledgement”. Only the application’s checks vary.
+
+A **golden set** is a collection of examples with expected outcomes agreed in advance. I want the analyst to write that column before seeing the program’s answers. These are six alternative endings to the shift, so don’t read them in sequence.
+
+1. **Same evidence.** Revision 8 still says released. Keep the acknowledgement.
+2. **Corrected.** Revision 9 says hold. Reopen review.
+3. **Renewed.** Revision 10 says released. The quantity stays 120. Reopen review under the plant’s revision rule.
+4. **Unavailable.** Quality gives no reply. Ask for verification.
+5. **Revoked.** The user has lost access. Deny before reading the saved record.
+6. **Conflict.** Revision 8 now says hold. The same version carries contradictory facts. Ask Quality to verify the source.
+
+Download the [receiving lab](../#start-today). In the extracted folder run the first line for a summary and the second for individual traces. You can also [read the implementation](../review_gate.py).
+
+~~~bash
+python3 review_gate.py
+python3 review_gate.py --mode count
+~~~
+
+<details class="study-review">
+  <summary>Which check earned its place?</summary>
+  <p><strong>Reuse</strong> checks access and keeps the authorized screen. It makes zero Quality requests and fails four cases. It misses two reviews and two requests for verification.</p>
+  <p><strong>Count</strong> checks access and reads Quality. It stops on missing or contradictory evidence. For valid readings it compares quantities. Five inspection attempts, one failure. Find <code>renewed</code> in the trace. The expected action is <code>REVIEW</code> but the program chose <code>KEEP</code>.</p>
+  <p><strong>Revision</strong> makes the same five attempts and compares versions instead. It passes all six cases. The extra protection came from comparing a different field in a response we already had.</p>
+</details>
+
+**Change the requirement.** Suppose the planner reviews quantities only. In a disposable copy of `review_gate.py`, change the expected outcome of the `renewed` row from `REVIEW` to `KEEP`. Run the summary again. Now the count check passes and the revision check sends someone an unnecessary review. Which approval does your organization actually record? Take that question to the process owner before choosing a winner.
+
+The reads are simulated. The lab compares controls with one fixed proposal. To evaluate an actual model, freeze the harness version and cases, record the model and prompt versions, repeat each trial and compare both the proposed actions and final outcomes. [Anthropic’s guide to agent evaluations](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) explains why a successful final state and a plausible transcript can disagree.
+
 ### What if the evaluator likes the wrong answer?
 {: #judge}
 
@@ -185,6 +217,21 @@ A **metric** summarizes many runs, such as the number of blocked proposals per s
 This is part of **LLMOps**, the work of testing, releasing and monitoring a system that uses a language model. Version the prompt, model, rule and tool contract separately. If a new prompt starts inventing approvals, switch back to the fixed handover, keep the failing example and rerun it before restoring drafts. If a source is stale, changing the prompt will not refresh the record.
 
 {% include labs/ai-ready/receiving-drill.html cases="stale,qa-down" title="Locate the failure before you escalate" %}
+
+### From a production signal to an insight
+{: #insights}
+
+A planner tells support, “I had to phone Quality even though the screen was green.” I’d keep those words. A search for *wrong quantity* might miss this incident entirely.
+
+**Find examples.** Start with a small sample of approved, redacted traces. Look for a resumed review followed by a call to Quality or a manual correction. If those events have IDs, join them directly. If all you have is a note, try a search by meaning. [LangSmith’s trace search example](https://www.langchain.com/blog/agent-traces-ai-search-langsmith) shows how to find similar conversations. Search results give you leads. Inspect the original events before counting failures.
+
+**Group by cause.** Put the six [lab cases](#gate-review) on a page. Cover the case names. Compare the saved revision, the fresh revision, the quantity and the final action. A missing reply and a contradictory reply both require verification. They need different investigations. The first needs a service check. The second needs a record owner.
+
+**Test the insight.** In the renewed case the quantity was correct and the approval was stale. That observation suggests a specific change. Compare revisions and save the example as a regression test. Include the unchanged case too, or a system that always asks for review could appear to solve the problem. See [how to turn a trace into a workflow test](https://developers.openai.com/api/docs/guides/agent-evals).
+
+**Make a pilot measure.** Suppose 40 authorized handovers resumed. Ten had changed revisions. Of those ten, eight prompted another review and two slipped through. The other 30 had valid, unchanged revisions. The missed-review rate is 2 out of 10 changed records, or 20%. The impact across the whole queue is 2 out of 40, or 5%. I’d show both. Then measure unnecessary reviews on the 30 unchanged records and the time to a usable decision. Keep unavailable and conflicting responses in their own groups.
+
+That is the distinction I care about in a dashboard. A signal tells me where to look. An insight gives me a change I can test and a reason I might be wrong.
 
 ### Reconstruct the two minutes that changed the answer
 {: #shadow}

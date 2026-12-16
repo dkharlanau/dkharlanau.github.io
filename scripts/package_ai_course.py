@@ -54,9 +54,13 @@ python3 shift.py search --depth 2
 python3 shift.py search --depth 3
 python3 shift.py resume
 python3 shift.py review
+python3 review_gate.py
+python3 review_gate.py --mode count
 python3 judge_calibration.py
 python3 -m unittest -v test_receiving test_shift
 
+review_gate.py compares three approval policies on six simulated resumes.
+The first two intentionally fail. The revision policy should pass all six.
 shift.py uses a temporary SQLite file, discarded at the end of each run.
 judge_calibration.py is a separate five-pair comparison using scripted verdicts.
 
@@ -84,7 +88,7 @@ def outputs():
     yield ARCHIVE, package(GUIDE, {name: COURSE / name for name in (*core, *EXERCISES)})
     files = {name: COURSE / name for name in (
         "receiving.py", "experiments.py", "test_receiving.py",
-        "shift.py", "test_shift.py", "judge_calibration.py",
+        "shift.py", "test_shift.py", "judge_calibration.py", "review_gate.py",
     )}
     files["worksheet.txt"] = ARCHIVE.with_name("ai-engineering-worksheet.txt")
     yield ARCHIVE.with_name("ai-engineering-receiving.zip"), package(SHIFT_GUIDE, files)

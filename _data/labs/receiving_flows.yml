@@ -54,3 +54,12 @@ timing:
     - {id: inspection, label: "1.1 s", owner: "Quality replied", subtitle: "T6 is on hold. The count is now known."}
     - {id: screen, label: "1.3 s", owner: "First usable screen", subtitle: "100 cleared. Ask Quality. We have 0.7 seconds left before the agreed limit."}
     - {id: draft, label: "2.7 s", owner: "Draft arrives", subtitle: "Too late for the first screen. Keep the verified result. Recheck the revision before using the draft elsewhere."}
+gate:
+  title: "Can the planner keep a previous acknowledgement?"
+  kind: checkpoint-flow
+  nodes:
+    - {id: proposal, label: "Propose", owner: "Model or rule", subtitle: "The operator asks to continue. Propose reusing the previous acknowledgement."}
+    - {id: permission, label: "Check access", owner: "Application", subtitle: "Confirm current access before loading the saved handover. If access was revoked, stop here."}
+    - {id: inspect, label: "Refresh", owner: "Quality service", subtitle: "Read the current revision for the same tray. Missing or contradictory evidence needs verification."}
+    - {id: decide, label: "Compare", owner: "Application", subtitle: "Keep the acknowledgement only for the same valid revision. Send a changed revision back to the planner."}
+    - {id: feedback, label: "Return the result", owner: "Harness", subtitle: "Record the reason. A new proposal must pass the same checks. Stop at the agreed limit and hand off unresolved work."}
