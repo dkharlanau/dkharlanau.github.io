@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/solution-architecture-bytes/order-process-mining/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/order-process-mining/",
+  "title": "Finding stalled orders with process mining and SQL",
+  "description": "Reconstruct orders across warehouse and service records, compare with a SQL baseline, and test whether one automated handoff actually saves work.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-16",
+    "last_modified_at": "2026-12-16",
+    "evidence_review_mode": "Agent review of public sources and the proposed design. The scenario and pilot size are illustrative. The failure examples and acceptance criteria are proposed for a future pilot.",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-16",
+    "last_reviewed_at": "2026-12-16",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-16"
+  },
+  "search": {
+    "intent": "Finding stalled orders with process mining and SQL architecture, alternatives, failure tests and pilot size",
+    "canonical": "https://dkharlanau.github.io/labs/solution-architecture-bytes/order-process-mining/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "solution-architecture",
+    "id": "https://dkharlanau.github.io/entities/#solution-architecture",
+    "name": "Solution Architecture",
+    "type": "Thing",
+    "description": "Design decisions for enterprise applications, integration, data and AI across cloud and local systems.",
+    "same_as": []
+  },
+  "mentions": [],
+  "tags": [
+    "distributed-systems",
+    "enterprise-architecture",
+    "event-driven",
+    "solution-design"
+  ],
+  "relationships": [
+    {
+      "type": "parent_context",
+      "title": "Solution Architecture Bytes — enterprise solution studies",
+      "url": "/labs/solution-architecture-bytes/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Orchestrating field installations with Salesforce and Camunda",
+      "url": "/labs/solution-architecture-bytes/field-installation-orchestration/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Reconciling payouts across payment processors and a bank",
+      "url": "/labs/solution-architecture-bytes/processor-settlement/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Celonis · MOL Group order-to-cash process mining",
+      "url": "https://www.celonis.com/solutions/stories/mol-order-to-cash"
+    },
+    {
+      "title": "Microsoft · Process mining data requirements",
+      "url": "https://learn.microsoft.com/en-us/power-automate/process-mining-processes-and-data"
+    },
+    {
+      "title": "OCEL 2.0 · Object-centric event log specification",
+      "url": "https://www.ocel-standard.org/specification/overview/"
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

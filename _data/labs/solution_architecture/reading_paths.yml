@@ -1,3 +1,18 @@
+- title: Which evidence can support a recommendation?
+  focus: Compare a supplier’s recovery exercise with an IT rollback plan. Decide what stays current when a
+    document or draft changes during review.
+  first: supplier-risk-evidence
+  second: it-change-review
+- title: How would you account for an action that crossed a boundary?
+  focus: Reconcile an order submission after a cutover and a refund after settlement. Ask which record can
+    confirm the operation.
+  first: integration-cutover
+  second: processor-settlement
+- title: Which delay belongs to the process?
+  focus: Trace a blocked installation and a missed warehouse collection. Work out who can act and how to tell
+    a late event from a late handoff.
+  first: field-installation-orchestration
+  second: order-process-mining
 - title: Can a late event undo a decision?
   focus: A seller withdraws a listing and a subscriber loses a feature. Decide when to trust the revision
     on an event and when to fetch current state.

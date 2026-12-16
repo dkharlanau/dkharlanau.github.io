@@ -72,6 +72,9 @@ For an [offline mobile application](/labs/solution-architecture-bytes/offline-mo
 
 I would put two process owners in the room and ask them to work through the same event independently. Compare the answers before showing either diagram.
 
+- **Which version did the reviewer see?** Compare [supplier evidence](/labs/solution-architecture-bytes/supplier-risk-evidence/) with an [IT change draft](/labs/solution-architecture-bytes/it-change-review/). Replace a source during review and decide which result stays actionable.
+- **Who can confirm the operation?** Compare an [integration cutover](/labs/solution-architecture-bytes/integration-cutover/) with [payout reconciliation](/labs/solution-architecture-bytes/processor-settlement/). Give each team a missing acknowledgement.
+- **Is the work late or is the record late?** Compare a [field installation](/labs/solution-architecture-bytes/field-installation-orchestration/) with a [split order](/labs/solution-architecture-bytes/order-process-mining/). Name the authoritative clock and the person who can act.
 - **How fresh is the decision?** Compare a [withdrawn product](/labs/solution-architecture-bytes/catalogue-stream/) with a [cancelled subscription](/labs/solution-architecture-bytes/subscription-access/). Give both teams an older event and ask which record can overrule it.
 - **Who accepts the assignment?** Play back the correction in [meeting notes](/labs/solution-architecture-bytes/meeting-actions/), then route a [mixed support ticket](/labs/solution-architecture-bytes/ticket-routing/). Ask when the system should leave the owner blank.
 - **How long can we wait?** Give the [travel desk](/labs/solution-architecture-bytes/trip-recovery/) a hotel deadline and the [inspection team](/labs/solution-architecture-bytes/visual-inspection/) a backlog of flagged cartons. Work out when human review stops being a viable fallback.

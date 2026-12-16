@@ -1,3 +1,187 @@
+- slug: supplier-risk-evidence
+  ecosystem: independent
+  track: ai
+  title: Supplier risk evidence review
+  pilot_size: M
+  domain: Data & support
+  question: Can an agent tell whether recovery was demonstrated for the service we buy?
+  platform: Risk workbench · Azure Document Intelligence · Model API · Object storage
+  scope: One supplier category, one continuity control, one workbench and a redacted set reviewed by two assessors.
+  exclude: Supplier approval, risk scoring across all controls, and automatic messages to vendors.
+  team: Risk assessor, process owner, data steward and application engineer.
+  size_reason: M covers one supervised handoff into an existing risk workflow. The organisation can rehearse
+    it on controlled bundles.
+  sizing: Bring an accepted assessment, a disputed one, the control history and the policy for handling copied
+    reports.
+  upgrade: Add another control only after testing changed requirements and checking who can open supporting
+    evidence.
+  alternative: Start with a structured supplier questionnaire and a manual checklist. Use evidence retrieval
+    where suppliers submit varied, long reports.
+  optimise: Cache extraction by document version and compare selective passage retrieval with reading the
+    whole bundle.
+  ai: Compare structured retrieval alone with the agent on the same held-out bundles. Count unsupported recommendations
+    and corrections.
+  pass: The Dublin exercise never supports the Frankfurt control. The assessor can open every cited passage
+    and approve or return a draft.
+  stop: Pause if an unsupported control shows as passed, a revoked document is visible, or the proposal can
+    write a signed outcome.
+  deliverables:
+    discovery: Agree one assessment rule
+    build: Build cited draft review
+    integration: Connect scoped workbench documents
+    testing: Rehearse mixed region and superseded evidence
+- slug: integration-cutover
+  ecosystem: independent
+  track: integration
+  title: Integration cutover with one writer
+  pilot_size: L
+  domain: Commerce
+  question: Can we switch order integrations without sending the same order twice?
+  platform: Boomi · Pact · PostgreSQL · Order and fulfilment APIs
+  scope: One order interface, one business unit, two mapping paths and a fulfilment test tenant.
+  exclude: Whole-platform migration, peak production rollout, and changing the fulfilment contract.
+  team: Order owner, fulfilment lead, integration engineer and release operator.
+  size_reason: L covers several system owners and a coordinated cutover and rollback rehearsal.
+  sizing: Bring late acknowledgements, cancellation examples and the written target lookup and duplicate-handling
+    contract.
+  upgrade: Expand by routing group after the first operations team has closed all claims and rehearsed an
+    actual switchback.
+  alternative: Move the existing mapping to a new runtime with a planned pause if the business accepts it.
+    Compare that with a shadow run where uninterrupted intake matters.
+  optimise: Compare only material fields and sample expected differences by mapping version. Keep diagnostic
+    payloads within agreed retention limits.
+  ai: Use a model to suggest fixture coverage from redacted differences. Verify every expected value with
+    owners or explicit business rules.
+  pass: Every operation can be reconciled and O81 creates a single fulfilment order across timeout, restart
+    and rollback.
+  stop: Pause if two routes can submit directly, the target cannot be reconciled, or a material mapping difference
+    remains unexplained.
+  deliverables:
+    discovery: Name the send authority
+    build: Build mapping comparison and gate
+    integration: Connect the incumbent, candidate and sandbox
+    testing: Rehearse lost reply and switchback
+- slug: field-installation-orchestration
+  ecosystem: independent
+  track: integration
+  title: Field installation orchestration
+  pilot_size: L
+  domain: Operations
+  question: What happens to a booked installation when its permit is withdrawn?
+  platform: Salesforce · Camunda BPMN · Scheduling API · Permit feed
+  scope: One region, one installation type, a permit feed, an equipment check and a scheduling sandbox.
+  exclude: Network redesign, contractor payments and automatic customer messages during the pilot.
+  team: Installation coordinator, permit owner, dispatch lead, Salesforce admin and workflow engineer.
+  size_reason: L covers several independent systems and a field team whose appointments can change during
+    recovery.
+  sizing: Bring one withdrawn permit, a missing booking reply and an example of a crew already on site.
+  upgrade: Add another installation type when the first region can recover in-flight jobs after a process
+    version change.
+  alternative: Use Salesforce Flow and a dispatch queue if the same team owns the steps and waits are simple.
+    Compare BPMN when multiple teams own long-running decisions.
+  optimise: Calculate readiness when an input version changes. Keep a manual review path for plans that cannot
+    refresh before dispatch.
+  ai: Trial a draft customer explanation based on confirmed states. Compare with a fixed template and keep
+    sending with the case owner.
+  pass: An old permit cannot release the crew. A duplicate withdrawal yields one active reschedule task and
+    the final booking is traceable.
+  stop: Pause if customer and dispatch records disagree without an owner or a waiting job disappears during
+    migration.
+  deliverables:
+    discovery: Agree the point of commitment
+    build: Build workflow and task rules
+    integration: Connect case, permit and scheduler
+    testing: Rehearse withdrawal and version change
+- slug: it-change-review
+  ecosystem: independent
+  track: ai
+  title: AI review of IT change requests
+  pilot_size: M
+  domain: Data & support
+  question: Will a reviewer catch a rollback plan written for the wrong environment?
+  platform: ServiceNow · LangGraph · Amazon Bedrock AgentCore · Runbook search
+  scope: One change family, one service team and a ServiceNow test tenant with redacted change records.
+  exclude: Running changes, approval authority, incident remediation and organisation-wide rollout.
+  team: Change manager, service owner, knowledge steward and integration engineer.
+  size_reason: M covers one assisted review handoff into an existing approval workflow.
+  sizing: Bring returned drafts, a superseded runbook and labels for which findings required a correction.
+  upgrade: Expand after the change board agrees findings are traceable and after checking permissions across
+    service ownership boundaries.
+  alternative: Use ServiceNow validation rules and a short checklist first. Compare a single retrieval step
+    with a multi-step agent only where exceptions require several lookups.
+  optimise: Cache approved material by version and deduplicate reviews by draft revision. Measure repeated
+    tool use.
+  ai: Score the agent against rules and human review. Give more weight to missed material defects than tidy
+    summaries.
+  pass: A stale result cannot attach to the current draft. The wrong environment is surfaced with verifiable
+    evidence and approval remains with the manager.
+  stop: Pause if a retrieval outage looks like a pass or a result can change approval state.
+  deliverables:
+    discovery: Agree what reviewers return
+    build: Build versioned advisory findings
+    integration: Connect test change and evidence records
+    testing: Replay edit, timeout and missing source
+- slug: processor-settlement
+  ecosystem: independent
+  track: integration
+  title: Settlement across two processors
+  pilot_size: L
+  domain: Finance
+  question: Can finance explain a bank deposit after a refund crosses the cutoff?
+  platform: Stripe · Second payment processor · Bank feed · SQL warehouse
+  scope: Two providers, one bank feed, one entity and currency, with synthetic and approved historical samples.
+  exclude: Ledger postings, balance adjustments, FX conversion, and changes to the customer refund process.
+  team: Finance controller, payment operations, Treasury and data engineering.
+  size_reason: L covers several authoritative sources and a period close that requires Finance and Operations
+    to agree.
+  sizing: Bring reports with fees and refunds, a corrected source file and the references available in bank
+    statements.
+  upgrade: Add another currency only after Finance approves currency and timing rules for separate settlement
+    accounts.
+  alternative: Start with the treasury platform’s existing reconciliation features or a reviewed batch worksheet.
+    Choose a custom rule set where the sources have materially different semantics.
+  optimise: Load changed batches incrementally. Prioritise exceptions by age and amount while retaining exact
+    source references.
+  ai: Compare an AI-drafted exception explanation with a template fed from matched rows. Keep matching and
+    close decisions deterministic or reviewed.
+  pass: A duplicate import has no effect on the balance. The £60 remains open until supported, and missing
+    source rows stay visible.
+  stop: Pause if an incomplete feed appears reconciled or one bank entry can silently clear two payouts.
+  deliverables:
+    discovery: Agree cutoff and source ownership
+    build: Build matching and exception queue
+    integration: Import settlement and bank files
+    testing: Test missing, duplicated and corrected evidence
+- slug: order-process-mining
+  ecosystem: independent
+  track: integration
+  title: Process mining for stalled orders
+  pilot_size: M
+  domain: Commerce
+  question: Can we locate a stalled order when its shipments and cases move separately?
+  platform: Celonis or Power Automate Process Mining · SQL warehouse · Order and warehouse systems
+  scope: One warehouse, one order type, three source feeds and a single supervised missed-collection handoff.
+  exclude: Company-wide process mining, employee activity capture and automated refunds.
+  team: Fulfilment coordinator, warehouse owner, service desk lead and analytics engineer.
+  size_reason: M assumes the three feeds already exist in the warehouse and covers one supervised action in an existing queue. Rollout across
+    sites requires separate clocks and ownership review.
+  sizing: Bring cases with split cartons, ambiguous scan timestamps and existing queue decisions.
+  upgrade: Add a site only after matching events to a manual trace and validating its queue owner and collection
+    calendar.
+  alternative: Start with a SQL queue report when one exception is suspected. Use mining for comparing behaviour
+    across variants if event coverage is good enough.
+  optimise: Load incrementally by source watermark and reprocess only affected objects when delayed events
+    arrive.
+  ai: Use an assistant to draft questions about unusual variants. Keep counts, source links and notification
+    decisions in the event model and workflow.
+  pass: O92 retains two shipments and one reopened case. A missing feed creates a data warning and no collection
+    escalation.
+  stop: Pause when a flat join inflates event counts or operators cannot confirm the cause of a trigger.
+  deliverables:
+    discovery: Agree the unit and clock
+    build: Build event links and trigger
+    integration: Connect order, warehouse and support history
+    testing: Replay split, late and missing events
 - slug: catalogue-stream
   ecosystem: independent
   track: integration

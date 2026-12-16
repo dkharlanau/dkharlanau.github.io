@@ -2126,3 +2126,418 @@ visual-inspection:
       misses its deadline.
     review: Review exceptions and a blind sample of accepted images. Classify lighting problems separately
       from packaging defects.
+supplier-risk-evidence:
+  flow:
+    version: 1
+    kind: system-flow
+    direction: right
+    title: Evidence review for supplier V08
+    groups:
+    - id: stage1
+      label: Risk workbench
+      kind: lane
+      order: 1
+    - id: stage2
+      label: Document Intelligence
+      kind: lane
+      order: 2
+    - id: stage3
+      label: Evidence reviewer
+      kind: lane
+      order: 3
+    - id: stage4
+      label: Risk assessor
+      kind: lane
+      order: 4
+    nodes:
+    - id: case
+      group: stage1
+      type: system
+      owner: Customer
+      label: Risk workbench
+      subtitle: Case V08 and control
+      description: The workbench owns the supplier record, reviewer assignment and signed outcome.
+    - id: files
+      group: stage2
+      type: system
+      owner: Third party
+      label: Document Intelligence
+      subtitle: Text and page locations
+      description: OCR extracts text and page coordinates from supported documents.
+    - id: agent
+      group: stage3
+      type: system
+      owner: Custom
+      label: Evidence reviewer
+      subtitle: Claim, citation and gap
+      description: A model API produces a candidate interpretation.
+    - id: human
+      group: stage4
+      type: role
+      owner: People
+      label: Risk assessor
+      subtitle: Decide and sign
+      description: The assessor owns the official evaluation.
+    edges:
+    - from: case
+      to: files
+      type: data
+      label: Authorised bundle with service identity and an immutable version
+    - from: files
+      to: agent
+      type: data
+      label: Page spans, text and extraction status scoped to V08
+    - from: agent
+      to: human
+      type: data
+      label: Proposed finding with exact passages and unresolved conditions
+  work:
+    case: Export the scoped case and control revision. Attach the proposal to the correct review.
+    files: Preserve source files, page identity and version in restricted storage. Send only permitted files.
+    agent: Retrieve the applicable control, check service and region, and return structured findings with
+      source spans.
+    human: Show the cited page alongside the draft. Require a reason when the signed result differs.
+integration-cutover:
+  flow:
+    version: 1
+    kind: system-flow
+    direction: right
+    title: The same order, two mappings, one submission
+    groups:
+    - id: stage1
+      label: Order service
+      kind: lane
+      order: 1
+    - id: stage2
+      label: Mapping routes
+      kind: lane
+      order: 2
+    - id: stage3
+      label: Submission bridge
+      kind: lane
+      order: 3
+    nodes:
+    - id: orders
+      group: stage1
+      type: system
+      owner: Customer
+      label: Order service
+      subtitle: Order O81, version 3
+      description: The order platform owns the accepted order and order revision.
+    - id: old
+      group: stage2
+      type: system
+      owner: Customer
+      label: Incumbent mapper
+      subtitle: Reference output
+      description: The current integration has mappings and exception handling in production.
+    - id: candidate
+      group: stage2
+      type: system
+      owner: Third party
+      label: Boomi mapper
+      subtitle: Candidate output
+      description: The platform supplies mapping and connectors.
+    - id: submit
+      group: stage3
+      type: system
+      owner: Custom
+      label: Submission bridge
+      subtitle: Select the authorised output
+      description: The fulfilment API accepts an order and provides a lookup if the interface supports it.
+    edges:
+    - from: orders
+      to: old
+      type: data
+      label: The accepted revision and stable operation key
+    - from: orders
+      to: candidate
+      type: data
+      label: The same accepted revision with sensitive fixture fields minimised
+    - from: old
+      to: submit
+      type: data
+      label: Reference mapping and prior acknowledgement evidence
+    - from: candidate
+      to: submit
+      type: data
+      label: Candidate mapping and explicit differences in currency, units or destination
+  work:
+    orders: Capture enough input to replay the transformation. Preserve the original business reference.
+    old: Send its output to the controlled submission step and retain a comparable record.
+    candidate: Implement and version the route. Run it with no direct fulfilment write permission during comparison.
+    submit: Persist routing decisions, compare material differences and resolve unknown acknowledgements at
+      the target.
+field-installation-orchestration:
+  flow:
+    version: 1
+    kind: system-flow
+    direction: right
+    title: Job F42 from case to scheduling decision
+    groups:
+    - id: stage1
+      label: Salesforce case
+      kind: lane
+      order: 1
+    - id: stage2
+      label: Camunda workflow
+      kind: lane
+      order: 2
+    - id: stage3
+      label: Dispatch adapter
+      kind: lane
+      order: 3
+    - id: stage4
+      label: Scheduling system
+      kind: lane
+      order: 4
+    nodes:
+    - id: crm
+      group: stage1
+      type: system
+      owner: Customer
+      label: Salesforce case
+      subtitle: Accepted installation F42
+      description: Cases and work items are available for customer-facing staff.
+    - id: workflow
+      group: stage2
+      type: system
+      owner: Third party
+      label: Camunda workflow
+      subtitle: Timers and human tasks
+      description: A BPMN engine tracks process state, waits and user tasks.
+    - id: adapter
+      group: stage3
+      type: system
+      owner: Custom
+      label: Dispatch adapter
+      subtitle: Check current readiness
+      description: Permit, inventory and scheduler interfaces supply their own evidence.
+    - id: schedule
+      group: stage4
+      type: system
+      owner: Customer
+      label: Scheduling system
+      subtitle: Reservation and dispatch
+      description: The scheduler owns crew availability and booking receipts.
+    edges:
+    - from: crm
+      to: workflow
+      type: data
+      label: Installation reference, site and customer commitment
+    - from: workflow
+      to: adapter
+      type: data
+      label: Readiness check request carrying the expected evidence revisions
+    - from: adapter
+      to: schedule
+      type: data
+      label: An authorised reservation change with an operation reference
+  work:
+    crm: Attach the installation key and project the next action and source freshness into the case.
+    workflow: Model permit, equipment and scheduling dependencies. Define who owns every exception.
+    adapter: Build correlation by installation and revision, the last readiness check and a repeat-safe booking
+      request.
+    schedule: Hold or reschedule a reservation against its current version and return a receipt for recovery.
+it-change-review:
+  flow:
+    version: 1
+    kind: system-flow
+    direction: right
+    title: Review C17 before it enters approval
+    groups:
+    - id: stage1
+      label: ServiceNow draft
+      kind: lane
+      order: 1
+    - id: stage2
+      label: Asset and runbook sources
+      kind: lane
+      order: 2
+    - id: stage3
+      label: LangGraph review
+      kind: lane
+      order: 3
+    - id: stage4
+      label: Change manager
+      kind: lane
+      order: 4
+    nodes:
+    - id: draft
+      group: stage1
+      type: system
+      owner: Customer
+      label: ServiceNow draft
+      subtitle: Change C17, revision 11
+      description: The platform holds the change record, configuration item and approval workflow.
+    - id: lookup
+      group: stage2
+      type: system
+      owner: Customer
+      label: Asset and runbook sources
+      subtitle: Environment and approved instructions
+      description: The client maintains configuration items and runbook versions.
+    - id: agent
+      group: stage3
+      type: system
+      owner: Custom
+      label: LangGraph review
+      subtitle: Rules and cited findings
+      description: AgentCore hosts the review code. The model can compare narrative passages.
+    - id: review
+      group: stage4
+      type: role
+      owner: People
+      label: Change manager
+      subtitle: Return or approve
+      description: ServiceNow holds the resulting workflow state and reviewer identity.
+    edges:
+    - from: draft
+      to: lookup
+      type: data
+      label: Draft revision, configuration item and reviewer scope
+    - from: lookup
+      to: agent
+      type: data
+      label: Approved record references plus structured environment identity
+    - from: agent
+      to: review
+      type: data
+      label: Finding, cited passage and review status tied to the draft
+  work:
+    draft: Trigger a review on request with the exact revision and reviewer context.
+    lookup: Retrieve only relevant versions under the authorised scope and detect missing or disputed metadata.
+    agent: Run explicit checks before the model. Validate references and return a bounded advisory result.
+    review: Show what prompted the finding and refresh or discard outdated comments.
+processor-settlement:
+  flow:
+    version: 1
+    kind: system-flow
+    direction: right
+    title: Follow payout P18 into finance review
+    groups:
+    - id: stage1
+      label: Inputs
+      kind: lane
+      order: 1
+    - id: stage2
+      label: SQL reconciliation
+      kind: lane
+      order: 2
+    - id: stage3
+      label: Finance reviewer
+      kind: lane
+      order: 3
+    nodes:
+    - id: psp
+      group: stage1
+      type: system
+      owner: Third party
+      label: Processor reports
+      subtitle: Payouts and constituent entries
+      description: Providers supply their own settlement files and references.
+    - id: bank
+      group: stage1
+      type: system
+      owner: Customer
+      label: Bank statements
+      subtitle: Actual deposit and its reference
+      description: The bank feed provides statement records and posting dates.
+    - id: match
+      group: stage2
+      type: system
+      owner: Custom
+      label: SQL reconciliation
+      subtitle: Two levels of matching
+      description: The data platform stores source rows and exposes joins and totals.
+    - id: fin
+      group: stage3
+      type: role
+      owner: People
+      label: Finance reviewer
+      subtitle: Accept or investigate batch P18
+      description: Finance owns the close checklist and any ledger corrections.
+    edges:
+    - from: psp
+      to: match
+      type: data
+      label: Payout membership, source IDs, sign and settlement dates
+    - from: bank
+      to: match
+      type: data
+      label: Bank reference, posting date and received currency amount
+    - from: match
+      to: fin
+      type: data
+      label: Matched records and unresolved exceptions with original source rows
+  work:
+    psp: Map payments, fees, refunds and corrections without losing original IDs or signs.
+    bank: Import the source currency and deposit reference. Record statement gaps explicitly.
+    match: Implement deterministic matching, completeness checks and an exception queue with documented reasons.
+    fin: Expose source links and candidate matches with a signed decision trail and scoped access.
+order-process-mining:
+  flow:
+    version: 1
+    kind: system-flow
+    direction: right
+    title: O92 split into two shipments
+    groups:
+    - id: stage1
+      label: Inputs
+      kind: lane
+      order: 1
+    - id: stage2
+      label: SQL event model
+      kind: lane
+      order: 2
+    - id: stage3
+      label: Mining and work queue
+      kind: lane
+      order: 3
+    nodes:
+    - id: order
+      group: stage1
+      type: system
+      owner: Customer
+      label: Orders and support
+      subtitle: Order and case history
+      description: The order system and service desk own order revisions and contact records.
+    - id: wh
+      group: stage1
+      type: system
+      owner: Customer
+      label: Warehouse system
+      subtitle: Shipment and collection events
+      description: The warehouse system records carton quantities, shipment references and scans.
+    - id: model
+      group: stage2
+      type: system
+      owner: Custom
+      label: SQL event model
+      subtitle: Link events to objects
+      description: The warehouse can store immutable source events and query their relationships.
+    - id: engine
+      group: stage3
+      type: system
+      owner: Third party
+      label: Mining and work queue
+      subtitle: Measure, then test a handoff
+      description: Process-mining software compares event sequences. An existing queue can receive tasks.
+    edges:
+    - from: order
+      to: model
+      type: data
+      label: Order changes and case transitions with source timestamps
+    - from: wh
+      to: model
+      type: data
+      label: One scan record per physical event and shipment reference
+    - from: model
+      to: engine
+      type: data
+      label: Validated trace, clock definitions and completeness flags for review
+  work:
+    order: Export events with stable object references. Keep reopenings and separate case IDs.
+    wh: Capture shipment and line identifiers, late arrivals and known feed gaps.
+    model: Build object joins, define clocks and mark unknown or incomplete relationships.
+    engine: Validate the finding with Fulfilment. Create one coordinator task per confirmed missed collection.

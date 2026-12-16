@@ -408,3 +408,65 @@ visual-inspection:
   - label: Test the optics and the model separately
     note: Replay the same cartons under both conditions. Check the crop and exposure before changing a versioned
       threshold.
+supplier-risk-evidence:
+  terms:
+    Control revision: The exact version of the requirement being assessed.
+    Evidence span: The passage and source location a reviewer can inspect to verify a claim.
+  prompt: Only Dublin has an observed result. Mark the Frankfurt control supported?
+  choices:
+  - label: Accept the supplier’s plan
+    note: That shows the intended target. It leaves the Frankfurt result unanswered.
+  - label: Record insufficient evidence
+    note: The assessor can cite the Dublin result and ask for the missing Frankfurt report.
+integration-cutover:
+  terms:
+    Shadow run: A run that records the candidate result while another path owns the business action.
+    Routing revision: A version checked when granting permission to send for an order partition.
+  prompt: The old worker lost its reply and the target is temporarily unavailable. Switch and resend O81?
+  choices:
+  - label: Resend on the new route
+    note: The first request may already have created a shipment. A new path cannot resolve that uncertainty
+      by itself.
+  - label: Hold O81 and verify the target
+    note: Keep it assigned to a recovery owner. Open new intake only when the routing boundary is safe.
+field-installation-orchestration:
+  terms:
+    Provisional slot: A reservation the scheduler can hold while requirements are still open.
+    Process instance: The running workflow record for one installation.
+  prompt: An old approval arrives after the withdrawal. Can the morning crew be released?
+  choices:
+  - label: Use the newest arrival
+    note: Arrival order can differ from the permit register’s sequence. This could send the crew to a blocked
+      site.
+  - label: Confirm the current permit
+    note: Keep dispatch blocked while the coordinator reconciles the versions and the slot.
+it-change-review:
+  terms:
+    Configuration item: The service or asset record used to resolve the intended change target.
+    Advisory finding: A review result with evidence that a change manager can accept or challenge.
+  prompt: C17 was edited while the agent was reading the old draft. Keep its finding actionable?
+  choices:
+  - label: Show the previous finding as current
+    note: It may refer to a target the engineer already changed.
+  - label: Require a review of the new revision
+    note: Keep the old finding in the history and evaluate the latest draft.
+processor-settlement:
+  terms:
+    Cutoff: The source’s boundary for including transactions in a settlement period.
+    Payout membership: The provider’s record of which transactions contribute to a settlement.
+  prompt: The bank deposit matches the payout total, but a known refund has no payout reference. Clear it?
+  choices:
+  - label: Clear the refund against the deposit
+    note: The matching total cannot prove the refund is included.
+  - label: Keep the refund open
+    note: Use provider membership records to establish where the adjustment was settled.
+order-process-mining:
+  terms:
+    Case ID: The identifier used to group events into a process instance for analysis.
+    Ingestion timestamp: When the analytics system received an event. The source event may have occurred earlier.
+  prompt: The queue shows 40 apparent late collections during a feed outage. Escalate them automatically?
+  choices:
+  - label: Notify based on the displayed count
+    note: Some shipments may already be collected. The event feed cannot confirm the status.
+  - label: Pause and verify the feed
+    note: Give the coordinator the affected window, restore the source and rerun before issuing tasks.

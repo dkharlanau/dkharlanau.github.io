@@ -90,8 +90,15 @@ def test_platform_and_topic_filters_identify_independent_designs():
         assert not any(tag.startswith("sap-") for tag in meta["tags"] + meta.get("entity_mentions", []))
         assert "SAP" not in case["platform"] + body
         assert all(part["owner"] != "SAP" for part in models[slug]["flow"]["nodes"])
-    assert {"catalogue-stream", "subscription-access", "trip-recovery"} <= independent["integration"]
-    assert {"meeting-actions", "ticket-routing", "visual-inspection"} <= independent["ai"]
+    assert {
+        "catalogue-stream", "subscription-access", "trip-recovery",
+        "integration-cutover", "field-installation-orchestration",
+        "processor-settlement", "order-process-mining",
+    } <= independent["integration"]
+    assert {
+        "meeting-actions", "ticket-routing", "visual-inspection",
+        "supplier-risk-evidence", "it-change-review",
+    } <= independent["ai"]
 
 
 def test_offline_study_navigation_preserves_deep_links():

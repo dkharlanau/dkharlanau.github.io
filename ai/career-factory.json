@@ -7,11 +7,11 @@
   "summary": {
     "skills": 43,
     "tracks": 6,
-    "lab_pages": 396,
-    "mapped": 205,
+    "lab_pages": 402,
+    "mapped": 211,
     "excluded": 4,
     "needs_decision": 187,
-    "decision_coverage_percent": 52.8
+    "decision_coverage_percent": 53.5
   },
   "track_stats": {
     "sales": {
@@ -27,17 +27,17 @@
     "integration": {
       "label": "Integration & Architecture",
       "skills": 7,
-      "lab_routes": 24
+      "lab_routes": 26
     },
     "ai": {
       "label": "AI & Data",
       "skills": 8,
-      "lab_routes": 14
+      "lab_routes": 17
     },
     "delivery": {
       "label": "Delivery & Operations",
       "skills": 7,
-      "lab_routes": 7
+      "lab_routes": 8
     },
     "leadership": {
       "label": "Lead & Consulting",
@@ -558,10 +558,11 @@
       "suggested_skills": [
         {
           "skill_id": "ai-agents-mcp",
-          "score": 4,
+          "score": 5,
           "matched_terms": [
             "agent",
             "agents",
+            "change",
             "ready",
             "tools"
           ]
@@ -730,19 +731,19 @@
           ]
         },
         {
+          "skill_id": "ai-retrieval",
+          "score": 3,
+          "matched_terms": [
+            "evidence",
+            "ready",
+            "retrieval"
+          ]
+        },
+        {
           "skill_id": "delivery-testing",
           "score": 3,
           "matched_terms": [
             "evidence",
-            "practice",
-            "when"
-          ]
-        },
-        {
-          "skill_id": "integration-recovery",
-          "score": 3,
-          "matched_terms": [
-            "instead",
             "practice",
             "when"
           ]
@@ -2068,14 +2069,14 @@
           ]
         },
         {
-          "skill_id": "ai-data-governance",
+          "skill_id": "ai-agents-mcp",
           "score": 1,
           "matched_terms": [
             "review"
           ]
         },
         {
-          "skill_id": "delivery-cicd",
+          "skill_id": "ai-data-governance",
           "score": 1,
           "matched_terms": [
             "review"
@@ -2388,11 +2389,12 @@
       "suggested_skills": [
         {
           "skill_id": "ai-business-value",
-          "score": 4,
+          "score": 5,
           "matched_terms": [
             "business",
             "decision",
             "job",
+            "process",
             "risk"
           ]
         },
@@ -2705,21 +2707,21 @@
           ]
         },
         {
+          "skill_id": "ai-business-value",
+          "score": 3,
+          "matched_terms": [
+            "business",
+            "process",
+            "quality"
+          ]
+        },
+        {
           "skill_id": "ai-evaluation",
           "score": 3,
           "matched_terms": [
             "architecture",
             "failure",
             "quality"
-          ]
-        },
-        {
-          "skill_id": "ai-readiness",
-          "score": 3,
-          "matched_terms": [
-            "business",
-            "controls",
-            "process"
           ]
         }
       ]
@@ -2752,11 +2754,11 @@
           ]
         },
         {
-          "skill_id": "delivery-lifecycle",
+          "skill_id": "ai-retrieval",
           "score": 2,
           "matched_terms": [
-            "delivery",
-            "evidence"
+            "evidence",
+            "first"
           ]
         }
       ]
@@ -2790,12 +2792,12 @@
           ]
         },
         {
-          "skill_id": "delivery-cicd",
+          "skill_id": "ai-retrieval",
           "score": 3,
           "matched_terms": [
-            "human",
-            "risk",
-            "what"
+            "evidence",
+            "permissions",
+            "risk"
           ]
         }
       ]
@@ -2820,21 +2822,21 @@
           ]
         },
         {
+          "skill_id": "ai-agents-mcp",
+          "score": 3,
+          "matched_terms": [
+            "architecture",
+            "governance",
+            "review"
+          ]
+        },
+        {
           "skill_id": "ai-business-value",
           "score": 3,
           "matched_terms": [
             "case",
             "use",
             "value"
-          ]
-        },
-        {
-          "skill_id": "ai-data-governance",
-          "score": 3,
-          "matched_terms": [
-            "evidence",
-            "governance",
-            "review"
           ]
         }
       ]
@@ -4558,7 +4560,7 @@
           ]
         },
         {
-          "skill_id": "ai-readiness",
+          "skill_id": "ai-business-value",
           "score": 1,
           "matched_terms": [
             "process"
@@ -5854,9 +5856,10 @@
           ]
         },
         {
-          "skill_id": "ai-agents-mcp",
-          "score": 1,
+          "skill_id": "integration-ownership",
+          "score": 2,
           "matched_terms": [
+            "across",
             "architecture"
           ]
         }
@@ -6080,20 +6083,21 @@
           ]
         },
         {
+          "skill_id": "delivery-release",
+          "score": 3,
+          "matched_terms": [
+            "business",
+            "change",
+            "one"
+          ]
+        },
+        {
           "skill_id": "sales-o2c",
           "score": 3,
           "matched_terms": [
             "business",
             "index",
             "one"
-          ]
-        },
-        {
-          "skill_id": "ai-business-value",
-          "score": 2,
-          "matched_terms": [
-            "business",
-            "value"
           ]
         }
       ]
@@ -6535,6 +6539,15 @@
       "reason": "",
       "suggested_skills": [
         {
+          "skill_id": "ai-retrieval",
+          "score": 3,
+          "matched_terms": [
+            "evidence",
+            "model",
+            "source"
+          ]
+        },
+        {
           "skill_id": "ai-data-governance",
           "score": 2,
           "matched_terms": [
@@ -6548,14 +6561,6 @@
           "matched_terms": [
             "architecture",
             "model"
-          ]
-        },
-        {
-          "skill_id": "ai-retrieval",
-          "score": 2,
-          "matched_terms": [
-            "model",
-            "source"
           ]
         }
       ]
@@ -7787,12 +7792,12 @@
           ]
         },
         {
-          "skill_id": "logistics-tm",
+          "skill_id": "integration-ownership",
           "score": 3,
           "matched_terms": [
-            "delivery",
-            "logistics",
-            "sales"
+            "across",
+            "integration",
+            "logistics"
           ]
         }
       ]
@@ -8131,6 +8136,18 @@
       "reason": ""
     },
     {
+      "source_file": "labs/solution-architecture-bytes/field-installation-orchestration/index.md",
+      "route": "/labs/solution-architecture-bytes/field-installation-orchestration/",
+      "title": "Orchestrating field installations with Salesforce and Camunda",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "integration-ownership",
+        "integration-recovery"
+      ],
+      "reason": ""
+    },
+    {
       "source_file": "labs/solution-architecture-bytes/field-service-billing/index.md",
       "route": "/labs/solution-architecture-bytes/field-service-billing/",
       "title": "From field service dispatch to billing in SAP S/4HANA",
@@ -8166,6 +8183,18 @@
       "reason": "Navigation and study method; individual architecture cases map to career skills."
     },
     {
+      "source_file": "labs/solution-architecture-bytes/integration-cutover/index.md",
+      "route": "/labs/solution-architecture-bytes/integration-cutover/",
+      "title": "Migrating an order integration with one live writer",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "delivery-release",
+        "integration-recovery"
+      ],
+      "reason": ""
+    },
+    {
       "source_file": "labs/solution-architecture-bytes/integration-support/index.md",
       "route": "/labs/solution-architecture-bytes/integration-support/",
       "title": "SAP integration support with a read-only AI assistant",
@@ -8188,6 +8217,18 @@
         "ai-evaluation",
         "integration-ownership",
         "logistics-p2p"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/it-change-review/index.md",
+      "route": "/labs/solution-architecture-bytes/it-change-review/",
+      "title": "Reviewing IT change drafts with ServiceNow and LangGraph",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "ai-agents-mcp",
+        "ai-evaluation"
       ],
       "reason": ""
     },
@@ -8293,6 +8334,18 @@
       "reason": ""
     },
     {
+      "source_file": "labs/solution-architecture-bytes/order-process-mining/index.md",
+      "route": "/labs/solution-architecture-bytes/order-process-mining/",
+      "title": "Finding stalled orders with process mining and SQL",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "ai-business-value",
+        "integration-observability"
+      ],
+      "reason": ""
+    },
+    {
       "source_file": "labs/solution-architecture-bytes/partner-onboarding/index.md",
       "route": "/labs/solution-architecture-bytes/partner-onboarding/",
       "title": "Business partner onboarding with SAP MDG and S/4HANA",
@@ -8340,6 +8393,18 @@
       "skills": [
         "delivery-testing",
         "sales-pricing"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/processor-settlement/index.md",
+      "route": "/labs/solution-architecture-bytes/processor-settlement/",
+      "title": "Reconciling payouts across payment processors and a bank",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "integration-observability",
+        "integration-ownership"
       ],
       "reason": ""
     },
@@ -8455,6 +8520,18 @@
         "integration-patterns",
         "lead-decision",
         "logistics-p2p"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/supplier-risk-evidence/index.md",
+      "route": "/labs/solution-architecture-bytes/supplier-risk-evidence/",
+      "title": "Reviewing supplier risk evidence with an AI agent",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "ai-evaluation",
+        "ai-retrieval"
       ],
       "reason": ""
     },

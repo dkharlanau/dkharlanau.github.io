@@ -6,11 +6,11 @@
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1107,
-    "indexable_pages": 706,
-    "reviewed_retrieval_pages": 492,
+    "markdown_pages": 1113,
+    "indexable_pages": 712,
+    "reviewed_retrieval_pages": 498,
     "routing_pages": 7,
-    "ready_pages": 699,
+    "ready_pages": 705,
     "needs_metadata": 1,
     "needs_depth": 6,
     "deferred_pages": 401
@@ -251,10 +251,10 @@
     {
       "id": "sap-integration",
       "label": "SAP integration and interoperability",
-      "page_count": 277,
-      "indexable_count": 177,
-      "retrieval_count": 159,
-      "ready_count": 173,
+      "page_count": 278,
+      "indexable_count": 178,
+      "retrieval_count": 160,
+      "ready_count": 174,
       "urls": [
         "https://dkharlanau.github.io/blog/build-a-sap-aif-fiori-mass-validation-workbench/",
         "https://dkharlanau.github.io/blog/centralized-or-federated-sap-integration-architecture-how-to-divide/",
@@ -459,6 +459,7 @@
         "https://dkharlanau.github.io/labs/solution-architecture-bytes/field-service-billing/",
         "https://dkharlanau.github.io/labs/solution-architecture-bytes/idoc-reprocessing/",
         "https://dkharlanau.github.io/labs/solution-architecture-bytes/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/integration-cutover/",
         "https://dkharlanau.github.io/labs/solution-architecture-bytes/integration-support/",
         "https://dkharlanau.github.io/labs/solution-architecture-bytes/joule-retail-launch/",
         "https://dkharlanau.github.io/labs/solution-architecture-bytes/joule-time-off/",
@@ -827,10 +828,10 @@
     {
       "id": "ai-agents",
       "label": "AI agents, MCP, and agent workflows",
-      "page_count": 154,
-      "indexable_count": 89,
-      "retrieval_count": 54,
-      "ready_count": 89,
+      "page_count": 155,
+      "indexable_count": 90,
+      "retrieval_count": 55,
+      "ready_count": 90,
       "urls": [
         "https://dkharlanau.github.io/blog/enterprise-ai-deployment-decision-map/",
         "https://dkharlanau.github.io/blog/documentation-should-explain-less-prove-more/",
@@ -964,6 +965,7 @@
         "https://dkharlanau.github.io/labs/business-ai/technologies/",
         "https://dkharlanau.github.io/labs/enterprise-context/business-ai/",
         "https://dkharlanau.github.io/labs/solution-architecture-bytes/desktop-dispatch/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/supplier-risk-evidence/",
         "https://dkharlanau.github.io/learn/",
         "https://dkharlanau.github.io/machine/assessment/",
         "https://dkharlanau.github.io/machine/",
@@ -1872,10 +1874,10 @@
     {
       "id": "pages",
       "label": "Public site pages",
-      "page_count": 112,
-      "indexable_count": 51,
-      "retrieval_count": 36,
-      "ready_count": 50,
+      "page_count": 116,
+      "indexable_count": 55,
+      "retrieval_count": 40,
+      "ready_count": 54,
       "urls": [
         "https://dkharlanau.github.io/atlas/glossary/available-to-promise/",
         "https://dkharlanau.github.io/atlas/glossary/clean-core/",
@@ -1960,10 +1962,14 @@
         "https://dkharlanau.github.io/labs/solution-architecture-bytes/credit-capacity/",
         "https://dkharlanau.github.io/labs/solution-architecture-bytes/cutover-and-history/",
         "https://dkharlanau.github.io/labs/solution-architecture-bytes/electronic-invoicing/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/field-installation-orchestration/",
         "https://dkharlanau.github.io/labs/solution-architecture-bytes/invoice-intake/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/it-change-review/",
         "https://dkharlanau.github.io/labs/solution-architecture-bytes/meeting-actions/",
         "https://dkharlanau.github.io/labs/solution-architecture-bytes/migration-reconciliation/",
         "https://dkharlanau.github.io/labs/solution-architecture-bytes/offline-mobile-operations/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/order-process-mining/",
+        "https://dkharlanau.github.io/labs/solution-architecture-bytes/processor-settlement/",
         "https://dkharlanau.github.io/labs/solution-architecture-bytes/production-execution/",
         "https://dkharlanau.github.io/labs/solution-architecture-bytes/returns-and-repair/",
         "https://dkharlanau.github.io/labs/solution-architecture-bytes/subscription-access/",
@@ -41697,6 +41703,53 @@
       }
     },
     {
+      "source_file": "labs/solution-architecture-bytes/field-installation-orchestration/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/field-installation-orchestration/",
+      "title": "Orchestrating field installations with Salesforce and Camunda",
+      "description": "Use Salesforce and Camunda to connect permits, equipment and installer bookings. Rehearse a withdrawn permit after an appointment is confirmed.",
+      "content_type": "labs",
+      "section": "solution-architecture-bytes",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [
+        "enterprise-architecture",
+        "solution-design",
+        "distributed-systems",
+        "event-driven"
+      ],
+      "related_urls": [
+        "/labs/solution-architecture-bytes/order-process-mining/",
+        "/labs/solution-architecture-bytes/integration-cutover/"
+      ],
+      "permalink": "/labs/solution-architecture-bytes/field-installation-orchestration/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3499,
+        "heading_count": 4,
+        "headings": [
+          "A booking is a promise with conditions",
+          "Where Salesforce ends and the workflow begins",
+          "A crew is due at eight",
+          "Change the process with jobs already waiting"
+        ],
+        "internal_link_count": 0,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
       "source_file": "labs/solution-architecture-bytes/field-service-billing/index.md",
       "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/field-service-billing/",
       "title": "From field service dispatch to billing in SAP S/4HANA",
@@ -41825,7 +41878,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 4007,
+        "body_characters": 4014,
         "heading_count": 3,
         "headings": [
           "What I’m researching next",
@@ -41833,6 +41886,53 @@
           "Take a design into a workshop"
         ],
         "internal_link_count": 25,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/integration-cutover/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/integration-cutover/",
+      "title": "Migrating an order integration with one live writer",
+      "description": "Test an order integration migration with recorded traffic, semantic comparison and one authorised sender. Rehearse a rollback with an order in flight.",
+      "content_type": "labs",
+      "section": "solution-architecture-bytes",
+      "clusters": [
+        "sap-integration"
+      ],
+      "primary_cluster": "sap-integration",
+      "tags": [
+        "enterprise-architecture",
+        "solution-design",
+        "distributed-systems",
+        "event-driven"
+      ],
+      "related_urls": [
+        "/labs/solution-architecture-bytes/processor-settlement/",
+        "/labs/solution-architecture-bytes/field-installation-orchestration/"
+      ],
+      "permalink": "/labs/solution-architecture-bytes/integration-cutover/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3838,
+        "heading_count": 4,
+        "headings": [
+          "Give the order one identity across the switch",
+          "The paths join before the write",
+          "Switch back with O81 still in flight",
+          "The acceptance test is a business count"
+        ],
+        "internal_link_count": 0,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -41925,6 +42025,53 @@
           "Would I pay for extraction?"
         ],
         "internal_link_count": 1,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/it-change-review/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/it-change-review/",
+      "title": "Reviewing IT change drafts with ServiceNow and LangGraph",
+      "description": "Design an AI review for ServiceNow change drafts. Test stale runbooks, a wrong-environment recovery plan and edits made after review.",
+      "content_type": "labs",
+      "section": "solution-architecture-bytes",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [
+        "enterprise-architecture",
+        "solution-design",
+        "ai",
+        "business-ai"
+      ],
+      "related_urls": [
+        "/labs/solution-architecture-bytes/supplier-risk-evidence/",
+        "/labs/solution-architecture-bytes/field-installation-orchestration/"
+      ],
+      "permalink": "/labs/solution-architecture-bytes/it-change-review/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3476,
+        "heading_count": 4,
+        "headings": [
+          "Read the environment from the asset record",
+          "An agent returns a review comment",
+          "Change the draft during the check",
+          "Give the reviewer the hard examples"
+        ],
+        "internal_link_count": 0,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -42103,10 +42250,11 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 17392,
-        "heading_count": 15,
+        "body_characters": 18791,
+        "heading_count": 16,
         "headings": [
           "Where integration and AI merit a pilot",
+          "Six questions for the next workshop",
           "When I would choose Joule, desktop automation or a local tool",
           "Four more questions from the 16 December 2026 review",
           "What can a buyer’s requirement prove?",
@@ -42122,7 +42270,7 @@
           "MD-009 · Reconcile the data without losing historical access",
           "Research discipline"
         ],
-        "internal_link_count": 29,
+        "internal_link_count": 35,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -42339,6 +42487,53 @@
       }
     },
     {
+      "source_file": "labs/solution-architecture-bytes/order-process-mining/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/order-process-mining/",
+      "title": "Finding stalled orders with process mining and SQL",
+      "description": "Reconstruct orders across warehouse and service records, compare with a SQL baseline, and test whether one automated handoff actually saves work.",
+      "content_type": "labs",
+      "section": "solution-architecture-bytes",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [
+        "enterprise-architecture",
+        "solution-design",
+        "distributed-systems",
+        "event-driven"
+      ],
+      "related_urls": [
+        "/labs/solution-architecture-bytes/field-installation-orchestration/",
+        "/labs/solution-architecture-bytes/processor-settlement/"
+      ],
+      "permalink": "/labs/solution-architecture-bytes/order-process-mining/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3606,
+        "heading_count": 4,
+        "headings": [
+          "Choose the unit before computing a delay",
+          "Use source events to test one intervention",
+          "Reconstruct O92 before changing the process",
+          "Measure what changes on the floor"
+        ],
+        "internal_link_count": 0,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
       "source_file": "labs/solution-architecture-bytes/partner-onboarding/index.md",
       "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/partner-onboarding/",
       "title": "Business partner onboarding with SAP MDG and S/4HANA",
@@ -42529,6 +42724,53 @@
           "What I would put on every PC"
         ],
         "internal_link_count": 2,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/processor-settlement/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/processor-settlement/",
+      "title": "Reconciling payouts across payment processors and a bank",
+      "description": "Trace payments, fees and late refunds from two processors to bank deposits. Design reconciliation, an exception queue and checks for repeated imports.",
+      "content_type": "labs",
+      "section": "solution-architecture-bytes",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [
+        "enterprise-architecture",
+        "solution-design",
+        "distributed-systems",
+        "workflow"
+      ],
+      "related_urls": [
+        "/labs/solution-architecture-bytes/integration-cutover/",
+        "/labs/solution-architecture-bytes/order-process-mining/"
+      ],
+      "permalink": "/labs/solution-architecture-bytes/processor-settlement/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3442,
+        "heading_count": 4,
+        "headings": [
+          "Agree which record answers which question",
+          "The bank and providers are independent sources",
+          "Replay the refund at the boundary",
+          "Test the difference that disappears in a total"
+        ],
+        "internal_link_count": 0,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -42804,7 +43046,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8717,
+        "body_characters": 9536,
         "heading_count": 8,
         "headings": [
           "Start with the business journey",
@@ -42816,7 +43058,7 @@
           "Challenge the proposed solution",
           "Explain the recommendation"
         ],
-        "internal_link_count": 28,
+        "internal_link_count": 34,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -42956,6 +43198,53 @@
           "Compare the routes",
           "Design the response loop",
           "Pilot with two supplier types"
+        ],
+        "internal_link_count": 0,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/supplier-risk-evidence/index.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/supplier-risk-evidence/",
+      "title": "Reviewing supplier risk evidence with an AI agent",
+      "description": "Design a supplier risk review that ties each recommendation to the right service, control and source page. Compare it with an assessor’s checklist.",
+      "content_type": "labs",
+      "section": "solution-architecture-bytes",
+      "clusters": [
+        "ai-agents"
+      ],
+      "primary_cluster": "ai-agents",
+      "tags": [
+        "enterprise-architecture",
+        "solution-design",
+        "ai",
+        "business-ai"
+      ],
+      "related_urls": [
+        "/labs/solution-architecture-bytes/it-change-review/",
+        "/labs/solution-architecture-bytes/order-process-mining/"
+      ],
+      "permalink": "/labs/solution-architecture-bytes/supplier-risk-evidence/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3314,
+        "heading_count": 4,
+        "headings": [
+          "Ask what the document actually proves",
+          "From uploaded document to signed assessment",
+          "The exercise that covered the other region",
+          "Score the misses that matter"
         ],
         "internal_link_count": 0,
         "decision": "ready",

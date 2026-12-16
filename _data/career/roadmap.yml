@@ -323,6 +323,8 @@ skills:
     interview_signal: You can stop the common situation where every component is green but nobody owns the failure.
     capabilities: [design, lead]
     sources:
+      - {kind: lab, label: "Settlement across two processors", href: /labs/solution-architecture-bytes/processor-settlement/}
+      - {kind: lab, label: "Field installation orchestration", href: /labs/solution-architecture-bytes/field-installation-orchestration/}
       - {kind: lab, label: "Employee access transfers", href: /labs/solution-architecture-bytes/workforce-access/}
       - {kind: lab, label: "Demand and supply planning", href: /labs/solution-architecture-bytes/supply-planning/}
       - {kind: lab, label: Logistics Capabilities, href: /labs/enterprise-context/logistics-capabilities/}
@@ -347,6 +349,7 @@ skills:
     interview_signal: You measure work reduction, cycle time, decision quality, or risk instead of generated-answer counts.
     capabilities: [know, design, lead]
     sources:
+      - {kind: lab, label: "Process mining for stalled orders", href: /labs/solution-architecture-bytes/order-process-mining/}
       - {kind: lab, label: Business AI, href: /labs/business-ai/}
   - id: ai-retrieval
     track: ai
@@ -356,6 +359,7 @@ skills:
     interview_signal: You can diagnose a wrong answer without blaming the model first.
     capabilities: [know, diagnose, design]
     sources:
+      - {kind: lab, label: "Supplier risk evidence review", href: /labs/solution-architecture-bytes/supplier-risk-evidence/}
       - {kind: lab, label: "Dealer support assistant", href: /labs/solution-architecture-bytes/service-assistant/}
       - {kind: lab, label: Prompt and Context, href: /labs/ai-ready/engineering/prompt-context/}
       - {kind: lab, label: AI Ready, href: /labs/ai-ready/}
@@ -367,6 +371,7 @@ skills:
     interview_signal: You explain what MCP enables and what governance problems it does not solve.
     capabilities: [know, design, lead]
     sources:
+      - {kind: lab, label: "AI review of IT change requests", href: /labs/solution-architecture-bytes/it-change-review/}
       - {kind: lab, label: "Joule for store launches", href: /labs/solution-architecture-bytes/joule-retail-launch/}
       - {kind: lab, label: Agent Architecture, href: /labs/ai-ready/agent-architecture/}
       - {kind: machine, label: Machine Layer, href: /machine/}
@@ -456,6 +461,7 @@ skills:
     interview_signal: You can discuss release risk, dependencies, cutover, rollback, and communication.
     capabilities: [design, lead]
     sources:
+      - {kind: lab, label: "Integration cutover with one writer", href: /labs/solution-architecture-bytes/integration-cutover/}
       - {kind: lab, label: "Cutover and legacy history", href: /labs/solution-architecture-bytes/cutover-and-history/}
       - {kind: assessment, label: Core Boundaries, href: /labs/assessment/core-boundaries/}
   - id: delivery-ams

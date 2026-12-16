@@ -68,6 +68,19 @@ I use a published example to find a question I can test with a different team. B
 
 Each study links to its source. The [research view](/labs/solution-architecture-bytes/#market-signals) separates what the source reported from the question I would take to a workshop.
 
+### Six questions for the next workshop
+
+| Public starting point | Proposed study | Bring to the workshop |
+|---|---|---|
+| Deutsche Bank’s review of third-party evidence | [Supplier evidence review](/labs/solution-architecture-bytes/supplier-risk-evidence/) | A control with a current plan and a disputed exercise report |
+| Cornwall Council’s integration platform renewal | [Integration cutover](/labs/solution-architecture-bytes/integration-cutover/) | An order with an uncertain fulfilment acknowledgement |
+| thermondo’s installation workflows | [Field installation orchestration](/labs/solution-architecture-bytes/field-installation-orchestration/) | A booked visit that lost its permit |
+| Iberdrola’s draft review in ServiceNow | [IT change review](/labs/solution-architecture-bytes/it-change-review/) | A returned change and the runbook revision the reviewer used |
+| Stripe’s ledger and completeness checks | [Settlement across processors](/labs/solution-architecture-bytes/processor-settlement/) | A payout, its bank entry and an adjustment after cutoff |
+| MOL Group’s order processing analysis | [Process mining for stalled orders](/labs/solution-architecture-bytes/order-process-mining/) | An order with two shipments and a reopened case |
+
+The dates in the research view refer to publication where available. The two customer stories marked “reviewed” use the date I consulted them.
+
 ## When I would choose Joule, desktop automation or a local tool
 {: #joule-and-desktop}
 

@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/solution-architecture-bytes/supplier-risk-evidence/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/supplier-risk-evidence/",
+  "title": "Reviewing supplier risk evidence with an AI agent",
+  "description": "Design a supplier risk review that ties each recommendation to the right service, control and source page. Compare it with an assessor’s checklist.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-16",
+    "last_modified_at": "2026-12-16",
+    "evidence_review_mode": "Agent review of public sources and the proposed design. The scenario and pilot size are illustrative. The failure examples and acceptance criteria are proposed for a future pilot.",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-16",
+    "last_reviewed_at": "2026-12-16",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-16"
+  },
+  "search": {
+    "intent": "Reviewing supplier risk evidence with an AI agent architecture, alternatives, failure tests and pilot size",
+    "canonical": "https://dkharlanau.github.io/labs/solution-architecture-bytes/supplier-risk-evidence/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "ai-architecture",
+    "id": "https://dkharlanau.github.io/entities/#ai-architecture",
+    "name": "Practical AI Architecture",
+    "type": "Thing",
+    "description": "RAG, tools, MCP, agents, evals, security and deployment patterns for practical AI systems.",
+    "same_as": []
+  },
+  "mentions": [
+    "business-ai"
+  ],
+  "tags": [
+    "ai",
+    "business-ai",
+    "enterprise-architecture",
+    "solution-design"
+  ],
+  "relationships": [
+    {
+      "type": "parent_context",
+      "title": "Solution Architecture Bytes — enterprise solution studies",
+      "url": "/labs/solution-architecture-bytes/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Reviewing IT change drafts with ServiceNow and LangGraph",
+      "url": "/labs/solution-architecture-bytes/it-change-review/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Finding stalled orders with process mining and SQL",
+      "url": "/labs/solution-architecture-bytes/order-process-mining/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Deutsche Bank · Third-party risk management",
+      "url": "https://www.db.com/news/detail/20260513-putting-agentic-ai-to-work-in-third-party-risk-management?language_id=1"
+    },
+    {
+      "title": "Microsoft · Document Intelligence Read model",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/read?view=doc-intel-4.0.0"
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

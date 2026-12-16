@@ -63,7 +63,7 @@ semantic_links:
 
 # Solution Architecture Bytes
 
-Can a late event restore a cancelled subscription? Should a laptop assign tasks from a meeting? I trace one decision through the systems involved and design a test that could change my mind.
+Who can confirm an order after a cutover? Can an agent tell what a supplier actually tested? I trace one decision through the systems involved and design a test that could change my mind.
 {: .journal-lead}
 
 <nav class="solution-jumps" aria-label="Architecture resources"><a href="/labs/solution-architecture-bytes/solution-navigator/">Workshop guide</a><a href="#research">Next questions</a><a href="#technical-studies">Deep dives</a></nav>
@@ -71,7 +71,7 @@ Can a late event restore a cancelled subscription? Should a laptop assign tasks 
 </div>
 <aside class="library-intro__start" aria-label="Recommended first study">
   <span>Start here</span>
-  <a href="/labs/solution-architecture-bytes/catalogue-stream/" data-open-same-tab="true">The seller withdrew the listing. Why can I still buy it?<span>Follow the Kafka event <span aria-hidden="true">→</span></span></a>
+  <a href="/labs/solution-architecture-bytes/integration-cutover/" data-open-same-tab="true">Two routes say the order succeeded. How many shipments did we create?<span>Rehearse the switch <span aria-hidden="true">→</span></span></a>
 </aside>
 </div>
 

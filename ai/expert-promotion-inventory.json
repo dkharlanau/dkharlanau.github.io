@@ -4,7 +4,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
     "enabled": 307,
-    "excluded": 185,
+    "excluded": 191,
     "deferred": 575
   },
   "entries": [
@@ -9513,6 +9513,18 @@
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },
     {
+      "source_file": "labs/solution-architecture-bytes/field-installation-orchestration/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/field-installation-orchestration/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Orchestrating field installations with Salesforce and Camunda",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
       "source_file": "labs/solution-architecture-bytes/field-service-billing/index.md",
       "content_type": "labs",
       "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/field-service-billing/",
@@ -9532,6 +9544,18 @@
       "verified": true,
       "status": "reviewed",
       "title": "SAP IDoc status 51 after a resend. Is it safe to reprocess?",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/integration-cutover/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/integration-cutover/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Migrating an order integration with one live writer",
       "expert_domain": "sap-integration",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
@@ -9557,6 +9581,18 @@
       "status": "reviewed",
       "title": "Supplier invoice intake and matching in SAP S/4HANA",
       "expert_domain": "sap-master-data",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/it-change-review/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/it-change-review/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Reviewing IT change drafts with ServiceNow and LangGraph",
+      "expert_domain": "sap-integration",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },
@@ -9657,6 +9693,18 @@
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },
     {
+      "source_file": "labs/solution-architecture-bytes/order-process-mining/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/order-process-mining/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Finding stalled orders with process mining and SQL",
+      "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
       "source_file": "labs/solution-architecture-bytes/partner-onboarding/index.md",
       "content_type": "labs",
       "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/partner-onboarding/",
@@ -9701,6 +9749,18 @@
       "status": "reviewed",
       "title": "Check a sales price file on a PC before it reaches SAP",
       "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/processor-settlement/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/processor-settlement/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Reconciling payouts across payment processors and a bank",
+      "expert_domain": "sap-architecture",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },
@@ -9809,6 +9869,18 @@
       "status": "reviewed",
       "title": "Supplier collaboration across a procurement network",
       "expert_domain": "sap-integration",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/solution-architecture-bytes/supplier-risk-evidence/index.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/supplier-risk-evidence/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Reviewing supplier risk evidence with an AI agent",
+      "expert_domain": "sap-master-data",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },

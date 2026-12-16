@@ -3,6 +3,48 @@ updated_at: "2026-08-19"
 policy: "Explicit relations are curated business/architecture links. Generated similarity links are only fallback navigation."
 
 routes:
+  /labs/solution-architecture-bytes/order-process-mining/:
+    - type: parent_context
+      to: /labs/solution-architecture-bytes/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/field-installation-orchestration/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/processor-settlement/
+  /labs/solution-architecture-bytes/processor-settlement/:
+    - type: parent_context
+      to: /labs/solution-architecture-bytes/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/integration-cutover/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/order-process-mining/
+  /labs/solution-architecture-bytes/it-change-review/:
+    - type: parent_context
+      to: /labs/solution-architecture-bytes/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/supplier-risk-evidence/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/field-installation-orchestration/
+  /labs/solution-architecture-bytes/field-installation-orchestration/:
+    - type: parent_context
+      to: /labs/solution-architecture-bytes/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/order-process-mining/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/integration-cutover/
+  /labs/solution-architecture-bytes/integration-cutover/:
+    - type: parent_context
+      to: /labs/solution-architecture-bytes/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/processor-settlement/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/field-installation-orchestration/
+  /labs/solution-architecture-bytes/supplier-risk-evidence/:
+    - type: parent_context
+      to: /labs/solution-architecture-bytes/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/it-change-review/
+    - type: related_topic
+      to: /labs/solution-architecture-bytes/order-process-mining/
   /labs/solution-architecture-bytes/visual-inspection/:
     - type: parent_context
       to: /labs/solution-architecture-bytes/

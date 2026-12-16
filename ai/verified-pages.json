@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 492,
+  "count": 498,
   "collections": [
     "_blog",
     "_glossary",
@@ -11271,6 +11271,24 @@
       ]
     },
     {
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/field-installation-orchestration/",
+      "title": "Orchestrating field installations with Salesforce and Camunda",
+      "description": "Use Salesforce and Camunda to connect permits, equipment and installer bookings. Rehearse a withdrawn permit after an appointment is confirmed.",
+      "type": "labs",
+      "section": "solution-architecture-bytes",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "enterprise-architecture",
+        "solution-design",
+        "distributed-systems",
+        "event-driven"
+      ]
+    },
+    {
       "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/field-service-billing/",
       "title": "From field service dispatch to billing in SAP S/4HANA",
       "description": "Trace two field visits through SAP Field Service Management, Cloud Integration and S/4HANA. Scope a pilot for actual work, corrections and billing.",
@@ -11307,6 +11325,24 @@
       ]
     },
     {
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/integration-cutover/",
+      "title": "Migrating an order integration with one live writer",
+      "description": "Test an order integration migration with recorded traffic, semantic comparison and one authorised sender. Rehearse a rollback with an order in flight.",
+      "type": "labs",
+      "section": "solution-architecture-bytes",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "enterprise-architecture",
+        "solution-design",
+        "distributed-systems",
+        "event-driven"
+      ]
+    },
+    {
       "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/integration-support/",
       "title": "SAP integration support with a read-only AI assistant",
       "description": "Connect SAP Cloud ALM events to a service desk. Scope a rules-first pilot and test a restricted AI assistant against approved recovery procedures.",
@@ -11338,6 +11374,24 @@
         "enterprise-architecture",
         "sap-s4hana",
         "solution-design"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/it-change-review/",
+      "title": "Reviewing IT change drafts with ServiceNow and LangGraph",
+      "description": "Design an AI review for ServiceNow change drafts. Test stale runbooks, a wrong-environment recovery plan and edits made after review.",
+      "type": "labs",
+      "section": "solution-architecture-bytes",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "enterprise-architecture",
+        "solution-design",
+        "ai",
+        "business-ai"
       ]
     },
     {
@@ -11491,6 +11545,24 @@
       ]
     },
     {
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/order-process-mining/",
+      "title": "Finding stalled orders with process mining and SQL",
+      "description": "Reconstruct orders across warehouse and service records, compare with a SQL baseline, and test whether one automated handoff actually saves work.",
+      "type": "labs",
+      "section": "solution-architecture-bytes",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "enterprise-architecture",
+        "solution-design",
+        "distributed-systems",
+        "event-driven"
+      ]
+    },
+    {
       "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/partner-onboarding/",
       "title": "Business partner onboarding with SAP MDG and S/4HANA",
       "description": "Decide when to create or extend a business partner across company codes. Design an SAP MDG approval, distribution and duplicate-review pilot.",
@@ -11560,6 +11632,24 @@
         "sap-s4hana",
         "solution-design",
         "integration"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/processor-settlement/",
+      "title": "Reconciling payouts across payment processors and a bank",
+      "description": "Trace payments, fees and late refunds from two processors to bank deposits. Design reconciliation, an exception queue and checks for repeated imports.",
+      "type": "labs",
+      "section": "solution-architecture-bytes",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "enterprise-architecture",
+        "solution-design",
+        "distributed-systems",
+        "workflow"
       ]
     },
     {
@@ -11722,6 +11812,24 @@
         "enterprise-architecture",
         "sap-s4hana",
         "solution-design"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/supplier-risk-evidence/",
+      "title": "Reviewing supplier risk evidence with an AI agent",
+      "description": "Design a supplier risk review that ties each recommendation to the right service, control and source page. Compare it with an assessor’s checklist.",
+      "type": "labs",
+      "section": "solution-architecture-bytes",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-16",
+      "last_modified_at": "2026-12-16",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "enterprise-architecture",
+        "solution-design",
+        "ai",
+        "business-ai"
       ]
     },
     {
