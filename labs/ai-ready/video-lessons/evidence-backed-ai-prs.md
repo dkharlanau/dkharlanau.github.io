@@ -59,6 +59,8 @@ When you review the next change, look at the claim that would change your decisi
 
 **After listening**
 
+A pull request can show that a change passed the cases the team agreed to run. It cannot tell you what to do when a new failure shows up in a pilot. In the [Module 4 workshop](/labs/ai-ready/engineering/give-the-pilot-a-stop-rule/) you can write and rehearse that decision before rollout.
+
 **Source:** Stephen Chin and Cassandra Chin, *“Your PR Says the Tests Passed. Prove It.”*, AI Engineer, 10 November 2026 (23 min). [Original talk and presentation](https://ai.engineer/talks/gbeuC0ud1p4-your-pr-says-tests-passed-prove-it).
 
 ## The difference between explanation and evidence

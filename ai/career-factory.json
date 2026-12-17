@@ -7,11 +7,11 @@
   "summary": {
     "skills": 43,
     "tracks": 6,
-    "lab_pages": 404,
+    "lab_pages": 406,
     "mapped": 213,
     "excluded": 4,
-    "needs_decision": 187,
-    "decision_coverage_percent": 53.7
+    "needs_decision": 189,
+    "decision_coverage_percent": 53.4
   },
   "track_stats": {
     "sales": {
@@ -247,6 +247,44 @@
       ]
     },
     {
+      "source_file": "labs/ai-ready/engineering/give-the-pilot-a-stop-rule.md",
+      "route": "/labs/ai-ready/engineering/give-the-pilot-a-stop-rule/",
+      "title": "Give the Pilot a Stop Rule",
+      "state": "needs_decision",
+      "career_impact": "undeclared",
+      "skills": [],
+      "reason": "",
+      "suggested_skills": [
+        {
+          "skill_id": "ai-evaluation",
+          "score": 4,
+          "matched_terms": [
+            "ai-evaluation",
+            "architecture",
+            "before",
+            "reliability"
+          ]
+        },
+        {
+          "skill_id": "ai-readiness",
+          "score": 3,
+          "matched_terms": [
+            "before",
+            "cases",
+            "reliability"
+          ]
+        },
+        {
+          "skill_id": "agent-skill-evaluation",
+          "score": 2,
+          "matched_terms": [
+            "compare",
+            "engineering"
+          ]
+        }
+      ]
+    },
+    {
       "source_file": "labs/ai-ready/engineering/index.md",
       "route": "/labs/ai-ready/engineering/",
       "title": "AI Ready — Engineering Handbook",
@@ -459,6 +497,48 @@
         "delivery-testing"
       ],
       "reason": ""
+    },
+    {
+      "source_file": "labs/ai-ready/engineering/when-the-record-is-not-enough.md",
+      "route": "/labs/ai-ready/engineering/when-the-record-is-not-enough/",
+      "title": "When the Record Is Not Enough",
+      "state": "needs_decision",
+      "career_impact": "undeclared",
+      "skills": [],
+      "reason": "",
+      "suggested_skills": [
+        {
+          "skill_id": "delivery-testing",
+          "score": 5,
+          "matched_terms": [
+            "enough",
+            "evidence",
+            "not",
+            "test",
+            "when"
+          ]
+        },
+        {
+          "skill_id": "ai-evaluation",
+          "score": 4,
+          "matched_terms": [
+            "ai-evaluation",
+            "architecture",
+            "test",
+            "what"
+          ]
+        },
+        {
+          "skill_id": "integration-observability",
+          "score": 4,
+          "matched_terms": [
+            "enough",
+            "evidence",
+            "not",
+            "when"
+          ]
+        }
+      ]
     },
     {
       "source_file": "labs/ai-ready/engineering-course/COURSE_PROGRESS.md",

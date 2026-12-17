@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "AI Engineering: Design, Test and Operate AI Agents"
-description: "A written course for architects, consultants and developers: design, evaluate and operate AI agents in 22 lessons, with a Python lab and SAP capstone."
+description: "A written course for architects, consultants and developers: design, evaluate and operate AI agents in 22 core lessons, two applied workshops and a SAP capstone."
 permalink: /labs/ai-ready/video-lessons/
 study_course: videos
 status: reviewed
@@ -46,11 +46,11 @@ semantic_links:
 
 # AI Engineering: Design, Test and Operate AI Agents
 
-**4 modules · 22 written lessons · Python lab · Capstone**
+**4 modules · 22 core lessons · 2 applied workshops · Python lab · Capstone**
 
 When a warehouse has ten filters on the shelf, it can sound obvious that someone can pack an order for ten. The answer changes when you find out the stock is set aside for another customer. An AI assistant can read a perfectly accurate number and still give the wrong advice, because the number answers a different question. That's where I like to start an engineering discussion: what do we need to know before we can act?
 
-I wrote this course for architects, consultants, analysts and developers who make those decisions in real systems. The lessons use SAP and other enterprise cases, but you don't need a company account or access to SAP. Each lesson opens with a complete spoken explanation that you can read aloud. Stop at **After listening** if you're recording; the diagrams, commands, exercises and sources are there when you want to work through the details. Basic Python helps with the optional lab.
+The course is for architects, consultants, analysts and developers who want to turn those questions into designs they can test. Start with a lesson and listen for the rule it teaches. Then use **After listening** to work through the design or try a case yourself. The Python lab and two module workshops work without a company account, an AI key or access to SAP.
 
 [Start Module 1 · Lesson 01](/labs/ai-ready/video-lessons/agent-harness-rebuild/)
 
@@ -94,6 +94,11 @@ I update the course as the field changes. I select recent engineering talks, doc
     {% endfor %}
   </ol>
   <p id="{{ module.anchor }}-checkpoint"><strong>Checkpoint:</strong> {{ module.checkpoint | escape }}</p>
+  {% if module.id == 2 %}
+  <p><strong>Workshop:</strong> <a href="/labs/ai-ready/engineering/when-the-record-is-not-enough/">When the Record Is Not Enough</a>. Write the rule for when a record can support an answer, then replay a good record and two misleading ones.</p>
+  {% elsif module.id == 4 %}
+  <p><strong>Workshop:</strong> <a href="/labs/ai-ready/engineering/give-the-pilot-a-stop-rule/">Give the Pilot a Stop Rule</a>. Rehearse a failed comparison and decide who turns the assistant off.</p>
+  {% endif %}
   {% if forloop.last %}
   <p><a href="#capstone-a-defensible-sap-solution-architect-answer">Continue to the capstone →</a></p>
   {% else %}
@@ -113,6 +118,42 @@ Keep [the packing check from Lesson 1](/labs/ai-ready/video-lessons/agent-harnes
 4. **Plan the handoff.** When the lookup is unavailable, decide who investigates, what reference to pass on and what would justify another attempt. [Lesson 2](/labs/ai-ready/video-lessons/safe-multi-agent-handoffs/) adds a harder case: the service may have finished a write even though the caller timed out.
 
 At the end, you should be able to explain where a workflow is enough, where a model might help, and which decision stays out of the model's hands. For a longer executable exercise, continue to the [AI Engineering lab course](/labs/ai-ready/engineering-course/).
+
+## Practical lab: replay a packing decision
+
+Before you add another model, check whether the application can distinguish an order that needs to wait from an order it can't verify. This local exercise gives you a saved request and two kinds of evidence: the order and its reservation. You decide what should happen before running the program.
+
+1. Put [the runner](/assets/examples/ai-packing-replay/packing_replay.py), [the practice records](/assets/examples/ai-packing-replay/packing-cases.json) and [the answer key](/assets/examples/ai-packing-replay/expected-outcomes.json) in the same folder. You only need Python 3.
+2. Before looking at the key, predict the result when the reservation is missing because a read timed out. Then predict what should happen when an assistant asks to check an order different from the one the user confirmed.
+3. Run the cases and read the trace. Every result tells you which checks ran. If a request is blocked, there should be no order or reservation lookup recorded.
+
+~~~bash
+python3 packing_replay.py --case stale
+python3 packing_replay.py --case wrong-order
+python3 packing_replay.py --verify
+~~~
+
+The practice rule accepts a reservation up to fifteen minutes old. That's a classroom threshold, not a recommendation for a warehouse. Both a denied read and a timeout prevent a ready decision, but they call for different follow-up. A shortage is different again: we found a current reservation and know it doesn't cover the order.
+
+Try changing the displayed age from sixteen minutes to fifteen. Then try making the reservation refer to a different order while leaving its quantity unchanged. Which change can legitimately make the order ready? The answer key records decisions and allowed checks independently of the runner.
+
+This lab replays saved records. No model runs, no SAP or warehouse service is contacted, and the program cannot release an order. Use the trace to compare a fixed workflow with any later agent interface against the same cases.
+
+### Theory into practice: defend the decision
+
+An answer, the evidence it used and the decision to release the system are three different things. An answer can say an order is ready. The trace can show that a particular reservation was read. The process owner still decides whether that type of evidence is sufficient to use the check in a real warehouse.
+
+For example, if the saved reservation is sixteen minutes old under a fifteen-minute practice rule, the check must stop. An answer that still says **ready** is wrong even if it cites the right reservation reference. A supported answer needs the right record *and* the right decision rule for the time and order in question.
+
+Download the [review receipt script](/assets/examples/ai-packing-replay/review_receipt.py) into the same folder and run:
+
+~~~bash
+python3 review_receipt.py > review-receipt.json
+~~~
+
+Find the stale and denied cases in the output. For each, say which fact is known, which check could not justify a ready answer, and who should decide what to do next. Compare it with a confirmed shortage, which is a verified reason to hold rather than an unknown result.
+
+The receipt records the observed steps separately from the answer key, and fingerprints the cases, key and decision code. If any expected check disagrees with the observed run, the script exits with a hold. A passing receipt only describes these local cases; it does not authorize a real order release. To take the idea further, name the production evidence you would need and one failure that would make you stop the pilot.
 
 ## Two guides to keep nearby
 

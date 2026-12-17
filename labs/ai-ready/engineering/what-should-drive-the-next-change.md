@@ -29,6 +29,12 @@ structured_data:
 primary_topic: "ai-architecture"
 ai_sidecar: "/ai/pages/labs--ai-ready--engineering--what-should-drive-the-next-change.json"
 semantic_links:
+  - type: "same_domain"
+    title: "Give the Pilot a Stop Rule"
+    url: "/labs/ai-ready/engineering/give-the-pilot-a-stop-rule/"
+  - type: "same_domain"
+    title: "When the Record Is Not Enough"
+    url: "/labs/ai-ready/engineering/when-the-record-is-not-enough/"
   - type: "parent_context"
     title: "AI engineering and architecture"
     url: "/labs/ai-ready/"
@@ -41,12 +47,6 @@ semantic_links:
   - type: "same_domain"
     title: "AI Engineering 01–03 · What can the assistant prove?"
     url: "/labs/ai-ready/engineering-course/foundations/"
-  - type: "same_domain"
-    title: "AI Engineering 10–12 · Would you approve the pilot?"
-    url: "/labs/ai-ready/engineering-course/production/"
-  - type: "same_domain"
-    title: "AI Engineering 07–09 · The scanner lost its reply. What now?"
-    url: "/labs/ai-ready/engineering-course/reliable-systems/"
 # ai-discovery-managed:end
 ---
 # What Should Drive the Next Change?

@@ -4,7 +4,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
     "enabled": 307,
-    "excluded": 193,
+    "excluded": 195,
     "deferred": 575
   },
   "entries": [
@@ -7149,6 +7149,18 @@
       "reason": "Not promoted until human verification and indexability requirements are met."
     },
     {
+      "source_file": "labs/ai-ready/engineering/give-the-pilot-a-stop-rule.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering/give-the-pilot-a-stop-rule/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Give the Pilot a Stop Rule",
+      "expert_domain": "sap-architecture",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
       "source_file": "labs/ai-ready/engineering/memory-state.md",
       "content_type": "labs",
       "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering/memory-state/",
@@ -7217,6 +7229,18 @@
       "status": "reviewed",
       "title": "What Should Drive the Next Change?",
       "expert_domain": "sap-architecture",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/ai-ready/engineering/when-the-record-is-not-enough.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering/when-the-record-is-not-enough/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "When the Record Is Not Enough",
+      "expert_domain": "sap-integration",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },

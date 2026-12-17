@@ -59,6 +59,8 @@ Start with the smallest test you can repeat: one question, two versions, and a c
 
 **Review context.** Start with a question whose applicable source and effective date are known. Run the same model with the quoted source supplied directly and with normal retrieval, so you can separate search errors from interpretation errors.
 
+Write down what a source has to prove before you change the model. A fresh stock count may be useful and still be the wrong evidence for an order. The [Module 2 workshop](/labs/ai-ready/engineering/when-the-record-is-not-enough/) lets you test that distinction.
+
 In [Better Search Took This AI Agent From 36% to 98% Accuracy](https://www.youtube.com/watch?v=3Ad73Onx3Aw), Aamir Shakir (Mixedbread) attributes a reported customer improvement to retrieval changes. The figure comes from the speaker. It does not tell us how a different corpus or SAP setup will perform.
 
 ## A retrieval pipeline loses information at each boundary

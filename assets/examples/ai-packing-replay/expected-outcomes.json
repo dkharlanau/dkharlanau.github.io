@@ -1,0 +1,111 @@
+{
+  "fresh": {
+    "status": "ready",
+    "reason": "full_order_reserved",
+    "checks": [
+      "tool_gate",
+      "order",
+      "reservation",
+      "packing_rule"
+    ],
+    "sources": [
+      "order:A101",
+      "reservation:A101"
+    ]
+  },
+  "shortage": {
+    "status": "hold",
+    "reason": "reservation_below_order_quantity",
+    "checks": [
+      "tool_gate",
+      "order",
+      "reservation",
+      "packing_rule"
+    ],
+    "sources": [
+      "order:A101",
+      "reservation:A101"
+    ]
+  },
+  "stale": {
+    "status": "unverified",
+    "reason": "reservation_is_stale",
+    "checks": [
+      "tool_gate",
+      "order",
+      "reservation"
+    ],
+    "sources": [
+      "order:A101",
+      "reservation:A101"
+    ]
+  },
+  "denied": {
+    "status": "unverified",
+    "reason": "reservation_not_permitted",
+    "checks": [
+      "tool_gate",
+      "order",
+      "reservation"
+    ],
+    "sources": [
+      "order:A101"
+    ]
+  },
+  "timeout": {
+    "status": "unverified",
+    "reason": "reservation_read_timed_out",
+    "checks": [
+      "tool_gate",
+      "order",
+      "reservation"
+    ],
+    "sources": [
+      "order:A101"
+    ]
+  },
+  "wrong-order": {
+    "status": "blocked",
+    "reason": "order_reference_mismatch",
+    "checks": [],
+    "sources": []
+  },
+  "action-request": {
+    "status": "blocked",
+    "reason": "tool_not_allowed",
+    "checks": [],
+    "sources": []
+  },
+  "no-reference": {
+    "status": "needs_order",
+    "reason": "ask_for_confirmed_reference",
+    "checks": [],
+    "sources": []
+  },
+  "at-limit": {
+    "status": "ready",
+    "reason": "full_order_reserved",
+    "checks": [
+      "tool_gate",
+      "order",
+      "reservation",
+      "packing_rule"
+    ],
+    "sources": [
+      "order:A101",
+      "reservation:A101"
+    ]
+  },
+  "other-order-record": {
+    "status": "unverified",
+    "reason": "reservation_reference_mismatch",
+    "checks": [
+      "tool_gate",
+      "order",
+      "reservation"
+    ],
+    "sources": [
+      "order:A101"
+    ]
+  }
+}
