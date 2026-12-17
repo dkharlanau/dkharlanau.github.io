@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/ai-ready/engineering/observability/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/ai-ready/engineering/observability/",
+  "title": "Follow One Request Before You Change the Model",
+  "description": "A practical guide to tracing model calls, retrieval, tools, agent steps, latency, cost, versions, failures, and privacy-safe operational telemetry.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-17",
+    "last_modified_at": "2026-12-17",
+    "evidence_review_mode": "selective_or_heuristic",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-17",
+    "last_reviewed_at": "2026-12-17",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-17"
+  },
+  "search": {
+    "intent": "diagnose an AI workflow timeout or retrieval miss with request tracing",
+    "canonical": "https://dkharlanau.github.io/labs/ai-ready/engineering/observability/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "ai-architecture",
+    "id": "https://dkharlanau.github.io/entities/#ai-architecture",
+    "name": "Practical AI Architecture",
+    "type": "Thing",
+    "description": "RAG, tools, MCP, agents, evals, security and deployment patterns for practical AI systems.",
+    "same_as": []
+  },
+  "mentions": [],
+  "tags": [
+    "ai",
+    "cost",
+    "latency",
+    "logs",
+    "metrics",
+    "observability",
+    "tracing"
+  ],
+  "relationships": [
+    {
+      "type": "same_domain",
+      "title": "Not Every Agent Decision Needs a Language Model",
+      "url": "/labs/ai-ready/video-lessons/decision-models-before-llms/"
+    },
+    {
+      "type": "same_domain",
+      "title": "Your Self-Hosted LLM Must Learn to Say No",
+      "url": "/labs/ai-ready/video-lessons/llm-admission-control/"
+    },
+    {
+      "type": "parent_context",
+      "title": "AI engineering and architecture",
+      "url": "/labs/ai-ready/"
+    },
+    {
+      "type": "same_domain",
+      "title": "AI Ready — Evals and Reliability",
+      "url": "/labs/ai-ready/evals-reliability/"
+    },
+    {
+      "type": "same_domain",
+      "title": "AI Ready — Agent Architecture",
+      "url": "/labs/ai-ready/agent-architecture/"
+    },
+    {
+      "type": "same_domain",
+      "title": "AI Engineering for Consultants and Systems Analysts",
+      "url": "/labs/ai-ready/engineering-course/"
+    }
+  ],
+  "sources": [],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

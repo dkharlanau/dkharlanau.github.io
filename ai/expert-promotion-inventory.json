@@ -4,8 +4,8 @@
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
     "enabled": 307,
-    "excluded": 198,
-    "deferred": 574
+    "excluded": 199,
+    "deferred": 573
   },
   "entries": [
     {
@@ -7188,13 +7188,13 @@
       "source_file": "labs/ai-ready/engineering/observability.md",
       "content_type": "labs",
       "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering/observability/",
-      "indexable": false,
-      "verified": false,
-      "status": "draft",
-      "title": "AI Ready — Observability",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Follow One Request Before You Change the Model",
+      "expert_domain": "sap-ams",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },
     {
       "source_file": "labs/ai-ready/engineering/one-deadline-for-the-whole-request.md",

@@ -246,6 +246,7 @@
     "/labs/ai-ready/engineering-course/production/": true,
     "/labs/ai-ready/engineering-course/reliable-systems/": true,
     "/labs/ai-ready/engineering/give-the-pilot-a-stop-rule/": true,
+    "/labs/ai-ready/engineering/observability/": true,
     "/labs/ai-ready/engineering/one-deadline-for-the-whole-request/": true,
     "/labs/ai-ready/engineering/prompt-context/": true,
     "/labs/ai-ready/engineering/structured-output/": true,
