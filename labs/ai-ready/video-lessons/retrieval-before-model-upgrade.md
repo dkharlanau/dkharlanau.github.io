@@ -57,6 +57,8 @@ Start with the smallest test you can repeat: one question, two versions, and a c
 
 **After listening**
 
+**Review context.** Start with a question whose applicable source and effective date are known. Run the same model with the quoted source supplied directly and with normal retrieval, so you can separate search errors from interpretation errors.
+
 In [Better Search Took This AI Agent From 36% to 98% Accuracy](https://www.youtube.com/watch?v=3Ad73Onx3Aw), Aamir Shakir (Mixedbread) attributes a reported customer improvement to retrieval changes. The figure comes from the speaker. It does not tell us how a different corpus or SAP setup will perform.
 
 ## A retrieval pipeline loses information at each boundary

@@ -57,6 +57,8 @@ There is one last check just before applying an approved change. The target shou
 
 **After listening**
 
+**Problem and context.** A blank target cell can look like a request to copy the source value. First confirm the record and organizational context match. If you cannot prove the match, keep the item in review rather than proposing a correction.
+
 In [How Agents Cut Hour-Long Data Checks to 5 Minutes](https://aietalks.com/talks/how-agents-cut-hour-long-data-checks-to-5-minutes), Amol Kapoor and Clifford Ressel (Nori Agentic) describe an AI-assisted review process for financial master data. Their reported time reduction is a case study, not a generic productivity forecast.
 
 ## Distinguish three data operations

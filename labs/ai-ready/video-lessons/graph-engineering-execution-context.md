@@ -57,6 +57,8 @@ I would start with a short rule for each state and test two cases: one with a ma
 
 **After listening**
 
+**Modeling problem.** An edge that locates a source record and an edge that permits a next step answer different questions. Test the missing-evidence case before letting either edge influence execution.
+
 In [Make Your AI Agents Predictable With Graph Engineering](https://ai.engineer/talks/g_NgCLTibiM-make-your-ai-agents-predictable-graph-engineering), Zachary Blumenfeld of Neo4j separates three jobs: running steps, recording what happened and specifying what is allowed. The distinctions below let us reason about those jobs without choosing a graph database first.
 
 ## Do not mix these three graphs
