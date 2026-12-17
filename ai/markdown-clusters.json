@@ -6,11 +6,11 @@
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1121,
-    "indexable_pages": 722,
-    "reviewed_retrieval_pages": 508,
+    "markdown_pages": 1122,
+    "indexable_pages": 723,
+    "reviewed_retrieval_pages": 509,
     "routing_pages": 7,
-    "ready_pages": 715,
+    "ready_pages": 716,
     "needs_metadata": 1,
     "needs_depth": 6,
     "deferred_pages": 399
@@ -1875,10 +1875,10 @@
     {
       "id": "pages",
       "label": "Public site pages",
-      "page_count": 124,
-      "indexable_count": 63,
-      "retrieval_count": 48,
-      "ready_count": 62,
+      "page_count": 125,
+      "indexable_count": 64,
+      "retrieval_count": 49,
+      "ready_count": 63,
       "urls": [
         "https://dkharlanau.github.io/atlas/glossary/available-to-promise/",
         "https://dkharlanau.github.io/atlas/glossary/clean-core/",
@@ -1893,6 +1893,7 @@
         "https://dkharlanau.github.io/labs/ai-ready/build-operate/",
         "https://dkharlanau.github.io/labs/ai-ready/data-rag/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering-course/progress/",
+        "https://dkharlanau.github.io/labs/ai-ready/engineering/a-citation-is-not-the-whole-answer/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/embeddings-vector-search/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/give-the-pilot-a-stop-rule/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/memory-state/",
@@ -31789,6 +31790,47 @@
       }
     },
     {
+      "source_file": "labs/ai-ready/engineering/a-citation-is-not-the-whole-answer.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering/a-citation-is-not-the-whole-answer/",
+      "title": "A Citation Is Not the Whole Answer",
+      "description": "Keep the source link, remove the exception, and test whether an AI evaluator notices that part of an answer lost its support.",
+      "content_type": "labs",
+      "section": "ai-ready",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [
+        "ai",
+        "engineering",
+        "evaluation",
+        "retrieval"
+      ],
+      "related_urls": [],
+      "permalink": "/labs/ai-ready/engineering/a-citation-is-not-the-whole-answer/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3722,
+        "heading_count": 1,
+        "headings": [
+          "After listening: change one fact, not the citation"
+        ],
+        "internal_link_count": 3,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
       "source_file": "labs/ai-ready/engineering/embeddings-vector-search.md",
       "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering/embeddings-vector-search/",
       "title": "AI Ready — Embeddings and Vector Search",
@@ -34226,7 +34268,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 15167,
+        "body_characters": 15303,
         "heading_count": 10,
         "headings": [
           "Module ·",
@@ -34240,7 +34282,7 @@
           "More practice",
           "Editorial and source checks"
         ],
-        "internal_link_count": 31,
+        "internal_link_count": 32,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,

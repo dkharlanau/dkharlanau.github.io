@@ -7,11 +7,11 @@
   "summary": {
     "skills": 43,
     "tracks": 6,
-    "lab_pages": 410,
-    "mapped": 221,
+    "lab_pages": 411,
+    "mapped": 222,
     "excluded": 4,
     "needs_decision": 185,
-    "decision_coverage_percent": 54.9
+    "decision_coverage_percent": 55.0
   },
   "track_stats": {
     "sales": {
@@ -209,6 +209,18 @@
           ]
         }
       ]
+    },
+    {
+      "source_file": "labs/ai-ready/engineering/a-citation-is-not-the-whole-answer.md",
+      "route": "/labs/ai-ready/engineering/a-citation-is-not-the-whole-answer/",
+      "title": "A Citation Is Not the Whole Answer",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "ai-evaluation",
+        "ai-retrieval"
+      ],
+      "reason": ""
     },
     {
       "source_file": "labs/ai-ready/engineering/embeddings-vector-search.md",

@@ -23,6 +23,9 @@ structured_data:
 primary_topic: "ai-architecture"
 ai_sidecar: "/ai/pages/labs--ai-ready--engineering--when-a-better-score-hides-a-worse-decision.json"
 semantic_links:
+  - type: "same_domain"
+    title: "A Citation Is Not the Whole Answer"
+    url: "/labs/ai-ready/engineering/a-citation-is-not-the-whole-answer/"
   - type: "parent_context"
     title: "AI engineering and architecture"
     url: "/labs/ai-ready/"
@@ -38,9 +41,6 @@ semantic_links:
   - type: "same_domain"
     title: "AI Engineering 10–12 · Would you approve the pilot?"
     url: "/labs/ai-ready/engineering-course/production/"
-  - type: "same_domain"
-    title: "AI Engineering 07–09 · The scanner lost its reply. What now?"
-    url: "/labs/ai-ready/engineering-course/reliable-systems/"
 # ai-discovery-managed:end
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/learn/">Learn</a></li><li><a href="/labs/ai-ready/video-lessons/">AI Engineering</a></li><li aria-current="page">Module 3 build lesson</li></ol></nav>
