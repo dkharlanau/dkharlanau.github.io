@@ -44,6 +44,44 @@
   ],
   "components": [
     {
+      "id": "home-programme-collection",
+      "title": "Homepage programme collection",
+      "status": "domain",
+      "scope": "English homepage",
+      "intent": "Choose among four engineering learning routes by their topic and practical outcome.",
+      "selectors": [
+        ".home-programmes",
+        ".home-programmes__list"
+      ],
+      "source_files": [
+        "_includes/sections/home-focus.html",
+        "assets/site-focus.css"
+      ],
+      "content_signals": [
+        "programme navigation",
+        "teaching diagrams"
+      ],
+      "use_when": [
+        "Peers offer genuinely different learning outcomes and each links to a canonical programme."
+      ],
+      "avoid_when": [
+        "Navigation only needs a compact list or the image explains nothing."
+      ],
+      "accessibility": [
+        "Use one labelled section, a semantic list, descriptive links and useful alternative text for each diagram."
+      ],
+      "responsive": [
+        "Keep two columns while the illustrations have room; reflow to one column below 42rem without reducing type size."
+      ],
+      "examples": [
+        {
+          "route": "/",
+          "source_file": "_includes/sections/home-focus.html"
+        }
+      ],
+      "documentation_anchor": "home-programme-collection"
+    },
+    {
       "id": "atlas-provenance",
       "title": "Atlas provenance",
       "status": "domain",

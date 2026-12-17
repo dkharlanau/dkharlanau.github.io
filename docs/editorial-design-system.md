@@ -225,3 +225,8 @@ size rather than squeezing the profile copy into the remaining column.
 Search filters use the candidate `search-filters` component: 44px native buttons,
 wrapped labels, visible keyboard focus, and an `aria-pressed` selection. Result
 descriptions use normal body size. Toolkit copy controls also use 44px targets.
+
+On the English homepage, the programme collection uses explanatory vector
+diagrams rather than decorative hero imagery. Titles and outcomes stay in HTML;
+the collection stacks at narrow widths. Its scope and ownership are registered
+as `home-programme-collection`.

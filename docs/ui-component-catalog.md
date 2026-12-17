@@ -523,3 +523,12 @@ The Markdown brief includes the pilot, criteria, size key and decision exercise.
 
 Reference implementation:
 /labs/solution-architecture-bytes/production-execution/#estimate
+
+## home-programme-collection
+
+Purpose: help visitors choose among the four English homepage programmes. In
+`_includes/sections/home-focus.html`, put one programme in each list item, with a
+small explanatory diagram, a linked title and a short outcome. Keep reference
+links below the collection or in the separate existing home-record link layout.
+Use two columns when there is room and one below 42rem; do not shrink the text.
+This domain component is owned by `assets/site-focus.css`.

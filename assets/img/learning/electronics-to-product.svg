@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 160" width="400" height="160">
+<defs><pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0v12" fill="none" stroke="#e6eaf0" stroke-width="1"/></pattern></defs>
+<rect width="400" height="160" fill="#f7f8fa"/><rect x="12" y="12" width="376" height="120" fill="url(#grid)"/>
+<g fill="none" stroke="#374151" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m49 90 81-34 94 27-82 33zm0 0v13l93 27 82-33V83m-82 33v14M61 48l73-25 93 25-75 30z" /><path d="M61 48v8l91 30 75-30v-8m-75 30v8M135 23v-8m17 71v16" class="dim"/><path d="m82 93 48-20 56 16-48 20zM100 92l27-11 28 8-27 11zM174 59l13 4 13-5" class="accent"/><circle cx="153" cy="82" r="5" class="accent"/><path d="M204 43h64l32 19m-95 24h55l29-14m-104 28h77l44 11" class="dim"/><path d="M290 67h47m-22-20v39m-9-12 9 12 9-12" class="accent"/></g>
+<style>.accent{stroke:#1254f5;stroke-width:2.4}.dim{stroke:#7b8595;stroke-dasharray:4 5}.paper{fill:#f7f8fa}</style>
+<path d="M13 132h374" stroke="#d6dce5"/>
+<g fill="#394456" font-family="system-ui,sans-serif" font-size="14" font-weight="600" text-anchor="middle"><text x="72" y="151">Shell</text><text x="200" y="151">Pivot</text><text x="328" y="151">Service</text></g>
+</svg>
