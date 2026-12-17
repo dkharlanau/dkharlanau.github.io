@@ -7683,8 +7683,8 @@
       "indexable": true,
       "verified": true,
       "status": "reviewed",
-      "title": "Your Subagents Are a Distributed System. Act Like It.",
-      "expert_domain": "sap-integration",
+      "title": "Before You Ask an AI Agent to Try Again",
+      "expert_domain": "ai-sap-operations",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },

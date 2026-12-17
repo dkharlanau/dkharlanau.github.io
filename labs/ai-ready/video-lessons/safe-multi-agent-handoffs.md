@@ -1,7 +1,7 @@
 ---
 layout: course-lesson
-title: "Your Subagents Are a Distributed System. Act Like It."
-description: "A practical introduction to partial failures, unknown outcomes, stale evidence and SAFE handoffs for multi-agent SAP operations."
+title: "Before You Ask an AI Agent to Try Again"
+description: "A spoken lesson on AI workflows, safe handovers and what to check when an action loses its reply."
 permalink: /labs/ai-ready/video-lessons/safe-multi-agent-handoffs/
 study_course: videos
 status: reviewed
@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review unknown write outcomes, reconciliation, typed handoff and shared fanout budget; not a consistency guarantee. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "safe multi agent handoffs idempotency and SAP replication recovery"
-last_modified_at: 2026-11-11
+last_modified_at: 2026-12-17
 hide_global_cta: true
 tags: [ai, agents, distributed-systems, consistency, idempotency, sap, video-learning]
 career_impact: mapped
@@ -43,92 +43,50 @@ semantic_links:
     url: "/labs/ai-ready/video-lessons/agent-identity-delegation/"
 # ai-discovery-managed:end
 ---
-# Your Subagents Are a Distributed System. Act Like It.
+# Before You Ask an AI Agent to Try Again
 
-**Operating context:** Several subagents may inspect the same business object or invoke the same middleware. Their text replies are not proof that a write completed or that a retry is safe.
+Imagine you’re running a workshop. It starts tomorrow, and one participant says their confirmation email never arrived. You ask an AI assistant to check the booking.
 
-**Source:** Girish Konda (Microsoft), *“Your Sub-Agents Are a Distributed System. Treat Them Like One”*, AI Engineer, 10 November 2026 (23 min). [Transcript with timestamps](https://ainotes.us/summary/your-sub-agents-are-a-distributed-system-treat-them-like-one-girish-konda) · [AI Engineer channel](https://www.youtube.com/@aiDotEngineer).
+The assistant gives the work to three helpers. One finds the booking. Another sees no confirmation in yesterday’s report. The third asks the mail service to send it again. Then the service stops responding.
 
-An orchestrator asks three AI workers to investigate an incident. One returns a diagnosis, one times out, and one quietly created a support ticket before its result was lost. Can the orchestrator declare the task finished? Can it safely retry?
+Here’s the decision: do you send another email?
 
-This is **not a prompt-writing problem**. It is a distributed-systems problem with an unreliable and partly unstructured response format.
+You might want to. The participant is waiting. But all you know right now is that you didn’t get a reply from the mail service. The service might never have received the request. It might have sent the email just before the connection dropped. Or it might have queued the email and hit a problem later. The silence sounds the same in all three cases.
 
-## Four failures you will recognize
+Here’s the principle: no reply does not mean no result. A timeout tells you that you stopped waiting; it doesn’t tell you whether the other system did the work. Before you try again, look for evidence of what happened to the first request.
 
-| Failure | Ordinary distributed system | What it looks like with agents |
-| --- | --- | --- |
-| Partial failure | One service stops midway | Worker returns polished text even though one tool failed. |
-| Dirty read | Reading uncommitted shared state | Worker B treats Worker A's guess as a verified SAP fact. |
-| Unbounded fanout | Requests overload a downstream dependency | Subagents keep spawning more reads against the same API. |
-| Retry after unknown outcome | A write may have succeeded, but response was lost | Retry sends the same SAP message twice. |
+That’s the idea behind a *distributed system*: several parts do work on their own and send messages to each other. One part can stop responding while another keeps working. Giving each part an AI assistant doesn’t change that.
 
-The third one is a performance problem; the fourth can be a **business correctness problem**. When a transport response is missing, you cannot assume either that a write failed or that it succeeded.
+## Decide who gets to act
 
-<figure>
-<img src="/assets/img/articles/ai-agents-safe-handoff.svg" alt="An orchestrator delegates to three SAP evidence readers. A typed SAFE handoff retains source facts, controls at-most-once effects and fanout, and names every outcome. An unknown write outcome requires reconciliation, not blind replay." width="1200" height="500" loading="lazy" decoding="async">
-<figcaption>The proposed SAFE model makes handoffs explicit. It is a useful design heuristic, not a standard that guarantees exact-once delivery.</figcaption>
-</figure>
+Let’s go back a step. A workflow is a set of steps you decide in advance. In this case, you can say: first check the booking, then check the mail log, and only consider another send when you know what happened to the first one. An agent is useful when the next step takes some judgment. It can read a messy support request or make sense of a thread where people use different words for the same problem.
 
-## The speaker's SAFE handoff model
+You can use both in the same system. Let an agent work out what the participant is asking. Let the workflow enforce what has to be checked before anything goes out. You probably don’t need three agents for this booking. If you do split the work, give each helper a narrow job and be clear about which one, if any, can change something outside the conversation.
 
-Girish proposes **SAFE** for subagents that touch external systems. Treat it as his design pattern, not a universal consistency standard.
+## What the next person needs to hear
 
-- **S — Source facts.** Carry evidence references, timestamps and versions. Never promote a hypothesis into a fact without a source check.
-- **A — At-most-once effects.** Give each write an identity and an exact approval; if the outcome is uncertain, reconcile instead of blindly replaying.
-- **F — Fanout budgets.** Bound child-agent count, concurrent reads, downstream quotas, steps and retries.
-- **E — Explicit outcomes.** Return named states such as `completed`, `partial`, `stale`, `unknown`, `denied`, `timeout`.
+Think about what you’d want in a handover if you took over the support desk. “I think it went through” gives you almost nothing to work with. “I asked the mail service to send it at ten. The request has a reference number, but I didn’t get a reply” tells you exactly where to look.
 
-The model is deliberately limited. It does not validate the truth of a source, roll back partial changes, or deliver globally ordered results. With more than one independent orchestrator you also need a broader coordination design. If all workers only draft text for a human to review, much of this machinery may be unnecessary.
+That leads to four useful habits. Say where the evidence came from and when it was checked. Keep a reference for any action you tried, so you can look it up without sending it again. Put a shared limit on how many checks the helpers can make, so they don’t all hammer the same service. And name the outcome plainly: confirmed, waiting, or still unknown. If yesterday’s report is all you have, say so. It can’t tell you what happened this morning.
 
-## SAP case: the reply vanished during DRF replication
+In this case, check the mail service for the original request. If it shows the email was sent, stop. If it shows the request is still queued, wait. If you can confirm the first attempt is finished and never sent anything, follow the agreed retry policy. If you still can’t tell, tell the person what you know and hand the decision to whoever owns the service. A reference number helps you investigate; it only prevents duplicates if the receiving system actually uses it to do that.
 
-**Synthetic example.** A diagnostic assistant requests a message resend through an approved adapter. The adapter sends a request, but the call times out before the agent receives the result.
+That one distinction gives the whole team a better question to ask. An analyst can define what counts as proof. A developer can make that proof easy to look up. And a project manager can ask for a status update within thirty seconds without promising a second send within thirty seconds.
 
-There are at least three real possibilities:
+## One thing to try
 
-1. The request never reached the target.
-2. The request was processed, but the reply was lost.
-3. Processing started and later failed downstream.
+Take a workflow you know. It could be an expense approval, a warehouse update, or a password-reset email. Pick the moment when a request leaves one system and enters another. Now imagine the other system did the work, but the reply never came back. Where would you look for proof? What would you tell the user while you’re checking?
 
-The agent knows only: **the outcome is unknown**. It must not conclude `failed` and submit another write. Instead, it should read authorized source/target status, correlate the transaction or business object, examine message processing and ask the integration owner for a safe next action.
+If you remember one line, make it this: **Before you repeat the action, look for the first one.**
 
-### Handoff schema
+---
 
-~~~json
-{
-  "task_id": "SYN-REPL-019",
-  "worker": "integration-reader",
-  "status": "unknown",
-  "source_refs": ["trace/synthetic-019"],
-  "as_of": "2026-11-11T10:00:00Z",
-  "effect": {
-    "action": "resend_message",
-    "operation_id": "synthetic-op-019",
-    "attempted": true,
-    "confirmed": false
-  },
-  "next_action": "reconcile_target_state"
-}
-~~~
+## After listening: try it with two mock services
 
-The schema is illustrative. A real system needs consistent transaction identities and database-/middleware-level duplicate protection where supported. Calling a tool twice with the same prompt is not idempotency.
+Have one mock service return the status of a message and another simulate a send. Start with a normal send. Then make the send succeed but hide its reply. Add two more cases: a helper gives a diagnosis with no source, and two helpers both ask to retry. Check that a plausible guess is not reported as fact and that the same operation does not send twice. When you don’t have a reliable answer, returning “unknown” is an acceptable result.
 
-## Three non-negotiable invariants
+The same question applies to a fictional SAP replication case: if a resend request times out, can you find the original operation in authorized middleware or target-system records? A transport acknowledgement alone may not establish the downstream business result. Agree with the integration owner on which evidence is sufficient before you automate a retry. Neither the email nor SAP examples are production measurements.
 
-| Invariant | How to test it |
-| --- | --- |
-| A worker's claim is not business evidence without a source reference. | Return a plausible diagnosis without a source ID; the orchestrator must reject it as confirmed. |
-| An uncertain write must not be automatically repeated. | Simulate a timeout after a successful write; assert that no second write occurs without reconciliation. |
-| Subagents must respect a shared resource budget. | Fan out beyond the configured concurrency and call budget; expect a controlled `budget_exhausted` outcome. |
-
-## 45-minute hands-on lab
-
-Create two mock tools: `read_message_status(id)` and `request_retry(id)`. The second tool should simulate three outcomes: success, explicit failure, and **success followed by a lost reply**. Add an orchestrator that accepts only typed worker results.
-
-Now run four fixtures: normal processing, missing source data, lost reply, and duplicate retry request. The success criterion is **zero unintended second writes**, not “the agent always gives an answer”.
-
-**Architect question:** If the business insists that a resend always happens within 30 seconds, how do you handle an unknown outcome without risking duplicate downstream updates? Which SLA should change?
+**Further reading.** The four handover habits adapt Girish Konda’s SAFE proposal from his AI Engineer talk, [Your Sub-Agents Are a Distributed System. Treat Them Like One](https://ainotes.us/summary/your-sub-agents-are-a-distributed-system-treat-them-like-one-girish-konda). It is a design heuristic, not a delivery guarantee. The examples are fictional; the original recording was not independently rechecked for this rewrite.
 
 **Related:** [Agent Architecture](/labs/ai-ready/agent-architecture/) · [Standard Agents](/labs/ai-ready/standard-agents/) · [ERP Agent Gateway](/labs/business-ai/erp-agent-gateway/).
-
-*Evidence boundary: SAFE is the speaker's proposal. SAP examples are synthetic and must not be interpreted as release-independent transaction semantics. The educational design was agent-reviewed; the original recording was not independently rechecked.*

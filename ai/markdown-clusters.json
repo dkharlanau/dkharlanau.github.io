@@ -1,7 +1,7 @@
 {
   "schema": "dkharlanau.markdown_clusters",
   "schema_version": "1.0",
-  "generated_at": "2026-12-16T00:00:00Z",
+  "generated_at": "2026-12-17T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/ai/markdown-clusters.json",
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
@@ -34129,8 +34129,8 @@
     {
       "source_file": "labs/ai-ready/video-lessons/safe-multi-agent-handoffs.md",
       "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/safe-multi-agent-handoffs/",
-      "title": "Your Subagents Are a Distributed System. Act Like It.",
-      "description": "A practical introduction to partial failures, unknown outcomes, stale evidence and SAFE handoffs for multi-agent SAP operations.",
+      "title": "Before You Ask an AI Agent to Try Again",
+      "description": "A spoken lesson on AI workflows, safe handovers and what to check when an action loses its reply.",
       "content_type": "labs",
       "section": "ai-ready",
       "clusters": [
@@ -34157,15 +34157,13 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 5967,
-        "heading_count": 6,
+        "body_characters": 5611,
+        "heading_count": 4,
         "headings": [
-          "Four failures you will recognize",
-          "The speaker's SAFE handoff model",
-          "SAP case: the reply vanished during DRF replication",
-          "Handoff schema",
-          "Three non-negotiable invariants",
-          "45-minute hands-on lab"
+          "Decide who gets to act",
+          "What the next person needs to hear",
+          "One thing to try",
+          "After listening: try it with two mock services"
         ],
         "internal_link_count": 3,
         "decision": "ready",
