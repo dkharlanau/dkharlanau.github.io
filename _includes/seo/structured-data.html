@@ -299,6 +299,9 @@ Rules:
   {% endif %}
   {% if page.url == '/cv/' %}
   "hasPart": [{% include seo/professional-evidence.html %}],
+  {% elsif page.url == '/publications/' %}
+  "mainEntity": {"@id": {{ '/publications/#publication-register' | absolute_url | jsonify }}},
+  "hasPart": {% include seo/published-resources.html %},
   {% endif %}
   "primaryImageOfPage": {
     "@type": "ImageObject",

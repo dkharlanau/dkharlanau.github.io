@@ -859,3 +859,62 @@ def test_expertise_graph_matches_cv_examples_and_credentials():
             badges.add(badge["@id"])
     assert covered == set(topics)
     assert badges == {badge["@id"] for badge in person["hasCredential"]}
+
+
+def test_publications_learning_and_code_link_to_the_same_author_and_work():
+    site = _require_site()
+    origin = "https://dkharlanau.github.io"
+    path = Path("publications/index.html")
+    markup = (site / path).read_text(encoding="utf-8")
+    cv = (site / "cv/index.html").read_text(encoding="utf-8")
+    visible = html.unescape(SCRIPT_LD_RE.sub("", markup))
+    blocks = _jsonld_blocks(markup, path)
+    graph = json.loads((site / "ai/entity-graph.jsonld").read_text())["@graph"]
+    identity = json.loads((site / "ai/identity.json").read_text())
+    page = identity["learning_and_software"]
+    register = identity["publications"]
+    assert register in graph and register in blocks
+    assert page in graph and page["mainEntity"]["@id"] == register["@id"]
+    web = next(node for node in blocks if node.get("@id") == page["@id"])
+    assert web["hasPart"] == page["hasPart"]
+    author = identity["entity_id"]
+    assert author == page["author"]["@id"]
+    pub = yaml.safe_load((REPO_ROOT / "_data/publications.yml").read_text())
+    tools = yaml.safe_load((REPO_ROOT / "_data/enterprise_engineering_toolkit.yml").read_text())["tools"]
+    groups = {"courses": pub["courses"], "programs": pub["programs"], "software": tools}
+    manifest = (site / "llms.txt").read_text()
+    works = {item["item"]["@id"]: item["item"] for item in register["itemListElement"]}
+    assert len(works) == len(pub["items"])
+    for work in works.values():
+        assert f'href="{work["url"]}"' in visible
+    assert len(page["hasPart"]) == len(groups)
+    for section in page["hasPart"]:
+        fragment = urlparse(section["@id"]).fragment
+        assert section["@id"] in manifest
+        assert f'id="{fragment}"' in visible
+        for work, record in zip(section["hasPart"], groups[fragment], strict=True):
+            assert work["@id"] not in works
+            works[work["@id"]] = work
+            assert work["name"] == record["name"]
+            assert work["author"]["@id"] == author
+            route = work["url"].removeprefix(origin)
+            assert f'href="{route}"' in visible
+            if fragment == "software":
+                assert work["@id"] == record["source_url"] + "#source"
+                assert work["subjectOf"]["url"] == origin + "/lab/#" + record["id"]
+                assert f'href="/lab/#{record["id"]}"' in visible
+                assert f'id="{record["id"]}"' in (site / "lab/index.html").read_text()
+            else:
+                assert work["about"]["@id"] == origin + "/entities/#" + record["topic"]
+                target = (site / route.strip("/") / "index.html").read_text()
+                robots = ROBOTS_RE.search(target)
+                assert robots and "noindex" not in robots.group(1).lower(), route
+                if "syllabus" in record:
+                    assert work["@id"] == origin + study_courses()[record["syllabus"]]["path"] + "#course"
+    for area in identity["expertise"]["hasPart"]:
+        for reading in area.get("hasPart", []):
+            assert f'id="{urlparse(reading["@id"]).fragment}"' in cv
+            for ref in reading["citation"]:
+                target = works[ref["@id"]]
+                assert all(target[key] == ref[key] for key in ("url", "name", "author"))
+                assert f'href="{ref["url"].removeprefix(origin)}"' in html.unescape(cv)

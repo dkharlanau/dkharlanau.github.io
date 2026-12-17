@@ -11,6 +11,10 @@
 | Commercial services | Not offered through this site |
 | Canonical site | https://dkharlanau.github.io |
 | Canonical profile page | {{ site.data.identity.canonical_url }} |
+| Publications and source links | https://dkharlanau.github.io/publications/#publication-register |
+| Authored courses | https://dkharlanau.github.io/publications/#courses |
+| Practice programs and guides | https://dkharlanau.github.io/publications/#programs |
+| Engineering tools and code | https://dkharlanau.github.io/publications/#software |
 | Expertise by business question | https://dkharlanau.github.io/cv/#expertise |
 | Public digital credentials (Credly) | {{ site.data.identity.profiles.credly }} |
 | Digital credential wallet (Accredible) | {{ site.data.identity.profiles.accredible }} |

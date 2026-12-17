@@ -21,6 +21,8 @@ sitemap: false
   "entity_graph": {{ '/ai/entity-graph.jsonld' | absolute_url | jsonify }},
   "evidence_catalog": {{ '/ai/expert-evidence.json' | absolute_url | jsonify }},
   "credential_records_checked_on": {{ site.data.professional_evidence.checked_on | jsonify }},
+  "publications": {% include seo/publication-register.html %},
+  "learning_and_software": {% include seo/published-works.html %},
   "expertise": {% include seo/professional-evidence.html %},
   "updated_at": {{ site.data.identity.updated_at | jsonify }}
 }
