@@ -1,7 +1,7 @@
 {
   "schema": "dkharlanau.markdown_clusters",
   "schema_version": "1.0",
-  "generated_at": "2026-12-16T00:00:00Z",
+  "generated_at": "2026-12-17T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/ai/markdown-clusters.json",
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
@@ -33131,8 +33131,8 @@
     {
       "source_file": "labs/ai-ready/video-lessons/agent-harness-rebuild.md",
       "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/agent-harness-rebuild/",
-      "title": "Why One Bounded Agent Can Beat Ten Specialists",
-      "description": "Lessons from Arize's production AI agent: why plans, memory, completion gates and regression tests matter more than agent count.",
+      "title": "Before You Add Another AI Agent",
+      "description": "A spoken introduction to choosing a workflow, one bounded AI agent or several specialists, with a clear test for when to add complexity.",
       "content_type": "labs",
       "section": "ai-ready",
       "clusters": [
@@ -33159,14 +33159,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6319,
-        "heading_count": 5,
+        "body_characters": 5256,
+        "heading_count": 3,
         "headings": [
-          "The useful story behind the demo",
-          "Why this matters in SAP",
-          "Build a minimal harness, not a magic prompt",
-          "40-minute exercise: delete an agent",
-          "What I would keep — and challenge"
+          "What would you actually check?",
+          "Where would I put the AI?",
+          "After listening: compare three designs"
         ],
         "internal_link_count": 4,
         "decision": "ready",
@@ -34129,8 +34127,8 @@
     {
       "source_file": "labs/ai-ready/video-lessons/safe-multi-agent-handoffs.md",
       "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/safe-multi-agent-handoffs/",
-      "title": "Your Subagents Are a Distributed System. Act Like It.",
-      "description": "A practical introduction to partial failures, unknown outcomes, stale evidence and SAFE handoffs for multi-agent SAP operations.",
+      "title": "Before You Ask an AI Agent to Try Again",
+      "description": "A spoken lesson on AI workflows, safe handovers and what to check when an action loses its reply.",
       "content_type": "labs",
       "section": "ai-ready",
       "clusters": [
@@ -34157,15 +34155,13 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 5967,
-        "heading_count": 6,
+        "body_characters": 6205,
+        "heading_count": 4,
         "headings": [
-          "Four failures you will recognize",
-          "The speaker's SAFE handoff model",
-          "SAP case: the reply vanished during DRF replication",
-          "Handoff schema",
-          "Three non-negotiable invariants",
-          "45-minute hands-on lab"
+          "Decide who gets to act",
+          "What the next person needs to hear",
+          "One thing to try",
+          "After listening: try it with two mock services"
         ],
         "internal_link_count": 3,
         "decision": "ready",

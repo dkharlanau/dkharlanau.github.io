@@ -35,7 +35,7 @@ semantic_links:
     title: "Documentation for Humans and Agents: Small, Clear, Verifiable"
     url: "/labs/ai-ready/video-lessons/agent-first-documentation/"
   - type: "same_domain"
-    title: "Why One Bounded Agent Can Beat Ten Specialists"
+    title: "Before You Add Another AI Agent"
     url: "/labs/ai-ready/video-lessons/agent-harness-rebuild/"
   - type: "same_domain"
     title: "The Agent Was Fine. The Platform Failed."

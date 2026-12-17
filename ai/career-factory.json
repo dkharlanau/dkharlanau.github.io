@@ -1106,7 +1106,7 @@
     {
       "source_file": "labs/ai-ready/video-lessons/agent-harness-rebuild.md",
       "route": "/labs/ai-ready/video-lessons/agent-harness-rebuild/",
-      "title": "Why One Bounded Agent Can Beat Ten Specialists",
+      "title": "Before You Add Another AI Agent",
       "state": "mapped",
       "career_impact": "mapped",
       "skills": [
@@ -1379,7 +1379,7 @@
     {
       "source_file": "labs/ai-ready/video-lessons/safe-multi-agent-handoffs.md",
       "route": "/labs/ai-ready/video-lessons/safe-multi-agent-handoffs/",
-      "title": "Your Subagents Are a Distributed System. Act Like It.",
+      "title": "Before You Ask an AI Agent to Try Again",
       "state": "mapped",
       "career_impact": "mapped",
       "skills": [

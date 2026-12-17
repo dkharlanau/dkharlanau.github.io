@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/safe-multi-agent-handoffs/#knowledge",
   "url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/safe-multi-agent-handoffs/",
-  "title": "Your Subagents Are a Distributed System. Act Like It.",
-  "description": "A practical introduction to partial failures, unknown outcomes, stale evidence and SAFE handoffs for multi-agent SAP operations.",
+  "title": "Before You Ask an AI Agent to Try Again",
+  "description": "A spoken lesson on AI workflows, safe handovers and what to check when an action loses its reply.",
   "language": "en",
   "author": {
     "id": "https://dkharlanau.github.io/#dkharlanau",
@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-12-12",
-    "last_modified_at": "2026-11-11",
+    "last_modified_at": "2026-12-17",
     "evidence_review_mode": "selective_or_heuristic",
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-11-11",
+    "content_updated_at": "2026-12-17",
     "last_reviewed_at": "2026-12-12",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-11-11"
+    "significant_lastmod": "2026-12-17"
   },
   "search": {
     "intent": "safe multi agent handoffs idempotency and SAP replication recovery",
@@ -69,7 +69,7 @@
     },
     {
       "type": "same_domain",
-      "title": "Why One Bounded Agent Can Beat Ten Specialists",
+      "title": "Before You Add Another AI Agent",
       "url": "/labs/ai-ready/video-lessons/agent-harness-rebuild/"
     },
     {
