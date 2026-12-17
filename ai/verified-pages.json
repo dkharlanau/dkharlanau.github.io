@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 503,
+  "count": 504,
   "collections": [
     "_blog",
     "_glossary",
@@ -9557,6 +9557,24 @@
         "testing",
         "requirements",
         "ai-evaluation"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/engineering/when-a-better-score-hides-a-worse-decision/",
+      "title": "When a Better Score Hides a Worse Decision",
+      "description": "Compare AI changes on the same cases, read results by behaviour, and detect an unsafe regression that a better average hides.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-17",
+      "last_modified_at": "2026-12-17",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai",
+        "engineering",
+        "testing",
+        "evaluation"
       ]
     },
     {

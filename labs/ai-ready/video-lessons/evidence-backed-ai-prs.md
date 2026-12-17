@@ -30,6 +30,9 @@ semantic_links:
     title: "AI engineering and architecture"
     url: "/labs/ai-ready/"
   - type: "same_domain"
+    title: "When a Better Score Hides a Worse Decision"
+    url: "/labs/ai-ready/engineering/when-a-better-score-hides-a-worse-decision/"
+  - type: "same_domain"
     title: "AI Ready — Evals and Reliability"
     url: "/labs/ai-ready/evals-reliability/"
   - type: "same_domain"
@@ -38,9 +41,6 @@ semantic_links:
   - type: "same_domain"
     title: "Documentation for Humans and Agents: Small, Clear, Verifiable"
     url: "/labs/ai-ready/video-lessons/agent-first-documentation/"
-  - type: "same_domain"
-    title: "Before You Add Another AI Agent"
-    url: "/labs/ai-ready/video-lessons/agent-harness-rebuild/"
 # ai-discovery-managed:end
 ---
 # Your PR Says Tests Passed. Show the Evidence.
