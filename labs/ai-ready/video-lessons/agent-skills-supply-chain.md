@@ -24,7 +24,7 @@ primary_topic: "ai-architecture"
 ai_sidecar: "/ai/pages/labs--ai-ready--video-lessons--agent-skills-supply-chain.json"
 semantic_links:
   - type: "parent_context"
-    title: "AI Engineering video lessons for SAP teams"
+    title: "AI Engineering: Design, Test and Operate AI Agents"
     url: "/labs/ai-ready/video-lessons/"
   - type: "parent_context"
     title: "AI engineering and architecture"

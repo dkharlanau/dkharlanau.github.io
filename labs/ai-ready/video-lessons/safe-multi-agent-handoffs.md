@@ -24,7 +24,7 @@ primary_topic: "ai-architecture"
 ai_sidecar: "/ai/pages/labs--ai-ready--video-lessons--safe-multi-agent-handoffs.json"
 semantic_links:
   - type: "parent_context"
-    title: "AI Engineering video lessons for SAP teams"
+    title: "AI Engineering: Design, Test and Operate AI Agents"
     url: "/labs/ai-ready/video-lessons/"
   - type: "parent_context"
     title: "AI engineering and architecture"
@@ -45,6 +45,8 @@ semantic_links:
 ---
 # Before You Ask an AI Agent to Try Again
 
+If an AI agent gets no reply after asking another system to act, treat the outcome as unknown. Check what happened to the first request before you repeat it. The agent may have stopped waiting even though the other system was still working. That’s how you end up sending the same email twice.
+
 Imagine you’re running a workshop. It starts tomorrow, and one participant says their confirmation email never arrived. You ask an AI assistant to check the booking.
 
 The assistant gives the work to three helpers. One finds the booking. Another sees no confirmation in yesterday’s report. The third asks the mail service to send it again. Then the service stops responding.
@@ -52,8 +54,6 @@ The assistant gives the work to three helpers. One finds the booking. Another se
 Here’s the decision: do you send another email?
 
 You might want to. The participant is waiting. But all you know right now is that you didn’t get a reply from the mail service. The service might never have received the request. It might have sent the email just before the connection dropped. Or it might have queued the email and hit a problem later. The silence sounds the same in all three cases.
-
-Here’s the principle: no reply does not mean no result. A timeout tells you that you stopped waiting; it doesn’t tell you whether the other system did the work. Before you try again, look for evidence of what happened to the first request.
 
 That’s the idea behind a *distributed system*: several parts do work on their own and send messages to each other. One part can stop responding while another keeps working. Giving each part an AI assistant doesn’t change that.
 
@@ -77,6 +77,8 @@ That one distinction gives the whole team a better question to ask. An analyst c
 
 Take a workflow you know. It could be an expense approval, a warehouse update, or a password-reset email. Pick the moment when a request leaves one system and enters another. Now imagine the other system did the work, but the reply never came back. Where would you look for proof? What would you tell the user while you’re checking?
 
+Now take an SAP workflow that requests an update from a warehouse service. The API can say it accepted the request before the warehouse has applied it. And if the reply goes missing altogether, we know even less. Before asking for another update, I’d trace the original request in the integration monitor and check the delivery in the warehouse system. If I still can’t tell whether it was applied, I’d give the integration owner the request reference and what I found, without asking the agent to send it again.
+
 If you remember one line, make it this: **Before you repeat the action, look for the first one.**
 
 ---
@@ -89,8 +91,8 @@ If you remember one line, make it this: **Before you repeat the action, look for
 
 Have one mock service return the status of a message and another simulate a send. Start with a normal send. Then make the send succeed but hide its reply. Add two more cases: a helper gives a diagnosis with no source, and two helpers both ask to retry. Check that a plausible guess is not reported as fact and that the same operation does not send twice. When you don’t have a reliable answer, returning “unknown” is an acceptable result.
 
-The same question applies to a fictional SAP replication case: if a resend request times out, can you find the original operation in authorized middleware or target-system records? A transport acknowledgement alone may not establish the downstream business result. Agree with the integration owner on which evidence is sufficient before you automate a retry. Neither the email nor SAP examples are production measurements.
+[HTTP 202 Accepted](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3) is not confirmation of completed processing. If the flow uses SAP Cloud Integration, [Monitor Message Processing](https://help.sap.com/docs/integration-suite/sap-integration-suite/monitor-message-processing) can help trace the request. Verify the business result in the receiving system or its authoritative status endpoint.
 
-**Further reading.** The four handover habits adapt Girish Konda’s SAFE proposal from his AI Engineer talk, [Your Sub-Agents Are a Distributed System. Treat Them Like One](https://ainotes.us/summary/your-sub-agents-are-a-distributed-system-treat-them-like-one-girish-konda). It is a design heuristic, not a delivery guarantee. The examples are fictional; the original recording was not independently rechecked for this rewrite.
+**Further reading.** The four handover habits adapt Girish Konda’s SAFE proposal from his AI Engineer talk, [Your Sub-Agents Are a Distributed System. Treat Them Like One](https://ainotes.us/summary/your-sub-agents-are-a-distributed-system-treat-them-like-one-girish-konda). It is a design heuristic, not a delivery guarantee. These examples are for practice. The original recording was not independently rechecked.
 
 **Related:** [Agent Architecture](/labs/ai-ready/agent-architecture/) · [Standard Agents](/labs/ai-ready/standard-agents/) · [ERP Agent Gateway](/labs/business-ai/erp-agent-gateway/).

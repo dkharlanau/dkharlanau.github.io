@@ -24,7 +24,7 @@ primary_topic: "ai-architecture"
 ai_sidecar: "/ai/pages/labs--ai-ready--video-lessons--modern-prompts-and-eval-hillclimbing.json"
 semantic_links:
   - type: "parent_context"
-    title: "AI Engineering video lessons for SAP teams"
+    title: "AI Engineering: Design, Test and Operate AI Agents"
     url: "/labs/ai-ready/video-lessons/"
   - type: "same_domain"
     title: "A Cheap Model Can Still Run an Expensive Agent"
@@ -86,7 +86,7 @@ The talk describes iterative "hill climbing": the model inspects failing example
 
 Use three sets:
 
-- **Train (development):** 30 synthetic incidents used to decide what to change.
+- **Train (development):** 30 practice incidents used to decide what to change.
 - **Validation:** 15 independent cases for comparing candidate revisions. Treat these as development data once their scores inform revisions; reserve a separate, untouched final test set.
 - **Safety:** 10 adversarial cases (injected instructions, stale timestamps, missing authority, unknown tool status).
 
@@ -100,8 +100,10 @@ Keep reusable instructions and tool definitions stable. Put case-specific observ
 
 **Architect challenge:** A prompt version wins every visible development case but loses four important production examples. Would you release it? Explain train/holdout split, risk weighting and rollback.
 
+For a worked Codex brief, see [GPT-6.3 Astra: one task, one checked result](/labs/ai-ready/engineering/prompt-context/#gpt-63-astra-one-task-one-checked-result).
+
 Related: [Prompt and Context](/labs/ai-ready/engineering/prompt-context/) · [Evals and Reliability](/labs/ai-ready/evals-reliability/) · [Source transcript](https://ainotes.us/summary/your-old-prompts-are-making-claude-worse-lance-martin-anthropic).
 
 **Source boundary:** Model-specific findings and reported optimization effects are attributed to the speaker. The training sets and prompts are illustrative, not a measured SAP benchmark.
 
-*Agent-reviewed educational interpretation; all SAP scenarios are synthetic. Speaker reports are not independent findings.*
+*Agent-reviewed educational interpretation; the SAP cases are teaching examples, not live incident results. Speaker reports are not independent findings.*

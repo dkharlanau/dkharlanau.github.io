@@ -800,19 +800,35 @@ main.page-content--knowledge:has(> h1):has(> h2):has(> p):not(:has(> .course-top
 .site-footer--home { margin-top: 0; padding: 0 0 var(--space-5); border-top: 0; }
 .portal-footer--home {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: var(--space-2) var(--space-6);
-  padding-block-start: var(--space-5);
+  gap: var(--space-1);
+  padding-block-start: var(--space-2);
   border-top: 1px solid var(--color-border);
   color: var(--color-text-muted);
   font: var(--text-sm)/1.5 var(--font-sans);
 }
-.portal-footer__identity { display: grid; gap: var(--space-1); }
-.portal-footer__identity > a { width: fit-content; color: var(--color-text); font-weight: 600; text-decoration: none; }
+
+.portal-footer__top,
+.portal-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--space-4);
+}
+
+.portal-footer__identity > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.portal-footer__legal { font-size: var(--text-xs); }
 .portal-footer__notice { margin: 0; }
-.portal-footer--home nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 var(--space-4); }
-.portal-footer--home nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-text-muted); text-decoration: none; }
+.portal-footer--home nav { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); }
+.portal-footer--home nav a { display: inline-flex; align-items: center; min-height: 32px; color: var(--color-text-muted); text-decoration: none; }
 .portal-footer--home .portal-footer__social a { color: var(--color-text); font-weight: 550; }
 .portal-footer--home a:hover, .portal-footer--home a:focus-visible { color: var(--color-accent); text-decoration: underline; text-underline-offset: .2em; }
 
@@ -823,10 +839,8 @@ main.page-content--knowledge:has(> h1):has(> h2):has(> p):not(:has(> .course-top
 }
 @media (max-width: 720px) {
   .page-context--home { --header-height: 4rem; }
-  .portal-footer--home { grid-template-columns: 1fr; gap: var(--space-2); }
-  .portal-footer__notice { grid-row: 2; }
-  .portal-footer--home nav { justify-content: flex-start; }
-  .portal-footer--home .profile-footer-nav { border-top: 1px solid var(--color-border); }
+  .portal-footer__top, .portal-footer__legal { justify-content: flex-start; }
+  .portal-footer__legal { padding-block-start: var(--space-1); }
 }
 
 /* ---------- Page furniture: related, author, provenance, CTA, share ---------- */

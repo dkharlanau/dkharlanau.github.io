@@ -30,12 +30,12 @@ hide_global_cta: true
 
   <section class="learn-course" aria-labelledby="learning-course-title">
     <div>
-      <p class="learn-meta">22 lessons · Python lab</p>
-      <h2 id="learning-course-title">AI Engineering video lessons</h2>
+      <p class="learn-meta">4 modules · 22 written lessons · Python lab</p>
+      <h2 id="learning-course-title">AI Engineering: Design, Test and Operate AI Agents</h2>
       <p>Follow an agent from tool selection and retrieval to evaluation. Then test its answers against five SAP support cases.</p>
     </div>
     <div class="learn-course__actions">
-      <a class="btn btn--primary" href="/labs/ai-ready/video-lessons/">View lessons</a>
+      <a class="btn btn--primary" href="/labs/ai-ready/video-lessons/">Open the course</a>
       <a href="/labs/ai-ready/video-lessons/#practical-lab-run-the-synthetic-evaluator">Try the Python lab</a>
     </div>
   </section>
