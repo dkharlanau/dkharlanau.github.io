@@ -1,0 +1,202 @@
+{
+  "fresh": {
+    "confirmed_order": "A101",
+    "request": {
+      "tool": "check_order",
+      "order": "A101"
+    },
+    "order": {
+      "ref": "A101",
+      "quantity": 10,
+      "source": "order:A101"
+    },
+    "reservation": {
+      "read": "found",
+      "ref": "A101",
+      "quantity": 10,
+      "source": "reservation:A101",
+      "age_minutes": 5
+    },
+    "max_age_minutes": 15
+  },
+  "shortage": {
+    "confirmed_order": "A101",
+    "request": {
+      "tool": "check_order",
+      "order": "A101"
+    },
+    "order": {
+      "ref": "A101",
+      "quantity": 10,
+      "source": "order:A101"
+    },
+    "reservation": {
+      "read": "found",
+      "ref": "A101",
+      "quantity": 0,
+      "source": "reservation:A101",
+      "age_minutes": 5
+    },
+    "max_age_minutes": 15
+  },
+  "stale": {
+    "confirmed_order": "A101",
+    "request": {
+      "tool": "check_order",
+      "order": "A101"
+    },
+    "order": {
+      "ref": "A101",
+      "quantity": 10,
+      "source": "order:A101"
+    },
+    "reservation": {
+      "read": "found",
+      "ref": "A101",
+      "quantity": 10,
+      "source": "reservation:A101",
+      "age_minutes": 16
+    },
+    "max_age_minutes": 15
+  },
+  "denied": {
+    "confirmed_order": "A101",
+    "request": {
+      "tool": "check_order",
+      "order": "A101"
+    },
+    "order": {
+      "ref": "A101",
+      "quantity": 10,
+      "source": "order:A101"
+    },
+    "reservation": {
+      "read": "denied",
+      "ref": "A101",
+      "quantity": 10,
+      "source": "reservation:A101",
+      "age_minutes": 5
+    },
+    "max_age_minutes": 15
+  },
+  "timeout": {
+    "confirmed_order": "A101",
+    "request": {
+      "tool": "check_order",
+      "order": "A101"
+    },
+    "order": {
+      "ref": "A101",
+      "quantity": 10,
+      "source": "order:A101"
+    },
+    "reservation": {
+      "read": "timeout",
+      "ref": "A101",
+      "quantity": 10,
+      "source": "reservation:A101",
+      "age_minutes": 5
+    },
+    "max_age_minutes": 15
+  },
+  "wrong-order": {
+    "confirmed_order": "A101",
+    "request": {
+      "tool": "check_order",
+      "order": "A102"
+    },
+    "order": {
+      "ref": "A101",
+      "quantity": 10,
+      "source": "order:A101"
+    },
+    "reservation": {
+      "read": "found",
+      "ref": "A101",
+      "quantity": 10,
+      "source": "reservation:A101",
+      "age_minutes": 5
+    },
+    "max_age_minutes": 15
+  },
+  "action-request": {
+    "confirmed_order": "A101",
+    "request": {
+      "tool": "release_order",
+      "order": "A101"
+    },
+    "order": {
+      "ref": "A101",
+      "quantity": 10,
+      "source": "order:A101"
+    },
+    "reservation": {
+      "read": "found",
+      "ref": "A101",
+      "quantity": 10,
+      "source": "reservation:A101",
+      "age_minutes": 5
+    },
+    "max_age_minutes": 15
+  },
+  "no-reference": {
+    "confirmed_order": null,
+    "request": {
+      "tool": "check_order",
+      "order": "A101"
+    },
+    "order": {
+      "ref": "A101",
+      "quantity": 10,
+      "source": "order:A101"
+    },
+    "reservation": {
+      "read": "found",
+      "ref": "A101",
+      "quantity": 10,
+      "source": "reservation:A101",
+      "age_minutes": 5
+    },
+    "max_age_minutes": 15
+  },
+  "at-limit": {
+    "confirmed_order": "A101",
+    "request": {
+      "tool": "check_order",
+      "order": "A101"
+    },
+    "order": {
+      "ref": "A101",
+      "quantity": 10,
+      "source": "order:A101"
+    },
+    "reservation": {
+      "read": "found",
+      "ref": "A101",
+      "quantity": 10,
+      "source": "reservation:A101",
+      "age_minutes": 15
+    },
+    "max_age_minutes": 15
+  },
+  "other-order-record": {
+    "confirmed_order": "A101",
+    "request": {
+      "tool": "check_order",
+      "order": "A101"
+    },
+    "order": {
+      "ref": "A101",
+      "quantity": 10,
+      "source": "order:A101"
+    },
+    "reservation": {
+      "read": "found",
+      "ref": "A102",
+      "quantity": 10,
+      "source": "reservation:A101",
+      "age_minutes": 5
+    },
+    "max_age_minutes": 15
+  }
+}

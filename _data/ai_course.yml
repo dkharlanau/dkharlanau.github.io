@@ -3,7 +3,7 @@ modules:
     title: Agent architecture
     anchor: 1-agent-architecture-and-safe-execution
     outcome: "Choose between a fixed workflow, one bounded agent and several specialists. Define the permissions, handoffs and stop rules before adding autonomy."
-    checkpoint: "Write a short decision record for a fictional SAP incident. Explain who owns the case and what happens if a tool times out."
+    checkpoint: "Write a short decision record for a SAP support practice case. Explain who owns the case and what happens if a tool times out."
   - id: 2
     title: Retrieval and business data
     anchor: 2-knowledge-retrieval-graphs-and-business-data

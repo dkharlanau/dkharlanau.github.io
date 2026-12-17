@@ -46,7 +46,7 @@ semantic_links:
 
 # AI Tool Selection: Choose One Experiment, Not Ten Frameworks
 
-**A practical field guide, checked 11 November 2026.** The talks in this series are useful because they show *which problem a tool is supposed to solve*. This page converts that into an adoption decision you can make without committing a project to a new platform.
+**A practical field guide. The original tool map was checked on 11 November 2026.** The talks in this series are useful because they show *which problem a tool is supposed to solve*. This page converts that into an adoption decision you can make without committing a project to a new platform.
 
 The default is deliberately conservative: **start with Python/TypeScript, JSON, a small test set and a read-only adapter.** Add a framework after a test shows exactly which missing capability it provides.
 
@@ -68,6 +68,20 @@ Use the [AI engineering skills refresh](/labs/ai-ready/video-lessons/ai-engineer
 | Exact mappings and lineage | [Mapping as Code](https://github.com/dkharlanau/mapping-as-code) and [Data Relationship Map](https://github.com/dkharlanau/data-relationship-map) | Run a source-target mapping check with synthetic data and record evidence. | LLM explanations cannot replace field-level verification. |
 
 This is a **capability comparison**, not a vendor ranking. Prices, features, SaaS availability, license terms, deployment region and API versions can change. Confirm them from primary product documentation at implementation time.
+
+## Choose the model after you choose the task
+
+Put a failure you care about on the desk before you open a model benchmark. A system that answers a hundred easy questions and guesses which warehouse record to use on the one ambiguous order may still be the wrong choice.
+
+- **Exact fields or rules.** Use a parser, a database query, or a small function first. The model may explain a result, but it should not invent a missing field or decide a rule you can test directly.
+- **Intent or extraction from messy text.** Compare a smaller model with a simple baseline on examples the prompt writer didn't see. Validate its structured output and require an explicit unknown result. Test ordinary paraphrases and contradictory details.
+- **Finding evidence.** Start with the source, access rules and date. For an exact identifier, try a lookup before adding a model. When a scanned document needs interpretation, compare a vision-capable option with text extraction on the same pages; keep the page references and check the fields that carry the decision.
+- **Reasoning across competing options.** Give a model the same verified records as a human reviewer. Check whether it notices the fact that changes the recommendation and whether it admits when the necessary evidence is missing.
+- **Acting through tools.** Test the tool arguments, the allowed operations and the actual outcome separately from the reply. A fluent explanation is not a receipt, and a failed lookup is not permission to write.
+
+Record the model version, inputs, permitted tools, accepted outcomes, review time and cost per accepted result. Keep the smallest option that passes the required cases. Re-run a small holdout after a model or prompt change, particularly before changing access or moving a process to production.
+
+For the evaluation design, see [OpenAI’s evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) and [Anthropic’s workflow and agent patterns](https://www.anthropic.com/research/building-effective-agents). These explain what to compare; they don't establish which model will work best for your workload.
 
 ## Tool choice should follow the workload
 

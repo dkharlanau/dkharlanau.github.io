@@ -6,11 +6,11 @@
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1115,
-    "indexable_pages": 714,
-    "reviewed_retrieval_pages": 500,
+    "markdown_pages": 1117,
+    "indexable_pages": 716,
+    "reviewed_retrieval_pages": 502,
     "routing_pages": 7,
-    "ready_pages": 707,
+    "ready_pages": 709,
     "needs_metadata": 1,
     "needs_depth": 6,
     "deferred_pages": 401
@@ -1874,10 +1874,10 @@
     {
       "id": "pages",
       "label": "Public site pages",
-      "page_count": 119,
-      "indexable_count": 58,
-      "retrieval_count": 43,
-      "ready_count": 57,
+      "page_count": 121,
+      "indexable_count": 60,
+      "retrieval_count": 45,
+      "ready_count": 59,
       "urls": [
         "https://dkharlanau.github.io/atlas/glossary/available-to-promise/",
         "https://dkharlanau.github.io/atlas/glossary/clean-core/",
@@ -1893,10 +1893,12 @@
         "https://dkharlanau.github.io/labs/ai-ready/data-rag/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering-course/progress/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/embeddings-vector-search/",
+        "https://dkharlanau.github.io/labs/ai-ready/engineering/give-the-pilot-a-stop-rule/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/memory-state/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/models/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/prompt-context/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/what-should-drive-the-next-change/",
+        "https://dkharlanau.github.io/labs/ai-ready/engineering/when-the-record-is-not-enough/",
         "https://dkharlanau.github.io/labs/ai-ready/evals-reliability/",
         "https://dkharlanau.github.io/labs/ai-ready/labs/production-readiness/",
         "https://dkharlanau.github.io/labs/ai-ready/labs/rag-evals/",
@@ -31834,6 +31836,47 @@
       }
     },
     {
+      "source_file": "labs/ai-ready/engineering/give-the-pilot-a-stop-rule.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering/give-the-pilot-a-stop-rule/",
+      "title": "Give the Pilot a Stop Rule",
+      "description": "Plan a limited AI rollout with an existing workflow as a fallback. Compare cases, specify a stop signal and rehearse the handoff before expanding.",
+      "content_type": "labs",
+      "section": "ai-ready",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [
+        "engineering",
+        "ai-evaluation",
+        "reliability",
+        "architecture"
+      ],
+      "related_urls": [],
+      "permalink": "/labs/ai-ready/engineering/give-the-pilot-a-stop-rule/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 4552,
+        "heading_count": 1,
+        "headings": [
+          "After listening: rehearse a stop"
+        ],
+        "internal_link_count": 5,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
       "source_file": "labs/ai-ready/engineering/index.md",
       "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering/",
       "title": "AI Ready — Engineering Handbook",
@@ -32196,6 +32239,47 @@
           "Further reading"
         ],
         "internal_link_count": 3,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/ai-ready/engineering/when-the-record-is-not-enough.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering/when-the-record-is-not-enough/",
+      "title": "When the Record Is Not Enough",
+      "description": "Write an evidence contract for an AI-assisted packing decision. Test what happens when a record is current, stale, missing or attached to the wrong order.",
+      "content_type": "labs",
+      "section": "ai-ready",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [
+        "engineering",
+        "data-quality",
+        "ai-evaluation",
+        "architecture"
+      ],
+      "related_urls": [],
+      "permalink": "/labs/ai-ready/engineering/when-the-record-is-not-enough/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 4204,
+        "heading_count": 1,
+        "headings": [
+          "After listening: write the evidence contract"
+        ],
+        "internal_link_count": 5,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -33742,7 +33826,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6892,
+        "body_characters": 7182,
         "heading_count": 5,
         "headings": [
           "The difference between explanation and evidence",
@@ -33751,7 +33835,7 @@
           "A SAP-flavored case",
           "30-minute review exercise"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -33948,7 +34032,7 @@
       "source_file": "labs/ai-ready/video-lessons/index.md",
       "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/",
       "title": "AI Engineering: Design, Test and Operate AI Agents",
-      "description": "A written course for architects, consultants and developers: design, evaluate and operate AI agents in 22 lessons, with a Python lab and SAP capstone.",
+      "description": "Design, evaluate and operate AI agents in 22 written lessons, with two applied workshops, a Python lab and a SAP capstone.",
       "content_type": "labs",
       "section": "ai-ready",
       "clusters": [
@@ -33976,11 +34060,13 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 10518,
-        "heading_count": 8,
+        "body_characters": 14297,
+        "heading_count": 10,
         "headings": [
           "Module ·",
           "One case to carry through the course",
+          "Practical lab: replay a packing decision",
+          "Theory into practice: defend the decision",
           "Two guides to keep nearby",
           "Practical lab: run the practice evaluator",
           "Capstone: a defensible SAP Solution Architect answer",
@@ -33988,7 +34074,7 @@
           "More practice",
           "Editorial and source checks"
         ],
-        "internal_link_count": 19,
+        "internal_link_count": 25,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -34169,7 +34255,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6825,
+        "body_characters": 7088,
         "heading_count": 4,
         "headings": [
           "A retrieval pipeline loses information at each boundary",
@@ -34177,7 +34263,7 @@
           "The SAP master-data example",
           "An experiment worth running"
         ],
-        "internal_link_count": 2,
+        "internal_link_count": 3,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -34356,10 +34442,11 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8472,
-        "heading_count": 8,
+        "body_characters": 10639,
+        "heading_count": 9,
         "headings": [
           "Tool map: what to try, what to check",
+          "Choose the model after you choose the task",
           "Tool choice should follow the workload",
           "Recipe A — Improve an SAP diagnostics assistant in one afternoon",
           "Recipe B — Make AI documentation useful without adding another database",

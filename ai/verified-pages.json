@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 500,
+  "count": 502,
   "collections": [
     "_blog",
     "_glossary",
@@ -9484,6 +9484,24 @@
       ]
     },
     {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/engineering/give-the-pilot-a-stop-rule/",
+      "title": "Give the Pilot a Stop Rule",
+      "description": "Plan a limited AI rollout with an existing workflow as a fallback. Compare cases, specify a stop signal and rehearse the handoff before expanding.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-17",
+      "last_modified_at": "2026-12-17",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "engineering",
+        "ai-evaluation",
+        "reliability",
+        "architecture"
+      ]
+    },
+    {
       "url": "https://dkharlanau.github.io/labs/ai-ready/engineering/prompt-context/",
       "title": "AI Ready — Prompt and Context",
       "description": "A practical guide to instructions, examples, context selection, evidence packing, prompt boundaries, and prompt evaluation.",
@@ -9523,6 +9541,24 @@
       ]
     },
     {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/engineering/when-the-record-is-not-enough/",
+      "title": "When the Record Is Not Enough",
+      "description": "Write an evidence contract for an AI-assisted packing decision. Test what happens when a record is current, stale, missing or attached to the wrong order.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-17",
+      "last_modified_at": "2026-12-17",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "engineering",
+        "data-quality",
+        "ai-evaluation",
+        "architecture"
+      ]
+    },
+    {
       "url": "https://dkharlanau.github.io/labs/ai-ready/evals-reliability/",
       "title": "AI Ready — Evals and Reliability",
       "description": "A practical guide to evaluation datasets, deterministic and model graders, retrieval evals, regression gates, revalidation, traces, latency, and cost.",
@@ -9544,7 +9580,7 @@
     {
       "url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/",
       "title": "AI Engineering: Design, Test and Operate AI Agents",
-      "description": "A written course for architects, consultants and developers: design, evaluate and operate AI agents in 22 lessons, with a Python lab and SAP capstone.",
+      "description": "Design, evaluate and operate AI agents in 22 written lessons, with two applied workshops, a Python lab and a SAP capstone.",
       "type": "labs",
       "section": "ai-ready",
       "status": "reviewed",
