@@ -33131,8 +33131,8 @@
     {
       "source_file": "labs/ai-ready/video-lessons/agent-harness-rebuild.md",
       "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/agent-harness-rebuild/",
-      "title": "Why One Bounded Agent Can Beat Ten Specialists",
-      "description": "Lessons from Arize's production AI agent: why plans, memory, completion gates and regression tests matter more than agent count.",
+      "title": "Before You Add Another AI Agent",
+      "description": "A spoken introduction to choosing a workflow, one bounded AI agent or several specialists, with a clear test for when to add complexity.",
       "content_type": "labs",
       "section": "ai-ready",
       "clusters": [
@@ -33159,14 +33159,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6319,
-        "heading_count": 5,
+        "body_characters": 5256,
+        "heading_count": 3,
         "headings": [
-          "The useful story behind the demo",
-          "Why this matters in SAP",
-          "Build a minimal harness, not a magic prompt",
-          "40-minute exercise: delete an agent",
-          "What I would keep — and challenge"
+          "What would you actually check?",
+          "Where would I put the AI?",
+          "After listening: compare three designs"
         ],
         "internal_link_count": 4,
         "decision": "ready",

@@ -1,7 +1,7 @@
 ---
 layout: course-lesson
-title: "Why One Bounded Agent Can Beat Ten Specialists"
-description: "Lessons from Arize's production AI agent: why plans, memory, completion gates and regression tests matter more than agent count."
+title: "Before You Add Another AI Agent"
+description: "A spoken introduction to choosing a workflow, one bounded AI agent or several specialists, with a clear test for when to add complexity."
 permalink: /labs/ai-ready/video-lessons/agent-harness-rebuild/
 study_course: videos
 status: reviewed
@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review orchestration alternatives, completion gates and synthetic SAP diagnostic contract; product history remains speaker-reported. Original talk and transcript were not independently rechecked in this pass; no live SAP or vendor experiment claimed."
 search_intent: "choose single or multi-agent harness architecture for SAP support"
-last_modified_at: 2026-11-11
+last_modified_at: 2026-12-17
 hide_global_cta: true
 tags: [ai, agents, harness, memory, evaluation, architecture, video-learning]
 career_impact: mapped
@@ -43,87 +43,44 @@ semantic_links:
     url: "/labs/ai-ready/video-lessons/evaluating-answers-with-no-ground-truth/"
 # ai-discovery-managed:end
 ---
-# Why One Bounded Agent Can Beat Ten Specialists
+# Before You Add Another AI Agent
 
-**The design problem:** Every additional specialist introduces coordination, duplicated context and more failure paths. First prove that separate agents outperform one bounded owner.
+At 8:54, six minutes before her first project meeting, Maya gets a message from IT: “Your access request is complete.” She clicks the link. The workspace says, “You don’t have access.”
 
-*What two years of rebuilding an AI agent can teach an SAP architect.*
+Put those two messages next to each other. Which one do you believe?
 
-**Source:** [Fuad Ali (Arize AI), “We Kept Rebuilding Our AI Agent. Here's What Survived” — AI Engineer, 27 October 2026](https://www.youtube.com/watch?v=YIhvrvHtonk) (20 min). [Searchable transcript](https://ainotes.us/summary/we-kept-rebuilding-our-ai-agent-here-s-what-survived-fuad-ali-arize-ai).
+I’d believe both, at least for now. They come from different systems and may describe different things. The request system knows that a step was finished. The workspace decides whether Maya can get in. Before I draw an AI architecture, I want to know what the word *complete* means in each place.
 
-Here is the twist: while many teams are exploring networks of small agents, Arize describes moving **from ten specialists back to one agent with tools and skills loaded on demand**. The question is not which approach sounds more advanced. It is which one solves the job with less confusion and better evidence.
+That’s where I’d start the design: give one owner the whole question, and decide what evidence lets that owner call it answered. The number of agents comes later.
 
-## The useful story behind the demo
+## What would you actually check?
 
-Arize's in-product assistant, Alex, evolved from a router and skills into a multi-step system with planning, state, memory and evaluations. Fuad Ali describes experiments that were removed as well as features that stayed.
+Say I’m working the support ticket. I’d look at the account named in the request, then at the account Maya’s browser is using, and finally at the workspace membership. Suppose the invitation went to her work account, but her browser opened it under a personal account. That gives me something concrete to tell her: “Switch accounts and try the link again.” I still wouldn’t close the ticket as fixed until she can get in or we have another agreed way to confirm it.
 
-| Question | What the team tried | What survived | Architectural lesson |
-| --- | --- | --- | --- |
-| Who keeps the plan? | Model-managed to-do tool | The **harness** controls progress | A model should not spend turns simply ticking boxes. |
-| When is a task finished? | No tool call means finished | An explicit finish check | Completion is an application state, not a writing style. |
-| Where do huge tool responses go? | Large results in context | Store output externally, read slices | More context is not always better context. |
-| What is useful long-term memory? | Vector / graph / separate stores | Small, auditable memory file in this product | Start with the least complex storage that performs well. |
-| One agent or many? | Around ten specialists | One agent with skills on demand | Coordination is a cost; measure whether it pays back. |
-| How do we test changes? | Read failures case by case | Traces converted into regression cases | Production failures should improve the next release. |
+Now take away the membership list. The same explanation might still sound convincing, but there’s a piece I can’t check. I can tell Maya about the account mismatch if I verified it. I can’t promise that switching accounts will get her in. The workspace owner can check that last piece. This is a useful handover: it says what we know, what we don’t, and who can answer the remaining question.
 
-The speaker's compact per-user memory file is a reported design choice for Alex, not a recommended storage limit for every application. The same is true of its model selection: the practical insight is to choose the fastest sufficiently accurate configuration on task tests, not to copy a vendor's default model.
+## Where would I put the AI?
 
-## Why this matters in SAP
+If the same checks work in the same order for every ticket, I’d write a workflow. It can look up the three records and compare the account details. The model doesn’t need to guess which account was invited.
 
-Imagine a customer asks why a sales order did not reach the next process step. You could build eight specialists: SD, MM, EWM, TM, MDG, integration, security and FI. But each specialist needs its own context, permissions, errors, handoff rules and tests.
+Real tickets are rarely that tidy. Someone writes, “The link worked on Friday, now it takes me to the wrong place,” and attaches two screenshots. One agent could make sense of the description and choose which approved check to run first. The software around it keeps the ticket open, records which checks ran and blocks anything that would grant access. That surrounding software is what engineers mean by a *harness*. It keeps the rules in one place even when the path through the case changes.
 
-There may be a simpler version:
+I’d consider another agent if it could answer a question the first one shouldn’t be allowed to answer directly. For example, the identity team might expose a narrow check that confirms whether two account records belong to the same person without sharing either record. I’d try that as a regular service first. A second agent makes sense only if its part of the job also needs judgment.
 
-~~~text
-One case owner (bounded agent)
-  -> inspect sales-order evidence       [read tool]
-  -> inspect customer/master-data state [read tool]
-  -> inspect integration trace          [read tool]
-  -> apply a domain-specific skill      [instructions]
-  -> compare hypotheses
-  -> return diagnosis or missing evidence
-~~~
+Here’s the test I’d use: give both designs the same ticket, then remove access to the membership list. Which design tells Maya something useful without pretending it verified the fix? Can the support analyst trace the answer back to the records? Does the extra agent reduce the work for the team, or just add another message to read?
 
-One agent is a strong default when the job has **one business owner, one case boundary and mostly sequential evidence reads**. Separate specialists become more attractive when they have independent authority, different data residency, explicit domain ownership, or genuinely parallel work. See [Standard Agents](/labs/ai-ready/standard-agents/) for the opposite architectural argument.
+That’s the conversation I want before anyone asks, “How many agents should we build?” Show me where the case ends, and then show me what the extra agent adds.
 
-## Build a minimal harness, not a magic prompt
+---
 
-The application should own a typed case record. For example:
+## After listening: compare three designs
 
-~~~json
-{
-  "case_id": "SYN-042",
-  "plan": ["read_order", "check_master_data", "check_interface"],
-  "completed": ["read_order"],
-  "status": "in_progress",
-  "evidence_refs": ["snapshot/order/042"],
-  "next_action": "check_master_data",
-  "write_allowed": false
-}
-~~~
+**Problem and operating context.** This is support triage, not account administration. The goal is to explain why access is blocked and identify the next owner without granting access or passing private account records between teams. For a fair comparison, hold these constraints constant across designs: the same permitted fields, the same lookup budget, and no account changes.
 
-This is an illustrative training contract, not a SAP API or an Arize product schema. The model chooses which **allowed read** is useful next; code checks completion and stores source references. Large API responses stay outside the conversation and are loaded by exact case scope.
+Use the same fictional cases for a fixed workflow, one bounded agent, and three specialists. Try a valid work account with confirmed membership, an invitation opened under a different account, and a case where permission to read membership is withheld. Decide the expected outcomes before running either agent design. Count supported conclusions, unsupported claims, tool calls, elapsed time, and cases that need a human. Do not grant access or use live identity records for the exercise.
 
-The harness should refuse to call an unavailable tool, enforce a step limit and return an honest stop state. If the request demands an unapproved write, the answer is `approval_required`, not an improvised workaround.
+The same comparison works for a fictional SAP order that didn’t reach the next system: check the order, its master data and the integration trace; preserve each source reference. Keep permissions and the finish condition outside the model. Separate agents can be justified by real ownership or access boundaries, not just different job titles in a diagram.
 
-## 40-minute exercise: delete an agent
+**Source:** [Fuad Ali (Arize AI), “We Kept Rebuilding Our AI Agent. Here’s What Survived” (AI Engineer)](https://www.youtube.com/watch?v=YIhvrvHtonk) · [Searchable transcript](https://ainotes.us/summary/we-kept-rebuilding-our-ai-agent-here-s-what-survived-fuad-ali-arize-ai). Arize’s experience is speaker-reported and specific to that system. The examples are fictional; this rewrite did not independently recheck the original recording or run an SAP experiment.
 
-Take a hypothetical SAP support design with three specialists: Sales, Master Data and Integration. Build a comparison on the same three synthetic incidents:
-
-1. **Workflow:** fixed sequence of three reads and rule-based output.
-2. **Single bounded agent:** may choose the next read from evidence.
-3. **Three specialists:** separate contexts and a typed handoff.
-
-Measure complete/correct cases, unsupported claims, tool calls, time, and intervention rate. Record one case where coordination actually added value. If it did not, reject the multi-agent design.
-
-**Decision prompt:** The integration specialist and Sales specialist always return the same information from the same API. Would you keep both? What would justify a separate identity or deployment?
-
-## What I would keep — and challenge
-
-Keep the harness-owned completion gate, bounded context, and production-to-eval feedback loop. Challenge the assumption that one tiny memory file generalizes to every governed enterprise process. Some SAP evidence needs immutable source records, retention controls, segregation of duties and transaction-specific ownership; a user preference file cannot replace that.
-
-**Practical takeaway:** give the model uncertainty to solve. Keep exact state, arithmetic, permissions and completion rules in code. Add a specialist only after its value survives a controlled comparison.
-
-**Related:** [Agent Architecture](/labs/ai-ready/agent-architecture/) · [Evals and Reliability](/labs/ai-ready/evals-reliability/) · [Memory and State](/labs/ai-ready/engineering/memory-state/).
-
-*Evidence boundary: Arize's product history and selected implementation decisions are speaker-reported. All SAP cases and metrics proposed here are independent synthetic training designs. This is an agent-reviewed educational interpretation, not independent confirmation of the speaker's product history.*
+**Related:** [Agent Architecture](/labs/ai-ready/agent-architecture/) · [Evals and Reliability](/labs/ai-ready/evals-reliability/) · [Memory and State](/labs/ai-ready/engineering/memory-state/) · [Standard Agents](/labs/ai-ready/standard-agents/).

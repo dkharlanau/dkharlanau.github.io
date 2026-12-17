@@ -9584,14 +9584,14 @@
     },
     {
       "url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/agent-harness-rebuild/",
-      "title": "Why One Bounded Agent Can Beat Ten Specialists",
-      "description": "Lessons from Arize's production AI agent: why plans, memory, completion gates and regression tests matter more than agent count.",
+      "title": "Before You Add Another AI Agent",
+      "description": "A spoken introduction to choosing a workflow, one bounded AI agent or several specialists, with a clear test for when to add complexity.",
       "type": "labs",
       "section": "ai-ready",
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-12",
-      "last_modified_at": "2026-11-11",
+      "last_modified_at": "2026-12-17",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "ai",
