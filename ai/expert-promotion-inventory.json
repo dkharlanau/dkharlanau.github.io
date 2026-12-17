@@ -4,7 +4,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
     "enabled": 307,
-    "excluded": 200,
+    "excluded": 201,
     "deferred": 573
   },
   "entries": [
@@ -7157,6 +7157,18 @@
       "status": "reviewed",
       "title": "Give the Pilot a Stop Rule",
       "expert_domain": "sap-architecture",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/ai-ready/engineering/keep-the-tool-contract-stable.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering/keep-the-tool-contract-stable/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Keep the Meaning When a Tool Changes",
+      "expert_domain": "sap-integration",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },

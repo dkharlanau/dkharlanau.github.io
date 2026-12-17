@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 507,
+  "count": 508,
   "collections": [
     "_blog",
     "_glossary",
@@ -9499,6 +9499,25 @@
         "ai-evaluation",
         "reliability",
         "architecture"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/engineering/keep-the-tool-contract-stable/",
+      "title": "Keep the Meaning When a Tool Changes",
+      "description": "Test old and new tool contracts together. Keep units explicit and protect a business rule when clients upgrade at different times.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-17",
+      "last_modified_at": "2026-12-17",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai",
+        "engineering",
+        "integration",
+        "compatibility",
+        "contracts"
       ]
     },
     {
