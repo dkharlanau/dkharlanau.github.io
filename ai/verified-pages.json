@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 502,
+  "count": 503,
   "collections": [
     "_blog",
     "_glossary",
@@ -9499,6 +9499,25 @@
         "ai-evaluation",
         "reliability",
         "architecture"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/engineering/one-deadline-for-the-whole-request/",
+      "title": "One Deadline for the Whole Request",
+      "description": "Give an AI workflow one time budget, limit retries, and keep enough time to send an honest fallback.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-17",
+      "last_modified_at": "2026-12-17",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai",
+        "engineering",
+        "integration",
+        "reliability",
+        "retries"
       ]
     },
     {

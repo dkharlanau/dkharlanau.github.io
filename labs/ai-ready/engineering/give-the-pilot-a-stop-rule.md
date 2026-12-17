@@ -33,14 +33,14 @@ semantic_links:
     title: "AI engineering and architecture"
     url: "/labs/ai-ready/"
   - type: "same_domain"
+    title: "One Deadline for the Whole Request"
+    url: "/labs/ai-ready/engineering/one-deadline-for-the-whole-request/"
+  - type: "same_domain"
     title: "AI Engineering for Consultants and Systems Analysts"
     url: "/labs/ai-ready/engineering-course/"
   - type: "same_domain"
     title: "AI Engineering 04–06 · Does the receiving desk need an agent?"
     url: "/labs/ai-ready/engineering-course/connected-systems/"
-  - type: "same_domain"
-    title: "AI Engineering 01–03 · What can the assistant prove?"
-    url: "/labs/ai-ready/engineering-course/foundations/"
 # ai-discovery-managed:end
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/learn/">Learn</a></li><li><a href="/labs/ai-ready/video-lessons/">AI Engineering</a></li><li aria-current="page">Module 4 workshop</li></ol></nav>

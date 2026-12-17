@@ -97,6 +97,7 @@ I update the course as the field changes. I select recent engineering talks, doc
   {% if module.id == 2 %}
   <p><strong>Workshop:</strong> <a href="/labs/ai-ready/engineering/when-the-record-is-not-enough/">When the Record Is Not Enough</a>. Write the rule for when a record can support an answer, then replay a good record and two misleading ones.</p>
   {% elsif module.id == 4 %}
+  <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/one-deadline-for-the-whole-request/">One Deadline for the Whole Request</a>. Budget a tool retry without borrowing time from the reply.</p>
   <p><strong>Workshop:</strong> <a href="/labs/ai-ready/engineering/give-the-pilot-a-stop-rule/">Give the Pilot a Stop Rule</a>. Rehearse a failed comparison and decide who turns the assistant off.</p>
   {% endif %}
   {% if forloop.last %}
