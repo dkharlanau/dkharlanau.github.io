@@ -20,6 +20,8 @@ source_links:
   - https://developers.openai.com/api/docs/guides/evaluation-best-practices
 last_modified_at: 2026-12-17
 hide_global_cta: true
+career_impact: mapped
+career_skills: [delivery-lifecycle, delivery-testing, ai-evaluation]
 tags: [engineering, architecture, testing, requirements, ai-evaluation]
 # ai-discovery-managed:start
 structured_data:

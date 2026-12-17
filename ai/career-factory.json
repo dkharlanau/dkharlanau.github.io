@@ -8,10 +8,10 @@
     "skills": 43,
     "tracks": 6,
     "lab_pages": 403,
-    "mapped": 211,
+    "mapped": 212,
     "excluded": 4,
-    "needs_decision": 188,
-    "decision_coverage_percent": 53.3
+    "needs_decision": 187,
+    "decision_coverage_percent": 53.6
   },
   "track_stats": {
     "sales": {
@@ -451,43 +451,14 @@
       "source_file": "labs/ai-ready/engineering/what-should-drive-the-next-change.md",
       "route": "/labs/ai-ready/engineering/what-should-drive-the-next-change/",
       "title": "What Should Drive the Next Change?",
-      "state": "needs_decision",
-      "career_impact": "undeclared",
-      "skills": [],
-      "reason": "",
-      "suggested_skills": [
-        {
-          "skill_id": "ai-agents-mcp",
-          "score": 5,
-          "matched_terms": [
-            "architecture",
-            "change",
-            "need",
-            "what",
-            "you"
-          ]
-        },
-        {
-          "skill_id": "ai-evaluation",
-          "score": 4,
-          "matched_terms": [
-            "ai-evaluation",
-            "architecture",
-            "what",
-            "you"
-          ]
-        },
-        {
-          "skill_id": "delivery-cicd",
-          "score": 4,
-          "matched_terms": [
-            "should",
-            "still",
-            "what",
-            "you"
-          ]
-        }
-      ]
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "ai-evaluation",
+        "delivery-lifecycle",
+        "delivery-testing"
+      ],
+      "reason": ""
     },
     {
       "source_file": "labs/ai-ready/engineering-course/COURSE_PROGRESS.md",
