@@ -83,6 +83,10 @@ If you remember one line, make it this: **Before you repeat the action, look for
 
 ## After listening: try it with two mock services
 
+**Scope and constraints.** Use this exercise when the assistant can initiate an external action, such as sending a confirmation email. Use mock records only. If access to the mail log is denied, the assistant must leave the outcome unknown; it must not treat missing access as proof the email was never sent.
+
+**Example.** The mock mail service records one send for request 42, then drops the reply. The expected result is one send and a confirmed outcome only after a permitted lookup finds that record. If the lookup is unavailable, the result stays unknown and the send count stays at one.
+
 Have one mock service return the status of a message and another simulate a send. Start with a normal send. Then make the send succeed but hide its reply. Add two more cases: a helper gives a diagnosis with no source, and two helpers both ask to retry. Check that a plausible guess is not reported as fact and that the same operation does not send twice. When you don’t have a reliable answer, returning “unknown” is an acceptable result.
 
 The same question applies to a fictional SAP replication case: if a resend request times out, can you find the original operation in authorized middleware or target-system records? A transport acknowledgement alone may not establish the downstream business result. Agree with the integration owner on which evidence is sufficient before you automate a retry. Neither the email nor SAP examples are production measurements.
