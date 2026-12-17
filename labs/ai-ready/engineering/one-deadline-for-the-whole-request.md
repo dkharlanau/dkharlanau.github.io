@@ -65,6 +65,8 @@ My rule is **one clock, one reserve, one owner for retries**. The clock belongs 
 
 ## After listening: build a tiny time budget
 
+**Operating context.** Use this pattern for a person waiting on an interactive request that crosses a few services. A background batch has a different deadline: it can report a job reference now and retry later under its own run policy. Do not make the person wait for that batch.
+
 **Problem and constraints.** Independent per-call timeouts do not cap total wait. In this exercise the whole request gets 1,500 milliseconds. Keep 200 for a fallback, cap each tool read at 350, wait 40 before retrying, and only start an attempt when at least 120 milliseconds remain for it. The example does not sleep, call a model, write to an external service or measure these numbers. The second read succeeds by construction if there is enough time to try it.
 
 Download [the local Python exercise](/assets/examples/ai-deadline-budget/retry_budget.py). Before each command, calculate whether there is enough time to retry. The first read times out unless you pass a different result.
