@@ -63,6 +63,8 @@ Here's the check I'd take into a design meeting: **What is true? What does the r
 
 ## After listening: build the smallest useful semantic layer
 
+**Problem.** A single flag makes three teams agree for the wrong reason. If warehouse writes `ready=true` after reservation and dispatch treats it as permission, the interface has lost the credit decision and the identity of the person requesting release. A second label in the UI will not fix that contract. Return the three answers separately so each caller can use the one it needs.
+
 **Operating context.** The packing lab has a narrow classroom meaning of ready: a current reservation covers the order. This exercise adds a separate question about release policy, then checks whether a user may request release. Assume the facts have already been matched to the right order and passed the [evidence checks](/labs/ai-ready/engineering/when-the-record-is-not-enough/).
 
 ~~~text
