@@ -33,6 +33,9 @@ semantic_links:
     title: "Give the Pilot a Stop Rule"
     url: "/labs/ai-ready/engineering/give-the-pilot-a-stop-rule/"
   - type: "same_domain"
+    title: "What Does the System Mean by Ready?"
+    url: "/labs/ai-ready/engineering/what-does-the-system-mean-by-ready/"
+  - type: "same_domain"
     title: "When the Record Is Not Enough"
     url: "/labs/ai-ready/engineering/when-the-record-is-not-enough/"
   - type: "parent_context"
@@ -44,9 +47,6 @@ semantic_links:
   - type: "same_domain"
     title: "AI Engineering for Consultants and Systems Analysts"
     url: "/labs/ai-ready/engineering-course/"
-  - type: "same_domain"
-    title: "AI Engineering 04–06 · Does the receiving desk need an agent?"
-    url: "/labs/ai-ready/engineering-course/connected-systems/"
 # ai-discovery-managed:end
 ---
 # What Should Drive the Next Change?

@@ -27,6 +27,9 @@ semantic_links:
     title: "Give the Pilot a Stop Rule"
     url: "/labs/ai-ready/engineering/give-the-pilot-a-stop-rule/"
   - type: "same_domain"
+    title: "What Does the System Mean by Ready?"
+    url: "/labs/ai-ready/engineering/what-does-the-system-mean-by-ready/"
+  - type: "same_domain"
     title: "What Should Drive the Next Change?"
     url: "/labs/ai-ready/engineering/what-should-drive-the-next-change/"
   - type: "parent_context"
@@ -38,9 +41,6 @@ semantic_links:
   - type: "same_domain"
     title: "AI Engineering 04–06 · Does the receiving desk need an agent?"
     url: "/labs/ai-ready/engineering-course/connected-systems/"
-  - type: "same_domain"
-    title: "AI Engineering 01–03 · What can the assistant prove?"
-    url: "/labs/ai-ready/engineering-course/foundations/"
 # ai-discovery-managed:end
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/learn/">Learn</a></li><li><a href="/labs/ai-ready/video-lessons/">AI Engineering</a></li><li aria-current="page">Module 2 workshop</li></ol></nav>

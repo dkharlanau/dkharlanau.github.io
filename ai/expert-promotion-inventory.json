@@ -4,7 +4,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
     "enabled": 307,
-    "excluded": 199,
+    "excluded": 200,
     "deferred": 573
   },
   "entries": [
@@ -7229,6 +7229,18 @@
       "status": "reviewed",
       "title": "A Valid AI Response Can Still Be Wrong",
       "expert_domain": "sap-ams",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/ai-ready/engineering/what-does-the-system-mean-by-ready.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering/what-does-the-system-mean-by-ready/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "What Does the System Mean by Ready?",
+      "expert_domain": "sap-architecture",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },
