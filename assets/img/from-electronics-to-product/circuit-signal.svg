@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 160" width="400" height="160">
+<defs><pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0v12" fill="none" stroke="#e6eaf0" stroke-width="1"/></pattern></defs>
+<rect width="400" height="160" fill="#f7f8fa"/><rect x="12" y="12" width="376" height="120" fill="url(#grid)"/>
+<g fill="none" stroke="#374151" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M48 91h35V46h26l7-9 14 18 14-18 14 18 7-9h34v45H83"/><path d="M48 80v22m-9-17v12m160-51h25"/><circle cx="193" cy="46" r="7" fill="#dce9ff"/><path d="M221 63h19m-9-9 9 9-9 9"/><path d="M253 94V37m0 57h112" class="dim"/><path d="M254 78h21l11-25 15 19 10-21 13 9 9-9 12 7h18" class="blue"/><g fill="#1254f5" stroke="none"><circle cx="275" cy="78" r="3"/><circle cx="301" cy="72" r="3"/><circle cx="324" cy="60" r="3"/><circle cx="345" cy="58" r="3"/></g></g>
+<style>.blue{stroke:#1254f5;stroke-width:2.4}.dim{stroke:#7b8595;stroke-dasharray:4 5}</style>
+<path d="M13 132h374" stroke="#d6dce5"/>
+<g fill="#394456" font-family="system-ui,sans-serif" font-size="14" font-weight="600" text-anchor="middle"><text x="72" y="151">Power</text><text x="200" y="151">Sensor</text><text x="328" y="151">Reading</text></g>
+</svg>

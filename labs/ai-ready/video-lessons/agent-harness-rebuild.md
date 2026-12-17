@@ -1,7 +1,7 @@
 ---
 layout: course-lesson
 title: "Before You Add Another AI Agent"
-description: "A spoken introduction to choosing a workflow, one bounded AI agent or several specialists, with a clear test for when to add complexity."
+description: "Choose between a workflow and an AI agent. Build and test a read-only warehouse packing check in Python, without an API key."
 permalink: /labs/ai-ready/video-lessons/agent-harness-rebuild/
 study_course: videos
 status: reviewed
@@ -45,44 +45,78 @@ semantic_links:
 ---
 # Before You Add Another AI Agent
 
-Decide what a finished case looks like before you decide how many agents to build. If the checks always follow the same steps, a workflow may be enough. If the next check depends on what you find, start with one agent and give it a clear finish line. Add a specialist only when you can name a separate judgment it needs to make.
+**Put the rule in code and give the model only the work that needs judgment.** Start by asking what facts would settle the question. If you know which records to check and how to read them, you can build a workflow for that part. An agent can still help with a request that doesn't arrive in the form you expected.
 
-At 8:54, six minutes before her first project meeting, Maya gets a message from IT: “Your access request is complete.” She clicks the link. The workspace says, “You don’t have access.”
+## Ten filters on the shelf
 
-Put those two messages next to each other. Which one do you believe?
+A warehouse colleague asks whether they can start packing an order for ten filters. The stock screen shows ten filters on the shelf. That sounds like a yes until you open the reservation record and see that those ten belong to another order. The stock screen was right. It just answered a different question.
 
-I’d believe both, at least for now. They come from different systems and may describe different things. The request system knows that a step was finished. The workspace decides whether Maya can get in. Before I draw an AI architecture, I want to know what the word *complete* means in each place.
+Suppose the warehouse only starts packing once the entire order is reserved. That makes the check straightforward. If ten filters are reserved for this order, it meets that rule. If none are reserved for it, the order has to wait. If the reservation service doesn't answer, we don't know yet. I'd keep those outcomes separate because the warehouse can act on a shortage, while a missing record gives support something to investigate.
 
-## What would you actually check?
+## What would the agent do here?
 
-Say I’m working the support ticket. I’d look at the account named in the request, then at the account Maya’s browser is using, and finally at the workspace membership. Suppose the invitation went to her work account, but her browser opened it under a personal account. That gives me something concrete to tell her: “Switch accounts and try the link again.” I still wouldn’t close the ticket as fixed until she can get in or we have another agreed way to confirm it.
+If the person gives you the order number, the workflow can check it directly. Things change when the message says, “Can we pack the filters from yesterday?” Several orders might fit that description. An agent can ask which order the person means. If you later give it permission to search, it can find a possible match and ask the person to confirm it. Once the number is confirmed, it uses the same check as the order form.
 
-Now take away the membership list. The same explanation might still sound convincing, but there’s a piece I can’t check. I can tell Maya about the account mismatch if I verified it. I can’t promise that switching accounts will get her in. The workspace owner can check that last piece. This is a useful handover: it says what we know, what we don’t, and who can answer the remaining question.
+Behind that conversation, the model proposes an action and the application checks whether it can run. The application makes sure the lookup uses the confirmed number. We often call the code that enforces these limits a harness. In this example it never gives the model a tool that releases an order or moves stock.
 
-## Where would I put the AI?
-
-If the same checks work in the same order for every ticket, I’d write a workflow. It can look up the three records and compare the account details. The model doesn’t need to guess which account was invited.
-
-Real tickets are rarely that tidy. Someone writes, “The link worked on Friday, now it takes me to the wrong place,” and attaches two screenshots. One agent could make sense of the description and choose which approved check to run first. The software around it keeps the ticket open, records which checks ran and blocks anything that would grant access. That surrounding software is what engineers mean by a *harness*. It keeps the rules in one place even when the path through the case changes.
-
-I’d consider another agent if it could answer a question the first one shouldn’t be allowed to answer directly. For example, the identity team might expose a narrow check that confirms whether two account records belong to the same person without sharing either record. I’d try that as a regular service first. A second agent makes sense only if its part of the job also needs judgment.
-
-Here’s the test I’d use: give both designs the same ticket, then remove access to the membership list. Which design tells Maya something useful without pretending it verified the fix? Can the support analyst trace the answer back to the records? Does the extra agent reduce the work for the team, or just add another message to read?
-
-Here’s where I’d use this in SAP. The warehouse team says a delivery change isn’t showing up. I’d check the delivery in SAP, the outbound event or API call in the integration monitor, and the delivery record the warehouse system actually uses. If a workflow can run those lookups the same way every time, I’d automate them as ordinary steps. I’d use AI where a support note is unclear and an analyst needs help deciding which check to run next.
-
-That’s the conversation I want before anyone asks, “How many agents should we build?” Show me where the case ends, and then show me what the extra agent adds.
+I would look for a second agent only if there's a separate investigation that needs its own judgment and access. If the warehouse team can give me the answer through a read-only service, I don't need another model. Before adding one, I'd make the reservation record unavailable in a test and check that both routes report the same gap. The useful design is one where the agent can clarify the question and the same rule still decides the outcome.
 
 ---
 
-## After listening: compare three designs
+**After listening**
 
-**Problem and operating context.** This is support triage, not account administration. The goal is to explain why access is blocked and identify the next owner without granting access or passing private account records between teams. For a fair comparison, hold these constraints constant across designs: the same permitted fields, the same lookup budget, and no account changes.
+## The architecture at a glance
 
-Use the same practice cases for a fixed workflow, one bounded agent, and three specialists. Try a valid work account with confirmed membership, an invitation opened under a different account, and a case where permission to read membership is withheld. Decide the expected outcomes before running either agent design. Count supported conclusions, unsupported claims, tool calls, elapsed time, and cases that need a human. Do not grant access or use live identity records for the exercise.
+![An order form goes directly to the Python packing check. In the optional chat path, the agent app calls the LLM API and passes any tool request through a gate that checks the confirmed order ID. Both paths produce the same kind of JSON result.](/assets/img/learning/packing-check-architecture.svg)
 
-The same comparison works for an SAP order in a test environment that didn’t reach the next system: check the order, its master data and the integration trace; preserve each source reference. Keep permissions and the finish condition outside the model. Separate agents can be justified by real ownership or access boundaries, not just different job titles in a diagram.
+[Open the full-size diagram](/assets/img/learning/packing-check-architecture.svg).
 
-**Source:** [Fuad Ali (Arize AI), “We Kept Rebuilding Our AI Agent. Here’s What Survived” (AI Engineer)](https://www.youtube.com/watch?v=YIhvrvHtonk) · [Searchable transcript](https://ainotes.us/summary/we-kept-rebuilding-our-ai-agent-here-s-what-survived-fuad-ali-arize-ai). Arize’s experience is speaker-reported and specific to that system. These are teaching examples, not results from a live project. The original recording was not independently rechecked.
+**How to read the sketch.** In the dashed area, the agent app sends the message and the tool description to the LLM API. The model can propose a question or a tool call. The app owns the conversation; its tool gate checks the request and decides whether the tool may run. The packing decision itself stays in Python.
 
-**Related:** [Agent Architecture](/labs/ai-ready/agent-architecture/) · [Evals and Reliability](/labs/ai-ready/evals-reliability/) · [Memory and State](/labs/ai-ready/engineering/memory-state/) · [Standard Agents](/labs/ai-ready/standard-agents/).
+**What you can run now.** The lab uses Python 3, local order and reservation records, and a JSON result. The tool command simulates the gate without an LLM. To connect real data later, replace the local records with read-only adapters for the order service and warehouse API. The rule and test cases can stay the same.
+
+## After listening: build it yourself
+
+You'll build one read-only packing check and use it in two ways: directly from a workflow, then through the same tool interface an agent would use. The second run supplies a sample tool request. It does not call a language model.
+
+### What you need
+
+- **Python 3** to run the check and handle tool requests.
+- **A terminal** to run the commands and see the result.
+- **A text editor** to change the practice records. Download [packing_check.py](/assets/examples/packing_check.py) into a folder you can open in your terminal.
+
+You don't need a model, API key, SAP system, database, or extra Python packages for this lab. On Windows, try **py -3** if **python3** isn't available.
+
+### 1. Run the rule without AI
+
+```sh
+python3 packing_check.py workflow A101
+python3 packing_check.py workflow A102
+python3 packing_check.py workflow A104
+```
+
+**A101** has all ten filters reserved and returns **ready_to_pack**. **A102** has a confirmed reservation of zero for this order and returns **hold**. For **A104** the reservation is unavailable and the program returns **check_unavailable**. It doesn't replace missing evidence with a zero. Open the file, change A102's reservation from zero to ten, and rerun it. Only that order should change.
+
+### 2. Run the same check through a tool
+
+```sh
+python3 packing_check.py tool A101
+python3 packing_check.py tool
+```
+
+The first command sends a sample tool request for the confirmed order. It produces the same result as the workflow. The second has no order number and returns **ask_for_order_id**. Try adding **--requested-order A102** to the first command: the program rejects the mismatch. Try **--tool release_order**: the program refuses that tool. The check never writes to the order.
+
+### 3. Connect a model when the request really needs one
+
+In a test environment, use your model runtime's tool-calling feature. That feature lets the model ask your code to run a named function; the model doesn't run the function itself.
+
+1. **Define the tool.** Expose one read-only function named **check_order**. It takes one required text field, **order_id**, and returns the status, quantities when known, and evidence references. You don't need a warehouse write tool.
+2. **Keep the confirmed reference in your application.** Give the model this instruction: “Ask for the order number if it's missing. Only request the packing check for the confirmed order. Explain the result. If the check is unavailable, say what is missing.”
+3. **Run the request through the same dispatcher.** Map the model's tool request to the name and order number the lab accepts. Reject unknown tools and mismatched references in code. Return the verified result to the model for an explanation, and show the status from the tool separately so a polished reply can't change the decision.
+4. **Replace the practice records last.** Connect read-only adapters to the order service and the warehouse reservation API in a test environment. Translate a timeout, denied read or uncertain match into **check_unavailable**. Check that both records refer to the same order, warehouse and unit of measure.
+
+Before calling a connected version ready, repeat the lab cases, then add a stale reservation and two orders with similar references. The local script checks the stated packing rule; it doesn't prove that a real warehouse uses that rule or that a model will always choose the right tool.
+
+**Course source:** [Fuad Ali, “We Kept Rebuilding Our AI Agent. Here’s What Survived” (AI Engineer)](https://www.youtube.com/watch?v=YIhvrvHtonk). The packing case is a practice exercise.
+
+**Next lesson:** [How to hand work from one agent to another](/labs/ai-ready/video-lessons/safe-multi-agent-handoffs/).

@@ -3,7 +3,7 @@
   "id": "https://dkharlanau.github.io/labs/from-electronics-to-product/#knowledge",
   "url": "https://dkharlanau.github.io/labs/from-electronics-to-product/",
   "title": "From Electronics to Product",
-  "description": "A practical design lab for building useful physical devices with Arduino, ESP32, sensors, kinetic interfaces, 3D-printed enclosures and local AI.",
+  "description": "A course for architects, analysts and consultants: learn electronics, firmware, industrial design and connected product engineering through practical exercises.",
   "language": "en",
   "author": {
     "id": "https://dkharlanau.github.io/#dkharlanau",
@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-12-16",
-    "last_modified_at": "2026-12-16",
-    "evidence_review_mode": "Agent editorial review of the proposed learning programme, public technical references and evidence boundaries. No hardware construction, model accuracy or user outcomes are claimed.",
+    "last_modified_at": "2026-12-17",
+    "evidence_review_mode": "Editorial review of the course sequence, starter exercises and linked technical references. No hardware construction or test results are claimed.",
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-16",
+    "content_updated_at": "2026-12-17",
     "last_reviewed_at": "2026-12-16",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-16"
+    "significant_lastmod": "2026-12-17"
   },
   "search": {
     "intent": "How to turn an Arduino or ESP32 electronics prototype into a useful physical product",
@@ -63,12 +63,20 @@
   ],
   "sources": [
     {
-      "title": "Google AI Edge — Pose Landmarker",
-      "url": "https://developers.google.com/edge/mediapipe/solutions/vision/pose_landmarker"
+      "title": "Arduino — Built-in Examples",
+      "url": "https://docs.arduino.cc/built-in-examples/"
     },
     {
-      "title": "Espressif — Arduino ESP32 GPIO API",
-      "url": "https://docs.espressif.com/projects/arduino-esp32/en/latest/api/gpio.html"
+      "title": "Espressif — Schematic Checklist",
+      "url": "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/schematic-checklist.html"
+    },
+    {
+      "title": "CloudEvents v1.0.2",
+      "url": "https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md"
+    },
+    {
+      "title": "NIST IoT Device Cybersecurity Capability Core Baseline",
+      "url": "https://csrc.nist.gov/pubs/ir/8259/a/final"
     }
   ],
   "factual_review": {

@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review decision provenance, rejected alternatives and ownership; product workflow remains speaker-attributed. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "preserve product intent and architecture decision history in AI coding"
-last_modified_at: 2026-11-11
+last_modified_at: 2026-12-17
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -45,9 +45,21 @@ semantic_links:
 ---
 # The Code Is Correct. Is It the Right Change?
 
-A coding agent adds a new option to a screen. All tests pass. Yet the team removed the same option six months earlier because it confused users. The code has no way to tell the agent **why the earlier decision existed**.
+**Before changing a rule, find out what it was put there to protect.** A passing test can show that a new feature works as written. It can’t tell you whether the feature still serves the people who use it.
 
-Tom Moor (Linear) focuses on that gap in [What Your Coding Agent Can't See in the Code](https://aietalks.com/talks/what-your-coding-agent-cant-see-in-the-code). A change can be technically correct and still violate product intent, historical decisions or existing ownership. This is especially relevant in long-lived ERP implementations.
+A team asks for a “Confirm all” button on an order screen. There are forty orders in a queue, and confirming them one at a time is slow. A coding agent could add the button and write a test showing that all forty orders change status. Then a reviewer finds an old issue. The team removed the same button because people were confirming orders they hadn’t opened. The request makes sense, but going back to the old behaviour would bring the same problem back.
+
+I’d take the current request and the old decision to the person who owns order review. Is the aim to confirm checked orders faster, or has the team actually decided that some orders no longer need individual checks? Those are different changes. In the first case, the button could confirm only the orders the reviewer has already opened and checked. In the second case, we need a new decision about which orders can skip a check and who accepts the risk.
+
+For the narrower change, I’d give the agent the old decision and two cases to test. A checked order can be confirmed in the group. An unchecked order stays in the queue. If the old documents disagree about what counts as checked, I'd get an answer before the agent writes code that silently picks one meaning.
+
+Before you approve a feature, ask what an earlier version taught the team. One example that preserves that lesson can tell you more than another happy-path test.
+
+---
+
+**After listening**
+
+Tom Moor (Linear) discusses missing product context in [What Your Coding Agent Can't See in the Code](https://aietalks.com/talks/what-your-coding-agent-cant-see-in-the-code). The same problem matters in long-lived ERP systems.
 
 ## Context is more than the repository
 
@@ -73,7 +85,7 @@ Before approval, the reviewer should ask:
 - Who owns the rule: SD configuration, master data governance or an integration mapping?
 - Is the new behavior standard, customization or landscape-specific?
 
-A model may surface relevant past design records. It must **not** infer an undocumented business rule from one PR comment. Preserve source links and dates.
+For example, run the same change against one order that should inherit the value and one that must preserve an explicit override. If both get the default, don't merge just because the first test passed. A model can surface a past decision, but one PR comment does not establish a current business rule. Keep the source, version and owner with the decision.
 
 ## Compact decision record
 
@@ -101,6 +113,8 @@ Choose one real **public** PR in a project you own. Compare its description with
 Then give a coding agent the same task with and without the decision history. Evaluate which version respects the product boundary and which introduces unnecessary functionality. The agent's final answer is not sufficient; inspect the diff and tests.
 
 **Lead question:** When the best code implementation conflicts with a previously approved architecture decision, who can authorize the exception? What evidence would justify reopening that decision?
+
+**Takeaway:** Before asking for a patch, give the agent the decision it must preserve and a case that would expose a violation.
 
 Related: [Evidence-backed PRs](/labs/ai-ready/video-lessons/evidence-backed-ai-prs/) · [Decision Design](/ddd/) · [Source talk](https://aietalks.com/talks/what-your-coding-agent-cant-see-in-the-code).
 

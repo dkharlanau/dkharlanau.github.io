@@ -1,0 +1,88 @@
+agent-harness-rebuild:
+  tile: /assets/img/learning/workflow-agent-rule.svg
+  alt: An order form goes straight to the packing rule; chat goes through an agent app that consults the LLM.
+  share: /assets/og/ai-engineering/agent-harness-rebuild.jpg
+safe-multi-agent-handoffs:
+  tile: /assets/img/learning/ai-engineering/safe-multi-agent-handoffs.svg
+  alt: After a timeout, a read-back finds the completed write and skips the retry.
+  share: /assets/og/ai-engineering/safe-multi-agent-handoffs.jpg
+agent-identity-delegation:
+  tile: /assets/img/learning/ai-engineering/agent-identity-delegation.svg
+  alt: Requester and approver records point to the executing agent and its scoped tool.
+  share: /assets/og/ai-engineering/agent-identity-delegation.jpg
+agent-skills-supply-chain:
+  tile: /assets/img/learning/ai-engineering/agent-skills-supply-chain.svg
+  alt: A skill file links to instructions and a dependency; all paths lead to review before execution.
+  share: /assets/og/ai-engineering/agent-skills-supply-chain.jpg
+ai-oncall-sap-ams:
+  tile: /assets/img/learning/ai-engineering/ai-oncall-sap-ams.svg
+  alt: A rising ladder leads from observe to suggest to approved action.
+  share: /assets/og/ai-engineering/ai-oncall-sap-ams.jpg
+llm-admission-control:
+  tile: /assets/img/learning/ai-engineering/llm-admission-control.svg
+  alt: A limit check sends incoming requests to run, wait or decline.
+  share: /assets/og/ai-engineering/llm-admission-control.jpg
+decision-models-before-llms:
+  tile: /assets/img/learning/ai-engineering/decision-models-before-llms.svg
+  alt: A router sends known cases through a rule and unclear cases through an optional model.
+  share: /assets/og/ai-engineering/decision-models-before-llms.jpg
+agent-first-documentation:
+  tile: /assets/img/learning/ai-engineering/agent-first-documentation.svg
+  alt: A versioned source serves a reader and a retrieval system.
+  share: /assets/og/ai-engineering/agent-first-documentation.jpg
+retrieval-before-model-upgrade:
+  tile: /assets/img/learning/ai-engineering/retrieval-before-model-upgrade.svg
+  alt: A question passes through search and source selection before an answer is drafted.
+  share: /assets/og/ai-engineering/retrieval-before-model-upgrade.jpg
+graph-engineering-execution-context:
+  tile: /assets/img/learning/ai-engineering/graph-engineering-execution-context.svg
+  alt: Three graph layers label the execution path, context and procedure separately.
+  share: /assets/og/ai-engineering/graph-engineering-execution-context.jpg
+evidence-for-every-data-cell:
+  tile: /assets/img/learning/ai-engineering/evidence-for-every-data-cell.svg
+  alt: A changed cell links to a record and rule before a human review decision.
+  share: /assets/og/ai-engineering/evidence-for-every-data-cell.jpg
+hybrid-ai-review-for-data-changes:
+  tile: /assets/img/learning/ai-engineering/hybrid-ai-review-for-data-changes.svg
+  alt: Rules check facts, a model reviews context, and a person decides what happens on risk.
+  share: /assets/og/ai-engineering/hybrid-ai-review-for-data-changes.jpg
+graph-first-legacy-modernization:
+  tile: /assets/img/learning/ai-engineering/graph-first-legacy-modernization.svg
+  alt: Legacy and new paths reach a comparison of their observable business effects.
+  share: /assets/og/ai-engineering/graph-first-legacy-modernization.jpg
+agent-caching-task-economics:
+  tile: /assets/img/learning/ai-engineering/agent-caching-task-economics.svg
+  alt: Model cost and human review effort feed the cost of an accepted result.
+  share: /assets/og/ai-engineering/agent-caching-task-economics.jpg
+modern-prompts-and-eval-hillclimbing:
+  tile: /assets/img/learning/ai-engineering/modern-prompts-and-eval-hillclimbing.svg
+  alt: One prompt version is tuned on a development set and tested on a separate holdout set.
+  share: /assets/og/ai-engineering/modern-prompts-and-eval-hillclimbing.jpg
+evaluating-answers-with-no-ground-truth:
+  tile: /assets/img/learning/ai-engineering/evaluating-answers-with-no-ground-truth.svg
+  alt: Human examples and a rubric calibrate a judge; disagreements are set aside for review.
+  share: /assets/og/ai-engineering/evaluating-answers-with-no-ground-truth.jpg
+self-improving-agents-eval-gates:
+  tile: /assets/img/learning/ai-engineering/self-improving-agents-eval-gates.svg
+  alt: A candidate is evaluated; a pass can release, while a fail keeps the baseline.
+  share: /assets/og/ai-engineering/self-improving-agents-eval-gates.jpg
+evidence-backed-ai-prs:
+  tile: /assets/img/learning/ai-engineering/evidence-backed-ai-prs.svg
+  alt: An exact commit links to a test run and its artifact before review.
+  share: /assets/og/ai-engineering/evidence-backed-ai-prs.jpg
+agent-platform-beyond-model-harness:
+  tile: /assets/img/learning/ai-engineering/agent-platform-beyond-model-harness.svg
+  alt: The agent runs through a harness supported by state, quotas and recovery controls.
+  share: /assets/og/ai-engineering/agent-platform-beyond-model-harness.jpg
+work-oriented-mcp-and-code-mode:
+  tile: /assets/img/learning/ai-engineering/work-oriented-mcp-and-code-mode.svg
+  alt: Several raw methods sit behind one scoped task tool with an explicit sandbox boundary.
+  share: /assets/og/ai-engineering/work-oriented-mcp-and-code-mode.jpg
+product-intent-for-coding-agents:
+  tile: /assets/img/learning/ai-engineering/product-intent-for-coding-agents.svg
+  alt: A business goal and a recorded decision lead to code and an acceptance check.
+  share: /assets/og/ai-engineering/product-intent-for-coding-agents.jpg
+scaling-ai-beyond-the-power-user:
+  tile: /assets/img/learning/ai-engineering/scaling-ai-beyond-the-power-user.svg
+  alt: A request passes through two teams to an outcome measured across the whole flow.
+  share: /assets/og/ai-engineering/scaling-ai-beyond-the-power-user.jpg

@@ -4,7 +4,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
     "enabled": 307,
-    "excluded": 192,
+    "excluded": 193,
     "deferred": 575
   },
   "entries": [
@@ -7456,7 +7456,7 @@
       "verified": true,
       "status": "reviewed",
       "title": "Before You Add Another AI Agent",
-      "expert_domain": "ai-sap-operations",
+      "expert_domain": "sap-integration",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },
@@ -9112,7 +9112,19 @@
       "verified": true,
       "status": "reviewed",
       "title": "From Electronics to Product",
-      "expert_domain": "sap-integration",
+      "expert_domain": "sap-ams",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/from-electronics-to-product/what-the-circuit-is-doing.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/what-the-circuit-is-doing/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "What the Circuit Is Doing",
+      "expert_domain": "sap-ams",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },

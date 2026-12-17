@@ -6,11 +6,11 @@
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1114,
-    "indexable_pages": 713,
-    "reviewed_retrieval_pages": 499,
+    "markdown_pages": 1115,
+    "indexable_pages": 714,
+    "reviewed_retrieval_pages": 500,
     "routing_pages": 7,
-    "ready_pages": 706,
+    "ready_pages": 707,
     "needs_metadata": 1,
     "needs_depth": 6,
     "deferred_pages": 401
@@ -398,6 +398,7 @@
         "https://dkharlanau.github.io/labs/ai-ready/engineering/structured-output/",
         "https://dkharlanau.github.io/labs/ai-ready/labs/mcp-readonly/",
         "https://dkharlanau.github.io/labs/ai-ready/tools-mcp/",
+        "https://dkharlanau.github.io/labs/ai-ready/video-lessons/agent-harness-rebuild/",
         "https://dkharlanau.github.io/labs/ai-ready/video-lessons/agent-identity-delegation/",
         "https://dkharlanau.github.io/labs/ai-ready/video-lessons/work-oriented-mcp-and-code-mode/",
         "https://dkharlanau.github.io/labs/assessment/",
@@ -435,7 +436,6 @@
         "https://dkharlanau.github.io/labs/enterprise-context/procurement/tax-code-determination/",
         "https://dkharlanau.github.io/labs/enterprise-context/release-readiness/",
         "https://dkharlanau.github.io/labs/enterprise-context/testing/",
-        "https://dkharlanau.github.io/labs/from-electronics-to-product/",
         "https://dkharlanau.github.io/labs/incident-diagnostics/",
         "https://dkharlanau.github.io/labs/",
         "https://dkharlanau.github.io/labs/industrial-ai/event-replay/",
@@ -1874,10 +1874,10 @@
     {
       "id": "pages",
       "label": "Public site pages",
-      "page_count": 117,
-      "indexable_count": 56,
-      "retrieval_count": 41,
-      "ready_count": 55,
+      "page_count": 119,
+      "indexable_count": 58,
+      "retrieval_count": 43,
+      "ready_count": 57,
       "urls": [
         "https://dkharlanau.github.io/atlas/glossary/available-to-promise/",
         "https://dkharlanau.github.io/atlas/glossary/clean-core/",
@@ -1949,6 +1949,8 @@
         "https://dkharlanau.github.io/labs/enterprise-context/procurement/suppliers/automatic-payments/",
         "https://dkharlanau.github.io/labs/enterprise-context/procurement/suppliers/bank-clearing/",
         "https://dkharlanau.github.io/labs/enterprise-context/procurement/suppliers/rejections-recovery/",
+        "https://dkharlanau.github.io/labs/from-electronics-to-product/",
+        "https://dkharlanau.github.io/labs/from-electronics-to-product/what-the-circuit-is-doing/",
         "https://dkharlanau.github.io/labs/industrial-ai/",
         "https://dkharlanau.github.io/labs/industrial-ai/local-lab/",
         "https://dkharlanau.github.io/labs/industrial-ai/order-handover/",
@@ -33117,7 +33119,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 5528,
+        "body_characters": 7438,
         "heading_count": 5,
         "headings": [
           "What did one accepted answer cost?",
@@ -33163,7 +33165,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 5598,
+        "body_characters": 6907,
         "heading_count": 4,
         "headings": [
           "The real failure: a precise question finds the wrong paragraph",
@@ -33183,11 +33185,12 @@
       "source_file": "labs/ai-ready/video-lessons/agent-harness-rebuild.md",
       "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/agent-harness-rebuild/",
       "title": "Before You Add Another AI Agent",
-      "description": "A spoken introduction to choosing a workflow, one bounded AI agent or several specialists, with a clear test for when to add complexity.",
+      "description": "Choose between a workflow and an AI agent. Build and test a read-only warehouse packing check in Python, without an API key.",
       "content_type": "labs",
       "section": "ai-ready",
       "clusters": [
-        "ai-agents"
+        "ai-agents",
+        "sap-integration"
       ],
       "primary_cluster": "ai-agents",
       "tags": [
@@ -33210,12 +33213,17 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 5878,
-        "heading_count": 3,
+        "body_characters": 7171,
+        "heading_count": 8,
         "headings": [
-          "What would you actually check?",
-          "Where would I put the AI?",
-          "After listening: compare three designs"
+          "Ten filters on the shelf",
+          "What would the agent do here?",
+          "The architecture at a glance",
+          "After listening: build it yourself",
+          "What you need",
+          "1. Run the rule without AI",
+          "2. Run the same check through a tool",
+          "3. Connect a model when the request really needs one"
         ],
         "internal_link_count": 4,
         "decision": "ready",
@@ -33257,7 +33265,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6215,
+        "body_characters": 7455,
         "heading_count": 7,
         "headings": [
           "Four identities are not one",
@@ -33305,7 +33313,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 5006,
+        "body_characters": 6578,
         "heading_count": 5,
         "headings": [
           "Separate three layers",
@@ -33353,7 +33361,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 4902,
+        "body_characters": 6105,
         "heading_count": 4,
         "headings": [
           "Why the first file is not the whole story",
@@ -33541,7 +33549,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6262,
+        "body_characters": 7514,
         "heading_count": 6,
         "headings": [
           "The autonomy ladder",
@@ -33640,7 +33648,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6295,
+        "body_characters": 7108,
         "heading_count": 6,
         "headings": [
           "The core distinction",
@@ -33687,7 +33695,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 4669,
+        "body_characters": 6660,
         "heading_count": 4,
         "headings": [
           "The first evaluator must be calibrated people",
@@ -33734,7 +33742,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 5035,
+        "body_characters": 6892,
         "heading_count": 5,
         "headings": [
           "The difference between explanation and evidence",
@@ -33780,7 +33788,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 5167,
+        "body_characters": 6393,
         "heading_count": 5,
         "headings": [
           "Distinguish three data operations",
@@ -33826,7 +33834,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8057,
+        "body_characters": 9269,
         "heading_count": 6,
         "headings": [
           "Do not mix these three graphs",
@@ -33873,7 +33881,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 5406,
+        "body_characters": 6700,
         "heading_count": 5,
         "headings": [
           "Translation is not modernization",
@@ -33919,7 +33927,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 5100,
+        "body_characters": 6340,
         "heading_count": 5,
         "headings": [
           "Draw the three boundaries before installing an AI reviewer",
@@ -33968,7 +33976,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 9469,
+        "body_characters": 10518,
         "heading_count": 8,
         "headings": [
           "Module ·",
@@ -33980,7 +33988,7 @@
           "More practice",
           "Editorial and source checks"
         ],
-        "internal_link_count": 18,
+        "internal_link_count": 19,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -34021,7 +34029,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 10334,
+        "body_characters": 11163,
         "heading_count": 9,
         "headings": [
           "Why request counts are misleading",
@@ -34071,7 +34079,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 5620,
+        "body_characters": 7456,
         "heading_count": 4,
         "headings": [
           "Treat prompts as versioned software",
@@ -34116,7 +34124,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 4235,
+        "body_characters": 5854,
         "heading_count": 4,
         "headings": [
           "Context is more than the repository",
@@ -34161,7 +34169,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 5174,
+        "body_characters": 6579,
         "heading_count": 4,
         "headings": [
           "A retrieval pipeline loses information at each boundary",
@@ -34208,7 +34216,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6742,
+        "body_characters": 4822,
         "heading_count": 4,
         "headings": [
           "Decide who gets to act",
@@ -34253,7 +34261,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3939,
+        "body_characters": 5530,
         "heading_count": 4,
         "headings": [
           "A systems-thinking diagnosis",
@@ -34298,7 +34306,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 4923,
+        "body_characters": 7017,
         "heading_count": 5,
         "headings": [
           "Self-improvement is a controlled release pipeline",
@@ -34399,7 +34407,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 5228,
+        "body_characters": 6422,
         "heading_count": 4,
         "headings": [
           "Two engineering levers",
@@ -40178,13 +40186,13 @@
       "source_file": "labs/from-electronics-to-product/index.md",
       "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/",
       "title": "From Electronics to Product",
-      "description": "A practical design lab for building useful physical devices with Arduino, ESP32, sensors, kinetic interfaces, 3D-printed enclosures and local AI.",
+      "description": "A course for architects, analysts and consultants: learn electronics, firmware, industrial design and connected product engineering through practical exercises.",
       "content_type": "labs",
       "section": "from-electronics-to-product",
       "clusters": [
-        "sap-integration"
+        "pages"
       ],
-      "primary_cluster": "sap-integration",
+      "primary_cluster": "pages",
       "tags": [
         "electronics",
         "embedded-systems",
@@ -40207,17 +40215,74 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8027,
-        "heading_count": 6,
+        "body_characters": 10425,
+        "heading_count": 16,
         "headings": [
-          "The first project: Bloom",
-          "Prototype before the enclosure",
-          "Design is part of the interface",
-          "Learning path",
-          "A first design exercise",
-          "Evidence and next steps"
+          "Course modules",
+          "Module 01 · Circuits and signals",
+          "Lesson 01. What the circuit is doing",
+          "Lesson 02. A sensor is making a measurement",
+          "Lesson 03. When a reading can be trusted",
+          "Module 02 · Firmware and interaction",
+          "Lesson 04. From readings to states",
+          "Lesson 05. Timing without freezing the device",
+          "Lesson 06. A cue someone can understand",
+          "Module 03 · Form, motion and repair",
+          "Lesson 07. Shape is part of the interface",
+          "Lesson 08. Make motion earn its place",
+          "Lesson 09. From cardboard to CAD",
+          "Module 04 · Connected products and evidence",
+          "Lesson 10. From a signal to a business event",
+          "Lesson 11. Compare the rule before choosing AI"
         ],
-        "internal_link_count": 5,
+        "internal_link_count": 6,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/from-electronics-to-product/what-the-circuit-is-doing.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/what-the-circuit-is-doing/",
+      "title": "What the Circuit Is Doing",
+      "description": "Build a one-LED circuit with an Arduino UNO R3, learn what the resistor does, and trace the current before adding a sensor.",
+      "content_type": "labs",
+      "section": "from-electronics-to-product",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [
+        "electronics",
+        "embedded-systems",
+        "industrial-design",
+        "product-engineering"
+      ],
+      "related_urls": [
+        "/labs/from-electronics-to-product/",
+        "/labs/industrial-ai/",
+        "/labs/industrial-ai/local-lab/"
+      ],
+      "permalink": "/labs/from-electronics-to-product/what-the-circuit-is-doing/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 4656,
+        "heading_count": 3,
+        "headings": [
+          "Why the resistor is there",
+          "Build and test one output",
+          "What this proves"
+        ],
+        "internal_link_count": 2,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,

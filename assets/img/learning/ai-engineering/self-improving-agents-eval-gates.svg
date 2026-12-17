@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="160" viewBox="0 0 400 160" role="img" aria-labelledby="title desc">
+<title id="title">Keep self-improvement behind a release gate.</title><desc id="desc">A candidate is evaluated; a pass can release, while a fail keeps the baseline.</desc>
+<defs>
+ <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="#e2ebf8"/></pattern>
+ <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.75" markerHeight="5.75" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#537caf"/></marker>
+</defs>
+<rect width="400" height="160" fill="#f7faff"/><rect x="9" y="9" width="382" height="142" rx="7" fill="url(#grid)"/>
+<text x="18" y="23" fill="#44678f" font-family="system-ui,sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">LESSON 17</text>
+<path d="M65 147H331" stroke="#b8cae6" stroke-width="1"/>
+<g font-family="system-ui,sans-serif">
+<path d="M96.0 82H121.0V82H146.0" fill="none" stroke="#537caf" stroke-width="1.9" marker-end="url(#arrow)"/>
+<path d="M230.0 82H262.0V43H294.0" fill="none" stroke="#537caf" stroke-width="1.9" marker-end="url(#arrow)"/>
+<path d="M230.0 82H251.5V118H273.0" fill="none" stroke="#537caf" stroke-width="1.9" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+<rect x="16.0" y="67" width="80" height="30" rx="6" fill="#fff" stroke="#afc3e2"/>
+<text x="56" y="86.5" text-anchor="middle" font-size="13" font-weight="700" fill="#18355c">Candidate</text>
+<rect x="150.0" y="67" width="80" height="30" rx="6" fill="#e8f1ff" stroke="#7aa4e1"/>
+<text x="190" y="86.5" text-anchor="middle" font-size="13" font-weight="700" fill="#18355c">Eval gate</text>
+<rect x="298.0" y="28" width="66" height="30" rx="6" fill="#e8f1ff" stroke="#7aa4e1"/>
+<text x="331" y="47.5" text-anchor="middle" font-size="13" font-weight="700" fill="#18355c">Release</text>
+<rect x="277.0" y="103" width="108" height="30" rx="6" fill="#fff" stroke="#afc3e2"/>
+<text x="331" y="122.5" text-anchor="middle" font-size="13" font-weight="700" fill="#18355c">Keep baseline</text>
+</g>
+</svg>

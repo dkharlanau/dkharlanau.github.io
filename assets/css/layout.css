@@ -291,6 +291,46 @@ body[data-page="/labs/ai-ready/engineering-course/"] .page-content nav p a {
 
 .course-module { margin-block: var(--space-6); }
 .page-content .course-module h2 { margin: 0 0 var(--space-3); font: 600 1.45rem/1.25 var(--font-serif); scroll-margin-top: calc(var(--header-height) + var(--space-5)); }
+
+/* Illustrated entries for the AI Engineering modules. */
+.course-lesson-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  padding: 0;
+  margin: var(--space-3) 0 var(--space-4);
+  list-style: none;
+}
+.course-lesson-tiles > li { display: flex; min-width: 0; margin: 0; }
+.course-start-tile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-2);
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  text-decoration: none;
+}
+.course-start-tile img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+.course-start-tile__copy { display: grid; gap: .25rem; }
+.course-start-tile__copy small,
+.course-start-tile__copy > span { color: var(--color-text-muted); }
+.course-start-tile:is(:hover, :focus-visible) strong { color: var(--color-accent-hover); text-decoration: underline; }
+.course-start-tile:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+@media (max-width: 42rem) {
+  .course-lesson-tiles { grid-template-columns: minmax(0, 1fr); }
+}
+
 .course-prerequisite { margin: 0 0 var(--space-3); font-size: 1rem; }
 .page-content:has(> .course-lesson) { width: min(calc(100% - 2 * var(--space-5)), var(--container-content)); padding-top: 0; }
 .course-lesson { min-width: 0; }

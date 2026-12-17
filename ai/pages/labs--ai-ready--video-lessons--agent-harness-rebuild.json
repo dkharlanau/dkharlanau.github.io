@@ -3,7 +3,7 @@
   "id": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/agent-harness-rebuild/#knowledge",
   "url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/agent-harness-rebuild/",
   "title": "Before You Add Another AI Agent",
-  "description": "A spoken introduction to choosing a workflow, one bounded AI agent or several specialists, with a clear test for when to add complexity.",
+  "description": "Choose between a workflow and an AI agent. Build and test a read-only warehouse packing check in Python, without an API key.",
   "language": "en",
   "author": {
     "id": "https://dkharlanau.github.io/#dkharlanau",

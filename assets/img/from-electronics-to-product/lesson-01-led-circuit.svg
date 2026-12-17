@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="592" height="240" viewBox="0 0 592 240" role="img" aria-labelledby="t d">
+  <title id="t">Arduino external LED circuit</title>
+  <desc id="d">Pin D8 connects to a 220-ohm series resistor, then to the LED anode. The LED cathode connects back to Arduino ground. This is a circuit sketch, not a breadboard placement diagram.</desc>
+  <defs><pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#e3ebf7"/></pattern></defs>
+  <rect x="1" y="1" width="590" height="238" rx="14" fill="#f6f9fe" stroke="#cadcf5" stroke-width="2"/>
+  <rect x="14" y="54" width="564" height="172" fill="url(#grid)"/>
+  <g font-family="system-ui,sans-serif" fill="#152d53">
+    <text x="24" y="33" font-size="22" font-weight="700">One path for current</text>
+    <rect x="24" y="77" width="99" height="120" rx="8" fill="#fff" stroke="#86a9df" stroke-width="2"/>
+    <text x="40" y="153" font-size="17" font-weight="650">Arduino</text>
+    <text x="81" y="116" font-size="17" font-weight="750">D8</text>
+    <text x="51" y="178" font-size="17" font-weight="750">GND</text>
+    <g stroke="#245eb4" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M123 110h63l8-11 13 22 13-22 13 22 13-22 9 11h96"/>
+      <path d="M387 110h130v62H123"/>
+      <path d="M356 94v32l26-16z" fill="#e0ecff"/>
+      <path d="M386 94v32"/>
+      <path d="M373 85l13-13m-8 0h8v8m14 5 13-13m-8 0h8v8" stroke-width="2"/>
+    </g>
+    <circle cx="123" cy="110" r="4" fill="#1254f5"/><circle cx="123" cy="172" r="4" fill="#1254f5"/>
+    <text x="219" y="85" font-size="17" font-weight="700" text-anchor="middle">220 Ω</text>
+    <text x="372" y="158" font-size="16" font-weight="700" text-anchor="middle">Red LED</text>
+    <text x="315" y="135" font-size="14" text-anchor="middle">Anode (+)</text>
+    <text x="438" y="135" font-size="14" text-anchor="middle">Cathode (−)</text>
+    <text x="327" y="212" font-size="15" text-anchor="middle">When D8 is HIGH, current returns to GND.</text>
+  </g>
+</svg>

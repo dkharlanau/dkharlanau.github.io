@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 160" width="400" height="160" role="img" aria-labelledby="title description">
+<title id="title">Two routes to the same rule</title>
+<desc id="description">An order form bypasses the model and goes to the Python rule. A chat request goes through the agent application, which exchanges messages with the LLM and forwards a checked tool request to the same rule.</desc>
+<defs>
+  <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0v12" fill="none" stroke="#e2eaf8" stroke-width="1"/></pattern>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#1254bd"/></marker>
+</defs>
+<rect width="400" height="160" fill="#f8faff"/>
+<rect x="10" y="9" width="380" height="142" rx="8" fill="url(#grid)"/>
+<g stroke="#a8c1e8" fill="#fff">
+  <rect x="16" y="18" width="84" height="32" rx="6"/>
+  <rect x="16" y="75" width="84" height="32" rx="6"/>
+  <rect x="125" y="75" width="78" height="32" rx="6" fill="#e7f0ff" stroke="#77a0da"/>
+  <rect x="125" y="125" width="78" height="25" rx="5"/>
+  <rect x="263" y="51" width="121" height="63" rx="8" fill="#edf4ff" stroke="#77a0da"/>
+</g>
+<g fill="none" stroke="#1254bd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)">
+  <path d="M100 34h139v32h19"/>
+  <path d="M100 91h20"/>
+  <path d="M204 91h54"/>
+  <path d="M156 108v12"/>
+  <path d="M172 124v-12"/>
+</g>
+<g font-family="system-ui,sans-serif" text-anchor="middle" fill="#172d50">
+  <g font-size="15" font-weight="700">
+    <text x="58" y="39" font-size="13">Order form</text>
+    <text x="58" y="96">Chat</text>
+    <text x="164" y="96" font-size="13">Agent app</text>
+    <text x="164" y="142">LLM</text>
+    <text x="323.5" y="78">Packing rule</text>
+  </g>
+  <g font-size="13" fill="#355784">
+    <text x="168" y="26">No model</text>
+    <text x="323.5" y="100" font-size="12">Python · read only</text>
+  </g>
+</g>
+</svg>

@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review exact-SHA evidence, stale tests and deterministic migration checks; vendor tools not benchmarked. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "verify AI generated pull request claims with exact commit evidence"
-last_modified_at: 2026-11-17
+last_modified_at: 2026-12-17
 hide_global_cta: true
 tags: [ai, pull-requests, github, testing, evidence, provenance, video-learning]
 career_impact: mapped
@@ -45,11 +45,21 @@ semantic_links:
 ---
 # Your PR Says Tests Passed. Show the Evidence.
 
+**Attach the proof to the version you want someone to approve.** When the version changes, the old test result still means something, but it may no longer answer the question in front of you.
+
+Say a colleague fixes a spreadsheet import that accepts rows without customer numbers. You watch them run a test with an empty cell. The import rejects the row. An hour later, they tidy up the code that handles spaces, push the final version, and leave a note saying the tests passed. You open the change just before lunch, ready to approve it. What would you want to see?
+
+I’d check which version ran the test. Then I’d look for a row whose customer number contains only spaces. A blank cell and a cell full of spaces can look identical on screen, but the program can treat them differently. If the last edit changed how it handles spaces, the earlier test can be both correct and beside the point. I’d want the changed version to reject both bad rows and still accept an ordinary row with a valid number.
+
+That doesn’t mean we need to rerun every check after someone corrects a typo in a comment. The scope of the change matters. For a small edit, the relevant test run and a clear note about what wasn't checked may be enough. If the same rule is used by several imports, one test on the spreadsheet is too narrow. Find the other callers and decide which ones need their own checks.
+
+When you review the next change, look at the claim that would change your decision and ask which result supports it. If the result belongs to a different version, you know exactly what to ask for.
+
+---
+
+**After listening**
+
 **Source:** Stephen Chin and Cassandra Chin, *“Your PR Says the Tests Passed. Prove It.”*, AI Engineer, 10 November 2026 (23 min). [Original talk and presentation](https://ai.engineer/talks/gbeuC0ud1p4-your-pr-says-tests-passed-prove-it).
-
-A coding agent opens a pull request. The description says *“All tests passed.”* That sentence sounds reassuring until you discover the tests ran **before** the final commit—or the agent never captured their output.
-
-The lesson is simple and uncomfortable: **an AI-written summary is a claim, not a test record**.
 
 ## The difference between explanation and evidence
 
@@ -63,7 +73,7 @@ The talk describes Tracetoon, which reconstructs a pull request's background fro
 | “The issue is fixed.” | Reproduction before; passing regression after | Successful compilation only |
 | “Deployment is safe.” | Required approvals, checks and rollout controls | A green unit-test badge alone |
 
-When a check was not captured, say **not captured**. When it failed, say **failed**. When the head commit changed after verification, rerun the relevant checks or mark that evidence stale.
+Start with the claim that would change the reviewer's decision. Add one regression test that fails before the fix and passes after it. In the pull request, link to the run, name the test and record the exact revision the run tested. If that revision differs from the one under review, explain why or rerun it. Mark a missing run **not captured** and a failing check **failed**. For the spreadsheet example, I would want two results side by side: a blank or whitespace-only customer number is rejected, and a valid row still imports.
 
 ## A compact evidence ledger
 
@@ -106,7 +116,7 @@ Business requirement
 
 A graph is helpful when you need to traverse those relationships repeatedly. It also helps detect orphan claims (“this fixes production”) that have no linked test or business observation. But you do **not** need a graph database for five PRs. A small JSON manifest and normal GitHub checks may be enough.
 
-The architecture choice is between **better evidence retrieval** and **more infrastructure**. Use the simpler one until retrieval and review costs justify the graph.
+I’d start with the ledger and existing CI links. I’d add a shared evidence index only if people regularly have to trace the same requirement across several repositories or releases. A graph that stores stale links makes the problem harder to see; someone still has to own the links.
 
 ## A SAP-flavored case
 
@@ -123,6 +133,8 @@ Take one completed PR in a sample repository. Write down five claims from its de
 Classify each claim **supported**, **contradicted**, **not tested**, or **unknown**. Rewrite the PR in plain English using only supported statements.
 
 **Architect challenge:** A code-generation agent tested commit A, then changed one line and pushed commit B. Can the PR say “CI passed”? What tests are now stale, and who is authorized to merge?
+
+**Takeaway:** If the code changed after the test, show a new run or name the evidence that is now stale.
 
 **Related:** [Evals and Reliability](/labs/ai-ready/evals-reliability/) · [Build and Operate](/labs/ai-ready/build-operate/) · [Coding Agents Playbook](/labs/ai-ready/coding-agents/).
 

@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review harness versus runtime/control-plane responsibilities and four recovery cases; vendor experience remains attributed. Original talk and transcript were not independently rechecked in this pass; no live SAP or vendor experiment claimed."
 search_intent: "reliable enterprise agent platform sandbox state and recovery"
-last_modified_at: 2026-12-12
+last_modified_at: 2026-12-17
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -45,9 +45,21 @@ semantic_links:
 ---
 # The Agent Was Fine. The Platform Failed.
 
-The agent can read code, write a patch and run tests. Yet production work fails because its workspace disappears, its secret expires, two agents edit the same branch, or a burst of tasks overloads a shared service. The model may be doing exactly what it was asked to do. **The operating platform is not ready.**
+**Design for the worker to disappear.** Before a job starts, decide what the next worker will need to know if the first one stops halfway through.
 
-Two November talks expose the boundary from different sides: Joey Wang (Harvey), [The Agents Were Fine. Everything Around Them Broke](https://aietalks.com/talks/the-agents-were-fine-everything-around-them-broke), and Akshat Bubna (Modal), [Don't Vibe Code Your Agent Infrastructure](https://aietalks.com/talks/dont-vibe-code-your-agent-infrastructure). Both are vendor perspectives; their architecture problems are general.
+A colleague asks an agent to compare two sales reports and save the differences. The agent writes the file just before the computer restarts. When the job comes back, the screen says it’s still running. One person wants to run it again. Another asks if they can use the file that’s already in the folder. The file has a familiar name, but nobody knows which copy of the reports it used.
+
+I’d give the job a reference and record the two input versions before it starts. Then I’d save the result somewhere the next worker can reach. On restart, the worker can check whether a finished file belongs to that job and those inputs. If the file can't be verified, this read-only comparison can usually run again from the saved inputs. It doesn’t need a more capable model to make that choice.
+
+Change one detail. Instead of saving a report, the worker submits an order to another system. It sends the order, then loses the reply. Now a repeat could create a second order. I’d first look for the original order using a reference assigned before the send. If there’s no reliable way to do that, I’d stop and leave a clear record for the process owner. Scheduling more workers cannot repair that gap.
+
+Before you add a new platform component, interrupt one job on purpose. Try one interruption before the action and one just after it. A good recovery design gives the next worker enough evidence to continue or enough reason to stop.
+
+---
+
+**After listening**
+
+Two November talks examine this boundary: Joey Wang (Harvey), [The Agents Were Fine. Everything Around Them Broke](https://aietalks.com/talks/the-agents-were-fine-everything-around-them-broke), and Akshat Bubna (Modal), [Don't Vibe Code Your Agent Infrastructure](https://aietalks.com/talks/dont-vibe-code-your-agent-infrastructure). Both are vendor perspectives; the failure questions apply outside their products.
 
 ## Separate three layers
 
@@ -90,7 +102,7 @@ For SAP work, the workspace should receive **synthetic data by default**. Produc
 
 Suppose a worker sends an order, saves the returned order number and then records the job as complete. Kill it after it saves the number. Recovery looks easy. The next worker can look up the order.
 
-Move the interruption back one line. SAP has accepted the order and the worker loses the reply before saving anything. A restart now has a job ID and no order number. I would ask the team to recover it using a reference assigned before the send. If the only available lookup requires the missing number, we have just found the most useful test in the platform review.
+Move the interruption back one line. The receiving system accepts the order and the worker loses the reply before it can save the order number. Assign a stable reference before sending and check whether the receiving system can look it up. If it cannot, recovery is unresolved: preserve the record and hand it to the owner rather than sending the order again. In a test, interrupt the worker at both points. The check passes only if the next worker can recover the existing result or stop with a clear reason without creating a duplicate.
 
 ## 45-minute tabletop test
 
@@ -99,6 +111,8 @@ Simulate four incidents in a synthetic agent platform: a sandbox crash after an 
 For each, write the **durable state**, what is safe to retry, who owns recovery and what trace is required. Compare building the environment yourself against managed execution. Add estimated maintenance cost and operational ownership, not just instance pricing.
 
 **Architect question:** A self-hosted sandbox looks cheaper per hour than a managed platform. Which hidden costs could reverse your decision over 12 months?
+
+**Takeaway:** Before trusting a job to run unattended, prove a second worker can recover it or stop for the right person.
 
 Related: [Build and Operate](/labs/ai-ready/build-operate/) · [Safe Handoffs](/labs/ai-ready/video-lessons/safe-multi-agent-handoffs/) · [Security](/labs/ai-ready/security-governance/).
 

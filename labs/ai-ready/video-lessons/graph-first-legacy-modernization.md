@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review business parity and dependency evidence beyond code symbols; vendor scale and duration remain reported claims. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "legacy modernization business parity testing and dependency graphs"
-last_modified_at: 2026-11-11
+last_modified_at: 2026-12-17
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -45,11 +45,19 @@ semantic_links:
 ---
 # AI Can Translate Code. Can It Preserve the Whole Business Process?
 
-**The modernization problem:** A translated function can pass unit tests while changing a downstream posting, field meaning or restart behavior. Business parity requires evidence beyond source-code equivalence.
+**Before replacing old code, agree on what people and connected systems must still see afterward.** The new calculation can be right while the wider business process breaks.
 
-A legacy billing formula is translated to modern Java. Every unit test passes. After deployment, some invoices differ by one cent and an overnight reconciliation job silently fails. The error may not be the formula. It may be the **record layout, rounding mode, batch order, or one of the downstream consumers**.
+A team replaces part of its billing system. On the first test, both versions produce an invoice for one hundred and twenty euros. That looks like a match until the finance team tries to reconcile the invoice the next morning. The old system exported a customer number with a zero at the front. The new code treated it as a number and dropped the zero. The invoice amount never changed, but the receiving system could no longer match the record to the customer.
 
-In [How We Mapped a 35-Million-Line Mainframe in 4 Days](https://aietalks.com/talks/how-we-mapped-a-35-million-line-mainframe-in-4-days), Stephen Chin (Neo4j) and Neeraj Deshmukh (Blitzy) describe mapping a legacy estate as a graph before replacing code. The reported project speed and scale are **presenter claims**; the reusable method is dependency discovery plus continuous parity testing.
+I would start with one invoice and follow it past the point where the new code finishes. Compare the amount, the customer reference and the record the next system actually reads. Then repeat the test with a failure and a restart. If a retry sends the same posting twice, the happy-path result was never enough. When it is hard to see who reads a field, draw a small dependency map around that output. Mark any connection you have only inferred so nobody mistakes the diagram for proof.
+
+There is also a choice to make when the old system itself produces a disputed result. Ask the owner to agree what should happen before using the old output as the expected answer. We are trying to preserve what the business depends on, not every quirk of the implementation. A good first test catches a lost customer reference even when the totals on both screens still agree.
+
+---
+
+**After listening**
+
+In [How We Mapped a 35-Million-Line Mainframe in 4 Days](https://aietalks.com/talks/how-we-mapped-a-35-million-line-mainframe-in-4-days), Stephen Chin (Neo4j) and Neeraj Deshmukh (Blitzy) describe mapping a legacy estate as a graph. The reported speed and scale come from the presenters. The transferable idea is to find dependencies and test observable outcomes as you go.
 
 ## Translation is not modernization
 
@@ -68,7 +76,7 @@ The speakers advocate extracting semantic relations from source code and metadat
 
 ## Apply the method to an SAP migration
 
-**Synthetic scenario:** A legacy ERP feeds a new S/4HANA order-to-cash process. A migration team wants to move only customer and sales order data.
+**SAP practice case:** A legacy ERP feeds a new S/4HANA order-to-cash process. A migration team wants to move only customer and sales order data.
 
 A dependency walk may discover other business objects that change the result: sales-area data, partner functions, route inputs, open deliveries, pricing records, billing references, credit dependencies and FI handoffs. The relevant objects are **landscape and scenario dependent**; do not assume each exists in every deployment.
 
@@ -80,7 +88,7 @@ Model relationships with four required properties: source reference, relation ty
 
 ## Parity testing: compare the business effects
 
-For each synthetic case, run both implementations or an approved reference model and compare:
+For each practice case, run both implementations or an approved reference model and compare:
 
 1. Input normalization, customer/material identity and effective dates.
 2. Output values and field-level differences.
@@ -112,14 +120,18 @@ This is a teaching sketch, not SAP configuration or a Neo4j import format.
 
 ## 60-minute practical exercise
 
-Take a **synthetic** legacy rule with three upstream inputs and two downstream outputs. Draw the smallest graph that proves its impact. Then deliberately change precision or the execution order and add a regression test that catches the difference.
+Take a **practice** legacy rule with three upstream inputs and two downstream outputs. Draw the smallest graph that proves its impact. Then deliberately change precision or the execution order and add a regression test that catches the difference.
 
 If you need a visual, [Visual Workbench](https://github.com/dkharlanau/visual-workbench) can be the projection layer. For relationship semantics and transformation dependencies, inspect the existing [Data Relationship Map](https://github.com/dkharlanau/data-relationship-map) and [Transformation Graph](https://github.com/dkharlanau/transformation-graph) first.
+
+Use the leading-zero example as the first regression: keep the amount unchanged and let only the customer identifier lose its zero. The comparison must flag the changed identifier and its affected consumer, even though the total still matches.
 
 **Architect question:** What would convince you that an AI-generated modernization plan covers a business process rather than just code symbols?
 
 Related: [SAP Enterprise](/labs/enterprise-context/) · [Graph Engineering](/labs/ai-ready/video-lessons/graph-engineering-execution-context/) · [Source transcript](https://ainotes.us/summary/how-we-mapped-a-35-million-line-mainframe-in-4-days-stephen-chin-neo4j-neeraj).
 
-**Source boundary:** Mapping scale, duration and vendor workflow are reported by the presenters. The SAP migration example is synthetic and not a certification of process parity.
+**Remember:** Match the process outcome, not just the function output.
 
-*Agent-reviewed educational interpretation; all SAP scenarios are synthetic. Speaker reports are not independent findings.*
+**Source boundary:** Mapping scale, duration and vendor workflow are reported by the presenters. The SAP migration case is a practice example, not a certification of process parity.
+
+*Agent-reviewed educational interpretation; SAP cases are for practice. Speaker reports are not independent findings.*

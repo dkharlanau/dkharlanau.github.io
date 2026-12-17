@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review deterministic checks, contextual review and protected decisions; avoid copying a company-reported automation rate. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "risk based AI review of master data changes"
-last_modified_at: 2026-11-11
+last_modified_at: 2026-12-17
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -45,9 +45,19 @@ semantic_links:
 ---
 # Let Rules Prove Facts, AI Review Context, and Humans Own Risk
 
-Data teams can generate a pull request in minutes. Reviewing a risky schema or mapping change still requires someone who knows the dependencies. In [60% of Our Data PRs Now Merge With No Human Review](https://aietalks.com/talks/60-of-our-data-prs-now-merge-with-no-human-review), Chetas Joshi (Robinhood) describes a three-part review system: deterministic checks, contextual agent review, and protected human decisions.
+**Give each part of a data review to whoever can make that decision well.** Code can check a known format. A model can help spot a possible change in meaning. The person who owns the process still has to decide what the new instruction means.
 
-Joshi describes a substantial share of eligible data pipeline PRs merging without a human reviewer, while sensitive changes still went to people. These are **company-reported operating metrics**, not a general release threshold.
+A team adds a column called Action to a spreadsheet used for customer updates. The file opens and the checks are green. The migration team says a blank cell means leave the record alone. The team loading the file reads the same blank as permission to clear the current value. There is no header check that can settle that argument. The file can be well formed and still tell the two teams to do different things.
+
+Here I would make the basic checks non-negotiable before introducing an AI reviewer. Check the fields and record protections on the exact version that will be used. If one of those checks never runs, the release has not earned a green light. Then let a read-only assistant compare the change with the instructions and point to conflicting passages. Ask the process owner to choose a meaning and record it. Once the rule is agreed, add an example where a blank could clear an existing value by mistake. It should stop the release if the file and rule no longer agree.
+
+What I would look for first is not how many changes the team can approve faster. It is whether the review sends the right issue to the right person and stops the file when an important decision has not been made.
+
+---
+
+**After listening**
+
+In [60% of Our Data PRs Now Merge With No Human Review](https://aietalks.com/talks/60-of-our-data-prs-now-merge-with-no-human-review), Chetas Joshi (Robinhood) describes deterministic checks, contextual agent review and protected human decisions. The reported proportion applies to eligible PRs in that account. It is not a threshold to copy.
 
 <figure>
 <img src="/assets/img/articles/hybrid-data-review-gates.svg" alt="A proposed data change passes exact deterministic checks, then an AI context review; sensitive or uncertain changes require a human decision before downstream validation." width="760" height="635" loading="lazy" decoding="async">
@@ -66,7 +76,7 @@ The speaker notes an important failure: the independent script and agent layers 
 
 ## SAP-style case: master-data upload template change
 
-**Synthetic example:** A helper generates a spreadsheet for mass update of customers. Its PR changes a mapping and adds a column called **Cutover Action**.
+**SAP practice case:** A helper generates a spreadsheet for mass update of customers. Its PR changes a mapping and adds a column called **Cutover Action**.
 
 What can code prove?
 
@@ -112,7 +122,7 @@ Use severity-weighted miss rate, proportion safely auto-reviewed, average review
 
 ## A 60-minute lab for data architecture
 
-Create 12 synthetic PRs that change field mappings, input column order, deletion handling, data-type widths and access tags. Write deterministic checks for at least four. Give the AI reviewer the PR diff plus verified metadata, not imaginary environment access.
+Create 12 practice PRs that change field mappings, input column order, deletion handling, data-type widths and access tags. Write deterministic checks for at least four. Give the AI reviewer the PR diff plus verified metadata, not imaginary environment access.
 
 Require human review for every semantic change, protected record or incomplete deterministic gate. Then add a hidden thirteenth case: an undocumented downstream reader of a field. Observe whether the AI surfaces uncertainty rather than claiming a complete lineage graph.
 
@@ -120,6 +130,8 @@ Require human review for every semantic change, protected record or incomplete d
 
 Related: [Data Relationship Map](https://github.com/dkharlanau/data-relationship-map) · [Mapping as Code](https://github.com/dkharlanau/mapping-as-code) · [Evidence-backed PRs](/labs/ai-ready/video-lessons/evidence-backed-ai-prs/) · [Source transcript](https://ainotes.us/summary/60-of-our-data-prs-now-merge-with-no-human-review-chetas-joshi-robinhood).
 
-**Source boundary:** Robinhood's metrics, architecture and past incidents are speaker-reported. The SAP file example and proposed gate are synthetic.
+**Remember:** Check what is exact. Flag what is uncertain. Make ownership explicit.
 
-*Agent-reviewed educational interpretation; all SAP scenarios are synthetic. Speaker reports are not independent findings.*
+**Source boundary:** Robinhood's metrics, architecture and past incidents are speaker-reported. The SAP file case and release gate are practice designs.
+
+*Agent-reviewed educational interpretation; SAP cases are for practice. Speaker reports are not independent findings.*

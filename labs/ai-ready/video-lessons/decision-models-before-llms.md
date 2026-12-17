@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review deterministic routing, calibrated classifiers, abstention and authorization separation; RDM remains speaker research. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "when to use rules classifiers or LLMs in enterprise agents"
-last_modified_at: 2026-11-11
+last_modified_at: 2026-12-17
 hide_global_cta: true
 tags: [ai, decision-models, classifiers, routing, cost, latency, sap, video-learning]
 career_impact: mapped
@@ -45,15 +45,19 @@ semantic_links:
 ---
 # Not Every Agent Decision Needs a Language Model
 
-**The decision problem:** Calling a large model for exact checks adds expense and uncertainty without improving correctness. Use code for known rules and reserve generation for ambiguous work.
+**Choose the simplest method that can make the decision reliably.** Writing a rule for one decision doesn't commit you to hard-coding the whole system. It just means you don't ask a model to guess at something you already know how to check.
+
+Take a support inbox for warehouse orders. One message comes with a record showing that an integration failed. If all you need to do is open the integration checklist, a rule can read that status and send the case there. Another message says, “Orders from our new branch aren't appearing.” That could be missing data, a setup problem or a break in the integration. There isn't enough in the sentence to recommend a fix.
+
+For those less clear messages, I might try a classifier. Its job would be to suggest a category from a short list or say that it can't choose. A language model might then help someone work through the cases that still need investigation. For example, it could suggest checking whether the order exists in the source before looking at the receiving system. Neither suggestion gives it permission to change an order.
+
+I'd build the rule and the handoff for unclear cases first. Then I'd replay the same inbox with a classifier and look at the mistakes, not just the average score. If it saves time on common cases but sends an important issue to the wrong team, that trade-off needs a decision. When a category can't be supported by the evidence, I'd rather see a clear handoff than a confident guess.
+
+---
+
+**After listening**
 
 **Source:** Raymond Weitekamp (OpenProse), *“Your Agent Doesn't Need an LLM for Every Decision”*, AI Engineer, 10 November 2026 (52 min). [Searchable transcript](https://ainotes.us/summary/your-agent-doesn-t-need-an-llm-for-every-decision-raymond-weitekamp-openprose) · [AI Engineer channel](https://www.youtube.com/@aiDotEngineer).
-
-Ask a large model: *“Is the interface message status equal to FAILED?”* It might answer correctly. But a string comparison could do the same job faster, cheaper and with predictable behavior.
-
-Ask it: *“Which of these five fixed error categories best fits this short log line?”* A narrow classifier might be appropriate. Ask it: *“Explain the competing causes of a cross-system exception using this evidence.”* Now a language model may earn its cost.
-
-The interesting design question is **which decisions actually need generation**.
 
 ## The core distinction
 
@@ -117,7 +121,7 @@ For SAP, the expensive failure is not merely a wrong sentence. It is a wrong bus
 
 ## 50-minute practical experiment
 
-Create 30 synthetic incidents: ten master-data defects, ten configuration/determination defects, and ten integration failures. Keep descriptions deliberately overlapping.
+Create 30 practice incidents: ten master-data defects, ten configuration or process-rule defects, and ten integration failures. Write some descriptions that sound alike even though they belong to different categories. Reserve new examples for a final check after you have made your routing choices.
 
 Evaluate three implementations on the **same cases**:
 
@@ -133,7 +137,7 @@ Record routing accuracy, dangerous false classifications, abstentions, time, too
 
 A language model is excellent at synthesis, ambiguity and explanation. It should not become a replacement for equality checks, mappings, validation tables, policy rules or authorization decisions.
 
-The best first implementation may be a **boring workflow with one carefully placed model call**. That is not a failure of agent engineering. It is usually a sign that the right level of autonomy was chosen.
+**Takeaway:** Code the decision you can specify. Use a model for the part you can’t, and keep the right to act outside the model.
 
 **Related:** [System Boundaries](/labs/ai-ready/system-boundaries/) · [Agent Architecture](/labs/ai-ready/agent-architecture/) · [Evals and Reliability](/labs/ai-ready/evals-reliability/).
 

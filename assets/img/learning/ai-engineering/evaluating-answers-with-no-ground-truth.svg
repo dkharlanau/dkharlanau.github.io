@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="160" viewBox="0 0 400 160" role="img" aria-labelledby="title desc">
+<title id="title">Calibrate the judge before believing its score.</title><desc id="desc">Human examples and a rubric calibrate a judge; disagreements are set aside for review.</desc>
+<defs>
+ <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="#e2ebf8"/></pattern>
+ <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.75" markerHeight="5.75" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#537caf"/></marker>
+</defs>
+<rect width="400" height="160" fill="#f7faff"/><rect x="9" y="9" width="382" height="142" rx="7" fill="url(#grid)"/>
+<text x="18" y="23" fill="#44678f" font-family="system-ui,sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">LESSON 16</text>
+<path d="M200 142H337" stroke="#1254f5" stroke-width="2" stroke-dasharray="3 5"/>
+<g font-family="system-ui,sans-serif">
+<path d="M102.5 45H134.8V81H167.0" fill="none" stroke="#537caf" stroke-width="1.9" marker-end="url(#arrow)"/>
+<path d="M97.0 116H132.0V81H167.0" fill="none" stroke="#537caf" stroke-width="1.9" marker-end="url(#arrow)"/>
+<path d="M233.0 81H260.5V81H288.0" fill="none" stroke="#537caf" stroke-width="1.9" marker-end="url(#arrow)"/>
+<rect x="29.5" y="30" width="73" height="30" rx="6" fill="#fff" stroke="#afc3e2"/>
+<text x="66" y="49.5" text-anchor="middle" font-size="13" font-weight="700" fill="#18355c">Examples</text>
+<rect x="35.0" y="101" width="62" height="30" rx="6" fill="#fff" stroke="#afc3e2"/>
+<text x="66" y="120.5" text-anchor="middle" font-size="13" font-weight="700" fill="#18355c">Rubric</text>
+<rect x="171.0" y="66" width="62" height="30" rx="6" fill="#e8f1ff" stroke="#7aa4e1"/>
+<text x="202" y="85.5" text-anchor="middle" font-size="13" font-weight="700" fill="#18355c">Judge</text>
+<rect x="292.0" y="66" width="80" height="30" rx="6" fill="#fff" stroke="#afc3e2"/>
+<text x="332" y="85.5" text-anchor="middle" font-size="13" font-weight="700" fill="#18355c">Disagree?</text>
+</g>
+</svg>

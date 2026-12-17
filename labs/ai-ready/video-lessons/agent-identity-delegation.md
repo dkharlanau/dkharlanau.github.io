@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review authentication versus delegated business intent, scoped read and write boundary and audit contract; SAP mechanisms remain landscape-dependent. Original talk and transcript were not independently rechecked in this pass; no live SAP or vendor experiment claimed."
 search_intent: "AI agent identity delegation and SAP authorization architecture"
-last_modified_at: 2026-12-12
+last_modified_at: 2026-12-17
 hide_global_cta: true
 tags: [ai, authorization, oauth, identity, integration, sap, video-learning]
 career_impact: mapped
@@ -47,9 +47,21 @@ semantic_links:
 ---
 # Your AI Agent Used a Token. Who Actually Did the Work?
 
-**Source:** [Kamil Potrec (Keycard), “Who Is Making This Request? Agent Auth 101” — AI Engineer, 28 October 2026](https://www.youtube.com/watch?v=58ulJViGFgU) (18 min). [Searchable transcript](https://ainotes.us/summary/who-is-making-this-request-agent-auth-101-kamil-potrec-keycard).
+**Check permission for the exact action, not just whether the token works.** When a service recognizes a credential, it knows something about who's calling. It doesn't necessarily know what a person agreed to.
 
-Picture this: a user asks an assistant to **check** an invoice. The agent reads the invoice, decides it should be sent, and calls a write operation using the user's token. The backend sees a valid token. It cannot tell whether the user approved that extra action. This is the distinction the talk forces us to face: **authentication does not prove business intent**.
+A colleague sends you a short message: “Can you check this invoice?” You look it up and see that the amount matches the order. You can answer the question without sending anything. An assistant may reach the same conclusion about the amount and then offer to email the invoice. That's a different action. The question is whether the colleague wanted it sent, who should receive it, and which version they meant.
+
+I'd start with a lookup that can read the invoice but can't send it. I want the record of that lookup to tell me who asked, which application made the request, and what it was allowed to see. If sending becomes part of the job later, I'd give it a separate approval step. The approval needs to name the recipient and the version of the invoice, because both can change while someone is waiting.
+
+Here's a test I'd run before letting the assistant send anything. Ask someone to approve version two, then save a corrected version three before the assistant tries to send. It should stop and ask for a new approval. I would look at both records: the approval should still refer to version two, and the mail service should show no new send.
+
+That tells me something a valid token never could. It tells me that the action the software was about to take matched, or didn't match, what someone had actually agreed to.
+
+---
+
+**After listening**
+
+**Source:** [Kamil Potrec (Keycard), “Who Is Making This Request? Agent Auth 101” — AI Engineer, 28 October 2026](https://www.youtube.com/watch?v=58ulJViGFgU) (18 min). [Searchable transcript](https://ainotes.us/summary/who-is-making-this-request-agent-auth-101-kamil-potrec-keycard).
 
 ## Four identities are not one
 
@@ -85,7 +97,7 @@ The agent finds a failed replication message and proposes a resend. Three outcom
 - **Propose:** present the specific object/message, reason and expected effect.
 - **Execute:** a separate operation verifies requester authority, agent identity, approved message ID, relevant system permission, and retry safety before calling an authorized interface.
 
-A human approval may be mandatory even if the agent is technically able to call the adapter. A successful transport response does **not** prove the target master data was updated correctly.
+A human approval may be mandatory even if the agent is technically able to call the adapter. Then check the target result. A message accepted for transport doesn’t tell you whether the receiving system has applied the reviewed version.
 
 ### An audit record worth keeping
 

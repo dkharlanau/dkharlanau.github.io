@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review system bottlenecks, shared playbooks and end-to-end value measurement; no productivity guarantee. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "scale AI adoption from individual consultant to SAP delivery team"
-last_modified_at: 2026-11-11
+last_modified_at: 2026-12-17
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -45,11 +45,21 @@ semantic_links:
 ---
 # One Consultant Gets Faster. Why Does the Team Still Work the Same?
 
-A consultant uses AI to write code and documentation much faster. The rest of the project still waits for approvals, data extracts, inaccessible systems and unclear ownership. The individual gained speed; the delivery system did not.
+**Measure the work from the first request to the result the team can accept.** If the handoff takes two days, making the first draft faster may leave the main problem untouched.
 
-[Why AI Makes You 100x Faster but Not Your Company](https://aietalks.com/talks/why-ai-makes-you-100x-faster-but-not-your-company) by Mitchell Troyanovsky (Basis) argues that individual productivity gains do not scale automatically. An organization needs repeatable ways of working, quality rules and shared trust—not a collection of private prompts.
+A consultant used to spend forty minutes preparing a diagnosis for a failed customer update. With an assistant, it takes ten. By the next afternoon, the ticket is still waiting for review: the draft doesn’t name the message reference or say which record the consultant checked. The reviewer asks for both, and the ticket goes back to the queue. Thirty minutes were saved at the start. The person waiting for an answer may never notice.
 
-The 100x phrase is a provocative talk title, **not** an improvement to plan into a business case.
+I’d take a few similar tickets and mark when each arrived, when someone first sent it for review, and when the reviewer accepted it. Keep the return reasons with those times. If missing references are common, agree on a short checklist first. If a reference is present but often belongs to the wrong customer, a fixed check may solve that. If getting to a good answer still takes a long time because people must read unfamiliar records and compare them, that’s a more useful place to try an assistant.
+
+Then try it with two people on comparable cases. Keep the same review standard. Compare the time to an accepted result, and count the tickets the reviewer had to send back. If the draft got faster but the reviewer now spends longer checking it, you’ve moved the work. If both can finish sooner and the evidence stays sound, you have a reason to keep going.
+
+Look at where the next person has to wait or ask again. That will usually give you a better first job for automation than the task with the most impressive demo.
+
+---
+
+**After listening**
+
+Mitchell Troyanovsky (Basis) discusses this problem in [Why AI Makes You 100x Faster but Not Your Company](https://aietalks.com/talks/why-ai-makes-you-100x-faster-but-not-your-company). The title is not an improvement to assume in a business case.
 
 ## A systems-thinking diagnosis
 
@@ -91,9 +101,11 @@ Choose **one repeated team problem**, not five AI products. For example, prepari
 
 Week 1: measure current time, sources and rework. Week 2: create a shared read-only playbook with synthetic test cases. Week 3: pilot with two consultants and human review. Week 4: measure accepted results, review time and new failure modes.
 
-Do not extrapolate from a single enthusiastic power user. Compare outcomes across people and case difficulty.
+Use similar cases across two people and log which cases they could not complete. Compare time to accepted diagnosis, how often a reviewer sent it back, and whether the evidence met the same standard. If preparation gets faster but review time or return rates rise, fix the handoff before widening the pilot. Don't extrapolate from one enthusiastic user.
 
 **Lead-level question:** Your manager says "everyone has ChatGPT, so SAP delivery should be 50% faster." How would you challenge the assumption respectfully, propose an experiment and agree on a business metric?
+
+**Takeaway:** A faster draft matters when the team can accept the result sooner without losing evidence or quality.
 
 Related: [Business AI](/labs/business-ai/) · [Decision Design](/ddd/) · [Talk source](https://aietalks.com/talks/why-ai-makes-you-100x-faster-but-not-your-company).
 

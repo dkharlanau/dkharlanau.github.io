@@ -48,9 +48,9 @@ semantic_links:
 
 **4 modules · 22 written lessons · Python lab · Capstone**
 
-An integration service accepts an update from SAP. An AI assistant tells the planner the warehouse has applied it. What did it actually check? That gap between a status message and a business result is where this course starts.
+When a warehouse has ten filters on the shelf, it can sound obvious that someone can pack an order for ten. The answer changes when you find out the stock is set aside for another customer. An AI assistant can read a perfectly accurate number and still give the wrong advice, because the number answers a different question. That's where I like to start an engineering discussion: what do we need to know before we can act?
 
-I wrote this course for solution architects, consultants, analysts and developers who need to decide where an AI agent helps, what it should be allowed to do, and how to tell whether it did the job. The cases use SAP and other enterprise workflows. The decisions apply well beyond those examples. You can work through the written lessons without a SAP system or a paid AI account. Basic Python helps if you want to run the lab.
+I wrote this course for architects, consultants, analysts and developers who make those decisions in real systems. The lessons use SAP and other enterprise cases, but you don't need a company account or access to SAP. Each lesson opens with a complete spoken explanation that you can read aloud. Stop at **After listening** if you're recording; the diagrams, commands, exercises and sources are there when you want to work through the details. Basic Python helps with the optional lab.
 
 [Start Module 1 · Lesson 01](/labs/ai-ready/video-lessons/agent-harness-rebuild/)
 
@@ -75,12 +75,22 @@ I update the course as the field changes. I select recent engineering talks, doc
   <h2 id="{{ module.anchor }}">Module {{ module.id }} · {{ module.title | escape }}</h2>
   <p>{{ module.outcome | escape }}</p>
   {% if forloop.first %}<p class="course-prerequisite">New to agent runtimes? The <a href="/labs/ai-ready/standard-agents/">Standard Agents primer</a> is optional.</p>{% endif %}
-  <ol class="research-route-list research-route-list--directory" role="list" start="{{ first_lesson_number }}">
+  <ol class="course-lesson-tiles" role="list" start="{{ first_lesson_number }}">
     {% for lesson in module_lessons %}
       {% assign lesson_number = lesson_number | plus: 1 %}
       {% assign lesson_url = lesson_base | append: lesson.slug | append: '/' %}
       {% assign lesson_page = site.pages | where: 'url', lesson_url | first %}
-      <li><a href="{{ lesson_url | relative_url }}" data-open-same-tab="true"><strong>Lesson {% if lesson_number < 10 %}0{% endif %}{{ lesson_number }}. {{ lesson_page.title | escape }}</strong><small>{{ lesson.question | escape }}</small></a></li>
+      {% assign lesson_art = site.data.ai_course_illustrations[lesson.slug] %}
+      <li>
+        <a class="course-start-tile" href="{{ lesson_url | relative_url }}" data-open-same-tab="true">
+          {% if lesson_art.tile %}<img src="{{ lesson_art.tile | relative_url }}" alt="{{ lesson_art.alt | escape }}" width="400" height="160" loading="lazy" decoding="async">{% endif %}
+          <span class="course-start-tile__copy">
+            <small>Lesson {% if lesson_number < 10 %}0{% endif %}{{ lesson_number }}</small>
+            <strong>{{ lesson_page.title | escape }} <span aria-hidden="true">→</span></strong>
+            <span>{{ lesson.question | escape }}</span>
+          </span>
+        </a>
+      </li>
     {% endfor %}
   </ol>
   <p id="{{ module.anchor }}-checkpoint"><strong>Checkpoint:</strong> {{ module.checkpoint | escape }}</p>
@@ -95,9 +105,14 @@ I update the course as the field changes. I select recent engineering talks, doc
 
 ## One case to carry through the course
 
-A warehouse service accepts a delivery update. The planner wants to know whether it can be used for the next pick. The integration team can trace the request through the service; the warehouse team can check the delivery record that drives the pick. An assistant should say which of those facts it actually checked, and ask for the second one when it has only the first. For example, if the service confirms acceptance but the warehouse record is not visible, the assistant can say, “Update accepted; warehouse result not checked.” It can then give the warehouse team the original request reference to check.
+Keep [the packing check from Lesson 1](/labs/ai-ready/video-lessons/agent-harness-rebuild/) as a baseline. The exercise uses practice records. No warehouse, SAP system or AI account is required. Work through one change at a time so you can tell which part improved.
 
-Use [Lesson 2](/labs/ai-ready/video-lessons/safe-multi-agent-handoffs/) to decide when to wait, when to investigate and what would justify another attempt. For a longer experiment with executable checks, use the [AI Engineering lab course](/labs/ai-ready/engineering-course/).
+1. **Decide the rule first.** Run the check with a fully reserved order, a shortage and an unavailable reservation. Write down what the workflow should do before you open the code.
+2. **Name the evidence.** For the same order, put an on-hand stock count beside an order-level reservation. Explain which one can support a packing decision. Then withhold the reservation and say what you can still tell the warehouse.
+3. **Compare the two entry points.** Run the direct workflow and the sample tool call on the same confirmed order. Both should return the same check. Try a different order ID in the tool request and confirm that it is refused. Verify the status and evidence references, not just the wording of the reply.
+4. **Plan the handoff.** When the lookup is unavailable, decide who investigates, what reference to pass on and what would justify another attempt. [Lesson 2](/labs/ai-ready/video-lessons/safe-multi-agent-handoffs/) adds a harder case: the service may have finished a write even though the caller timed out.
+
+At the end, you should be able to explain where a workflow is enough, where a model might help, and which decision stays out of the model's hands. For a longer executable exercise, continue to the [AI Engineering lab course](/labs/ai-ready/engineering-course/).
 
 ## Two guides to keep nearby
 
@@ -155,11 +170,11 @@ These three written exercises extend the core programme. They are optional and d
 
 ## Editorial and source checks
 
-The written lessons draw on selected AI Engineer talks published from 12 October to 11 November 2026. They add a synthetic enterprise scenario, an exercise and a decision to think through. Talks and transcripts are external references, not hosted course lessons.
+The written lessons draw on selected AI Engineer talks published from 12 October to 11 November 2026. The lessons use enterprise practice cases and exercises to teach a specific decision. Talks and transcripts are external references, not hosted course lessons.
 
 This is a selective **October–November 2026 research archive** drawn from recent AI Engineer recordings and accompanying transcripts. It is not a complete list of the channel's uploads. Links to the speaker's talk or transcript live in every lesson.
 
-Reported percentages, benchmark improvements and customer results remain **speaker claims** unless independent evidence is identified. Synthetic SAP exercises are clearly separated from supported product functionality, and precise API details should always be checked against the current product and deployment model.
+Reported percentages, benchmark improvements and customer results remain **speaker claims** unless independent evidence is identified. SAP practice cases are separate from documented product behaviour, and precise API details should always be checked against the current product and deployment model.
 
 Treat speaker results as reported observations. For an architecture review, repeat the exercise on your own cases and preserve the inputs, scoring rule and unresolved failures.
 

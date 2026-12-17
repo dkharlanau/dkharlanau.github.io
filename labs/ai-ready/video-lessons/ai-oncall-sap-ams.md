@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review autonomy tiers, authorization, evidence ownership and synthetic BP incident; no production performance claim. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "design a read-only SAP AMS on-call AI assistant"
-last_modified_at: 2026-12-12
+last_modified_at: 2026-12-17
 hide_global_cta: true
 tags: [ai, operations, sap, ams, incident, autonomy, evaluation, video-learning]
 career_impact: mapped
@@ -45,11 +45,21 @@ semantic_links:
 ---
 # Give Your On-Call an AI Teammate, Not a Production Password
 
+**Give the on-call assistant more responsibility only after it earns it.** An assistant that finds the right evidence can save time. That is a different claim from saying it can safely fix the issue.
+
+It's early in the shift, and a buyer says their purchasing system still shows a supplier's old address. The integration monitor says the update was sent successfully. It sounds tempting to send it again, but you haven't checked what the receiving system did. The new value might already be there while the document the buyer has open still uses the old one. Another send wouldn't explain that.
+
+The first job I'd give the assistant is to put the facts in order. When did the address change? What does the receiving record show? Which document is the buyer looking at? It can give the on-call engineer links or references to what it checked. If a record is inaccessible, it should say which one and leave the conclusion open.
+
+I'd compare this read-only version with the team's normal checklist on one type of incident. One useful test is to run the same case twice, then remove the target record on the second run. If the assistant still says the update is confirmed, it hasn't learned to tell evidence from a guess. I wouldn't let it move on to drafting a change until it can make that distinction.
+
+Even when the proposal is good, someone still owns the decision to carry it out. Only after a narrow action has its own approval, stop control and recovery plan would I consider letting the software execute it.
+
+---
+
+**After listening**
+
 **Source:** Swaapnika Motapothula, Chinmay Gandhi and Vlad Tsvang (Meta), *“Give Your On-Call Its Own AI Teammate”*, AI Engineer, 10 November 2026 (15 min). [Original talk and presentation](https://ai.engineer/talks/_NBx2NNOuA4-give-your-on-call-its-own-ai).
-
-Imagine starting an on-call shift with an assistant that already knows the recurring failure patterns, gathers useful logs and prepares an investigation before you open six monitoring tools. That is a much more credible first goal than promising the agent will automatically repair every production incident.
-
-The Meta speakers describe an on-call AI teammate with a separate identity, persistent operational context and an **autonomy ladder**. The key detail is not the word “teammate”. It is the way responsibility grows only when the action becomes trustworthy.
 
 ## The autonomy ladder
 
@@ -108,11 +118,13 @@ A useful objective for the pilot: **reduce investigator time spent gathering fac
 
 ## 45-minute hands-on exercise
 
-Build a synthetic dataset of ten incidents with three categories: integration failure, data mismatch and process determination issue. For each case, save four artifacts: source observation, target observation, expected owner and accepted next action.
+Put ten practice cases in a small set: integration failure, data mismatch and a downstream process using the wrong value. For each, save the source observation, the target observation, the expected owner and an acceptable next action. Include one otherwise identical pair where the target record is present in one case and unavailable in the other. See if the assistant changes its conclusion when that one fact changes.
 
 Test a read-only assistant against a fixed manual checklist. Require the agent to cite a timestamped observation for every reported business fact. Penalize confident but unsupported fixes.
 
 **Lead-level question:** The agent is right nine times out of ten. Is that enough for autonomous message resends? Explain risk severity, duplicate effects, approval, recoverability and the difference between diagnosis accuracy and safe execution.
+
+**Takeaway:** Make the assistant earn the next responsibility. Keep its current job narrow enough to test.
 
 **Related:** [SAP Agent Architecture](/labs/ai-ready/agent-architecture/) · [Agent with Approval](/labs/ai-ready/labs/agent-approval/) · [Safe Multi-Agent Handoffs](/labs/ai-ready/video-lessons/safe-multi-agent-handoffs/).
 
