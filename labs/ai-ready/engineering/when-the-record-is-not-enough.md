@@ -14,6 +14,8 @@ primary_topic: ai-architecture
 search_intent: "AI engineering evidence contract data freshness and business decisions"
 last_modified_at: 2026-12-17
 hide_global_cta: true
+career_impact: mapped
+career_skills: [ai-data-governance, ai-retrieval, ai-evaluation]
 tags: [engineering, data-quality, ai-evaluation, architecture]
 # ai-discovery-managed:start
 structured_data:
@@ -59,7 +61,9 @@ The three words I'd keep are **source, scope, time**. Who owns the record? What 
 
 ## After listening: write the evidence contract
 
-**Scope.** The system answers whether a saved order has enough reserved stock under a stated rule. It does not post stock, send a warehouse command or approve an order release. In the exercise, the order supplies the requested quantity and the reservation supplies the reserved quantity. A shelf count cannot take either record's place.
+**Problem.** A valid quantity can be attached to the wrong order. A system that checks only the quantity can recommend starting work on an order that has no confirmed reservation.
+
+**Scope and constraints.** The system reads saved records only. The order supplies the requested quantity; the reservation must cover the same order and satisfy the freshness rule. A shelf count cannot take either record's place. Even a passing result does not post stock, send a warehouse command or approve release.
 
 1. Download the practice files from the [packing replay lab](/labs/ai-ready/video-lessons/#practical-lab-replay-a-packing-decision). Before opening the answer key, write a rule for a current shortage, a stale reservation, and a denied read.
 2. Run the three cases below. Then run `--verify` to compare decisions, reasons and observed checks with the answer key. A ready answer is not justified by a reservation for a different order, even when the quantities match.

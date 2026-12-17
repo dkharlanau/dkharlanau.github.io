@@ -31863,7 +31863,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 4188,
+        "body_characters": 4552,
         "heading_count": 1,
         "headings": [
           "After listening: rehearse a stop"
@@ -32274,7 +32274,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 4042,
+        "body_characters": 4204,
         "heading_count": 1,
         "headings": [
           "After listening: write the evidence contract"
@@ -34032,7 +34032,7 @@
       "source_file": "labs/ai-ready/video-lessons/index.md",
       "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/",
       "title": "AI Engineering: Design, Test and Operate AI Agents",
-      "description": "A written course for architects, consultants and developers: design, evaluate and operate AI agents in 22 core lessons, two applied workshops and a SAP capstone.",
+      "description": "Design, evaluate and operate AI agents in 22 written lessons, with two applied workshops, a Python lab and a SAP capstone.",
       "content_type": "labs",
       "section": "ai-ready",
       "clusters": [

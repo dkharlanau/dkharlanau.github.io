@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "AI Engineering: Design, Test and Operate AI Agents"
-description: "A written course for architects, consultants and developers: design, evaluate and operate AI agents in 22 core lessons, two applied workshops and a SAP capstone."
+description: "Design, evaluate and operate AI agents in 22 written lessons, with two applied workshops, a Python lab and a SAP capstone."
 permalink: /labs/ai-ready/video-lessons/
 study_course: videos
 status: reviewed

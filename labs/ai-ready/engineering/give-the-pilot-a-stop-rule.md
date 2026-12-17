@@ -14,6 +14,8 @@ primary_topic: ai-architecture
 search_intent: "AI agent pilot stop rule shadow comparison rollback and verification"
 last_modified_at: 2026-12-17
 hide_global_cta: true
+career_impact: mapped
+career_skills: [ai-evaluation, delivery-lifecycle, delivery-testing]
 tags: [engineering, ai-evaluation, reliability, architecture]
 # ai-discovery-managed:start
 structured_data:
@@ -58,6 +60,10 @@ The sequence I'd remember is **watch, compare, stop**. Watch the new behaviour w
 ---
 
 ## After listening: rehearse a stop
+
+**Problem.** An average score can hide the one wrong instruction that matters to the warehouse.
+
+**Example.** If the old workflow records a stale reservation but the new draft tells someone to pick the items, pause the candidate. If both say the order needs a fresh read, compare how long it takes a reviewer to confirm that answer. Those are different measures.
 
 **Scope.** The proposed pilot drafts an explanation for warehouse support. It cannot change stock or tell the packing desk to start. Model output must not override the read-only reservation check. To build that boundary, call the check in ordinary application code, give the model only the result it needs for the note, and keep the original workflow available behind a server-side switch. Restrict and redact logs; record the decision and evidence reference rather than copying full prompts or customer records.
 
