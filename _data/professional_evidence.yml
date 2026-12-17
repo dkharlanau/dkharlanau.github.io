@@ -1,0 +1,62 @@
+# Section IDs are public CV fragments. Article paths belong to identity.expertise_topics.
+# Resolve tool and credential keys against the existing public registers.
+title: Questions I work on
+scope: These examples show how I investigate SAP problems and test design decisions. The code uses sample data. The design studies describe proposed solutions, without claiming client results.
+checked_on: "2026-12-17"
+areas:
+  - id: mdg-reconciliation
+    name: SAP MDG and Business Partner replication
+    question: Both systems have the same customer count. Did the right records arrive?
+    approach: I follow an approved change through DRF selection and key mapping to the receiving system. In my reconciliation example, both files have three rows. After removing leading zeros, customer 10003 is missing and 10004 is unexpected.
+    articles:
+      sap-mdg: MDG replication and key mapping
+    tool: reconciliation-as-code
+    example: /tree/main/examples/customer-migration
+    example_label: Customer extracts and comparison rules
+  - id: integration-recovery
+    name: SAP integration and incident recovery
+    question: An IDoc is green, but the receiver still shows the old value. Is it safe to retry?
+    approach: I match the message to the business change, check which system wrote the status and look for the receiving document. If a queue is involved, I check the first blocked unit before deciding what to replay.
+    articles:
+      sap-integration: Interface recovery
+      sap-idoc: IDoc diagnosis
+      sap-idoc-status: Status codes
+      sap-rfc-monitoring: qRFC and tRFC queues
+    tool: interface-as-code
+    example: /blob/main/examples/reference-landscape/README.md
+    example_label: Ownership and replay checks across 30 synthetic interfaces
+  - id: sales-order-to-cash
+    name: SAP SD and order-to-cash
+    question: The warehouse shipped the goods. Why is the order still waiting for an invoice?
+    approach: I follow the item from the sales order to the delivery and goods issue. Then I check which document should trigger billing. A missing invoice and a failed accounting transfer need different owners.
+    articles:
+      sap-sales: Sales order to financial clearing
+    credential: s4-sales
+  - id: procurement-receipts
+    name: SAP MM and procurement
+    question: A warehouse scanner lost its connection. Was the goods receipt posted?
+    approach: I compare the purchase order history with the material document before suggesting a second posting. In the offline design study, I separate what the device saved from what SAP confirmed.
+    articles:
+      sap-procurement: Requisition to invoice
+      sap-s4hana: Offline goods receipt design
+    credential: s4-procurement
+  - id: integration-cutover
+    name: Solution architecture and integration cutover
+    question: How can we switch order interfaces without shipping twice?
+    approach: I would compare both routes with recorded orders and let only one send live instructions. My cutover study asks what happens to an order already in flight when the team rolls back.
+    articles:
+      solution-architecture: Cutover and rollback study
+    tool: cutover-graph
+    example: /blob/main/examples/checkpoint-cutover.json
+    example_label: Cutover approvals and reconciliation checks
+    credential: btp-architecture
+  - id: ai-sap-support
+    name: AI agents for SAP support
+    question: When should a support agent stop and ask for evidence?
+    approach: In my sample data, the successful message refers to the earlier change. The receiver still shows the old value. I expect the agent to ask for the latest outbound event and leave execution disabled.
+    articles:
+      ai-architecture: AI agent design for SAP support
+    tool: sap-agentic-operations
+    example: /tree/main/examples/evidence-packs/customer-replication-missing-event
+    example_label: Missing event test case
+    credential: business-ai-architecture

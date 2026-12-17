@@ -1123,14 +1123,14 @@ badges:
     type: badge
     issuer: SAP
     issue_date: "2025-05"
-    expiry_date: ""
+    expiry_date: "2026-11"
     credential_id: ""
     official_url: "https://www.credly.com/badges/3b756a20-f682-4c46-a64d-22548f033f9c/linked_in_profile"
     verification_url: "https://www.credly.com/badges/3b756a20-f682-4c46-a64d-22548f033f9c/linked_in_profile"
     source_file: "LinkedIn profile export (Certifications.csv)"
     confidence: medium
     public_verifiable: partial
-    notes: "Supports MDG positioning and uses a public Credly URL."
+    notes: "Credly lists this learning record as expired on 7 November 2026. Retained as historical coursework."
     status: confirmed
   - name: "Configuring and Implementing SAP Batch Release Hub for Life Sciences - Record of Achievement"
     type: badge

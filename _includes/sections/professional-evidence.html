@@ -1,0 +1,31 @@
+{% assign evidence = site.data.professional_evidence %}
+<section id="expertise" aria-labelledby="expertise-title">
+  <h2 id="expertise-title">{{ evidence.title | escape }}</h2>
+  <p class="pro-intro">{{ evidence.scope | escape }}</p>
+  <ul class="pro-timeline">
+    {% for area in evidence.areas %}
+    <li id="{{ area.id | escape }}">
+      <h3>{{ area.name | escape }}</h3>
+      <p class="pro-position">{{ area.question | escape }}</p>
+      <p>{{ area.approach | escape }}</p>
+      <div class="pro-actions">
+        {% for entry in area.articles %}
+        {% assign key = entry[0] %}
+        <a href="{{ site.data.identity.expertise_topics[key] | relative_url }}">{{ entry[1] | escape }}</a>
+        {% endfor %}
+      </div>
+      {% if area.tool %}
+      {% assign project = site.data.enterprise_engineering_toolkit.tools | where: 'id', area.tool | first %}
+      <p>Code in <a href="{{ project.source_url | escape }}">{{ project.name | escape }}</a> · <a href="{{ project.source_url | append: area.example | escape }}">{{ area.example_label | escape }}</a></p>
+      {% endif %}
+      {% if area.credential %}
+      {% assign badge = site.data.certifications.items | where: 'key', area.credential | first %}
+      <p><a href="{{ badge.url | escape }}">{{ badge.name | escape }}</a>
+        <small>Issued by {{ badge.authority | escape }} on <time datetime="{{ badge.issued_on }}">{{ badge.issued_on | date: "%-d %B %Y" }}</time> · Expiry date <time datetime="{{ badge.expires_on }}">{{ badge.expires_on | date: "%-d %B %Y" }}</time></small>
+      </p>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="pro-intro">An AI assistant checked the recipient, title and dates of these SAP credentials on Credly on {{ evidence.checked_on | date: "%-d %B %Y" }}. The issuer’s record shows the current status of each qualification.</p>
+</section>

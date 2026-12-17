@@ -1,0 +1,10 @@
+{
+  "@type": "EducationalOccupationalCredential",
+  "@id": {{ badge.url | jsonify }},
+  "name": {{ badge.name | jsonify }},
+  "url": {{ badge.url | jsonify }},
+  "credentialCategory": "certification",
+  "recognizedBy": {"@type": "Organization", "name": {{ badge.authority | jsonify }}},
+  "dateCreated": {{ badge.issued_on | jsonify }},
+  "expires": {{ badge.expires_on | jsonify }}
+}

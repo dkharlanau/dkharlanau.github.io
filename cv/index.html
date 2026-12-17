@@ -3,8 +3,10 @@ layout: default
 title: "Dzmitryi Kharlanau — Lead SAP Consultant | CV"
 description: "Dzmitryi Kharlanau’s CV covers SAP SD and MM, automotive logistics, master data governance and integration, with ABAP and Python for migration checks."
 permalink: /cv/
-last_modified_at: 2026-12-03
-schema_updated_at: 2026-12-04
+last_modified_at: 2026-12-17
+content_updated_at: 2026-12-17
+schema_updated_at: 2026-12-17
+significant_lastmod: 2026-12-17
 professional_record: true
 hide_global_cta: true
 hide_site_share: true
@@ -20,7 +22,7 @@ hide_site_share: true
       <h1 id="cv-title">{{ site.data.identity.name | escape }}</h1>
       <p class="pro-role"><strong>{{ site.data.identity.role.title }}</strong> at {{ site.data.identity.role.organization }}</p>
       <p class="pro-intro">My career started in SAP logistics. Automotive and retail projects brought me closer to the software and data behind each handoff. Today I lead SAP work, write ABAP and Python, and investigate how automation and AI can help teams handle recurring operational problems.</p>
-      <div class="pro-actions"><a class="btn btn--primary" href="{{ site.data.identity.profiles.linkedin }}" rel="me">Get in touch</a><a href="#experience">Career history</a></div>
+      <div class="pro-actions"><a class="btn btn--primary" href="{{ site.data.identity.profiles.linkedin }}" rel="me">Get in touch</a><a href="#experience">Career history</a><a href="#expertise">Expertise and examples</a></div>
     </div>
   </header>
   <div class="pro-columns">
@@ -43,7 +45,8 @@ hide_site_share: true
       <p>SAP certifications in solution architecture, sourcing and sales.</p><a href="/certifications/">View credentials →</a>
     </aside>
   </div>
-  <nav class="pro-sources" aria-label="CV references"><a href="/CITATION/">Cite this profile</a><a href="/ai/resume.json" download>Download JSON</a><a href="/ai/resume.yml" download>Download YAML</a></nav>
+  {% include sections/professional-evidence.html %}
+  <nav class="pro-sources" aria-label="CV references"><a href="/ai/entity-graph.jsonld">Expertise graph (JSON-LD)</a><a href="/CITATION/">Cite this profile</a><a href="/ai/resume.json" download>Download JSON</a><a href="/ai/resume.yml" download>Download YAML</a></nav>
 </div>
 
 {% assign same_as = resume.schema.sameAs %}
@@ -58,6 +61,8 @@ hide_site_share: true
     "url": "https://www.epam.com"
   },
   "sameAs": {{ same_as | jsonify }},
+  "subjectOf": [{"@id": {{ '/cv/#expertise' | absolute_url | jsonify }}}],
+  "hasCredential": {% include seo/author-credentials.html %},
   {% if resume.contact.linkedin %}
   "contactPoint": [
     {

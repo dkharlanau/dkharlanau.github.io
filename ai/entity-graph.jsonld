@@ -2,7 +2,7 @@
 layout: null
 permalink: /ai/entity-graph.jsonld
 sitemap: false
-last_modified_at: 2026-12-04
+last_modified_at: 2026-12-17
 ---
 {% assign site_identity = site.data.site_identity -%}
 {% assign profile_page = site.pages | where: 'url', '/about/' | first -%}
@@ -14,19 +14,25 @@ last_modified_at: 2026-12-04
       "worksFor": {
         "@id": "{{ site.data.identity.role.organization_url }}#organization"
       },
-      "sameAs": [
-        {{ site.data.identity.profiles.linkedin | jsonify }},
-        {{ site.data.identity.profiles.github | jsonify }},
-        {{ site.data.identity.profiles.x | jsonify }}
-      ],
+      "sameAs": {{ site.data.resume.schema.sameAs | jsonify }},
+      "hasCredential": {% include seo/author-credentials.html %},
       "mainEntityOfPage": {
         "@id": "{{ site.data.identity.canonical_url }}#webpage"
       },
       "subjectOf": [
         {"@id": "{{ '/cv/' | absolute_url }}#webpage"},
+        {"@id": "{{ '/cv/' | absolute_url }}#expertise"},
         {"@id": "{{ '/ai/identity.json' | absolute_url }}#document"}
       ]
     },
+    {
+      "@type": "WebPage",
+      "@id": "{{ '/cv/' | absolute_url }}#webpage",
+      "url": {{ '/cv/' | absolute_url | jsonify }},
+      "about": {"@id": {{ site.data.identity.entity_id | jsonify }}},
+      "hasPart": [{"@id": "{{ '/cv/' | absolute_url }}#expertise"}]
+    },
+    {% include seo/professional-evidence.html %},
     {
       "@type": "Organization",
       "@id": "{{ site.data.identity.role.organization_url }}#organization",
