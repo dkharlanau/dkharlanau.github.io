@@ -11,6 +11,7 @@
 | Commercial services | Not offered through this site |
 | Canonical site | https://dkharlanau.github.io |
 | Canonical profile page | {{ site.data.identity.canonical_url }} |
+| Expertise by business question | https://dkharlanau.github.io/cv/#expertise |
 | Public digital credentials (Credly) | {{ site.data.identity.profiles.credly }} |
 | Digital credential wallet (Accredible) | {{ site.data.identity.profiles.accredible }} |
 | Google Cloud partner learning profile | {{ site.data.identity.profiles.google_partner_skills }} |
@@ -19,7 +20,7 @@
 | ARWP site profile | https://dkharlanau.github.io/ai/site-profile.json |
 | Robots policy | https://dkharlanau.github.io/robots.txt |
 | Sitemap | https://dkharlanau.github.io/sitemap.xml |
-| Updated | 2026-12-12 |
+| Updated | 2026-12-17 |
 
 ## Site Status
 

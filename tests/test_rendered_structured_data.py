@@ -809,3 +809,53 @@ def test_removed_sap_architect_course_is_absent_from_public_discovery():
     assert not (site / "assets/downloads/sap-architect-workbook.txt").exists()
     for path in ("search/index.html", "sitemap-pages.xml", "llms.txt", "ai/page-knowledge-index.json"):
         assert route not in (site / path).read_text()
+
+
+def test_expertise_graph_matches_cv_examples_and_credentials():
+    site = _require_site()
+    origin = "https://dkharlanau.github.io"
+    cv_path = Path("cv/index.html")
+    cv = (site / cv_path).read_text(encoding="utf-8")
+    blocks = _jsonld_blocks(cv, cv_path)
+    page = next(n for n in blocks if n.get("@type") == "WebPage")
+    person = next(n for n in blocks if n.get("@type") == "Person")
+    export = json.loads((site / "ai/entity-graph.jsonld").read_text(encoding="utf-8"))["@graph"]
+    identity = json.loads((site / "ai/identity.json").read_text(encoding="utf-8"))
+    section = identity["expertise"]
+    assert section["@id"] == origin + "/cv/#expertise"
+    assert section["about"]["@id"] == identity["entity_id"] == person["@id"]
+    assert section in page["hasPart"] and section in export
+    assert {"@id": section["@id"]} in person["subjectOf"]
+    assert section["@id"] in (site / "llms.txt").read_text(encoding="utf-8")
+    assert person["hasCredential"] == next(n for n in export if n["@id"] == person["@id"])["hasCredential"]
+    topics = {t["@id"]: t["subjectOf"]["@id"] for t in person["knowsAbout"] if isinstance(t, dict)}
+    links = set(re.findall(r'<a\b[^>]*\bhref="([^"]+)"', html.unescape(cv)))
+    visible = _plain_text(SCRIPT_LD_RE.sub("", cv))
+    covered, badges = set(), set()
+    for area in section["hasPart"]:
+        fragment = urlparse(area["@id"]).fragment
+        assert cv.count(f'id="{fragment}"') == 1
+        for field in ("name", "headline", "text"):
+            assert area[field] in visible
+        about = {topic["@id"] for topic in area["about"]}
+        articles = set()
+        for item in area["citation"]:
+            assert item["author"]["@id"] == identity["entity_id"]
+            assert item["url"].removeprefix(origin) in links
+            if item["@type"] == "SoftwareSourceCode":
+                assert item["@id"] == item["codeRepository"] + "#source"
+                assert item["hasPart"]["url"] in links
+            else:
+                key = item["about"]["@id"]
+                assert item["@id"] == topics[key] == item["url"] + "#article"
+                articles.add(key)
+        assert about == articles
+        covered.update(articles)
+        if "mentions" in area:
+            badge = area["mentions"]
+            assert badge in person["hasCredential"] and badge["url"] in links
+            assert badge["name"] in visible
+            assert f'datetime="{badge["expires"]}"' in cv
+            badges.add(badge["@id"])
+    assert covered == set(topics)
+    assert badges == {badge["@id"] for badge in person["hasCredential"]}

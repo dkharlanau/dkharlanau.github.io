@@ -4,7 +4,7 @@ title: "Certifications | Dzmitryi Kharlanau"
 description: "SAP and AI qualifications held by Dzmitryi Kharlanau. Browse the learning record by subject or issuer and open the original credential."
 permalink: /certifications/
 sitemap: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-17
 professional_record: true
 content_model: profile
 hide_global_cta: true
@@ -46,7 +46,16 @@ featured:
       <li data-category="{{ item.category | escape }}">
         <div><strong>{% if item.url %}<a href="{{ item.url | escape }}">{{ item.name | escape }} <span aria-hidden="true">↗</span></a>{% else %}{{ item.name | escape }}{% endif %}</strong>
         <small>{{ item.authority | escape }} · {{ item.category | escape }}{% unless item.url %} · No public verification link{% endunless %}</small></div>
-        {% if item.issued or item.expires %}<div class="pro-issued">{% if item.issued %}<time datetime="{{ item.issued }}">{% if item.issued.size == 7 %}{{ item.issued | append: '-01' | date: '%b %Y' }}{% else %}{{ item.issued }}{% endif %}</time>{% endif %}{% if item.expires %}<small>Expires {{ item.expires }}</small>{% endif %}</div>{% endif %}
+        {% if item.issued or item.expires %}
+        <div class="pro-issued">
+          {% if item.issued %}<time datetime="{{ item.issued }}">{% if item.issued.size == 7 %}{{ item.issued | append: '-01' | date: '%b %Y' }}{% else %}{{ item.issued }}{% endif %}</time>{% endif %}
+          {% if item.expires %}
+          {% assign today = site.time | date: '%Y-%m-%d' %}
+          {% assign current_month = site.time | date: '%Y-%m' %}
+          <small>{% if item.expires < current_month %}Expired{% elsif item.expires_on and item.expires_on < today %}Expired{% else %}Expires{% endif %} {{ item.expires_on | default: item.expires }}</small>
+          {% endif %}
+        </div>
+        {% endif %}
       </li>
       {% endfor %}
     </ul>

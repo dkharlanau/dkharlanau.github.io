@@ -18,5 +18,9 @@ sitemap: false
   "scope": {{ site.data.identity.scope | jsonify }},
   "industries": {{ site.data.identity.industries | jsonify }},
   "profiles": {{ site.data.identity.profiles | jsonify }},
+  "entity_graph": {{ '/ai/entity-graph.jsonld' | absolute_url | jsonify }},
+  "evidence_catalog": {{ '/ai/expert-evidence.json' | absolute_url | jsonify }},
+  "credential_records_checked_on": {{ site.data.professional_evidence.checked_on | jsonify }},
+  "expertise": {% include seo/professional-evidence.html %},
   "updated_at": {{ site.data.identity.updated_at | jsonify }}
 }

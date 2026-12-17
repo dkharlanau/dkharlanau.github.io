@@ -1,29 +1,41 @@
 source: LinkedIn profile export (Certifications.csv)
-updated: '2026-11-15'
+updated: '2026-12-17'
 privacy_note: Public dataset omits private license numbers and non-public identifiers from the LinkedIn export.
 items:
   - name: "SAP Certified - Solution Architect - SAP Business AI Platform"
     authority: SAP
     issued: 2026-10
     expires: 2027-10
+    key: business-ai-architecture
+    issued_on: "2026-10-20"
+    expires_on: "2027-10-21"
     url: https://www.credly.com/badges/fe81508c-7766-49bd-be30-d105b5db04f2
     category: SAP and enterprise systems
   - name: "SAP Certified - Solution Architect - SAP BTP"
     authority: SAP
     issued: 2026-10
     expires: 2027-10
+    key: btp-architecture
+    issued_on: "2026-10-09"
+    expires_on: "2027-10-20"
     url: https://www.credly.com/badges/567a80a6-d67a-4395-b9f9-4ad9dc88e9f2
     category: SAP and enterprise systems
   - name: "SAP Certified - SAP S/4HANA Cloud Private Edition - Sourcing and Procurement"
     authority: SAP
     issued: 2026-10
     expires: 2027-10
+    key: s4-procurement
+    issued_on: "2026-10-07"
+    expires_on: "2027-10-08"
     url: https://www.credly.com/badges/8ec83ffa-c732-4c2d-9b79-d1fc7346f995
     category: SAP and enterprise systems
   - name: "SAP Certified - SAP S/4HANA Cloud Private Edition - Sales"
     authority: SAP
     issued: 2026-10
     expires: 2027-10
+    key: s4-sales
+    issued_on: "2026-10-02"
+    expires_on: "2027-10-03"
     url: https://www.credly.com/badges/ac834d82-daa8-432c-a7be-3463de2bfa59
     category: SAP and enterprise systems
   - name: "SAP Certified - Process Management Consultant - SAP Signavio"
@@ -297,6 +309,8 @@ items:
   - name: Exploring the SAP Master Data Governance Deployments - Record of Achievement
     authority: SAP
     issued: 2025-05
+    expires: 2026-11
+    expires_on: "2026-11-07"
     url: https://www.credly.com/badges/3b756a20-f682-4c46-a64d-22548f033f9c/linked_in_profile
     category: SAP and enterprise systems
   - name: Discover Retail Functions and Business Processes in SAP S/4HANA Retail - Record of Achievement

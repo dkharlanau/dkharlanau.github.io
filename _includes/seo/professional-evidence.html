@@ -1,0 +1,61 @@
+{% assign evidence = site.data.professional_evidence -%}
+{% assign cv_url = '/cv/' | absolute_url -%}
+{
+  "@type": "WebPageElement",
+  "@id": {{ cv_url | append: '#expertise' | jsonify }},
+  "name": {{ evidence.title | jsonify }},
+  "description": {{ evidence.scope | jsonify }},
+  "isPartOf": {"@id": {{ cv_url | append: '#webpage' | jsonify }}},
+  "about": {"@id": {{ site.data.identity.entity_id | jsonify }}},
+  "hasPart": [
+    {% for area in evidence.areas %}
+    {
+      "@type": "WebPageElement",
+      "@id": {{ cv_url | append: '#' | append: area.id | jsonify }},
+      "name": {{ area.name | jsonify }},
+      "headline": {{ area.question | jsonify }},
+      "text": {{ area.approach | jsonify }},
+      "author": {"@id": {{ site.data.identity.entity_id | jsonify }}},
+      "about": [
+        {% for entry in area.articles %}
+        {% assign key = entry[0] %}
+        {% assign subject = site.data.knowledge_entities.entities[key] %}
+        {"@id": {{ subject.id | absolute_url | jsonify }}, "name": {{ subject.name | jsonify }}}{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+      ],
+      "citation": [
+        {% for entry in area.articles %}
+        {% assign key = entry[0] %}
+        {% assign article_url = site.data.identity.expertise_topics[key] | absolute_url %}
+        {
+          "@type": "CreativeWork",
+          "@id": {{ article_url | append: '#article' | jsonify }},
+          "url": {{ article_url | jsonify }},
+          "alternateName": {{ entry[1] | jsonify }},
+          "author": {"@id": {{ site.data.identity.entity_id | jsonify }}},
+          "about": {"@id": {{ site.data.knowledge_entities.entities[key].id | absolute_url | jsonify }}}
+        }{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+        {% if area.tool %}
+        {% assign project = site.data.enterprise_engineering_toolkit.tools | where: 'id', area.tool | first %}
+        ,{
+          "@type": "SoftwareSourceCode",
+          "@id": {{ project.source_url | append: '#source' | jsonify }},
+          "name": {{ project.name | jsonify }},
+          "url": {{ project.source_url | jsonify }},
+          "codeRepository": {{ project.source_url | jsonify }},
+          "author": {"@id": {{ site.data.identity.entity_id | jsonify }}},
+          "hasPart": {
+            "@type": "CreativeWork",
+            "name": {{ area.example_label | jsonify }},
+            "url": {{ project.source_url | append: area.example | jsonify }}
+          }
+        }
+        {% endif %}
+      ]{% if area.credential %},
+      {% assign badge = site.data.certifications.items | where: 'key', area.credential | first %}
+      "mentions": {% include seo/badge-record.html %}{% endif %}
+    }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+}

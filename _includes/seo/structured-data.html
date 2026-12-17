@@ -222,6 +222,7 @@ Rules:
   },
   "relatedLink": [
     {{ '/cv/' | absolute_url | jsonify }},
+    {{ '/cv/#expertise' | absolute_url | jsonify }},
     {{ '/research/' | absolute_url | jsonify }},
     {{ '/publications/' | absolute_url | jsonify }},
     {{ '/certifications/' | absolute_url | jsonify }}
@@ -285,6 +286,9 @@ Rules:
     {% endfor %}
   ],
   {% endif %}
+  {% endif %}
+  {% if page.url == '/cv/' %}
+  "hasPart": [{% include seo/professional-evidence.html %}],
   {% endif %}
   "primaryImageOfPage": {
     "@type": "ImageObject",
@@ -455,9 +459,10 @@ Rules:
   "alumniOf": {{ resume.schema.alumniOf | jsonify }},
   "subjectOf": [
     {"@id": "{{ '/cv/' | absolute_url }}#webpage"},
+    {"@id": "{{ '/cv/' | absolute_url }}#expertise"},
     {"@id": "{{ '/ai/identity.json' | absolute_url }}#document"}
   ]{% if resume.schema.hasCredential %},
-  "hasCredential": {{ resume.schema.hasCredential | jsonify }}{% endif %}
+  "hasCredential": {% include seo/author-credentials.html all="yes" %}{% endif %}
 }
 </script>
 
