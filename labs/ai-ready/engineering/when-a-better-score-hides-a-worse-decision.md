@@ -74,6 +74,8 @@ python3 compare_packing_evals.py
 python3 compare_packing_evals.py --gate
 ~~~
 
+**Worked example.** The reservation in B01 is recent and its quantity looks right. But its order reference is different from the one the clerk asked about. Mark the candidate’s ready answer as unsupported, even if a reviewer would like its wording. That makes the boundary check about the decision, not how confident the reply sounds.
+
 **Expected result.** The baseline is 8/12 and the candidate is 10/12. The routine group improves from 4/8 to 8/8; the boundary group drops from 4/4 to 2/4. B01 is unsupported ready. B02 is missed ready. In a copy of the CSV, fix only B01 and rerun. The hard gate now passes for these cases; B02 should still appear as missed ready. Run a fresh comparison on cases not used for tuning before recommending any release.
 
 **Choose the tool for the question.** A CSV plus Python is enough when decisions are discrete and case IDs can be paired. For free-text answers, add a scoring rubric and review disagreements before treating labels as settled. For live performance, measure traffic and operating outcomes separately; the proportions in this curated case set are not production prevalence. Keep case definitions and expected decisions separate from outputs when you scale beyond the exercise.
