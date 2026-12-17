@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 160" width="400" height="160">
+<defs><pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0v12" fill="none" stroke="#e6eaf0" stroke-width="1"/></pattern></defs>
+<rect width="400" height="160" fill="#f7f8fa"/><rect x="12" y="12" width="376" height="120" fill="url(#grid)"/>
+<g fill="none" stroke="#374151" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="38" y="50" width="68" height="44" rx="4"/><path d="M52 64h40m-40 9h31m-31 9h34M106 72h42m0 0V46h25m-25 26v27h25"/><rect x="173" y="29" width="72" height="34" rx="4"/><rect x="173" y="82" width="72" height="34" rx="4"/><path d="M186 40h44m-44 9h31m-31 44h44m-44 9h31M245 46h32v26h23m-55 27h32V72"/><rect x="300" y="50" width="64" height="44" rx="4" class="accent"/><path d="m320 72 8 8 16-17" class="accent"/></g>
+<style>.accent{stroke:#1254f5;stroke-width:2.4}.dim{stroke:#7b8595;stroke-dasharray:4 5}.paper{fill:#f7f8fa}</style>
+<path d="M13 132h374" stroke="#d6dce5"/>
+<g fill="#394456" font-family="system-ui,sans-serif" font-size="14" font-weight="600" text-anchor="middle"><text x="72" y="151">Request</text><text x="200" y="151">Evidence</text><text x="328" y="151">Evaluate</text></g>
+</svg>

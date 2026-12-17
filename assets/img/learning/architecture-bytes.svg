@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 160" width="400" height="160">
+<defs><pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0v12" fill="none" stroke="#e6eaf0" stroke-width="1"/></pattern></defs>
+<rect width="400" height="160" fill="#f7f8fa"/><rect x="12" y="12" width="376" height="120" fill="url(#grid)"/>
+<g fill="none" stroke="#374151" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m72 42 35 31-35 31-35-31z" class="accent"/><path d="M107 73h36m0 0V46h28m-28 27v27h28"/><rect x="171" y="28" width="77" height="36" rx="4"/><rect x="171" y="82" width="77" height="36" rx="4"/><path d="M186 42h46m-46 10h30m-30 44h46m-46 10h30M248 46h34v27h16m-50 27h34V73"/><rect x="298" y="47" width="66" height="52" rx="4" class="accent"/><path d="M313 64h35m-35 11h35m-35 11h23" class="accent"/></g>
+<style>.accent{stroke:#1254f5;stroke-width:2.4}.dim{stroke:#7b8595;stroke-dasharray:4 5}.paper{fill:#f7f8fa}</style>
+<path d="M13 132h374" stroke="#d6dce5"/>
+<g fill="#394456" font-family="system-ui,sans-serif" font-size="14" font-weight="600" text-anchor="middle"><text x="72" y="151">Constraint</text><text x="200" y="151">Options</text><text x="328" y="151">Proof</text></g>
+</svg>

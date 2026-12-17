@@ -9,6 +9,35 @@
     <a class="btn btn--primary home-contact" href="{{ site.data.identity.profiles.linkedin }}" rel="me">Get in touch <span aria-hidden="true">↗</span></a>
   </header>
 
+  <section class="home-programmes" aria-labelledby="programmes-title">
+    <div class="home-research__heading">
+      <h2 id="programmes-title">Engineering programmes</h2>
+      <a href="{{ '/learn/' | relative_url }}">All learning <span aria-hidden="true">→</span></a>
+    </div>
+    <ul class="home-programmes__list">
+      <li>
+        <img src="{{ '/assets/img/learning/ai-engineering.svg' | relative_url }}" alt="A request divides into two evidence checks that meet at an evaluation gate." width="400" height="160" loading="lazy" decoding="async" />
+        <h3><a href="{{ '/labs/ai-ready/video-lessons/' | relative_url }}">AI Engineering <span aria-hidden="true">→</span></a></h3>
+        <p>Follow an agent from tool selection and retrieval to evaluation. <a href="{{ '/labs/ai-ready/video-lessons/' | relative_url }}#practical-lab-run-the-synthetic-evaluator">Try the Python lab</a> with five SAP support cases.</p>
+      </li>
+      <li>
+        <img src="{{ '/assets/img/learning/sensor-to-enterprise.svg' | relative_url }}" alt="A sensor pulse becomes an event, then a checked production record." width="400" height="160" loading="lazy" decoding="async" />
+        <h3><a href="{{ '/labs/industrial-ai/' | relative_url }}">From Sensor to Enterprise <span aria-hidden="true">→</span></a></h3>
+        <p>Trace a sensor reading to a production order. Use replay and reconciliation to find where the counts diverge.</p>
+      </li>
+      <li>
+        <img src="{{ '/assets/img/learning/electronics-to-product.svg' | relative_url }}" alt="An exploded device sketch shows a hinged shell, a pivot and a removable electronics tray." width="400" height="160" loading="lazy" decoding="async" />
+        <h3><a href="{{ '/labs/from-electronics-to-product/' | relative_url }}">From Electronics to Product <span aria-hidden="true">→</span></a></h3>
+        <p>Explore how circuits become physical products through cardboard mock-ups, kinetic mechanisms and enclosure design.</p>
+      </li>
+      <li>
+        <img src="{{ '/assets/img/learning/architecture-bytes.svg' | relative_url }}" alt="One decision splits into two options; both are checked against evidence before selecting a route." width="400" height="160" loading="lazy" decoding="async" />
+        <h3><a href="{{ '/labs/solution-architecture-bytes/' | relative_url }}">Solution Architecture Bytes <span aria-hidden="true">→</span></a></h3>
+        <p>Compare real design choices through synthetic cases, from a lost warehouse response to two orders competing for one credit limit.</p>
+      </li>
+    </ul>
+  </section>
+
   <section class="home-expertise" aria-labelledby="expertise-title">
     <h2 id="expertise-title">Areas of expertise</h2>
     {% for group in page.expertise_groups %}
@@ -60,17 +89,6 @@
     </section>
   </div>
 
-  <section class="home-curriculum" aria-labelledby="curriculum-title">
-    <div>
-      <h2 id="curriculum-title">AI Engineering course</h2>
-      <p>Explore a growing course on how AI agents choose tools, retrieve evidence and check their answers. The Python lab lets you score an agent’s responses to five SAP support cases.</p>
-    </div>
-    <div class="home-course__actions">
-      <a class="btn btn--primary" href="{{ '/labs/ai-ready/video-lessons/' | relative_url }}" data-open-same-tab="true">View lessons</a>
-      <a class="home-course__exercise" href="{{ '/labs/ai-ready/video-lessons/' | relative_url }}#practical-lab-run-the-synthetic-evaluator" data-open-same-tab="true">Try the SAP lab</a>
-    </div>
-  </section>
-
   <section class="home-credentials" aria-labelledby="credentials-title">
     <div class="home-credentials__heading">
       <h2 id="credentials-title">Selected credentials</h2>
@@ -95,6 +113,15 @@
       {% endif %}
       {% endfor %}
     </ul>
+  </section>
+
+  <section class="home-learning-links" aria-labelledby="home-learning-links-title">
+    <h2 id="home-learning-links-title">More to explore</h2>
+    <div class="home-record">
+      <a href="{{ '/labs/interview-readiness/' | relative_url }}"><span><strong>Preparing for SAP Interview</strong><small>Refresh concepts and practise defending decisions.</small></span></a>
+      <a href="{{ '/frameworks/' | relative_url }}"><span><strong>Frameworks</strong><small>Methods for working through difficult decisions.</small></span></a>
+      <a href="{{ '/lab/' | relative_url }}"><span><strong>Engineering Toolkit</strong><small>Runnable tools for enterprise engineering.</small></span></a>
+    </div>
   </section>
 
   <nav class="home-record" aria-label="Professional background">
