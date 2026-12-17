@@ -6,11 +6,11 @@
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1120,
-    "indexable_pages": 721,
-    "reviewed_retrieval_pages": 507,
+    "markdown_pages": 1121,
+    "indexable_pages": 722,
+    "reviewed_retrieval_pages": 508,
     "routing_pages": 7,
-    "ready_pages": 714,
+    "ready_pages": 715,
     "needs_metadata": 1,
     "needs_depth": 6,
     "deferred_pages": 399
@@ -251,10 +251,10 @@
     {
       "id": "sap-integration",
       "label": "SAP integration and interoperability",
-      "page_count": 278,
-      "indexable_count": 179,
-      "retrieval_count": 161,
-      "ready_count": 175,
+      "page_count": 279,
+      "indexable_count": 180,
+      "retrieval_count": 162,
+      "ready_count": 176,
       "urls": [
         "https://dkharlanau.github.io/blog/build-a-sap-aif-fiori-mass-validation-workbench/",
         "https://dkharlanau.github.io/blog/centralized-or-federated-sap-integration-architecture-how-to-divide/",
@@ -395,6 +395,7 @@
         "https://dkharlanau.github.io/frameworks/meddpicc/",
         "https://dkharlanau.github.io/",
         "https://dkharlanau.github.io/knowledge/",
+        "https://dkharlanau.github.io/labs/ai-ready/engineering/keep-the-tool-contract-stable/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/one-deadline-for-the-whole-request/",
         "https://dkharlanau.github.io/labs/ai-ready/labs/mcp-readonly/",
         "https://dkharlanau.github.io/labs/ai-ready/tools-mcp/",
@@ -31942,6 +31943,48 @@
       }
     },
     {
+      "source_file": "labs/ai-ready/engineering/keep-the-tool-contract-stable.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering/keep-the-tool-contract-stable/",
+      "title": "Keep the Meaning When a Tool Changes",
+      "description": "Test old and new tool contracts together. Keep units explicit and protect a business rule when clients upgrade at different times.",
+      "content_type": "labs",
+      "section": "ai-ready",
+      "clusters": [
+        "sap-integration"
+      ],
+      "primary_cluster": "sap-integration",
+      "tags": [
+        "ai",
+        "engineering",
+        "integration",
+        "compatibility",
+        "contracts"
+      ],
+      "related_urls": [],
+      "permalink": "/labs/ai-ready/engineering/keep-the-tool-contract-stable/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 5871,
+        "heading_count": 1,
+        "headings": [
+          "After listening: test both sides of a tool upgrade"
+        ],
+        "internal_link_count": 6,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
       "source_file": "labs/ai-ready/engineering/memory-state.md",
       "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering/memory-state/",
       "title": "AI Ready — Memory and State",
@@ -34183,7 +34226,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 15019,
+        "body_characters": 15167,
         "heading_count": 10,
         "headings": [
           "Module ·",
@@ -34197,7 +34240,7 @@
           "More practice",
           "Editorial and source checks"
         ],
-        "internal_link_count": 30,
+        "internal_link_count": 31,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,

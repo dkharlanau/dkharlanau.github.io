@@ -27,6 +27,9 @@ semantic_links:
     title: "AI engineering and architecture"
     url: "/labs/ai-ready/"
   - type: "same_domain"
+    title: "Keep the Meaning When a Tool Changes"
+    url: "/labs/ai-ready/engineering/keep-the-tool-contract-stable/"
+  - type: "same_domain"
     title: "AI Ready — Agent Architecture"
     url: "/labs/ai-ready/agent-architecture/"
   - type: "same_domain"
@@ -38,9 +41,6 @@ semantic_links:
   - type: "same_domain"
     title: "AI Engineering 01–03 · What can the assistant prove?"
     url: "/labs/ai-ready/engineering-course/foundations/"
-  - type: "same_domain"
-    title: "AI Engineering 10–12 · Would you approve the pilot?"
-    url: "/labs/ai-ready/engineering-course/production/"
 # ai-discovery-managed:end
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">

@@ -96,6 +96,7 @@ I update the course as the field changes. I select recent engineering talks, doc
   <p id="{{ module.anchor }}-checkpoint"><strong>Checkpoint:</strong> {{ module.checkpoint | escape }}</p>
   {% if module.id == 1 %}
   <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/structured-output/">A Valid AI Response Can Still Be Wrong</a>. Validate the format, then check that the response belongs to the confirmed request.</p>
+  <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/keep-the-tool-contract-stable/">Keep the Meaning When a Tool Changes</a>. Test a change from minutes to seconds with old and new callers before switching the provider.</p>
   {% elsif module.id == 2 %}
   <p><strong>Workshop:</strong> <a href="/labs/ai-ready/engineering/when-the-record-is-not-enough/">When the Record Is Not Enough</a>. Write the rule for when a record can support an answer, then replay a good record and two misleading ones.</p>
   <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/what-does-the-system-mean-by-ready/">What Does the System Mean by Ready?</a> Separate reservation, release policy and permission, then test what changes when you add a credit hold.</p>
