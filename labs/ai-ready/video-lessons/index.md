@@ -101,6 +101,7 @@ I update the course as the field changes. I select recent engineering talks, doc
   {% elsif module.id == 3 %}
   <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/when-a-better-score-hides-a-worse-decision/">When a Better Score Hides a Worse Decision</a>. Compare the same cases by behaviour before approving a change.</p>
   {% elsif module.id == 4 %}
+  <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/observability/">Follow One Request Before You Change the Model</a>. Use two identical replies to practise finding the right team to call.</p>
   <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/one-deadline-for-the-whole-request/">One Deadline for the Whole Request</a>. Budget a tool retry without borrowing time from the reply.</p>
   <p><strong>Workshop:</strong> <a href="/labs/ai-ready/engineering/give-the-pilot-a-stop-rule/">Give the Pilot a Stop Rule</a>. Rehearse a failed comparison and decide who turns the assistant off.</p>
   {% endif %}

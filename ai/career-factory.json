@@ -8,10 +8,10 @@
     "skills": 43,
     "tracks": 6,
     "lab_pages": 408,
-    "mapped": 218,
+    "mapped": 219,
     "excluded": 4,
-    "needs_decision": 186,
-    "decision_coverage_percent": 54.4
+    "needs_decision": 185,
+    "decision_coverage_percent": 54.7
   },
   "track_stats": {
     "sales": {
@@ -375,41 +375,14 @@
     {
       "source_file": "labs/ai-ready/engineering/observability.md",
       "route": "/labs/ai-ready/engineering/observability/",
-      "title": "AI Ready — Observability",
-      "state": "needs_decision",
-      "career_impact": "undeclared",
-      "skills": [],
-      "reason": "",
-      "suggested_skills": [
-        {
-          "skill_id": "ai-evaluation",
-          "score": 4,
-          "matched_terms": [
-            "agent",
-            "metrics",
-            "model",
-            "ready"
-          ]
-        },
-        {
-          "skill_id": "agent-skill-evaluation",
-          "score": 3,
-          "matched_terms": [
-            "agent",
-            "engineering",
-            "model"
-          ]
-        },
-        {
-          "skill_id": "ai-agents-mcp",
-          "score": 3,
-          "matched_terms": [
-            "agent",
-            "ready",
-            "tools"
-          ]
-        }
-      ]
+      "title": "Follow One Request Before You Change the Model",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "ai-agents-mcp",
+        "delivery-observability"
+      ],
+      "reason": ""
     },
     {
       "source_file": "labs/ai-ready/engineering/one-deadline-for-the-whole-request.md",
